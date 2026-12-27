@@ -174,7 +174,7 @@ export function planInstitutionHillCuts(world,{x,y,z,width,depth,height,reserved
 function derive(world,input){
  const {scope,beforeSha256,site,pose,contract,probes,reservedAt,current}=input;
  const [x,y,z]=pose.origin,[w,h,d]=contract.dimensions,[width,depth]=pose.turns%2?[d,w]:[w,d];
- if(current()!==true||!(input.institution?supportsOrdinaryInstitutionHillBiome(site.biome):['enchanted-forest','mountain'].includes(site.biome))||!(input.institution&&!input.merchant?supportsOrdinaryInstitutionHillSite(site,contract):site.classification==='village')||world.base.authoredTerrain||
+ if(current()!==true||!(input.institution?supportsOrdinaryInstitutionHillBiome(site.biome):['enchanted-forest','mountain'].includes(site.biome))||!(input.institution&&!input.merchant?supportsOrdinaryInstitutionHillSite(site,contract):site.classification==='village'||input.merchant&&supportsOrdinaryMerchantHillSource(site,generalStoreSources.find(r=>r.canonicalId===contract.canonicalId&&r.sourceVersion===contract.sourceVersion),pose.turns))||world.base.authoredTerrain||
     world.base.generationProfile.generator!==scope.generator||world.seed!==scope.seed||world.base.edits.size||world.edits.size||world.pack2Cells.size||
     world.manual14Layer?.size()!==0||world.pack3Runtime?.size()!==0||world.pack5Layer?.snapshot().entries.length!==0)return fail('unverified-pristine-theater-hill');
  const trees=input.institution&&site.biome==='snow'?
@@ -501,7 +501,18 @@ export function chooseMerchantHillBase({low,high}={}){
 // Existing Mountain/Temperate scope is unchanged. Forest is admitted only for an exact
 // registered Village potion merchant with the stock north public lane at turn zero.
 export function supportsOrdinaryMerchantHillSource(site,source,turns){
- if(!source||site?.classification!=='village'||site.biome!==source.biome)return false;
+ if(!source||site?.biome!==source.biome)return false;
+ // Exact registered Snow Town magic retail, using the original public door.
+ if(site.classification==='town'){
+  if(site.biome!=='snow'||turns!==0)return false;
+  const row=generalStoreSources.find(r=>r.canonicalId===source.canonicalId&&r.sourceVersion===source.sourceVersion&&r.placementSha256===source.placementSha256);
+  if(!row||row.biome!=='snow'||row.settlement!=='town'||row.category!=='magic-shop'||(row.occupation??'shopkeeper')!=='shopkeeper'||!row.stockPolicyRevision||row.itemId!=='artifice:material:frontier-cliff-light-dust')return false;
+  if(js([source.biome,source.settlement,source.category,source.occupation,source.stockPolicyRevision,source.itemId,source.frontWing,source.entrance,source.paired?.entrances])!==js([row.biome,row.settlement,row.category,row.occupation,row.stockPolicyRevision,row.itemId,row.frontWing,row.entrance,row.paired?.entrances]))return false;
+  const doors=row.paired?.entrances??((row.frontWing??'north')==='north'&&row.entrance?.[2]===0?[{at:row.entrance,facing:'north',road:true}]:null);
+  return Array.isArray(doors)&&[1,2].includes(doors.length)&&doors.every(d=>d.road===true&&d.facing==='north'&&d.at?.length===3&&d.at.every(Number.isSafeInteger))&&
+   (doors.length===1||doors[0].at[1]===doors[1].at[1]&&doors[0].at[2]===doors[1].at[2]&&Math.abs(doors[0].at[0]-doors[1].at[0])===1);
+ }
+ if(site.classification!=='village')return false;
  if(['mountain','temperate'].includes(source.biome))return true;
  if(turns!==0||!['snow','enchanted-forest'].includes(source.biome))return false;
  const row=generalStoreSources.find(r=>r.canonicalId===source.canonicalId&&r.sourceVersion===source.sourceVersion&&r.placementSha256===source.placementSha256);

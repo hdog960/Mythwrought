@@ -1,0 +1,168 @@
+{
+  "schema": "mythwrought.lane08.transparent-witness-diagnostic.v1",
+  "canonical": "e912bbbc01ad438daab957c5232a05ef2ee6a777",
+  "stockMainSha256": "bff8602e8ee333f0c571bb27cd466418da272aa1349c2c37ed4a34a5ddbcd897",
+  "scope": {
+    "site": "civ:surface-v1:32232:21:3",
+    "seed": 32232,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+    "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+    "origin": [
+      16594,
+      7,
+      2737
+    ],
+    "turns": 0
+  },
+  "pairFileSha256": "824d6bbe636b9ff83c14028b683b9594aeb4aa717297c5e3337303692e4dec33",
+  "placementSha256": "1ccada56c9154dbcd24220b4244d0a658c8c67aab87fc6ab858da1d67e25969c",
+  "pavingSha256": "8aa112b0e7445c0711c5127398829478ade77325b4fbb6e825317eac1bb9581f",
+  "failedWitnessFileSha256": "4c96f624daa3cd8c40832233e469e14bf5a00e408471653c1ff80d02d526e35d",
+  "witness": {
+    "ready": false,
+    "reason": "not-drawn",
+    "expected": [
+      "1037,171",
+      "1037,172",
+      "1037,173",
+      "1038,171",
+      "1038,172",
+      "1038,173",
+      "1039,171",
+      "1039,172",
+      "1039,173",
+      "sky:1037,172,0",
+      "sky:1037,173,0",
+      "sky:1038,171,0",
+      "sky:1038,173,0",
+      "sky:1039,171,0",
+      "sky:1039,172,0"
+    ],
+    "offscreen": [],
+    "ineligible": [],
+    "missing": [],
+    "pending": [],
+    "notDrawn": [
+      "sky:1039,171,0",
+      "sky:1039,172,0"
+    ],
+    "aimError": {
+      "yaw": 0,
+      "pitch": 0.0001722047657922721
+    },
+    "legal": true,
+    "aimed": true,
+    "fresh": true,
+    "healthy": true,
+    "frame": 365
+  },
+  "actualCamera": {
+    "eye": [
+      16595.5,
+      8.55099625,
+      2736.5
+    ],
+    "forward": [
+      0.6317823855784678,
+      0.37319586009668393,
+      0.6793937498089577
+    ],
+    "right": [
+      -0.7323005770424225,
+      0,
+      0.6809815451708916
+    ],
+    "up": [
+      -0.2541394934600197,
+      0.927752580167092,
+      -0.2732915436986448
+    ],
+    "aspect": 1.7777777777777777,
+    "tan": 0.7265425280053609
+  },
+  "actualPose": {
+    "x": 16595.5,
+    "z": 2736.5,
+    "feet": 7.00099625,
+    "onGround": true,
+    "creative": false
+  },
+  "owners": [
+    {
+      "key": "sky:1039,171,0",
+      "assets": [
+        159
+      ],
+      "instances": 12,
+      "ordinaryOpaqueFloats": 0,
+      "manualOpaqueVertices": 0,
+      "alternateDraw": [],
+      "naturalWaterFloats": 0,
+      "manualTransparentVertices": 2160,
+      "manualTransparentF32Sha256": "9661da361dba0e97498cf49c14c7d36ba0419a5d0a8a044078edf0f25c4ad071",
+      "bounds": [
+        16627.044921875,
+        20.045000076293945,
+        2750.47705078125,
+        16632.955078125,
+        21.954999923706055,
+        2751.52294921875
+      ],
+      "ndcX": [
+        -0.3702750243849648,
+        -0.28356929995261376
+      ],
+      "ndcY": [
+        -0.10679616034773161,
+        0.02394647158745861
+      ],
+      "forwardDepth": [
+        34.08815744062258,
+        38.49907923240765
+      ],
+      "sideFrustumRejected": false
+    },
+    {
+      "key": "sky:1039,172,0",
+      "assets": [
+        159
+      ],
+      "instances": 66,
+      "ordinaryOpaqueFloats": 0,
+      "manualOpaqueVertices": 0,
+      "alternateDraw": [],
+      "naturalWaterFloats": 0,
+      "manualTransparentVertices": 11880,
+      "manualTransparentF32Sha256": "de1c35698eca7e881d548a2630dd57bda6551882555bfee5385a62a19954765b",
+      "bounds": [
+        16627.044921875,
+        20.045000076293945,
+        2752.47705078125,
+        16632.955078125,
+        21.954999923706055,
+        2762.52294921875
+      ],
+      "ndcX": [
+        -0.33013923091973707,
+        -0.09773540178762323
+      ],
+      "ndcY": [
+        -0.17997960923693007,
+        0.002015182389578198
+      ],
+      "forwardDepth": [
+        35.4469449402405,
+        45.972410480306195
+      ],
+      "sideFrustumRejected": false
+    }
+  ],
+  "method": "inspectSavedVillageStage(pair.paving), live failed witness camera, stock meshManual14Chunk, meshChunk, pack2WaterSectionVertices and veilreachSideFrustum. No new browser or gameplay.",
+  "finding": "Both upper owners have transparent-only manual meshes. main.mjs 7084–7144 snapshots opaque draw keys before the transparent pass at 7212–7230. No seat can change the absent draw category. CPU projection does not establish GPU submission or visible pixels.",
+  "verified": false,
+  "approved": false,
+  "credit": false
+}

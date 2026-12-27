@@ -1,0 +1,148 @@
+// Isolated Lane 08 visual capture. Copy into tests/ in the private shell.
+// Only genuine installed frames. A strict capture remains pending direct image review.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {join,isAbsolute} from 'node:path';
+import {writeFile} from 'node:fs/promises';
+import {resolveHearthCell} from '../src/civilization/hearth-materializer.mjs';
+import {BLOCK} from '../src/voxel.mjs';
+import {sourceVisualOccupancy,visualFrameHandoff} from './helpers/civ-prestige-visual-handoff.mjs';
+import {sourceOwnerKeys,qualifyVisualViews} from './helpers/civ-prestige-visual-views.mjs';
+import {visualProgressWindow} from './helpers/civ-prestige-visual-progress.mjs';
+import {projectSourceEnvelopeBounds,fullSourceEnvelope,fullSourceComposition} from '../tools/civilization/source-composition-screen.mjs';
+const eq=assert.deepEqual,sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.stringify(v));
+function normalize(c){
+ const {at,role,asset}=c;
+ if(asset==='live:stone'||asset==='live:wood')return {at,role,asset,manual:false,id:asset==='live:stone'?BLOCK.STONE:BLOCK.WOOD};
+ assert(/^pack[234]:/.test(asset),'Missing original asset on translated r1 cell');
+ const {numericId:id,orientation}=resolveHearthCell(c);
+ return {at,role,asset,manual:asset.startsWith('pack4:'),id,orientation};
+}
+export function barnVisualSpec(rows,plan){
+ const moss=plan.plot.canonicalId==='r1:farm-barn:enchanted-forest:medium:002';
+ eq(hash(plan),moss?'1149e5dcf8e21422a3e753713d4c60f1a60efa90c24aa35915c29a3bbbee4a9e':'78318543f9948d9cb5837f695fd0f586377d03b46b54f6d722bccc65b61d49e6','Expected complete r5 camera JSON');
+ const selected=moss?plan.landscape.strict:plan.alternate.strict;
+ const viewport=moss?{width:1328,height:481}:{width:1308,height:601};
+ if(hash(rows)!==plan.occupancy.rowsSha256)rows=rows.map(normalize);
+ eq(hash(rows),plan.occupancy.rowsSha256,'Expected reviewed r1 rows translated to world coordinates');
+ const owners=sourceOwnerKeys(rows);
+ eq([owners,selected.owners,selected.coverageMode,selected.views.length],[plan.owners,plan.owners,'strict',2]);
+ for(const v of selected.views)eq([v.visible,v.countable,v.ineligible],[owners,owners,[]]);
+ return {rows,owners,selected,viewport,aspect:selected.aspect};
+}
+function checkFrame(rows,owners,frame,v,priorFrame,aspect){
+ const witness=visualFrameHandoff(rows,frame,{target:v.target,priorFrame});
+ if(!witness.ready)return {ok:false,witness,reason:witness.reason};
+ if(frame.camera.aspect!==aspect)return {ok:false,witness,reason:'projection-aspect'};
+ if(witness.offscreen.length||witness.ineligible.length||witness.expected.length!==owners.length)return {ok:false,witness,reason:'partial-source'};
+ eq(witness.expected,owners);
+ const p=frame.pose,[x,y,z]=v.seat;
+ if(Math.hypot(p.x-x-.5,p.z-z-.5)>.025||Math.abs(p.feet-y)>.025)return {ok:false,witness,reason:'seat-drift'};
+ const compositionEnvelope=projectSourceEnvelopeBounds(rows,frame.camera);
+ const {eye:e,forward:f,right:r,up:u,tan}=frame.camera,bounds=[Infinity,-Infinity,Infinity,-Infinity];let behind=0;
+ for(const {at} of rows){
+  const a=at[0]+.5-e[0],b=at[1]+.5-e[1],c=at[2]+.5-e[2],dot=d=>a*d[0]+b*d[1]+c*d[2],q=dot(f);
+  if(q<=0){behind++;continue;}
+  const X=dot(r)/(q*tan*aspect),Y=dot(u)/(q*tan);
+  bounds[0]=Math.min(bounds[0],X);bounds[1]=Math.max(bounds[1],X);bounds[2]=Math.min(bounds[2],Y);bounds[3]=Math.max(bounds[3],Y);
+ }
+ const centers={bounds,behind};
+ const ok=fullSourceEnvelope(compositionEnvelope)&&fullSourceComposition(centers);
+ return {ok,reason:ok?'full-source-drawn':'source-cropped',witness,centers,compositionEnvelope};
+}
+const metadata=page=>page.evaluate(()=>{
+ const t=window.__mythwroughtTest,c=document.querySelector('#scene'),p=t.m5ObservedPose();
+ const {resident,bodyClear,active}=t.flightInfo();
+ return {pose:p,css:[c.clientWidth,c.clientHeight],buffer:[c.width,c.height],preset:c.dataset.renderPreset,frame:Number(c.dataset.renderedFrames),
+  health:t.mobStatus()?.health,lease:t.ordinarySettlementStatus().saveLease,online:navigator.onLine,qualification:t.prestigeQualificationEcologyStatus(),
+  faults:t.gpuUploadFaults(),resident,bodyClear,active,visible:document.visibilityState,atMs:Date.now()};
+});
+function guard(s,plan,aspect){
+ const q=s.qualification;
+ eq([s.health,s.lease,s.online,s.active,s.pose.seed,s.pose.creative,s.faults,s.visible],[100,true,false,false,plan.scope.seed,false,[],'visible']);
+ eq([q.active,q.naturalBirthAllowed,q.site,q.seed,q.generator,q.placementSha256,q.pavedStageSha256],[true,false,plan.scope.site,plan.scope.seed,plan.scope.generator,plan.placementSha256,plan.pavingSha256]);
+ eq([s.css[0]/s.css[1],s.buffer[0]/s.buffer[1]],[aspect,aspect]);
+}
+export async function barnExterior({page,rows,plan,output,phase='warm'}){
+ assert(isAbsolute(output)&&/^[a-z]+$/.test(phase));
+ const f=n=>join(output,phase+'-exterior'+n);
+ const data={schema:'mythwrought.lane08.strict-barn-exterior.v1',phase,candidateOnly:true,installed:false,verified:false,jobReady:false,admitted:false,poolCredit:false,imageReviewPending:true,
+  scope:plan.scope,plot:plan.plot,placementSha256:plan.placementSha256,pavingSha256:plan.pavingSha256,r5PlanHash:hash(plan),coverageMode:'strict',captured:[]};
+ let stage='initialize',last=null;
+ try{
+  const spec=barnVisualSpec(rows,plan),{owners,selected,viewport,aspect}=spec;rows=spec.rows;
+  Object.assign(data,{owners,aspect,viewport,rowsSha256:hash(rows),installed:true});
+  stage='canvas';await page.setViewportSize(viewport);await page.bringToFront();await page.mouse.move(viewport.width/2,100);
+  await page.waitForFunction(a=>{const c=document.querySelector('#scene');return c.clientWidth/c.clientHeight===a&&c.width/c.height===a;},aspect,{timeout:9000});
+  data.start=await metadata(page);guard(data.start,plan,aspect);
+  const occupancy=async()=>{
+   const ids=await page.evaluate(r=>{const t=window.__mythwroughtTest;return r.map(o=>o.manual?t.manual14Block(...o.at)?.numericId:t.block(...o.at));},rows);
+   const result=sourceVisualOccupancy(rows,ids);
+   assert(result.ok,'Physical mismatch '+JSON.stringify(result.failures.slice(0,6)));
+   const mountedIdsSha256=hash(ids);eq(mountedIdsSha256,plan.occupancy.mountedIdsSha256);
+   return {...result,mountedIdsSha256};
+  };
+  stage='physical-occupancy';data.occupancy=await occupancy();
+  for(const [i,v] of selected.views.entries()){
+   stage='stand-'+i;last=null;
+   const priorFrame=await page.evaluate(({seat,target})=>{
+    const t=window.__mythwroughtTest,prior=Number(document.querySelector('#scene').dataset.renderedFrames);
+    t.startCivVisualWitness();t.teleportCave(...seat);t.aimAt(...target.map(n=>n-.5));return prior;
+   },v);
+   try{
+    const sustained=[],projections=[],limit=visualProgressWindow(performance.now());
+    let prev=priorFrame;
+    stage='draw-'+i;
+    while(performance.now()<limit.deadline){
+     const frame=await page.evaluate(()=>window.__mythwroughtTest.civVisualWitnessFrame());
+     if(frame&&frame.frame>prev){
+      prev=frame.frame;
+      const test=checkFrame(rows,owners,frame,v,priorFrame,aspect);last={frame,...test};
+      limit.observe(test.witness,performance.now());
+      if(test.ok){sustained.push(frame);projections.push({centers:test.centers,compositionEnvelope:test.compositionEnvelope});}
+      else{sustained.length=0;projections.length=0;}
+      if(sustained.length===4)break;
+     }
+     await page.waitForTimeout(100);
+    }
+    assert(sustained.length===4,'Strict exterior '+i+' '+(last?.reason??'no-frame'));
+    stage='capture-'+i;
+    const before=await metadata(page);guard(before,plan,aspect);
+    assert(before.pose.onGround&&before.bodyClear&&before.resident);
+    const raw=await page.locator('#scene').screenshot({timeout:10000}),imageName=phase+'-exterior-'+i+'.png';
+    assert(raw.length>1000&&raw.subarray(0,8).toString('hex')==='89504e470d0a1a0a');
+    const width=raw.readUInt32BE(16),height=raw.readUInt32BE(20);
+    await writeFile(join(output,imageName),raw,{flag:'wx'});eq(width/height,aspect);
+    const after=await metadata(page);guard(after,plan,aspect);assert(after.pose.onGround&&after.bodyClear&&after.resident);
+    const postFrame=await page.evaluate(()=>window.__mythwroughtTest.civVisualWitnessFrame());
+    const post=checkFrame(rows,owners,postFrame,v,priorFrame,aspect);assert(post.ok,'Post-image '+post.reason);
+    const frame=sustained.at(-1);
+    data.captured.push({label:v.label,seat:v.seat,target:v.target,priorFrame,frame,witness:last.witness,sustained,projections,
+     compositionEnvelope:last.compositionEnvelope,before,after,postFrame,post,faults:after.faults,imageName,imageSha256:sha(raw),width,height,ready:true});
+   }finally{await page.evaluate(()=>window.__mythwroughtTest.stopCivVisualWitness());}
+  }
+  stage='post-occupancy';data.finalOccupancy=await occupancy();eq(data.finalOccupancy,data.occupancy);
+  assert(data.captured[0].imageSha256!==data.captured[1].imageSha256);
+  data.strictDrawComplete=true;data.views=data.captured;
+  data.visualUnion={coverageMode:'strict',owners,covered:owners,uncovered:[],reviewPending:true};
+  await writeFile(f('.json'),JSON.stringify(data,null,2)+'\n',{flag:'wx'});
+  return data;
+ }catch(error){
+  data.failure={stage,message:error.stack??String(error),last,observation:await metadata(page).catch(()=>null)};
+  await writeFile(f('-failure.json'),JSON.stringify(data,null,2)+'\n',{flag:'wx'}).catch(()=>{});
+  throw error;
+ }
+}
+// Call only after direct review of the two raw images, keyed by their exact SHA-256.
+export function reviewedBarnUnion(rows,plan,data,acceptedImageDigests){
+ const spec=barnVisualSpec(rows,plan);eq(data.captured.length,2);
+ const accepted=new Set(acceptedImageDigests);eq(accepted.size,2);
+ const union=qualifyVisualViews(spec.rows,data.captured.map((v,i)=>{
+  eq([v.seat,v.target,v.label],[spec.selected.views[i].seat,spec.selected.views[i].target,spec.selected.views[i].label]);
+  assert(accepted.has(v.imageSha256));eq(v.sustained.length,4);let previous=v.priorFrame;
+  for(const frame of v.sustained){assert(frame.frame>previous&&checkFrame(spec.rows,spec.owners,frame,v,v.priorFrame,spec.aspect).ok);previous=frame.frame;}
+  eq(v.sustained.at(-1),v.frame);eq(v.width/v.height,spec.aspect);
+  return {...v,review:{accepted:true}};
+ }),{coverageMode:'strict'});
+ assert(union.ok&&!union.uncovered.length);eq(union.owners,spec.owners);return union;
+}

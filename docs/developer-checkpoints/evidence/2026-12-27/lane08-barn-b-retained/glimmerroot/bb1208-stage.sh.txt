@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+top=/workspace
+cd "$top/bb1208"
+test "$(git rev-parse HEAD)" = e912bbbc01ad438daab957c5232a05ef2ee6a777
+test -z "$(git status --porcelain)"
+test ! -e "$top/bb1208-private"
+mkdir "$top/bb1208-shell"
+cp -r src mob-preview docs scripts tools tests assets index.html styles.css manifest.webmanifest sw-*.js recover.* nonblock-stage-assets.json package.json "$top/bb1208-shell/"
+cd "$top/bb1208-shell"
+for f in $(node -e "for (const k of Object.keys(require('./nonblock-stage-assets.json').assets)) if (!require('fs').existsSync(k)) console.log(k.slice(2))"); do
+ case "$f" in docs/developer-checkpoints/evidence/2026-12-10/*.stage.json.gz) ;; *) echo "Unexpected missing asset $f"; exit 1;; esac
+ mkdir -p "$(dirname "$f")"
+ git -C ../bb1208 show HEAD:"$f" >"$f"
+done
+# Canonical #623 stores the same 2071 exact path hashes in a different key order.
+node --input-type=module <<'NODE'
+import assert from 'node:assert/strict';
+import {readFileSync as read} from 'node:fs';
+import {buildStageCacheManifest} from './scripts/ci/build-stage-cache-manifest.mjs';
+const m=await buildStageCacheManifest(process.cwd());
+assert.deepEqual(m,JSON.parse(read('nonblock-stage-assets.json')));
+console.log(m.version,Object.keys(m.assets).length,'canonical exact asset hashes and release verified');
+NODE
+cp ../bb1208-stage.mjs .
+node bb1208-stage.mjs ../builder ../bb1208-private
+cmp src/terrain-mesh-composition.mjs ../bb1208/src/terrain-mesh-composition.mjs
+cmp src/civilization/original-seed-sorting.mjs ../bb1208/src/civilization/original-seed-sorting.mjs
+cmp tests/helpers/civ-prestige-cold-custody.mjs ../bb1208/tests/helpers/civ-prestige-cold-custody.mjs
+test -z "$(git -C ../bb1208 status --porcelain)"

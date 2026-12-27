@@ -15,3 +15,9 @@ export function rankedVillageSnowTailorMerchant({canonicalId,sourceVersion,contr
  if(!villageGeneralStoreProbe||bakerySource||reviewedButcher||classification!=='village'||biome!=='snow'||turns!==0)return false;
  return generalStoreSources.some(row=>row.canonicalId===canonicalId&&row.sourceVersion===sourceVersion&&row.placementSha256===contractSha256&&row.category==='tailor'&&supportsOrdinaryMerchantHillSource({classification,biome},row,turns));
 }
+
+// Only authenticated Snow Town magic shops nominate the existing merchant hill.
+export function rankedTownSnowMagicMerchant({canonicalId,sourceVersion,contractSha256,classification,biome,turns,villageGeneralStoreProbe,bakerySource,reviewedButcher}){
+ if(!villageGeneralStoreProbe||bakerySource||reviewedButcher||classification!=='town'||biome!=='snow'||turns!==0)return false;
+ return generalStoreSources.some(row=>row.canonicalId===canonicalId&&row.sourceVersion===sourceVersion&&row.placementSha256===contractSha256&&row.category==='magic-shop'&&supportsOrdinaryMerchantHillSource({classification,biome},row,turns));
+}

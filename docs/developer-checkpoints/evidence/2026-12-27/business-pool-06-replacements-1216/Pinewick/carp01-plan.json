@@ -1,0 +1,14 @@
+{
+  "stage": "/workspace/Workshop622/stage-carp01",
+  "runner": "tests/lane06-material-622.mjs",
+  "runnerSha256": "813d14183758846e21a4ec8f6a3563af709dba8eab4853f69fbd547aff4706db",
+  "manifestSha256": "fde30228512852d783ac1337726e7034ce0f998868345c5333c70ca1dc393b0c",
+  "dynamicDependencies": {
+    "grants.json": "463295978fc1fdcc12dadcbf8ee9e35aad93e9e724eb8c07dbb9ae7695b22ddb",
+    "stage.json": "afde1b46a1d2b530c4cc41afbd50448dc939081f69806cafedfdb83235a9eb96",
+    "candidate/decision.json": "7920bc117b402889889bd83ecae894d7655217e00548b14d1625b41027b56a07"
+  },
+  "modules": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules",
+  "chromium": "/usr/bin/chromium",
+  "playwright": "1.62.1"
+}

@@ -1,0 +1,98 @@
+{
+  "before": "94ea4437fb8ff202e60f0495f6efb69d4cc4e70d",
+  "after": "6259df93b0fae120c61ab4628d92058ee482ad17",
+  "scope": "Historical role replacement comparison only. No site, owner, gameplay or credit determination.",
+  "unchangedSha256": {
+    "assets/civilization/alpha-1515-scope.mjs": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+    "src/civilization/original-material-workshops.mjs": "760f0db9dd6b04332febaa24c4e404059f3dda4952842b802689f5f0689e4d7e",
+    "src/age-of-discovery/commerce-settlement.mjs": "4ca6cd9326294951693e0d80abed7fe023ef218bde0c6c0834f156e0a5dddec0",
+    "src/civilization/redwash-stock-commerce.mjs": "2ace2c61b7bb00509d23ec268e2dfa2cd960fb15af387833bb5b4ff16c73b8ed",
+    "src/age-of-discovery/commerce-quote.mjs": "5ee9876eb434b355ad7ec077f139164b3e8443b0d61462362102e24ded0e7dc4",
+    "src/civilization/ordinary-material-workshop.mjs": "a172141be623737a11be933c14efb9731df194cdab8a55d0da2718ed37624f65",
+    "src/age-of-artifice/cp/craft.mjs": "330e82ab7daf28419504209185ce0049360550f86a8b9d6bef83ca828432cfc4",
+    "src/civilization/stock-settlement-commerce.mjs": "562da59cc3f4b7faf1fcc45996101eb08eb792e8d608d49e27685f9aeca45cfc",
+    "src/civilization/desert-village-workplaces.mjs": "8f8a5efe6e522abb6c94702079959129b84d1d2e59caeb80d631c99fb8b19977",
+    "src/civilization/original-module-placement-contract.mjs": "11ef0b8f6b58a27a470ba036023b6c1a057af9c8d531fe59009ddaf23b93a8f7"
+  },
+  "production": {
+    "priorSha256": "52a283a9de34c2ff2d0958d10b339889bb6b1b99f9ca42fcc5a27c7a173386d0",
+    "currentSha256": "83de63f2966517b7ff8cfa85cabf8739b45002f59be1e295a3be6e927483f2eb",
+    "preserved": 619,
+    "current": 622,
+    "additions": [
+      "r2:market-square:mountain:small:01",
+      "r2:potion-shop:enchanted-forest:small:01",
+      "r3:barracks:temperate:small:2"
+    ]
+  },
+  "records": [
+    {
+      "key": "carp01",
+      "id": "r3a:carpenter:snow:small:1",
+      "version": "4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc",
+      "contractSha256": "2c016d4dbd33d79cdbec750d795ba7e94dedb8ad9711e3b28a0ebc636712d8a3",
+      "stockRoleSha256": "b2de38771659d796f1e38536805732566be2e4f26b8d7415e53622d0977bb79b",
+      "reservationSha256": "4e0e351fe6f673e7df924c7cdcfafa2d60022332ecafda45944a13e600d7bf81",
+      "building": "Cedar Warming Cabin",
+      "occupation": "carpenter",
+      "routeStops": 20,
+      "ware": {
+        "policy": "adventure:ad6:r3a-carpenter-snow-small-1-workday-v1",
+        "itemId": "artifice:material:splitwood-slat",
+        "recipe": "artifice:recipe:splitwood-slat",
+        "consumed": [
+          {
+            "itemId": "artifice:material:dry-twig",
+            "quantity": 2
+          }
+        ],
+        "produced": [
+          {
+            "itemId": "artifice:material:splitwood-slat",
+            "quantity": 1
+          }
+        ],
+        "foundingLots": 8,
+        "lastDelivery": 8,
+        "capacity": 8,
+        "buy": 120,
+        "sell": 80
+      },
+      "admitted": false
+    },
+    {
+      "key": "mine02",
+      "id": "r3a:mining-workshop:snow:small:2",
+      "version": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+      "contractSha256": "f885eb876af0228b182953cf76a3f24647be7a7195dd47d40bcd1d8c9e94b07d",
+      "stockRoleSha256": "ccf1d7b45054418ed64c3779e6761bb2dc742b3426d44cf074ab66af9d33e011",
+      "reservationSha256": "f3169509094198c357c4ab23a58139f52ae2fd056fb3bb05a480d727ea4f674b",
+      "building": "Firpass Frozen Ore Headhouse",
+      "occupation": "mining-workshop",
+      "routeStops": 24,
+      "ware": {
+        "policy": "adventure:ad6:r3a-mining-workshop-snow-small-2-workday-v1",
+        "itemId": "artifice:material:flint-flake",
+        "recipe": "artifice:recipe:flint-flake",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ],
+        "produced": [
+          {
+            "itemId": "artifice:material:flint-flake",
+            "quantity": 2
+          }
+        ],
+        "foundingLots": 4,
+        "lastDelivery": 4,
+        "capacity": 8,
+        "buy": 120,
+        "sell": 80
+      },
+      "admitted": false
+    }
+  ]
+}

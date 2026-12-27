@@ -1,0 +1,137 @@
+{
+  "audit": "workshop-worker-and-ledger",
+  "verified": true,
+  "admitted": false,
+  "additionalCredit": false,
+  "canonical": "6259df93b0fae120c61ab4628d92058ee482ad17",
+  "grantSha256": "463295978fc1fdcc12dadcbf8ee9e35aad93e9e724eb8c07dbb9ae7695b22ddb",
+  "plot": {
+    "canonicalId": "r3a:mining-workshop:snow:small:2",
+    "sourceVersion": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+    "origin": [
+      -12797,
+      9,
+      14945
+    ],
+    "turns": 0
+  },
+  "site": "civ:surface-v1:27051:-17:19",
+  "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+  "fixtures": [
+    {
+      "at": [
+        9,
+        2,
+        28
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        -12788,
+        11,
+        14973
+      ]
+    },
+    {
+      "at": [
+        25,
+        2,
+        37
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -12772,
+        11,
+        14982
+      ]
+    }
+  ],
+  "manifestSha256": "2cd1f7e9223b0390ef2ad1107626da3410da38f54caed54ce62af2f5e8075df6",
+  "nativeSha256": "70e934f8ec2742d7b1da0e8a90d0b26eaa0265806d2d38ada135ba0989b0944a",
+  "pairSha256": "590c5a93df05a757ddc2b37e1188ab82581b0d1428dfa5e56ca42355de54a357",
+  "reportSha256": "2c6ae4d37d5ffcef99c0cc470046a6fe98cb023469ddacd296817395526ba5e8",
+  "postSaleLedgerSha256": "5c2e55141b8f50a976e2b7622c194c0ea0473620878cd5a5ee362552ba922c71",
+  "refillLedgerSha256": "2b261a8aa5d218e08f260c111b7506896bc2c66bff1077b92aa586f7085a3c04",
+  "ledgerSha256": "11d09260f9981696bd2cf1f82d1e93a685bac082ff60a244ba852881f16fc0c9",
+  "workdaySha256": "680d98bd1b67e181efc79f8bd482044745078f12a065ae1a512e02c58ca53a22",
+  "coldLedgerBytesEqual": true,
+  "coldWorkdayBytesEqual": true,
+  "savedCycles": 4,
+  "restoredCycles": 4,
+  "healthMinimum": 100,
+  "paid": [
+    {
+      "side": "buy",
+      "totalUnits": 120,
+      "quoteId": "89764aed-454a-41f0-8891-a44d61453a0f"
+    },
+    {
+      "side": "sell",
+      "totalUnits": 80,
+      "quoteId": "4f7280ce-b684-437f-ab9b-776e3a4bf9c9"
+    },
+    {
+      "side": "buy",
+      "totalUnits": 120,
+      "quoteId": "b3685b15-7dda-4455-8e50-5c16e67d9b89"
+    }
+  ],
+  "recipe": "artifice:recipe:flint-flake",
+  "itemId": "artifice:material:flint-flake",
+  "yieldPerLot": 2,
+  "consumed": [
+    {
+      "itemId": "artifice:material:flint-shard",
+      "quantity": 4
+    }
+  ],
+  "delivered": 8,
+  "lots": [
+    {
+      "cycle": 1,
+      "quantity": 2,
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "cycle": 4,
+      "quantity": 6,
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 3
+        }
+      ]
+    }
+  ],
+  "postSale": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 2,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "refill": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 8,
+    "revision": 4,
+    "lastSupplyCycle": 4
+  },
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 7,
+    "revision": 5,
+    "lastSupplyCycle": 4
+  },
+  "player": 1
+}

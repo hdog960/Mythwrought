@@ -1,0 +1,2796 @@
+{
+  "grant": {
+    "folder": "mine02",
+    "id": "r3a:mining-workshop:snow:small:2",
+    "site": "civ:surface-v1:27051:-17:19",
+    "origin": [
+      -12797,
+      9,
+      14945
+    ],
+    "version": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+    "contractSha256": "f885eb876af0228b182953cf76a3f24647be7a7195dd47d40bcd1d8c9e94b07d",
+    "nativeSha256": "70e934f8ec2742d7b1da0e8a90d0b26eaa0265806d2d38ada135ba0989b0944a",
+    "pairSha256": "590c5a93df05a757ddc2b37e1188ab82581b0d1428dfa5e56ca42355de54a357",
+    "workerSha256": "e267e35231fe52de9e2bf2508470982938b6377b167521d096c00fc5d6113cc1",
+    "reservationSha256": "f3169509094198c357c4ab23a58139f52ae2fd056fb3bb05a480d727ea4f674b",
+    "accessColumns": 56,
+    "expandedGeometrySha256": "dd697d5757470a05be5f7dd70b831497712e59c5d9a03887aa7e9a682435bc80",
+    "street": [
+      [
+        -12779,
+        8,
+        14995
+      ],
+      [
+        -12780,
+        8,
+        14995
+      ],
+      [
+        -12781,
+        8,
+        14995
+      ],
+      [
+        -12778,
+        9,
+        14995
+      ],
+      [
+        -12782,
+        9,
+        14995
+      ]
+    ],
+    "pavers": [
+      [
+        -12779,
+        8,
+        14995
+      ],
+      [
+        -12780,
+        8,
+        14995
+      ],
+      [
+        -12781,
+        8,
+        14995
+      ]
+    ],
+    "placementSha256": "c9038bcacf70485c395f359c4a8d2eb8c5a12ffdcf89acc3018773d58d15942b",
+    "pavingSha256": "762bd4f8406a709bd908cd41d6d963074b9f74359f2bbf09af5039c5b8a1dff3",
+    "ware": {
+      "policy": "adventure:ad6:r3a-mining-workshop-snow-small-2-workday-v1",
+      "itemId": "artifice:material:flint-flake",
+      "recipe": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "produced": [
+        {
+          "itemId": "artifice:material:flint-flake",
+          "quantity": 2
+        }
+      ],
+      "foundingLots": 4,
+      "lastDelivery": 4,
+      "capacity": 8,
+      "buy": 120,
+      "sell": 80
+    }
+  },
+  "qualificationRequired": true,
+  "health": [
+    {
+      "phase": "warm",
+      "check": "boot",
+      "samples": 5,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 0.08499999999999819,
+      "lease": true,
+      "pose": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 7,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "warm",
+      "check": "before-exterior",
+      "samples": 20,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 0.43999999999999817,
+      "lease": true,
+      "pose": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 7,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "warm",
+      "check": "exterior",
+      "samples": 101,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 2.6031000000000004,
+      "lease": true,
+      "pose": {
+        "x": -12773.5,
+        "z": 15007.5,
+        "feet": 9.000996249999998,
+        "yaw": -2.9669204545815537,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "warm",
+      "check": "first shift",
+      "samples": 575,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 18.387800000000063,
+      "lease": true,
+      "pose": {
+        "x": -12772.5,
+        "z": 14983.4930327656,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "warm",
+      "check": "worker.png",
+      "samples": 597,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 19.049300000000063,
+      "lease": true,
+      "pose": {
+        "x": -12772.5,
+        "z": 14983.4930327656,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "warm",
+      "check": "quote-0",
+      "samples": 610,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 19.45090000000006,
+      "lease": true,
+      "pose": {
+        "x": -12772.5,
+        "z": 14983.4930327656,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "warm",
+      "check": "quote-1",
+      "samples": 626,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 19.902500000000078,
+      "lease": true,
+      "pose": {
+        "x": -12772.5,
+        "z": 14983.4930327656,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "warm",
+      "check": "after sale",
+      "samples": 648,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 20.54420000000009,
+      "lease": true,
+      "pose": {
+        "x": -12772.5,
+        "z": 14983.4930327656,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "warm",
+      "check": "off-counter-2",
+      "samples": 808,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 25.865800000000085,
+      "lease": true,
+      "pose": {
+        "x": -12772.5,
+        "z": 14985.436997561761,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "warm",
+      "check": "off-counter-3",
+      "samples": 1123,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 36.538099999999694,
+      "lease": true,
+      "pose": {
+        "x": -12772.5,
+        "z": 14985.436997561761,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "warm",
+      "check": "off-counter-4",
+      "samples": 1415,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 46.52129999999882,
+      "lease": true,
+      "pose": {
+        "x": -12772.5,
+        "z": 14985.436997561761,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "warm",
+      "check": "last lot",
+      "samples": 1511,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 49.73289999999851,
+      "lease": true,
+      "pose": {
+        "x": -12772.5,
+        "z": 14983.563995994751,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "warm",
+      "check": "quote-2",
+      "samples": 1525,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 50.16949999999847,
+      "lease": true,
+      "pose": {
+        "x": -12772.5,
+        "z": 14983.563995994751,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "warm",
+      "check": "before Save",
+      "samples": 1543,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 50.70789999999845,
+      "lease": true,
+      "pose": {
+        "x": -12772.5,
+        "z": 14983.563995994751,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "warm",
+      "check": "before-close",
+      "samples": 1563,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 50.84789999999844,
+      "lease": true,
+      "pose": {
+        "x": -12772.5,
+        "z": 14983.563995994751,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "cold",
+      "check": "boot",
+      "samples": 1,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 0,
+      "lease": true,
+      "pose": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 7,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "cold",
+      "check": "cold source ready",
+      "samples": 60,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 2.0299999999999985,
+      "lease": true,
+      "pose": {
+        "x": -12772.5,
+        "z": 14983.5,
+        "feet": 10.500000174026487,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "cold",
+      "check": "cold-worker.png",
+      "samples": 68,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 2.236699999999996,
+      "lease": true,
+      "pose": {
+        "x": -12772.5,
+        "z": 14983.5,
+        "feet": 10.500000174026487,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "cold",
+      "check": "before-exterior",
+      "samples": 69,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 2.236699999999996,
+      "lease": true,
+      "pose": {
+        "x": -12772.5,
+        "z": 14983.5,
+        "feet": 10.500000174026487,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "cold",
+      "check": "exterior",
+      "samples": 80,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 2.548300000000003,
+      "lease": true,
+      "pose": {
+        "x": -12773.5,
+        "z": 15007.5,
+        "feet": 9.000996249999998,
+        "yaw": -2.9669204545815537,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "cold",
+      "check": "cold-verified",
+      "samples": 81,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 2.548300000000003,
+      "lease": true,
+      "pose": {
+        "x": -12773.5,
+        "z": 15007.5,
+        "feet": 9.000996249999998,
+        "yaw": -2.9669204545815537,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "cold",
+      "check": "before-close",
+      "samples": 82,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 2.548300000000003,
+      "lease": true,
+      "pose": {
+        "x": -12773.5,
+        "z": 15007.5,
+        "feet": 9.000996249999998,
+        "yaw": -2.9669204545815537,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "privatelyStaged": true,
+  "additionalCredit": false,
+  "schema": "mythwrought.material-workshop-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:27051:-17:19",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:mining-workshop:snow:small:2",
+    "sourceVersion": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+    "origin": [
+      -12797,
+      9,
+      14945
+    ],
+    "turns": 0
+  },
+  "name": "Winterbrook",
+  "expected": [
+    "c9038bcacf70485c395f359c4a8d2eb8c5a12ffdcf89acc3018773d58d15942b",
+    "762bd4f8406a709bd908cd41d6d963074b9f74359f2bbf09af5039c5b8a1dff3"
+  ],
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+  "displayName": "Mining Workshop",
+  "fixtures": [
+    {
+      "at": [
+        9,
+        2,
+        28
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        -12788,
+        11,
+        14973
+      ]
+    },
+    {
+      "at": [
+        25,
+        2,
+        37
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -12772,
+        11,
+        14982
+      ]
+    }
+  ],
+  "supply": {
+    "canonicalId": "r3a:mining-workshop:snow:small:2",
+    "itemId": "artifice:material:flint-flake",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:flint-flake",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:flint-flake",
+          "quantity": 2
+        }
+      ],
+      "durationTicks": 8,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "capacity": 8,
+    "foundingLots": 4
+  },
+  "pairSha256": "590c5a93df05a757ddc2b37e1188ab82581b0d1428dfa5e56ca42355de54a357",
+  "nativeSha256": "70e934f8ec2742d7b1da0e8a90d0b26eaa0265806d2d38ada135ba0989b0944a",
+  "manifestSha256": "2cd1f7e9223b0390ef2ad1107626da3410da38f54caed54ce62af2f5e8075df6",
+  "runnerSha256": "ee2d319f31327a266671a51c46032ad02c1b3a463026c74a0a91de97bc982c9d",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "node": "v24.22.3",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": true,
+  "steps": [
+    {
+      "message": "Installed exact workshop, road and owner banks with no prior deliveries or trades",
+      "seconds": 20.7
+    },
+    {
+      "message": "Captured the mounted workshop from natural ground",
+      "seconds": 25.9
+    },
+    {
+      "message": "Customer walked the last steps to the service cell",
+      "seconds": 29.3
+    },
+    {
+      "message": "The registered worker completed a material workday and staffed the counter",
+      "seconds": 72.6
+    },
+    {
+      "message": "Confirmed the stock purchase and sale",
+      "seconds": 77.5
+    },
+    {
+      "message": "Observed grounded worker cycle 2 away from service",
+      "seconds": 95.9
+    },
+    {
+      "message": "Observed grounded worker cycle 3 away from service",
+      "seconds": 130.9
+    },
+    {
+      "message": "Observed grounded worker cycle 4 away from service",
+      "seconds": 165.8
+    },
+    {
+      "message": "Verified eight units before purchase and seven plus one afterward",
+      "seconds": 182.4
+    },
+    {
+      "message": "Settings Save verified and origin stopped",
+      "seconds": 186.7
+    },
+    {
+      "message": "Offline browser restored the saved workday, stock, placement and paving",
+      "seconds": 196.2
+    },
+    {
+      "message": "Restored the same grounded worker at the counter",
+      "seconds": 257.8
+    },
+    {
+      "message": "A fresh offline browser recovered the same worker, workday, stock, paid ledger and owners",
+      "seconds": 264.4
+    }
+  ],
+  "errors": [],
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Flint Flake\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "89764aed-454a-41f0-8891-a44d61453a0f",
+        "quoteId": "89764aed-454a-41f0-8891-a44d61453a0f",
+        "merchantId": "r3a:mining-workshop:snow:small:2",
+        "itemId": "artifice:material:flint-flake",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-flint-flakes",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            -12772.500870670148,
+            10.5,
+            14982.409889472307
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "merchantAccount": {
+        "wallet": 880,
+        "funds": 1120,
+        "stock": 1,
+        "revision": 2,
+        "lastSupplyCycle": 1
+      },
+      "stock": {
+        "artifice:material:flint-flake": 1
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nBuy Flint Flake\nReview offer\nSell Flint Flake\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "4f7280ce-b684-437f-ab9b-776e3a4bf9c9",
+        "quoteId": "4f7280ce-b684-437f-ab9b-776e3a4bf9c9",
+        "merchantId": "r3a:mining-workshop:snow:small:2",
+        "itemId": "artifice:material:flint-flake",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-flint-flakes",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            -12772.500870670148,
+            10.5,
+            14982.409889472307
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "merchantAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 2,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "stock": {}
+    },
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Flint Flake\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "b3685b15-7dda-4455-8e50-5c16e67d9b89",
+        "quoteId": "b3685b15-7dda-4455-8e50-5c16e67d9b89",
+        "merchantId": "r3a:mining-workshop:snow:small:2",
+        "itemId": "artifice:material:flint-flake",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-flint-flakes",
+        "restored": false,
+        "completedCycles": 4,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            -12772.500870670148,
+            10.5,
+            14982.409889472307
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "merchantAccount": {
+        "wallet": 840,
+        "funds": 1160,
+        "stock": 7,
+        "revision": 5,
+        "lastSupplyCycle": 4
+      },
+      "stock": {
+        "artifice:material:flint-flake": 1
+      }
+    }
+  ],
+  "shellAttempts": [
+    {
+      "profileId": "mw-jzc9Fb",
+      "shellRequests": 2073,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261227-alpha-snow-tailor-hill",
+      "verified": 2074,
+      "elapsedMs": 4391
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:35643",
+    "profileAbsentMs": 1798363647905,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798363648714,
+        "requests": [
+          {
+            "requestId": "42E693B3F5606422938CB513A140F157",
+            "method": "GET",
+            "url": "http://127.0.0.1:35643/preboot",
+            "ms": 1798363648741
+          },
+          {
+            "requestId": "208D91821584A5EDE3366C94280E08FA",
+            "method": "GET",
+            "url": "http://127.0.0.1:35643/?alpha-preview",
+            "ms": 1798363659709
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "42E693B3F5606422938CB513A140F157",
+            "url": "http://127.0.0.1:35643/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798363648746
+          },
+          {
+            "requestId": "208D91821584A5EDE3366C94280E08FA",
+            "url": "http://127.0.0.1:35643/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798363659713
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:35643/preboot",
+            "ms": 1798363648760
+          },
+          {
+            "url": "http://127.0.0.1:35643/?alpha-preview",
+            "ms": 1798363659719
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:35643/preboot",
+            "ms": 1798363648722
+          },
+          {
+            "url": "http://127.0.0.1:35643/?alpha-preview",
+            "ms": 1798363659705
+          }
+        ],
+        "closedMs": 1798363834580,
+        "sessions": [
+          {
+            "name": "Session_13442837250918268",
+            "bytes": 16007,
+            "sha256": "f6947a3500222ecda6cc3ce003b5ac8fac838f5777fb5130cf1509a6f90d8a24",
+            "createdMs": 1798363650918.1638,
+            "modifiedMs": 1798363834268.7637,
+            "visits": [
+              "http://127.0.0.1:35643/preboot",
+              "http://127.0.0.1:35643/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798363835285,
+        "requests": [
+          {
+            "requestId": "6CADE7C7529A4EBFC96D54E439D14636",
+            "method": "GET",
+            "url": "http://127.0.0.1:35643/?alpha-preview",
+            "ms": 1798363835303
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "6CADE7C7529A4EBFC96D54E439D14636",
+            "url": "http://127.0.0.1:35643/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798363835329
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:35643/?alpha-preview",
+            "ms": 1798363835337
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:35643/?alpha-preview",
+            "ms": 1798363835298
+          }
+        ],
+        "closedMs": 1798363912263,
+        "sessions": [
+          {
+            "name": "Session_13442837250918268",
+            "bytes": 16007,
+            "sha256": "f6947a3500222ecda6cc3ce003b5ac8fac838f5777fb5130cf1509a6f90d8a24",
+            "createdMs": 1798363650918.1638,
+            "modifiedMs": 1798363834268.7637,
+            "visits": [
+              "http://127.0.0.1:35643/preboot",
+              "http://127.0.0.1:35643/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442837437502363",
+            "bytes": 18490,
+            "sha256": "637b69c6979b8466d2d8484cadef7c60f53cfec774336f0664bbc6d24c9e99d8",
+            "createdMs": 1798363837500.7568,
+            "modifiedMs": 1798363912144.455,
+            "visits": [
+              "http://127.0.0.1:35643/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "bb9b3ae8e01e834774ff5957a9f1ec2730bc0d3b7e75f57b55f4d9ab72302eff"
+      }
+    ]
+  },
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27051:-17:19",
+      "seed": 27051,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "c9038bcacf70485c395f359c4a8d2eb8c5a12ffdcf89acc3018773d58d15942b",
+      "pavedStageSha256": "762bd4f8406a709bd908cd41d6d963074b9f74359f2bbf09af5039c5b8a1dff3"
+    },
+    {
+      "phase": "cold",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27051:-17:19",
+      "seed": 27051,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "c9038bcacf70485c395f359c4a8d2eb8c5a12ffdcf89acc3018773d58d15942b",
+      "pavedStageSha256": "762bd4f8406a709bd908cd41d6d963074b9f74359f2bbf09af5039c5b8a1dff3"
+    }
+  ],
+  "preset": "economy",
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "c9038bcacf70485c395f359c4a8d2eb8c5a12ffdcf89acc3018773d58d15942b",
+      "pavedStageSha256": "762bd4f8406a709bd908cd41d6d963074b9f74359f2bbf09af5039c5b8a1dff3",
+      "plots": [
+        {
+          "canonicalId": "r3a:mining-workshop:snow:small:2",
+          "sourceVersion": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+          "origin": [
+            -12797,
+            9,
+            14945
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "1f690f6fa2dff4ddf2c15a99e62209668cd9b213c03e808c8c8f77875f9d54a9",
+      "profile": "27a808878a747f3082d73eda7968eaeb23ab5700189f8dd31df1b6e6b1ec691a",
+      "pack2": "c41e4743c88b8ef94a3e00977f6dbaa77445c3a01a8d0535d535c6085768210d",
+      "manual14": "5198f6f2e769ba2a189a8433a14c3b9649fb47760c890ce11fb1ddd9a57730fa",
+      "pack5": "ce1545002ef3cfca86a62e2d2faa86222a978606752ea27310829d2d90dabb83",
+      "pack3": "cb50681f20a95a039eef52c49719c83ff47ff5b53d554e94b5693c52845b08af",
+      "constructionFence": "851b96f6018bae6f1e32a9d0ea4f9a805ab59b8cb7d7b913383205cbe8167607"
+    },
+    "road": [
+      71,
+      71,
+      71
+    ]
+  },
+  "frontage": {
+    "point": [
+      -12774,
+      9,
+      15007
+    ],
+    "target": [
+      -12776.5,
+      14,
+      14990.5
+    ],
+    "regions": [
+      "-798,936",
+      "-799,936",
+      "-800,936",
+      "sky:-798,936,0",
+      "sky:-799,936,0",
+      "sky:-800,936,0"
+    ],
+    "actualFrame": {
+      "frame": 100,
+      "camera": {
+        "eye": [
+          -12773.5,
+          10.550996249999999,
+          15007.5
+        ],
+        "forward": [
+          -0.1704172413688403,
+          0.19592323484859536,
+          -0.9656977010900961
+        ],
+        "right": [
+          0.9847835588179369,
+          0,
+          -0.1737853339090475
+        ],
+        "up": [
+          0.03404858478870387,
+          0.9806192360169477,
+          0.19294198046932218
+        ],
+        "aspect": 1.2986577181208054,
+        "tan": 0.7265425280053609
+      },
+      "pose": {
+        "x": -12773.5,
+        "z": 15007.5,
+        "feet": 9.000996249999998,
+        "onGround": true,
+        "creative": false
+      },
+      "yaw": -2.9669204545815537,
+      "pitch": 0.19719884325019602,
+      "wanted": [
+        "-799,937",
+        "-799,936",
+        "-800,937",
+        "-798,937",
+        "-799,938",
+        "-800,936",
+        "-798,936",
+        "-800,938",
+        "-798,938",
+        "sky:-799,936,0",
+        "sky:-798,936,0",
+        "sky:-800,936,0",
+        "sky:-799,935,0",
+        "sky:-798,935,0",
+        "sky:-800,935,0",
+        "-799,935",
+        "-801,937",
+        "-797,937",
+        "-799,939",
+        "-800,935",
+        "-798,935",
+        "-801,936",
+        "-797,936",
+        "-801,938",
+        "-797,938"
+      ],
+      "resident": [
+        "-799,937",
+        "-799,936",
+        "-800,937",
+        "-798,937",
+        "-799,938",
+        "-800,936",
+        "-798,936",
+        "-800,938",
+        "-798,938",
+        "-799,935",
+        "-801,937",
+        "-797,937",
+        "-799,939",
+        "-800,935",
+        "-798,935",
+        "-801,936",
+        "-797,936",
+        "-801,938",
+        "-797,938",
+        "sky:-799,936,0",
+        "sky:-800,936,0",
+        "sky:-798,936,0",
+        "sky:-799,935,0",
+        "sky:-800,935,0",
+        "sky:-798,935,0"
+      ],
+      "pending": [],
+      "drawn": [
+        "-799,937",
+        "-799,936",
+        "-800,937",
+        "-798,937",
+        "-799,938",
+        "-800,936",
+        "-798,936",
+        "-800,938",
+        "-798,938",
+        "-799,935",
+        "-801,937",
+        "-797,937",
+        "-799,939",
+        "-800,935",
+        "-798,935",
+        "-801,936",
+        "-797,936",
+        "-801,938",
+        "-797,938",
+        "sky:-799,936,0",
+        "sky:-800,936,0",
+        "sky:-798,936,0",
+        "sky:-799,935,0",
+        "sky:-800,935,0",
+        "sky:-798,935,0"
+      ],
+      "pack5Drawn": [],
+      "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+      }
+    },
+    "envelope": {
+      "bounds": [
+        -0.6734020678100728,
+        0.8772610476023835,
+        -0.4266777257087722,
+        0.8847612524205104
+      ],
+      "behind": 0,
+      "corners": 45552
+    },
+    "fullEnvelope": true,
+    "allSourceWitness": {
+      "ready": false,
+      "reason": "camera-selection",
+      "expected": [
+        "-798,935",
+        "-798,936",
+        "-799,935",
+        "-799,936",
+        "-800,935",
+        "-800,936",
+        "sky:-798,935,0",
+        "sky:-798,936,0",
+        "sky:-799,935,0",
+        "sky:-799,936,0",
+        "sky:-800,935,0",
+        "sky:-800,936,0"
+      ],
+      "offscreen": [],
+      "ineligible": [
+        "-798,934",
+        "-799,934",
+        "-800,934",
+        "sky:-798,934,0",
+        "sky:-799,934,0",
+        "sky:-800,934,0"
+      ],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 100
+    },
+    "visibleSamples": [
+      {
+        "at": [
+          -12789,
+          12,
+          14989
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12789,
+          15,
+          14989
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12789,
+          18,
+          14989
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12784,
+          12,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12784,
+          15,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12784,
+          18,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12779,
+          12,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12779,
+          15,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12779,
+          18,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12770,
+          12,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12770,
+          15,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12770,
+          18,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12765,
+          12,
+          14989
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12765,
+          15,
+          14989
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12765,
+          18,
+          14989
+        ],
+        "asset": "pack1:002"
+      }
+    ],
+    "live": {
+      "pose": {
+        "x": -12773.5,
+        "z": 15007.5,
+        "feet": 9.000996249999998,
+        "yaw": -2.9669204545815537,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "missing": [],
+      "pending": [],
+      "faults": []
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-798,936",
+        "-799,936",
+        "-800,936",
+        "sky:-798,936,0",
+        "sky:-799,936,0",
+        "sky:-800,936,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 100
+    },
+    "consecutive": 4,
+    "sha256": "07aa72fb5ef1b6fb4b3ab03ad47881c6371347771e30a822ae23ec1f6cf1344c"
+  },
+  "customerWalk": {
+    "initialization": "separate grounded start beside public station",
+    "completed": [
+      {
+        "point": [
+          -12772.5,
+          10.5,
+          14985.5
+        ],
+        "reached": {
+          "x": -12772.5,
+          "z": 14985.5,
+          "feet": 10.500000067190399,
+          "yaw": 3.1016139664665032,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -12772.5,
+          10.5,
+          14984.5
+        ],
+        "reached": {
+          "x": -12772.5,
+          "z": 14984.606349879676,
+          "feet": 10.500000067190399,
+          "yaw": 3.141592653589793,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -12772.5,
+          10.5,
+          14983.5
+        ],
+        "reached": {
+          "x": -12772.5,
+          "z": 14983.4963212323,
+          "feet": 10.500000067190399,
+          "yaw": 3.141592653589793,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "walkedIn": 3,
+  "warm": {
+    "serving": {
+      "p": {
+        "x": -12772.5,
+        "z": 14983.4930327656,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-flint-flakes",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            -12772.500870670148,
+            10.5,
+            14982.409889472307
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "history": [
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "carry-material-to-bench",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-kvf-1",
+              "position": [
+                -12774.470667457408,
+                10.5,
+                14973.5
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 17491.799999999814
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "prepare-flint-flakes",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-kvf-1",
+              "position": [
+                -12772.500870612246,
+                10.5,
+                14982.40989111019
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 23403.299999999814
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-material-stock",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-kvf-1",
+              "position": [
+                -12772.500811926624,
+                10.5,
+                14982.348557804933
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 28375.900000000373
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "collect-material",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-kvf-1",
+              "position": [
+                -12786.416674644732,
+                10.5,
+                14973.500000000002
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 40959.799999999814
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "carry-material-to-bench",
+            "restored": false,
+            "completedCycles": 1,
+            "actor": {
+              "id": "mob-kvf-1",
+              "position": [
+                -12786.110007978066,
+                10.5,
+                14973.500000000002
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 46015.700000000186
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "prepare-flint-flakes",
+            "restored": false,
+            "completedCycles": 1,
+            "actor": {
+              "id": "mob-kvf-1",
+              "position": [
+                -12772.500870670148,
+                10.5,
+                14982.409889472307
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": true,
+          "ms": 58503.299999999814
+        }
+      ]
+    },
+    "startedMs": 1798363648714,
+    "closedMs": 1798363834580
+  },
+  "clerkImages": [
+    {
+      "file": "worker.png",
+      "before": {
+        "w": {
+          "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "prepare-flint-flakes",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-kvf-1",
+            "position": [
+              -12772.500870670148,
+              10.5,
+              14982.409889472307
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "p": {
+          "x": -12772.5,
+          "z": 14983.4930327656,
+          "feet": 10.500000067190399,
+          "yaw": 3.141592653589793,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        },
+        "available": true
+      },
+      "after": {
+        "w": {
+          "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "prepare-flint-flakes",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-kvf-1",
+            "position": [
+              -12772.500870670148,
+              10.5,
+              14982.409889472307
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "p": {
+          "x": -12772.5,
+          "z": 14983.4930327656,
+          "feet": 10.500000067190399,
+          "yaw": 3.141592653589793,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        },
+        "available": true
+      },
+      "sha256": "cb0fff29e68cc1d106d2a45f66a58abd0edaee6071a7cd3748d37f228a7b4992"
+    },
+    {
+      "file": "cold-worker.png",
+      "before": {
+        "w": {
+          "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "prepare-flint-flakes",
+          "restored": true,
+          "completedCycles": 4,
+          "actor": {
+            "id": "mob-kvf-2",
+            "position": [
+              -12772.500870670148,
+              10.5,
+              14982.409889472307
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "p": {
+          "x": -12772.5,
+          "z": 14983.5,
+          "feet": 10.500000174026487,
+          "yaw": 3.141592653589793,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        },
+        "available": true
+      },
+      "after": {
+        "w": {
+          "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "prepare-flint-flakes",
+          "restored": true,
+          "completedCycles": 4,
+          "actor": {
+            "id": "mob-kvf-2",
+            "position": [
+              -12772.500870670148,
+              10.5,
+              14982.409889472307
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "p": {
+          "x": -12772.5,
+          "z": 14983.5,
+          "feet": 10.500000174026487,
+          "yaw": 3.141592653589793,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        },
+        "available": true
+      },
+      "sha256": "fb051df2984f1b2d3a5ffcf6c95dfb2281fdf84e29b61f779dadd066bcf1a973"
+    }
+  ],
+  "workerSha256": "cb0fff29e68cc1d106d2a45f66a58abd0edaee6071a7cd3748d37f228a7b4992",
+  "quoteSha256": "6b064d218e15fd70220b52029f732d9a67dbcbf29af7e56992fef12d805ef506",
+  "sellQuoteSha256": "d9323bea48ef98615226934a842a5e074e02ca6178d760507da6a82f59f803e0",
+  "tradeSha256": "5bbb64a3c6af384b7a8a8c062854e94542f1989504640b53aa8c78ed04ef0323",
+  "away": {
+    "completed": [
+      {
+        "point": [
+          -12772.5,
+          10.5,
+          14984.5
+        ],
+        "reached": {
+          "x": -12772.5,
+          "z": 14984.394164666832,
+          "feet": 10.500000067190399,
+          "yaw": 0,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -12772.5,
+          10.5,
+          14985.5
+        ],
+        "reached": {
+          "x": -12772.5,
+          "z": 14985.43370930785,
+          "feet": 10.500000067190399,
+          "yaw": 0,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "shifts": [
+    {
+      "p": {
+        "x": -12772.5,
+        "z": 14985.436997561761,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "carry-material-to-bench",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            -12786.355341311399,
+            10.5,
+            14973.500000000002
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    },
+    {
+      "p": {
+        "x": -12772.5,
+        "z": 14985.436997561761,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "carry-material-to-bench",
+        "restored": false,
+        "completedCycles": 3,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            -12786.294007978066,
+            10.5,
+            14973.500000000002
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    },
+    {
+      "p": {
+        "x": -12772.5,
+        "z": 14985.436997561761,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "carry-material-to-bench",
+        "restored": false,
+        "completedCycles": 4,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            -12786.355341311399,
+            10.5,
+            14973.500000000002
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    }
+  ],
+  "returnWalk": {
+    "completed": [
+      {
+        "point": [
+          -12772.5,
+          10.5,
+          14984.5
+        ],
+        "reached": {
+          "x": -12772.5,
+          "z": 14984.606218009234,
+          "feet": 10.500000067190399,
+          "yaw": 3.141592653589793,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -12772.5,
+          10.5,
+          14983.5
+        ],
+        "reached": {
+          "x": -12772.5,
+          "z": 14983.567284286915,
+          "feet": 10.500000067190399,
+          "yaw": 3.141592653589793,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "refill": {
+    "serving": {
+      "p": {
+        "x": -12772.5,
+        "z": 14983.563995994751,
+        "feet": 10.500000067190399,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-flint-flakes",
+        "restored": false,
+        "completedCycles": 4,
+        "actor": {
+          "id": "mob-kvf-1",
+          "position": [
+            -12772.500870670148,
+            10.5,
+            14982.409889472307
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "history": [
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "carry-material-to-bench",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-kvf-1",
+              "position": [
+                -12774.470667457408,
+                10.5,
+                14973.5
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 17491.799999999814
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "prepare-flint-flakes",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-kvf-1",
+              "position": [
+                -12772.500870612246,
+                10.5,
+                14982.40989111019
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 23403.299999999814
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-material-stock",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-kvf-1",
+              "position": [
+                -12772.500811926624,
+                10.5,
+                14982.348557804933
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 28375.900000000373
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "collect-material",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-kvf-1",
+              "position": [
+                -12786.416674644732,
+                10.5,
+                14973.500000000002
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 40959.799999999814
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "carry-material-to-bench",
+            "restored": false,
+            "completedCycles": 1,
+            "actor": {
+              "id": "mob-kvf-1",
+              "position": [
+                -12786.110007978066,
+                10.5,
+                14973.500000000002
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 46015.700000000186
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "prepare-flint-flakes",
+            "restored": false,
+            "completedCycles": 1,
+            "actor": {
+              "id": "mob-kvf-1",
+              "position": [
+                -12772.500870670148,
+                10.5,
+                14982.409889472307
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": true,
+          "ms": 58503.299999999814
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "carry-material-to-bench",
+            "restored": false,
+            "completedCycles": 4,
+            "actor": {
+              "id": "mob-kvf-1",
+              "position": [
+                -12782.583676230257,
+                10.5,
+                14973.500000000002
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 156159.7000000002
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "prepare-flint-flakes",
+            "restored": false,
+            "completedCycles": 4,
+            "actor": {
+              "id": "mob-kvf-1",
+              "position": [
+                -12772.500870670148,
+                10.5,
+                14982.409889472307
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": true,
+          "ms": 166537.90000000037
+        }
+      ]
+    },
+    "account": {
+      "wallet": 960,
+      "funds": 1040,
+      "stock": 8,
+      "revision": 4,
+      "lastSupplyCycle": 4
+    },
+    "ledgerSha256": "2b261a8aa5d218e08f260c111b7506896bc2c66bff1077b92aa586f7085a3c04",
+    "screen": "Commerce\nClose\nBuy Flint Flake\nReview offer\n\nChoose an offer.\n\nConfirm trade\nRecover trade",
+    "sha256": "790d8db05ff22d6ef09358226ca95c251ffb9d83a0206af5b201459fe32f586f"
+  },
+  "lastQuoteSha256": "5e4ad8e9b77b14e445f238fe027b4ac54bd61288f5309607da82bfad4cd0e333",
+  "finalTradeSha256": "eff3fd916012c4f6a3c5fef5ec542dae1215dbee698bf95cacac2f825baeb38f",
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:mining-workshop:snow:small:2",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:mining-workshop:snow:small:2",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 4,
+      "quantity": 6,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 3
+        }
+      ]
+    }
+  ],
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 7,
+    "revision": 5,
+    "lastSupplyCycle": 4
+  },
+  "inventory": {
+    "artifice:material:flint-flake": 1
+  },
+  "settingsSave": "World edits verified and saved",
+  "saveSha256": "99162b9e27eeb849c7e832b4251ac6fcdbc3c0d603b7982cfbf4368cc9f853db",
+  "saved": {
+    "ledgerSha256": "11d09260f9981696bd2cf1f82d1e93a685bac082ff60a244ba852881f16fc0c9",
+    "workdaySha256": "680d98bd1b67e181efc79f8bd482044745078f12a065ae1a512e02c58ca53a22",
+    "cycle": 4,
+    "ownership": [
+      "c9038bcacf70485c395f359c4a8d2eb8c5a12ffdcf89acc3018773d58d15942b",
+      "762bd4f8406a709bd908cd41d6d963074b9f74359f2bbf09af5039c5b8a1dff3"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldOwners": {
+    "receipt": {
+      "placementSha256": "c9038bcacf70485c395f359c4a8d2eb8c5a12ffdcf89acc3018773d58d15942b",
+      "pavedStageSha256": "762bd4f8406a709bd908cd41d6d963074b9f74359f2bbf09af5039c5b8a1dff3",
+      "plots": [
+        {
+          "canonicalId": "r3a:mining-workshop:snow:small:2",
+          "sourceVersion": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+          "origin": [
+            -12797,
+            9,
+            14945
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "1f690f6fa2dff4ddf2c15a99e62209668cd9b213c03e808c8c8f77875f9d54a9",
+      "profile": "27a808878a747f3082d73eda7968eaeb23ab5700189f8dd31df1b6e6b1ec691a",
+      "pack2": "c41e4743c88b8ef94a3e00977f6dbaa77445c3a01a8d0535d535c6085768210d",
+      "manual14": "5198f6f2e769ba2a189a8433a14c3b9649fb47760c890ce11fb1ddd9a57730fa",
+      "pack5": "ce1545002ef3cfca86a62e2d2faa86222a978606752ea27310829d2d90dabb83",
+      "pack3": "cb50681f20a95a039eef52c49719c83ff47ff5b53d554e94b5693c52845b08af",
+      "constructionFence": "851b96f6018bae6f1e32a9d0ea4f9a805ab59b8cb7d7b913383205cbe8167607"
+    },
+    "road": [
+      71,
+      71,
+      71
+    ]
+  },
+  "coldAccount": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 7,
+    "revision": 5,
+    "lastSupplyCycle": 4
+  },
+  "coldInventory": 1,
+  "coldSourceReady": {
+    "ready": [
+      "-798,936",
+      "-799,936",
+      "-800,936",
+      "sky:-798,936,0",
+      "sky:-799,936,0",
+      "sky:-800,936,0"
+    ],
+    "pose": {
+      "x": -12772.5,
+      "z": 14983.5,
+      "feet": 10.500000174026487,
+      "yaw": 3.141592653589793,
+      "seed": 27051,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "coldServing": {
+    "p": {
+      "x": -12772.5,
+      "z": 14983.5,
+      "feet": 10.500000174026487,
+      "yaw": 3.141592653589793,
+      "seed": 27051,
+      "creative": false,
+      "onGround": true
+    },
+    "w": {
+      "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "prepare-flint-flakes",
+      "restored": true,
+      "completedCycles": 4,
+      "actor": {
+        "id": "mob-kvf-2",
+        "position": [
+          -12772.500870670148,
+          10.5,
+          14982.409889472307
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "history": [
+      {
+        "w": {
+          "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "prepare-flint-flakes",
+          "restored": true,
+          "completedCycles": 4,
+          "actor": {
+            "id": "mob-kvf-2",
+            "position": [
+              -12772.500870670148,
+              10.5,
+              14982.409889472307
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "available": true,
+        "ms": 67045.5
+      }
+    ]
+  },
+  "coldWorkerSha256": "fb051df2984f1b2d3a5ffcf6c95dfb2281fdf84e29b61f779dadd066bcf1a973",
+  "coldFrontage": {
+    "point": [
+      -12774,
+      9,
+      15007
+    ],
+    "target": [
+      -12776.5,
+      14,
+      14990.5
+    ],
+    "regions": [
+      "-798,936",
+      "-799,936",
+      "-800,936",
+      "sky:-798,936,0",
+      "sky:-799,936,0",
+      "sky:-800,936,0"
+    ],
+    "actualFrame": {
+      "frame": 71,
+      "camera": {
+        "eye": [
+          -12773.5,
+          10.550996249999999,
+          15007.5
+        ],
+        "forward": [
+          -0.17043429878073826,
+          0.19543132926858006,
+          -0.9657943597575179
+        ],
+        "right": [
+          0.9847835588179369,
+          0,
+          -0.1737853339090475
+        ],
+        "up": [
+          0.03396309881322919,
+          0.9807173882114643,
+          0.1924575599416323
+        ],
+        "aspect": 1.2986577181208054,
+        "tan": 0.7265425280053609
+      },
+      "pose": {
+        "x": -12773.5,
+        "z": 15007.5,
+        "feet": 9.000996249999998,
+        "onGround": true,
+        "creative": false
+      },
+      "yaw": -2.9669204545815537,
+      "pitch": 0.19669724085963747,
+      "wanted": [
+        "-799,937",
+        "-799,936",
+        "-800,937",
+        "-798,937",
+        "-799,938",
+        "-800,936",
+        "-798,936",
+        "-800,938",
+        "-798,938",
+        "sky:-799,936,0",
+        "sky:-798,936,0",
+        "sky:-800,936,0",
+        "sky:-799,935,0",
+        "sky:-798,935,0",
+        "sky:-800,935,0",
+        "-799,935",
+        "-801,937",
+        "-797,937",
+        "-799,939",
+        "-800,935",
+        "-798,935",
+        "-801,936",
+        "-797,936",
+        "-801,938",
+        "-797,938"
+      ],
+      "resident": [
+        "-799,936",
+        "-799,935",
+        "-800,936",
+        "-798,936",
+        "-799,937",
+        "-800,935",
+        "-798,935",
+        "-800,937",
+        "-798,937",
+        "-801,936",
+        "-797,936",
+        "-799,938",
+        "sky:-799,936,0",
+        "sky:-799,935,0",
+        "sky:-800,936,0",
+        "sky:-798,936,0",
+        "sky:-800,935,0",
+        "sky:-798,935,0",
+        "-800,938",
+        "-798,938"
+      ],
+      "pending": [
+        "-801,937",
+        "-797,937",
+        "-799,939",
+        "-801,938",
+        "-797,938"
+      ],
+      "drawn": [
+        "-799,936",
+        "-799,935",
+        "-800,936",
+        "-798,936",
+        "-799,937",
+        "-800,935",
+        "-798,935",
+        "-800,937",
+        "-798,937",
+        "-801,936",
+        "-797,936",
+        "-799,938",
+        "sky:-799,936,0",
+        "sky:-799,935,0",
+        "sky:-800,936,0",
+        "sky:-798,936,0",
+        "sky:-800,935,0",
+        "sky:-798,935,0",
+        "-800,938",
+        "-798,938"
+      ],
+      "pack5Drawn": [],
+      "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+      }
+    },
+    "envelope": {
+      "bounds": [
+        -0.673306907505543,
+        0.8771267907520969,
+        -0.42592109994463134,
+        0.8857372446479317
+      ],
+      "behind": 0,
+      "corners": 45552
+    },
+    "fullEnvelope": true,
+    "allSourceWitness": {
+      "ready": false,
+      "reason": "camera-selection",
+      "expected": [
+        "-798,935",
+        "-798,936",
+        "-799,935",
+        "-799,936",
+        "-800,935",
+        "-800,936",
+        "sky:-798,935,0",
+        "sky:-798,936,0",
+        "sky:-799,935,0",
+        "sky:-799,936,0",
+        "sky:-800,935,0",
+        "sky:-800,936,0"
+      ],
+      "offscreen": [],
+      "ineligible": [
+        "-798,934",
+        "-799,934",
+        "-800,934",
+        "sky:-798,934,0",
+        "sky:-799,934,0",
+        "sky:-800,934,0"
+      ],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.0005016023905585476
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 71
+    },
+    "visibleSamples": [
+      {
+        "at": [
+          -12789,
+          12,
+          14989
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12789,
+          15,
+          14989
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12789,
+          18,
+          14989
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12784,
+          12,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12784,
+          15,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12784,
+          18,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12779,
+          12,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12779,
+          15,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12779,
+          18,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12770,
+          12,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12770,
+          15,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12770,
+          18,
+          14990
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12765,
+          12,
+          14989
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12765,
+          15,
+          14989
+        ],
+        "asset": "pack1:002"
+      },
+      {
+        "at": [
+          -12765,
+          18,
+          14989
+        ],
+        "asset": "pack1:002"
+      }
+    ],
+    "live": {
+      "pose": {
+        "x": -12773.5,
+        "z": 15007.5,
+        "feet": 9.000996249999998,
+        "yaw": -2.9669204545815537,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "missing": [],
+      "pending": [],
+      "faults": []
+    },
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-798,936",
+        "-799,936",
+        "-800,936",
+        "sky:-798,936,0",
+        "sky:-799,936,0",
+        "sky:-800,936,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0.0005016023905585476
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 71
+    },
+    "consecutive": 4,
+    "sha256": "43b4329d221deb230ce309f7ca5aa08d8e8dd2c6215ff03d77bfb31ede53b3a5"
+  },
+  "cold": {
+    "restored": {
+      "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "prepare-flint-flakes",
+      "restored": true,
+      "completedCycles": 4,
+      "actor": {
+        "id": "mob-kvf-2",
+        "position": [
+          -12772.500870670148,
+          10.5,
+          14982.409889472307
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": -12772.5,
+      "z": 14983.5,
+      "feet": 10.500000174026487,
+      "yaw": 3.141592653589793,
+      "seed": 27051,
+      "creative": false,
+      "onGround": true
+    },
+    "observation": {
+      "w": {
+        "id": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-flint-flakes",
+        "restored": true,
+        "completedCycles": 4,
+        "actor": {
+          "id": "mob-kvf-2",
+          "position": [
+            -12772.500870670148,
+            10.5,
+            14982.409889472307
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "p": {
+        "x": -12772.5,
+        "z": 14983.5,
+        "feet": 10.500000174026487,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "phase": "reopened",
+      "tradeAvailable": true
+    },
+    "fromServiceWorker": true,
+    "exactLedger": true,
+    "exactWorkday": true,
+    "glError": 0,
+    "contextLost": false,
+    "startedMs": 1798363835285
+  },
+  "jobReady": true,
+  "wallSeconds": 264.373
+}

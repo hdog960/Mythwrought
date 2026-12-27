@@ -1,7 +1,7 @@
 import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops.mjs';
 import { chunkCoord, chunkWindow } from '../../src/voxel.mjs';
 import {merchantGradeCourseCountMatches} from './merchant-grade-course-count.mjs';
-import {rankedVillagePotionMerchant,rankedVillageSnowTailorMerchant} from './ranked-temperate-village-potion-merchant.mjs';
+import {rankedVillagePotionMerchant,rankedVillageSnowTailorMerchant,rankedTownSnowMagicMerchant} from './ranked-temperate-village-potion-merchant.mjs';
 import {switchbackStoneMarketWorkdays} from '../../src/civilization/original-mountain-market-workday.mjs';
 import {observeBearing,emptyTerrainResult,sourceSurveyEnvelope} from './empty-terrain-survey.mjs';
 import {smallBarracksIds,smallBarracksSource} from '../../src/civilization/small-barracks-sources.mjs';
@@ -1315,7 +1315,8 @@ for (const canonicalId of ids) {
   const exactFoodShopHill=Boolean((butcherSource||bakerySource||reviewedButcher||registeredPetHill||isDesertManuscriptShop(generalSource))&&supportsOrdinaryInstitutionHillSite(site,contract));
   const exactPotionMerchantHill=rankedVillagePotionMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
   const exactSnowTailorMerchantHill=rankedVillageSnowTailorMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
-  if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactVillageGatehouse||exactPotionMerchantHill||exactSnowTailorMerchantHill||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
+  const exactTownSnowMagicHill=rankedTownSnowMagicMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
+  if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactVillageGatehouse||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
       generator === 'mythwrought-world-ascension-v120' && supportsOrdinaryInstitutionHillBiome(site.biome)) {
     if(!world.pack3Runtime)mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true});
     const image=readVillagePlacementSave(storage,seed,{allowCompactPack1:true,includePack3:true});
@@ -1331,7 +1332,7 @@ for (const canonicalId of ids) {
     // and keep a few raised poses: the street that joins both gates is only checked after a real mount.
     const hillCandidates=exactVillageGatehouse?3:1;
     const clearHillCenters=exactVillageGatehouse&&terrain?nominateClearHillCenters(world,contract,terrain,{isReserved:outsideSearch})?.centers??[]:[];
-    const ordinary=Boolean(institutionProbe&&institution||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactPotionMerchantHill||exactSnowTailorMerchantHill);
+    const ordinary=Boolean(institutionProbe&&institution||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill);
     // Wide vaults can fail the section limit at almost every origin. Keep more
     // nominations so those failures do not exhaust the short list. Every pose
     // still receives the ordinary terrain, approach, mount and save checks.
@@ -1528,7 +1529,7 @@ for (const canonicalId of ids) {
         }
         if(!current())break;
         if(repeated(probes))continue;
-        const merchant=villageGeneralStoreProbe&&!bakerySource&&!reviewedButcher&&!isRegisteredTownPetShop(generalSource)&&(generalSource?.biome==="temperate"||exactPotionMerchantHill||exactSnowTailorMerchantHill); const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:!merchant});
+        const merchant=villageGeneralStoreProbe&&!bakerySource&&!reviewedButcher&&!isRegisteredTownPetShop(generalSource)&&(generalSource?.biome==="temperate"||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill); const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:!merchant});
         if(!proof.ok){
           if (exactSeedHill) console.log(JSON.stringify({ seedParcelRefusal: proof.reason, pose, at:proof.at }));
           excluded?.remember(proof,pose,probes);

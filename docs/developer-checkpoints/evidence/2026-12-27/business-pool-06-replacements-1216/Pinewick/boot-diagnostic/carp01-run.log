@@ -1,0 +1,40 @@
+20261224-v1562667 2076 source-verified cache assets
+Prestige preboot profile /workspace/Workshop622/mw-752AKI/p
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: Installed cold health: invalid-authoritative-health
+    at refuse (file:///workspace/Workshop622/stage-carp01/tools/civilization/cold-authoritative-health.mjs:5:44)
+    at waitColdAuthoritativeHealth (file:///workspace/Workshop622/stage-carp01/tools/civilization/cold-authoritative-health.mjs:19:30)
+    at async guard (file:///workspace/Workshop622/stage-carp01/tests/lane06-material-622.mjs:178:10)
+    at async boot (file:///workspace/Workshop622/stage-carp01/tests/lane06-material-622.mjs:211:54)
+    at async file:///workspace/Workshop622/stage-carp01/tests/lane06-material-622.mjs:375:3 {
+  coldHealthRefusal: {
+    reason: 'invalid-authoritative-health',
+    reads: 12,
+    ms: 1342,
+    sample: {
+      state: 'invalid',
+      measured: undefined,
+      firstHealth: undefined,
+      readinessFault: 'invalid-authoritative-health',
+      incident: undefined,
+      customer: {
+        x: 0.5,
+        z: 0.5,
+        feet: 7,
+        yaw: 3.141592653589793,
+        seed: 27051,
+        creative: false,
+        onGround: true
+      },
+      lease: true
+    }
+  }
+}
+
+Node.js v24.22.3
+{"ready":true,"exitCode":1,"runnerSha256":"c52f7ca7085f99a684601051911a5c43db76542605e6580b4e066908f3f8660c","manifestSha256":"fde30228512852d783ac1337726e7034ce0f998868345c5333c70ca1dc393b0c"}
+(node:15615) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

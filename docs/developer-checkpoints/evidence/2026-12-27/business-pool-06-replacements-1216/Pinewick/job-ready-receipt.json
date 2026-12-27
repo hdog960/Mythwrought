@@ -1,0 +1,1142 @@
+{
+  "schema": "mythwrought.lane06.material-workshop-replacement-622.v1",
+  "canonical": "6259df93b0fae120c61ab4628d92058ee482ad17",
+  "queue": 1205,
+  "queueSha256": "ae9d0324880d5f3bfbc1d426fbb64bb5d874ff8615e16f81631927f89bcb0cdd",
+  "reservationProposalSha256": "4ddcdffc853847181a3d4e0e803ec5eb2635f698ceebb7db72df12814d84f0f7",
+  "authority": "User-supplied Root GO and reservations, no independent live queue reading",
+  "candidateOnly": true,
+  "admitted": false,
+  "additionalCredit": false,
+  "purpose": "Reserved replacement first site. Historical role excluded from credit. Root review pending.",
+  "id": "r3a:carpenter:snow:small:1",
+  "canonicalId": "r3a:carpenter:snow:small:1",
+  "version": "4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc",
+  "sourceVersion": "4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc",
+  "placementContractSha256": "2c016d4dbd33d79cdbec750d795ba7e94dedb8ad9711e3b28a0ebc636712d8a3",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+    "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+  },
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:27051:-16:14:r3a-carpenter-snow-small-1:carpenter",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        6
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -11858,
+        11,
+        11124
+      ]
+    },
+    {
+      "at": [
+        15,
+        2,
+        18
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -11849,
+        11,
+        11136
+      ]
+    }
+  ],
+  "duties": {
+    "travel": [
+      "carry-splitwood-slats",
+      "return-to-preparation"
+    ],
+    "rest": [
+      "deliver-splitwood-slats",
+      "prepare-splitwood-slats"
+    ]
+  },
+  "workerRoute": [
+    [
+      -11856.5,
+      11,
+      11124.5
+    ],
+    [
+      -11855.5,
+      11,
+      11124.5
+    ],
+    [
+      -11854.5,
+      11,
+      11124.5
+    ],
+    [
+      -11853.5,
+      11,
+      11124.5
+    ],
+    [
+      -11852.5,
+      11,
+      11124.5
+    ],
+    [
+      -11851.5,
+      11,
+      11124.5
+    ],
+    [
+      -11851.5,
+      11,
+      11125.5
+    ],
+    [
+      -11851.5,
+      11,
+      11126.5
+    ],
+    [
+      -11851.5,
+      11,
+      11127.5
+    ],
+    [
+      -11851.5,
+      11,
+      11128.5
+    ],
+    [
+      -11851.5,
+      11,
+      11129.5
+    ],
+    [
+      -11851.5,
+      11,
+      11130.5
+    ],
+    [
+      -11851.5,
+      11,
+      11131.5
+    ],
+    [
+      -11850.5,
+      11,
+      11131.5
+    ],
+    [
+      -11849.5,
+      11,
+      11131.5
+    ],
+    [
+      -11849.5,
+      11,
+      11132.5
+    ],
+    [
+      -11849.5,
+      11,
+      11133.5
+    ],
+    [
+      -11849.5,
+      11,
+      11134.5
+    ],
+    [
+      -11849.5,
+      11,
+      11135.5
+    ],
+    [
+      -11849.5,
+      11,
+      11136.5
+    ]
+  ],
+  "publicCell": [
+    -11850,
+    11,
+    11137
+  ],
+  "scope": {
+    "site": "civ:surface-v1:27051:-16:14",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -11864,
+    9,
+    11118
+  ],
+  "settlement": "Pinewick",
+  "classification": "village",
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "nativePairSha256": "706be256b6da4766f1d54c3b3b348ee529a4692191a2f7736f7f7c3c8f822cbc",
+  "nativeSha256": "00cb4c503d93dc6e404486ff25ff9c23a3effd1b91ce04f802b93338b4b962f2",
+  "manifestSha256": "fde30228512852d783ac1337726e7034ce0f998868345c5333c70ca1dc393b0c",
+  "reportSha256": "a01aac099e7ea896d5f4ffcb8a81b6ca8f48206a87c06022a98753a317af2108",
+  "runnerSha256": "813d14183758846e21a4ec8f6a3563af709dba8eab4853f69fbd547aff4706db",
+  "placementSha256": "51ad451434a3ad33815d0cb0b78378f4587a5008e6cb024fa63e05d560fc326f",
+  "pavingSha256": "9317c9dc4da01f36d4357eac52cf2af43b2d0212090cf062950f63ee01b09379",
+  "expandedAccessColumns": 48,
+  "expandedGeometrySha256": "3ca84e6e1bf0b0ab9746f1bef112efcca8c7a022c3cce6dcbe5bcccb5ae89454",
+  "orderedStreet": [
+    [
+      -11853,
+      9,
+      11147
+    ],
+    [
+      -11854,
+      9,
+      11147
+    ],
+    [
+      -11854,
+      9,
+      11146
+    ],
+    [
+      -11854,
+      9,
+      11145
+    ],
+    [
+      -11855,
+      9,
+      11145
+    ]
+  ],
+  "signedPavers": [
+    [
+      -11854,
+      8,
+      11147
+    ],
+    [
+      -11854,
+      8,
+      11146
+    ],
+    [
+      -11854,
+      8,
+      11145
+    ]
+  ],
+  "nativeStreetWalkStops": 19,
+  "installedFinalApproachStops": 3,
+  "ware": {
+    "policy": "adventure:ad6:r3a-carpenter-snow-small-1-workday-v1",
+    "itemId": "artifice:material:splitwood-slat",
+    "recipe": "artifice:recipe:splitwood-slat",
+    "consumed": [
+      {
+        "itemId": "artifice:material:dry-twig",
+        "quantity": 2
+      }
+    ],
+    "produced": [
+      {
+        "itemId": "artifice:material:splitwood-slat",
+        "quantity": 1
+      }
+    ],
+    "foundingLots": 8,
+    "lastDelivery": 8,
+    "capacity": 8,
+    "buy": 120,
+    "sell": 80
+  },
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:carpenter:snow:small:1",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1,
+      "recipeId": "artifice:recipe:splitwood-slat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:carpenter:snow:small:1",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 8,
+      "quantity": 7,
+      "recipeId": "artifice:recipe:splitwood-slat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 14
+        }
+      ]
+    }
+  ],
+  "payments": [
+    [
+      "buy",
+      120
+    ],
+    [
+      "sell",
+      80
+    ],
+    [
+      "buy",
+      120
+    ]
+  ],
+  "beforeFinalPurchase": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 8,
+    "revision": 4,
+    "lastSupplyCycle": 8
+  },
+  "coldAccount": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 7,
+    "revision": 5,
+    "lastSupplyCycle": 8
+  },
+  "coldPlayerStock": 1,
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "health": [
+    {
+      "phase": "warm",
+      "check": "before-close",
+      "samples": 3114,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 100.56569999999441,
+      "lease": true,
+      "pose": {
+        "x": -11849.5,
+        "z": 11137.573691311227,
+        "feet": 11.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "phase": "cold",
+      "check": "before-close",
+      "samples": 86,
+      "min": 100,
+      "max": 100,
+      "authorities": [
+        null
+      ],
+      "fault": null,
+      "first": 100,
+      "last": 100,
+      "elapsed": 2.690000000000006,
+      "lease": true,
+      "pose": {
+        "x": -11851.5,
+        "z": 11156.5,
+        "feet": 10.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "ecology": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27051:-16:14",
+      "seed": 27051,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "51ad451434a3ad33815d0cb0b78378f4587a5008e6cb024fa63e05d560fc326f",
+      "pavedStageSha256": "9317c9dc4da01f36d4357eac52cf2af43b2d0212090cf062950f63ee01b09379"
+    },
+    {
+      "phase": "cold",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27051:-16:14",
+      "seed": 27051,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "51ad451434a3ad33815d0cb0b78378f4587a5008e6cb024fa63e05d560fc326f",
+      "pavedStageSha256": "9317c9dc4da01f36d4357eac52cf2af43b2d0212090cf062950f63ee01b09379"
+    }
+  ],
+  "cold": {
+    "fromServiceWorker": true,
+    "exactWorkday": true,
+    "exactLedger": true,
+    "exactPlacementAndRoad": true,
+    "restoredWorker": "civ:surface-v1:27051:-16:14:r3a-carpenter-snow-small-1:carpenter",
+    "restoredCycles": 8,
+    "renderer": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-741,695",
+        "-741,696",
+        "-742,695",
+        "-742,696",
+        "sky:-741,695,0",
+        "sky:-741,696,0",
+        "sky:-742,695,0",
+        "sky:-742,696,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 2.7755575615628914e-17
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 76
+    },
+    "health": 100
+  },
+  "baseManifestSha256": "c6ca007aa65e9bdc37ddd4164b99d293af7d532cf2ec686a1687171eb28170e3",
+  "changedPrivateAssets": [
+    "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "./assets/civilization/ordinary-desert-production/services/4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc.json.gz",
+    "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "./sw-m5.js"
+  ],
+  "artifacts": {
+    "carp01-framing.json": "d3f6973a8f42c3051f46bbe5a47531245211679284f2c7ed481c1feaffbf4618",
+    "carp01-ledger-check.json": "01126fe41e33add8b1f51721fe1efbcba2c436fb9e184260d95e261bbd7fa74b",
+    "carp01-plan.json": "4375709ea9744c72e577a6a3d868143295629df8c4d86090e599c3c3bbc658ee",
+    "carp01-probe.json": "4a5b9c3494aba0cf03bc0f017f8486d59fe17bcc3bf3a932e34770a6ec259148",
+    "carp01-site-check.json": "b1c111576b435d0d4ec8ff6a1ee58b18a5dcf0bee1f1986f109f4d697f11def5",
+    "cold-audit.json": "39f50c5f8e6dd9b6623a03cc7dbbc54bedbb3c51ae16a95dc884c34d719f6acf",
+    "cold-ledger.json": "f2aa247b7ca35badbb9ea6719bf4ca9a3c6e7ef67b7c58f4edbbcdf6f64bdd46",
+    "cold-workday.json": "ee8c87adc39e6171bde29c9cb41a695ec896d605940e4d78c23e3cccd9ee7313",
+    "contract.json": "2c016d4dbd33d79cdbec750d795ba7e94dedb8ad9711e3b28a0ebc636712d8a3",
+    "decision.json": "7920bc117b402889889bd83ecae894d7655217e00548b14d1625b41027b56a07",
+    "envelope.json": "15ddf64b25847148345618e6d791863d2100246e4606d51f79bfc0b387d6f6ff",
+    "grants.json": "463295978fc1fdcc12dadcbf8ee9e35aad93e9e724eb8c07dbb9ae7695b22ddb",
+    "ledger.json": "f2aa247b7ca35badbb9ea6719bf4ca9a3c6e7ef67b7c58f4edbbcdf6f64bdd46",
+    "native.json": "00cb4c503d93dc6e404486ff25ff9c23a3effd1b91ce04f802b93338b4b962f2",
+    "original-source.json": "4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc",
+    "pair.json": "706be256b6da4766f1d54c3b3b348ee529a4692191a2f7736f7f7c3c8f822cbc",
+    "post-sale-ledger.json": "0a239583d33077c2be2594bf6b6ce54ceb6955273bfb6429fb8592675e16916b",
+    "prior-owner.json": "abc875d3196ee0e7dfce1e7d411f90fc71396519fb8f1f2d229e2d32f54a8b3c",
+    "prior.json": "e3fa36bbf37c7bd0e47376d7f385dec3229c3ed8e5b5998731a1132bd66f68fa",
+    "private-manifest.json": "fde30228512852d783ac1337726e7034ce0f998868345c5333c70ca1dc393b0c",
+    "refill-ledger.json": "14adddbdc8fbedd50645b40b6647593e07191c467b59bab95887463478ba5d0a",
+    "report.json": "a01aac099e7ea896d5f4ffcb8a81b6ca8f48206a87c06022a98753a317af2108",
+    "reservation.json": "4e0e351fe6f673e7df924c7cdcfafa2d60022332ecafda45944a13e600d7bf81",
+    "role.json": "b2de38771659d796f1e38536805732566be2e4f26b8d7415e53622d0977bb79b",
+    "stage.json": "afde1b46a1d2b530c4cc41afbd50448dc939081f69806cafedfdb83235a9eb96",
+    "witness.json": "822be1a30cdec370db8d088b6f5faec82d7b1a5f46add887d5715b1ccc40722b",
+    "workday.json": "ee8c87adc39e6171bde29c9cb41a695ec896d605940e4d78c23e3cccd9ee7313",
+    "worker.json": "e29013df35f1de81b1922efd153e657d9397366b071b8ba33691741b90f7c66e"
+  },
+  "screenshots": {
+    "last-trade.png": "f4654deae9f562794c8a90fe2330e7db2d00ff5ee95db564309d8bcb5d499d8a",
+    "cold-worker.png": "acec9b4a96a692b4eb398932a9ee4093497bac5c60bff11ad58bc075026e614f",
+    "sell-quote.png": "a7307a22ab3b07352046c4bff7d11b18d9f5bdf3ef5873b26b3d2592835ffc44",
+    "quote.png": "a35b0d6da23227b59e0b7a21a00ee4e69c3d38db3e9047d8af8094d012ce7d93",
+    "front.png": "3e3f40d2fa6544a4695dfcc817678c687bc6847e96c55b008b446c167d76a692",
+    "cold-front.png": "8630b58818b7d4c4baa8c52bfce3217947cefec12d46cbf4e7b6170bbc0ae055",
+    "worker.png": "c9abdce6616a077c70cc7949e33f726e9816ce83a6852fb20869f076b251e86f",
+    "settings-save.png": "49f269eddb629791d419487dfdfd46dd1630ae2fe87f34443c565df9d643ada0",
+    "last-quote.png": "fb8a5eb844d4fa8598b25031972af5e74945125a0c4fa98094aeb8b8fdbdfef9",
+    "refill.png": "b9e62cbd5aa250b7c1ba8443d7595e763f47f3751705c251fc082d6bc4dd88cd",
+    "trade.png": "126f4d880dbca46180906c609bd400316e6ad8ff9dd06bfc6510f5272cb53cc7"
+  },
+  "qualification": "Three paid actions, finite workshop supply. The legacy two-action receipt verifier has a different ledger contract. Read the supplied raw proof and three-action checks.",
+  "rootOwnerCheck": {
+    "geometry": {
+      "owner": "r3a:carpenter:snow:small:1",
+      "version": "4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc",
+      "seed": 27051,
+      "site": "civ:surface-v1:27051:-16:14",
+      "origin": [
+        -11864,
+        9,
+        11118
+      ],
+      "turns": 0,
+      "dimensions": [
+        24,
+        25,
+        25
+      ],
+      "road": [
+        [
+          -11854,
+          8,
+          11147
+        ],
+        [
+          -11854,
+          8,
+          11146
+        ],
+        [
+          -11854,
+          8,
+          11145
+        ],
+        [
+          -11853,
+          9,
+          11147
+        ],
+        [
+          -11855,
+          9,
+          11145
+        ],
+        [
+          -11853,
+          11,
+          11142
+        ],
+        [
+          -11853,
+          9,
+          11146
+        ],
+        [
+          -11853,
+          9,
+          11145
+        ],
+        [
+          -11853,
+          9,
+          11144
+        ],
+        [
+          -11853,
+          10,
+          11143
+        ],
+        [
+          -11853,
+          11,
+          11141
+        ],
+        [
+          -11853,
+          11,
+          11140
+        ],
+        [
+          -11853,
+          11,
+          11139
+        ],
+        [
+          -11853,
+          11,
+          11138
+        ],
+        [
+          -11853,
+          11,
+          11137
+        ],
+        [
+          -11852,
+          11,
+          11137
+        ],
+        [
+          -11851,
+          11,
+          11137
+        ],
+        [
+          -11850,
+          11,
+          11137
+        ],
+        [
+          -11857,
+          11,
+          11124
+        ],
+        [
+          -11856,
+          11,
+          11124
+        ],
+        [
+          -11855,
+          11,
+          11124
+        ],
+        [
+          -11854,
+          11,
+          11124
+        ],
+        [
+          -11853,
+          11,
+          11124
+        ],
+        [
+          -11852,
+          11,
+          11124
+        ],
+        [
+          -11852,
+          11,
+          11125
+        ],
+        [
+          -11852,
+          11,
+          11126
+        ],
+        [
+          -11852,
+          11,
+          11127
+        ],
+        [
+          -11852,
+          11,
+          11128
+        ],
+        [
+          -11852,
+          11,
+          11129
+        ],
+        [
+          -11852,
+          11,
+          11130
+        ],
+        [
+          -11852,
+          11,
+          11131
+        ],
+        [
+          -11851,
+          11,
+          11131
+        ],
+        [
+          -11850,
+          11,
+          11131
+        ],
+        [
+          -11850,
+          11,
+          11132
+        ],
+        [
+          -11850,
+          11,
+          11133
+        ],
+        [
+          -11850,
+          11,
+          11134
+        ],
+        [
+          -11850,
+          11,
+          11135
+        ],
+        [
+          -11850,
+          11,
+          11136
+        ],
+        [
+          -11858,
+          11,
+          11124
+        ],
+        [
+          -11849,
+          11,
+          11136
+        ],
+        [
+          -11852,
+          10,
+          11153
+        ],
+        [
+          -11852,
+          10,
+          11156
+        ],
+        [
+          -11852,
+          10,
+          11151
+        ],
+        [
+          -11850,
+          11,
+          11139
+        ],
+        [
+          -11850,
+          11,
+          11138
+        ],
+        [
+          -11853,
+          10,
+          11155
+        ],
+        [
+          -11849,
+          10,
+          11155
+        ],
+        [
+          -11860,
+          10,
+          11155
+        ]
+      ],
+      "placementSha256": "51ad451434a3ad33815d0cb0b78378f4587a5008e6cb024fa63e05d560fc326f",
+      "pavingSha256": "9317c9dc4da01f36d4357eac52cf2af43b2d0212090cf062950f63ee01b09379"
+    },
+    "review": {
+      "queueRevision": 1216,
+      "snapshotSha256": "5da90292414a2874d8fe9928e2f21d37b7cfe4d002dd2ab6eb8306f6da6b522d",
+      "archiveSha256": "0bddcbe119152b0dc47ff1193186defaf3b89e82b4246705932ca84023e0c4b3",
+      "geometrySha256": "3ca84e6e1bf0b0ab9746f1bef112efcca8c7a022c3cce6dcbe5bcccb5ae89454",
+      "state": "owner-overlap",
+      "advanced": false,
+      "conflicts": [
+        {
+          "owner": "r3a:carpenter:snow:small:1",
+          "version": "4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc",
+          "origin": [
+            -11864,
+            9,
+            11118
+          ],
+          "turns": 0,
+          "reason": "plot-road",
+          "at": [
+            -11853,
+            11,
+            11142
+          ]
+        },
+        {
+          "owner": "r3a:carpenter:snow:small:1",
+          "version": "4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc",
+          "origin": [
+            -11864,
+            9,
+            11118
+          ],
+          "turns": 0,
+          "reason": "plot-plot"
+        }
+      ],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "actualReservation": {
+      "candidate": "r3a:carpenter:snow:small:1",
+      "version": "4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc",
+      "seed": 27051,
+      "region": [
+        -16,
+        14
+      ],
+      "site": "civ:surface-v1:27051:-16:14",
+      "origin": [
+        -11864,
+        9,
+        11118
+      ],
+      "turns": 0,
+      "dimensions": [
+        24,
+        25,
+        25
+      ],
+      "road": [
+        [
+          -11854,
+          8,
+          11147
+        ],
+        [
+          -11854,
+          8,
+          11146
+        ],
+        [
+          -11854,
+          8,
+          11145
+        ],
+        [
+          -11853,
+          9,
+          11147
+        ],
+        [
+          -11855,
+          9,
+          11145
+        ],
+        [
+          -11853,
+          11,
+          11142
+        ],
+        [
+          -11853,
+          9,
+          11146
+        ],
+        [
+          -11853,
+          9,
+          11145
+        ],
+        [
+          -11853,
+          9,
+          11144
+        ],
+        [
+          -11853,
+          10,
+          11143
+        ],
+        [
+          -11853,
+          11,
+          11141
+        ],
+        [
+          -11853,
+          11,
+          11140
+        ],
+        [
+          -11853,
+          11,
+          11139
+        ],
+        [
+          -11853,
+          11,
+          11138
+        ],
+        [
+          -11853,
+          11,
+          11137
+        ],
+        [
+          -11852,
+          11,
+          11137
+        ],
+        [
+          -11851,
+          11,
+          11137
+        ],
+        [
+          -11850,
+          11,
+          11137
+        ],
+        [
+          -11857,
+          11,
+          11124
+        ],
+        [
+          -11856,
+          11,
+          11124
+        ],
+        [
+          -11855,
+          11,
+          11124
+        ],
+        [
+          -11854,
+          11,
+          11124
+        ],
+        [
+          -11853,
+          11,
+          11124
+        ],
+        [
+          -11852,
+          11,
+          11124
+        ],
+        [
+          -11852,
+          11,
+          11125
+        ],
+        [
+          -11852,
+          11,
+          11126
+        ],
+        [
+          -11852,
+          11,
+          11127
+        ],
+        [
+          -11852,
+          11,
+          11128
+        ],
+        [
+          -11852,
+          11,
+          11129
+        ],
+        [
+          -11852,
+          11,
+          11130
+        ],
+        [
+          -11852,
+          11,
+          11131
+        ],
+        [
+          -11851,
+          11,
+          11131
+        ],
+        [
+          -11850,
+          11,
+          11131
+        ],
+        [
+          -11850,
+          11,
+          11132
+        ],
+        [
+          -11850,
+          11,
+          11133
+        ],
+        [
+          -11850,
+          11,
+          11134
+        ],
+        [
+          -11850,
+          11,
+          11135
+        ],
+        [
+          -11850,
+          11,
+          11136
+        ],
+        [
+          -11858,
+          11,
+          11124
+        ],
+        [
+          -11849,
+          11,
+          11136
+        ],
+        [
+          -11852,
+          10,
+          11153
+        ],
+        [
+          -11852,
+          10,
+          11156
+        ],
+        [
+          -11852,
+          10,
+          11151
+        ],
+        [
+          -11850,
+          11,
+          11139
+        ],
+        [
+          -11850,
+          11,
+          11138
+        ],
+        [
+          -11853,
+          10,
+          11155
+        ],
+        [
+          -11849,
+          10,
+          11155
+        ],
+        [
+          -11860,
+          10,
+          11155
+        ]
+      ],
+      "nativeRoad": [
+        [
+          -11854,
+          8,
+          11147
+        ],
+        [
+          -11854,
+          8,
+          11146
+        ],
+        [
+          -11854,
+          8,
+          11145
+        ],
+        [
+          -11853,
+          9,
+          11147
+        ],
+        [
+          -11855,
+          9,
+          11145
+        ]
+      ],
+      "stage": "reserved",
+      "pairSha256": "706be256b6da4766f1d54c3b3b348ee529a4692191a2f7736f7f7c3c8f822cbc",
+      "placementSha256": "51ad451434a3ad33815d0cb0b78378f4587a5008e6cb024fa63e05d560fc326f",
+      "pavingSha256": "9317c9dc4da01f36d4357eac52cf2af43b2d0212090cf062950f63ee01b09379",
+      "purpose": "Business06 historical role already verified and counted; exact new ordinary replacement first site only; require actual role/paid stock/normal Settings Save/stopped-origin cold; no new pool credit.",
+      "ownerReviewSha256": "1871975c15f3210701ac83adf0297d0c5e06791a0730397863d99c99e12bdbca",
+      "ownerReviewFile": "D:/MW-WOOD-MINING-1204/reservation-map-1204.json",
+      "reviewedGeometrySha256": "3ca84e6e1bf0b0ab9746f1bef112efcca8c7a022c3cce6dcbe5bcccb5ae89454",
+      "reservationRevision": 1205,
+      "reservedUtc": "2026-12-27T09:10:31.203Z"
+    }
+  },
+  "rootEvidence": {
+    "compactArchiveSha256": "94a238e0b35b08e49e10bd5387063775a34800d40004fed213b094fafa52361c",
+    "companionSha256": "e755e163650423327c8c0801739e8c3c1c3cb2a730db63293d9935d64ef9ddf8",
+    "companionVerifySha256": "51cdf863271fbec7b5605c9f79efb651bd79d492819eafd5bde076ef4f4b3066",
+    "siteVerifySha256": "b1c111576b435d0d4ec8ff6a1ee58b18a5dcf0bee1f1986f109f4d697f11def5",
+    "ledgerVerifySha256": "01126fe41e33add8b1f51721fe1efbcba2c436fb9e184260d95e261bbd7fa74b",
+    "rootOwnerReviewSha256": "b8a1024cd74473546b3cbd0d1ef99a31bb865e1a8758ca7671d5298035e3e538",
+    "historicalJobReadyEvidence": {
+      "integrationCommit": "88a0bde6a331007dab9e6f1f3337158a6d91b80f",
+      "sourceSeal": "4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc",
+      "publishedUTC": "2026-12-26T07:27:14.69Z",
+      "jobReportSha256": "37d403f8fb8537c2ed2dbab54e3ace4669c66741bfd9eed6de8d69f9cd2df7bc",
+      "nativePairSha256": "4a3e1d624b7bbe2662c4cd84f6e3e316a1c0e3e1cca48a98a8c1438d4a0c43a3",
+      "manifestSha256": "7d5d7c6313fb069820e2e94eb1e416ece80859dc615273b2cdbd17d7999fcc3f",
+      "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-pool-06-workshops-verified/proofs/r3a-carpenter-snow-small-1/job-ready-receipt.json",
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "independentPixelCredit": false,
+      "independentGizmoCredit": false,
+      "workSource": "Business Pool 06 workshop receipt, strict exact historical gameplay verifier and current source/role/stock/route/stages verified; independent owner review rev1011."
+    },
+    "historicalConflict": {
+      "owner": "r3a:carpenter:snow:medium:1",
+      "version": "33bc4359298eb3b754cab29005e9d97659310d77813e5e9043907f32342fddc5",
+      "origin": [
+        1987,
+        8,
+        -2830
+      ],
+      "turns": 0,
+      "pairSha256": "9fef996c6fea1648b54da774c103e9b9040e6c5b0168225067461c63bdbe6268"
+    },
+    "fullPrivateCatalogMetadataBytesNotIncluded": true,
+    "privateApprovalsAndRoleSourceVerified": true
+  },
+  "rootVisualReview": {
+    "accepted": true,
+    "scope": "Exact visible genuine worker-role evidence warm/cold only",
+    "images": {
+      "worker.png": "c9abdce6616a077c70cc7949e33f726e9816ce83a6852fb20869f076b251e86f",
+      "cold-worker.png": "acec9b4a96a692b4eb398932a9ee4093497bac5c60bff11ad58bc075026e614f"
+    },
+    "wholeExteriorAccepted": false,
+    "exteriorPending": true,
+    "reason": "Role warm/cold worker accepted, cold backdrop absent, facade roof fragmented; whole-source shell/exterior not accepted.",
+    "noAllAngleOrSecondSiteClaim": true
+  },
+  "exteriorReviewPending": true
+}

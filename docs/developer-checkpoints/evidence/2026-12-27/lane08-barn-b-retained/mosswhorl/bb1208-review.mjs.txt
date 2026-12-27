@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {reviewedBarnUnion} from './bb1208-shell/tests/bb1208-visual.mjs';
+import {buildReviewedHearthOverlay} from './bb1208/src/civilization/reviewed-hearth-overlay.mjs';
+const [k,...exteriors]=process.argv.slice(2),dir='./bb1208-live-'+k+'/',input='./bb1208-input-'+k+'/',sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex'),j=f=>JSON.parse(readFileSync(f+'.json'));
+const r=j(dir+'report'),plan=j(input+'camera'),v=j(dir+'warm-exterior');
+const rows=buildReviewedHearthOverlay(j(input+'original-source'),r.sourceVersion,{}).staticPlacements.map(c=>({...c,at:c.at.map((v,i)=>v+r.plot.origin[i])}));
+assert.deepEqual(v.captured.map(c=>sha(dir+c.imageName)),exteriors);
+const union=reviewedBarnUnion(rows,plan,v,exteriors);
+const review={schema:'mythwrought.lane08.barn-visual-review.v1',review:'Direct image inspection of both original exterior PNGs and the real warm and cold actor scenes.',rawReportSha256:sha(dir+'report.json'),exteriors,union,images:r.screenshots,rootReviewPending:true,admitted:false,poolCredit:false};
+writeFileSync('bb1208-'+k+'-image-review.json',JSON.stringify(review,null,2)+'\n');
+console.log(union.reason,union.owners.length);

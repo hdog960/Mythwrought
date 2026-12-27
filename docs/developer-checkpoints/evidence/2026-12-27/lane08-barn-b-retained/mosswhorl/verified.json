@@ -1,0 +1,169 @@
+{
+  "schema": "mythwrought.lane08.ordinary-b-site-check.v1",
+  "rawReportSha256": "af7f7b69f04ce9708e8eee55a25167a097d665d6683462b4c7e6b19336eda5b0",
+  "rawHistorySha256": "431351fcf67b0903c9915d0ee6f8a9d97ef8c377a7ded25210c3a53bf62d53c2",
+  "sessions": [
+    {
+      "name": "Session_13442836945322795",
+      "bytes": 16181,
+      "sha256": "56f92c6ede0c77d80c9eee3c77c68a5b5eea39465edf2a404fb28a9d1dee3c82",
+      "visits": [
+        "http://127.0.0.1:42465/preboot",
+        "http://127.0.0.1:42465/?alpha-preview"
+      ]
+    },
+    {
+      "name": "Session_13442837062488876",
+      "bytes": 19259,
+      "sha256": "45e4c69e6e5ffe1c09ae6a28616adb75b92200a414f53479f4ea9fc2f51ff533",
+      "visits": [
+        "http://127.0.0.1:42465/?alpha-preview"
+      ]
+    }
+  ],
+  "changed": [
+    "./",
+    "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "./assets/civilization/ordinary-desert-production/services/949fd19cb5b2cbb6e21bd0c43a83e8fc1fc497372bc5a2dbc97a9823efefdbd9.json.gz",
+    "./assets/civilization/ordinary-desert-production/services/f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544.json.gz",
+    "./index.html",
+    "./src/app-update.mjs",
+    "./sw-m5.js",
+    "./sw-nonblock-stage.js"
+  ],
+  "manifestSha256": "336d05fdb00587f712a2a1f6a5011d6e07b7796d11baf669fc25af55680cf04a",
+  "canonicalId": "r1:farm-barn:enchanted-forest:medium:002",
+  "version": "949fd19cb5b2cbb6e21bd0c43a83e8fc1fc497372bc5a2dbc97a9823efefdbd9",
+  "contract": "b6c8421f924c7076c5a3a25dee655fbe1053261734cf0edcc00bbd5676506534",
+  "site": "civ:surface-v1:22403:17:12",
+  "pairSha256": "75c727f8d76eb209b311ba537566f781a161a54fb2fd00b1c2fcb3ff793c6f88",
+  "workerId": "civ:surface-v1:22403:17:12:enchanted-forest-mosswhorl:seed-sorter",
+  "cycle": 1,
+  "healthSamples": 10,
+  "roadPavers": 3,
+  "walkedStops": 21,
+  "fullAccessColumns": 58,
+  "physicalCells": 4652,
+  "roof": 1111,
+  "coldReadyMs": 9229.291873999988,
+  "stopped": "ECONNREFUSED",
+  "strict": {
+    "ok": true,
+    "reason": "all-source-owners-reviewed",
+    "owners": [
+      "846,597",
+      "846,598",
+      "847,596",
+      "847,597",
+      "847,598",
+      "848,596",
+      "848,597",
+      "848,598",
+      "sky:846,597,0",
+      "sky:846,598,0",
+      "sky:847,596,0",
+      "sky:847,597,0",
+      "sky:847,598,0",
+      "sky:848,596,0",
+      "sky:848,597,0",
+      "sky:848,598,0"
+    ],
+    "covered": [
+      "846,597",
+      "846,598",
+      "847,596",
+      "847,597",
+      "847,598",
+      "848,596",
+      "848,597",
+      "848,598",
+      "sky:846,597,0",
+      "sky:846,598,0",
+      "sky:847,596,0",
+      "sky:847,597,0",
+      "sky:847,598,0",
+      "sky:848,596,0",
+      "sky:848,597,0",
+      "sky:848,598,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "barn@13546,10,9537",
+        "seat": [
+          13546,
+          10,
+          9537
+        ],
+        "target": [
+          13575.762485827441,
+          30.1674191735571,
+          9571.686355804602
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "846,597",
+          "846,598",
+          "847,596",
+          "847,597",
+          "847,598",
+          "848,596",
+          "848,597",
+          "848,598",
+          "sky:846,597,0",
+          "sky:846,598,0",
+          "sky:847,596,0",
+          "sky:847,597,0",
+          "sky:847,598,0",
+          "sky:848,596,0",
+          "sky:848,597,0",
+          "sky:848,598,0"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 144
+      },
+      {
+        "label": "barn@13580,9,9536",
+        "seat": [
+          13580,
+          9,
+          9536
+        ],
+        "target": [
+          13560.62446731891,
+          36.95401381017915,
+          9576.87280273455
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "846,597",
+          "846,598",
+          "847,596",
+          "847,597",
+          "847,598",
+          "848,596",
+          "848,597",
+          "848,598",
+          "sky:846,597,0",
+          "sky:846,598,0",
+          "sky:847,596,0",
+          "sky:847,597,0",
+          "sky:847,598,0",
+          "sky:848,596,0",
+          "sky:848,597,0",
+          "sky:848,598,0"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 172
+      }
+    ]
+  },
+  "installedB": true,
+  "poolCredit": false,
+  "admitted": false,
+  "rootReviewPending": true
+}

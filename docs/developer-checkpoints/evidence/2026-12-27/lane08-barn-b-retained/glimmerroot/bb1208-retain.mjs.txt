@@ -1,0 +1,175 @@
+// Closed B profile, read-only custody validation. No navigations against the original profile.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync as read,writeFileSync as write,readdirSync,existsSync,lstatSync as stat,mkdtempSync,cpSync,mkdirSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {DatabaseSync} from 'node:sqlite';
+import {ordinaryTheaterBrowserDependency} from './bb1208/tools/civilization/ordinary-theater-browser-dependency.mjs';
+import {checkColdCustody,readDocumentHistory,readSessions,retireSavedTab} from './bb1208/tests/helpers/civ-prestige-cold-custody-observed.mjs';
+import {readOrdinaryPlacementReceipts,readOrdinaryServiceLedger} from './bb1208/tests/helpers/civ-ordinary-service-ledger.mjs';
+import {assertPrestigeQualificationLaunch,armPrestigeQualification,verifyPrestigeQualification} from './bb1208/tests/helpers/civ-reviewed-offline-stage.mjs';
+import {trackShopPlayer} from './bb1208/tools/civilization/shop-survival.mjs';
+import {checkCustomer} from './bb1208/tools/civilization/bakery-duty-watch.mjs';
+import {buildReviewedHearthOverlay} from './bb1208/src/civilization/reviewed-hearth-overlay.mjs';
+import {barnVisualSpec} from './bb1208-shell/tests/bb1208-visual.mjs';
+import {sourceVisualOccupancy,visualFrameHandoff} from './bb1208/tests/helpers/civ-prestige-visual-handoff.mjs';
+import {projectSourceEnvelopeBounds,fullSourceEnvelope} from './bb1208/tools/civilization/source-composition-screen.mjs';
+const eq=assert.deepEqual,sha=b=>createHash('sha256').update(b).digest('hex'),hash=x=>sha(JSON.stringify(x)),json=p=>JSON.parse(read(p)),pin=p=>sha(read(p));
+const live=resolve('bb1208-live-glimmerroot'),input=resolve('bb1208-input-glimmerroot'),game=resolve('bb1208-shell');
+const r=json(join(live,'report.json')),audit=json(join(live,'visit-audit.json')),{plot,scope,expected,custody}=r,origin=custody.origin,root=resolve('bb1208-profiles',r.shellAttempts.at(-1).profileId,'p');
+eq(pin(join(live,'report.json')),'66f7cce07bb0e962766cac5c3428e6ac1d40244432356e974b51b919307d3abb');
+eq(pin(join(input,'pair.json')),r.pairSha256);
+eq([r.installedFunctional,r.cold.exactInitialWorkday,r.cold.worker.restored,r.cold.originState,r.handoff.cycle,scope.site],[true,true,true,'ECONNREFUSED',1,'civ:surface-v1:32232:21:3']);
+checkColdCustody(custody,audit);
+eq(JSON.parse(JSON.stringify(await readDocumentHistory(root,custody))),audit.documentHistory);eq(await readSessions(root),audit.sessions);
+const closedDaySha='f08169cf89641f483b5feff8709e7aa94a36a46b654ebefd3bdd8862cc176a35';
+import {saveFingerprint} from './bb1208/src/persistence.mjs';
+const log=read(join(root,'Default/Local Storage/leveldb/000008.log'));
+const closedDay=log.subarray(log.indexOf('{"payload":',log.indexOf('glimmerroot-workday')),log.indexOf('{"payload":',log.indexOf('glimmerroot-workday'))+658);
+eq(sha(closedDay),closedDaySha);
+const parseDay=bytes=>{const row=JSON.parse(bytes);eq(row.checksum,saveFingerprint(row.payload));return JSON.parse(row.payload)};
+const closed=parseDay(closedDay),atSave=parseDay(read(join(live,'workday.json')));
+eq({...atSave,movement:{...atSave.movement,wait:closed.movement.wait}},closed);
+eq(closed.movement.position,r.cold.worker.actor.position);eq(closed.handoff,r.handoff);
+const profileDigest=dir=>{
+ const paths=readdirSync(dir,{recursive:true}).sort().filter(p=>{const s=stat(join(dir,p));assert(!s.isSymbolicLink()&&!p.startsWith('Singleton'));return s.isFile()});
+ const ledger=paths.filter(p=>p.startsWith('Default/IndexedDB/')&&p.endsWith('.log')),schedule=paths.filter(p=>p.startsWith('Default/Local Storage/')&&p.endsWith('.log'));
+ const contains=(files,f)=>files.some(p=>read(join(dir,p)).includes(read(join(live,f))));
+ assert(contains(ledger,'ledger.json')&&schedule.some(p=>read(join(dir,p)).includes(closedDay)));
+ const list=paths.map(p=>[p,stat(join(dir,p)).size,pin(join(dir,p))]);
+ return {files:list.length,sha256:hash(list),history:pin(join(dir,'Default/History')),sessionPins:audit.sessions.map(s=>pin(join(dir,'Default/Sessions',s.name))),ledgerLogs:ledger.map(p=>pin(join(dir,p))),scheduleLogs:schedule.map(p=>pin(join(dir,p)))};
+};
+const before=profileDigest(root),{chromium,executablePath,identity}=ordinaryTheaterBrowserDependency();
+eq(identity,r.browserDependency);
+const manifest=json(join(game,'nonblock-stage-assets.json'));eq(pin(join(game,'nonblock-stage-assets.json')),r.manifestSha256);
+const src=read(join(game,'src/main.mjs'),'utf8');eq(sha(src),manifest.assets['./src/main.mjs']);
+const plan=json(join(input,'camera.json')),bp=json(join(input,'original-source.json'));eq(hash(bp),plot.sourceVersion);
+const raw=buildReviewedHearthOverlay(bp,plot.sourceVersion,{}).staticPlacements.map(c=>({...c,at:c.at.map((v,i)=>v+plot.origin[i])}));
+const {rows,owners,selected,viewport,aspect}=barnVisualSpec(raw,plan);
+const stopped=async()=>{await assert.rejects(fetch(origin,{signal:AbortSignal.timeout(2500)}),e=>e.cause?.code==='ECONNREFUSED');return 'ECONNREFUSED'};
+const closedOrigin=await stopped();
+assertPrestigeQualificationLaunch();
+const parent=mkdtempSync('/workspace/bb1208-retained-'),copy=join(parent,'p'),out=join(parent,'visual');
+console.log(parent);mkdirSync(out);cpSync(root,copy,{recursive:true,errorOnExist:true});
+const clone=profileDigest(copy);eq(clone,before);
+const originalPaths=readdirSync(root,{recursive:true}).filter(p=>stat(join(root,p)).isFile());
+assert(originalPaths.every(p=>stat(join(root,p)).ino!==stat(join(copy,p)).ino));
+const report={schema:'mythwrought.lane08.glimmerroot-exterior-only.v1',originalReportSha256:pin(join(live,'report.json')),pairSha256:r.pairSha256,manifestSha256:r.manifestSha256,scope,plot,expected,sourceSha256:hash(bp),healthChecks:[],errors:[],drawTrace:[],captured:[],historyBefore:audit.documentHistory,profileBefore:before,clone,independentFiles:true,closedOrigin,installedJobRerun:false,saveInvoked:false,visitorActionInvoked:false,originStarted:false,qualification:process.env.MW_PRESTIGE_QUALIFICATION,stockStrictAccepted:false,stockFramesAltered:false,rootReviewRequired:true,poolCredit:false,admitted:false,runnerSha256:pin('bb1208-retain.mjs'),assetSha256:sha(src)};
+const save=()=>write(join(out,'visual-only.json'),JSON.stringify(report,null,2)+'\n');
+let context,page,player;
+const guard=async tag=>{
+ await checkCustomer(player,scope.seed,tag);
+ const data=await player.evaluate(h=>({health:h.read(),pose:window.__mythwroughtTest.m5ObservedPose(),faults:window.__mythwroughtTest.gpuUploadFaults(),online:navigator.onLine,lease:window.__mythwroughtTest.ordinarySettlementStatus().saveLease}));
+ assert(!data.health.incident&&data.health.health===100&&!data.online&&data.lease&&!data.faults.length&&!data.pose.creative&&data.pose.seed===scope.seed);
+ const q=await verifyPrestigeQualification(page,scope,expected);assert(q);report.healthChecks.push({tag,...data,q});
+};
+const verify=async()=>{
+ const receipt=await readOrdinaryPlacementReceipts(page,scope);eq(receipt,r.warmOwners.receipt);
+ const ledger=await readOrdinaryServiceLedger(page,scope);eq(sha(ledger),r.ledgerSha256);
+ const result=await page.evaluate(({rows,scope,road})=>{
+  const t=window.__mythwroughtTest,w=t.ordinaryVillageWorkday('inventory-clerk',scope.site);
+  return {ids:rows.map(o=>o.manual?t.manual14Block(...o.at)?.numericId:t.block(...o.at)),road:road.map(o=>t.block(...o.at)),handoff:t.ordinaryInventoryInspection(scope.site).handoff,id:w?.id,restored:w?.restored,cycle:w?.completedCycles};
+ },{scope,rows,road:r.approvedRoad});
+ const {ids,...state}=result;eq(hash(ids),plan.occupancy.mountedIdsSha256);
+ eq([state.road,state.handoff,state.id,state.restored,state.cycle],[r.warmOwners.road,r.handoff,r.workerId,true,1]);
+ return {receipt,ledger:sha(ledger),geometry:hash(ids),occupancy:sourceVisualOccupancy(rows,ids),...state};
+};
+try{
+ context=await chromium.launchPersistentContext(copy,{headless:true,offline:true,executablePath,viewport:{width:628,height:354},isMobile:true,hasTouch:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-crash-reporter']});
+ report.startup=context.pages().map(p=>p.url());assert(report.startup.length&&report.startup.every(u=>u==='about:blank'));page=context.pages()[0];await page.bringToFront();eq(context.browser().version(),r.browserVersion);
+ assert(await armPrestigeQualification(page,origin,scope,expected));
+ page.on('pageerror',e=>report.errors.push(e.message));page.on('crash',()=>report.errors.push('crash'));
+ report.navigation=[];page.on('request',req=>{if(req.isNavigationRequest())report.navigation.push(req.url())});
+ const cdp=await context.newCDPSession(page),offline={offline:true,latency:0,downloadThroughput:-1,uploadThroughput:-1};
+ await cdp.send('Network.enable');await cdp.send('Network.emulateNetworkConditions',offline);
+ const key='mythwrought-mountain-v8-isolated-v1:mythwrought-civ-'+scope.site+':'+r.role.key+'-workday-v1:'+scope.seed;
+ await page.addInitScript(key=>{globalThis.closedBarnInitial=localStorage.getItem(key)},key);
+ const start=performance.now(),response=await page.goto(origin+'/?alpha-preview',{waitUntil:'domcontentloaded',timeout:30000});
+ assert(response.fromServiceWorker()&&response.status()===200);eq(sha(await response.body()),manifest.assets['./']);
+ await cdp.send('Network.emulateNetworkConditions',offline);await cdp.send('Network.overrideNetworkState',offline);
+ report.initialScheduleSha256=sha(await page.evaluate(()=>globalThis.closedBarnInitial));
+ console.log('schedule',report.initialScheduleSha256,r.workdaySha256);eq(report.initialScheduleSha256,closedDaySha);report.afterColdWait=closed.movement.wait;report.atSaveWait=atSave.movement.wait;write(join(out,'after-cold-workday.json'),closedDay);
+ await page.waitForFunction(({seed,generator})=>{const t=window.__mythwroughtTest,p=t?.fourBiomeProfile();return !navigator.onLine&&p?.seed===seed&&p.generator===generator&&t.ordinarySettlementStatus().saveLease},scope,{polling:90,timeout:Math.max(1,30000-performance.now()+start)});
+ report.readyMs=performance.now()-start;assert(report.readyMs<30000);
+ player=await page.evaluateHandle(trackShopPlayer);
+ if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
+ report.initialHealth=await checkCustomer(player,scope.seed,'before-cold-counter');
+ await guard('clone-lease');
+ report.before=await verify();console.log('closed profile and all source cells authenticated');save();
+ // Passive DevTools logpoints. No modifications to the game, draw calls, buffers or stock witness.
+ const keys=['sky:1039,171,0','sky:1039,172,0'];
+ const mainUrls=[];
+ cdp.on('Debugger.scriptParsed',s=>{if(s.url.startsWith(origin+'/src/main.mjs'))mainUrls.push(s)});
+ cdp.on('Runtime.consoleAPICalled',({args})=>{
+  if(args[0]?.value==='glimmerroot-transparent'&&args[1]?.value)report.drawTrace.push(JSON.parse(args[1].value));
+ });
+ await cdp.send('Runtime.enable');await cdp.send('Debugger.enable');
+ const main=mainUrls.find(s=>s.url.startsWith(origin+'/src/main.mjs?'))??mainUrls[0];assert(main);
+ const {scriptId}=main;const liveSrc=(await cdp.send('Debugger.getScriptSource',{scriptId})).scriptSource;
+ eq(sha(liveSrc),sha(src));report.executedScript={scriptId,url:main.url,sha256:sha(liveSrc)};
+ report.logpoints=[];
+ const bpAt=async(line,condition,column=0)=>{
+  const location={scriptId,lineNumber:line-1,columnNumber:column};
+  const s=await cdp.send('Debugger.setBreakpoint',{location,condition:'('+condition+',false)'});
+  eq(s.actualLocation.lineNumber,line-1);report.logpoints.push({line,source:src.split('\n')[line-1],condition,...s});
+ };
+ const mark=(tag,args)=>'console.debug("glimmerroot-transparent",JSON.stringify({step:"'+tag+'",frame,'+args+'}))';
+ const filter='civDrawKeys&&chunk.x===1039&&(chunk.z===171||chunk.z===172)&&chunk.section>0';
+ const stats='x:chunk.x,z:chunk.z,section:chunk.section,vertices:chunk.waterCount,indexCount:chunk.waterIndexCount,manual:chunk.manualInstances,bounds:chunk.waterVisualBounds,extra:Boolean(chunk.indexedWater)';
+ await bpAt(7226,filter+'&&'+mark('after-cull',stats));
+ await bpAt(7227,filter+'&&'+mark('draw-call',stats));
+ await bpAt(7232,'civDrawKeys&&'+mark('pass-return','waterCulled,waterCulledVertices'));
+ const possible=(await cdp.send('Debugger.getPossibleBreakpoints',{start:{scriptId,lineNumber:7039,columnNumber:0},end:{scriptId,lineNumber:7057,columnNumber:0}})).locations;
+ const ret=possible.find(loc=>loc.type==='return'&&loc.lineNumber===7056);
+ if(ret)await bpAt(7057,'(count===2160||count===11880||indexCount===2160||indexCount===11880)&&'+mark('terrain-return','count,indexCount,ownerKey:'+JSON.stringify(keys)+'.find(k=>chunks.get(k)?.waterBuffer===buffer)'),ret.columnNumber);
+ console.log('logpoints',report.logpoints.map(p=>p.line));save();
+ await page.setViewportSize(viewport);await page.bringToFront();
+ await page.waitForFunction(a=>{const c=document.querySelector('#scene');return c.clientWidth/c.clientHeight===a&&c.width/c.height===a},aspect,{timeout:9000});
+ const qualify=(v,prior,f)=>{
+  const w=visualFrameHandoff(rows,f,{target:v.target,priorFrame:prior}),p=f.pose;
+  const envelope=projectSourceEnvelopeBounds(rows,f.camera);
+  const framed=fullSourceEnvelope(envelope)&&f.camera.aspect===aspect&&Math.abs(p.feet-v.seat[1])<.025&&Math.hypot(p.x-v.seat[0]-.5,p.z-v.seat[2]-.5)<.025;
+  const baseOK=framed&&w.healthy&&w.legal&&w.aimed&&w.fresh&&!w.offscreen.length&&!w.ineligible.length&&!w.missing.length&&!w.pending.length&&hash(w.expected)===hash(owners);
+  const exactGap=hash(w.notDrawn)===hash(keys)&&w.reason==='not-drawn';
+  return {w,envelope,baseOK,exactGap};
+ };
+ for(const [i,v] of selected.views.entries()){
+  const prior=await page.evaluate(v=>{
+   const t=window.__mythwroughtTest,prior=Number(document.querySelector('#scene').dataset.renderedFrames);
+   t.startCivVisualWitness();t.teleportCave(...v.seat);t.aimAt(...v.target.map(n=>n-.5));return prior;
+  },v);
+  let prev=prior,seq=[],last;
+  const until=performance.now()+18000;
+  while(performance.now()<until){
+   const frame=await page.evaluate(()=>window.__mythwroughtTest.civVisualWitnessFrame());
+   if(frame&&frame.frame>prev){
+    prev=frame.frame;
+    last=qualify(v,prior,frame);
+    if(last.baseOK&&last.exactGap)seq.push(frame);else seq=[];
+    if(seq.length===4)break;
+   }
+   await page.waitForTimeout(95);
+  }
+  console.log('view',i,seq.length,last?.w.reason,JSON.stringify(last?.w.notDrawn),'events',report.drawTrace.slice(-4));save();
+  assert(seq.length===4);
+  await guard('before-capture-'+i);
+  const name='retained-exterior-'+i+'.png',img=await page.locator('#scene').screenshot({timeout:12000});
+  write(join(out,name),img,{flag:'wx'});eq(img.readUInt32BE(16)/img.readUInt32BE(20),aspect);
+  const post=await page.evaluate(()=>window.__mythwroughtTest.civVisualWitnessFrame());
+  const check=qualify(v,prior,post);assert(check.baseOK&&check.exactGap);
+  await page.evaluate(()=>window.__mythwroughtTest.stopCivVisualWitness());
+  await guard('after-capture-'+i);
+  report.captured.push({label:v.label,seat:v.seat,target:v.target,priorFrame:prior,sustained:seq,postFrame:post,pre:last,post:check,imageName:name,imageSha256:sha(img)});save();
+ }
+ await cdp.send('Debugger.disable');
+ report.after=await verify();eq(report.before,report.after);await guard('end-exteriors');
+ report.finalOrigin=await stopped();
+ eq(report.navigation,[origin+'/?alpha-preview']);eq(report.errors,[]);
+ await retireSavedTab(page,origin);await context.close();context=null;
+ const db=new DatabaseSync(join(copy,'Default/History'),{readOnly:true});
+ report.copyHistory=db.prepare('SELECT v.id, u.url, v.visit_time-11644473600000000 AS visitUs, (v.transition & 255) AS core FROM visits v LEFT JOIN urls u ON u.id=v.url ORDER BY v.id').all();db.close();
+ eq(JSON.parse(JSON.stringify(report.copyHistory.slice(0,3))),audit.documentHistory.rows);
+ eq(report.copyHistory.length,4);eq(report.copyHistory[3].url,origin+'/?alpha-preview');
+ report.capturedBoth=true;
+}catch(e){report.failure=e.stack;console.error(String(e.stack).slice(0,560));process.exitCode=1}
+finally{if(context)await context.close();report.originalAfter=profileDigest(root);eq(report.originalAfter,before);save()}

@@ -705,7 +705,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     positioned.length!==1||!institutionHillBlueprint||!supportsOrdinaryInstitutionHillSite(site,positioned[0].plan)||
     !supportsOrdinaryInstitutionHillBiome(site.biome)))
     throw new SettlementLayoutRefusal('Unrelated ordinary institution hill');
-  if(ordinaryMerchantHill&&(ordinaryInstitutionHill||ordinaryTheaterHill||ordinaryTheaterCave||hillside||trees||snowCityBearing||priorSave||positioned.length!==1||site.classification!=='village'||!generalStoreSources.some(s=>s.canonicalId===positioned[0].plan.canonicalId&&s.sourceVersion===positioned[0].plan.sourceVersion&&supportsOrdinaryMerchantHillSource(site,s,positioned[0].plan.turns))))throw new SettlementLayoutRefusal('Unrelated ordinary merchant hill');
+  if(ordinaryMerchantHill&&(ordinaryInstitutionHill||ordinaryTheaterHill||ordinaryTheaterCave||hillside||trees||snowCityBearing||priorSave||positioned.length!==1||!generalStoreSources.some(s=>s.canonicalId===positioned[0].plan.canonicalId&&s.sourceVersion===positioned[0].plan.sourceVersion&&supportsOrdinaryMerchantHillSource(site,s,positioned[0].plan.turns))))throw new SettlementLayoutRefusal('Unrelated ordinary merchant hill');
   const includePack3 = mixedOwners || Boolean((hillside || trees || snowCityBearing || ordinaryTheaterCave || ordinaryTheaterHill || ordinaryInstitutionHill || ordinaryMerchantHill) && world.pack3Runtime) || positioned.some(place => place.blueprint?.voxels.some(cell => cell.material.startsWith('pack3:'))) ||
     Boolean(priorSave && Object.hasOwn(priorSave, 'pack3'));
   const additions = settlementOverlayAdditions(positioned);

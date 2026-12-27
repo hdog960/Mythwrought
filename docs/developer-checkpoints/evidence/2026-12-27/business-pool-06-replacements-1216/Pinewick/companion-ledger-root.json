@@ -1,0 +1,138 @@
+{
+  "audit": "workshop-worker-and-ledger",
+  "verified": true,
+  "admitted": false,
+  "additionalCredit": false,
+  "canonical": "6259df93b0fae120c61ab4628d92058ee482ad17",
+  "grantSha256": "463295978fc1fdcc12dadcbf8ee9e35aad93e9e724eb8c07dbb9ae7695b22ddb",
+  "plot": {
+    "canonicalId": "r3a:carpenter:snow:small:1",
+    "sourceVersion": "4f25e303d93cdcf02bb254aeb5292e1622e6a7eafbe0a816313a18889c1b10fc",
+    "origin": [
+      -11864,
+      9,
+      11118
+    ],
+    "turns": 0
+  },
+  "site": "civ:surface-v1:27051:-16:14",
+  "id": "civ:surface-v1:27051:-16:14:r3a-carpenter-snow-small-1:carpenter",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        6
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -11858,
+        11,
+        11124
+      ]
+    },
+    {
+      "at": [
+        15,
+        2,
+        18
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -11849,
+        11,
+        11136
+      ]
+    }
+  ],
+  "manifestSha256": "fde30228512852d783ac1337726e7034ce0f998868345c5333c70ca1dc393b0c",
+  "nativeSha256": "00cb4c503d93dc6e404486ff25ff9c23a3effd1b91ce04f802b93338b4b962f2",
+  "pairSha256": "706be256b6da4766f1d54c3b3b348ee529a4692191a2f7736f7f7c3c8f822cbc",
+  "reportSha256": "a01aac099e7ea896d5f4ffcb8a81b6ca8f48206a87c06022a98753a317af2108",
+  "postSaleLedgerSha256": "0a239583d33077c2be2594bf6b6ce54ceb6955273bfb6429fb8592675e16916b",
+  "refillLedgerSha256": "14adddbdc8fbedd50645b40b6647593e07191c467b59bab95887463478ba5d0a",
+  "ledgerSha256": "f2aa247b7ca35badbb9ea6719bf4ca9a3c6e7ef67b7c58f4edbbcdf6f64bdd46",
+  "workdaySha256": "ee8c87adc39e6171bde29c9cb41a695ec896d605940e4d78c23e3cccd9ee7313",
+  "coldLedgerBytesEqual": true,
+  "coldWorkdayBytesEqual": true,
+  "savedCycles": 8,
+  "restoredCycles": 8,
+  "healthMinimum": 100,
+  "paid": [
+    {
+      "side": "buy",
+      "totalUnits": 120,
+      "quoteId": "d9b6bb19-8a44-45dc-b569-16decc6cf8b0"
+    },
+    {
+      "side": "sell",
+      "totalUnits": 80,
+      "quoteId": "62bc756e-a4cb-4e60-bf97-c1f8c75c2f28"
+    },
+    {
+      "side": "buy",
+      "totalUnits": 120,
+      "quoteId": "3907edda-752b-4b8a-b819-12bbbac9f1af"
+    }
+  ],
+  "recipe": "artifice:recipe:splitwood-slat",
+  "itemId": "artifice:material:splitwood-slat",
+  "yieldPerLot": 1,
+  "consumed": [
+    {
+      "itemId": "artifice:material:dry-twig",
+      "quantity": 16
+    }
+  ],
+  "delivered": 8,
+  "lots": [
+    {
+      "cycle": 1,
+      "quantity": 1,
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "cycle": 8,
+      "quantity": 7,
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 14
+        }
+      ]
+    }
+  ],
+  "postSale": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 1,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "refill": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 8,
+    "revision": 4,
+    "lastSupplyCycle": 8
+  },
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 7,
+    "revision": 5,
+    "lastSupplyCycle": 8
+  },
+  "player": 1
+}

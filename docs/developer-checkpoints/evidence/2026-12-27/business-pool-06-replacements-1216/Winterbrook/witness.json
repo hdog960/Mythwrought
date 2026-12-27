@@ -1,0 +1,356 @@
+{
+  "grant": {
+    "folder": "mine02",
+    "id": "r3a:mining-workshop:snow:small:2",
+    "site": "civ:surface-v1:27051:-17:19",
+    "origin": [
+      -12797,
+      9,
+      14945
+    ],
+    "version": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+    "contractSha256": "f885eb876af0228b182953cf76a3f24647be7a7195dd47d40bcd1d8c9e94b07d",
+    "nativeSha256": "70e934f8ec2742d7b1da0e8a90d0b26eaa0265806d2d38ada135ba0989b0944a",
+    "pairSha256": "590c5a93df05a757ddc2b37e1188ab82581b0d1428dfa5e56ca42355de54a357",
+    "workerSha256": "e267e35231fe52de9e2bf2508470982938b6377b167521d096c00fc5d6113cc1",
+    "reservationSha256": "f3169509094198c357c4ab23a58139f52ae2fd056fb3bb05a480d727ea4f674b",
+    "accessColumns": 56,
+    "expandedGeometrySha256": "dd697d5757470a05be5f7dd70b831497712e59c5d9a03887aa7e9a682435bc80",
+    "street": [
+      [
+        -12779,
+        8,
+        14995
+      ],
+      [
+        -12780,
+        8,
+        14995
+      ],
+      [
+        -12781,
+        8,
+        14995
+      ],
+      [
+        -12778,
+        9,
+        14995
+      ],
+      [
+        -12782,
+        9,
+        14995
+      ]
+    ],
+    "pavers": [
+      [
+        -12779,
+        8,
+        14995
+      ],
+      [
+        -12780,
+        8,
+        14995
+      ],
+      [
+        -12781,
+        8,
+        14995
+      ]
+    ],
+    "placementSha256": "c9038bcacf70485c395f359c4a8d2eb8c5a12ffdcf89acc3018773d58d15942b",
+    "pavingSha256": "762bd4f8406a709bd908cd41d6d963074b9f74359f2bbf09af5039c5b8a1dff3",
+    "ware": {
+      "policy": "adventure:ad6:r3a-mining-workshop-snow-small-2-workday-v1",
+      "itemId": "artifice:material:flint-flake",
+      "recipe": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "produced": [
+        {
+          "itemId": "artifice:material:flint-flake",
+          "quantity": 2
+        }
+      ],
+      "foundingLots": 4,
+      "lastDelivery": 4,
+      "capacity": 8,
+      "buy": 120,
+      "sell": 80
+    }
+  },
+  "street": {
+    "gate": [
+      -12778,
+      11,
+      14990
+    ],
+    "stageRoadCells": [
+      [
+        -12779,
+        8,
+        14995
+      ],
+      [
+        -12780,
+        8,
+        14995
+      ],
+      [
+        -12781,
+        8,
+        14995
+      ]
+    ],
+    "orderedCourse": [
+      [
+        -12778,
+        9,
+        14995
+      ],
+      [
+        -12779,
+        9,
+        14995
+      ],
+      [
+        -12780,
+        9,
+        14995
+      ],
+      [
+        -12781,
+        9,
+        14995
+      ],
+      [
+        -12782,
+        9,
+        14995
+      ]
+    ],
+    "fromFarEnd": {
+      "ok": true,
+      "forward": {
+        "ok": true,
+        "frames": 67,
+        "reached": 5,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 67,
+        "reached": 5,
+        "reason": null
+      }
+    },
+    "network": {
+      "ok": true
+    },
+    "thresholdStreet": true
+  },
+  "scope": {
+    "site": "civ:surface-v1:27051:-17:19",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:mining-workshop:snow:small:2",
+    "sourceVersion": "58107fd8bbdf7f9f58cfec4438b38f64e6b414415e6b60903281d2d909a87149",
+    "origin": [
+      -12797,
+      9,
+      14945
+    ],
+    "turns": 0
+  },
+  "name": "Winterbrook",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:27051:-17:19:r3a-mining-workshop-snow-small-2:mining-workshop",
+  "fixtures": [
+    {
+      "at": [
+        9,
+        2,
+        28
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        -12788,
+        11,
+        14973
+      ]
+    },
+    {
+      "at": [
+        25,
+        2,
+        37
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -12772,
+        11,
+        14982
+      ]
+    }
+  ],
+  "route": {
+    "route": [
+      [
+        -12786.5,
+        10.5,
+        14973.5
+      ],
+      [
+        -12785.5,
+        10.5,
+        14973.5
+      ],
+      [
+        -12784.5,
+        10.5,
+        14973.5
+      ],
+      [
+        -12783.5,
+        10.5,
+        14973.5
+      ],
+      [
+        -12782.5,
+        10.5,
+        14973.5
+      ],
+      [
+        -12781.5,
+        10.5,
+        14973.5
+      ],
+      [
+        -12780.5,
+        10.5,
+        14973.5
+      ],
+      [
+        -12779.5,
+        10.5,
+        14973.5
+      ],
+      [
+        -12778.5,
+        10.5,
+        14973.5
+      ],
+      [
+        -12777.5,
+        10.5,
+        14973.5
+      ],
+      [
+        -12776.5,
+        10.5,
+        14973.5
+      ],
+      [
+        -12775.5,
+        10.5,
+        14973.5
+      ],
+      [
+        -12774.5,
+        10.5,
+        14973.5
+      ],
+      [
+        -12773.5,
+        10.5,
+        14973.5
+      ],
+      [
+        -12773.5,
+        10.5,
+        14974.5
+      ],
+      [
+        -12773.5,
+        10.5,
+        14975.5
+      ],
+      [
+        -12773.5,
+        10.5,
+        14976.5
+      ],
+      [
+        -12773.5,
+        10.5,
+        14977.5
+      ],
+      [
+        -12773.5,
+        10.5,
+        14978.5
+      ],
+      [
+        -12773.5,
+        10.5,
+        14979.5
+      ],
+      [
+        -12773.5,
+        10.5,
+        14980.5
+      ],
+      [
+        -12772.5,
+        10.5,
+        14980.5
+      ],
+      [
+        -12772.5,
+        10.5,
+        14981.5
+      ],
+      [
+        -12772.5,
+        10.5,
+        14982.5
+      ]
+    ],
+    "publicCell": [
+      -12773,
+      10.5,
+      14983
+    ]
+  },
+  "customerWalk": [
+    [
+      -12772.5,
+      10.5,
+      14985.5
+    ],
+    [
+      -12772.5,
+      10.5,
+      14984.5
+    ],
+    [
+      -12772.5,
+      10.5,
+      14983.5
+    ]
+  ],
+  "placementContractSha256": "f885eb876af0228b182953cf76a3f24647be7a7195dd47d40bcd1d8c9e94b07d"
+}

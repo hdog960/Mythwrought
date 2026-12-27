@@ -1,0 +1,1177 @@
+{
+  "schema": "mythwrought.lane08.native-barn-access.v1",
+  "head": "95bc5f740a1093a73f5105c11e6a41c16f4dd2ad",
+  "scope": {
+    "site": "civ:surface-v1:32232:21:3",
+    "seed": 32232,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+    "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+    "origin": [
+      16594,
+      7,
+      2737
+    ],
+    "turns": 0
+  },
+  "sourceSha256": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+  "contractSha256": "1bba758dfc2fb455349b1ff8891235cda913aa508eb4683f4e3cc18d2fcc76cd",
+  "roleSha256": "9eb55aa6486ab6d1ca4a7a3b7a7a2c3e880e8ebe1cfcbfc0ef055c5b66927fd9",
+  "nativeSha256": "98d0926f8c12f7281777a0a9c4a3fe08f4475a93b22de8414f5ea45113c46c0b",
+  "pairSha256": "824d6bbe636b9ff83c14028b683b9594aeb4aa717297c5e3337303692e4dec33",
+  "placementSha256": "1ccada56c9154dbcd24220b4244d0a658c8c67aab87fc6ab858da1d67e25969c",
+  "pavingSha256": "8aa112b0e7445c0711c5127398829478ade77325b4fbb6e825317eac1bb9581f",
+  "road": {
+    "method": "sealed native institution road",
+    "course": [
+      [
+        16614,
+        6,
+        2733
+      ],
+      [
+        16614,
+        6,
+        2732
+      ],
+      [
+        16613,
+        6,
+        2732
+      ],
+      [
+        16612,
+        6,
+        2732
+      ],
+      [
+        16611,
+        6,
+        2732
+      ],
+      [
+        16610,
+        6,
+        2732
+      ],
+      [
+        16610,
+        7,
+        2733
+      ]
+    ],
+    "endpoints": [
+      [
+        16614,
+        6,
+        2733
+      ],
+      [
+        16610,
+        7,
+        2733
+      ]
+    ],
+    "pavers": [
+      {
+        "at": [
+          16614,
+          5,
+          2732
+        ],
+        "prior": 403,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          16613,
+          5,
+          2732
+        ],
+        "prior": 403,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          16612,
+          5,
+          2732
+        ],
+        "prior": 403,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          16611,
+          5,
+          2732
+        ],
+        "prior": 403,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      }
+    ],
+    "walk": {
+      "forward": {
+        "ok": true,
+        "frames": 100,
+        "reached": 7,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 117,
+        "reached": 7,
+        "reason": null
+      }
+    },
+    "poses": [
+      {
+        "x": 16614,
+        "feet": 6,
+        "z": 2733
+      },
+      {
+        "x": 16614,
+        "feet": 5.93017578125,
+        "z": 2732
+      },
+      {
+        "x": 16613,
+        "feet": 5.93017578125,
+        "z": 2732
+      },
+      {
+        "x": 16612,
+        "feet": 5.93017578125,
+        "z": 2732
+      },
+      {
+        "x": 16611,
+        "feet": 5.93017578125,
+        "z": 2732
+      },
+      {
+        "x": 16610,
+        "feet": 6,
+        "z": 2732
+      },
+      {
+        "x": 16610,
+        "feet": 7,
+        "z": 2733
+      }
+    ]
+  },
+  "publicApproach": {
+    "entrance": {
+      "index": 0,
+      "at": [
+        16614,
+        8,
+        2738
+      ],
+      "facing": "north"
+    },
+    "course": [
+      {
+        "x": 16614,
+        "feet": 6,
+        "z": 2733
+      },
+      {
+        "x": 16614.1,
+        "feet": 6,
+        "z": 2733
+      },
+      {
+        "x": 16614.1,
+        "feet": 6,
+        "z": 2734
+      },
+      {
+        "x": 16614.1,
+        "feet": 6,
+        "z": 2735
+      },
+      {
+        "x": 16614.1,
+        "feet": 7,
+        "z": 2736
+      },
+      {
+        "x": 16614.1,
+        "feet": 7,
+        "z": 2737
+      },
+      {
+        "x": 16614.1,
+        "feet": 8,
+        "z": 2738
+      },
+      {
+        "x": 16614,
+        "feet": 8,
+        "z": 2739
+      }
+    ],
+    "placement": {
+      "forward": {
+        "ok": true,
+        "frames": 88,
+        "reached": 8,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 125,
+        "reached": 8,
+        "reason": null
+      }
+    },
+    "paved": {
+      "forward": {
+        "ok": true,
+        "frames": 88,
+        "reached": 8,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 125,
+        "reached": 8,
+        "reason": null
+      }
+    }
+  },
+  "worker": {
+    "occupation": "inventory-clerk",
+    "id": "civ:surface-v1:32232:21:3:enchanted-forest-glimmerroot:inventory-clerk",
+    "appearance": "aw:seed-trader",
+    "fixtures": [
+      {
+        "at": [
+          16,
+          1,
+          5
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0,
+        "point": [
+          16610,
+          8,
+          2742
+        ]
+      },
+      {
+        "at": [
+          26,
+          1,
+          5
+        ],
+        "block": 4,
+        "point": [
+          16620,
+          8,
+          2742
+        ]
+      },
+      {
+        "at": [
+          5,
+          1,
+          20
+        ],
+        "block": 4,
+        "point": [
+          16599,
+          8,
+          2757
+        ]
+      },
+      {
+        "at": [
+          39,
+          1,
+          19
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0,
+        "point": [
+          16633,
+          8,
+          2756
+        ]
+      },
+      {
+        "at": [
+          20,
+          1,
+          26
+        ],
+        "block": 4,
+        "point": [
+          16614,
+          8,
+          2763
+        ]
+      },
+      {
+        "at": [
+          21,
+          1,
+          38
+        ],
+        "block": 4,
+        "point": [
+          16615,
+          8,
+          2775
+        ]
+      },
+      {
+        "at": [
+          17,
+          1,
+          6
+        ],
+        "asset": "pack2:013",
+        "numericId": 59,
+        "orientation": 0,
+        "pack2": true,
+        "point": [
+          16611,
+          8,
+          2743
+        ]
+      }
+    ],
+    "stations": [
+      {
+        "fixture": 3,
+        "waypoint": 0,
+        "room": "east-high-coppice-loft",
+        "label": "dry-seed-counter"
+      },
+      {
+        "fixture": 0,
+        "waypoint": 35,
+        "room": "front-hollow-tree-loading",
+        "label": "disused-root-crate"
+      }
+    ],
+    "route": [
+      [
+        16633.5,
+        8,
+        2755.5
+      ],
+      [
+        16632.5,
+        8,
+        2755.5
+      ],
+      [
+        16631.5,
+        8,
+        2755.5
+      ],
+      [
+        16630.5,
+        8,
+        2755.5
+      ],
+      [
+        16629.5,
+        8,
+        2755.5
+      ],
+      [
+        16628.5,
+        8,
+        2755.5
+      ],
+      [
+        16628.5,
+        8,
+        2754.5
+      ],
+      [
+        16628.5,
+        8,
+        2753.5
+      ],
+      [
+        16628.5,
+        8,
+        2752.5
+      ],
+      [
+        16628.5,
+        8,
+        2751.5
+      ],
+      [
+        16628.5,
+        8,
+        2750.5
+      ],
+      [
+        16628.5,
+        8,
+        2749.5
+      ],
+      [
+        16627.5,
+        8,
+        2749.5
+      ],
+      [
+        16627.5,
+        8,
+        2748.5
+      ],
+      [
+        16626.5,
+        8,
+        2748.5
+      ],
+      [
+        16625.5,
+        8,
+        2748.5
+      ],
+      [
+        16624.5,
+        8,
+        2748.5
+      ],
+      [
+        16623.5,
+        8,
+        2748.5
+      ],
+      [
+        16622.5,
+        8,
+        2748.5
+      ],
+      [
+        16621.5,
+        8,
+        2748.5
+      ],
+      [
+        16620.5,
+        8,
+        2748.5
+      ],
+      [
+        16619.5,
+        8,
+        2748.5
+      ],
+      [
+        16618.5,
+        8,
+        2748.5
+      ],
+      [
+        16617.5,
+        8,
+        2748.5
+      ],
+      [
+        16616.5,
+        8,
+        2748.5
+      ],
+      [
+        16615.5,
+        8,
+        2748.5
+      ],
+      [
+        16614.5,
+        8,
+        2748.5
+      ],
+      [
+        16613.5,
+        8,
+        2748.5
+      ],
+      [
+        16612.5,
+        8,
+        2748.5
+      ],
+      [
+        16611.5,
+        8,
+        2748.5
+      ],
+      [
+        16610.5,
+        8,
+        2748.5
+      ],
+      [
+        16610.5,
+        8,
+        2747.5
+      ],
+      [
+        16610.5,
+        8,
+        2746.5
+      ],
+      [
+        16610.5,
+        8,
+        2745.5
+      ],
+      [
+        16610.5,
+        8,
+        2744.5
+      ],
+      [
+        16610.5,
+        8,
+        2743.5
+      ]
+    ],
+    "publicCell": [
+      16609,
+      8,
+      2743
+    ],
+    "outward": {
+      "ok": true,
+      "reached": 36,
+      "ticks": 1148,
+      "position": [
+        16610.50000063083,
+        8,
+        2743.583764651246
+      ],
+      "grounded": true
+    },
+    "returning": {
+      "ok": true,
+      "reached": 36,
+      "ticks": 1148,
+      "position": [
+        16633.41623181348,
+        8,
+        2755.4999993648244
+      ],
+      "grounded": true
+    }
+  },
+  "customer": {
+    "course": [
+      {
+        "x": 16610,
+        "feet": 7,
+        "z": 2733
+      },
+      {
+        "x": 16610,
+        "feet": 6,
+        "z": 2732
+      },
+      {
+        "x": 16611,
+        "feet": 5.93017578125,
+        "z": 2732
+      },
+      {
+        "x": 16612,
+        "feet": 5.93017578125,
+        "z": 2732
+      },
+      {
+        "x": 16613,
+        "feet": 5.93017578125,
+        "z": 2732
+      },
+      {
+        "x": 16614,
+        "feet": 5.93017578125,
+        "z": 2732
+      },
+      {
+        "x": 16614,
+        "feet": 6,
+        "z": 2733
+      },
+      {
+        "x": 16614.1,
+        "feet": 6,
+        "z": 2733
+      },
+      {
+        "x": 16614.1,
+        "feet": 6,
+        "z": 2734
+      },
+      {
+        "x": 16614.1,
+        "feet": 6,
+        "z": 2735
+      },
+      {
+        "x": 16614.1,
+        "feet": 7,
+        "z": 2736
+      },
+      {
+        "x": 16614.1,
+        "feet": 7,
+        "z": 2737
+      },
+      {
+        "x": 16614.1,
+        "feet": 8,
+        "z": 2738
+      },
+      {
+        "x": 16614,
+        "feet": 8,
+        "z": 2739
+      },
+      {
+        "x": 16613,
+        "feet": 8,
+        "z": 2739
+      },
+      {
+        "x": 16612,
+        "feet": 8,
+        "z": 2739
+      },
+      {
+        "x": 16611,
+        "feet": 8,
+        "z": 2739
+      },
+      {
+        "x": 16610,
+        "feet": 8,
+        "z": 2739
+      },
+      {
+        "x": 16609,
+        "feet": 8,
+        "z": 2739
+      },
+      {
+        "x": 16608,
+        "feet": 8,
+        "z": 2739
+      },
+      {
+        "x": 16608,
+        "feet": 8,
+        "z": 2740
+      },
+      {
+        "x": 16608,
+        "feet": 8,
+        "z": 2741
+      },
+      {
+        "x": 16608,
+        "feet": 8,
+        "z": 2742
+      },
+      {
+        "x": 16608,
+        "feet": 8,
+        "z": 2743
+      },
+      {
+        "x": 16609,
+        "feet": 8,
+        "z": 2743
+      }
+    ],
+    "publicCell": [
+      16609,
+      8,
+      2743
+    ],
+    "groundedServiceCell": true,
+    "disjointWorkerLane": true,
+    "trace": {
+      "forward": [
+        {
+          "column": [
+            16610,
+            7,
+            2733
+          ],
+          "points": 10,
+          "grounded": 10
+        },
+        {
+          "column": [
+            16610,
+            7,
+            2732
+          ],
+          "points": 33,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16611,
+            6,
+            2732
+          ],
+          "points": 20,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16612,
+            6,
+            2732
+          ],
+          "points": 14,
+          "grounded": 13
+        },
+        {
+          "column": [
+            16613,
+            6,
+            2732
+          ],
+          "points": 17,
+          "grounded": 15
+        },
+        {
+          "column": [
+            16614,
+            6,
+            2732
+          ],
+          "points": 17,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16614,
+            6,
+            2733
+          ],
+          "points": 15,
+          "grounded": 15
+        },
+        {
+          "column": [
+            16614,
+            6,
+            2734
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16614,
+            6,
+            2735
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16614,
+            7,
+            2736
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16614,
+            7,
+            2737
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16614,
+            8,
+            2738
+          ],
+          "points": 15,
+          "grounded": 15
+        },
+        {
+          "column": [
+            16614,
+            8,
+            2739
+          ],
+          "points": 15,
+          "grounded": 15
+        },
+        {
+          "column": [
+            16613,
+            8,
+            2739
+          ],
+          "points": 15,
+          "grounded": 15
+        },
+        {
+          "column": [
+            16612,
+            8,
+            2739
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16611,
+            8,
+            2739
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16610,
+            8,
+            2739
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16609,
+            8,
+            2739
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16608,
+            8,
+            2739
+          ],
+          "points": 16,
+          "grounded": 16
+        },
+        {
+          "column": [
+            16608,
+            8,
+            2740
+          ],
+          "points": 15,
+          "grounded": 15
+        },
+        {
+          "column": [
+            16608,
+            8,
+            2741
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16608,
+            8,
+            2742
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16608,
+            8,
+            2743
+          ],
+          "points": 16,
+          "grounded": 16
+        },
+        {
+          "column": [
+            16609,
+            8,
+            2743
+          ],
+          "points": 7,
+          "grounded": 7
+        }
+      ],
+      "reverse": [
+        {
+          "column": [
+            16609,
+            8,
+            2743
+          ],
+          "points": 10,
+          "grounded": 10
+        },
+        {
+          "column": [
+            16608,
+            8,
+            2743
+          ],
+          "points": 16,
+          "grounded": 16
+        },
+        {
+          "column": [
+            16608,
+            8,
+            2742
+          ],
+          "points": 15,
+          "grounded": 15
+        },
+        {
+          "column": [
+            16608,
+            8,
+            2741
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16608,
+            8,
+            2740
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16608,
+            8,
+            2739
+          ],
+          "points": 16,
+          "grounded": 16
+        },
+        {
+          "column": [
+            16609,
+            8,
+            2739
+          ],
+          "points": 15,
+          "grounded": 15
+        },
+        {
+          "column": [
+            16610,
+            8,
+            2739
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16611,
+            8,
+            2739
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16612,
+            8,
+            2739
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16613,
+            8,
+            2739
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16614,
+            8,
+            2739
+          ],
+          "points": 16,
+          "grounded": 16
+        },
+        {
+          "column": [
+            16614,
+            8,
+            2738
+          ],
+          "points": 15,
+          "grounded": 15
+        },
+        {
+          "column": [
+            16614,
+            8,
+            2737
+          ],
+          "points": 32,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16614,
+            7,
+            2736
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16614,
+            7,
+            2735
+          ],
+          "points": 34,
+          "grounded": 15
+        },
+        {
+          "column": [
+            16614,
+            6,
+            2734
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16614,
+            6,
+            2733
+          ],
+          "points": 14,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16614,
+            6,
+            2732
+          ],
+          "points": 19,
+          "grounded": 14
+        },
+        {
+          "column": [
+            16613,
+            6,
+            2732
+          ],
+          "points": 18,
+          "grounded": 15
+        },
+        {
+          "column": [
+            16612,
+            6,
+            2732
+          ],
+          "points": 14,
+          "grounded": 12
+        },
+        {
+          "column": [
+            16611,
+            6,
+            2732
+          ],
+          "points": 17,
+          "grounded": 15
+        },
+        {
+          "column": [
+            16610,
+            6,
+            2732
+          ],
+          "points": 16,
+          "grounded": 16
+        },
+        {
+          "column": [
+            16610,
+            7,
+            2733
+          ],
+          "points": 7,
+          "grounded": 7
+        }
+      ]
+    },
+    "forward": {
+      "ok": true,
+      "frames": 364,
+      "reached": 25,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 385,
+      "reached": 25,
+      "reason": null
+    }
+  },
+  "installed": false,
+  "poolCredit": false,
+  "authority": false
+}

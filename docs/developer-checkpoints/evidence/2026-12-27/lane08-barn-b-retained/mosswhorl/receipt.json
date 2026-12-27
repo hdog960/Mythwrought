@@ -1,0 +1,171 @@
+{
+  "schema": "mythwrought.lane08.barn-second-site-receipt.v1",
+  "head": "e912bbbc01ad438daab957c5232a05ef2ee6a777",
+  "name": "Mosswhorl Staggered Seed Barn",
+  "canonicalId": "r1:farm-barn:enchanted-forest:medium:002",
+  "version": "949fd19cb5b2cbb6e21bd0c43a83e8fc1fc497372bc5a2dbc97a9823efefdbd9",
+  "contractSha256": "b6c8421f924c7076c5a3a25dee655fbe1053261734cf0edcc00bbd5676506534",
+  "roleSha256": "ed8ba9c78ffdb551755e30776a6972c508a9e041cf8347ac46c019d6b3263f07",
+  "workerId": "civ:surface-v1:22403:17:12:enchanted-forest-mosswhorl:seed-sorter",
+  "scope": {
+    "site": "civ:surface-v1:22403:17:12",
+    "seed": 22403,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    13537,
+    10,
+    9538
+  ],
+  "turns": 0,
+  "nativeSha256": "3a66a7bc4808530ed4306d4c10765ada0eb882061fab4e21967188248736791b",
+  "pairSha256": "75c727f8d76eb209b311ba537566f781a161a54fb2fd00b1c2fcb3ff793c6f88",
+  "placementSha256": "16273cd0e94d7cbc969f3be0e157d2fbabee2bd3be2adf09bd9f9d16704387df",
+  "pavingSha256": "fd7989b251ec5f864b121732377a49e57eded49e17137fb06896ca5e0b71f2c1",
+  "signedGeometrySha256": "03eab2d9541a68d1e0596a24b01039cbb9310aab08888bbf7c37797596e2c4cb",
+  "geometrySha256": "7db935f484028237e65f299ca8fcdb8d870bc5d1b55c9d0740f0226f4c28c7fa",
+  "fullColumns": 58,
+  "pavers": 3,
+  "queueRevision": 1208,
+  "queueSha256": "f667ef34575b8a419ed0acadebf92c82c5c26f8f7f4f4fe40aee56064c7051b8",
+  "reviewSha256": "d8e81c780b07196cabd0fe73b8278427db066cff86f9374a9a56173508adec79",
+  "candidateManifestSha256": "336d05fdb00587f712a2a1f6a5011d6e07b7796d11baf669fc25af55680cf04a",
+  "baseManifestSha256": "4fd4c77efc20a43fe1db84cf4133bd1e0650d588babc68f21c7e83080931f554",
+  "priorA": {
+    "settlementName": "Moonbridge",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:198:159",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "origin": [
+      152385,
+      10,
+      122585
+    ],
+    "pins": {
+      "pair.json": "69d3dc2a93cb36f96a8e60e63558d857009833211366e0ff091ead35f5278edd",
+      "report.json": "422498672f7e286750229891776928355854b7bbbeb93418507297fee0ea988c",
+      "native-report.json": "942ec59ff55bfa7fa96c47185dda3d02f52594157e153f7b9d0751d0ca0ca27a",
+      "job-ready-receipt.json": "1ec0a139a49f85ea703093a3888202a045fc0fc2ae4e5503e1a6250b272f045a"
+    }
+  },
+  "rootGoSource": "supplied by Root",
+  "liveQueueReadLocally": false,
+  "priorAReplayed": false,
+  "classification": "town",
+  "biome": "enchanted-forest",
+  "siteName": "Rowancross",
+  "occupation": "seed-sorter",
+  "service": "seed-sorting",
+  "handoff": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:medium:002",
+    "sourceVersion": "949fd19cb5b2cbb6e21bd0c43a83e8fc1fc497372bc5a2dbc97a9823efefdbd9",
+    "point": [
+      13561,
+      11,
+      9548
+    ],
+    "cycle": 1
+  },
+  "workerStops": 46,
+  "visitorStops": 21,
+  "roadPavers": [
+    {
+      "at": [
+        13561,
+        9,
+        9534
+      ],
+      "prior": 1,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    },
+    {
+      "at": [
+        13560,
+        9,
+        9534
+      ],
+      "prior": 1,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    },
+    {
+      "at": [
+        13559,
+        9,
+        9534
+      ],
+      "prior": 1,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    }
+  ],
+  "warmColdLedgerSha256": "7ac69370e276811340abe966241164255c9bd21bed637ea83b2ce0e336b8ccae",
+  "warmColdWorkdaySha256": "48177cf0a4827338ab1f7eae9ae5f53c4d1097b5df40c2489d59adc533802e35",
+  "coldReadyMs": 9229.291873999988,
+  "coldOrigin": "ECONNREFUSED",
+  "settingSave": "World edits verified and saved",
+  "qualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:22403:17:12",
+      "seed": 22403,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "16273cd0e94d7cbc969f3be0e157d2fbabee2bd3be2adf09bd9f9d16704387df",
+      "pavedStageSha256": "fd7989b251ec5f864b121732377a49e57eded49e17137fb06896ca5e0b71f2c1"
+    },
+    {
+      "phase": "cold",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:22403:17:12",
+      "seed": 22403,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "16273cd0e94d7cbc969f3be0e157d2fbabee2bd3be2adf09bd9f9d16704387df",
+      "pavedStageSha256": "fd7989b251ec5f864b121732377a49e57eded49e17137fb06896ca5e0b71f2c1"
+    }
+  ],
+  "healthChecks": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "reportSha256": "af7f7b69f04ce9708e8eee55a25167a097d665d6683462b4c7e6b19336eda5b0",
+  "visitAuditSha256": "e9abbdc43357054bcc0987acc04191ffae6da69ff68b1701ca91655b5b86eff9",
+  "physicalCells": 4652,
+  "roof": 1111,
+  "strictRegionCount": 16,
+  "screenshots": {
+    "warm-exterior-0.png": "068160f4651535073a7939334f25ea278ad31795e0aaa82d4fd6335a1d269132",
+    "warm-exterior-1.png": "ad090772fe3b012964ae4161c5984f267b1436162896539267350e900d2fb836",
+    "signed-road.png": "db225021e0e831e0911c4968b5106c124cbdb06db9d772f0a7292d40301ba9b8",
+    "counter-scene.png": "348e6acfcdcd0e1ba2727d0881bc6de82f81d64e47b5e717c15928983b752a75",
+    "counter.png": "8929824b7acb652c8dabbd1aab10cbab12d2673a451115dc877ce93d55d1b407",
+    "confirmed.png": "fc63108aa27f2614bbdc173ba8821bee3d7a7735a4339ca8522c850c5ad4ab44",
+    "saved.png": "caae1b553bf532e2039b766a13fbc443f48e232d44cdbd3bac8543bceb3659a6",
+    "cold-counter-scene.png": "cba1c2da4f766170d2cea90beaf5ac8b51cbfc68d5ad8cf61c82130f27ddb3bf",
+    "cold-counter.png": "0c6bd613d06c59f6a56a0a19403a21c9d52604233bd132712bc4bc0b8cf9dd9c"
+  },
+  "receiptChecksSha256": "61b1f6151894925781777143faea9d8902946e0e33c7df6b9591ae9b471cb05a",
+  "installedB": true,
+  "rootReviewPending": true,
+  "admitted": false,
+  "poolCredit": false
+}

@@ -1,0 +1,14 @@
+{
+  "stage": "/workspace/Workshop622/stage-mine02",
+  "runner": "tests/lane06-material-622.mjs",
+  "runnerSha256": "ee2d319f31327a266671a51c46032ad02c1b3a463026c74a0a91de97bc982c9d",
+  "manifestSha256": "2cd1f7e9223b0390ef2ad1107626da3410da38f54caed54ce62af2f5e8075df6",
+  "dynamicDependencies": {
+    "grants.json": "463295978fc1fdcc12dadcbf8ee9e35aad93e9e724eb8c07dbb9ae7695b22ddb",
+    "stage.json": "dff27be671e588dffa3cffd48e8e7d1aa67df9b5d184e92a22cd22d48f03336a",
+    "candidate/decision.json": "1febff023c3cffdabcd75c798cdb06ce5b5e890dbfa4128b5e5ec8f13c792c9b"
+  },
+  "modules": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules",
+  "chromium": "/usr/bin/chromium",
+  "playwright": "1.62.1"
+}

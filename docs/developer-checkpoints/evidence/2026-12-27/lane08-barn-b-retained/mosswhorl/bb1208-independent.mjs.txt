@@ -1,0 +1,96 @@
+// Offline verifier. Root GO is a supplied pin, not a live owner-queue observation.
+import assert from 'node:assert/strict';
+import {readFileSync as read} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {checkColdCustody} from './bb1208/tests/helpers/civ-prestige-cold-custody-observed.mjs';
+import {nativeOwnerGeometry} from './bb1208/tools/civilization/prestige-owner-claims.mjs';
+import {openVillagePlacementStage} from './bb1208/src/civilization/placement-stage.mjs';
+import {originalSeedSorting} from './bb1208/src/civilization/original-seed-sorting.mjs';
+import {originalInventoryInspections} from './bb1208/src/civilization/original-inventory-inspection.mjs';
+import {saveFingerprint} from './bb1208/src/persistence.mjs';
+import {routePosition} from './bb1208/src/civilization/workplace-citizen.mjs';
+const eq=assert.deepEqual,k=process.argv[2],seed=k==='mosswhorl';
+assert(seed||k==='glimmerroot');
+const bytes=f=>read(new URL(f,import.meta.url)),sha=b=>createHash('sha256').update(Buffer.isBuffer(b)||typeof b==='string'?b:JSON.stringify(b)).digest('hex');
+const input=f=>bytes('bb1208-input-'+k+'/'+f+'.json'),j=f=>JSON.parse(input(f)),live=f=>bytes('bb1208-live-'+k+'/'+f+'.json');
+eq(sha(input('root-go')),seed?'f9be816fcb1864585e85f9e4f0122f4dc9605c1f76f7e6ed03890dbaf4430171':'d5c5565b46bc1b1122ce899e05429956cd5e8ef1c3736f2c14334c917d9c9def');
+for(const f of ['access','camera','contract','geometry','native','original-source','pair','role','summary'])assert(input(f).equals(bytes('ba1200-handoff/'+k+'/'+f+'.json')),f);
+const g=j('root-go'),p=j('pair'),a=j('access'),role=j('role'),geom=j('geometry'),camera=j('camera'),contract=j('contract'),bp=j('original-source'),src=j('role-source');
+const {scope,placement,paving}=p,{stage}=openVillagePlacementStage(paving,scope),{plots,road}=stage,[plot]=plots;
+eq(scope,g.scope);assert(scope.seed!==g.priorA.scope.seed);
+eq(plots,[{canonicalId:g.canonicalId,sourceVersion:g.version,origin:g.origin,turns:g.turns}]);
+eq([sha(placement),sha(paving),sha(bp),sha(contract),sha(role)],[g.placementSha256,g.pavingSha256,g.version,g.contractSha256,g.roleSha256]);
+for(const f of ['access','native','camera','pair','geometry'])eq(sha(input(f)),g[(f==='geometry'?'geometryFile':f)+'Sha256']);
+eq([src.source,src.version,src.contract,src.role],[g.canonicalId,g.version,g.contractSha256,role]);
+eq(role,(seed?originalSeedSorting:originalInventoryInspections).find(x=>x.canonicalId===g.canonicalId));
+const signed=nativeOwnerGeometry(p,contract,j('native').results[0].accepted.institutionRoad.course);
+const geoHash=x=>sha([JSON.stringify([x.owner,x.version,x.seed,x.origin]),x.site,x.dimensions,x.turns,x.road,x.placementSha256,x.pavingSha256]);
+eq(geom.signed,signed);eq(geoHash(signed),g.signedGeometrySha256);eq(geoHash(geom.geometry),g.geometrySha256);
+eq({...geom.geometry,road:signed.road},signed);
+eq([geom.extraPavers,geom.pavers,a.road.pavers,road.length],[0,road,road,g.pavers]);
+const xz=([x,,z])=>Math.floor(x)+','+Math.floor(z),pos=({x,feet,z})=>[x,feet,z],route=a.worker.route,point=a.worker.publicCell;
+const cols=new Set(geom.geometry.road.map(xz));eq(cols.size,g.fullColumns);eq(cols.size,geom.geometry.road.length);
+const plus=v=>v.map((x,i)=>x+plot.origin[i]);eq(point,plus(role.publicCell));eq(route,role.routeOffset.map(plus));
+for(const cell of [...signed.road,...route,...a.customer.course.map(pos),...a.publicApproach.course.map(pos)])assert(cols.has(xz(cell)),JSON.stringify(cell));
+const r=JSON.parse(live('report')),c=r.cold,expected=[sha(placement),sha(paving)],id=g.workerId;
+eq(r.rootGo,g);eq([r.runnerSha256,r.manifestSha256,r.nativeSummarySha256],[sha(bytes('bb1208-shell/bb1208-'+k+'.mjs')),g.candidateManifestSha256,sha(input('summary'))]);
+eq([r.source,r.sourceVersion,r.sourceContractSha256,r.pairSha256,r.nativeReportSha256,r.geometrySha256],[g.canonicalId,g.version,g.contractSha256,g.pairSha256,g.nativeSha256,g.geometrySha256]);
+eq([r.scope,r.plot,r.role,r.workerRoute,r.workerId,r.expected,r.approvedRoad],[scope,plot,role,route,id,expected,road]);
+eq([r.verified,r.installedFunctional,r.errors,r.poolCredit,r.admitted,r.qualificationEnv,r.saved,r.finalStoppedCheck],[true,true,[],false,false,'1','World edits verified and saved','ECONNREFUSED']);assert(!r.failure);
+const audit=live('visit-audit');eq(sha(audit),r.visitAuditSha256);await checkColdCustody(r.custody,JSON.parse(audit));
+eq(r.boots.map(x=>x.phase),['warm','cold']);eq(r.prestigeQualification.length,2);
+for(const [i,b] of r.boots.entries()){
+ const q=r.prestigeQualification[i];
+ eq([b.offline,b.fromServiceWorker,b.originStopped,q.phase,q.active,q.naturalBirthAllowed,q.seed,q.site,q.generator,q.placementSha256,q.pavedStageSha256],[true,true,!!i,b.phase,true,false,scope.seed,scope.site,scope.generator,...expected]);
+}
+eq(r.coldReadyMs,r.boots[1].readyMs);assert(r.coldReadyMs>0&&r.coldReadyMs<30000);
+eq(r.coldCache,r.warmCache);eq(r.coldCache.online,false);
+const manifest=bytes('bb1208-shell/nonblock-stage-assets.json'),assets=JSON.parse(manifest).assets;
+eq(sha(manifest),g.candidateManifestSha256);
+for(const asset of ['./','./src/main.mjs','./src/civilization/original-seed-sorting.mjs','./src/civilization/original-inventory-inspection.mjs','./src/civilization/desert-village-workplaces.mjs','./src/civilization/workplace-citizen.mjs','./src/civilization/prestige-qualification-ecology.mjs','./src/terrain-mesh-composition.mjs','./assets/civilization/ordinary-desert-production/services/'+g.version+'.json.gz']){
+ assert(assets[asset]);eq(r.warmCache.entries[asset],assets[asset]);
+}
+for(const h of r.healthChecks){assert(!h.incident&&!h.pose.creative);eq([h.health,h.online,h.qualified,h.lease,h.faults,h.pose.seed],[100,false,true,true,[],scope.seed]);}
+let at=-1;for(const tag of ['warm-ready','standing-on-road','walk-to-visitor-cell','before-confirm','after-handoff','settings-saved','cold-ready','cold-worker']){
+ at=r.healthChecks.findIndex((h,i)=>i>at&&h.tag===tag&&h.phase===(tag.startsWith('cold')?'cold':'warm'));assert(at>=0,tag);
+}
+const o=r.warmOwners;eq(c.owners,o);eq(o.receipt,{placementSha256:expected[0],pavedStageSha256:expected[1],plots});eq(o.road,road.map(()=>71));
+const base=JSON.parse(stage.staged.base[0]);base.edits.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3]);
+for(const [key,v] of Object.entries(stage.staged))eq(o.banks[key],sha(key==='base'?base:v));
+eq(o.fixtures.length,role.fixtures.length);
+for(const f of role.fixtures){const z=o.fixtures.find(x=>JSON.stringify(x.at)===JSON.stringify(plus(f.at)));eq(z.id,f.block??f.numericId);if(f.numericId!==undefined)eq([z.asset,z.facing],[f.asset,f.orientation]);}
+eq(r.warmGeometry,r.coldGeometry);eq([r.warmGeometry.sha256,r.warmGeometry.pavers,r.warmGeometry.expected],[camera.occupancy.mountedIdsSha256,road,expected]);
+assert(!r.customerWalk.blocked);eq(r.customerWalk.completed.map(x=>x.point),a.customer.course.map(({x,feet,z})=>[x+.5,feet,z+.5]));
+const w=seed?r.seedWorkday:r.inspectionWorkday,cycle=w.completedCycles,offer=r.beforeHandoff.duty.offer;
+assert(Number.isInteger(cycle)&&cycle>=1&&w.actor.grounded);eq([w.id,w.restored,w.placementRevision,w.registrationRevision],[id,false,1,1]);
+assert(Math.hypot(...w.actor.position.map((x,i)=>x-route.at(-1)[i]))<.19);
+eq(r.nativeWorkers,[{contract:role,route,publicCell:point}]);
+for(const station of role.seedStations??role.inspectionStations){
+ const m=r.closestStations[station.waypoint],target=route[station.waypoint];
+ eq([m.fixture,m.waypoint,m.label,m.point],[station.fixture,station.waypoint,station.label,target]);
+ assert(Math.abs(m.distance-Math.hypot(...m.position.map((v,i)=>v-target[i])))<1e-10);
+ assert(m.distance<.5,'Missing close station observation');
+}
+for(const {pose:v} of [r.beforeHandoff,r.afterHandoff]){
+ eq([Math.floor(v.x),Math.round(v.feet),Math.floor(v.z)],point);assert(v.onGround&&!v.creative);
+}
+const handoff={canonicalId:g.canonicalId,sourceVersion:g.version,point,cycle};
+eq(r.handoff,handoff);eq([offer.canonicalId,offer.sourceVersion,offer.point,offer.cycle,offer.label,offer.service],[g.canonicalId,g.version,point,cycle,role.building,seed?'seed-sorting':'inventory-inspection']);
+eq(r.confirmationMessage,(seed?'You confirm the seed sorting with the worker at ':'You acknowledge the '+role.recordKind+' record with the clerk at ')+role.building+'.');
+assert(!r.beforeHandoff.duty.handoff&&r.beforeHandoff.confirmationVisible&&!r.afterHandoff.duty.offer&&!r.afterHandoff.confirmationVisible);
+for(const s of [r.beforeHandoff,r.afterHandoff,c.snapshot])eq([s.worker.id,s.acceptance.citizens,s.acceptance.tradeAvailable],[id,[id],false]);
+for(const h of [r.afterHandoff.duty.handoff,c.handoff,c.snapshot.duty.handoff])eq(h,handoff);
+eq([c.originState,c.worker.id,c.worker.restored,c.worker.actor.grounded,c.snapshot.acceptance.phase,c.offline,c.glError,c.contextLost],['ECONNREFUSED',id,true,true,'reopened',true,0,false]);
+assert(c.worker.completedCycles>=cycle);
+for(const f of ['ledger','workday']){assert(live(f).equals(live('cold-'+f)));eq([r[f+'Sha256'],c[f+'Sha256']],[sha(live(f)),sha(live(f))]);}
+eq(r.ledgerBeforeSha256,sha(live('ledger')));eq(JSON.parse(live('ledger')).receipts.map(x=>x.request.source),['civ:placement','civ:road']);
+for(const [i,t] of JSON.parse(live('ledger')).receipts.entries()){
+ const evidence={...scope,digest:expected[i],...(i?{kind:'road'}:{})},claim=scope.site+(i?':road':'');
+ eq([t.revision,t.claim,t.request.actorId,t.request.attemptId,t.request.expectedRevision,JSON.parse(t.request.evidence)],[i+1,claim,'civ-builder',claim,i,evidence]);
+ eq(JSON.parse(t.outcome),i?evidence:{reference:t.request.evidence,placements:plots});
+}
+const {payload,checksum}=JSON.parse(live('workday')),d=JSON.parse(payload);eq(saveFingerprint(payload),checksum);
+eq([d.id,d.placement,d.handoff,d.movement],[id,expected[0],handoff,r.savedMovement]);assert(d.movement.completedCycles>=cycle&&routePosition(d.movement,route[0],[route.slice(1),route.slice(0,-1).reverse()]));
+if(!seed){const [inspected,recorded]=role.inspectionStations.map(x=>role.fixtures[x.fixture].at),record=cycle=>({kind:role.recordKind,inspected,recorded,cycle});
+ eq(offer.record,record(cycle));eq(r.beforeHandoff.duty.record,offer.record);eq(d.inspection,record(d.movement.completedCycles));eq(c.snapshot.duty.record,record(c.snapshot.worker.completedCycles));}
+console.log(JSON.stringify({ok:true,source:g.canonicalId,version:g.version,head:g.head,scope,workerId:id,cycle,fullColumns:cols.size,pavers:road.length,visitorStops:r.customerWalk.completed.length,healthChecks:r.healthChecks.length,coldReadyMs:r.coldReadyMs,geometrySha256:g.geometrySha256,pairSha256:g.pairSha256,reportSha256:sha(live('report')),visitAuditSha256:sha(audit),workdaySha256:r.workdaySha256,ledgerSha256:r.ledgerSha256,ownerAuthority:'supplied Root GO',liveQueueChecked:false,poolCredit:false},null,2));

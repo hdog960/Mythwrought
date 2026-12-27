@@ -1,0 +1,46 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 623,
+  "status": "pending-canonical-review",
+  "candidateVersions": 2,
+  "entries": [
+    {
+      "canonicalId": "r1:farm-barn:enchanted-forest:medium:002",
+      "sourceVersion": "949fd19cb5b2cbb6e21bd0c43a83e8fc1fc497372bc5a2dbc97a9823efefdbd9",
+      "biome": "enchanted-forest",
+      "source": {
+        "path": "src/building-pool/builder-b-hearths/session33-services.mjs",
+        "blob": "825941a760a6ffd8be4ac8ca8053eb1c8e6c206f"
+      },
+      "role": "seed-sorter",
+      "classes": [
+        "town"
+      ],
+      "turns": 0,
+      "native": "sha256:3a66a7bc4808530ed4306d4c10765ada0eb882061fab4e21967188248736791b#r1:farm-barn:enchanted-forest:medium:002",
+      "functional": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "originalVisual": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "placementContractSha256": "b6c8421f924c7076c5a3a25dee655fbe1053261734cf0edcc00bbd5676506534"
+    },
+    {
+      "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+      "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+      "biome": "enchanted-forest",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/m2l-regional-source.mjs",
+        "blob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad"
+      },
+      "role": "inventory-clerk",
+      "classes": [
+        "town"
+      ],
+      "turns": 0,
+      "native": "sha256:98d0926f8c12f7281777a0a9c4a3fe08f4475a93b22de8414f5ea45113c46c0b#r1:farm-barn:enchanted-forest:large:002",
+      "functional": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "originalVisual": "sha256:0000000000000000000000000000000000000000000000000000000000000000#pending-installed-run",
+      "placementContractSha256": "1bba758dfc2fb455349b1ff8891235cda913aa508eb4683f4e3cc18d2fcc76cd"
+    }
+  ]
+}
