@@ -1,0 +1,82 @@
+{
+  "browserDependencies": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "ce1ff960ce428a4a88b1b1c38516bdf1954a57fc24036161b7a0d8d0f8aec511"
+  },
+  "schema": "mythwrought.pet-shop-B-visual-log.v1",
+  "source": "r2:pet-shop:snow:small:01",
+  "version": "ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19",
+  "contract": "ecf74b93204eadbf470ba0c86fd414fd7c635856e905797008475c6e99550cb6",
+  "scope": {
+    "site": "civ:surface-v1:-1828312652:-1:3",
+    "seed": -1828312652,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "role": "shopkeeper",
+  "ware": "artifice:material:livestock-feed",
+  "pins": {
+    "pair": "21aec1648bb93722e68af4819b527ccc75a36449c87b44b9da643effe4f29157",
+    "native": "2202b2f6cca30553ef4655e4fbcd8735060d585e842403857d6c233d055f054f",
+    "manifest": "cd45dc5ef8cc2e91cfa03bd2402757dea5a5ad8353654e498be221139bf28734",
+    "report": "095fc188bd08033f8d2149b1ab49f2c7df3527b41507a398855b15ffe5c81e42",
+    "ledger": "f5330582de0ee2a5d17dbcf1bb945119154a1587b68fe7c9bd376b325aefc605",
+    "workdays": "dabf0690519e0c86a55bb98d70c9400a5a25ebbb1c870ed72442a496a025d8ad",
+    "coldAudit": "52f139a9f512e8ae518817e7554e708ba9f718eb98dd67b29d2f304cec75dde8",
+    "front": "0df588948cbf096e5084d045c2b508a1cb9b8420b26a75d41a37395bd4929ef9",
+    "counter": "16ff2f2489abd720bc51bbc03238e040cfa6aa6ad27d6ea839023f23b84ce5bf",
+    "coldCounter": "350de3cc2fb82e6d6c6585b4f45dacdf6376ecdbba0cd518ce4bf69ef2bf3302"
+  },
+  "scriptSha256": "9f9c0d51a8ffebf64f526a00c723a55dcb9de3c400dbdaaeda46968c3a58e754",
+  "jobReceiptSha256": "2a87dc530e107cd5baae4da8d412f1e5ead831b22ced19233d1667459533916e",
+  "origin": "http://127.0.0.1:35831",
+  "copyHistorySha256": "61ea347ce0f39b1069e3bc22d2620dd774e583bed42b0901a5ae71ec778cbf60",
+  "placement": {
+    "placementSha256": "f3e1eb4165a7a50946a2036c03589856046dcd84d5668b4317841c646f746cf5",
+    "pavedStageSha256": "546cd7b3b6133d84e3e0883b91e3bdac64689762ad9dedf3bcdad245edd805c5",
+    "plots": [
+      {
+        "canonicalId": "r2:pet-shop:snow:small:01",
+        "sourceVersion": "ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19",
+        "origin": [
+          -479,
+          9,
+          2656
+        ],
+        "turns": 0
+      }
+    ]
+  },
+  "setup": "Separate copy of closed proof profile, stock camera on real terrain, no role interaction",
+  "naturalSpawn": false,
+  "admitted": false,
+  "passed": true,
+  "errors": [],
+  "launches": [
+    {
+      "name": "visual-only",
+      "before": "ECONNREFUSED",
+      "start": 1798379752777,
+      "fromServiceWorker": true,
+      "documentSha256": "dd1df296d08df9c49f5d9f64e62e23ad5bc2d9bac0d0fd2a807c229e20cbc9c6",
+      "ecology": {
+        "active": true,
+        "naturalBirthAllowed": false,
+        "site": "civ:surface-v1:-1828312652:-1:3",
+        "seed": -1828312652,
+        "generator": "mythwrought-world-ascension-v120",
+        "placementSha256": "f3e1eb4165a7a50946a2036c03589856046dcd84d5668b4317841c646f746cf5",
+        "pavedStageSha256": "546cd7b3b6133d84e3e0883b91e3bdac64689762ad9dedf3bcdad245edd805c5"
+      },
+      "offline": true,
+      "ledgerSha256": "f5330582de0ee2a5d17dbcf1bb945119154a1587b68fe7c9bd376b325aefc605",
+      "endedOffline": true,
+      "closed": 1798379912959,
+      "after": "ECONNREFUSED"
+    }
+  ],
+  "files": {},
+  "elapsedSeconds": 166.622,
+  "phase": "complete broad owner union verified in separate visual-only observation"
+}

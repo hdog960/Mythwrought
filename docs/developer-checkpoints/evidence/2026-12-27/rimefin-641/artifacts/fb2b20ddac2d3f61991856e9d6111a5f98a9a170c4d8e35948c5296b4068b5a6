@@ -1,0 +1,702 @@
+{
+  "ownerProof": {
+    "authHead": "bf7acb6c7a9e2ab123b943195e8e662315b1fc78",
+    "revision": 1261,
+    "parentSha256": "440684d336523afa5ca104cf4576ea0f539c94677c0207b399f754da61a57cfd",
+    "claimSha256": "fcb0a717a046c3e16d9de3031acb6604b7813b86184bac843b13ff9b9f430e2e",
+    "selfProof": {
+      "queueRevision": 1261,
+      "snapshotSha256": "447ef183653fd07ff76619abce34779acd9fd6ce3e695aa2324f07e1bf289be2",
+      "archiveSha256": "2ef32ce30ba64157cbd934b11baa6a28bc3516078c6d35e5380ae5b6b2c24b53",
+      "geometrySha256": "ddeda08ead7a985da7f364ac5841039dc27c62abdf7695cbd9653fcb1c6d8b60",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [
+        {
+          "owner": "r2:pet-shop:snow:small:01",
+          "version": "ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19",
+          "origin": [
+            349,
+            8,
+            -1095
+          ],
+          "turns": 0,
+          "pairSha256": "9127aa31d79323664556ff9109b85cade609d5f4396172a7470aea11e711cf3e"
+        }
+      ],
+      "hints": [],
+      "grantsPlacementAuthority": false,
+      "self": {
+        "claimSha256": "fcb0a717a046c3e16d9de3031acb6604b7813b86184bac843b13ff9b9f430e2e",
+        "receiptSha256": "440684d336523afa5ca104cf4576ea0f539c94677c0207b399f754da61a57cfd",
+        "pairSha256": "9127aa31d79323664556ff9109b85cade609d5f4396172a7470aea11e711cf3e",
+        "nativeReportSha256": "fe4266a7a908a15d7737c442e2564f7c25466cfb9fdc140b3b3d70131b99a619",
+        "footprintSha256": "e8fe3f6612fcf3678f901ba7f01ef3337e3b53be8f14abfccb6e54fd973c10f5",
+        "pairRoadSha256": "d8a5d845c0e94ecb02656305e6087aaac646071824594ead8bd0b439cf559440",
+        "roadSha256": "67c74fe35cd03e6a445f4fdd734282577c9c56943ef95edaac665eb08a128945"
+      },
+      "candidate": {
+        "owner": "r2:pet-shop:snow:small:01",
+        "version": "ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19",
+        "seed": 1518278573,
+        "site": "civ:surface-v1:1518278573:0:-2",
+        "origin": [
+          349,
+          8,
+          -1095
+        ],
+        "turns": 0,
+        "dimensions": [
+          50,
+          10,
+          48
+        ],
+        "road": [
+          [
+            371,
+            7,
+            -1099
+          ],
+          [
+            370,
+            7,
+            -1099
+          ],
+          [
+            372,
+            8,
+            -1099
+          ],
+          [
+            369,
+            8,
+            -1099
+          ],
+          [
+            368,
+            9,
+            -1099
+          ]
+        ],
+        "placementSha256": "5b6f2ba9d20aa3e40750d41da49a57058612cbb14357ceb74262b58d96ddcc2e",
+        "pavingSha256": "c7746f56989d64910ea2f3d312e762bd347d6cb46a7949f2b80dedf5c574ea18"
+      }
+    },
+    "seats": [
+      [
+        395,
+        9,
+        -1046
+      ],
+      [
+        398,
+        8,
+        -1099
+      ]
+    ],
+    "full": {
+      "queueRevision": 1261,
+      "snapshotSha256": "447ef183653fd07ff76619abce34779acd9fd6ce3e695aa2324f07e1bf289be2",
+      "archiveSha256": "2ef32ce30ba64157cbd934b11baa6a28bc3516078c6d35e5380ae5b6b2c24b53",
+      "geometrySha256": "9aa7be3e0624fe30734d335dad9d755028e4739019b9e7a9ea21e36693aad658",
+      "state": "owner-overlap",
+      "advanced": false,
+      "conflicts": [
+        {
+          "owner": "r2:pet-shop:snow:small:01",
+          "version": "ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19",
+          "origin": [
+            349,
+            8,
+            -1095
+          ],
+          "turns": 0,
+          "pairSha256": "9127aa31d79323664556ff9109b85cade609d5f4396172a7470aea11e711cf3e",
+          "reason": "road-road",
+          "at": [
+            371,
+            7,
+            -1099
+          ]
+        },
+        {
+          "owner": "r2:pet-shop:snow:small:01",
+          "version": "ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19",
+          "origin": [
+            349,
+            8,
+            -1095
+          ],
+          "turns": 0,
+          "pairSha256": "9127aa31d79323664556ff9109b85cade609d5f4396172a7470aea11e711cf3e",
+          "reason": "plot-plot"
+        }
+      ],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "others": {
+      "queueRevision": 1261,
+      "snapshotSha256": "a141ec35180dbe8fc530b8074d28f23b82c5a6823a9415e6a94e10b1d8f8cd55",
+      "archiveSha256": "5186f09a6389e22b6498add8f1c0c270f208e0ff022de6ec012aeea87bd8c2f6",
+      "geometrySha256": "9aa7be3e0624fe30734d335dad9d755028e4739019b9e7a9ea21e36693aad658",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "source": "raw owner snapshot and owner-pair export",
+    "queueFileUsed": false
+  },
+  "rolePins": [
+    "00069da7d83b190d09a90b3de0102644dd125679d861198314b248c6b4d912dd",
+    "e55d6c59b79a84662f732e5793e557cda9c1060be216620a5503e9384d046363",
+    "5ae18f07b8010910c1ef53cadde338e0d437867a69ce43c473c4ba4a97296af8",
+    "03f9be61c509dcde5484c216ba955d8f697f527bc1519d4fc94ff579e30e41d6"
+  ],
+  "currentOwnerSha256": "447ef183653fd07ff76619abce34779acd9fd6ce3e695aa2324f07e1bf289be2",
+  "authorizationSha256": "5c78b8b71bac760c8170cdaeffc6cc7c06e03306733a594f0c45a4ff7a7ba09b",
+  "playerWitness": {
+    "health": 100,
+    "elapsed": 4.10840000000004
+  },
+  "initialHealth": {
+    "measured": true,
+    "health": 100,
+    "elapsed": 0.12170000000000074,
+    "authority": "canonical",
+    "reads": 1,
+    "ms": 7
+  },
+  "finalHealth": {
+    "measured": true,
+    "health": 100,
+    "elapsed": 4.10840000000004,
+    "authority": "canonical",
+    "reads": 1,
+    "ms": 6
+  },
+  "schema": "mythwrought.retained-shop-visual-supplement.v1",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:0:-2",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:pet-shop:snow:small:01",
+    "sourceVersion": "ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19",
+    "origin": [
+      349,
+      8,
+      -1095
+    ],
+    "turns": 0
+  },
+  "pairSha256": "9127aa31d79323664556ff9109b85cade609d5f4396172a7470aea11e711cf3e",
+  "nativeReportSha256": "fe4266a7a908a15d7737c442e2564f7c25466cfb9fdc140b3b3d70131b99a619",
+  "manifestSha256": "cd45dc5ef8cc2e91cfa03bd2402757dea5a5ad8353654e498be221139bf28734",
+  "priorJobReportSha256": "00069da7d83b190d09a90b3de0102644dd125679d861198314b248c6b4d912dd",
+  "visualReportSha256": "3b036d2d25d00a927f72e4b785da9b0c6e600d9cafa25902b60c26097ad8e113",
+  "initial": {
+    "storage": [],
+    "held": {
+      "receipt": {
+        "placementSha256": "5b6f2ba9d20aa3e40750d41da49a57058612cbb14357ceb74262b58d96ddcc2e",
+        "pavedStageSha256": "c7746f56989d64910ea2f3d312e762bd347d6cb46a7949f2b80dedf5c574ea18",
+        "plots": [
+          {
+            "canonicalId": "r2:pet-shop:snow:small:01",
+            "sourceVersion": "ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19",
+            "origin": [
+              349,
+              8,
+              -1095
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "physical": [
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            364,
+            10,
+            -1087
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2,
+          "anchor": [
+            364,
+            10,
+            -1087
+          ]
+        },
+        {
+          "at": [
+            383,
+            10,
+            -1087
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 1,
+          "anchor": [
+            383,
+            10,
+            -1087
+          ]
+        },
+        {
+          "at": [
+            357,
+            10,
+            -1065
+          ],
+          "numericId": 172,
+          "orientation": 0
+        },
+        {
+          "at": [
+            365,
+            10,
+            -1062
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            382,
+            10,
+            -1061
+          ],
+          "numericId": 172,
+          "orientation": 0
+        },
+        {
+          "at": [
+            375,
+            10,
+            -1060
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            372,
+            10,
+            -1086
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            359,
+            10,
+            -1076
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            379,
+            10,
+            -1072
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            361,
+            10,
+            -1068
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            361,
+            10,
+            -1059
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            378,
+            10,
+            -1056
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            372,
+            10,
+            -1090
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        },
+        {
+          "at": [
+            372,
+            11,
+            -1090
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        },
+        {
+          "at": [
+            373,
+            10,
+            -1090
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        },
+        {
+          "at": [
+            373,
+            11,
+            -1090
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        }
+      ],
+      "owners": {
+        "base": "0a75f676ff6618fc829ed6610288122f02f8fe1c05bfc0379c723e8b6c1ecf3d",
+        "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+        "pack2": "642a7f892b54cefe86502844c66ca9393b0e003eada1cf00505ca8257b0278d4",
+        "manual14": "dc846e5efea6da886d7b320309c6490cb7145c1d5c34a65c9979b8e82f9878d3",
+        "pack5": "6ada9763745768a3a85adcf8c054834b4de91d68197256b23368dd4ba240285a",
+        "pack3": "58550cb0011592af938bc2525b0a947a569fe7c426cb1db6d96634d89f84c1c1"
+      }
+    }
+  },
+  "after": {
+    "storage": [],
+    "held": {
+      "receipt": {
+        "placementSha256": "5b6f2ba9d20aa3e40750d41da49a57058612cbb14357ceb74262b58d96ddcc2e",
+        "pavedStageSha256": "c7746f56989d64910ea2f3d312e762bd347d6cb46a7949f2b80dedf5c574ea18",
+        "plots": [
+          {
+            "canonicalId": "r2:pet-shop:snow:small:01",
+            "sourceVersion": "ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19",
+            "origin": [
+              349,
+              8,
+              -1095
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "physical": [
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            364,
+            10,
+            -1087
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 2,
+          "anchor": [
+            364,
+            10,
+            -1087
+          ]
+        },
+        {
+          "at": [
+            383,
+            10,
+            -1087
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 1,
+          "anchor": [
+            383,
+            10,
+            -1087
+          ]
+        },
+        {
+          "at": [
+            357,
+            10,
+            -1065
+          ],
+          "numericId": 172,
+          "orientation": 0
+        },
+        {
+          "at": [
+            365,
+            10,
+            -1062
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            382,
+            10,
+            -1061
+          ],
+          "numericId": 172,
+          "orientation": 0
+        },
+        {
+          "at": [
+            375,
+            10,
+            -1060
+          ],
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            372,
+            10,
+            -1086
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            359,
+            10,
+            -1076
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            379,
+            10,
+            -1072
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            361,
+            10,
+            -1068
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            361,
+            10,
+            -1059
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            378,
+            10,
+            -1056
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            372,
+            10,
+            -1090
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        },
+        {
+          "at": [
+            372,
+            11,
+            -1090
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        },
+        {
+          "at": [
+            373,
+            10,
+            -1090
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        },
+        {
+          "at": [
+            373,
+            11,
+            -1090
+          ],
+          "pack2": true,
+          "numericId": 67,
+          "rotation": 0,
+          "open": true
+        }
+      ],
+      "owners": {
+        "base": "0a75f676ff6618fc829ed6610288122f02f8fe1c05bfc0379c723e8b6c1ecf3d",
+        "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+        "pack2": "642a7f892b54cefe86502844c66ca9393b0e003eada1cf00505ca8257b0278d4",
+        "manual14": "dc846e5efea6da886d7b320309c6490cb7145c1d5c34a65c9979b8e82f9878d3",
+        "pack5": "6ada9763745768a3a85adcf8c054834b4de91d68197256b23368dd4ba240285a",
+        "pack3": "58550cb0011592af938bc2525b0a947a569fe7c426cb1db6d96634d89f84c1c1"
+      }
+    }
+  },
+  "actualSourceOwners": [
+    "22,-66",
+    "22,-67",
+    "22,-68",
+    "22,-69",
+    "23,-66",
+    "23,-67",
+    "23,-68",
+    "23,-69",
+    "24,-66",
+    "24,-67",
+    "24,-68",
+    "24,-69"
+  ],
+  "roleReplayed": false,
+  "saveInvoked": false,
+  "tradeInvoked": false,
+  "offlineRecoveryVerified": false,
+  "candidateOnly": true,
+  "admitted": false,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:42787",
+    "profileAbsentMs": 1798380429456,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798380430190,
+        "requests": [
+          {
+            "requestId": "0524478688FD2FAB1828C595660BF071",
+            "method": "GET",
+            "url": "http://127.0.0.1:42787/preboot",
+            "ms": 1798380430207
+          },
+          {
+            "requestId": "22359726FFADFA8EA7A80E7C3856A626",
+            "method": "GET",
+            "url": "http://127.0.0.1:42787/?alpha-preview",
+            "ms": 1798380451510
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "0524478688FD2FAB1828C595660BF071",
+            "url": "http://127.0.0.1:42787/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798380430219
+          },
+          {
+            "requestId": "22359726FFADFA8EA7A80E7C3856A626",
+            "url": "http://127.0.0.1:42787/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798380451514
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:42787/preboot",
+            "ms": 1798380430227
+          },
+          {
+            "url": "http://127.0.0.1:42787/?alpha-preview",
+            "ms": 1798380451528
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:42787/preboot",
+            "ms": 1798380430196
+          },
+          {
+            "url": "http://127.0.0.1:42787/?alpha-preview",
+            "ms": 1798380451498
+          }
+        ],
+        "closedMs": 1798380566449,
+        "sessions": [
+          {
+            "name": "Session_13442854032403960",
+            "bytes": 15995,
+            "sha256": "ce0c7297bd2148d633ab88e27d2ae52c5650e706605f06b649cda8a601131f36",
+            "createdMs": 1798380432402.7302,
+            "modifiedMs": 1798380564545.3967,
+            "visits": [
+              "http://127.0.0.1:42787/preboot",
+              "http://127.0.0.1:42787/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

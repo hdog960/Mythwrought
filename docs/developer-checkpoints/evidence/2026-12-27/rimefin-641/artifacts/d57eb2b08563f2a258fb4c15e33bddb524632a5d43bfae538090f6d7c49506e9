@@ -1,0 +1,643 @@
+{
+  "browserDependencies": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "ce1ff960ce428a4a88b1b1c38516bdf1954a57fc24036161b7a0d8d0f8aec511"
+  },
+  "schema": "mythwrought.pet-shop-supplemental-feed.v1",
+  "source": "r2:pet-shop:snow:small:01",
+  "version": "ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19",
+  "contract": "ecf74b93204eadbf470ba0c86fd414fd7c635856e905797008475c6e99550cb6",
+  "scope": {
+    "site": "civ:surface-v1:-1828312652:-1:3",
+    "seed": -1828312652,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "role": "shopkeeper",
+  "ware": "artifice:material:livestock-feed",
+  "pins": {
+    "pair": "21aec1648bb93722e68af4819b527ccc75a36449c87b44b9da643effe4f29157",
+    "native": "2202b2f6cca30553ef4655e4fbcd8735060d585e842403857d6c233d055f054f",
+    "manifest": "cd45dc5ef8cc2e91cfa03bd2402757dea5a5ad8353654e498be221139bf28734",
+    "report": "095fc188bd08033f8d2149b1ab49f2c7df3527b41507a398855b15ffe5c81e42",
+    "ledger": "f5330582de0ee2a5d17dbcf1bb945119154a1587b68fe7c9bd376b325aefc605",
+    "workdays": "dabf0690519e0c86a55bb98d70c9400a5a25ebbb1c870ed72442a496a025d8ad",
+    "coldAudit": "52f139a9f512e8ae518817e7554e708ba9f718eb98dd67b29d2f304cec75dde8",
+    "front": "0df588948cbf096e5084d045c2b508a1cb9b8420b26a75d41a37395bd4929ef9",
+    "counter": "16ff2f2489abd720bc51bbc03238e040cfa6aa6ad27d6ea839023f23b84ce5bf",
+    "coldCounter": "350de3cc2fb82e6d6c6585b4f45dacdf6376ecdbba0cd518ce4bf69ef2bf3302"
+  },
+  "scriptSha256": "bc13fdb3238bd5f4d5c4191f83f671ca41972ba115fd92064b0f4f5a6cca7d42",
+  "jobReceiptSha256": "2a87dc530e107cd5baae4da8d412f1e5ead831b22ced19233d1667459533916e",
+  "origin": "http://127.0.0.1:35831",
+  "copyHistorySha256": "61ea347ce0f39b1069e3bc22d2620dd774e583bed42b0901a5ae71ec778cbf60",
+  "placement": {
+    "placementSha256": "f3e1eb4165a7a50946a2036c03589856046dcd84d5668b4317841c646f746cf5",
+    "pavedStageSha256": "546cd7b3b6133d84e3e0883b91e3bdac64689762ad9dedf3bcdad245edd805c5",
+    "plots": [
+      {
+        "canonicalId": "r2:pet-shop:snow:small:01",
+        "sourceVersion": "ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19",
+        "origin": [
+          -479,
+          9,
+          2656
+        ],
+        "turns": 0
+      }
+    ]
+  },
+  "stance": [
+    -463.15,
+    11,
+    2663.5
+  ],
+  "target": [
+    -461.5,
+    11,
+    2663.5
+  ],
+  "setup": "Separate copy of closed proof profile, stock untamed acceptance cow in public aisle, stock camera and player positioning",
+  "naturalSpawn": false,
+  "admitted": false,
+  "passed": true,
+  "errors": [],
+  "launches": [
+    {
+      "name": "feed",
+      "before": "ECONNREFUSED",
+      "start": 1798379624940,
+      "fromServiceWorker": true,
+      "documentSha256": "dd1df296d08df9c49f5d9f64e62e23ad5bc2d9bac0d0fd2a807c229e20cbc9c6",
+      "ecology": {
+        "active": true,
+        "naturalBirthAllowed": false,
+        "site": "civ:surface-v1:-1828312652:-1:3",
+        "seed": -1828312652,
+        "generator": "mythwrought-world-ascension-v120",
+        "placementSha256": "f3e1eb4165a7a50946a2036c03589856046dcd84d5668b4317841c646f746cf5",
+        "pavedStageSha256": "546cd7b3b6133d84e3e0883b91e3bdac64689762ad9dedf3bcdad245edd805c5"
+      },
+      "offline": true,
+      "ledgerSha256": "f5330582de0ee2a5d17dbcf1bb945119154a1587b68fe7c9bd376b325aefc605",
+      "pose": {
+        "x": -463.15,
+        "z": 2663.5,
+        "feet": 11.000996249999998,
+        "yaw": 1.5707963267948966,
+        "seed": -1828312652,
+        "creative": false,
+        "onGround": true
+      },
+      "feed": {
+        "bound": true,
+        "result": null,
+        "recovery": false
+      },
+      "clerk": {
+        "id": "civ:surface-v1:-1828312652:-1:3:rimefin:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": true,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-14skywk-3",
+          "position": [
+            -463.49923607256875,
+            11,
+            2665.586891291081
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "endedOffline": true,
+      "closed": 1798379703323,
+      "after": "ECONNREFUSED"
+    },
+    {
+      "name": "reopen",
+      "before": "ECONNREFUSED",
+      "start": 1798379703327,
+      "fromServiceWorker": true,
+      "documentSha256": "dd1df296d08df9c49f5d9f64e62e23ad5bc2d9bac0d0fd2a807c229e20cbc9c6",
+      "ecology": {
+        "active": true,
+        "naturalBirthAllowed": false,
+        "site": "civ:surface-v1:-1828312652:-1:3",
+        "seed": -1828312652,
+        "generator": "mythwrought-world-ascension-v120",
+        "placementSha256": "f3e1eb4165a7a50946a2036c03589856046dcd84d5668b4317841c646f746cf5",
+        "pavedStageSha256": "546cd7b3b6133d84e3e0883b91e3bdac64689762ad9dedf3bcdad245edd805c5"
+      },
+      "offline": true,
+      "ledgerSha256": "cff996797498a0d6378120317c8fd4624c0b3bc53a838fd1ad41d3a53203dc98",
+      "pose": {
+        "x": -463.15,
+        "z": 2663.5,
+        "feet": 11.000996249999998,
+        "yaw": 1.5707963267948966,
+        "seed": -1828312652,
+        "creative": false,
+        "onGround": true
+      },
+      "feed": {
+        "bound": true,
+        "result": null,
+        "recovery": false
+      },
+      "clerk": {
+        "id": "civ:surface-v1:-1828312652:-1:3:rimefin:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": true,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-14skywk-6",
+          "position": [
+            -463.49923607256875,
+            11,
+            2665.586891291081
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "endedOffline": true,
+      "closed": 1798379755506,
+      "after": "ECONNREFUSED"
+    }
+  ],
+  "files": {
+    "hungry-roster.json": "5364eb565ad109ca07331f9835216110a2f5c38d763bb9ba14e9b0e1bf59937f",
+    "feed-ledger.json": "cff996797498a0d6378120317c8fd4624c0b3bc53a838fd1ad41d3a53203dc98",
+    "fed-roster.json": "233dbc2f80fb881b046e4cfb31391599e92d7a4234c62e76981e440aad913599",
+    "fed-status.png": "affc3738f797a6ea7a24d7074cc654052578d0abee47a72fafb94c3b585a75b9",
+    "fed-cow.png": "8f142bb17daf106eeeacaf437b64554d829fccd6fd7bd2f0273538415f1dc2d3",
+    "settings-save.png": "153fa85a3b713fe7105cc61ad0cb4be8e1ff7998537dbad777564fb2ab7520d6",
+    "saved-roster.json": "fb5c1e59a6a6bd4fb545477464d3f26a27a7f3e5d10423cb204ec0fd073fe722",
+    "reopened-roster.json": "3991fc5ac73d8512c418260c9cf1f556e2cc06e68566a87b82169b89a8f29f4e",
+    "reopened-status.png": "e795ec1c797b1c1bd4fb627c764b9e593359d0fbdcd16359b1229aba6f89bd32",
+    "reopened-cow.png": "0ea74e837416b69ba690bb82f49b0d67ce54e84b677c7c07248c5e768dd121c8"
+  },
+  "elapsedSeconds": 130.633,
+  "phase": "offline reopen verified unchanged post-feed ledger, owned cow and graze",
+  "fixture": {
+    "speciesId": "cow",
+    "entityId": "mob-14skywk-4",
+    "position": [
+      -461.5,
+      11,
+      2663.5
+    ],
+    "camera": [
+      1.5707963267948966,
+      -0.3914278458885355
+    ],
+    "worldSeed": -1828312652,
+    "schema": 1
+  },
+  "untamedStatus": "40 authored species · 2 present · 2 active · 0 companions · health 100/100",
+  "tame": "Cow tamed",
+  "stay": "Cow ordered to stay",
+  "hungry": {
+    "actor": {
+      "id": "mob-14skywk-4",
+      "species": "cow",
+      "origin": [
+        -461.5,
+        11,
+        2663.5
+      ],
+      "position": [
+        -461.5,
+        11,
+        2663.5
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "state": "idle",
+      "health": 31,
+      "homeChunk": null,
+      "important": false,
+      "juvenile": false,
+      "randomState": 3957051216
+    },
+    "graze": 0,
+    "owner": "player",
+    "staying": true
+  },
+  "feed": {
+    "bound": false,
+    "result": "applied",
+    "recovery": false,
+    "status": "Livestock fed"
+  },
+  "debit": {
+    "receipt": {
+      "revision": 15,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "livestock:feed-v1",
+        "sourceRevision": "2",
+        "attemptId": "feed-24dba0ad-dc33-4998-83d0-0dc127569d53",
+        "expectedRevision": 14,
+        "evidence": "[[\"world:-1828312652:civ:surface-v1:-1828312652:-1:3\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"],\"mob-14skywk-4\"]"
+      },
+      "claim": "feed:feed-24dba0ad-dc33-4998-83d0-0dc127569d53",
+      "outcome": "{\"intent\":{\"animalId\":\"mob-14skywk-4\",\"actorId\":\"civ-builder\",\"attemptId\":\"feed-24dba0ad-dc33-4998-83d0-0dc127569d53\",\"sourceRevision\":\"2\",\"scope\":[\"world:-1828312652:civ:surface-v1:-1828312652:-1:3\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]},\"itemId\":\"artifice:material:livestock-feed\",\"units\":1,\"inventoryRevision\":4}"
+    },
+    "revisions": [
+      14,
+      15
+    ],
+    "inventory": [
+      {
+        "revision": 3,
+        "stock": {
+          "artifice:material:livestock-feed": 1
+        },
+        "capacity": {
+          "artifice:equipment:flint-dirk": 100,
+          "artifice:equipment:flint-knife": 100,
+          "artifice:equipment:splitwood-sword": 100,
+          "artifice:equipment:stoneback-seax": 100,
+          "artifice:material:clay-lump": 100,
+          "artifice:material:dry-twig": 100,
+          "artifice:material:flint-shard": 100,
+          "artifice:material:plant-fiber": 100,
+          "artifice:tool:bound-wedge": 100,
+          "artifice:tool:clay-faced-mallet": 100,
+          "artifice:tool:flint-edge-chisel": 100,
+          "artifice:tool:flint-point-pick": 100,
+          "artifice:material:livestock-feed": 32
+        }
+      },
+      {
+        "revision": 4,
+        "stock": {},
+        "capacity": {
+          "artifice:equipment:flint-dirk": 100,
+          "artifice:equipment:flint-knife": 100,
+          "artifice:equipment:splitwood-sword": 100,
+          "artifice:equipment:stoneback-seax": 100,
+          "artifice:material:clay-lump": 100,
+          "artifice:material:dry-twig": 100,
+          "artifice:material:flint-shard": 100,
+          "artifice:material:plant-fiber": 100,
+          "artifice:tool:bound-wedge": 100,
+          "artifice:tool:clay-faced-mallet": 100,
+          "artifice:tool:flint-edge-chisel": 100,
+          "artifice:tool:flint-point-pick": 100,
+          "artifice:material:livestock-feed": 32
+        }
+      }
+    ],
+    "merchantUnchanged": true,
+    "beforeSha256": "f5330582de0ee2a5d17dbcf1bb945119154a1587b68fe7c9bd376b325aefc605",
+    "afterSha256": "cff996797498a0d6378120317c8fd4624c0b3bc53a838fd1ad41d3a53203dc98"
+  },
+  "fed": {
+    "actor": {
+      "id": "mob-14skywk-4",
+      "species": "cow",
+      "origin": [
+        -461.5,
+        11,
+        2663.5
+      ],
+      "position": [
+        -461.5,
+        11,
+        2663.5
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "state": "idle",
+      "health": 31,
+      "homeChunk": null,
+      "important": false,
+      "juvenile": false,
+      "randomState": 3957051216
+    },
+    "graze": 120000,
+    "owner": "player",
+    "staying": true,
+    "feedReceipt": {
+      "scope": [
+        "world:-1828312652:civ:surface-v1:-1828312652:-1:3",
+        "mythwrought-world-ascension-v120",
+        "combined-civ-placement-v1"
+      ],
+      "revision": 15,
+      "attemptId": "feed-24dba0ad-dc33-4998-83d0-0dc127569d53"
+    }
+  },
+  "warm": {
+    "hud": "40 authored species · 1 present · 1 active · 0 companions · health 100/100 · grazed recently",
+    "tracked": {
+      "id": "mob-14skywk-4",
+      "species": {
+        "id": "cow",
+        "displayName": "Cow",
+        "classification": "passive",
+        "body": {
+          "radius": 0.47,
+          "height": 1.45,
+          "collision": "aabb"
+        },
+        "movement": {
+          "capabilities": [
+            "walk"
+          ],
+          "speed": 1.4,
+          "stepHeight": 0.76
+        },
+        "habitat": {
+          "biomes": [
+            "forest",
+            "meadow"
+          ],
+          "depth": [
+            -8,
+            20
+          ],
+          "light": [
+            0.2,
+            1
+          ]
+        },
+        "combat": {
+          "health": 31,
+          "damage": 0,
+          "reach": 0.8,
+          "windup": 0.4,
+          "cooldown": 3
+        },
+        "perception": {
+          "sight": 8,
+          "hearing": 6,
+          "threat": "avoid"
+        },
+        "population": {
+          "localLimit": 4,
+          "rarity": 0.75
+        },
+        "behavior": {
+          "social": "herd",
+          "territory": 9,
+          "defensive": false,
+          "grazes": true
+        },
+        "bonding": {
+          "eligible": false
+        },
+        "breeding": {
+          "eligible": true
+        },
+        "riding": {
+          "eligible": false
+        },
+        "taming": {
+          "eligible": true
+        },
+        "interactions": [],
+        "render": {
+          "model": "cow",
+          "animation": "quadruped"
+        },
+        "lifecycle": {
+          "replenishes": true,
+          "persistence": "transient"
+        },
+        "implementation": "preview"
+      },
+      "position": [
+        -461.5,
+        11,
+        2663.5
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "state": "idle",
+      "health": 31,
+      "grounded": true,
+      "origin": [
+        -461.5,
+        11,
+        2663.5
+      ],
+      "homeChunk": null,
+      "important": false,
+      "juvenile": false,
+      "motionMode": "walk"
+    },
+    "drawn": 1,
+    "glError": 0,
+    "contextLost": false
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "actor": {
+      "id": "mob-14skywk-4",
+      "species": "cow",
+      "origin": [
+        -461.5,
+        11,
+        2663.5
+      ],
+      "position": [
+        -461.5,
+        11,
+        2663.5
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "state": "idle",
+      "health": 31,
+      "homeChunk": null,
+      "important": false,
+      "juvenile": false,
+      "randomState": 3957051216
+    },
+    "graze": 119965,
+    "owner": "player",
+    "staying": true,
+    "feedReceipt": {
+      "scope": [
+        "world:-1828312652:civ:surface-v1:-1828312652:-1:3",
+        "mythwrought-world-ascension-v120",
+        "combined-civ-placement-v1"
+      ],
+      "revision": 15,
+      "attemptId": "feed-24dba0ad-dc33-4998-83d0-0dc127569d53"
+    }
+  },
+  "reopened": {
+    "actor": {
+      "id": "mob-14skywk-4",
+      "species": "cow",
+      "origin": [
+        -461.5,
+        11,
+        2663.5
+      ],
+      "position": [
+        -461.5,
+        11,
+        2663.5
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "state": "dormant",
+      "health": 31,
+      "homeChunk": null,
+      "important": false,
+      "juvenile": false,
+      "randomState": 3957051216
+    },
+    "graze": 119654,
+    "owner": "player",
+    "staying": true,
+    "feedReceipt": {
+      "scope": [
+        "world:-1828312652:civ:surface-v1:-1828312652:-1:3",
+        "mythwrought-world-ascension-v120",
+        "combined-civ-placement-v1"
+      ],
+      "revision": 15,
+      "attemptId": "feed-24dba0ad-dc33-4998-83d0-0dc127569d53"
+    }
+  },
+  "cold": {
+    "hud": "40 authored species · 2 present · 2 active · 0 companions · health 100/100 · grazed recently",
+    "tracked": {
+      "id": "mob-14skywk-4",
+      "species": {
+        "id": "cow",
+        "displayName": "Cow",
+        "classification": "passive",
+        "body": {
+          "radius": 0.47,
+          "height": 1.45,
+          "collision": "aabb"
+        },
+        "movement": {
+          "capabilities": [
+            "walk"
+          ],
+          "speed": 1.4,
+          "stepHeight": 0.76
+        },
+        "habitat": {
+          "biomes": [
+            "forest",
+            "meadow"
+          ],
+          "depth": [
+            -8,
+            20
+          ],
+          "light": [
+            0.2,
+            1
+          ]
+        },
+        "combat": {
+          "health": 31,
+          "damage": 0,
+          "reach": 0.8,
+          "windup": 0.4,
+          "cooldown": 3
+        },
+        "perception": {
+          "sight": 8,
+          "hearing": 6,
+          "threat": "avoid"
+        },
+        "population": {
+          "localLimit": 4,
+          "rarity": 0.75
+        },
+        "behavior": {
+          "social": "herd",
+          "territory": 9,
+          "defensive": false,
+          "grazes": true
+        },
+        "bonding": {
+          "eligible": false
+        },
+        "breeding": {
+          "eligible": true
+        },
+        "riding": {
+          "eligible": false
+        },
+        "taming": {
+          "eligible": true
+        },
+        "interactions": [],
+        "render": {
+          "model": "cow",
+          "animation": "quadruped"
+        },
+        "lifecycle": {
+          "replenishes": true,
+          "persistence": "transient"
+        },
+        "implementation": "preview"
+      },
+      "position": [
+        -461.5,
+        11,
+        2663.5
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "state": "idle",
+      "health": 31,
+      "grounded": true,
+      "origin": [
+        -461.5,
+        11,
+        2663.5
+      ],
+      "homeChunk": null,
+      "important": false,
+      "juvenile": false,
+      "motionMode": "walk",
+      "visual": "tamed-calm"
+    },
+    "drawn": 2,
+    "glError": 0,
+    "contextLost": false
+  }
+}

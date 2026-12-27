@@ -1,0 +1,398 @@
+{
+  "sourceProofCompletedUTC": "2026-12-27T13:58:43.708Z",
+  "packagedUTC": "2026-12-27T14:00:13.851Z",
+  "verification": {
+    "head": "bf7acb6c7a9e2ab123b943195e8e662315b1fc78",
+    "queueRevision": 1261,
+    "source": "r2:pet-shop:snow:small:01",
+    "version": "ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19",
+    "contract": "ecf74b93204eadbf470ba0c86fd414fd7c635856e905797008475c6e99550cb6",
+    "role": "shopkeeper",
+    "ware": "artifice:material:livestock-feed",
+    "scope": {
+      "site": "civ:surface-v1:-1828312652:-1:3",
+      "seed": -1828312652,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r2:pet-shop:snow:small:01",
+      "sourceVersion": "ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19",
+      "origin": [
+        -479,
+        9,
+        2656
+      ],
+      "turns": 0
+    },
+    "sourceTitle": "Rimefin Three-Pocket Winter Menagerie",
+    "firstSiteReceiptPath": "docs/developer-checkpoints/evidence/2026-12-27/business04-rimefin-job-ready/job-ready-receipt.json",
+    "firstSiteReceiptSha256": "440684d336523afa5ca104cf4576ea0f539c94677c0207b399f754da61a57cfd",
+    "firstSiteReportSha256": "00069da7d83b190d09a90b3de0102644dd125679d861198314b248c6b4d912dd",
+    "firstSitePairSha256": "9127aa31d79323664556ff9109b85cade609d5f4396172a7470aea11e711cf3e",
+    "firstSiteReplayed": false,
+    "ownerReservationSha256": "24d5b017a813f80fac71bf2c21a0cce0eac765d70db18539b056f0a0094d3ed3",
+    "ownerGeometrySha256": "332d06ea96212f21425a4546508858b48d2c3a9a2a4b2c5f5ff6f6f4763ce0d4",
+    "foreignConflicts": [],
+    "unresolved": [],
+    "placementSha256": "f3e1eb4165a7a50946a2036c03589856046dcd84d5668b4317841c646f746cf5",
+    "pavingSha256": "546cd7b3b6133d84e3e0883b91e3bdac64689762ad9dedf3bcdad245edd805c5",
+    "stockPins": [
+      "095fc188bd08033f8d2149b1ab49f2c7df3527b41507a398855b15ffe5c81e42",
+      "f5330582de0ee2a5d17dbcf1bb945119154a1587b68fe7c9bd376b325aefc605",
+      "dabf0690519e0c86a55bb98d70c9400a5a25ebbb1c870ed72442a496a025d8ad",
+      "52f139a9f512e8ae518817e7554e708ba9f718eb98dd67b29d2f304cec75dde8"
+    ],
+    "pins": {
+      "pair": "21aec1648bb93722e68af4819b527ccc75a36449c87b44b9da643effe4f29157",
+      "native": "2202b2f6cca30553ef4655e4fbcd8735060d585e842403857d6c233d055f054f",
+      "manifest": "cd45dc5ef8cc2e91cfa03bd2402757dea5a5ad8353654e498be221139bf28734",
+      "report": "095fc188bd08033f8d2149b1ab49f2c7df3527b41507a398855b15ffe5c81e42",
+      "ledger": "f5330582de0ee2a5d17dbcf1bb945119154a1587b68fe7c9bd376b325aefc605",
+      "workdays": "dabf0690519e0c86a55bb98d70c9400a5a25ebbb1c870ed72442a496a025d8ad",
+      "coldAudit": "52f139a9f512e8ae518817e7554e708ba9f718eb98dd67b29d2f304cec75dde8",
+      "front": "0df588948cbf096e5084d045c2b508a1cb9b8420b26a75d41a37395bd4929ef9",
+      "counter": "16ff2f2489abd720bc51bbc03238e040cfa6aa6ad27d6ea839023f23b84ce5bf",
+      "coldCounter": "350de3cc2fb82e6d6c6585b4f45dacdf6376ecdbba0cd518ce4bf69ef2bf3302"
+    },
+    "jobReceiptSha256": "2a87dc530e107cd5baae4da8d412f1e5ead831b22ced19233d1667459533916e",
+    "browserDependencies": {
+      "version": "1.62.1",
+      "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+      "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+      "executableSha256": "ce1ff960ce428a4a88b1b1c38516bdf1954a57fc24036161b7a0d8d0f8aec511"
+    },
+    "performanceFiles": [
+      "shop/cold-service-performance.json",
+      "shop/warm-replenishment-performance.json",
+      "shop/warm-return-performance.json",
+      "shop/warm-service-performance.json"
+    ],
+    "runnerSha256": "0a313b65eca0bd7845f52f9e306985871951ad0436929272847af5978c920b59",
+    "workerId": "civ:surface-v1:-1828312652:-1:3:rimefin:shopkeeper",
+    "actor": "mob-14skywk-2",
+    "workerStops": 24,
+    "fixtures": 16,
+    "banks": {
+      "base": "ce7711bd6778bd2ba6c5536325c3276949708aee41ec92e92fa3962f6a4df5b7",
+      "profile": "9c6dbf64e3331252212c96fe8fd717e842f95a15dfb6d80fc0df580e87b62eb2",
+      "pack2": "10ddd01c54ad490e4043bd24edb1d4acd088ad3241b0b3c975180ac0b096dac3",
+      "manual14": "d3ccdc1579433895aad4335cc1f9d2fa4a08930741139016ab0ae6798239ab7e",
+      "pack5": "953ec581ebdcfe04eae4949359d799dbf2832c8e7901ad8c5fa89f68504f865d",
+      "pack3": "c44854a46d943acf4d517613a68b4bc3d731b54474b22aca8d5fc73090a842c9"
+    },
+    "completedCycles": 2,
+    "trades": [
+      [
+        "buy",
+        1,
+        "artifice:material:livestock-feed",
+        120
+      ],
+      [
+        "sell",
+        1,
+        "artifice:material:livestock-feed",
+        80
+      ],
+      [
+        "buy",
+        1,
+        "artifice:material:livestock-feed",
+        120
+      ]
+    ],
+    "merchantStock": 1,
+    "saved": "World edits verified and saved",
+    "originClosed": "ECONNREFUSED",
+    "serviceWorkerCold": true,
+    "coldCustodyClosedUTC": "2026-12-27T13:53:43.157Z",
+    "health": {
+      "counter": {
+        "measured": true,
+        "health": 100,
+        "elapsed": 47.64630000000082,
+        "authority": "canonical",
+        "reads": 1,
+        "ms": 2
+      },
+      "refill": {
+        "measured": true,
+        "health": 100,
+        "elapsed": 77.23380000000279,
+        "authority": "canonical",
+        "reads": 1,
+        "ms": 3
+      },
+      "cold": {
+        "measured": true,
+        "health": 100,
+        "elapsed": 1.0300000000000007,
+        "authority": "canonical",
+        "reads": 1,
+        "ms": 2
+      }
+    },
+    "exterior": {
+      "visualReportPath": "visual/source-visual-report.json",
+      "visualSha256": "55d1955e3df11476f0bfe7ca1fec1c6f98577651095de9313456108c64cb97b8",
+      "supplementalVisualOnly": true,
+      "originalShopExterior": {
+        "failed": true,
+        "reason": "Source exterior not fully drawn foreground-clear@-481,9,2703/0.41"
+      },
+      "coverageMode": "complete-union",
+      "owners": [
+        "-28,166",
+        "-28,167",
+        "-28,168",
+        "-29,166",
+        "-29,167",
+        "-29,168",
+        "-30,166",
+        "-30,167",
+        "-30,168"
+      ],
+      "views": [
+        {
+          "seat": [
+            -481,
+            9,
+            2703
+          ],
+          "label": "foreground-clear@-481,9,2703/0.41",
+          "target": [
+            -454,
+            12.28,
+            2680.5
+          ],
+          "frames": [
+            71,
+            72,
+            73,
+            74
+          ],
+          "cornersPerFrame": 43888,
+          "actualBounds": [
+            [
+              -0.903681431910294,
+              0.7661748237938012,
+              -0.3241031386407341,
+              0.9516870259767426
+            ],
+            [
+              -0.903681431910294,
+              0.7661748237938012,
+              -0.3241031386407341,
+              0.9516870259767426
+            ],
+            [
+              -0.903681431910294,
+              0.7661748237938012,
+              -0.3241031386407341,
+              0.9516870259767426
+            ],
+            [
+              -0.903681431910294,
+              0.7661748237938012,
+              -0.3241031386407341,
+              0.9516870259767426
+            ]
+          ],
+          "drawn": [
+            "-29,166",
+            "-29,167",
+            "-29,168",
+            "-30,166",
+            "-30,167",
+            "-30,168"
+          ],
+          "ineligible": [
+            "-28,166",
+            "-28,167",
+            "-28,168"
+          ],
+          "image": "visual/source-exterior-0.png",
+          "sha256": "9f21dae4ef3bae243ae49a591add113c02599ad4ce05b6c7f6315366df275cf1"
+        },
+        {
+          "seat": [
+            -428,
+            10,
+            2657
+          ],
+          "label": "foreground-clear@-428,10,2657/0.41",
+          "target": [
+            -454,
+            12.28,
+            2680.5
+          ],
+          "frames": [
+            137,
+            138,
+            139,
+            140
+          ],
+          "cornersPerFrame": 43888,
+          "actualBounds": [
+            [
+              -0.6180474623088812,
+              0.7899620870217746,
+              -0.4840446802194416,
+              0.9250594533344129
+            ],
+            [
+              -0.6180474623088812,
+              0.7899620870217746,
+              -0.4840446802194416,
+              0.9250594533344129
+            ],
+            [
+              -0.6180474623088812,
+              0.7899620870217746,
+              -0.4840446802194416,
+              0.9250594533344129
+            ],
+            [
+              -0.6180474623088812,
+              0.7899620870217746,
+              -0.4840446802194416,
+              0.9250594533344129
+            ]
+          ],
+          "drawn": [
+            "-28,166",
+            "-28,167",
+            "-28,168",
+            "-29,166",
+            "-29,167",
+            "-29,168"
+          ],
+          "ineligible": [
+            "-30,166",
+            "-30,167",
+            "-30,168"
+          ],
+          "image": "visual/source-exterior-1.png",
+          "sha256": "99483b014b16fd8d0fd6f4b3fa8068edd1554d6fd868e60719d7d923ac2ba0aa"
+        }
+      ],
+      "directReviewPending": true
+    },
+    "controlledCow": {
+      "id": "mob-14skywk-4",
+      "ownedBy": "player",
+      "staying": true,
+      "feedProofSha256": "d57eb2b08563f2a258fb4c15e33bddb524632a5d43bfae538090f6d7c49506e9",
+      "postFeedLedgerSha256": "cff996797498a0d6378120317c8fd4624c0b3bc53a838fd1ad41d3a53203dc98",
+      "inventory": [
+        1,
+        0
+      ],
+      "merchantUnchanged": true,
+      "grazeMs": [
+        0,
+        120000,
+        119965,
+        119654
+      ],
+      "coldClosedUTC": "2026-12-27T13:55:55.506Z",
+      "naturalSpawn": false
+    },
+    "functionalSiteB": true,
+    "candidateOnly": true,
+    "catalogCredit": 0,
+    "admitted": false,
+    "admissionAuthority": false
+  },
+  "artifactPins": {
+    "camera.json": "87c2636bdc72ba5705efb24c5b704da777bbba80e650229069ccb3eb28f36070",
+    "check-live-feed.mjs": "bc13fdb3238bd5f4d5c4191f83f671ca41972ba115fd92064b0f4f5a6cca7d42",
+    "checks/actual-runner.mjs": "0a313b65eca0bd7845f52f9e306985871951ad0436929272847af5978c920b59",
+    "checks/before.mjs": "b297e3b1e43f4065eb8d76e863e84482c14c97a8beb9ee24832a9e9582c79fbf",
+    "checks/build.log": "18027804d50bef52bafcde5eb7343dbbd52542e6013f14b5a403d7302d3c78d8",
+    "checks/canonical-manifest.sha256": "9f977daa66700497dfc4212895c4c114c800a6e216278a1c7e80fae2fe41d985",
+    "checks/compiler.log": "13667ca92c17832b733228220ed7a1de2afa620d43aa6be9b0745461ef10e20e",
+    "checks/owner-check/verified.json": "cb6e2d451a7bb9a8a851082feeb5c693df04308559bfced70596fa20e9a320fa",
+    "checks/owners.mjs": "8803f31e0584a73b48a9752fa2987e3d73be1114c2c562d5842e4a47b3d48e52",
+    "checks/perf-test.log": "8f0e1903e5d95782afba64c96b08e27f9b793a79d8220695578724f677ddd13a",
+    "checks/performance.patch": "23433300a9986cd7ed84d17819d6477d0d799c248e5e39c55cabb5e9bc0a92a7",
+    "checks/run-shop.sh": "94b5949a2bf5f5dd919b125e3d6b262c85081a112b02e1f2bfbdbeac4b8b56ee",
+    "checks/run-visual.sh": "0edba56812881ca1a47e07b829da84cd133248986a73749dfd6e1a6bd7c686fb",
+    "checks/visual-only.mjs": "9f9c0d51a8ffebf64f526a00c723a55dcb9de3c400dbdaaeda46968c3a58e754",
+    "feeding/fed-cow.png": "8f142bb17daf106eeeacaf437b64554d829fccd6fd7bd2f0273538415f1dc2d3",
+    "feeding/fed-roster.json": "233dbc2f80fb881b046e4cfb31391599e92d7a4234c62e76981e440aad913599",
+    "feeding/fed-status.png": "affc3738f797a6ea7a24d7074cc654052578d0abee47a72fafb94c3b585a75b9",
+    "feeding/feed-ledger.json": "cff996797498a0d6378120317c8fd4624c0b3bc53a838fd1ad41d3a53203dc98",
+    "feeding/feed-report.json": "d57eb2b08563f2a258fb4c15e33bddb524632a5d43bfae538090f6d7c49506e9",
+    "feeding/hungry-roster.json": "5364eb565ad109ca07331f9835216110a2f5c38d763bb9ba14e9b0e1bf59937f",
+    "feeding/reopened-cow.png": "0ea74e837416b69ba690bb82f49b0d67ce54e84b677c7c07248c5e768dd121c8",
+    "feeding/reopened-roster.json": "3991fc5ac73d8512c418260c9cf1f556e2cc06e68566a87b82169b89a8f29f4e",
+    "feeding/reopened-status.png": "e795ec1c797b1c1bd4fb627c764b9e593359d0fbdcd16359b1229aba6f89bd32",
+    "feeding/saved-roster.json": "fb5c1e59a6a6bd4fb545477464d3f26a27a7f3e5d10423cb204ec0fd073fe722",
+    "feeding/settings-save.png": "153fa85a3b713fe7105cc61ad0cb4be8e1ff7998537dbad777564fb2ab7520d6",
+    "logs/camera.log": "9359d1584a4a6893d3cbb6253925ba2f55feb5be871ee6e2d0c3d6fc0930c242",
+    "logs/feed-closed-verified.utc": "80c869e825e7800bea37b9bc2f6e00205fdd90ff4c4db1f6a8f2f7e9826e6771",
+    "logs/feed.log": "c19e1e1a7b5b4bf45963ee3e1da1d1f3e0183bbef50938fd0be3749c3f731a53",
+    "logs/launch-self.json": "3a9ae584785d13d705aa8bdcd2e02e0738beafa314459b4e4dfb4141bd2e0094",
+    "logs/self.json": "d11548e150fd879626a01800b2c9ffb7adbce3646526c3e21a75ed4653fc0562",
+    "logs/shop-closed-verified.utc": "6e16f4ab28e11e14cba888372c7b6e8143f013c6bbd07baad32725339dfdf356",
+    "logs/shop.log": "167b5539abf0dea07972c206799588626ee2c991dc81c0225a80f5024ad747f6",
+    "logs/visual-closed-verified.utc": "c3da375b14e240c1edb50bf9573b26bc18ef87499fe9cc261373aeeafab765e0",
+    "logs/visual-self.json": "3acaf1bf531c278a5b869009ec68725a36a01dc743c9a5acdfe54846d63ce7a7",
+    "logs/visual.log": "60b932924d092d8756b81d62ac9cd57ed3deb6d612ce3ac9f3b62aee3e4e03bc",
+    "native-pair.json": "21aec1648bb93722e68af4819b527ccc75a36449c87b44b9da643effe4f29157",
+    "native-report.json": "2202b2f6cca30553ef4655e4fbcd8735060d585e842403857d6c233d055f054f",
+    "native/access.jsonl": "cfb1357f3fd43d26c0e25042fb515059b3b64a8b34383854b621c322a0c3a131",
+    "native/args.json": "217d0b88dd4c0949aba81501c8bc282ca917a797fde647bae0585c8c3e39aeef",
+    "native/bank.json": "f538434d656755f6e48629888844ce253d95eceb70af74b1f6c009551a4aac26",
+    "native/builder-record.json": "402cf4279586c4b615d8a9029968b3e80896c34cd0bbbba48841e6cb52aa419d",
+    "native/camera.json": "a910b0e7570fce2f52e8dac0bb048a022dac5d070b3a7d37a2ca04e6fda184e1",
+    "native/contract.json": "ecf74b93204eadbf470ba0c86fd414fd7c635856e905797008475c6e99550cb6",
+    "native/elapsed.json": "be26a788198408906fcb4a282bdee84d2f96481a75b533d716b3cfbcf4207589",
+    "native/first-site-dot-receipt.json": "440684d336523afa5ca104cf4576ea0f539c94677c0207b399f754da61a57cfd",
+    "native/geometry.json": "b9b9c05e3a1479c31b2a7a62b5102da9ed2c2b02e807d0dfb71f5df633233271",
+    "native/native.log": "e3487d69b75e8d988204405b5f94ecbcb13f4546dbfaba478c3d70ea2c0ec71a",
+    "native/observer-time.json": "063badfbca129a49ec43f03bcf69163ab31a9f5011f808945c668c4880a56aab",
+    "native/prior.json": "a3b058433f7a4a7ed3e5ef03e9ebaf821288c7362146a6ed67a275fe63ed55c3",
+    "native/terrain.json.gz": "f6256f2f4011e46ca44ea9a7979b98b99e83bc36794408524e24cc03a62c349a",
+    "original-source.json": "ad25f28a5c2981aa40d78ba1a57b093f9d296a54d1f3185755105d3d8b64db19",
+    "owner/B04-root-proposals-1260.json": "470c128ebbe9354c1567e647ae0ac131107a527f7a49d4e118dd0779a7c4afd9",
+    "owner/mythwrought-claims-rev1261.json": "447ef183653fd07ff76619abce34779acd9fd6ce3e695aa2324f07e1bf289be2",
+    "owner/owner-pairs-rev1261.json": "2ef32ce30ba64157cbd934b11baa6a28bc3516078c6d35e5380ae5b6b2c24b53",
+    "owner/root-resume-and-three-reservations-1261.json": "24d5b017a813f80fac71bf2c21a0cce0eac765d70db18539b056f0a0094d3ed3",
+    "preflight.log": "249cbe22fe160ec29e98513dfdd0992de11925cccd7aea220031b2f34e8dd99b",
+    "private-delta/36d2e9fa6524ab369289d52ac37f66c419956d180545f4795a7e481052ce8fe1": "36d2e9fa6524ab369289d52ac37f66c419956d180545f4795a7e481052ce8fe1",
+    "private-delta/48e4d9e71e0af22119c02efae6d136acb6592fdd844902fc2218e370f8e4574b": "48e4d9e71e0af22119c02efae6d136acb6592fdd844902fc2218e370f8e4574b",
+    "private-delta/9db55aa391b2e1073fa9e4239287f746e83ff4cdc167fdb05b7adaabe03df850": "9db55aa391b2e1073fa9e4239287f746e83ff4cdc167fdb05b7adaabe03df850",
+    "private-delta/b4911703c5b29ab0b49a0a73a47a25d5047920ed5b3d7e99969221b9507dda11": "b4911703c5b29ab0b49a0a73a47a25d5047920ed5b3d7e99969221b9507dda11",
+    "private-delta/f307e87cceebee176300a5172376257bfecc6a3830adc34b56110f26f4bc76b6": "f307e87cceebee176300a5172376257bfecc6a3830adc34b56110f26f4bc76b6",
+    "private-delta/f450cbb91e4a623b82e81fe86c988772bd2d3f39ade24ae15c117fe07fd3ecd9": "f450cbb91e4a623b82e81fe86c988772bd2d3f39ade24ae15c117fe07fd3ecd9",
+    "private-manifest.json": "cd45dc5ef8cc2e91cfa03bd2402757dea5a5ad8353654e498be221139bf28734",
+    "README.md": "2178fbfbee9c72c3b72f88892ee77cf22a271576bc8e76e1d444bd7d535cda64",
+    "shop/cold-audit.json": "52f139a9f512e8ae518817e7554e708ba9f718eb98dd67b29d2f304cec75dde8",
+    "shop/cold-counter.png": "350de3cc2fb82e6d6c6585b4f45dacdf6376ecdbba0cd518ce4bf69ef2bf3302",
+    "shop/cold-service-performance.json": "ce819e36fae0952ee143d13f4e3ce45749f813af7a3c4532dc4ae21d8afd2974",
+    "shop/counter.png": "16ff2f2489abd720bc51bbc03238e040cfa6aa6ad27d6ea839023f23b84ce5bf",
+    "shop/feed-bought.png": "c5bbaa25a20520c14bfcd1176da3b25c63fa03adfc22e489cb413025d9d6a03d",
+    "shop/front.png": "0df588948cbf096e5084d045c2b508a1cb9b8420b26a75d41a37395bd4929ef9",
+    "shop/job-ready-receipt.json": "2a87dc530e107cd5baae4da8d412f1e5ead831b22ced19233d1667459533916e",
+    "shop/ledger.json": "f5330582de0ee2a5d17dbcf1bb945119154a1587b68fe7c9bd376b325aefc605",
+    "shop/prior-ledger.json": "dfe28c4d10a64298c0fdb100ea587f22b14869d6c5fe6561c53319b3e7a5a2fb",
+    "shop/prior-workday.json": "c50bcc5f9777eebd131274dc620283d471cf439d1a1308b6f1908c63da5f3002",
+    "shop/report.json": "095fc188bd08033f8d2149b1ab49f2c7df3527b41507a398855b15ffe5c81e42",
+    "shop/settings-saved.png": "d0ba0afc06b4cc226e66d865c9869bfe9ccccc70e4a1512246789d5d37b43454",
+    "shop/warm-replenishment-performance.json": "7d51ea3cf5d5d73e1fed9d132bc52f7b18e8a18804605990bf8a3c4ef8507bb7",
+    "shop/warm-return-performance.json": "b8b9ce12b7f1bd698a9b725cb16ff708d2ea972f108312a4af09f4d930c04e53",
+    "shop/warm-service-performance.json": "1fdb0ff2ed9be6aa8b5fbb9b3bec7b61c83500c15a64422b4bfac12de69c6d8c",
+    "shop/workdays.json": "dabf0690519e0c86a55bb98d70c9400a5a25ebbb1c870ed72442a496a025d8ad",
+    "verify-b.mjs": "a1066e6b024527c9e9fa1e237b74042a83c4306bcc4e8a9341b245c32d1ddae6",
+    "visual/actual-visual-helper.mjs": "b324eef073b9eb47623cda556f5dd2cea649f21bc9d55af2f02f5a0415ee3ce3",
+    "visual/exterior-stream-0.json": "d07017e7a0af3347e79f44c53a9f86ff20a2f7f9ecf777fae9d9fb7feda38e76",
+    "visual/exterior-stream-1.json": "a60aecb1dee566ed1dede2028b5a355e3b5ac848032748c0a600088a95f812bf",
+    "visual/source-exterior-0.png": "9f21dae4ef3bae243ae49a591add113c02599ad4ce05b6c7f6315366df275cf1",
+    "visual/source-exterior-1.png": "99483b014b16fd8d0fd6f4b3fa8068edd1554d6fd868e60719d7d923ac2ba0aa",
+    "visual/source-visual-report.json": "55d1955e3df11476f0bfe7ca1fec1c6f98577651095de9313456108c64cb97b8",
+    "visual/visual-log.json": "6524c741281a31c4ac64529eb8b215909a5ff2c555b31cb4bf722b968237f44f",
+    "visual/visual-supplement.json": "dcbeca228d0761853db2b69e7078ea684047ed42c73f235b7e279befbb7c764f"
+  }
+}

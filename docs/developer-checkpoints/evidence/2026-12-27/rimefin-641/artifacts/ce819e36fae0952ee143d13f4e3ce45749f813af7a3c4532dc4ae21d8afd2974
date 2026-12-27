@@ -1,0 +1,357 @@
+{
+  "schema": "mythwrought.prestige-performance-watch.v1",
+  "phase": "cold",
+  "site": "civ:surface-v1:-1828312652:-1:3",
+  "occupation": "shopkeeper",
+  "renderer": {
+    "headless": true,
+    "requestedAngle": "swiftshader",
+    "args": [
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--disable-crash-reporter"
+    ]
+  },
+  "diagnosticOnly": true,
+  "admissionAuthority": false,
+  "policy": {
+    "windowMs": 8000,
+    "intervalMs": 1000,
+    "minSamples": 5,
+    "consecutiveWindows": 2,
+    "maxWindows": 4,
+    "slowSimulationRatio": 0.1,
+    "slowFramesPerSecond": 2,
+    "slowMedianGapMs": 500,
+    "sampleTimeoutMs": 3000
+  },
+  "samples": [
+    {
+      "epochMs": 1798379596054,
+      "browserMs": 13585.799999999814,
+      "timeOrigin": 1798379582468.4,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [],
+      "contextLost": false,
+      "elapsed": 0,
+      "renderedFrames": 2,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:-1828312652:-1:3:rimefin:shopkeeper",
+        "intent": "staff-sales-counter",
+        "cycle": 2,
+        "position": null,
+        "tradeAvailable": false
+      },
+      "wallMs": 205695.244459
+    },
+    {
+      "epochMs": 1798379597059,
+      "browserMs": 14591.5,
+      "timeOrigin": 1798379582468.4,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [],
+      "contextLost": false,
+      "elapsed": 0.035,
+      "renderedFrames": 3,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:-1828312652:-1:3:rimefin:shopkeeper",
+        "intent": "staff-sales-counter",
+        "cycle": 2,
+        "position": [
+          -463.49923607256875,
+          11,
+          2665.586891291081
+        ],
+        "tradeAvailable": true
+      },
+      "wallMs": 206698.911012
+    },
+    {
+      "epochMs": 1798379598063,
+      "browserMs": 15594.799999999814,
+      "timeOrigin": 1798379582468.4,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        1016.6000000000004
+      ],
+      "contextLost": false,
+      "elapsed": 0.07,
+      "renderedFrames": 4,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:-1828312652:-1:3:rimefin:shopkeeper",
+        "intent": "staff-sales-counter",
+        "cycle": 2,
+        "position": [
+          -463.49923607256875,
+          11,
+          2665.586891291081
+        ],
+        "tradeAvailable": true
+      },
+      "wallMs": 207703.26034
+    },
+    {
+      "epochMs": 1798379599067,
+      "browserMs": 16599.599999999627,
+      "timeOrigin": 1798379582468.4,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        1016.6000000000004
+      ],
+      "contextLost": false,
+      "elapsed": 0.10500000000000001,
+      "renderedFrames": 5,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:-1828312652:-1:3:rimefin:shopkeeper",
+        "intent": "staff-sales-counter",
+        "cycle": 2,
+        "position": [
+          -463.49923607256875,
+          11,
+          2665.586891291081
+        ],
+        "tradeAvailable": true
+      },
+      "wallMs": 208707.518213
+    },
+    {
+      "epochMs": 1798379600071,
+      "browserMs": 17603.5,
+      "timeOrigin": 1798379582468.4,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        1016.5999999999985
+      ],
+      "contextLost": false,
+      "elapsed": 0.14,
+      "renderedFrames": 6,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:-1828312652:-1:3:rimefin:shopkeeper",
+        "intent": "staff-sales-counter",
+        "cycle": 2,
+        "position": [
+          -463.49923607256875,
+          11,
+          2665.586891291081
+        ],
+        "tradeAvailable": true
+      },
+      "wallMs": 209710.955634
+    },
+    {
+      "epochMs": 1798379601076,
+      "browserMs": 18608.099999999627,
+      "timeOrigin": 1798379582468.4,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        1016.6000000000022
+      ],
+      "contextLost": false,
+      "elapsed": 0.17500000000000002,
+      "renderedFrames": 7,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:-1828312652:-1:3:rimefin:shopkeeper",
+        "intent": "staff-sales-counter",
+        "cycle": 2,
+        "position": [
+          -463.49923607256875,
+          11,
+          2665.586891291081
+        ],
+        "tradeAvailable": true
+      },
+      "wallMs": 210715.725127
+    },
+    {
+      "epochMs": 1798379602079,
+      "browserMs": 19611.399999999907,
+      "timeOrigin": 1798379582468.4,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        1016.7999999999993
+      ],
+      "contextLost": false,
+      "elapsed": 0.21000000000000002,
+      "renderedFrames": 8,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:-1828312652:-1:3:rimefin:shopkeeper",
+        "intent": "staff-sales-counter",
+        "cycle": 2,
+        "position": [
+          -463.49923607256875,
+          11,
+          2665.586891291081
+        ],
+        "tradeAvailable": true
+      },
+      "wallMs": 211718.888268
+    },
+    {
+      "epochMs": 1798379603082,
+      "browserMs": 20614.599999999627,
+      "timeOrigin": 1798379582468.4,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        1016.5
+      ],
+      "contextLost": false,
+      "elapsed": 0.24500000000000002,
+      "renderedFrames": 9,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:-1828312652:-1:3:rimefin:shopkeeper",
+        "intent": "staff-sales-counter",
+        "cycle": 2,
+        "position": [
+          -463.49923607256875,
+          11,
+          2665.586891291081
+        ],
+        "tradeAvailable": true
+      },
+      "wallMs": 212722.313938
+    },
+    {
+      "epochMs": 1798379604090,
+      "browserMs": 21621.69999999972,
+      "timeOrigin": 1798379582468.4,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        1016.7000000000007
+      ],
+      "contextLost": false,
+      "elapsed": 0.28,
+      "renderedFrames": 10,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:-1828312652:-1:3:rimefin:shopkeeper",
+        "intent": "staff-sales-counter",
+        "cycle": 2,
+        "position": [
+          -463.49923607256875,
+          11,
+          2665.586891291081
+        ],
+        "tradeAvailable": true
+      },
+      "wallMs": 213729.369711
+    },
+    {
+      "epochMs": 1798379605094,
+      "browserMs": 22626.399999999907,
+      "timeOrigin": 1798379582468.4,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        1016.5
+      ],
+      "contextLost": false,
+      "elapsed": 0.31500000000000006,
+      "renderedFrames": 11,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:-1828312652:-1:3:rimefin:shopkeeper",
+        "intent": "staff-sales-counter",
+        "cycle": 2,
+        "position": [
+          -463.49923607256875,
+          11,
+          2665.586891291081
+        ],
+        "tradeAvailable": true
+      },
+      "wallMs": 214734.110077
+    }
+  ],
+  "windows": [
+    {
+      "state": "severe-render-simulation-slowdown",
+      "wallMs": 8034.125251999998,
+      "browserMs": 8035.899999999907,
+      "elapsed": 0.28,
+      "frames": 8,
+      "simulationRatio": 0.03485133617132711,
+      "fps": 0.9957524620379173,
+      "medianGapMs": 1016.6000000000004,
+      "samples": 9,
+      "firstWorker": {
+        "id": "civ:surface-v1:-1828312652:-1:3:rimefin:shopkeeper",
+        "intent": "staff-sales-counter",
+        "cycle": 2,
+        "position": null,
+        "tradeAvailable": false
+      },
+      "lastWorker": {
+        "id": "civ:surface-v1:-1828312652:-1:3:rimefin:shopkeeper",
+        "intent": "staff-sales-counter",
+        "cycle": 2,
+        "position": [
+          -463.49923607256875,
+          11,
+          2665.586891291081
+        ],
+        "tradeAvailable": true
+      }
+    }
+  ],
+  "alerts": [],
+  "errors": [],
+  "finished": true
+}
