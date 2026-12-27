@@ -2,7 +2,7 @@ import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops
 import { chunkCoord, chunkWindow } from '../../src/voxel.mjs';
 import {rebindMountedMerchantGrade} from './mounted-merchant-grade-rebind.mjs';
 import {merchantGradeCourseCountMatches} from './merchant-grade-course-count.mjs';
-import {rankedVillagePotionMerchant,rankedVillageSnowTailorMerchant,rankedTownSnowMagicMerchant,rankedTownForestPotionMerchant} from './ranked-temperate-village-potion-merchant.mjs';
+import {rankedVillagePotionMerchant,rankedVillageSnowTailorMerchant,rankedTownSnowMagicMerchant,rankedTownForestPotionMerchant,rankedVillageMountainTailorMerchant} from './ranked-temperate-village-potion-merchant.mjs';
 import {switchbackStoneMarketWorkdays} from '../../src/civilization/original-mountain-market-workday.mjs';
 import {observeBearing,emptyTerrainResult,sourceSurveyEnvelope} from './empty-terrain-survey.mjs';
 import {smallBarracksIds,smallBarracksSource} from '../../src/civilization/small-barracks-sources.mjs';
@@ -1325,7 +1325,8 @@ for (const canonicalId of ids) {
   const exactSnowTailorMerchantHill=rankedVillageSnowTailorMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
   const exactTownSnowMagicHill=rankedTownSnowMagicMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
   const exactTownForestPotionHill=rankedTownForestPotionMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
-  if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactVillageGatehouse||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill||exactTownForestPotionHill||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
+  const exactMountainTailorHill=rankedVillageMountainTailorMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
+  if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactVillageGatehouse||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill||exactTownForestPotionHill||exactMountainTailorHill||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
       generator === 'mythwrought-world-ascension-v120' && supportsOrdinaryInstitutionHillBiome(site.biome)) {
     if(!world.pack3Runtime)mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true});
     const image=readVillagePlacementSave(storage,seed,{allowCompactPack1:true,includePack3:true});
@@ -1341,7 +1342,7 @@ for (const canonicalId of ids) {
     // and keep a few raised poses: the street that joins both gates is only checked after a real mount.
     const hillCandidates=exactVillageGatehouse?3:1;
     const clearHillCenters=exactVillageGatehouse&&terrain?nominateClearHillCenters(world,contract,terrain,{isReserved:outsideSearch})?.centers??[]:[];
-    const ordinary=Boolean(institutionProbe&&institution||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill||exactTownForestPotionHill);
+    const ordinary=Boolean(institutionProbe&&institution||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill||exactTownForestPotionHill||exactMountainTailorHill);
     // Wide vaults can fail the section limit at almost every origin. Keep more
     // nominations so those failures do not exhaust the short list. Every pose
     // still receives the ordinary terrain, approach, mount and save checks.
@@ -1360,7 +1361,7 @@ for (const canonicalId of ids) {
     const shopStockScreen=shopScreen&&(isRegisteredTownPetShop(generalSource)||generalSource?.key==="rimefin");
     // If the actual caller restricts the stock base height, the unconstrained
     // rank may see a different section. Defer this screen to the exact pose.
-    const hillMayRebase=fernharvest||exactTownLookout||
+    const hillMayRebase=fernharvest||exactTownLookout||exactMountainTailorHill&&minBaseY!==undefined&&minBaseY===maxBaseY||
       (exactSeedHill&&minBaseY!==undefined&&minBaseY===maxBaseY);
     const hillRankScreen=forestTown||shopStockScreen||hillShopScreen&&!hillMayRebase ? pose=>
       (forestTown&&rejectOutsideWindow(pose))||
@@ -1374,7 +1375,7 @@ for (const canonicalId of ids) {
       }) : null;
     // Center the parcel on the requested survey point. A complete
     // crown can extend beyond the footprint. Ordering grants no clearance.
-    if ((bank?.audit === 'C40' || wideVault) && terrainCenter && ranked) {
+    if ((bank?.audit === 'C40' || wideVault || exactMountainTailorHill&&minBaseY!==undefined&&minBaseY===maxBaseY) && terrainCenter && ranked) {
       const distance = ({ center: [x,,z] }) =>
         Math.max(Math.abs(x - terrainCenter[0]), Math.abs(z - terrainCenter[1]));
       ranked.poses.sort((a,b) => distance(a) - distance(b));
@@ -1497,7 +1498,7 @@ for (const canonicalId of ids) {
           ...(fernharvest && {allowsBaseY:y=>y===13}),
           // Restrict the existing search to an explicitly nominated section
           // height. All native cut, fill, tree and mesh limits still apply.
-          ...(exactSeedHill && minBaseY !== undefined && minBaseY === maxBaseY &&
+          ...((exactSeedHill || exactMountainTailorHill) && minBaseY !== undefined && minBaseY === maxBaseY &&
             { allowsBaseY: y => y === minBaseY }),
           ...(exactTownLookout&&{allowsBaseY:y=>(minBaseY===undefined||y>=minBaseY)&&(maxBaseY===undefined||y<=maxBaseY)&&canAlignRetreat(y)})});
         if(!selection){institutionHillRefusals.push({pose:{origin:[x0,ground.topY+1,z0],turns},reason:'no-authorized-bearing-base'});continue;}
@@ -1538,7 +1539,7 @@ for (const canonicalId of ids) {
         }
         if(!current())break;
         if(repeated(probes))continue;
-        const merchant=villageGeneralStoreProbe&&!bakerySource&&!reviewedButcher&&!isRegisteredTownPetShop(generalSource)&&(generalSource?.biome==="temperate"||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill||exactTownForestPotionHill); const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:!merchant});
+        const merchant=villageGeneralStoreProbe&&!bakerySource&&!reviewedButcher&&!isRegisteredTownPetShop(generalSource)&&(generalSource?.biome==="temperate"||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill||exactTownForestPotionHill||exactMountainTailorHill); const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:!merchant});
         if(!proof.ok){
           if (exactSeedHill) console.log(JSON.stringify({ seedParcelRefusal: proof.reason, pose, at:proof.at }));
           excluded?.remember(proof,pose,probes);

@@ -27,3 +27,8 @@ export function rankedTownForestPotionMerchant({canonicalId,sourceVersion,contra
  if(!villageGeneralStoreProbe||bakerySource||reviewedButcher||classification!=='town'||biome!=='enchanted-forest'||turns!==0)return false;
  return generalStoreSources.some(row=>row.canonicalId===canonicalId&&row.sourceVersion===sourceVersion&&row.placementSha256===contractSha256&&row.category==='potion-shop'&&row.size==='large'&&supportsOrdinaryMerchantHillSource({classification,biome},row,turns));
 }
+// Exact registered Mountain Village tailors may use the same owner-aware hill issuer.
+export function rankedVillageMountainTailorMerchant({canonicalId,sourceVersion,contractSha256,classification,biome,turns,villageGeneralStoreProbe,bakerySource,reviewedButcher}){
+ if(!villageGeneralStoreProbe||bakerySource||reviewedButcher||classification!=='village'||biome!=='mountain'||turns!==0)return false;
+ return generalStoreSources.some(row=>row.canonicalId===canonicalId&&row.sourceVersion===sourceVersion&&row.placementSha256===contractSha256&&row.biome==='mountain'&&row.category==='tailor'&&row.occupation==='tailor'&&(row.settlement??'village')==='village'&&row.stockPolicyRevision&&['artifice:material:cliff-wool','artifice:material:wool-winter-coat'].includes(row.itemId)&&row.frontWing==='north'&&row.entrance?.length===3&&row.entrance.every(Number.isSafeInteger)&&row.entrance[2]===0&&supportsOrdinaryMerchantHillSource({classification,biome},row,turns));
+}

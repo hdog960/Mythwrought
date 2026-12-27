@@ -1,0 +1,30 @@
+diff --git a/tools/civilization/audit-original-city-service-terrain.mjs b/tools/civilization/audit-original-city-service-terrain.mjs
+--- a/tools/civilization/audit-original-city-service-terrain.mjs
++++ b/tools/civilization/audit-original-city-service-terrain.mjs
+@@ -1361,7 +1361,7 @@ for (const canonicalId of ids) {
+     const shopStockScreen=shopScreen&&(isRegisteredTownPetShop(generalSource)||generalSource?.key==="rimefin");
+     // If the actual caller restricts the stock base height, the unconstrained
+     // rank may see a different section. Defer this screen to the exact pose.
+-    const hillMayRebase=fernharvest||exactTownLookout||
++    const hillMayRebase=fernharvest||exactTownLookout||exactMountainTailorHill&&minBaseY!==undefined&&minBaseY===maxBaseY||
+       (exactSeedHill&&minBaseY!==undefined&&minBaseY===maxBaseY);
+     const hillRankScreen=forestTown||shopStockScreen||hillShopScreen&&!hillMayRebase ? pose=>
+       (forestTown&&rejectOutsideWindow(pose))||
+@@ -1375,7 +1375,7 @@ for (const canonicalId of ids) {
+       }) : null;
+     // Center the parcel on the requested survey point. A complete
+     // crown can extend beyond the footprint. Ordering grants no clearance.
+-    if ((bank?.audit === 'C40' || wideVault) && terrainCenter && ranked) {
++    if ((bank?.audit === 'C40' || wideVault || exactMountainTailorHill&&minBaseY!==undefined&&minBaseY===maxBaseY) && terrainCenter && ranked) {
+       const distance = ({ center: [x,,z] }) =>
+         Math.max(Math.abs(x - terrainCenter[0]), Math.abs(z - terrainCenter[1]));
+       ranked.poses.sort((a,b) => distance(a) - distance(b));
+@@ -1498,7 +1498,7 @@ for (const canonicalId of ids) {
+           ...(fernharvest && {allowsBaseY:y=>y===13}),
+           // Restrict the existing search to an explicitly nominated section
+           // height. All native cut, fill, tree and mesh limits still apply.
+-          ...(exactSeedHill && minBaseY !== undefined && minBaseY === maxBaseY &&
++          ...((exactSeedHill || exactMountainTailorHill) && minBaseY !== undefined && minBaseY === maxBaseY &&
+             { allowsBaseY: y => y === minBaseY }),
+           ...(exactTownLookout&&{allowsBaseY:y=>(minBaseY===undefined||y>=minBaseY)&&(maxBaseY===undefined||y<=maxBaseY)&&canAlignRetreat(y)})});
+         if(!selection){institutionHillRefusals.push({pose:{origin:[x0,ground.topY+1,z0],turns},reason:'no-authorized-bearing-base'});continue;}
