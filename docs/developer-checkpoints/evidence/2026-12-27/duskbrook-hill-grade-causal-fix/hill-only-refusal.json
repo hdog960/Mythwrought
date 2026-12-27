@@ -1,0 +1,72 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1236,
+    "snapshotSha256": "3335ef3c3ad0d614f2a8b15bde14ab7f0c1a665d59011616b53af6252ba3a34c",
+    "archiveSha256": "44173275c9f505c526b8dfb8bcbea966470b8e06a64e4fc1434db1c072aac817"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:-1:11",
+    "classification": "town",
+    "biome": "enchanted-forest",
+    "center": [
+      -450,
+      8,
+      8906
+    ],
+    "radius": 30,
+    "minY": 4,
+    "maxY": 10,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      3,
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 72,
+  "terrainCenter": [
+    -400,
+    8935
+  ],
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:potion-shop:enchanted-forest:large:03",
+      "sourceVersion": "a740aa37b57e709c34194728130f6d2c15d9f9e599b803d358e692b2f82344d1",
+      "role": "commerce",
+      "state": "exception",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [
+        {
+          "origin": [
+            -391,
+            7,
+            8962
+          ],
+          "turns": 0,
+          "type": "AssertionError",
+          "reason": "{\"state\":\"merchant-grade-prefix-unverified\",\"counts\":{},\"merchantGradeDiagnostic\":{\"kind\":\"mounted-bidirectional-physics\",\"physical\":{\"ok\":false,\"routeIndex\":0,\"forward\":{\"ok\":false,\"frames\":0,\"reached\":0,\"reason\":\"INITIAL_SUPPORT\"},\"reverse\":{\"ok\":false,\"frames\":136,\"reached\":2,\"reason\":\"TARGET_NOT_REACHED\",\"blockedAt\":{\"x\":-371,\"feet\":7,\"z\":8961}}},\"courses\":[[[-371,7,8961],[-371,8,8960],[-371,8,8959]],[[-370,7,8961],[-370,8,8960],[-370,8,8959]]]}}",
+          "stack": "AssertionError [ERR_ASSERTION]: {\"state\":\"merchant-grade-prefix-unverified\",\"counts\":{},\"merchantGradeDiagnostic\":{\"kind\":\"mounted-bidirectional-physics\",\"physical\":{\"ok\":false,\"routeIndex\":0,\"forward\":{\"ok\":false,\"frames\":0,\"reached\":0,\"reason\":\"INITIAL_SUPPORT\"},\"reverse\":{\"ok\":false,\"frames\":136,\"reached\":2,\"reason\":\"TARGET_NOT_REACHED\",\"blockedAt\":{\"x\":-371,\"feet\":7,\"z\":8961}}},\"courses\":[[[-371,7,8961],[-371,8,8960],[-371,8,8959]],[[-370,7,8961],[-370,8,8960],[-370,8,8959]]]}}\n    at file:///D:/MW-Duskbrook-Hill-1235-DOT/tools/civilization/audit-original-city-service-terrain.mjs:1785:18"
+        }
+      ]
+    }
+  ],
+  "worldMilliseconds": 8717,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 21538
+}

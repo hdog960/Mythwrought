@@ -1,0 +1,163 @@
+diff --git a/src/civilization/ordinary-theater-hill.mjs b/src/civilization/ordinary-theater-hill.mjs
+index fde63dc35..9e389164b 100644
+--- a/src/civilization/ordinary-theater-hill.mjs
++++ b/src/civilization/ordinary-theater-hill.mjs
+@@ -502,11 +502,12 @@ export function chooseMerchantHillBase({low,high}={}){
+ // registered Village potion merchant with the stock north public lane at turn zero.
+ export function supportsOrdinaryMerchantHillSource(site,source,turns){
+  if(!source||site?.biome!==source.biome)return false;
+- // Exact registered Snow Town magic retail, using the original public door.
++ // Registered Snow Town magic and Forest Town large potion retail, using authenticated original public doors.
+  if(site.classification==='town'){
+-  if(site.biome!=='snow'||turns!==0)return false;
++  if(!['snow','enchanted-forest'].includes(site.biome)||turns!==0)return false;
+   const row=generalStoreSources.find(r=>r.canonicalId===source.canonicalId&&r.sourceVersion===source.sourceVersion&&r.placementSha256===source.placementSha256);
+-  if(!row||row.biome!=='snow'||row.settlement!=='town'||row.category!=='magic-shop'||(row.occupation??'shopkeeper')!=='shopkeeper'||!row.stockPolicyRevision||row.itemId!=='artifice:material:frontier-cliff-light-dust')return false;
++  if(!row||row.biome!==site.biome||row.settlement!=='town'||(row.occupation??'shopkeeper')!=='shopkeeper'||!row.stockPolicyRevision)return false;
++  if(site.biome==='snow'?(row.category!=='magic-shop'||row.itemId!=='artifice:material:frontier-cliff-light-dust'):(row.category!=='potion-shop'||row.size!=='large'||source.size!==row.size||row.itemId!=='artifice:material:frontier-meadow-dawn-dew'||!row.paired?.entrances))return false;
+   if(js([source.biome,source.settlement,source.category,source.occupation,source.stockPolicyRevision,source.itemId,source.frontWing,source.entrance,source.paired?.entrances])!==js([row.biome,row.settlement,row.category,row.occupation,row.stockPolicyRevision,row.itemId,row.frontWing,row.entrance,row.paired?.entrances]))return false;
+   const doors=row.paired?.entrances??((row.frontWing??'north')==='north'&&row.entrance?.[2]===0?[{at:row.entrance,facing:'north',road:true}]:null);
+   return Array.isArray(doors)&&[1,2].includes(doors.length)&&doors.every(d=>d.road===true&&d.facing==='north'&&d.at?.length===3&&d.at.every(Number.isSafeInteger))&&
+diff --git a/tests/civ-forest-town-potion-merchant-hill.test.mjs b/tests/civ-forest-town-potion-merchant-hill.test.mjs
+new file mode 100644
+index 000000000..b5889aae6
+--- /dev/null
++++ b/tests/civ-forest-town-potion-merchant-hill.test.mjs
+@@ -0,0 +1,13 @@
++import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';import {test} from 'node:test';
++import {generalStoreSources,prepareReviewedGeneralStore} from '../src/civilization/original-general-store.mjs';
++import {supportsOrdinaryMerchantHillSource,prepareOrdinaryMerchantHill,rederiveOrdinaryMerchantHill,ordinaryTheaterHillDoorLanes,chooseMerchantHillBase} from '../src/civilization/ordinary-theater-hill.mjs';
++import {rankedTownForestPotionMerchant,rankedVillagePotionMerchant,rankedTownSnowMagicMerchant} from '../tools/civilization/ranked-temperate-village-potion-merchant.mjs';
++import {planPrestigeHillBrush} from '../src/civilization/prestige-hill-brush.mjs';
++const dir=new URL('../docs/developer-checkpoints/evidence/2026-12-26/business-arcane-b06-duskbrook-verified/',import.meta.url),raw=fs.readFileSync(new URL('original-source.json',dir)),blueprint=JSON.parse(raw),contract=JSON.parse(fs.readFileSync(new URL('contract.json',dir))),sha=x=>createHash('sha256').update(x).digest('hex'),source=generalStoreSources.find(x=>x.canonicalId===blueprint.id),site={id:'civ:surface-v1:167826651:-1:11',classification:'town',biome:'enchanted-forest'},pose={origin:[-428,10,8863],turns:0},scope={site:site.id,seed:167826651,generator:'mythwrought-world-ascension-v120'};
++const request={canonicalId:source.canonicalId,sourceVersion:source.sourceVersion,contractSha256:source.placementSha256,classification:'town',biome:site.biome,turns:0,villageGeneralStoreProbe:true};
++test('actual Duskbrook large Town source and unchanged original paired north doors authenticate exact stock issuer',async()=>{assert.equal(sha(raw),source.sourceVersion);assert.equal(sha(JSON.stringify(contract)),source.placementSha256);assert.equal((await prepareReviewedGeneralStore(blueprint,source.sourceVersion)).role.itemId,'artifice:material:frontier-meadow-dawn-dew');assert.deepEqual(contract.entrances,source.paired.entrances);assert(supportsOrdinaryMerchantHillSource(site,source,0));assert(rankedTownForestPotionMerchant(request));assert(!rankedVillagePotionMerchant(request));assert(!rankedTownSnowMagicMerchant(request));const lanes=ordinaryTheaterHillDoorLanes(contract,pose);assert(lanes.has('-408,8862')&&lanes.has('-407,8862')&&!lanes.has('-406,8862'));});
++test('wrong registered source, size, class, biome, turn, source/contract digest, role, door or stock policy fail closed',()=>{for(const change of [{canonicalId:'r2:potion-shop:enchanted-forest:large:99'},{sourceVersion:'0'.repeat(64)},{contractSha256:'0'.repeat(64)},{classification:'village'},{classification:'city'},{biome:'snow'},{turns:1},{villageGeneralStoreProbe:false},{bakerySource:true},{reviewedButcher:true}])assert(!rankedTownForestPotionMerchant({...request,...change}));
++for(const change of [{size:'small'},{category:'tailor'},{settlement:'village'},{occupation:'tailor'},{itemId:'foreign'},{stockPolicyRevision:'foreign'},{paired:{entrances:[]}}])assert(!supportsOrdinaryMerchantHillSource(site,{...source,...change},0));
++for(const row of generalStoreSources.filter(r=>r.biome!=='enchanted-forest'||r.category!=='potion-shop'||r.settlement!=='town'||r.size!=='large'))assert(!rankedTownForestPotionMerchant({...request,canonicalId:row.canonicalId,sourceVersion:row.sourceVersion,contractSha256:row.placementSha256}));});
++test('exact source reaches stock issuer without waiving original or pristine gates and unrelated protected canopy probes',async()=>{const input={site,scope,pose,contract,blueprint,probes:[],before:'{}',beforeSha256:'0'.repeat(64),reservedAt:()=>true,current:()=>false};assert.equal((await prepareOrdinaryMerchantHill({},input)).reason,'unverified-pristine-theater-hill');assert.equal((await prepareOrdinaryMerchantHill({}, {...input,probes:[[0,0,0]]})).reason,'unrelated-theater-hill-canopy');assert.equal((await prepareOrdinaryMerchantHill({}, {...input,contract:{...contract,maxFoundationDepth:99}})).reason,'unverified-original-merchant-contract');assert.equal((await prepareOrdinaryMerchantHill({}, {...input,blueprint:{...blueprint,voxels:blueprint.voxels.slice(1)}})).reason,'unverified-original-merchant-source');assert.equal(rederiveOrdinaryMerchantHill({schema:'ordinary-merchant-native-hill-v1'},{},input),null);});
++test('unchanged stock merchant cut/fill limits and protected footprint/water checks',()=>{assert.deepEqual(chooseMerchantHillBase({low:5,high:20}),{baseY:16,padY:15,maxCut:5,maxFill:10});assert.equal(chooseMerchantHillBase({low:5,high:21}),null);for(const kind of ['protected','water']){const r=planPrestigeHillBrush({scope:{...scope,beforeSha256:'a'.repeat(64)},biome:site.biome,footprint:{min:[-428,8863],max:[-388,8893]},padY:9,clearHeight:19,current:()=>true,readCell:(x,y,z)=>x===-428&&y===9&&z===8863?{kind,id:kind==='water'?76:0}:y>9?{kind:'empty',id:0}:{kind:'solid',id:403}});assert.equal(r.ok,false);assert.match(r.reason,/protected|water/);}});
+diff --git a/tests/civ-mounted-merchant-grade-rebind.test.mjs b/tests/civ-mounted-merchant-grade-rebind.test.mjs
+new file mode 100644
+index 000000000..a73f2e223
+--- /dev/null
++++ b/tests/civ-mounted-merchant-grade-rebind.test.mjs
+@@ -0,0 +1,11 @@
++import assert from 'node:assert/strict';import test from 'node:test';
++import {BLOCK,worldKey} from '../src/voxel.mjs';
++import {verifyPavedVillageConnections} from '../src/civilization/village-connection.mjs';
++import {rebindMountedMerchantGrade} from '../tools/civilization/mounted-merchant-grade-rebind.mjs';
++const original=[[[-371,7,8961],[-371,8,8960],[-371,8,8959]],[[-370,7,8961],[-370,8,8960],[-370,8,8959]]];
++function fixture(){
++ const edits=new Map(original.map(c=>[worldKey(c[0][0],7,8961),BLOCK.STONE])),world={base:{edits},get(x,y,z){return edits.get(worldKey(x,y,z))??(y<=7?BLOCK.DIRT:BLOCK.AIR);}};
++ const candidate={plan:{entrances:[{at:[-371,9,8962],facing:'north'},{at:[-370,9,8962],facing:'north'}]},approaches:original.map(c=>[[c[0][0],8,8961],...c.slice(1)]),approachFill:original.map(c=>({x:c[0][0],z:8961,fromY:7,toYExclusive:8}))};return{world,candidate,options:{outsideSearch:()=>false,water:()=>false}};
++}
++test('existing measured one-block first tread with actual stone edit and exact stock candidate approach rebinds both real physics lanes, no writes',()=>{const {world,candidate,options}=fixture(),saved=JSON.stringify([...world.base.edits]);assert.equal(verifyPavedVillageConnections(world,original).ok,false);const got=rebindMountedMerchantGrade(world,candidate,original,options);assert(got);assert.equal(got.changes.length,2);assert.deepEqual(got.courses,candidate.approaches);assert(verifyPavedVillageConnections(world,got.courses).ok);assert.equal(JSON.stringify([...world.base.edits]),saved);assert.equal(original[0][0][1],7);});
++test('foreign, water, wrong source boundary, wrong candidate approach, missing/replaced support or unsupported second step cannot rebind',()=>{for(const mutate of [x=>x.options.outsideSearch=(a,b)=>a===-371&&b===8961,x=>x.options.water=(a,b)=>a===-370&&b===8961,x=>{x.candidate.plan.entrances[0].at[0]--},x=>{x.candidate.approaches[0][0][1]=7},x=>{x.candidate.approachFill=[]},x=>{x.world.base.edits.delete('-371,7,8961')},x=>{x.world.base.edits.set('-370,7,8961',BLOCK.WOOD)},x=>{const g=x.world.get.bind(x.world);x.world.get=(a,b,c)=>c===8960&&b===8?BLOCK.STONE:g(a,b,c)}]){const f=fixture();mutate(f);assert.equal(rebindMountedMerchantGrade(f.world,f.candidate,original,f.options),null);}});
+diff --git a/tools/civilization/audit-original-city-service-terrain.mjs b/tools/civilization/audit-original-city-service-terrain.mjs
+index 3b3b2aa03..b69bda5a6 100644
+--- a/tools/civilization/audit-original-city-service-terrain.mjs
++++ b/tools/civilization/audit-original-city-service-terrain.mjs
+@@ -1,7 +1,8 @@
+ import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops.mjs';
+ import { chunkCoord, chunkWindow } from '../../src/voxel.mjs';
++import {rebindMountedMerchantGrade} from './mounted-merchant-grade-rebind.mjs';
+ import {merchantGradeCourseCountMatches} from './merchant-grade-course-count.mjs';
+-import {rankedVillagePotionMerchant,rankedVillageSnowTailorMerchant,rankedTownSnowMagicMerchant} from './ranked-temperate-village-potion-merchant.mjs';
++import {rankedVillagePotionMerchant,rankedVillageSnowTailorMerchant,rankedTownSnowMagicMerchant,rankedTownForestPotionMerchant} from './ranked-temperate-village-potion-merchant.mjs';
+ import {switchbackStoneMarketWorkdays} from '../../src/civilization/original-mountain-market-workday.mjs';
+ import {observeBearing,emptyTerrainResult,sourceSurveyEnvelope} from './empty-terrain-survey.mjs';
+ import {smallBarracksIds,smallBarracksSource} from '../../src/civilization/small-barracks-sources.mjs';
+@@ -700,7 +701,7 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
+       // exterior grade courses. Preserve the actual grade as a natural
+       // approach rather than treating fresh, authenticated brush support as
+       // an unrelated saved reservation when expanding the public road.
+-      const courses=hill.merchantGrade.courses;
++      let courses=hill.merchantGrade.courses;
+       const gradeRefusal=merchantGradeDiagnostic=>({ok:false,state:'merchant-grade-prefix-unverified',counts,merchantGradeDiagnostic});
+       if(!merchantGradeCourseCountMatches(candidate.plan.entrances,courses))
+         return gradeRefusal({kind:'entrance-cardinality-or-descriptor',entrances:candidate.plan.entrances,courses});
+@@ -713,7 +714,12 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
+         }
+       }
+       const physical=verifyPavedVillageConnections(world,courses);
+-      if(!physical.ok)return gradeRefusal({kind:'mounted-bidirectional-physics',physical,courses});
++      if(!physical.ok){
++        const corrected=rebindMountedMerchantGrade(world,candidate,courses,{outsideSearch,water});
++        if(!corrected)return gradeRefusal({kind:'mounted-bidirectional-physics',physical,courses,candidateApproaches:candidate.approaches,approachFill:candidate.approachFill});
++        courses=corrected.courses;
++        console.log(JSON.stringify({merchantGradeMountedRebinding:corrected.changes,original:hill.merchantGrade.courses,courses}));
++      }
+       const matching=courses.find(c=>c.some(p=>p.join()===start.join())||Math.abs(c[0][0]-start[0])+Math.abs(c[0][2]-start[2])===1&&verifyPavedVillageConnections(world,[[start,c[0]]]).ok);
+       if(!matching){
+         // Recessed original merchants have a longer stock approach. Its already
+@@ -1318,7 +1324,8 @@ for (const canonicalId of ids) {
+   const exactPotionMerchantHill=rankedVillagePotionMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
+   const exactSnowTailorMerchantHill=rankedVillageSnowTailorMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
+   const exactTownSnowMagicHill=rankedTownSnowMagicMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
+-  if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactVillageGatehouse||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
++  const exactTownForestPotionHill=rankedTownForestPotionMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
++  if (!promising.length && ((institutionProbe && institution)||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactVillageGatehouse||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill||exactTownForestPotionHill||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
+       generator === 'mythwrought-world-ascension-v120' && supportsOrdinaryInstitutionHillBiome(site.biome)) {
+     if(!world.pack3Runtime)mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true});
+     const image=readVillagePlacementSave(storage,seed,{allowCompactPack1:true,includePack3:true});
+@@ -1334,7 +1341,7 @@ for (const canonicalId of ids) {
+     // and keep a few raised poses: the street that joins both gates is only checked after a real mount.
+     const hillCandidates=exactVillageGatehouse?3:1;
+     const clearHillCenters=exactVillageGatehouse&&terrain?nominateClearHillCenters(world,contract,terrain,{isReserved:outsideSearch})?.centers??[]:[];
+-    const ordinary=Boolean(institutionProbe&&institution||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill);
++    const ordinary=Boolean(institutionProbe&&institution||exactStableHill||exactInnHill||exactSeedHill||exactGrainHill||exactBathHill||exactPublicanHill||exactFoodShopHill||exactBankHill||exactTownLookout||exactVillageCraft||exactTownForgeHill||exactBarracks||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill||exactTownForestPotionHill);
+     // Wide vaults can fail the section limit at almost every origin. Keep more
+     // nominations so those failures do not exhaust the short list. Every pose
+     // still receives the ordinary terrain, approach, mount and save checks.
+@@ -1531,7 +1538,7 @@ for (const canonicalId of ids) {
+         }
+         if(!current())break;
+         if(repeated(probes))continue;
+-        const merchant=villageGeneralStoreProbe&&!bakerySource&&!reviewedButcher&&!isRegisteredTownPetShop(generalSource)&&(generalSource?.biome==="temperate"||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill); const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:!merchant});
++        const merchant=villageGeneralStoreProbe&&!bakerySource&&!reviewedButcher&&!isRegisteredTownPetShop(generalSource)&&(generalSource?.biome==="temperate"||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactTownSnowMagicHill||exactTownForestPotionHill); const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:!merchant});
+         if(!proof.ok){
+           if (exactSeedHill) console.log(JSON.stringify({ seedParcelRefusal: proof.reason, pose, at:proof.at }));
+           excluded?.remember(proof,pose,probes);
+diff --git a/tools/civilization/mounted-merchant-grade-rebind.mjs b/tools/civilization/mounted-merchant-grade-rebind.mjs
+new file mode 100644
+index 000000000..8582d8c5a
+--- /dev/null
++++ b/tools/civilization/mounted-merchant-grade-rebind.mjs
+@@ -0,0 +1,21 @@
++import {BLOCK,collides,worldKey} from '../../src/voxel.mjs';
++import {verifyPavedVillageConnections} from '../../src/civilization/village-connection.mjs';
++import {merchantGradeCourseCountMatches} from './merchant-grade-course-count.mjs';
++const same=(a,b)=>a?.length===3&&b?.length===3&&a.every((x,i)=>x===b[i]);
++/** Reconcile only an exact stock materialized first exterior stone tread. The
++ * hill's pre-mount route remains immutable; the caller supplies the already
++ * checked native candidate (not a user-selected changed route). No writes. */
++export function rebindMountedMerchantGrade(world,candidate,courses,{outsideSearch,water}){
++ if(!merchantGradeCourseCountMatches(candidate?.plan?.entrances,courses)||!Array.isArray(candidate.approaches)||candidate.approaches.length!==courses.length||!Array.isArray(candidate.approachFill)||typeof outsideSearch!=='function'||typeof water!=='function')return null;
++ const result=[],changes=[];
++ for(const [i,course] of courses.entries()){
++  if(!Array.isArray(course)||course.length<3||course.some(p=>p.length!==3||!p.every(Number.isSafeInteger)||outsideSearch(p[0],p[2])||water(p[0],p[2])))return null;
++  if(verifyPavedVillageConnections(world,[course]).ok){result.push(course);continue;}
++  const [x,feet,z]=course[0],entry=candidate.plan.entrances[i],dir={north:[0,-1],south:[0,1],west:[-1,0],east:[1,0]}[entry.facing],raised=[x,feet+1,z];
++  if(!dir||entry.at[0]+dir[0]!==x||entry.at[2]+dir[1]!==z||entry.at[1]-1!==raised[1]||!candidate.approaches[i].some(p=>same(p,raised)))return null;
++  if(!candidate.approachFill.some(r=>r.x===x&&r.z===z&&r.fromY<=feet&&r.toYExclusive===feet+1))return null;
++  if(world.get(x,feet,z)!==BLOCK.STONE||world.base?.edits?.get(worldKey(x,feet,z))!==BLOCK.STONE||!collides(world,x+.5,feet,z+.5)||collides(world,x+.5,feet+1,z+.5)||!collides(world,x+.5,feet+1-.002,z+.5))return null;
++  const adjusted=[raised,...course.slice(1)];if(!verifyPavedVillageConnections(world,[adjusted]).ok)return null;result.push(adjusted);changes.push({routeIndex:i,from:course[0],to:raised,stone:[x,feet,z]});
++ }
++ return changes.length&&verifyPavedVillageConnections(world,result).ok?{courses:result,changes}:null;
++}
+diff --git a/tools/civilization/ranked-temperate-village-potion-merchant.mjs b/tools/civilization/ranked-temperate-village-potion-merchant.mjs
+index 1f5e7780f..4ddc370b1 100644
+--- a/tools/civilization/ranked-temperate-village-potion-merchant.mjs
++++ b/tools/civilization/ranked-temperate-village-potion-merchant.mjs
+@@ -21,3 +21,9 @@ export function rankedTownSnowMagicMerchant({canonicalId,sourceVersion,contractS
+  if(!villageGeneralStoreProbe||bakerySource||reviewedButcher||classification!=='town'||biome!=='snow'||turns!==0)return false;
+  return generalStoreSources.some(row=>row.canonicalId===canonicalId&&row.sourceVersion===sourceVersion&&row.placementSha256===contractSha256&&row.category==='magic-shop'&&supportsOrdinaryMerchantHillSource({classification,biome},row,turns));
+ }
++
++// Only registered Forest Town large potion shops may nominate this ordinary merchant hill.
++export function rankedTownForestPotionMerchant({canonicalId,sourceVersion,contractSha256,classification,biome,turns,villageGeneralStoreProbe,bakerySource,reviewedButcher}){
++ if(!villageGeneralStoreProbe||bakerySource||reviewedButcher||classification!=='town'||biome!=='enchanted-forest'||turns!==0)return false;
++ return generalStoreSources.some(row=>row.canonicalId===canonicalId&&row.sourceVersion===sourceVersion&&row.placementSha256===contractSha256&&row.category==='potion-shop'&&row.size==='large'&&supportsOrdinaryMerchantHillSource({classification,biome},row,turns));
++}
+\ No newline at end of file

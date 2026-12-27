@@ -502,11 +502,12 @@ export function chooseMerchantHillBase({low,high}={}){
 // registered Village potion merchant with the stock north public lane at turn zero.
 export function supportsOrdinaryMerchantHillSource(site,source,turns){
  if(!source||site?.biome!==source.biome)return false;
- // Exact registered Snow Town magic retail, using the original public door.
+ // Registered Snow Town magic and Forest Town large potion retail, using authenticated original public doors.
  if(site.classification==='town'){
-  if(site.biome!=='snow'||turns!==0)return false;
+  if(!['snow','enchanted-forest'].includes(site.biome)||turns!==0)return false;
   const row=generalStoreSources.find(r=>r.canonicalId===source.canonicalId&&r.sourceVersion===source.sourceVersion&&r.placementSha256===source.placementSha256);
-  if(!row||row.biome!=='snow'||row.settlement!=='town'||row.category!=='magic-shop'||(row.occupation??'shopkeeper')!=='shopkeeper'||!row.stockPolicyRevision||row.itemId!=='artifice:material:frontier-cliff-light-dust')return false;
+  if(!row||row.biome!==site.biome||row.settlement!=='town'||(row.occupation??'shopkeeper')!=='shopkeeper'||!row.stockPolicyRevision)return false;
+  if(site.biome==='snow'?(row.category!=='magic-shop'||row.itemId!=='artifice:material:frontier-cliff-light-dust'):(row.category!=='potion-shop'||row.size!=='large'||source.size!==row.size||row.itemId!=='artifice:material:frontier-meadow-dawn-dew'||!row.paired?.entrances))return false;
   if(js([source.biome,source.settlement,source.category,source.occupation,source.stockPolicyRevision,source.itemId,source.frontWing,source.entrance,source.paired?.entrances])!==js([row.biome,row.settlement,row.category,row.occupation,row.stockPolicyRevision,row.itemId,row.frontWing,row.entrance,row.paired?.entrances]))return false;
   const doors=row.paired?.entrances??((row.frontWing??'north')==='north'&&row.entrance?.[2]===0?[{at:row.entrance,facing:'north',road:true}]:null);
   return Array.isArray(doors)&&[1,2].includes(doors.length)&&doors.every(d=>d.road===true&&d.facing==='north'&&d.at?.length===3&&d.at.every(Number.isSafeInteger))&&

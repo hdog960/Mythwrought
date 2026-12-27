@@ -21,3 +21,9 @@ export function rankedTownSnowMagicMerchant({canonicalId,sourceVersion,contractS
  if(!villageGeneralStoreProbe||bakerySource||reviewedButcher||classification!=='town'||biome!=='snow'||turns!==0)return false;
  return generalStoreSources.some(row=>row.canonicalId===canonicalId&&row.sourceVersion===sourceVersion&&row.placementSha256===contractSha256&&row.category==='magic-shop'&&supportsOrdinaryMerchantHillSource({classification,biome},row,turns));
 }
+
+// Only registered Forest Town large potion shops may nominate this ordinary merchant hill.
+export function rankedTownForestPotionMerchant({canonicalId,sourceVersion,contractSha256,classification,biome,turns,villageGeneralStoreProbe,bakerySource,reviewedButcher}){
+ if(!villageGeneralStoreProbe||bakerySource||reviewedButcher||classification!=='town'||biome!=='enchanted-forest'||turns!==0)return false;
+ return generalStoreSources.some(row=>row.canonicalId===canonicalId&&row.sourceVersion===sourceVersion&&row.placementSha256===contractSha256&&row.category==='potion-shop'&&row.size==='large'&&supportsOrdinaryMerchantHillSource({classification,biome},row,turns));
+}

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';import test from 'node:test';
+import {BLOCK,worldKey} from '../src/voxel.mjs';
+import {verifyPavedVillageConnections} from '../src/civilization/village-connection.mjs';
+import {rebindMountedMerchantGrade} from '../tools/civilization/mounted-merchant-grade-rebind.mjs';
+const original=[[[-371,7,8961],[-371,8,8960],[-371,8,8959]],[[-370,7,8961],[-370,8,8960],[-370,8,8959]]];
+function fixture(){
+ const edits=new Map(original.map(c=>[worldKey(c[0][0],7,8961),BLOCK.STONE])),world={base:{edits},get(x,y,z){return edits.get(worldKey(x,y,z))??(y<=7?BLOCK.DIRT:BLOCK.AIR);}};
+ const candidate={plan:{entrances:[{at:[-371,9,8962],facing:'north'},{at:[-370,9,8962],facing:'north'}]},approaches:original.map(c=>[[c[0][0],8,8961],...c.slice(1)]),approachFill:original.map(c=>({x:c[0][0],z:8961,fromY:7,toYExclusive:8}))};return{world,candidate,options:{outsideSearch:()=>false,water:()=>false}};
+}
+test('existing measured one-block first tread with actual stone edit and exact stock candidate approach rebinds both real physics lanes, no writes',()=>{const {world,candidate,options}=fixture(),saved=JSON.stringify([...world.base.edits]);assert.equal(verifyPavedVillageConnections(world,original).ok,false);const got=rebindMountedMerchantGrade(world,candidate,original,options);assert(got);assert.equal(got.changes.length,2);assert.deepEqual(got.courses,candidate.approaches);assert(verifyPavedVillageConnections(world,got.courses).ok);assert.equal(JSON.stringify([...world.base.edits]),saved);assert.equal(original[0][0][1],7);});
+test('foreign, water, wrong source boundary, wrong candidate approach, missing/replaced support or unsupported second step cannot rebind',()=>{for(const mutate of [x=>x.options.outsideSearch=(a,b)=>a===-371&&b===8961,x=>x.options.water=(a,b)=>a===-370&&b===8961,x=>{x.candidate.plan.entrances[0].at[0]--},x=>{x.candidate.approaches[0][0][1]=7},x=>{x.candidate.approachFill=[]},x=>{x.world.base.edits.delete('-371,7,8961')},x=>{x.world.base.edits.set('-370,7,8961',BLOCK.WOOD)},x=>{const g=x.world.get.bind(x.world);x.world.get=(a,b,c)=>c===8960&&b===8?BLOCK.STONE:g(a,b,c)}]){const f=fixture();mutate(f);assert.equal(rebindMountedMerchantGrade(f.world,f.candidate,original,f.options),null);}});
