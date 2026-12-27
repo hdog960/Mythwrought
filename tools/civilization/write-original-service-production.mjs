@@ -293,6 +293,19 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     timings.writerSourceBindMs=elapsed(bindStarted);
   }
   const checksStarted=performance.now();
+  let shopPins;
+  if(ports.shopCohortReservation!==undefined || reviewedEntries.some(r=>r.shopCohortProofs!==undefined ||
+      ['baker','butcher','blacksmith'].includes(r.entry.role) && r.sites?.some(s=>s.scope?.cohortOwnerPairSha256!==undefined))){
+    const {verifyReviewedShopCohort}=await import('./reviewed-shop-cohort-writer.mjs');
+    // Keep the original opened receipt identities and bind the subsequent write
+    // to the same entries and pin sets checked before asynchronous artifact reads.
+    reviewedEntries=reviewedEntries.map((r,i)=>({...r,entry:structuredClone({...r.entry,...pending?.bound[i]}),
+      sites:[...r.sites],expectedScopes:structuredClone(r.expectedScopes),shopCohortProofs:structuredClone(r.shopCohortProofs),
+      reviewedGeneralStoreArtifacts:structuredClone(r.reviewedGeneralStoreArtifacts),
+      reviewedFamilyForgeArtifacts:structuredClone(r.reviewedFamilyForgeArtifacts),
+      reviewedVillageBakeryArtifacts:structuredClone(r.reviewedVillageBakeryArtifacts)}));
+    shopPins=await verifyReviewedShopCohort({reviews:reviewedEntries,current,reservation:structuredClone(ports.shopCohortReservation)});
+  }
   for (const [index, review] of reviewedEntries.entries()) {
     const { prefab, sites, expectedScopes, alphaSingleSitePolicy, reviewedBoulderfallCrossBuild } = review;
     const entry = pending ? { ...review.entry, ...pending.bound[index] } : review.entry;
@@ -307,7 +320,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     const row = { ...entry, ...result.writerEvidence, prefabQualificationReceiptSha256: result.prefabReceiptSha256,
       siteQualificationReceiptsSha256: result.siteReceiptSha256, ...(result.reviewedCrossBuildSha256&&{reviewedCrossBuildSha256:result.reviewedCrossBuildSha256}) };
     const materialCohortSites=sites.filter(site=>site.scope.cohortOwnerPairSha256!==undefined);
-    if(materialCohortSites.length){
+    if(materialCohortSites.length && !shopPins){
       const {verifyReviewedMaterialCohort}=await import('./reviewed-material-cohort.mjs');
       assert(!result.alphaSingleSitePolicySha256&&sites.length===2);
       const pins=await verifyReviewedMaterialCohort({entry,sites,proofs:review.materialCohortProofs,readArtifact:review.readMaterialCohortArtifact});
@@ -380,15 +393,16 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     if(generalStoreSources.some(source=>source.canonicalId===entry.canonicalId)){
       const {verifyReviewedGeneralStore}=await import('./reviewed-general-store.mjs');
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
-      const pins=await verifyReviewedGeneralStore({entry,prefab,sites,artifacts:review.reviewedGeneralStoreArtifacts,readArtifact:review.readStaffedArtifact});
+      const pins=shopPins ? shopPins.get(entry.canonicalId) : await verifyReviewedGeneralStore({entry,prefab,sites,artifacts:review.reviewedGeneralStoreArtifacts,readArtifact:review.readStaffedArtifact});
       recordRole(row,pins);approvedReviewedGeneralStoreRows.add(row);
+      if(shopPins&&entry.biome==='enchanted-forest')row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
     }
     const {villageButchers}=await import('../../src/civilization/original-village-butchers.mjs');
     const {villageBakeries}=await import('../../src/civilization/original-village-bakeries.mjs');
     if(villageBakeries.some(s=>s.canonicalId===entry.canonicalId)){
       const {verifyReviewedVillageBakery}=await import('./reviewed-village-bakery.mjs');
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
-      const pins=await verifyReviewedVillageBakery({entry,prefab,sites,artifacts:review.reviewedVillageBakeryArtifacts,readArtifact:review.readStaffedArtifact});
+      const pins=shopPins ? shopPins.get(entry.canonicalId) : await verifyReviewedVillageBakery({entry,prefab,sites,artifacts:review.reviewedVillageBakeryArtifacts,readArtifact:review.readStaffedArtifact});
       recordRole(row,pins);approvedVillageBakeryRows.add(row);
     }
     if(villageButchers.some(s=>s.canonicalId===entry.canonicalId)){
@@ -442,7 +456,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     if(registeredFamilyForgeIds.has(entry.canonicalId)){
       const {verifyReviewedFamilyForge}=await import('./reviewed-family-forge.mjs');
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
-      const pins=await verifyReviewedFamilyForge({entry,prefab,sites,artifacts:review.reviewedFamilyForgeArtifacts,readArtifact:review.readStaffedArtifact});
+      const pins=shopPins ? shopPins.get(entry.canonicalId) : await verifyReviewedFamilyForge({entry,prefab,sites,artifacts:review.reviewedFamilyForgeArtifacts,readArtifact:review.readStaffedArtifact});
       recordRole(row,pins);approvedFamilyForgeRows.add(row);row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
     }
     if(entry.canonicalId===temperateSmallForgeId){
@@ -469,6 +483,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const {verifyReviewedOrdinaryGatehouse}=await import('./reviewed-ordinary-gatehouse-job.mjs');
       assert(!result.alphaSingleSitePolicySha256&&sites.length===2);
       const pins=await verifyReviewedOrdinaryGatehouse({entry,sites,readArtifact:review.readStaffedArtifact});
+      if(entry.canonicalId==='r3:gatehouse:desert:small:1'||review.reviewedGatehouseShellArtifacts){assert(review.reviewedGatehouseShellArtifacts,'Fresh source requires exact gatehouse shell proof');const{verifyReviewedGatehouseShellProof}=await import('./reviewed-gatehouse-shell-proof.mjs');pins.push(...await verifyReviewedGatehouseShellProof({entry,sites,artifacts:review.reviewedGatehouseShellArtifacts,readArtifact:review.readStaffedArtifact}));}
       recordRole(row,pins);approvedTemperateGatehouseRows.add(row);row.functional='sha256:'+pins[1]+'#'+entry.canonicalId;
     }
     if(entry.role==='watchtower-lookout'){

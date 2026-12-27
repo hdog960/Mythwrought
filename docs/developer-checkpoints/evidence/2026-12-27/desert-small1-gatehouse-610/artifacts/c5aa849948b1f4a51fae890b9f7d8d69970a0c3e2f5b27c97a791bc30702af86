@@ -1,0 +1,1047 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1086,
+    "snapshotSha256": "e1e394a8694a5144aba7652775372e65e6731930b8c305aaa995c5a85607a684",
+    "archiveSha256": "b0a07000d33559a9de65236bd9ff2633c4f211d59ba6567ca5a5ecbb671decba"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:180:1:-2",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      1137,
+      10,
+      -1228
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      257,
+      258,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "villageModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:gatehouse:desert:small:1",
+      "sourceVersion": "05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65",
+      "role": "gatehouse-guard",
+      "state": "native-placement",
+      "centers": 10,
+      "attempts": 2326,
+      "indexedRefusals": 1902,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 86,
+        "plot-surface": 1137,
+        "foundation-depth": 717,
+        "plot-reserved": 386
+      },
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              1119,
+              9,
+              -1195
+            ],
+            "turns": 0
+          },
+          "reason": "protected-fill",
+          "at": [
+            1174,
+            6,
+            -1177
+          ],
+          "owner": "beside legacy-landmark"
+        }
+      ],
+      "accepted": {
+        "origin": [
+          1144,
+          8,
+          -1238
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "246cd734a123e8071b6022f3226f86ee6815c55571b37f4ea177bfbb189f7782",
+        "mountedEntrances": [
+          {
+            "at": [
+              1168,
+              10,
+              -1212
+            ],
+            "facing": "south",
+            "road": true
+          },
+          {
+            "at": [
+              1168,
+              10,
+              -1238
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "through-gateway",
+              "accessNode": "south"
+            },
+            {
+              "id": "guard-room",
+              "accessNode": "guard"
+            },
+            {
+              "id": "upper-walkway",
+              "accessNode": "upper-lookout"
+            }
+          ],
+          "courses": [
+            {
+              "from": "south",
+              "to": "north",
+              "positions": 27,
+              "movementTicks": [
+                369,
+                369
+              ]
+            },
+            {
+              "from": "south",
+              "to": "base-turn",
+              "positions": 25,
+              "movementTicks": [
+                341,
+                341
+              ]
+            },
+            {
+              "from": "base-turn",
+              "to": "base",
+              "positions": 15,
+              "movementTicks": [
+                199,
+                199
+              ]
+            },
+            {
+              "from": "base",
+              "to": "step-0",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                20
+              ]
+            },
+            {
+              "from": "step-0",
+              "to": "step-1",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-1",
+              "to": "step-2",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-2",
+              "to": "step-3",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-3",
+              "to": "step-4",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-4",
+              "to": "step-5",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-5",
+              "to": "step-6",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-6",
+              "to": "step-7",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-7",
+              "to": "step-8",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-8",
+              "to": "step-9",
+              "positions": 2,
+              "movementTicks": [
+                16,
+                26
+              ]
+            },
+            {
+              "from": "step-9",
+              "to": "landing",
+              "positions": 2,
+              "movementTicks": [
+                27,
+                16
+              ]
+            },
+            {
+              "from": "landing",
+              "to": "upper-turn",
+              "positions": 15,
+              "movementTicks": [
+                199,
+                199
+              ]
+            },
+            {
+              "from": "upper-turn",
+              "to": "upper-lookout",
+              "positions": 12,
+              "movementTicks": [
+                157,
+                157
+              ]
+            },
+            {
+              "from": "south",
+              "to": "guard-turn",
+              "positions": 13,
+              "movementTicks": [
+                171,
+                171
+              ]
+            },
+            {
+              "from": "guard-turn",
+              "to": "guard",
+              "positions": 7,
+              "movementTicks": [
+                87,
+                87
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:180:1:-2",
+            "seed": 180,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r3:gatehouse:desert:small:1",
+            "sourceVersion": "05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65",
+            "origin": [
+              1144,
+              8,
+              -1238
+            ],
+            "turns": 0
+          },
+          "contractSha256": "b2acb0264df3b906442662d60f4ae860a85e9bacb6abd5b994a1fa2a129dae99",
+          "placementSha256": "246cd734a123e8071b6022f3226f86ee6815c55571b37f4ea177bfbb189f7782",
+          "mountedImageSha256": "2f0eeb6ed95b6c8012809b15a78bc02fa118df9e5ebb179ea4da7cc8d9900c7c",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                1168,
+                10,
+                -1212
+              ],
+              "facing": "south"
+            },
+            "offset": -0.1,
+            "roadStart": {
+              "x": 1168,
+              "feet": 9,
+              "z": -1207
+            },
+            "approachRoadEnd": {
+              "x": 1168,
+              "feet": 9,
+              "z": -1207
+            },
+            "course": [
+              {
+                "x": 1168,
+                "feet": 9,
+                "z": -1207
+              },
+              {
+                "x": 1167.9,
+                "feet": 9,
+                "z": -1207
+              },
+              {
+                "x": 1167.9,
+                "feet": 9,
+                "z": -1208
+              },
+              {
+                "x": 1167.9,
+                "feet": 9,
+                "z": -1209
+              },
+              {
+                "x": 1167.9,
+                "feet": 9,
+                "z": -1210
+              },
+              {
+                "x": 1167.9,
+                "feet": 9,
+                "z": -1211
+              },
+              {
+                "x": 1167.9,
+                "feet": 9.5,
+                "z": -1212
+              },
+              {
+                "x": 1168,
+                "feet": 9.5,
+                "z": -1213
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 105,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "33fe48181e1678fa7db1efe819d087c1228aec647b2372ae0b027742e1f5adc7"
+        },
+        "ownerReview": {
+          "queueRevision": 1086,
+          "snapshotSha256": "e1e394a8694a5144aba7652775372e65e6731930b8c305aaa995c5a85607a684",
+          "archiveSha256": "b0a07000d33559a9de65236bd9ff2633c4f211d59ba6567ca5a5ecbb671decba",
+          "geometrySha256": "612719def96e855503d409d2669df2ed61f09b10872a70d8ad00c6d3282fdcfc",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "institutionRoad": {
+          "course": [
+            [
+              1168,
+              9,
+              -1207
+            ],
+            [
+              1169,
+              9,
+              -1207
+            ],
+            [
+              1170,
+              9,
+              -1207
+            ],
+            [
+              1171,
+              9,
+              -1207
+            ],
+            [
+              1172,
+              9,
+              -1207
+            ]
+          ],
+          "courses": [
+            [
+              [
+                1168,
+                9,
+                -1207
+              ],
+              [
+                1169,
+                9,
+                -1207
+              ],
+              [
+                1170,
+                9,
+                -1207
+              ],
+              [
+                1171,
+                9,
+                -1207
+              ],
+              [
+                1172,
+                9,
+                -1207
+              ]
+            ],
+            [
+              [
+                1168,
+                7,
+                -1243
+              ],
+              [
+                1168,
+                7,
+                -1244
+              ],
+              [
+                1168,
+                7,
+                -1245
+              ],
+              [
+                1168,
+                7,
+                -1246
+              ],
+              [
+                1168,
+                7,
+                -1247
+              ]
+            ]
+          ],
+          "network": [
+            [
+              [
+                1168,
+                9,
+                -1207
+              ],
+              [
+                1169,
+                9,
+                -1207
+              ],
+              [
+                1170,
+                9,
+                -1207
+              ],
+              [
+                1171,
+                9,
+                -1207
+              ],
+              [
+                1172,
+                9,
+                -1207
+              ]
+            ],
+            [
+              [
+                1168,
+                7,
+                -1243
+              ],
+              [
+                1168,
+                7,
+                -1244
+              ],
+              [
+                1168,
+                7,
+                -1245
+              ],
+              [
+                1168,
+                7,
+                -1246
+              ],
+              [
+                1168,
+                7,
+                -1247
+              ]
+            ],
+            [
+              [
+                1172,
+                9,
+                -1207
+              ],
+              [
+                1171,
+                9,
+                -1207
+              ],
+              [
+                1170,
+                9,
+                -1207
+              ],
+              [
+                1169,
+                9,
+                -1207
+              ],
+              [
+                1169,
+                9,
+                -1206
+              ],
+              [
+                1168,
+                9,
+                -1206
+              ],
+              [
+                1167,
+                9,
+                -1206
+              ],
+              [
+                1167,
+                9,
+                -1207
+              ],
+              [
+                1167,
+                9,
+                -1208
+              ],
+              [
+                1167,
+                9,
+                -1209
+              ],
+              [
+                1167,
+                9,
+                -1210
+              ],
+              [
+                1166,
+                10,
+                -1210
+              ],
+              [
+                1165,
+                10,
+                -1210
+              ],
+              [
+                1164,
+                10,
+                -1210
+              ],
+              [
+                1163,
+                11,
+                -1210
+              ],
+              [
+                1162,
+                11,
+                -1210
+              ],
+              [
+                1161,
+                11,
+                -1210
+              ],
+              [
+                1160,
+                10,
+                -1210
+              ],
+              [
+                1159,
+                10,
+                -1210
+              ],
+              [
+                1158,
+                10,
+                -1210
+              ],
+              [
+                1157,
+                10,
+                -1210
+              ],
+              [
+                1156,
+                10,
+                -1210
+              ],
+              [
+                1155,
+                10,
+                -1210
+              ],
+              [
+                1154,
+                10,
+                -1210
+              ],
+              [
+                1153,
+                10,
+                -1210
+              ],
+              [
+                1152,
+                10,
+                -1210
+              ],
+              [
+                1151,
+                10,
+                -1210
+              ],
+              [
+                1150,
+                10,
+                -1210
+              ],
+              [
+                1149,
+                10,
+                -1210
+              ],
+              [
+                1148,
+                10,
+                -1210
+              ],
+              [
+                1147,
+                10,
+                -1210
+              ],
+              [
+                1146,
+                10,
+                -1210
+              ],
+              [
+                1145,
+                10,
+                -1210
+              ],
+              [
+                1144,
+                10,
+                -1210
+              ],
+              [
+                1143,
+                10,
+                -1210
+              ],
+              [
+                1142,
+                11,
+                -1210
+              ],
+              [
+                1142,
+                11,
+                -1211
+              ],
+              [
+                1142,
+                11,
+                -1212
+              ],
+              [
+                1142,
+                11,
+                -1213
+              ],
+              [
+                1142,
+                11,
+                -1214
+              ],
+              [
+                1142,
+                11,
+                -1215
+              ],
+              [
+                1142,
+                11,
+                -1216
+              ],
+              [
+                1142,
+                11,
+                -1217
+              ],
+              [
+                1142,
+                11,
+                -1218
+              ],
+              [
+                1142,
+                11,
+                -1219
+              ],
+              [
+                1142,
+                11,
+                -1220
+              ],
+              [
+                1142,
+                11,
+                -1221
+              ],
+              [
+                1142,
+                11,
+                -1222
+              ],
+              [
+                1142,
+                11,
+                -1223
+              ],
+              [
+                1142,
+                11,
+                -1224
+              ],
+              [
+                1142,
+                11,
+                -1225
+              ],
+              [
+                1142,
+                10,
+                -1226
+              ],
+              [
+                1142,
+                10,
+                -1227
+              ],
+              [
+                1142,
+                10,
+                -1228
+              ],
+              [
+                1142,
+                10,
+                -1229
+              ],
+              [
+                1142,
+                10,
+                -1230
+              ],
+              [
+                1142,
+                10,
+                -1231
+              ],
+              [
+                1142,
+                10,
+                -1232
+              ],
+              [
+                1142,
+                10,
+                -1233
+              ],
+              [
+                1142,
+                9,
+                -1234
+              ],
+              [
+                1142,
+                8,
+                -1235
+              ],
+              [
+                1142,
+                8,
+                -1236
+              ],
+              [
+                1142,
+                8,
+                -1237
+              ],
+              [
+                1142,
+                8,
+                -1238
+              ],
+              [
+                1142,
+                8,
+                -1239
+              ],
+              [
+                1142,
+                7,
+                -1240
+              ],
+              [
+                1143,
+                7,
+                -1240
+              ],
+              [
+                1144,
+                7,
+                -1240
+              ],
+              [
+                1145,
+                7,
+                -1240
+              ],
+              [
+                1146,
+                8,
+                -1240
+              ],
+              [
+                1147,
+                8,
+                -1240
+              ],
+              [
+                1148,
+                8,
+                -1240
+              ],
+              [
+                1149,
+                8,
+                -1240
+              ],
+              [
+                1150,
+                9,
+                -1240
+              ],
+              [
+                1151,
+                9,
+                -1240
+              ],
+              [
+                1152,
+                9,
+                -1240
+              ],
+              [
+                1153,
+                9,
+                -1240
+              ],
+              [
+                1154,
+                9,
+                -1240
+              ],
+              [
+                1155,
+                10,
+                -1240
+              ],
+              [
+                1156,
+                9,
+                -1240
+              ],
+              [
+                1157,
+                9,
+                -1240
+              ],
+              [
+                1158,
+                9,
+                -1240
+              ],
+              [
+                1159,
+                10,
+                -1240
+              ],
+              [
+                1160,
+                10,
+                -1240
+              ],
+              [
+                1161,
+                9,
+                -1240
+              ],
+              [
+                1162,
+                9,
+                -1240
+              ],
+              [
+                1163,
+                9,
+                -1240
+              ],
+              [
+                1164,
+                8,
+                -1240
+              ],
+              [
+                1165,
+                8,
+                -1240
+              ],
+              [
+                1166,
+                8,
+                -1240
+              ],
+              [
+                1167,
+                8,
+                -1240
+              ],
+              [
+                1167,
+                8,
+                -1241
+              ],
+              [
+                1167,
+                7,
+                -1242
+              ],
+              [
+                1167,
+                7,
+                -1243
+              ],
+              [
+                1167,
+                7,
+                -1244
+              ],
+              [
+                1168,
+                7,
+                -1244
+              ],
+              [
+                1168,
+                7,
+                -1245
+              ],
+              [
+                1168,
+                7,
+                -1246
+              ],
+              [
+                1168,
+                7,
+                -1247
+              ]
+            ]
+          ],
+          "counts": {
+            "reserved-or-no-bearing": 1
+          },
+          "retainedStart": null
+        },
+        "pavedStageSha256": "33fe48181e1678fa7db1efe819d087c1228aec647b2372ae0b027742e1f5adc7"
+      }
+    }
+  ],
+  "worldMilliseconds": 11503,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 36940
+}

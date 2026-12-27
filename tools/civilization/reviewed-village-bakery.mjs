@@ -5,9 +5,18 @@ import{villagePlacementStageScope,openVillagePlacementStage}from'../../src/civil
 import{qualifyVisualViews}from'../../tests/helpers/civ-prestige-visual-views.mjs';
 const sha=b=>createHash('sha256').update(typeof b==='string'||Buffer.isBuffer(b)?b:JSON.stringify(b)).digest('hex');
 const names=['front.png','counter.png','buy-quote.png','sell-quote.png','trade.png','restocked.png','saved.png','cold-counter.png'];
-export async function verifyReviewedVillageBakery({entry,prefab,sites,artifacts,readArtifact}){
+export async function verifyReviewedVillageBakery(input){
+ return verifyBakeryEvidence(input,2);
+}
+// The retained site still needs all original exterior, workday and custody checks.
+// This function cannot approve a production row by itself.
+export async function verifyRetainedBakerySite({entry,prefab,site,artifact,readArtifact}){
+ assert.equal(site.scope.cohortOwnerPairSha256,undefined);
+ return verifyBakeryEvidence({entry,prefab,sites:[site],artifacts:[artifact],readArtifact},1);
+}
+async function verifyBakeryEvidence({entry,prefab,sites,artifacts,readArtifact},count){
  const row=villageBakeries.find(r=>r.canonicalId===entry.canonicalId&&r.sourceVersion===entry.sourceVersion);
- assert(row&&entry.role==='baker'&&entry.biome===row.biome&&sha(entry.placement)===row.placementContractSha256);assert.deepEqual(entry.classes,['village']);assert.equal(prefab.subject.role,'baker');assert.equal(prefab.evidence.authoredRole.artifactSha256,row.sourceVersion);assert.equal(sites.length,2);assert.equal(artifacts.length,2);assert.equal(new Set(sites.map(s=>s.scope.seed)).size,2);
+ assert(row&&entry.role==='baker'&&entry.biome===row.biome&&sha(entry.placement)===row.placementContractSha256);assert.deepEqual(entry.classes,['village']);assert.equal(prefab.subject.role,'baker');assert.equal(prefab.evidence.authoredRole.artifactSha256,row.sourceVersion);assert.equal(sites.length,count);assert.equal(artifacts.length,count);assert.equal(new Set(sites.map(s=>s.scope.seed)).size,count);
  const read=async pin=>{assert.match(pin??'',/^[0-9a-f]{64}$/);const b=Buffer.from(await readArtifact(pin));assert.equal(sha(b),pin);return b},bp=JSON.parse(await read(row.sourceVersion)),pins=[];
  for(const site of sites){
   const s=site.scope,e=site.evidence,a=artifacts.find(a=>a.site===s.site);assert(a);assert.deepEqual([s.classification,s.biome,s.turns,s.placementAuthority,s.servicePath],['village',row.biome,0,'ordinary','ordinary']);assert.equal(e.bearing.artifactSha256,e.road.artifactSha256);assert.equal(e.gameplay.artifactSha256,e.settingsSave.artifactSha256);assert.equal(e.gameplay.artifactSha256,e.offlineRecovery.artifactSha256);

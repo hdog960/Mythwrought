@@ -1,0 +1,4370 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1775983142:3:0",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pin": "c29f7cbcfe2a9a2841958f3e014ccb76e59e6361512622e351eac8c8dfbd67aa",
+  "version": "20261224-v1562647",
+  "manifest": "4e7b29432cf82910d8d1015d2f72f83a316348d43c10dbe98d0c7a931b232340",
+  "placementSha256": "fec9bdc3fb9d2f4c9a96feba8e048d7e06bb75906e599b9015be7dfa0100e0ac",
+  "pavingSha256": "d65261c835fdd7435de27f991cda682d75a0b01c5a5eff92018c851ec6057fc6",
+  "plot": {
+    "canonicalId": "r3:gatehouse:desert:small:1",
+    "sourceVersion": "05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65",
+    "origin": [
+      2664,
+      10,
+      312
+    ],
+    "turns": 0
+  },
+  "errors": [],
+  "steps": [
+    {
+      "phase": "same trial shell active",
+      "ms": 4493
+    },
+    {
+      "phase": "exact placed and paved saved banks",
+      "ms": 20808
+    },
+    {
+      "phase": "actual full-corner exterior and complete owner union before gate duty",
+      "ms": 28107
+    },
+    {
+      "phase": "normal stock Place closed all 24 panels",
+      "ms": 30270
+    },
+    {
+      "phase": "same grounded guard staffing original room",
+      "ms": 31181
+    },
+    {
+      "phase": "same grounded guard watching gateway",
+      "ms": 93357
+    },
+    {
+      "phase": "normal Settings Save verified",
+      "ms": 93811
+    },
+    {
+      "phase": "cold reopened exact gate and native workday bytes",
+      "ms": 101572
+    },
+    {
+      "phase": "same guard restored offline",
+      "ms": 102868
+    },
+    {
+      "phase": "normal stock Place reopened all 24 panels with origin stopped",
+      "ms": 104821
+    },
+    {
+      "phase": "independent cold gate and guard complete",
+      "ms": 105022
+    }
+  ],
+  "officialBase": "5e93da2072c532922f231c4956b704b7ba4a9a7f",
+  "officialStage": "20261224-v1562647",
+  "firstAssigned": null,
+  "installedCandidateQA": true,
+  "naturallyDiscovered": false,
+  "approval": false,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:49931",
+    "profileAbsentMs": 1798347821267,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798347821719,
+        "requests": [
+          {
+            "requestId": "727403DE755B7350F79CF680586ADB36",
+            "method": "GET",
+            "url": "http://127.0.0.1:49931/preboot",
+            "ms": 1798347821734
+          },
+          {
+            "requestId": "00DCB4CBEED46106B281FA68453BF66D",
+            "method": "GET",
+            "url": "http://127.0.0.1:49931/?alpha-preview",
+            "ms": 1798347832560
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "727403DE755B7350F79CF680586ADB36",
+            "url": "http://127.0.0.1:49931/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798347821739
+          },
+          {
+            "requestId": "00DCB4CBEED46106B281FA68453BF66D",
+            "url": "http://127.0.0.1:49931/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798347832564
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:49931/preboot",
+            "ms": 1798347821742
+          },
+          {
+            "url": "http://127.0.0.1:49931/?alpha-preview",
+            "ms": 1798347832568
+          }
+        ],
+        "closedMs": 1798347915223,
+        "sessions": [
+          {
+            "name": "Session_13442821424054546",
+            "bytes": 12321,
+            "sha256": "329325154c28736219983216fc3ce066fff0262d9a75b17d497f83f1d3b94d62",
+            "createdMs": 1798347824044.7935,
+            "modifiedMs": 1798347914978.472,
+            "visits": [
+              "http://127.0.0.1:49931/preboot",
+              "http://127.0.0.1:49931/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798347915602,
+        "requests": [
+          {
+            "requestId": "B03D33EF85D7E60248137756A8A0B452",
+            "method": "GET",
+            "url": "http://127.0.0.1:49931/?alpha-preview",
+            "ms": 1798347915612
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "B03D33EF85D7E60248137756A8A0B452",
+            "url": "http://127.0.0.1:49931/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798347915631
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:49931/?alpha-preview",
+            "ms": 1798347915633
+          }
+        ],
+        "closedMs": 1798347926136,
+        "sessions": [
+          {
+            "name": "Session_13442821424054546",
+            "bytes": 12321,
+            "sha256": "329325154c28736219983216fc3ce066fff0262d9a75b17d497f83f1d3b94d62",
+            "createdMs": 1798347824044.7935,
+            "modifiedMs": 1798347914978.472,
+            "visits": [
+              "http://127.0.0.1:49931/preboot",
+              "http://127.0.0.1:49931/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442821517975896",
+            "bytes": 9623,
+            "sha256": "6545d9e91adfe4c10e506c9ec0723782a0d7d357735216f3b4004e6f2e028134",
+            "createdMs": 1798347917975.3027,
+            "modifiedMs": 1798347924893.9834,
+            "visits": [
+              "http://127.0.0.1:49931/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "3ae2aa810af70c18dcdf3e0608781eb5a0f27d5c8ac8c366ef102ae1724869d3"
+      }
+    ]
+  },
+  "phase": "independent cold gate and guard complete",
+  "prestigeQualification": [
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:1775983142:3:0",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "fec9bdc3fb9d2f4c9a96feba8e048d7e06bb75906e599b9015be7dfa0100e0ac",
+      "pavedStageSha256": "d65261c835fdd7435de27f991cda682d75a0b01c5a5eff92018c851ec6057fc6"
+    },
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:1775983142:3:0",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "fec9bdc3fb9d2f4c9a96feba8e048d7e06bb75906e599b9015be7dfa0100e0ac",
+      "pavedStageSha256": "d65261c835fdd7435de27f991cda682d75a0b01c5a5eff92018c851ec6057fc6"
+    }
+  ],
+  "held": {
+    "receipts": {
+      "placementSha256": "fec9bdc3fb9d2f4c9a96feba8e048d7e06bb75906e599b9015be7dfa0100e0ac",
+      "pavedStageSha256": "d65261c835fdd7435de27f991cda682d75a0b01c5a5eff92018c851ec6057fc6",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:desert:small:1",
+          "sourceVersion": "05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65",
+          "origin": [
+            2664,
+            10,
+            312
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": true,
+    "owners": {
+      "base": "65f78015e58b821f43f8818301d9d7ae35fd00a078541f35ab2d36100eaf9345",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "e9c756606c7cb039d028286f9dd382df1dd518d54098795d2905bf8e13e4d653",
+      "manual14": "3e07183638a94badbd16ca964665adeb3a6b0a401f480e73fce723ece622c937",
+      "pack5": "15a120b87f5ee5905e57a0c8ac471f903e7347121a2927a6ddc551faa1194397",
+      "pack3": "72da7ea0d8f5ff27fcd27fda5ad91efdc1f94333921d9d1fb9ba72c6d5b106c9",
+      "constructionFence": "98ff130a6a53e0859b3d6816ea1f331211af6c1ff6578cc80d5b14c1db1b9aab"
+    }
+  },
+  "strictExterior": {
+    "planSha256": "3b9735a61652f116a8a5ddcec0346c322a6717066e74a4ab7a20f9e6dfd05728",
+    "owners": [
+      "166,19",
+      "166,20",
+      "166,21",
+      "167,19",
+      "167,20",
+      "167,21",
+      "168,19",
+      "168,20",
+      "168,21",
+      "169,19",
+      "169,20",
+      "169,21",
+      "sky:166,19,0",
+      "sky:166,20,0",
+      "sky:166,21,0",
+      "sky:167,19,0",
+      "sky:167,20,0",
+      "sky:167,21,0",
+      "sky:168,19,0",
+      "sky:168,20,0",
+      "sky:168,21,0",
+      "sky:169,19,0",
+      "sky:169,20,0",
+      "sky:169,21,0"
+    ],
+    "covered": [
+      "166,19",
+      "166,20",
+      "166,21",
+      "167,19",
+      "167,20",
+      "167,21",
+      "168,19",
+      "168,20",
+      "168,21",
+      "169,19",
+      "169,20",
+      "169,21",
+      "sky:166,19,0",
+      "sky:166,20,0",
+      "sky:166,21,0",
+      "sky:167,19,0",
+      "sky:167,20,0",
+      "sky:167,21,0",
+      "sky:168,19,0",
+      "sky:168,20,0",
+      "sky:168,21,0",
+      "sky:169,19,0",
+      "sky:169,20,0",
+      "sky:169,21,0"
+    ],
+    "uncovered": [],
+    "captured": [
+      {
+        "label": "gatehouse-broad@2644,9,306",
+        "seat": [
+          2644,
+          9,
+          306
+        ],
+        "target": [
+          2691.5,
+          19,
+          325.5
+        ],
+        "priorFrame": 16,
+        "frame": {
+          "frame": 118,
+          "camera": {
+            "eye": [
+              2644.5,
+              10.551535642000001,
+              306.5
+            ],
+            "forward": [
+              0.9145226186049287,
+              0.1642249127877787,
+              0.3697006330530562
+            ],
+            "right": [
+              -0.37478917549742397,
+              0,
+              0.9271100657041542
+            ],
+            "up": [
+              -0.1522545696849365,
+              0.9864229204655812,
+              -0.06154971965986794
+            ],
+            "aspect": 1.298474945533769,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 2644.5,
+            "z": 306.5,
+            "feet": 9.001535642,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": 1.1866269624022971,
+          "pitch": 0.16497220435010493,
+          "wanted": [
+            "165,19",
+            "165,18",
+            "164,19",
+            "166,19",
+            "165,20",
+            "164,18",
+            "166,18",
+            "164,20",
+            "166,20",
+            "sky:166,19,0",
+            "sky:166,20,0",
+            "sky:167,19,0",
+            "sky:167,20,0",
+            "sky:166,21,0",
+            "sky:167,21,0",
+            "165,17",
+            "163,19",
+            "167,19",
+            "165,21",
+            "164,17",
+            "166,17",
+            "163,18",
+            "167,20",
+            "166,21",
+            "167,21"
+          ],
+          "resident": [
+            "165,19",
+            "165,18",
+            "164,19",
+            "166,19",
+            "165,20",
+            "164,18",
+            "166,18",
+            "164,20",
+            "166,20",
+            "165,17",
+            "163,19",
+            "167,19",
+            "165,21",
+            "164,17",
+            "166,17",
+            "163,18",
+            "167,20",
+            "166,21",
+            "167,21",
+            "sky:166,19,0",
+            "sky:166,20,0",
+            "sky:167,19,0",
+            "sky:167,20,0",
+            "sky:166,21,0",
+            "sky:167,21,0"
+          ],
+          "pending": [],
+          "drawn": [
+            "165,19",
+            "165,18",
+            "164,19",
+            "166,19",
+            "165,20",
+            "164,18",
+            "166,18",
+            "166,20",
+            "167,19",
+            "165,21",
+            "167,20",
+            "166,21",
+            "167,21",
+            "sky:166,19,0",
+            "sky:166,20,0",
+            "sky:167,19,0",
+            "sky:167,20,0",
+            "sky:166,21,0",
+            "sky:167,21,0"
+          ],
+          "pack5Drawn": [
+            "2664,12,314/pack5:080/0/hearth-running-bond",
+            "2664,12,315/pack5:080/0/hearth-running-bond",
+            "2664,12,316/pack5:080/0/hearth-running-bond",
+            "2664,12,317/pack5:080/0/hearth-running-bond",
+            "2664,12,318/pack5:080/0/hearth-running-bond",
+            "2664,12,319/pack5:080/0/hearth-running-bond",
+            "2664,12,320/pack5:080/0/hearth-running-bond",
+            "2664,12,321/pack5:080/0/hearth-running-bond",
+            "2664,12,322/pack5:080/0/hearth-running-bond",
+            "2664,12,323/pack5:080/0/hearth-running-bond",
+            "2664,13,314/pack5:080/0/hearth-running-bond",
+            "2664,13,315/pack5:080/0/hearth-running-bond",
+            "2664,13,316/pack5:080/0/hearth-running-bond",
+            "2664,13,317/pack5:080/0/hearth-running-bond",
+            "2664,13,318/pack5:080/0/hearth-running-bond",
+            "2664,13,319/pack5:080/0/hearth-running-bond",
+            "2664,13,320/pack5:080/0/hearth-running-bond",
+            "2664,13,321/pack5:080/0/hearth-running-bond",
+            "2664,13,322/pack5:080/0/hearth-running-bond",
+            "2664,13,323/pack5:080/0/hearth-running-bond",
+            "2664,14,314/pack5:080/0/hearth-running-bond",
+            "2664,14,322/pack5:080/0/hearth-running-bond",
+            "2664,14,323/pack5:080/0/hearth-running-bond",
+            "2664,15,314/pack5:080/0/hearth-running-bond",
+            "2664,15,315/pack5:080/0/hearth-running-bond",
+            "2664,15,316/pack5:080/0/hearth-running-bond",
+            "2664,15,317/pack5:080/0/hearth-running-bond",
+            "2664,15,318/pack5:080/0/hearth-running-bond",
+            "2664,14,315/pack5:080/0/hearth-running-bond",
+            "2664,14,316/pack5:080/0/hearth-running-bond",
+            "2664,14,317/pack5:080/0/hearth-running-bond",
+            "2664,14,318/pack5:080/0/hearth-running-bond",
+            "2664,14,319/pack5:080/0/hearth-running-bond",
+            "2664,14,320/pack5:080/0/hearth-running-bond",
+            "2664,14,321/pack5:080/0/hearth-running-bond",
+            "2664,16,314/pack5:080/0/hearth-running-bond",
+            "2664,16,315/pack5:080/0/hearth-running-bond",
+            "2664,16,316/pack5:080/0/hearth-running-bond",
+            "2664,16,317/pack5:080/0/hearth-running-bond",
+            "2664,16,318/pack5:080/0/hearth-running-bond",
+            "2664,16,319/pack5:080/0/hearth-running-bond",
+            "2664,16,320/pack5:080/0/hearth-running-bond",
+            "2664,15,319/pack5:080/0/hearth-running-bond",
+            "2664,15,320/pack5:080/0/hearth-running-bond",
+            "2664,15,321/pack5:080/0/hearth-running-bond",
+            "2664,15,322/pack5:080/0/hearth-running-bond",
+            "2664,15,323/pack5:080/0/hearth-running-bond",
+            "2665,12,314/pack5:080/0/hearth-running-bond",
+            "2665,13,314/pack5:080/0/hearth-running-bond",
+            "2664,16,321/pack5:080/0/hearth-running-bond",
+            "2664,16,322/pack5:080/0/hearth-running-bond",
+            "2664,16,323/pack5:080/0/hearth-running-bond",
+            "2664,17,314/pack5:080/0/hearth-running-bond",
+            "2664,17,315/pack5:080/0/hearth-running-bond",
+            "2664,17,316/pack5:080/0/hearth-running-bond",
+            "2664,17,317/pack5:080/0/hearth-running-bond",
+            "2665,14,314/pack5:080/0/hearth-running-bond",
+            "2665,15,314/pack5:080/0/hearth-running-bond",
+            "2666,12,314/pack5:080/0/hearth-running-bond",
+            "2666,13,314/pack5:080/0/hearth-running-bond",
+            "2666,14,314/pack5:080/0/hearth-running-bond",
+            "2666,15,314/pack5:080/0/hearth-running-bond",
+            "2667,12,314/pack5:080/0/hearth-running-bond",
+            "2664,17,318/pack5:080/0/hearth-running-bond",
+            "2664,17,319/pack5:080/0/hearth-running-bond",
+            "2664,17,320/pack5:080/0/hearth-running-bond",
+            "2664,17,321/pack5:080/0/hearth-running-bond",
+            "2664,17,322/pack5:080/0/hearth-running-bond",
+            "2664,17,323/pack5:080/0/hearth-running-bond",
+            "2664,18,314/pack5:080/0/hearth-running-bond",
+            "2664,19,319/pack5:080/0/hearth-running-bond",
+            "2664,19,320/pack5:080/0/hearth-running-bond",
+            "2664,19,321/pack5:080/0/hearth-running-bond",
+            "2664,19,322/pack5:080/0/hearth-running-bond",
+            "2664,19,323/pack5:080/0/hearth-running-bond",
+            "2665,16,314/pack5:080/0/hearth-running-bond",
+            "2665,17,314/pack5:080/0/hearth-running-bond",
+            "2664,18,322/pack5:080/0/hearth-running-bond",
+            "2664,18,323/pack5:080/0/hearth-running-bond",
+            "2664,19,314/pack5:080/0/hearth-running-bond",
+            "2664,19,315/pack5:080/0/hearth-running-bond",
+            "2664,19,316/pack5:080/0/hearth-running-bond",
+            "2664,19,317/pack5:080/0/hearth-running-bond",
+            "2664,19,318/pack5:080/0/hearth-running-bond",
+            "2664,18,315/pack5:080/0/hearth-running-bond",
+            "2664,18,316/pack5:080/0/hearth-running-bond",
+            "2664,18,317/pack5:080/0/hearth-running-bond",
+            "2664,18,318/pack5:080/0/hearth-running-bond",
+            "2664,18,319/pack5:080/0/hearth-running-bond",
+            "2664,18,320/pack5:080/0/hearth-running-bond",
+            "2664,18,321/pack5:080/0/hearth-running-bond",
+            "2665,18,314/pack5:080/0/hearth-running-bond",
+            "2665,19,314/pack5:080/0/hearth-running-bond",
+            "2666,16,314/pack5:080/0/hearth-running-bond",
+            "2666,17,314/pack5:080/0/hearth-running-bond",
+            "2666,18,314/pack5:080/0/hearth-running-bond",
+            "2666,19,314/pack5:080/0/hearth-running-bond",
+            "2667,16,314/pack5:080/0/hearth-running-bond",
+            "2667,13,314/pack5:080/0/hearth-running-bond",
+            "2667,14,314/pack5:080/0/hearth-running-bond",
+            "2667,15,314/pack5:080/0/hearth-running-bond",
+            "2668,12,314/pack5:080/0/hearth-running-bond",
+            "2668,13,314/pack5:080/0/hearth-running-bond",
+            "2668,14,314/pack5:080/0/hearth-running-bond",
+            "2668,15,314/pack5:080/0/hearth-running-bond",
+            "2667,17,314/pack5:080/0/hearth-running-bond",
+            "2667,18,314/pack5:080/0/hearth-running-bond",
+            "2667,19,314/pack5:080/0/hearth-running-bond",
+            "2668,16,314/pack5:080/0/hearth-running-bond",
+            "2668,17,314/pack5:080/0/hearth-running-bond",
+            "2668,18,314/pack5:080/0/hearth-running-bond",
+            "2668,19,314/pack5:080/0/hearth-running-bond",
+            "2669,12,312/pack5:080/0/hearth-running-bond",
+            "2669,12,313/pack5:080/0/hearth-running-bond",
+            "2669,13,312/pack5:080/0/hearth-running-bond",
+            "2669,13,313/pack5:080/0/hearth-running-bond",
+            "2669,14,312/pack5:080/0/hearth-running-bond",
+            "2669,14,313/pack5:080/0/hearth-running-bond",
+            "2669,15,312/pack5:080/0/hearth-running-bond",
+            "2669,16,312/pack5:080/0/hearth-running-bond",
+            "2669,16,313/pack5:080/0/hearth-running-bond",
+            "2669,17,312/pack5:080/0/hearth-running-bond",
+            "2669,17,313/pack5:080/0/hearth-running-bond",
+            "2669,18,312/pack5:080/0/hearth-running-bond",
+            "2669,18,313/pack5:080/0/hearth-running-bond",
+            "2669,19,312/pack5:080/0/hearth-running-bond",
+            "2669,15,313/pack5:080/0/hearth-running-bond",
+            "2670,12,312/pack5:080/0/hearth-running-bond",
+            "2670,13,312/pack5:080/0/hearth-running-bond",
+            "2670,14,312/pack5:080/0/hearth-running-bond",
+            "2670,15,312/pack5:080/0/hearth-running-bond",
+            "2671,12,312/pack5:080/0/hearth-running-bond",
+            "2671,13,312/pack5:080/0/hearth-running-bond",
+            "2664,12,324/pack5:080/0/hearth-running-bond",
+            "2664,12,325/pack5:080/0/hearth-running-bond",
+            "2664,12,326/pack5:080/0/hearth-running-bond",
+            "2664,12,327/pack5:080/0/hearth-running-bond",
+            "2664,13,324/pack5:080/0/hearth-running-bond",
+            "2664,13,325/pack5:080/0/hearth-running-bond",
+            "2664,13,326/pack5:080/0/hearth-running-bond",
+            "2664,13,327/pack5:080/0/hearth-running-bond",
+            "2664,14,324/pack5:080/0/hearth-running-bond",
+            "2664,14,325/pack5:080/0/hearth-running-bond",
+            "2664,14,326/pack5:080/0/hearth-running-bond",
+            "2664,14,327/pack5:080/0/hearth-running-bond",
+            "2664,15,324/pack5:080/0/hearth-running-bond",
+            "2664,15,325/pack5:080/0/hearth-running-bond",
+            "2669,19,313/pack5:080/0/hearth-running-bond",
+            "2670,16,312/pack5:080/0/hearth-running-bond",
+            "2670,17,312/pack5:080/0/hearth-running-bond",
+            "2670,18,312/pack5:080/0/hearth-running-bond",
+            "2670,19,312/pack5:080/0/hearth-running-bond",
+            "2671,16,312/pack5:080/0/hearth-running-bond",
+            "2671,17,312/pack5:080/0/hearth-running-bond",
+            "2664,16,324/pack5:080/0/hearth-running-bond",
+            "2664,16,325/pack5:080/0/hearth-running-bond",
+            "2664,16,326/pack5:080/0/hearth-running-bond",
+            "2664,16,327/pack5:080/0/hearth-running-bond",
+            "2664,17,324/pack5:080/0/hearth-running-bond",
+            "2664,17,325/pack5:080/0/hearth-running-bond",
+            "2664,17,326/pack5:080/0/hearth-running-bond",
+            "2671,14,312/pack5:080/0/hearth-running-bond",
+            "2671,15,312/pack5:080/0/hearth-running-bond",
+            "2672,12,312/pack5:080/0/hearth-running-bond",
+            "2672,13,312/pack5:080/0/hearth-running-bond",
+            "2672,14,312/pack5:080/0/hearth-running-bond",
+            "2672,15,312/pack5:080/0/hearth-running-bond",
+            "2673,12,312/pack5:080/0/hearth-running-bond",
+            "2664,17,327/pack5:080/0/hearth-running-bond",
+            "2664,18,324/pack5:080/0/hearth-running-bond",
+            "2664,18,325/pack5:080/0/hearth-running-bond",
+            "2664,18,326/pack5:080/0/hearth-running-bond",
+            "2664,18,327/pack5:080/0/hearth-running-bond",
+            "2664,19,324/pack5:080/0/hearth-running-bond",
+            "2664,19,325/pack5:080/0/hearth-running-bond",
+            "2664,15,326/pack5:080/0/hearth-running-bond",
+            "2664,15,327/pack5:080/0/hearth-running-bond",
+            "2665,12,327/pack5:080/0/hearth-running-bond",
+            "2665,13,327/pack5:080/0/hearth-running-bond",
+            "2665,14,327/pack5:080/0/hearth-running-bond",
+            "2665,15,327/pack5:080/0/hearth-running-bond",
+            "2666,12,327/pack5:080/0/hearth-running-bond",
+            "2671,18,312/pack5:080/0/hearth-running-bond",
+            "2671,19,312/pack5:080/0/hearth-running-bond",
+            "2672,16,312/pack5:080/0/hearth-running-bond",
+            "2672,17,312/pack5:080/0/hearth-running-bond",
+            "2672,18,312/pack5:080/0/hearth-running-bond",
+            "2672,19,312/pack5:080/0/hearth-running-bond",
+            "2673,16,312/pack5:080/0/hearth-running-bond",
+            "2664,19,326/pack5:080/0/hearth-running-bond",
+            "2664,19,327/pack5:080/0/hearth-running-bond",
+            "2665,16,327/pack5:080/0/hearth-running-bond",
+            "2665,17,327/pack5:080/0/hearth-running-bond",
+            "2665,18,327/pack5:080/0/hearth-running-bond",
+            "2665,19,327/pack5:080/0/hearth-running-bond",
+            "2666,16,327/pack5:080/0/hearth-running-bond",
+            "2673,13,312/pack5:080/0/hearth-running-bond",
+            "2673,14,312/pack5:080/0/hearth-running-bond",
+            "2673,15,312/pack5:080/0/hearth-running-bond",
+            "2674,11,316/pack5:080/0/hearth-running-bond",
+            "2674,11,317/pack5:080/0/hearth-running-bond",
+            "2674,11,318/pack5:080/0/hearth-running-bond",
+            "2674,11,319/pack5:080/0/hearth-running-bond",
+            "2673,17,312/pack5:080/0/hearth-running-bond",
+            "2673,18,312/pack5:080/0/hearth-running-bond",
+            "2673,19,312/pack5:080/0/hearth-running-bond",
+            "2674,16,312/pack5:080/0/hearth-running-bond",
+            "2674,16,321/pack5:080/0/hearth-running-bond",
+            "2674,16,322/pack5:080/0/hearth-running-bond",
+            "2674,16,323/pack5:080/0/hearth-running-bond",
+            "2666,13,327/pack5:080/0/hearth-running-bond",
+            "2666,14,327/pack5:080/0/hearth-running-bond",
+            "2666,15,327/pack5:080/0/hearth-running-bond",
+            "2667,12,327/pack5:080/0/hearth-running-bond",
+            "2667,13,327/pack5:080/0/hearth-running-bond",
+            "2667,14,327/pack5:080/0/hearth-running-bond",
+            "2667,15,327/pack5:080/0/hearth-running-bond",
+            "2674,11,320/pack5:080/0/hearth-running-bond",
+            "2674,11,321/pack5:080/0/hearth-running-bond",
+            "2674,11,322/pack5:080/0/hearth-running-bond",
+            "2674,11,323/pack5:080/0/hearth-running-bond",
+            "2674,12,312/pack5:080/0/hearth-running-bond",
+            "2674,12,317/pack5:080/0/hearth-running-bond",
+            "2674,12,318/pack5:080/0/hearth-running-bond",
+            "2674,12,319/pack5:080/0/hearth-running-bond",
+            "2674,12,320/pack5:080/0/hearth-running-bond",
+            "2674,12,321/pack5:080/0/hearth-running-bond",
+            "2674,12,322/pack5:080/0/hearth-running-bond",
+            "2674,12,323/pack5:080/0/hearth-running-bond",
+            "2674,13,312/pack5:080/0/hearth-running-bond",
+            "2674,13,318/pack5:080/0/hearth-running-bond",
+            "2674,13,319/pack5:080/0/hearth-running-bond",
+            "2674,13,320/pack5:080/0/hearth-running-bond",
+            "2674,13,321/pack5:080/0/hearth-running-bond",
+            "2674,13,322/pack5:080/0/hearth-running-bond",
+            "2674,13,323/pack5:080/0/hearth-running-bond",
+            "2674,14,312/pack5:080/0/hearth-running-bond",
+            "2674,14,319/pack5:080/0/hearth-running-bond",
+            "2674,14,320/pack5:080/0/hearth-running-bond",
+            "2674,14,321/pack5:080/0/hearth-running-bond",
+            "2674,14,322/pack5:080/0/hearth-running-bond",
+            "2674,14,323/pack5:080/0/hearth-running-bond",
+            "2674,15,312/pack5:080/0/hearth-running-bond",
+            "2674,15,320/pack5:080/0/hearth-running-bond",
+            "2674,15,321/pack5:080/0/hearth-running-bond",
+            "2666,17,327/pack5:080/0/hearth-running-bond",
+            "2666,18,327/pack5:080/0/hearth-running-bond",
+            "2666,19,327/pack5:080/0/hearth-running-bond",
+            "2667,16,327/pack5:080/0/hearth-running-bond",
+            "2667,17,327/pack5:080/0/hearth-running-bond",
+            "2667,18,327/pack5:080/0/hearth-running-bond",
+            "2667,19,327/pack5:080/0/hearth-running-bond",
+            "2674,17,312/pack5:080/0/hearth-running-bond",
+            "2674,17,322/pack5:080/0/hearth-running-bond",
+            "2674,17,323/pack5:080/0/hearth-running-bond",
+            "2674,18,312/pack5:080/0/hearth-running-bond",
+            "2674,18,323/pack5:080/0/hearth-running-bond",
+            "2674,19,312/pack5:080/0/hearth-running-bond",
+            "2675,16,312/pack5:080/0/hearth-running-bond"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": false,
+          "reason": "camera-selection",
+          "expected": [
+            "166,19",
+            "166,20",
+            "166,21",
+            "167,19",
+            "167,20",
+            "167,21",
+            "sky:166,19,0",
+            "sky:166,20,0",
+            "sky:166,21,0",
+            "sky:167,19,0",
+            "sky:167,20,0",
+            "sky:167,21,0"
+          ],
+          "offscreen": [],
+          "ineligible": [
+            "168,19",
+            "168,20",
+            "168,21",
+            "169,19",
+            "169,20",
+            "169,21",
+            "sky:168,19,0",
+            "sky:168,20,0",
+            "sky:168,21,0",
+            "sky:169,19,0",
+            "sky:169,20,0",
+            "sky:169,21,0"
+          ],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.0001624583438087912
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 118
+        },
+        "consecutive": 4,
+        "compositionEnvelope": {
+          "bounds": [
+            -0.3390065733139263,
+            0.6468196815146041,
+            -0.26665933675251263,
+            0.6866543913015395
+          ],
+          "behind": 0,
+          "corners": 48952
+        },
+        "imageName": "exterior-0.png",
+        "imageSha256": "965a3e298bef62c11f1d4a5ac90fd6c29042aaf35747142b4b49a9ad719088ab"
+      },
+      {
+        "label": "gatehouse-broad@2727,9,289",
+        "seat": [
+          2727,
+          9,
+          289
+        ],
+        "target": [
+          2691.5,
+          19,
+          325.5
+        ],
+        "priorFrame": 0,
+        "frame": {
+          "frame": 225,
+          "camera": {
+            "eye": [
+              2727.5,
+              10.551469247000002,
+              289.5
+            ],
+            "forward": [
+              -0.6975861831588477,
+              0.1635452051627965,
+              0.6975861831588478
+            ],
+            "right": [
+              -0.7071067811865476,
+              0,
+              -0.7071067811865475
+            ],
+            "up": [
+              0.11564392360115855,
+              0.9865358411473244,
+              -0.11564392360115858
+            ],
+            "aspect": 1.298474945533769,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 2727.5,
+            "z": 289.5,
+            "feet": 9.001469247000001,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -0.7853981633974483,
+          "pitch": 0.16428318072597667,
+          "wanted": [
+            "170,18",
+            "170,17",
+            "169,18",
+            "171,18",
+            "170,19",
+            "169,17",
+            "171,17",
+            "169,19",
+            "171,19",
+            "sky:169,19,0",
+            "sky:168,19,0",
+            "sky:169,20,0",
+            "sky:168,20,0",
+            "170,16",
+            "168,18",
+            "172,18",
+            "170,20",
+            "169,16",
+            "171,16",
+            "168,17",
+            "172,17",
+            "168,19",
+            "172,19",
+            "169,20",
+            "168,20"
+          ],
+          "resident": [
+            "170,18",
+            "170,17",
+            "169,18",
+            "171,18",
+            "170,19",
+            "169,17",
+            "171,17",
+            "169,19",
+            "171,19",
+            "170,16",
+            "168,18",
+            "172,18",
+            "170,20",
+            "169,16",
+            "171,16",
+            "168,17",
+            "172,17",
+            "168,19",
+            "172,19",
+            "169,20",
+            "168,20",
+            "sky:169,19,0",
+            "sky:168,19,0",
+            "sky:169,20,0",
+            "sky:168,20,0"
+          ],
+          "pending": [],
+          "drawn": [
+            "170,18",
+            "170,17",
+            "169,18",
+            "170,19",
+            "169,17",
+            "169,19",
+            "168,18",
+            "170,20",
+            "168,17",
+            "168,19",
+            "169,20",
+            "168,20",
+            "sky:169,19,0",
+            "sky:168,19,0",
+            "sky:169,20,0",
+            "sky:168,20,0"
+          ],
+          "pack5Drawn": [
+            "2712,12,312/pack5:080/0/hearth-running-bond",
+            "2712,13,312/pack5:080/0/hearth-running-bond",
+            "2712,14,312/pack5:080/0/hearth-running-bond",
+            "2712,15,312/pack5:080/0/hearth-running-bond",
+            "2713,12,312/pack5:080/0/hearth-running-bond",
+            "2713,12,313/pack5:080/0/hearth-running-bond",
+            "2713,12,314/pack5:080/0/hearth-running-bond",
+            "2713,12,322/pack5:080/0/hearth-running-bond",
+            "2713,13,312/pack5:080/0/hearth-running-bond",
+            "2713,13,313/pack5:080/0/hearth-running-bond",
+            "2713,13,314/pack5:080/0/hearth-running-bond",
+            "2713,13,315/pack5:080/0/hearth-running-bond",
+            "2713,13,316/pack5:080/0/hearth-running-bond",
+            "2713,13,317/pack5:080/0/hearth-running-bond",
+            "2713,13,318/pack5:080/0/hearth-running-bond",
+            "2713,13,319/pack5:080/0/hearth-running-bond",
+            "2713,13,320/pack5:080/0/hearth-running-bond",
+            "2713,13,321/pack5:080/0/hearth-running-bond",
+            "2713,13,322/pack5:080/0/hearth-running-bond",
+            "2713,14,312/pack5:080/0/hearth-running-bond",
+            "2713,14,313/pack5:080/0/hearth-running-bond",
+            "2713,14,321/pack5:080/0/hearth-running-bond",
+            "2713,14,322/pack5:080/0/hearth-running-bond",
+            "2713,15,312/pack5:080/0/hearth-running-bond",
+            "2713,15,313/pack5:080/0/hearth-running-bond",
+            "2713,15,314/pack5:080/0/hearth-running-bond",
+            "2713,15,315/pack5:080/0/hearth-running-bond",
+            "2713,15,316/pack5:080/0/hearth-running-bond",
+            "2712,16,312/pack5:080/0/hearth-running-bond",
+            "2712,17,312/pack5:080/0/hearth-running-bond",
+            "2712,18,312/pack5:080/0/hearth-running-bond",
+            "2712,19,312/pack5:080/0/hearth-running-bond",
+            "2713,16,312/pack5:080/0/hearth-running-bond",
+            "2713,16,313/pack5:080/0/hearth-running-bond",
+            "2713,16,314/pack5:080/0/hearth-running-bond",
+            "2713,16,322/pack5:080/0/hearth-running-bond",
+            "2713,17,312/pack5:080/0/hearth-running-bond",
+            "2713,17,313/pack5:080/0/hearth-running-bond",
+            "2713,17,314/pack5:080/0/hearth-running-bond",
+            "2713,17,315/pack5:080/0/hearth-running-bond",
+            "2713,17,316/pack5:080/0/hearth-running-bond",
+            "2713,17,317/pack5:080/0/hearth-running-bond",
+            "2713,17,318/pack5:080/0/hearth-running-bond",
+            "2713,17,319/pack5:080/0/hearth-running-bond",
+            "2713,17,320/pack5:080/0/hearth-running-bond",
+            "2713,17,321/pack5:080/0/hearth-running-bond",
+            "2713,17,322/pack5:080/0/hearth-running-bond",
+            "2713,18,312/pack5:080/0/hearth-running-bond",
+            "2713,18,313/pack5:080/0/hearth-running-bond",
+            "2710,14,312/pack5:080/0/hearth-running-bond",
+            "2710,15,312/pack5:080/0/hearth-running-bond",
+            "2711,12,312/pack5:080/0/hearth-running-bond",
+            "2711,13,312/pack5:080/0/hearth-running-bond",
+            "2711,14,312/pack5:080/0/hearth-running-bond",
+            "2711,15,312/pack5:080/0/hearth-running-bond",
+            "2713,18,321/pack5:080/0/hearth-running-bond",
+            "2713,18,322/pack5:080/0/hearth-running-bond",
+            "2713,19,312/pack5:080/0/hearth-running-bond",
+            "2713,19,313/pack5:080/0/hearth-running-bond",
+            "2713,19,314/pack5:080/0/hearth-running-bond",
+            "2713,19,315/pack5:080/0/hearth-running-bond",
+            "2713,19,316/pack5:080/0/hearth-running-bond",
+            "2710,18,312/pack5:080/0/hearth-running-bond",
+            "2710,19,312/pack5:080/0/hearth-running-bond",
+            "2711,16,312/pack5:080/0/hearth-running-bond",
+            "2711,17,312/pack5:080/0/hearth-running-bond",
+            "2711,18,312/pack5:080/0/hearth-running-bond",
+            "2711,19,312/pack5:080/0/hearth-running-bond",
+            "2708,15,312/pack5:080/0/hearth-running-bond",
+            "2709,12,312/pack5:080/0/hearth-running-bond",
+            "2709,13,312/pack5:080/0/hearth-running-bond",
+            "2709,14,312/pack5:080/0/hearth-running-bond",
+            "2709,15,312/pack5:080/0/hearth-running-bond",
+            "2710,12,312/pack5:080/0/hearth-running-bond",
+            "2710,13,312/pack5:080/0/hearth-running-bond",
+            "2713,14,314/pack5:080/0/hearth-running-bond",
+            "2713,14,315/pack5:080/0/hearth-running-bond",
+            "2713,14,316/pack5:080/0/hearth-running-bond",
+            "2713,14,317/pack5:080/0/hearth-running-bond",
+            "2713,14,318/pack5:080/0/hearth-running-bond",
+            "2713,14,319/pack5:080/0/hearth-running-bond",
+            "2713,14,320/pack5:080/0/hearth-running-bond",
+            "2708,19,312/pack5:080/0/hearth-running-bond",
+            "2709,16,312/pack5:080/0/hearth-running-bond",
+            "2709,17,312/pack5:080/0/hearth-running-bond",
+            "2709,18,312/pack5:080/0/hearth-running-bond",
+            "2709,19,312/pack5:080/0/hearth-running-bond",
+            "2710,16,312/pack5:080/0/hearth-running-bond",
+            "2710,17,312/pack5:080/0/hearth-running-bond",
+            "2713,12,315/pack5:080/0/hearth-running-bond",
+            "2713,12,316/pack5:080/0/hearth-running-bond",
+            "2713,12,317/pack5:080/0/hearth-running-bond",
+            "2713,12,318/pack5:080/0/hearth-running-bond",
+            "2713,12,319/pack5:080/0/hearth-running-bond",
+            "2713,12,320/pack5:080/0/hearth-running-bond",
+            "2713,12,321/pack5:080/0/hearth-running-bond",
+            "2713,18,314/pack5:080/0/hearth-running-bond",
+            "2713,18,315/pack5:080/0/hearth-running-bond",
+            "2713,18,316/pack5:080/0/hearth-running-bond",
+            "2713,18,317/pack5:080/0/hearth-running-bond",
+            "2713,18,318/pack5:080/0/hearth-running-bond",
+            "2713,18,319/pack5:080/0/hearth-running-bond",
+            "2713,18,320/pack5:080/0/hearth-running-bond",
+            "2707,12,312/pack5:080/0/hearth-running-bond",
+            "2707,13,312/pack5:080/0/hearth-running-bond",
+            "2707,14,312/pack5:080/0/hearth-running-bond",
+            "2707,15,312/pack5:080/0/hearth-running-bond",
+            "2708,12,312/pack5:080/0/hearth-running-bond",
+            "2708,13,312/pack5:080/0/hearth-running-bond",
+            "2708,14,312/pack5:080/0/hearth-running-bond",
+            "2713,16,315/pack5:080/0/hearth-running-bond",
+            "2713,16,316/pack5:080/0/hearth-running-bond",
+            "2713,16,317/pack5:080/0/hearth-running-bond",
+            "2713,16,318/pack5:080/0/hearth-running-bond",
+            "2713,16,319/pack5:080/0/hearth-running-bond",
+            "2713,16,320/pack5:080/0/hearth-running-bond",
+            "2713,16,321/pack5:080/0/hearth-running-bond",
+            "2707,16,312/pack5:080/0/hearth-running-bond",
+            "2707,17,312/pack5:080/0/hearth-running-bond",
+            "2707,18,312/pack5:080/0/hearth-running-bond",
+            "2707,19,312/pack5:080/0/hearth-running-bond",
+            "2708,16,312/pack5:080/0/hearth-running-bond",
+            "2708,17,312/pack5:080/0/hearth-running-bond",
+            "2708,18,312/pack5:080/0/hearth-running-bond",
+            "2705,13,312/pack5:080/0/hearth-running-bond",
+            "2705,14,312/pack5:080/0/hearth-running-bond",
+            "2705,15,312/pack5:080/0/hearth-running-bond",
+            "2706,12,312/pack5:080/0/hearth-running-bond",
+            "2706,13,312/pack5:080/0/hearth-running-bond",
+            "2706,14,312/pack5:080/0/hearth-running-bond",
+            "2706,15,312/pack5:080/0/hearth-running-bond",
+            "2713,15,317/pack5:080/0/hearth-running-bond",
+            "2713,15,318/pack5:080/0/hearth-running-bond",
+            "2713,15,319/pack5:080/0/hearth-running-bond",
+            "2713,15,320/pack5:080/0/hearth-running-bond",
+            "2713,15,321/pack5:080/0/hearth-running-bond",
+            "2713,15,322/pack5:080/0/hearth-running-bond",
+            "2714,12,323/pack5:080/0/hearth-running-bond",
+            "2705,17,312/pack5:080/0/hearth-running-bond",
+            "2705,18,312/pack5:080/0/hearth-running-bond",
+            "2705,19,312/pack5:080/0/hearth-running-bond",
+            "2706,16,312/pack5:080/0/hearth-running-bond",
+            "2706,17,312/pack5:080/0/hearth-running-bond",
+            "2706,18,312/pack5:080/0/hearth-running-bond",
+            "2706,19,312/pack5:080/0/hearth-running-bond",
+            "2703,14,312/pack5:080/0/hearth-running-bond",
+            "2703,15,312/pack5:080/0/hearth-running-bond",
+            "2704,12,312/pack5:080/0/hearth-running-bond",
+            "2704,13,312/pack5:080/0/hearth-running-bond",
+            "2704,14,312/pack5:080/0/hearth-running-bond",
+            "2704,15,312/pack5:080/0/hearth-running-bond",
+            "2705,12,312/pack5:080/0/hearth-running-bond",
+            "2703,18,312/pack5:080/0/hearth-running-bond",
+            "2703,19,312/pack5:080/0/hearth-running-bond",
+            "2704,16,312/pack5:080/0/hearth-running-bond",
+            "2704,17,312/pack5:080/0/hearth-running-bond",
+            "2704,18,312/pack5:080/0/hearth-running-bond",
+            "2704,19,312/pack5:080/0/hearth-running-bond",
+            "2705,16,312/pack5:080/0/hearth-running-bond",
+            "2713,19,317/pack5:080/0/hearth-running-bond",
+            "2713,19,318/pack5:080/0/hearth-running-bond",
+            "2713,19,319/pack5:080/0/hearth-running-bond",
+            "2713,19,320/pack5:080/0/hearth-running-bond",
+            "2713,19,321/pack5:080/0/hearth-running-bond",
+            "2713,19,322/pack5:080/0/hearth-running-bond",
+            "2714,16,323/pack5:080/0/hearth-running-bond",
+            "2701,15,312/pack5:080/0/hearth-running-bond",
+            "2702,12,312/pack5:080/0/hearth-running-bond",
+            "2702,13,312/pack5:080/0/hearth-running-bond",
+            "2702,14,312/pack5:080/0/hearth-running-bond",
+            "2702,15,312/pack5:080/0/hearth-running-bond",
+            "2703,12,312/pack5:080/0/hearth-running-bond",
+            "2703,13,312/pack5:080/0/hearth-running-bond",
+            "2701,19,312/pack5:080/0/hearth-running-bond",
+            "2702,16,312/pack5:080/0/hearth-running-bond",
+            "2702,17,312/pack5:080/0/hearth-running-bond",
+            "2702,18,312/pack5:080/0/hearth-running-bond",
+            "2702,19,312/pack5:080/0/hearth-running-bond",
+            "2703,16,312/pack5:080/0/hearth-running-bond",
+            "2703,17,312/pack5:080/0/hearth-running-bond",
+            "2700,12,312/pack5:080/0/hearth-running-bond",
+            "2700,13,312/pack5:080/0/hearth-running-bond",
+            "2700,14,312/pack5:080/0/hearth-running-bond",
+            "2700,15,312/pack5:080/0/hearth-running-bond",
+            "2701,12,312/pack5:080/0/hearth-running-bond",
+            "2701,13,312/pack5:080/0/hearth-running-bond",
+            "2701,14,312/pack5:080/0/hearth-running-bond",
+            "2700,16,312/pack5:080/0/hearth-running-bond",
+            "2700,17,312/pack5:080/0/hearth-running-bond",
+            "2700,18,312/pack5:080/0/hearth-running-bond",
+            "2700,19,312/pack5:080/0/hearth-running-bond",
+            "2701,16,312/pack5:080/0/hearth-running-bond",
+            "2701,17,312/pack5:080/0/hearth-running-bond",
+            "2701,18,312/pack5:080/0/hearth-running-bond",
+            "2717,15,323/pack5:080/0/hearth-running-bond",
+            "2718,12,323/pack5:080/0/hearth-running-bond",
+            "2718,13,323/pack5:080/0/hearth-running-bond",
+            "2718,14,323/pack5:080/0/hearth-running-bond",
+            "2718,15,323/pack5:080/0/hearth-running-bond",
+            "2716,12,323/pack5:080/0/hearth-running-bond",
+            "2716,13,323/pack5:080/0/hearth-running-bond",
+            "2716,14,323/pack5:080/0/hearth-running-bond",
+            "2716,15,323/pack5:080/0/hearth-running-bond",
+            "2717,12,323/pack5:080/0/hearth-running-bond",
+            "2717,13,323/pack5:080/0/hearth-running-bond",
+            "2717,14,323/pack5:080/0/hearth-running-bond",
+            "2717,19,323/pack5:080/0/hearth-running-bond",
+            "2718,16,323/pack5:080/0/hearth-running-bond",
+            "2718,17,323/pack5:080/0/hearth-running-bond",
+            "2718,18,323/pack5:080/0/hearth-running-bond",
+            "2718,19,323/pack5:080/0/hearth-running-bond",
+            "2716,16,323/pack5:080/0/hearth-running-bond",
+            "2716,17,323/pack5:080/0/hearth-running-bond",
+            "2716,18,323/pack5:080/0/hearth-running-bond",
+            "2716,19,323/pack5:080/0/hearth-running-bond",
+            "2717,16,323/pack5:080/0/hearth-running-bond",
+            "2717,17,323/pack5:080/0/hearth-running-bond",
+            "2717,18,323/pack5:080/0/hearth-running-bond",
+            "2714,13,323/pack5:080/0/hearth-running-bond",
+            "2714,14,323/pack5:080/0/hearth-running-bond",
+            "2714,15,323/pack5:080/0/hearth-running-bond",
+            "2715,12,323/pack5:080/0/hearth-running-bond",
+            "2715,13,323/pack5:080/0/hearth-running-bond",
+            "2715,14,323/pack5:080/0/hearth-running-bond",
+            "2715,15,323/pack5:080/0/hearth-running-bond",
+            "2718,12,324/pack5:080/0/hearth-running-bond",
+            "2718,12,325/pack5:080/0/hearth-running-bond",
+            "2718,12,326/pack5:080/0/hearth-running-bond",
+            "2718,12,327/pack5:080/0/hearth-running-bond",
+            "2718,12,328/pack5:080/0/hearth-running-bond",
+            "2718,12,329/pack5:080/0/hearth-running-bond",
+            "2718,12,330/pack5:080/0/hearth-running-bond",
+            "2718,12,331/pack5:080/0/hearth-running-bond",
+            "2718,12,332/pack5:080/0/hearth-running-bond",
+            "2718,12,333/pack5:080/0/hearth-running-bond",
+            "2718,12,334/pack5:080/0/hearth-running-bond",
+            "2718,12,335/pack5:080/0/hearth-running-bond",
+            "2718,13,324/pack5:080/0/hearth-running-bond",
+            "2718,13,325/pack5:080/0/hearth-running-bond",
+            "2698,15,312/pack5:080/0/hearth-running-bond",
+            "2699,12,312/pack5:080/0/hearth-running-bond",
+            "2699,13,312/pack5:080/0/hearth-running-bond",
+            "2699,14,312/pack5:080/0/hearth-running-bond",
+            "2699,15,312/pack5:080/0/hearth-running-bond"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": false,
+          "reason": "camera-selection",
+          "expected": [
+            "168,19",
+            "168,20",
+            "169,19",
+            "169,20",
+            "sky:168,19,0",
+            "sky:168,20,0",
+            "sky:169,19,0",
+            "sky:169,20,0"
+          ],
+          "offscreen": [],
+          "ineligible": [
+            "166,19",
+            "166,20",
+            "166,21",
+            "167,19",
+            "167,20",
+            "167,21",
+            "168,21",
+            "169,21",
+            "sky:166,19,0",
+            "sky:166,20,0",
+            "sky:166,21,0",
+            "sky:167,19,0",
+            "sky:167,20,0",
+            "sky:167,21,0",
+            "sky:168,21,0",
+            "sky:169,21,0"
+          ],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.0001630736756071949
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 225
+        },
+        "consecutive": 4,
+        "compositionEnvelope": {
+          "bounds": [
+            -0.7557251054704602,
+            0.4783037171730063,
+            -0.2589202990781957,
+            0.4115478000991723
+          ],
+          "behind": 0,
+          "corners": 48952
+        },
+        "imageName": "exterior-1.png",
+        "imageSha256": "fff491f602c55fd590582e81d69d0e2efead2bd19c82f3d966d0ca700e2c74dd"
+      },
+      {
+        "label": "targeted-gateway-south@2693,13,355",
+        "seat": [
+          2693,
+          13,
+          355
+        ],
+        "target": [
+          2703.5,
+          16.5,
+          337.5
+        ],
+        "priorFrame": 0,
+        "frame": {
+          "frame": 318,
+          "camera": {
+            "eye": [
+              2693.5,
+              14.551535642000001,
+              355.5
+            ],
+            "forward": [
+              0.48350179079700745,
+              0.0937993474146194,
+              -0.8703032234346134
+            ],
+            "right": [
+              0.8741572761215378,
+              0,
+              0.4856429311786321
+            ],
+            "up": [
+              -0.04555299002107861,
+              0.9955911221101721,
+              0.0819953820379415
+            ],
+            "aspect": 1.298474945533769,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 2693.5,
+            "z": 355.5,
+            "feet": 13.001535642,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": 2.6344941491974563,
+          "pitch": 0.09393744093662235,
+          "wanted": [
+            "168,22",
+            "168,21",
+            "167,22",
+            "169,22",
+            "168,23",
+            "167,21",
+            "169,21",
+            "167,23",
+            "169,23",
+            "sky:168,21,0",
+            "sky:167,21,0",
+            "sky:169,21,0",
+            "sky:168,20,0",
+            "sky:167,20,0",
+            "sky:166,21,0",
+            "sky:169,20,0",
+            "sky:166,20,0",
+            "168,20",
+            "166,22",
+            "167,20",
+            "169,20",
+            "166,21",
+            "170,21",
+            "166,20",
+            "170,20"
+          ],
+          "resident": [
+            "170,20",
+            "169,20",
+            "168,20",
+            "sky:169,20,0",
+            "sky:168,20,0",
+            "168,22",
+            "168,21",
+            "167,22",
+            "169,22",
+            "168,23",
+            "167,21",
+            "169,21",
+            "167,23",
+            "169,23",
+            "166,22",
+            "167,20",
+            "166,21",
+            "170,21",
+            "166,20",
+            "sky:168,21,0",
+            "sky:167,21,0",
+            "sky:169,21,0",
+            "sky:167,20,0",
+            "sky:166,21,0",
+            "sky:166,20,0"
+          ],
+          "pending": [],
+          "drawn": [
+            "170,20",
+            "169,20",
+            "168,20",
+            "sky:169,20,0",
+            "sky:168,20,0",
+            "168,22",
+            "168,21",
+            "167,22",
+            "169,22",
+            "167,21",
+            "169,21",
+            "167,20",
+            "170,21",
+            "sky:168,21,0",
+            "sky:167,21,0",
+            "sky:169,21,0",
+            "sky:167,20,0"
+          ],
+          "pack5Drawn": [
+            "2694,14,337/pack5:080/0/hearth-running-bond",
+            "2694,14,338/pack5:080/0/hearth-running-bond",
+            "2694,15,336/pack5:080/0/hearth-running-bond",
+            "2694,15,337/pack5:080/0/hearth-running-bond",
+            "2694,15,338/pack5:080/0/hearth-running-bond",
+            "2695,12,338/pack5:080/0/hearth-running-bond",
+            "2695,13,338/pack5:080/0/hearth-running-bond",
+            "2694,12,336/pack5:080/0/hearth-running-bond",
+            "2694,12,337/pack5:080/0/hearth-running-bond",
+            "2694,12,338/pack5:080/0/hearth-running-bond",
+            "2694,13,336/pack5:080/0/hearth-running-bond",
+            "2694,13,337/pack5:080/0/hearth-running-bond",
+            "2694,13,338/pack5:080/0/hearth-running-bond",
+            "2694,14,336/pack5:080/0/hearth-running-bond",
+            "2691,18,338/pack5:080/0/hearth-running-bond",
+            "2691,19,338/pack5:080/0/hearth-running-bond",
+            "2692,16,338/pack5:080/0/hearth-running-bond",
+            "2692,17,338/pack5:080/0/hearth-running-bond",
+            "2692,18,338/pack5:080/0/hearth-running-bond",
+            "2692,19,338/pack5:080/0/hearth-running-bond",
+            "2693,16,338/pack5:080/0/hearth-running-bond",
+            "2695,14,338/pack5:080/0/hearth-running-bond",
+            "2695,15,338/pack5:080/0/hearth-running-bond",
+            "2696,12,338/pack5:080/0/hearth-running-bond",
+            "2696,13,338/pack5:080/0/hearth-running-bond",
+            "2696,14,338/pack5:080/0/hearth-running-bond",
+            "2696,15,338/pack5:080/0/hearth-running-bond",
+            "2697,12,338/pack5:080/0/hearth-running-bond",
+            "2693,17,338/pack5:080/0/hearth-running-bond",
+            "2693,18,338/pack5:080/0/hearth-running-bond",
+            "2693,19,338/pack5:080/0/hearth-running-bond",
+            "2694,16,336/pack5:080/0/hearth-running-bond",
+            "2694,16,337/pack5:080/0/hearth-running-bond",
+            "2694,16,338/pack5:080/0/hearth-running-bond",
+            "2694,17,336/pack5:080/0/hearth-running-bond",
+            "2689,19,338/pack5:080/0/hearth-running-bond",
+            "2690,16,338/pack5:080/0/hearth-running-bond",
+            "2690,17,338/pack5:080/0/hearth-running-bond",
+            "2690,18,338/pack5:080/0/hearth-running-bond",
+            "2690,19,338/pack5:080/0/hearth-running-bond",
+            "2691,16,338/pack5:080/0/hearth-running-bond",
+            "2691,17,338/pack5:080/0/hearth-running-bond",
+            "2694,19,338/pack5:080/0/hearth-running-bond",
+            "2695,16,338/pack5:080/0/hearth-running-bond",
+            "2695,17,338/pack5:080/0/hearth-running-bond",
+            "2695,18,338/pack5:080/0/hearth-running-bond",
+            "2695,19,338/pack5:080/0/hearth-running-bond",
+            "2696,16,338/pack5:080/0/hearth-running-bond",
+            "2696,17,338/pack5:080/0/hearth-running-bond",
+            "2694,17,337/pack5:080/0/hearth-running-bond",
+            "2694,17,338/pack5:080/0/hearth-running-bond",
+            "2694,18,336/pack5:080/0/hearth-running-bond",
+            "2694,18,337/pack5:080/0/hearth-running-bond",
+            "2694,18,338/pack5:080/0/hearth-running-bond",
+            "2694,19,336/pack5:080/0/hearth-running-bond",
+            "2694,19,337/pack5:080/0/hearth-running-bond",
+            "2697,13,338/pack5:080/0/hearth-running-bond",
+            "2697,14,338/pack5:080/0/hearth-running-bond",
+            "2697,15,338/pack5:080/0/hearth-running-bond",
+            "2698,12,338/pack5:080/0/hearth-running-bond",
+            "2698,13,338/pack5:080/0/hearth-running-bond",
+            "2698,14,338/pack5:080/0/hearth-running-bond",
+            "2698,15,338/pack5:080/0/hearth-running-bond",
+            "2688,16,338/pack5:080/0/hearth-running-bond",
+            "2688,17,338/pack5:080/0/hearth-running-bond",
+            "2688,18,338/pack5:080/0/hearth-running-bond",
+            "2688,19,338/pack5:080/0/hearth-running-bond",
+            "2689,16,338/pack5:080/0/hearth-running-bond",
+            "2689,17,338/pack5:080/0/hearth-running-bond",
+            "2689,18,338/pack5:080/0/hearth-running-bond",
+            "2696,18,338/pack5:080/0/hearth-running-bond",
+            "2696,19,338/pack5:080/0/hearth-running-bond",
+            "2697,16,338/pack5:080/0/hearth-running-bond",
+            "2697,17,338/pack5:080/0/hearth-running-bond",
+            "2697,18,338/pack5:080/0/hearth-running-bond",
+            "2697,19,338/pack5:080/0/hearth-running-bond",
+            "2698,16,338/pack5:080/0/hearth-running-bond",
+            "2698,17,338/pack5:080/0/hearth-running-bond",
+            "2698,18,338/pack5:080/0/hearth-running-bond",
+            "2698,19,338/pack5:080/0/hearth-running-bond",
+            "2699,16,338/pack5:080/0/hearth-running-bond",
+            "2699,17,338/pack5:080/0/hearth-running-bond",
+            "2699,18,338/pack5:080/0/hearth-running-bond",
+            "2699,19,338/pack5:080/0/hearth-running-bond",
+            "2687,13,338/pack5:080/0/hearth-running-bond",
+            "2687,14,336/pack5:080/0/hearth-running-bond",
+            "2687,14,337/pack5:080/0/hearth-running-bond",
+            "2687,14,338/pack5:080/0/hearth-running-bond",
+            "2687,15,336/pack5:080/0/hearth-running-bond",
+            "2687,15,337/pack5:080/0/hearth-running-bond",
+            "2687,15,338/pack5:080/0/hearth-running-bond",
+            "2699,12,338/pack5:080/0/hearth-running-bond",
+            "2699,13,338/pack5:080/0/hearth-running-bond",
+            "2699,14,338/pack5:080/0/hearth-running-bond",
+            "2699,15,338/pack5:080/0/hearth-running-bond",
+            "2686,18,338/pack5:080/0/hearth-running-bond",
+            "2686,19,338/pack5:080/0/hearth-running-bond",
+            "2687,16,336/pack5:080/0/hearth-running-bond",
+            "2687,16,337/pack5:080/0/hearth-running-bond",
+            "2687,16,338/pack5:080/0/hearth-running-bond",
+            "2687,17,336/pack5:080/0/hearth-running-bond",
+            "2687,17,337/pack5:080/0/hearth-running-bond",
+            "2686,14,338/pack5:080/0/hearth-running-bond",
+            "2686,15,338/pack5:080/0/hearth-running-bond",
+            "2687,12,336/pack5:080/0/hearth-running-bond",
+            "2687,12,337/pack5:080/0/hearth-running-bond",
+            "2687,12,338/pack5:080/0/hearth-running-bond",
+            "2687,13,336/pack5:080/0/hearth-running-bond",
+            "2687,13,337/pack5:080/0/hearth-running-bond",
+            "2687,17,338/pack5:080/0/hearth-running-bond",
+            "2687,18,336/pack5:080/0/hearth-running-bond",
+            "2687,18,337/pack5:080/0/hearth-running-bond",
+            "2687,18,338/pack5:080/0/hearth-running-bond",
+            "2687,19,336/pack5:080/0/hearth-running-bond",
+            "2687,19,337/pack5:080/0/hearth-running-bond",
+            "2687,19,338/pack5:080/0/hearth-running-bond",
+            "2700,12,338/pack5:080/0/hearth-running-bond",
+            "2700,13,338/pack5:080/0/hearth-running-bond",
+            "2700,14,338/pack5:080/0/hearth-running-bond",
+            "2700,15,338/pack5:080/0/hearth-running-bond",
+            "2701,12,338/pack5:080/0/hearth-running-bond",
+            "2701,13,338/pack5:080/0/hearth-running-bond",
+            "2701,14,338/pack5:080/0/hearth-running-bond",
+            "2684,15,338/pack5:080/0/hearth-running-bond",
+            "2685,12,338/pack5:080/0/hearth-running-bond",
+            "2685,13,338/pack5:080/0/hearth-running-bond",
+            "2685,14,338/pack5:080/0/hearth-running-bond",
+            "2685,15,338/pack5:080/0/hearth-running-bond",
+            "2686,12,338/pack5:080/0/hearth-running-bond",
+            "2686,13,338/pack5:080/0/hearth-running-bond",
+            "2684,19,338/pack5:080/0/hearth-running-bond",
+            "2685,16,338/pack5:080/0/hearth-running-bond",
+            "2685,17,338/pack5:080/0/hearth-running-bond",
+            "2685,18,338/pack5:080/0/hearth-running-bond",
+            "2685,19,338/pack5:080/0/hearth-running-bond",
+            "2686,16,338/pack5:080/0/hearth-running-bond",
+            "2686,17,338/pack5:080/0/hearth-running-bond",
+            "2700,16,338/pack5:080/0/hearth-running-bond",
+            "2700,17,338/pack5:080/0/hearth-running-bond",
+            "2700,18,338/pack5:080/0/hearth-running-bond",
+            "2700,19,338/pack5:080/0/hearth-running-bond",
+            "2701,16,338/pack5:080/0/hearth-running-bond",
+            "2701,17,338/pack5:080/0/hearth-running-bond",
+            "2701,18,338/pack5:080/0/hearth-running-bond",
+            "2701,15,338/pack5:080/0/hearth-running-bond",
+            "2702,12,338/pack5:080/0/hearth-running-bond",
+            "2702,13,338/pack5:080/0/hearth-running-bond",
+            "2702,14,338/pack5:080/0/hearth-running-bond",
+            "2702,15,338/pack5:080/0/hearth-running-bond",
+            "2703,12,338/pack5:080/0/hearth-running-bond",
+            "2703,13,338/pack5:080/0/hearth-running-bond",
+            "2683,12,338/pack5:080/0/hearth-running-bond",
+            "2683,13,338/pack5:080/0/hearth-running-bond",
+            "2683,14,338/pack5:080/0/hearth-running-bond",
+            "2683,15,338/pack5:080/0/hearth-running-bond",
+            "2684,12,338/pack5:080/0/hearth-running-bond",
+            "2684,13,338/pack5:080/0/hearth-running-bond",
+            "2684,14,338/pack5:080/0/hearth-running-bond",
+            "2683,16,338/pack5:080/0/hearth-running-bond",
+            "2683,17,338/pack5:080/0/hearth-running-bond",
+            "2683,18,338/pack5:080/0/hearth-running-bond",
+            "2683,19,338/pack5:080/0/hearth-running-bond",
+            "2684,16,338/pack5:080/0/hearth-running-bond",
+            "2684,17,338/pack5:080/0/hearth-running-bond",
+            "2684,18,338/pack5:080/0/hearth-running-bond",
+            "2701,19,338/pack5:080/0/hearth-running-bond",
+            "2702,16,338/pack5:080/0/hearth-running-bond",
+            "2702,17,338/pack5:080/0/hearth-running-bond",
+            "2702,18,338/pack5:080/0/hearth-running-bond",
+            "2702,19,338/pack5:080/0/hearth-running-bond",
+            "2703,16,338/pack5:080/0/hearth-running-bond",
+            "2703,17,338/pack5:080/0/hearth-running-bond",
+            "2703,14,338/pack5:080/0/hearth-running-bond",
+            "2703,15,338/pack5:080/0/hearth-running-bond",
+            "2704,12,338/pack5:080/0/hearth-running-bond",
+            "2704,13,338/pack5:080/0/hearth-running-bond",
+            "2704,14,338/pack5:080/0/hearth-running-bond",
+            "2704,15,338/pack5:080/0/hearth-running-bond",
+            "2705,12,338/pack5:080/0/hearth-running-bond",
+            "2694,14,330/pack5:080/0/hearth-running-bond",
+            "2694,14,331/pack5:080/0/hearth-running-bond",
+            "2694,14,332/pack5:080/0/hearth-running-bond",
+            "2694,14,333/pack5:080/0/hearth-running-bond",
+            "2694,14,334/pack5:080/0/hearth-running-bond",
+            "2694,14,335/pack5:080/0/hearth-running-bond",
+            "2694,15,324/pack5:080/0/hearth-running-bond",
+            "2694,15,332/pack5:080/0/hearth-running-bond",
+            "2694,15,333/pack5:080/0/hearth-running-bond",
+            "2694,15,334/pack5:080/0/hearth-running-bond",
+            "2694,15,335/pack5:080/0/hearth-running-bond",
+            "2694,13,332/pack5:080/0/hearth-running-bond",
+            "2694,13,333/pack5:080/0/hearth-running-bond",
+            "2694,13,334/pack5:080/0/hearth-running-bond",
+            "2694,13,335/pack5:080/0/hearth-running-bond",
+            "2694,14,324/pack5:080/0/hearth-running-bond",
+            "2694,14,325/pack5:080/0/hearth-running-bond",
+            "2694,14,329/pack5:080/0/hearth-running-bond"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": false,
+          "reason": "camera-selection",
+          "expected": [
+            "167,20",
+            "167,21",
+            "168,20",
+            "168,21",
+            "169,20",
+            "169,21",
+            "sky:167,20,0",
+            "sky:167,21,0",
+            "sky:168,20,0",
+            "sky:168,21,0",
+            "sky:169,20,0",
+            "sky:169,21,0"
+          ],
+          "offscreen": [
+            "166,19",
+            "166,20",
+            "166,21",
+            "sky:166,19,0",
+            "sky:166,20,0",
+            "sky:166,21,0"
+          ],
+          "ineligible": [
+            "167,19",
+            "168,19",
+            "169,19",
+            "sky:167,19,0",
+            "sky:168,19,0",
+            "sky:169,19,0"
+          ],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.00040743321463537763
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 318
+        },
+        "consecutive": 4,
+        "imageName": "exterior-2.png",
+        "imageSha256": "d7a74f4b3e5813da6ffe077d6c7b075671760eed967e7e0ee2f7caa5d53bc68d"
+      }
+    ]
+  },
+  "gateServiceOpen": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+  "close": {
+    "pose": {
+      "x": 2688.5,
+      "z": 337.5,
+      "feet": 11.50000074865031,
+      "yaw": 2.6344941491974563,
+      "seed": 1775983142,
+      "creative": false,
+      "onGround": true
+    },
+    "aim": [
+      2688.83,
+      12.54,
+      338.5
+    ],
+    "open": false
+  },
+  "closed": {
+    "receipts": {
+      "placementSha256": "fec9bdc3fb9d2f4c9a96feba8e048d7e06bb75906e599b9015be7dfa0100e0ac",
+      "pavedStageSha256": "d65261c835fdd7435de27f991cda682d75a0b01c5a5eff92018c851ec6057fc6",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:desert:small:1",
+          "sourceVersion": "05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65",
+          "origin": [
+            2664,
+            10,
+            312
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "65f78015e58b821f43f8818301d9d7ae35fd00a078541f35ab2d36100eaf9345",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "de40dc7740a37914a6476b33d776eab73db92be20e48826483346c5a8abe0b6f",
+      "manual14": "3e07183638a94badbd16ca964665adeb3a6b0a401f480e73fce723ece622c937",
+      "pack5": "15a120b87f5ee5905e57a0c8ac471f903e7347121a2927a6ddc551faa1194397",
+      "pack3": "72da7ea0d8f5ff27fcd27fda5ad91efdc1f94333921d9d1fb9ba72c6d5b106c9",
+      "constructionFence": "98ff130a6a53e0859b3d6816ea1f331211af6c1ff6578cc80d5b14c1db1b9aab"
+    }
+  },
+  "guardObserver": {
+    "x": 2694.5,
+    "z": 328.5,
+    "feet": 11.500000124678897,
+    "yaw": 0.31874756042057883,
+    "seed": 1775983142,
+    "creative": false,
+    "onGround": true
+  },
+  "defense": [],
+  "guardRoom": {
+    "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "staff-guard-room",
+    "restored": false,
+    "actor": {
+      "id": "mob-tddhd2-1",
+      "position": [
+        2694.3866611128683,
+        11.5,
+        326.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "guardVisual": {
+    "actualGuard": {
+      "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-guard-room",
+      "restored": false,
+      "actor": {
+        "id": "mob-tddhd2-1",
+        "position": [
+          2694.3866611128683,
+          11.5,
+          326.5
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "target": [
+      2694.3866611128683,
+      12.5,
+      326.5
+    ],
+    "pngSha256": "05aa6f26d9182c30f1496a20d40583aa5b8c647f2eb11b4566361ea695139428",
+    "actualRole": true
+  },
+  "guardGateway": {
+    "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "watch-gateway",
+    "restored": false,
+    "actor": {
+      "id": "mob-tddhd2-1",
+      "position": [
+        2688.613684235171,
+        11.5,
+        326.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "guardTrace": [
+    {
+      "ms": 33202,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "575",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 35204,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "695",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 37220,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "815",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 39215,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "936",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 41226,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1056",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 43233,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1177",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 45239,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1297",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 47235,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1417",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 49233,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1537",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 51245,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1657",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 53256,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1778",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 55248,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "1898",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 57257,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "2018",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 59259,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "2138",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 61264,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "2259",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 63269,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "2379",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 65293,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "2500",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 67293,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "2620",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 69282,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "2740",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 71283,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "2860",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 73291,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "2980",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 75299,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "3101",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 77296,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "3221",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 79321,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "3342",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 81312,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "3462",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 83317,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "3582",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 85329,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "3702",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 87329,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "3822",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 89330,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-guard-room",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "3942",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2694.3866611128683,
+            11.5,
+            326.5
+          ],
+          "state": "idle"
+        }
+      ],
+      "day": null
+    },
+    {
+      "ms": 91355,
+      "guard": {
+        "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-gateway",
+        "restored": false,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            2692.036671188756,
+            11.5,
+            326.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": 2694.5,
+        "z": 328.5,
+        "feet": 11.500000124678897,
+        "yaw": -3.0849837566404648,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "body": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": 2694.5,
+          "y": 11.500000124678897,
+          "z": 328.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1775983142#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 26
+      },
+      "health": 100,
+      "frames": "4063",
+      "roster": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+          "position": [
+            2692.036671188756,
+            11.5,
+            326.5
+          ],
+          "state": "active"
+        }
+      ],
+      "day": null
+    }
+  ],
+  "saved": {
+    "receipts": {
+      "placementSha256": "fec9bdc3fb9d2f4c9a96feba8e048d7e06bb75906e599b9015be7dfa0100e0ac",
+      "pavedStageSha256": "d65261c835fdd7435de27f991cda682d75a0b01c5a5eff92018c851ec6057fc6",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:desert:small:1",
+          "sourceVersion": "05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65",
+          "origin": [
+            2664,
+            10,
+            312
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "65f78015e58b821f43f8818301d9d7ae35fd00a078541f35ab2d36100eaf9345",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "de40dc7740a37914a6476b33d776eab73db92be20e48826483346c5a8abe0b6f",
+      "manual14": "3e07183638a94badbd16ca964665adeb3a6b0a401f480e73fce723ece622c937",
+      "pack5": "15a120b87f5ee5905e57a0c8ac471f903e7347121a2927a6ddc551faa1194397",
+      "pack3": "72da7ea0d8f5ff27fcd27fda5ad91efdc1f94333921d9d1fb9ba72c6d5b106c9",
+      "constructionFence": "98ff130a6a53e0859b3d6816ea1f331211af6c1ff6578cc80d5b14c1db1b9aab"
+    }
+  },
+  "day": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1775983142:3:0:gatehouse:guard\\\",\\\"placement\\\":\\\"fec9bdc3fb9d2f4c9a96feba8e048d7e06bb75906e599b9015be7dfa0100e0ac\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":5,\\\"wait\\\":0.16666666666666666,\\\"position\\\":[2688.613684235171,11.5,326.5]}}\",\"checksum\":\"ae1f31ca\"}",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "receipts": {
+      "placementSha256": "fec9bdc3fb9d2f4c9a96feba8e048d7e06bb75906e599b9015be7dfa0100e0ac",
+      "pavedStageSha256": "d65261c835fdd7435de27f991cda682d75a0b01c5a5eff92018c851ec6057fc6",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:desert:small:1",
+          "sourceVersion": "05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65",
+          "origin": [
+            2664,
+            10,
+            312
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": false,
+    "owners": {
+      "base": "65f78015e58b821f43f8818301d9d7ae35fd00a078541f35ab2d36100eaf9345",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "de40dc7740a37914a6476b33d776eab73db92be20e48826483346c5a8abe0b6f",
+      "manual14": "3e07183638a94badbd16ca964665adeb3a6b0a401f480e73fce723ece622c937",
+      "pack5": "15a120b87f5ee5905e57a0c8ac471f903e7347121a2927a6ddc551faa1194397",
+      "pack3": "72da7ea0d8f5ff27fcd27fda5ad91efdc1f94333921d9d1fb9ba72c6d5b106c9",
+      "constructionFence": "98ff130a6a53e0859b3d6816ea1f331211af6c1ff6578cc80d5b14c1db1b9aab"
+    }
+  },
+  "coldBytesBeforeObserver": true,
+  "restored": {
+    "id": "civ:surface-v1:1775983142:3:0:gatehouse:guard",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "watch-gateway",
+    "restored": true,
+    "actor": {
+      "id": "mob-tddhd2-2",
+      "position": [
+        2688.613684235171,
+        11.5,
+        326.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "reopen": {
+    "pose": {
+      "x": 2688.5,
+      "z": 337.5,
+      "feet": 11.500000611034954,
+      "yaw": 3.141592653589793,
+      "seed": 1775983142,
+      "creative": false,
+      "onGround": true
+    },
+    "aim": [
+      2688.83,
+      12.54,
+      338.5
+    ],
+    "open": true
+  },
+  "coldOpenedGate": {
+    "receipts": {
+      "placementSha256": "fec9bdc3fb9d2f4c9a96feba8e048d7e06bb75906e599b9015be7dfa0100e0ac",
+      "pavedStageSha256": "d65261c835fdd7435de27f991cda682d75a0b01c5a5eff92018c851ec6057fc6",
+      "plots": [
+        {
+          "canonicalId": "r3:gatehouse:desert:small:1",
+          "sourceVersion": "05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65",
+          "origin": [
+            2664,
+            10,
+            312
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "open": true,
+    "owners": {
+      "base": "65f78015e58b821f43f8818301d9d7ae35fd00a078541f35ab2d36100eaf9345",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "4a24b33339ee7c1520d66416c59bbfbf3cc618284b88a296e60c47587336e345",
+      "manual14": "3e07183638a94badbd16ca964665adeb3a6b0a401f480e73fce723ece622c937",
+      "pack5": "15a120b87f5ee5905e57a0c8ac471f903e7347121a2927a6ddc551faa1194397",
+      "pack3": "72da7ea0d8f5ff27fcd27fda5ad91efdc1f94333921d9d1fb9ba72c6d5b106c9",
+      "constructionFence": "98ff130a6a53e0859b3d6816ea1f331211af6c1ff6578cc80d5b14c1db1b9aab"
+    }
+  },
+  "ok": true
+}

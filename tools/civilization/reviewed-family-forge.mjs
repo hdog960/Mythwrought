@@ -13,6 +13,9 @@ const exactReviewedArchive607A=Object.freeze({"id":"r3a:blacksmith:temperate:med
 export async function verifyFamilyForgeReceiverClosure({row,scope,artifacts:a,manifest,readArtifact,currentFile=p=>readFileSync(new URL('../../'+p,import.meta.url))}){
  const historical=a.historicalReceiverFiles,exactMatch=h=>h.id===row.canonicalId&&h.version===row.sourceVersion&&h.site===scope.site&&h.manifest===a.manifest&&h.pair===a.pair&&h.report===a.report;if(!historical){const archive=exactMatch(exactReviewedArchive607B)?exactReviewedArchive607B:null;for(const p of receiverPaths){const oldPin=manifest.assets['./'+p],now=sha(currentFile(p));if(oldPin===now)continue;assert(archive,'Changed sealed family forge receiver '+p);assert.deepEqual([oldPin,now],archive.exactReceiverChanges[p],'Unreviewed archived #607 B receiver change '+p);const bytes=archive.archivedRaw[p]?readFileSync(new URL('./historical-family-forge-closure/'+archive.archivedRaw[p]+'.raw',import.meta.url)):Buffer.from(await readArtifact(oldPin));assert.equal(sha(bytes),oldPin,'Archived #607 B receiver bytes changed '+p);}return [];}
  const approved=exactMatch(exactReviewedArchive607A)?exactReviewedArchive607A:reviewedHistoricalForgeClosures.find(exactMatch);assert(approved,'Unreviewed historical forge closure');
+ return compareReceiverBytes({historical,manifest,readArtifact,currentFile,approved});
+}
+async function compareReceiverBytes({historical,manifest,readArtifact,currentFile,approved}){
  assert.deepEqual(Object.keys(historical).sort(),[...receiverPaths].sort(),'Incomplete historical forge receiver closure');const pins=[];
  for(const p of receiverPaths){const pin=historical[p];assert.equal(pin,manifest.assets['./'+p]);const old=Buffer.from(await readArtifact(pin)),now=Buffer.from(currentFile(p));assert.equal(sha(old),pin,'Historic forge receiver bytes changed '+p);pins.push(pin);if(old.equals(now))continue;
   if(approved.lineEndingOnly.includes(p)){assert.equal(old.toString().replace(/\r\n/g,'\n'),now.toString().replace(/\r\n/g,'\n'),'Historic forge source behavior changed '+p);continue;}
@@ -20,11 +23,50 @@ export async function verifyFamilyForgeReceiverClosure({row,scope,artifacts:a,ma
  }
  return pins;
 }
-export async function verifyReviewedFamilyForge({entry,prefab,sites,artifacts,readArtifact}) {
+export async function verifyReviewedFamilyForge(input) {
+  return verifyForgeSites(input,2,verifyFamilyForgeReceiverClosure);
+}
+
+// Only for the exact retained Forest A tuple below. The armorer, seed sorting
+// (optional visitor handoff), and manuscript changes through dbcad08f6 do not
+// apply to this registered smith. Pin both ends, including the two files that
+// had already changed for pet shops. This never approves another closure or B.
+const forestReceiverChanges={
+  'src/civilization/original-material-workshops.mjs':['6da4e13a509c9bd945108c3f49e79d7a2d48862273550cc6556c6beafee7250f','760f0db9dd6b04332febaa24c4e404059f3dda4952842b802689f5f0689e4d7e'],
+  'src/civilization/ordinary-desert-village.mjs':['86ccd678784df11014431f77fe749068ad859518df1d888be8a58c87e9c0ad07','970c5a7297fafbcbe871ed90b6e968c78d4b16eb9787b2abc07fdabfb14c6442'],
+  'src/age-of-discovery/commerce-settlement.mjs':['4c942bb34e7c9f7944a9775322f7428892e0adf545ca086108b896325fb72c50','e24b1ba4c816a2ede230ff14b4155ecbdcc2b6c6a9475412741e53c641ed3e29'],
+  'src/civilization/workplace-citizen.mjs':['0a2ec828f37c3f5712ca18eefee4715e405a00b80a10e81a04d82afb31f06220','d593c202da1d372ada1c6fd3bceb99bae6c5a6b8b6df6c9a0adad61ae9794d0e'],
+  'src/civilization/settlement-materializer.mjs':['5d63f2250998be5faf1fe5724c10a27fa5c26ecceb29d7999fe410eaa7af073e','b8cb1e1aa067a38bcf61e2b0d9a47b2f756b0440393699f7a8b6f84f8ab0a3ea'],
+  'src/main.mjs':['eed4b9da56e7dbf8b39b3993691ec4dbd27229418d303589c6c4d34d27cbafb9','922971869374a64ae5d86b79984ac36f458f433cbff05b04335d5e13a4070ccd'],
+};
+export async function verifyRetainedForestForgeSite({entry,prefab,site,artifact,readArtifact}) {
+  assert.equal(site.scope.cohortOwnerPairSha256,undefined);
+  const typedPin='b1e0813d47bd635b9b079c506ce07f5e1157646a81d110533fe26143dd342a13';
+  async function forestClosure({row,scope,artifacts:a,manifest,readArtifact:read}) {
+    const typed=JSON.parse(await read(typedPin));
+    assert.deepEqual([row.canonicalId,row.sourceVersion,scope],[typed.canonicalId,typed.sourceVersion,typed.verified.scope]);
+    for(const [key,pin] of Object.entries(typed.artifacts))assert.equal(a[key],pin,'Changed archived Forest forge '+key);
+    await read(a.actorTrace);
+    const approved=reviewedHistoricalForgeClosures.find(h=>h.id==='r3:blacksmith:desert:small:5'&&h.manifest===a.manifest);
+    assert(approved && a.historicalReceiverFiles,'Expected the exact matching archived forge closure');
+    const pins=await compareReceiverBytes({historical:a.historicalReceiverFiles,manifest,readArtifact:read,
+      approved:{lineEndingOnly:approved.lineEndingOnly,exactReceiverChanges:forestReceiverChanges},
+      currentFile:path=>{
+        const current=readFileSync(new URL('../../'+path,import.meta.url));
+        if(forestReceiverChanges[path])assert.deepEqual([a.historicalReceiverFiles[path],sha(current)],
+          forestReceiverChanges[path],'Unreviewed Forest receiver change '+path);
+        return current;
+      }});
+    return [typedPin,a.actorTrace,...pins];
+  }
+  return verifyForgeSites({entry,prefab,sites:[site],artifacts:[artifact],readArtifact},1,forestClosure);
+}
+
+async function verifyForgeSites({entry,prefab,sites,artifacts,readArtifact},count,verifyClosure) {
   const row=familyForgeCandidates.find(r=>r.canonicalId===entry.canonicalId&&r.sourceVersion===entry.sourceVersion);
   assert(row&&entry.role==='blacksmith'&&entry.biome===row.biome&&sha(entry.placement)===row.placementContractSha256);
   assert.deepEqual(entry.classes,[row.classification]); assert.equal(prefab.subject.role,'blacksmith'); assert.equal(prefab.evidence.authoredRole.artifactSha256,row.sourceVersion);
-  assert.equal(sites.length,2);assert.equal(artifacts.length,2);assert.equal(new Set(sites.map(s=>s.scope.seed)).size,2);
+  assert.equal(sites.length,count);assert.equal(artifacts.length,count);assert.equal(new Set(sites.map(s=>s.scope.seed)).size,count);
   const read=async pin=>{assert.match(pin??'',/^[0-9a-f]{64}$/);const b=Buffer.from(await readArtifact(pin));assert.equal(sha(b),pin);return b},open=async pin=>JSON.parse(await read(pin));
   const pins=[];
   for(const site of sites){const s=site.scope,e=site.evidence,a=artifacts.find(a=>a.site===s.site);assert(a);
@@ -32,7 +74,7 @@ export async function verifyReviewedFamilyForge({entry,prefab,sites,artifacts,re
     assert.equal(e.bearing.artifactSha256,a.native);assert.equal(e.road.artifactSha256,a.native);assert.equal(e.gameplay.artifactSha256,a.report);assert.equal(e.settingsSave.artifactSha256,a.report);assert.equal(e.offlineRecovery.artifactSha256,a.report);assert.equal(s.runtimeDependenciesSha256,a.manifest);
     const pair=await open(a.pair),scope=villagePlacementStageScope(pair.placement),stage=openVillagePlacementStage(pair.placement,scope).stage,manifest=await open(a.manifest);
     assert.deepEqual([scope.site,scope.seed,scope.generator,stage.plots[0].origin,sha(pair.placement),sha(pair.paving),sha(stage.before)],[s.site,s.seed,s.generator,s.origin,s.placementSha256,s.pavingSha256,s.baselineSha256]);
-    const historicPins=await verifyFamilyForgeReceiverClosure({row,scope,artifacts:a,manifest,readArtifact:read});
+    const historicPins=await verifyClosure({row,scope,artifacts:a,manifest,readArtifact:read});
     const retained=a.retainedResume?await verifyExactRetainedFamilyForge({row,scope,artifacts:a,readArtifact:read}):null;const v=retained?.verified??await verifyRegisteredSmallForgeJob({canonicalId:row.canonicalId,sourceVersion:row.sourceVersion,artifacts:a,readArtifact:read});if(retained)pins.push(...retained.pins);assert.deepEqual(v.scope,scope);assert.equal(v.plot.canonicalId,row.canonicalId);
     pins.push(a.report,a.pair,a.native,a.witness,a.ledger,a.workday,a.coldAudit,a.front,a.anvil,a.coldAnvil,...historicPins);
   }

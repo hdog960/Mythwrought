@@ -55,7 +55,27 @@ function requirements(receipt) {
     case 'site':
       if (!buildingSubject(receipt.subject) || !generatedSite(receipt.scope) || !sitePlacement(receipt.scope)) break;
       if(receipt.scope.cohortOwnerPairSha256!==undefined){
-        if(!['carpenter','mining-workshop'].includes(receipt.subject.role))break;
+        const {canonicalId,sourceVersion,role,placementContractSha256}=receipt.subject;
+        const exactShop = receipt.scope.biome==='mountain' && receipt.scope.turns===0 && (
+          (role==='baker' && canonicalId==='r2:bakery:mountain:medium:03' &&
+           sourceVersion==='42b79ffbb7fe34fc044166b6c85ddbc85f3e940eac0ff65f19b791aa8542a83d' &&
+           placementContractSha256==='afe4daca0fd772bcd9f8936e44eb9e30ed11e0807b4449171f19fbdf55b217ee') ||
+          (role==='butcher' && canonicalId==='r2:butcher:mountain:small:04' &&
+           sourceVersion==='1553568269ce3bb6e3f5233a023021a86232d235593eb0de07a5cd1391c841f0' &&
+           placementContractSha256==='5f19cf64dc3b96400194bc254cdef720d09b4fa7af5c7735596785a26d163308'));
+        const s=receipt.scope;
+        const forest=s.biome==='enchanted-forest' && s.site==='civ:surface-v1:1165802:-2:-3' &&
+          s.seed===1165802 && s.generator==='mythwrought-world-ascension-v120' && s.turns===0 && (
+          (role==='blacksmith' && canonicalId==='r3:blacksmith:enchanted-forest:small:3' &&
+           sourceVersion==='394d5b9bf7bea43173c4e07e88ef9bd8663573c6b6bd03a1ea6a417ae6eb570d' &&
+           placementContractSha256==='d018f1d104319b9875c0098609ab6610847312309bb29398bfe75a584f561136' &&
+           s.origin.join()==='-1240,10,-1899') ||
+          (role==='butcher' && canonicalId==='r2:butcher:enchanted-forest:medium:02' &&
+           sourceVersion==='6d1301d12ef2dcc6c43ae32664ba650f5447155ad08f18ce6fdcb352fedb4077' &&
+           placementContractSha256==='b8ebf46ba2b2cba52eff10f168cc9785189f562c243ea557c6d018f95be8cef1' &&
+           s.origin.join()==='-1094,7,-1855'));
+        if(forest && receipt.evidence?.gameplay?.artifactSha256===s.cohortReportSha256)break;
+        if(!exactShop && !forest && !['carpenter','mining-workshop'].includes(role))break;
         return { required: [...physicalChecks,...installedChecks], optional: [] };
       }
       if(receipt.scope.placementAuthority==='source-bound-native' &&

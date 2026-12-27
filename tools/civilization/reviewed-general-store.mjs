@@ -31,6 +31,20 @@ const storageRoles={'maplebrook-crossway':['storage'],'dunequill-split-souk':['d
  miragescript:['protected-manuscript-stock','shaded-reader-seat'],sunquill:['reading-table','reading-bench','archive-stock']};
 const storageCounts={'sunveil-exchange':4,'sunveil-exchange-medium':4,'highcrag-exchange-medium':4,miragescript:5};
 export const storageStands=(source,bp)=>storageRoles[source.key]?bp.voxels.filter(v=>Object.hasOwn(stands,v.material)&&storageRoles[source.key].includes(v.role)):[];
+function registeredWorker({workerId, role, station}, w) {
+  assert.equal(w.id, workerId);
+  assert.deepEqual([w.registrationRevision, w.placementRevision, w.intent, w.actor?.grounded], [1, 1, role.intents.rest[0], true]);
+  assert(w.completedCycles >= 1 && Math.hypot(w.actor.position[0] - station[0], w.actor.position[2] - station[2]) <= .18 &&
+    Math.abs(w.actor.position[1] - station[1]) <= .025);
+}
+function registeredCustomer({scope, counter}, p) {
+  assert(p.onGround && !p.creative && p.seed === scope.seed && Math.floor(p.x) === counter[0] &&
+    Math.floor(p.z) === counter[2] && Math.abs(p.feet - counter[1]) <= .025);
+}
+export function verifyRegisteredShopCounter(service, w, p) {
+  registeredWorker(service, w);
+  registeredCustomer(service, p);
+}
 async function verifyStoreSites({source,sites,artifacts,readArtifact}){
  const read=async k=>{assert.match(k??'',pin);const b=await readArtifact(k);assert(b&&sha(b)===k,'wrong merchant evidence '+k);return Buffer.from(b);},open=async k=>JSON.parse(await read(k));
  const bp=await open(source.payloadSha256??source.sourceVersion),prepared=await prepareReviewedGeneralStore(bp,source.sourceVersion);assert(prepared);const role=prepared.role,result=[];
@@ -63,9 +77,9 @@ async function verifyStoreSites({source,sites,artifacts,readArtifact}){
     const storage=storageStands(source,bp).map(v=>({at:offset([v.x,v.y,v.z]),numericId:stands[v.material],orientation:0}));
     assert.equal(storage.length,storageCounts[source.key]??3);assert.deepEqual(r.storageWarm,storage);assert.deepEqual(r.storageCold,storage);
   }
-  function worker(w){assert.equal(w.id,workerId);assert.deepEqual([w.registrationRevision,w.placementRevision,w.intent,w.actor?.grounded],[1,1,role.intents.rest[0],true]);assert(w.completedCycles>=1&&Math.hypot(w.actor.position[0]-station[0],w.actor.position[2]-station[2])<=.18&&Math.abs(w.actor.position[1]-station[1])<=.025);}
-  function customer(p){assert(p.onGround&&!p.creative&&p.seed===scope.seed&&Math.floor(p.x)===counter[0]&&Math.floor(p.z)===counter[2]&&Math.abs(p.feet-counter[1])<=.025);}
-  for(const w of [...r.warm.workers,...r.cold.workers]){worker(w.w);customer(w.p);}
+  const service={workerId,role,station,scope,counter};
+  const worker=w=>registeredWorker(service,w), customer=p=>registeredCustomer(service,p);
+  for(const {w,p} of [...r.warm.workers,...r.cold.workers]) verifyRegisteredShopCounter(service,w,p);
   const ledgerRaw=await read(a.ledgerSha256),doc=JSON.parse(ledgerRaw),state=JSON.parse(doc.state),receipts=doc.receipts;
   assert.deepEqual(receipts.map(({request})=>request.source),['civ:placement','civ:road','civ:merchant-offer','civ:commerce:restock',...Array(3).fill(['civ:commerce:reserve','civ:commerce:action','civ:commerce:clear']).flat(),'civ:commerce:restock']);
   const trades=receipts.filter(x=>x.request.source==='civ:commerce:action').map(x=>JSON.parse(x.outcome)),restocks=receipts.filter(x=>x.request.source==='civ:commerce:restock').map(x=>JSON.parse(x.outcome));

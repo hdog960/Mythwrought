@@ -1,0 +1,196 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:9337112:0:-1",
+    "seed": 9337112,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:magical-research-institute:mountain:small:03",
+    "sourceVersion": "4eb081f316484c52434a9eae45271c606c965016fe4832b202c0b0bdd2667a0f",
+    "origin": [
+      366,
+      17,
+      -315
+    ],
+    "turns": 0
+  },
+  "pairSha256": "dc0ae717f80cd781086350fc920a14d68e923d7e1a711873f49ab1d87be81460",
+  "nativeSha256": "cba31f75da5dfc2cd22b614840671ce7ddff9c5abb07acad6815c44ca3100ac9",
+  "contractSha256": "6998dd1a398427d86a7778789e330dd7b5ad262b4e4705d89b14fb2bffe9a9f0",
+  "owner": {
+    "queueRevision": 1161,
+    "snapshotSha256": "3e291eadaea5508cdb2a5e9d974362160dd5f0d1b1a87bba4536d8ec321be0c9",
+    "archiveSha256": "e0f28dd8fe37ccd69aad7ee70102ece731c2d86b878425aca1aad5054b8e7d8e",
+    "geometrySha256": "6e383fb7042ca62fcd80d3cbf4da14a408de628930dfc4a3816c2c53ae7eae37",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "geometry": {
+    "owner": "r4:magical-research-institute:mountain:small:03",
+    "version": "4eb081f316484c52434a9eae45271c606c965016fe4832b202c0b0bdd2667a0f",
+    "seed": 9337112,
+    "site": "civ:surface-v1:9337112:0:-1",
+    "origin": [
+      366,
+      17,
+      -315
+    ],
+    "turns": 0,
+    "dimensions": [
+      38,
+      19,
+      63
+    ],
+    "road": [
+      [
+        383,
+        16,
+        -319
+      ],
+      [
+        382,
+        16,
+        -319
+      ],
+      [
+        381,
+        16,
+        -319
+      ],
+      [
+        384,
+        17,
+        -319
+      ],
+      [
+        380,
+        17,
+        -319
+      ]
+    ],
+    "placementSha256": "89d9bcc6554b63e4c414f0ce71a3f2f83877a401cb09dcc13a01522f71542ff5",
+    "pavingSha256": "cf47170eb3a9422158e5335d811ddaaebfe39e5d0e79c181fdd6774f67c2cbf6"
+  },
+  "rooms": [
+    {
+      "kind": "research-hall",
+      "entranceToRoom": 23,
+      "forward": 23,
+      "reverse": 23
+    },
+    {
+      "kind": "secure-repository",
+      "entranceToRoom": 63,
+      "forward": 63,
+      "reverse": 63
+    },
+    {
+      "kind": "survey-desk",
+      "entranceToRoom": 6,
+      "forward": 6,
+      "reverse": 6
+    },
+    {
+      "kind": "echo-chamber",
+      "entranceToRoom": 32,
+      "forward": 32,
+      "reverse": 32
+    },
+    {
+      "kind": "strata-lab",
+      "entranceToRoom": 33,
+      "forward": 33,
+      "reverse": 33
+    },
+    {
+      "kind": "mineral-archive",
+      "entranceToRoom": 57,
+      "forward": 57,
+      "reverse": 57
+    }
+  ],
+  "approach": {
+    "entrance": {
+      "index": 0,
+      "at": [
+        384,
+        19,
+        -314
+      ],
+      "facing": "north"
+    },
+    "offset": 0.1,
+    "roadStart": {
+      "x": 384,
+      "feet": 17,
+      "z": -319
+    },
+    "approachRoadEnd": {
+      "x": 384,
+      "feet": 17,
+      "z": -319
+    },
+    "course": [
+      {
+        "x": 384,
+        "feet": 17,
+        "z": -319
+      },
+      {
+        "x": 384.1,
+        "feet": 17,
+        "z": -319
+      },
+      {
+        "x": 384.1,
+        "feet": 17,
+        "z": -318
+      },
+      {
+        "x": 384.1,
+        "feet": 17,
+        "z": -317
+      },
+      {
+        "x": 384.1,
+        "feet": 17,
+        "z": -316
+      },
+      {
+        "x": 384.1,
+        "feet": 18,
+        "z": -315
+      },
+      {
+        "x": 384.1,
+        "feet": 19,
+        "z": -314
+      },
+      {
+        "x": 384,
+        "feet": 19,
+        "z": -313
+      }
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 88,
+      "reached": 8,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 129,
+      "reached": 8,
+      "reason": null
+    }
+  },
+  "passivePolicy": "original two inactive features; public hinged access only, no worker trade or service authority",
+  "candidateOnly": true,
+  "installed": false
+}

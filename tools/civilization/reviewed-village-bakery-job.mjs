@@ -171,7 +171,7 @@ function verifyNative(survey, pair, run) {
   return { scope, plot, row, course, counter, at, road: paved.road, placement, paving };
 }
 
-function verifyService(run, workday, { scope, row, course, counter, at, road, placement }) {
+export function verifyBakerCounterVisit(run, { scope, row, course, counter, at, road }) {
   const id = scope.site + ':' + row.key + ':baker', station = course.at(-1);
   equal(run.workerId, id);
   const staffed = (worker, cycle) => {
@@ -217,6 +217,12 @@ function verifyService(run, workday, { scope, row, course, counter, at, road, pl
     assert.ok(index >= 0, 'Missing observed duty ' + intent + ' for cycle ' + cycles);
     cursor = index + 1;
   }
+  return { first, next, id, staffed, visitor };
+}
+
+function verifyService(run, workday, context) {
+  const { course, placement } = context;
+  const { first, next, id, staffed, visitor } = verifyBakerCounterVisit(run, context);
   const envelope = JSON.parse(workday), day = JSON.parse(envelope.payload);
   equal(saveFingerprint(envelope.payload), envelope.checksum);
   equal([day.version, day.id, day.placement, day.movement.completedCycles, run.warm.completedCycles], [1, id, sha(placement), next, next]);
