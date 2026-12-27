@@ -1,0 +1,335 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1204,
+    "snapshotSha256": "c1fd51f813126e5fcefeb2b3fe684ece3b8716d6f4f8a19343fdffc9559b5f41",
+    "archiveSha256": "e58c8bc3ce853d89b0c39a9b07719096e0eec3056906cf1eedce730971dae180"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 9502,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:9502:-1:-2",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      -406,
+      10,
+      -1239
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 14,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      400,
+      503,
+      504
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "villageModuleProbe": true,
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:barracks:mountain:small:2",
+      "sourceVersion": "a974fbfa9e6a038e4fd4e7d8a03ef28699f24f90e3ea66d41192309d99142dda",
+      "role": "barracks-guard",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -446,
+          12,
+          -1297
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "8bb45e3807e7dcfef8d4efdffd623b5f8b518b2a91358b97030b27b3c8eaab1f",
+        "mountedEntrances": [
+          {
+            "at": [
+              -426,
+              14,
+              -1254
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "main-muster",
+              "accessNode": "muster-lane"
+            },
+            {
+              "id": "cliff-bunks",
+              "accessNode": "room-0"
+            },
+            {
+              "id": "high-mess",
+              "accessNode": "room-1"
+            },
+            {
+              "id": "ore-armory",
+              "accessNode": "room-2"
+            },
+            {
+              "id": "granite-command",
+              "accessNode": "room-3"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "muster-lane",
+              "positions": 43,
+              "movementTicks": [
+                595,
+                595
+              ]
+            },
+            {
+              "from": "muster-lane",
+              "to": "junction-0",
+              "positions": 18,
+              "movementTicks": [
+                242,
+                242
+              ]
+            },
+            {
+              "from": "junction-0",
+              "to": "room-0",
+              "positions": 6,
+              "movementTicks": [
+                72,
+                72
+              ]
+            },
+            {
+              "from": "muster-lane",
+              "to": "junction-1",
+              "positions": 32,
+              "movementTicks": [
+                439,
+                439
+              ]
+            },
+            {
+              "from": "junction-1",
+              "to": "room-1",
+              "positions": 10,
+              "movementTicks": [
+                129,
+                129
+              ]
+            },
+            {
+              "from": "muster-lane",
+              "to": "junction-2",
+              "positions": 37,
+              "movementTicks": [
+                510,
+                510
+              ]
+            },
+            {
+              "from": "junction-2",
+              "to": "room-2",
+              "positions": 7,
+              "movementTicks": [
+                87,
+                87
+              ]
+            },
+            {
+              "from": "muster-lane",
+              "to": "junction-3",
+              "positions": 9,
+              "movementTicks": [
+                115,
+                115
+              ]
+            },
+            {
+              "from": "junction-3",
+              "to": "room-3",
+              "positions": 12,
+              "movementTicks": [
+                157,
+                157
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:9502:-1:-2",
+            "seed": 9502,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r3:barracks:mountain:small:2",
+            "sourceVersion": "a974fbfa9e6a038e4fd4e7d8a03ef28699f24f90e3ea66d41192309d99142dda",
+            "origin": [
+              -446,
+              12,
+              -1297
+            ],
+            "turns": 0
+          },
+          "contractSha256": "c9fd9ab472c66acbe4c9f229af8ce3c268ce4fa0483baf3836ccc973b89dc21e",
+          "placementSha256": "8bb45e3807e7dcfef8d4efdffd623b5f8b518b2a91358b97030b27b3c8eaab1f",
+          "mountedImageSha256": "ed28ad70b030a9c4e7ab357f104dfcc017b5b69e7b7626ddb021fbbaf3c6ca50",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -426,
+                14,
+                -1254
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -426,
+              "feet": 14,
+              "z": -1249
+            },
+            "approachRoadEnd": {
+              "x": -426,
+              "feet": 14,
+              "z": -1249
+            },
+            "course": [
+              {
+                "x": -426,
+                "feet": 14,
+                "z": -1249
+              },
+              {
+                "x": -425.9,
+                "feet": 14,
+                "z": -1249
+              },
+              {
+                "x": -425.9,
+                "feet": 14,
+                "z": -1250
+              },
+              {
+                "x": -425.9,
+                "feet": 14,
+                "z": -1251
+              },
+              {
+                "x": -425.9,
+                "feet": 14,
+                "z": -1252
+              },
+              {
+                "x": -425.9,
+                "feet": 13,
+                "z": -1253
+              },
+              {
+                "x": -425.9,
+                "feet": 13.5,
+                "z": -1254
+              },
+              {
+                "x": -426,
+                "feet": 13.5,
+                "z": -1255
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 101,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "7b29d7c342706d0c638818b1e4e3ff1546a8237cc7f48a9f41816cf06bb39546"
+        },
+        "ownerReview": {
+          "queueRevision": 1204,
+          "snapshotSha256": "c1fd51f813126e5fcefeb2b3fe684ece3b8716d6f4f8a19343fdffc9559b5f41",
+          "archiveSha256": "e58c8bc3ce853d89b0c39a9b07719096e0eec3056906cf1eedce730971dae180",
+          "geometrySha256": "da3b2ac741ce8aa52c7ca28d819f870ad93e2685d7ff164a0f05a872d6d64080",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "institutionRoad": {
+          "end": [
+            -430,
+            15,
+            -1249
+          ],
+          "counts": {},
+          "course": [
+            [
+              -426,
+              14,
+              -1249
+            ],
+            [
+              -427,
+              15,
+              -1249
+            ],
+            [
+              -428,
+              15,
+              -1249
+            ],
+            [
+              -429,
+              15,
+              -1249
+            ],
+            [
+              -430,
+              15,
+              -1249
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "7b29d7c342706d0c638818b1e4e3ff1546a8237cc7f48a9f41816cf06bb39546"
+      }
+    }
+  ],
+  "worldMilliseconds": 11437,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 29059
+}
