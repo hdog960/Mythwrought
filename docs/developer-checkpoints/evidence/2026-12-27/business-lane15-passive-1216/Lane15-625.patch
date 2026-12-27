@@ -1,0 +1,283 @@
+diff --git a/tests/civ-lane15-institution-browser.mjs b/tests/civ-lane15-institution-browser.mjs
+index 68a4b80d..86abd7a2 100644
+--- a/tests/civ-lane15-institution-browser.mjs
++++ b/tests/civ-lane15-institution-browser.mjs
+@@ -1,8 +1,10 @@
++import {assertForegroundActualBroadFrame} from '../tools/civilization/prepare-foreground-clear-original.mjs';
+ import {createRequire} from 'node:module';
+ const browser = ordinaryTheaterBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+ import {checkPalaceIntake,verifyPalaceNative} from '../tools/civilization/prepare-palace-access.mjs';
+ import {readOwners,checkOwners,guardDonor} from '../tools/civilization/lane15-institution-owners.mjs';
+-import {planInstitute} from '../tools/civilization/lane15-institution-views.mjs';
++import {planRoomTour} from '../tools/civilization/lane15-room-tour.mjs';
++import {liveEnvelope,planInstitute} from '../tools/civilization/lane15-institution-views.mjs';
+ import {nextExterior,judgeFrame,checkBurst,finishWarm} from '../tools/civilization/large-palace-views.mjs';
+ import {palaceRoadPrefix} from '../tools/civilization/palace-road-prefix-DOT.mjs';
+ // One-site installed public access only. Never write an approval or register a worker.
+@@ -53,7 +55,23 @@ const intake=JSON.parse(await readFile(resolve(input,'intake.json')));
+ const academy=source.type==='arcane-academy';
+ assert.equal(source.size,'small');
+ assert.equal(source.schema,'mythwrought.building-pool.roadmap-4b.v1');
+-assert.deepEqual([intake.id,intake.version,intake.check],[id,version,checkPalaceIntake(id,version)]);
++// Historical proof and current intake are bound separately. These two private reservations were supplied by Root.
++const bound={"r4:magical-research-institute:desert:small:03":{"pair":"c8629b62cf47ab63c31168662694c444bb4b8bed3eec255e9d754eff1139eaf9","source":"9bfc4bb49ffec1b468e2614b9d001e73dea375272518da59b3f44a12ec00ed90","native":"15e0c53b6f8f8e64901e50ec4f77c46e8fd7914369a46bb49bec190f11d11ecb","plot":[24999,8,8203],"site":"civ:surface-v1:27379:32:10","turns":0,"intake":"8b12b8e2b930398207f94df3b691621a7e8135ad1c20e4c2baa8662fb055b16b","subject":"c6c233291998cdd6fbc651e5fd9e19a3eb5a62ebdfb30179356aac9e6416bde2","walk":"7c23e5bc849cbc51045b497fc1732702ff183d82aaa6c0dd08bde3d915b6f781","circuit":"fc8c8f62e884e79ed363d5765d3c1e6a730b0c19348070a919d37fa36de89c77","access":[[25008,8199],[25007,8199],[25006,8199],[25009,8199],[25005,8199],[25009,8200],[25009,8201],[25009,8202],[25009,8203],[25009,8204],[25009,8205]],"ownerReview":"599e397cd2ad95f779ee10ee7cb1ee8949a0f57d1e47eec7ef87dbd9586cbff5","rootReservation":1212},"r4:arcane-academy:desert:small:02":{"pair":"c347975f50d675026ea8526b162733d4ddb768b4c2386170b6a9210a2ca8d018","source":"47d3ddef0b8bb3ec1d9ac5fac5a1d593763c60fe6a96d13149977d77d771197d","native":"641c6d2aefb8443cfe865a371aa32995b635325a41994b1d3c0a04c9aa8d4b00","plot":[-14267,12,-11165],"site":"civ:surface-v1:27194:-19:-15","turns":0,"intake":"60233448b74a6e985fcb21c8abc7bb9a35824fcf549310234e9e470d452b9bd0","subject":"3e84a6665411bdba82f5c0ff643ca9a955bfe5592fb23ba82f8a1d78c0d81e6c","walk":"092b7e8095a4abdb2716e95eaf3c9fa5f372d112dc65e34260893016ddf254da","circuit":"3d56a454ef51f0e09a699f59b53aca1c44beadef8d6d85c1cffd43184f4d735e","access":[[-14234,-11170],[-14234,-11171],[-14234,-11172],[-14234,-11173],[-14234,-11174],[-14234,-11169],[-14234,-11168],[-14234,-11167],[-14234,-11166],[-14234,-11165],[-14234,-11164],[-14234,-11163]],"ownerReview":"9402cd93dc50d1f26aed0d771dbaf6c9264387dee719c43adba9e0cb57978ac6","rootReservation":1212}}[id];
++assert(bound);
++assert.deepEqual([sha(pairBytes),version,sha(nativeBytes),offset,scope.site,plot.turns],
++ [bound.pair,bound.source,bound.native,bound.plot,bound.site,bound.turns]);
++for(const [k,label] of [['intake','intake'],['subject','subject'],['walk','paved-walk']])
++  assert.equal(sha(await readFile(resolve(input,label+'.json'))),bound[k]);
++const circuitBytes=await readFile(resolve(input,'public-circuit.json'));
++assert.equal(sha(circuitBytes),bound.circuit);
++const circuit=JSON.parse(circuitBytes), lead=circuit.lead;
++assert.deepEqual([circuit.id,circuit.pairSha256,circuit.scope,circuit.plot,circuit.obs.ok],[id,bound.pair,scope,plot,true]);
++const seats=JSON.parse(await readFile(resolve(input,'cameras.json')));
++assert.deepEqual(seats.pavingSha256,sha(paving));
++assert.deepEqual(new Set(lead.map(([x,,z])=>[Math.floor(x),Math.floor(z)].join())),new Set(bound.access.map(v=>v.join())));
++const currentIntake=checkPalaceIntake(id,version);
++assert.deepEqual([intake.id,intake.version,intake.check.approvedCount,intake.check.alphaScopeSha256],[id,version,622,currentIntake.alphaScopeSha256]);
++assert.equal(currentIntake.approvedCount,625);
+ assert.deepEqual(source.features.map(f=>[f.kind,f.dependency,f.active]),
+   [['visitor-bench','pack4:058',false],['work-table','pack4:059',false]]);
+ assert(source.navigation.length>0&&source.navigation.every(p=>p.mode==='walk'));
+@@ -127,12 +145,17 @@ const rows = source.cells.map(({at: p, asset, role}) => ({
+ }));
+ 
+ 
++const {hearthsDoorCrossing}=await import(pathToFileURL(resolve(builder,'src/building-pool/builder-b-hearths/session08-door-successors.mjs')));
++const visit=planRoomTour(source,plot,institution.overlay.doors,hearthsDoorCrossing,route.at(-1));
++assert.deepEqual(lead.slice(-route.length),route);
++assert.deepEqual([...lead,...visit.route.slice(1),...lead.toReversed().slice(1)],circuit.route);
++assert.equal(hash(circuit.route),circuit.obs.routeSha256);
+ const {chromium, executablePath, identity: browserDependency} = browser;
+ assertPrestigeQualificationLaunch();
+-  await mkdir(out);
+-const profile = resolve(out, 'profile'), start = performance.now();
++await mkdir(out);
++const profile = resolve(out, 'profile'), tourEpoch = performance.now();
+ const report = {
+-  schema: 'lane15.small-institution-access.v3', ownerCheck, scope, plot, record, builderHead, builderTree,
++  schema: 'lane15.small-institution-access.v3', ownerCheck, rootBinding:bound, publicCircuitSha256:sha(circuitBytes), lead, seats, currentIntake, nativeIntake:intake.check, scope, plot, record, builderHead, builderTree,
+   site: native.site, role: {kind:'passive-public-access', worker:false, priceCoins:null, rooms:roomIds,
+     fixtures: source.cells.filter(c => c.role === 'fixture'), gate: [gx,gy,gz]},
+   pairSha256: sha(pairBytes), nativeReportSha256: sha(nativeBytes), manifestSha256: manifestPin,
+@@ -141,7 +164,7 @@ const report = {
+   authoredFeatures:source.features, route, panels:replay.panels, pavedReplaySha256:hash(replay), browserDependency, errors:[], elapsed:{}, admitted:false, verified:false
+ };
+ function progress(phase) {
+-  report.elapsed[phase] = Math.round(performance.now() - start);
++  report.elapsed[phase] = Math.round(performance.now() - tourEpoch);
+   console.log(id, phase, report.elapsed[phase]);
+ }
+ const mime = {'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json',
+@@ -298,7 +321,8 @@ async function largeView(spec,name,position=false){
+       const judged=samples.map(f=>judgeFrame(rows,spec,f,priorFrame,plan.aspect));
+       last=judged.at(-1).w;
+       if(!judged.every(j=>j.ok&&j.w.expected.join('|')===last.expected.join('|')))continue;
+-      const shot={label:spec.label,seat:spec.seat,target:spec.target,...(spec.sight&&{sight:spec.sight}),priorFrame,samples,imageName:name+'.png'};
++      if(spec.sight)for(const f of samples)assert(assertForegroundActualBroadFrame({views:plan.exterior,viewport:seats.viewport,aspect:plan.aspect},rows,spec,f,report.canvas));
++      const shot={label:spec.label,seat:spec.seat,target:spec.target,...(spec.sight&&{sight:spec.sight,foreground:spec.foreground,compositionEnvelope:spec.compositionEnvelope,actualFraming:samples.map(f=>liveEnvelope(rows,f.camera))}),priorFrame,samples,imageName:name+'.png'};
+       const witness=checkBurst(rows,spec,shot,plan.aspect);
+       const bytes=await bounded(page.screenshot({path:resolve(out,shot.imageName),timeout:10000}));
+       const sha256=sha(bytes);
+@@ -316,8 +340,9 @@ async function largeView(spec,name,position=false){
+ }
+ 
+ async function largeExteriors(){
+-  const aspect=await page.evaluate(()=>{const c=document.querySelector('#scene');return c.width/c.height;});
+-  plan=await planInstitute({source,plot,paving,aspect});
++  report.canvas=await page.evaluate(()=>{const c=document.querySelector('#scene');return {width:c.width,height:c.height};});
++  const aspect=report.canvas.width/report.canvas.height;assert.equal(aspect,243/178);
++  plan=await planInstitute({source,plot,paving,aspect,seats:seats.views});
+   const labels=[],covered=new Set();
+   for(let spec;(spec=nextExterior(plan,labels,covered));){
+     const shot=await largeView(spec,labels.length?'exterior-'+(labels.length+1):'exterior',true);
+@@ -359,15 +384,31 @@ try {
+   report.before = await inspect();
+   progress('warm');
+   await largeExteriors();
++  report.exteriorUnion=finishWarm(plan.owners,captured);
+   progress('exterior');
+   assert.equal(await page.locator('#scene').getAttribute('data-render-preset'),'economy');
+-  report.road=await stand([rx,ry+1,rz]);
++  report.road=await stand([Math.floor(lead[0][0]),Math.ceil(lead[0][1]),Math.floor(lead[0][2])]);
+   report.sourceCells=await verifyCells();
+   progress('occupancy');
+-  report.forward=await walk(route);
++  report.forward=await walk(lead);
+   report.interior=await largeView(plan.interior,'interior');
+   progress('interior');
+-  report.reverse=await walk(route.toReversed());
++  report.visit={stops:visit.stops,completed:[],batches:[]};
++  for(let i=0;i<visit.route.length;i+=56){
++    const targets=visit.route.slice(i,i+56);
++    const run=await walkStockStopBatch(page,targets,0,120000,true);
++    report.visit.completed.push(...run.completed);
++    report.visit.batches.push({from:i,count:run.completed.length,elapsedMs:Math.round(performance.now()-tourEpoch)});
++    if(run.blocked)report.visit.blocked=run.blocked;
++    assert.equal(run.completed.length,targets.length,JSON.stringify(run.blocked));
++    console.log('room tour',report.visit.completed.length,visit.route.length);
++  }
++  assert.deepEqual(report.visit.completed.map(v=>v.point),visit.route);
++  progress('rooms');
++  report.reverse=await walk(lead.toReversed());
++  const completed=[...report.forward,...report.visit.completed.slice(1),...report.reverse.slice(1)];
++  assert.deepEqual(completed.map(v=>v.point),circuit.route);
++  for(const {point:p,reached:t} of completed)assert(t.onGround&&!t.creative&&t.seed===scope.seed&&Math.hypot(p[0]-t.x,p[2]-t.z)<.14&&Math.abs(p[1]-t.feet)<.025);
+   progress('returned');
+   report.visualUnion={aspect:plan.aspect,...finishWarm(plan.owners,captured),captured};
+   await page.locator('#menu').tap();
+diff --git a/tools/civilization/lane15-institution-owners.mjs b/tools/civilization/lane15-institution-owners.mjs
+index 5acdebf6..2be571fb 100644
+--- a/tools/civilization/lane15-institution-owners.mjs
++++ b/tools/civilization/lane15-institution-owners.mjs
+@@ -34,13 +34,13 @@ export function readOwners(args) {
+   eq(inputs.stamp.archiveSha256,'e61fd2d2f947e209c79d3858e2763742362990282e5760636ecec89694922b4f');
+   const prior=gunzipSync(git('show',commit+':'+registry));
+   eq(digest(prior),'da7127f6d500fd78f36be269fbae39c8b94a2d79eb36cffd9c83a936f6652b50');
+-  eq(git('rev-parse','HEAD').toString().trim(),'cf496082f029c3d971c16f3e41ee276f66542094');
++  eq(git('rev-parse','HEAD').toString().trim(),'750ab933f5c24e751ea4731380c720718a6d2ab7');
+   const current=gunzipSync(readFileSync(registry));
+-  eq(digest(current),'797f36b4f3331488bd93674cc07384ca53120c801bdbd94251d6bee0b0a5e855');
++  eq(digest(current),'638fb307b26fd9c01fb571d59b4e8a94032d721a1d75ed875a170b427ff3094c');
+   const byID=new Map(JSON.parse(current).admissions.map(row=>[row.canonicalId,hash(row)]));
+-  eq(byID.size,595);
++  eq(byID.size,625);
+   for(const row of JSON.parse(prior).admissions)assert(byID.get(row.canonicalId)===hash(row)&&byID.delete(row.canonicalId),'Historical admission changed');
+-  eq([...byID.keys()].sort(),['r3a:carpenter:desert:medium:1','r3a:carpenter:snow:medium:2','r3a:mining-workshop:desert:medium:1','r3a:mining-workshop:snow:medium:1']);
++  eq([...byID.keys()].sort(),["r2:butcher:enchanted-forest:medium:02","r2:butcher:mountain:small:04","r2:market-square:mountain:small:01","r2:potion-shop:enchanted-forest:small:01","r2:potion-shop:mountain:large:01","r2:potion-shop:mountain:small:02","r3:barracks:enchanted-forest:small:1","r3:barracks:mountain:small:2","r3:barracks:temperate:medium:1","r3:barracks:temperate:small:2","r3:blacksmith:desert:small:5","r3:blacksmith:enchanted-forest:small:3","r3:blacksmith:mountain:medium:5","r3:blacksmith:mountain:small:2","r3:blacksmith:snow:medium:3","r3:carpenter:desert:medium:4","r3:gatehouse:desert:small:1","r3:mining-workshop:snow:medium:3","r3a:blacksmith:desert:medium:2","r3a:blacksmith:enchanted-forest:medium:2","r3a:blacksmith:snow:small:2","r3a:blacksmith:temperate:medium:2","r3a:blacksmith:temperate:small:2","r3a:carpenter:desert:medium:1","r3a:carpenter:snow:medium:2","r3a:mining-workshop:desert:medium:1","r3a:mining-workshop:enchanted-forest:large:2","r3a:mining-workshop:mountain:large:1","r3a:mining-workshop:mountain:medium:2","r3a:mining-workshop:snow:medium:1","r3a:mining-workshop:temperate:medium:1","r4:arcane-academy:enchanted-forest:small:01","r4:arcane-academy:temperate:small:03","r4:magical-research-institute:temperate:small:02"]);
+   inputs.checkCurrent();
+   return inputs;
+ }
+diff --git a/tools/civilization/lane15-institution-views.mjs b/tools/civilization/lane15-institution-views.mjs
+index 8e316d0d..747b1ee9 100644
+--- a/tools/civilization/lane15-institution-views.mjs
++++ b/tools/civilization/lane15-institution-views.mjs
+@@ -16,7 +16,50 @@ const same=assert.deepEqual;
+ const center=([x,y,z])=>[x+.5,y+.5,z+.5];
+ const ground=(world,[x,y,z])=>!collides(world,x+.5,y+.01,z+.5)&&collides(world,x+.5,y-.04,z+.5);
+ 
+-export async function planInstitute({source,plot,paving,aspect}){
++import {stockCamera} from '../../tests/helpers/civ-prestige-visual-views.mjs';
++import {requireFullSourceComposition,projectSourceEnvelopeBounds,requireFullSourceEnvelope} from './source-composition-screen.mjs';
++import {assertFreshMaterialComposition,recheckMaterialShellFraming} from './material-balanced-shell-plan.mjs';
++import {screenForegroundFacade,foregroundFacadeClear} from './prestige-foreground-clear-exterior.mjs';
++function reservedBroad(world,rows,aspect,seats,owners){
++  const ranked=rankExteriorCameras(world,rows,seats,{aspect});
++  same(ranked.length,seats.length);
++  const views=seats.map(({label,seat,target},i)=>{
++    const {wallCells,roofCells,center}=ranked.find(v=>v.label===label).exterior;
++    const sight=screenSourceSight(world,rows,{seat,target},aspect);
++    const {visible,ineligible}=predictStockView(world,rows,{seat,target,aspect});
++    const countable=visible.filter(k=>!ineligible.includes(k));
++    const compositionEnvelope=projectSourceEnvelopeBounds(rows,stockCamera(seat,target,aspect).camera);
++    const foreground=screenForegroundFacade(world,rows,{seat,target},aspect);
++    assert(foregroundFacadeClear(foreground));
++    const v={label,seat,target,visible,ineligible,countable,sight,compositionEnvelope,wallCells,roofCells,center,foreground};
++    requireFullSourceComposition(v);requireFullSourceEnvelope(v);
++    for(const prior of seats.slice(0,i))requireFullSourceComposition(v,{priorSeat:prior.seat});
++    return v;
++  });
++  const origin=[0,2].map(k=>(Math.min(...rows.map(v=>v.at[k]))+Math.max(...rows.map(v=>v.at[k]))+1)/2);
++  const angle=v=>Math.atan2(v.seat[0]+.5-origin[0],v.seat[2]+.5-origin[1]);
++  const [a,b]=views,delta=Math.abs(angle(a)-angle(b));
++  assert(a.seat[2]<Math.min(...rows.map(r=>r.at[2]))&&a.label.startsWith('north@'));
++  assert(Math.min(delta,Math.PI*2-delta)>=Math.PI/3&&Math.hypot(a.seat[0]-b.seat[0],a.seat[2]-b.seat[2])>=12);
++  const check={compositionPolicy:'whole-shell-margin-v1',aspect,owners,views,complementaryShellFraming:views.map(({label,sight})=>({label,sight}))};
++  assertFreshMaterialComposition(check);recheckMaterialShellFraming(world,rows,check);
++  return views;
++}
++export function liveEnvelope(rows,camera){
++  const compositionEnvelope=projectSourceEnvelopeBounds(rows,camera);
++  requireFullSourceEnvelope({compositionEnvelope});
++  const bounds=[Infinity,-Infinity,Infinity,-Infinity];
++  for(const {at} of rows){
++    const d=at.map((v,j)=>v+.5-camera.eye[j]),dot=a=>d.reduce((sum,v,j)=>sum+v*a[j],0),depth=dot(camera.forward);
++    assert(depth>0);
++    const u=dot(camera.right)/(depth*camera.tan*camera.aspect),v=dot(camera.up)/(depth*camera.tan);
++    bounds[0]=Math.min(bounds[0],u);bounds[1]=Math.max(bounds[1],u);
++    bounds[2]=Math.min(bounds[2],v);bounds[3]=Math.max(bounds[3],v);
++  }
++  requireFullSourceComposition({seat:camera.eye,target:camera.forward,sight:{bounds,behind:0}});
++  return {bounds,compositionEnvelope};
++}
++export async function planInstitute({source,plot,paving,aspect,seats}){
+   assert(['arcane-academy','magical-research-institute'].includes(source.type)&&
+     source.size==='small'&&source.id.split(':')[1]===source.type&&
+     source.schema==='mythwrought.building-pool.roadmap-4b.v1'&&plot.turns===0&&
+@@ -31,7 +74,8 @@ export async function planInstitute({source,plot,paving,aspect}){
+   const owners=sourceOwnerKeys(rows);
+   return inspectSavedVillageStage(paving,world=>{
+     assert(ground(world,interior.seat)&&ground(world,cold.seat),'Ungrounded gate or receiving hall');
+-    const exterior=balancedInstituteExteriors(world,rows,aspect);
++
++    const exterior=seats?reservedBroad(world,rows,aspect,seats,owners):balancedInstituteExteriors(world,rows,aspect);
+     const plan={aspect,owners,exterior,interior,cold};
+     const selected=[],covered=new Set();
+     for(let n=0;n<MAX_VIEWS-2;n++){
+@@ -42,6 +86,7 @@ export async function planInstitute({source,plot,paving,aspect}){
+     }
+     assert(selected.length>=2,'No complementary grounded facade and roof views among '+JSON.stringify(exterior.map(v=>v.label)));
+     validateShopWarmExteriorSeats(world,{plan:{views:exterior,aspect},rows});
++    if(seats){same([...covered].sort(),owners);same(selected.length,seats.length);}
+     const inside=predictStockView(world,rows,{...interior,aspect});
+     const missing=owners.filter(k=>!covered.has(k)&&(!inside.visible.includes(k)||inside.ineligible.includes(k)));
+     assert(!missing.length,'Unreachable warm owner set '+JSON.stringify(missing));
+diff --git a/tools/civilization/lane15-room-tour.mjs b/tools/civilization/lane15-room-tour.mjs
+new file mode 100644
+index 00000000..e1464a07
+--- /dev/null
++++ b/tools/civilization/lane15-room-tour.mjs
+@@ -0,0 +1,53 @@
++// Derive a continuous tour only through the original walk graph. No movement or save writes here.
++import assert from 'node:assert/strict';
++export function planRoomTour(source,plot,doors,doorCrossing,inside){
++  const [ox,oy,oz]=plot.origin;
++  assert.equal(plot.turns,0);
++  const cells=new Map(source.navigation.map(({at,mode})=>{assert.equal(mode,'walk');return [at.join(),at]}));
++  const start=[Math.floor(inside[0])-ox,inside[1]-oy,Math.floor(inside[2])-oz];
++  const points=[{kind:'inside',at:start},...source.spaces.map(p=>({kind:p.kind,at:p.access})),
++    ...source.features.map(({kind,at:[x,y,z],active})=>{assert.equal(active,false);return {kind,at:[x,y,z-1]}})];
++  for(const p of points)assert(cells.has(p.at.join()),p.kind);
++  const portals=new Map(doors.map(d=>[d.portalAt.join(),d]));
++  function center(p){
++    const [x,y,z]=p,d=portals.get(p.join());
++    if(!d)return [ox+x+.5,oy+y,oz+z+.5];
++    const box=doorCrossing(d);return [ox+(box[0]+box[3])/2,oy+box[1],oz+(box[2]+box[5])/2];
++  }
++  const paths=points.map(({at})=>{
++    const parent=new Map([[at.join(),null]]),queue=[at];
++    for(let i=0;i<queue.length;i++){
++      const [x,y,z]=queue[i];
++      for(const [dx,dz] of [[0,-1],[1,0],[0,1],[-1,0]]){
++        const p=[x+dx,y,z+dz],key=p.join();
++        if(!cells.has(key)||parent.has(key)||z+dz<start[2])continue;
++        parent.set(key,queue[i]);queue.push(p);
++      }
++    }
++    return points.map(({at})=>{
++      assert(parent.has(at.join()));
++      const route=[];for(let p=at;p;p=parent.get(p.join()))route.push(center(p));
++      return route.reverse();
++    });
++  });
++  // Minimize actual cell-to-cell travel across every room and both inactive fixtures.
++  const cache=new Map();
++  function tour(at,todo){
++    if(!todo.length)return {cost:paths[at][0].length-1,order:[0]};
++    const key=[at,...todo].join();if(cache.has(key))return cache.get(key);
++    let best;
++    for(const target of todo){
++      const rest=tour(target,todo.filter(x=>x!==target)),cost=paths[at][target].length-1+rest.cost;
++      if(!best||cost<best.cost)best={cost,order:[target,...rest.order]};
++    }
++    cache.set(key,best);return best;
++  }
++  const route=[center(start)],stops=[];let prior=0;
++  for(const i of tour(0,points.slice(1).map((_,i)=>i+1)).order){
++    route.push(...paths[prior][i].slice(1));prior=i;
++    stops.push({kind:points[i].kind,index:route.length-1,at:route.at(-1)});
++  }
++  assert.deepEqual(route[0],inside);assert.deepEqual(route.at(-1),inside);
++  for(const d of doors.slice(1))assert(route.some(v=>v.join()===center(d.portalAt).join()),'Missing internal door');
++  return {route,stops};
++}
