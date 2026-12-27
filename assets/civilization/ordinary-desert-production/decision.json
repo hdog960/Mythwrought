@@ -2,31 +2,31 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 597,
+  "priorProductionVersions": 598,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3a:mining-workshop:temperate:medium:1",
-      "sourceVersion": "21906ae45e544456195fd812077e247d2adbee12211a587d7f8bb634529a2577",
-      "biome": "temperate",
+      "canonicalId": "r3:carpenter:desert:medium:4",
+      "sourceVersion": "896f676ad05ede9e819a391bad8967c8c77aeebc5b446b5e31fda9493be89430",
+      "biome": "desert",
       "source": {
-        "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
-        "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713"
+        "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+        "blob": "31baf35160e58ff954046bcac6bfa62066e62489"
       },
-      "role": "mining-workshop",
+      "role": "carpenter",
       "classes": [
         "village"
       ],
-      "placementContractSha256": "7d2d0607c776ed9fe7117157205336c8934c4500767acadd78bb8b0c7cab8af2",
+      "placementContractSha256": "78a7ef0e7682b0d1bb5a3a5705084e63933e4604a2f2dae40d39b343c645e1cc",
       "prefabDependenciesSha256": "89b85e47cf31c51add9854affb01281ef96f23db7f7cd39e832ae9b2f65922f2",
-      "native": "sha256:9793c3b3b45da870b2b682737f66465936a0d1ec5cbfb71cf417c206560e369c#r3a:mining-workshop:temperate:medium:1",
-      "originalVisual": "sha256:9793c3b3b45da870b2b682737f66465936a0d1ec5cbfb71cf417c206560e369c#r3a:mining-workshop:temperate:medium:1",
-      "functional": "sha256:1f1607a19194fcb851894634c2f0b7d3ce609735975e039badd502a33197a33e#r3a:mining-workshop:temperate:medium:1",
-      "placementReceipt": "sha256:f7f14a4abdf997149052b4fab7262e0a0cae9cb5c06917057a1dd593d3af84d3#r3a:mining-workshop:temperate:medium:1",
-      "prefabQualificationReceiptSha256": "eefca5d68428956dffaf72eac4baa728fcba2a1eb950614f5c8a82c298cf8190",
+      "native": "sha256:06a6323ef643ab49cdf6906598b3ec2aef67db5879a13af6128cd3cdfee57b02#r3:carpenter:desert:medium:4",
+      "originalVisual": "sha256:06a6323ef643ab49cdf6906598b3ec2aef67db5879a13af6128cd3cdfee57b02#r3:carpenter:desert:medium:4",
+      "functional": "sha256:239949d77cc9de9500f2875099a9826dbaeeaf3478fd74bf0b472383aa291cf3#r3:carpenter:desert:medium:4",
+      "placementReceipt": "sha256:bd18c989ef6765a158c9098840fe6fda139d200f7999f557212ac751813d1e07#r3:carpenter:desert:medium:4",
+      "prefabQualificationReceiptSha256": "9c408dd428e2552a12f7e66510ef905bf85b6d6b121d85a863c75dd2a0283a4d",
       "siteQualificationReceiptsSha256": [
-        "f7f14a4abdf997149052b4fab7262e0a0cae9cb5c06917057a1dd593d3af84d3",
-        "029e94470f8c517e777889ffe84675a90bcf55a289bd32d35c728bdacba5d23f"
+        "bd18c989ef6765a158c9098840fe6fda139d200f7999f557212ac751813d1e07",
+        "84229f07dce66b608e9840153f308575b300df0d18038635737ecd3f98d143f4"
       ]
     }
   ]
