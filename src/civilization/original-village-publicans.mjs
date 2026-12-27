@@ -3,7 +3,7 @@ import { saffroncupStockTerms } from './saffroncup-stock-terms.mjs';
 
 // Keep the customer two cells east of the publican and off the work route.
 // The entry and arcade ledgers have room to work to the west, unlike the corner ledgers.
-function counter({ oven, ledger, settlement = 'village', placementSha256, dimensions: [x, y, z], ...source }) {
+function counter({ oven, ledger, ...source }) {
   const cell = (x, z) => Object.freeze([x, 1, z]);
   const fixture = (at, asset, variant) => Object.freeze({ at, asset, variant, orientation: 0 });
   const [cx, , cz] = ledger ?? [2, 1, 2];
@@ -12,18 +12,30 @@ function counter({ oven, ledger, settlement = 'village', placementSha256, dimens
     : [cell(5, 4), cell(4, 4), cell(3, 4), cell(2, 4), cell(2, 3)];
   const fixtures = [fixture(cell(cx, cz), 'pack5:086', 'ledger-service')];
   if (oven) fixtures.push(fixture(Object.freeze(oven), 'pack5:090', 'ashstone-bake-oven'));
+  return taproom(source, route, cell(cx + 2, cz + 1), fixtures);
+}
+
+function taproom({ settlement = 'village', placementSha256, dimensions: [x, y, z], ...source }, route, publicCell, fixtures) {
   return Object.freeze({
     ...source, placementSha256, placementContractSha256: placementSha256,
     biome: source.canonicalId.split(':')[2], settlement, turns: 0,
     extents: Object.freeze({ x, y, z }), door: Object.freeze(source.door),
     displayName: source.building + ' Publican', occupation: 'publican', appearance: 'aw:seed-trader',
-    publicShift: 0, publicCell: cell(cx + 2, cz + 1), stockPolicyRevision: saffroncupStockTerms.stockPolicyRevision,
-    route: Object.freeze(route), fixtures: Object.freeze(fixtures),
+    publicShift: 0, publicCell: Object.freeze(publicCell), stockPolicyRevision: saffroncupStockTerms.stockPolicyRevision,
+    route: Object.freeze(route.map(Object.freeze)),
+    fixtures: Object.freeze(fixtures.map(f => Object.freeze({ ...f, at: Object.freeze(f.at) }))),
     intents: Object.freeze({
       travel: Object.freeze(['walk-to-tavern-counter', 'return-to-taproom']),
       rest: Object.freeze(['staff-tavern-counter', 'attend-taproom']),
     }),
   });
+}
+
+// These service rooms each contain a north-facing Wayfarer table.
+function sideTable(source, x, z = 5) {
+  const at = (dx, dz) => [x + dx, 1, z + dz];
+  return taproom(source, [at(2,-2),at(2,-1),at(2,0),at(1,0),at(1,1)], at(-1,1),
+    [{ at: at(0,0), asset: 'pack4:059', numericId: 172, orientation: 0 }]);
 }
 
 export const originalVillagePublicans = Object.freeze([
@@ -88,7 +100,60 @@ export const originalVillagePublicans = Object.freeze([
     dimensions: [46, 12, 34], door: [20, 1, 1], ledger: [20, 1, 5], serviceRoom: 'arcade', floor: BLOCK.STONE,
     settlement: 'town',
   }),
+  taproom({
+    canonicalId: 'r1:tavern:temperate:large:002', key: 'clovercask', building: 'Clovercask Fairground Tavern',
+    sourceVersion: '1ce92aa74b25166298a5900aae3703dc86c8e6c7aee237a714e5e084d1128eec',
+    placementSha256: 'b30187c0e2b43a4f971dbabe7ceb54d6ae1ffb16468cfd31d69b6d81f05876a1',
+    dimensions: [43, 12, 36], door: [16, 1, 1], serviceRoom: 'taproom',
+    settlement: 'town', floor: BLOCK.STONE,
+  }, [[13,1,13],[13,1,14],[13,1,15],[13,1,16],[14,1,16]], [14,1,18], [
+    { at: [14,1,17], asset: 'pack5:086', variant: 'ledger-service', orientation: 0 },
+  ]),
+  taproom({
+    canonicalId: 'r1:tavern:temperate:small:002', key: 'copper-kettle', building: 'Copper Kettle Wayside',
+    sourceVersion: 'f9f7e57813df1d5f8d4f6442a45a78fd9913efbbf3170aee105b200176793ae0',
+    placementSha256: '847de3fd5e6268513bbfdf256418f065f32f99e862a829c628ddc02c387dd951',
+    dimensions: [16, 12, 16], door: [5, 1, 1], serviceRoom: 'taproom', floor: BLOCK.STONE,
+  }, [[6,1,5],[5,1,5],[5,1,4],[6,1,4],[7,1,4]], [9,1,4], [
+    { at: [7,1,3], asset: 'pack4:059', numericId: 172, orientation: 0 },
+    { at: [11,1,6], asset: 'pack4:058', numericId: 171, orientation: 0 },
+  ]),
+  sideTable({
+    canonicalId: 'r1:tavern:enchanted-forest:small:002', key: 'firefly-fernwood', building: 'Firefly Fernwood Gathering Hut',
+    sourceVersion: '14b9142764d6076814727dea78924a0590c0c1616c1fd8c9ce42d440dd492a82',
+    placementSha256: 'faf2351a4ce9a8d3715da1108fa7da9fee07c44f056ac976e0068834be511b60',
+    dimensions: [34, 12, 31], door: [16, 1, 1], serviceRoom: 'performance-aisle', floor: BLOCK.STONE,
+  }, 27),
+  sideTable({
+    canonicalId: 'r1:tavern:snow:small:002', key: 'tinderpine', building: 'Tinderpine Meltwater Alehouse',
+    sourceVersion: 'daa93b7c0985d314315b048f74f7a7712a9202405b3b19853b04fede74c1bea9',
+    placementSha256: '8d9144cc8a4c7cbddb0ea6ad7c286047c90453bcf0611776a972741b6dc3d5d1',
+    dimensions: [35, 12, 33], door: [14, 1, 1], serviceRoom: 'storytelling-nook', floor: BLOCK.WOOD,
+  }, 28),
+  sideTable({
+    canonicalId: 'r1:tavern:desert:small:002', key: 'copper-dune', building: 'Copper Dune Shaded Tea House',
+    sourceVersion: 'ed2cb34291f7a897a16f0deb29a16d0669d4fb7c6c55b8d0a84930608f108540',
+    placementSha256: '10e92bb362dc12a5cda1388cb7c44ba12c7a1a367e9cc58abc46bb53c0e38895',
+    dimensions: [33, 12, 31], door: [16, 1, 1], serviceRoom: 'performance-aisle', floor: BLOCK.STONE,
+  }, 26),
+  sideTable({
+    canonicalId: 'r1:tavern:mountain:small:005', key: 'stonewake', building: 'Stonewake Switchback Alehouse',
+    sourceVersion: '9ab6731d91d64839d3cc8b51b86432db9e7bcb66c8316a34ff701b457ca73b24',
+    placementSha256: '7bc85425d4a4f3b71781b6cecf6757ccc485839aae68e83ff75757bd2e3e1fe2',
+    dimensions: [46, 12, 31], door: [24, 1, 1], serviceRoom: 'dining', floor: BLOCK.STONE,
+  }, 30, 15),
+  sideTable({
+    canonicalId: 'r1:tavern:enchanted-forest:large:001', key: 'starwillow', building: 'Starwillow Twin-Court Great Tavern',
+    sourceVersion: '9079e48ee9c7b1bddda5f89f8a671fa9e523936f656c9385c9fb6de03395aa5a',
+    placementSha256: '870827b086e1deafb6a3fd9650ba564c6448ea10f405f6813197640977955ed1',
+    dimensions: [76, 12, 39], door: [30, 1, 1], serviceRoom: 'arrival',
+    settlement: 'town', floor: BLOCK.STONE,
+  }, 26, 7),
 ]);
+
+// Require registry identity. An unregistered row with a similar fixture is insufficient.
+export const hasPublicanTable = row => originalVillagePublicans.includes(row) &&
+  row.fixtures[0].asset === 'pack4:059' && row.fixtures[0].numericId === 172;
 
 export const villagePublicanForPlot = plot => originalVillagePublicans.find(row =>
   row.canonicalId === plot?.canonicalId && row.sourceVersion === plot.sourceVersion && row.turns === plot.turns) ?? null;

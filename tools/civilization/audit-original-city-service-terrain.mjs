@@ -1,4 +1,5 @@
 import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops.mjs';
+import { chunkCoord, chunkWindow } from '../../src/voxel.mjs';
 import {rankedTemperateVillagePotionMerchant} from './ranked-temperate-village-potion-merchant.mjs';
 import {switchbackStoneMarketWorkdays} from '../../src/civilization/original-mountain-market-workday.mjs';
 import {observeBearing,emptyTerrainResult} from './empty-terrain-survey.mjs';
@@ -32,7 +33,7 @@ const registeredVillageCraft=(id,version,biome,settlement)=>[...smallForgeCandid
 import {villageButchers} from '../../src/civilization/original-village-butchers.mjs';
 import {villageButcherStreet} from '../../src/civilization/ordinary-village-butcher.mjs';
 import {villageButcherPlacement} from './village-butcher-source.mjs';
-import { villagePublicanForPlot } from '../../src/civilization/original-village-publicans.mjs';
+import { villagePublicanForPlot, hasPublicanTable } from '../../src/civilization/original-village-publicans.mjs';
 import { villagePublicanStreet, villagePublicanTerms } from '../../src/civilization/ordinary-village-publican.mjs';
 import { villageBakeries } from '../../src/civilization/original-village-bakeries.mjs';
 import { villageBakeryStreet } from '../../src/civilization/ordinary-village-bakery.mjs';
@@ -903,7 +904,10 @@ for (const canonicalId of ids) {
       if (publican) {
         assert.deepEqual(binding, publican, 'Unregistered publican workday');
         assert.deepEqual([publican.occupation, publican.biome, blueprint.category], ['publican', site.biome, 'tavern']);
-        assert.ok(publican.fixtures.some(f => f.asset === 'pack5:086' && f.variant === 'ledger-service'),
+        if (hasPublicanTable(publican)) {
+          for (const f of publican.fixtures) assert.ok(blueprint.placements.some(c => c.role === 'furnishing' &&
+            c.room === publican.serviceRoom && c.asset === f.asset && String(c.at) === String(f.at) && c.orientation === 'north'));
+        } else assert.ok(publican.fixtures.some(f => f.asset === 'pack5:086' && f.variant === 'ledger-service'),
           'Publican requires the original service ledger');
         assert.equal(createHash('sha256').update(JSON.stringify(contract)).digest('hex'), publican.placementSha256,
           'Publican placement differs from the registered original');
@@ -1142,7 +1146,31 @@ for (const canonicalId of ids) {
     seatRefusals++;
     return true;
   }
+  // Starwillow can exceed the whole-source exterior
+  // window. This rejects impossible poses only. The installed publican
+  // runner still checks bearing, view, every source chunk and actual draw.
+  const forestTown = publican && townHearth && publican.biome === 'enchanted-forest' &&
+    canonicalId === 'r1:tavern:enchanted-forest:large:001';
+  const coverageCache = new Map();
+  function rejectOutsideWindow({origin: [x,,z], turns}) {
+    if (!forestTown || turns !== 0) return;
+    const key = [x % 16,z % 16].join();
+    if (!coverageCache.has(key)) {
+      const [dx,,dz] = publican.door;
+      const keys = new Set(blueprint.placements.map(({at:[u,,v]}) =>
+        [chunkCoord(x + u),chunkCoord(z + v)].join()));
+      const covers = [18,20,16,22,14,12,11,10,9,8,7,6,5,4,3,2].some(back =>
+        [0,3,-3,6,-6].some(side => {
+          const window = new Set(chunkWindow(x + dx + side,z + dz - back).map(c => [c.cx,c.cz].join()));
+          return [...keys].every(k => window.has(k));
+        }));
+      coverageCache.set(key, covers);
+    }
+    if (!coverageCache.get(key)) return 'publican-source-outside-stock-north-views';
+  }
   function screenMaterialBudget(plan) {
+    const outsideView = rejectOutsideWindow(plan);
+    if (outsideView) return outsideView;
     if (retryModuleBatch && !isFixedOrigin(plan.origin)) return 'changed-retained-foundation';
     const [x, y, z] = plan.origin;
     if (maxBaseY !== undefined && y > maxBaseY || minBaseY !== undefined && y < minBaseY) return 'outside-probed-base-elevation';
@@ -1268,6 +1296,7 @@ for (const canonicalId of ids) {
       rankOrdinaryHillParcels(world, site, contract, terrain, {
         isReserved: outsideWindow, current, owners, queueRevision: ownerFiles?.queueRevision,
         ...((wideVault || stoneharrow || ironheather || fernharvest) && { limit: 192 }),
+        ...(forestTown && {screenPose: rejectOutsideWindow}),
         ...(exactTemperatePotionMerchantHill&&shopScreen&&{screenPose:pose=>shopScreen({...pose,entrances:contract.entrances.map(e=>({...e,at:e.at.map((n,i)=>n+pose.origin[i])}))})}),
         ...((isRegisteredTownPetShop(generalSource)||generalSource?.key==="rimefin")&&shopScreen&&{screenPose:pose=>stockRowSpread(pose.origin)||distantStock(pose.origin)||frontOverflow(pose.origin)||shopScreen({...pose,entrances:contract.entrances.map(e=>({...e,at:e.at.map((n,i)=>n+pose.origin[i])}))})}),
       }) : null;

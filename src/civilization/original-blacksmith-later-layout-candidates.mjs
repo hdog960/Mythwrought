@@ -164,5 +164,38 @@ export const laterLayoutForgeCandidates=Object.freeze([
     "stockSpace": "rear",
     "anvilSpace": "east-bay",
     "stockPolicyRevision": "adventure:ad6:temperate-blacksmith-large4-workday-v1"
+  },
+  {
+    "canonicalId": "r3a:blacksmith:enchanted-forest:large:4",
+    "producerId": "r3a:blacksmith:enchanted-forest:large:4",
+    "sourceVersion": "667df3bfb9092f59550bdf9c0e1bd3cca4724b6b40d159109f3b70e9b88573d6",
+    "biome": "enchanted-forest",
+    "size": "large",
+    "classification": "town",
+    "turns": 0,
+    "entrance": [
+      20,
+      2,
+      41
+    ],
+    "placementContractSha256": "c66176b6a6d95e004e20dd1be0fe74af54fde680b4dae5b3eed29cb888e71999",
+    "layout": "cold-fourth",
+    "fingerprint": "e5134633",
+    "anvil": [
+      37,
+      2,
+      35
+    ],
+    "hearth": [
+      3,
+      2,
+      14
+    ],
+    "anvilName": "cold hammer anvil",
+    "hearthName": "cold hearth, unpowered hollow chimney",
+    "workSpace": "front",
+    "stockSpace": "rear",
+    "anvilSpace": "east-bay",
+    "stockPolicyRevision": "adventure:ad6:enchanted-forest-blacksmith-large4-workday-v1"
   }
 ].map(row=>Object.freeze({...row,entrance:Object.freeze(row.entrance)})));

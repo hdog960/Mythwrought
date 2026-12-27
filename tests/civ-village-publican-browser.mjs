@@ -296,8 +296,8 @@ async function held() {
   assert.ok(live.doors.length === doorCells.length && live.doors.every(({ point, block, state }, i) =>
     String(point) === String(doorCells[i].point) && state?.open === true && block === state.id && state.id === 67 &&
       state.rotation === doorCells[i].rotation), 'Both halves of every original door must remain open');
-  assert.deepEqual(live.fixtures, row.fixtures.map(f => f.asset ?
-    { ...f, at: at(f.at), anchor: at(f.at) } : { ...f, at: at(f.at) }));
+  assert.deepEqual(live.fixtures, row.fixtures.map(f => f.asset?.startsWith('pack5:') ?
+    { ...f, at: at(f.at), anchor: at(f.at) } : { at: at(f.at), numericId: f.numericId, orientation: f.orientation }));
   const base = raw => { const saved = JSON.parse(raw); return { ...saved, edits: [...saved.edits].sort((a, b) =>
     a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]) }; };
   assert.deepEqual(Object.keys(live.banks).sort(), Object.keys(final.staged).sort(), 'Unexpected saved tavern owners');

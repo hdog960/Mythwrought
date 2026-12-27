@@ -13,7 +13,7 @@ import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-s
 import { orientFoundationContact } from '../../src/civilization/settlement-foundation-centers.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
-import { villagePublicanForPlot } from '../../src/civilization/original-village-publicans.mjs';
+import { villagePublicanForPlot, hasPublicanTable } from '../../src/civilization/original-village-publicans.mjs';
 import { isHearthLiveMaterial, resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources, readPinnedHearthDoors, readPinnedBlueprint, standardDoorsMatchPinned } from './pinned-builder-sources.mjs';
 import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
@@ -580,7 +580,23 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
         const { auditM1PhysicalSources } = await load('src/building-pool/roadmap-1a/m1-physical-sources.mjs');
         const { nativeHearthOverlay } = await import('./native-hearth-overlay.mjs');
         const { overrides } = nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources, pairedDoors: doors });
-        assert.ok(overrides.every(([, patch]) => Object.keys(patch).length === 1 &&
+        if (hasPublicanTable(publican)) {
+          // Check exact native assignments independently before comparing the sealed receiver.
+          const expected = {
+            'r1:tavern:temperate:small:002': [[508, { at: [5,3,10], orientation: 'south' }]],
+            'r1:tavern:enchanted-forest:small:002': [[1479, { at: [17,3,2], orientation: 'south' }], [1481, { variant: 'scholar-oak-stack' }]],
+            'r1:tavern:snow:small:002': [[1619, { at: [15,3,2], orientation: 'south' }], [1621, { variant: 'scholar-oak-stack' }]],
+          };
+          const largeAssignmentPins = {
+            'r1:tavern:enchanted-forest:large:001': '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945',
+            'r1:tavern:desert:small:002': '913f6bec8f08c386232e0abb9b3ad7ef8421e4175fed6565ac8f7ecf0a6dbbf9',
+            'r1:tavern:mountain:small:005': 'dd93ba5edde0acaf71a90495feadeca00fb7a9f36bc71191832baecb7d7de607',
+          };
+          if (Object.hasOwn(largeAssignmentPins, canonicalId)) assert.equal(hash(overrides), largeAssignmentPins[canonicalId]);
+          else assert.deepEqual(overrides, expected[canonicalId]);
+          assert.ok(publican.fixtures.every(f => blueprint.placements.some(c => c.role === 'furnishing' &&
+            c.room === publican.serviceRoom && c.asset === f.asset && String(c.at) === String(f.at) && c.orientation === 'north')));
+        } else assert.ok(overrides.every(([, patch]) => Object.keys(patch).length === 1 &&
           (Number.isSafeInteger(patch.numericId) || typeof patch.variant === 'string')));
         if (overrides.length) {
           assert.deepEqual(fixtureOverlays[canonicalId], { sourceVersion, overrides });

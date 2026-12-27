@@ -1,0 +1,330 @@
+{
+  "schema": "mythwrought-retained-job-evidence-archive.v1",
+  "canonicalId": "r3a:blacksmith:enchanted-forest:large:4",
+  "sourceVersion": "667df3bfb9092f59550bdf9c0e1bd3cca4724b6b40d159109f3b70e9b88573d6",
+  "ownerRevision": 1145,
+  "exteriorReviewPending": true,
+  "elapsedSeconds": 251.498,
+  "allActualActiveSeconds": 300.705,
+  "files": {
+    "source": {
+      "relativePath": "r3a-blacksmith-enchanted-forest-large-4-inactive-source.json",
+      "sha256": "667df3bfb9092f59550bdf9c0e1bd3cca4724b6b40d159109f3b70e9b88573d6",
+      "bytes": 150190
+    },
+    "contract": {
+      "relativePath": "r3a-blacksmith-enchanted-forest-large-4-contract.json",
+      "sha256": "212dece0913c141af9fd1b2f0976b2c414717899c4c32e92fc6e64115b51bc3b",
+      "bytes": 48507
+    },
+    "native": {
+      "relativePath": "forest-large4-town-native-a-1140.json",
+      "sha256": "702297425c3c0728960c24571e3e06b3d9c3e50a441990ce29e7ffebbf0588b3",
+      "bytes": 7471
+    },
+    "pair": {
+      "relativePath": "forest-large4-town-native-a-1140.json.r3a-blacksmith-enchanted-forest-large-4.module.json",
+      "sha256": "fbf9906f8e51cbcea0327d8a0cced86d478ee83da9818758c890948f3c160db1",
+      "bytes": 1740110
+    },
+    "owner": {
+      "relativePath": "forest-large4-town-native-a-1140-owner-recheck-1145.json",
+      "sha256": "450216668ad5e76bbef7d23ae9c0bb43ef06e7e893d8b253914b9f36e27ee386",
+      "bytes": 1479
+    },
+    "mounted": {
+      "relativePath": "forest-large4-town-native-a-1140-mounted-smith.json",
+      "sha256": "7f952cb672e0745695b189b776806666f1b25c52a069112b06b75a8f133a4732",
+      "bytes": 3780
+    },
+    "dynamicPlan": {
+      "relativePath": "forest-large4-town-native-a-1140-dynamic-two-seat-plans.json",
+      "sha256": "9b600025a75c3eb468246ac8cd3d674c3df799fffd9cc39830a2bd777b8a4cdc",
+      "bytes": 36588
+    },
+    "manifest": {
+      "relativePath": "private-manifest-1141.json",
+      "sha256": "e2d6a033c9d0265c0a1c3146125642cfc06e66a35bb2fc315c936c4cae884874",
+      "bytes": 309738
+    },
+    "runner": {
+      "relativePath": "forest-large4-town-retained-closed-witness-runner.mjs",
+      "sha256": "7cf9e359378fdcb9927f43932fc94773db4342444b4bc562001b8d77826c915d",
+      "bytes": 39619
+    },
+    "dispatchPlan": {
+      "relativePath": "forest-large4-retained-closed-dispatch-plan-1144.json",
+      "sha256": "d3521c245684f8b2cb697f6b43efa8c6627403c5ad1683fb33acf7d5e2d035df",
+      "bytes": 538
+    },
+    "preflight": {
+      "relativePath": "forest-large4-town-retained-closed-preflight-1144.txt",
+      "sha256": "402fd9d9d40c41afa449f94a992e8370bfaf89fcb2c2150ca2c942642466e8af",
+      "bytes": 18499
+    },
+    "actualStart": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144-started-utc.txt",
+      "sha256": "1fa591defeec4961dd97c236d864860b6de7dc80a22fc5536b6befc76150c7f7",
+      "bytes": 30
+    },
+    "priorStart": {
+      "relativePath": "forest-large4-town-chunk-actual-1142-started-utc.txt",
+      "sha256": "f50275ec1e7f458d567cf674f67585ba536f65f6727771bf3cfaa4f01cbe9876",
+      "bytes": 30
+    },
+    "priorReport": {
+      "relativePath": "forest-large4-town-chunk-actual-1142/report.json",
+      "sha256": "ed8b0cd91cdf50c96ca86c3a4770b586171cc8da11ae7665c997ca965f31a680",
+      "bytes": 2239432
+    },
+    "priorActorTrace": {
+      "relativePath": "forest-large4-town-chunk-actual-1142/actor-trace.json",
+      "sha256": "6086cc3706b2eece7665b4048122ced10aecc5ddcaba33021649e535a28e0060",
+      "bytes": 646994
+    },
+    "priorDefense": {
+      "relativePath": "forest-large4-town-chunk-actual-1142/defense-trace.json",
+      "sha256": "b63b585646bf41cb784b9fb1c88db5d293d18215313037c871ac4d5a6acd3b12",
+      "bytes": 306835
+    },
+    "priorGuard": {
+      "relativePath": "forest-large4-town-chunk-actual-1142/guarded-walks.json",
+      "sha256": "1a9aee0d14fb8bc4e2e347de4f38f4ba3014796aa57b6ffa3649d8402cf2b82f",
+      "bytes": 1014134
+    },
+    "priorEntry": {
+      "relativePath": "forest-large4-town-chunk-actual-1142/entry-walk.json",
+      "sha256": "4d534ba89cebd54dbb62fc7878bfdbc7d77b11e52813f1ff5f484f26e9c0d66f",
+      "bytes": 21966
+    },
+    "initialFailedReport": {
+      "relativePath": "forest-large4-town-actual-1141/report.json",
+      "sha256": "fbd5478dd91bcfd6593006a5f390c8bf8e89d3516e562b3c983fe67f1e36be2e",
+      "bytes": 38026
+    },
+    "retainedValidationFailedReport": {
+      "relativePath": "forest-large4-town-retained-pause-actual-1144/report.json",
+      "sha256": "3f8c9d3c173ae8b78d3625a8186ecb4cddc0923e116c0f7ddf12f2b685261511",
+      "bytes": 2240310
+    },
+    "retainedManifest": {
+      "relativePath": "forest-large4-town-retained-custody-1142.json",
+      "sha256": "c7839773d7b2c81c84c5f0b918b25aaa140f5e77185d6f90263171cdf6f0d44b",
+      "bytes": 594464
+    },
+    "exactClosedWorkday": {
+      "relativePath": "forest-large4-retained-closed-workday-exact-1144.json",
+      "sha256": "f56ca495c98e95b5b1102d1e66a6a4ca65dd71e7831e7b6735e3f1fb1ce08126",
+      "bytes": 323
+    },
+    "exactClosedLedger": {
+      "relativePath": "forest-large4-retained-closed-ledger-exact-1144.json",
+      "sha256": "cc05bdb7db3295600c81818cf2901803cfcd0be97e11a855b3e1a7913944a7e0",
+      "bytes": 13638
+    },
+    "resumedLedger": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/resumed-ledger-before-any-action.json",
+      "sha256": "cc05bdb7db3295600c81818cf2901803cfcd0be97e11a855b3e1a7913944a7e0",
+      "bytes": 13638
+    },
+    "resumedWorkday": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/resumed-workday-before-any-action.json",
+      "sha256": "f56ca495c98e95b5b1102d1e66a6a4ca65dd71e7831e7b6735e3f1fb1ce08126",
+      "bytes": 323
+    },
+    "closedProof": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/closed-movement-verified.json",
+      "sha256": "aa8e144922c78d5002554aab799ad11670d3e0f5cd250776221ad695ddc124b0",
+      "bytes": 728
+    },
+    "report": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/report.json",
+      "sha256": "4d2aa46b08a43b9509ff8c266071219661bd72ad5b3a866c79cb6832fa3c40e0",
+      "bytes": 3117026
+    },
+    "witness": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/witness.json",
+      "sha256": "893ceaef1d3173d6fe4a89dd0e989d43cfbf2a060622d485d54e4964fcc01ef7",
+      "bytes": 2171
+    },
+    "ledger": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/ledger.json",
+      "sha256": "a0d46cc23ac9410d78563a9a883b7da49b53a618ef835eae12566142d7f0d68a",
+      "bytes": 14145
+    },
+    "workday": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/workday.json",
+      "sha256": "9c5eb4018ede91b7db7649cd68db2c359f067ef97c8ad9f932ab3ddadcf63b45",
+      "bytes": 326
+    },
+    "coldAudit": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/cold-audit.json",
+      "sha256": "6595969c81ffd77f257f732eeead272c65bc202d6e128595cb3b442e520869d0",
+      "bytes": 1136
+    },
+    "front": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/front.png",
+      "sha256": "29cdca0d8179e2114c3a61a164f31abdf398e6a91111222d382b42afdd03e310",
+      "bytes": 372129
+    },
+    "wide0": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/balanced-exterior-0.png",
+      "sha256": "85beb4e39c3288fae8445301bd854050cfe57825355b361744077238e1c84f5b",
+      "bytes": 258527
+    },
+    "wide1": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/balanced-exterior-1.png",
+      "sha256": "bc44b63a471efa9091deccf5b926d7cbd0a237ec9358bf3157938bffdbe4c1ac",
+      "bytes": 246234
+    },
+    "anvil": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/anvil.png",
+      "sha256": "4410a6f4913c0604622ce17ef477c996fc513d4b3703352742df567d951bd549",
+      "bytes": 276443
+    },
+    "coldAnvil": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/cold-anvil.png",
+      "sha256": "7b32b6b7e352faaf98cd1997044120ad5983c69160a2befb87836509676febd6",
+      "bytes": 271389
+    },
+    "actorTrace": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/actor-trace.json",
+      "sha256": "f2297cf890a13a400bac0c5337881853c27d3b8b6da9fead0f474b4ce16dcc4a",
+      "bytes": 836843
+    },
+    "defenseTrace": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/defense-trace.json",
+      "sha256": "3c663b80d09470d02128b9b591e4874004a5f918f9be9a86c6ecd2b8f8ea15ad",
+      "bytes": 396786
+    },
+    "guardedWalks": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/guarded-walks.json",
+      "sha256": "0130dd9872454dc08efb7f39bb98285ecf5d38829000c9952ecf594a87b54c32",
+      "bytes": 518706
+    },
+    "typed": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/typed-town-retained-job-verification.json",
+      "sha256": "6110084a8863c4c50d28d9788eaef7d4b8b4446d64f0b1dbdadb26061b5d2a55",
+      "bytes": 2308
+    },
+    "gate": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/qualification-gate-verification.json",
+      "sha256": "c22c68bc0fb49633137488751ccc62f97f591f35c005af577c6870c905ae3ba7",
+      "bytes": 212
+    },
+    "visualUnion": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/strict-visual-union-verified.json",
+      "sha256": "0a84fa5ef60509b95fc962cb77cea8bb774b31a5e121199f569bf8810ceaf227",
+      "bytes": 1324
+    },
+    "typedRunner": {
+      "relativePath": "verify-forest-large4-town-retained-closed-job.mjs",
+      "sha256": "602e622ee6cb4a31525c2284cefe16e37aba4aab837cfb1752aa7bee29a091b6",
+      "bytes": 6207
+    },
+    "typedVerifier": {
+      "relativePath": "tools/civilization/reviewed-registered-small-forge-resume-job.mjs",
+      "sha256": "b9a45881defe7bddebef12fbef9c49c94e966242ece124ceeb70d4fa473fe872",
+      "bytes": 9332
+    },
+    "retainedVerifier": {
+      "relativePath": "forge-retained-resume-verifier.mjs",
+      "sha256": "7790738a2a67575dc10b274591a73954905a20b6a2e22c0dab7427256681eb67",
+      "bytes": 2952
+    },
+    "custodyHelper": {
+      "relativePath": "forge-retained-resume-custody.mjs",
+      "sha256": "ec9e39491044a023c940737bb5d464a34d976e2a506cc46ba8f93f0f32790b44",
+      "bytes": 3581
+    },
+    "retainedLedgerVerifier": {
+      "relativePath": "forge-retained-ledger-validation.mjs",
+      "sha256": "c3c7cf992579529060a7cb6dec7382172288d6ea57c59f88f1169da066dd471e",
+      "bytes": 1683
+    },
+    "closedMovementVerifier": {
+      "relativePath": "forge-exact-closed-movement.mjs",
+      "sha256": "40ce24402227dfc2fde49aeb576d274f0fed33a6a23fbb3a452392c2ac668d16",
+      "bytes": 2391
+    },
+    "retreatCorrection": {
+      "relativePath": "forge-service-release-before-hold.mjs",
+      "sha256": "500229907cb7312c847d16d1fe35917274f1531033be2c6905936d30d4fdad58",
+      "bytes": 1055
+    },
+    "guardPause": {
+      "relativePath": "forge-guarded-stock-walk-pause.mjs",
+      "sha256": "06705d0ccedb84a46a8f18d3b387a3627b944d7479afdd2e41039c636efe4a37",
+      "bytes": 5179
+    },
+    "chunkProof": {
+      "relativePath": "forge-stock-walk-chunks.mjs",
+      "sha256": "d08673641944441ac74e9c56128e2ac36e6fcab5fd30175529899ea650191bc4",
+      "bytes": 2372
+    },
+    "entryReference": {
+      "relativePath": "forest-large4-entry-exact-reference-1141.json",
+      "sha256": "8e0160d43a85ea1a7d24f5cf9f73ed6c0488b7c8dbe00dbaa7e492866efc978a",
+      "bytes": 3879
+    },
+    "dynamicPlanVerifier": {
+      "relativePath": "forge-forest-dynamic-qualification-plan.mjs",
+      "sha256": "16532c3f2dbb014db8bca2850cfe90851bb4fe7e593b0d120059b3136e629b57",
+      "bytes": 2508
+    },
+    "guardVerifier": {
+      "relativePath": "forge-guarded-stock-walk-batch.mjs",
+      "sha256": "0875e870f33842b33325565ecb1ce55dbc46dd7335bea7cb73f4c5ca0f51b8dc",
+      "bytes": 3017
+    },
+    "gateVerifier": {
+      "relativePath": "verify-forge-retained-qualification-gate.mjs",
+      "sha256": "dc721dcee8667c8876261d66bf6d45814cc56d533c8f617df1aa9ba12e2bc578",
+      "bytes": 1533
+    },
+    "visualVerifier": {
+      "relativePath": "verify-forge-complete-visual-union.mjs",
+      "sha256": "d7c3abd50ad72d8ac15b0f8531c59652c248a5f829570b0ef64558be921f5837",
+      "bytes": 1889
+    },
+    "patch": {
+      "relativePath": "forest-large4-intake/forest-large4-only.patch",
+      "sha256": "3b82dcf0d090033dc18cc556323e83527cf857ea6d3067147f0bbbf4da7e6728",
+      "bytes": 3516
+    },
+    "resumedEntry": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/resumed-entry-walk.json",
+      "sha256": "01f1759ac1d1e7a45177380c49496d487e306a1875b91cd883ee8cf66b9ee938",
+      "bytes": 21940
+    },
+    "receipt": {
+      "relativePath": "forest-large4-intake/receipt-1145.json",
+      "sha256": "d358da6e3655828b499b461418c43eaff3ee0c6133ccb01109db7520f76a7804",
+      "bytes": 18451
+    },
+    "finalHistory": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/profile/Default/History",
+      "sha256": "f9ed3be929248484660925ad1fcd4ae4905038f16703aa9cc05f63e8d7e3bef4",
+      "bytes": 212992
+    },
+    "finalSession0": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/profile/Default/Sessions/Session_13442815129236894",
+      "sha256": "b95477000343a98a676a520601f2b4dcfd8266d71d63c18b7567bcd27afc6d25",
+      "bytes": 17067
+    },
+    "finalSession1": {
+      "relativePath": "forest-large4-town-retained-closed-actual-1144/profile/Default/Sessions/Session_13442815208089107",
+      "sha256": "f3e6ae5851e98a5cecffb0a47df56daee580d893f1502effd1b47d8b59c4ce56",
+      "bytes": 10612
+    }
+  },
+  "verification": {
+    "workingDirectory": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-forest-large4-1141",
+    "commands": [
+      "node verify-forest-large4-town-retained-closed-job.mjs forest-large4-town-retained-closed-actual-1144",
+      "node verify-forge-retained-qualification-gate.mjs forest-large4-town-retained-closed-actual-1144",
+      "node verify-forge-complete-visual-union.mjs forest-large4-town-retained-closed-actual-1144 r3a-blacksmith-enchanted-forest-large-4-inactive-source.json"
+    ]
+  },
+  "note": "Evidence archive self-contained; verifier executes against exact sealed runtime in workingDirectory. Final SQLite History and both game-session bytes included, original 2272-file retained custody manifest and separate failed reports preserved."
+}

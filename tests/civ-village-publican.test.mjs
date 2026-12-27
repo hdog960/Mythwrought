@@ -20,6 +20,48 @@ for (const source of originalVillagePublicans) {
       assert.equal(villagePublicanTerms(changed), null);
     }
     assert.ok(source.route.every(point => String(point) !== String(source.publicCell)));
+    if (canonicalId === 'r1:tavern:temperate:large:002') {
+      assert.deepEqual([source.settlement, source.serviceRoom], ['town', 'taproom']);
+      assert.equal(Object.hasOwn(fixtureOverlays, canonicalId), false);
+      assert.deepEqual(source.fixtures, [{ at: [14,1,17], asset: 'pack5:086', variant: 'ledger-service', orientation: 0 }]);
+      assert.deepEqual([source.route.at(-1), source.publicCell], [[14,1,16],[14,1,18]]);
+      return;
+    }
+    if (canonicalId === 'r1:tavern:temperate:small:002') {
+      assert.deepEqual([source.settlement, source.serviceRoom], ['village', 'taproom']);
+      assert.deepEqual(fixtureOverlays[canonicalId], { sourceVersion, overrides: [[508, { at: [5,3,10], orientation: 'south' }]] });
+      assert.deepEqual(source.fixtures, [
+        { at: [7,1,3], asset: 'pack4:059', numericId: 172, orientation: 0 },
+        { at: [11,1,6], asset: 'pack4:058', numericId: 171, orientation: 0 },
+      ]);
+      return;
+    }
+    if (['r1:tavern:enchanted-forest:small:002','r1:tavern:snow:small:002'].includes(canonicalId)) {
+      const snow = source.biome === 'snow';
+      const index = snow ? 1619 : 1479;
+      assert.deepEqual([source.settlement, source.serviceRoom], ['village', snow ? 'storytelling-nook' : 'performance-aisle']);
+      assert.deepEqual(fixtureOverlays[canonicalId], {sourceVersion, overrides: [
+        [index,{at:[snow ? 15 : 17,3,2],orientation:'south'}], [index+2,{variant:'scholar-oak-stack'}],
+      ]});
+      assert.deepEqual(source.fixtures,[{at:[snow ? 28 : 27,1,5],asset:'pack4:059',numericId:172,orientation:0}]);
+      return;
+    }
+    if (['r1:tavern:desert:small:002','r1:tavern:mountain:small:005'].includes(canonicalId)) {
+      const dune = source.biome === 'desert';
+      assert.deepEqual([source.settlement, source.serviceRoom], ['village', dune ? 'performance-aisle' : 'dining']);
+      assert.deepEqual(source.fixtures, [{at:dune ? [26,1,5] : [30,1,15],asset:'pack4:059',numericId:172,orientation:0}]);
+      const {overrides,sourceVersion:version}=fixtureOverlays[canonicalId];
+      assert.equal(version,sourceVersion);
+      assert.equal(overrides.length,dune ? 654 : 3);
+      assert.deepEqual(overrides.filter(([,p])=>p.at).map(([,p])=>p.at),dune ? [[17,3,2]] : [[25,3,2],[20,3,21]]);
+      return;
+    }
+    if (canonicalId === 'r1:tavern:enchanted-forest:large:001') {
+      assert.deepEqual([source.settlement,source.serviceRoom], ['town','arrival']);
+      assert.deepEqual(source.fixtures,[{at:[26,1,7],asset:'pack4:059',numericId:172,orientation:0}]);
+      assert(!Object.hasOwn(fixtureOverlays,canonicalId));
+      return;
+    }
     if (source.serviceRoom) {
       // These sources already author the serving ledger. Never add a second ledger or an oven.
       const entry = canonicalId === 'r1:tavern:snow:medium:001';

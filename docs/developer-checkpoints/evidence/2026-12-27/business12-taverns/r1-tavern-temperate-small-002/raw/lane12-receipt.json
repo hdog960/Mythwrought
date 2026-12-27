@@ -1,0 +1,132 @@
+{
+  "schema": "mythwrought.lane12.publican-receipt.v1",
+  "base": "70ad9e007c64708fcba796ce081d623c9cd8d0a4",
+  "role": "publican",
+  "building": "Copper Kettle Wayside",
+  "id": "r1:tavern:temperate:small:002",
+  "scope": {
+    "site": "civ:surface-v1:27501:-7:-2",
+    "seed": 27501,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -5053,
+    7,
+    -1161
+  ],
+  "reportSha256": "87b4105595cc74a514ee4aab7495463b38e8f7bf7d50dc35f8fdfa82b2c058e0",
+  "version": "f9f7e57813df1d5f8d4f6442a45a78fd9913efbbf3170aee105b200176793ae0",
+  "placementContractSha256": "847de3fd5e6268513bbfdf256418f065f32f99e862a829c628ddc02c387dd951",
+  "nativeReportSha256": "ee43261fb7a92e5d1334a754c916481b8e4fb3256757677a20665c03860001ba",
+  "nativePairSha256": "c04fac9500fbe25c4ba8666c456c12691af7ddeff63eae6908d88f93d89ada1b",
+  "manifestSha256": "1424fadd760d7fa85bf4281e08725e27fb0bb0905b16a56d9356bd01c07d0d3b",
+  "sourceSha256": "f9f7e57813df1d5f8d4f6442a45a78fd9913efbbf3170aee105b200176793ae0",
+  "worker": "civ:surface-v1:27501:-7:-2:copper-kettle:publican",
+  "actualWalk": 19,
+  "elapsedMs": 230064,
+  "measuredShift": 2,
+  "replenishedAt": 3,
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "candidateOnly": true,
+  "admitted": false,
+  "liveOwnershipVerified": false,
+  "negative": [
+    "version",
+    "contract",
+    "fixture",
+    "walk",
+    "duty",
+    "payment",
+    "refill",
+    "save",
+    "origin",
+    "drawing"
+  ],
+  "catalogSitesRequired": 2,
+  "authority": false,
+  "cataloged": false,
+  "ownerGeometrySha256": "01919d7f9a575b8fe2ff7d51a7947bf30220a6682126fc78b2dd0311258ab63e",
+  "ownerDisposition": "pending-root-reservation",
+  "ownerObservation": "committed exclusions only",
+  "observedRevision": 1102,
+  "actualStockTrade": {
+    "kind": "adventure-trade",
+    "pendingRevision": "39c4b890-5347-4a6c-8ce7-19198121f9a2",
+    "quoteId": "39c4b890-5347-4a6c-8ce7-19198121f9a2",
+    "merchantId": "r1:tavern:temperate:small:002",
+    "itemId": "artifice:material:dry-twig",
+    "side": "buy",
+    "quantity": 1,
+    "currencyRef": "adventure:coin",
+    "totalUnits": 120
+  },
+  "replenishment": {
+    "kind": "adventure-merchant-restock",
+    "merchantId": "r1:tavern:temperate:small:002",
+    "itemId": "artifice:material:dry-twig",
+    "cycle": 3,
+    "quantity": 1
+  },
+  "coldBalances": {
+    "wallet": 880,
+    "funds": 1120,
+    "stock": 8,
+    "items": 1,
+    "cycle": 3
+  },
+  "region": [
+    -7,
+    -2
+  ],
+  "turns": 0,
+  "steps": [
+    {
+      "phase": "installed sealed service worker and mounted the native pair",
+      "elapsedMs": 26140,
+      "atUtc": "2026-12-26T23:42:22.500Z"
+    },
+    {
+      "phase": "exact site, paved road and all owner banks open offline from the installed build",
+      "elapsedMs": 46009,
+      "atUtc": "2026-12-26T23:42:42.370Z"
+    },
+    {
+      "phase": "every visible section of the tavern front drawn from natural ground",
+      "elapsedMs": 75893,
+      "atUtc": "2026-12-26T23:43:12.254Z"
+    },
+    {
+      "phase": "customer walked to the tavern counter on the verified public route",
+      "elapsedMs": 95777,
+      "atUtc": "2026-12-26T23:43:32.138Z"
+    },
+    {
+      "phase": "publican back at the authored counter after shift 2",
+      "elapsedMs": 107812,
+      "atUtc": "2026-12-26T23:43:44.172Z"
+    },
+    {
+      "phase": "bought one Dry Twig for 120 coins from the publican",
+      "elapsedMs": 124450,
+      "atUtc": "2026-12-26T23:44:00.810Z"
+    },
+    {
+      "phase": "next completed workday replenished one Dry Twig exactly once with paid inventory and purse unchanged",
+      "elapsedMs": 164518,
+      "atUtc": "2026-12-26T23:44:40.878Z"
+    },
+    {
+      "phase": "normal Settings Save kept the paid ledger, the bought item and the workday",
+      "elapsedMs": 176994,
+      "atUtc": "2026-12-26T23:44:53.354Z"
+    },
+    {
+      "phase": "cold offline reopen kept the same publican, stock, ledger, road and building",
+      "elapsedMs": 230058,
+      "atUtc": "2026-12-26T23:45:46.418Z"
+    }
+  ],
+  "runnerSha256": "1935650d1e28f43cb5a9d0595c08eb85f6863e1465d3d8305855cbe68fab2fc7",
+  "coldAuditSha256": "27e1a29222ae352c67cb0476f006ca6dd4277584bacbe85c97ae1518203efe56"
+}

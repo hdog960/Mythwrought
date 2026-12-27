@@ -1,0 +1,132 @@
+{
+  "schema": "mythwrought.lane12.publican-receipt.v1",
+  "base": "70ad9e007c64708fcba796ce081d623c9cd8d0a4",
+  "role": "publican",
+  "building": "Copper Dune Shaded Tea House",
+  "id": "r1:tavern:desert:small:002",
+  "scope": {
+    "site": "civ:surface-v1:27501:10:6",
+    "seed": 27501,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    8111,
+    12,
+    5023
+  ],
+  "reportSha256": "1c8daad0fb0df7697119f907d32de7f75bfa2db8710fcd175406d3df1fdc9bb4",
+  "version": "ed2cb34291f7a897a16f0deb29a16d0669d4fb7c6c55b8d0a84930608f108540",
+  "placementContractSha256": "10e92bb362dc12a5cda1388cb7c44ba12c7a1a367e9cc58abc46bb53c0e38895",
+  "nativeReportSha256": "555852ad15a87c60f9f153faffa51dbf691773276245fdea6e3b797f9198d05e",
+  "nativePairSha256": "cc22aa52490a8dff619fde633321867fa7ecb5c1e2ea7d8a145dd8a36ca2ebb1",
+  "manifestSha256": "2f58cec50e4f0f2f3c0ef2c9687bea84d187dec7040a19838db2e0c5f241ba38",
+  "sourceSha256": "ed2cb34291f7a897a16f0deb29a16d0669d4fb7c6c55b8d0a84930608f108540",
+  "worker": "civ:surface-v1:27501:10:6:copper-dune:publican",
+  "actualWalk": 28,
+  "elapsedMs": 347081,
+  "measuredShift": 2,
+  "replenishedAt": 3,
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "candidateOnly": true,
+  "admitted": false,
+  "liveOwnershipVerified": false,
+  "negative": [
+    "version",
+    "contract",
+    "fixture",
+    "walk",
+    "duty",
+    "payment",
+    "refill",
+    "save",
+    "origin",
+    "drawing"
+  ],
+  "catalogSitesRequired": 2,
+  "authority": false,
+  "cataloged": false,
+  "ownerGeometrySha256": "d5ce16dd0dd2a2404174fe56a315234ed688f4d02a69a7915cefefc953b9bafe",
+  "ownerDisposition": "pending-root-reservation",
+  "ownerObservation": "committed exclusions only",
+  "observedRevision": 1102,
+  "actualStockTrade": {
+    "kind": "adventure-trade",
+    "pendingRevision": "86ecbabc-7e8b-4a11-815d-b25c1ef0b84e",
+    "quoteId": "86ecbabc-7e8b-4a11-815d-b25c1ef0b84e",
+    "merchantId": "r1:tavern:desert:small:002",
+    "itemId": "artifice:material:dry-twig",
+    "side": "buy",
+    "quantity": 1,
+    "currencyRef": "adventure:coin",
+    "totalUnits": 120
+  },
+  "replenishment": {
+    "kind": "adventure-merchant-restock",
+    "merchantId": "r1:tavern:desert:small:002",
+    "itemId": "artifice:material:dry-twig",
+    "cycle": 3,
+    "quantity": 1
+  },
+  "coldBalances": {
+    "wallet": 880,
+    "funds": 1120,
+    "stock": 8,
+    "items": 1,
+    "cycle": 3
+  },
+  "region": [
+    10,
+    6
+  ],
+  "turns": 0,
+  "steps": [
+    {
+      "phase": "installed sealed service worker and mounted the native pair",
+      "elapsedMs": 56674,
+      "atUtc": "2026-12-26T23:54:42.446Z"
+    },
+    {
+      "phase": "exact site, paved road and all owner banks open offline from the installed build",
+      "elapsedMs": 81457,
+      "atUtc": "2026-12-26T23:55:07.229Z"
+    },
+    {
+      "phase": "every visible section of the tavern front drawn from natural ground",
+      "elapsedMs": 138192,
+      "atUtc": "2026-12-26T23:56:03.964Z"
+    },
+    {
+      "phase": "customer walked to the tavern counter on the verified public route",
+      "elapsedMs": 167558,
+      "atUtc": "2026-12-26T23:56:33.330Z"
+    },
+    {
+      "phase": "publican back at the authored counter after shift 2",
+      "elapsedMs": 174973,
+      "atUtc": "2026-12-26T23:56:40.744Z"
+    },
+    {
+      "phase": "bought one Dry Twig for 120 coins from the publican",
+      "elapsedMs": 214555,
+      "atUtc": "2026-12-26T23:57:20.327Z"
+    },
+    {
+      "phase": "next completed workday replenished one Dry Twig exactly once with paid inventory and purse unchanged",
+      "elapsedMs": 263470,
+      "atUtc": "2026-12-26T23:58:09.242Z"
+    },
+    {
+      "phase": "normal Settings Save kept the paid ledger, the bought item and the workday",
+      "elapsedMs": 285389,
+      "atUtc": "2026-12-26T23:58:31.161Z"
+    },
+    {
+      "phase": "cold offline reopen kept the same publican, stock, ledger, road and building",
+      "elapsedMs": 347074,
+      "atUtc": "2026-12-26T23:59:32.846Z"
+    }
+  ],
+  "runnerSha256": "1935650d1e28f43cb5a9d0595c08eb85f6863e1465d3d8305855cbe68fab2fc7",
+  "coldAuditSha256": "12abefb6828f1b29d382e1f14a213ae369b738d4644537d6f3fdc22456611443"
+}

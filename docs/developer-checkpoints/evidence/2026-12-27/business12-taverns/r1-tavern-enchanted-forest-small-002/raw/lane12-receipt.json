@@ -1,0 +1,132 @@
+{
+  "schema": "mythwrought.lane12.publican-receipt.v1",
+  "base": "70ad9e007c64708fcba796ce081d623c9cd8d0a4",
+  "role": "publican",
+  "building": "Firefly Fernwood Gathering Hut",
+  "id": "r1:tavern:enchanted-forest:small:002",
+  "scope": {
+    "site": "civ:surface-v1:27501:-8:-1",
+    "seed": 27501,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -5729,
+    8,
+    -534
+  ],
+  "reportSha256": "d14e2794c8d2db9ec4b7cf6ade970ddf43f369a902e5e8931c0f4f2b5a361f0c",
+  "version": "14b9142764d6076814727dea78924a0590c0c1616c1fd8c9ce42d440dd492a82",
+  "placementContractSha256": "faf2351a4ce9a8d3715da1108fa7da9fee07c44f056ac976e0068834be511b60",
+  "nativeReportSha256": "9516c91b6e0464249be51bed14f94abeae6265e3b36403677577c51257d0d33d",
+  "nativePairSha256": "3a6d652409cdb1d6a7e19a57aac0d1bc8d1bb4c516b4cde7ee3b6d2e93fd973b",
+  "manifestSha256": "f8e1339a8c13597e3fbe2be46052807a61efc8ce6eed8435f57db9a0d7ecdde3",
+  "sourceSha256": "14b9142764d6076814727dea78924a0590c0c1616c1fd8c9ce42d440dd492a82",
+  "worker": "civ:surface-v1:27501:-8:-1:firefly-fernwood:publican",
+  "actualWalk": 27,
+  "elapsedMs": 319910,
+  "measuredShift": 2,
+  "replenishedAt": 3,
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "candidateOnly": true,
+  "admitted": false,
+  "liveOwnershipVerified": false,
+  "negative": [
+    "version",
+    "contract",
+    "fixture",
+    "walk",
+    "duty",
+    "payment",
+    "refill",
+    "save",
+    "origin",
+    "drawing"
+  ],
+  "catalogSitesRequired": 2,
+  "authority": false,
+  "cataloged": false,
+  "ownerGeometrySha256": "4e6a4d2ce1a3c3cd5e4551e03dc0464189abc260a6390375a07761dc30e9c8bf",
+  "ownerDisposition": "pending-root-reservation",
+  "ownerObservation": "committed exclusions only",
+  "observedRevision": 1102,
+  "actualStockTrade": {
+    "kind": "adventure-trade",
+    "pendingRevision": "2b3f120b-5124-4ea5-b3ec-d2a2cd903c31",
+    "quoteId": "2b3f120b-5124-4ea5-b3ec-d2a2cd903c31",
+    "merchantId": "r1:tavern:enchanted-forest:small:002",
+    "itemId": "artifice:material:dry-twig",
+    "side": "buy",
+    "quantity": 1,
+    "currencyRef": "adventure:coin",
+    "totalUnits": 120
+  },
+  "replenishment": {
+    "kind": "adventure-merchant-restock",
+    "merchantId": "r1:tavern:enchanted-forest:small:002",
+    "itemId": "artifice:material:dry-twig",
+    "cycle": 3,
+    "quantity": 1
+  },
+  "coldBalances": {
+    "wallet": 880,
+    "funds": 1120,
+    "stock": 8,
+    "items": 1,
+    "cycle": 3
+  },
+  "region": [
+    -8,
+    -1
+  ],
+  "turns": 0,
+  "steps": [
+    {
+      "phase": "installed sealed service worker and mounted the native pair",
+      "elapsedMs": 43229,
+      "atUtc": "2026-12-26T23:47:50.147Z"
+    },
+    {
+      "phase": "exact site, paved road and all owner banks open offline from the installed build",
+      "elapsedMs": 87028,
+      "atUtc": "2026-12-26T23:48:33.946Z"
+    },
+    {
+      "phase": "every visible section of the tavern front drawn from natural ground",
+      "elapsedMs": 154958,
+      "atUtc": "2026-12-26T23:49:41.877Z"
+    },
+    {
+      "phase": "customer walked to the tavern counter on the verified public route",
+      "elapsedMs": 189916,
+      "atUtc": "2026-12-26T23:50:16.835Z"
+    },
+    {
+      "phase": "publican back at the authored counter after shift 2",
+      "elapsedMs": 198000,
+      "atUtc": "2026-12-26T23:50:24.919Z"
+    },
+    {
+      "phase": "bought one Dry Twig for 120 coins from the publican",
+      "elapsedMs": 214745,
+      "atUtc": "2026-12-26T23:50:41.664Z"
+    },
+    {
+      "phase": "next completed workday replenished one Dry Twig exactly once with paid inventory and purse unchanged",
+      "elapsedMs": 244925,
+      "atUtc": "2026-12-26T23:51:11.843Z"
+    },
+    {
+      "phase": "normal Settings Save kept the paid ledger, the bought item and the workday",
+      "elapsedMs": 257905,
+      "atUtc": "2026-12-26T23:51:24.824Z"
+    },
+    {
+      "phase": "cold offline reopen kept the same publican, stock, ledger, road and building",
+      "elapsedMs": 319906,
+      "atUtc": "2026-12-26T23:52:26.824Z"
+    }
+  ],
+  "runnerSha256": "1935650d1e28f43cb5a9d0595c08eb85f6863e1465d3d8305855cbe68fab2fc7",
+  "coldAuditSha256": "a076d19071748da274d627863abf3ad6ea5815cf8d38977b895cb7a94c8e4a3a"
+}

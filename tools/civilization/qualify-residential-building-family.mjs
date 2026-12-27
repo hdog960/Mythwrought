@@ -19,7 +19,7 @@ import { housePositions, placeHouse, validateHearthManual14Budget } from '../../
 import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
 import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
 import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
-import { villagePublicanForPlot } from '../../src/civilization/original-village-publicans.mjs';
+import { villagePublicanForPlot, hasPublicanTable } from '../../src/civilization/original-village-publicans.mjs';
 import { originalScreeledgeBath } from '../../src/civilization/original-screeledge-bath.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { inspectVillageGuestRooms } from '../../src/civilization/village-lodging.mjs';
@@ -462,7 +462,11 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         assert.equal(sha(JSON.stringify(contract)), binding.placementSha256);
         assert.deepEqual(contract.entrances, [{ at: binding.door, facing: 'north', road: true }]);
         const serviceRoom = blueprint.rooms.find(room => room.id === (binding.serviceRoom ?? 'taproom'));
-        assert.ok(serviceRoom && blueprint.placements.some(c => c.asset === 'pack5:086' && c.room === serviceRoom.id &&
+        if (hasPublicanTable(binding)) {
+          assert.ok(serviceRoom && binding.fixtures.every(f => blueprint.placements.some(c =>
+            c.role === 'furnishing' && c.room === serviceRoom.id && c.asset === f.asset &&
+            String(c.at) === String(f.at) && c.orientation === 'north')));
+        } else assert.ok(serviceRoom && blueprint.placements.some(c => c.asset === 'pack5:086' && c.room === serviceRoom.id &&
           String(c.at) === String(binding.fixtures[0].at) && c.orientation === 'north'));
         assert.ok([...binding.route, binding.publicCell].every(point => point.every((v, i) =>
           v >= serviceRoom.min[i] && v < serviceRoom.max[i]) && blueprint.walkable.some(cell => cell.join() === point.join())));
