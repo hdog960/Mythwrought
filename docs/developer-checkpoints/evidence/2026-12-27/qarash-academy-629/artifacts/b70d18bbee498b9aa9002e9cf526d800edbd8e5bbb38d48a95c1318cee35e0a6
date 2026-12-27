@@ -1,0 +1,414 @@
+{
+  "schema": "mythwrought.business-pool-15.public-access.v1",
+  "id": "r4:arcane-academy:desert:small:02",
+  "version": "47d3ddef0b8bb3ec1d9ac5fac5a1d593763c60fe6a96d13149977d77d771197d",
+  "workerFree": true,
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "rootBinding": {
+    "pair": "c347975f50d675026ea8526b162733d4ddb768b4c2386170b6a9210a2ca8d018",
+    "source": "47d3ddef0b8bb3ec1d9ac5fac5a1d593763c60fe6a96d13149977d77d771197d",
+    "native": "641c6d2aefb8443cfe865a371aa32995b635325a41994b1d3c0a04c9aa8d4b00",
+    "plot": [
+      -14267,
+      12,
+      -11165
+    ],
+    "site": "civ:surface-v1:27194:-19:-15",
+    "turns": 0,
+    "intake": "60233448b74a6e985fcb21c8abc7bb9a35824fcf549310234e9e470d452b9bd0",
+    "subject": "3e84a6665411bdba82f5c0ff643ca9a955bfe5592fb23ba82f8a1d78c0d81e6c",
+    "walk": "092b7e8095a4abdb2716e95eaf3c9fa5f372d112dc65e34260893016ddf254da",
+    "circuit": "3d56a454ef51f0e09a699f59b53aca1c44beadef8d6d85c1cffd43184f4d735e",
+    "access": [
+      [
+        -14234,
+        -11170
+      ],
+      [
+        -14234,
+        -11171
+      ],
+      [
+        -14234,
+        -11172
+      ],
+      [
+        -14234,
+        -11173
+      ],
+      [
+        -14234,
+        -11174
+      ],
+      [
+        -14234,
+        -11169
+      ],
+      [
+        -14234,
+        -11168
+      ],
+      [
+        -14234,
+        -11167
+      ],
+      [
+        -14234,
+        -11166
+      ],
+      [
+        -14234,
+        -11165
+      ],
+      [
+        -14234,
+        -11164
+      ],
+      [
+        -14234,
+        -11163
+      ]
+    ],
+    "ownerReview": "9402cd93dc50d1f26aed0d771dbaf6c9264387dee719c43adba9e0cb57978ac6",
+    "rootReservation": 1212
+  },
+  "publicCircuitSha256": "3d56a454ef51f0e09a699f59b53aca1c44beadef8d6d85c1cffd43184f4d735e",
+  "ownerReview": {
+    "queueRevision": 1123,
+    "snapshotSha256": "d7fbf93d290cf34cea614e6651789b718400efa1d55300d099ce91f9e5722c24",
+    "archiveSha256": "e61fd2d2f947e209c79d3858e2763742362990282e5760636ecec89694922b4f",
+    "geometrySha256": "52c67f4f38958317f0adc4feaf4a618afc14c09c3e5937c3d06cde0fce3a3813",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "agent": "Business Pool 15",
+  "job": "Academy access through the original open hinged entrance. The two authored fixtures are inactive. No NPC service, exercise, trade or restocking requirement is present in this version.",
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "lecture-hall",
+      "study-chamber",
+      "cipher-reading",
+      "sand-script-gallery",
+      "mirage-calligraphy",
+      "north-starchart-watch"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          28,
+          2,
+          25
+        ],
+        "role": "fixture",
+        "asset": "pack4:058",
+        "facing": "north",
+        "feature": "unapproved-bench"
+      },
+      {
+        "at": [
+          20,
+          2,
+          40
+        ],
+        "role": "fixture",
+        "asset": "pack4:059",
+        "facing": "north",
+        "feature": "unapproved-scribe-table"
+      }
+    ],
+    "gate": [
+      -14234,
+      14,
+      -11164
+    ]
+  },
+  "features": [
+    {
+      "kind": "visitor-bench",
+      "at": [
+        28,
+        2,
+        25
+      ],
+      "dependency": "pack4:058",
+      "active": false
+    },
+    {
+      "kind": "work-table",
+      "at": [
+        20,
+        2,
+        40
+      ],
+      "dependency": "pack4:059",
+      "active": false
+    }
+  ],
+  "sourceName": "Qarash Sandveil Cipher Monastery",
+  "privateQualification": {
+    "warm": {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27194:-19:-15",
+      "seed": 27194,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "7391564ec52f40ee7fd3c01ef7ec1a168f35954e0d01be8d476cbaa97d5cbbde",
+      "pavedStageSha256": "d28960319d3aafd759bbe24c497c9fbd632aa1653085f9dcf22142565409d593"
+    },
+    "cold": {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27194:-19:-15",
+      "seed": 27194,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "7391564ec52f40ee7fd3c01ef7ec1a168f35954e0d01be8d476cbaa97d5cbbde",
+      "pavedStageSha256": "d28960319d3aafd759bbe24c497c9fbd632aa1653085f9dcf22142565409d593"
+    }
+  },
+  "nativeBase": "6259df93b0fae120c61ab4628d92058ee482ad17",
+  "base": "750ab933f5c24e751ea4731380c720718a6d2ab7",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "6b88ba48044ce46d74ba80c5435467ca75613bb5a367598a05fbd7dc3f75c82d",
+  "scope": {
+    "site": "civ:surface-v1:27194:-19:-15",
+    "seed": 27194,
+    "generator": "mythwrought-world-ascension-v120",
+    "biome": "desert",
+    "classification": "village",
+    "origin": [
+      -14267,
+      12,
+      -11165
+    ],
+    "turns": 0,
+    "placementSha256": "7391564ec52f40ee7fd3c01ef7ec1a168f35954e0d01be8d476cbaa97d5cbbde",
+    "pavingSha256": "d28960319d3aafd759bbe24c497c9fbd632aa1653085f9dcf22142565409d593",
+    "baselineSha256": "acc483d9b5f0275c49ee5ed5ba9a8e164c04ed3852a2cb34e3fb251243a9c840",
+    "runtimeDependenciesSha256": "d1c13cb693e81ece878f2483ee9b4fcb5c8e2f6e80c354cc4253400793897495"
+  },
+  "reportSha256": "ce90abd68ad69e70638ba9b94ca59810cd01fbb3c8db4360259e1b25b853a32b",
+  "nativePairSha256": "c347975f50d675026ea8526b162733d4ddb768b4c2386170b6a9210a2ca8d018",
+  "nativeReportSha256": "641c6d2aefb8443cfe865a371aa32995b635325a41994b1d3c0a04c9aa8d4b00",
+  "manifestSha256": "d1c13cb693e81ece878f2483ee9b4fcb5c8e2f6e80c354cc4253400793897495",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "pavedWalkSha256": "092b7e8095a4abdb2716e95eaf3c9fa5f372d112dc65e34260893016ddf254da",
+  "auditSha256": "a028deed5e37ce41e5542a768ad28dff601b327217884bcd5d641714f4094665",
+  "visualUnionProofSha256": "c5c058c8475f14e72ffbd23a3a726d5ecd2cd4fc90618de7166cf197684e8633",
+  "installed": {
+    "publicAccess": [
+      {
+        "kind": "cipher-reading",
+        "index": 6,
+        "at": [
+          -14233.5,
+          14,
+          -11156.5
+        ]
+      },
+      {
+        "kind": "mirage-calligraphy",
+        "index": 35,
+        "at": [
+          -14215.5,
+          14,
+          -11147.5
+        ]
+      },
+      {
+        "kind": "study-chamber",
+        "index": 60,
+        "at": [
+          -14214.5,
+          14,
+          -11129.5
+        ]
+      },
+      {
+        "kind": "north-starchart-watch",
+        "index": 98,
+        "at": [
+          -14233.5,
+          14,
+          -11110.5
+        ]
+      },
+      {
+        "kind": "sand-script-gallery",
+        "index": 115,
+        "at": [
+          -14249.5,
+          14,
+          -11109.5
+        ]
+      },
+      {
+        "kind": "work-table",
+        "index": 134,
+        "at": [
+          -14246.5,
+          14,
+          -11125.5
+        ]
+      },
+      {
+        "kind": "lecture-hall",
+        "index": 160,
+        "at": [
+          -14250.5,
+          14,
+          -11147.5
+        ]
+      },
+      {
+        "kind": "visitor-bench",
+        "index": 179,
+        "at": [
+          -14238.5,
+          14,
+          -11140.5
+        ]
+      },
+      {
+        "kind": "inside",
+        "index": 206,
+        "at": [
+          -14233.5,
+          14,
+          -11162.5
+        ]
+      }
+    ],
+    "walkedRoomStops": 207,
+    "fullRouteStops": 231,
+    "wholeExteriorActualOwners": [
+      "-888,-696",
+      "-888,-697",
+      "-888,-698",
+      "-889,-695",
+      "-889,-696",
+      "-889,-697",
+      "-889,-698",
+      "-890,-694",
+      "-890,-695",
+      "-890,-696",
+      "-890,-697",
+      "-890,-698",
+      "-891,-694",
+      "-891,-695",
+      "-891,-696",
+      "-891,-697",
+      "-891,-698",
+      "-892,-694",
+      "-892,-695",
+      "-892,-696",
+      "-892,-697",
+      "-892,-698",
+      "sky:-889,-696,0",
+      "sky:-889,-697,0",
+      "sky:-890,-695,0",
+      "sky:-890,-697,0",
+      "sky:-890,-698,0",
+      "sky:-891,-695,0",
+      "sky:-891,-697,0"
+    ],
+    "walk": "Continuous W input from the outer reserved approach through north door and back",
+    "legs": [
+      13,
+      13
+    ],
+    "positioning": "Separate grounded exterior cameras, outer approach start and cold hall. No repositioning during the crossings or room circuit.",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "preset": "economy",
+    "stockSave": "World edits verified and saved",
+    "cold": "ECONNREFUSED",
+    "owners": [
+      "-888,-696",
+      "-888,-697",
+      "-888,-698",
+      "-889,-695",
+      "-889,-696",
+      "-889,-697",
+      "-889,-698",
+      "-890,-694",
+      "-890,-695",
+      "-890,-696",
+      "-890,-697",
+      "-890,-698",
+      "-891,-694",
+      "-891,-695",
+      "-891,-696",
+      "-891,-697",
+      "-891,-698",
+      "-892,-694",
+      "-892,-695",
+      "-892,-696",
+      "-892,-697",
+      "-892,-698",
+      "sky:-889,-696,0",
+      "sky:-889,-697,0",
+      "sky:-890,-695,0",
+      "sky:-890,-697,0",
+      "sky:-890,-698,0",
+      "sky:-891,-695,0",
+      "sky:-891,-697,0"
+    ],
+    "elapsedMs": {
+      "installed": 22619,
+      "warm": 40208,
+      "exterior": 57198,
+      "occupancy": 58544,
+      "interior": 62008,
+      "rooms": 118416,
+      "returned": 123559,
+      "saved": 126509,
+      "groundedColdHall": 214207,
+      "cold": 228826
+    }
+  },
+  "settlementName": "Saffronacre",
+  "fixtures": [
+    {
+      "at": [
+        -14239,
+        14,
+        -11140
+      ],
+      "role": "fixture",
+      "manual": true,
+      "id": 171
+    },
+    {
+      "at": [
+        -14247,
+        14,
+        -11125
+      ],
+      "role": "fixture",
+      "manual": true,
+      "id": 172
+    }
+  ],
+  "runnerSha256": "4e06abb317d79f1188bc7b0793073ce4f9d02a6ddbc5ddeafe4093cdb7301040",
+  "screenshots": {
+    "exterior.png": "44698cee847343d39557c599759734e61bcf4e5ad296a313ec1a7f5e90bf01c2",
+    "exterior-2.png": "8e095abed595f157ba9137c3e03a50a0e273cb5fb7316c2a82b6fb877bbed5f5",
+    "exterior-3.png": "dc76c261024955b8e4a8dce69beabdfd7e1eab7b4dbd64c38a91ee6f23bf4c75",
+    "interior.png": "ce4de027bbcf9ac314136d18eb89f92542f035b81ba8c018778fd32de03fd1ac",
+    "cold-hall.png": "7db76b8a75b9930c1ac0dc94eeb28fb798ce3b65f54d43bfe71fc066e35d1e08",
+    "settings-save.png": "9bc70830bac2493f4d6ed2cd3819e7a59f2f71b3ff131b72a7c802a51e554a5c"
+  },
+  "pavedWalkFrames": 288,
+  "physicalCells": 10039,
+  "verificationScope": "Private function review only. No catalog or site-count decision."
+}
