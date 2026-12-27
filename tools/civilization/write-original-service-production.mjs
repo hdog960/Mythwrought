@@ -18,6 +18,7 @@ const approvedAlphaRows = new WeakMap();
 const forestTownBathId='r1:bathhouse:enchanted-forest:large:001';
 const approvedForestTownBathRows=new WeakSet();
 const forestFiberBarnId='r1:farm-barn:enchanted-forest:large:001';
+const fernharvestId='r1:farm-barn:enchanted-forest:large:003',approvedFernharvestRows=new WeakSet();
 const approvedForestFiberBarnRows=new WeakSet();
 const winterbrookHoarhollowId='r3a:mining-workshop:snow:small:2',approvedWinterbrookHoarhollowRows=new WeakSet();
 const pinewickGlazesteadId='r3a:carpenter:snow:small:1',approvedPinewickGlazesteadRows=new WeakSet();
@@ -145,6 +146,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedPinewickGlazesteadRows.has(entry),'Pinewick/Glazestead requires exact typed two-site carpenter paid role and retained exterior review');
   for(const entry of entries)if(entry.canonicalId===winterbrookHoarhollowId&&!candidateOnly)
     assert.ok(approvedWinterbrookHoarhollowRows.has(entry),'Winterbrook/Hoarhollow requires exact typed two-site mining paid role and retained exterior review');
+  for(const entry of entries)if(entry.canonicalId===fernharvestId&&!candidateOnly)
+    assert.ok(approvedFernharvestRows.has(entry),'Fernharvest requires exact typed split-cold and two complete whole-source visual owner writer');
   for(const entry of entries)if(entry.canonicalId===forestFiberBarnId&&!candidateOnly)
     assert.ok(approvedForestFiberBarnRows.has(entry),'Briarhall requires the typed two-site Forest Town barn owner writer');
   for(const entry of entries)if((entry.canonicalId===forestLumberyardId||entry.role==='lumber-worker')&&!candidateOnly)
@@ -546,7 +549,8 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const grain=await import('./reviewed-arrival-threshing-grain-job.mjs');
       const verifier=grain.arrivalThreshingGrainFor(entry) ? grain.verifyReviewedArrivalThreshingGrain : entry.canonicalId===forestFiberBarnId ? (await import('./reviewed-forest-fiber-barn-job.mjs')).verifyReviewedForestFiberBarn :
         regionalFeed.regionalFeedBarnFor(entry) ? regionalFeed.verifyReviewedRegionalFeedBarn : feed.livestockFeedBarnFor(entry) ? feed.verifyReviewedLivestockFeedBarn : (await import('./reviewed-snow-barn-job.mjs')).verifyReviewedSnowBarn;
-      const jobPins=review.reviewedRegisteredTownGrainArtifacts===undefined ? await verifier({entry,prefab,sites,readArtifact:review.readStaffedArtifact}) : await (await import('./reviewed-registered-town-grain.mjs')).verifyReviewedRegisteredTownGrain({entry,prefab,sites,artifacts:review.reviewedRegisteredTownGrainArtifacts,readArtifact:review.readStaffedArtifact});
+      const jobPins=entry.canonicalId===fernharvestId ? await (await import('./reviewed-fernharvest-grain.mjs')).verifyReviewedFernharvestGrain({entry,prefab,sites,artifacts:review.reviewedFernharvestArtifacts,readArtifact:review.readStaffedArtifact}) : review.reviewedRegisteredTownGrainArtifacts===undefined ? await verifier({entry,prefab,sites,readArtifact:review.readStaffedArtifact}) : await (await import('./reviewed-registered-town-grain.mjs')).verifyReviewedRegisteredTownGrain({entry,prefab,sites,artifacts:review.reviewedRegisteredTownGrainArtifacts,readArtifact:review.readStaffedArtifact});
+      if(entry.canonicalId===fernharvestId)approvedFernharvestRows.add(row);
       if(entry.canonicalId===forestFiberBarnId)approvedForestFiberBarnRows.add(row);
       recordRole(row,jobPins);
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;

@@ -1,0 +1,48 @@
+{
+  "schema": "mythwrought.independent-split-barn-audit.v1",
+  "source": "r1:farm-barn:enchanted-forest:large:003",
+  "sourceVersion": "f41877251d5ec8f585cf61453b4020fbd35ba4cdb27fcfc3bd84c38b1377bfad",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:640:-225",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pair": "3fa61a7661283cea856785eeeee432d74afd5d911238a64b6dbe4a14beb8ae03",
+  "native": "c4b5437a5c5b8a11242112b45c7768ca164975ea22f0b9c7a74588d7bb27c393",
+  "manifest": "4000675997bfbdc62086382a9fdfff0f7ee6aed4c0c571b08cfa7bd31f04520d",
+  "warmReport": "af288f28e4946f6de9a834a6c99f637e958e9855cbbcf585bce3dc33e2727284",
+  "warmLedger": "c558b2ffcfddf43976704d344d1d397543f2c6d3d699f2515be78f5f28d00a46",
+  "warmDay": "60fe46cacc6b33d3b2dfb19561d956d87c555d169de9d333d18f4193182c0f93",
+  "originalColdRefusal": "Error: workday route-never-resident\n    at observeWorkday (file:///workspace/f1280-shell/tools/civilization/workday-observer.mjs:421:25)\n    at async file:///workspace/f1280-shell/f1280-B.mjs:577:15",
+  "originalClosure": "12c82651ea21085cf101964ccb9080302dbf025a93452f004fd70bff7f01b4be",
+  "coldSupplement": "59b87faab755544a2603dd0f2980b408ee1039132f184724687b2e8c8cc4a04c",
+  "roleSaveVerified": true,
+  "splitColdVerified": true,
+  "oneContinuousPass": false,
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 1,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "stockLedgerNegativeRejected": [
+    "inflatedRefill",
+    "wrongPrice",
+    "missingClear",
+    "tamperedWallet",
+    "wrongRoad"
+  ],
+  "roleReplay": false,
+  "saveReplay": false,
+  "tradeReplay": false,
+  "health100": true,
+  "sourceExteriorActual": false,
+  "coldScreenshots": {
+    "cold-counter.png": "86107672ef6e6745eff8892bf697a5905241ce810d150a32aa8e36b500022096",
+    "cold-worker.png": "4102796e6d994c7c24229c90a368b68b4430c3d367cceb172fe37ec3a15768a9"
+  },
+  "priorRawProfileNotIncluded": true,
+  "custodyObservationVerified": true,
+  "admitted": false
+}

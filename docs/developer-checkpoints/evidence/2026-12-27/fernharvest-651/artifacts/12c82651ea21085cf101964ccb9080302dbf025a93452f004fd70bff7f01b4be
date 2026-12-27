@@ -1,0 +1,199 @@
+{
+  "rawReportSha256": "af288f28e4946f6de9a834a6c99f637e958e9855cbbcf585bce3dc33e2727284",
+  "root": "/tmp/mw-pijaQJ/p",
+  "original": {
+    "files": 2327,
+    "sha256": "3cf5911587dc7eddd9072d17be20ad4de54fcd6907af507546f1d17e5539acac",
+    "history": "4f26324aa3e6a8083f1aea6a87f29faf91089046a577dd93b254951a7436448e"
+  },
+  "observedClosedMs": 1798393899065,
+  "method": "Read-only observation of closed profile after observer timeout. The original report ends before the final custody callback. This separate observation supplies the time the closed state was checked, original Session files and three History entries. No earlier closing time inferred.",
+  "extended": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:46399",
+    "profileAbsentMs": 1798393620528,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798393621595,
+        "requests": [
+          {
+            "requestId": "F7BD2977D397BFED156B7FDE3A1BAC06",
+            "method": "GET",
+            "url": "http://127.0.0.1:46399/preboot",
+            "ms": 1798393621623
+          },
+          {
+            "requestId": "8E614F1AD681D4666C90E5BCA6FC21CC",
+            "method": "GET",
+            "url": "http://127.0.0.1:46399/?alpha-preview",
+            "ms": 1798393638629
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "F7BD2977D397BFED156B7FDE3A1BAC06",
+            "url": "http://127.0.0.1:46399/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798393622274
+          },
+          {
+            "requestId": "8E614F1AD681D4666C90E5BCA6FC21CC",
+            "url": "http://127.0.0.1:46399/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798393638635
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:46399/preboot",
+            "ms": 1798393622283
+          },
+          {
+            "url": "http://127.0.0.1:46399/?alpha-preview",
+            "ms": 1798393638646
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:46399/preboot",
+            "ms": 1798393621600
+          },
+          {
+            "url": "http://127.0.0.1:46399/?alpha-preview",
+            "ms": 1798393638620
+          }
+        ],
+        "closedMs": 1798393815268,
+        "sessions": [
+          {
+            "name": "Session_13442867223722064",
+            "bytes": 16162,
+            "sha256": "ebe939174989e8b3d96aa108a3b0793d3906bda38468189f418fa8a36ed13e2e",
+            "createdMs": 1798393623720.5522,
+            "modifiedMs": 1798393815060.9004,
+            "visits": [
+              "http://127.0.0.1:46399/preboot",
+              "http://127.0.0.1:46399/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798393816178,
+        "requests": [
+          {
+            "requestId": "871698EFC998BC3F7A3A734627AADD0E",
+            "method": "GET",
+            "url": "http://127.0.0.1:46399/?alpha-preview",
+            "ms": 1798393816214
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "871698EFC998BC3F7A3A734627AADD0E",
+            "url": "http://127.0.0.1:46399/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798393816264
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:46399/?alpha-preview",
+            "ms": 1798393816281
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:46399/?alpha-preview",
+            "ms": 1798393816203
+          }
+        ],
+        "closedMs": 1798393899065,
+        "historySha256": "4f26324aa3e6a8083f1aea6a87f29faf91089046a577dd93b254951a7436448e",
+        "sessions": [
+          {
+            "name": "Session_13442867223722064",
+            "bytes": 16162,
+            "sha256": "ebe939174989e8b3d96aa108a3b0793d3906bda38468189f418fa8a36ed13e2e",
+            "createdMs": 1798393623720.5522,
+            "modifiedMs": 1798393815060.9004,
+            "visits": [
+              "http://127.0.0.1:46399/preboot",
+              "http://127.0.0.1:46399/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442867418362516",
+            "bytes": 18186,
+            "sha256": "214bd2877b030c2fbdb2256be04b00100542fdb0d6702e943f99ec52a24c60c2",
+            "createdMs": 1798393818356.8823,
+            "modifiedMs": 1798393831440.8074,
+            "visits": [
+              "http://127.0.0.1:46399/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "audit": {
+    "sessions": [
+      {
+        "name": "Session_13442867223722064",
+        "bytes": 16162,
+        "sha256": "ebe939174989e8b3d96aa108a3b0793d3906bda38468189f418fa8a36ed13e2e",
+        "createdMs": 1798393623720.5522,
+        "modifiedMs": 1798393815060.9004,
+        "visits": [
+          "http://127.0.0.1:46399/preboot",
+          "http://127.0.0.1:46399/?alpha-preview"
+        ]
+      },
+      {
+        "name": "Session_13442867418362516",
+        "bytes": 18186,
+        "sha256": "214bd2877b030c2fbdb2256be04b00100542fdb0d6702e943f99ec52a24c60c2",
+        "createdMs": 1798393818356.8823,
+        "modifiedMs": 1798393831440.8074,
+        "visits": [
+          "http://127.0.0.1:46399/?alpha-preview"
+        ]
+      }
+    ],
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "documentHistory": {
+      "sha256": "4f26324aa3e6a8083f1aea6a87f29faf91089046a577dd93b254951a7436448e",
+      "rows": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:46399/preboot",
+          "visitUs": 1798393622284177,
+          "core": 1
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:46399/?alpha-preview",
+          "visitUs": 1798393638647175,
+          "core": 1
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:46399/?alpha-preview",
+          "visitUs": 1798393816286920,
+          "core": 1
+        }
+      ]
+    }
+  },
+  "originalRefusal": "Error: workday route-never-resident\n    at observeWorkday (file:///workspace/f1280-shell/tools/civilization/workday-observer.mjs:421:25)\n    at async file:///workspace/f1280-shell/f1280-B.mjs:577:15",
+  "ledger": "c558b2ffcfddf43976704d344d1d397543f2c6d3d699f2515be78f5f28d00a46",
+  "workday": "60fe46cacc6b33d3b2dfb19561d956d87c555d169de9d333d18f4193182c0f93",
+  "actualRoleReplay": false
+}

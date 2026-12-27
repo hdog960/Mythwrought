@@ -1,0 +1,314 @@
+{
+  "schema": "mythwrought.fernharvest-b-whole-source-visual-only.v1",
+  "head": "1e4079197d4e38a84a07d4cc6a741f4ba495e0f2",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:640:-225",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:large:003",
+    "sourceVersion": "f41877251d5ec8f585cf61453b4020fbd35ba4cdb27fcfc3bd84c38b1377bfad",
+    "origin": [
+      491699,
+      13,
+      -172433
+    ],
+    "turns": 0
+  },
+  "sourceVersion": "f41877251d5ec8f585cf61453b4020fbd35ba4cdb27fcfc3bd84c38b1377bfad",
+  "sourcePayloadSha256": "f41877251d5ec8f585cf61453b4020fbd35ba4cdb27fcfc3bd84c38b1377bfad",
+  "pairSha256": "3fa61a7661283cea856785eeeee432d74afd5d911238a64b6dbe4a14beb8ae03",
+  "nativeReportSha256": "c4b5437a5c5b8a11242112b45c7768ca164975ea22f0b9c7a74588d7bb27c393",
+  "manifestPin": "3a7e404271d60d1cfba5ffd3c6162719c0a3562f92389decadf1f1bdaf097435",
+  "ownerPin": "51100b77a7476e6b1a31c86ef11fcf47cb619d94fddf46d44f9901b17a6423fd",
+  "queue": 1287,
+  "priorJobReportSha256": "af288f28e4946f6de9a834a6c99f637e958e9855cbbcf585bce3dc33e2727284",
+  "priorColdSupplementSha256": "59b87faab755544a2603dd0f2980b408ee1039132f184724687b2e8c8cc4a04c",
+  "priorJobContinuousPass": false,
+  "visualOnly": true,
+  "profileReuse": false,
+  "roleReplayed": false,
+  "tradeInvoked": false,
+  "saveInvoked": false,
+  "offlineRecoveryVerified": false,
+  "accepted": false,
+  "admitted": false,
+  "poolCredit": false,
+  "installed": false,
+  "imageReviewPending": true,
+  "semantic": {
+    "version": "20261224-v1562699",
+    "release": "20261227-alpha-frostrein-649",
+    "modulePins": 1196,
+    "assets": 2106
+  },
+  "expected": [
+    "f4a6f9fbde9e551fc40bdbd5cc2ce2b6233ba1679a7b870f638aa43fee102723",
+    "a0557e7d06770b0996644a552f8dc8155edce11bdb7d9ab61e1963ff671aeb2b"
+  ],
+  "qualificationEnv": "1",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "errors": [],
+  "healthChecks": [
+    {
+      "tag": "initial",
+      "health": 100,
+      "elapsed": 0.5849000000000016,
+      "enabled": true,
+      "lease": true,
+      "creative": false,
+      "seed": 1775983142,
+      "pose": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 9,
+        "yaw": 3.141592653589793,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "faults": [],
+      "witness": {
+        "health": 100,
+        "elapsed": 0.5849000000000016
+      },
+      "monitor": {
+        "samples": 20
+      },
+      "mob": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 0,
+          "awake": 0
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 0.5849000000000016
+      },
+      "serviceWorker": "http://127.0.0.1:33633/sw-m5.js",
+      "qualification": {
+        "active": true,
+        "naturalBirthAllowed": false,
+        "site": "civ:surface-v1:1775983142:640:-225",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "placementSha256": "f4a6f9fbde9e551fc40bdbd5cc2ce2b6233ba1679a7b870f638aa43fee102723",
+        "pavedStageSha256": "a0557e7d06770b0996644a552f8dc8155edce11bdb7d9ab61e1963ff671aeb2b"
+      },
+      "completedCycles": 0,
+      "online": true
+    }
+  ],
+  "frames": [],
+  "observations": [],
+  "restored": [],
+  "checkpoints": [],
+  "success": false,
+  "planSha256": "7a3b834ddf6877df7025ad3d941cfb9b489257c5cf396473ec27322ea2f36309",
+  "runnerSha256": "0a23b824841c6b1561ca1cd0955466cc8ab1c90bfef180374db07dd5a3893bc8",
+  "strictSha256": "ad98bef6de231445725bdc03dbb7fb9fc3d73ee7d6183f91f525faf8f88e8ba9",
+  "step": "Healthy B mounted, seven bank and physical inventory check",
+  "shellAttempts": [
+    {
+      "profileId": "mw-uKxtec",
+      "shellRequests": 2103,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261227-alpha-frostrein-649",
+      "verified": 2104,
+      "elapsedMs": 7193
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:33633",
+    "profileAbsentMs": 1798395566318,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798395567332,
+        "requests": [
+          {
+            "requestId": "4DA2DEE2C665BE24496631CC5854AF7E",
+            "method": "GET",
+            "url": "http://127.0.0.1:33633/preboot",
+            "ms": 1798395567367
+          },
+          {
+            "requestId": "225B74C90A3AF3F447315EBED78B615F",
+            "method": "GET",
+            "url": "http://127.0.0.1:33633/?alpha-preview",
+            "ms": 1798395589891
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "4DA2DEE2C665BE24496631CC5854AF7E",
+            "url": "http://127.0.0.1:33633/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798395568026
+          },
+          {
+            "requestId": "225B74C90A3AF3F447315EBED78B615F",
+            "url": "http://127.0.0.1:33633/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798395589897
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:33633/preboot",
+            "ms": 1798395568033
+          },
+          {
+            "url": "http://127.0.0.1:33633/?alpha-preview",
+            "ms": 1798395589907
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:33633/preboot",
+            "ms": 1798395567345
+          },
+          {
+            "url": "http://127.0.0.1:33633/?alpha-preview",
+            "ms": 1798395589881
+          }
+        ],
+        "closedMs": 1798395604587,
+        "sessions": [
+          {
+            "name": "Session_13442869169445463",
+            "bytes": 15876,
+            "sha256": "2b4bb1d00f6147c6f8862df9df93e7731c1500602bb37f1d3086334f89aa3627",
+            "createdMs": 1798395569441.2974,
+            "modifiedMs": 1798395604159.9546,
+            "visits": [
+              "http://127.0.0.1:33633/preboot",
+              "http://127.0.0.1:33633/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "qualification": {
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:1775983142:640:-225",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "f4a6f9fbde9e551fc40bdbd5cc2ce2b6233ba1679a7b870f638aa43fee102723",
+    "pavedStageSha256": "a0557e7d06770b0996644a552f8dc8155edce11bdb7d9ab61e1963ff671aeb2b"
+  },
+  "healthStart": {
+    "tag": "initial",
+    "health": 100,
+    "elapsed": 0.5849000000000016,
+    "enabled": true,
+    "lease": true,
+    "creative": false,
+    "seed": 1775983142,
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 9,
+      "yaw": 3.141592653589793,
+      "seed": 1775983142,
+      "creative": false,
+      "onGround": true
+    },
+    "faults": [],
+    "witness": {
+      "health": 100,
+      "elapsed": 0.5849000000000016
+    },
+    "monitor": {
+      "samples": 20
+    },
+    "mob": {
+      "enabled": true,
+      "species": 40,
+      "counts": {
+        "total": 0,
+        "awake": 0
+      },
+      "health": 100,
+      "readonly": false,
+      "damaged": false,
+      "companions": 0,
+      "mounted": false,
+      "creativeSpawned": 0,
+      "gpuSafe": true,
+      "elapsed": 0.5849000000000016
+    },
+    "serviceWorker": "http://127.0.0.1:33633/sw-m5.js",
+    "qualification": {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:1775983142:640:-225",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "f4a6f9fbde9e551fc40bdbd5cc2ce2b6233ba1679a7b870f638aa43fee102723",
+      "pavedStageSha256": "a0557e7d06770b0996644a552f8dc8155edce11bdb7d9ab61e1963ff671aeb2b"
+    },
+    "completedCycles": 0,
+    "online": true
+  },
+  "failure": "ReferenceError: placementSha256 is not defined\n    at owners (file:///workspace/f1287-shell/broad.mjs:114:31)\n    at async mounted (file:///workspace/f1287-shell/broad.mjs:177:16)\n    at async file:///workspace/f1287-shell/broad.mjs:305:16",
+  "diagnostic": {
+    "help": false,
+    "screen": [
+      960,
+      540,
+      624,
+      351
+    ],
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 9,
+      "yaw": 3.141592653589793,
+      "seed": 1775983142,
+      "creative": false,
+      "onGround": true
+    },
+    "status": {
+      "active": false,
+      "failure": null
+    },
+    "mob": {
+      "enabled": true,
+      "species": 40,
+      "counts": {
+        "total": 0,
+        "awake": 0
+      },
+      "health": 100,
+      "readonly": false,
+      "damaged": false,
+      "companions": 0,
+      "mounted": false,
+      "creativeSpawned": 0,
+      "gpuSafe": true,
+      "elapsed": 0.5849000000000016
+    },
+    "faults": []
+  },
+  "originClosed": "ECONNREFUSED"
+}
