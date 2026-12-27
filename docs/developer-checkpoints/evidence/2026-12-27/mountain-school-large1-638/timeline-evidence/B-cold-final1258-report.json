@@ -1,0 +1,230 @@
+{
+  "schema": "mythwrought.registered-school-retained-cold-supplement.v1",
+  "priorReportSha256": "4dd572b7059615aa9602eafbb2ce8f3cbf24c3eb3c4e9e0868d1cb1695deb0c1",
+  "repairReportSha256": "f917cd71bcec92ace588606af21cb29cd4fc3c5d9c9756fea234c9b39f97ef26",
+  "manifestSha256": "017ae2e9d4606a327bd1b2aa85a67ffe3a7c216dca8e7c49a608489ab5b660d1",
+  "subjectSha256": "d3b9b6f38d5edd23f0967ae6215daa25f8bd3ddf75934d36a7b8dcffb7c321e1",
+  "pairSha256": "192cdf0c8767485aed69f544e60c63d2e24c830f49c035f0e6999ff88cdab9ff",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:0:-12",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:schoolhouse:mountain:large:01",
+    "sourceVersion": "3db6bc66a90c46f9a6b5cc4743caf650667f6c4c3cda5215e0439058bf762370",
+    "origin": [
+      213,
+      15,
+      -8577
+    ],
+    "turns": 0
+  },
+  "workerId": "civ:surface-v1:1417612859:0:-12:r4-schoolhouse-mountain-large-01:teacher",
+  "origin": "http://127.0.0.1:61565",
+  "priorProfileSha256": "61adca06252ac03924d87cc861b8e78bbd788108f1b450500bd1938caa480d39",
+  "profileCopyExact": true,
+  "initialWorkdayMissing": false,
+  "priorReturnedScheduleRestored": false,
+  "noLessonReplay": true,
+  "noVisualReplay": true,
+  "saveInvoked": false,
+  "launches": [
+    {
+      "label": "stopped-origin-cold",
+      "startedMs": 1798378006157,
+      "responses": [
+        {
+          "url": "http://127.0.0.1:61565/?alpha-preview",
+          "serviceWorker": true,
+          "status": 200,
+          "ms": 1798378006666
+        }
+      ],
+      "visits": [
+        {
+          "url": "http://127.0.0.1:61565/?alpha-preview",
+          "ms": 1798378006669
+        }
+      ],
+      "navigationStart": 1798378006635,
+      "qualification": {
+        "active": true,
+        "naturalBirthAllowed": false,
+        "site": "civ:surface-v1:1417612859:0:-12",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "placementSha256": "a6a4f8bd7a6318d411c01797377e210c82434f049bb1cad829297eb638810856",
+        "pavedStageSha256": "557c499cffac26279afc17410af3294a03669bb96365d639f676cd0060af1305"
+      },
+      "health": {
+        "measured": true,
+        "health": 100,
+        "elapsed": 0.04989999999999964,
+        "authority": "canonical",
+        "reads": 23,
+        "ms": 1774
+      },
+      "owners": {
+        "receipt": {
+          "placementSha256": "a6a4f8bd7a6318d411c01797377e210c82434f049bb1cad829297eb638810856",
+          "pavedStageSha256": "557c499cffac26279afc17410af3294a03669bb96365d639f676cd0060af1305",
+          "plots": [
+            {
+              "canonicalId": "r4:schoolhouse:mountain:large:01",
+              "sourceVersion": "3db6bc66a90c46f9a6b5cc4743caf650667f6c4c3cda5215e0439058bf762370",
+              "origin": [
+                213,
+                15,
+                -8577
+              ],
+              "turns": 0
+            }
+          ]
+        },
+        "road": [
+          71,
+          71,
+          71
+        ],
+        "banks": {
+          "base": "24bef52150486c4ded9451e6a8081b706296bd827b981915f9d4ed540a1a8ce7",
+          "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+          "pack2": "8fca08922220cf6bc06f454b970fd2d537d807b51e1cb65dcd3bd5705428b788",
+          "manual14": "4274229016bccbe19bb86eeb3e63d812b48db6742e40597439dced3a58eab3ca",
+          "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+          "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+        }
+      },
+      "acceptance": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:0:-12",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Flintmarket",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:0:-12:r4-schoolhouse-mountain-large-01:teacher"
+        ],
+        "tradeAvailable": false
+      },
+      "closedMs": 1798378016912,
+      "sessions": [
+        {
+          "name": "Session_13442851520683742",
+          "bytes": 10612,
+          "sha256": "a9d89b72ee3b0ac994d65eac15b264b93a131ff0f157d3e40f582ba811aa5a29",
+          "createdMs": 1798378005818.8906,
+          "modifiedMs": 1798377930325.3882,
+          "visits": [
+            "http://127.0.0.1:61565/?alpha-preview"
+          ]
+        },
+        {
+          "name": "Session_13442851609000529",
+          "bytes": 10612,
+          "sha256": "d8e85a51c201e6ac077787e61880266642db0bc3bd1276134f345e75c5b671e5",
+          "createdMs": 1798378008999.7483,
+          "modifiedMs": 1798378016756.165,
+          "visits": [
+            "http://127.0.0.1:61565/?alpha-preview"
+          ]
+        }
+      ],
+      "history": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:61565/preboot",
+          "visit_time": "13442851299538292"
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:61565/?alpha-preview",
+          "visit_time": "13442851311074832"
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:61565/?alpha-preview",
+          "visit_time": "13442851518378332"
+        },
+        {
+          "id": 4,
+          "url": "http://127.0.0.1:61565/?alpha-preview",
+          "visit_time": "13442851606672203"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "steps": [
+    {
+      "phase": "stopped-origin cold restored exact actual saved workday, canonical health and same source teacher, no role/Save replay",
+      "elapsedMs": 11003
+    }
+  ],
+  "warmHistory": [
+    {
+      "id": 1,
+      "url": "http://127.0.0.1:61565/preboot",
+      "visit_time": "13442851299538292"
+    },
+    {
+      "id": 2,
+      "url": "http://127.0.0.1:61565/?alpha-preview",
+      "visit_time": "13442851311074832"
+    },
+    {
+      "id": 3,
+      "url": "http://127.0.0.1:61565/?alpha-preview",
+      "visit_time": "13442851518378332"
+    }
+  ],
+  "cold": {
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1417612859:0:-12:r4-schoolhouse-mountain-large-01:teacher\\\",\\\"placement\\\":\\\"a6a4f8bd7a6318d411c01797377e210c82434f049bb1cad829297eb638810856\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":1,\\\"wait\\\":0,\\\"position\\\":[245.5,17,-8568.475324444447]}}\",\"checksum\":\"ee11bc62\"}",
+    "landmark": {
+      "id": "civ_0_-c_r4-schoolhouse-mountain-large-01",
+      "kind": "institution",
+      "x": 225.5,
+      "y": 17,
+      "z": -8560.5,
+      "label": "Town School"
+    }
+  },
+  "durableWorkday": {
+    "version": 1,
+    "id": "civ:surface-v1:1417612859:0:-12:r4-schoolhouse-mountain-large-01:teacher",
+    "placement": "a6a4f8bd7a6318d411c01797377e210c82434f049bb1cad829297eb638810856",
+    "movement": {
+      "shift": 0,
+      "waypoint": 1,
+      "wait": 0,
+      "position": [
+        245.5,
+        17,
+        -8568.475324444447
+      ]
+    }
+  },
+  "coldTeacher": {
+    "id": "civ:surface-v1:1417612859:0:-12:r4-schoolhouse-mountain-large-01:teacher",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "walk-to-classroom",
+    "restored": true,
+    "actor": {
+      "id": "mob-ng0d2z-3",
+      "position": [
+        245.5,
+        17,
+        -8568.413991111114
+      ],
+      "state": "active",
+      "grounded": true
+    }
+  },
+  "coldPhoto": "fcde158ab09f5ea2fe4817751afe63696098853dceab184d8ec7741133171c7d",
+  "ok": true,
+  "elapsedMs": 11004
+}

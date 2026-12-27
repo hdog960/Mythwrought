@@ -3,12 +3,14 @@
 // Ordinary Alpha, clinic/relic/temporal hosts and migration of prior owners are
 // deliberately outside this first isolated receiver.
 import {generalStoreSources} from './original-general-store.mjs';
+import {originalVillagePublicans} from './original-village-publicans.mjs';
 import {materialWorkshops} from './original-material-workshops.mjs';
 import {stonemasons} from './original-stonemasons.mjs';
 import {settlementClassForSite} from './settlement-identity.mjs';
 import {registeredSchoolSource,isRegisteredSchoolId} from './ordinary-registered-school.mjs';
 const materialSources=Object.freeze([...materialWorkshops,...stonemasons]);
-const signedShopSources=Object.freeze([...generalStoreSources,...materialSources]);
+const publicanSources=originalVillagePublicans;
+const signedShopSources=Object.freeze([...generalStoreSources,...materialSources,...publicanSources]);
 import {GAMEPLAY_DB,GAMEPLAY_STORE,openGameplayTransactions} from '../age-of-integration/gameplay-transactions.mjs';
 import {createWorldHealthHost,validWorldHealth} from '../age-of-integration/world-health-owner.mjs';
 import {WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as generator} from '../environment-ground.mjs';
@@ -29,6 +31,7 @@ export function ordinarySingleShopHealthCandidate({world,scope,plots,qualificati
  // Material roles must agree with the stock class derived from the signed site;
  // an exact source version and live source-bound citizen remain mandatory.
  if((materialSources.includes(source)||school)&&(!scope.site.startsWith(`civ:surface-v1:${scope.seed}:`)||settlementClassForSite(scope.site)!==source.classification))return null;
+ if(publicanSources.includes(source)&&(!scope.site.startsWith('civ:surface-v1:'+scope.seed+':')||settlementClassForSite(scope.site)!==source.settlement))return null;
  const workerId=sourceWorker(scope,source);
  if(!Array.isArray(owner.citizens)||owner.citizens.filter(c=>c.id===workerId&&c.isCurrent?.()===true).length!==1)return null;
  return Object.freeze({scope:ordinarySingleShopHealthScope(scope.seed),site:scope.site,source:source.canonicalId,sourceVersion:source.sourceVersion,placementSha256:location.placementSha256,pavedStageSha256:location.pavedStageSha256,workerId});

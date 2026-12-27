@@ -1,0 +1,199 @@
+{
+  "schema": "mythwrought.school-qualification-timeline.v1",
+  "firstAssignment": "2026-12-27T09:32:38Z",
+  "priorHistoricalAExcluded": true,
+  "actualAActive": {
+    "dir": "A-visual1253",
+    "start": "2026-12-27T13:07:06.4325668Z",
+    "end": "2026-12-27T13:07:55.5336002Z",
+    "description": "A exact fresh placement-only visual38/38 accepted; activity counts",
+    "reportSha256": "ef5b674511218b5712cab0e60e5cf162a9e49719ffc6d597a57770f711835b80"
+  },
+  "actualTrials": [
+    {
+      "dir": "B-actual1253",
+      "start": "2026-12-27T13:02:42.0474318Z",
+      "end": "2026-12-27T13:02:51.5261293Z",
+      "description": "custody API refused before role",
+      "reportSha256": "2f3b869066529b2905e4e468b92157c9a8e2ecc207d1434c05850ada63ab26cc"
+    },
+    {
+      "dir": "B-retry1253",
+      "start": "2026-12-27T13:03:07.4312157Z",
+      "end": "2026-12-27T13:05:12.0983661Z",
+      "description": "old movement observer signature refused",
+      "reportSha256": "9f60f7f9ac8b51bd92553d87c649b343ce2675bf083e0f6666b3f85499ef5f5f"
+    },
+    {
+      "dir": "B-walkfix1253",
+      "start": "2026-12-27T13:05:56.4836346Z",
+      "end": "2026-12-27T13:06:29.6857470Z",
+      "description": "actual authoritative health refused, missing source diagnosis",
+      "reportSha256": "b8f4a03a0a6d57bcee643fe89a7e8c9a3387a5d7af63c5c0696c828cad1cce25"
+    },
+    {
+      "dir": "A-visual1253",
+      "start": "2026-12-27T13:07:06.4325668Z",
+      "end": "2026-12-27T13:07:55.5336002Z",
+      "description": "A exact fresh placement-only visual38/38 accepted; activity counts",
+      "reportSha256": "ef5b674511218b5712cab0e60e5cf162a9e49719ffc6d597a57770f711835b80"
+    },
+    {
+      "dir": "B-healthfix1254",
+      "start": "2026-12-27T13:10:23.6198776Z",
+      "end": "2026-12-27T13:10:55.5322456Z",
+      "description": "real health refused, absent compiled source",
+      "reportSha256": "42ede016bbbf5c6a5cb8cde97959e8a5aca56f9d4bf1156b71067a0dd5aafca8"
+    },
+    {
+      "dir": "B-private1258",
+      "start": "2026-12-27T13:21:31.7263252Z",
+      "end": "2026-12-27T13:22:49.6029200Z",
+      "description": "genuine role+32 visual accepted, workday absent after world Save",
+      "reportSha256": "4dd572b7059615aa9602eafbb2ce8f3cbf24c3eb3c4e9e0868d1cb1695deb0c1"
+    },
+    {
+      "dir": "B-repair1258",
+      "start": "2026-12-27T13:25:14.6519065Z",
+      "end": "2026-12-27T13:25:30.5941175Z",
+      "description": "genuine resident teacher Save/checksum, History large integer audit refused",
+      "reportSha256": "f917cd71bcec92ace588606af21cb29cd4fc3c5d9c9756fea234c9b39f97ef26"
+    },
+    {
+      "dir": "B-cold-final1258",
+      "start": "2026-12-27T13:26:42.9184969Z",
+      "end": "2026-12-27T13:26:57.2569501Z",
+      "description": "genuine exact stopped-origin cold completed",
+      "reportSha256": "3ba0644acf846b02d504553dfd6484461c659f1cd01091b51f2ac81809d7e3e1"
+    }
+  ],
+  "documentedPauseMillisecondsPrecision": [
+    {
+      "start": "2026-12-27T13:02:51.5261293Z",
+      "end": "2026-12-27T13:03:07.4312157Z",
+      "seconds": 15.905,
+      "reason": "actual corrective fix/blocked admission wait"
+    },
+    {
+      "start": "2026-12-27T13:05:12.0983661Z",
+      "end": "2026-12-27T13:05:56.4836346Z",
+      "seconds": 44.385,
+      "reason": "actual corrective fix/blocked admission wait"
+    },
+    {
+      "start": "2026-12-27T13:06:29.6857470Z",
+      "end": "2026-12-27T13:07:06.4325668Z",
+      "seconds": 36.747,
+      "reason": "wait before A starts"
+    },
+    {
+      "start": "2026-12-27T13:07:55.5336002Z",
+      "end": "2026-12-27T13:10:23.6198776Z",
+      "seconds": 148.086,
+      "reason": "remaining B source fix after active A closed"
+    },
+    {
+      "start": "2026-12-27T13:10:55.5322456Z",
+      "end": "2026-12-27T13:21:31.7263252Z",
+      "seconds": 636.194,
+      "reason": "actual corrective fix/blocked admission wait"
+    },
+    {
+      "start": "2026-12-27T13:22:49.6029200Z",
+      "end": "2026-12-27T13:25:14.6519065Z",
+      "seconds": 145.049,
+      "reason": "actual corrective fix/blocked admission wait"
+    },
+    {
+      "start": "2026-12-27T13:25:30.5941175Z",
+      "end": "2026-12-27T13:26:42.9184969Z",
+      "seconds": 72.324,
+      "reason": "actual corrective fix/blocked admission wait"
+    }
+  ],
+  "secondsExcluded": 1098.69,
+  "finalActualClose": "2026-12-27T13:26:57.2569501Z",
+  "publicationPending": true,
+  "archivedTrialFiles": [
+    {
+      "path": "B-actual1253-report.json",
+      "sha256": "2f3b869066529b2905e4e468b92157c9a8e2ecc207d1434c05850ada63ab26cc",
+      "bytes": 7165
+    },
+    {
+      "path": "B-actual1253-B-actual1253.log",
+      "sha256": "76447ccb513c403232032270401f62e8673c883e532c862412ac8459f82c48fa",
+      "bytes": 1422
+    },
+    {
+      "path": "B-retry1253-report.json",
+      "sha256": "9f60f7f9ac8b51bd92553d87c649b343ce2675bf083e0f6666b3f85499ef5f5f",
+      "bytes": 12545
+    },
+    {
+      "path": "B-retry1253-B-retry1253.log",
+      "sha256": "5a34e8c79e0ae07621d8ee5e9346c97210b7a184e50a4d2b9014985c83c33fbd",
+      "bytes": 3512
+    },
+    {
+      "path": "B-walkfix1253-report.json",
+      "sha256": "b8f4a03a0a6d57bcee643fe89a7e8c9a3387a5d7af63c5c0696c828cad1cce25",
+      "bytes": 10552
+    },
+    {
+      "path": "B-walkfix1253-B-walkfix1253.log",
+      "sha256": "2a1734d4f240d12f2fe42f86affbc682f204e6dafe9efb2cb2fe3ed263b9ac51",
+      "bytes": 1561
+    },
+    {
+      "path": "A-visual1253-report.json",
+      "sha256": "ef5b674511218b5712cab0e60e5cf162a9e49719ffc6d597a57770f711835b80",
+      "bytes": 93527
+    },
+    {
+      "path": "A-visual1253-A-visual1253.log",
+      "sha256": "ccbc53b0eb867327a42025284a95ff7f587b5704f78326b8ff4a57a5127bd2f2",
+      "bytes": 1590
+    },
+    {
+      "path": "B-healthfix1254-report.json",
+      "sha256": "42ede016bbbf5c6a5cb8cde97959e8a5aca56f9d4bf1156b71067a0dd5aafca8",
+      "bytes": 11006
+    },
+    {
+      "path": "B-healthfix1254-B-healthfix1254.log",
+      "sha256": "f1799a338235add4d98ee9c2ddc8bdc584d09195d87016ed3afc5fe6624d3d45",
+      "bytes": 1561
+    },
+    {
+      "path": "B-private1258-report.json",
+      "sha256": "4dd572b7059615aa9602eafbb2ce8f3cbf24c3eb3c4e9e0868d1cb1695deb0c1",
+      "bytes": 127359
+    },
+    {
+      "path": "B-private1258-B-private1258.log",
+      "sha256": "ac5e5426eb79908e46608085c4221c1bc290b14a507c0fbc85c2d4ee7d867e49",
+      "bytes": 1012
+    },
+    {
+      "path": "B-repair1258-report.json",
+      "sha256": "f917cd71bcec92ace588606af21cb29cd4fc3c5d9c9756fea234c9b39f97ef26",
+      "bytes": 6840
+    },
+    {
+      "path": "B-repair1258-B-repair1258.log",
+      "sha256": "adb4f7e4155d29594dd4cbda0e3471ccb883b1da1c3b8a75a3c71a995a606121",
+      "bytes": 588
+    },
+    {
+      "path": "B-cold-final1258-report.json",
+      "sha256": "3ba0644acf846b02d504553dfd6484461c659f1cd01091b51f2ac81809d7e3e1",
+      "bytes": 7491
+    },
+    {
+      "path": "B-cold-final1258-B-cold-final1258.log",
+      "sha256": "b7c6799ec76ed7f0660452f2d08e99617815ca172686eb64553555baab422a90",
+      "bytes": 521
+    }
+  ]
+}
