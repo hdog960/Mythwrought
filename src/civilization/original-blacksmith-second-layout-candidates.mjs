@@ -167,6 +167,34 @@ export const secondLayoutForgeCandidates=Object.freeze([
       19
     ],
     "stockPolicyRevision": "adventure:ad6:desert-blacksmith-medium2-workday-v1"
+  },
+  {
+    "canonicalId": "r3a:blacksmith:enchanted-forest:medium:2",
+    "producerId": "r3a:blacksmith:enchanted-forest:medium:2",
+    "sourceVersion": "96345f8a0d1e5a80e81122025aa5a9051178b6ac018a09e4c7f1121ff0929ad5",
+    "biome": "enchanted-forest",
+    "size": "medium",
+    "classification": "village",
+    "turns": 0,
+    "entrance": [
+      14,
+      2,
+      29
+    ],
+    "placementContractSha256": "edc2dd5a9d37a8cf40e30c17fd2eba5a63bf86b9a0d3c189305e00fa2098cf3b",
+    "layout": "cold-second",
+    "fingerprint": "9567e507",
+    "anvil": [
+      22,
+      2,
+      23
+    ],
+    "hearth": [
+      3,
+      2,
+      21
+    ],
+    "stockPolicyRevision": "adventure:ad6:enchanted-forest-blacksmith-medium2-workday-v1"
   }
 ].map(row=>Object.freeze({...row,entrance:Object.freeze(row.entrance),anvil:Object.freeze(row.anvil),hearth:Object.freeze(row.hearth)})));
 
