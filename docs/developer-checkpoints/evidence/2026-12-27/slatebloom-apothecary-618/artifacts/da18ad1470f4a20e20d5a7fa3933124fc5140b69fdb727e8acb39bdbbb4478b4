@@ -1,0 +1,444 @@
+{
+  "schema": "mythwrought.shop-warm-exterior-candidate.v1",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:3:0",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:potion-shop:mountain:small:02",
+    "sourceVersion": "b1f3be586f458b2ffa8314dbf27b83c3eb3da97471276acb05fdc36947a3ec1e",
+    "origin": [
+      2784,
+      12,
+      357
+    ],
+    "turns": 0
+  },
+  "sourceVersion": "b1f3be586f458b2ffa8314dbf27b83c3eb3da97471276acb05fdc36947a3ec1e",
+  "sourcePayloadSha256": "b1f3be586f458b2ffa8314dbf27b83c3eb3da97471276acb05fdc36947a3ec1e",
+  "pairSha256": "f7c2353746d8a2743caac9e58c8323fbee2db728f8e607fa82e54cc598cf0f19",
+  "nativeReportSha256": "d435464ec22568ebe29417ddf7f59a76367a215daa6eb5a9ecb42e3b56fb2268",
+  "manifestSha256": "f8812eb2bd0e7251a912188ee1607eb0f752425ce3909e8ca807704b1f9ba453",
+  "installed": true,
+  "verified": false,
+  "jobReady": false,
+  "admitted": false,
+  "candidateOnly": true,
+  "visualOnly": true,
+  "engine": {
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "saveLease": true,
+    "online": true
+  },
+  "offlineRecoveryVerified": false,
+  "workdayReplayed": false,
+  "saveInvoked": false,
+  "tradeInvoked": false,
+  "visualUnion": {
+    "ok": true,
+    "reason": "all-source-owners-reviewed",
+    "owners": [
+      "174,22",
+      "174,23",
+      "174,24",
+      "175,22",
+      "175,23",
+      "175,24",
+      "176,23",
+      "176,24"
+    ],
+    "covered": [
+      "174,22",
+      "174,23",
+      "174,24",
+      "175,22",
+      "175,23",
+      "175,24",
+      "176,23",
+      "176,24"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "complementary@2780,14,359",
+        "seat": [
+          2780,
+          14,
+          359
+        ],
+        "target": [
+          2808.5,
+          16,
+          380.5
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "174,22",
+          "174,23",
+          "174,24",
+          "175,22",
+          "175,23",
+          "175,24"
+        ],
+        "ineligible": [
+          "176,23",
+          "176,24"
+        ],
+        "offscreen": [],
+        "frame": 128
+      },
+      {
+        "label": "complementary@2833,13,405",
+        "seat": [
+          2833,
+          13,
+          405
+        ],
+        "target": [
+          2808.5,
+          16,
+          380.5
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "175,23",
+          "175,24",
+          "176,23",
+          "176,24"
+        ],
+        "ineligible": [
+          "174,22",
+          "174,23",
+          "174,24",
+          "175,22"
+        ],
+        "offscreen": [],
+        "frame": 204
+      }
+    ],
+    "captured": [
+      {
+        "label": "complementary@2780,14,359",
+        "seat": [
+          2780,
+          14,
+          359
+        ],
+        "target": [
+          2808.5,
+          16,
+          380.5
+        ],
+        "priorFrame": 0,
+        "frame": {
+          "frame": 128,
+          "camera": {
+            "eye": [
+              2780.5,
+              15.551601743,
+              359.5
+            ],
+            "forward": [
+              0.7999367911655525,
+              0.012570435289744384,
+              0.5999525933741645
+            ],
+            "right": [
+              -0.6000000000000001,
+              0,
+              0.7999999999999999
+            ],
+            "up": [
+              -0.010056348231795506,
+              0.9999209889569407,
+              -0.007542261173846631
+            ],
+            "aspect": 1.298474945533769,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 2780.5,
+            "z": 359.5,
+            "feet": 14.001601743,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": 0.9272952180016122,
+          "pitch": 0.012570766367942592,
+          "wanted": [
+            "173,22",
+            "173,21",
+            "172,22",
+            "174,22",
+            "173,23",
+            "172,21",
+            "174,21",
+            "172,23",
+            "174,23",
+            "173,20",
+            "171,22",
+            "175,22",
+            "173,24",
+            "172,20",
+            "174,20",
+            "171,21",
+            "175,21",
+            "171,23",
+            "175,23",
+            "172,24",
+            "174,24",
+            "171,20",
+            "175,20",
+            "171,24",
+            "175,24"
+          ],
+          "resident": [
+            "173,22",
+            "173,21",
+            "172,22",
+            "174,22",
+            "173,23",
+            "172,21",
+            "174,21",
+            "172,23",
+            "174,23",
+            "173,20",
+            "171,22",
+            "175,22",
+            "173,24",
+            "172,20",
+            "174,20",
+            "171,21",
+            "175,21",
+            "171,23",
+            "175,23",
+            "172,24",
+            "174,24",
+            "171,20",
+            "175,20",
+            "171,24",
+            "175,24"
+          ],
+          "pending": [],
+          "drawn": [
+            "173,22",
+            "174,22",
+            "173,23",
+            "174,21",
+            "174,23",
+            "175,22",
+            "173,24",
+            "175,21",
+            "175,23",
+            "174,24",
+            "175,24"
+          ],
+          "pack5Drawn": [
+            "2797,14,370/pack5:087/0/stepped-market-tray",
+            "2814,14,373/pack5:086/0/ledger-service"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": false,
+          "reason": "camera-selection",
+          "expected": [
+            "174,22",
+            "174,23",
+            "174,24",
+            "175,22",
+            "175,23",
+            "175,24"
+          ],
+          "offscreen": [],
+          "ineligible": [
+            "176,23",
+            "176,24"
+          ],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.00023991155588096343
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 128
+        },
+        "faults": [],
+        "imageName": "source-exterior-0.png",
+        "imageSha256": "ec9b0ef06e46044165d1b3ddef48a76e9551b8f165f1ecdd27ac6a8f53d501c9",
+        "ready": true
+      },
+      {
+        "label": "complementary@2833,13,405",
+        "seat": [
+          2833,
+          13,
+          405
+        ],
+        "target": [
+          2808.5,
+          16,
+          380.5
+        ],
+        "priorFrame": 0,
+        "frame": {
+          "frame": 204,
+          "camera": {
+            "eye": [
+              2833.5,
+              14.551469247,
+              405.5
+            ],
+            "forward": [
+              -0.7065210072338158,
+              0.04069561001666777,
+              -0.7065210072338157
+            ],
+            "right": [
+              0.7071067811865475,
+              0,
+              -0.7071067811865476
+            ],
+            "up": [
+              0.02877614180730897,
+              0.9991715905315619,
+              0.028776141807308968
+            ],
+            "aspect": 1.298474945533769,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 2833.5,
+            "z": 405.5,
+            "feet": 13.001469247,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -2.356194490192345,
+          "pitch": 0.040706851284592296,
+          "wanted": [
+            "177,25",
+            "177,24",
+            "176,25",
+            "178,25",
+            "177,26",
+            "176,24",
+            "178,24",
+            "176,26",
+            "178,26",
+            "177,23",
+            "175,25",
+            "179,25",
+            "177,27",
+            "176,23",
+            "178,23",
+            "175,24",
+            "179,24",
+            "175,26",
+            "179,26",
+            "176,27",
+            "178,27",
+            "175,23",
+            "179,23",
+            "175,27",
+            "179,27"
+          ],
+          "resident": [
+            "175,23",
+            "175,24",
+            "177,25",
+            "177,24",
+            "176,25",
+            "178,25",
+            "177,26",
+            "176,24",
+            "178,24",
+            "176,26",
+            "178,26",
+            "177,23",
+            "175,25",
+            "179,25",
+            "177,27",
+            "176,23",
+            "178,23",
+            "179,24",
+            "175,26",
+            "179,26",
+            "176,27",
+            "178,27"
+          ],
+          "pending": [
+            "179,23",
+            "175,27",
+            "179,27"
+          ],
+          "drawn": [
+            "175,23",
+            "175,24",
+            "177,25",
+            "177,24",
+            "176,25",
+            "176,24",
+            "177,23",
+            "175,25",
+            "176,23"
+          ],
+          "pack5Drawn": [
+            "2814,14,373/pack5:086/0/ledger-service"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": false,
+          "reason": "camera-selection",
+          "expected": [
+            "175,23",
+            "175,24",
+            "176,23",
+            "176,24"
+          ],
+          "offscreen": [],
+          "ineligible": [
+            "174,22",
+            "174,23",
+            "174,24",
+            "175,22"
+          ],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.00024088416194004147
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 204
+        },
+        "faults": [],
+        "imageName": "source-exterior-1.png",
+        "imageSha256": "c808787820fbb141262119c727f27df889ed698aee14ee912edaff43a88b0d02",
+        "ready": true
+      }
+    ]
+  },
+  "imageReviewPending": true,
+  "wallSeconds": 6.589
+}

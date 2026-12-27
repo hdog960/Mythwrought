@@ -1,0 +1,201 @@
+{
+  "schema": "mythwrought.shop-warm-exterior-plan.v1",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:3:0",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:potion-shop:mountain:small:02",
+    "sourceVersion": "b1f3be586f458b2ffa8314dbf27b83c3eb3da97471276acb05fdc36947a3ec1e",
+    "origin": [
+      2784,
+      12,
+      357
+    ],
+    "turns": 0
+  },
+  "sourceVersion": "b1f3be586f458b2ffa8314dbf27b83c3eb3da97471276acb05fdc36947a3ec1e",
+  "sourcePayloadSha256": "b1f3be586f458b2ffa8314dbf27b83c3eb3da97471276acb05fdc36947a3ec1e",
+  "pairSha256": "f7c2353746d8a2743caac9e58c8323fbee2db728f8e607fa82e54cc598cf0f19",
+  "nativeReportSha256": "d435464ec22568ebe29417ddf7f59a76367a215daa6eb5a9ecb42e3b56fb2268",
+  "manifestSha256": "f8812eb2bd0e7251a912188ee1607eb0f752425ce3909e8ca807704b1f9ba453",
+  "aspect": 1.298474945533769,
+  "compositionPolicy": "whole-shell-margin-v1",
+  "coverageMode": "complete-union",
+  "owners": [
+    "174,22",
+    "174,23",
+    "174,24",
+    "175,22",
+    "175,23",
+    "175,24",
+    "176,23",
+    "176,24"
+  ],
+  "uncovered": [],
+  "views": [
+    {
+      "label": "complementary@2780,14,359",
+      "seat": [
+        2780,
+        14,
+        359
+      ],
+      "target": [
+        2808.5,
+        16,
+        380.5
+      ],
+      "countable": [
+        "174,22",
+        "174,23",
+        "174,24",
+        "175,22",
+        "175,23",
+        "175,24"
+      ],
+      "visible": [
+        "174,22",
+        "174,23",
+        "174,24",
+        "175,22",
+        "175,23",
+        "175,24",
+        "176,23",
+        "176,24"
+      ],
+      "ineligible": [
+        "176,23",
+        "176,24"
+      ],
+      "sight": {
+        "hits": 25,
+        "blocked": 0,
+        "misses": 1,
+        "bins": 26,
+        "ratio": 0.9615384615384616,
+        "occupancy": 0.3173124212878189,
+        "bounds": [
+          -0.5675369139546388,
+          0.5930002733326385,
+          -0.49808596565808166,
+          0.5955883250538864
+        ],
+        "behind": 0
+      },
+      "gap": 8,
+      "angle": 29,
+      "compositionEnvelope": {
+        "bounds": [
+          -0.5971591119880225,
+          0.6402048273731439,
+          -0.625688504155828,
+          0.7321131184776128
+        ],
+        "behind": 0,
+        "corners": 34696
+      }
+    },
+    {
+      "label": "complementary@2833,13,405",
+      "seat": [
+        2833,
+        13,
+        405
+      ],
+      "target": [
+        2808.5,
+        16,
+        380.5
+      ],
+      "countable": [
+        "175,23",
+        "175,24",
+        "176,23",
+        "176,24"
+      ],
+      "visible": [
+        "174,22",
+        "174,23",
+        "174,24",
+        "175,22",
+        "175,23",
+        "175,24",
+        "176,23",
+        "176,24"
+      ],
+      "ineligible": [
+        "174,22",
+        "174,23",
+        "174,24",
+        "175,22"
+      ],
+      "sight": {
+        "hits": 29,
+        "blocked": 0,
+        "misses": 0,
+        "bins": 29,
+        "ratio": 1,
+        "occupancy": 0.2923918814530706,
+        "bounds": [
+          -0.44312777399056597,
+          0.6848951773686697,
+          -0.36786182248688387,
+          0.6689677246451019
+        ],
+        "behind": 0
+      },
+      "gap": 8,
+      "angle": 6,
+      "compositionEnvelope": {
+        "bounds": [
+          -0.4655641934421787,
+          0.7236924466675907,
+          -0.47717557746209394,
+          0.8053246383670276
+        ],
+        "behind": 0,
+        "corners": 34696
+      }
+    }
+  ],
+  "complementaryShellFraming": [
+    {
+      "label": "complementary@2780,14,359",
+      "sight": {
+        "hits": 25,
+        "blocked": 0,
+        "misses": 1,
+        "bins": 26,
+        "ratio": 0.9615384615384616,
+        "occupancy": 0.3173124212878189,
+        "bounds": [
+          -0.5675369139546388,
+          0.5930002733326385,
+          -0.49808596565808166,
+          0.5955883250538864
+        ],
+        "behind": 0
+      }
+    },
+    {
+      "label": "complementary@2833,13,405",
+      "sight": {
+        "hits": 29,
+        "blocked": 0,
+        "misses": 0,
+        "bins": 29,
+        "ratio": 1,
+        "occupancy": 0.2923918814530706,
+        "bounds": [
+          -0.44312777399056597,
+          0.6848951773686697,
+          -0.36786182248688387,
+          0.6689677246451019
+        ],
+        "behind": 0
+      }
+    }
+  ]
+}
