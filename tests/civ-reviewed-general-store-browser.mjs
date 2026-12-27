@@ -1,3 +1,4 @@
+import {assertExactDispatchIdentity} from './helpers/civ-exact-dispatch-identity.mjs';
 import {installedBrowserDependency} from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import {shopExteriorArguments,validateShopWarmExteriorPlan,validateShopWarmExteriorSeats,captureShopWarmExterior} from '../tools/civilization/shop-warm-exterior-plan.mjs';
 // One real shopkeeper's or bookseller's day at a registered shop, in a detached build that its owner has already prepared.
@@ -35,7 +36,7 @@ import { assertPrestigeQualificationLaunch,recoverScopedSettlementFixture,armPre
 
 const [manifestSha256,pairPath,nativePath,outputArgument,...options]=process.argv.slice(2);
 assert(outputArgument&&/^[a-f0-9]{64}$/.test(manifestSha256),'Pass MANIFEST_SHA256 PAIR NATIVE_REPORT NEW_OUTPUT [--preflight] [--exterior-plan=FILE]');
-const {preflight,exteriorPlanPath}=shopExteriorArguments(options);
+const {preflight,exteriorPlanPath,exactIdentityPath,exactIdentitySha256}=shopExteriorArguments(options);
 const sha = value => createHash('sha256').update(typeof value === 'string' || Buffer.isBuffer(value) ? value : JSON.stringify(value)).digest('hex');
 const out = name => resolve(outputArgument, name);
 
@@ -61,6 +62,8 @@ assert.ok(entry?.sourceVersion === plot.sourceVersion && entry.settlements?.incl
   "This build has no registered " + classification + " catalog row for this pinned store");
 const blueprint = await catalog.loadBlueprint(plot.canonicalId, { settlement: classification, version: plot.sourceVersion });
 const { role } = await prepareReviewedGeneralStore(blueprint, plot.sourceVersion), ware = originalShopWares.find(row => row.policy === source.stockPolicyRevision).item;
+
+if(exactIdentityPath){const bytes=await readFile(exactIdentityPath);assert.equal(sha(bytes),exactIdentitySha256,'Changed exact identity pin');assertExactDispatchIdentity(JSON.parse(bytes),{plot,source,entry,classification,role,ware,pairBytes,nativeBytes});}
 
 // 2. What must physically stand there, and the real way in.
 const at = local => local.map((value, axis) => value + plot.origin[axis]), centre = ([x, feet, z]) => [x + .5, feet, z + .5];

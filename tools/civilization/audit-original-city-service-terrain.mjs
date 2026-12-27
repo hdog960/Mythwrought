@@ -24,7 +24,7 @@ import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
 import {hillRefusalOwner,nominateClearHillCenters} from './clear-hill-centers.mjs';
 import {sharedGatehouseGateSources} from '../../src/civilization/original-gatehouse-gate.mjs';
 import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement,isDesertManuscriptShop} from '../../src/civilization/original-general-store.mjs';
-import {planShiftAside,shopLotScreen,checkMountedShopSeats} from './workday-observer.mjs';
+import {planShiftAside,shopLotScreen,shopHillPoseScreen,checkMountedShopSeats} from './workday-observer.mjs';
 import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
 import {customerCourse} from './reviewed-general-store.mjs';
 import {smallForgeCandidates} from '../../src/civilization/original-blacksmith-workplace.mjs';
@@ -1328,13 +1328,23 @@ for (const canonicalId of ids) {
     const ironheather = exactGrainHill && canonicalId === 'r1:farm-barn:mountain:small:004' &&
       sourceVersion === '867c952b2cf12899de8e2bd7ce2fd25b5e661bbc9b39a3ef4d2d57086bba1181' &&
       width === 124 && depth === 62 && terrainCenter;
+    // Every authenticated shop uses the same exact swept-owner screen before
+    // the bounded parcel list is spent. Keep the independent existing guards.
+    const hillShopScreen=shopHillPoseScreen(contract,shopScreen);
+    const shopStockScreen=shopScreen&&(isRegisteredTownPetShop(generalSource)||generalSource?.key==="rimefin");
+    // If the actual caller restricts the stock base height, the unconstrained
+    // rank may see a different section. Defer this screen to the exact pose.
+    const hillMayRebase=fernharvest||exactTownLookout||
+      (exactSeedHill&&minBaseY!==undefined&&minBaseY===maxBaseY);
+    const hillRankScreen=forestTown||shopStockScreen||hillShopScreen&&!hillMayRebase ? pose=>
+      (forestTown&&rejectOutsideWindow(pose))||
+      (shopStockScreen&&(stockRowSpread(pose.origin)||distantStock(pose.origin)||frontOverflow(pose.origin)))||
+      (!hillMayRebase&&hillShopScreen?.(pose)) : undefined;
     const ranked=upper ? upper.hills(terrain) : ordinary && terrain && terrainReachFlag ?
       rankOrdinaryHillParcels(world, site, contract, terrain, {
         isReserved: outsideWindow, current, owners, queueRevision: ownerFiles?.queueRevision,
         ...((wideVault || stoneharrow || ironheather || fernharvest || exactSeedHill) && { limit: 192 }),
-        ...(forestTown && {screenPose: rejectOutsideWindow}),
-        ...((exactPotionMerchantHill||isDesertManuscriptShop(generalSource))&&shopScreen&&{screenPose:pose=>shopScreen({...pose,entrances:contract.entrances.map(e=>({...e,at:e.at.map((n,i)=>n+pose.origin[i])}))})}),
-        ...((isRegisteredTownPetShop(generalSource)||generalSource?.key==="rimefin")&&shopScreen&&{screenPose:pose=>stockRowSpread(pose.origin)||distantStock(pose.origin)||frontOverflow(pose.origin)||shopScreen({...pose,entrances:contract.entrances.map(e=>({...e,at:e.at.map((n,i)=>n+pose.origin[i])}))})}),
+        screenPose:hillRankScreen,
       }) : null;
     // Center the parcel on the requested survey point. A complete
     // crown can extend beyond the footprint. Ordering grants no clearance.
@@ -1466,6 +1476,14 @@ for (const canonicalId of ids) {
           ...(exactTownLookout&&{allowsBaseY:y=>(minBaseY===undefined||y>=minBaseY)&&(maxBaseY===undefined||y<=maxBaseY)&&canAlignRetreat(y)})});
         if(!selection){institutionHillRefusals.push({pose:{origin:[x0,ground.topY+1,z0],turns},reason:'no-authorized-bearing-base'});continue;}
         const pose={origin:[x0,selection.baseY,z0],turns},held=promising.length;
+        // Repeat the negative preflight at the real selected base before any
+        // brush/tree probes. Do not replace the mounted-seat rejection below.
+        const routeRefusal=hillShopScreen?.(pose);
+        if(routeRefusal){
+          firstSeatRefusal??={origin:pose.origin,turns:pose.turns,...routeRefusal};seatRefusals++;
+          institutionHillRefusals.push({pose,reason:'shop-route-window',routeRefusal});
+          continue;
+        }
         const repeated=probes=>{
           const held=excluded?.blocked(pose,contract.dimensions,probes) ??
             (probes === undefined ? protectedContacts?.blocked(pose) : undefined);

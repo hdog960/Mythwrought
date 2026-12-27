@@ -498,10 +498,22 @@ export function chooseMerchantHillBase({low,high}={}){
  const baseY=Math.max(low+1,high-4),padY=baseY-1;
  return high-padY<=5&&padY-low<=10?{baseY,padY,maxCut:Math.max(0,high-padY),maxFill:Math.max(0,padY-low)}:null;
 }
+// Existing Mountain/Temperate scope is unchanged. Forest is admitted only for an exact
+// registered Village potion merchant with the stock north public lane at turn zero.
+export function supportsOrdinaryMerchantHillSource(site,source,turns){
+ if(!source||site?.classification!=='village'||site.biome!==source.biome)return false;
+ if(['mountain','temperate'].includes(source.biome))return true;
+ if(source.biome!=='enchanted-forest'||turns!==0)return false;
+ const row=generalStoreSources.find(r=>r.canonicalId===source.canonicalId&&r.sourceVersion===source.sourceVersion&&r.placementSha256===source.placementSha256);
+ if(!row||row.biome!==site.biome||row.category!=='potion-shop'||(row.settlement??'village')!=='village'||(row.occupation??'shopkeeper')!=='shopkeeper')return false;
+ const doors=row.paired?.entrances;
+ return Array.isArray(doors)&&[1,2].includes(doors.length)&&doors.every(d=>d.road===true&&d.facing==='north'&&d.at?.length===3&&d.at.every(Number.isSafeInteger))&&
+   (doors.length===1||doors[0].at[1]===doors[1].at[1]&&doors[0].at[2]===doors[1].at[2]&&Math.abs(doors[0].at[0]-doors[1].at[0])===1);
+}
 const merchantIssued=new WeakMap();
 export async function prepareOrdinaryMerchantHill(world,input){
  const {site,blueprint,contract}=input??{},source=generalStoreSources.find(s=>s.canonicalId===blueprint?.id&&s.sourceVersion===contract?.sourceVersion);
- if(!source||!['mountain','temperate'].includes(source.biome)||site?.classification!=='village'||site.biome!==source.biome||!await prepareReviewedGeneralStore(blueprint,source.sourceVersion))return fail('unverified-original-merchant-source');
+ if(!supportsOrdinaryMerchantHillSource(site,source,input?.pose?.turns)||!await prepareReviewedGeneralStore(blueprint,source.sourceVersion))return fail('unverified-original-merchant-source');
  const bytes=js(contract),hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(bytes)))].map(v=>v.toString(16).padStart(2,'0')).join('');
  if(hash!==source.placementSha256||bytes!==js(contract)||input.exteriorGrade!==undefined)return fail('unverified-original-merchant-contract');
  const outcome=prepareHill(world,input,true,source);if(!outcome.ok)return outcome;

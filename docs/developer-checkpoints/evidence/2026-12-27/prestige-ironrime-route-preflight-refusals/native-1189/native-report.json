@@ -1,0 +1,341 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1189,
+    "snapshotSha256": "2179e0ba7ff09f22ed4c1f80057158e47514c9e44ffc4babbe562f6ef95ad2ae",
+    "archiveSha256": "602bea7bab4cf685a6b5dfb2805bea74f0fb8d01815d8277a6e587023a1713bd"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1775983142:4:0",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      3456,
+      13,
+      418
+    ],
+    "radius": 16,
+    "minY": 8,
+    "maxY": 12,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      272
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 96,
+  "terrainCenter": [
+    3456,
+    418
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:butcher:snow:small:04",
+      "sourceVersion": "829f00ad6361a4aa48df408a55c4b4add92aedd4432e3688be32204450ed8bfb",
+      "role": "commerce",
+      "state": "terrain-refusal",
+      "reason": "no-hill-fit",
+      "terrainSurvey": {
+        "flat": {
+          "reason": "no-complete-dry-bearing",
+          "center": [
+            3456,
+            418
+          ],
+          "reach": 96,
+          "distance": 96,
+          "dimensions": [
+            46,
+            47,
+            94
+          ],
+          "margin": 1,
+          "orientations": [
+            0
+          ],
+          "windows": 13007,
+          "dry": 0,
+          "reserved": 0,
+          "best": {
+            "left": 3428,
+            "front": 352,
+            "width": 48,
+            "depth": 96,
+            "absent": 267,
+            "first": {
+              "x": 3435,
+              "z": 355,
+              "kind": "noBearing"
+            },
+            "counts": {
+              "offBiome": 0,
+              "noBearing": 267,
+              "water": 0
+            }
+          }
+        },
+        "hill": {
+          "entered": true,
+          "startedMs": 12218,
+          "deadlineMs": 90000,
+          "parcels": 12,
+          "rank": {
+            "candidates": 828,
+            "refusals": {
+              "landmark": 12871,
+              "reservedOrWet": 0,
+              "bearing": 112,
+              "road": 13,
+              "owned": 0
+            }
+          }
+        }
+      },
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              3481,
+              8,
+              364
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at 3496,12,454",
+          "at": [
+            3493,
+            14,
+            455
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              3469,
+              9,
+              365
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at 3496,12,454",
+          "at": [
+            3493,
+            14,
+            455
+          ],
+          "reused": true
+        },
+        {
+          "pose": {
+            "origin": [
+              3429,
+              9,
+              334
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at 3434,5,339",
+          "at": [
+            3432,
+            11,
+            339
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              3477,
+              9,
+              364
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at 3496,12,454",
+          "at": [
+            3493,
+            14,
+            455
+          ],
+          "reused": true
+        },
+        {
+          "pose": {
+            "origin": [
+              3473,
+              9,
+              364
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at 3496,12,454",
+          "at": [
+            3493,
+            14,
+            455
+          ],
+          "reused": true
+        },
+        {
+          "pose": {
+            "origin": [
+              3429,
+              10,
+              389
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            3475,
+            8,
+            451
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              3433,
+              10,
+              373
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            3475,
+            8,
+            451
+          ],
+          "reused": true
+        },
+        {
+          "pose": {
+            "origin": [
+              3455,
+              9,
+              365
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            3475,
+            8,
+            451
+          ],
+          "reused": true
+        },
+        {
+          "pose": {
+            "origin": [
+              3420,
+              10,
+              377
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            3420,
+            9,
+            456
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              3430,
+              10,
+              361
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            3475,
+            8,
+            451
+          ],
+          "reused": true
+        },
+        {
+          "pose": {
+            "origin": [
+              3427,
+              9,
+              349
+            ],
+            "turns": 0
+          },
+          "reason": "no-projected-native-fit",
+          "refusals": {
+            "shop-route-window": 1,
+            "different-hill-pose": 8
+          }
+        },
+        {
+          "pose": {
+            "origin": [
+              3413,
+              9,
+              325
+            ],
+            "turns": 0
+          },
+          "reason": "Snow candidate intersects protected or unreviewed terrain (district-feature) at 3434,5,339",
+          "at": [
+            3432,
+            11,
+            339
+          ],
+          "reused": true
+        }
+      ],
+      "seatRefusals": 1,
+      "firstSeatRefusal": {
+        "origin": [
+          3427,
+          9,
+          349
+        ],
+        "turns": 0,
+        "job": "ironrime:butcher",
+        "counter": [
+          3436,
+          11,
+          364
+        ],
+        "owners": [
+          "216,22",
+          "215,22",
+          "214,22"
+        ],
+        "rejected": {
+          "unprotected:216,22": 10
+        }
+      }
+    }
+  ],
+  "worldMilliseconds": 5170,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 32982
+}

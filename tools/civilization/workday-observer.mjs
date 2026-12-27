@@ -118,6 +118,18 @@ export function shopLotScreen(blueprint,contract){
   };
 }
 
+// Reuse the authenticated source screen at the stock hill nomination pose.
+// This only excludes a residency-impossible pose; mounted floor, actual road,
+// paid service and continuous stock workday observation remain mandatory.
+export function shopHillPoseScreen(contract,shopScreen){
+  if(!shopScreen)return;
+  const [width,,depth]=contract.dimensions;
+  return pose=>{
+    const at=tradePlacementTransform({extents:{x:width,z:depth}},pose);
+    return shopScreen({...pose,entrances:contract.entrances.map(e=>({...e,at:at(e.at)}))});
+  };
+}
+
 export function checkMountedShopSeats(world,{route,publicCell},role,door){
   // Only the interior is fixed at this step. Any walk that could reach the
   // future road must wait for the mandatory reopened, paved-world check.
