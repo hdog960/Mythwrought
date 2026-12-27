@@ -23,7 +23,9 @@ const distance = (a, b) => a.reduce((steps, n, i) => steps + Math.abs(n - b[i]),
 test('Bread is a single inventory item, limited to independently stocked village bakeries', () => {
   assert.ok(villageBakeries.length);
   assert.deepEqual(privateInventoryItems.filter(item => item.id === itemId), [{ id: itemId, name: 'Bread', stackMax: 16 }]);
-  assert.deepEqual(originalShopWares.filter(ware => ware.item.id === itemId || ware.recurringLot), villageBakeryWares);
+  // Other approved merchants also have recurring workdays; Bread and bakery source policies remain exclusive.
+  const bakerySources = new Set(villageBakeries.map(row => row.canonicalId));
+  assert.deepEqual(originalShopWares.filter(ware => ware.item.id === itemId || bakerySources.has(ware.canonicalId)), villageBakeryWares);
   assert.equal(new Set(villageBakeryWares.map(ware => ware.policy)).size, villageBakeries.length);
   assert.equal(new Set(villageBakeryWares.map(ware => ware.canonicalId)).size, villageBakeries.length);
   for (const ware of villageButcherWares) {

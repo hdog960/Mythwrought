@@ -354,6 +354,11 @@ export function verifyVillageBakerySite({ native, pair, manifest, report, ledger
       '3fad55285b78961065e6adffb278f633c90b4694aae16f025321dcf01f0c7b32', // #559 seed 27611
       'b073add69c0976d617ae55b71fd5373b3f868d9ba3cf8f860de40f52ed2d39b6', // #560 seed 27051
     ].includes(hashes.report), 'Unpublished prior bakery runner report');
+  } else if (run.runnerSha256 === '4b6c33e26d7e92d9493d2b4b8b374971915769e5d490eb65938cf14483a24e31') {
+    // Exact admitted-candidate launcher adds scope-only ecology and the actual
+    // foreground visual union. Keep native, service, ledger, cold and image checks.
+    assert.equal(row.key, 'honeygrain');
+    assert.equal(hashes.report, '82daf2c4dac3fdf0a7f33a8faed916085f706156393d2660ec8178a817caa2a6', 'Unreviewed scoped bakery runner report');
   } else if (run.runnerSha256 !== sha(readCode('tests/civ-village-bakery-browser.mjs'))) {
     // The first two installed runs used level travel and a shorter boot timeout.
     assert.ok(['dunemillet', 'honeybrook'].includes(row.key));

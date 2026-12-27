@@ -1,0 +1,151 @@
+{
+  "schema": "mythwrought.verified-village-bakery-job-site.v1",
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "candidateOnly": true,
+  "admitted": false,
+  "cataloged": false,
+  "independentPixelCredit": false,
+  "source": "r2:bakery:temperate:medium:01",
+  "version": "2bea797aa4d164191c3fd4aad813cdc1cef6153416bb0527a33bd5f7433d62fd",
+  "contract": "aae5a632dfe7d99e647091842b1cdba205c09e99f103428567612a2356ceef18",
+  "placementContractSha256": "aae5a632dfe7d99e647091842b1cdba205c09e99f103428567612a2356ceef18",
+  "building": "Honeygrain Five-Court Bakehouse",
+  "occupation": "baker",
+  "worker": "civ:surface-v1:24198:-6:-1:honeygrain:baker",
+  "scope": {
+    "site": "civ:surface-v1:24198:-6:-1",
+    "seed": 24198,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:bakery:temperate:medium:01",
+    "sourceVersion": "2bea797aa4d164191c3fd4aad813cdc1cef6153416bb0527a33bd5f7433d62fd",
+    "origin": [
+      -4298,
+      7,
+      -316
+    ],
+    "turns": 0
+  },
+  "name": "Meadowacre",
+  "origin": [
+    -4298,
+    7,
+    -316
+  ],
+  "fixtures": [
+    {
+      "asset": "pack5:087",
+      "at": [
+        28,
+        2,
+        13
+      ],
+      "orientation": 0,
+      "variant": "stepped-market-tray"
+    },
+    {
+      "at": [
+        35,
+        2,
+        13
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "asset": "pack5:086",
+      "at": [
+        10,
+        2,
+        20
+      ],
+      "orientation": 0,
+      "variant": "ledger-service"
+    },
+    {
+      "at": [
+        29,
+        2,
+        32
+      ],
+      "numericId": 171,
+      "orientation": 0
+    },
+    {
+      "at": [
+        55,
+        2,
+        41
+      ],
+      "numericId": 177,
+      "orientation": 0
+    },
+    {
+      "at": [
+        37,
+        2,
+        49
+      ],
+      "numericId": 170,
+      "orientation": 0
+    }
+  ],
+  "stockPolicyRevision": "adventure:ad6:honeygrain-bread-workday-v1",
+  "itemId": "artifice:material:bread",
+  "itemName": "Bread",
+  "prices": {
+    "buy": 120,
+    "sell": 80
+  },
+  "capacity": 8,
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 1,
+    "revision": 5,
+    "lastSupplyCycle": 2
+  },
+  "inventory": {
+    "artifice:material:bread": 1
+  },
+  "cycles": {
+    "first": 1,
+    "next": 2
+  },
+  "reportSha256": "15524549c48e468cba39bbce0ce2bf1a9d2e79b2f7141ac0f415e619625b80bd",
+  "nativeReportSha256": "4ea1d6dae7588056749b22ce845bec0b810ae5f8e4e9bcfe7ad0a939af2af4b8",
+  "nativePairSha256": "214ee56acf3cdafe3ee543ff72a1fb79580468961a1fe1f0ce1f13f6c70236b4",
+  "pairSha256": "214ee56acf3cdafe3ee543ff72a1fb79580468961a1fe1f0ce1f13f6c70236b4",
+  "manifestSha256": "75a382b1c1b9d183dcab77dba7682787d153a7df246929324b4175507bd2054c",
+  "ledgerSha256": "5990477ebd7b51ad09dd961b551fbbf438fa0a88beed12ae443a174dc357d589",
+  "workdaySha256": "6d5ebda92646dccc26b75a8e0ab40fffbdc674b4328c06a3e2b93b4b613426a9",
+  "pins": {
+    "native": "4ea1d6dae7588056749b22ce845bec0b810ae5f8e4e9bcfe7ad0a939af2af4b8",
+    "pair": "214ee56acf3cdafe3ee543ff72a1fb79580468961a1fe1f0ce1f13f6c70236b4",
+    "manifest": "75a382b1c1b9d183dcab77dba7682787d153a7df246929324b4175507bd2054c",
+    "report": "15524549c48e468cba39bbce0ce2bf1a9d2e79b2f7141ac0f415e619625b80bd",
+    "ledger": "5990477ebd7b51ad09dd961b551fbbf438fa0a88beed12ae443a174dc357d589",
+    "workday": "6d5ebda92646dccc26b75a8e0ab40fffbdc674b4328c06a3e2b93b4b613426a9",
+    "coldLedger": "5990477ebd7b51ad09dd961b551fbbf438fa0a88beed12ae443a174dc357d589",
+    "coldWorkday": "6d5ebda92646dccc26b75a8e0ab40fffbdc674b4328c06a3e2b93b4b613426a9",
+    "visitAudit": "6ff5cb55a9f422dbff76cffe5f28199b33a8f85128950e8cdf353618edf124a1",
+    "runner": "bd49985d3c99f965a247481430e1b108166f1e949e89c152e3f33b3d529d1772",
+    "counter": "a9f932e2e915cb17f71feddfc18114a8add317986cc9f100ed1c881b639c9783",
+    "coldCounter": "934f387cf58ce2da0b89bc285b282909a8ee72d2b2e04023dccec9ab90af4c97"
+  },
+  "screenshots": {
+    "front.png": "ec965fa56caeb4ba1dc3f7bc47eb205b187fc9e84239569823a828080bd059ba",
+    "counter.png": "a9f932e2e915cb17f71feddfc18114a8add317986cc9f100ed1c881b639c9783",
+    "buy-quote.png": "1e1b4c6199821c9b6a6858b10960dda2f97a8f9b7d4c4ff4f9a6b4d3ae236e1c",
+    "sell-quote.png": "7bd77b1ffaa79b4f2ef40c34222fc178e9b58c7dcf61a528d3457ee9462ba6c4",
+    "trade.png": "74f9d5ee59021658855e6dda64b9d3405aaa0dd7dabbea89ac43c8d95d8fdf4f",
+    "restocked.png": "788ef546e4916c9c2c48160818353ebbb5031d4e8b15a7614d348f4fd29acdfd",
+    "saved.png": "b2cf9abd4b3235b157f6d201b125007319bff1af5b34ba5fd5ab76a1d73be15e",
+    "cold-counter.png": "934f387cf58ce2da0b89bc285b282909a8ee72d2b2e04023dccec9ab90af4c97"
+  },
+  "wallSeconds": 975.5,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2
+}
