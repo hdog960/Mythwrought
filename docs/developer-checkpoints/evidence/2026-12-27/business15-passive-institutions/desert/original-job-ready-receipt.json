@@ -1,0 +1,328 @@
+{
+  "schema": "mythwrought.business-pool-15.public-access.v1",
+  "id": "r4:arcane-academy:desert:small:01",
+  "version": "fd77cc595023a6f8b5a1e05dbbffe4cb40bdcc0945adb76b60c5678395ffa57a",
+  "workerFree": true,
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "ownerReview": {
+    "queueRevision": 1123,
+    "snapshotSha256": "d7fbf93d290cf34cea614e6651789b718400efa1d55300d099ce91f9e5722c24",
+    "archiveSha256": "e61fd2d2f947e209c79d3858e2763742362990282e5760636ecec89694922b4f",
+    "geometrySha256": "9da9fff1e20dfb030c79965bc1a2738fd2cc2f6d3cb77ac306638c861bd95161",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "agent": "Business Pool 15",
+  "job": "Academy access through the original open hinged entrance. The two authored fixtures are inactive. No NPC service, exercise, trade or restocking requirement is present in this version.",
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "lecture-hall",
+      "study-chamber",
+      "volcanic-script-laboratory",
+      "sandsong-geomancy-room",
+      "cinder-entry-hall",
+      "sun-ward-notation-chamber"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          34,
+          2,
+          26
+        ],
+        "role": "fixture",
+        "asset": "pack4:058",
+        "facing": "north",
+        "feature": "unapproved-bench"
+      },
+      {
+        "at": [
+          45,
+          2,
+          39
+        ],
+        "role": "fixture",
+        "asset": "pack4:059",
+        "facing": "north",
+        "feature": "unapproved-scribe-table"
+      }
+    ],
+    "gate": [
+      -4218,
+      10,
+      5021
+    ]
+  },
+  "features": [
+    {
+      "kind": "visitor-bench",
+      "at": [
+        34,
+        2,
+        26
+      ],
+      "dependency": "pack4:058",
+      "active": false
+    },
+    {
+      "kind": "work-table",
+      "at": [
+        45,
+        2,
+        39
+      ],
+      "dependency": "pack4:059",
+      "active": false
+    }
+  ],
+  "sourceName": "Ashsong Cinderglass Rune Hall",
+  "privateQualification": {
+    "warm": {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:181:-6:6",
+      "seed": 181,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "46905e292c4d7e140958a8a4fc19eb05f0e28c69fce9959492a4a6ae686d7c97",
+      "pavedStageSha256": "80483647d316d6f4061b920b8a9cd61dd0b802ff64e1c76aa6f8e6c32d74855d"
+    },
+    "cold": {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:181:-6:6",
+      "seed": 181,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "46905e292c4d7e140958a8a4fc19eb05f0e28c69fce9959492a4a6ae686d7c97",
+      "pavedStageSha256": "80483647d316d6f4061b920b8a9cd61dd0b802ff64e1c76aa6f8e6c32d74855d"
+    }
+  },
+  "nativeBase": "b375dd086daf49127e36a24e5e2f19991eb67965",
+  "base": "5e93da2072c532922f231c4956b704b7ba4a9a7f",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "1bd5b1bfac1ad22478ede40775ed1d6bf0899061fbe1e5ff0169dbf74bae711a",
+  "scope": {
+    "site": "civ:surface-v1:181:-6:6",
+    "seed": 181,
+    "generator": "mythwrought-world-ascension-v120",
+    "biome": "desert",
+    "classification": "village",
+    "origin": [
+      -4247,
+      8,
+      5020
+    ],
+    "turns": 0,
+    "placementSha256": "46905e292c4d7e140958a8a4fc19eb05f0e28c69fce9959492a4a6ae686d7c97",
+    "pavingSha256": "80483647d316d6f4061b920b8a9cd61dd0b802ff64e1c76aa6f8e6c32d74855d",
+    "baselineSha256": "8c9a36c94ea739f29cd9f3c64d23ba0038a5733fdbb64a99c4b4110a261622fe",
+    "runtimeDependenciesSha256": "1a18863a7d9db8eb5367fb932b37809f4e0ab62f71c51be3a58ba860d718c3ec"
+  },
+  "reportSha256": "37c7a3fa3fa0b0569c12de5124835d501ccb477590aad99b22947bbcaf5fbff5",
+  "nativePairSha256": "6dda05899fd7262b94433a69b70c1cc8dd005d3b6413f0b6d1bc0caa151c496b",
+  "nativeReportSha256": "6ae1f09ae913b0166c841e83f0e14a913b52bb7dc565197ca40a8c0d3bb56b99",
+  "manifestSha256": "1a18863a7d9db8eb5367fb932b37809f4e0ab62f71c51be3a58ba860d718c3ec",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "pavedWalkSha256": "f384a9c0186b6a6fc68db8c4d40fc3929b9abd324aaddf202d8ba4a4b68e3b49",
+  "auditSha256": "7280f63a23058abbd090d1ae19b9a51fa58f13556dbd09713cbea4631e3be464",
+  "visualUnionProofSha256": "2de01ff8155ed784d3b56e6cabdab4b5abbdb215bb0decd6b7b0662f302c215d",
+  "installed": {
+    "publicAccess": [
+      {
+        "kind": "lecture-hall",
+        "index": 33,
+        "at": [
+          -4232.5,
+          10,
+          5040.5
+        ]
+      },
+      {
+        "kind": "volcanic-script-laboratory",
+        "index": 61,
+        "at": [
+          -4229.5,
+          10,
+          5065.5
+        ]
+      },
+      {
+        "kind": "sun-ward-notation-chamber",
+        "index": 83,
+        "at": [
+          -4217.5,
+          10,
+          5055.5
+        ]
+      },
+      {
+        "kind": "work-table",
+        "index": 102,
+        "at": [
+          -4201.5,
+          10,
+          5058.5
+        ]
+      },
+      {
+        "kind": "sandsong-geomancy-room",
+        "index": 114,
+        "at": [
+          -4198.5,
+          10,
+          5067.5
+        ]
+      },
+      {
+        "kind": "study-chamber",
+        "index": 139,
+        "at": [
+          -4199.5,
+          10,
+          5043.5
+        ]
+      },
+      {
+        "kind": "visitor-bench",
+        "index": 154,
+        "at": [
+          -4212.5,
+          10,
+          5045.5
+        ]
+      },
+      {
+        "kind": "cinder-entry-hall",
+        "index": 176,
+        "at": [
+          -4217.5,
+          10,
+          5028.5
+        ]
+      },
+      {
+        "kind": "inside",
+        "index": 182,
+        "at": [
+          -4217.5,
+          10,
+          5022.5
+        ]
+      }
+    ],
+    "walkedRoomStops": 183,
+    "wholeExteriorActualOwners": [
+      "-262,314",
+      "-262,315",
+      "-262,316",
+      "-262,317",
+      "-263,314",
+      "-263,315",
+      "-263,316",
+      "-263,317",
+      "-264,313",
+      "-264,314",
+      "-264,315",
+      "-264,316",
+      "-264,317",
+      "-265,314",
+      "-265,315",
+      "-265,316",
+      "-265,317",
+      "-266,314",
+      "-266,315",
+      "-266,316",
+      "-266,317"
+    ],
+    "walk": "Continuous W input from first paver through north door and back",
+    "legs": [
+      9,
+      9
+    ],
+    "positioning": "Separate grounded exterior cameras, paver start and cold hall. No repositioning during the crossings or room circuit.",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "preset": "economy",
+    "stockSave": "World edits verified and saved",
+    "cold": "ECONNREFUSED",
+    "owners": [
+      "-262,314",
+      "-262,315",
+      "-262,316",
+      "-262,317",
+      "-263,314",
+      "-263,315",
+      "-263,316",
+      "-263,317",
+      "-264,313",
+      "-264,314",
+      "-264,315",
+      "-264,316",
+      "-264,317",
+      "-265,314",
+      "-265,315",
+      "-265,316",
+      "-265,317",
+      "-266,314",
+      "-266,315",
+      "-266,316",
+      "-266,317"
+    ],
+    "elapsedMs": {
+      "installed": 23380,
+      "warm": 41712,
+      "exterior": 63010,
+      "occupancy": 65263,
+      "interior": 68669,
+      "rooms": 119814,
+      "returned": 123422,
+      "saved": 127481,
+      "groundedColdHall": 219930,
+      "cold": 235368
+    }
+  },
+  "settlementName": "Dunestead",
+  "fixtures": [
+    {
+      "at": [
+        -4213,
+        10,
+        5046
+      ],
+      "role": "fixture",
+      "manual": true,
+      "id": 171
+    },
+    {
+      "at": [
+        -4202,
+        10,
+        5059
+      ],
+      "role": "fixture",
+      "manual": true,
+      "id": 172
+    }
+  ],
+  "runnerSha256": "fcbce3528fd8ef85ff1cd6cc9f63cf97eb67a399744f8a54feaf19065c3882f8",
+  "screenshots": {
+    "exterior.png": "3e5d5587c8ae9fa31fa6a98e6d541265d4af3f0bdf4c8b2a3751b5afee54259a",
+    "exterior-2.png": "9acccc8e4b194605024e04eb08b0874fc1e4e03e3870c2154482e30e434a2129",
+    "exterior-3.png": "4aca134ae8e6d8966bd2e6fe093f1d0dafec34656d9f83b5f9972957ec95c59d",
+    "interior.png": "d24ecc77a6182b523fbe9b354a202c706e3adf2115877c95346a299e602c5c7d",
+    "cold-hall.png": "b5f0d2c360556ae30f5f7107ce35269550105159b40b7831cd004c24b7255cd3",
+    "settings-save.png": "306af9a729ca9988a5d0f81569228130acab79abf5b2f5d220485e84d87fc51d"
+  },
+  "pavedWalkFrames": 257,
+  "physicalCells": 9076,
+  "verificationScope": "Private function review only. No catalog or site-count decision."
+}

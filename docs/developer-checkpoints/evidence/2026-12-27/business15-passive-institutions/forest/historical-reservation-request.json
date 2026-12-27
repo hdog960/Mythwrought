@@ -1,0 +1,912 @@
+{
+  "head": "b375dd086daf49127e36a24e5e2f19991eb67965",
+  "registry": 596,
+  "ownerObservation": 1123,
+  "requestedCurrentReview": 1132,
+  "requiresLiveRecheck": true,
+  "installed": false,
+  "proposals": [
+    {
+      "head": "b375dd086daf49127e36a24e5e2f19991eb67965",
+      "sourceId": "r4:magical-research-institute:enchanted-forest:small:01",
+      "sourceVersion": "7be3b853f86e8ba0973061dbc898661ee63021c81cbe113e5f4e0d547e17bf74",
+      "sourceExport": "getMasterWave5RemainingApertureRepairs",
+      "name": "Feybrook Luminous Spore Annex",
+      "contractSha256": "e6acb4c04fbb5446dd6b9836d3ab467416dd21e20f9858bd584c76ac87d31c3c",
+      "siteName": "Rowanbrook",
+      "scope": {
+        "site": "civ:surface-v1:27070:-1:2",
+        "seed": 27070,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "biome": "enchanted-forest",
+      "classification": "village",
+      "origin": [
+        -444,
+        7,
+        1837
+      ],
+      "turns": 0,
+      "dimensions": [
+        57,
+        19,
+        56
+      ],
+      "halfOpenXZ": [
+        -444,
+        1837,
+        -387,
+        1893
+      ],
+      "entry": [
+        -416,
+        9,
+        1838
+      ],
+      "panels": [
+        [
+          -416,
+          9,
+          1838
+        ],
+        [
+          -416,
+          10,
+          1838
+        ],
+        [
+          -420,
+          9,
+          1854
+        ],
+        [
+          -420,
+          10,
+          1854
+        ]
+      ],
+      "beforeSha256": "0b1a83a0f5d60e645a6ad582e6a139ef254aff68a50e2ebf496e1cb345bc7f5d",
+      "placementSha256": "af1d35ae99a45ae1a6bdfbdd3728ab95a99d7af145fef6b8551f3525874d701a",
+      "pavingSha256": "1a8d124e02abfa4f13d51c5cc7af784d0be82e1b52ac2e7556f6fdb57e9ff1f8",
+      "pairSha256": "924ccb6d39c453b4e2afad7607148c77ea356581bdf321234b7dd5bfcfd7271d",
+      "nativeSha256": "3a5a701022b37b2020e4e753c374287029b3ddd4f979c99f7d42ab1eda50cc37",
+      "pavedWalkSha256": "d85bd0ef241fb6ddfa7a0ade3c2660de399d1fc6e8fb28a59472c3acd1bb7fe5",
+      "pavingEdits": [
+        {
+          "at": [
+            -417,
+            8,
+            1833
+          ],
+          "prior": 403,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            -418,
+            8,
+            1833
+          ],
+          "prior": 403,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            -419,
+            8,
+            1833
+          ],
+          "prior": 403,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        }
+      ],
+      "fullRoadCourse": [
+        [
+          -416,
+          8,
+          1833
+        ],
+        [
+          -417,
+          9,
+          1833
+        ],
+        [
+          -418,
+          9,
+          1833
+        ],
+        [
+          -419,
+          9,
+          1833
+        ],
+        [
+          -420,
+          9,
+          1833
+        ]
+      ],
+      "approachFeet": [
+        [
+          -416,
+          8,
+          1833
+        ],
+        [
+          -416,
+          8,
+          1833
+        ],
+        [
+          -416,
+          8,
+          1834
+        ],
+        [
+          -416,
+          8,
+          1835
+        ],
+        [
+          -416,
+          7,
+          1836
+        ],
+        [
+          -416,
+          8,
+          1837
+        ],
+        [
+          -416,
+          9,
+          1838
+        ],
+        [
+          -416,
+          9,
+          1839
+        ]
+      ],
+      "nativeWalkFeet": [
+        [
+          -416.5,
+          8.93017578125,
+          1833.5
+        ],
+        [
+          -415.5,
+          8,
+          1833.5
+        ],
+        [
+          -415.4,
+          8,
+          1833.5
+        ],
+        [
+          -415.4,
+          8,
+          1834.5
+        ],
+        [
+          -415.4,
+          8,
+          1835.5
+        ],
+        [
+          -415.4,
+          7,
+          1836.5
+        ],
+        [
+          -415.4,
+          8,
+          1837.5
+        ],
+        [
+          -415.4,
+          9,
+          1838.5
+        ],
+        [
+          -415.5,
+          9,
+          1839.5
+        ]
+      ],
+      "allRoadAndAccessXZ": [
+        [
+          -417,
+          1833
+        ],
+        [
+          -418,
+          1833
+        ],
+        [
+          -419,
+          1833
+        ],
+        [
+          -416,
+          1833
+        ],
+        [
+          -420,
+          1833
+        ],
+        [
+          -416,
+          1834
+        ],
+        [
+          -416,
+          1835
+        ],
+        [
+          -416,
+          1836
+        ],
+        [
+          -416,
+          1837
+        ],
+        [
+          -416,
+          1838
+        ],
+        [
+          -416,
+          1839
+        ]
+      ],
+      "nativeGeometry": {
+        "owner": "r4:magical-research-institute:enchanted-forest:small:01",
+        "version": "7be3b853f86e8ba0973061dbc898661ee63021c81cbe113e5f4e0d547e17bf74",
+        "seed": 27070,
+        "site": "civ:surface-v1:27070:-1:2",
+        "origin": [
+          -444,
+          7,
+          1837
+        ],
+        "turns": 0,
+        "dimensions": [
+          57,
+          19,
+          56
+        ],
+        "road": [
+          [
+            -417,
+            8,
+            1833
+          ],
+          [
+            -418,
+            8,
+            1833
+          ],
+          [
+            -419,
+            8,
+            1833
+          ],
+          [
+            -416,
+            8,
+            1833
+          ],
+          [
+            -420,
+            9,
+            1833
+          ]
+        ],
+        "placementSha256": "af1d35ae99a45ae1a6bdfbdd3728ab95a99d7af145fef6b8551f3525874d701a",
+        "pavingSha256": "1a8d124e02abfa4f13d51c5cc7af784d0be82e1b52ac2e7556f6fdb57e9ff1f8"
+      },
+      "geometryWithAccess": {
+        "owner": "r4:magical-research-institute:enchanted-forest:small:01",
+        "version": "7be3b853f86e8ba0973061dbc898661ee63021c81cbe113e5f4e0d547e17bf74",
+        "seed": 27070,
+        "site": "civ:surface-v1:27070:-1:2",
+        "origin": [
+          -444,
+          7,
+          1837
+        ],
+        "turns": 0,
+        "dimensions": [
+          57,
+          19,
+          56
+        ],
+        "road": [
+          [
+            -417,
+            8,
+            1833
+          ],
+          [
+            -418,
+            8,
+            1833
+          ],
+          [
+            -419,
+            8,
+            1833
+          ],
+          [
+            -416,
+            8,
+            1833
+          ],
+          [
+            -420,
+            9,
+            1833
+          ],
+          [
+            -416,
+            8,
+            1834
+          ],
+          [
+            -416,
+            8,
+            1835
+          ],
+          [
+            -416,
+            7,
+            1836
+          ],
+          [
+            -416,
+            8,
+            1837
+          ],
+          [
+            -416,
+            9,
+            1838
+          ],
+          [
+            -416,
+            9,
+            1839
+          ]
+        ],
+        "placementSha256": "af1d35ae99a45ae1a6bdfbdd3728ab95a99d7af145fef6b8551f3525874d701a",
+        "pavingSha256": "1a8d124e02abfa4f13d51c5cc7af784d0be82e1b52ac2e7556f6fdb57e9ff1f8"
+      },
+      "excludedDonor": {
+        "owner": "r3:blacksmith:enchanted-forest:small:1",
+        "version": "60eaa0da800ff1ef96af825a6eefc177c8505b1a455d0501b4c0853fbdd4490f",
+        "seed": 27070,
+        "site": "civ:surface-v1:27070:-1:2",
+        "origin": [
+          -322,
+          8,
+          1933
+        ],
+        "turns": 0,
+        "dimensions": [
+          17,
+          19,
+          17
+        ],
+        "road": [
+          [
+            -316,
+            8,
+            1954
+          ],
+          [
+            -317,
+            7,
+            1954
+          ],
+          [
+            -318,
+            7,
+            1954
+          ],
+          [
+            -315,
+            9,
+            1954
+          ],
+          [
+            -319,
+            8,
+            1954
+          ]
+        ],
+        "placementSha256": "369c50d8ef7316785814dadb6e2f9f9aed2cd948dd22b4176a5e54104b50abba",
+        "pavingSha256": "d0aab3e0b8ec497dac6216c77f54ae95039f6630cd498b8d3281e590d30d2a02"
+      },
+      "excludedColumns": 298,
+      "overlap": 0,
+      "measured": {
+        "nativeMs": 55391,
+        "walkFrames": 290,
+        "stops": [
+          9,
+          9
+        ],
+        "bidirectionalRooms": 6,
+        "sourceCells": 8546
+      },
+      "historicalOnly": {
+        "queueRevision": 1123,
+        "snapshotSha256": "d7fbf93d290cf34cea614e6651789b718400efa1d55300d099ce91f9e5722c24",
+        "pairsSha256": "e61fd2d2f947e209c79d3858e2763742362990282e5760636ecec89694922b4f",
+        "geometry": "b76614af19aaa97c475f40f30d752a22ec24e04b79e0b46c24c0c309f0044a68",
+        "fullAccess": "8bd26e523af54f895542f82e4ade01693f6b5bc0c92338ad3d5a993dd8b619fb"
+      },
+      "currentOwnersChecked": false,
+      "reserved": false,
+      "installed": false,
+      "admitted": false
+    },
+    {
+      "head": "b375dd086daf49127e36a24e5e2f19991eb67965",
+      "sourceId": "r4:arcane-academy:desert:small:01",
+      "sourceVersion": "fd77cc595023a6f8b5a1e05dbbffe4cb40bdcc0945adb76b60c5678395ffa57a",
+      "sourceExport": "getMasterWave5RemainingApertureRepairs",
+      "name": "Ashsong Cinderglass Rune Hall",
+      "contractSha256": "1bd5b1bfac1ad22478ede40775ed1d6bf0899061fbe1e5ff0169dbf74bae711a",
+      "siteName": "Dunestead",
+      "scope": {
+        "site": "civ:surface-v1:181:-6:6",
+        "seed": 181,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "biome": "desert",
+      "classification": "village",
+      "origin": [
+        -4247,
+        8,
+        5020
+      ],
+      "turns": 0,
+      "dimensions": [
+        60,
+        19,
+        57
+      ],
+      "halfOpenXZ": [
+        -4247,
+        5020,
+        -4187,
+        5077
+      ],
+      "entry": [
+        -4218,
+        10,
+        5021
+      ],
+      "panels": [
+        [
+          -4218,
+          10,
+          5021
+        ],
+        [
+          -4218,
+          11,
+          5021
+        ],
+        [
+          -4222,
+          10,
+          5038
+        ],
+        [
+          -4222,
+          11,
+          5038
+        ]
+      ],
+      "beforeSha256": "8c9a36c94ea739f29cd9f3c64d23ba0038a5733fdbb64a99c4b4110a261622fe",
+      "placementSha256": "46905e292c4d7e140958a8a4fc19eb05f0e28c69fce9959492a4a6ae686d7c97",
+      "pavingSha256": "80483647d316d6f4061b920b8a9cd61dd0b802ff64e1c76aa6f8e6c32d74855d",
+      "pairSha256": "6dda05899fd7262b94433a69b70c1cc8dd005d3b6413f0b6d1bc0caa151c496b",
+      "nativeSha256": "6ae1f09ae913b0166c841e83f0e14a913b52bb7dc565197ca40a8c0d3bb56b99",
+      "pavedWalkSha256": "f384a9c0186b6a6fc68db8c4d40fc3929b9abd324aaddf202d8ba4a4b68e3b49",
+      "pavingEdits": [
+        {
+          "at": [
+            -4219,
+            7,
+            5016
+          ],
+          "prior": 261,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            -4220,
+            7,
+            5016
+          ],
+          "prior": 261,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        }
+      ],
+      "fullRoadCourse": [
+        [
+          -4218,
+          8,
+          5016
+        ],
+        [
+          -4219,
+          8,
+          5016
+        ],
+        [
+          -4220,
+          8,
+          5016
+        ],
+        [
+          -4221,
+          8,
+          5016
+        ],
+        [
+          -4222,
+          9,
+          5016
+        ]
+      ],
+      "approachFeet": [
+        [
+          -4218,
+          8,
+          5016
+        ],
+        [
+          -4218,
+          8,
+          5016
+        ],
+        [
+          -4218,
+          8,
+          5017
+        ],
+        [
+          -4218,
+          8,
+          5018
+        ],
+        [
+          -4218,
+          8,
+          5019
+        ],
+        [
+          -4218,
+          9,
+          5020
+        ],
+        [
+          -4218,
+          10,
+          5021
+        ],
+        [
+          -4218,
+          10,
+          5022
+        ]
+      ],
+      "nativeWalkFeet": [
+        [
+          -4218.5,
+          7.93017578125,
+          5016.5
+        ],
+        [
+          -4217.5,
+          8,
+          5016.5
+        ],
+        [
+          -4217.4,
+          8,
+          5016.5
+        ],
+        [
+          -4217.4,
+          8,
+          5017.5
+        ],
+        [
+          -4217.4,
+          8,
+          5018.5
+        ],
+        [
+          -4217.4,
+          8,
+          5019.5
+        ],
+        [
+          -4217.4,
+          9,
+          5020.5
+        ],
+        [
+          -4217.4,
+          10,
+          5021.5
+        ],
+        [
+          -4217.5,
+          10,
+          5022.5
+        ]
+      ],
+      "allRoadAndAccessXZ": [
+        [
+          -4219,
+          5016
+        ],
+        [
+          -4220,
+          5016
+        ],
+        [
+          -4218,
+          5016
+        ],
+        [
+          -4221,
+          5016
+        ],
+        [
+          -4222,
+          5016
+        ],
+        [
+          -4218,
+          5017
+        ],
+        [
+          -4218,
+          5018
+        ],
+        [
+          -4218,
+          5019
+        ],
+        [
+          -4218,
+          5020
+        ],
+        [
+          -4218,
+          5021
+        ],
+        [
+          -4218,
+          5022
+        ]
+      ],
+      "nativeGeometry": {
+        "owner": "r4:arcane-academy:desert:small:01",
+        "version": "fd77cc595023a6f8b5a1e05dbbffe4cb40bdcc0945adb76b60c5678395ffa57a",
+        "seed": 181,
+        "site": "civ:surface-v1:181:-6:6",
+        "origin": [
+          -4247,
+          8,
+          5020
+        ],
+        "turns": 0,
+        "dimensions": [
+          60,
+          19,
+          57
+        ],
+        "road": [
+          [
+            -4219,
+            7,
+            5016
+          ],
+          [
+            -4220,
+            7,
+            5016
+          ],
+          [
+            -4218,
+            8,
+            5016
+          ],
+          [
+            -4221,
+            8,
+            5016
+          ],
+          [
+            -4222,
+            9,
+            5016
+          ]
+        ],
+        "placementSha256": "46905e292c4d7e140958a8a4fc19eb05f0e28c69fce9959492a4a6ae686d7c97",
+        "pavingSha256": "80483647d316d6f4061b920b8a9cd61dd0b802ff64e1c76aa6f8e6c32d74855d"
+      },
+      "geometryWithAccess": {
+        "owner": "r4:arcane-academy:desert:small:01",
+        "version": "fd77cc595023a6f8b5a1e05dbbffe4cb40bdcc0945adb76b60c5678395ffa57a",
+        "seed": 181,
+        "site": "civ:surface-v1:181:-6:6",
+        "origin": [
+          -4247,
+          8,
+          5020
+        ],
+        "turns": 0,
+        "dimensions": [
+          60,
+          19,
+          57
+        ],
+        "road": [
+          [
+            -4219,
+            7,
+            5016
+          ],
+          [
+            -4220,
+            7,
+            5016
+          ],
+          [
+            -4218,
+            8,
+            5016
+          ],
+          [
+            -4221,
+            8,
+            5016
+          ],
+          [
+            -4222,
+            9,
+            5016
+          ],
+          [
+            -4218,
+            8,
+            5017
+          ],
+          [
+            -4218,
+            8,
+            5018
+          ],
+          [
+            -4218,
+            8,
+            5019
+          ],
+          [
+            -4218,
+            9,
+            5020
+          ],
+          [
+            -4218,
+            10,
+            5021
+          ],
+          [
+            -4218,
+            10,
+            5022
+          ]
+        ],
+        "placementSha256": "46905e292c4d7e140958a8a4fc19eb05f0e28c69fce9959492a4a6ae686d7c97",
+        "pavingSha256": "80483647d316d6f4061b920b8a9cd61dd0b802ff64e1c76aa6f8e6c32d74855d"
+      },
+      "excludedDonor": {
+        "owner": "r2:bakery:desert:small:02",
+        "version": "97a31b81ad8e3035c32a2eaa9ccf9f055001c342e00eda3caeb4edc4a2e9ef39",
+        "seed": 181,
+        "site": "civ:surface-v1:181:-6:6",
+        "origin": [
+          -4311,
+          9,
+          4985
+        ],
+        "turns": 0,
+        "dimensions": [
+          52,
+          10,
+          44
+        ],
+        "road": [
+          [
+            -4302,
+            7,
+            4981
+          ],
+          [
+            -4303,
+            7,
+            4981
+          ],
+          [
+            -4301,
+            8,
+            4981
+          ],
+          [
+            -4304,
+            8,
+            4981
+          ],
+          [
+            -4305,
+            9,
+            4981
+          ]
+        ],
+        "placementSha256": "1523e297cdf8ab02d13781e72c4a43190317408ba71872fafebf6c4fa36682be",
+        "pavingSha256": "9ac109c0f4707cc2a2fec3b8c99d3f45581ebbcc65b218341afbfa46f377977b"
+      },
+      "excludedColumns": 2296,
+      "overlap": 0,
+      "measured": {
+        "nativeMs": 34647,
+        "walkFrames": 257,
+        "stops": [
+          9,
+          9
+        ],
+        "bidirectionalRooms": 6,
+        "sourceCells": 9076
+      },
+      "historicalOnly": {
+        "queueRevision": 1123,
+        "snapshotSha256": "d7fbf93d290cf34cea614e6651789b718400efa1d55300d099ce91f9e5722c24",
+        "pairsSha256": "e61fd2d2f947e209c79d3858e2763742362990282e5760636ecec89694922b4f",
+        "geometry": "9da9fff1e20dfb030c79965bc1a2738fd2cc2f6d3cb77ac306638c861bd95161",
+        "fullAccess": "c69f0f7613d9fa8caa8a950d985c94eb87a7dc6e31c079cfc41133518ccf868f"
+      },
+      "currentOwnersChecked": false,
+      "reserved": false,
+      "installed": false,
+      "admitted": false
+    }
+  ]
+}

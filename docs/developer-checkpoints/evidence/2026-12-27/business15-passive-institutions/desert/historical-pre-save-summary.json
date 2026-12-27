@@ -1,0 +1,35 @@
+{
+  "aborted": {
+    "forest": {
+      "runner": "842a9a18017b2cde18a69e30d48d50b2988fef5d25c0803401da03384d7b51d2",
+      "raw": "611872e59888bf5b7caa2d7a8738ab0c37b253e2526ecca308df77c668e4dae4",
+      "capturedRoomStops": 56,
+      "reason": "ReferenceError: Cannot access 'start' before initialization",
+      "elapsedMs": {
+        "installed": 36909,
+        "warm": 64635,
+        "exterior": 94268,
+        "occupancy": 96503,
+        "interior": 100460
+      },
+      "includedInPass": false
+    },
+    "desert": {
+      "runner": "842a9a18017b2cde18a69e30d48d50b2988fef5d25c0803401da03384d7b51d2",
+      "raw": "7f17ca11268563b1b9f453035b738c14150b2875ada4524814b707ac97a2fdc5",
+      "capturedRoomStops": 56,
+      "reason": "ReferenceError: Cannot access 'start' before initialization",
+      "elapsedMs": {
+        "installed": 18625,
+        "warm": 40196,
+        "exterior": 59850,
+        "occupancy": 62417,
+        "interior": 66188
+      },
+      "includedInPass": false
+    }
+  },
+  "diagnostics": "Lane15-609-pre-save-diagnostics.zip",
+  "diagnosticsSha256": "1fa555b9d9e52c3c47c30f8a5d3280fea634a7cfa392e29182e70462efae07f1",
+  "resolution": "Isolate the run timer from the later cold frame counter. Fresh installed profiles use the identical native stages. No evidence is spliced."
+}

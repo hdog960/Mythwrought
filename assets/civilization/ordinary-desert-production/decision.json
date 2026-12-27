@@ -2,42 +2,33 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 620,
+  "priorProductionVersions": 621,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:potion-shop:enchanted-forest:small:01",
-      "sourceVersion": "2475863460ed993ce01b3bad9af20ef5a9ae794f6ba7e8bafb1c5b7d000b8601",
-      "biome": "enchanted-forest",
+      "canonicalId": "r3:barracks:temperate:small:2",
+      "sourceVersion": "7ebcb54efc3fdfadb5aae886d103b7309f37462c358920ea9609b7bbcc65f9fe",
+      "biome": "temperate",
       "source": {
-        "path": "src/building-pool/builder-d-enlightenment/en36-buildings.mjs",
-        "blob": "6e82bed5734ae7bc6c38c30c8295fcea653143fd"
+        "path": "src/building-pool/roadmap-3b/m3-barracks-small-second.mjs",
+        "blob": "d75c778f5c5e2bf562f17a64229df4d373a4f686"
       },
-      "role": "shopkeeper",
-      "placementContractSha256": "24316886d2479c6d2a1f617f24ec367a13b7b8368823f6084c07c8d7a8b609e3",
-      "prefabDependenciesSha256": "4d8a6f0456154ba7f122fddda9735d9e150e433d0c34f02d9337595fc27ea38a",
+      "role": "barracks-guard",
       "classes": [
         "village"
       ],
-      "native": "sha256:ac33b709984040aac99b3b2415aa1c92b43bd150dbe2e73e4dacfa046b92070d#r2:potion-shop:enchanted-forest:small:01",
-      "originalVisual": "sha256:ac33b709984040aac99b3b2415aa1c92b43bd150dbe2e73e4dacfa046b92070d#r2:potion-shop:enchanted-forest:small:01",
-      "functional": "sha256:06762b7805bdd9eda65c7fa9834ffb53852ad4e7cd991470e8f4c5d43d27e69f#r2:potion-shop:enchanted-forest:small:01",
-      "placementReceipt": "sha256:263ba606d6967167c8d56b6eaecd33ec3c3ae1187cd35b438afaf2cf69658596#r2:potion-shop:enchanted-forest:small:01",
-      "prefabQualificationReceiptSha256": "6565a01acac466690f682e4921c789a9ca58d959593f210ba6b4741b2ca22ecd",
+      "turns": 0,
+      "prefabDependenciesSha256": "771e75883f9ef172e794be009b264629901bc1a3caf468057affd0f5f6d07440",
+      "native": "sha256:d370afdcab4ec05719bef4de276d85e9c57889a35837396385386e23e8d5e128#r3:barracks:temperate:small:2",
+      "originalVisual": "sha256:d370afdcab4ec05719bef4de276d85e9c57889a35837396385386e23e8d5e128#r3:barracks:temperate:small:2",
+      "functional": "sha256:085ebbe7569e2b9013aa93145d87890ce57443bf8637729ea34cf7de114e6d34#r3:barracks:temperate:small:2",
+      "placementReceipt": "sha256:85721c40e4ccb1b04e1c491d34f646fbeeb2077b4b492cac6f21c1ac33d73e81#r3:barracks:temperate:small:2",
+      "prefabQualificationReceiptSha256": "4a89372edfdaef9292d70a80bd76c6751faeca8998ccb2da1191d00e176d6001",
       "siteQualificationReceiptsSha256": [
-        "263ba606d6967167c8d56b6eaecd33ec3c3ae1187cd35b438afaf2cf69658596",
-        "be49d352e77d57036951da44b17fbbf7a5ea4aee3b0c8935899f2283b21c7483"
+        "85721c40e4ccb1b04e1c491d34f646fbeeb2077b4b492cac6f21c1ac33d73e81",
+        "42b66a1322979e258ed8917d1d6bfe775e0e6c149f8748be3be09c02a82b9250"
       ],
-      "staffedJobEvidenceSha256": [
-        "06762b7805bdd9eda65c7fa9834ffb53852ad4e7cd991470e8f4c5d43d27e69f",
-        "ef787372969400e098a052de3ea910449e22800e4e33ce51a7275dececaa15e8",
-        "e2bed9e62933e9e83409bf641f9480e94bc760164302f314424f299cbb3708ac",
-        "76b39fbacec2cccea4b3d8ad37ef1b55d80fec567f2054b770d9ece49506e6b5",
-        "57cfbb889e5bc71a8a9cfc2176df538ce7c2cce2c0c15fd9452ee15cb22a5eed",
-        "4172c1a03c1db7c04dbadb0f9df5fcf9d5862f3c2123efcdf5fe2709cb43155e",
-        "20997a617dc0c9fd03d180265b09cfbd29c3073a9fbdb8fa17041754f8419f3f",
-        "c6060000f2b11939b0b518056633edffd41d8590e02939beedeaeab24826f33b"
-      ]
+      "placementContractSha256": "e3e7853f01a3d713b4bb1e323494b2183ee3b47440ed0670aecf992f1f3597de"
     }
   ]
 }

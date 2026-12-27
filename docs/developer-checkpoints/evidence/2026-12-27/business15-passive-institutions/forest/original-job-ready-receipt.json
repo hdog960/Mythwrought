@@ -1,0 +1,322 @@
+{
+  "schema": "mythwrought.business-pool-15.public-access.v1",
+  "id": "r4:magical-research-institute:enchanted-forest:small:01",
+  "version": "7be3b853f86e8ba0973061dbc898661ee63021c81cbe113e5f4e0d547e17bf74",
+  "workerFree": true,
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "ownerReview": {
+    "queueRevision": 1123,
+    "snapshotSha256": "d7fbf93d290cf34cea614e6651789b718400efa1d55300d099ce91f9e5722c24",
+    "archiveSha256": "e61fd2d2f947e209c79d3858e2763742362990282e5760636ecec89694922b4f",
+    "geometrySha256": "b76614af19aaa97c475f40f30d752a22ec24e04b79e0b46c24c0c309f0044a68",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "agent": "Business Pool 15",
+  "job": "Research hall access through the original open hinged entrance. The two authored fixtures are inactive. No NPC service, exercise, trade or restocking requirement is present in this version.",
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "research-hall",
+      "secure-repository",
+      "luminous-mycelium-lab",
+      "rainroot-crystal-research",
+      "deep-forest-lens-room",
+      "spore-geometry-observatory"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          45,
+          2,
+          25
+        ],
+        "role": "fixture",
+        "asset": "pack4:058",
+        "facing": "north",
+        "feature": "unapproved-bench"
+      },
+      {
+        "at": [
+          47,
+          2,
+          38
+        ],
+        "role": "fixture",
+        "asset": "pack4:059",
+        "facing": "north",
+        "feature": "unapproved-scribe-table"
+      }
+    ],
+    "gate": [
+      -416,
+      9,
+      1838
+    ]
+  },
+  "features": [
+    {
+      "kind": "visitor-bench",
+      "at": [
+        45,
+        2,
+        25
+      ],
+      "dependency": "pack4:058",
+      "active": false
+    },
+    {
+      "kind": "work-table",
+      "at": [
+        47,
+        2,
+        38
+      ],
+      "dependency": "pack4:059",
+      "active": false
+    }
+  ],
+  "sourceName": "Feybrook Luminous Spore Annex",
+  "privateQualification": {
+    "warm": {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27070:-1:2",
+      "seed": 27070,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "af1d35ae99a45ae1a6bdfbdd3728ab95a99d7af145fef6b8551f3525874d701a",
+      "pavedStageSha256": "1a8d124e02abfa4f13d51c5cc7af784d0be82e1b52ac2e7556f6fdb57e9ff1f8"
+    },
+    "cold": {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27070:-1:2",
+      "seed": 27070,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "af1d35ae99a45ae1a6bdfbdd3728ab95a99d7af145fef6b8551f3525874d701a",
+      "pavedStageSha256": "1a8d124e02abfa4f13d51c5cc7af784d0be82e1b52ac2e7556f6fdb57e9ff1f8"
+    }
+  },
+  "nativeBase": "b375dd086daf49127e36a24e5e2f19991eb67965",
+  "base": "5e93da2072c532922f231c4956b704b7ba4a9a7f",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "e6acb4c04fbb5446dd6b9836d3ab467416dd21e20f9858bd584c76ac87d31c3c",
+  "scope": {
+    "site": "civ:surface-v1:27070:-1:2",
+    "seed": 27070,
+    "generator": "mythwrought-world-ascension-v120",
+    "biome": "enchanted-forest",
+    "classification": "village",
+    "origin": [
+      -444,
+      7,
+      1837
+    ],
+    "turns": 0,
+    "placementSha256": "af1d35ae99a45ae1a6bdfbdd3728ab95a99d7af145fef6b8551f3525874d701a",
+    "pavingSha256": "1a8d124e02abfa4f13d51c5cc7af784d0be82e1b52ac2e7556f6fdb57e9ff1f8",
+    "baselineSha256": "0b1a83a0f5d60e645a6ad582e6a139ef254aff68a50e2ebf496e1cb345bc7f5d",
+    "runtimeDependenciesSha256": "1a18863a7d9db8eb5367fb932b37809f4e0ab62f71c51be3a58ba860d718c3ec"
+  },
+  "reportSha256": "183131f80c1e3c35874e8f27e2df21abc8e6da1e3c7e8ff16335d7c905a27543",
+  "nativePairSha256": "924ccb6d39c453b4e2afad7607148c77ea356581bdf321234b7dd5bfcfd7271d",
+  "nativeReportSha256": "3a5a701022b37b2020e4e753c374287029b3ddd4f979c99f7d42ab1eda50cc37",
+  "manifestSha256": "1a18863a7d9db8eb5367fb932b37809f4e0ab62f71c51be3a58ba860d718c3ec",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "pavedWalkSha256": "d85bd0ef241fb6ddfa7a0ade3c2660de399d1fc6e8fb28a59472c3acd1bb7fe5",
+  "auditSha256": "f5f388f8c19a3ff6b9c2d47839815fb0bd8d884be995c3bff177bb8b5bd6d104",
+  "visualUnionProofSha256": "4e98efba22d6e558dd12077a212ddaf1f22f36b78b85978a5afda428a48f9a35",
+  "installed": {
+    "publicAccess": [
+      {
+        "kind": "research-hall",
+        "index": 31,
+        "at": [
+          -429.5,
+          9,
+          1856.5
+        ]
+      },
+      {
+        "kind": "luminous-mycelium-lab",
+        "index": 60,
+        "at": [
+          -426.5,
+          9,
+          1882.5
+        ]
+      },
+      {
+        "kind": "spore-geometry-observatory",
+        "index": 82,
+        "at": [
+          -414.5,
+          9,
+          1872.5
+        ]
+      },
+      {
+        "kind": "rainroot-crystal-research",
+        "index": 110,
+        "at": [
+          -397.5,
+          9,
+          1883.5
+        ]
+      },
+      {
+        "kind": "work-table",
+        "index": 120,
+        "at": [
+          -396.5,
+          9,
+          1874.5
+        ]
+      },
+      {
+        "kind": "visitor-bench",
+        "index": 135,
+        "at": [
+          -398.5,
+          9,
+          1861.5
+        ]
+      },
+      {
+        "kind": "secure-repository",
+        "index": 137,
+        "at": [
+          -399.5,
+          9,
+          1860.5
+        ]
+      },
+      {
+        "kind": "deep-forest-lens-room",
+        "index": 168,
+        "at": [
+          -415.5,
+          9,
+          1845.5
+        ]
+      },
+      {
+        "kind": "inside",
+        "index": 174,
+        "at": [
+          -415.5,
+          9,
+          1839.5
+        ]
+      }
+    ],
+    "walkedRoomStops": 175,
+    "wholeExteriorActualOwners": [
+      "-25,115",
+      "-25,116",
+      "-25,117",
+      "-25,118",
+      "-26,114",
+      "-26,115",
+      "-26,116",
+      "-26,117",
+      "-26,118",
+      "-27,114",
+      "-27,115",
+      "-27,116",
+      "-27,117",
+      "-27,118",
+      "-28,115",
+      "-28,116",
+      "-28,117",
+      "-28,118"
+    ],
+    "walk": "Continuous W input from first paver through north door and back",
+    "legs": [
+      9,
+      9
+    ],
+    "positioning": "Separate grounded exterior cameras, paver start and cold hall. No repositioning during the crossings or room circuit.",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "preset": "economy",
+    "stockSave": "World edits verified and saved",
+    "cold": "ECONNREFUSED",
+    "owners": [
+      "-25,115",
+      "-25,116",
+      "-25,117",
+      "-25,118",
+      "-26,114",
+      "-26,115",
+      "-26,116",
+      "-26,117",
+      "-26,118",
+      "-27,114",
+      "-27,115",
+      "-27,116",
+      "-27,117",
+      "-27,118",
+      "-28,115",
+      "-28,116",
+      "-28,117",
+      "-28,118"
+    ],
+    "elapsedMs": {
+      "installed": 32511,
+      "warm": 56937,
+      "exterior": 84603,
+      "occupancy": 86320,
+      "interior": 90084,
+      "rooms": 141187,
+      "returned": 144363,
+      "saved": 147638,
+      "groundedColdHall": 246493,
+      "cold": 261220
+    }
+  },
+  "settlementName": "Rowanbrook",
+  "fixtures": [
+    {
+      "at": [
+        -399,
+        9,
+        1862
+      ],
+      "role": "fixture",
+      "manual": true,
+      "id": 171
+    },
+    {
+      "at": [
+        -397,
+        9,
+        1875
+      ],
+      "role": "fixture",
+      "manual": true,
+      "id": 172
+    }
+  ],
+  "runnerSha256": "fcbce3528fd8ef85ff1cd6cc9f63cf97eb67a399744f8a54feaf19065c3882f8",
+  "screenshots": {
+    "exterior.png": "024505be3ffc02844bf7c3bf180a4ea95fa21db53ff52f3eb2a70e51ebb703b1",
+    "exterior-2.png": "a7ee9b626bd1763f177d8a87719e4940dedb4b3dae599dba4933934c40399045",
+    "exterior-3.png": "f344db4e321baf0f1ae20e7ae640e3720e96b50528293c510f0a3b2ba1778265",
+    "interior.png": "7f981cf7cafcf8dc80f2b4e9b15facfbad103f86c8db8fe34c151c6edc444718",
+    "cold-hall.png": "24b99fc57db93f1221c7eba826b672b2c7589e211a7e25b8034af4a2deac05fc",
+    "settings-save.png": "f6886c91c1584d06c793423cd1ebd1a589544dc0eab37c0bbc213a2ca13b2cf5"
+  },
+  "pavedWalkFrames": 290,
+  "physicalCells": 8546,
+  "verificationScope": "Private function review only. No catalog or site-count decision."
+}

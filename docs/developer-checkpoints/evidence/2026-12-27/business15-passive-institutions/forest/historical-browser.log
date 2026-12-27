@@ -1,0 +1,65 @@
+r4:magical-research-institute:enchanted-forest:small:01 installed 32511
+r4:magical-research-institute:enchanted-forest:small:01 warm 56937
+exterior drawn [
+  '-25,115', '-25,116',
+  '-26,114', '-26,115',
+  '-26,116', '-27,114',
+  '-27,115', '-27,116',
+  '-28,115', '-28,116'
+] outside selection [
+  '-25,117', '-25,118',
+  '-26,117', '-26,118',
+  '-27,117', '-27,118',
+  '-28,117', '-28,118'
+]
+exterior-2 drawn [ '-25,116', '-25,117', '-25,118', '-26,117', '-26,118' ] outside selection [
+  '-25,115', '-26,114',
+  '-26,115', '-26,116',
+  '-27,114', '-27,115',
+  '-27,116', '-27,117',
+  '-27,118', '-28,115',
+  '-28,116', '-28,117',
+  '-28,118'
+]
+exterior-3 drawn [ '-27,117', '-27,118', '-28,116', '-28,117', '-28,118' ] outside selection [
+  '-25,115', '-25,116',
+  '-25,117', '-25,118',
+  '-26,114', '-26,115',
+  '-26,116', '-26,117',
+  '-26,118', '-27,114',
+  '-27,115', '-27,116',
+  '-28,115'
+]
+r4:magical-research-institute:enchanted-forest:small:01 exterior 84603
+r4:magical-research-institute:enchanted-forest:small:01 occupancy 86320
+interior drawn [
+  '-25,115', '-25,116',
+  '-26,114', '-26,115',
+  '-26,116', '-27,114',
+  '-27,115', '-27,116'
+] outside selection [ '-25,117', '-25,118', '-26,117', '-26,118', '-27,117', '-27,118' ]
+r4:magical-research-institute:enchanted-forest:small:01 interior 90084
+room tour 56 175
+room tour 112 175
+room tour 168 175
+room tour 175 175
+r4:magical-research-institute:enchanted-forest:small:01 rooms 141187
+r4:magical-research-institute:enchanted-forest:small:01 returned 144363
+r4:magical-research-institute:enchanted-forest:small:01 saved 147638
+r4:magical-research-institute:enchanted-forest:small:01 groundedColdHall 246493
+cold-hall drawn [
+  '-25,115', '-25,116',
+  '-25,117', '-25,118',
+  '-26,115', '-26,116',
+  '-26,117', '-26,118',
+  '-27,115', '-27,116',
+  '-27,117'
+] outside selection []
+r4:magical-research-institute:enchanted-forest:small:01 cold 261220
+{"ready":true,"exitCode":0,"runnerSha256":"fcbce3528fd8ef85ff1cd6cc9f63cf97eb67a399744f8a54feaf19065c3882f8","manifestSha256":"1a18863a7d9db8eb5367fb932b37809f4e0ab62f71c51be3a58ba860d718c3ec"}
+(node:22522) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+real	4m29.232s
+user	0m43.155s
+sys	0m13.099s

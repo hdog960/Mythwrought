@@ -1,0 +1,142 @@
+{
+  "schema": "mythwrought.willowbend-exact-two-site-owner-review.v1",
+  "subject": {
+    "canonicalId": "r3:barracks:temperate:small:2",
+    "sourceVersion": "7ebcb54efc3fdfadb5aae886d103b7309f37462c358920ea9609b7bbcc65f9fe",
+    "role": "barracks-guard",
+    "placementContractSha256": "e3e7853f01a3d713b4bb1e323494b2183ee3b47440ed0670aecf992f1f3597de",
+    "prefabDependenciesSha256": "771e75883f9ef172e794be009b264629901bc1a3caf468057affd0f5f6d07440"
+  },
+  "closure": [
+    [
+      "src/civilization/original-barracks-guard.mjs",
+      "b3e8eb83060a50d949da8091238790e69b8d77709ae56fc2719bfb1543662fb0"
+    ],
+    [
+      "src/civilization/barracks-guard-post.mjs",
+      "db6db5d9fa76240dea2ad7d6ad74cb29526af941b17ff4a11eb3fea5142d86b2"
+    ],
+    [
+      "src/civilization/small-barracks-sources.mjs",
+      "902cc7c413e1fc6558f2e9e1e66c48b561b2de44573186509ed22e30bb0164f6"
+    ],
+    [
+      "src/civilization/settlement-materializer.mjs",
+      "8213c76a108ca1a63dfbf3b2b79489ee1aeb793c34b21585b4e04c3eaa2a3bc9"
+    ],
+    [
+      "src/civilization/workplace-citizen.mjs",
+      "21a5bf72745f8d87ad8901b3db1124e4f85502c7e60ad494724904146e363150"
+    ],
+    [
+      "src/civilization/ordinary-desert-village.mjs",
+      "b0d26b4e1b02c372083b076b743faa8645e3e777bb57d2e3983b86b0aa0056d3"
+    ]
+  ],
+  "actual": {
+    "source": "7ebcb54efc3fdfadb5aae886d103b7309f37462c358920ea9609b7bbcc65f9fe",
+    "contract": "e3e7853f01a3d713b4bb1e323494b2183ee3b47440ed0670aecf992f1f3597de",
+    "aNative": "dd715725ccaf3c06759ca317ff9d56637fd1c0536d0b6e8c7daee29e3d7d3102",
+    "bNative": "1980db9a2494f5f2b1c0db82bd243b433c77b2da1f50a28d07522a852f547342",
+    "aReport": "085ebbe7569e2b9013aa93145d87890ce57443bf8637729ea34cf7de114e6d34",
+    "bReport": "3fb605874b419cb5ccde958666a24947e616086c08ca18b987ef511d5307a778",
+    "aVisual": "6cc4554aa21a537fc1f67af5127adb86d49db4faa2b8de2fa59c9673e931f68c",
+    "bPlan": "d7c138eac71a284d9c4b242ffe43935dfe9550961e825d26faca978a9f0d208e",
+    "bGround": "2817e286d451a32cd63d2ad03dfec0861379622a6b2dfa12474c0ab7f447e4a4",
+    "bWalk": "a2f854e2127c4d2c9aa6b6f699ac5ca77db6042f20c97ed73cf2a90eb5bc8cbe",
+    "aPair": "e8d14eaf3ce51732d93daaaca812d8a20c70da62cc06391e307005d26ca8b655",
+    "bPair": "74dcc9cf37a8802d2e97ef1d6b8a4188b1861395320d8eb3254b7a4976b6d791",
+    "aManifest": "f25ac8b225aa1058c3a10850c7d094c4ea87b9ed299f7be2e2adf0f72636a399",
+    "bManifest": "15ef39d65904026eac5f58f48aec2194a1e80c5169c48e9109610ce3b345ebeb",
+    "aRoleReceipt": "358452b3972c81a26f3083f89ed8b657ca7119a5b954f0da175cc197b7c24c56",
+    "aLedger": "f35ed02a846d5c0d033df26dd03acfd29b48cfd3c2d3fd3f2fe8d6b22b993648",
+    "aWorkday": "95938b81419ba47d74a73f58fa2ccd2d2215f13ef2e5fa3135f21b709c7de4c5",
+    "bColdAudit": "177b70db3b2a7f2baf86a0f7eef254cbb0138c5b627708a245040fbce054f792",
+    "aCurrentOwner": "229c59f91bf3ae1265926785da4b2e3ba30dcd90dc0b35f67d71aadef489a79b",
+    "bCurrentOwner": "52027712806644cffcf31b98d872b52f80d511b613ae511fa175fe12602f879f",
+    "reservation": "cda150c96bb10149f13075202a1d585e9bbf6104ee0b4bf53b913bf0aeddd1ba"
+  },
+  "visual": {
+    "ownerReviewed": true,
+    "ownerDecision": "Root approved both B and A supplemental original geometry/role visual",
+    "aOwners": [
+      "29,119",
+      "29,120",
+      "29,121",
+      "30,118",
+      "30,119",
+      "30,120",
+      "30,121",
+      "31,119",
+      "31,120",
+      "31,121",
+      "sky:30,119,0"
+    ],
+    "bOwners": [
+      "-73,70",
+      "-73,71",
+      "-73,72",
+      "-74,69",
+      "-74,70",
+      "-74,71",
+      "-74,72",
+      "-75,69",
+      "-75,70",
+      "-75,71",
+      "-75,72",
+      "-76,69",
+      "-76,70",
+      "sky:-73,71,0",
+      "sky:-73,72,0",
+      "sky:-74,69,0",
+      "sky:-74,70,0",
+      "sky:-74,71,0",
+      "sky:-75,70,0",
+      "sky:-75,71,0",
+      "sky:-75,72,0",
+      "sky:-76,69,0"
+    ],
+    "aImages": [
+      "d2540dc31d86fcec23fcb1b92f0f62a51f6103385758c4f796ecbe42314e7a13",
+      "68b9fb04edad1f465abf346b1800805a921930c9d9fa10b9dfa77de4ea2df06f"
+    ],
+    "bImages": [
+      "f24f350e7399593723d52dbd1ec1adc4a87de4f752ed4bdfcfefaf58a2e1ee7c",
+      "5ea02d5cfd09a9c19581bad1371846b59765087f8bedeaaae23b14c238ae70a5"
+    ]
+  },
+  "gates": {
+    "structure": [
+      "7ebcb54efc3fdfadb5aae886d103b7309f37462c358920ea9609b7bbcc65f9fe",
+      "e3e7853f01a3d713b4bb1e323494b2183ee3b47440ed0670aecf992f1f3597de"
+    ],
+    "collision": [
+      "dd715725ccaf3c06759ca317ff9d56637fd1c0536d0b6e8c7daee29e3d7d3102",
+      "1980db9a2494f5f2b1c0db82bd243b433c77b2da1f50a28d07522a852f547342",
+      "2817e286d451a32cd63d2ad03dfec0861379622a6b2dfa12474c0ab7f447e4a4"
+    ],
+    "entrance": [
+      "dd715725ccaf3c06759ca317ff9d56637fd1c0536d0b6e8c7daee29e3d7d3102",
+      "a2f854e2127c4d2c9aa6b6f699ac5ca77db6042f20c97ed73cf2a90eb5bc8cbe"
+    ],
+    "foundationContract": [
+      "e8d14eaf3ce51732d93daaaca812d8a20c70da62cc06391e307005d26ca8b655",
+      "74dcc9cf37a8802d2e97ef1d6b8a4188b1861395320d8eb3254b7a4976b6d791",
+      "e3e7853f01a3d713b4bb1e323494b2183ee3b47440ed0670aecf992f1f3597de"
+    ],
+    "renderBudget": [
+      "6cc4554aa21a537fc1f67af5127adb86d49db4faa2b8de2fa59c9673e931f68c",
+      "3fb605874b419cb5ccde958666a24947e616086c08ca18b987ef511d5307a778"
+    ],
+    "visual": [
+      "6cc4554aa21a537fc1f67af5127adb86d49db4faa2b8de2fa59c9673e931f68c",
+      "3fb605874b419cb5ccde958666a24947e616086c08ca18b987ef511d5307a778"
+    ],
+    "authoredRole": [
+      "7ebcb54efc3fdfadb5aae886d103b7309f37462c358920ea9609b7bbcc65f9fe",
+      "085ebbe7569e2b9013aa93145d87890ce57443bf8637729ea34cf7de114e6d34",
+      "3fb605874b419cb5ccde958666a24947e616086c08ca18b987ef511d5307a778"
+    ]
+  },
+  "unsigned": true
+}
