@@ -1,3 +1,5 @@
+import {runtimeSectionForY} from '../world-height.mjs';
+import {inactiveSecondForgeSource} from './original-blacksmith-second-layout.mjs';
 import { deliveryStockForPolicy, desertBlacksmithStockPolicy, mountainBlacksmithStockPolicy, snowBlacksmithStockPolicy, temperateBlacksmithStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
@@ -56,8 +58,10 @@ export function inspectOriginalBlacksmithWorkplace(world, blueprint, plot) {
   if (!matchesModuleProducer(plot,blueprint.id) || !(hasOriginalBlacksmithHearth(plot.canonicalId, plot.sourceVersion) ||
       isSupportedSnowBlacksmithSource(plot.canonicalId, plot.sourceVersion) && plot.turns === 0)) return null;
   const { modules, features, navigation, spaces, envelope } = blueprint;
-  const forge = spaces.find(space => space.kind === 'forge');
-  const store = spaces.find(space => space.kind === 'storage');
+  const inactive=familyForgeForId(plot.canonicalId)?.layout==='cold-second';
+  if(inactive&&!inactiveSecondForgeSource(blueprint,plot.sourceVersion))return null;
+  const forge = spaces.find(space => space.kind === (inactive?'cold-forge-and-anvil-zone':'forge'));
+  const store = spaces.find(space => space.kind === (inactive?'separate-metal-and-fuel-stock':'storage'));
   const stock = navigation.nodes.find(node => node.id === store?.accessNode);
   const work = navigation.nodes.find(node => node.id === forge?.accessNode);
   if (!stock || !work || !navigation.edges.some(edge => edge.kind === 'level' && edge.from === work.id && edge.to === stock.id) ||
@@ -67,7 +71,7 @@ export function inspectOriginalBlacksmithWorkplace(world, blueprint, plot) {
   const at = tradePlacementTransform({ extents: { x: envelope.width, z: envelope.depth } }, plot);
   const center = ([x, z]) => at([x + .5, height, z + .5], 0);
   const feature = (name, asset) => features.find(row => row.name === name && row.assetRef === asset)?.position;
-  const sourceAnvil = feature('anvil', 'pack5:088'), sourceHearth = feature('forge-mouth', 'pack4:064');
+  const sourceAnvil = feature(inactive?'non-operating anvil':'anvil', 'pack5:088'), sourceHearth = feature(inactive?'cold forge-mouth with hollow masonry flue':'forge-mouth', 'pack4:064');
   if (!sourceAnvil || !sourceHearth) return null;
   const anvil = at(sourceAnvil), hearth = at(sourceHearth);
   const anvilShape = world.pack5Layer?.cell(anvil), hearthShape = world.manual14Layer?.get(hearth);
@@ -78,7 +82,7 @@ export function inspectOriginalBlacksmithWorkplace(world, blueprint, plot) {
 
   const deck = new Set(modules.flatMap(({ cells }) => cells.filter(([, y, , asset]) => y === stock.y - 1 && asset === deckAsset)
     .map(([x, , z]) => pointKey([x, z]))));
-  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true,
+  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true, sectionAt: runtimeSectionForY,
     observe: ([x, feet, z]) => ({ hazard: waterImmersion(world, { x, feet, z }) > 0 }) });
   const usable = local => {
     if (!deck.has(pointKey(local))) return false;
@@ -383,3 +387,4 @@ async function openBlacksmithVenue(ports, receipts, plot, mounted, catalog) {
 
 import {familyForgeCandidates,familyForgeStockPolicy,familyForgeForId} from './original-blacksmith-family-candidates.mjs';
 import {matchesModuleProducer} from './original-material-workshops.mjs';
+

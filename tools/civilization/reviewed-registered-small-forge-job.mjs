@@ -5,6 +5,7 @@ import {smallForgeCandidates} from '../../src/civilization/original-blacksmith-w
 import {consecutiveVillageRoadStages,openVillagePlacementStage,villagePlacementStageScope} from '../../src/civilization/placement-stage.mjs';
 import {originalModuleStaticPlacements} from '../../src/civilization/settlement-materializer.mjs';
 import {saveFingerprint} from '../../src/persistence.mjs';import {physicalRegionAt} from '../../src/world-height.mjs';
+import {visualFrameHandoff} from '../../tests/helpers/civ-prestige-visual-handoff.mjs';
 import {checkKnownColdCustody} from '../../tests/helpers/civ-prestige-known-cold-custody.mjs';
 const sha=v=>createHash('sha256').update(typeof v==='string'||Buffer.isBuffer(v)?v:JSON.stringify(v)).digest('hex');
 const receiver=['original-blacksmith-workplace','original-blacksmith-hearth','ordinary-desert-village','settlement-materializer'];
@@ -36,10 +37,11 @@ export async function verifyRegisteredSmallForgeJob({canonicalId,sourceVersion,a
   const saved=JSON.parse(workday),day=JSON.parse(saved.payload);assert.deepEqual([saved.checksum,day.id,day.placement,r.saved.cycle],[saveFingerprint(saved.payload),id,pins[0],day.movement.completedCycles]);assert.ok(day.movement.completedCycles>=forged.length);assert.deepEqual([r.saved.ledgerSha256,r.saved.workdaySha256,r.saved.ownership],[a.ledger,a.workday,pins]);
   // A separate offline start after the server had stopped.
   assert.deepEqual([r.cold.exactLedger,r.cold.exactWorkday,r.cold.fromServiceWorker,r.cold.glError,r.cold.contextLost],[true,true,true,0,false]);assert.ok(r.cold.startedMs>r.warm.closedMs&&r.cold.restored.completedCycles>=r.saved.cycle);checkKnownColdCustody(r.custody,await open(a.coldAudit));
-  const regions=[...new Set(originalModuleStaticPlacements(source,sourceVersion).map(({at})=>physicalRegionAt(...at.map((v,i)=>v+plot.origin[i])).key))].sort(),{witness:seen}=r.frontage;assert.deepEqual(r.frontage.required,regions);assert.ok(seen.ready&&seen.n>=4&&!seen.missing.length&&!seen.pending.length&&!seen.faults.length);
+  const regions=[...new Set(originalModuleStaticPlacements(source,sourceVersion).map(({at})=>physicalRegionAt(...at.map((v,i)=>v+plot.origin[i])).key))].sort(),{witness:seen}=r.frontage;assert.deepEqual(r.frontage.required,regions);if(r.frontage.views){const rows=originalModuleStaticPlacements(source,sourceVersion).map(({at})=>({at:at.map((v,i)=>v+plot.origin[i])})),covered=new Set();assert.ok(r.frontage.views.length>=1&&r.frontage.views.length<=6);for(const v of r.frontage.views){const judged=visualFrameHandoff(rows,v.frame,{target:v.view.target});assert.ok(judged.ready&&v.witness.n>=4&&judged.healthy);assert.deepEqual(v.witness.expected,judged.expected);for(const k of judged.expected)covered.add(k);}assert.deepEqual([...covered].sort(),regions);assert.deepEqual(r.frontage.uncovered,[]);assert.equal(r.frontage.views[0].sha256,a.front);}else {assert.ok(seen.ready&&seen.n>=4&&!seen.missing.length&&!seen.pending.length&&!seen.faults.length);}
   assert.deepEqual([r.frontage.sha256,r.anvilSha256,r.coldAnvilSha256],[a.front,a.anvil,a.coldAnvil]);for(const pin of [a.front,a.anvil,a.coldAnvil])assert.equal((await read(pin)).subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   return {scope,plot,forged:forged.length,cycles:day.movement.completedCycles};
 }
 
 import {familyForgeStockPolicy} from '../../src/civilization/original-blacksmith-family-candidates.mjs';
+
 

@@ -1,3 +1,4 @@
+import {inactiveSecondForgeAnvilAt} from './original-blacksmith-second-layout.mjs';
 import {desertGatehouseBrickBindings} from './desert-gatehouse-brick-bindings.mjs';
 import {desertSmall2GatehouseBrickBindings} from './desert-gatehouse-small2-brick-bindings.mjs';
 import {smallBarracksSource, smallBarracksSurfaces} from './small-barracks-sources.mjs';
@@ -195,7 +196,7 @@ export function originalModuleStaticPlacements(blueprint, sourceVersion) {
     const brick = receivesBrick && asset === PACK5_FIRED_BRICK && authored === undefined &&
       (role === 'wall' || role === 'source finished stock reserve');
     const anvil = blueprint.type === 'blacksmith' && asset === 'pack5:088' && blueprint.features?.some(feature =>
-      feature.name === 'anvil' && feature.assetRef === asset && feature.position.every((value, axis) => value === cell[axis]));
+      feature.name === 'anvil' && feature.assetRef === asset && feature.position.every((value, axis) => value === cell[axis])) || blueprint.type==='blacksmith'&&asset==='pack5:088'&&inactiveSecondForgeAnvilAt(blueprint,sourceVersion,cell,authored);
     const registeredMaterial = /^(?:builtin:(?:stone|wood|dirt)|biome130:\d{3}|pack[1-4]:\d{3})$/.test(asset);
     const declaredAnvil = asset === 'pack5:088' && blueprint.type === 'armorer' && authored?.variant === 'blackiron-horn' &&
       blueprint.features?.some(feature => feature.assetRef === asset && feature.position.every((value, axis) => value === cell[axis]));
@@ -966,4 +967,5 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
 
   return Object.freeze({ includePack3, place, stage, stageExpanded, stageForWorld, writeNative });
 }
+
 

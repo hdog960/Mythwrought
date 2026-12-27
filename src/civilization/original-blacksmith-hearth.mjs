@@ -1,3 +1,4 @@
+import {bindInactiveSecondForge} from './original-blacksmith-second-layout.mjs';
 import { OPEN_FLUE_MASONRY } from '../block-packs/pack-4/hearth-civic.mjs';
 import { PAIRED_STONE_SLAB } from '../block-packs/pack-1/stone-shapes.mjs';
 
@@ -30,7 +31,7 @@ export const hasOriginalBlacksmithHearth = (id, version) => originalHearths.get(
 
 /** Reuse the original Builder hearth and bind the declared anvil to its stone deck. */
 export function originalBlacksmithHearthPlacements(blueprint, sourceVersion, placements) {
-  const registeredFamily=familyForgeForProducer(blueprint.id,sourceVersion);
+  const registeredFamily=familyForgeForProducer(blueprint.id,sourceVersion); if(registeredFamily?.layout==='cold-second')return bindInactiveSecondForge(blueprint,sourceVersion,placements);
   if (!hasOriginalBlacksmithHearth(registeredFamily?.canonicalId??blueprint.id, sourceVersion)) return placements;
   const hearths = placements.filter(row => row.asset === fireplace);
   const courses = placements.filter(row => row.asset === chimney);
@@ -81,3 +82,4 @@ export function originalBlacksmithHearthPlacements(blueprint, sourceVersion, pla
 }
 
 import {familyForgeCandidates,familyForgeForProducer} from './original-blacksmith-family-candidates.mjs';
+
