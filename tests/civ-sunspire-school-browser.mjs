@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cp, mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
@@ -35,7 +37,7 @@ const report = { release, manifestSha256, fixtureSha256: sha(bytes), identity, n
   scope: 'Scoped installed Survival with the original placed school and a verified local road, two explicitly staged starting poses',
   productionQualified: false, wholeSettlementQualified: false, errors: [], stops: [], node: process.versions.node };
 const require = createRequire(import.meta.url);
-const { chromium } = require('playwright');
+const { chromium } = __prestigeInstalledDependency;
 report.playwright = require('playwright/package.json').version;
 const launch = origin + '?alpha-preview';
 let context, page;

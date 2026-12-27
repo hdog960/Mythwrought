@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -24,7 +26,7 @@ const publishedManifest = visualDirectory ? await readFile(process.env.CLOVERSTE
 assert.equal(sha(publishedManifest), manifest);
 const seal = JSON.parse(publishedManifest);
 const shellHash = seal.assets['./'];
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 const report = { manifest, seal: seal.version, shellHash, site: identity.site, sourceVersion: native.sourceVersion,
   extension: sha(record), errors: [], browser: null, phases: [] };
 const start = performance.now();

@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=ordinaryTheaterBrowserDependency({requireFromLauncher:exactRunnerRequire(import.meta.url)});
+import { createRequire as exactRunnerRequire } from 'node:module';
 import {largeSchema,planLargePalace,nextExterior,judgeFrame,checkBurst,finishWarm} from '../tools/civilization/large-palace-views.mjs';
 import {palaceRoadPrefix} from '../tools/civilization/palace-road-prefix-DOT.mjs';
 // One-site installed public access only. Never write an approval or register a worker.
@@ -96,7 +98,7 @@ const rows = source.cells.map(({at: p, asset, role}) => ({
 }));
 const large=source.size==='large';
 assert(!process.argv.includes('--plan-large'),'Use tools/civilization/plan-large-palace-views.mjs');
-const {chromium, executablePath, identity: browserDependency} = ordinaryTheaterBrowserDependency();
+const {chromium, executablePath, identity: browserDependency} = __prestigeInstalledDependency;
 await mkdir(out);
 const profile = resolve(out, 'profile'), start = performance.now();
 const report = {

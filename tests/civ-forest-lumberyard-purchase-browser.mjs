@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 // One real purchase at the exact Forest yard, in a detached build that its owner has already prepared.
 //   CHROMIUM_EXECUTABLE_PATH=... node tests/civ-forest-lumberyard-purchase-browser.mjs STAGE MANIFEST_SHA256 PAIR PAIR_SHA256 NEW_OUTPUT [--preflight]
 // The build must already carry the confirmed lumber terms and an owner-made Town row for this yard, and the pair must already hold the
@@ -47,7 +49,7 @@ await new Promise(closed => probe.close(closed));
 const server = spawn(process.execPath, [fileURLToPath(new URL('../tools/devkit/preview.mjs', import.meta.url)), String(port)], { cwd: stage, stdio: ['ignore', 'pipe', 'inherit'] });
 await new Promise((ready, failed) => { server.stdout.once('data', ready); server.once('exit', code => failed(Error('Preview server stopped: ' + code))); });
 
-const { chromium } = createRequire(import.meta.url)('playwright'), launch = origin + '/?alpha-preview';
+const { chromium } = __prestigeInstalledDependency, launch = origin + '/?alpha-preview';
 const report = { scope, plot, pairSha256, manifestSha256, candidateOnly: true, installed: false, admitted: false, errors: [], steps: [] };
 const started = performance.now(), step = message => report.steps.push({ message, seconds: Math.round(performance.now() - started) / 1000 });
 let ledger;

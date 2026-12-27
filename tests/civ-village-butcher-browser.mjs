@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=ordinaryTheaterBrowserDependency({requireFromLauncher:exactRunnerRequire(import.meta.url)});
+import { createRequire as exactRunnerRequire } from 'node:module';
 // One registered Village butcher at one real site: street walk, completed shift, paid trades, normal Save, cold offline reopen.
 // Runs a sealed candidate-only build in an empty profile. It writes evidence only and grants no catalog or site authority.
 // node tests/civ-village-butcher-browser.mjs NATIVE_REPORT PAIR SEAL_SHA256 OUT   (CHROMIUM_EXECUTABLE_PATH, PRESTIGE_NATIVE_GPU=1)
@@ -89,7 +91,7 @@ const server = createServer(async (request, response) => {
 await new Promise((ready, refused) => server.once('error', refused).listen(0, '127.0.0.1', ready));
 const origin = 'http://127.0.0.1:' + server.address().port, profile = file('profile'), custody = await startColdCustody(profile, origin);
 const stop = () => new Promise(done => { server.close(done); server.closeAllConnections(); });
-const { chromium, executablePath, identity } = ordinaryTheaterBrowserDependency();
+const { chromium, executablePath, identity } = __prestigeInstalledDependency;
 report.browser = identity;
 let context, page, serving = true;
 const wait = (check, arg, timeout = 60000) => page.waitForFunction(check, arg, { timeout, polling: 100 }).then(handle => handle.jsonValue());

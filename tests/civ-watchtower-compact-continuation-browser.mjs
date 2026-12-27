@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, readdir, rename, writeFile } from 'node:fs/promises';
@@ -75,7 +77,7 @@ report.runtime = { current, older };
 const profile = env.CIV_COMPACT_PROFILE;
 assert.deepEqual(await readdir(profile), [], 'Provide an empty disjoint disposable profile');
 const timeout = { timeout: 140000, polling: 160 };
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 const browserOptions = { executablePath: env.CHROMIUM_EXECUTABLE_PATH,
   viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true };
 const started = performance.now();

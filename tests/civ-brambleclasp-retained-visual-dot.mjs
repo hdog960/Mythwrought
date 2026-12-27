@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=ordinaryTheaterBrowserDependency({requireFromLauncher:exactRunnerRequire(import.meta.url)});
+import { createRequire as exactRunnerRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile,mkdir,writeFile,cp} from 'node:fs/promises';
@@ -21,7 +23,7 @@ assert.deepEqual(animal.saved,animal.cold);assert.equal(native.nativeRoute.route
 for(const [leg,points] of [[native.nativeRoute.inward,native.route],[native.nativeRoute.outward,native.route.toReversed()]])assert(leg.ok&&!leg.blocked&&leg.completed.length===points.length&&leg.completed.every((v,i)=>hash(v.point)===hash(points[i])));
 const origin=animal.browserCustody.origin;assert(/^http:\/\/127\.0\.0\.1:\d+$/.test(origin));await assert.rejects(fetch(origin,{signal:AbortSignal.timeout(4000)}),e=>e.cause?.code==='ECONNREFUSED');
 await mkdir(out);const profile=resolve(out,'retained-profile-clone');await cp(resolve(dirname(animalFile),'profile'),profile,{recursive:true,force:false,errorOnExist:true,preserveTimestamps:true});
-const {chromium,executablePath}=ordinaryTheaterBrowserDependency(),report={schema:'mythwrought.brambleclasp-retained-renderer-v1',scope:native.scope,plot:native.plot,manifestSha256:animal.manifestSha256,pairSha256:animal.pairSha256,nativeRouteSha256:nativePin,animalReceiptSha256:animalPin,origin,initialization:'exact-closed-cow-profile-clone-read-only-no-save',originClosed:'ECONNREFUSED',ownerCoverage:{keys:[],hits:[]},visuals:{},elapsed:{},errors:[],ok:false};let context,page;
+const {chromium,executablePath}=__prestigeInstalledDependency,report={schema:'mythwrought.brambleclasp-retained-renderer-v1',scope:native.scope,plot:native.plot,manifestSha256:animal.manifestSha256,pairSha256:animal.pairSha256,nativeRouteSha256:nativePin,animalReceiptSha256:animalPin,origin,initialization:'exact-closed-cow-profile-clone-read-only-no-save',originClosed:'ECONNREFUSED',ownerCoverage:{keys:[],hits:[]},visuals:{},elapsed:{},errors:[],ok:false};let context,page;
 const route=native.route, [ox,oy,oz]=native.plot.origin,global=([x,y,z])=>[x+ox,y+oy,z+oz],rows=original.placements.map(r=>({at:global(r.at)})),allKeys=[...new Set(rows.map(r=>physicalRegionAt(...r.at).key))].sort();report.ownerCoverage.keys=allKeys;const regions=new Map(rows.map(r=>{const c=physicalRegionAt(...r.at);return[c.key,c];})),hits=new Map();
 const near=([x,,z])=>allKeys.filter(k=>Math.abs(regions.get(k).cx-Math.floor(x/16))<=2&&Math.abs(regions.get(k).cz-Math.floor(z/16))<=2);
 async function inspect(){return page.evaluate(async scope=>{

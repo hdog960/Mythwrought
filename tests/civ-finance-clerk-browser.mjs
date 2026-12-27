@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=ordinaryTheaterBrowserDependency({requireFromLauncher:exactRunnerRequire(import.meta.url)});
+import { createRequire as exactRunnerRequire } from 'node:module';
 import { bankLanternSupport } from '../src/civilization/bank-lantern-support.mjs';
 import { BLOCK } from '../src/voxel.mjs';
 // node tests/civ-finance-clerk-browser.mjs RESULTS_DIRECTORY [--preflight]
@@ -79,7 +81,7 @@ if (option) {
   process.exit(0);
 }
 
-const { chromium, executablePath, identity } = ordinaryTheaterBrowserDependency();
+const { chromium, executablePath, identity } = __prestigeInstalledDependency;
 report.browser = identity;
 const started = performance.now();
 async function note(phase) {

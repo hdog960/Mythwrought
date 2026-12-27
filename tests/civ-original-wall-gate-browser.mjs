@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -110,7 +112,7 @@ try {
       Object.assign(result, { identity: fixture.identity, stageSha256: fixture.stageSha256, references: fixture.refs });
       if (!preflightOnly) {
         if (!browser) {
-          const { chromium } = createRequire(import.meta.url)('playwright');
+          const { chromium } = __prestigeInstalledDependency;
           browser = await chromium.launch({ executablePath });
           report.chromium = browser.version();
         }

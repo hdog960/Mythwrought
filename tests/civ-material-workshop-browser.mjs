@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=ordinaryTheaterBrowserDependency({requireFromLauncher:exactRunnerRequire(import.meta.url)});
+import { createRequire as exactRunnerRequire } from 'node:module';
 // Run from a sealed candidate checkout. Never modifies a catalog or grants a production admission.
 // CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/civ-material-workshop-browser.mjs MANIFEST_SHA256 NATIVE_REPORT PAIR NEW_OUTPUT [--preflight]
 import assert from 'node:assert/strict';
@@ -115,7 +117,7 @@ if (mode === '--preflight') {
   process.exit(0);
 }
 
-const { chromium, executablePath, identity } = ordinaryTheaterBrowserDependency();
+const { chromium, executablePath, identity } = __prestigeInstalledDependency;
 const began = performance.now();
 const report = { schema: 'mythwrought.material-workshop-job.v1', scope, plot, name, expected, role: occupation, workerId,
   displayName: row.displayName, fixtures: fixturePoints, supply, pairSha256, nativeSha256, manifestSha256,

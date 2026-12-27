@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=ordinaryTheaterBrowserDependency({requireFromLauncher:exactRunnerRequire(import.meta.url)});
+import { createRequire as exactRunnerRequire } from 'node:module';
 // Detached installed proof for an exact registered regional stable (Hoarcurve Mule Yard first) on a real initial-roster
 // ordinary Village pair. Normal installed game: sealed isolated origin, service worker, stock scoped pair installer on a
 // fresh profile, offline boot, a NATURAL animal observed by its stock home chunk and origin, stock Tame, Follow by stock
@@ -84,7 +86,7 @@ const label = species.displayName + ' sheltered at ' + policy.label;
 const settlementName = describeProceduralSettlement({ id: scope.site, biome: stable.canonicalId.split(':')[2], classification: 'village' })?.name;
 assert.ok(settlementName, 'no stock settlement name for this site');
 
-const { chromium, executablePath, identity: browserDependency } = ordinaryTheaterBrowserDependency();
+const { chromium, executablePath, identity: browserDependency } = __prestigeInstalledDependency;
 const report = { schema: 'mythwrought.installed-regional-stable-controlled-receipt.v1', animalOrigin:'stock-controlled-acceptance-fixture-not-natural', scope, plot: stable, pairSha256: pairPin,
   animalPlanSha256: animalPin, manifestSha256: manifestPin, release, expected, browserDependency, errors: [], elapsed: {}, installed: false };
 await mkdir(out);

@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { once } from 'node:events';
@@ -61,7 +63,7 @@ const phase = async label => {
 const legacyKey = worldSlotKey(179), legacy = JSON.stringify({ schema: 1, seed: 179, edits: [[42,64,-42,3]] });
 const preview = fileURLToPath(new URL('../tools/devkit/preview.mjs', import.meta.url));
 const host = spawn(process.execPath, [preview, port], { cwd: stagePath, stdio: ['ignore', 'pipe', 'inherit'] });
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 let context, page;
 
 function installDrawTrace(expected) {

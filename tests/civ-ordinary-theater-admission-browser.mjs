@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=ordinaryTheaterBrowserDependency({requireFromLauncher:exactRunnerRequire(import.meta.url)});
+import { createRequire as exactRunnerRequire } from 'node:module';
 // Detached stock installed proof for a one-entrance source-pinned ordinary theater.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -116,7 +118,7 @@ if(out==='-'){
   await new Promise((ok,no)=>process.stdout.write(data+'\n',err=>err?no(err):ok()));
   process.exit(0);
 }
-const {chromium,executablePath,identity:browserDependency}=ordinaryTheaterBrowserDependency();
+const {chromium,executablePath,identity:browserDependency}=__prestigeInstalledDependency;
 report.browserDependency=browserDependency;
 await mkdir(out);
 const profile=resolve(out,'profile');

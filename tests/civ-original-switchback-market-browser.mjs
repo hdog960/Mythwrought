@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, readdir, rename, writeFile } from 'node:fs/promises';
@@ -79,7 +81,7 @@ assert.deepEqual(await readdir(directory).catch(error => {
   if (error.code === 'ENOENT') return [];
   throw error;
 }), [], 'Use a fresh disposable Switchback market profile');
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 const historical = { key: worldSlotKey(179), bytes: JSON.stringify({ seed: 179, schema: 1, edits: [] }) };
 const scheduleKey = 'mythwrought-civ-' + identity.site + ':' + contract.key + '-workday-v1:' + identity.seed;
 let context;

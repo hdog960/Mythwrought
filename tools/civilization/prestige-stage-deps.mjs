@@ -6,7 +6,7 @@ import { basename, delimiter, dirname, isAbsolute, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const script = fileURLToPath(import.meta.url);
-const allowedPlaywright = new Set(['1.58.2','1.64.1']), pngjs = '7.0.0';
+const allowedPlaywright = new Set(['1.58.2','1.62.1','1.64.1']), pngjs = '7.0.0';
 
 // NODE_PATH is captured at process startup. Resolve from the worker and helper locations in a fresh Node.
 if (process.argv[1] === script) {

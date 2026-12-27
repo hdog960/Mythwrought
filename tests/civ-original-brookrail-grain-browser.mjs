@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -96,7 +98,7 @@ if (earlier) {
   assert.deepEqual([earlier.paidGate?.passed, earlier.cold.offline, digest(earlier.paidGate.ledger)],
     [true, true, earlier.cold.ledgerSha256]);
 }
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 const view = { viewport: visualPlan ? { width: 932, height: 430 } : { width: 668, height: 375 }, isMobile: true, hasTouch: true };
 const browser = directory ? null : await chromium.launch({ executablePath });
 const context = directory ? await chromium.launchPersistentContext(directory, { executablePath, ...view }) : await browser.newContext(view);

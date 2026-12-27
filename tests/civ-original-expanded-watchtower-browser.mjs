@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
@@ -111,7 +113,7 @@ const profile = env.MANUAL14_WATCHTOWER_PROFILE;
 assert.ok(profile, 'Supply a disposable Chromium profile directory');
 if (opticsOnly) assert.ok((await readdir(profile)).length > 0, 'Supply a disposable copy of the verified closed Small Watchtower profile');
 else assert.deepEqual(await readdir(profile), [], 'The disposable Chromium profile must be empty');
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 const browserOptions = { executablePath: env.CHROMIUM_EXECUTABLE_PATH, viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true };
 const wait = { timeout: 150000, polling: 130 };
 const historical = { key: worldSlotKey(179), bytes: JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] }) };

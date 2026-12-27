@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 // One typed, fresh original at its proven turn. Empty profile only. No catalog, settlement or role grant.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -263,7 +265,7 @@ const progress=async phase=>{
   await writeFile(resolve(out,'progress.json'),JSON.stringify(report,null,2)+'\n');
   console.log(phase,Math.round(report.elapsed[phase]));
 };
-const {chromium}=createRequire(import.meta.url)('playwright');
+const {chromium}=__prestigeInstalledDependency;
 const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json',
   '.css':'text/css','.webmanifest':'application/manifest+json','.gz':'application/gzip','.svg':'image/svg+xml','.png':'image/png'};
 const server=createServer(async(req,res)=>{

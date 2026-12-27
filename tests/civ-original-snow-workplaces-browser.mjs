@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
@@ -492,7 +494,7 @@ if (forestVisual) {
   assert.deepEqual(forestVisual.views.map(({ id }) => id),
     ['exterior-roof', 'exterior-wings', 'reception', 'lantern-gallery', ...pairInn.rooms.map(({ id }) => id)]);
 }
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 const browser = directory ? null : await chromium.launch({ executablePath });
 const viewport = { viewport: visualDirectory ? { width: 932, height: 430 } : { width: 668, height: 375 },
   isMobile: true, hasTouch: true };

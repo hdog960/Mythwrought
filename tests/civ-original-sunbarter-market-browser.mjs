@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, readdir, rename, writeFile } from 'node:fs/promises';
@@ -44,7 +46,7 @@ assert.ok(manifest.ok);
 assert.equal(sha(Buffer.from(await manifest.arrayBuffer())), manifestSha256);
 const name = describeProceduralSettlement({ id: identity.site, biome: 'desert', classification: 'city' }).name;
 const historical = { key: worldSlotKey(179), bytes: JSON.stringify({ seed: 179, schema: 1, edits: [] }) };
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 const report = { stage: 'install exact scoped Sunbarter staffing fixture', product, release, manifestSha256,
   fixtureSha256, identity, receipts, plot, name, installedScopedStaffing: false, commerceQualified: false,
   productionQualified: false, ordinaryCityQualified: false, errors: [] };

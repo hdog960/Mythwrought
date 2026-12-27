@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {connect} from 'node:net';
@@ -495,7 +497,7 @@ if (forestVisual) {
   assert.deepEqual(forestVisual.views.map(({ id }) => id),
     ['exterior-roof', 'exterior-wings', 'reception', 'lantern-gallery', ...pairInn.rooms.map(({ id }) => id)]);
 }
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 assert(original?.occupation==='bath-attendant'&&directory&&scoped&&consecutiveVillageRoadStages(scoped.placement,scoped.paving,scope));
 const originState=()=>new Promise(done=>{const u=new URL(origin),s=connect(Number(u.port),u.hostname);s.once('connect',()=>{s.destroy();done('listening')});s.once('error',e=>done(e.code));});
 assert.equal(await originState(),'ECONNREFUSED');

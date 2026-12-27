@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=ordinaryTheaterBrowserDependency({requireFromLauncher:exactRunnerRequire(import.meta.url)});
+import { createRequire as exactRunnerRequire } from 'node:module';
 // One real visit to a registered self-service Village temple, in a detached candidate build that already carries its pending row.
 //   NODE_PATH=... CHROMIUM_EXECUTABLE_PATH=... node tests/civ-village-temple-browser.mjs MANIFEST_SHA256 PLAN_DIR NEW_OUTPUT [--preflight]
 // PLAN_DIR holds the bound request.json, summary.json and ordinary-theater.json of the pending receiver. This runner adds no row, stage or approval.
@@ -61,7 +63,7 @@ if (mode === '--preflight') {
 }
 
 // 3. The sealed game in one throwaway profile, offline from the first boot.
-const { chromium, executablePath, identity: browser } = ordinaryTheaterBrowserDependency();
+const { chromium, executablePath, identity: browser } = __prestigeInstalledDependency;
 report.browser = browser;
 await mkdir(outputArgument);
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css',

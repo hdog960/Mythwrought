@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -24,7 +26,7 @@ const policy = readLodgingPolicy(originalInn);
 assert.ok(policy && originalMarket && paved.road.length);
 const inn = tradePlacementTransform({ extents: { x: 39, z: 33 } }, originalInn);
 const market = tradePlacementTransform({ extents: { x: 31, z: 28 } }, originalMarket);
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 const browser = await chromium.launch({ executablePath });
 const context = await browser.newContext({ viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true });
 const page = await context.newPage();

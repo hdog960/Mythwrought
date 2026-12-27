@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {connect} from 'node:net';
@@ -496,7 +498,7 @@ if (forestVisual) {
   assert.deepEqual(forestVisual.views.map(({ id }) => id),
     ['exterior-roof', 'exterior-wings', 'reception', 'lantern-gallery', ...pairInn.rooms.map(({ id }) => id)]);
 }
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 assert((original?.occupation==='bath-attendant'||ordinaryWhitehook&&original?.occupation==='barn-worker')&&directory&&scoped&&consecutiveVillageRoadStages(scoped.placement,scoped.paving,scope));
 if(ordinaryWhitehook){assert.equal(sha(bytes),process.env.CIV_ORDINARY_WHITEHOOK_PAIR_SHA256);assert.equal(scope.generator,'mythwrought-world-ascension-v120');assert.notEqual(scope.site,'civ:surface-v1:1518278573:-1:3');assert.deepEqual(selection.map(p=>[p.canonicalId,p.sourceVersion,p.turns]),[[whitehookId,original.sourceVersion,0]]);}
 const originState=()=>new Promise(done=>{const u=new URL(origin),s=connect(Number(u.port),u.hostname);s.once('connect',()=>{s.destroy();done('listening')});s.once('error',e=>done(e.code));});

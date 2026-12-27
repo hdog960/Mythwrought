@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -27,7 +29,7 @@ const stance = [counter[0] + .5, counter[1], counter[2] + .5];
 const expected = [sha(placement), sha(paving)];
 const report = { identity, placementSha256: expected[0], pavingSha256: expected[1], originalMarket: market,
   scope: 'Reviewed City stage through the stock ordinary service adapter', stage: 'prepare exact City receipts', errors: [] };
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 const context = await chromium.launchPersistentContext(directory, { executablePath,
   viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
 const page = await context.newPage();

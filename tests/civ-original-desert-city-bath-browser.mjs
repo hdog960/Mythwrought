@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
@@ -90,7 +92,7 @@ const remnant = await readdir(directory).catch(error => {
 });
 if (stock) assert.ok(remnant.length, 'Readback requires the installed Sirocco profile');
 else assert.deepEqual(remnant, [], 'Use a fresh disposable Sirocco profile for the first stock action');
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 const viewport = capture ? { width: 932, height: 430 } : { width: 668, height: 375 };
 const context = await chromium.launchPersistentContext(directory, { executablePath, viewport,
   isMobile: true, hasTouch: true });

@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 // One real innkeeper's day at a registered Village or Town inn, in a detached build that its owner has already prepared.
 //   CHROMIUM_EXECUTABLE_PATH=... node tests/civ-registered-inn-browser.mjs MANIFEST_SHA256 PAIR NATIVE_REPORT NEW_OUTPUT [--preflight]
 // Run it from the root of that build. It must already carry a row for the inn in its own settlement class under its pinned placement contract, and the pair must already
@@ -166,7 +168,7 @@ const server = createServer(async (request, response) => {
 });
 await new Promise((ready, failed) => server.once('error', failed).listen(0, '127.0.0.1', ready));
 const origin = 'http://127.0.0.1:' + server.address().port, profile = out('profile'), started = performance.now();
-const { chromium } = createRequire(import.meta.url)('playwright'), custody = await startColdCustody(profile, origin);
+const { chromium } = __prestigeInstalledDependency, custody = await startColdCustody(profile, origin);
 const report = { scope, plot, source: plot.canonicalId, sourceVersion: plot.sourceVersion, pairSha256: sha(pairBytes), manifestSha256, nativeSha256: sha(nativeBytes), native: inspected, role,
   steps: [], errors: [], pictures: {}, candidateOnly: true, installed: false, admitted: false };
 const step = message => { report.steps.push({ message, seconds: Math.round(performance.now() - started) / 1000 }); console.log(report.steps.at(-1).seconds + 's ' + message); };

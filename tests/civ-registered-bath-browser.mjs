@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 // One real visit to a registered staffed bathhouse, in a detached build that its owner has already prepared. It approves nothing.
 //   CHROMIUM_EXECUTABLE_PATH=... node tests/civ-registered-bath-browser.mjs MANIFEST_SHA256 PAIR NATIVE_REPORT NEW_OUTPUT
 // Run it from the root of that build. The pair must already hold the native placement and road. The visitor walks in from the paved road along authored
@@ -91,7 +93,7 @@ const server = createServer(async (request, response) => {
 });
 await new Promise((ready, failed) => server.once('error', failed).listen(0, '127.0.0.1', ready));
 const origin = 'http://127.0.0.1:' + server.address().port, stop = () => new Promise(done => { server.close(done); server.closeAllConnections(); });
-const { chromium } = createRequire(import.meta.url)('playwright'), custody = await startColdCustody(profile, origin);
+const { chromium } = __prestigeInstalledDependency, custody = await startColdCustody(profile, origin);
 report.custody = custody.data;
 let context, page;
 async function launch(label) {

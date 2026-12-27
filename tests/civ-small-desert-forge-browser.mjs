@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readdir,readFile,writeFile } from 'node:fs/promises';
@@ -68,7 +70,7 @@ if(cold&&expectWorker)assert.ok(warm.worker.workday.movement.completedCycles>=1)
 const legacyKey=worldSlotKey(179);
 const independentSave=JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]});
 await writeFile(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
-const {chromium}=createRequire(import.meta.url)('playwright');
+const {chromium}=__prestigeInstalledDependency;
 const viewport={width:844,height:390};
 const context=await chromium.launchPersistentContext(profile,{executablePath,viewport,isMobile:true,hasTouch:true,
   args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});

@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, rename, stat, writeFile } from 'node:fs/promises';
@@ -100,7 +102,7 @@ const save = async () => {
   await writeFile(output + '.new', JSON.stringify(report) + '\n');
   await rename(output + '.new', output);
 };
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 const context = await chromium.launchPersistentContext(profile, {
   executablePath: process.env.CHROMIUM_EXECUTABLE_PATH, viewport: { width: 932, height: 430 },
   isMobile: true, hasTouch: true, offline: offlineResume,

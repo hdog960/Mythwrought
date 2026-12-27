@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
@@ -68,7 +70,7 @@ const report = { stage: 'prepared', identity, archiveSha256, receipts: expected,
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
 if (prepare) process.exit(0);
 
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 const profile = await mkdtemp(join(profileRoot || tmpdir(), 'mw-p5-'));
 const context = await chromium.launchPersistentContext(profile, {
   executablePath, headless: true, viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true,

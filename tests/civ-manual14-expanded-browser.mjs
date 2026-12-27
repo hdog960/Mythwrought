@@ -1,3 +1,5 @@
+const __prestigeInstalledDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+import { installedBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
@@ -64,7 +66,7 @@ const reportPath = join(directory, 'manual14-expanded-stock.json');
 const report = { ...setup, stage: 'launch', errors: [] };
 const save = flag => writeFile(reportPath, JSON.stringify(report, null, 2) + '\n', { flag });
 await save('wx');
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = __prestigeInstalledDependency;
 const browserOptions = { executablePath: env.CHROMIUM_EXECUTABLE_PATH,
   viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true };
 let context, olderBrowser;
