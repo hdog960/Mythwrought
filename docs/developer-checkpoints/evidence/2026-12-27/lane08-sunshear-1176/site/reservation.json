@@ -1,0 +1,258 @@
+{
+  "schema": "mythwrought.lane08.sunshear-reservation-geometry.v1",
+  "ok": true,
+  "commit": "0d877b0578aabd1c469ed6a2ca013a1f2f1ad944",
+  "verifierSha256": "2c45cb9d55c83f61c0db795ffec186fa27666016790ffac807f8097b3a05efd4",
+  "fileSha256": {
+    "reservation-proposal-1174": "3130fd1853395ad36d0182e93c1d22ab38b6f12f1691f6685257021d91872ef3",
+    "review-1174": "27c8ec38c36963554f1e43e8d08accef3ce5f80f5ea68708fa35a551ca876637",
+    "pair": "f3a9a358769ef043b8191f1dbfdc9eba6aeaf91435753f24ecda3dedcf12646f",
+    "native-report": "0f39fdc6b50fb152c62ed9e1a4ab6f696861bf046346d54238ee270fd5ab2ae3",
+    "contract": "bba481cfeab0f75b7e74adf1e4f8614f2856bd1e8926e46a5c96a40031bcd815",
+    "summary": "a4c4ba5fa85f19ab0bd2ce22b23d1c3b3e9853249c538b6164f30184fed92ba7",
+    "role-source": "74152e795769de13172f451906ea96628c2ae1c1891766a36766a98fdbb476cc",
+    "historical-geometry": "6e58240db907ee1c8661223e268c9763ad44de0096f254fbc961851139e93cbf"
+  },
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "contractSha256": "36dee459aa7f66e569bfdfb886ac24a796f2e023cc1e7969bc922e96b4dd9bba",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:250:-195",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "geometry": {
+    "owner": "r1:greenhouse:desert:small:004",
+    "version": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+    "seed": 1417612859,
+    "site": "civ:surface-v1:1417612859:250:-195",
+    "origin": [
+      192355,
+      10,
+      -149455
+    ],
+    "turns": 0,
+    "dimensions": [
+      114,
+      55,
+      78
+    ],
+    "road": [
+      [
+        192411,
+        9,
+        -149459
+      ],
+      [
+        192410,
+        9,
+        -149459
+      ],
+      [
+        192409,
+        10,
+        -149459
+      ],
+      [
+        192412,
+        10,
+        -149459
+      ],
+      [
+        192408,
+        11,
+        -149459
+      ],
+      [
+        192412,
+        10,
+        -149458
+      ],
+      [
+        192412,
+        10,
+        -149457
+      ],
+      [
+        192412,
+        10,
+        -149456
+      ],
+      [
+        192412,
+        10,
+        -149455
+      ],
+      [
+        192412,
+        10,
+        -149454
+      ],
+      [
+        192412,
+        11,
+        -149453
+      ],
+      [
+        192412,
+        11,
+        -149452
+      ]
+    ],
+    "placementSha256": "3eb106507bc96863b1edf3b1fec1aff0592e44380b7d205e27193bc0d26ed748",
+    "pavingSha256": "861084105c354655221a559702631d767c85d1cdaf57eb4de6b033b1d697a6af"
+  },
+  "geometrySha256": "66beb544d6959a4fd07d439290657ef544f37d73b234f2535df5c8e690d73242",
+  "actualPavers": [
+    {
+      "at": [
+        192411,
+        9,
+        -149459
+      ],
+      "prior": 258,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    },
+    {
+      "at": [
+        192410,
+        9,
+        -149459
+      ],
+      "prior": 258,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    },
+    {
+      "at": [
+        192409,
+        10,
+        -149459
+      ],
+      "prior": 258,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    }
+  ],
+  "roadCourse": [
+    [
+      192412,
+      10,
+      -149459
+    ],
+    [
+      192411,
+      10,
+      -149459
+    ],
+    [
+      192410,
+      10,
+      -149459
+    ],
+    [
+      192409,
+      11,
+      -149459
+    ],
+    [
+      192408,
+      11,
+      -149459
+    ]
+  ],
+  "endpoints": [
+    [
+      192412,
+      10,
+      -149459
+    ],
+    [
+      192408,
+      11,
+      -149459
+    ]
+  ],
+  "publicApproach": {
+    "stage": "placement",
+    "mountedImageSha256": "a6102588b842595dfcba15c2e3cf2dfa39318dc2ad8d4c1274b8fc6d1c5ee6a2",
+    "points": 9,
+    "forward": {
+      "ok": true,
+      "frames": 102,
+      "reached": 9,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 120,
+      "reached": 9,
+      "reason": null
+    },
+    "extraDistinctColumns": [
+      [
+        192412,
+        10,
+        -149458
+      ],
+      [
+        192412,
+        10,
+        -149457
+      ],
+      [
+        192412,
+        10,
+        -149456
+      ],
+      [
+        192412,
+        10,
+        -149455
+      ],
+      [
+        192412,
+        10,
+        -149454
+      ],
+      [
+        192412,
+        11,
+        -149453
+      ],
+      [
+        192412,
+        11,
+        -149452
+      ]
+    ],
+    "additionalPavers": 0
+  },
+  "distinctOwnerColumns": 12,
+  "historicalProposal": {
+    "head": "dc91e0007161531f8ce5237acc1f5a2328ef3bba",
+    "revision": 1174,
+    "queueSha256": "aecdc23573d698c3947070dbc8077211fa2bdda5329142506a9300cc638e5fa7",
+    "geometrySha256": "24e1cddabb4db5291f05801f5fbb6b0295a3b3f95082f03807def7b80401a27e",
+    "columns": 5,
+    "grantsPlacementAuthority": false
+  },
+  "rootReservation": {
+    "revision": 1174,
+    "reservationSha256": "31acc859a44300b91e111086ace1a46780d038d9285d02a7e5a9ab292bab1507",
+    "source": "external, supplied by Root via user",
+    "reservationBytesAvailable": false,
+    "reservationDigestRecomputed": false,
+    "userReportedCoverageMatches": true,
+    "liveQueueCheckedHere": false
+  },
+  "grantsPlacementAuthority": false,
+  "gameplayReplayed": false,
+  "poolCreditClaimed": false
+}

@@ -1,0 +1,151 @@
+{
+  "schema": "lane08-bridgefrost-closed-authentication.v1",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:116:111",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:snow:large:001",
+    "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+    "origin": [
+      89567,
+      11,
+      85602
+    ],
+    "turns": 0
+  },
+  "contract": "bc862c671e4b7dac402b0b14de2fbae9c7462f8c70b3be5c6de1a0c80b2a5f51",
+  "priorReportSha256": "f66c4c34b919168447b4aa2c596fd9fa03966b332ae41a0830bee55e03c94d72",
+  "priorArchiveSha256": "cc13b9af7bc1f7dac2fa69e3bb807ec2a0dc66b44f1e4b6f13e69363d813fdb9",
+  "profile": {
+    "sha256": "00782f37785fcfcf0b06ff216923517e0938556acca5f735454941ad03332150",
+    "files": 2287,
+    "bytes": 54162018
+  },
+  "manifestSha256": "1f4e8b87b0eb5125f4dd5a13d8499475b47edf5fc4848c7d0b457280bd15522f",
+  "assetsChecked": 2064,
+  "htmlSha256": "d3c37216c86f85dc1177331b126dca6732cb0b7e6908ab94d4583a4737a7035d",
+  "key": "mythwrought-mountain-v8-isolated-v1:mythwrought-civ-civ:surface-v1:1417612859:116:111:snow-bridgefrost-workday-v1:1417612859",
+  "workdays": [
+    {
+      "offset": 5002,
+      "bytes": 643,
+      "sha256": "f1cf1b2beb593a1fce4150cbb90eaca9012734df558a524c7c648ff9db97b0eb",
+      "row": {
+        "version": 1,
+        "id": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+        "placement": "053c6f0c77a61a0aeed9ae25444931a491759563515259e1dd879673a5101a71",
+        "movement": {
+          "shift": 0,
+          "waypoint": 48,
+          "wait": 4.799999999999993,
+          "position": [
+            89573.50000000001,
+            12,
+            85609.58332618955
+          ],
+          "completedCycles": 1
+        },
+        "handoff": {
+          "canonicalId": "r1:greenhouse:snow:large:001",
+          "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+          "point": [
+            89574,
+            12,
+            85609
+          ],
+          "cycle": 1
+        },
+        "inspection": {
+          "kind": "inventory",
+          "inspected": [
+            28,
+            1,
+            7
+          ],
+          "recorded": [
+            6,
+            1,
+            6
+          ],
+          "cycle": 1
+        }
+      }
+    },
+    {
+      "offset": 21166,
+      "bytes": 626,
+      "sha256": "975d0b9c8906787a5bf6e829f0fcf2130113669a10ca23f90b08cdc48fe26937",
+      "row": {
+        "version": 1,
+        "id": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+        "placement": "053c6f0c77a61a0aeed9ae25444931a491759563515259e1dd879673a5101a71",
+        "movement": {
+          "shift": 1,
+          "waypoint": 1,
+          "wait": 0,
+          "position": [
+            89573.50000000001,
+            12,
+            85610.71981475847
+          ],
+          "completedCycles": 1
+        },
+        "handoff": {
+          "canonicalId": "r1:greenhouse:snow:large:001",
+          "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+          "point": [
+            89574,
+            12,
+            85609
+          ],
+          "cycle": 1
+        },
+        "inspection": {
+          "kind": "inventory",
+          "inspected": [
+            28,
+            1,
+            7
+          ],
+          "recorded": [
+            6,
+            1,
+            6
+          ],
+          "cycle": 1
+        }
+      }
+    }
+  ],
+  "workerLedgerSha256": "a9c5fd8f3ba5a9f59e896f822be11d6d2dc554e255a9d89cb2f3d8c7eebe8153",
+  "assignment": {
+    "id": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+    "occupation": "inventory-clerk",
+    "home": [
+      89594.5,
+      12,
+      85609.5
+    ],
+    "station": [
+      89573.5,
+      12,
+      85609.5
+    ],
+    "placement": "053c6f0c77a61a0aeed9ae25444931a491759563515259e1dd879673a5101a71"
+  },
+  "ledgerSha256": "b1b3bdc41eabbdf1b48b2ee9d677dabe8d21a66cd037443d8d56297d631f6513",
+  "ledgerOffset": 5643,
+  "workerLedgerOffset": 13119,
+  "originalHistory": "75c1c0b71f9ef4fa9a846b34f8da82c95af972bce87bee703f031878871a13ce",
+  "visitAuditSha256": "e7fe633bd4b8704bd11ba189cfd12d30a133c6ef285c20ca5e91c8cf31d6fa0d",
+  "originalColdOrigin": "ECONNREFUSED",
+  "exactColdCustody": true,
+  "originalBrowser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  }
+}

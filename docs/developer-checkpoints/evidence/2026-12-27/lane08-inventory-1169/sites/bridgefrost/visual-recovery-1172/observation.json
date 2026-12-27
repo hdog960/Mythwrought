@@ -1,0 +1,1748 @@
+{
+  "schema": "mythwrought.lane08.bridgefrost-retained-clerk-visual.v1",
+  "visualOnly": true,
+  "workdayReplayed": false,
+  "tradeInvoked": false,
+  "saveInvoked": false,
+  "acknowledgementInvoked": false,
+  "admitted": false,
+  "poolCredit": false,
+  "jobReady": false,
+  "originalReportSha256": "f66c4c34b919168447b4aa2c596fd9fa03966b332ae41a0830bee55e03c94d72",
+  "originalArchiveSha256": "cc13b9af7bc1f7dac2fa69e3bb807ec2a0dc66b44f1e4b6f13e69363d813fdb9",
+  "pairSha256": "310ff324d0624245087de97c88538e573c90f71b4c6f872ea723a814c81e8621",
+  "manifestSha256": "1f4e8b87b0eb5125f4dd5a13d8499475b47edf5fc4848c7d0b457280bd15522f",
+  "sourceContractSha256": "bc862c671e4b7dac402b0b14de2fbae9c7462f8c70b3be5c6de1a0c80b2a5f51",
+  "runnerSha256": "b8469d833e9062bda7bd4baf0c9cb9bf33bd9644a651c25fc1f5c81dc81ea8aa",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:116:111",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:snow:large:001",
+    "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+    "origin": [
+      89567,
+      11,
+      85602
+    ],
+    "turns": 0
+  },
+  "origin": "http://127.0.0.1:39697",
+  "identity": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "clone": {
+    "original": {
+      "sha256": "00782f37785fcfcf0b06ff216923517e0938556acca5f735454941ad03332150",
+      "files": 2287,
+      "bytes": 54162018
+    },
+    "beforeLaunch": {
+      "sha256": "00782f37785fcfcf0b06ff216923517e0938556acca5f735454941ad03332150",
+      "files": 2287,
+      "bytes": 54162018
+    },
+    "independentFiles": true
+  },
+  "originBefore": "ECONNREFUSED",
+  "startedMs": 1798353223443,
+  "navigation": [
+    {
+      "url": "http://127.0.0.1:39697/?alpha-preview",
+      "method": "GET",
+      "ms": 1798353224389
+    }
+  ],
+  "views": [
+    {
+      "file": "west-aisle.png",
+      "sha256": "322bafed028acb09d458b2185b8838ac99e2fbe4645c9f256beaf8140495edb0",
+      "cell": [
+        89575,
+        12,
+        85614
+      ],
+      "localCell": [
+        8,
+        1,
+        12
+      ],
+      "priorFrame": 3,
+      "target": [
+        89573.50000000001,
+        12.94,
+        85611.3843160103
+      ],
+      "contextRows": [
+        {
+          "at": [
+            89575,
+            11,
+            85614
+          ]
+        },
+        {
+          "at": [
+            89573,
+            11,
+            85611
+          ]
+        }
+      ],
+      "snapTime": 1798353245641,
+      "before": {
+        "pose": {
+          "x": 89575.5,
+          "z": 85614.5,
+          "feet": 12.000996249999998,
+          "yaw": -2.570923076785736,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "ground": 3,
+        "resident": true,
+        "bodyClear": true,
+        "active": false,
+        "offline": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "return-to-inventory",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-j",
+            "position": [
+              89573.50000000001,
+              12,
+              85611.50698267696
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "duty": {
+          "offer": null,
+          "record": {
+            "kind": "inventory",
+            "inspected": [
+              28,
+              1,
+              7
+            ],
+            "recorded": [
+              6,
+              1,
+              6
+            ],
+            "cycle": 1
+          },
+          "handoff": {
+            "canonicalId": "r1:greenhouse:snow:large:001",
+            "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+            "point": [
+              89574,
+              12,
+              85609
+            ],
+            "cycle": 1
+          }
+        },
+        "mob": {
+          "tracked": {
+            "id": "mob-ng0d2z-j",
+            "species": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+            "position": [
+              89573.50000000001,
+              12,
+              85611.50698267696
+            ],
+            "state": "active",
+            "visual": "walk",
+            "grounded": true,
+            "yaw": -1.380177945586739e-11
+          },
+          "visible": true,
+          "drawn": 1,
+          "drawCalls": 1,
+          "gpuBytes": 7312,
+          "glError": 0,
+          "contextLost": false,
+          "renderedFrames": 15
+        },
+        "frame": {
+          "frame": 15,
+          "camera": {
+            "eye": [
+              89575.5,
+              13.550996249999999,
+              85614.5
+            ],
+            "forward": [
+              -0.5329865899848863,
+              -0.16282640389171107,
+              -0.8303088925767181
+            ],
+            "right": [
+              0.8415394613606811,
+              0,
+              -0.5401956450886797
+            ],
+            "up": [
+              -0.08795811428775277,
+              0.9866547330224963,
+              -0.13702484422632724
+            ],
+            "aspect": 1.2838589981447124,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 89575.5,
+            "z": 85614.5,
+            "feet": 12.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -2.570923076785736,
+          "pitch": -0.16355461324881626,
+          "wanted": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351",
+            "5597,5349",
+            "5599,5349",
+            "5597,5351",
+            "5599,5351",
+            "sky:5598,5350,0",
+            "sky:5598,5351,0",
+            "sky:5599,5350,0",
+            "sky:5599,5351,0",
+            "sky:5598,5352,0",
+            "sky:5599,5352,0",
+            "sky:5600,5350,0",
+            "sky:5600,5351,0",
+            "sky:5600,5352,0",
+            "sky:5597,5349,0",
+            "5600,5350",
+            "5598,5352",
+            "5600,5351",
+            "5597,5352",
+            "5599,5352",
+            "5600,5352"
+          ],
+          "resident": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351"
+          ],
+          "pending": [
+            "5597,5349",
+            "5599,5349",
+            "5597,5351",
+            "5599,5351",
+            "sky:5598,5350,0",
+            "sky:5598,5351,0",
+            "sky:5599,5350,0",
+            "sky:5599,5351,0",
+            "sky:5598,5352,0",
+            "sky:5599,5352,0",
+            "sky:5600,5350,0",
+            "sky:5600,5351,0",
+            "sky:5600,5352,0",
+            "sky:5597,5349,0",
+            "5600,5350",
+            "5598,5352",
+            "5600,5351",
+            "5597,5352",
+            "5599,5352",
+            "5600,5352"
+          ],
+          "drawn": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "atMs": 1798353245631
+      },
+      "after": {
+        "pose": {
+          "x": 89575.5,
+          "z": 85614.5,
+          "feet": 12.000996249999998,
+          "yaw": -2.570923076785736,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "ground": 3,
+        "resident": true,
+        "bodyClear": true,
+        "active": false,
+        "offline": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "return-to-inventory",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-j",
+            "position": [
+              89573.50000000001,
+              12,
+              85612.1816493436
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "duty": {
+          "offer": null,
+          "record": {
+            "kind": "inventory",
+            "inspected": [
+              28,
+              1,
+              7
+            ],
+            "recorded": [
+              6,
+              1,
+              6
+            ],
+            "cycle": 1
+          },
+          "handoff": {
+            "canonicalId": "r1:greenhouse:snow:large:001",
+            "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+            "point": [
+              89574,
+              12,
+              85609
+            ],
+            "cycle": 1
+          }
+        },
+        "mob": {
+          "tracked": {
+            "id": "mob-ng0d2z-j",
+            "species": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+            "position": [
+              89573.50000000001,
+              12,
+              85612.1816493436
+            ],
+            "state": "active",
+            "visual": "walk",
+            "grounded": true,
+            "yaw": -3.8326386210997405e-11
+          },
+          "visible": true,
+          "drawn": 8,
+          "drawCalls": 5,
+          "gpuBytes": 73856,
+          "glError": 0,
+          "contextLost": false,
+          "renderedFrames": 21
+        },
+        "frame": {
+          "frame": 21,
+          "camera": {
+            "eye": [
+              89575.5,
+              13.550996249999999,
+              85614.5
+            ],
+            "forward": [
+              -0.5329865899848863,
+              -0.16282640389171107,
+              -0.8303088925767181
+            ],
+            "right": [
+              0.8415394613606811,
+              0,
+              -0.5401956450886797
+            ],
+            "up": [
+              -0.08795811428775277,
+              0.9866547330224963,
+              -0.13702484422632724
+            ],
+            "aspect": 1.2838589981447124,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 89575.5,
+            "z": 85614.5,
+            "feet": 12.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -2.570923076785736,
+          "pitch": -0.16355461324881626,
+          "wanted": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351",
+            "5597,5349",
+            "5599,5349",
+            "5597,5351",
+            "5599,5351",
+            "sky:5598,5350,0",
+            "sky:5598,5351,0",
+            "sky:5599,5350,0",
+            "sky:5599,5351,0",
+            "sky:5598,5352,0",
+            "sky:5599,5352,0",
+            "sky:5600,5350,0",
+            "sky:5600,5351,0",
+            "sky:5600,5352,0",
+            "sky:5597,5349,0",
+            "5600,5350",
+            "5598,5352",
+            "5600,5351",
+            "5597,5352",
+            "5599,5352",
+            "5600,5352"
+          ],
+          "resident": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351",
+            "5597,5349",
+            "5599,5349"
+          ],
+          "pending": [
+            "5597,5351",
+            "5599,5351",
+            "sky:5598,5350,0",
+            "sky:5598,5351,0",
+            "sky:5599,5350,0",
+            "sky:5599,5351,0",
+            "sky:5598,5352,0",
+            "sky:5599,5352,0",
+            "sky:5600,5350,0",
+            "sky:5600,5351,0",
+            "sky:5600,5352,0",
+            "sky:5597,5349,0",
+            "5600,5350",
+            "5598,5352",
+            "5600,5351",
+            "5597,5352",
+            "5599,5352",
+            "5600,5352"
+          ],
+          "drawn": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351",
+            "5597,5349",
+            "5599,5349"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "atMs": 1798353248213
+      },
+      "handoff": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "5598,5350"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 15
+      }
+    },
+    {
+      "file": "west-side.png",
+      "sha256": "47133b948bbdf18d28f7a6f37b44c8480d065e5078cd29d127e2b43e0b34c878",
+      "cell": [
+        89576,
+        12,
+        85613
+      ],
+      "localCell": [
+        9,
+        1,
+        11
+      ],
+      "priorFrame": 21,
+      "target": [
+        89573.50000000001,
+        12.94,
+        85612.83526586519
+      ],
+      "contextRows": [
+        {
+          "at": [
+            89576,
+            11,
+            85613
+          ]
+        },
+        {
+          "at": [
+            89573,
+            11,
+            85612
+          ]
+        }
+      ],
+      "snapTime": 1798353260160,
+      "before": {
+        "pose": {
+          "x": 89576.5,
+          "z": 85613.5,
+          "feet": 12.000996249999998,
+          "yaw": -1.788851325937083,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "ground": 3,
+        "resident": true,
+        "bodyClear": true,
+        "active": false,
+        "offline": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "return-to-inventory",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-j",
+            "position": [
+              89573.50000000001,
+              12,
+              85612.95793253185
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "duty": {
+          "offer": null,
+          "record": {
+            "kind": "inventory",
+            "inspected": [
+              28,
+              1,
+              7
+            ],
+            "recorded": [
+              6,
+              1,
+              6
+            ],
+            "cycle": 1
+          },
+          "handoff": {
+            "canonicalId": "r1:greenhouse:snow:large:001",
+            "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+            "point": [
+              89574,
+              12,
+              85609
+            ],
+            "cycle": 1
+          }
+        },
+        "mob": {
+          "tracked": {
+            "id": "mob-ng0d2z-j",
+            "species": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+            "position": [
+              89573.50000000001,
+              12,
+              85612.95793253185
+            ],
+            "state": "active",
+            "visual": "walk",
+            "grounded": true,
+            "yaw": -2.41164996675514e-11
+          },
+          "visible": true,
+          "drawn": 8,
+          "drawCalls": 5,
+          "gpuBytes": 73856,
+          "glError": 0,
+          "contextLost": false,
+          "renderedFrames": 33
+        },
+        "frame": {
+          "frame": 33,
+          "camera": {
+            "eye": [
+              89576.5,
+              13.550996249999999,
+              85613.5
+            ],
+            "forward": [
+              -0.9575731188088309,
+              -0.19502452823194585,
+              -0.21217717955198576
+            ],
+            "right": [
+              0.2163310901172636,
+              0,
+              -0.9763200599438057
+            ],
+            "up": [
+              -0.1904063590939258,
+              0.9807983653065022,
+              -0.0421898687920219
+            ],
+            "aspect": 1.2838589981447124,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 89576.5,
+            "z": 85613.5,
+            "feet": 12.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -1.788851325937083,
+          "pitch": -0.1962824585362508,
+          "wanted": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351",
+            "5597,5349",
+            "5599,5349",
+            "5597,5351",
+            "5599,5351",
+            "sky:5598,5350,0",
+            "sky:5598,5351,0",
+            "sky:5599,5350,0",
+            "sky:5599,5351,0",
+            "sky:5598,5352,0",
+            "sky:5599,5352,0",
+            "sky:5600,5350,0",
+            "sky:5600,5351,0",
+            "sky:5600,5352,0",
+            "sky:5597,5349,0",
+            "5600,5350",
+            "5598,5352",
+            "5600,5351",
+            "5597,5352",
+            "5599,5352",
+            "5600,5352"
+          ],
+          "resident": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351",
+            "5597,5349",
+            "5599,5349",
+            "5597,5351",
+            "5599,5351",
+            "5600,5350",
+            "5598,5352"
+          ],
+          "pending": [
+            "sky:5598,5350,0",
+            "sky:5598,5351,0",
+            "sky:5599,5350,0",
+            "sky:5599,5351,0",
+            "sky:5598,5352,0",
+            "sky:5599,5352,0",
+            "sky:5600,5350,0",
+            "sky:5600,5351,0",
+            "sky:5600,5352,0",
+            "sky:5597,5349,0",
+            "5600,5351",
+            "5597,5352",
+            "5599,5352",
+            "5600,5352"
+          ],
+          "drawn": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351",
+            "5597,5349",
+            "5599,5349",
+            "5597,5351",
+            "5599,5351",
+            "5600,5350",
+            "5598,5352"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "atMs": 1798353260156
+      },
+      "after": {
+        "pose": {
+          "x": 89576.5,
+          "z": 85613.5,
+          "feet": 12.000996249999998,
+          "yaw": -1.788851325937083,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "ground": 3,
+        "resident": true,
+        "bodyClear": true,
+        "active": false,
+        "offline": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "return-to-inventory",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-j",
+            "position": [
+              89573.50000000001,
+              12,
+              85613.60032383396
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "duty": {
+          "offer": null,
+          "record": {
+            "kind": "inventory",
+            "inspected": [
+              28,
+              1,
+              7
+            ],
+            "recorded": [
+              6,
+              1,
+              6
+            ],
+            "cycle": 1
+          },
+          "handoff": {
+            "canonicalId": "r1:greenhouse:snow:large:001",
+            "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+            "point": [
+              89574,
+              12,
+              85609
+            ],
+            "cycle": 1
+          }
+        },
+        "mob": {
+          "tracked": {
+            "id": "mob-ng0d2z-j",
+            "species": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+            "position": [
+              89573.50000000001,
+              12,
+              85613.60032383396
+            ],
+            "state": "active",
+            "visual": "walk",
+            "grounded": true,
+            "yaw": -1.5142321941576545e-11
+          },
+          "visible": true,
+          "drawn": 8,
+          "drawCalls": 5,
+          "gpuBytes": 73856,
+          "glError": 0,
+          "contextLost": false,
+          "renderedFrames": 39
+        },
+        "frame": {
+          "frame": 39,
+          "camera": {
+            "eye": [
+              89576.5,
+              13.550996249999999,
+              85613.5
+            ],
+            "forward": [
+              -0.9575731188088309,
+              -0.19502452823194585,
+              -0.21217717955198576
+            ],
+            "right": [
+              0.2163310901172636,
+              0,
+              -0.9763200599438057
+            ],
+            "up": [
+              -0.1904063590939258,
+              0.9807983653065022,
+              -0.0421898687920219
+            ],
+            "aspect": 1.2838589981447124,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 89576.5,
+            "z": 85613.5,
+            "feet": 12.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -1.788851325937083,
+          "pitch": -0.1962824585362508,
+          "wanted": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351",
+            "5597,5349",
+            "5599,5349",
+            "5597,5351",
+            "5599,5351",
+            "sky:5598,5350,0",
+            "sky:5598,5351,0",
+            "sky:5599,5350,0",
+            "sky:5599,5351,0",
+            "sky:5598,5352,0",
+            "sky:5599,5352,0",
+            "sky:5600,5350,0",
+            "sky:5600,5351,0",
+            "sky:5600,5352,0",
+            "sky:5597,5349,0",
+            "5600,5350",
+            "5598,5352",
+            "5600,5351",
+            "5597,5352",
+            "5599,5352",
+            "5600,5352"
+          ],
+          "resident": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351",
+            "5597,5349",
+            "5599,5349",
+            "5597,5351",
+            "5599,5351",
+            "5600,5350",
+            "5598,5352",
+            "5600,5351",
+            "5597,5352"
+          ],
+          "pending": [
+            "sky:5598,5350,0",
+            "sky:5598,5351,0",
+            "sky:5599,5350,0",
+            "sky:5599,5351,0",
+            "sky:5598,5352,0",
+            "sky:5599,5352,0",
+            "sky:5600,5350,0",
+            "sky:5600,5351,0",
+            "sky:5600,5352,0",
+            "sky:5597,5349,0",
+            "5599,5352",
+            "5600,5352"
+          ],
+          "drawn": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351",
+            "5597,5349",
+            "5599,5349",
+            "5597,5351",
+            "5599,5351",
+            "5600,5350",
+            "5598,5352",
+            "5600,5351",
+            "5597,5352"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "atMs": 1798353262724
+      },
+      "handoff": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "5598,5350"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 33
+      }
+    },
+    {
+      "file": "west-facing.png",
+      "sha256": "991b599b17a03e186c969dc34e9ed20707746bffcc81f053baa860b1a287c961",
+      "cell": [
+        89574,
+        12,
+        85616
+      ],
+      "localCell": [
+        7,
+        1,
+        14
+      ],
+      "priorFrame": 39,
+      "target": [
+        89573.50000000001,
+        12.94,
+        85614.2749905006
+      ],
+      "contextRows": [
+        {
+          "at": [
+            89574,
+            11,
+            85616
+          ]
+        },
+        {
+          "at": [
+            89573,
+            11,
+            85614
+          ]
+        }
+      ],
+      "snapTime": 1798353274725,
+      "before": {
+        "pose": {
+          "x": 89574.5,
+          "z": 85616.5,
+          "feet": 12.000996249999998,
+          "yaw": -2.719207613511395,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "ground": 3,
+        "resident": true,
+        "bodyClear": true,
+        "active": false,
+        "offline": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "return-to-inventory",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-j",
+            "position": [
+              89573.50000000001,
+              12,
+              85614.38651785819
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "duty": {
+          "offer": null,
+          "record": {
+            "kind": "inventory",
+            "inspected": [
+              28,
+              1,
+              7
+            ],
+            "recorded": [
+              6,
+              1,
+              6
+            ],
+            "cycle": 1
+          },
+          "handoff": {
+            "canonicalId": "r1:greenhouse:snow:large:001",
+            "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+            "point": [
+              89574,
+              12,
+              85609
+            ],
+            "cycle": 1
+          }
+        },
+        "mob": {
+          "tracked": {
+            "id": "mob-ng0d2z-j",
+            "species": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+            "position": [
+              89573.50000000001,
+              12,
+              85614.38651785819
+            ],
+            "state": "active",
+            "visual": "walk",
+            "grounded": true,
+            "yaw": -8.890674542542073e-11
+          },
+          "visible": true,
+          "drawn": 8,
+          "drawCalls": 5,
+          "gpuBytes": 73856,
+          "glError": 0,
+          "contextLost": false,
+          "renderedFrames": 51
+        },
+        "frame": {
+          "frame": 51,
+          "camera": {
+            "eye": [
+              89574.5,
+              13.550996249999999,
+              85616.5
+            ],
+            "forward": [
+              -0.3976533352771023,
+              -0.24296469665783765,
+              -0.8847824484702221
+            ],
+            "right": [
+              0.9121138191976784,
+              0,
+              -0.4099370449576676
+            ],
+            "up": [
+              -0.09960022977695006,
+              0.9700351314143034,
+              -0.2216114573987857
+            ],
+            "aspect": 1.2838589981447124,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 89574.5,
+            "z": 85616.5,
+            "feet": 12.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -2.719207613511395,
+          "pitch": -0.24542096449920273,
+          "wanted": [
+            "5598,5351",
+            "5598,5350",
+            "5597,5351",
+            "5599,5351",
+            "5598,5352",
+            "5597,5350",
+            "5599,5350",
+            "5597,5352",
+            "5599,5352",
+            "sky:5598,5351,0",
+            "sky:5598,5350,0",
+            "sky:5599,5351,0",
+            "sky:5599,5350,0",
+            "sky:5598,5352,0",
+            "sky:5599,5352,0",
+            "sky:5600,5351,0",
+            "sky:5600,5350,0",
+            "sky:5600,5352,0",
+            "5598,5349",
+            "5596,5351",
+            "5600,5351",
+            "5598,5353",
+            "5599,5349",
+            "5600,5350",
+            "5600,5352"
+          ],
+          "resident": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351",
+            "5599,5349",
+            "5597,5351",
+            "5599,5351",
+            "5600,5350",
+            "5598,5352",
+            "5600,5351",
+            "5597,5352",
+            "5599,5352",
+            "5596,5351",
+            "5598,5353",
+            "5600,5352"
+          ],
+          "pending": [
+            "sky:5598,5350,0",
+            "sky:5598,5351,0",
+            "sky:5599,5350,0",
+            "sky:5599,5351,0",
+            "sky:5598,5352,0",
+            "sky:5599,5352,0",
+            "sky:5600,5350,0",
+            "sky:5600,5351,0",
+            "sky:5600,5352,0"
+          ],
+          "drawn": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351",
+            "5599,5349",
+            "5597,5351",
+            "5599,5351",
+            "5600,5350",
+            "5598,5352",
+            "5600,5351",
+            "5597,5352",
+            "5599,5352",
+            "5596,5351",
+            "5598,5353",
+            "5600,5352"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "atMs": 1798353274720
+      },
+      "after": {
+        "pose": {
+          "x": 89574.5,
+          "z": 85616.5,
+          "feet": 12.000996249999998,
+          "yaw": -2.719207613511395,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "ground": 3,
+        "resident": true,
+        "bodyClear": true,
+        "active": false,
+        "offline": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "return-to-inventory",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-j",
+            "position": [
+              89573.50000000001,
+              12,
+              85614.75451785818
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "duty": {
+          "offer": null,
+          "record": {
+            "kind": "inventory",
+            "inspected": [
+              28,
+              1,
+              7
+            ],
+            "recorded": [
+              6,
+              1,
+              6
+            ],
+            "cycle": 1
+          },
+          "handoff": {
+            "canonicalId": "r1:greenhouse:snow:large:001",
+            "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+            "point": [
+              89574,
+              12,
+              85609
+            ],
+            "cycle": 1
+          }
+        },
+        "mob": {
+          "tracked": {
+            "id": "mob-ng0d2z-j",
+            "species": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+            "position": [
+              89573.50000000001,
+              12,
+              85614.75451785818
+            ],
+            "state": "active",
+            "visual": "walk",
+            "grounded": true,
+            "yaw": -1.8036237127966488e-11
+          },
+          "visible": true,
+          "drawn": 8,
+          "drawCalls": 5,
+          "gpuBytes": 73856,
+          "glError": 0,
+          "contextLost": false,
+          "renderedFrames": 57
+        },
+        "frame": {
+          "frame": 57,
+          "camera": {
+            "eye": [
+              89574.5,
+              13.550996249999999,
+              85616.5
+            ],
+            "forward": [
+              -0.3976533352771023,
+              -0.24296469665783765,
+              -0.8847824484702221
+            ],
+            "right": [
+              0.9121138191976784,
+              0,
+              -0.4099370449576676
+            ],
+            "up": [
+              -0.09960022977695006,
+              0.9700351314143034,
+              -0.2216114573987857
+            ],
+            "aspect": 1.2838589981447124,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 89574.5,
+            "z": 85616.5,
+            "feet": 12.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -2.719207613511395,
+          "pitch": -0.24542096449920273,
+          "wanted": [
+            "5598,5351",
+            "5598,5350",
+            "5597,5351",
+            "5599,5351",
+            "5598,5352",
+            "5597,5350",
+            "5599,5350",
+            "5597,5352",
+            "5599,5352",
+            "sky:5598,5351,0",
+            "sky:5598,5350,0",
+            "sky:5599,5351,0",
+            "sky:5599,5350,0",
+            "sky:5598,5352,0",
+            "sky:5599,5352,0",
+            "sky:5600,5351,0",
+            "sky:5600,5350,0",
+            "sky:5600,5352,0",
+            "5598,5349",
+            "5596,5351",
+            "5600,5351",
+            "5598,5353",
+            "5599,5349",
+            "5600,5350",
+            "5600,5352"
+          ],
+          "resident": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351",
+            "5599,5349",
+            "5597,5351",
+            "5599,5351",
+            "5600,5350",
+            "5598,5352",
+            "5600,5351",
+            "5597,5352",
+            "5599,5352",
+            "5596,5351",
+            "5598,5353",
+            "5600,5352",
+            "sky:5598,5351,0",
+            "sky:5598,5350,0"
+          ],
+          "pending": [
+            "sky:5599,5350,0",
+            "sky:5599,5351,0",
+            "sky:5598,5352,0",
+            "sky:5599,5352,0",
+            "sky:5600,5350,0",
+            "sky:5600,5351,0",
+            "sky:5600,5352,0"
+          ],
+          "drawn": [
+            "5598,5350",
+            "5598,5349",
+            "5597,5350",
+            "5599,5350",
+            "5598,5351",
+            "5599,5349",
+            "5597,5351",
+            "5599,5351",
+            "5600,5350",
+            "5598,5352",
+            "5600,5351",
+            "5597,5352",
+            "5599,5352",
+            "5596,5351",
+            "5598,5353",
+            "5600,5352",
+            "sky:5598,5351,0",
+            "sky:5598,5350,0"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "atMs": 1798353277157
+      },
+      "handoff": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "5598,5350",
+          "5598,5351"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 2.7755575615628914e-17
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 51
+      }
+    }
+  ],
+  "errors": [],
+  "workdayWrites": [],
+  "startupUrls": [
+    "about:blank",
+    "about:blank",
+    "about:blank"
+  ],
+  "browser": "156.0.8078.79",
+  "document": {
+    "htmlSha256": "d3c37216c86f85dc1177331b126dca6732cb0b7e6908ab94d4583a4737a7035d",
+    "serviceWorker": true,
+    "status": 200,
+    "url": "http://127.0.0.1:39697/?alpha-preview"
+  },
+  "firstWorkdaySha256": "975d0b9c8906787a5bf6e829f0fcf2130113669a10ca23f90b08cdc48fe26937",
+  "firstMovement": {
+    "shift": 1,
+    "waypoint": 1,
+    "wait": 0,
+    "position": [
+      89573.50000000001,
+      12,
+      85610.71981475847
+    ],
+    "completedCycles": 1
+  },
+  "arrival": {
+    "x": 89575.5,
+    "feet": 12.01,
+    "z": 85614.5
+  },
+  "before": {
+    "banks": {
+      "base": "b85d6ffa6c7e4b5ec950132b8563b8e4462492de76723f91e801f32ee6d1f1d9",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "852d451e1c38d6aae02659cf07112b4381d4cc093380860ac1d4ee262c0887ca",
+      "manual14": "0f7db16bc8d4c99bb674277143a9c0c0bd4e1387610e6bb9541d6e6c5bce0b92",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    },
+    "fixtures": [
+      {
+        "at": [
+          89573,
+          12,
+          85608
+        ],
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          89573,
+          12,
+          85629
+        ],
+        "id": 4
+      },
+      {
+        "at": [
+          89583,
+          12,
+          85621
+        ],
+        "id": 4
+      },
+      {
+        "at": [
+          89595,
+          12,
+          85609
+        ],
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          89594,
+          12,
+          85632
+        ],
+        "id": 4
+      }
+    ],
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:1417612859:116:111",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Glazeway",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk"
+      ],
+      "tradeAvailable": false
+    },
+    "duty": {
+      "offer": null,
+      "record": {
+        "kind": "inventory",
+        "inspected": [
+          28,
+          1,
+          7
+        ],
+        "recorded": [
+          6,
+          1,
+          6
+        ],
+        "cycle": 1
+      },
+      "handoff": {
+        "canonicalId": "r1:greenhouse:snow:large:001",
+        "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+        "point": [
+          89574,
+          12,
+          85609
+        ],
+        "cycle": 1
+      }
+    },
+    "workdaySha256": "975d0b9c8906787a5bf6e829f0fcf2130113669a10ca23f90b08cdc48fe26937",
+    "worker": {
+      "id": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "return-to-inventory",
+      "restored": true,
+      "completedCycles": 1
+    },
+    "offline": true,
+    "receipt": {
+      "placementSha256": "053c6f0c77a61a0aeed9ae25444931a491759563515259e1dd879673a5101a71",
+      "pavedStageSha256": "96f36991d8814ae8c90d3b303a45690f95808a7a7901669cac4b8ab01df98db2",
+      "plots": [
+        {
+          "canonicalId": "r1:greenhouse:snow:large:001",
+          "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+          "origin": [
+            89567,
+            11,
+            85602
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "ledgerSha256": "b1b3bdc41eabbdf1b48b2ee9d677dabe8d21a66cd037443d8d56297d631f6513",
+    "workerLedgerSha256": "a9c5fd8f3ba5a9f59e896f822be11d6d2dc554e255a9d89cb2f3d8c7eebe8153"
+  },
+  "after": {
+    "banks": {
+      "base": "b85d6ffa6c7e4b5ec950132b8563b8e4462492de76723f91e801f32ee6d1f1d9",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "852d451e1c38d6aae02659cf07112b4381d4cc093380860ac1d4ee262c0887ca",
+      "manual14": "0f7db16bc8d4c99bb674277143a9c0c0bd4e1387610e6bb9541d6e6c5bce0b92",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    },
+    "fixtures": [
+      {
+        "at": [
+          89573,
+          12,
+          85608
+        ],
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          89573,
+          12,
+          85629
+        ],
+        "id": 4
+      },
+      {
+        "at": [
+          89583,
+          12,
+          85621
+        ],
+        "id": 4
+      },
+      {
+        "at": [
+          89595,
+          12,
+          85609
+        ],
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          89594,
+          12,
+          85632
+        ],
+        "id": 4
+      }
+    ],
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:1417612859:116:111",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Glazeway",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk"
+      ],
+      "tradeAvailable": false
+    },
+    "duty": {
+      "offer": null,
+      "record": {
+        "kind": "inventory",
+        "inspected": [
+          28,
+          1,
+          7
+        ],
+        "recorded": [
+          6,
+          1,
+          6
+        ],
+        "cycle": 1
+      },
+      "handoff": {
+        "canonicalId": "r1:greenhouse:snow:large:001",
+        "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+        "point": [
+          89574,
+          12,
+          85609
+        ],
+        "cycle": 1
+      }
+    },
+    "workdaySha256": "975d0b9c8906787a5bf6e829f0fcf2130113669a10ca23f90b08cdc48fe26937",
+    "worker": {
+      "id": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "return-to-inventory",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-j",
+        "position": [
+          89573.50000000001,
+          12,
+          85614.75451785818
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "offline": true,
+    "receipt": {
+      "placementSha256": "053c6f0c77a61a0aeed9ae25444931a491759563515259e1dd879673a5101a71",
+      "pavedStageSha256": "96f36991d8814ae8c90d3b303a45690f95808a7a7901669cac4b8ab01df98db2",
+      "plots": [
+        {
+          "canonicalId": "r1:greenhouse:snow:large:001",
+          "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+          "origin": [
+            89567,
+            11,
+            85602
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "ledgerSha256": "b1b3bdc41eabbdf1b48b2ee9d677dabe8d21a66cd037443d8d56297d631f6513",
+    "workerLedgerSha256": "a9c5fd8f3ba5a9f59e896f822be11d6d2dc554e255a9d89cb2f3d8c7eebe8153"
+  },
+  "runtime": {
+    "namesInCache": [
+      "mythwrought-m5-shell-20261227-private-inv-52828afd18"
+    ],
+    "entries": {
+      "./src/civilization/ordinary-desert-village.mjs": "b0d26b4e1b02c372083b076b743faa8645e3e777bb57d2e3983b86b0aa0056d3",
+      "./src/civilization/original-inventory-inspection.mjs": "0f26d61d06a35611f7d29efa981f003084279b4c4902a5471e55e6c6b6e8246a",
+      "./assets/civilization/alpha-1515-scope.mjs": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+      "./assets/civilization/ordinary-desert-production/catalog-pins.mjs": "a8531669d022d74db74bdba2d9fc544a410d2df8d1d5666427b3090602a0c5fc",
+      "./assets/civilization/ordinary-desert-production/services/d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7.json.gz": "1fea6ab4e34da05af4b9fff243d08b1311e1f276c65f8a9a826b5e914a340f02",
+      "./assets/civilization/ordinary-desert-production/catalog.json.gz": "78889036d54c0ccdbc95b1bde9aefb97f28f4ae5588089aefc8703947fa7bd1d",
+      "./assets/civilization/ordinary-desert-production/production-approvals.json.gz": "b7253eb31b200ff9b963c6a8b953eac4f6abd28f19779da26014979695c6d6ce",
+      "./src/civilization/desert-village-workplaces.mjs": "8f8a5efe6e522abb6c94702079959129b84d1d2e59caeb80d631c99fb8b19977",
+      "./src/civilization/workplace-citizen.mjs": "21a5bf72745f8d87ad8901b3db1124e4f85502c7e60ad494724904146e363150",
+      "./src/mobs/live-game.mjs": "b3ca9c48ab45ca8be4036c7c20f17ad39155336b61116be9b368d3236ee13176",
+      "./": "d3c37216c86f85dc1177331b126dca6732cb0b7e6908ab94d4583a4737a7035d",
+      "./src/main.mjs": "bff8602e8ee333f0c571bb27cd466418da272aa1349c2c37ed4a34a5ddbcd897"
+    },
+    "worker": "http://127.0.0.1:39697/sw-m5.js"
+  },
+  "originAfter": "ECONNREFUSED",
+  "closedMs": 1798353278722,
+  "cloneHistory": [
+    {
+      "id": 1,
+      "url": "http://127.0.0.1:39697/preboot",
+      "visitUs": 1798349803419620,
+      "core": 1
+    },
+    {
+      "id": 2,
+      "url": "http://127.0.0.1:39697/?alpha-preview",
+      "visitUs": 1798349833713566,
+      "core": 1
+    },
+    {
+      "id": 3,
+      "url": "http://127.0.0.1:39697/?alpha-preview",
+      "visitUs": 1798349970765697,
+      "core": 1
+    },
+    {
+      "id": 4,
+      "url": "http://127.0.0.1:39697/?alpha-preview",
+      "visitUs": 1798353224438948,
+      "core": 1
+    }
+  ],
+  "complete": true
+}

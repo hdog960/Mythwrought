@@ -1,0 +1,4348 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:250:-195",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:desert:small:004",
+    "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+    "origin": [
+      192355,
+      10,
+      -149455
+    ],
+    "turns": 0
+  },
+  "name": "Sunford",
+  "biome": "desert",
+  "classification": "town",
+  "placementSha256": "3eb106507bc96863b1edf3b1fec1aff0592e44380b7d205e27193bc0d26ed748",
+  "pavingSha256": "861084105c354655221a559702631d767c85d1cdaf57eb4de6b033b1d697a6af",
+  "sourceContractSha256": "36dee459aa7f66e569bfdfb886ac24a796f2e023cc1e7969bc922e96b4dd9bba",
+  "overrides": [],
+  "runnerSha256": "e53eed343b71701df77b89514828dba94a44f4c33da19142c3ac7477c0de044b",
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "node": "v24.22.3",
+  "screenshots": {
+    "warm-clerk-1.png": "28142e55c051eb1afa4c315beaa16fba1fde9c045f5781227a5b58ec7dfaf378",
+    "warm-clerk-2.png": "68b7362a40d8cc5329e66e837d2ae8f579ff0d621bb8361d869131930e9734d7",
+    "counter.png": "9c1d0688ef68add138959dbc07dd93c99c928aa8663fa8b8a1ee5f31cda8504b",
+    "confirmed.png": "e4c4d2e512b3644bbbef111b254abef2245f555683211c47a4596794713e9e0e",
+    "saved.png": "03321e34e7999d64885ea114c3877097f01059921e4c1f8ae028f3cce75c2647",
+    "cold-counter.png": "cf88aadeae08c3d0cc09c40debece673d40f2406595919dbc3134506a4de3fc4",
+    "cold-clerk-1.png": "772b3ad1ace9760c2a1f5504e23ab114451943c048ac5014f4773945d4c9d88a",
+    "cold-clerk-2.png": "c3afcff85efec9d7f6fc66d9dcdfb7c34bda199a3e5839db1c26368e27a03ff0"
+  },
+  "nativeReportSha256": "0f39fdc6b50fb152c62ed9e1a4ab6f696861bf046346d54238ee270fd5ab2ae3",
+  "nativeSummarySha256": "a4c4ba5fa85f19ab0bd2ce22b23d1c3b3e9853249c538b6164f30184fed92ba7",
+  "source": "r1:greenhouse:desert:small:004",
+  "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+  "pairSha256": "f3a9a358769ef043b8191f1dbfdc9eba6aeaf91435753f24ecda3dedcf12646f",
+  "manifestSha256": "56e8c37c8d9d176a813e94cd403436db610c0f9da12ceb7a670389ad954e09e8",
+  "nativeWorkers": [
+    {
+      "contract": {
+        "key": "desert-sunshear",
+        "canonicalId": "r1:greenhouse:desert:small:004",
+        "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+        "placementContractSha256": "36dee459aa7f66e569bfdfb886ac24a796f2e023cc1e7969bc922e96b4dd9bba",
+        "building": "Sunshear Crescent Reed Conservatory",
+        "recordKind": "inventory",
+        "extents": {
+          "x": 114,
+          "z": 78
+        },
+        "fixtures": [
+          {
+            "at": [
+              60,
+              1,
+              12
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              35,
+              1,
+              24
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              87,
+              1,
+              22
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              61,
+              1,
+              36
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              19,
+              1,
+              51
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              101,
+              1,
+              52
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              39,
+              1,
+              62
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          }
+        ],
+        "inspectionStations": [
+          {
+            "fixture": 2,
+            "waypoint": 0,
+            "room": "protected craft wing",
+            "label": "wave15-greenhouse-inert-inventory"
+          },
+          {
+            "fixture": 0,
+            "waypoint": 35,
+            "room": "public approach hall",
+            "label": "wave15-greenhouse-inert-records"
+          }
+        ],
+        "publicCell": [
+          59,
+          1,
+          13
+        ],
+        "floor": 4,
+        "routeOffset": [
+          [
+            86.5,
+            1,
+            22.5
+          ],
+          [
+            85.5,
+            1,
+            22.5
+          ],
+          [
+            84.5,
+            1,
+            22.5
+          ],
+          [
+            83.5,
+            1,
+            22.5
+          ],
+          [
+            82.5,
+            1,
+            22.5
+          ],
+          [
+            81.5,
+            1,
+            22.5
+          ],
+          [
+            80.5,
+            1,
+            22.5
+          ],
+          [
+            79.5,
+            1,
+            22.5
+          ],
+          [
+            78.5,
+            1,
+            22.5
+          ],
+          [
+            77.5,
+            1,
+            22.5
+          ],
+          [
+            76.5,
+            1,
+            22.5
+          ],
+          [
+            75.5,
+            1,
+            22.5
+          ],
+          [
+            74.5,
+            1,
+            22.5
+          ],
+          [
+            73.5,
+            1,
+            22.5
+          ],
+          [
+            72.5,
+            1,
+            22.5
+          ],
+          [
+            71.5,
+            1,
+            22.5
+          ],
+          [
+            70.5,
+            1,
+            22.5
+          ],
+          [
+            69.5,
+            1,
+            22.5
+          ],
+          [
+            68.5,
+            1,
+            22.5
+          ],
+          [
+            67.5,
+            1,
+            22.5
+          ],
+          [
+            67.5,
+            1,
+            21.5
+          ],
+          [
+            67.5,
+            1,
+            20.5
+          ],
+          [
+            67.5,
+            1,
+            19.5
+          ],
+          [
+            67.5,
+            1,
+            18.5
+          ],
+          [
+            67.5,
+            1,
+            17.5
+          ],
+          [
+            67.5,
+            1,
+            16.5
+          ],
+          [
+            67.5,
+            1,
+            15.5
+          ],
+          [
+            66.5,
+            1,
+            15.5
+          ],
+          [
+            66.5,
+            1,
+            14.5
+          ],
+          [
+            65.5,
+            1,
+            14.5
+          ],
+          [
+            64.5,
+            1,
+            14.5
+          ],
+          [
+            63.5,
+            1,
+            14.5
+          ],
+          [
+            62.5,
+            1,
+            14.5
+          ],
+          [
+            61.5,
+            1,
+            14.5
+          ],
+          [
+            60.5,
+            1,
+            14.5
+          ],
+          [
+            60.5,
+            1,
+            13.5
+          ]
+        ],
+        "turns": 0,
+        "settlement": "town",
+        "occupation": "inventory-clerk",
+        "displayName": "Sunshear Crescent Reed Conservatory Inventory Clerk",
+        "appearance": "aw:seed-trader",
+        "publicShift": 0,
+        "publicService": "inventory-inspection",
+        "intents": {
+          "travel": [
+            "carry-inspection-notes",
+            "return-to-inventory"
+          ],
+          "rest": [
+            "present-inventory-record",
+            "inspect-inventory"
+          ]
+        },
+        "registryGeneration": "civ-desert-sunshear-inventory-clerk"
+      },
+      "route": [
+        [
+          192441.5,
+          11,
+          -149432.5
+        ],
+        [
+          192440.5,
+          11,
+          -149432.5
+        ],
+        [
+          192439.5,
+          11,
+          -149432.5
+        ],
+        [
+          192438.5,
+          11,
+          -149432.5
+        ],
+        [
+          192437.5,
+          11,
+          -149432.5
+        ],
+        [
+          192436.5,
+          11,
+          -149432.5
+        ],
+        [
+          192435.5,
+          11,
+          -149432.5
+        ],
+        [
+          192434.5,
+          11,
+          -149432.5
+        ],
+        [
+          192433.5,
+          11,
+          -149432.5
+        ],
+        [
+          192432.5,
+          11,
+          -149432.5
+        ],
+        [
+          192431.5,
+          11,
+          -149432.5
+        ],
+        [
+          192430.5,
+          11,
+          -149432.5
+        ],
+        [
+          192429.5,
+          11,
+          -149432.5
+        ],
+        [
+          192428.5,
+          11,
+          -149432.5
+        ],
+        [
+          192427.5,
+          11,
+          -149432.5
+        ],
+        [
+          192426.5,
+          11,
+          -149432.5
+        ],
+        [
+          192425.5,
+          11,
+          -149432.5
+        ],
+        [
+          192424.5,
+          11,
+          -149432.5
+        ],
+        [
+          192423.5,
+          11,
+          -149432.5
+        ],
+        [
+          192422.5,
+          11,
+          -149432.5
+        ],
+        [
+          192422.5,
+          11,
+          -149433.5
+        ],
+        [
+          192422.5,
+          11,
+          -149434.5
+        ],
+        [
+          192422.5,
+          11,
+          -149435.5
+        ],
+        [
+          192422.5,
+          11,
+          -149436.5
+        ],
+        [
+          192422.5,
+          11,
+          -149437.5
+        ],
+        [
+          192422.5,
+          11,
+          -149438.5
+        ],
+        [
+          192422.5,
+          11,
+          -149439.5
+        ],
+        [
+          192421.5,
+          11,
+          -149439.5
+        ],
+        [
+          192421.5,
+          11,
+          -149440.5
+        ],
+        [
+          192420.5,
+          11,
+          -149440.5
+        ],
+        [
+          192419.5,
+          11,
+          -149440.5
+        ],
+        [
+          192418.5,
+          11,
+          -149440.5
+        ],
+        [
+          192417.5,
+          11,
+          -149440.5
+        ],
+        [
+          192416.5,
+          11,
+          -149440.5
+        ],
+        [
+          192415.5,
+          11,
+          -149440.5
+        ],
+        [
+          192415.5,
+          11,
+          -149441.5
+        ]
+      ],
+      "publicCell": [
+        192414,
+        11,
+        -149442
+      ]
+    }
+  ],
+  "adjacentStations": [
+    {
+      "numericId": 172,
+      "hits": [
+        {
+          "at": [
+            192415,
+            11,
+            -149443
+          ],
+          "index": 35
+        },
+        {
+          "at": [
+            192442,
+            11,
+            -149433
+          ],
+          "index": 0
+        }
+      ]
+    }
+  ],
+  "role": {
+    "key": "desert-sunshear",
+    "canonicalId": "r1:greenhouse:desert:small:004",
+    "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+    "placementContractSha256": "36dee459aa7f66e569bfdfb886ac24a796f2e023cc1e7969bc922e96b4dd9bba",
+    "building": "Sunshear Crescent Reed Conservatory",
+    "recordKind": "inventory",
+    "extents": {
+      "x": 114,
+      "z": 78
+    },
+    "fixtures": [
+      {
+        "at": [
+          60,
+          1,
+          12
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          35,
+          1,
+          24
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          87,
+          1,
+          22
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          61,
+          1,
+          36
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          19,
+          1,
+          51
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          101,
+          1,
+          52
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          39,
+          1,
+          62
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      }
+    ],
+    "inspectionStations": [
+      {
+        "fixture": 2,
+        "waypoint": 0,
+        "room": "protected craft wing",
+        "label": "wave15-greenhouse-inert-inventory"
+      },
+      {
+        "fixture": 0,
+        "waypoint": 35,
+        "room": "public approach hall",
+        "label": "wave15-greenhouse-inert-records"
+      }
+    ],
+    "publicCell": [
+      59,
+      1,
+      13
+    ],
+    "floor": 4,
+    "routeOffset": [
+      [
+        86.5,
+        1,
+        22.5
+      ],
+      [
+        85.5,
+        1,
+        22.5
+      ],
+      [
+        84.5,
+        1,
+        22.5
+      ],
+      [
+        83.5,
+        1,
+        22.5
+      ],
+      [
+        82.5,
+        1,
+        22.5
+      ],
+      [
+        81.5,
+        1,
+        22.5
+      ],
+      [
+        80.5,
+        1,
+        22.5
+      ],
+      [
+        79.5,
+        1,
+        22.5
+      ],
+      [
+        78.5,
+        1,
+        22.5
+      ],
+      [
+        77.5,
+        1,
+        22.5
+      ],
+      [
+        76.5,
+        1,
+        22.5
+      ],
+      [
+        75.5,
+        1,
+        22.5
+      ],
+      [
+        74.5,
+        1,
+        22.5
+      ],
+      [
+        73.5,
+        1,
+        22.5
+      ],
+      [
+        72.5,
+        1,
+        22.5
+      ],
+      [
+        71.5,
+        1,
+        22.5
+      ],
+      [
+        70.5,
+        1,
+        22.5
+      ],
+      [
+        69.5,
+        1,
+        22.5
+      ],
+      [
+        68.5,
+        1,
+        22.5
+      ],
+      [
+        67.5,
+        1,
+        22.5
+      ],
+      [
+        67.5,
+        1,
+        21.5
+      ],
+      [
+        67.5,
+        1,
+        20.5
+      ],
+      [
+        67.5,
+        1,
+        19.5
+      ],
+      [
+        67.5,
+        1,
+        18.5
+      ],
+      [
+        67.5,
+        1,
+        17.5
+      ],
+      [
+        67.5,
+        1,
+        16.5
+      ],
+      [
+        67.5,
+        1,
+        15.5
+      ],
+      [
+        66.5,
+        1,
+        15.5
+      ],
+      [
+        66.5,
+        1,
+        14.5
+      ],
+      [
+        65.5,
+        1,
+        14.5
+      ],
+      [
+        64.5,
+        1,
+        14.5
+      ],
+      [
+        63.5,
+        1,
+        14.5
+      ],
+      [
+        62.5,
+        1,
+        14.5
+      ],
+      [
+        61.5,
+        1,
+        14.5
+      ],
+      [
+        60.5,
+        1,
+        14.5
+      ],
+      [
+        60.5,
+        1,
+        13.5
+      ]
+    ],
+    "turns": 0,
+    "settlement": "town",
+    "occupation": "inventory-clerk",
+    "displayName": "Sunshear Crescent Reed Conservatory Inventory Clerk",
+    "appearance": "aw:seed-trader",
+    "publicShift": 0,
+    "publicService": "inventory-inspection",
+    "intents": {
+      "travel": [
+        "carry-inspection-notes",
+        "return-to-inventory"
+      ],
+      "rest": [
+        "present-inventory-record",
+        "inspect-inventory"
+      ]
+    },
+    "registryGeneration": "civ-desert-sunshear-inventory-clerk"
+  },
+  "steps": [
+    {
+      "phase": "installed service worker and recovered native road pair",
+      "elapsedMs": 19146
+    },
+    {
+      "phase": "offline shell and save lease active",
+      "elapsedMs": 34530
+    },
+    {
+      "phase": "exact source site, paved road and owner banks loaded",
+      "elapsedMs": 36518
+    },
+    {
+      "phase": "visitor camera warm-clerk-1 [[192439,11,-149436],true,\"capture-for-review\",[192440.10732444422,11,-149432.5]]",
+      "elapsedMs": 45377
+    },
+    {
+      "phase": "visitor camera warm-clerk-2 [[192437,11,-149430],true,\"capture-for-review\",[192432.88390517113,11,-149432.5]]",
+      "elapsedMs": 52432
+    },
+    {
+      "phase": "grounded visitor at original central aisle after camera preflight",
+      "elapsedMs": 53230
+    },
+    {
+      "phase": "original inventory clerk completed a full cycle and offered a visitor handoff",
+      "elapsedMs": 116683
+    },
+    {
+      "phase": "player confirmed the inspection record without inventory or commerce changes",
+      "elapsedMs": 118984
+    },
+    {
+      "phase": "normal Settings Save retained the exact inventory clerk workday and visitor handoff",
+      "elapsedMs": 124310
+    },
+    {
+      "phase": "origin stopped, connection refused, fresh Chromium process",
+      "elapsedMs": 126752
+    },
+    {
+      "phase": "cold cache and save lease active",
+      "elapsedMs": 136355
+    },
+    {
+      "phase": "visitor camera cold-clerk-1 [[192412,11,-149444],true,\"capture-for-review\",[192415.51159853692,11,-149441.3981832143]]",
+      "elapsedMs": 155485
+    },
+    {
+      "phase": "visitor camera cold-clerk-2 [[192412,11,-149442],true,\"capture-for-review\",[192415.51001463374,11,-149441.27552677394]]",
+      "elapsedMs": 169950
+    },
+    {
+      "phase": "stopped origin and actual restored clerk views checked",
+      "elapsedMs": 170177
+    },
+    {
+      "phase": "actual stopped-origin offline worker, handoff, unchanged ledger and owner banks restored",
+      "elapsedMs": 171470
+    }
+  ],
+  "errors": [],
+  "candidateOnly": true,
+  "jobReady": false,
+  "poolCredit": false,
+  "pendingIndependentReview": true,
+  "installed": true,
+  "admitted": false,
+  "development": "0d877b0578aabd1c469ed6a2ca013a1f2f1ad944",
+  "rootReservationSha256": "31acc859a44300b91e111086ace1a46780d038d9285d02a7e5a9ab292bab1507",
+  "rendererSha256": "5554e76ca735e0a74a0f8567710bcd95ad19731525cb14049e9e447927f018e2",
+  "clerkViews": [
+    {
+      "file": "warm-clerk-1.png",
+      "sha256": "28142e55c051eb1afa4c315beaa16fba1fde9c045f5781227a5b58ec7dfaf378",
+      "cell": [
+        192439,
+        11,
+        -149436
+      ],
+      "localCell": [
+        84,
+        1,
+        19
+      ],
+      "priorFrame": 25,
+      "target": [
+        192440.76399999985,
+        11.98,
+        -149432.5
+      ],
+      "contextRows": [
+        {
+          "at": [
+            192439,
+            10,
+            -149436
+          ]
+        },
+        {
+          "at": [
+            192440,
+            10,
+            -149433
+          ]
+        }
+      ],
+      "snapTime": 1798353726618,
+      "before": {
+        "pose": {
+          "x": 192439.5,
+          "z": -149435.5,
+          "feet": 11.000996249999998,
+          "yaw": 0.39876085305776954,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "ground": 4,
+        "resident": true,
+        "bodyClear": true,
+        "active": false,
+        "offline": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "carry-inspection-notes",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              192440.10732444422,
+              11,
+              -149432.5
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "duty": {
+          "offer": null,
+          "record": null,
+          "handoff": null
+        },
+        "mob": {
+          "tracked": {
+            "id": "mob-ng0d2z-1",
+            "species": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+            "position": [
+              192440.10732444422,
+              11,
+              -149432.5
+            ],
+            "state": "active",
+            "visual": "walk",
+            "grounded": true
+          },
+          "visible": true,
+          "drawn": 1,
+          "drawCalls": 1,
+          "gpuBytes": 7312,
+          "glError": 0,
+          "contextLost": false,
+          "renderedFrames": 46
+        },
+        "frame": {
+          "frame": 46,
+          "camera": {
+            "eye": [
+              192439.5,
+              12.550996249999999,
+              -149435.5
+            ],
+            "forward": [
+              0.38243844288343654,
+              -0.1727618012406529,
+              0.9076861778373501
+            ],
+            "right": [
+              -0.9215428332898685,
+              0,
+              0.38827671371340505
+            ],
+            "up": [
+              0.06707938444092917,
+              0.9849636338627357,
+              0.1592073997995724
+            ],
+            "aspect": 1.2890792291220556,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 192439.5,
+            "z": -149435.5,
+            "feet": 11.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": 0.39876085305776954,
+          "pitch": -0.17363294627562895,
+          "wanted": [
+            "12027,-9340",
+            "12027,-9341",
+            "12026,-9340",
+            "12028,-9340",
+            "12027,-9339",
+            "12026,-9341",
+            "12028,-9341",
+            "12026,-9339",
+            "12028,-9339",
+            "sky:12027,-9340,0",
+            "sky:12027,-9341,0",
+            "sky:12026,-9340,0",
+            "sky:12028,-9340,0",
+            "sky:12026,-9341,0",
+            "sky:12028,-9341,0",
+            "sky:12027,-9339,0",
+            "sky:12026,-9339,0",
+            "sky:12028,-9339,0",
+            "sky:12025,-9340,0",
+            "sky:12025,-9341,0",
+            "sky:12029,-9340,0",
+            "12027,-9342",
+            "12025,-9340",
+            "12029,-9340",
+            "12027,-9338",
+            "12025,-9341"
+          ],
+          "resident": [
+            "12027,-9340",
+            "12027,-9341",
+            "12026,-9340",
+            "12028,-9340",
+            "12027,-9339",
+            "12026,-9341",
+            "12028,-9341"
+          ],
+          "pending": [
+            "12026,-9339",
+            "12028,-9339",
+            "sky:12027,-9340,0",
+            "sky:12027,-9341,0",
+            "sky:12026,-9340,0",
+            "sky:12028,-9340,0",
+            "sky:12026,-9341,0",
+            "sky:12028,-9341,0",
+            "sky:12027,-9339,0",
+            "sky:12026,-9339,0",
+            "sky:12028,-9339,0",
+            "sky:12025,-9340,0",
+            "sky:12025,-9341,0",
+            "sky:12029,-9340,0",
+            "12027,-9342",
+            "12025,-9340",
+            "12029,-9340",
+            "12027,-9338",
+            "12025,-9341"
+          ],
+          "drawn": [
+            "12027,-9340",
+            "12027,-9341",
+            "12026,-9340",
+            "12028,-9340",
+            "12027,-9339",
+            "12026,-9341",
+            "12028,-9341"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "atMs": 1798353726611
+      },
+      "after": {
+        "pose": {
+          "x": 192439.5,
+          "z": -149435.5,
+          "feet": 11.000996249999998,
+          "yaw": 0.39876085305776954,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "ground": 4,
+        "resident": true,
+        "bodyClear": true,
+        "active": false,
+        "offline": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "carry-inspection-notes",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              192436.91897098525,
+              11,
+              -149432.5
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "duty": {
+          "offer": null,
+          "record": null,
+          "handoff": null
+        },
+        "mob": {
+          "tracked": {
+            "id": "mob-ng0d2z-1",
+            "species": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+            "position": [
+              192436.91897098525,
+              11,
+              -149432.5
+            ],
+            "state": "active",
+            "visual": "walk",
+            "grounded": true
+          },
+          "visible": true,
+          "drawn": 1,
+          "drawCalls": 1,
+          "gpuBytes": 7312,
+          "glError": 0,
+          "contextLost": false,
+          "renderedFrames": 54
+        },
+        "frame": {
+          "frame": 54,
+          "camera": {
+            "eye": [
+              192439.5,
+              12.550996249999999,
+              -149435.5
+            ],
+            "forward": [
+              0.38243844288343654,
+              -0.1727618012406529,
+              0.9076861778373501
+            ],
+            "right": [
+              -0.9215428332898685,
+              0,
+              0.38827671371340505
+            ],
+            "up": [
+              0.06707938444092917,
+              0.9849636338627357,
+              0.1592073997995724
+            ],
+            "aspect": 1.2890792291220556,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 192439.5,
+            "z": -149435.5,
+            "feet": 11.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": 0.39876085305776954,
+          "pitch": -0.17363294627562895,
+          "wanted": [
+            "12027,-9340",
+            "12027,-9341",
+            "12026,-9340",
+            "12028,-9340",
+            "12027,-9339",
+            "12026,-9341",
+            "12028,-9341",
+            "12026,-9339",
+            "12028,-9339",
+            "sky:12027,-9340,0",
+            "sky:12027,-9341,0",
+            "sky:12026,-9340,0",
+            "sky:12028,-9340,0",
+            "sky:12026,-9341,0",
+            "sky:12028,-9341,0",
+            "sky:12027,-9339,0",
+            "sky:12026,-9339,0",
+            "sky:12028,-9339,0",
+            "sky:12025,-9340,0",
+            "sky:12025,-9341,0",
+            "sky:12029,-9340,0",
+            "12027,-9342",
+            "12025,-9340",
+            "12029,-9340",
+            "12027,-9338",
+            "12025,-9341"
+          ],
+          "resident": [
+            "12027,-9340",
+            "12027,-9341",
+            "12026,-9340",
+            "12028,-9340",
+            "12027,-9339",
+            "12026,-9341",
+            "12028,-9341",
+            "12026,-9339",
+            "12028,-9339",
+            "12027,-9342"
+          ],
+          "pending": [
+            "sky:12027,-9340,0",
+            "sky:12027,-9341,0",
+            "sky:12026,-9340,0",
+            "sky:12028,-9340,0",
+            "sky:12026,-9341,0",
+            "sky:12028,-9341,0",
+            "sky:12027,-9339,0",
+            "sky:12026,-9339,0",
+            "sky:12028,-9339,0",
+            "sky:12025,-9340,0",
+            "sky:12025,-9341,0",
+            "sky:12029,-9340,0",
+            "12025,-9340",
+            "12029,-9340",
+            "12027,-9338",
+            "12025,-9341"
+          ],
+          "drawn": [
+            "12027,-9340",
+            "12027,-9341",
+            "12026,-9340",
+            "12028,-9340",
+            "12027,-9339",
+            "12026,-9341",
+            "12028,-9341",
+            "12026,-9339",
+            "12028,-9339",
+            "12027,-9342"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "atMs": 1798353728740
+      },
+      "handoff": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "12027,-9340"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 2.7755575615628914e-17
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 46
+      },
+      "originStopped": false,
+      "tracked": true
+    },
+    {
+      "file": "warm-clerk-2.png",
+      "sha256": "68b7362a40d8cc5329e66e837d2ae8f579ff0d621bb8361d869131930e9734d7",
+      "cell": [
+        192437,
+        11,
+        -149430
+      ],
+      "localCell": [
+        82,
+        1,
+        25
+      ],
+      "priorFrame": 58,
+      "target": [
+        192433.2519051712,
+        11.98,
+        -149432.5
+      ],
+      "contextRows": [
+        {
+          "at": [
+            192437,
+            10,
+            -149430
+          ]
+        },
+        {
+          "at": [
+            192433,
+            10,
+            -149433
+          ]
+        }
+      ],
+      "snapTime": 1798353733401,
+      "before": {
+        "pose": {
+          "x": 192437.5,
+          "z": -149429.5,
+          "feet": 11.000996249999998,
+          "yaw": -2.185670538729421,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "ground": 4,
+        "resident": true,
+        "bodyClear": true,
+        "active": false,
+        "offline": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "carry-inspection-notes",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              192432.88390517113,
+              11,
+              -149432.5
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "duty": {
+          "offer": null,
+          "record": null,
+          "handoff": null
+        },
+        "mob": {
+          "tracked": {
+            "id": "mob-ng0d2z-1",
+            "species": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+            "position": [
+              192432.88390517113,
+              11,
+              -149432.5
+            ],
+            "state": "active",
+            "visual": "walk",
+            "grounded": true
+          },
+          "visible": true,
+          "drawn": 1,
+          "drawCalls": 1,
+          "gpuBytes": 7312,
+          "glError": 0,
+          "contextLost": false,
+          "renderedFrames": 73
+        },
+        "frame": {
+          "frame": 73,
+          "camera": {
+            "eye": [
+              192437.5,
+              12.550996249999999,
+              -149429.5
+            ],
+            "forward": [
+              -0.8119666450907523,
+              -0.1091383145048423,
+              -0.5734099716320865
+            ],
+            "right": [
+              0.5768557773693476,
+              0,
+              -0.8168460149352543
+            ],
+            "up": [
+              -0.08914919728003089,
+              0.9940265732398919,
+              -0.06295706725447114
+            ],
+            "aspect": 1.2890792291220556,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 192437.5,
+            "z": -149429.5,
+            "feet": 11.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -2.185670538729421,
+          "pitch": -0.10935614498104405,
+          "wanted": [
+            "12027,-9340",
+            "12027,-9341",
+            "12026,-9340",
+            "12028,-9340",
+            "12027,-9339",
+            "12026,-9341",
+            "12028,-9341",
+            "12026,-9339",
+            "12028,-9339",
+            "sky:12027,-9340,0",
+            "sky:12026,-9340,0",
+            "sky:12027,-9339,0",
+            "sky:12026,-9339,0",
+            "sky:12027,-9341,0",
+            "sky:12028,-9340,0",
+            "sky:12026,-9341,0",
+            "sky:12028,-9339,0",
+            "sky:12028,-9341,0",
+            "sky:12025,-9340,0",
+            "sky:12027,-9338,0",
+            "sky:12025,-9339,0",
+            "12027,-9342",
+            "12025,-9340",
+            "12029,-9340",
+            "12027,-9338",
+            "12025,-9339"
+          ],
+          "resident": [
+            "12027,-9340",
+            "12027,-9341",
+            "12026,-9340",
+            "12028,-9340",
+            "12027,-9339",
+            "12026,-9341",
+            "12028,-9341",
+            "12026,-9339",
+            "12028,-9339",
+            "12027,-9342",
+            "12025,-9340",
+            "12029,-9340",
+            "12027,-9338",
+            "12025,-9339",
+            "sky:12027,-9340,0",
+            "sky:12027,-9341,0"
+          ],
+          "pending": [
+            "sky:12026,-9340,0",
+            "sky:12028,-9340,0",
+            "sky:12026,-9341,0",
+            "sky:12028,-9341,0",
+            "sky:12027,-9339,0",
+            "sky:12026,-9339,0",
+            "sky:12028,-9339,0",
+            "sky:12025,-9340,0",
+            "sky:12027,-9338,0",
+            "sky:12025,-9339,0"
+          ],
+          "drawn": [
+            "12027,-9340",
+            "12027,-9341",
+            "12026,-9340",
+            "12028,-9340",
+            "12027,-9339",
+            "12026,-9341",
+            "12028,-9341",
+            "12026,-9339",
+            "12028,-9339",
+            "12027,-9342",
+            "12025,-9340",
+            "12029,-9340",
+            "12027,-9338",
+            "12025,-9339",
+            "sky:12027,-9340,0",
+            "sky:12027,-9341,0"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "atMs": 1798353733324
+      },
+      "after": {
+        "pose": {
+          "x": 192437.5,
+          "z": -149429.5,
+          "feet": 11.000996249999998,
+          "yaw": -2.185670538729421,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "ground": 4,
+        "resident": true,
+        "bodyClear": true,
+        "active": false,
+        "offline": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "carry-inspection-notes",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              192431.15531827646,
+              11,
+              -149432.5
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "duty": {
+          "offer": null,
+          "record": null,
+          "handoff": null
+        },
+        "mob": {
+          "tracked": {
+            "id": "mob-ng0d2z-1",
+            "species": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+            "position": [
+              192431.15531827646,
+              11,
+              -149432.5
+            ],
+            "state": "active",
+            "visual": "walk",
+            "grounded": true
+          },
+          "visible": true,
+          "drawn": 1,
+          "drawCalls": 1,
+          "gpuBytes": 7312,
+          "glError": 0,
+          "contextLost": false,
+          "renderedFrames": 82
+        },
+        "frame": {
+          "frame": 82,
+          "camera": {
+            "eye": [
+              192437.5,
+              12.550996249999999,
+              -149429.5
+            ],
+            "forward": [
+              -0.8119666450907523,
+              -0.1091383145048423,
+              -0.5734099716320865
+            ],
+            "right": [
+              0.5768557773693476,
+              0,
+              -0.8168460149352543
+            ],
+            "up": [
+              -0.08914919728003089,
+              0.9940265732398919,
+              -0.06295706725447114
+            ],
+            "aspect": 1.2890792291220556,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 192437.5,
+            "z": -149429.5,
+            "feet": 11.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": -2.185670538729421,
+          "pitch": -0.10935614498104405,
+          "wanted": [
+            "12027,-9340",
+            "12027,-9341",
+            "12026,-9340",
+            "12028,-9340",
+            "12027,-9339",
+            "12026,-9341",
+            "12028,-9341",
+            "12026,-9339",
+            "12028,-9339",
+            "sky:12027,-9340,0",
+            "sky:12026,-9340,0",
+            "sky:12027,-9339,0",
+            "sky:12026,-9339,0",
+            "sky:12027,-9341,0",
+            "sky:12028,-9340,0",
+            "sky:12026,-9341,0",
+            "sky:12028,-9339,0",
+            "sky:12028,-9341,0",
+            "sky:12025,-9340,0",
+            "sky:12027,-9338,0",
+            "sky:12025,-9339,0",
+            "12027,-9342",
+            "12025,-9340",
+            "12029,-9340",
+            "12027,-9338",
+            "12025,-9339"
+          ],
+          "resident": [
+            "12027,-9340",
+            "12027,-9341",
+            "12026,-9340",
+            "12028,-9340",
+            "12027,-9339",
+            "12026,-9341",
+            "12028,-9341",
+            "12026,-9339",
+            "12028,-9339",
+            "12027,-9342",
+            "12025,-9340",
+            "12029,-9340",
+            "12027,-9338",
+            "12025,-9339",
+            "sky:12027,-9340,0",
+            "sky:12027,-9341,0",
+            "sky:12026,-9340,0",
+            "sky:12028,-9340,0",
+            "sky:12027,-9339,0"
+          ],
+          "pending": [
+            "sky:12026,-9341,0",
+            "sky:12028,-9341,0",
+            "sky:12026,-9339,0",
+            "sky:12028,-9339,0",
+            "sky:12025,-9340,0",
+            "sky:12027,-9338,0",
+            "sky:12025,-9339,0"
+          ],
+          "drawn": [
+            "12027,-9340",
+            "12027,-9341",
+            "12026,-9340",
+            "12028,-9340",
+            "12027,-9339",
+            "12026,-9341",
+            "12028,-9341",
+            "12026,-9339",
+            "12028,-9339",
+            "12027,-9342",
+            "12025,-9340",
+            "12029,-9340",
+            "12027,-9338",
+            "12025,-9339",
+            "sky:12027,-9340,0",
+            "sky:12027,-9341,0",
+            "sky:12026,-9340,0",
+            "sky:12028,-9340,0",
+            "sky:12027,-9339,0"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "atMs": 1798353735792
+      },
+      "handoff": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "12027,-9340"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 1.3877787807814457e-17
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 73
+      },
+      "originStopped": false,
+      "tracked": true
+    },
+    {
+      "file": "cold-clerk-1.png",
+      "sha256": "772b3ad1ace9760c2a1f5504e23ab114451943c048ac5014f4773945d4c9d88a",
+      "cell": [
+        192412,
+        11,
+        -149444
+      ],
+      "localCell": [
+        57,
+        1,
+        11
+      ],
+      "priorFrame": 12,
+      "target": [
+        192415.51159853692,
+        11.98,
+        -149441.3981832143
+      ],
+      "contextRows": [
+        {
+          "at": [
+            192412,
+            10,
+            -149444
+          ]
+        },
+        {
+          "at": [
+            192415,
+            10,
+            -149442
+          ]
+        }
+      ],
+      "snapTime": 1798353836614,
+      "before": {
+        "pose": {
+          "x": 192412.5,
+          "z": -149443.5,
+          "feet": 11.000996249999998,
+          "yaw": 0.9614761996465461,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "ground": 4,
+        "resident": true,
+        "bodyClear": true,
+        "active": false,
+        "offline": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "present-inventory-record",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-b",
+            "position": [
+              192415.51159853692,
+              11,
+              -149441.3981832143
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "duty": {
+          "offer": null,
+          "record": {
+            "kind": "inventory",
+            "inspected": [
+              87,
+              1,
+              22
+            ],
+            "recorded": [
+              60,
+              1,
+              12
+            ],
+            "cycle": 1
+          },
+          "handoff": {
+            "canonicalId": "r1:greenhouse:desert:small:004",
+            "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+            "point": [
+              192414,
+              11,
+              -149442
+            ],
+            "cycle": 1
+          }
+        },
+        "mob": {
+          "tracked": {
+            "id": "mob-ng0d2z-b",
+            "species": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+            "position": [
+              192415.51159853692,
+              11,
+              -149441.3981832143
+            ],
+            "state": "idle",
+            "visual": "present-inventory-record",
+            "grounded": true
+          },
+          "visible": true,
+          "drawn": 2,
+          "drawCalls": 2,
+          "gpuBytes": 28736,
+          "glError": 0,
+          "contextLost": false,
+          "renderedFrames": 24
+        },
+        "frame": {
+          "frame": 24,
+          "camera": {
+            "eye": [
+              192412.5,
+              12.550996249999999,
+              -149443.5
+            ],
+            "forward": [
+              0.8103018718758463,
+              -0.15363247276722927,
+              0.5655156405847022
+            ],
+            "right": [
+              -0.572310071310744,
+              0,
+              0.8200373054174371
+            ],
+            "up": [
+              0.12598435899265648,
+              0.9881280601781465,
+              0.08792541144505892
+            ],
+            "aspect": 1.2890792291220556,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 192412.5,
+            "z": -149443.5,
+            "feet": 11.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": 0.9614761996465461,
+          "pitch": -0.15424334648051427,
+          "wanted": [
+            "12025,-9341",
+            "12025,-9342",
+            "12024,-9341",
+            "12026,-9341",
+            "12025,-9340",
+            "12024,-9342",
+            "12026,-9342",
+            "12024,-9340",
+            "12026,-9340",
+            "sky:12025,-9341,0",
+            "sky:12026,-9341,0",
+            "sky:12025,-9340,0",
+            "sky:12026,-9340,0",
+            "sky:12024,-9341,0",
+            "sky:12024,-9340,0",
+            "sky:12027,-9341,0",
+            "sky:12025,-9339,0",
+            "sky:12027,-9340,0",
+            "sky:12026,-9339,0",
+            "sky:12024,-9339,0",
+            "sky:12027,-9339,0",
+            "12023,-9341",
+            "12027,-9341",
+            "12025,-9339",
+            "12027,-9340",
+            "12024,-9339",
+            "12026,-9339",
+            "12027,-9339"
+          ],
+          "resident": [
+            "12025,-9341",
+            "12025,-9342",
+            "12024,-9341",
+            "12026,-9341",
+            "12025,-9340",
+            "12024,-9342",
+            "12026,-9342",
+            "12024,-9340"
+          ],
+          "pending": [
+            "12026,-9340",
+            "sky:12025,-9341,0",
+            "sky:12026,-9341,0",
+            "sky:12025,-9340,0",
+            "sky:12026,-9340,0",
+            "sky:12024,-9341,0",
+            "sky:12024,-9340,0",
+            "sky:12027,-9341,0",
+            "sky:12025,-9339,0",
+            "sky:12027,-9340,0",
+            "sky:12026,-9339,0",
+            "sky:12024,-9339,0",
+            "sky:12027,-9339,0",
+            "12023,-9341",
+            "12027,-9341",
+            "12025,-9339",
+            "12027,-9340",
+            "12024,-9339",
+            "12026,-9339",
+            "12027,-9339"
+          ],
+          "drawn": [
+            "12025,-9341",
+            "12025,-9342",
+            "12024,-9341",
+            "12026,-9341",
+            "12025,-9340",
+            "12024,-9342",
+            "12026,-9342",
+            "12024,-9340"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "atMs": 1798353836605
+      },
+      "after": {
+        "pose": {
+          "x": 192412.5,
+          "z": -149443.5,
+          "feet": 11.000996249999998,
+          "yaw": 0.9614761996465461,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "ground": 4,
+        "resident": true,
+        "bodyClear": true,
+        "active": false,
+        "offline": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "present-inventory-record",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-b",
+            "position": [
+              192415.51159853692,
+              11,
+              -149441.3981832143
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "duty": {
+          "offer": null,
+          "record": {
+            "kind": "inventory",
+            "inspected": [
+              87,
+              1,
+              22
+            ],
+            "recorded": [
+              60,
+              1,
+              12
+            ],
+            "cycle": 1
+          },
+          "handoff": {
+            "canonicalId": "r1:greenhouse:desert:small:004",
+            "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+            "point": [
+              192414,
+              11,
+              -149442
+            ],
+            "cycle": 1
+          }
+        },
+        "mob": {
+          "tracked": {
+            "id": "mob-ng0d2z-b",
+            "species": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+            "position": [
+              192415.51159853692,
+              11,
+              -149441.3981832143
+            ],
+            "state": "idle",
+            "visual": "present-inventory-record",
+            "grounded": true
+          },
+          "visible": true,
+          "drawn": 2,
+          "drawCalls": 2,
+          "gpuBytes": 28736,
+          "glError": 0,
+          "contextLost": false,
+          "renderedFrames": 29
+        },
+        "frame": {
+          "frame": 29,
+          "camera": {
+            "eye": [
+              192412.5,
+              12.550996249999999,
+              -149443.5
+            ],
+            "forward": [
+              0.8103018718758463,
+              -0.15363247276722927,
+              0.5655156405847022
+            ],
+            "right": [
+              -0.572310071310744,
+              0,
+              0.8200373054174371
+            ],
+            "up": [
+              0.12598435899265648,
+              0.9881280601781465,
+              0.08792541144505892
+            ],
+            "aspect": 1.2890792291220556,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 192412.5,
+            "z": -149443.5,
+            "feet": 11.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": 0.9614761996465461,
+          "pitch": -0.15424334648051427,
+          "wanted": [
+            "12025,-9341",
+            "12025,-9342",
+            "12024,-9341",
+            "12026,-9341",
+            "12025,-9340",
+            "12024,-9342",
+            "12026,-9342",
+            "12024,-9340",
+            "12026,-9340",
+            "sky:12025,-9341,0",
+            "sky:12026,-9341,0",
+            "sky:12025,-9340,0",
+            "sky:12026,-9340,0",
+            "sky:12024,-9341,0",
+            "sky:12024,-9340,0",
+            "sky:12027,-9341,0",
+            "sky:12025,-9339,0",
+            "sky:12027,-9340,0",
+            "sky:12026,-9339,0",
+            "sky:12024,-9339,0",
+            "sky:12027,-9339,0",
+            "12023,-9341",
+            "12027,-9341",
+            "12025,-9339",
+            "12027,-9340",
+            "12024,-9339",
+            "12026,-9339",
+            "12027,-9339"
+          ],
+          "resident": [
+            "12025,-9341",
+            "12025,-9342",
+            "12024,-9341",
+            "12026,-9341",
+            "12025,-9340",
+            "12024,-9342",
+            "12026,-9342",
+            "12024,-9340",
+            "12026,-9340",
+            "12023,-9341"
+          ],
+          "pending": [
+            "sky:12025,-9341,0",
+            "sky:12026,-9341,0",
+            "sky:12025,-9340,0",
+            "sky:12026,-9340,0",
+            "sky:12024,-9341,0",
+            "sky:12024,-9340,0",
+            "sky:12027,-9341,0",
+            "sky:12025,-9339,0",
+            "sky:12027,-9340,0",
+            "sky:12026,-9339,0",
+            "sky:12024,-9339,0",
+            "sky:12027,-9339,0",
+            "12027,-9341",
+            "12025,-9339",
+            "12027,-9340",
+            "12024,-9339",
+            "12026,-9339",
+            "12027,-9339"
+          ],
+          "drawn": [
+            "12025,-9341",
+            "12025,-9342",
+            "12024,-9341",
+            "12026,-9341",
+            "12025,-9340",
+            "12024,-9342",
+            "12026,-9342",
+            "12024,-9340",
+            "12026,-9340",
+            "12023,-9341"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "atMs": 1798353838850
+      },
+      "handoff": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "12025,-9341"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 24
+      },
+      "originStopped": true,
+      "tracked": true
+    },
+    {
+      "file": "cold-clerk-2.png",
+      "sha256": "c3afcff85efec9d7f6fc66d9dcdfb7c34bda199a3e5839db1c26368e27a03ff0",
+      "cell": [
+        192412,
+        11,
+        -149442
+      ],
+      "localCell": [
+        57,
+        1,
+        13
+      ],
+      "priorFrame": 30,
+      "target": [
+        192415.51159853692,
+        11.98,
+        -149441.3981832143
+      ],
+      "contextRows": [
+        {
+          "at": [
+            192412,
+            10,
+            -149442
+          ]
+        },
+        {
+          "at": [
+            192415,
+            10,
+            -149442
+          ]
+        }
+      ],
+      "snapTime": 1798353851090,
+      "before": {
+        "pose": {
+          "x": 192412.5,
+          "z": -149441.5,
+          "feet": 11.000996249999998,
+          "yaw": 1.5370009789157204,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "ground": 4,
+        "resident": true,
+        "bodyClear": true,
+        "active": false,
+        "offline": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "return-to-inventory",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-b",
+            "position": [
+              192415.51001463374,
+              11,
+              -149441.27552677394
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "duty": {
+          "offer": null,
+          "record": {
+            "kind": "inventory",
+            "inspected": [
+              87,
+              1,
+              22
+            ],
+            "recorded": [
+              60,
+              1,
+              12
+            ],
+            "cycle": 1
+          },
+          "handoff": {
+            "canonicalId": "r1:greenhouse:desert:small:004",
+            "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+            "point": [
+              192414,
+              11,
+              -149442
+            ],
+            "cycle": 1
+          }
+        },
+        "mob": {
+          "tracked": {
+            "id": "mob-ng0d2z-b",
+            "species": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+            "position": [
+              192415.51001463374,
+              11,
+              -149441.27552677394
+            ],
+            "state": "active",
+            "visual": "walk",
+            "grounded": true
+          },
+          "visible": true,
+          "drawn": 3,
+          "drawCalls": 3,
+          "gpuBytes": 43104,
+          "glError": 0,
+          "contextLost": false,
+          "renderedFrames": 42
+        },
+        "frame": {
+          "frame": 42,
+          "camera": {
+            "eye": [
+              192412.5,
+              12.550996249999999,
+              -149441.5
+            ],
+            "forward": [
+              0.9819550531522703,
+              -0.18617775448650817,
+              0.033198152404670146
+            ],
+            "right": [
+              -0.033788915158221335,
+              0,
+              0.9994289915809079
+            ],
+            "up": [
+              0.1860714454212487,
+              0.9825160781047614,
+              0.006290744350692786
+            ],
+            "aspect": 1.2890792291220556,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 192412.5,
+            "z": -149441.5,
+            "feet": 11.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": 1.5370009789157204,
+          "pitch": -0.18727043919343217,
+          "wanted": [
+            "12025,-9341",
+            "12025,-9342",
+            "12024,-9341",
+            "12026,-9341",
+            "12025,-9340",
+            "12024,-9342",
+            "12026,-9342",
+            "12024,-9340",
+            "12026,-9340",
+            "sky:12025,-9341,0",
+            "sky:12025,-9340,0",
+            "sky:12026,-9341,0",
+            "sky:12026,-9340,0",
+            "sky:12024,-9341,0",
+            "sky:12024,-9340,0",
+            "sky:12025,-9339,0",
+            "sky:12026,-9339,0",
+            "sky:12027,-9341,0",
+            "sky:12027,-9340,0",
+            "sky:12024,-9339,0",
+            "sky:12027,-9339,0",
+            "12023,-9341",
+            "12027,-9341",
+            "12025,-9339",
+            "12027,-9340",
+            "12024,-9339",
+            "12026,-9339",
+            "12027,-9339"
+          ],
+          "resident": [
+            "12025,-9341",
+            "12025,-9342",
+            "12024,-9341",
+            "12026,-9341",
+            "12025,-9340",
+            "12024,-9342",
+            "12026,-9342",
+            "12024,-9340",
+            "12026,-9340",
+            "12023,-9341",
+            "12027,-9341",
+            "12025,-9339",
+            "12027,-9340",
+            "12024,-9339"
+          ],
+          "pending": [
+            "sky:12025,-9341,0",
+            "sky:12026,-9341,0",
+            "sky:12025,-9340,0",
+            "sky:12026,-9340,0",
+            "sky:12024,-9341,0",
+            "sky:12024,-9340,0",
+            "sky:12027,-9341,0",
+            "sky:12025,-9339,0",
+            "sky:12027,-9340,0",
+            "sky:12026,-9339,0",
+            "sky:12024,-9339,0",
+            "sky:12027,-9339,0",
+            "12026,-9339",
+            "12027,-9339"
+          ],
+          "drawn": [
+            "12025,-9341",
+            "12025,-9342",
+            "12024,-9341",
+            "12026,-9341",
+            "12025,-9340",
+            "12024,-9342",
+            "12026,-9342",
+            "12024,-9340",
+            "12026,-9340",
+            "12023,-9341",
+            "12027,-9341",
+            "12025,-9339",
+            "12027,-9340",
+            "12024,-9339"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "atMs": 1798353851085
+      },
+      "after": {
+        "pose": {
+          "x": 192412.5,
+          "z": -149441.5,
+          "feet": 11.000996249999998,
+          "yaw": 1.5370009789157204,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "ground": 4,
+        "resident": true,
+        "bodyClear": true,
+        "active": false,
+        "offline": true,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "return-to-inventory",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-b",
+            "position": [
+              192415.50684682737,
+              11,
+              -149441.03021389322
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "duty": {
+          "offer": null,
+          "record": {
+            "kind": "inventory",
+            "inspected": [
+              87,
+              1,
+              22
+            ],
+            "recorded": [
+              60,
+              1,
+              12
+            ],
+            "cycle": 1
+          },
+          "handoff": {
+            "canonicalId": "r1:greenhouse:desert:small:004",
+            "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+            "point": [
+              192414,
+              11,
+              -149442
+            ],
+            "cycle": 1
+          }
+        },
+        "mob": {
+          "tracked": {
+            "id": "mob-ng0d2z-b",
+            "species": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+            "position": [
+              192415.50684682737,
+              11,
+              -149441.03021389322
+            ],
+            "state": "active",
+            "visual": "walk",
+            "grounded": true
+          },
+          "visible": true,
+          "drawn": 3,
+          "drawCalls": 3,
+          "gpuBytes": 43104,
+          "glError": 0,
+          "contextLost": false,
+          "renderedFrames": 48
+        },
+        "frame": {
+          "frame": 48,
+          "camera": {
+            "eye": [
+              192412.5,
+              12.550996249999999,
+              -149441.5
+            ],
+            "forward": [
+              0.9819550531522703,
+              -0.18617775448650817,
+              0.033198152404670146
+            ],
+            "right": [
+              -0.033788915158221335,
+              0,
+              0.9994289915809079
+            ],
+            "up": [
+              0.1860714454212487,
+              0.9825160781047614,
+              0.006290744350692786
+            ],
+            "aspect": 1.2890792291220556,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 192412.5,
+            "z": -149441.5,
+            "feet": 11.000996249999998,
+            "onGround": true,
+            "creative": false
+          },
+          "yaw": 1.5370009789157204,
+          "pitch": -0.18727043919343217,
+          "wanted": [
+            "12025,-9341",
+            "12025,-9342",
+            "12024,-9341",
+            "12026,-9341",
+            "12025,-9340",
+            "12024,-9342",
+            "12026,-9342",
+            "12024,-9340",
+            "12026,-9340",
+            "sky:12025,-9341,0",
+            "sky:12025,-9340,0",
+            "sky:12026,-9341,0",
+            "sky:12026,-9340,0",
+            "sky:12024,-9341,0",
+            "sky:12024,-9340,0",
+            "sky:12025,-9339,0",
+            "sky:12026,-9339,0",
+            "sky:12027,-9341,0",
+            "sky:12027,-9340,0",
+            "sky:12024,-9339,0",
+            "sky:12027,-9339,0",
+            "12023,-9341",
+            "12027,-9341",
+            "12025,-9339",
+            "12027,-9340",
+            "12024,-9339",
+            "12026,-9339",
+            "12027,-9339"
+          ],
+          "resident": [
+            "12025,-9341",
+            "12025,-9342",
+            "12024,-9341",
+            "12026,-9341",
+            "12025,-9340",
+            "12024,-9342",
+            "12026,-9342",
+            "12024,-9340",
+            "12026,-9340",
+            "12023,-9341",
+            "12027,-9341",
+            "12025,-9339",
+            "12027,-9340",
+            "12024,-9339",
+            "12026,-9339",
+            "12027,-9339"
+          ],
+          "pending": [
+            "sky:12025,-9341,0",
+            "sky:12026,-9341,0",
+            "sky:12025,-9340,0",
+            "sky:12026,-9340,0",
+            "sky:12024,-9341,0",
+            "sky:12024,-9340,0",
+            "sky:12027,-9341,0",
+            "sky:12025,-9339,0",
+            "sky:12027,-9340,0",
+            "sky:12026,-9339,0",
+            "sky:12024,-9339,0",
+            "sky:12027,-9339,0"
+          ],
+          "drawn": [
+            "12025,-9341",
+            "12025,-9342",
+            "12024,-9341",
+            "12026,-9341",
+            "12025,-9340",
+            "12024,-9342",
+            "12026,-9342",
+            "12024,-9340",
+            "12026,-9340",
+            "12023,-9341",
+            "12027,-9341",
+            "12025,-9339",
+            "12027,-9340",
+            "12024,-9339",
+            "12026,-9339",
+            "12027,-9339"
+          ],
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "atMs": 1798353853319
+      },
+      "handoff": {
+        "ready": true,
+        "reason": "capture-for-review",
+        "expected": [
+          "12025,-9341"
+        ],
+        "offscreen": [],
+        "ineligible": [],
+        "missing": [],
+        "pending": [],
+        "notDrawn": [],
+        "aimError": {
+          "yaw": 0,
+          "pitch": 0
+        },
+        "legal": true,
+        "aimed": true,
+        "fresh": true,
+        "healthy": true,
+        "frame": 42
+      },
+      "originStopped": true,
+      "tracked": true
+    }
+  ],
+  "cameraAttempts": [
+    {
+      "label": "warm-clerk-1",
+      "cell": [
+        192439,
+        11,
+        -149436
+      ],
+      "priorFrame": 25,
+      "ok": true
+    },
+    {
+      "label": "warm-clerk-2",
+      "cell": [
+        192437,
+        11,
+        -149430
+      ],
+      "priorFrame": 58,
+      "ok": true
+    },
+    {
+      "label": "cold-clerk-1",
+      "cell": [
+        192412,
+        11,
+        -149444
+      ],
+      "priorFrame": 12,
+      "ok": true
+    },
+    {
+      "label": "cold-clerk-2",
+      "cell": [
+        192412,
+        11,
+        -149442
+      ],
+      "priorFrame": 30,
+      "ok": true
+    }
+  ],
+  "browserVersion": "156.0.8078.79",
+  "boots": [
+    {
+      "fromServiceWorker": true,
+      "offline": true,
+      "originStopped": false,
+      "htmlSha256": "0fa2e27bf5ceb9d4ab16b159ea56f73df79638b034db37f445090034af1de299"
+    },
+    {
+      "fromServiceWorker": true,
+      "offline": true,
+      "originStopped": true,
+      "htmlSha256": "0fa2e27bf5ceb9d4ab16b159ea56f73df79638b034db37f445090034af1de299"
+    }
+  ],
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "3eb106507bc96863b1edf3b1fec1aff0592e44380b7d205e27193bc0d26ed748",
+      "pavedStageSha256": "861084105c354655221a559702631d767c85d1cdaf57eb4de6b033b1d697a6af",
+      "plots": [
+        {
+          "canonicalId": "r1:greenhouse:desert:small:004",
+          "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+          "origin": [
+            192355,
+            10,
+            -149455
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          192415,
+          11,
+          -149443
+        ],
+        "asset": "pack4:059",
+        "purpose": "wave15-greenhouse-inert-records",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          192390,
+          11,
+          -149431
+        ],
+        "asset": "pack4:059",
+        "purpose": "wave15-greenhouse-inert-access",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          192442,
+          11,
+          -149433
+        ],
+        "asset": "pack4:059",
+        "purpose": "wave15-greenhouse-inert-inventory",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          192416,
+          11,
+          -149419
+        ],
+        "asset": "pack4:059",
+        "purpose": "wave15-greenhouse-inert-storage",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          192374,
+          11,
+          -149404
+        ],
+        "asset": "pack4:059",
+        "purpose": "wave15-greenhouse-inert-wayfinding",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          192456,
+          11,
+          -149403
+        ],
+        "asset": "pack4:059",
+        "purpose": "wave15-greenhouse-inert-display",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          192394,
+          11,
+          -149393
+        ],
+        "asset": "pack4:059",
+        "purpose": "wave15-greenhouse-inert-work",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      }
+    ],
+    "banks": {
+      "base": "9558d1f4eb8c34eb27d8d280c63d12ea3b363296d9d7cf669621ae58b18dd63c",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "cc3f9ec6a1f1bbc34eb987d6ea38f3c4a8449e4239535d2d3ac6ad9f4137df57",
+      "manual14": "d053375c9fb7b6cf752d17ab951198b84eb43305d6323f90ed6c326115e42a96",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "470a6ff60f8371cbadb0ccb046a299cd722fb00f41c371ffa7e5f10645c4e4e2"
+    }
+  },
+  "ledgerBeforeSha256": "7826778f774f9144de9cf0ab5833fb8402e7c281fab48ccaf5859e7da9be1e87",
+  "aisleStance": {
+    "x": 192429.5,
+    "z": -149434.5,
+    "feet": 11.01,
+    "yaw": 0,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "inspectionWorkday": {
+    "id": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "present-inventory-record",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        192415.51159853692,
+        11,
+        -149441.3981832143
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "aisleExit": {
+    "pose": {
+      "x": 192429.5,
+      "z": -149434.5,
+      "feet": 11.000996249999998,
+      "yaw": 0,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "point": [
+      192414,
+      11,
+      -149442
+    ],
+    "time": 89864.3999999999,
+    "worker": {
+      "id": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "carry-inspection-notes",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          192422.50000048295,
+          11,
+          -149437.72286676103
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    }
+  },
+  "inspectionStance": {
+    "x": 192414.5,
+    "z": -149441.5,
+    "feet": 10.999990052316281,
+    "yaw": 0,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "warmTrace": [
+    {
+      "elapsedMs": 34093,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        192430.61415844937,
+        11,
+        -149432.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 35243,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        192429.4093341238,
+        11,
+        -149432.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 36248,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        192427.5519043897,
+        11,
+        -149432.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 37347,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        192425.61987145405,
+        11,
+        -149432.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 38370,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        192423.67608042847,
+        11,
+        -149432.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 39383,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        192422.53067851905,
+        11,
+        -149433.23125098494
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 40393,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        192422.5005062192,
+        11,
+        -149434.90323295872
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 41417,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        192422.50000458752,
+        11,
+        -149436.89640523554
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 42471,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        192422.50000004837,
+        11,
+        -149438.69311987862
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 43503,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        192421.5701518297,
+        11,
+        -149439.795800918
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 44511,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        192420.36342347536,
+        11,
+        -149440.49100052117
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 45569,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        192418.31172378454,
+        11,
+        -149440.49992548066
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 46576,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        192416.52296825088,
+        11,
+        -149440.4999993643
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 47587,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        192415.5115985362,
+        11,
+        -149441.3981832146
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 47698,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        192415.5115985362,
+        11,
+        -149441.3981832146
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 48703,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        192415.5115985362,
+        11,
+        -149441.3981832146
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 49720,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        192415.5115985362,
+        11,
+        -149441.3981832146
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 50797,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        192415.5115985362,
+        11,
+        -149441.3981832146
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 51806,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        192415.5115985362,
+        11,
+        -149441.3981832146
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 52724,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192415.50843073,
+        11,
+        -149441.15287033387
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 53749,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192416.82858446927,
+        11,
+        -149440.50692145707
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 54783,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192418.69094875568,
+        11,
+        -149440.5000691609
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 55840,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192420.600315995,
+        11,
+        -149440.50000051074
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 56851,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192421.6104985954,
+        11,
+        -149439.58950692168
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 57879,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192422.4901960818,
+        11,
+        -149438.42503541842
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 58893,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192422.4998953727,
+        11,
+        -149436.61848487996
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 59910,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192422.49999757129,
+        11,
+        -149434.79808055572
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 60920,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192422.49999997552,
+        11,
+        -149432.8779308942
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 61953,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192424.07408080183,
+        11,
+        -149432.50362806758
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 62971,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192425.81367554027,
+        11,
+        -149432.50004841224
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 63991,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192427.66166322076,
+        11,
+        -149432.50000039247
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 65000,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192429.52965966906,
+        11,
+        -149432.50000000393
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 66007,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192431.3613669475,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 67065,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192433.2126710136,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 68143,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192435.14266230672,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 69161,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192437.06142775406,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 70170,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192438.8707948162,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 71204,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        192440.66068942333,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 71706,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        192441.38584688917,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 72726,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        192441.38584688917,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 73751,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        192441.38584688917,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 74794,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        192441.38584688917,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 75807,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        192441.38584688917,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 76615,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192441.32451355582,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 77621,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192439.46573314685,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 78653,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192437.63641832792,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 79677,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192435.78659083412,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 80681,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192433.97975833894,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 81762,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192431.99982358218,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 82767,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192430.1905111881,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 83790,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192428.33930426138,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 84804,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192426.5933294527,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 85812,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192424.72465472686,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 86885,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192422.79555743857,
+        11,
+        -149432.50000000003
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 87904,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192422.50407184867,
+        11,
+        -149434.13373171337
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 88909,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192422.50004689596,
+        11,
+        -149435.99711386787
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 90048,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192422.50000033044,
+        11,
+        -149437.96820009442
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 91117,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192421.95037430347,
+        11,
+        -149439.45809255567
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 92165,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192420.83981142318,
+        11,
+        -149440.4638870984
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 93260,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192418.9774220724,
+        11,
+        -149440.49958595866
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 94266,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192417.04336851678,
+        11,
+        -149440.49999565684
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 95458,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        192415.56532221555,
+        11,
+        -149440.926574398
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 95659,
+      "intent": "present-inventory-record",
+      "completedCycles": 1,
+      "position": [
+        192415.51159853692,
+        11,
+        -149441.3981832143
+      ],
+      "unloaded": false,
+      "grounded": true
+    }
+  ],
+  "visitorReturns": [],
+  "closestStations": {
+    "0": {
+      "fixture": 2,
+      "waypoint": 0,
+      "room": "protected craft wing",
+      "label": "wave15-greenhouse-inert-inventory",
+      "point": [
+        192441.5,
+        11,
+        -149432.5
+      ],
+      "distance": 0.11415311082964763,
+      "elapsedMs": 71605,
+      "position": [
+        192441.38584688917,
+        11,
+        -149432.50000000003
+      ],
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "mode": "grounded-actor"
+    },
+    "35": {
+      "fixture": 0,
+      "waypoint": 35,
+      "room": "public approach hall",
+      "label": "wave15-greenhouse-inert-records",
+      "point": [
+        192415.5,
+        11,
+        -149441.5
+      ],
+      "distance": 0.10247528400584385,
+      "elapsedMs": 47587,
+      "position": [
+        192415.5115985362,
+        11,
+        -149441.3981832146
+      ],
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "mode": "grounded-actor"
+    }
+  },
+  "beforeHandoff": {
+    "pose": {
+      "x": 192414.5,
+      "z": -149441.5,
+      "feet": 10.999990052316281,
+      "yaw": 1.4704847455172692,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:1417612859:250:-195",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Sunford",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk"
+      ],
+      "tradeAvailable": false
+    },
+    "duty": {
+      "offer": {
+        "id": "civ_6y_-5f_desert-sunshear",
+        "label": "Sunshear Crescent Reed Conservatory",
+        "canonicalId": "r1:greenhouse:desert:small:004",
+        "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+        "service": "inventory-inspection",
+        "sourceRevision": 0,
+        "point": [
+          192414,
+          11,
+          -149442
+        ],
+        "cycle": 1,
+        "record": {
+          "kind": "inventory",
+          "inspected": [
+            87,
+            1,
+            22
+          ],
+          "recorded": [
+            60,
+            1,
+            12
+          ],
+          "cycle": 1
+        }
+      },
+      "record": {
+        "kind": "inventory",
+        "inspected": [
+          87,
+          1,
+          22
+        ],
+        "recorded": [
+          60,
+          1,
+          12
+        ],
+        "cycle": 1
+      },
+      "handoff": null
+    },
+    "worker": {
+      "id": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "present-inventory-record",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          192415.51159853692,
+          11,
+          -149441.3981832143
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "confirmationVisible": true
+  },
+  "handoff": {
+    "canonicalId": "r1:greenhouse:desert:small:004",
+    "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+    "point": [
+      192414,
+      11,
+      -149442
+    ],
+    "cycle": 1
+  },
+  "confirmationMessage": "You acknowledge the inventory record with the clerk at Sunshear Crescent Reed Conservatory.",
+  "afterHandoff": {
+    "pose": {
+      "x": 192414.5,
+      "z": -149441.5,
+      "feet": 10.999990052316281,
+      "yaw": 1.4704847455172692,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:1417612859:250:-195",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Sunford",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk"
+      ],
+      "tradeAvailable": false
+    },
+    "duty": {
+      "offer": null,
+      "record": {
+        "kind": "inventory",
+        "inspected": [
+          87,
+          1,
+          22
+        ],
+        "recorded": [
+          60,
+          1,
+          12
+        ],
+        "cycle": 1
+      },
+      "handoff": {
+        "canonicalId": "r1:greenhouse:desert:small:004",
+        "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+        "point": [
+          192414,
+          11,
+          -149442
+        ],
+        "cycle": 1
+      }
+    },
+    "worker": {
+      "id": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "present-inventory-record",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          192415.51159853692,
+          11,
+          -149441.3981832143
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "confirmationVisible": false
+  },
+  "saved": "World edits verified and saved",
+  "savedMovement": {
+    "shift": 0,
+    "waypoint": 34,
+    "wait": 3.266666666666665,
+    "position": [
+      192415.51159853692,
+      11,
+      -149441.3981832143
+    ],
+    "completedCycles": 1
+  },
+  "workdaySha256": "a1ac5132aad38bcb093fbbcf9b4b0d27192fc8db8f7e1242327f6ef659abae5e",
+  "ledgerSha256": "7826778f774f9144de9cf0ab5833fb8402e7c281fab48ccaf5859e7da9be1e87",
+  "coldStance": {
+    "x": 192414.5,
+    "z": -149441.5,
+    "feet": 11.000996249999998,
+    "yaw": 0,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "cold": {
+    "originState": "ECONNREFUSED",
+    "worker": {
+      "id": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "present-inventory-record",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-b",
+        "position": [
+          192415.51159853692,
+          11,
+          -149441.3981832143
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "snapshot": {
+      "pose": {
+        "x": 192414.5,
+        "z": -149441.5,
+        "feet": 11.000996249999998,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "acceptance": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:250:-195",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Sunford",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk"
+        ],
+        "tradeAvailable": false
+      },
+      "duty": {
+        "offer": null,
+        "record": {
+          "kind": "inventory",
+          "inspected": [
+            87,
+            1,
+            22
+          ],
+          "recorded": [
+            60,
+            1,
+            12
+          ],
+          "cycle": 1
+        },
+        "handoff": {
+          "canonicalId": "r1:greenhouse:desert:small:004",
+          "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+          "point": [
+            192414,
+            11,
+            -149442
+          ],
+          "cycle": 1
+        }
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "present-inventory-record",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-b",
+          "position": [
+            192415.51159853692,
+            11,
+            -149441.3981832143
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "confirmationVisible": false
+    },
+    "handoff": {
+      "canonicalId": "r1:greenhouse:desert:small:004",
+      "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+      "point": [
+        192414,
+        11,
+        -149442
+      ],
+      "cycle": 1
+    },
+    "owners": {
+      "receipt": {
+        "placementSha256": "3eb106507bc96863b1edf3b1fec1aff0592e44380b7d205e27193bc0d26ed748",
+        "pavedStageSha256": "861084105c354655221a559702631d767c85d1cdaf57eb4de6b033b1d697a6af",
+        "plots": [
+          {
+            "canonicalId": "r1:greenhouse:desert:small:004",
+            "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+            "origin": [
+              192355,
+              10,
+              -149455
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "road": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            192415,
+            11,
+            -149443
+          ],
+          "asset": "pack4:059",
+          "purpose": "wave15-greenhouse-inert-records",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        },
+        {
+          "at": [
+            192390,
+            11,
+            -149431
+          ],
+          "asset": "pack4:059",
+          "purpose": "wave15-greenhouse-inert-access",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        },
+        {
+          "at": [
+            192442,
+            11,
+            -149433
+          ],
+          "asset": "pack4:059",
+          "purpose": "wave15-greenhouse-inert-inventory",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        },
+        {
+          "at": [
+            192416,
+            11,
+            -149419
+          ],
+          "asset": "pack4:059",
+          "purpose": "wave15-greenhouse-inert-storage",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        },
+        {
+          "at": [
+            192374,
+            11,
+            -149404
+          ],
+          "asset": "pack4:059",
+          "purpose": "wave15-greenhouse-inert-wayfinding",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        },
+        {
+          "at": [
+            192456,
+            11,
+            -149403
+          ],
+          "asset": "pack4:059",
+          "purpose": "wave15-greenhouse-inert-display",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        },
+        {
+          "at": [
+            192394,
+            11,
+            -149393
+          ],
+          "asset": "pack4:059",
+          "purpose": "wave15-greenhouse-inert-work",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        }
+      ],
+      "banks": {
+        "base": "9558d1f4eb8c34eb27d8d280c63d12ea3b363296d9d7cf669621ae58b18dd63c",
+        "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+        "pack2": "cc3f9ec6a1f1bbc34eb987d6ea38f3c4a8449e4239535d2d3ac6ad9f4137df57",
+        "manual14": "d053375c9fb7b6cf752d17ab951198b84eb43305d6323f90ed6c326115e42a96",
+        "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+        "pack3": "470a6ff60f8371cbadb0ccb046a299cd722fb00f41c371ffa7e5f10645c4e4e2"
+      }
+    },
+    "exactLedger": true,
+    "exactInitialWorkday": true,
+    "workdaySha256": "a1ac5132aad38bcb093fbbcf9b4b0d27192fc8db8f7e1242327f6ef659abae5e",
+    "ledgerSha256": "7826778f774f9144de9cf0ab5833fb8402e7c281fab48ccaf5859e7da9be1e87",
+    "sameWorker": true,
+    "exactOwners": true,
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "finalStoppedCheck": "ECONNREFUSED",
+  "coldCache": {
+    "entries": {
+      "./src/civilization/original-inventory-inspection.mjs": "0f26d61d06a35611f7d29efa981f003084279b4c4902a5471e55e6c6b6e8246a",
+      "./assets/civilization/ordinary-desert-production/services/bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632.json.gz": "f9b977153e66e3daecbba1d205f99ec96208272aecc1924839025f18f7e1b2f8",
+      "./src/civilization/desert-village-workplaces.mjs": "8f8a5efe6e522abb6c94702079959129b84d1d2e59caeb80d631c99fb8b19977",
+      "./src/civilization/workplace-citizen.mjs": "21a5bf72745f8d87ad8901b3db1124e4f85502c7e60ad494724904146e363150",
+      "./src/mobs/live-game.mjs": "b3ca9c48ab45ca8be4036c7c20f17ad39155336b61116be9b368d3236ee13176",
+      "./": "0fa2e27bf5ceb9d4ab16b159ea56f73df79638b034db37f445090034af1de299",
+      "./src/terrain-mesh-composition.mjs": "5554e76ca735e0a74a0f8567710bcd95ad19731525cb14049e9e447927f018e2",
+      "./src/main.mjs": "bff8602e8ee333f0c571bb27cd466418da272aa1349c2c37ed4a34a5ddbcd897"
+    },
+    "offline": true,
+    "controller": "http://127.0.0.1:35059/sw-m5.js",
+    "caches": [
+      "mythwrought-m5-shell-20261227-private-sun1175-42c9c8f42b"
+    ]
+  },
+  "visitAuditSha256": "eefb0633779f712de5bea8610f73f921a68205b8f38e19df938280f24ffb3f27",
+  "verified": true,
+  "installedFunctional": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:35059",
+    "profileAbsentMs": 1798353683378,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798353684110,
+        "requests": [
+          {
+            "requestId": "DBEAD3E7A2D16E0F543475CF41329181",
+            "method": "GET",
+            "url": "http://127.0.0.1:35059/preboot",
+            "ms": 1798353684878
+          },
+          {
+            "requestId": "BEFA2332BDD2F469A11469BABAD99A91",
+            "method": "GET",
+            "url": "http://127.0.0.1:35059/?alpha-preview",
+            "ms": 1798353702543
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "DBEAD3E7A2D16E0F543475CF41329181",
+            "url": "http://127.0.0.1:35059/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798353685534
+          },
+          {
+            "requestId": "BEFA2332BDD2F469A11469BABAD99A91",
+            "url": "http://127.0.0.1:35059/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798353702549
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:35059/preboot",
+            "ms": 1798353685540
+          },
+          {
+            "url": "http://127.0.0.1:35059/?alpha-preview",
+            "ms": 1798353702559
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:35059/preboot",
+            "ms": 1798353684868
+          },
+          {
+            "url": "http://127.0.0.1:35059/?alpha-preview",
+            "ms": 1798353702534
+          }
+        ],
+        "closedMs": 1798353809418,
+        "sessions": [
+          {
+            "name": "Session_13442827286349465",
+            "bytes": 16143,
+            "sha256": "a519613a09482ff4c2ef03e5a6448c2e2f8dfa32ba47c6e2b818ba14ecdb44eb",
+            "createdMs": 1798353686348.5251,
+            "modifiedMs": 1798353808777.434,
+            "visits": [
+              "http://127.0.0.1:35059/preboot",
+              "http://127.0.0.1:35059/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798353810107,
+        "requests": [
+          {
+            "requestId": "2280EC9E0BA677C105759CE856CD2B9B",
+            "method": "GET",
+            "url": "http://127.0.0.1:35059/?alpha-preview",
+            "ms": 1798353810142
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "2280EC9E0BA677C105759CE856CD2B9B",
+            "url": "http://127.0.0.1:35059/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798353810187
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:35059/?alpha-preview",
+            "ms": 1798353810197
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:35059/?alpha-preview",
+            "ms": 1798353810131
+          }
+        ],
+        "closedMs": 1798353854834,
+        "sessions": [
+          {
+            "name": "Session_13442827286349465",
+            "bytes": 16143,
+            "sha256": "a519613a09482ff4c2ef03e5a6448c2e2f8dfa32ba47c6e2b818ba14ecdb44eb",
+            "createdMs": 1798353686348.5251,
+            "modifiedMs": 1798353808777.434,
+            "visits": [
+              "http://127.0.0.1:35059/preboot",
+              "http://127.0.0.1:35059/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442827412361956",
+            "bytes": 19286,
+            "sha256": "2cdbf457b5f7832bee17f5fcc1efe3866d9573f897fc6389166bc5ab95f4b5ed",
+            "createdMs": 1798353812357.385,
+            "modifiedMs": 1798353854484.993,
+            "visits": [
+              "http://127.0.0.1:35059/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "38322e5c0c5a1ef08182ff4511aa8e1cb840cfe85441304f4f42452e09193c60"
+      }
+    ]
+  },
+  "wallSeconds": 171.47184520899998
+}

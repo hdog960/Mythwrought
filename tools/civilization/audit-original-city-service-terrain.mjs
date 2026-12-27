@@ -1004,8 +1004,15 @@ for (const canonicalId of ids) {
   // Keep each original's precise count of Pack 1 and 4 cells, including stands.
   const petPages=isRegisteredTownPetShop(generalSource)&&
     tradeManualCells.length===generalSource.manual14Rows;
+  // Use existing fenced pages only for these exact registered original villages.
+  // The placement contract, source seal and entire Pack 1/4 count must agree.
+  const arcanePages = generalStoreSources.includes(generalSource) && classification === 'village' &&
+    generalSource.placementSha256 === storeBank?.source?.placementContractSha256 && generalSource.sourceVersion === sourceVersion &&
+    generalSource.manual14Rows === tradeManualCells.length && (
+      (canonicalId === 'r2:magic-shop:mountain:small:02' && sourceVersion === 'b96fbbc7efaed818a93b18d80a609dcb167d46ca3e6de0871e3d502f5373ea48' && tradeManualCells.length === 2053) ||
+      (canonicalId === 'r2:magic-shop:temperate:medium:01' && sourceVersion === 'c5eed2cf34b7b88cff95f8bc8b50ccf3f203e3eb0928738b21b33693fc6cfb8c' && tradeManualCells.length === 2713));
   const expandedShop = requestedTurn === 0 && tradeManualCells.length > MANUAL14_MAX_CELLS &&
-    (petPages || (isDesertManuscriptShop(generalSource) && generalSource.manual14Rows === tradeManualCells.length) || (generalStoreSources.includes(generalSource) && generalSource.category === 'butcher') ||
+    (arcanePages || petPages || (isDesertManuscriptShop(generalSource) && generalSource.manual14Rows === tradeManualCells.length) || (generalStoreSources.includes(generalSource) && generalSource.category === 'butcher') ||
      (villageBakeries.includes(generalSource) && generalSource.manual14Rows === tradeManualCells.length));
   const tradeLimit = expandedBank || expandedShop ? MANUAL14_EXPANDED_MAX_ROWS : MANUAL14_MAX_CELLS;
   if (tradeManualCells.length > tradeLimit) {
@@ -1553,7 +1560,16 @@ for (const canonicalId of ids) {
       const survey = { site, plots: [{ candidate }], isCurrent: hill?.current ?? (() => true), ...(hill && (hill.merchant?{ordinaryMerchantHill:hill.proof}:{ordinaryInstitutionHill:hill.proof})),...(!hill&&merchantTreeProjection?.contacts.length&&{trees:{kind:'ordinary-mountain-merchant',contacts:merchantTreeProjection.contacts,reservedAt:merchantTreeProjection.reservedAt,record:merchantTreeProjection.record,before:JSON.stringify(storeBank.before)}}) };
       const catalog = { loadBlueprint: (id, scope) => id === canonicalId && scope.version === sourceVersion &&
         scope.settlement === classification ? blueprint : null, ...((hill||merchantTreeProjection) && {get:id=>id===canonicalId?{canonicalId,sourceVersion,placement:contract,settlements:[classification]}:null}) };
-      const resolveManual14Source = (moduleCells || expandedBank || expandedShop || expandedInn || fernharvest) && (source => resolveOriginalManual14Construction({
+      // These two exact turn-zero archives fit the stock literal pages. Let
+      // stageForWorld choose the owner and keep every stock size and save check.
+      const pagedArchive = villageInstitutionProbe && requestedTurn === 0 && institution &&
+        site.biome === 'desert' && (
+          (canonicalId === 'r4:grand-archive:desert:medium:01' &&
+           sourceVersion === 'c29a731dece5724de3ae8794c0f0078d1a5c8676c473fe065005b689afd332b6') ||
+          (canonicalId === 'r4:grand-archive:desert:small:01' &&
+           sourceVersion === '3717473f0775fe5665c5fcaecb3731630893832efe3eb6f8b0c04223d974d84e')
+        );
+      const resolveManual14Source = (moduleCells || expandedBank || expandedShop || expandedInn || fernharvest || pagedArchive) && (source => resolveOriginalManual14Construction({
         ...catalog,
         get: id => id === canonicalId ? { canonicalId, sourceVersion, placement: contract, settlements: [classification] } : null,
       }, source));

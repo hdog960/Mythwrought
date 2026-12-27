@@ -1,0 +1,448 @@
+{
+  "schema": "mythwrought.dot-verified-job-ready.v1",
+  "id": "r4:grand-archive:desert:medium:01",
+  "version": "c29a731dece5724de3ae8794c0f0078d1a5c8676c473fe065005b689afd332b6",
+  "agent": "Business Pool 10",
+  "workerFree": true,
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "secondSiteRequired": true,
+  "base": "7c8d0acb1b9eacac0336fab48cf193196deba216",
+  "job": "Public passage to the authored canal-desert-medium-0 and back. No staffed service or transaction.",
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "room": "canal-desert-medium-0",
+    "roomKind": "consultation-room",
+    "point": [
+      -49065,
+      10,
+      13250
+    ],
+    "gate": [
+      -49065,
+      10,
+      13242
+    ],
+    "forecourt": [
+      [
+        -49065,
+        10,
+        13238
+      ],
+      [
+        -49065,
+        10,
+        13239
+      ],
+      [
+        -49065,
+        10,
+        13240
+      ],
+      [
+        -49065,
+        10,
+        13241
+      ],
+      [
+        -49065,
+        10,
+        13242
+      ]
+    ],
+    "roomPath": [
+      [
+        -49065,
+        10,
+        13242
+      ],
+      [
+        -49065,
+        10,
+        13243
+      ],
+      [
+        -49065,
+        10,
+        13244
+      ],
+      [
+        -49065,
+        10,
+        13245
+      ],
+      [
+        -49065,
+        10,
+        13246
+      ],
+      [
+        -49065,
+        10,
+        13247
+      ],
+      [
+        -49065,
+        10,
+        13248
+      ],
+      [
+        -49065,
+        10,
+        13249
+      ],
+      [
+        -49065,
+        10,
+        13250
+      ]
+    ],
+    "controls": [
+      [
+        -49064.5,
+        10,
+        13240.5
+      ],
+      [
+        -49064.5,
+        10,
+        13241.5
+      ],
+      [
+        -49064.5,
+        10,
+        13242.5
+      ],
+      [
+        -49064.5,
+        10,
+        13243.5
+      ],
+      [
+        -49064.5,
+        10,
+        13246.5
+      ],
+      [
+        -49064.5,
+        10,
+        13250.5
+      ]
+    ],
+    "rooms": [
+      "canal-desert-medium-0",
+      "canal-desert-medium-1",
+      "canal-desert-medium-2",
+      "canal-desert-medium-3",
+      "canal-desert-medium-4"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          47,
+          1,
+          16
+        ],
+        "role": "fixture",
+        "asset": "pack2:015",
+        "facing": "north"
+      },
+      {
+        "at": [
+          29,
+          1,
+          48
+        ],
+        "role": "fixture",
+        "asset": "pack2:015",
+        "facing": "north"
+      },
+      {
+        "at": [
+          65,
+          1,
+          32
+        ],
+        "role": "fixture",
+        "asset": "pack2:015",
+        "facing": "north"
+      },
+      {
+        "at": [
+          29,
+          1,
+          98
+        ],
+        "role": "fixture",
+        "asset": "pack2:015",
+        "facing": "north"
+      },
+      {
+        "at": [
+          65,
+          1,
+          85
+        ],
+        "role": "fixture",
+        "asset": "pack2:015",
+        "facing": "north"
+      }
+    ]
+  },
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-64:17",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "classification": "village",
+    "biome": "desert",
+    "origin": [
+      -49112,
+      9,
+      13235
+    ],
+    "turns": 0,
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "placementSha256": "15ba3feec24595b00b331e6aecb33b4a1ec253f7feda0b90d557647961c27671",
+    "pavingSha256": "29f5caf1f9b33cdf7486eec3efbe2fcdb81e54c7887cf10c9765ca0c9a723983",
+    "baselineSha256": "363b49253d8d1fc367b074410b3d65a0ce63184837eec85ff444d375708486eb",
+    "runtimeDependenciesSha256": "fb318815bbcb1ff898cd8821c0056564d5bd3aca1d177dd8a1a1749e20a0bedb"
+  },
+  "settlementName": "Ambergrove",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "sourcePath": "src/building-pool/roadmap-4a/a2-wave5-state-knowledge.mjs",
+  "sourceExport": "buildA2Wave5StateKnowledge",
+  "sourceRef": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+  "sourceBlob": "d3d155cd02ef0f596b93b6e8be5f75082fad18f1",
+  "rootReservationRevision": 1171,
+  "reservation": {
+    "queue": 1171,
+    "proofSha256": "9d3cf812447868a7ae0e4ecf124e735c2f04318cd45d117f16f4c2aeaa90939e",
+    "nativeArchiveSha256": "5422a0e09fc7311f2a3c44b32458b2b60fcd2fde1a05f37884867bf57887411d",
+    "source": "root clearance"
+  },
+  "reportSha256": "fe1fe5a4cf042b8b3331818cf2a24005c53cea98f35042cce09ff8c6c4378181",
+  "nativePairSha256": "d2faf2dabdff37491c6f44ff668a68f198a101ee4da68dfee8e0de34e8e86318",
+  "nativeReportSha256": "b018fec911177ba815d5dab2158880f93a2e642607075a339a920067c6be2745",
+  "manifestSha256": "fb318815bbcb1ff898cd8821c0056564d5bd3aca1d177dd8a1a1749e20a0bedb",
+  "visualUnionProofSha256": "36a1887fce44c7a59cacb90b0e7b1d426fcde9dd5060e4bd92059cfd12b14878",
+  "siteReceiptSha256": "2c9daa9fdd83d050b2b1edc86195532785add98e5ad1dcaedc43acb2a662522a",
+  "prefabDependenciesSha256": "4d79ae2b74845bdeef9b4c73bae29e1580ba7aa2fcaa55a1c4e9a58864e83d44",
+  "broadReportSha256": "829acdca8fca671318912a2add200d62cda0d0eceb532411dcccce1ef85fd27c",
+  "contractSha256": "e0a0e1ebe9cb23d1172e1aa8363bed6d0887f8f4ec3b05355887b9f710d77516",
+  "replaySha256": "68a4e4395da18e1384ff2d2e65632caef0065f15b587e6ead28aa5b51fffe1bb",
+  "auditSha256": "1ca45813dc788adc1ad9568701732a3ee0007c20bc2c0fda6858d49d78b3f7f7",
+  "accessSha256": "0b5810cf89ce13d01b72bec7973d9aee3bad87a40db6bcb182f793148cebec9b",
+  "geometrySha256": "7a1c6ec1be0e45119b858c9f3fc117b7899b56032ca00548ed60d4574c34b793",
+  "positionsSha256": "fd3c626b87c40d2b21df19023c5f72416839bbddffa22aa662d86aeafcb53e0e",
+  "viewPlanSha256": "828201a07e1e01708ddd5fad16f6fbbffd06e2e672ac9690b04c32e1105de1e7",
+  "broadPlanSha256": "fd6d7f4480b3e429688c81ea73e53b9eab7253e2c27443fc70b0aee3d1e52c12",
+  "runnerSha256": "d0b5844e81c721bf20f2a31e328d1a6bfae8f14167cc01a363271379c8fbe62f",
+  "broadRunnerSha256": "329d6a40c76e918028055393a0fb253dd20e9624d10d780b892693a38a8e203a",
+  "replayRunnerSha256": "45c30617216080c9ef8df09d2f3efd7ebb02439ee4dabfdbf595c542fe5552c5",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "stockReaderSha256": "81ba11be5b3e02149f7d0abff7fcdc9d74e2a1256623bc28aa5393f8da5fd530",
+  "screenshots": {
+    "gallery-1.png": "6f7894238ce85e5b3c02ba67a0a449e4c8fc986e0143e0785d295aa60970ed33",
+    "gallery-2.png": "24145f820eb17c546676002afb6d53479e958a35056b8fe57ef64c49e10b4cf9",
+    "gallery-3.png": "4b33f14f245484fe41056e82b9d8e1b614f307af19869dadbba54467b885ea92",
+    "gate.png": "ba7a5c6196cd48e62fe95533a598c49927d5fdfebab6c2e75fabbef1c54a8bee",
+    "interior.png": "2044a5665920e187e8db6517d4decffa6ed752fa4c081e78ec744f80c70a6a3b",
+    "cold-room.png": "429b2a311e6a2fbbdf95aa69cf18dcb351e50ad9b503424fcba4506140cbefe3",
+    "broad-1.png": "e55b4e30d7074c5bf8c12e3235145867398a61a334cf9c4fd345b557c2bffbca",
+    "broad-2.png": "7179e0a493e990948910000da479d50e1c83ca60b9029b7e6096784f9b402b95",
+    "settings-open.png": "492734f997d1757543815852f44ddabf2c14111f7f522d1b7c288f662fd3de65",
+    "settings-save.png": "c3e143fc9b73a76aff7999f0d27433f40962572f8fa82c59a50e90fabd861a2f"
+  },
+  "cellCount": 14825,
+  "roofCells": 4635,
+  "physicalFixtures": [
+    {
+      "at": [
+        -49065,
+        10,
+        13251
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 61
+    },
+    {
+      "at": [
+        -49083,
+        10,
+        13283
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 61
+    },
+    {
+      "at": [
+        -49047,
+        10,
+        13267
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 61
+    },
+    {
+      "at": [
+        -49083,
+        10,
+        13333
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 61
+    },
+    {
+      "at": [
+        -49047,
+        10,
+        13320
+      ],
+      "role": "fixture",
+      "manual": false,
+      "id": 61
+    }
+  ],
+  "pavedRouteFrames": 654,
+  "installedStops": [
+    22,
+    22
+  ],
+  "installedLegs": [
+    10,
+    10
+  ],
+  "roadCells": [
+    "-49066,9,13233",
+    "-49067,9,13233",
+    "-49068,9,13233"
+  ],
+  "allAccessXZ": [
+    [
+      -49066,
+      13233
+    ],
+    [
+      -49067,
+      13233
+    ],
+    [
+      -49068,
+      13233
+    ],
+    [
+      -49065,
+      13233
+    ],
+    [
+      -49069,
+      13233
+    ],
+    [
+      -49065,
+      13234
+    ],
+    [
+      -49065,
+      13235
+    ],
+    [
+      -49065,
+      13236
+    ],
+    [
+      -49065,
+      13237
+    ],
+    [
+      -49065,
+      13238
+    ],
+    [
+      -49065,
+      13239
+    ]
+  ],
+  "ownerKeys": 45,
+  "coveredKeys": 45,
+  "wholeSourceFraming": true,
+  "simultaneousDraw": false,
+  "bankHashes": {
+    "base": "7a35e0db26d3e359081980e81f348fcc402875d98614ff12b4582a046ef303f1",
+    "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+    "pack2": "edd7b0d58708d74a97b158814d8d16892d016e4748d992383d4f2ff8239f735d",
+    "manual14": "f2f6fa71a05a670c871cdf58d3177fc508b46be0343133bcbb4b812a7379bc4f",
+    "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+    "pack3": "9c6ff5a1d712b6a6f5e90c7366a8581a20672d6a4edd523eff78a386e71cd371",
+    "constructionFence": "8c6eb88c98f75394176a8067d0f3907bffa2f387560eaf71e47633aafc18693e"
+  },
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "coldBoot": {
+    "offline": true,
+    "fromServiceWorker": true,
+    "documentSha256": "8368221f5340ad4414dca2396b6d9f5a1728871fbb557a53aa0c16abb4b6c2dc",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)"
+  },
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:1417612859:-2:-6",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "5e3a8487e1347ce1f5280d4173d65aca752a16433eb9f1a37c148dfeeb6c117e",
+    "slot": "before"
+  },
+  "exteriorReviewPending": true,
+  "independentPixelCredit": false,
+  "independentGizmoCredit": false,
+  "verifiedOnPrivateMergedReceiver": true,
+  "currentOwnerReviewRevision": 1176,
+  "originalReceiptSha256": "d9857b2e2bad7b50057fb7787369d0439ad2ab598f1a7999bbb39c27f8acb38b",
+  "rootDirectRoleReview": true,
+  "artifacts": {
+    "access.json": "0b5810cf89ce13d01b72bec7973d9aee3bad87a40db6bcb182f793148cebec9b",
+    "broad-1.png": "e55b4e30d7074c5bf8c12e3235145867398a61a334cf9c4fd345b557c2bffbca",
+    "broad-2.png": "7179e0a493e990948910000da479d50e1c83ca60b9029b7e6096784f9b402b95",
+    "broad-report.json": "829acdca8fca671318912a2add200d62cda0d0eceb532411dcccce1ef85fd27c",
+    "broad.log": "a1339cbde20f022dc5812f1030e3c49f0450e6114d0196d909fa30cddc092f74",
+    "browser.log": "5b80706904061830a1f55b79fef24d6f6de3259812dc0b9e36d5f7fe978b861e",
+    "builder.json": "3ff4aab64ca76996c9c80bb30aa1a0d0f75011b06bdd4b9e8ea3a6689897abcf",
+    "cold-audit.json": "1ca45813dc788adc1ad9568701732a3ee0007c20bc2c0fda6858d49d78b3f7f7",
+    "cold-room.png": "429b2a311e6a2fbbdf95aa69cf18dcb351e50ad9b503424fcba4506140cbefe3",
+    "contract.json": "e0a0e1ebe9cb23d1172e1aa8363bed6d0887f8f4ec3b05355887b9f710d77516",
+    "current-owner-review.json": "026d6bb94c106db9a43744682e769c5358b33a0a4948614ca0f4850182cd35de",
+    "exterior.json": "fd6d7f4480b3e429688c81ea73e53b9eab7253e2c27443fc70b0aee3d1e52c12",
+    "gallery-1.png": "6f7894238ce85e5b3c02ba67a0a449e4c8fc986e0143e0785d295aa60970ed33",
+    "gallery-2.png": "24145f820eb17c546676002afb6d53479e958a35056b8fe57ef64c49e10b4cf9",
+    "gallery-3.png": "4b33f14f245484fe41056e82b9d8e1b614f307af19869dadbba54467b885ea92",
+    "gate.png": "ba7a5c6196cd48e62fe95533a598c49927d5fdfebab6c2e75fabbef1c54a8bee",
+    "geometry.json": "7a1c6ec1be0e45119b858c9f3fc117b7899b56032ca00548ed60d4574c34b793",
+    "image-review.json": "803080236d148cb280a8e243bf90e1c496f061882cbc416c1cc8e54f9aee7fd0",
+    "interior.png": "2044a5665920e187e8db6517d4decffa6ed752fa4c081e78ec744f80c70a6a3b",
+    "native.json": "b018fec911177ba815d5dab2158880f93a2e642607075a339a920067c6be2745",
+    "nonblock-stage-assets.json": "fb318815bbcb1ff898cd8821c0056564d5bd3aca1d177dd8a1a1749e20a0bedb",
+    "original-job-ready-receipt.json": "d9857b2e2bad7b50057fb7787369d0439ad2ab598f1a7999bbb39c27f8acb38b",
+    "pair.json": "d2faf2dabdff37491c6f44ff668a68f198a101ee4da68dfee8e0de34e8e86318",
+    "positions.json": "fd3c626b87c40d2b21df19023c5f72416839bbddffa22aa662d86aeafcb53e0e",
+    "prefab-dependencies.json": "4d79ae2b74845bdeef9b4c73bae29e1580ba7aa2fcaa55a1c4e9a58864e83d44",
+    "replay.json": "68a4e4395da18e1384ff2d2e65632caef0065f15b587e6ead28aa5b51fffe1bb",
+    "report.json": "fe1fe5a4cf042b8b3331818cf2a24005c53cea98f35042cce09ff8c6c4378181",
+    "settings-open.png": "492734f997d1757543815852f44ddabf2c14111f7f522d1b7c288f662fd3de65",
+    "settings-save.png": "c3e143fc9b73a76aff7999f0d27433f40962572f8fa82c59a50e90fabd861a2f",
+    "site-1.unsigned.json": "2c9daa9fdd83d050b2b1edc86195532785add98e5ad1dcaedc43acb2a662522a",
+    "source.json": "c29a731dece5724de3ae8794c0f0078d1a5c8676c473fe065005b689afd332b6",
+    "verification.json": "bab692f435cfca56049072095ce26b6a6892ea5cd996bbb300bf2ffba3205fee",
+    "views.json": "828201a07e1e01708ddd5fad16f6fbbffd06e2e672ac9690b04c32e1105de1e7",
+    "visual-union-proof.json": "36a1887fce44c7a59cacb90b0e7b1d426fcde9dd5060e4bd92059cfd12b14878"
+  }
+}

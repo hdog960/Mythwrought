@@ -1,0 +1,38 @@
+{
+  "key": "graniteglow",
+  "index": 2,
+  "archive": "../l8-work/graniteglow-inputs.json",
+  "site": "civ:surface-v1:937901:-79:-79",
+  "source": {
+    "canonicalId": "r2:magic-shop:mountain:small:02",
+    "sourceVersion": "b96fbbc7efaed818a93b18d80a609dcb167d46ca3e6de0871e3d502f5373ea48",
+    "placementContractSha256": "76fc936418522bea4779352f5a977e85b78781befe286c22b16ab1f0b37e935c"
+  },
+  "bankSha256": "c3d2a3354b5ad9b2770ed0f104a2a08f0e3b482f66849248fb5fb75df56c45ae",
+  "auditSha256": "68d021c6070093d55bbdff14e630c6328c66de31535ea59809dce605e0ac9b4c",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/l8-work/native/gmount2/native-report.json",
+    "937901",
+    "mythwrought-world-ascension-v120",
+    "-79,-79",
+    "r2:magic-shop:mountain:small:02",
+    "--turn=0",
+    "--terrain-reach=40",
+    "--terrain-center=-60468,-60165",
+    "--village-general-store-bank=/workspace/l8-work/native/gmount2/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/l8-work/pinned",
+    "--queue-revision=0",
+    "--owner-snapshot=/workspace/l8-work/snapshot.json",
+    "--owner-sha256=ffa6c5286bbbfe2e281a98a3e1ce76295e50800a03b34600e1ec5ce41d0670ee",
+    "--owner-pairs=/workspace/l8-work/collected.json",
+    "--owner-pairs-sha256=c5607fe72bd76b56204c89106d95034c9834d5a48d22aa590f69cefdcd449e53"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 29587,
+  "exitCode": 0,
+  "signal": null
+}

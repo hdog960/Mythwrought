@@ -1,0 +1,32 @@
+{
+  "schema": "lane08-bridgefrost-visual-check.v1",
+  "archiveCompared": false,
+  "source": "r1:greenhouse:snow:large:001",
+  "originalReportSha256": "f66c4c34b919168447b4aa2c596fd9fa03966b332ae41a0830bee55e03c94d72",
+  "observationSha256": "61c44579dcc3f8873cb7326d62a882d5eded086a40fdeb69ed3aabef26f74c4b",
+  "originalVisitCount": 3,
+  "copyExtraVisits": 1,
+  "actor": "mob-ng0d2z-j",
+  "worker": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+  "authenticatedViews": [
+    "west-aisle.png",
+    "west-side.png",
+    "west-facing.png"
+  ],
+  "negativeCasesRejected": [
+    "actor",
+    "ground",
+    "workday",
+    "changedHandoff",
+    "changedLedger",
+    "foreignPlot",
+    "cache",
+    "history",
+    "extraSave",
+    "swappedPng",
+    "missingDraw"
+  ],
+  "visualOnly": true,
+  "poolCredit": false,
+  "admitted": false
+}

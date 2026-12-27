@@ -1,0 +1,334 @@
+{
+  "schema": "mythwrought.inventory-inspection-site-candidate.v1",
+  "development": "0d877b0578aabd1c469ed6a2ca013a1f2f1ad944",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "source": "r1:greenhouse:desert:small:004",
+  "version": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+  "contract": "36dee459aa7f66e569bfdfb886ac24a796f2e023cc1e7969bc922e96b4dd9bba",
+  "building": "Sunshear Crescent Reed Conservatory",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:250:-195",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:desert:small:004",
+    "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+    "origin": [
+      192355,
+      10,
+      -149455
+    ],
+    "turns": 0
+  },
+  "name": "Sunford",
+  "occupation": "inventory-clerk",
+  "worker": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+  "fixtures": 7,
+  "stationFixtures": [
+    {
+      "label": "wave15-greenhouse-inert-inventory",
+      "room": "protected craft wing",
+      "at": [
+        87,
+        1,
+        22
+      ],
+      "numericId": 172,
+      "waypoint": 0
+    },
+    {
+      "label": "wave15-greenhouse-inert-records",
+      "room": "public approach hall",
+      "at": [
+        60,
+        1,
+        12
+      ],
+      "numericId": 172,
+      "waypoint": 35
+    }
+  ],
+  "routePoints": 36,
+  "routeSha256": "9bb9875b29eccba0dcec21778cf3557f67a07d946e791c2bcab66bc2fe3ddb05",
+  "verifiedMovementTicks": [
+    1146,
+    1146
+  ],
+  "roadCells": 3,
+  "supervisedMs": 45243,
+  "handoff": {
+    "canonicalId": "r1:greenhouse:desert:small:004",
+    "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+    "point": [
+      192414,
+      11,
+      -149442
+    ],
+    "cycle": 1
+  },
+  "inspection": {
+    "kind": "inventory",
+    "inspected": [
+      87,
+      1,
+      22
+    ],
+    "recorded": [
+      60,
+      1,
+      12
+    ],
+    "cycle": 1
+  },
+  "substitutions": [],
+  "visitorReturns": 0,
+  "commerce": false,
+  "ledgerUnchanged": true,
+  "settingsSave": "World edits verified and saved",
+  "offlineOrigin": "ECONNREFUSED",
+  "coldWorkdayByteIdentical": true,
+  "reportSha256": "b2e72899705a9608a8aeb7cff40ae977a40ea2deac1f9d032bc8960e73d912b4",
+  "nativePairSha256": "f3a9a358769ef043b8191f1dbfdc9eba6aeaf91435753f24ecda3dedcf12646f",
+  "manifestSha256": "56e8c37c8d9d176a813e94cd403436db610c0f9da12ceb7a670389ad954e09e8",
+  "nativeReportSha256": "0f39fdc6b50fb152c62ed9e1a4ab6f696861bf046346d54238ee270fd5ab2ae3",
+  "pins": {
+    "intrinsic": "f84feff10e3cc7b7e097c3d2cd11628400a9423b7da9789187332e3af5632afb",
+    "workday": "a1ac5132aad38bcb093fbbcf9b4b0d27192fc8db8f7e1242327f6ef659abae5e",
+    "ledger": "7826778f774f9144de9cf0ab5833fb8402e7c281fab48ccaf5859e7da9be1e87",
+    "ownerGeometry": "6e58240db907ee1c8661223e268c9763ad44de0096f254fbc961851139e93cbf",
+    "visitAudit": "eefb0633779f712de5bea8610f73f921a68205b8f38e19df938280f24ffb3f27",
+    "runner": "e53eed343b71701df77b89514828dba94a44f4c33da19142c3ac7477c0de044b",
+    "localVerification": "ebd0b922b08ca2640ff82daec2100c61004f77024667ec841b7f963ee3b369ad"
+  },
+  "screenshots": {
+    "warm-clerk-1.png": "28142e55c051eb1afa4c315beaa16fba1fde9c045f5781227a5b58ec7dfaf378",
+    "warm-clerk-2.png": "68b7362a40d8cc5329e66e837d2ae8f579ff0d621bb8361d869131930e9734d7",
+    "counter.png": "9c1d0688ef68add138959dbc07dd93c99c928aa8663fa8b8a1ee5f31cda8504b",
+    "confirmed.png": "e4c4d2e512b3644bbbef111b254abef2245f555683211c47a4596794713e9e0e",
+    "saved.png": "03321e34e7999d64885ea114c3877097f01059921e4c1f8ae028f3cce75c2647",
+    "cold-counter.png": "cf88aadeae08c3d0cc09c40debece673d40f2406595919dbc3134506a4de3fc4",
+    "cold-clerk-1.png": "772b3ad1ace9760c2a1f5504e23ab114451943c048ac5014f4773945d4c9d88a",
+    "cold-clerk-2.png": "c3afcff85efec9d7f6fc66d9dcdfb7c34bda199a3e5839db1c26368e27a03ff0"
+  },
+  "nativeBase": "be6c9e21c9441481bcc7a52cbd68af9ee7e0b7e7",
+  "nativeSummarySha256": "a4c4ba5fa85f19ab0bd2ce22b23d1c3b3e9853249c538b6164f30184fed92ba7",
+  "currentCanonicalCount": 614,
+  "queueRevisionReported": 1175,
+  "rootReservationSha256": "31acc859a44300b91e111086ace1a46780d038d9285d02a7e5a9ab292bab1507",
+  "rootReservation": {
+    "revision": 1174,
+    "reservationSha256": "31acc859a44300b91e111086ace1a46780d038d9285d02a7e5a9ab292bab1507",
+    "source": "external, supplied by Root via user",
+    "reservationBytesAvailable": false,
+    "reservationDigestRecomputed": false,
+    "userReportedCoverageMatches": true,
+    "liveQueueCheckedHere": false
+  },
+  "ownerEvidenceSha256": "f3d12f3681d6c32a46032f55f1dc29819296db371656a4eca9c7b242182452f7",
+  "fullOwnerGeometrySha256": "66beb544d6959a4fd07d439290657ef544f37d73b234f2535df5c8e690d73242",
+  "ownership": {
+    "distinctColumns": 12,
+    "pavers": 3,
+    "endpoints": 2,
+    "additionalPublicApproach": 7,
+    "additionalPavers": 0
+  },
+  "installed": true,
+  "candidateOnly": true,
+  "rendererSha256": "5554e76ca735e0a74a0f8567710bcd95ad19731525cb14049e9e447927f018e2",
+  "rendererChanged": false,
+  "authoredPlacements": 17047,
+  "sourceAssetSha256": "f9b977153e66e3daecbba1d205f99ec96208272aecc1924839025f18f7e1b2f8",
+  "runtime": {
+    "canonicalManifestSha256": "2c83f6cb5a6f774e4968070f52a37c40939e71e9c3a35a95e24658b4605436e5",
+    "privateManifestSha256": "56e8c37c8d9d176a813e94cd403436db610c0f9da12ceb7a670389ad954e09e8",
+    "productionApprovalsSha256": "162bfbefcef8e061d6a7be4da5c49fbf9a95937b0c67c4fe0b5b8f0c15b07ccb",
+    "decisionSha256": "80e8a34442f89ca7e0585671e9a6aa9874ad15b9901e215f7551da1c19c92e56",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "source": {
+      "path": "src/building-pool/roadmap-b/wave15-community-b1.mjs",
+      "blob": "60da76f1f2cfb2b389370dccc709d2cac537efaf"
+    },
+    "changedAssetPaths": [
+      "./",
+      "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+      "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "./assets/civilization/ordinary-desert-production/services/bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632.json.gz",
+      "./index.html",
+      "./src/app-update.mjs",
+      "./sw-m5.js",
+      "./sw-nonblock-stage.js"
+    ],
+    "priorIntrinsicDependencyDifferences": [
+      {
+        "path": "src/civilization/original-arcane-retail.mjs",
+        "priorSha256": "52a25c5e65cac9f9f46e9f6048bb4013dd0871450ed888012c700dd0cecb6516",
+        "currentSha256": "29c4ceba328965c5c181faaa96fcc5157d379640a27ae062267bac49c1026733"
+      },
+      {
+        "path": "src/civilization/original-general-store.mjs",
+        "priorSha256": "0ba52744bb57bf8be3b161a7276e45d6c2337b79660db63a11cacba9e051ee76",
+        "currentSha256": "1c67198075b251b184f0970066d9fc5d17ddbc5f75c9b42d812795797cf58677"
+      },
+      {
+        "path": "src/civilization/original-shop-wares.mjs",
+        "priorSha256": "d092564f259f8fbfc091085264cf6e5a5629aa34f7928ae2c7b1ae3ab9e8ebb5",
+        "currentSha256": "2f7fcb91f93708643b26f9895462cbc9b5dd11738b49c244d8d9b7b644b8725e"
+      }
+    ]
+  },
+  "acknowledgement": "You acknowledge the inventory record with the clerk at Sunshear Crescent Reed Conservatory.",
+  "actualGroundedVisits": {
+    "0": {
+      "fixture": 2,
+      "waypoint": 0,
+      "room": "protected craft wing",
+      "label": "wave15-greenhouse-inert-inventory",
+      "point": [
+        192441.5,
+        11,
+        -149432.5
+      ],
+      "distance": 0.11415311082964763,
+      "elapsedMs": 71605,
+      "position": [
+        192441.38584688917,
+        11,
+        -149432.50000000003
+      ],
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "mode": "grounded-actor"
+    },
+    "35": {
+      "fixture": 0,
+      "waypoint": 35,
+      "room": "public approach hall",
+      "label": "wave15-greenhouse-inert-records",
+      "point": [
+        192415.5,
+        11,
+        -149441.5
+      ],
+      "distance": 0.10247528400584385,
+      "elapsedMs": 47587,
+      "position": [
+        192415.5115985362,
+        11,
+        -149441.3981832146
+      ],
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "mode": "grounded-actor"
+    }
+  },
+  "clerkViews": [
+    {
+      "file": "warm-clerk-1.png",
+      "originStopped": false,
+      "visitor": [
+        192439,
+        11,
+        -149436
+      ],
+      "actor": "mob-ng0d2z-1",
+      "restored": false,
+      "intent": "carry-inspection-notes",
+      "frames": [
+        46,
+        54
+      ]
+    },
+    {
+      "file": "warm-clerk-2.png",
+      "originStopped": false,
+      "visitor": [
+        192437,
+        11,
+        -149430
+      ],
+      "actor": "mob-ng0d2z-1",
+      "restored": false,
+      "intent": "carry-inspection-notes",
+      "frames": [
+        73,
+        82
+      ]
+    },
+    {
+      "file": "cold-clerk-1.png",
+      "originStopped": true,
+      "visitor": [
+        192412,
+        11,
+        -149444
+      ],
+      "actor": "mob-ng0d2z-b",
+      "restored": true,
+      "intent": "present-inventory-record",
+      "frames": [
+        24,
+        29
+      ]
+    },
+    {
+      "file": "cold-clerk-2.png",
+      "originStopped": true,
+      "visitor": [
+        192412,
+        11,
+        -149442
+      ],
+      "actor": "mob-ng0d2z-b",
+      "restored": true,
+      "intent": "return-to-inventory",
+      "frames": [
+        42,
+        48
+      ]
+    }
+  ],
+  "visualSelection": {
+    "warm": "warm-clerk-2.png",
+    "offer": "counter.png",
+    "acknowledged": "confirmed.png",
+    "saved": "saved.png",
+    "restored": [
+      "cold-clerk-1.png",
+      "cold-clerk-2.png"
+    ]
+  },
+  "coldLedgerByteIdentical": true,
+  "coldExactOwners": true,
+  "restoredWorker": "civ:surface-v1:1417612859:250:-195:desert-sunshear:inventory-clerk",
+  "offline": true,
+  "coldLedgerSha256": "7826778f774f9144de9cf0ab5833fb8402e7c281fab48ccaf5859e7da9be1e87",
+  "coldWorkdaySha256": "a1ac5132aad38bcb093fbbcf9b4b0d27192fc8db8f7e1242327f6ef659abae5e",
+  "custody": {
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "sessions": [
+      {
+        "name": "Session_13442827286349465",
+        "sha256": "a519613a09482ff4c2ef03e5a6448c2e2f8dfa32ba47c6e2b818ba14ecdb44eb"
+      },
+      {
+        "name": "Session_13442827412361956",
+        "sha256": "2cdbf457b5f7832bee17f5fcc1efe3866d9573f897fc6389166bc5ab95f4b5ed"
+      }
+    ],
+    "historySha256": "38322e5c0c5a1ef08182ff4511aa8e1cb840cfe85441304f4f42452e09193c60",
+    "documentVisits": 3,
+    "closedProfileNoteSha256": "7135a1bb5e32b4287119d93d28cc697b711db2d4266ea78ee7589f0c41fdb30e"
+  },
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "jobReady": false,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "cataloged": false,
+  "poolCredit": false,
+  "pendingIndependentReview": true
+}

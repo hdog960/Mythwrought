@@ -1,0 +1,38 @@
+{
+  "key": "alderstar",
+  "index": 0,
+  "archive": "../l8-work/alderstar-inputs.json",
+  "site": "civ:surface-v1:937901:5:66",
+  "source": {
+    "canonicalId": "r2:magic-shop:temperate:medium:01",
+    "sourceVersion": "c5eed2cf34b7b88cff95f8bc8b50ccf3f203e3eb0928738b21b33693fc6cfb8c",
+    "placementContractSha256": "d25462523c804ce91b71d777f535009137c707bd097ed0d62129e9a7cf990ab4"
+  },
+  "bankSha256": "bbb1b7c8c661380b076f8afedc14fba1d0cf2b2c79cab388657026483083fe92",
+  "auditSha256": "cd39f81614267fe459e3f0de6c68650be4642f1cb8221a8ecd98baffde32e201",
+  "node": "v24.22.3",
+  "cli": [
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "/workspace/builder",
+    "/workspace/l8-work/native/a0/native-report.json",
+    "937901",
+    "mythwrought-world-ascension-v120",
+    "5,66",
+    "r2:magic-shop:temperate:medium:01",
+    "--turn=0",
+    "--terrain-reach=40",
+    "--terrain-center=3941,51231",
+    "--village-general-store-bank=/workspace/l8-work/native/a0/bank.json",
+    "--capture-public-approach-course",
+    "--geometry-directory=/workspace/l8-work/pinned",
+    "--queue-revision=0",
+    "--owner-snapshot=/workspace/l8-work/snapshot.json",
+    "--owner-sha256=ffa6c5286bbbfe2e281a98a3e1ce76295e50800a03b34600e1ec5ce41d0670ee",
+    "--owner-pairs=/workspace/l8-work/collected.json",
+    "--owner-pairs-sha256=c5607fe72bd76b56204c89106d95034c9834d5a48d22aa590f69cefdcd449e53"
+  ],
+  "timeoutMs": 90000,
+  "elapsedMs": 18866,
+  "exitCode": 0,
+  "signal": null
+}

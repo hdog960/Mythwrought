@@ -8,6 +8,8 @@ const legacyInstitutionTypes = new Set(['civic-hall', 'embassy', 'castle-palace'
 // These original single-storey archives have a public consultation room.
 // Their timber fittings and forecourt belong to the legacy source.
 const publicArchives = new Map([
+  ['r4:grand-archive:desert:medium:01', 'c29a731dece5724de3ae8794c0f0078d1a5c8676c473fe065005b689afd332b6'],
+  ['r4:grand-archive:desert:small:01', '3717473f0775fe5665c5fcaecb3731630893832efe3eb6f8b0c04223d974d84e'],
   ['r4:grand-archive:desert:small:02', '4e916fc9094879044fb7aa280481e4058266b9b70edca5176579bedb468d3ef9'],
   ['r4:grand-archive:desert:medium:02', '007314394f67a13d2d156ed8057600fe4d1d47526adb5d0e6730317f2851d228'],
   ['r4:grand-archive:mountain:small:03', '8e78f8341be32835f77e27676555efaac055b18ee5d2a1955949d8d8b025ab6b'],

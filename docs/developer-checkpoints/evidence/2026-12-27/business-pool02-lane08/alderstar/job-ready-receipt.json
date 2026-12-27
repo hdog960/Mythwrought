@@ -1,0 +1,427 @@
+{
+  "schema": "mythwrought.dot-verified-job-ready.v1",
+  "source": "r2:magic-shop:temperate:medium:01",
+  "version": "c5eed2cf34b7b88cff95f8bc8b50ccf3f203e3eb0928738b21b33693fc6cfb8c",
+  "contract": "d25462523c804ce91b71d777f535009137c707bd097ed0d62129e9a7cf990ab4",
+  "role": "shopkeeper",
+  "ware": "artifice:material:frontier-cliff-light-dust",
+  "scope": {
+    "site": "civ:surface-v1:937901:5:66",
+    "seed": 937901,
+    "generator": "mythwrought-world-ascension-v120",
+    "classification": "village",
+    "biome": "temperate",
+    "origin": [
+      3914,
+      10,
+      51202
+    ],
+    "turns": 0,
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "placementSha256": "dd8d9919ea162600a7c649970da755b8367801a814d71cef6968c1771fdd831e",
+    "pavingSha256": "b69010361fc45dbaf7373f09ab8e805c788aa7680f5196f99d82c95bc6c20d32",
+    "runtimeDependenciesSha256": "54cf3d2cb76cff47bf737456e8f8020b4fca4b8014060bdef2809fc94b150c31"
+  },
+  "pins": {
+    "pair": "a3edd468545e385dc42900d63f6da61e4dc19884c0bc9077d42721a5beb0b1d1",
+    "native": "cb368a5088ebfe20340523c732486dc6e7beaa0922447488b0a44da5c38e229b",
+    "manifest": "54cf3d2cb76cff47bf737456e8f8020b4fca4b8014060bdef2809fc94b150c31",
+    "report": "dcb31d55df4f51696efafa9d198703cb84bd56550c93f26c6b407c10e694cd0e",
+    "ledger": "3fe531a2bd5b67d615eed87267c4a5add8332af078da8254d25c06a7dde4caf7",
+    "workdays": "85b583d29f074edc8102e3d6111fbb1dfa4a43df64ee2cfe288cbbe5df4830c4",
+    "coldAudit": "067a4c3320119d7fd4755f523ec8269d6ce09c8f00382cb95b2c68bea2fa36f5",
+    "front": "46486823c2f2d51a99585eff993bbc97bbd94d5d6b1c66bb0409edd9d4ac8d56",
+    "counter": "b76aea8a3551d9a51515358b174d7507abe9116898f13f7a1140123fb7a87fee",
+    "coldCounter": "2e94bf17bfbaa60b529f4e3ce9b941e0396c001f2d3c0907d52b452f4a0943f2"
+  },
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "canonicalId": "r2:magic-shop:temperate:medium:01",
+  "building": "Alderstar Four-Court Curio Hall",
+  "directory": "jobs/alderstar",
+  "build": "l8-beta",
+  "runner": "runner.mjs",
+  "proofBase": "7c8d0acb1b9eacac0336fab48cf193196deba216",
+  "classAtSite": "village",
+  "ownerReportSha256": "7d23e615bbd8468d277ae349fd18cece34514f7d9b0b458d6aa323e5676c5730",
+  "ownerReservation": "pending-root-reservation",
+  "fixtureCount": 25,
+  "workdaysSha256": "85b583d29f074edc8102e3d6111fbb1dfa4a43df64ee2cfe288cbbe5df4830c4",
+  "coldAuditSha256": "067a4c3320119d7fd4755f523ec8269d6ce09c8f00382cb95b2c68bea2fa36f5",
+  "worker": "civ:surface-v1:937901:5:66:alderstar:shopkeeper",
+  "settlement": "Brookacre",
+  "site": "civ:surface-v1:937901:5:66",
+  "origin": [
+    3914,
+    10,
+    51202
+  ],
+  "placementContractSha256": "d25462523c804ce91b71d777f535009137c707bd097ed0d62129e9a7cf990ab4",
+  "reportSha256": "dcb31d55df4f51696efafa9d198703cb84bd56550c93f26c6b407c10e694cd0e",
+  "nativePairSha256": "a3edd468545e385dc42900d63f6da61e4dc19884c0bc9077d42721a5beb0b1d1",
+  "manifestSha256": "54cf3d2cb76cff47bf737456e8f8020b4fca4b8014060bdef2809fc94b150c31",
+  "ledgerSha256": "3fe531a2bd5b67d615eed87267c4a5add8332af078da8254d25c06a7dde4caf7",
+  "nativeSha256": "cb368a5088ebfe20340523c732486dc6e7beaa0922447488b0a44da5c38e229b",
+  "stockAfter": 8,
+  "wallet": 840,
+  "publicCell": [
+    3927,
+    12,
+    51224
+  ],
+  "workerStops": 47,
+  "jobFixtures": [
+    {
+      "at": [
+        34,
+        2,
+        13
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 0,
+      "authoredUse": "sales-floor"
+    },
+    {
+      "at": [
+        13,
+        2,
+        21
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 0,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        38,
+        2,
+        31
+      ],
+      "asset": "pack5:087",
+      "variant": "stepped-market-tray",
+      "orientation": 0,
+      "authoredUse": "arcane-display"
+    },
+    {
+      "at": [
+        24,
+        2,
+        46
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        39,
+        2,
+        15
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        32,
+        2,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        32,
+        3,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        33,
+        2,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        33,
+        3,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        22,
+        2,
+        15
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        22,
+        3,
+        15
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        22,
+        2,
+        16
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        22,
+        3,
+        16
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        33,
+        2,
+        22
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        33,
+        3,
+        22
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        34,
+        2,
+        22
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        34,
+        3,
+        22
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        22,
+        2,
+        25
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        22,
+        3,
+        25
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        22,
+        2,
+        26
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        22,
+        3,
+        26
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        29,
+        2,
+        40
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        29,
+        3,
+        40
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        30,
+        2,
+        40
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        30,
+        3,
+        40
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "sourcePath": "src/building-pool/builder-3/session02-commerce.mjs",
+  "sourceBlob": "ac071df403dd698e8a86bd63a6426bbd0727d6d0",
+  "stockCycles": [
+    1,
+    2
+  ],
+  "elapsedBrowserSeconds": 245.012,
+  "id": "r2:magic-shop:temperate:medium:01",
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "workerFree": false,
+  "priorLedgerSha256": "3b8d6f1d33d6e158fac2429541bd4725a2eef97299eda50eb0091b5bf4c886ff",
+  "priorWorkdaySha256": "8b496d3335a11df260291e130c8dfd6a70d63aa14611d3a8cbdc94fb99c96608",
+  "tradeSha256": "68bf547b9ec1b48569a5a2a5dde40937702345ae07a81e3393f2913bc997c564",
+  "restockedSha256": "e2c62eb00c523fbbc9348c1e197eb7e8941e3f7cf1c4aa9f07cd387c77ae14a8",
+  "settingsSaveSha256": "abc35fa00250043692b838051a1c63ac8d4e6106739d36ba11fd23fe82172ad1",
+  "nativeRunSha256": "ca3bb5b65a8618fe4fc52cfccc3ae5abb0362d7e768100a108211fa23650b283",
+  "runnerSha256": "accf362b33c336d07b2bbbae589659007a6b8cc0c39c2374a27f7ccd6522df58",
+  "nativeElapsedMs": 18866,
+  "genericContractSha256": "d25462523c804ce91b71d777f535009137c707bd097ed0d62129e9a7cf990ab4",
+  "exteriorReviewPending": true,
+  "secondSiteRequired": true,
+  "independentPixelCredit": false,
+  "independentGizmoCredit": false,
+  "verifiedOnPrivateMergedReceiver": true,
+  "currentOwnerReviewRevision": 1176,
+  "originalReceiptSha256": "6bc8e09e28a72e3fc370d4f5e1a4581c4d9ad8d03648ad3ac9160a971da5d5c0",
+  "rootDirectVisualReviewRequired": true,
+  "artifacts": {
+    "actual-job-report.json": "dcb31d55df4f51696efafa9d198703cb84bd56550c93f26c6b407c10e694cd0e",
+    "bank.json": "bbb1b7c8c661380b076f8afedc14fba1d0cf2b2c79cab388657026483083fe92",
+    "browser-receipt.json": "fea38b5c10d9bf94800128ac44d71d96e01e2e4604a32d6a01d58182f4035f47",
+    "builder.json": "6c70f062d0caf8899ca631c4f428ff4ff18bd615c83e5e146111c6ee0afad459",
+    "cold-audit.json": "067a4c3320119d7fd4755f523ec8269d6ce09c8f00382cb95b2c68bea2fa36f5",
+    "cold-counter.png": "2e94bf17bfbaa60b529f4e3ce9b941e0396c001f2d3c0907d52b452f4a0943f2",
+    "console.log": "22beb1b0ec2dfedeebe7166f9d74fd7beec267de51f42a3ee39cf13f8d5a91fd",
+    "contract.json": "d25462523c804ce91b71d777f535009137c707bd097ed0d62129e9a7cf990ab4",
+    "counter.png": "b76aea8a3551d9a51515358b174d7507abe9116898f13f7a1140123fb7a87fee",
+    "current-owner-review.json": "be99d21632c091833c822231bc061886f2a5fbed716201a2fcbeb74c6b78a8d3",
+    "front.png": "46486823c2f2d51a99585eff993bbc97bbd94d5d6b1c66bb0409edd9d4ac8d56",
+    "ledger.json": "3fe531a2bd5b67d615eed87267c4a5add8332af078da8254d25c06a7dde4caf7",
+    "native-pair.json": "a3edd468545e385dc42900d63f6da61e4dc19884c0bc9077d42721a5beb0b1d1",
+    "native-report.json": "cb368a5088ebfe20340523c732486dc6e7beaa0922447488b0a44da5c38e229b",
+    "native-run.json": "ca3bb5b65a8618fe4fc52cfccc3ae5abb0362d7e768100a108211fa23650b283",
+    "original-job-ready-receipt.json": "6bc8e09e28a72e3fc370d4f5e1a4581c4d9ad8d03648ad3ac9160a971da5d5c0",
+    "original-source.json": "c5eed2cf34b7b88cff95f8bc8b50ccf3f203e3eb0928738b21b33693fc6cfb8c",
+    "owner-check.json": "7d23e615bbd8468d277ae349fd18cece34514f7d9b0b458d6aa323e5676c5730",
+    "prior-ledger.json": "3b8d6f1d33d6e158fac2429541bd4725a2eef97299eda50eb0091b5bf4c886ff",
+    "prior-workday.json": "8b496d3335a11df260291e130c8dfd6a70d63aa14611d3a8cbdc94fb99c96608",
+    "private-manifest.json": "54cf3d2cb76cff47bf737456e8f8020b4fca4b8014060bdef2809fc94b150c31",
+    "restocked.png": "e2c62eb00c523fbbc9348c1e197eb7e8941e3f7cf1c4aa9f07cd387c77ae14a8",
+    "role.json": "032c60482121a13fe2ccb41e5f7dd1432a5c4206b3ae73aaf5bd33c0670f37d9",
+    "settings-save.png": "abc35fa00250043692b838051a1c63ac8d4e6106739d36ba11fd23fe82172ad1",
+    "trade.png": "68bf547b9ec1b48569a5a2a5dde40937702345ae07a81e3393f2913bc997c564",
+    "workdays.json": "85b583d29f074edc8102e3d6111fbb1dfa4a43df64ee2cfe288cbbe5df4830c4"
+  }
+}
