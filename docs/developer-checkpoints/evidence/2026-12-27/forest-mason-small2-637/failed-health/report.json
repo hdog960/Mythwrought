@@ -1,0 +1,288 @@
+{
+  "schema": "mythwrought.material-workshop-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-2:3",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:stonemason:enchanted-forest:small:2",
+    "sourceVersion": "db62536cea56b6b6a2b760572c094e72fb5983e0c6927ccad54b8421b3679b5e",
+    "origin": [
+      -1391,
+      10,
+      2582
+    ],
+    "turns": 0
+  },
+  "name": "Glimmerway",
+  "expected": [
+    "269b8d4941fbf8d3853a6fcdff229433ef00ce876d18ca931a96bb8967efc1c5",
+    "908384825aa536f082facccb2cb8ae10231d9d6adef2e196a1ed72dc4abfbb62"
+  ],
+  "role": "stonemason",
+  "workerId": "civ:surface-v1:2131249359:-2:3:enchanted-forest-stonemason-small-2:stonemason",
+  "displayName": "Stonemason",
+  "fixtures": [
+    {
+      "at": [
+        27,
+        0,
+        29
+      ],
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        -1364,
+        10,
+        2611
+      ]
+    },
+    {
+      "at": [
+        27,
+        1,
+        29
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab",
+      "point": [
+        -1364,
+        11,
+        2611
+      ]
+    },
+    {
+      "at": [
+        5,
+        0,
+        28
+      ],
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        -1386,
+        10,
+        2610
+      ]
+    },
+    {
+      "at": [
+        5,
+        1,
+        28
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab",
+      "point": [
+        -1386,
+        11,
+        2610
+      ]
+    },
+    {
+      "at": [
+        27,
+        2,
+        29
+      ],
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "point": [
+        -1364,
+        12,
+        2611
+      ]
+    },
+    {
+      "at": [
+        5,
+        2,
+        28
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        -1386,
+        12,
+        2610
+      ]
+    }
+  ],
+  "supply": {
+    "canonicalId": "r3a:stonemason:enchanted-forest:small:2",
+    "itemId": "artifice:material:stone-grit",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:stone-grit",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:stone-grit",
+          "quantity": 3
+        }
+      ],
+      "durationTicks": 7,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "foundingLots": 4,
+    "capacity": 12
+  },
+  "pairSha256": "68d694695db03a34e0d3fd6b8c7b6ed58bc6d09e2a9a2cccc507c09e82565059",
+  "nativeSha256": "fbedef4f822f15d2797a1737057e0cec706a84709ef1de56602e3ecb343a214a",
+  "manifestSha256": "94063be01bd178786f43e3c443adcf9d0fa1565fb19a0d5a87d123fe8a1f28c5",
+  "runnerSha256": "661c887326b4c5b2bd46040ff95c34c9e4584c91230e324a30e626f0ec174409",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "node": "v26.15.0",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": false,
+  "verified": false,
+  "steps": [],
+  "errors": [],
+  "trades": [],
+  "shellAttempts": [
+    {
+      "profileId": "mw-VbHLtq",
+      "shellRequests": 2089,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261227-alpha-ironridge-catalog-636",
+      "verified": 2090,
+      "elapsedMs": 4882
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:61953",
+    "profileAbsentMs": 1798374695484,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798374696057,
+        "requests": [
+          {
+            "requestId": "E417FE1DB875733B40F829B47515FB4A",
+            "method": "GET",
+            "url": "http://127.0.0.1:61953/preboot",
+            "ms": 1798374696073
+          },
+          {
+            "requestId": "250C6DF60A468D2DB2DBF3DD905E3F01",
+            "method": "GET",
+            "url": "http://127.0.0.1:61953/?alpha-preview",
+            "ms": 1798374713221
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "E417FE1DB875733B40F829B47515FB4A",
+            "url": "http://127.0.0.1:61953/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798374696173
+          },
+          {
+            "requestId": "250C6DF60A468D2DB2DBF3DD905E3F01",
+            "url": "http://127.0.0.1:61953/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798374713223
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:61953/preboot",
+            "ms": 1798374696175
+          },
+          {
+            "url": "http://127.0.0.1:61953/?alpha-preview",
+            "ms": 1798374713226
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:61953/preboot",
+            "ms": 1798374696061
+          },
+          {
+            "url": "http://127.0.0.1:61953/?alpha-preview",
+            "ms": 1798374713215
+          }
+        ]
+      }
+    ]
+  },
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:2131249359:-2:3",
+      "seed": 2131249359,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "269b8d4941fbf8d3853a6fcdff229433ef00ce876d18ca931a96bb8967efc1c5",
+      "pavedStageSha256": "908384825aa536f082facccb2cb8ae10231d9d6adef2e196a1ed72dc4abfbb62"
+    }
+  ],
+  "failure": "Error: Installed cold health: invalid-authoritative-health\n    at refuse (file:///D:/Mythwrought-Local-Workforce-DOT/forest-mason-small2-1245/runtime-1248/tools/civilization/cold-authoritative-health.mjs:5:44)\n    at waitColdAuthoritativeHealth (file:///D:/Mythwrought-Local-Workforce-DOT/forest-mason-small2-1245/runtime-1248/tools/civilization/cold-authoritative-health.mjs:19:30)\n    at async health (file:///D:/Mythwrought-Local-Workforce-DOT/forest-mason-small2-1245/runtime-1248/tests/civ-town-stonemason-browser-DOT.mjs:164:104)\n    at async boot (file:///D:/Mythwrought-Local-Workforce-DOT/forest-mason-small2-1245/runtime-1248/tests/civ-town-stonemason-browser-DOT.mjs:194:53)\n    at async file:///D:/Mythwrought-Local-Workforce-DOT/forest-mason-small2-1245/runtime-1248/tests/civ-town-stonemason-browser-DOT.mjs:345:3",
+  "failureState": {
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 9,
+      "yaw": 3.141592653589793,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    },
+    "worker": {
+      "id": "civ:surface-v1:2131249359:-2:3:enchanted-forest-stonemason-small-2:stonemason",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "carry-stone-to-carving-block",
+      "restored": false,
+      "completedCycles": 0
+    },
+    "venue": {
+      "site": {
+        "site": "civ:surface-v1:2131249359:-2:3",
+        "seed": 2131249359,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Glimmerway",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:2131249359:-2:3:enchanted-forest-stonemason-small-2:stonemason"
+      ],
+      "tradeAvailable": false
+    },
+    "status": "Move, look, mine and place · ☰ for help"
+  },
+  "wallSeconds": 32.076
+}

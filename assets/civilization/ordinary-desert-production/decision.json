@@ -2,42 +2,33 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 635,
+  "priorProductionVersions": 636,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:tailor:mountain:medium:02",
-      "sourceVersion": "f221331f88b4e20ae0e702141da3cb59b64daa777963e417ab69c98a86e0c80d",
-      "biome": "mountain",
+      "canonicalId": "r3a:stonemason:enchanted-forest:small:2",
+      "sourceVersion": "db62536cea56b6b6a2b760572c094e72fb5983e0c6927ccad54b8421b3679b5e",
+      "biome": "enchanted-forest",
       "source": {
-        "path": "src/building-pool/roadmap-2b/m1-five-courts.mjs",
-        "blob": "1f7d30214b25de37c7d2a04ae628dcd6b74f5f9c"
+        "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+        "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
       },
-      "role": "tailor",
-      "placementContractSha256": "39541301d3e0d27fa07bae697270ebf67bca621eb78b39543e6efe381ba29f49",
-      "prefabDependenciesSha256": "2d2edb2170d3cf4bac1f12ccb11f796a9bd386fdee39b901d1c7e6ba65c5e11f",
+      "role": "stonemason",
       "classes": [
-        "village"
+        "town"
       ],
-      "native": "sha256:7919ce463dccf48da70bf0822afaaaeeb44300ee7b6d0f78f8fee3ab6ec5487f#r2:tailor:mountain:medium:02",
-      "originalVisual": "sha256:7919ce463dccf48da70bf0822afaaaeeb44300ee7b6d0f78f8fee3ab6ec5487f#r2:tailor:mountain:medium:02",
-      "functional": "sha256:63583ec12d811e7cfcee7f7b488b6b1e46956259234e5d611a535f1af4df2321#r2:tailor:mountain:medium:02",
-      "placementReceipt": "sha256:aea098e99e85692b554ad4090029a116cbc56e445c0c735b12ef70fe44b237dd#r2:tailor:mountain:medium:02",
-      "prefabQualificationReceiptSha256": "810353bb24d573628c6aa272a53efc8abfab617c1efef3a11c401dc2270d5248",
+      "turns": 0,
+      "prefabDependenciesSha256": "f570eba74f6fe28f57c379a7f4e7674489b6c50b23b846c4ffe583af33490756",
+      "native": "sha256:fbedef4f822f15d2797a1737057e0cec706a84709ef1de56602e3ecb343a214a#r3a:stonemason:enchanted-forest:small:2",
+      "originalVisual": "sha256:9bf4dc751652b87eae56b4de537a8c15afd8928811d5864c15046d5e9fdcb3e2#r3a:stonemason:enchanted-forest:small:2",
+      "functional": "sha256:606ebb7ab9001d9742418bc19ee026ba682a60b2834b524020967d3a19405b18#r3a:stonemason:enchanted-forest:small:2",
+      "placementReceipt": "sha256:0123a46660c39cb236f0e4c7b6885354532724882185553b7e09e95b3849185d#r3a:stonemason:enchanted-forest:small:2",
+      "prefabQualificationReceiptSha256": "577a4d8b8497821ec5c35de15f13df9455bf0f5bc15e5aa31eed499f5bc744ce",
       "siteQualificationReceiptsSha256": [
-        "aea098e99e85692b554ad4090029a116cbc56e445c0c735b12ef70fe44b237dd",
-        "42eab8fb1a60d5ba73c136c4547127721c63895a3c5510b738bd55e73b34dac2"
+        "0123a46660c39cb236f0e4c7b6885354532724882185553b7e09e95b3849185d",
+        "5fc226d399938176090da49e9dd01c1ad466ed33c260efbc9483f30f67d2d9a8"
       ],
-      "staffedJobEvidenceSha256": [
-        "63583ec12d811e7cfcee7f7b488b6b1e46956259234e5d611a535f1af4df2321",
-        "e9dd87601f84958ecf659db70442f1214aff50e464b3e1cc25ba8d31b2bbe6bc",
-        "7ac5f7fc6390b580954bbc7c1242fd0bcd204c1b0efbbea4b597cb02e779e311",
-        "834101a01857069472f6cd8c67441a94a160949c68f06da60cb2d11861cfb27b",
-        "ae7781eb7cc5b973508843d7b9d25d58c5c9002adedbfd0cd178088fd36b7765",
-        "f2a24c522be20c15d9eb61c9171605e5c128c4744be28304108471fc4dbb6547",
-        "f81c3bac9dde0ec4124d170723ed59f2c6b3e2a7d7f607f069050596fe3a85a8",
-        "481f48bd8626ba7a99967a0f54c947b3e4be60ebf14c5da3317bade25999e016"
-      ]
+      "placementContractSha256": "f4bdeb111ad23f29237eacab999fe4e857d94236230084d8d7e0fcea795c1b63"
     }
   ]
 }

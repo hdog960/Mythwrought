@@ -1,0 +1,405 @@
+{
+  "schema": "mythwrought.stonemason-retained-visual-supplement.v1",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:3:-1",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:stonemason:enchanted-forest:small:2",
+    "sourceVersion": "db62536cea56b6b6a2b760572c094e72fb5983e0c6927ccad54b8421b3679b5e",
+    "origin": [
+      2650,
+      7,
+      -488
+    ],
+    "turns": 0
+  },
+  "name": "Larkspan",
+  "expected": [
+    "36f779699412575f24efa8ce357ecf4b7c4071f4ce9d9acc88f555c58e438ad5",
+    "34285220fe738d9a743e79415b1c1ea47e8ab1a6dd95fa6b8141392928b8517e"
+  ],
+  "role": "stonemason",
+  "workerId": "civ:surface-v1:2131249359:3:-1:enchanted-forest-stonemason-small-2:stonemason",
+  "displayName": "Stonemason",
+  "fixtures": [
+    {
+      "at": [
+        27,
+        0,
+        29
+      ],
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        2677,
+        7,
+        -459
+      ]
+    },
+    {
+      "at": [
+        27,
+        1,
+        29
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab",
+      "point": [
+        2677,
+        8,
+        -459
+      ]
+    },
+    {
+      "at": [
+        5,
+        0,
+        28
+      ],
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        2655,
+        7,
+        -460
+      ]
+    },
+    {
+      "at": [
+        5,
+        1,
+        28
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab",
+      "point": [
+        2655,
+        8,
+        -460
+      ]
+    },
+    {
+      "at": [
+        27,
+        2,
+        29
+      ],
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "point": [
+        2677,
+        9,
+        -459
+      ]
+    },
+    {
+      "at": [
+        5,
+        2,
+        28
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        2655,
+        9,
+        -460
+      ]
+    }
+  ],
+  "supply": {
+    "canonicalId": "r3a:stonemason:enchanted-forest:small:2",
+    "itemId": "artifice:material:stone-grit",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:stone-grit",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:stone-grit",
+          "quantity": 3
+        }
+      ],
+      "durationTicks": 7,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "foundingLots": 4,
+    "capacity": 12
+  },
+  "pairSha256": "31a1041390a052149f64930bdd0e2fbf6655fab7662359d30ad4b8a0990f4714",
+  "nativeSha256": "0a9b2026e6229793ba9d68e9cf7fc8373218e9db1d0c31c00b47baf6c2405d9c",
+  "manifestSha256": "3e64a88084b6d6b5337a339ae5ce5ed54fcc25431acfec3066f65c987da1765a",
+  "runnerSha256": "661c887326b4c5b2bd46040ff95c34c9e4584c91230e324a30e626f0ec174409",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "node": "v26.15.0",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": true,
+  "steps": [
+    {
+      "message": "Installed exact workshop, road and owner banks with no prior deliveries or trades",
+      "seconds": 27.8
+    },
+    {
+      "message": "Captured full exact exterior in the original warm role session",
+      "seconds": 37
+    }
+  ],
+  "errors": [],
+  "trades": [],
+  "shellAttempts": [
+    {
+      "profileId": "mw-7dbkPA",
+      "shellRequests": 2089,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261227-alpha-ironridge-catalog-636",
+      "verified": 2090,
+      "elapsedMs": 4684
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:60185",
+    "profileAbsentMs": 1798375230057,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798375230573,
+        "requests": [
+          {
+            "requestId": "4332A623FB45CD76427A4FEA8C72BB56",
+            "method": "GET",
+            "url": "http://127.0.0.1:60185/preboot",
+            "ms": 1798375230582
+          },
+          {
+            "requestId": "2A1B47428012583B89783E3DCAE7F535",
+            "method": "GET",
+            "url": "http://127.0.0.1:60185/?alpha-preview",
+            "ms": 1798375245436
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "4332A623FB45CD76427A4FEA8C72BB56",
+            "url": "http://127.0.0.1:60185/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798375230609
+          },
+          {
+            "requestId": "2A1B47428012583B89783E3DCAE7F535",
+            "url": "http://127.0.0.1:60185/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798375245439
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:60185/preboot",
+            "ms": 1798375230611
+          },
+          {
+            "url": "http://127.0.0.1:60185/?alpha-preview",
+            "ms": 1798375245442
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:60185/preboot",
+            "ms": 1798375230576
+          },
+          {
+            "url": "http://127.0.0.1:60185/?alpha-preview",
+            "ms": 1798375245430
+          }
+        ],
+        "closedMs": 1798375267554,
+        "sessions": [
+          {
+            "name": "Session_13442848832839884",
+            "bytes": 16061,
+            "sha256": "29899890d06701bd66c2b8d522b7d13faccb010cb0f9741d9cc22ee34716ffc0",
+            "createdMs": 1798375232838.3616,
+            "modifiedMs": 1798375267276.3406,
+            "visits": [
+              "http://127.0.0.1:60185/preboot",
+              "http://127.0.0.1:60185/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:2131249359:3:-1",
+      "seed": 2131249359,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "36f779699412575f24efa8ce357ecf4b7c4071f4ce9d9acc88f555c58e438ad5",
+      "pavedStageSha256": "34285220fe738d9a743e79415b1c1ea47e8ab1a6dd95fa6b8141392928b8517e"
+    }
+  ],
+  "authoritativeHealth": [
+    {
+      "label": "warm-boot",
+      "measured": true,
+      "health": 100,
+      "elapsed": 0.016600000000000364,
+      "authority": "canonical",
+      "reads": 9,
+      "ms": 1003
+    },
+    {
+      "label": "warm-owners",
+      "measured": true,
+      "health": 100,
+      "elapsed": 0.235,
+      "authority": "canonical",
+      "reads": 1,
+      "ms": 1
+    },
+    {
+      "label": "warm-exterior",
+      "measured": true,
+      "health": 100,
+      "elapsed": 4.7550000000000034,
+      "authority": "canonical",
+      "reads": 1,
+      "ms": 3
+    }
+  ],
+  "preset": "economy",
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "36f779699412575f24efa8ce357ecf4b7c4071f4ce9d9acc88f555c58e438ad5",
+      "pavedStageSha256": "34285220fe738d9a743e79415b1c1ea47e8ab1a6dd95fa6b8141392928b8517e",
+      "plots": [
+        {
+          "canonicalId": "r3a:stonemason:enchanted-forest:small:2",
+          "sourceVersion": "db62536cea56b6b6a2b760572c094e72fb5983e0c6927ccad54b8421b3679b5e",
+          "origin": [
+            2650,
+            7,
+            -488
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "bfe11126e3d7ea865f2c6215bb17d2c6c7d5fc860a68a140359b5d7229fd0dfe",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "072ad5b17bab94ae2be582f987d774bd4963e9562a0aee5f6e2f1a060f8e5eb8",
+      "manual14": "bd10b68a495911fa14e78f8188b8d830e872a15f56ded1719053459e9f9710f0",
+      "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+      "pack3": "5183f67fe5309c0de7954d4e612e55363b2a1d4289e8164806325232a8dc1e12",
+      "constructionFence": "5bd9c4f5520c96491f2fe3f227e34e4f9dd1962a8a221c9f8aba039a80eab56f"
+    },
+    "road": [
+      71,
+      71
+    ]
+  },
+  "sourceVisualReportSha256": "a71ddd9aee779e9d2f88daf33770a55f08a9402d6ee8af4798587c9fc8d77ed0",
+  "visualOnly": true,
+  "roleReplayed": false,
+  "tradeInvoked": false,
+  "saveInvoked": false,
+  "priorJobReportSha256": "606ebb7ab9001d9742418bc19ee026ba682a60b2834b524020967d3a19405b18",
+  "visualReportSha256": "a71ddd9aee779e9d2f88daf33770a55f08a9402d6ee8af4798587c9fc8d77ed0",
+  "initialOwners": {
+    "receipt": {
+      "placementSha256": "36f779699412575f24efa8ce357ecf4b7c4071f4ce9d9acc88f555c58e438ad5",
+      "pavedStageSha256": "34285220fe738d9a743e79415b1c1ea47e8ab1a6dd95fa6b8141392928b8517e",
+      "plots": [
+        {
+          "canonicalId": "r3a:stonemason:enchanted-forest:small:2",
+          "sourceVersion": "db62536cea56b6b6a2b760572c094e72fb5983e0c6927ccad54b8421b3679b5e",
+          "origin": [
+            2650,
+            7,
+            -488
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "bfe11126e3d7ea865f2c6215bb17d2c6c7d5fc860a68a140359b5d7229fd0dfe",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "072ad5b17bab94ae2be582f987d774bd4963e9562a0aee5f6e2f1a060f8e5eb8",
+      "manual14": "bd10b68a495911fa14e78f8188b8d830e872a15f56ded1719053459e9f9710f0",
+      "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+      "pack3": "5183f67fe5309c0de7954d4e612e55363b2a1d4289e8164806325232a8dc1e12",
+      "constructionFence": "5bd9c4f5520c96491f2fe3f227e34e4f9dd1962a8a221c9f8aba039a80eab56f"
+    },
+    "road": [
+      71,
+      71
+    ]
+  },
+  "afterOwners": {
+    "receipt": {
+      "placementSha256": "36f779699412575f24efa8ce357ecf4b7c4071f4ce9d9acc88f555c58e438ad5",
+      "pavedStageSha256": "34285220fe738d9a743e79415b1c1ea47e8ab1a6dd95fa6b8141392928b8517e",
+      "plots": [
+        {
+          "canonicalId": "r3a:stonemason:enchanted-forest:small:2",
+          "sourceVersion": "db62536cea56b6b6a2b760572c094e72fb5983e0c6927ccad54b8421b3679b5e",
+          "origin": [
+            2650,
+            7,
+            -488
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "bfe11126e3d7ea865f2c6215bb17d2c6c7d5fc860a68a140359b5d7229fd0dfe",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "072ad5b17bab94ae2be582f987d774bd4963e9562a0aee5f6e2f1a060f8e5eb8",
+      "manual14": "bd10b68a495911fa14e78f8188b8d830e872a15f56ded1719053459e9f9710f0",
+      "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+      "pack3": "5183f67fe5309c0de7954d4e612e55363b2a1d4289e8164806325232a8dc1e12",
+      "constructionFence": "5bd9c4f5520c96491f2fe3f227e34e4f9dd1962a8a221c9f8aba039a80eab56f"
+    },
+    "road": [
+      71,
+      71
+    ]
+  }
+}
