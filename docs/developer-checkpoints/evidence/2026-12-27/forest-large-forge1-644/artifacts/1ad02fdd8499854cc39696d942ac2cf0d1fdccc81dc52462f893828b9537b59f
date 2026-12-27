@@ -1,0 +1,701 @@
+{
+  "schema": "mythwrought.prestige-performance-watch.v1",
+  "phase": "warm",
+  "site": "civ:surface-v1:1775983142:-5:0",
+  "occupation": "blacksmith",
+  "renderer": {
+    "headless": true,
+    "requestedAngle": "swiftshader",
+    "preset": "economy",
+    "viewport": {
+      "width": 932,
+      "height": 520
+    }
+  },
+  "diagnosticOnly": true,
+  "admissionAuthority": false,
+  "policy": {
+    "windowMs": 8000,
+    "intervalMs": 1000,
+    "minSamples": 5,
+    "consecutiveWindows": 2,
+    "maxWindows": 4,
+    "slowSimulationRatio": 0.1,
+    "slowFramesPerSecond": 2,
+    "slowMedianGapMs": 500,
+    "sampleTimeoutMs": 3000
+  },
+  "samples": [
+    {
+      "epochMs": 1798386398588,
+      "browserMs": 225170.40000000224,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [],
+      "contextLost": false,
+      "elapsed": 39.41539999999938,
+      "renderedFrames": 1254,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3378.4999999999995,
+          11,
+          336.1039034614988
+        ],
+        "tradeAvailable": false
+      },
+      "wallMs": 243696.338524
+    },
+    {
+      "epochMs": 1798386399593,
+      "browserMs": 226175.30000000075,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        66.70000000001164,
+        83.29999999998836,
+        33.39999999999418,
+        66.60000000000582,
+        33.29999999998836,
+        83.40000000002328,
+        99.89999999999418,
+        66.69999999998254,
+        50,
+        83.30000000001746,
+        100,
+        116.69999999998254
+      ],
+      "contextLost": false,
+      "elapsed": 39.867099999999326,
+      "renderedFrames": 1267,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3378.4999999999995,
+          11,
+          337.84062811792046
+        ],
+        "tradeAvailable": false
+      },
+      "wallMs": 244699.574657
+    },
+    {
+      "epochMs": 1798386400596,
+      "browserMs": 227178.6000000015,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        83.40000000002328,
+        83.19999999998254,
+        83.39999999999418,
+        16.60000000000582,
+        100.10000000000582,
+        33.20000000001164,
+        16.699999999982538,
+        66.70000000001164,
+        100,
+        66.69999999998254,
+        49.90000000002328,
+        16.699999999982538,
+        100.10000000000582,
+        66.60000000000582,
+        66.60000000000582,
+        16.79999999998836
+      ],
+      "contextLost": false,
+      "elapsed": 40.35209999999927,
+      "renderedFrames": 1283,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3378.4999999999995,
+          11,
+          339.589314837502
+        ],
+        "tradeAvailable": false
+      },
+      "wallMs": 245703.350904
+    },
+    {
+      "epochMs": 1798386401600,
+      "browserMs": 228182.6000000015,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        116.60000000000582,
+        83.29999999998836,
+        50,
+        66.70000000001164,
+        133.29999999998836,
+        66.70000000001164,
+        16.60000000000582,
+        50,
+        66.69999999998254,
+        66.70000000001164,
+        83.29999999998836,
+        50,
+        16.70000000001164,
+        66.60000000000582,
+        66.69999999998254,
+        83.39999999999418
+      ],
+      "contextLost": false,
+      "elapsed": 40.87539999999924,
+      "renderedFrames": 1299,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3378.4999999999995,
+          11,
+          341.57031198499885
+        ],
+        "tradeAvailable": false
+      },
+      "wallMs": 246706.758862
+    },
+    {
+      "epochMs": 1798386402613,
+      "browserMs": 229195.69999999925,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        66.5,
+        116.70000000001164,
+        66.70000000001164,
+        16.599999999976717,
+        133.40000000002328,
+        50,
+        83.29999999998836,
+        66.70000000001164,
+        83.29999999998836,
+        16.70000000001164,
+        116.59999999997672,
+        50,
+        66.70000000001164,
+        100
+      ],
+      "contextLost": false,
+      "elapsed": 41.32869999999919,
+      "renderedFrames": 1313,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3378.4999999999995,
+          11,
+          343.3799784665758
+        ],
+        "tradeAvailable": false
+      },
+      "wallMs": 247720.154205
+    },
+    {
+      "epochMs": 1798386403622,
+      "browserMs": 230204.80000000075,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        83.39999999999418,
+        66.60000000000582,
+        66.70000000001164,
+        66.69999999998254,
+        49.89999999999418,
+        83.30000000001746,
+        83.39999999999418,
+        16.70000000001164,
+        83.29999999998836,
+        66.70000000001164,
+        100,
+        50,
+        83.29999999998836,
+        83.29999999998836
+      ],
+      "contextLost": false,
+      "elapsed": 41.80039999999916,
+      "renderedFrames": 1327,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3378.4999999999995,
+          11,
+          345.1841709819768
+        ],
+        "tradeAvailable": false
+      },
+      "wallMs": 248732.130701
+    },
+    {
+      "epochMs": 1798386404630,
+      "browserMs": 231211.90000000224,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        83.40000000002328,
+        66.59999999997672,
+        66.70000000001164,
+        83.29999999998836,
+        133.30000000001746,
+        83.29999999998836,
+        66.70000000001164,
+        16.699999999982538,
+        100,
+        83.30000000001746,
+        50,
+        16.60000000000582,
+        166.69999999998254
+      ],
+      "contextLost": false,
+      "elapsed": 42.21869999999911,
+      "renderedFrames": 1340,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3378.4999999999995,
+          11,
+          346.99348699994164
+        ],
+        "tradeAvailable": false
+      },
+      "wallMs": 249735.996907
+    },
+    {
+      "epochMs": 1798386405635,
+      "browserMs": 232217,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        66.70000000001164,
+        100,
+        16.699999999982538,
+        49.90000000002328,
+        66.69999999998254,
+        83.39999999999418,
+        49.90000000002328,
+        66.69999999998254,
+        66.60000000000582,
+        66.70000000001164,
+        66.69999999998254,
+        133.30000000001746,
+        83.39999999999418,
+        83.19999999998254
+      ],
+      "contextLost": false,
+      "elapsed": 42.69039999999905,
+      "renderedFrames": 1354,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3378.4999999999995,
+          11,
+          348.78336198640915
+        ],
+        "tradeAvailable": false
+      },
+      "wallMs": 250743.439612
+    },
+    {
+      "epochMs": 1798386406640,
+      "browserMs": 233221.90000000224,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        83.5,
+        83.20000000001164,
+        50.10000000000582,
+        83.29999999998836,
+        66.70000000001164,
+        50,
+        83.19999999998254,
+        16.70000000001164,
+        83.29999999998836,
+        66.70000000001164,
+        50,
+        66.70000000001164,
+        83.29999999998836,
+        66.70000000001164,
+        66.69999999998254
+      ],
+      "contextLost": false,
+      "elapsed": 43.19709999999902,
+      "renderedFrames": 1369,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3378.4999999999995,
+          11,
+          350.59067040754957
+        ],
+        "tradeAvailable": false
+      },
+      "wallMs": 251746.264575
+    },
+    {
+      "epochMs": 1798386407644,
+      "browserMs": 234225.90000000224,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        83.20000000001164,
+        16.79999999998836,
+        116.60000000000582,
+        66.60000000000582,
+        83.39999999999418,
+        16.70000000001164,
+        116.59999999997672,
+        83.40000000002328,
+        66.59999999997672,
+        16.70000000001164,
+        49.89999999999418,
+        100.10000000000582,
+        150,
+        16.60000000000582
+      ],
+      "contextLost": false,
+      "elapsed": 43.613899999999006,
+      "renderedFrames": 1383,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3378.4999999999995,
+          11,
+          352.386763787057
+        ],
+        "tradeAvailable": false
+      },
+      "wallMs": 252750.179523
+    },
+    {
+      "epochMs": 1798386408667,
+      "browserMs": 235249.6000000015,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        83.39999999999418,
+        133.29999999998836,
+        83.30000000001746,
+        83.29999999998836,
+        16.70000000001164,
+        100,
+        16.699999999982538,
+        100,
+        16.70000000001164,
+        100,
+        16.60000000000582,
+        66.69999999998254,
+        66.70000000001164,
+        66.60000000000582,
+        66.69999999998254
+      ],
+      "contextLost": false,
+      "elapsed": 44.06559999999899,
+      "renderedFrames": 1398,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3377.478556174682,
+          11,
+          351.5094016945148
+        ],
+        "tradeAvailable": false
+      },
+      "wallMs": 253774.080782
+    },
+    {
+      "epochMs": 1798386409671,
+      "browserMs": 236253.69999999925,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        116.70000000001164,
+        16.60000000000582,
+        99.89999999999418,
+        16.79999999998836,
+        66.60000000000582,
+        66.70000000001164,
+        133.29999999998836,
+        83.39999999999418,
+        16.70000000001164,
+        66.60000000000582,
+        50,
+        100,
+        66.60000000000582,
+        100
+      ],
+      "contextLost": false,
+      "elapsed": 44.50069999999896,
+      "renderedFrames": 1412,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3375.615879431381,
+          11,
+          351.5000892337436
+        ],
+        "tradeAvailable": false
+      },
+      "wallMs": 254778.185781
+    },
+    {
+      "epochMs": 1798386410676,
+      "browserMs": 237258,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        83.39999999999418,
+        83.29999999998836,
+        66.70000000001164,
+        83.29999999998836,
+        66.60000000000582,
+        83.39999999999418,
+        49.89999999999418,
+        83.40000000002328,
+        116.69999999998254,
+        66.60000000000582,
+        16.70000000001164,
+        83.29999999998836,
+        50,
+        83.39999999999418
+      ],
+      "contextLost": false,
+      "elapsed": 44.97239999999893,
+      "renderedFrames": 1426,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3373.7968280872055,
+          11,
+          351.5000020427181
+        ],
+        "tradeAvailable": false
+      },
+      "wallMs": 255782.283414
+    },
+    {
+      "epochMs": 1798386411678,
+      "browserMs": 238260.69999999925,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        66.60000000000582,
+        83.29999999998836,
+        50,
+        166.70000000001164,
+        83.39999999999418,
+        66.60000000000582,
+        83.29999999998836,
+        66.70000000001164,
+        50,
+        16.60000000000582,
+        150,
+        16.699999999982538,
+        66.70000000001164,
+        50
+      ],
+      "contextLost": false,
+      "elapsed": 45.425699999998876,
+      "renderedFrames": 1440,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3372.000180122116,
+          11,
+          351.50000002710806
+        ],
+        "tradeAvailable": false
+      },
+      "wallMs": 256784.879149
+    },
+    {
+      "epochMs": 1798386412681,
+      "browserMs": 239263.69999999925,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        83.29999999998836,
+        83.30000000001746,
+        50.10000000000582,
+        16.599999999976717,
+        50,
+        66.60000000000582,
+        116.70000000001164,
+        16.699999999982538,
+        133.30000000001746,
+        50,
+        16.699999999982538,
+        66.60000000000582,
+        133.39999999999418,
+        83.30000000001746
+      ],
+      "contextLost": false,
+      "elapsed": 45.860699999998786,
+      "renderedFrames": 1454,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3370.251963353937,
+          11,
+          351.50000000037153
+        ],
+        "tradeAvailable": false
+      },
+      "wallMs": 257787.96108
+    }
+  ],
+  "windows": [
+    {
+      "state": "not-severe",
+      "wallMs": 8049.926051000017,
+      "browserMs": 8051.5,
+      "elapsed": 3.7816999999996384,
+      "frames": 115,
+      "simulationRatio": 0.46978071302032026,
+      "fps": 14.285845518508077,
+      "medianGapMs": 66.70000000001164,
+      "samples": 9,
+      "firstWorker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3378.4999999999995,
+          11,
+          336.1039034614988
+        ],
+        "tradeAvailable": false
+      },
+      "lastWorker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "walk-to-anvil",
+        "cycle": 2,
+        "position": [
+          -3378.4999999999995,
+          11,
+          350.59067040754957
+        ],
+        "tradeAvailable": false
+      }
+    }
+  ],
+  "alerts": [],
+  "errors": [],
+  "finished": true
+}

@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {collides} from '../stage/src/voxel.mjs';
+import {matchesServiceFloor} from '../stage/src/civilization/grounded-service-visit.mjs';
+export function chooseForgeNeutralObserver(world,work,goalPoint,plot,dimensions){
+  assert.deepEqual(plot,{canonicalId:'r3a:blacksmith:enchanted-forest:large:1',sourceVersion:'0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374',origin:[-3390,9,332],turns:0});
+  assert.deepEqual(dimensions,[25,19,25]);assert.deepEqual(work.publicCell,[-3369,11,352]);assert.deepEqual(goalPoint,[-3368.5,11,352.5]);assert.equal(work.route.length,28);
+  const p=[-3368.5,11,354.5],middle=[-3368.5,11,353.5],toNeutral=[middle,p],toCustomer=[middle,goalPoint],deck=[...Array.from({length:11},(_,i)=>[-3378.5+i,11,354.5]),...toCustomer];
+  const path=[[-3378.5,11,355.5],...deck,...toNeutral,...toCustomer];
+  let clearance=Infinity,samples=0;
+  for(let i=1;i<path.length;i++){
+    const prev=path[i-1],next=path[i];assert.equal(Math.hypot(next[0]-prev[0],next[2]-prev[2]),1);
+    for(let step=0;step<=16;step++){
+      const [x,y,z]=prev.map((v,j)=>v+(next[j]-v)*step/16);
+      const dist=Math.min(...work.route.map(([u,,v])=>Math.hypot(x-u,z-v)));
+      assert(dist>1.4,'Customer route overlaps smith');clearance=Math.min(clearance,dist);
+      for(const dx of [-.14,0,.14])for(const dz of [-.14,0,.14]){
+        const a=x+dx,b=z+dz;
+        assert(a>=plot.origin[0]&&a<plot.origin[0]+dimensions[0]&&b>=plot.origin[2]&&b<plot.origin[2]+dimensions[2]);
+        assert(!collides(world,a,y,b)&&collides(world,a,y-.002,b)&&matchesServiceFloor(world,[a,y,b],work.floor),'Not a free supported deck point at '+[a,y,b]);
+        samples++;
+      }
+    }
+  }
+  return{p,toNeutral,toCustomer,deck,clearance,samples,nearestSmithAtNeutral:Math.min(...work.route.map(([x,,z])=>Math.hypot(p[0]-x,p[2]-z)))};
+}

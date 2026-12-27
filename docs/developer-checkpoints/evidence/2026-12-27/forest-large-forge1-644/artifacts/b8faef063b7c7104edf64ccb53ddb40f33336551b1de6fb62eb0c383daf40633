@@ -1,0 +1,36 @@
+import {readFileSync as read} from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {visualFrameHandoff} from './work/tests/helpers/civ-prestige-visual-handoff.mjs';
+import {originalModuleStaticPlacements} from './work/src/civilization/settlement-materializer.mjs';
+import {verifyFreshBroadForgeActual} from './work/tools/civilization/require-broad-forge-preflight.mjs';
+import {assertForegroundActualBroadFrame} from './work/tools/civilization/prepare-foreground-clear-original.mjs';
+const tag=process.argv[2],dir=tag+'/actual/',sha=b=>createHash('sha256').update(b).digest('hex'),pin=p=>sha(read(p)),get=f=>JSON.parse(read(f)),r=get(dir+'report.json'),pre=get(tag+'/preflight.json'),plan=pre.balanced,source=read('root/'+r.plot.sourceVersion+'.json'),self=get('owners/'+tag+'-self.json');
+assert(r.verified&&r.installed&&!r.admitted&&!r.errors.length);
+assert.deepEqual([r.manifestSha256,r.runnerSha256,r.ownerSelfSha256,r.plot.sourceVersion,r.pairSha256,r.nativeSha256],[pin('stage/nonblock-stage-assets.json'),pin(tag+'/runner.mjs'),pin('owners/'+tag+'-self.json'),sha(source),self.pairSha256,self.nativeSha256]);
+assert(r.health.every(h=>h.samples&&h.min===100&&h.max===100&&h.lease&&!h.fault));assert.equal(r.prestigeQualification.length,tag==='A'?1:2);
+const rows=originalModuleStaticPlacements(JSON.parse(source),r.plot.sourceVersion).map(c=>({...c,at:c.at.map((n,i)=>n+r.plot.origin[i])}));
+const frames=[];
+for(const f of tag==='A'?[r.frontage]:[r.frontage,r.coldFrontage]){
+ verifyFreshBroadForgeActual(pre,{...r,frontage:f},read(dir+f.views[0].imageName),source);
+ assert.deepEqual(f.views.map(v=>v.view),plan.views);
+ for(const v of f.views){
+  assert.equal(v.sustained.length,4);let priorFrame=v.priorFrame;
+  for(const t of [...v.sustained,v.after]){
+   const w=visualFrameHandoff(rows,t,{target:v.target,priorFrame:v.priorFrame});
+   assert(w.ready&&t.frame>priorFrame&&t.seed===r.scope.seed&&t.observed.seed===t.seed&&t.health===100&&plan.owners.every(k=>t.drawn.includes(k)));
+   assert.deepEqual(w.expected,plan.owners);priorFrame=t.frame;
+   assertForegroundActualBroadFrame(plan,rows,v.view,t,{width:v.canvas.width,height:v.canvas.height});
+  }
+  assert.deepEqual(v.frame,v.sustained.at(-1));
+  assert.equal(pin(dir+v.imageName),v.sha256);assert.equal(pin(dir+v.fullPageName),v.fullPageSha256);
+  frames.push({file:v.imageName,seat:v.seat,frames:v.sustained.map(t=>t.frame),after:v.after.frame,owners:v.witness.expected.length,sourceCorners:v.compositionEnvelope.corners,canvas:v.canvas,sha256:v.sha256,windowSha256:v.fullPageSha256});
+ }
+}
+if(tag==='A'){
+ const a=get('root/job-ready-receipt.json');
+ assert.deepEqual([a.reportSha256,a.nativePairSha256,a.nativeReportSha256,a.manifestSha256],[pin('prior/report.json'),r.pairSha256,r.nativeSha256,pin('prior/private-manifest.json')]);
+ assert(r.visualOnly&&!r.roleReplayed&&!r.retainedProfile&&!r.trades.length&&!r.settingsSave);
+ assert.equal(r.ledgerUnchanged.before,pin(dir+'visual-ledger.json'));assert.equal(r.ledgerUnchanged.before,r.ledgerUnchanged.after);
+}
+console.log(JSON.stringify({tag,head:self.canonical,revision:self.queueRevision,root:self.casSha256,plot:r.plot,scope:r.scope,placementContract:r.placementContractSha256,pair:r.pairSha256,native:r.nativeSha256,report:pin(dir+'report.json'),manifest:r.manifestSha256,self:r.ownerSelfSha256,columns:self.full.columns,physical:r.physical,health:r.health.filter(h=>h.check==='before-close').map(h=>[h.phase,h.samples,h.min,h.max]),frames,priorReceipt:tag==='A'?pin('root/job-ready-receipt.json'):undefined,credit:false},null,2));

@@ -1,0 +1,17 @@
+{
+  "stage": "/workspace/F1270/stage",
+  "runner": "tests/forge-A-q1270.mjs",
+  "runnerSha256": "73f4e0afb0c6bcfa3a2bda82e6f4e650f19472712010114559cd7e7a2706dc90",
+  "manifestSha256": "8495a2fbfd3d93ec930cb0e3431f8458d56b2c52780548bc1c41b75af82ad544",
+  "dynamicDependencies": {
+    "stage.json": "dc82ab56c19f50142ce9332bdd92a9c61369d8b4f564ccf971d433025fd4a57d",
+    "candidate/decision.json": "5b2297cf436877ab5652a6d0abbda0dcbb25f08458e179d5dc8045387ec13a15",
+    "A-camera.json": "17c69b4baaa9cdacce82aa570f0d54bce6cc5028df8946c003a486ebe1f3fd68",
+    "A-self.json": "f2e5806d3b7e5ab8c173af539795d5eb40f587116252b26d03237e08bb8ac7ae",
+    "forge-source.json": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+    "A-preflight.json": "c59fee2c8c094bb5a945a61697f6e8c8145529046944f24d040e1c32fbdb028f"
+  },
+  "modules": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules",
+  "chromium": "/usr/bin/chromium",
+  "playwright": "1.62.1"
+}

@@ -1,0 +1,142 @@
+{
+  "canonical": "5069d41257cd6225f89fba2c5820bc7ac64776c8",
+  "stageVersion": "20261224-v1562692",
+  "priorManifestSha256": "f710dc63041f4847f508860311f45298ceefd017755bbe14b6e7ed34415ed8f4",
+  "manifestSha256": "8495a2fbfd3d93ec930cb0e3431f8458d56b2c52780548bc1c41b75af82ad544",
+  "decisionSha256": "5b2297cf436877ab5652a6d0abbda0dcbb25f08458e179d5dc8045387ec13a15",
+  "totalAssets": 2098,
+  "delta": [
+    "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "./assets/civilization/ordinary-desert-production/services/0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374.json.gz",
+    "./sw-m5.js"
+  ],
+  "priorVersions": 642,
+  "priorUnchanged": true,
+  "priorEntriesSha256": "f6d106c9e9fbdea63a38ec58fab329d41212f1b9998bc796665baf89da005f6d",
+  "pendingCount": 1,
+  "status": "pending-canonical-review",
+  "admitted": false,
+  "source": {
+    "canonicalId": "r3a:blacksmith:enchanted-forest:large:1",
+    "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+    "sourcePath": "src/building-pool/roadmap-3a/legacy-blacksmiths.mjs",
+    "sourceExport": "createLegacyBlacksmith",
+    "sourceBlob": "e250a790ca87fbb6f231445069fd839a471858bf",
+    "producerId": "r3:blacksmith:enchanted-forest:large:1",
+    "bytes": 65413
+  },
+  "role": "blacksmith",
+  "settlements": [
+    "town"
+  ],
+  "placementContractSha256": "92c9e2ad2cd56483749809bd6599f2a9245e4a51e23a2480859fae8ee529e244",
+  "canonicalId": "r3a:blacksmith:enchanted-forest:large:1",
+  "payloadProducerId": "r3:blacksmith:enchanted-forest:large:1",
+  "payloadSha256": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+  "payloadServiceSha256": "5a1cf98b3d99eededb5f6cf90ff430eb6390dd5bde0bca565daf7c2469058e06",
+  "policy": "adventure:ad6:enchanted-forest-blacksmith-large1-workday-v1",
+  "supply": {
+    "canonicalId": "r3a:blacksmith:enchanted-forest:large:1",
+    "itemId": "artifice:material:flint-flake",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:flint-flake",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:flint-flake",
+          "quantity": 2
+        }
+      ],
+      "durationTicks": 8,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "foundingLots": 4,
+    "capacity": 8
+  },
+  "protectedModules": {
+    "tests/civ-original-blacksmith-browser.mjs": "81261dcd5eef6c141369086b2e5085df35d56724ee7ca6649c2777fa7954a06d",
+    "tests/helpers/civ-prestige-performance-stall.mjs": "d88f3e93e1d98a05801548ae33a779ffbc6cdf9d89a69897b0abbdf3ad9a3ae9",
+    "tools/civilization/write-original-service-production.mjs": "5d5b3519469d341b4dd9bab16403fbefea2ee802c483710bcba9ce415de0a3b2",
+    "tools/civilization/prestige-qualification-flow.mjs": "ec08b26427a4652ae7d3eed0703f7ccf290a30b814c7b63a3cfe491110d7e421",
+    "scripts/ci/build-stage-cache-manifest.mjs": "673ac25cd2002a48cf447dd7c5981d114fe880dc3a2e89ed8da66a10bec8b88e",
+    "src/civilization/original-blacksmith-family-candidates.mjs": "14d3c4707aa1693b8796a73a726c61af64dd1689fc3dea80d930597a35f46505",
+    "src/age-of-discovery/commerce-settlement.mjs": "4ca6cd9326294951693e0d80abed7fe023ef218bde0c6c0834f156e0a5dddec0"
+  },
+  "proposalSha256": "f130c5b1dbf6f4c3efb8e0468b5cd6a171a2114a9e14ea26ed637de9fe8250c2",
+  "casSha256": "e167edac19aaf80d948bdef71b8f45be384e930237c0dd2d94534e1de7adabd4",
+  "grants": {
+    "A": {
+      "owner": "r3a:blacksmith:enchanted-forest:large:1",
+      "site": "civ:surface-v1:180:3:1",
+      "seed": 180,
+      "origin": [
+        2752,
+        9,
+        1137
+      ],
+      "columns": 12,
+      "reviewedGeometrySha256": "0e710d78256aeafdaedf2092245f23ecadfe4c43024ed5fc47b713007fc3805f",
+      "cameraSeats": [
+        [
+          2746,
+          10,
+          1131
+        ],
+        [
+          2782,
+          11,
+          1131
+        ]
+      ],
+      "cameraPlanSha256": "c223fba382ad743b84ae71c301d01ac07b039d899876cb0bdfebceb3691ac63a",
+      "stage": "proposed",
+      "visualOnly": true,
+      "nativeSha256": "d05e21600a4837195740d5314c68f75d653608073bc80b2cbd9bbea2ee903108",
+      "pairSha256": "f74cf2e663e03169e4104b43735cafc6ec15400c6c37c705c134a177d54d9688"
+    },
+    "B": {
+      "owner": "r3a:blacksmith:enchanted-forest:large:1",
+      "site": "civ:surface-v1:1775983142:-5:0",
+      "seed": 1775983142,
+      "origin": [
+        -3390,
+        9,
+        332
+      ],
+      "columns": 151,
+      "reviewedGeometrySha256": "04d27339eaed6c3e503c89757b8ef4d56987ec07c9193e736dda8d7b0318ee65",
+      "cameraSeats": [
+        [
+          -3388,
+          9,
+          367
+        ],
+        [
+          -3355,
+          7,
+          354
+        ]
+      ],
+      "cameraPlanSha256": "ca790f66959fc5045e4051ffce0c4af4ec9d109b39465eb93f65d5aa556e54fe",
+      "stage": "proposed",
+      "visualOnly": false,
+      "nativeSha256": "536db4b1aecc8ff769c964ebe4c19655ed1bcbeecc7c604d274772028d1ce683",
+      "pairSha256": "cb420b19d6a71042e248b5b441938e1a13587182945700ca6c025c877cb322ea"
+    }
+  }
+}

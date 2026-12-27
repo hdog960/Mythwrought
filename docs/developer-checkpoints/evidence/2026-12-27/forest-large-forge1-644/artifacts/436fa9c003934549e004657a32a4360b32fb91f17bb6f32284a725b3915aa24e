@@ -1,0 +1,87 @@
+20261224-v1562692 2098 source-verified cache assets
+Prestige preboot profile /workspace/F1270/B/mw-WyPGmy/p
+BOOT warm 2026-12-27T15:42:53.411Z
+22.9s Installed exact workshop, road and owner banks with no prior deliveries or trades
+VISUAL_START warm 0 [ -3388, 9, 367 ]
+warm view 0 frame 40 frame 12 9 9 9
+warm view 0 frame 50 residency 12 8 8 8
+warm view 0 frame 70 residency 12 6 6 6
+warm view 0 frame 80 residency 12 4 4 4
+warm view 0 frame 100 capture-for-review 12 0 0 0
+exterior front.png 1402dd1188b9947165cb02fbbe9103f10f142273341150bdba7f4497653a38c6 12 12
+VISUAL_START warm 1 [ -3355, 7, 354 ]
+warm view 1 frame 120 frame 12 0 0 0
+exterior complement.png 6001b6d0fea380a74c1aea9a3254507d829a46425b8121ce6cd1688cd89e6839 12 12
+146s Both complete exterior views verified at 12/12 source owners
+169.6s Walked from the signed road to the public cell at the anvil
+WAIT warm first-shift-anvil-duty 2026-12-27T15:45:31.329Z
+WORK first-shift 170.48 walk-to-anvil 0 [ -3371.0410440720398, 11, 351.5000000028223 ]
+WORK first-shift 170.978 walk-to-anvil 0 [ -3370.190643889945, 11, 351.5000000003859 ]
+WORK first-shift 171.471 work-at-anvil 0 [ -3369.5961312731984, 11, 351.50000000005366 ]
+WORK first-shift 176.437 return-to-forge-stock 0 [ -3369.780131273199, 11, 351.50000000004275 ]
+PERF first-shift-anvil-duty 6 [] []
+WAIT warm first-shift-stock-return 2026-12-27T15:45:37.304Z
+WORK first-shift 176.452 return-to-forge-stock 0 [ -3369.780131273199, 11, 351.50000000004275 ]
+WORK first-shift 176.947 return-to-forge-stock 0 [ -3370.812944349421, 11, 351.50000000000415 ]
+WORK first-shift 182.912 return-to-forge-stock 0 [ -3378.499926489978, 11, 350.16319334932325 ]
+WORK first-shift 188.91 return-to-forge-stock 0 [ -3378.4999999999995, 11, 339.4619765851948 ]
+WORK first-shift 191.425 sort-forge-stock 0 [ -3378.4999999999995, 11, 335.61323679483235 ]
+WORK first-shift 195.412 sort-forge-stock 0 [ -3378.4999999999995, 11, 335.61323679483235 ]
+WORK first-shift 196.412 walk-to-anvil 1 [ -3378.4999999999995, 11, 336.4568041777503 ]
+PERF first-shift-stock-return 20 [
+  [ 'not-severe', 13.812420286679284, 0.4342450727425599 ],
+  [ 'not-severe', 14.284975207715023, 0.4610196259644672 ]
+] []
+WAIT warm first-shift-next-anvil 2026-12-27T15:45:57.278Z
+WORK first-shift 196.427 walk-to-anvil 1 [ -3378.4999999999995, 11, 336.4568041777503 ]
+WORK first-shift 196.916 walk-to-anvil 1 [ -3378.4999999999995, 11, 337.2541375110835 ]
+WORK first-shift 202.913 walk-to-anvil 1 [ -3378.4999999999995, 11, 348.1399316470236 ]
+WORK first-shift 208.912 walk-to-anvil 1 [ -3372.663721329978, 11, 351.50000008704166 ]
+WORK first-shift 210.911 work-at-anvil 1 [ -3369.5961246060515, 11, 351.5000000000475 ]
+PERF first-shift-next-anvil 15 [ [ 'not-severe', 14.056298021372884, 0.4563321176230571 ] ] []
+WAIT warm warm-first-service 2026-12-27T15:46:12.799Z
+PERF warm-first-service 1 [] []
+217.3s Confirmed the paid purchase at 120 and sale at 80 from the first founding delivery
+WAIT warm second-shift-anvil-duty 2026-12-27T15:46:19.095Z
+WORK second-shift 218.246 return-to-forge-stock 1 [ -3370.383606393531, 11, 351.5000000000061 ]
+PERF second-shift-anvil-duty 1 [] []
+WAIT warm second-shift-stock-return 2026-12-27T15:46:19.107Z
+WORK second-shift 218.254 return-to-forge-stock 1 [ -3370.383606393531, 11, 351.5000000000061 ]
+WORK second-shift 218.741 return-to-forge-stock 1 [ -3371.2422730602007, 11, 351.5000000000013 ]
+WORK second-shift 224.71 return-to-forge-stock 1 [ -3378.499980876701, 11, 349.6725266848075 ]
+WORK second-shift 230.737 return-to-forge-stock 1 [ -3378.4999999999995, 11, 338.66464325186047 ]
+WORK second-shift 232.729 sort-forge-stock 1 [ -3378.4999999999995, 11, 335.61323679483223 ]
+WORK second-shift 237.215 sort-forge-stock 1 [ -3378.4999999999995, 11, 335.61323679483223 ]
+WORK second-shift 237.71 walk-to-anvil 2 [ -3378.4999999999995, 11, 335.98123679483217 ]
+PERF second-shift-stock-return 20 [
+  [ 'not-severe', 13.774700313434847, 0.4464740251141694 ],
+  [ 'not-severe', 13.42959478529511, 0.4352183495234226 ]
+] []
+WAIT warm second-shift-next-anvil 2026-12-27T15:46:38.585Z
+WORK second-shift 237.737 walk-to-anvil 2 [ -3378.4999999999995, 11, 336.1039034614988 ]
+WORK second-shift 238.225 walk-to-anvil 2 [ -3378.4999999999995, 11, 336.8861375110835 ]
+WORK second-shift 244.212 walk-to-anvil 2 [ -3378.4999999999995, 11, 347.833264980357 ]
+WORK second-shift 250.212 walk-to-anvil 2 [ -3373.1543879966466, 11, 351.50000034790224 ]
+WORK second-shift 252.215 work-at-anvil 2 [ -3369.5961246060515, 11, 351.5000000000475 ]
+PERF second-shift-next-anvil 15 [ [ 'not-severe', 14.285845518508077, 0.46978071302032026 ] ] []
+WAIT warm warm-refill-service 2026-12-27T15:46:54.492Z
+PERF warm-refill-service 1 [] []
+258.3s Settings Save verified and origin stopped
+BOOT cold 2026-12-27T15:47:00.180Z
+WAIT cold cold-restored-role 2026-12-27T15:47:11.647Z
+PERF cold-restored-role 3 [] []
+278.9s Recovered the exact worker, stock, ledger, workday and public service from the stopped origin
+VISUAL_START cold 0 [ -3388, 9, 367 ]
+cold view 0 frame 40 residency 12 7 7 7
+cold view 0 frame 50 residency 12 6 6 6
+cold view 0 frame 60 residency 12 4 4 4
+cold view 0 frame 70 residency 12 3 3 3
+cold view 0 frame 80 capture-for-review 12 0 0 0
+exterior cold-front.png 625d3b8a56b5420afa8fdccb187da486913c6fb836ec013ea6fe6d0206887f00 12 12
+VISUAL_START cold 1 [ -3355, 7, 354 ]
+cold view 1 frame 100 frame 12 0 0 0
+cold view 1 frame 110 capture-for-review 12 0 0 0
+exterior cold-complement.png 9fc5f703b298f8348204ab055be49fbc3a12439a2430e67229c119d2f7b1f724 12 12
+404.4s A fresh offline browser recovered the same worker, workday, stock, paid ledger and owners
+{"canonicalId":"r3a:blacksmith:enchanted-forest:large:1","verified":true,"reportSha256":"628a70df4d5da290a384561621e014ca148ffb1d9cf302bcdf16f14fd95622fc","nativePairSha256":"cb420b19d6a71042e248b5b441938e1a13587182945700ca6c025c877cb322ea","manifestSha256":"8495a2fbfd3d93ec930cb0e3431f8458d56b2c52780548bc1c41b75af82ad544"}
+{"ready":true,"exitCode":0,"runnerSha256":"43aa4ea63eaee155060431437f55e1f0e0cfb3e9ee0ed58fbd5e4e60e7b27223","manifestSha256":"8495a2fbfd3d93ec930cb0e3431f8458d56b2c52780548bc1c41b75af82ad544"}

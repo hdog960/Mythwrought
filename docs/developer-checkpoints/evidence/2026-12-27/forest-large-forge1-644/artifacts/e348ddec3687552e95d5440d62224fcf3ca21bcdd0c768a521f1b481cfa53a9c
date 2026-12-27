@@ -1,0 +1,25 @@
+(node:59922) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(free(first)&&ground(first))
+
+    at inspectSavedVillageStage.allowCompactPack1 (file:///workspace/F1270/stage/tests/forge-B-q1270.mjs:91:30)
+    at inspectVillageImage (file:///workspace/F1270/stage/tools/civilization/village-plot-replay.mjs:362:18)
+    at inspectSavedVillageStage (file:///workspace/F1270/stage/tools/civilization/village-plot-replay.mjs:336:10)
+    at file:///workspace/F1270/stage/tests/forge-B-q1270.mjs:68:18 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
+(node:59958) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,0 +1,62 @@
+{
+  "schema": "mythwrought.prestige-performance-watch.v1",
+  "phase": "warm",
+  "site": "civ:surface-v1:1775983142:-5:0",
+  "occupation": "blacksmith",
+  "renderer": {
+    "headless": true,
+    "requestedAngle": "swiftshader",
+    "preset": "economy",
+    "viewport": {
+      "width": 932,
+      "height": 520
+    }
+  },
+  "diagnosticOnly": true,
+  "admissionAuthority": false,
+  "policy": {
+    "windowMs": 8000,
+    "intervalMs": 1000,
+    "minSamples": 5,
+    "consecutiveWindows": 2,
+    "maxWindows": 4,
+    "slowSimulationRatio": 0.1,
+    "slowFramesPerSecond": 2,
+    "slowMedianGapMs": 500,
+    "sampleTimeoutMs": 3000
+  },
+  "samples": [
+    {
+      "epochMs": 1798386372801,
+      "browserMs": 199383.40000000224,
+      "timeOrigin": 1798386173418.2,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [],
+      "contextLost": false,
+      "elapsed": 28.38749999999987,
+      "renderedFrames": 914,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "work-at-anvil",
+        "cycle": 1,
+        "position": [
+          -3369.5961246060515,
+          11,
+          351.5000000000475
+        ],
+        "tradeAvailable": true
+      },
+      "wallMs": 217907.580351
+    }
+  ],
+  "windows": [],
+  "alerts": [],
+  "errors": [],
+  "finished": true
+}

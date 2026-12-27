@@ -1,0 +1,358 @@
+// q1270 Forest forge B. Read-only receipt verifier using #642 stock code.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync,readdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
+import {gunzipSync} from 'node:zlib';
+import {verifyExactForgeInteriors,verifyRegisteredSmallForgeJob} from '../work/tools/civilization/reviewed-registered-small-forge-job.mjs';
+import {verifyFamilyForgeReceiverClosure} from '../work/tools/civilization/reviewed-family-forge.mjs';
+import {verifyFreshBroadForgeActual} from '../work/tools/civilization/require-broad-forge-preflight.mjs';
+import {familyForgeForId} from '../work/src/civilization/original-blacksmith-family-candidates.mjs';
+import {consecutiveVillageRoadStages,openVillagePlacementStage,villagePlacementStageScope} from '../work/src/civilization/placement-stage.mjs';
+import {combinedVillagePlacementScope} from '../work/src/civilization/service-placement.mjs';
+import {redwashTerms} from '../work/src/civilization/redwash-stock-commerce.mjs';
+import {deliveryStockForPolicy,lastDeliveryCycle,merchantRestockQuantity} from '../work/src/age-of-discovery/commerce-settlement.mjs';
+import {priceQuote} from '../work/src/age-of-discovery/commerce-quote.mjs';
+import {validPrivateCivilizationState,planSharedMerchantRestock} from '../work/src/age-of-integration/private-roster-adoption.mjs';
+import {emptyStarterInventory,replayPrivateCommercePending,replayPrivateCommerceInventory} from '../work/src/age-of-integration/private-inventory-ports.mjs';
+
+// Run with no flag for a complete verdict. Partial modes never confer a verdict.
+const mode=process.argv[2]??'--complete';
+assert.ok(['--inputs-only','--dispatch-only','--warm-only','--saved-only','--complete'].includes(mode));
+const base=fileURLToPath(new URL('../',import.meta.url)),dir=resolve(base,'B/actual');
+const sha=v=>createHash('sha256').update(typeof v==='string'||Buffer.isBuffer(v)?v:JSON.stringify(v)).digest('hex'),sourceVersion='0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374';
+const canonicalId='r3a:blacksmith:enchanted-forest:large:1',canonical='5069d41257cd6225f89fba2c5820bc7ac64776c8',row=familyForgeForId(canonicalId);
+const blobs=new Map(),artifacts={},inputs={},readArtifact=h=>{assert.ok(blobs.has(h),'Unsealed input '+h);return blobs.get(h)};
+function read(path,expected){const bytes=readFileSync(resolve(base,path)),pin=sha(bytes);if(expected)assert.equal(pin,expected,path);blobs.set(pin,bytes);return pin;}
+function input(name,path,expected){inputs[name]=read(path,expected);return JSON.parse(readArtifact(inputs[name]));}
+const reservation=input('rootReceipt','root/root-forest-forge-reservation-1270.json','e167edac19aaf80d948bdef71b8f45be384e930237c0dd2d94534e1de7adabd4');
+assert.deepEqual([reservation.head,reservation.authorizedRevision],[canonical,1270]);
+const plan=input('camera','root/B-camera-strict-owner1269.json','5fd435a361d3357c9954fee0e07033a2ca06f1326d058a668317e8da1ac14c6a');
+const role=input('role','root/B-role-preflight1269.json','ca49fc9ab91c4b3e491bea000e9b99007ea2a4cd76cb1f8bc5775ee587b4ab6f');
+const {geometry}=reservation.checks.find(c=>c.geometry.seed===1775983142);
+assert.deepEqual(geometry,plan.geometry);
+assert.deepEqual([geometry.owner,geometry.version,geometry.road.length,geometry.origin],[canonicalId,sourceVersion,151,[-3390,9,332]]);
+assert.deepEqual(plan.plan.views.map(v=>[v.seat,v.countable.length]),[[[-3388,9,367],12],[[-3355,7,354],12]]);
+const source=input('source','root/'+sourceVersion+'.json',sourceVersion);
+assert.deepEqual([row.sourceVersion,row.placementContractSha256,source.id],[sourceVersion,plan.contractSha256,row.producerId]);
+const {placement,paving}=input('pair','root/B-native.json.r3a-blacksmith-enchanted-forest-large-1.module.json',plan.pairSha256);
+const native=input('native','root/B-native.json',plan.nativeSha256),scope=villagePlacementStageScope(placement);
+assert.ok(consecutiveVillageRoadStages(placement,paving,scope));
+const {stage}=openVillagePlacementStage(paving,scope),[plot]=stage.plots,pins=[sha(placement),sha(paving)],pavers=stage.road.map(v=>v.at);
+assert.deepEqual([stage.plots,scope,role.scope,role.pairSha256,role.plot],[[plan.plot],plan.scope,plan.scope,inputs.pair,plot]);
+assert.deepEqual([plot.canonicalId,plot.sourceVersion,scope.seed,scope.site,plot.origin,pins],[canonicalId,sourceVersion,geometry.seed,geometry.site,geometry.origin,[geometry.placementSha256,geometry.pavingSha256]]);
+assert.deepEqual([role.proof.route.length,role.proof.anvil,role.proof.publicCell],[28,[-3369,11,351],[-3369,11,352]]);
+const nativeRow=native.results.find(r=>r.canonicalId===canonicalId),{accepted}=nativeRow,{winner}=accepted.publicApproachCourse;
+assert.deepEqual([native.saveUnchanged,native.site.id,native.site.classification,native.site.biome,native.seed,native.generator,nativeRow.sourceVersion,nativeRow.state],[true,scope.site,row.classification,row.biome,scope.seed,scope.generator,sourceVersion,'native-placement']);
+assert.deepEqual([accepted.origin,accepted.turns,accepted.stageSha256,accepted.pavedStageSha256,accepted.publicApproachCourse.contractSha256],[plot.origin,0,...pins,row.placementContractSha256]);
+assert.ok(winner.forward.ok&&winner.reverse.ok);
+assert.deepEqual([winner.course.length,accepted.institutionRoad.course.length,pavers.length],[8,5,3]);
+verifyExactForgeInteriors(source,accepted.interiors);
+const manifest=input('manifest','stage/nonblock-stage-assets.json','8495a2fbfd3d93ec930cb0e3431f8458d56b2c52780548bc1c41b75af82ad544');
+function checked(path){const pin=manifest.assets['./'+path];assert.ok(pin,path);return readArtifact(read('stage/'+path,pin));}
+const root='assets/civilization/ordinary-desert-production/';
+const compressed=checked(root+'services/'+sourceVersion+'.json.gz');
+assert.ok(gunzipSync(compressed).equals(readArtifact(sourceVersion)));
+const catalog=JSON.parse(gunzipSync(checked(root+'catalog.json.gz'))),[registered]=catalog.sources.filter(s=>s.canonicalId===canonicalId);
+assert.deepEqual([registered.version,registered.producerId,registered.dimensions,registered.placements],[sourceVersion,row.producerId,geometry.dimensions,2718]);
+for(const p of ['src/age-of-integration/private-roster-adoption.mjs','src/age-of-integration/private-inventory-ports.mjs','src/age-of-discovery/commerce-quote.mjs','src/civilization/redwash-stock-commerce.mjs','src/civilization/service-placement.mjs'])assert.ok(checked(p).equals(readFileSync(resolve(base,'work',p))),p);
+Object.assign(artifacts,{site:scope.site,pair:inputs.pair,native:inputs.native,manifest:inputs.manifest});
+assert.deepEqual(await verifyFamilyForgeReceiverClosure({row,scope,artifacts,manifest,readArtifact}),[]);
+const supply=deliveryStockForPolicy(row.stockPolicyRevision),{itemId,crafting:recipe}=supply;
+assert.deepEqual([supply.canonicalId,itemId,supply.capacity,lastDeliveryCycle(supply),recipe.ingredients,recipe.outputs],[canonicalId,'artifice:material:flint-flake',8,4,[{itemId:'artifice:material:flint-shard',quantity:1}],[{itemId,quantity:2}]]);
+const terms={...redwashTerms,merchantId:canonicalId,itemId,placementVersion:sourceVersion,catalogRevision:'civ:enchanted-forest-blacksmith:wares-v1',valuationRevision:'adventure:ad5:enchanted-forest-blacksmith-v1',stockPolicyRevision:row.stockPolicyRevision,stockCapacity:supply.capacity,stock:0};
+assert.equal(merchantRestockQuantity(terms,0,4,5),0);
+const provenance={canonical,revision:1270,inputs,scope,plot,contractSha256:row.placementContractSha256,rawCompiledSource:true,currentReceiverClosure:true,placementSha256:pins[0],pavingSha256:pins[1],pavers,role:{anvil:role.proof.anvil,publicCell:role.proof.publicCell,routeLength:role.proof.route.length,policy:terms.stockPolicyRevision,foundingLots:supply.foundingLots,capacity:supply.capacity},admitted:false,additionalCredit:false};
+if(mode==='--inputs-only'){
+  console.log(JSON.stringify({...provenance,inputsOnly:true},null,2));process.exit(0);
+}
+// Reconstruct each stock transition in ledger order. The last founding lot
+// is a limit, not an assertion that every shift was exercised in this job.
+function commerce(doc,report){
+  const state=JSON.parse(doc.state),settlement=combinedVillagePlacementScope(scope);
+  assert.ok(validPrivateCivilizationState(doc.state));
+  assert.deepEqual([doc.version,doc.scope,doc.revision,state.settlement,state.adventure.pendingTrade],
+    [1,JSON.stringify([settlement.worldId,settlement.profileId,settlement.generation]),doc.receipts.length,scope.site,null]);
+  const single=source=>{const found=doc.receipts.filter(r=>r.request.source===source);assert.equal(found.length,1,source);return found[0]};
+  const placementReceipt=single('civ:placement'),road=single('civ:road'),offer=single('civ:merchant-offer');
+  assert.deepEqual(JSON.parse(placementReceipt.request.evidence),{...scope,digest:pins[0]});
+  assert.deepEqual(JSON.parse(placementReceipt.outcome),{reference:placementReceipt.request.evidence,placements:[plot]});
+  assert.deepEqual(JSON.parse(road.request.evidence),{...scope,digest:pins[1],kind:'road'});
+  assert.equal(road.outcome,road.request.evidence);
+  assert.ok(placementReceipt.revision<road.revision&&road.revision<offer.revision);
+  const binding={terms,placementReference:placementReceipt.request.evidence};
+  assert.deepEqual(JSON.parse(offer.request.evidence),binding);
+  assert.deepEqual(JSON.parse(offer.outcome),{kind:'civ-merchant-offer',binding});
+  assert.deepEqual(state.merchantOffer,binding);
+  let account={wallet:terms.playerFunds,funds:terms.merchantFunds,stock:terms.stock,revision:0};
+  let inventory=emptyStarterInventory,pending=null,phase='reserve';
+  const expected=[['buy',120],['sell',80]],lots=[],paid=[],transitions=[];
+  for(const [i,receipt] of doc.receipts.entries()){
+    const {revision,request}=receipt,prior=doc.receipts[i-1];
+    assert.deepEqual([revision,request.expectedRevision],[i+1,i]);
+    if(!request.source.startsWith('civ:commerce:'))continue;
+    assert.ok(revision>offer.revision);
+    const outcome=JSON.parse(receipt.outcome);
+    if(request.source==='civ:commerce:restock'){
+      assert.equal(phase,'reserve');
+      const delivery=planSharedMerchantRestock({terms,account,pending,request});
+      assert.ok(delivery,'Stock policy refused a recorded lot');
+      assert.deepEqual([receipt.claim,receipt.outcome],[delivery.claim,delivery.outcome]);
+      assert.deepEqual([outcome.kind,outcome.cycle,outcome.merchantId,outcome.recipeId,outcome.itemId,outcome.quantity,outcome.consumed],
+        ['adventure-merchant-restock',lots.length+1,canonicalId,recipe.id,itemId,2,recipe.ingredients]);
+      account=delivery.account;lots.push(outcome);
+    }else{
+      assert.equal(request.source,'civ:commerce:'+phase);
+      const next=replayPrivateCommercePending(pending,receipt,prior,settlement);
+      assert.ok(next,'Invalid pending quote or clearance');
+      pending=next.pending;
+      if(phase==='action'){
+        const index=paid.length,trade=report.trades[index],[side,units]=expected[index];
+        assert.ok(trade.quote.includes(units+' coins — confirm to trade.'));
+        assert.deepEqual([trade.side,trade.units,trade.actual],[side,units,outcome]);
+        assert.deepEqual([outcome.kind,outcome.merchantId,outcome.itemId,outcome.quantity,outcome.side,outcome.totalUnits,outcome.currencyRef],
+          ['adventure-trade',canonicalId,itemId,1,side,units,'adventure:coin']);
+        const evidence=JSON.parse(request.evidence),input={...terms,side,quantity:1,revision:account.revision,stock:account.stock};
+        assert.equal(evidence.expectedStockRevision,account.revision);
+        const quote=priceQuote(input,q=>q===input&&q.merchantId===canonicalId&&q.itemId===itemId&&q.stockPolicyRevision===row.stockPolicyRevision&&q.revision===evidence.expectedStockRevision);
+        assert.ok(quote.ok&&quote.totalUnits===units);
+        assert.ok(account.lastSupplyCycle>0&&account.lastSupplyCycle<lastDeliveryCycle(supply));
+        assert.equal(trade.worker.id,scope.site+':blacksmith');
+        assert.equal(trade.worker.completedCycles,account.lastSupplyCycle);
+        inventory=replayPrivateCommerceInventory(inventory,receipt,terms,settlement,prior);
+        assert.ok(inventory,'Stock inventory rejected paid action');
+        const sign=side==='buy'?1:-1;
+        account={...account,wallet:account.wallet-sign*units,funds:account.funds+sign*units,stock:account.stock-sign,revision:account.revision+1};
+        paid.push({side,units,quoteId:outcome.quoteId,cycle:account.lastSupplyCycle});
+      }
+      phase={reserve:'action',action:'clear',clear:'reserve'}[phase];
+      if(phase!=='clear')continue;
+    }
+    assert.ok(account.stock>=0&&account.stock<=8&&account.wallet>=0&&account.funds>=0);
+    transitions.push({revision,kind:outcome.kind,cycle:account.lastSupplyCycle,stock:account.stock,inventory:inventory.stock[itemId]??0,wallet:account.wallet,funds:account.funds});
+  }
+  assert.deepEqual([pending,phase,paid.length,new Set(paid.map(p=>p.quoteId)).size],[null,'reserve',2,2]);
+  assert.deepEqual(lots,report.restock);
+  assert.ok(lots.length>paid[1].cycle&&lots.length<=lastDeliveryCycle(supply));
+  assert.deepEqual([state.merchantAccount,state.inventory,report.account],[account,inventory,account]);
+  assert.deepEqual([account.wallet,account.funds,account.stock,account.lastSupplyCycle,inventory.stock[itemId]??0],[960,1040,lots.length*2,lots.length,0]);
+  return {paid,recipe:recipe.id,consumedShards:lots.length,deliveredFlakes:lots.length*2,account,playerFlakes:inventory.stock[itemId]??0,transitions};
+}
+
+import {assertForegroundActualBroadFrame} from '../work/tools/civilization/prepare-foreground-clear-original.mjs';
+import {createPerformanceStallDetector,PERFORMANCE_STALL_POLICY} from '../work/tests/helpers/civ-prestige-performance-stall.mjs';
+import {verifyBroadForgeDispatch} from '../work/tools/civilization/require-broad-forge-preflight.mjs';
+import {requireFullSourceEnvelope,projectSourceEnvelopeBounds} from '../work/tools/civilization/source-composition-screen.mjs';
+import {foregroundFacadeClear} from '../work/tools/civilization/prestige-foreground-clear-exterior.mjs';
+import {originalModuleStaticPlacements} from '../work/src/civilization/settlement-materializer.mjs';
+import {routePosition} from '../work/src/civilization/workplace-citizen.mjs';
+import {visualFrameHandoff} from '../work/tests/helpers/civ-prestige-visual-handoff.mjs';
+import {sourceOwnerKeys,stockCamera} from '../work/tests/helpers/civ-prestige-visual-views.mjs';
+import {checkColdCustody} from '../work/tests/helpers/civ-prestige-cold-custody-observed.mjs';
+
+const self=input('selfReview','owners/B-self.json'),physical=input('physical','owners/B-physical.json');
+assert.deepEqual([self.canonical,self.queueRevision,self.casSha256,self.scope,self.plot,self.nativeSha256,self.pairSha256,self.signedPavers,self.fullGeometry],
+  [canonical,1270,inputs.rootReceipt,scope,plot,inputs.native,inputs.pair,pavers,geometry]);
+assert.deepEqual([physical.selfReviewSha256,physical.worldUnchanged,physical.scope],[inputs.selfReview,true,scope]);
+assert.deepEqual(self.full.current.conflicts.map(c=>[c.owner,c.version,c.origin,c.turns,c.reason]).sort(),['road-road','plot-plot'].map(reason=>[canonicalId,sourceVersion,plot.origin,0,reason]).sort());
+assert.deepEqual([self.full.withoutExactSelf.conflicts,self.full.withoutExactSelf.hints,self.full.withoutExactSelf.unresolved],[[],[],[]]);
+for(const [i,p] of physical.observations.entries()){
+  assert.deepEqual([p.seat,p.grounded,p.dry,p.currentSelf,p.foreign,p.protected,p.terrainEdited,p.feet,p.head],[plan.plan.views[i].seat,true,true,true,false,false,false,0,0]);
+}
+const preflight=input('preflight','B/preflight.json');
+const dispatch=verifyBroadForgeDispatch({preflightBytes:readArtifact(inputs.preflight),expectedPreflightSha256:inputs.preflight,
+  nativeBytes:readArtifact(inputs.native),pairBytes:readArtifact(inputs.pair),manifestBytes:readArtifact(inputs.manifest),expectedManifestSha256:inputs.manifest,sourceBytes:readArtifact(inputs.source)});
+assert.deepEqual([dispatch.scope,dispatch.plot,dispatch.expected,dispatch.pairSha256,dispatch.nativeSha256],[scope,plot,pins,inputs.pair,inputs.native]);
+const rows=originalModuleStaticPlacements(source,sourceVersion).map(r=>({...r,at:r.at.map((v,i)=>v+plot.origin[i])})),owners=sourceOwnerKeys(rows);
+assert.deepEqual(owners,self.cameraOwners);
+assert.deepEqual(preflight.balanced,{...plan.plan,manifestSha256:inputs.manifest});
+assert.deepEqual([preflight.route,preflight.ownerSelfSha256,preflight.rootReceiptSha256,preflight.supply],[role.proof,inputs.selfReview,inputs.rootReceipt,supply]);
+assert.equal(owners.length,12);
+if(mode==='--dispatch-only'){console.log(JSON.stringify({...provenance,dispatchOnly:true,dispatch},null,2));process.exit(0);}
+
+function checkView(v,i,bytes){
+  const planned=plan.plan.views[i],{seat,target}=planned;
+  assert.deepEqual([v.view.seat,v.view.target],[seat,target]);
+  assert.ok(foregroundFacadeClear(planned.foreground));
+  assert.equal(sha(bytes),v.sha256);
+  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  const {width,height}=plan.plan.viewport;
+  const image=[bytes.readUInt32BE(16),bytes.readUInt32BE(20)];
+  assert.deepEqual([v.canvas.width,v.canvas.height],[width,height]);
+  assert.ok(image.every((x,i)=>Math.abs(x-v.canvas.css[i]*1.3)<3),'Rendered screenshot size inconsistent with full CSS canvas');
+  assert.deepEqual(v.terrain,preflight.support[i]);
+  assert.deepEqual(v.faults,[]);
+  const expectedCamera=stockCamera(seat,target,width/height).camera;
+  function frameCheck(frame){
+    const judged=visualFrameHandoff(rows,frame,{target,priorFrame:v.priorFrame});
+    assert.deepEqual([judged.ready,judged.expected,judged.offscreen],[true,owners,[]]);
+    const {pose,camera}=frame;
+    assert.deepEqual([frame.seed,frame.observed.seed,frame.health],[scope.seed,scope.seed,100]);
+    assertForegroundActualBroadFrame(preflight.balanced,rows,v.view,frame,{width,height});
+    for(const p of [pose,frame.observed]){
+      assert.ok(p.onGround&&!p.creative&&Math.abs(p.x-seat[0]-.5)<=.025&&Math.abs(p.z-seat[2]-.5)<=.025&&Math.abs(p.feet-seat[1])<=.025);
+    }
+    assert.ok(Math.abs(pose.feet-seat[1])<.025);
+    assert.equal(camera.aspect,width/height);
+    assert.ok(Math.hypot(...camera.eye.map((x,j)=>x-expectedCamera.eye[j]))<.04,'Stale or displaced actual camera');
+    const compositionEnvelope=projectSourceEnvelopeBounds(rows,camera);
+    requireFullSourceEnvelope({compositionEnvelope});
+    return {judged,compositionEnvelope};
+  }
+  const {judged,compositionEnvelope}=frameCheck(v.frame);
+  assert.deepEqual([v.witness.expected,v.witness.frame,v.witness.ready],[judged.expected,judged.frame,true]);
+  assert.ok(v.witness.n>=4);
+  const stable=v.sustained.map(item=>item.frame);
+  assert.ok(stable.length>=4&&stable.every((n,j)=>Number.isSafeInteger(n)&&n>(stable[j-1]??v.priorFrame+8)));
+  for(const f of v.sustained)frameCheck(f);
+  assert.deepEqual(v.sustained.at(-1),v.frame);
+  assert.deepEqual(v.compositionEnvelope,compositionEnvelope);
+  assert.ok(v.after.frame>stable.at(-1));
+  frameCheck(v.after);
+  return {seat,sourceOwners:owners.length,frame:v.frame.frame,stable,after:v.after.frame,compositionEnvelope,image,sha256:v.sha256};
+}
+function exterior(frontage,front,complement,report){
+  const broad=verifyFreshBroadForgeActual(preflight,{...report,frontage},readArtifact(front),readArtifact(sourceVersion));
+  assert.equal(broad.owners,12);
+  assert.equal(frontage.views.length,2);
+  return frontage.views.map((v,i)=>checkView(v,i,readArtifact([front,complement][i])));
+}
+
+if(mode==='--warm-only'||mode==='--saved-only'){
+  const frontage=input('warmVisual',resolve(dir,'warm-visual.json'));
+  const warm=exterior(frontage,read(resolve(dir,'front.png')),read(resolve(dir,'complement.png')),preflight);
+  const partial={...provenance,partial:true,verified:false,warm};
+  if(mode==='--saved-only'){
+    const report=input('interim',resolve(dir,'report.json')),doc=input('savedLedger',resolve(dir,'ledger.json'));
+    partial.ledger=commerce(doc,report);
+  }
+  console.log(JSON.stringify(partial,null,2));process.exit(0);
+}
+for(const [k,file] of Object.entries({report:'report.json',walks:'walks.json',actorTrace:'actor-trace.json',firstDelivery:'first-delivery.json',paidLedger:'paid-ledger.json',paid:'paid.png',settingsSave:'settings-save.png',witness:'witness.json',ledger:'ledger.json',workday:'workday.json',coldAudit:'cold-audit.json',coldLedger:'cold-ledger.json',coldWorkday:'cold-workday.json',front:'front.png',complement:'complement.png',coldFront:'cold-front.png',coldComplement:'cold-complement.png',anvil:'anvil.png',coldAnvil:'cold-anvil.png'})){
+  artifacts[k]=read(resolve(dir,file));
+}
+const open=k=>JSON.parse(readArtifact(artifacts[k])),report=open('report'),witness=open('witness');
+assert.deepEqual(witness.route,role.proof);
+assert.deepEqual([witness.ownerSelfSha256,witness.rootReceiptSha256,witness.placementContractSha256,witness.planSha256],[inputs.selfReview,inputs.rootReceipt,row.placementContractSha256,sha(JSON.stringify(preflight.balanced))]);
+assert.equal(report.runnerSha256,read('B/runner.mjs'));
+assert.equal(report.walkedIn,preflight.customerWalk.length);
+const walks=open('walks');
+assert.deepEqual(report.walks,walks);
+const {toNeutral,toCustomer}=preflight.neutral;
+assert.deepEqual(walks.map(w=>w.completed.map(t=>t.point)),[preflight.customerWalk,toNeutral,toCustomer,toNeutral,toCustomer]);
+for(const w of walks){
+  assert.ok(!w.blocked);
+  for(const {point:[x,y,z],reached:p} of w.completed){
+    assert.ok(p.seed===scope.seed&&p.onGround&&!p.creative&&Math.hypot(p.x-x,p.z-z)<.14&&Math.abs(p.feet-y)<.045);
+  }
+}
+const official=await verifyRegisteredSmallForgeJob({canonicalId,sourceVersion,artifacts,readArtifact});
+checkColdCustody(report.custody,open('coldAudit'));
+assert.deepEqual([artifacts.ledger,artifacts.workday],[artifacts.coldLedger,artifacts.coldWorkday]);
+const ledger=commerce(open('ledger'),report);
+const day=JSON.parse(open('workday').payload),route=role.proof.route;
+assert.equal(day.version,1);
+assert.ok(routePosition(day.movement,route[0],[route.slice(1),route.slice(0,-1).reverse()]));
+const warm=exterior(report.frontage,artifacts.front,artifacts.complement,report),cold=exterior(report.coldFrontage,artifacts.coldFront,artifacts.coldComplement,report);
+
+const banks=Object.fromEntries(Object.entries(stage.staged).map(([k,v])=>[k,sha(typeof v==="string"?v:JSON.stringify(v))]));
+const expectedOwner={receipt:{placementSha256:pins[0],pavedStageSha256:pins[1],plots:[plot]},banks,road:stage.road.map(()=>71)};
+assert.deepEqual(report.warmOwners,expectedOwner);
+assert.deepEqual(report.coldOwners,expectedOwner);
+assert.deepEqual(report.dispatch,dispatch);
+assert.deepEqual([report.qualificationRequired,report.privatelyStaged,report.visualOnly],[true,true,false]);
+assert.deepEqual([report.paidImage,report.saveSha256,report.coldAccount],[artifacts.paid,artifacts.settingsSave,ledger.account]);
+const finalDoc=open('ledger');
+function ledgerCheckpoint(name,tradeCount,wallet,funds,stock,cycle){
+  const d=open(name),state=JSON.parse(d.state);
+  assert.ok(validPrivateCivilizationState(d.state));
+  assert.deepEqual([d.version,d.scope,d.revision,d.receipts],[finalDoc.version,finalDoc.scope,d.receipts.length,finalDoc.receipts.slice(0,d.revision)]);
+  assert.deepEqual([state.settlement,state.adventure.pendingTrade,state.merchantOffer.terms],[scope.site,null,terms]);
+  const count=source=>d.receipts.filter(r=>r.request.source==='civ:commerce:'+source).length;
+  assert.deepEqual([count('restock'),count('action')],[cycle,tradeCount]);
+  const a=state.merchantAccount;
+  assert.deepEqual([a.wallet,a.funds,a.stock,a.lastSupplyCycle],[wallet,funds,stock,cycle]);
+  return {revision:d.revision,...a};
+}
+ledger.firstDelivery=ledgerCheckpoint('firstDelivery',0,1000,1000,2,1);
+ledger.postSale=ledgerCheckpoint('paidLedger',2,960,1040,2,1);
+assert.ok(ledger.firstDelivery.revision<ledger.postSale.revision&&ledger.postSale.revision<finalDoc.revision);
+assert.deepEqual([ledger.account.stock,ledger.account.lastSupplyCycle],[4,2]);
+const actorTrace=open('actorTrace');
+assert.deepEqual(report.actorTrace,actorTrace);
+const atAnvil=(worker,cycle)=>{
+  assert.deepEqual([worker.id,worker.intent,worker.actor.grounded,worker.completedCycles],[day.id,'work-at-anvil',true,cycle]);
+  assert.ok(Math.hypot(...worker.actor.position.map((n,i)=>n-route.at(-1)[i]))<=.18);
+};
+for(const [i,shot] of report.counterImages.entries()){
+  assert.equal(shot.sha256,i===0?artifacts.anvil:artifacts.coldAnvil);
+  for(const {p,w} of [shot.before,shot.after]){
+    atAnvil(w,i===0?1:report.cold.restored.completedCycles);
+    assert.deepEqual([p.seed,p.onGround,p.creative,Math.floor(p.x),Math.floor(p.z)],[scope.seed,true,false,role.proof.publicCell[0],role.proof.publicCell[2]]);
+    if(i)assert.equal(w.restored,true);
+  }
+}
+assert.equal(report.counterImages.length,2);
+atAnvil(report.warm.serving.w,1);
+atAnvil(report.nextShift.serving.w,2);
+for(const t of report.trades)atAnvil(t.worker,1);
+const shifts=['first-shift','second-shift'].map((label,i)=>{
+  const traces=actorTrace.filter(x=>x.label===label);
+  assert.ok(traces.length>0);
+  for(const t of traces){
+    assert.deepEqual([t.venue.tradeAvailable,t.pose.seed,t.pose.onGround,t.pose.creative],[false,scope.seed,true,false]);
+    assert.equal(t.smith?.id,day.id);
+  }
+  for(const intent of ['return-to-forge-stock','sort-forge-stock','walk-to-anvil','work-at-anvil'])assert.ok(traces.some(t=>t.smith.intent===intent));
+  const stock=traces.find(t=>t.smith.intent==='sort-forge-stock');
+  assert.ok(stock.smith.actor.grounded&&Math.hypot(...stock.smith.actor.position.map((n,j)=>n-route[0][j]))<.18);
+  assert.equal(stock.smith.completedCycles,i);
+  const final=traces.at(-1);
+  atAnvil(final.smith,i+1);
+  return {label,observations:traces.length,states:[...new Set(traces.map(t=>t.smith?.intent))],firstSeconds:traces[0].seconds,lastSeconds:final.seconds,completed:final.smith.completedCycles};
+});
+const custody=[];
+for(const phase of ['warm','cold']){
+  const frontage=phase==='cold'?report.coldFrontage:report.frontage;
+  assert.deepEqual(frontage.banks,banks);
+  if(phase==='cold')assert.equal(frontage.ledgerSha256,artifacts.ledger);
+  const path=resolve(dir,phase+'-physical.json.gz'),compressed=read(path),cellBytes=gunzipSync(readArtifact(compressed));
+  assert.equal(sha(cellBytes),preflight.physicalSha256);
+  const cells=JSON.parse(cellBytes);
+  assert.deepEqual(cells.map(v=>v[0]),[...rows.map(r=>r.at),...pavers]);
+  assert.deepEqual(cells.slice(-pavers.length).map(v=>v[3]),[71,71,71]);
+  const q=report.prestigeQualification.find(q=>q.phase===phase);
+  assert.deepEqual([q.active,q.naturalBirthAllowed,q.site,q.seed,q.generator,q.placementSha256,q.pavedStageSha256],
+    [true,false,scope.site,scope.seed,scope.generator,...pins]);
+  const checks=report.health.filter(h=>h.phase===phase);
+  assert.ok(checks.length>=2);
+  for(const h of checks){
+    assert.ok(h.samples>0);
+    assert.deepEqual([h.first,h.min,h.max,h.last,h.pose.seed,h.pose.creative,h.fault,h.lease],[100,100,100,100,scope.seed,false,null,true]);
+  }
+  custody.push({phase,physicalGzipSha256:compressed,physicalSha256:sha(cellBytes),sourceCells:rows.length,pavers:pavers.length,
+    ecologyScoped:true,healthChecks:checks.length,samples:checks.at(-1).samples,minimum:Math.min(...checks.map(h=>h.min))});
+}
+const diagnostics=[];
+for(const name of readdirSync(dir).filter(n=>n.endsWith('-performance.json')).sort()){
+  const pin=read(resolve(dir,name)),d=JSON.parse(readArtifact(pin));
+  assert.deepEqual([d.site,d.occupation,d.policy,d.alerts],[scope.site,'blacksmith',PERFORMANCE_STALL_POLICY,[]]);
+  const detector=createPerformanceStallDetector();let window=[];
+  for(const sample of d.samples){
+    window.push(sample);
+    if(sample.wallMs-window[0].wallMs>=PERFORMANCE_STALL_POLICY.windowMs){
+      const result=detector.observe(window);
+      assert.equal(result.alert,false);
+      window=[sample];
+    }
+  }
+  assert.deepEqual(detector.report(),d.windows);
+  diagnostics.push({name,sha256:pin,samples:d.samples.length,windows:d.windows.map(w=>w.state),errors:d.errors});
+}
+assert.ok(diagnostics.length>0);
+console.log(JSON.stringify({...provenance,artifacts,verified:true,officialChecker:'verifyRegisteredSmallForgeJob',official,runnerSha256:report.runnerSha256,walkedIn:report.walkedIn,worker:day.id,saved:day.movement,
+  warmService:report.warm.serving.w.intent,coldService:report.cold.restored.intent,coldCycle:report.cold.restored.completedCycles,
+  ledger,shifts,custody,diagnostics,settingsSave:report.settingsSave,originClosed:report.originClosed,fromServiceWorker:report.cold.fromServiceWorker,
+  exactBankAndPaverCustody:true,exactColdLedgerBytes:true,exactColdWorkdayBytes:true,
+  visuals:{warm,cold,directImageReviewSeparate:true}},null,2));

@@ -1,0 +1,715 @@
+{
+  "canonical": "5069d41257cd6225f89fba2c5820bc7ac64776c8",
+  "queueRevision": 1270,
+  "queueSha256": null,
+  "queueNote": "The q1270 queue bytes were not part of this packet. The prior queue pin below is the q1269 CAS input. Current q1270 claims, owner export and Root CAS supplied.",
+  "sourceQueueSha256": "8a603bc272718e5f5b76af5b9038c9353276d30690c570775413d3b61f108136",
+  "casSha256": "e167edac19aaf80d948bdef71b8f45be384e930237c0dd2d94534e1de7adabd4",
+  "proposalSha256": "f130c5b1dbf6f4c3efb8e0468b5cd6a171a2114a9e14ea26ed637de9fe8250c2",
+  "snapshotSha256": "15ab676b998c1f9c068849643f95c9baf227ecdfa23674c27c5001691ced2882",
+  "archiveSha256": "f0606afde5c32b162773a82defa4e0fd22a964d35c61facc085139a59c06cb49",
+  "attachmentSha256": "2a14a0930d90b5c0c2b7c9fe41b60418004471b5f2c5bd6ff1f36e27f40611c7",
+  "attachmentMembers": {
+    "mythwrought-claims-rev1270.json": "15ab676b998c1f9c068849643f95c9baf227ecdfa23674c27c5001691ced2882",
+    "owner-pairs-rev1270.json": "f0606afde5c32b162773a82defa4e0fd22a964d35c61facc085139a59c06cb49",
+    "root-forest-forge-reservation-1270.json": "e167edac19aaf80d948bdef71b8f45be384e930237c0dd2d94534e1de7adabd4",
+    "root-reservation-proposal1269.json": "f130c5b1dbf6f4c3efb8e0468b5cd6a171a2114a9e14ea26ed637de9fe8250c2",
+    "A-camera-owner1269.json": "17c69b4baaa9cdacce82aa570f0d54bce6cc5028df8946c003a486ebe1f3fd68",
+    "A-proof.json": "697ee8dc2e6a74d7287046447f64e3408f9c66bed4c3f7b582a44252673d06bf",
+    "B-camera-strict-owner1269.json": "5fd435a361d3357c9954fee0e07033a2ca06f1326d058a668317e8da1ac14c6a",
+    "B-role-preflight1269.json": "ca49fc9ab91c4b3e491bea000e9b99007ea2a4cd76cb1f8bc5775ee587b4ab6f",
+    "B-native.json": "536db4b1aecc8ff769c964ebe4c19655ed1bcbeecc7c604d274772028d1ce683",
+    "B-native.json.r3a-blacksmith-enchanted-forest-large-1.module.json": "cb420b19d6a71042e248b5b441938e1a13587182945700ca6c025c877cb322ea",
+    "B-native.json.r3a-blacksmith-enchanted-forest-large-1.stage.json": "f453d9467d97f4d4790271e75cebf8e023af5c005ea3d69790b0203b8687c4be",
+    "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374.json": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+    "pair.json": "f74cf2e663e03169e4104b43735cafc6ec15400c6c37c705c134a177d54d9688",
+    "native.json": "d05e21600a4837195740d5314c68f75d653608073bc80b2cbd9bbea2ee903108",
+    "job-ready-receipt.json": "543398be3918679acef8bedf05a1b31c437be44d14582cc3d84e542c6aa74145"
+  },
+  "ownerCount": 726,
+  "reservationRevision": 1270,
+  "verified": true,
+  "installed": false,
+  "label": "A",
+  "visualOnly": true,
+  "scope": {
+    "site": "civ:surface-v1:180:3:1",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:blacksmith:enchanted-forest:large:1",
+    "sourceVersion": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+    "origin": [
+      2752,
+      9,
+      1137
+    ],
+    "turns": 0
+  },
+  "sourceVersion": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+  "sourceSha256": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+  "pairSha256": "f74cf2e663e03169e4104b43735cafc6ec15400c6c37c705c134a177d54d9688",
+  "nativeSha256": "d05e21600a4837195740d5314c68f75d653608073bc80b2cbd9bbea2ee903108",
+  "contractSha256": "92c9e2ad2cd56483749809bd6599f2a9245e4a51e23a2480859fae8ee529e244",
+  "cameraPlanSha256": "c223fba382ad743b84ae71c301d01ac07b039d899876cb0bdfebceb3691ac63a",
+  "cameraSeats": [
+    [
+      2746,
+      10,
+      1131
+    ],
+    [
+      2782,
+      11,
+      1131
+    ]
+  ],
+  "cameraOwnerCounts": [
+    6,
+    6
+  ],
+  "cameraOwners": [
+    "172,71",
+    "172,72",
+    "173,71",
+    "173,72",
+    "sky:172,71,0",
+    "sky:172,72,0"
+  ],
+  "priorJobReceiptSha256": "543398be3918679acef8bedf05a1b31c437be44d14582cc3d84e542c6aa74145",
+  "priorPins": {
+    "pair": "f74cf2e663e03169e4104b43735cafc6ec15400c6c37c705c134a177d54d9688",
+    "native": "d05e21600a4837195740d5314c68f75d653608073bc80b2cbd9bbea2ee903108",
+    "manifest": "983cd58247add869d60fe77152b5eea16153af786656a17bf91a3935232983bf",
+    "witness": "7fecf1b8b33cae5ca303b084649ee5eb0d782762cf1916380faee6723f240b07",
+    "report": "e811041d106d28a0ede91daf85daeeb3257efa141417d7b230759793ad43a8fa",
+    "ledger": "a8a7c55e82bce50add882ee8e7ff9145265a212889af0f0e4a50c93dd90274cb",
+    "workday": "c69a2340bfac79aebc4b93a0a736e3454b4d9c7409190545002b40aa66118efe",
+    "coldAudit": "c01f2ccc3b1c26afea1a7d3e9dfd056edb3231dfee437ee6aa3d20c329165e27",
+    "front": "04b5a83163de19c2dbd07d80911c50ebdffc42324b17dd0a9b8ce0522d60434c",
+    "anvil": "78e3ae5b77fcf719ae8d4646cde238bbbf8058e19f7ad41bacaf40ea7be71cb8",
+    "coldAnvil": "e4069a3bb91662744ff204dc73cd7782ce3b71e2cd58f49a3acb30fd45a01da8",
+    "actorTrace": "dcece229219837a70857bcea2ca38bb128a811d953c41d3400e1b8100d2375ba"
+  },
+  "workerPreflightSha256": "ca49fc9ab91c4b3e491bea000e9b99007ea2a4cd76cb1f8bc5775ee587b4ab6f",
+  "stockCheckerSha256": "5c7e4e3a2eb16646220fe7c26838c8108bf0b8532cd86267b2d35450bbb73fc0",
+  "reservation": {
+    "owner": "r3a:blacksmith:enchanted-forest:large:1",
+    "seed": 180,
+    "region": [
+      3,
+      1
+    ],
+    "stage": "reserved",
+    "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+    "origin": [
+      2752,
+      9,
+      1137
+    ],
+    "turns": 0,
+    "dimensions": [
+      25,
+      19,
+      25
+    ],
+    "road": [
+      [
+        2764,
+        6,
+        1166
+      ],
+      [
+        2765,
+        7,
+        1166
+      ],
+      [
+        2766,
+        7,
+        1166
+      ],
+      [
+        2767,
+        7,
+        1166
+      ],
+      [
+        2768,
+        8,
+        1166
+      ],
+      [
+        2763,
+        7,
+        1166
+      ],
+      [
+        2763,
+        7,
+        1165
+      ],
+      [
+        2763,
+        8,
+        1164
+      ],
+      [
+        2763,
+        9,
+        1163
+      ],
+      [
+        2763,
+        10,
+        1162
+      ],
+      [
+        2746,
+        10,
+        1131
+      ],
+      [
+        2782,
+        11,
+        1131
+      ]
+    ]
+  },
+  "archivedRecheck": {
+    "queueRevision": 1270,
+    "snapshotSha256": "194c15c5865e9783b185269b575a4d081311993c693b5acbcf96c6708f004940",
+    "archiveSha256": "44390d520f12438f0595c29659982a04f86f6c38d88b7ee10c48d95bdb3ef2aa",
+    "geometrySha256": "cacce03e329c9d91599cdbed7e283cc83ef726e4fbc6ccc7877e53387989b831",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [
+      {
+        "owner": "r3a:blacksmith:enchanted-forest:large:1",
+        "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+        "origin": [
+          2752,
+          9,
+          1137
+        ],
+        "turns": 0,
+        "pairSha256": "f74cf2e663e03169e4104b43735cafc6ec15400c6c37c705c134a177d54d9688"
+      }
+    ],
+    "hints": [],
+    "grantsPlacementAuthority": false,
+    "self": {
+      "claimSha256": "baa1a2eb98d533af6a5deb71922f5f67830896e71f6a4109699396be0e3bc56b",
+      "receiptSha256": "543398be3918679acef8bedf05a1b31c437be44d14582cc3d84e542c6aa74145",
+      "pairSha256": "f74cf2e663e03169e4104b43735cafc6ec15400c6c37c705c134a177d54d9688",
+      "nativeReportSha256": "d05e21600a4837195740d5314c68f75d653608073bc80b2cbd9bbea2ee903108",
+      "footprintSha256": "7480e6deaa324ffd1313f599513d2e6e7446abce6e7ba78efb4f848c7574fc80",
+      "pairRoadSha256": "c4be1a45d4891bcf57b586cf5df07145b3fe238475b9d9c089648002dc7716e4",
+      "roadSha256": "c4be1a45d4891bcf57b586cf5df07145b3fe238475b9d9c089648002dc7716e4"
+    },
+    "candidate": {
+      "owner": "r3a:blacksmith:enchanted-forest:large:1",
+      "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+      "seed": 180,
+      "site": "civ:surface-v1:180:3:1",
+      "origin": [
+        2752,
+        9,
+        1137
+      ],
+      "turns": 0,
+      "dimensions": [
+        25,
+        19,
+        25
+      ],
+      "road": [
+        [
+          2764,
+          6,
+          1166
+        ],
+        [
+          2765,
+          7,
+          1166
+        ],
+        [
+          2766,
+          7,
+          1166
+        ],
+        [
+          2767,
+          7,
+          1166
+        ],
+        [
+          2768,
+          8,
+          1166
+        ]
+      ],
+      "placementSha256": "6c8065ebb10909b7e2729017bfc973d57bcb822672443862a84cc5bd678ad4bd",
+      "pavingSha256": "117f15da12d3fa0815cabbb312985753eb16e080187ce678740560d87a6661d5"
+    }
+  },
+  "reviewNote": "Unmodified current stock reviews plus auxiliary reviews excluding the exact matched reservation and, on A only, the stock-authenticated archived job claim and pair. Terrain is native access plus external signed edit columns before camera seats.",
+  "geometrySha256": "0e710d78256aeafdaedf2092245f23ecadfe4c43024ed5fc47b713007fc3805f",
+  "nativeGeometrySha256": "cacce03e329c9d91599cdbed7e283cc83ef726e4fbc6ccc7877e53387989b831",
+  "terrainGeometrySha256": "2ec44de830accabbdc991c59ee32308cf1d6e1980ea9ace88c1fbf8630fa1727",
+  "full": {
+    "geometrySha256": "0e710d78256aeafdaedf2092245f23ecadfe4c43024ed5fc47b713007fc3805f",
+    "columns": 12,
+    "current": {
+      "queueRevision": 1270,
+      "snapshotSha256": "15ab676b998c1f9c068849643f95c9baf227ecdfa23674c27c5001691ced2882",
+      "archiveSha256": "f0606afde5c32b162773a82defa4e0fd22a964d35c61facc085139a59c06cb49",
+      "geometrySha256": "0e710d78256aeafdaedf2092245f23ecadfe4c43024ed5fc47b713007fc3805f",
+      "state": "owner-overlap",
+      "advanced": false,
+      "conflicts": [
+        {
+          "owner": "r3a:blacksmith:enchanted-forest:large:1",
+          "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+          "origin": [
+            2752,
+            9,
+            1137
+          ],
+          "turns": 0,
+          "pairSha256": "f74cf2e663e03169e4104b43735cafc6ec15400c6c37c705c134a177d54d9688",
+          "reason": "road-road",
+          "at": [
+            2764,
+            6,
+            1166
+          ]
+        },
+        {
+          "owner": "r3a:blacksmith:enchanted-forest:large:1",
+          "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+          "origin": [
+            2752,
+            9,
+            1137
+          ],
+          "turns": 0,
+          "pairSha256": "f74cf2e663e03169e4104b43735cafc6ec15400c6c37c705c134a177d54d9688",
+          "reason": "plot-plot"
+        }
+      ],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "withoutExactSelf": {
+      "queueRevision": 1270,
+      "snapshotSha256": "f36dc7053af6bafec6a576291a9fe9e2952b59b64cc3787289cc9e44a5f067fd",
+      "archiveSha256": "48b545b633209052ddcfcc78e7b40d66a0826ebc21517a418735044dd7004614",
+      "geometrySha256": "0e710d78256aeafdaedf2092245f23ecadfe4c43024ed5fc47b713007fc3805f",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    }
+  },
+  "native": {
+    "geometrySha256": "cacce03e329c9d91599cdbed7e283cc83ef726e4fbc6ccc7877e53387989b831",
+    "columns": 5,
+    "current": {
+      "queueRevision": 1270,
+      "snapshotSha256": "15ab676b998c1f9c068849643f95c9baf227ecdfa23674c27c5001691ced2882",
+      "archiveSha256": "f0606afde5c32b162773a82defa4e0fd22a964d35c61facc085139a59c06cb49",
+      "geometrySha256": "cacce03e329c9d91599cdbed7e283cc83ef726e4fbc6ccc7877e53387989b831",
+      "state": "owner-overlap",
+      "advanced": false,
+      "conflicts": [
+        {
+          "owner": "r3a:blacksmith:enchanted-forest:large:1",
+          "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+          "origin": [
+            2752,
+            9,
+            1137
+          ],
+          "turns": 0,
+          "pairSha256": "f74cf2e663e03169e4104b43735cafc6ec15400c6c37c705c134a177d54d9688",
+          "reason": "road-road",
+          "at": [
+            2764,
+            6,
+            1166
+          ]
+        },
+        {
+          "owner": "r3a:blacksmith:enchanted-forest:large:1",
+          "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+          "origin": [
+            2752,
+            9,
+            1137
+          ],
+          "turns": 0,
+          "pairSha256": "f74cf2e663e03169e4104b43735cafc6ec15400c6c37c705c134a177d54d9688",
+          "reason": "plot-plot"
+        }
+      ],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "withoutExactSelf": {
+      "queueRevision": 1270,
+      "snapshotSha256": "f36dc7053af6bafec6a576291a9fe9e2952b59b64cc3787289cc9e44a5f067fd",
+      "archiveSha256": "48b545b633209052ddcfcc78e7b40d66a0826ebc21517a418735044dd7004614",
+      "geometrySha256": "cacce03e329c9d91599cdbed7e283cc83ef726e4fbc6ccc7877e53387989b831",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    }
+  },
+  "terrain": {
+    "geometrySha256": "2ec44de830accabbdc991c59ee32308cf1d6e1980ea9ace88c1fbf8630fa1727",
+    "columns": 10,
+    "current": {
+      "queueRevision": 1270,
+      "snapshotSha256": "15ab676b998c1f9c068849643f95c9baf227ecdfa23674c27c5001691ced2882",
+      "archiveSha256": "f0606afde5c32b162773a82defa4e0fd22a964d35c61facc085139a59c06cb49",
+      "geometrySha256": "2ec44de830accabbdc991c59ee32308cf1d6e1980ea9ace88c1fbf8630fa1727",
+      "state": "owner-overlap",
+      "advanced": false,
+      "conflicts": [
+        {
+          "owner": "r3a:blacksmith:enchanted-forest:large:1",
+          "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+          "origin": [
+            2752,
+            9,
+            1137
+          ],
+          "turns": 0,
+          "pairSha256": "f74cf2e663e03169e4104b43735cafc6ec15400c6c37c705c134a177d54d9688",
+          "reason": "road-road",
+          "at": [
+            2764,
+            6,
+            1166
+          ]
+        },
+        {
+          "owner": "r3a:blacksmith:enchanted-forest:large:1",
+          "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+          "origin": [
+            2752,
+            9,
+            1137
+          ],
+          "turns": 0,
+          "pairSha256": "f74cf2e663e03169e4104b43735cafc6ec15400c6c37c705c134a177d54d9688",
+          "reason": "plot-plot"
+        }
+      ],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "withoutExactSelf": {
+      "queueRevision": 1270,
+      "snapshotSha256": "f36dc7053af6bafec6a576291a9fe9e2952b59b64cc3787289cc9e44a5f067fd",
+      "archiveSha256": "48b545b633209052ddcfcc78e7b40d66a0826ebc21517a418735044dd7004614",
+      "geometrySha256": "2ec44de830accabbdc991c59ee32308cf1d6e1980ea9ace88c1fbf8630fa1727",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    }
+  },
+  "fullGeometry": {
+    "owner": "r3a:blacksmith:enchanted-forest:large:1",
+    "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+    "seed": 180,
+    "site": "civ:surface-v1:180:3:1",
+    "origin": [
+      2752,
+      9,
+      1137
+    ],
+    "turns": 0,
+    "dimensions": [
+      25,
+      19,
+      25
+    ],
+    "road": [
+      [
+        2764,
+        6,
+        1166
+      ],
+      [
+        2765,
+        7,
+        1166
+      ],
+      [
+        2766,
+        7,
+        1166
+      ],
+      [
+        2767,
+        7,
+        1166
+      ],
+      [
+        2768,
+        8,
+        1166
+      ],
+      [
+        2763,
+        7,
+        1166
+      ],
+      [
+        2763,
+        7,
+        1165
+      ],
+      [
+        2763,
+        8,
+        1164
+      ],
+      [
+        2763,
+        9,
+        1163
+      ],
+      [
+        2763,
+        10,
+        1162
+      ],
+      [
+        2746,
+        10,
+        1131
+      ],
+      [
+        2782,
+        11,
+        1131
+      ]
+    ],
+    "placementSha256": "6c8065ebb10909b7e2729017bfc973d57bcb822672443862a84cc5bd678ad4bd",
+    "pavingSha256": "117f15da12d3fa0815cabbb312985753eb16e080187ce678740560d87a6661d5"
+  },
+  "nativeGeometry": {
+    "owner": "r3a:blacksmith:enchanted-forest:large:1",
+    "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+    "seed": 180,
+    "site": "civ:surface-v1:180:3:1",
+    "origin": [
+      2752,
+      9,
+      1137
+    ],
+    "turns": 0,
+    "dimensions": [
+      25,
+      19,
+      25
+    ],
+    "road": [
+      [
+        2764,
+        6,
+        1166
+      ],
+      [
+        2765,
+        7,
+        1166
+      ],
+      [
+        2766,
+        7,
+        1166
+      ],
+      [
+        2767,
+        7,
+        1166
+      ],
+      [
+        2768,
+        8,
+        1166
+      ]
+    ],
+    "placementSha256": "6c8065ebb10909b7e2729017bfc973d57bcb822672443862a84cc5bd678ad4bd",
+    "pavingSha256": "117f15da12d3fa0815cabbb312985753eb16e080187ce678740560d87a6661d5"
+  },
+  "terrainGeometry": {
+    "owner": "r3a:blacksmith:enchanted-forest:large:1",
+    "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+    "seed": 180,
+    "site": "civ:surface-v1:180:3:1",
+    "origin": [
+      2752,
+      9,
+      1137
+    ],
+    "turns": 0,
+    "dimensions": [
+      25,
+      19,
+      25
+    ],
+    "road": [
+      [
+        2764,
+        6,
+        1166
+      ],
+      [
+        2765,
+        7,
+        1166
+      ],
+      [
+        2766,
+        7,
+        1166
+      ],
+      [
+        2767,
+        7,
+        1166
+      ],
+      [
+        2768,
+        8,
+        1166
+      ],
+      [
+        2763,
+        7,
+        1166
+      ],
+      [
+        2763,
+        7,
+        1165
+      ],
+      [
+        2763,
+        8,
+        1164
+      ],
+      [
+        2763,
+        9,
+        1163
+      ],
+      [
+        2763,
+        10,
+        1162
+      ]
+    ],
+    "placementSha256": "6c8065ebb10909b7e2729017bfc973d57bcb822672443862a84cc5bd678ad4bd",
+    "pavingSha256": "117f15da12d3fa0815cabbb312985753eb16e080187ce678740560d87a6661d5"
+  },
+  "signedPavers": [
+    [
+      2764,
+      6,
+      1166
+    ],
+    [
+      2765,
+      7,
+      1166
+    ],
+    [
+      2766,
+      7,
+      1166
+    ],
+    [
+      2767,
+      7,
+      1166
+    ],
+    [
+      2768,
+      8,
+      1166
+    ]
+  ],
+  "approach": [
+    [
+      2763,
+      7,
+      1166
+    ],
+    [
+      2763,
+      7,
+      1166
+    ],
+    [
+      2763,
+      7,
+      1165
+    ],
+    [
+      2763,
+      8,
+      1164
+    ],
+    [
+      2763,
+      9,
+      1163
+    ],
+    [
+      2763,
+      10,
+      1162
+    ],
+    [
+      2763,
+      11,
+      1161
+    ],
+    [
+      2763,
+      11,
+      1160
+    ]
+  ],
+  "externalEditedColumns": 3,
+  "extraPaving": [],
+  "authority": false,
+  "credit": false
+}

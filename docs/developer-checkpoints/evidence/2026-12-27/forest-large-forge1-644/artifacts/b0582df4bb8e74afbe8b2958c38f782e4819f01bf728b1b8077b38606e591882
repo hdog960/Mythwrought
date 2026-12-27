@@ -1,0 +1,37 @@
+set -euo pipefail
+k=$1
+export MW_PRESTIGE_QUALIFICATION=1 MW_PRESTIGE_PROFILE_ROOT=$PWD/$k CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium BUILDER=/workspace/builder
+stage=$PWD/stage
+runner=tests/forge-$k-q1270.mjs
+test "$(git -C work rev-parse HEAD)" = 5069d41257cd6225f89fba2c5820bc7ac64776c8
+test -z "$(git -C work status --porcelain)"
+if [ "$k" = A ];then native=native.json;pair=pair.json;camera=A-camera-owner1269.json;else native=B-native.json;pair=B-native.json.r3a-blacksmith-enchanted-forest-large-1.module.json;camera=B-camera-strict-owner1269.json;fi
+cmp work/tests/helpers/civ-prestige-performance-stall.mjs stage/tests/helpers/civ-prestige-performance-stall.mjs
+if [ "$2" = probe ];then
+ python forge.py "$k";node --check "$k/runner.mjs"
+ cp "$k/runner.mjs" "stage/$runner"
+ cp "owners/$k-self.json" stage/
+ cp root/$camera stage/$k-camera.json
+ cp root/0532a*.json stage/forge-source.json
+ cp root/B-role-preflight1269.json stage/B-route.json
+elif [ "$2" = seal ];then
+ grep -q '"exitCode":0' $k/preflight.log
+ grep '^{"siteLabel"' $k/preflight.log >$k/preflight.json
+ cp $k/preflight.json stage/$k-preflight.json
+else
+ test "$2" = actual;test ! -e "$k/actual";cmp "$k/preflight.json" "stage/$k-preflight.json"
+fi
+cmp "$k/runner.mjs" "stage/$runner";cmp root/$camera stage/$k-camera.json
+cmp owners/$k-self.json stage/$k-self.json
+(cd stage;node scripts/ci/build-stage-cache-manifest.mjs --check)
+if [ "$2" != actual ];then
+ node - "$stage" "$runner" "$k" "$2" > "$k/dispatch.json" <<'JS'
+const fs=require("fs"),[stage,runner,k,step]=process.argv.slice(2),sha=f=>require('crypto').createHash('sha256').update(fs.readFileSync(stage+'/'+f)).digest('hex');
+console.log(JSON.stringify({stage,runner,runnerSha256:sha(runner),manifestSha256:sha('nonblock-stage-assets.json'),dynamicDependencies:Object.fromEntries(['stage.json','candidate/decision.json',k+'-camera.json',k+'-self.json','forge-source.json',...k==='B'?['B-route.json']:[],...step==='seal'?[k+'-preflight.json']:[]].map(f=>[f,sha(f)])),modules:process.env.NODE_PATH,chromium:process.env.CHROMIUM_EXECUTABLE_PATH,playwright:require('playwright/package.json').version},null,2))
+JS
+ node --experimental-vm-modules work/tools/civilization/prestige-installed-dispatch.mjs probe "$k/dispatch.json" >"$k/$2.json"
+ if [ "$2" = seal ];then exit 0;fi
+fi
+set -- "$2" "$PWD/$k/dispatch.json" "$(node -p "require('./$k/dispatch.json').manifestSha256")" "$PWD/root/$native" "$PWD/root/$pair" "$PWD/$k/actual"
+if [ "$1" = probe ];then shift;set -- "$@" --preflight;else test "$1" = actual;shift;fi
+node --experimental-vm-modules work/tools/civilization/prestige-installed-dispatch.mjs run "$@"

@@ -1,0 +1,114 @@
+{
+  "schema": "mythwrought.prestige-performance-watch.v1",
+  "phase": "cold",
+  "site": "civ:surface-v1:1775983142:-5:0",
+  "occupation": "blacksmith",
+  "renderer": {
+    "headless": true,
+    "requestedAngle": "swiftshader",
+    "preset": "economy",
+    "viewport": {
+      "width": 932,
+      "height": 520
+    }
+  },
+  "diagnosticOnly": true,
+  "admissionAuthority": false,
+  "policy": {
+    "windowMs": 8000,
+    "intervalMs": 1000,
+    "minSamples": 5,
+    "consecutiveWindows": 2,
+    "maxWindows": 4,
+    "slowSimulationRatio": 0.1,
+    "slowFramesPerSecond": 2,
+    "slowMedianGapMs": 500,
+    "sampleTimeoutMs": 3000
+  },
+  "samples": [
+    {
+      "epochMs": 1798386432658,
+      "browserMs": 12465.5,
+      "timeOrigin": 1798386420192.7,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [],
+      "contextLost": false,
+      "elapsed": 0.035,
+      "renderedFrames": 4,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "work-at-anvil",
+        "cycle": 2,
+        "position": null,
+        "tradeAvailable": false
+      },
+      "wallMs": 277765.318422
+    },
+    {
+      "epochMs": 1798386433663,
+      "browserMs": 13471.10000000149,
+      "timeOrigin": 1798386420192.7,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        1016.6999999999989
+      ],
+      "contextLost": false,
+      "elapsed": 0.10500000000000001,
+      "renderedFrames": 6,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "work-at-anvil",
+        "cycle": 2,
+        "position": null,
+        "tradeAvailable": false
+      },
+      "wallMs": 278769.974719
+    },
+    {
+      "epochMs": 1798386434701,
+      "browserMs": 14508.900000002235,
+      "timeOrigin": 1798386420192.7,
+      "visibility": "visible",
+      "focused": true,
+      "ready": true,
+      "expectedActive": true,
+      "paused": false,
+      "pauseEpoch": 0,
+      "rafGapsMs": [
+        1016.5
+      ],
+      "contextLost": false,
+      "elapsed": 0.14,
+      "renderedFrames": 7,
+      "health": 100,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-5:0:blacksmith",
+        "intent": "work-at-anvil",
+        "cycle": 2,
+        "position": [
+          -3369.5961246060515,
+          11,
+          351.5000000000475
+        ],
+        "tradeAvailable": true
+      },
+      "wallMs": 279812.979276
+    }
+  ],
+  "windows": [],
+  "alerts": [],
+  "errors": [],
+  "finished": true
+}

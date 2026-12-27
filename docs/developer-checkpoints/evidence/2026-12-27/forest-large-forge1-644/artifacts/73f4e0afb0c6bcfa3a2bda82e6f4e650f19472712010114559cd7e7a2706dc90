@@ -1,0 +1,353 @@
+const __prestigeInstalledDependency=ordinaryTheaterBrowserDependency({requireFromLauncher:exactRunnerRequire(import.meta.url)});
+import { createRequire as exactRunnerRequire } from 'node:module';
+import {observePrestigeServiceWait} from './helpers/civ-prestige-performance-stall.mjs';
+import {physicalRegionAt} from '../src/world-height.mjs';
+import {gzipSync} from 'node:zlib';
+import {assertForegroundActualBroadFrame,exactForegroundOriginalInputs} from '../tools/civilization/prepare-foreground-clear-original.mjs';
+import {recheckForegroundExteriorPlan} from '../tools/civilization/prestige-foreground-clear-exterior.mjs';
+import {shopWarmFrameReady} from '../tools/civilization/shop-warm-exterior-plan.mjs';
+import {trackShopPlayer} from '../tools/civilization/shop-survival.mjs';
+import {projectSourceEnvelopeBounds,fullSourceEnvelope} from '../tools/civilization/source-composition-screen.mjs';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { extname, resolve } from 'node:path';
+import { deliveryStockForPolicy } from '../src/age-of-discovery/commerce-settlement.mjs';
+import { resolveOriginalManual14Construction } from '../src/civilization/manual14-expanded-world.mjs';
+import { openOrdinaryDesertProduction } from '../src/civilization/ordinary-desert-production.mjs';
+import { openVillagePlacementStage } from '../src/civilization/placement-stage.mjs';
+import { describeProceduralSettlement } from '../src/civilization/settlement-identity.mjs';
+import { originalModuleStaticPlacements } from '../src/civilization/settlement-materializer.mjs';
+import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import { saveFingerprint } from '../src/persistence.mjs';
+import { collides } from '../src/voxel.mjs';
+import { ordinaryTheaterBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
+import { inspectSavedVillageStage } from '../tools/civilization/village-plot-replay.mjs';
+import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
+import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
+import { installPrestigeShell } from './helpers/civ-prestige-install.mjs';
+import { readDocumentHistory, retireSavedTab } from './helpers/civ-prestige-cold-custody-observed.mjs';
+import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
+import { assertPrestigeQualificationLaunch,recoverScopedSettlementFixture,armPrestigeQualification,verifyPrestigeQualification } from './helpers/civ-reviewed-offline-stage.mjs';
+import { shopExteriorArguments, validateShopWarmExteriorSeats } from '../tools/civilization/shop-warm-exterior-plan.mjs';
+
+import {villagePlacementStageScope,consecutiveVillageRoadStages} from '../src/civilization/placement-stage.mjs';
+import {inspectOriginalBlacksmithWorkplace,registeredForgePavedApproach,smallForgeCandidates} from '../src/civilization/original-blacksmith-workplace.mjs';
+import {verifyBroadForgeDispatch,verifyFreshBroadForgeActual} from '../tools/civilization/require-broad-forge-preflight.mjs';
+const [manifestSha256,nativePath,pairPath,outputArgument,mode,...extra]=process.argv.slice(2);
+const directory=outputArgument,siteLabel="A",visualOnly=siteLabel==='A';
+assert.ok(outputArgument&&!extra.length&&(mode===undefined||mode==='--preflight')&&/^[a-f0-9]{64}$/.test(manifestSha256),'Pass MANIFEST_SHA256 NATIVE_REPORT PAIR NEW_OUTPUT [--preflight]');
+const sha=v=>createHash('sha256').update(typeof v==='string'||Buffer.isBuffer(v)?v:JSON.stringify(v)).digest('hex'),out=n=>resolve(outputArgument,n);
+const manifestBytes=await readFile('nonblock-stage-assets.json'),{assets}=JSON.parse(manifestBytes);assert.equal(sha(manifestBytes),manifestSha256,'This is not the pinned build');
+const pairBytes=await readFile(pairPath),{placement,paving}=JSON.parse(pairBytes),scope=villagePlacementStageScope(placement),expected=[sha(placement),sha(paving)];assert.ok(consecutiveVillageRoadStages(placement,paving,scope),'The placement and road are not one signed pair');
+const {stage}=openVillagePlacementStage(paving,scope),[plot]=stage.plots,wanted=smallForgeCandidates.find(c=>c.canonicalId===plot.canonicalId&&c.sourceVersion===plot.sourceVersion);assert.ok(wanted&&stage.plots.length===1&&plot.turns===0,'The pair does not hold one registered small forge');
+const nativeBytes=await readFile(nativePath),native=JSON.parse(nativeBytes),accepted=native.results.find(r=>r.canonicalId===plot.canonicalId)?.accepted;
+assert.deepEqual([native.saveUnchanged,native.site.id,native.site.classification,native.site.biome,accepted?.origin,accepted?.stageSha256,accepted?.pavedStageSha256],[true,scope.site,wanted.classification,wanted.biome,plot.origin,...expected],'The native report describes a different placement');
+const root=new URL('http://localhost/assets/civilization/'),{catalog}=await openOrdinaryDesertProduction({assets:root,fetcher:async url=>new Response(await readFile('assets/civilization/'+new URL(url).pathname.slice(root.pathname.length)))}),entry=catalog.get(plot.canonicalId);
+assert.ok(entry?.sourceVersion===plot.sourceVersion&&entry.settlements?.includes(wanted.classification)&&sha(entry.placement)===wanted.placementContractSha256,"This build's own catalogue carries no row for this forge under its pinned contract");
+const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:wanted.classification,version:plot.sourceVersion}),roads=stage.road.map(r=>r.at.join());
+const itemId='artifice:material:flint-flake',citizenId=scope.site+':blacksmith',merchantLabel='Trade at '+(entry.name??(wanted.biome==='enchanted-forest'?'Enchanted Forest Blacksmith':wanted.biome[0].toUpperCase()+wanted.biome.slice(1)+' Blacksmith')),workdayKey='mythwrought-civ-'+citizenId+'-workday-v1:'+scope.seed;
+
+const policy=wanted.stockPolicyRevision,supply=deliveryStockForPolicy(policy);assert.deepEqual([supply.itemId,supply.capacity,supply.foundingLots],[itemId,8,4]);
+const {canonicalId,sourceVersion}=plot,occupation='blacksmith',workerId=citizenId,pairSha256=sha(pairBytes),nativeSha256=sha(nativeBytes);
+const privateStage=JSON.parse(await readFile('stage.json'));
+const ownerBytes=await readFile(siteLabel+'-self.json'),owner=JSON.parse(ownerBytes),proposal=JSON.parse(await readFile(siteLabel+'-camera.json')),sourceBytes=await readFile('forge-source.json');
+assert.equal(sha(ownerBytes),visualOnly?'f2e5806d3b7e5ab8c173af539795d5eb40f587116252b26d03237e08bb8ac7ae':'cd90e0683e3439df31e600ec6efbfeb0b46148e58417feb30f43138373e97260');
+assert.deepEqual([owner.verified,owner.casSha256,owner.canonical,owner.queueRevision,owner.full.columns],[true,'e167edac19aaf80d948bdef71b8f45be384e930237c0dd2d94534e1de7adabd4','5069d41257cd6225f89fba2c5820bc7ac64776c8',1270,visualOnly?12:151]);
+assert.deepEqual([manifestSha256,privateStage.manifestSha256,privateStage.admitted,privateStage.ids],[privateStage.manifestSha256,'8495a2fbfd3d93ec930cb0e3431f8458d56b2c52780548bc1c41b75af82ad544',false,[canonicalId]]);
+assert.deepEqual([owner.pairSha256,owner.nativeSha256,owner.scope,owner.plot,sha(sourceBytes),owner.contractSha256,owner.cameraPlanSha256,owner.signedPavers],[pairSha256,nativeSha256,scope,plot,sourceVersion,sha(entry.placement),sha(proposal.plan),stage.road.map(r=>r.at)]);
+const sealed={...proposal.plan,manifestSha256},planSha256=sha(sealed);
+const seatFilter=([x,,z])=>owner.fullGeometry.road.some(([a,,b])=>a===x&&b===z);
+const rows=originalModuleStaticPlacements(blueprint,sourceVersion).map(r=>({...r,at:r.at.map((v,i)=>v+plot.origin[i])}));
+assert.equal(sha(rows),sealed.rowsSha256);assert.deepEqual(sealed.views.map(v=>v.seat),owner.cameraSeats);
+const regions=[...new Set(rows.map(r=>physicalRegionAt(...r.at).key))].sort(),name=describeProceduralSettlement(native.site).name;
+assert.equal(regions.length,visualOnly?6:12);assert.deepEqual(regions,sealed.owners);
+const plan=await inspectSavedVillageStage(paving,world=>{
+ assert(recheckForegroundExteriorPlan(world,rows,sealed,{plot,viewport:sealed.viewport,manifestSha256,nativeSha256,pairSha256,seatFilter}));
+ assert(validateShopWarmExteriorSeats(world,{plan:sealed,rows}));
+ const support=sealed.views.map(({seat:[x,y,z]})=>[world.get(x,y-1,z),world.get(x,y,z),world.get(x,y+1,z)]);
+ const fields=t=>t?[t.asset,t.numericId,t.sourcePack,t.orientation,t.variant??null,t.supportAt??null,t.supports]:null;
+ const coords=[...rows.map(c=>c.at),...stage.road.map(r=>r.at)];
+ const cells=coords.map(at=>{const m=world.manual14Layer.get(at),p=world.pack3Runtime?.get(at),raw=world.get(...at);return [at,physicalRegionAt(...at).key,raw,m?.numericId??p?.id??raw,fields(m),p?[p.asset,p.id,p.yaw,p.authoredRoof??null]:null]});
+ const geom={cells,cellSha256:sha(cells),support};
+  const work=inspectOriginalBlacksmithWorkplace(world,blueprint,plot);assert.ok(work,'The mounted smithy course is refused');assert.ok(registeredForgePavedApproach(world,scope,plot,entry.placement,roads),'The road does not reach the authored entrance');
+
+ if(visualOnly)return {work,geom};
+  const free=([x,y,z])=>!collides(world,x,y,z),ground=([x,y,z])=>collides(world,x,y-.004,z),settle=([x,y,z])=>{for(let h=y+.02;h>y-1.1;h-=.005)if(free([x,h,z])&&collides(world,x,h-.006,z))return[x,h,z];return null;};
+  const approach=accepted.publicApproachCourse.winner.course.map(({x,feet,z})=>[x+.5,feet,z+.5]).map(p=>settle(p)??p),last=approach.at(-1),[gx,gy,gz]=work.publicCell,goal=[gx,gz].join(),start=[Math.floor(last[0]),Math.floor(last[2])],queue=[[start]],seen=new Set([start.join()]),smith=work.route.at(-1).map(Math.floor);let inside;
+
+ const goalPoint=[gx+.5,gy,gz+.5],neutral=chooseForgeNeutralObserver(world,work,goalPoint,plot,entry.placement.dimensions);
+ return {geom,work,neutral,walk:[...approach,...neutral.deck],goal:goalPoint};
+},{allowCompactPack1:true,resolveManual14Source:source=>resolveOriginalManual14Construction(catalog,source)});
+const {work,geom}=plan,station=work.route.at(-1),publicCell=work.publicCell;
+if(!visualOnly){
+ const signed=JSON.parse(await readFile('B-route.json')).proof;
+ for(const field of ['route','anvil','publicCell'])assert.deepEqual(work[field],signed[field]);
+ assert.equal(work.route.length,28);assert.deepEqual(plan.goal,publicCell.map((n,i)=>i===1?n:n+.5));
+}
+const workshopViewport={width:932,height:520};
+const witness={siteLabel,visualOnly,scope,plot,expected,workerId,name,role:occupation,merchantLabel,supply,route:work,planSha256,customerWalk:plan.walk,neutral:plan.neutral,placementContractSha256:owner.contractSha256,physicalSha256:geom.cellSha256,support:geom.support,ownerSelfSha256:sha(ownerBytes),rootReceiptSha256:owner.casSha256,nativeSha256,pairSha256,manifestSha256};
+const pre={...witness,ready:true,installed:false,regions:regions.length,alternatives:{owners:regions},balanced:sealed,cameraCohorts:sealed.views.map(v=>[v])};
+assert.equal(process.env.MW_PRESTIGE_QUALIFICATION,'1');
+if(mode){console.log(JSON.stringify(pre));process.exit(0);}
+const preflightBytes=await readFile(siteLabel+'-preflight.json');assert.deepEqual(JSON.parse(preflightBytes),JSON.parse(JSON.stringify(pre)));
+const dispatch=verifyBroadForgeDispatch({preflightBytes,expectedPreflightSha256:sha(JSON.stringify(pre)+'\n'),nativeBytes,pairBytes,manifestBytes,expectedManifestSha256:manifestSha256,sourceBytes});
+const { chromium, executablePath, identity } = __prestigeInstalledDependency;
+const began = performance.now();
+
+const report={...witness,workshopViewport,dispatch,qualificationRequired:true,health:[],privatelyStaged:true,additionalCredit:false,schema:visualOnly?'lane06.forge-visual-only.v1':'mythwrought.registered-small-forge-job.v1',
+  runnerSha256: sha(await readFile(new URL(import.meta.url))), browser: identity, node: process.version, candidateOnly: true,
+  admitted: false, installed: false, verified: false, steps: [], errors: [], trades: [] };
+assertPrestigeQualificationLaunch();
+  await mkdir(directory);
+const write = (file, doc) => writeFile(out(file), JSON.stringify(doc, null, 2) + '\n');
+const note = async message => {
+  const seconds = Math.round((performance.now() - began) / 100) / 10;
+  console.log(seconds + 's ' + message);
+  report.steps.push({ message, seconds });
+  await write('report.json', report);
+};
+await write('witness.json', witness);
+const mime = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.js': 'text/javascript',
+  '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.gz': 'application/gzip', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const server = createServer(async (req, res) => {
+  try {
+    const path = new URL(req.url, 'http://localhost').pathname;
+    if (path === '/preboot') return res.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><title>Workshop test</title>');
+    const key = '.' + path;
+    assert.ok(Object.hasOwn(assets, key));
+    const body = await readFile(path === '/' ? 'index.html' : key);
+    assert.equal(sha(body), assets[key]);
+    res.writeHead(200, { 'content-type': path === '/' ? 'text/html' : mime[extname(path)] ?? 'application/octet-stream',
+      'cache-control': 'no-store' }).end(body);
+  } catch { res.writeHead(404).end(); }
+});
+await new Promise((ready, fail) => server.once('error', fail).listen(0, '127.0.0.1', ready));
+const origin = 'http://127.0.0.1:' + server.address().port;
+const stop = () => new Promise(done => { server.close(done); server.closeAllConnections(); });
+let context, page, profile, custody,qualificationPhase,player;
+function monitorWorkshopHealth(seed){
+ const t=window.__mythwroughtTest;
+ const state={samples:0,min:Infinity,max:-Infinity,authorities:[],fault:null};
+ const read=()=>{
+  const v=t.mobStatus(),p=t.m5ObservedPose(),lease=t.ordinarySettlementStatus().saveLease;
+  if(!v&&!state.samples)return;
+  const hp=v?.health,authority=v?.healthAuthority??null;
+  if(!state.samples)state.first=hp;
+  if(!state.authorities.includes(authority))state.authorities.push(authority);
+  if(!v?.enabled||hp!==100||!Number.isFinite(v.elapsed)||v.elapsed<0||p.creative!==false||p.seed!==seed||lease!==true)
+    state.fault??={sample:state.samples,hp,authority,pose:p,lease};
+  state.samples++;state.min=Math.min(hp,state.min);state.max=Math.max(hp,state.max);state.last=hp;
+  state.elapsed=v?.elapsed;state.lease=lease;state.pose=p;
+ };
+ function tick(){read();requestAnimationFrame(tick);}
+ tick();return ()=>{read();return state;};
+}
+let monitor;
+async function guard(check){
+ const [m,p]=await Promise.all([monitor.evaluate(sample=>sample()),player.evaluate(p=>p.read())]);
+ assert(m.samples>0&&!m.fault&&!p.incident&&m.lease&&m.first===100&&m.min===100&&m.max===100&&m.last===100&&p.health===100,JSON.stringify({m,p}));
+ report.health.push({phase:qualificationPhase,check,...m});
+}
+// The stock observer runs alongside the original wait. A confirmed severe stall parks
+// the run with the diagnosis intact. It cannot award service or advance the game.
+async function perf(tag,stockWait){
+ console.log('WAIT',qualificationPhase,tag,new Date().toISOString());
+ let refuse;
+ const stop=new Promise((_,reject)=>{refuse=reject});
+ const options={page,occupation,site:scope.site,phase:qualificationPhase,expectedActive:()=>true,
+ renderer:{headless:true,requestedAngle:'swiftshader',preset:report.preset,viewport:workshopViewport},
+ onAlert:async alert=>{
+  console.log('PRESTIGE_PERFORMANCE_STALL',tag,JSON.stringify(alert));
+  await write(tag+'-stall-alert.json',alert);report.stall={tag,alert};
+  refuse(new Error('Parked after two active stock severe performance windows at '+tag));
+ },
+ writeDiagnostic:async d=>{
+  await write(tag+'-performance.json',d);console.log('PERF',tag,d.samples.length,d.windows.map(w=>[w.state,w.fps,w.simulationRatio]),d.errors);
+ },onDiagnosticError:e=>console.warn('PERFORMANCE_DIAGNOSTIC_UNAVAILABLE',String(e))};
+ return observePrestigeServiceWait(options,()=>Promise.race([stockWait(),stop]));
+}
+const wait = (fn, arg, timeout = 60000) => page.waitForFunction(fn, arg, { timeout, polling: 100 }).then(h => h.jsonValue());
+async function launch(label, fresh) {
+  qualificationPhase=label;
+  if (label === 'warm') ({ profile, custody } = fresh);
+  context = await chromium.launchPersistentContext(profile, { executablePath, headless: true,
+    viewport: workshopViewport, deviceScaleFactor:1.3, isMobile: true, hasTouch: true,
+    args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-crash-reporter'] });
+  page = context.pages()[0] ?? await context.newPage();
+  assert(await armPrestigeQualification(page,origin,scope,expected));
+  page.on('pageerror', e => { report.errors.push(e.message); console.error(e.message); });
+  page.on('console', msg => { if (msg.type() === 'warning' && /workplace/i.test(msg.text())) console.warn(msg.text()); });
+  page.on('crash', () => report.errors.push('renderer crashed'));
+  await custody.begin(page, label);
+  if (label === 'cold') await page.addInitScript(key => { globalThis.initialWorkshopWorkday = localStorage.getItem(key); },
+    V8_STORAGE_PREFIX + workdayKey);
+  return page;
+}
+async function boot() {
+  await context.setOffline(true);
+  custody.observeNavigation(origin + '/?alpha-preview');
+  const response = await page.goto(origin + '/?alpha-preview', { waitUntil: 'domcontentloaded' });
+  assert.ok(response.fromServiceWorker());
+  assert.equal(sha(await response.body()), assets['./']);
+  await wait(({ seed, generator }) => {
+    const game = window.__mythwroughtTest, world = game?.fourBiomeProfile();
+    return world?.seed === seed && world.generator === generator && game.ordinarySettlementStatus().saveLease;
+  }, scope, 180000);
+  const qualification=await verifyPrestigeQualification(page,scope,expected);assert(qualification);(report.prestigeQualification??=[]).push({phase:qualificationPhase,...qualification});
+  monitor=await page.evaluateHandle(monitorWorkshopHealth,scope.seed);
+  player=await page.evaluateHandle(trackShopPlayer);
+  await wait(()=>window.__mythwroughtTest.mobStatus()!=null,null,90000);await guard('boot');
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+}
+async function close(label) {
+  await guard('before-close');await retireSavedTab(page, origin);
+  await context.close();
+  context = null;
+  await custody.closed(label);
+}
+const ledger = () => readOrdinaryServiceLedger(page, scope);
+const outcomes = (raw, kind) => JSON.parse(raw).receipts.filter(r => r.request.source === 'civ:commerce:' + kind).map(r => JSON.parse(r.outcome));
+async function owners() {
+  const receipt = await readOrdinaryPlacementReceipts(page, scope);
+  assert.deepEqual(receipt, { placementSha256: expected[0], pavedStageSha256: expected[1], plots: stage.plots });
+  const live = await page.evaluate(async ({ seed, road, options }) => {
+    const [{ readVillagePlacementSave }, { mountainV8Storage }] = await Promise.all([
+      import('/src/civilization/placement-save-repair.mjs'), import('/src/manual-biomes/mountain-v8-isolated-storage.mjs')]);
+    const game = window.__mythwroughtTest;
+    return { banks: readVillagePlacementSave(mountainV8Storage(localStorage), seed, options),
+      road: road.map(p => game.block(...p)), faults: game.gpuUploadFaults() };
+  }, { seed: scope.seed, road: stage.road.map(r => r.at), options: { includePack3: Object.hasOwn(stage.staged, 'pack3'),
+    includeConstructionFence: Object.hasOwn(stage.staged, 'constructionFence') } });
+  assert.deepEqual(live.road, stage.road.map(() => 71));
+  assert.deepEqual(live.faults, []);
+  const hashes = banks => Object.fromEntries(Object.entries(banks).map(([k, v]) => [k, sha(v)]));
+  assert.deepEqual(hashes(live.banks), hashes(stage.staged), 'Saved construction banks differ');
+  return { receipt, banks: hashes(live.banks), road: live.road };
+}
+async function stand([x, y, z]) {
+  await page.evaluate(at => window.__mythwroughtTest.teleportCave(...at), [x, Math.ceil(y), z]);
+  return wait(([x, y, z]) => {
+    const game = window.__mythwroughtTest, p = game.m5ObservedPose();
+    return game.flightInfo().resident && p.onGround && !p.creative && Math.floor(p.x) === x && Math.floor(p.z) === z &&
+      Math.abs(p.feet - y) <= .025 && p;
+  }, [x, y, z], 30000);
+}
+const aim = point => page.evaluate(p => window.__mythwroughtTest.aimAtStagedPoint(...p), point);
+const picture = async file => sha(await page.screenshot({ path: out(file) }));
+async function physical(phase) {
+ const cells=geom.cells.map(t=>t[0]);
+ const actual=await page.evaluate(cells=>{
+   const t=window.__mythwroughtTest;
+   return t.frontierFormationResidency(cells).map(({cell:at,key,value})=>{
+    const m=t.manual14Block(...at),p=t.pack3Block(...at);
+    return [at,key,value,t.block(...at),m?[m.asset,m.numericId,m.sourcePack,m.orientation,m.variant??null,m.supportAt??null,m.supports]:null,p?[p.asset,p.id,p.yaw,p.authoredRoof??null]:null];
+   });
+ },cells);
+ const bytes=Buffer.from(JSON.stringify(actual));await writeFile(out(phase+'-physical.json.gz'),gzipSync(bytes,{level:9}));
+ (report.physical??=[]).push({phase,sourceRows:rows.length,pavers:stage.road.length,sha256:sha(bytes)});
+ assert.equal(sha(bytes),geom.cellSha256,'All source and paving cells must match stock replay');
+}
+async function exterior(cold=false){
+ const held=await owners(),before=await ledger(),captured=[],phase=cold?'cold':'warm';
+ await guard('before-exterior');await physical(phase);
+ const order=[0,1];
+ for(const index of order){
+  const v=sealed.views[index],{label,seat,target}=v;
+  console.log('VISUAL_START',phase,index,seat);await stand(seat);await aim(target);
+  await page.evaluate(()=>window.__mythwroughtTest.startCivVisualWitness());
+  try {
+   const read=()=>page.evaluate(()=>{const t=window.__mythwroughtTest,f=t.civVisualWitnessFrame();if(!f)return null;const m=t.mobStatus();return {...f,observed:t.m5ObservedPose(),seed:t.fourBiomeProfile().seed,elapsed:m.elapsed,health:m.health,browserMs:performance.now()};});
+   const priorFrame=(await read())?.frame??0,sustained=[];
+   const assess=f=>{
+    const w=visualFrameHandoff(rows,f,{target,priorFrame});
+    const actual=p=>p&&p.onGround&&!p.creative&&Math.abs(p.x-seat[0]-.5)<=.025&&Math.abs(p.z-seat[2]-.5)<=.025&&Math.abs(p.feet-seat[1])<=.025;
+    return {w,ok:f.seed===scope.seed&&f.observed.seed===scope.seed&&f.health===100&&actual(f.observed)&&actual(f.pose)&&f.camera.aspect===sealed.aspect&&Math.hypot(...f.camera.eye.map((x,i)=>x-[f.pose.x,f.pose.feet+1.55,f.pose.z][i]))<.025&&w.ready&&regions.every(k=>f.drawn.includes(k))&&v.countable.every(k=>w.expected.includes(k))&&
+
+     !w.offscreen.length&&fullSourceEnvelope(projectSourceEnvelopeBounds(rows,f.camera))};
+   };
+   let last=-1,latest=Date.now(),best=Infinity;
+   const progress=[];
+   for(const end=Date.now()+89000;Date.now()<end&&sustained.length<4;await page.waitForTimeout(120)){
+    const f=await read();if(!f||f.frame<=last){assert(Date.now()-latest<26000,'No frame or visual progress');continue;}last=f.frame;
+    const {w,ok}=assess(f);
+    progress.push({frame:last,browserMs:f.browserMs,elapsed:f.elapsed,health:f.health,missing:w.missing.length,pending:w.pending.length,notDrawn:w.notDrawn.length});
+    const need=w.missing.length+w.pending.length+w.notDrawn.length;
+    if(need<best||ok){best=need;latest=Date.now();}
+    assert(Date.now()-latest<34000,'No progress in actual draw');
+    if(last%10===0){console.log(phase,'view',index,'frame',last,w.reason,w.expected.length,w.missing.length,w.pending.length,w.notDrawn.length);await guard('view-'+index+'-'+last);}
+    if(ok)sustained.push(f);else sustained.length=0;
+    report.lastCamera={phase,index,frame:f,witness:w};
+    if(last%10===0)await write('latest-camera.json',report.lastCamera);
+   }
+   assert.equal(sustained.length,4,'Required full source exterior did not settle');
+   const frame=sustained.at(-1),canvas=await page.locator('#scene').evaluate(c=>({width:c.width,height:c.height,css:[c.clientWidth,c.clientHeight]}));
+   const tested=f=>{
+    assert.deepEqual([canvas.width,canvas.height,f.camera.aspect],[sealed.viewport.width,sealed.viewport.height,sealed.aspect]);
+    if(!v.kind)return assertForegroundActualBroadFrame(sealed,rows,v,f,{width:canvas.width,height:canvas.height});
+   };
+   for(const f of sustained)tested(f);
+   const faults=await page.evaluate(()=>window.__mythwroughtTest.gpuUploadFaults());assert.deepEqual(faults,[]);
+   const base=(cold?'cold-':'')+(['front','complement'][index]),imageName=base+'.png',fullPageName=base+'-screen.png';
+   const png=await page.locator('#scene').screenshot({path:out(imageName),timeout:45000});
+   const fullPageSha256=await picture(fullPageName),after=await read();tested(after);assert(assess(after).ok&&after.frame>frame.frame);
+   const terrain=await page.evaluate(([x,y,z])=>{const t=window.__mythwroughtTest;return [t.block(x,y-1,z),t.block(x,y,z),t.block(x,y+1,z)]},seat);assert.deepEqual(terrain,geom.support[index]);
+   const witness=assess(frame).w,compositionEnvelope=projectSourceEnvelopeBounds(rows,frame.camera);
+   captured.push({progress,terrain,kind:v.kind??'broad',index,label,seat,target,priorFrame,frame,view:v,witness:{...witness,n:sustained.length},sha256:sha(png),sustained,after,canvas,compositionEnvelope,imageName,imageSha256:sha(png),fullPageName,fullPageSha256,ready:true,faults});
+   await guard('exterior-'+index);await write(phase+'-frames.json',captured);
+   console.log('exterior',imageName,sha(png),witness.expected.length,sealed.owners.length);
+  }finally{await page.evaluate(()=>window.__mythwroughtTest.stopCivVisualWitness());}
+ }
+ const covered=[...new Set(captured.flatMap(v=>v.witness.expected))].sort();assert.deepEqual(covered,sealed.owners);
+ assert.deepEqual(await owners(),held);assert.equal(await ledger(),before);
+ const visual={required:regions,views:captured,sha256:captured[0].sha256,phase,planSha256,sourceVersion,manifestSha256,nativeSha256,pairSha256,scope,plot,owners:sealed.owners,drawn:covered,uncovered:[],imageReviewPending:true,framesSha256:sha(await readFile(out(phase+'-frames.json'))),images:captured.map(v=>v.imageSha256),ledgerSha256:sha(before),banks:held.banks};
+ report[cold?'coldFrontage':'frontage']=visual;
+ visual.broadReview=verifyFreshBroadForgeActual(pre,{...report,frontage:visual},await readFile(out(captured[0].imageName)),sourceBytes);await write(phase+'-visual.json',visual);await guard('exterior');
+}
+try {
+  await installPrestigeShell({ origin, server, assets, report, launch });
+  assert.deepEqual(await page.evaluate(async () => [localStorage.length, (await indexedDB.databases()).length]), [0, 0]);
+  assert.ok(await recoverScopedSettlementFixture(page, { identity: scope, placement, paving, expected, name }));
+  console.log('BOOT',qualificationPhase,new Date().toISOString());await boot();
+  report.preset = await page.locator('#renderPreset').inputValue();
+  assert.equal(report.preset, 'balanced');
+  report.warmOwners = await owners();
+  const before = await ledger();
+  assert.deepEqual([outcomes(before, 'restock'), outcomes(before, 'action')], [[], []]);
+  report.installed = true;
+  await note('Installed exact workshop, road and owner banks with no prior deliveries or trades');
+  await exterior();
+  await guard('after-warm-exterior');
+
+ if(visualOnly){
+   report.retainedProfile=false;report.roleReplayed=false;
+   const raw=await ledger();assert.equal(raw,before);assert.deepEqual(await owners(),report.warmOwners);
+   assert.deepEqual(report.errors,[]);report.ledgerUnchanged={before:sha(before),after:sha(raw)};
+   await writeFile(out('visual-ledger.json'),raw);
+   await close('warm');report.verified=true;await note('Verified both exact fresh views with no service, transactions or Settings Save');
+ }else{
+throw Error("A only");
+ }
+} catch (error) {
+  if(error.coldHealthRefusal)report.healthRefusal=error.coldHealthRefusal;
+  report.failure = error.stack ?? String(error);
+  if (page && !page.isClosed()) {
+    report.failureState = await page.evaluate(([job, site]) => {
+      const t = window.__mythwroughtTest;
+      return { pose: t?.m5ObservedPose(), worker: t?.ordinaryVillageWorkday(job, site), observed: globalThis.workshopObservations,
+        venue: t?.ordinaryVillageAcceptance(site), status: document.querySelector('#status')?.textContent,
+        dialog: document.querySelector('dialog[open]')?.innerText };
+    }, [occupation, scope.site]).catch(() => null);
+    await page.screenshot({ path: out('failure.png'), timeout: 8000 }).catch(() => {});
+  }
+  throw error;
+} finally {
+  await context?.close().catch(() => {});
+  if (server.listening) await stop();
+  report.wallSeconds = Math.round(performance.now() - began) / 1000;
+  await write('report.json', report);
+}
+console.log(JSON.stringify({ canonicalId, verified: report.verified, reportSha256: sha(await readFile(out('report.json'))),
+  nativePairSha256: report.pairSha256, manifestSha256 }));
+

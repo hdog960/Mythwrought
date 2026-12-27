@@ -1,0 +1,172 @@
+{
+  "schema": "mythwrought.job-intake-candidate.v1",
+  "status": "verified-functional-job-candidate",
+  "canonicalId": "r3a:blacksmith:enchanted-forest:large:1",
+  "sourceVersion": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+  "producerId": "r3:blacksmith:enchanted-forest:large:1",
+  "sourceBlob": "e250a790ca87fbb6f231445069fd839a471858bf",
+  "sourcePath": "src/building-pool/roadmap-3a/legacy-blacksmiths.mjs",
+  "role": "blacksmith",
+  "class": "town",
+  "identity": {
+    "site": "civ:surface-v1:180:3:1",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    2752,
+    9,
+    1137
+  ],
+  "placementSha256": "6c8065ebb10909b7e2729017bfc973d57bcb822672443862a84cc5bd678ad4bd",
+  "pavingSha256": "117f15da12d3fa0815cabbb312985753eb16e080187ce678740560d87a6661d5",
+  "contractSha256": "92c9e2ad2cd56483749809bd6599f2a9245e4a51e23a2480859fae8ee529e244",
+  "nativeMilliseconds": 32405,
+  "actualWallSeconds": 150.983,
+  "actualStartedUtc": "2026-12-26T23:55:28.9686023Z",
+  "currentOwnerReview": {
+    "queueRevision": 1107,
+    "snapshotSha256": "147d3d63d3e9d97cebace6bd213a036ec300a5e527457bd19f2361305af03ab6",
+    "archiveSha256": "fdde17d34e7bda8dde934a74ed289369064aaf36e30cca25324b8272245ba2ed",
+    "geometrySha256": "cacce03e329c9d91599cdbed7e283cc83ef726e4fbc6ccc7877e53387989b831",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false,
+    "pairSha256": "f74cf2e663e03169e4104b43735cafc6ec15400c6c37c705c134a177d54d9688",
+    "contractSha256": "92c9e2ad2cd56483749809bd6599f2a9245e4a51e23a2480859fae8ee529e244",
+    "candidate": {
+      "owner": "r3a:blacksmith:enchanted-forest:large:1",
+      "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+      "seed": 180,
+      "site": "civ:surface-v1:180:3:1",
+      "origin": [
+        2752,
+        9,
+        1137
+      ],
+      "turns": 0,
+      "dimensions": [
+        25,
+        19,
+        25
+      ],
+      "road": [
+        [
+          2764,
+          6,
+          1166
+        ],
+        [
+          2765,
+          7,
+          1166
+        ],
+        [
+          2766,
+          7,
+          1166
+        ],
+        [
+          2767,
+          7,
+          1166
+        ],
+        [
+          2768,
+          8,
+          1166
+        ]
+      ],
+      "placementSha256": "6c8065ebb10909b7e2729017bfc973d57bcb822672443862a84cc5bd678ad4bd",
+      "pavingSha256": "117f15da12d3fa0815cabbb312985753eb16e080187ce678740560d87a6661d5"
+    }
+  },
+  "artifactPins": {
+    "pair": "f74cf2e663e03169e4104b43735cafc6ec15400c6c37c705c134a177d54d9688",
+    "native": "d05e21600a4837195740d5314c68f75d653608073bc80b2cbd9bbea2ee903108",
+    "manifest": "983cd58247add869d60fe77152b5eea16153af786656a17bf91a3935232983bf",
+    "witness": "7fecf1b8b33cae5ca303b084649ee5eb0d782762cf1916380faee6723f240b07",
+    "report": "e811041d106d28a0ede91daf85daeeb3257efa141417d7b230759793ad43a8fa",
+    "ledger": "a8a7c55e82bce50add882ee8e7ff9145265a212889af0f0e4a50c93dd90274cb",
+    "workday": "c69a2340bfac79aebc4b93a0a736e3454b4d9c7409190545002b40aa66118efe",
+    "coldAudit": "c01f2ccc3b1c26afea1a7d3e9dfd056edb3231dfee437ee6aa3d20c329165e27",
+    "front": "04b5a83163de19c2dbd07d80911c50ebdffc42324b17dd0a9b8ce0522d60434c",
+    "anvil": "78e3ae5b77fcf719ae8d4646cde238bbbf8058e19f7ad41bacaf40ea7be71cb8",
+    "coldAnvil": "e4069a3bb91662744ff204dc73cd7782ce3b71e2cd58f49a3acb30fd45a01da8",
+    "actorTrace": "dcece229219837a70857bcea2ca38bb128a811d953c41d3400e1b8100d2375ba",
+    "defenseTrace": "99cf49d2f7d8fad282331aa312f32deda4ef28a6c1094f7e13451f0af20dc55f",
+    "typedVerifier": "b5ecce5b5b46992e3601d58052b5e131c54af81e5d7a78f237ab590352e93816",
+    "gateVerifier": "dc1ec0bf01e492e5499ae2e3eaf3df968d6b81730570442778ed0e5acc1f527b"
+  },
+  "stock": {
+    "itemId": "artifice:material:flint-flake",
+    "policy": "adventure:ad6:enchanted-forest-blacksmith-large1-workday-v1",
+    "paidBuy": 120,
+    "paidSell": 80,
+    "foundingDeliveries": 2,
+    "quantity": 4,
+    "remaining": 4,
+    "wallet": 960
+  },
+  "renderer": {
+    "functionalVisualAccepted": true,
+    "fullCatalogVisualReady": false,
+    "reason": "Warm and cold anvil and Trade rendered clearly; front roof/façade visible, later sides need complementary catalog union."
+  },
+  "canonicalMerge": {
+    "patchPath": "forest-large-only-merge.patch",
+    "sha256": "68b432ff1d3914b5c4f0ce7d6008d99a6e1866b6addf35d1f8382d06898092dd",
+    "exactPassedSourceOnly": true,
+    "requiredBeforeQueueAdmission": true
+  },
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "independentPixelCredit": false,
+  "canonicalWrite": false,
+  "queueRowDraft": {
+    "id": "r3a:blacksmith:enchanted-forest:large:1",
+    "title": "Enchanted Forest Large Blacksmith01",
+    "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+    "eligibility": "job-verified",
+    "stage": "job-ready",
+    "verifiedReady": true,
+    "description": "Actual original blacksmith completed two grounded workdays, two real Flint Flake founding deliveries, paid buy 120/sell 80, normal Settings Save and separate stopped-origin cold exact same ledger/workday/roads. Exact private Prestige gate suspended unrelated random births, required NPC remained active. No invulnerability or stock bypass.",
+    "next": "Qualify a distinct second ordinary Forest Town site with actual original smith trade/restock, Settings Save and stopped-origin cold. Supplement first-site missing exterior side visual with visual-only grounded views; do not repeat valid A job work.",
+    "siteProspects": [
+      {
+        "seed": 180,
+        "region": [
+          3,
+          1
+        ],
+        "origin": [
+          2752,
+          9,
+          1137
+        ],
+        "turns": 0,
+        "state": "actual-native-installed-blacksmith-job-save-cold-pass",
+        "owner": "Pixel supervised by Dot",
+        "basis": "docs/developer-checkpoints/evidence/2026-12-26/pixel-forest-large-forge-job-ready/job-ready-receipt.json"
+      }
+    ],
+    "usagePauseIntervals": [],
+    "jobReadyEvidence": {
+      "integrationCommit": "ROOT_MUST_FILL_VERIFIED_NEW_COMMIT",
+      "sourceSeal": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+      "publishedUTC": "ROOT_MUST_FILL_VERIFIED_PUBLICATION",
+      "jobReportSha256": "e811041d106d28a0ede91daf85daeeb3257efa141417d7b230759793ad43a8fa",
+      "nativePairSha256": "f74cf2e663e03169e4104b43735cafc6ec15400c6c37c705c134a177d54d9688",
+      "manifestSha256": "983cd58247add869d60fe77152b5eea16153af786656a17bf91a3935232983bf",
+      "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/pixel-forest-large-forge-job-ready/job-ready-receipt.json",
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "independentPixelCredit": false,
+      "workSource": "Pixel family blacksmith supervised by Dot; actual first signed native workday/trades/Save/cold passed with authenticated local qualification spawn gate."
+    }
+  }
+}

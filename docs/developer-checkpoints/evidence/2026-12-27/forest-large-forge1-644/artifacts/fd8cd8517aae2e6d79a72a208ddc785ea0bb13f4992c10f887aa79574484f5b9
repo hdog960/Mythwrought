@@ -1,0 +1,230 @@
+{
+  "schema": "mythwrought.dot-forestforge-B-actual-review.v1",
+  "head": "3abd30503af65b10b3d0250ec1b2d7c34cf81112",
+  "base": "5069d41257cd6225f89fba2c5820bc7ac64776c8",
+  "revision": 1274,
+  "queueSha256": "46ba9481f0868ca48e794ee5bb1d5f9717d77d884d7493d4672b1c8015e9e991",
+  "claimsSha256": "4d5642ab0d17992726ddf8de3973ba176f49814088165c0fc8b20e5b6a40479a",
+  "ownerSha256": "8114317a2186043bd32402957399fda8443aa0ee4b1c149ef4ea211eb241bf56",
+  "checksumCounts": {
+    "B": 88,
+    "private": 40
+  },
+  "source": "r3a:blacksmith:enchanted-forest:large:1",
+  "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+  "rootReservationSha256": "e167edac19aaf80d948bdef71b8f45be384e930237c0dd2d94534e1de7adabd4",
+  "owner": {
+    "queueRevision": 1274,
+    "snapshotSha256": "4d5642ab0d17992726ddf8de3973ba176f49814088165c0fc8b20e5b6a40479a",
+    "archiveSha256": "8114317a2186043bd32402957399fda8443aa0ee4b1c149ef4ea211eb241bf56",
+    "geometrySha256": "04d27339eaed6c3e503c89757b8ef4d56987ec07c9193e736dda8d7b0318ee65",
+    "state": "owner-overlap",
+    "advanced": false,
+    "conflicts": [
+      {
+        "owner": "r3a:blacksmith:enchanted-forest:large:1",
+        "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+        "origin": [
+          -3390,
+          9,
+          332
+        ],
+        "turns": 0,
+        "reason": "road-road",
+        "at": [
+          -3380,
+          8,
+          361
+        ]
+      },
+      {
+        "owner": "r3a:blacksmith:enchanted-forest:large:1",
+        "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+        "origin": [
+          -3390,
+          9,
+          332
+        ],
+        "turns": 0,
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "roleVerified": {
+    "scope": {
+      "site": "civ:surface-v1:1775983142:-5:0",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r3a:blacksmith:enchanted-forest:large:1",
+      "sourceVersion": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+      "origin": [
+        -3390,
+        9,
+        332
+      ],
+      "turns": 0
+    },
+    "forged": 2,
+    "cycles": 2
+  },
+  "artifacts": {
+    "site": "civ:surface-v1:1775983142:-5:0",
+    "pair": "cb420b19d6a71042e248b5b441938e1a13587182945700ca6c025c877cb322ea",
+    "native": "536db4b1aecc8ff769c964ebe4c19655ed1bcbeecc7c604d274772028d1ce683",
+    "manifest": "8495a2fbfd3d93ec930cb0e3431f8458d56b2c52780548bc1c41b75af82ad544",
+    "report": "628a70df4d5da290a384561621e014ca148ffb1d9cf302bcdf16f14fd95622fc",
+    "walks": "10c1f8daab56546ef1f63287bbe54ba48dac0e3d460a5dae6f38f6ce9bb06510",
+    "actorTrace": "c1914b91bdfaa25464d1b5a508cde64bffd0b4de1a627a9b839e963b41d43267",
+    "firstDelivery": "27a7940aa5d5efdef125f76e71dd3cb8e7c244fe445dc24bb1484fd33c7ec8bc",
+    "paidLedger": "0d285570f2756f5604bc72918f2a08f4672529cef890579a538f27c5cc82b888",
+    "paid": "1600b41f4ce0f8cf97c91d382a1ce4d94ff3c0e6c0954866d135473407ef7629",
+    "settingsSave": "e5e002e9ed3487d22d2ad6bf58c01eb4eb95223ebb8a93d3dc6901a322a07d03",
+    "witness": "9314c982a0f9aaf0e9ba395ea9c0a524e3ebd52793bf93da3f76da35380b2359",
+    "ledger": "5a83dd0b6bd527d92075b6890452cb5b76eb6afd17ae3d8c393bd3c116ec64e1",
+    "workday": "d8e01277d0056272293ad0600e2f79e59c69453ec998ebf1beda8698edb0e8db",
+    "coldAudit": "e822db294d05cc9b112c1a1f16f98a2269dd3ee3de65094c89a37eeacf30ed7b",
+    "coldLedger": "5a83dd0b6bd527d92075b6890452cb5b76eb6afd17ae3d8c393bd3c116ec64e1",
+    "coldWorkday": "d8e01277d0056272293ad0600e2f79e59c69453ec998ebf1beda8698edb0e8db",
+    "front": "1402dd1188b9947165cb02fbbe9103f10f142273341150bdba7f4497653a38c6",
+    "complement": "6001b6d0fea380a74c1aea9a3254507d829a46425b8121ce6cd1688cd89e6839",
+    "coldFront": "625d3b8a56b5420afa8fdccb187da486913c6fb836ec013ea6fe6d0206887f00",
+    "coldComplement": "9fc5f703b298f8348204ab055be49fbc3a12439a2430e67229c119d2f7b1f724",
+    "anvil": "63eb290186cbe6a350a80dfddc4a97ffa0fa5f95c628bb309392116142384309",
+    "coldAnvil": "af162faf978a70e73bb75c3f62ab2cf39cd9184fb4fd1dc36bd467b5f1cb9c36"
+  },
+  "paths": {
+    "pair": "D:/MW-ForestForge-B-review-1274/ForestForge-private-stage-q1270/root/B-native.json.r3a-blacksmith-enchanted-forest-large-1.module.json",
+    "native": "D:/MW-ForestForge-B-review-1274/ForestForge-private-stage-q1270/root/B-native.json",
+    "manifest": "D:/MW-ForestForge-B-review-1274/ForestForge-private-stage-q1270/stage/nonblock-stage-assets.json",
+    "report": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/report.json",
+    "walks": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/walks.json",
+    "actorTrace": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/actor-trace.json",
+    "firstDelivery": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/first-delivery.json",
+    "paidLedger": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/paid-ledger.json",
+    "paid": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/paid.png",
+    "settingsSave": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/settings-save.png",
+    "witness": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/witness.json",
+    "ledger": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/ledger.json",
+    "workday": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/workday.json",
+    "coldAudit": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/cold-audit.json",
+    "coldLedger": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/ledger.json",
+    "coldWorkday": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/workday.json",
+    "front": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/front.png",
+    "complement": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/complement.png",
+    "coldFront": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/cold-front.png",
+    "coldComplement": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/cold-complement.png",
+    "anvil": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/anvil.png",
+    "coldAnvil": "D:/MW-ForestForge-B-review-1274/ForestForge-B-q1270/B/actual/cold-anvil.png"
+  },
+  "actualStrictFrames": [
+    {
+      "phase": "warm",
+      "seat": [
+        -3388,
+        9,
+        367
+      ],
+      "owners": 12,
+      "stable": [
+        98,
+        100,
+        101,
+        102
+      ],
+      "post": 116,
+      "imageSha256": "1402dd1188b9947165cb02fbbe9103f10f142273341150bdba7f4497653a38c6",
+      "fullPageSha256": "d430108cc2e1ae14c4629fac259acb62c48d7aba96bc9b69dff4289d53ba6463",
+      "dims": [
+        775,
+        597
+      ]
+    },
+    {
+      "phase": "warm",
+      "seat": [
+        -3355,
+        7,
+        354
+      ],
+      "owners": 12,
+      "stable": [
+        128,
+        129,
+        131,
+        132
+      ],
+      "post": 147,
+      "imageSha256": "6001b6d0fea380a74c1aea9a3254507d829a46425b8121ce6cd1688cd89e6839",
+      "fullPageSha256": "eba391ed85795a4612a1973b8c2c93946632641eb80e031f328a8b38b7858fb7",
+      "dims": [
+        775,
+        597
+      ]
+    },
+    {
+      "phase": "cold",
+      "seat": [
+        -3388,
+        9,
+        367
+      ],
+      "owners": 12,
+      "stable": [
+        79,
+        80,
+        81,
+        82
+      ],
+      "post": 98,
+      "imageSha256": "625d3b8a56b5420afa8fdccb187da486913c6fb836ec013ea6fe6d0206887f00",
+      "fullPageSha256": "85f155b8f8c746e2f393badc9ad4fda13286cd089fd03b9d154856179ad3c31f",
+      "dims": [
+        775,
+        597
+      ]
+    },
+    {
+      "phase": "cold",
+      "seat": [
+        -3355,
+        7,
+        354
+      ],
+      "owners": 12,
+      "stable": [
+        108,
+        109,
+        110,
+        111
+      ],
+      "post": 129,
+      "imageSha256": "9fc5f703b298f8348204ab055be49fbc3a12439a2430e67229c119d2f7b1f724",
+      "fullPageSha256": "e6f8c874b40c6faed5aa1b1ee0809265d1a7c700e1438ba40208c82fffff580a",
+      "dims": [
+        775,
+        597
+      ]
+    }
+  ],
+  "physicalPin": "9e7081b2da02cccea222b39a9a405bb8d9e77b41d7d09f23703df2e1221adc68",
+  "sourceRows": 2726,
+  "priorOfficial": 642,
+  "currentOfficial": 643,
+  "privateCandidateCount": 1,
+  "sourceClosureCompatible": true,
+  "actualRoleHealth100": true,
+  "directReview": {
+    "warmColdExterior": "accepted whole-source frames",
+    "actor": "visible Trade warm/cold; cold actor backdrop partly unloaded, not exterior credit",
+    "paid": "actual Trade confirmed",
+    "save": "normal Settings panel; semantic Save confirmed by report/offline"
+  },
+  "admitted": false,
+  "rootWriter": "reviewedFamilyForgeArtifacts; exact retained A receiver closure may need fresh pinned successor review, B current stock receiver closure exact"
+}
