@@ -9,7 +9,7 @@ import {openOrdinaryDesertProduction} from'../../src/civilization/ordinary-deser
 import {verifyMaterialWorkshopNative} from'./material-workshop-native.mjs';
 import {inspectSavedVillageStage} from'./village-plot-replay.mjs';
 import {sourceOwnerKeys} from'../../tests/helpers/civ-prestige-visual-views.mjs';
-import {materialBalancedShellPlan,balancedShellSight} from'./material-balanced-shell-plan.mjs';
+import {materialBalancedShellPlan,balancedShellSight,validateMaterialShellFramingPlan} from'./material-balanced-shell-plan.mjs';
 import {validateShopWarmExteriorSeats,captureShopWarmExterior} from'./shop-warm-exterior-plan.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.stringify(v)),hex=/^[a-f0-9]{64}$/,vec=(v,int=false)=>Array.isArray(v)&&v.length===3&&v.every(int?Number.isSafeInteger:Number.isFinite);
 export const MATERIAL_EXTERIOR_VIEWPORT=Object.freeze({width:932,height:520});
@@ -33,7 +33,7 @@ export function validateMaterialWarmExteriorPlan(plan,input){
  const [x,y,z]=plot.origin,rows=originalModuleStaticPlacements(blueprint,plot.sourceVersion).map(p=>({...p,at:p.at.map((n,i)=>n+plot.origin[i])})),owners=sourceOwnerKeys(rows),covered=new Set(),labels=new Set();
  assert.deepEqual(plan.owners,owners);assert.deepEqual(plan.uncovered,[]);assert(plan.views?.length>0&&plan.views.length<=6);
  for(const v of plan.views){assert(typeof v.label==='string'&&v.label&&!labels.has(v.label)&&vec(v.seat,true)&&vec(v.target));labels.add(v.label);assert(v.seat[0]<x||v.seat[0]>=x+row.extents.x||v.seat[2]<z||v.seat[2]>=z+row.extents.z,'Exterior seat inside exact source');assert(v.countable?.length>0&&new Set(v.countable).size===v.countable.length&&v.countable.every(k=>owners.includes(k)));for(const k of v.countable)covered.add(k);}
- assert(owners.every(k=>covered.has(k)),'Incomplete predicted source owner union');if(plan.complementaryShellFraming!==undefined){assert(Array.isArray(plan.complementaryShellFraming)&&plan.complementaryShellFraming.length===plan.views.length);for(const v of plan.views){const framing=plan.complementaryShellFraming.find(x=>x.label===v.label);assert(framing&&balancedShellSight(framing.sight)&&JSON.stringify(framing.sight)===JSON.stringify(v.sight),'Unbalanced source framing');}}return {plan,rows,owners};
+ assert(owners.every(k=>covered.has(k)),'Incomplete predicted source owner union');validateMaterialShellFramingPlan(plan);return {plan,rows,owners};
 }
 export async function prepareMaterialWarmExteriorPlan(sourceBytes,pairBytes,nativeBytes,manifestBytes,{catalog}={}){
  const blueprint=JSON.parse(sourceBytes),manifest=JSON.parse(manifestBytes),{paving}=JSON.parse(pairBytes),{scope,plot,nativeSha256,pairSha256}=verifyMaterialWorkshopNative(nativeBytes,pairBytes);assert(manifest.assets['./']&&sha(sourceBytes)===plot.sourceVersion);

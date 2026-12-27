@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {openCanonicalEvidenceBank} from '../tools/civilization/compact-canonical-evidence.mjs';
+import {verifyReviewedMaterialHistoricalPartners} from '../tools/civilization/reviewed-material-historical-partner.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url)),d=path.join(root,'docs/developer-checkpoints/evidence/2026-12-27/forest-large-mining-597'),p=path.join(d,'artifact-index.json'),r=JSON.parse(fs.readFileSync(path.join(d,'review.json'))),sha=b=>createHash('sha256').update(b).digest('hex'),localDirectory=path.join(d,'artifacts');
+test('canonical compact evidence resolves each exact original artifact and stock proof',async()=>{const readArtifact=openCanonicalEvidenceBank({root,indexPath:p,expectedIndexSha256:r.artifactIndexSha256,localDirectory});const index=JSON.parse(fs.readFileSync(p));assert.equal(index.counts.total,1271);for(const h of [...Object.keys(index.refs),...index.local])assert.equal(sha(readArtifact(h)),h);const pins=await verifyReviewedMaterialHistoricalPartners({entry:r.entry,sites:r.sites,proofs:r.materialHistoricalPartnerProofs,readArtifact});assert.equal(pins.length,54);assert.throws(()=>readArtifact('0'.repeat(64)),/Unreferenced/);});
+test('wrong index pin and even re-pinned wrong canonical path refuse',()=>{assert.throws(()=>openCanonicalEvidenceBank({root,indexPath:p,expectedIndexSha256:'0'.repeat(64),localDirectory}),/index changed/);const ix=JSON.parse(fs.readFileSync(p)),k=Object.keys(ix.refs)[0];ix.refs[k].path=ix.refs[k].path.replace('/artifacts/','/forged/artifacts/');const temp=fs.mkdtempSync(path.join(os.tmpdir(),'mw-evidence-negative-')),f=path.join(temp,'index.json');fs.writeFileSync(f,JSON.stringify(ix));assert.throws(()=>openCanonicalEvidenceBank({root,indexPath:f,expectedIndexSha256:sha(fs.readFileSync(f)),localDirectory}),/wrong prior artifact/);fs.unlinkSync(f);fs.rmdirSync(temp);});
