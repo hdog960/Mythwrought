@@ -197,5 +197,38 @@ export const laterLayoutForgeCandidates=Object.freeze([
     "stockSpace": "rear",
     "anvilSpace": "east-bay",
     "stockPolicyRevision": "adventure:ad6:enchanted-forest-blacksmith-large4-workday-v1"
+  },
+  {
+    "canonicalId": "r3:blacksmith:mountain:medium:5",
+    "producerId": "r3a:blacksmith:mountain:medium:5",
+    "sourceVersion": "8dc805592252cd5ce83103505442791a1cafa2a26670f92070a22e3651d151f4",
+    "biome": "mountain",
+    "size": "medium",
+    "classification": "village",
+    "turns": 0,
+    "entrance": [
+      18,
+      2,
+      39
+    ],
+    "placementContractSha256": "86cc7fda013eb2dd2f5af8459e60f7045d54ba5fc13a74b413c2d0c4c3f42dc1",
+    "layout": "cold-fifth",
+    "fingerprint": "efd021d0",
+    "anvil": [
+      33,
+      2,
+      34
+    ],
+    "hearth": [
+      4,
+      2,
+      15
+    ],
+    "anvilName": "cold hammer station",
+    "hearthName": "cold firebox and open smoke-shaft, NOT a working furnace",
+    "workSpace": "nave-front",
+    "stockSpace": "nave-rear",
+    "anvilSpace": "east-open-court",
+    "stockPolicyRevision": "adventure:ad6:mountain-blacksmith-medium5-workday-v1"
   }
 ].map(row=>Object.freeze({...row,entrance:Object.freeze(row.entrance)})));

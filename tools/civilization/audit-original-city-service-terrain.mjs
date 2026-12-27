@@ -8,6 +8,7 @@ import {ownerFileOptions,nativeOwnerGeometry} from './prestige-owner-claims.mjs'
 import { bankFixtureVariant, bankApproachLength, bankHillSource, bankPlacement, expandedLedgerBank } from '../../src/civilization/bank-source.mjs';
 import { bankClerkSources, inspectBankClerk } from '../../src/civilization/original-bank.mjs';
 import { freshModuleRoofScreen } from './fresh-module-roof-screen.mjs';
+import {protectedHillContacts} from './protected-hill-contacts.mjs';
 import {createHillRefusalIndex,rankOrdinaryHillParcels} from './rank-ordinary-hill-parcels.mjs';
 import { isAlternateMasonId, matchesMasonSource } from '../../src/civilization/stonemason-identities.mjs';
 import { stonemasons } from '../../src/civilization/original-stonemasons.mjs';
@@ -1400,6 +1401,7 @@ for (const canonicalId of ids) {
     hillSurvey.parcels=parcels.length;
     if(ranked)hillSurvey.rank={candidates:ranked.candidates,refusals:ranked.refusals};
     const excluded=ranked&&createHillRefusalIndex(site.biome);
+    const protectedContacts=ranked&&protectedHillContacts({world,site,contract,current,outsideSearch,reservedAt});
     for(const parcel of parcels){
       const {center,turns:rankedTurn}=parcel;
       if(!current())break;
@@ -1416,9 +1418,10 @@ for (const canonicalId of ids) {
         if(!selection){institutionHillRefusals.push({pose:{origin:[x0,ground.topY+1,z0],turns},reason:'no-authorized-bearing-base'});continue;}
         const pose={origin:[x0,selection.baseY,z0],turns},held=promising.length;
         const repeated=probes=>{
-          const held=excluded?.blocked(pose,contract.dimensions,probes);
+          const held=excluded?.blocked(pose,contract.dimensions,probes) ??
+            (probes === undefined ? protectedContacts?.blocked(pose) : undefined);
           if(!held)return false;
-          institutionHillRefusals.push({pose,reason:held.reason,at:held.at,reused:true});
+          institutionHillRefusals.push({pose,reason:held.reason,at:held.at,reused:true,...(held.probe&&{probe:held.probe})});
           return true;
         };
         if(repeated())continue;
@@ -1445,6 +1448,7 @@ for (const canonicalId of ids) {
         const merchant=villageGeneralStoreProbe&&!bakerySource&&!reviewedButcher&&!isRegisteredTownPetShop(generalSource)&&generalSource?.biome==="temperate"; const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:!merchant});
         if(!proof.ok){
           excluded?.remember(proof,pose,probes);
+          protectedContacts?.remember(proof,pose,probes);
           institutionHillRefusals.push({pose,reason:proof.reason,at:proof.at,owner:hillRefusalOwner(world,proof.at)});
           continue;
         }

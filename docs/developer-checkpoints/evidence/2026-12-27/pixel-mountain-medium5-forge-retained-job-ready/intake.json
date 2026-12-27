@@ -1,0 +1,432 @@
+{
+  "schema": "pixel-real-installed-job-intake-retained-v1",
+  "candidateOnly": true,
+  "admitted": false,
+  "canonicalId": "r3:blacksmith:mountain:medium:5",
+  "sourceVersion": "8dc805592252cd5ce83103505442791a1cafa2a26670f92070a22e3651d151f4",
+  "placementContractSha256": "86cc7fda013eb2dd2f5af8459e60f7045d54ba5fc13a74b413c2d0c4c3f42dc1",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-2:1",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:blacksmith:mountain:medium:5",
+    "sourceVersion": "8dc805592252cd5ce83103505442791a1cafa2a26670f92070a22e3651d151f4",
+    "origin": [
+      -1179,
+      16,
+      1212
+    ],
+    "turns": 0
+  },
+  "jobReadyPendingCanonicalReview": true,
+  "exteriorReviewPending": true,
+  "exteriorReviewReason": "Root accepted broad source views for pool only; preserve exact complete 25-owner raw visual union, no role replay.",
+  "ownerRevision": 1149,
+  "ownerGeometry": "fe5dc572fa6ecd1d51fc7aa078c693722ce4b8320fb77c15f234592df9bb7e63",
+  "elapsedSeconds": 322.182,
+  "priorActiveSeconds": 184.064,
+  "resumedActiveSeconds": 138.11800000000002,
+  "otherPreRoleActualSeconds": 59.524999999999984,
+  "allActualActiveSeconds": 381.707,
+  "workdays": 2,
+  "deliveries": 2,
+  "paid": [
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "feb542e4-55e2-4ee8-907a-086f7f326cf8",
+      "quoteId": "feb542e4-55e2-4ee8-907a-086f7f326cf8",
+      "merchantId": "r3:blacksmith:mountain:medium:5",
+      "itemId": "artifice:material:flint-flake",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "5199b55b-7a21-4754-9db7-b3cf98f4bf91",
+      "quoteId": "5199b55b-7a21-4754-9db7-b3cf98f4bf91",
+      "merchantId": "r3:blacksmith:mountain:medium:5",
+      "itemId": "artifice:material:flint-flake",
+      "side": "sell",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 80
+    }
+  ],
+  "normalSave": "World edits verified and saved",
+  "offline": true,
+  "retainedProof": {
+    "priorReport": "f15e7875baecaaa66731257af0ccf161a77721131cd7391a0e083cf8d7186093",
+    "retainedManifest": "a0e89ce13df2619eca42f5e40d16937aded138b4838266a74c83e8fcc9234dce",
+    "resumedLedger": "1ed0e2cb352e8040865bed808edc0662c60611a08a53e31e0c2b5da460b2f678",
+    "resumedWorkday": "6363800a2a6d8813929948cf880edb27fb2708441a2cc3af49a334d74e6210bc"
+  },
+  "naturalCommerce": {
+    "firstDelivery": {
+      "revision": 4,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "civ:commerce:restock",
+        "attemptId": "supply:1:restock",
+        "expectedRevision": 3,
+        "sourceRevision": "0",
+        "evidence": "1"
+      },
+      "claim": "supply:1:restock",
+      "outcome": {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3:blacksmith:mountain:medium:5",
+        "itemId": "artifice:material:flint-flake",
+        "cycle": 1,
+        "quantity": 2,
+        "recipeId": "artifice:recipe:flint-flake",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    "account": {
+      "wallet": 1000,
+      "funds": 1000,
+      "stock": 2,
+      "revision": 1,
+      "lastSupplyCycle": 1
+    }
+  },
+  "qualification": {
+    "initialWarm": true,
+    "resumedWarm": true,
+    "cold": true,
+    "snapshots": 957,
+    "requiredCycles": 2,
+    "paid": 2,
+    "defenseTraceSha256": "041c2d3c871430732449b94e55a371803005c4f7938fe63029f023294f867af0"
+  },
+  "guardedSteps": [
+    6,
+    16,
+    1,
+    15,
+    6,
+    6,
+    16
+  ],
+  "guardedFrames": [
+    85,
+    227,
+    13,
+    213,
+    86,
+    85,
+    227
+  ],
+  "guardPauseMs": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "artifacts": {
+    "source": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\r3-blacksmith-mountain-medium-5-inactive-source.json",
+      "sha256": "8dc805592252cd5ce83103505442791a1cafa2a26670f92070a22e3651d151f4",
+      "archiveName": "source.json"
+    },
+    "contract": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\r3-blacksmith-mountain-medium-5-contract.json",
+      "sha256": "d36bbe21be071a5edc0a36fc8d97084f5636199b7756d7b69ea90aa73a981bb2",
+      "archiveName": "contract.json"
+    },
+    "native": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-native-b-corner-1126.json",
+      "sha256": "6fa94c0e15d801063b90188015e03a996e58aedcba66407ebfb0dfe7dfda2798",
+      "archiveName": "native.json"
+    },
+    "pair": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-native-b-corner-1126.json.r3-blacksmith-mountain-medium-5.module.json",
+      "sha256": "4432ba0b3afa9c19e0ae8ed7c4d1784984bb7dee899cf27b95ab1c3a9fa0833d",
+      "archiveName": "pair.json"
+    },
+    "owner": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-native-b-corner-1126-owner-recheck-1149.json",
+      "sha256": "35c45e7d65c40607ca4b7687f0d2e5d6cbd9f9287234f900dc1a09642e7d6530",
+      "archiveName": "owner.json"
+    },
+    "mounted": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-native-b-corner-1126-mounted-smith.json",
+      "sha256": "27b721073ffb022ba47f667a7b70662a08ed9ad54c9dbfce64837140e36c6988",
+      "archiveName": "mounted.json"
+    },
+    "dynamicPlan": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-native-b-corner-1126-dynamic-two-seat-plans.json",
+      "sha256": "eb2b55fd280bfbb01d811bb27f7ac90dc6fdbb43d4cd622e9e929ade488be903",
+      "archiveName": "dynamicPlan.json"
+    },
+    "manifest": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\private-manifest-1130.json",
+      "sha256": "2f127a8de5f9c6721dfd23c797f1b42e0e617eba42f69ab24721ae1c69fd986d",
+      "archiveName": "manifest.json"
+    },
+    "runner": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-runner-1149.mjs",
+      "sha256": "56596ce7867723d5a31ab1dcb3ff1f4c195ae255d32c4ca54aba6b5c636d864e",
+      "archiveName": "runner.mjs"
+    },
+    "dispatchPlan": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-dispatch-plan-1149.json",
+      "sha256": "d4602a00d74352b9afe3125ccb9e8e46b0abdbe9841e409b5d47c0aa6d1b1264",
+      "archiveName": "dispatchPlan.json"
+    },
+    "preflight": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-preflight-1149.txt",
+      "sha256": "92cac6bcab5c37c200dbc2f2efed94ab61df5f7fc74d7e1c89fba0fc8a24fc91",
+      "archiveName": "preflight.txt"
+    },
+    "closure": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-closure-1149.txt",
+      "sha256": "8e11d9b6b9c5cebf3877bdf38d18b9f1dd9b69df084a2c65efe9d34760c2e521",
+      "archiveName": "closure.txt"
+    },
+    "actualStart": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149-started-utc.txt",
+      "sha256": "a873471310b25c12dd26b59f05b7528940f1494ab78251c101db2797b86d85c7",
+      "archiveName": "actualStart.txt"
+    },
+    "priorStart": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-home-first-actual-1130-started-utc.txt",
+      "sha256": "2bec2235dd8aadd6a42b5af8c95c31e8454f9abc756bf611eab9c245abb377aa",
+      "archiveName": "priorStart.txt"
+    },
+    "priorReport": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-home-first-actual-1130\\report.json",
+      "sha256": "f15e7875baecaaa66731257af0ccf161a77721131cd7391a0e083cf8d7186093",
+      "archiveName": "priorReport.json"
+    },
+    "initialFailedReport": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-actual-1130\\report.json",
+      "sha256": "c66b6f96ba2a56a4593d4418635280eaf274780480d1deed4c4c35362d57c109",
+      "archiveName": "initialFailedReport.json"
+    },
+    "retainedValidationFailedReport": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-actual-1148\\report.json",
+      "sha256": "e28475c7546518f1b97532244441d7bbf9115962097b2c8079bde8350412b76e",
+      "archiveName": "retainedValidationFailedReport.json"
+    },
+    "retainedManifest": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-custody-1148.json",
+      "sha256": "a0e89ce13df2619eca42f5e40d16937aded138b4838266a74c83e8fcc9234dce",
+      "archiveName": "retainedManifest.json"
+    },
+    "entryReference": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-entry-exact-reference-1148.json",
+      "sha256": "39e5a9bb183293febb0284d8e4f851169bdcc0ca023c64e80f2f543da2a298a6",
+      "archiveName": "entryReference.json"
+    },
+    "validator": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\forge-retained-unpaid-ledger.mjs",
+      "sha256": "a9b6cc4cd6b4f7a30c5f82017587916f155311ebbc5f1643a5878480bcdbe851",
+      "archiveName": "validator.mjs"
+    },
+    "validatorTest": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\forge-retained-natural-ledger-1149.test.mjs",
+      "sha256": "b2b9403e21270062c994f2bb55d557f78ec89a8da26820309a4445d9a88fb029",
+      "archiveName": "validatorTest.mjs"
+    },
+    "typedVerifier": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\verify-mountain-medium5-retained-unpaid-job.mjs",
+      "sha256": "90aac2fb8559c298aa007f0a84a36110a1992884316bef5eaa99017abf917d71",
+      "archiveName": "typedVerifier.mjs"
+    },
+    "stockVerifier": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\tools\\civilization\\reviewed-registered-small-forge-unpaid-resume-job.mjs",
+      "sha256": "471743bf504a2e98d4602280c49bcd5509177da1576f8ddedca0948100306c2a",
+      "archiveName": "stockVerifier.mjs"
+    },
+    "custodyVerifier": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\forge-retained-unpaid-custody-verifier.mjs",
+      "sha256": "a4d9a6d964c8b99164a53413c66ec94b187f3ecc2946b5f9fabdec33a9e2130b",
+      "archiveName": "custodyVerifier.mjs"
+    },
+    "gateVerifier": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\verify-forge-retained-qualification-gate.mjs",
+      "sha256": "dc721dcee8667c8876261d66bf6d45814cc56d533c8f617df1aa9ba12e2bc578",
+      "archiveName": "gateVerifier.mjs"
+    },
+    "visualVerifier": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\verify-forge-complete-visual-union.mjs",
+      "sha256": "d7c3abd50ad72d8ac15b0f8531c59652c248a5f829570b0ef64558be921f5837",
+      "archiveName": "visualVerifier.mjs"
+    },
+    "candidatePatch": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-intake\\mountain-medium5-only-1149.patch",
+      "sha256": "0bc979e7ab7c1296d2b4d20aadb8b59ae127be1eef828f95a8b5958097fe8e4d",
+      "archiveName": "candidatePatch.patch"
+    },
+    "report": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\report.json",
+      "sha256": "049868b0d338f795945c4f6c88e45c1a797c244aff4c8092a42014d2efc90386",
+      "archiveName": "report.json"
+    },
+    "ledger": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\ledger.json",
+      "sha256": "e5a71400d4562a018c85368b59b4d2b66808240c3e8214b2742f70e1f279aea3",
+      "archiveName": "ledger.json"
+    },
+    "workday": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\workday.json",
+      "sha256": "016aeea308546e8602fde2ab490b5bb633e50787e713157dd2343d7ae3868319",
+      "archiveName": "workday.json"
+    },
+    "cold-audit": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\cold-audit.json",
+      "sha256": "7deb4aeb30a1f32e07b94a5d7a961bf8cbb84e2c91419f6e4752c7843e2fd659",
+      "archiveName": "cold-audit.json"
+    },
+    "witness": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\witness.json",
+      "sha256": "cfc115fe55d2606e9f6b7dbae0a48c01cf9d0ed6aadc01116c658a44ce44c1a5",
+      "archiveName": "witness.json"
+    },
+    "front": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\front.png",
+      "sha256": "16c8b9c065a20555a90fe76d1ffb0fa46380c8f8fe47c2a27505b2b03331e772",
+      "archiveName": "front.png"
+    },
+    "front-0-0": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\front-0-0.png",
+      "sha256": "16c8b9c065a20555a90fe76d1ffb0fa46380c8f8fe47c2a27505b2b03331e772",
+      "archiveName": "front-0-0.png"
+    },
+    "front-0-1": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\front-0-1.png",
+      "sha256": "7d01888e78d5e264a0627593877e565c10af4d172cf16351ef05115d70cdba0b",
+      "archiveName": "front-0-1.png"
+    },
+    "balanced-exterior-0": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\balanced-exterior-0.png",
+      "sha256": "11ac9680cc07bedfe689329b8e1f18e2ac08c0c3c2dd26817c65374e1ba65208",
+      "archiveName": "balanced-exterior-0.png"
+    },
+    "balanced-exterior-1": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\balanced-exterior-1.png",
+      "sha256": "3a6a4fd673fdc2347721e804caf36b5277ef32883dfea7973fcb546afdb210dc",
+      "archiveName": "balanced-exterior-1.png"
+    },
+    "anvil": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\anvil.png",
+      "sha256": "e0318ed5d11b44ab10d2294a0a66dcbc6463cfd1e5628e6f4f591276c0dbbb5f",
+      "archiveName": "anvil.png"
+    },
+    "cold-anvil": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\cold-anvil.png",
+      "sha256": "96a8bb10534059d86f0def503a4f65b4bc48b50864c267ff295a844a86df2b17",
+      "archiveName": "cold-anvil.png"
+    },
+    "resumed-ledger-before-any-action": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\resumed-ledger-before-any-action.json",
+      "sha256": "1ed0e2cb352e8040865bed808edc0662c60611a08a53e31e0c2b5da460b2f678",
+      "archiveName": "resumed-ledger-before-any-action.json"
+    },
+    "resumed-workday-before-any-action": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\resumed-workday-before-any-action.json",
+      "sha256": "6363800a2a6d8813929948cf880edb27fb2708441a2cc3af49a334d74e6210bc",
+      "archiveName": "resumed-workday-before-any-action.json"
+    },
+    "resumed-entry-walk": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\resumed-entry-walk.json",
+      "sha256": "fc26c5527a889a70dcd2c7a7b4f40b665c54b3489b4be4b023ed64c71c22cf9d",
+      "archiveName": "resumed-entry-walk.json"
+    },
+    "actor-trace": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\actor-trace.json",
+      "sha256": "6b62bbd18ae7aaf0bf2ce2a15db95267cca5ea67fba53729d40087821749c62e",
+      "archiveName": "actor-trace.json"
+    },
+    "defense-trace": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\defense-trace.json",
+      "sha256": "041c2d3c871430732449b94e55a371803005c4f7938fe63029f023294f867af0",
+      "archiveName": "defense-trace.json"
+    },
+    "guarded-walks": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\guarded-walks.json",
+      "sha256": "505c38326e9bd9a1cc1a37465c5380e809fef20907965d17d11232fc0dd8280f",
+      "archiveName": "guarded-walks.json"
+    },
+    "typed-town-retained-job-verification": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\typed-town-retained-job-verification.json",
+      "sha256": "ae8f5a69a4a4413a2fdd5a17f6f97a2a92a7c3d55352e5847c92f91bd73d3227",
+      "archiveName": "typed-town-retained-job-verification.json"
+    },
+    "qualification-gate-verification": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\qualification-gate-verification.json",
+      "sha256": "b63854ebb54d55dd98c9d8d7f0ff1c4f293e929b9292c092550703cdbff2ced7",
+      "archiveName": "qualification-gate-verification.json"
+    },
+    "strict-visual-union-verified": {
+      "path": "D:\\Mythwrought-Local-Workforce-DOT\\pixel-forge-mountain-medium5-1129\\mountain-medium5-retained-natural-actual-1149\\strict-visual-union-verified.json",
+      "sha256": "681056e0e12043b7e4044e612828e21a5e8b056bea8b63d101fd448a83c138e7",
+      "archiveName": "strict-visual-union-verified.json"
+    }
+  },
+  "archiveMap": {
+    "source": "source.json",
+    "contract": "contract.json",
+    "native": "native.json",
+    "pair": "pair.json",
+    "owner": "owner.json",
+    "mounted": "mounted.json",
+    "dynamicPlan": "dynamicPlan.json",
+    "manifest": "manifest.json",
+    "runner": "runner.mjs",
+    "dispatchPlan": "dispatchPlan.json",
+    "preflight": "preflight.txt",
+    "closure": "closure.txt",
+    "actualStart": "actualStart.txt",
+    "priorStart": "priorStart.txt",
+    "priorReport": "priorReport.json",
+    "initialFailedReport": "initialFailedReport.json",
+    "retainedValidationFailedReport": "retainedValidationFailedReport.json",
+    "retainedManifest": "retainedManifest.json",
+    "entryReference": "entryReference.json",
+    "validator": "validator.mjs",
+    "validatorTest": "validatorTest.mjs",
+    "typedVerifier": "typedVerifier.mjs",
+    "stockVerifier": "stockVerifier.mjs",
+    "custodyVerifier": "custodyVerifier.mjs",
+    "gateVerifier": "gateVerifier.mjs",
+    "visualVerifier": "visualVerifier.mjs",
+    "candidatePatch": "candidatePatch.patch",
+    "report": "report.json",
+    "ledger": "ledger.json",
+    "workday": "workday.json",
+    "cold-audit": "cold-audit.json",
+    "witness": "witness.json",
+    "front": "front.png",
+    "front-0-0": "front-0-0.png",
+    "front-0-1": "front-0-1.png",
+    "balanced-exterior-0": "balanced-exterior-0.png",
+    "balanced-exterior-1": "balanced-exterior-1.png",
+    "anvil": "anvil.png",
+    "cold-anvil": "cold-anvil.png",
+    "resumed-ledger-before-any-action": "resumed-ledger-before-any-action.json",
+    "resumed-workday-before-any-action": "resumed-workday-before-any-action.json",
+    "resumed-entry-walk": "resumed-entry-walk.json",
+    "actor-trace": "actor-trace.json",
+    "defense-trace": "defense-trace.json",
+    "guarded-walks": "guarded-walks.json",
+    "typed-town-retained-job-verification": "typed-town-retained-job-verification.json",
+    "qualification-gate-verification": "qualification-gate-verification.json",
+    "strict-visual-union-verified": "strict-visual-union-verified.json"
+  },
+  "patchSha256": "0bc979e7ab7c1296d2b4d20aadb8b59ae127be1eef828f95a8b5958097fe8e4d",
+  "correctionFreeCredit": false
+}
