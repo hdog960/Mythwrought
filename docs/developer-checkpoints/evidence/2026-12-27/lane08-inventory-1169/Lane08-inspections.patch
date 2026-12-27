@@ -1,0 +1,1242 @@
+diff --git a/src/civilization/desert-village-workplaces.mjs b/src/civilization/desert-village-workplaces.mjs
+index 2486f3b0d963e2dd9a25df83577309a78857c296..8957a9807646cdde6e4e127ae7949b033c320de8 100644
+--- a/src/civilization/desert-village-workplaces.mjs
++++ b/src/civilization/desert-village-workplaces.mjs
+@@ -10,6 +10,7 @@ import { findRoute } from '../mobs/navigation.mjs';
+ import { createWorldQuery } from '../mobs/world-query.mjs';
+ import { waterImmersion } from '../physics.mjs';
+ import { sectionChunkRadius } from '../depth.mjs';
++import { inventoryInspectionFor } from './original-inventory-inspection.mjs';
+ import { seedSortingFor } from './original-seed-sorting.mjs';
+ import { BLOCK, chunkCoord, collides } from '../voxel.mjs';
+ import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
+@@ -138,8 +139,9 @@ export async function openVillageWorkplaces(ports, { scope, placement, placement
+   const active = await Promise.all(inspectVillageWorkplaces(world, plots, contracts).map(async ({ contract, route, publicCell }) => {
+     const { key, displayName, occupation, intents, building, publicShift, canonicalId, sourceVersion } = contract;
+     const id = scope.site + ':' + key + ':' + occupation;
+-    const sorting = seedSortingFor(contract) === contract;
+-    const tracksCycles = sorting || occupation === 'barn-worker' || contract.stall !== undefined || contract.stockPolicyRevision !== undefined;
++    const inspecting = inventoryInspectionFor(contract) === contract;
++    const hostedVisit = seedSortingFor(contract) === contract || inspecting;
++    const tracksCycles = hostedVisit || occupation === 'barn-worker' || contract.stall !== undefined || contract.stockPolicyRevision !== undefined;
+     const station = route.at(-1);
+     const publicStation = publicShift === 0 ? station : route[0];
+     let checkedRevision = revision(), clear = true;
+@@ -160,7 +162,7 @@ export async function openVillageWorkplaces(ports, { scope, placement, placement
+     })?.read();
+     // A long greenhouse can extend past the player's surface window. Keep the
+     // stock clock there, but a distant worker can never confirm a handoff.
+-    const distant = sorting && route.some(point => [0, 2].some(axis =>
++    const distant = hostedVisit && route.some(point => [0, 2].some(axis =>
+       Math.abs(chunkCoord(point[axis]) - chunkCoord(publicCell[axis])) > sectionChunkRadius(0, 0)));
+     const registration = openWorkplaceCitizen({ ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB),
+       scope: ownerScope, placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference,
+@@ -168,7 +170,10 @@ export async function openVillageWorkplaces(ports, { scope, placement, placement
+       workplace: scope.site + ':' + key,
+       biome, appearance: contract.appearance ?? appearance, displayName, participates: routeClear, trackCycles: tracksCycles,
+       ...(distant && { continueUnloaded: true }),
+-      ...(sorting && { visitorHandoff: { canonicalId, sourceVersion, point: publicCell, observe: () =>
++      ...(hostedVisit && { visitorHandoff: { canonicalId, sourceVersion, point: publicCell,
++        ...(inspecting && { inspection: { kind: contract.recordKind,
++          tables: contract.inspectionStations.map(s => contract.fixtures[s.fixture].at) } }),
++        observe: () =>
+         ports.canTrade?.() === true ? observe() : null } }),
+       serviceShift: publicShift, servesAtStation: () => ports.canTrade?.() === true && Boolean(readPublic()) &&
+         (!tracksCycles || (citizen.readCompletedCycles() ?? 0) > (citizen.readHandoff?.()?.cycle ?? 0)),
+@@ -185,7 +190,7 @@ export async function openVillageWorkplaces(ports, { scope, placement, placement
+       const status = readCitizen(id), actor = status?.actor;
+       if (!routeClear() || status?.registrationRevision !== citizen.registrationRevision ||
+           status.placementRevision !== citizen.placementRevision || status.intent !== intents.rest[publicShift] ||
+-          actor?.grounded !== true || (sorting && !['active', 'idle'].includes(actor.state)) || Math.abs(actor.position[1] - publicStation[1]) > .025 ||
++          actor?.grounded !== true || (hostedVisit && !['active', 'idle'].includes(actor.state)) || Math.abs(actor.position[1] - publicStation[1]) > .025 ||
+           Math.hypot(actor.position[0] - publicStation[0], actor.position[2] - publicStation[2]) > .18) return null;
+       return readPublic() ?? null;
+     } : null;
+diff --git a/src/civilization/ordinary-desert-village.mjs b/src/civilization/ordinary-desert-village.mjs
+index 9ca179e95d510ccbe25ad860eab37326dc540533..dcba2b4df64a0c48e19b0d3ce84df76b0451c9dc 100644
+--- a/src/civilization/ordinary-desert-village.mjs
++++ b/src/civilization/ordinary-desert-village.mjs
+@@ -23,6 +23,7 @@ import { isExactElderwillowPlot, ordinaryForestSettlementBaths, originalForestBa
+ import { authorizesElderwillowTownService } from './elderwillow-town-capability.mjs';
+ import { admittedForestLumberyardPlot, forestLumberyardTrade, forestLumberyardWorkday, isExactForestLumberyardPlot,
+   openForestLumberyardCommerce } from './original-forest-lumberyard.mjs';
++import { inventoryInspectionFor } from './original-inventory-inspection.mjs';
+ import { seedSortingFor } from './original-seed-sorting.mjs';
+ import { originalRegionalGrainBarns, originalTownGrainBarns } from './original-grain-barns.mjs';
+ import {petShopSources} from './original-pet-shops.mjs';
+@@ -199,13 +200,13 @@ async function attachRegisteredTownStable(ports,scope,{catalog,readCatalog,roads
+   if(!settlement)return Object.freeze({site:scope.site,citizens:[],isCurrent,readAnimalShelter,isTradeAvailable:()=>false});
+   return Object.freeze(Object.defineProperties({}, {...Object.getOwnPropertyDescriptors(settlement),readAnimalShelter:{enumerable:true,value:readAnimalShelter}}));
+ }
+-// Share the verified Town placement and paved road intake. A sorter has no stock,
+-// does not open a merchant venue and cannot replace another registered service.
+-async function attachSeedSorting(ports, receipts, plots, catalog, digest, settlement) {
++// Bind non-trading visits through the verified Town placement and paved roads.
++// Keep independent services on the same site, including any other registered jobs.
++async function attachAgriculturalVisits(ports, receipts, plots, catalog, digest, settlement, lookup) {
+   const { scope } = receipts;
+   const contracts = [];
+   for (const plot of plots) {
+-    const role = seedSortingFor(plot);
++    const role = lookup(plot);
+     if (!role) continue;
+     const { canonicalId, sourceVersion, settlement: classification } = role;
+     const [, category, biome, size] = canonicalId.split(':');
+@@ -226,8 +227,11 @@ async function attachSeedSorting(ports, receipts, plots, catalog, digest, settle
+     for (const { citizen, observe } of workers) {
+       const cycle = citizen.readCompletedCycles();
+       if (!cycle || cycle <= (citizen.readHandoff()?.cycle ?? 0)) continue;
+-      const offer = observe();
+-      if (offer && (!confirm || citizen.confirmHandoff())) return { ...offer, point: [...offer.point], cycle };
++      const offer = observe(), record = citizen.readInspection?.();
++      if (lookup === inventoryInspectionFor && record?.cycle !== cycle) continue;
++      if (offer && (!confirm || citizen.confirmHandoff())) {
++        return { ...offer, point: [...offer.point], cycle, ...(record && { record }) };
++      }
+     }
+     return null;
+   }
+@@ -235,9 +239,16 @@ async function attachSeedSorting(ports, receipts, plots, catalog, digest, settle
+   return Object.freeze(Object.defineProperties({}, {
+     ...Object.getOwnPropertyDescriptors(prior),
+     citizens: { enumerable: true, value: Object.freeze([...(prior.citizens ?? []), ...workers.map(w => w.citizen)]) },
+-    readSeedOffer: { enumerable: true, value: () => visit() },
+-    confirmSeedSorting: { enumerable: true, value: () => visit(true) },
+-    readSeedHandoff: { enumerable: true, value: () => workers.reduce((h, w) => h ?? w.citizen.readHandoff(), null) },
++    ...(lookup === inventoryInspectionFor ? {
++      readInspectionOffer: { enumerable: true, value: () => visit() },
++      acknowledgeInspection: { enumerable: true, value: () => visit(true) },
++      readInspectionRecord: { enumerable: true, value: () => workers.reduce((r,w) => r ?? w.citizen.readInspection(), null) },
++      readInspectionVisit: { enumerable: true, value: () => workers.reduce((h,w) => h ?? w.citizen.readHandoff(), null) },
++    } : {
++      readSeedOffer: { enumerable: true, value: () => visit() },
++      confirmSeedSorting: { enumerable: true, value: () => visit(true) },
++      readSeedHandoff: { enumerable: true, value: () => workers.reduce((h, w) => h ?? w.citizen.readHandoff(), null) },
++    }),
+   }));
+ }
+ 
+@@ -252,8 +263,8 @@ async function attachRegisteredTownGrain(ports,scope,{catalog,readCatalog,roads}
+   const actual=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
+   const digest=async value=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value))))].map(x=>x.toString(16).padStart(2,'0')).join('');
+   const receipts={scope,placement,paving,placementSha256,pavedStageSha256},activePorts={...ports,isCurrent};
+-  if (plots.some(seedSortingFor)) {
+-    settlement = await attachSeedSorting(activePorts, receipts, plots, actual, digest, settlement);
++  for (const lookup of [seedSortingFor, inventoryInspectionFor]) {
++    if (plots.some(lookup)) settlement = await attachAgriculturalVisits(activePorts, receipts, plots, actual, digest, settlement, lookup);
+   }
+   const authorized=[];
+   for(const policy of [...originalSnowTownGrainBarns, ...originalTownGrainBarns]){
+diff --git a/src/civilization/ordinary-theater-hill.mjs b/src/civilization/ordinary-theater-hill.mjs
+index 65e0b46d2a2bc06330833d0604a34cfed3246214..bad0e5549d331fa7d63ac27d6070be858bef15dc 100644
+--- a/src/civilization/ordinary-theater-hill.mjs
++++ b/src/civilization/ordinary-theater-hill.mjs
+@@ -15,6 +15,7 @@ import {verifyPavedVillageConnections} from './village-connection.mjs';
+ import {PHYSICAL_MAX_Y} from '../world-height.mjs';
+ import {originalRegionalStableShelters} from './original-stable-shelters.mjs';
+ import {originalRegionalInns} from './original-regional-inns.mjs';
++import { originalInventoryInspections } from './original-inventory-inspection.mjs';
+ import { originalSeedSorting } from './original-seed-sorting.mjs';
+ import { originalTownGrainBarns } from './original-grain-barns.mjs';
+ import {originalSnowTownGrainBarns} from './original-snow-hearth-workplaces.mjs';
+@@ -36,7 +37,7 @@ const reviewedButchers=()=>generalStoreSources.filter(s=>s.category==='butcher'|
+ const northPetHills=()=>generalStoreSources.filter(s=>((s.category==='pet-shop'&&(s.size==='medium'||s.key==='rimefin'||s.key==='fernmantle'))||isRegisteredTownPetShop(s))&&
+   s.paired?.entrances.length===2&&s.paired.entrances.every(d=>d.road&&d.facing==='north'))
+   .map(s=>({...s,placementContractSha256:s.placementSha256}));
+-const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,originalMossbasinBath,originalRimevaultBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...originalTownGrainBarns,...originalSeedSorting,...villageButchers,...villageBakeries,...originalVillagePublicans,...reviewedButchers(),...northPetHills()].filter(p=>p.placementContractSha256);
++const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,originalMossbasinBath,originalRimevaultBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...originalTownGrainBarns,...originalSeedSorting,...originalInventoryInspections,...villageButchers,...villageBakeries,...originalVillagePublicans,...reviewedButchers(),...northPetHills()].filter(p=>p.placementContractSha256);
+ import {originalInstitutionPlacement} from './original-institution.mjs';
+ import {allowsNewAlphaBuilding} from './alpha-building-scope.mjs';
+ import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
+@@ -247,7 +248,15 @@ export function ordinaryTheaterHillDoorLanes(contract,pose){
+  if(!Array.isArray(doors)||(![1,2].includes(doors.length)&&!stockBarn&&!arcade)||!Array.isArray(origin)||origin.length!==3||!origin.every(Number.isSafeInteger)||
+     !Number.isSafeInteger(w)||!Number.isSafeInteger(d)||!contract.orientations?.includes(pose.turns)||
+     !doors.every(q=>Array.isArray(q.at)&&q.at.length===3&&q.at.every(Number.isSafeInteger)))return null;
+- if(doors.length===2&&!stockBarn){const [a,b]=doors.map(q=>q.at);
++ // Bridgefrost has two separate north doors. Preserve both independent lanes.
++ const bridgefrost = contract.canonicalId === 'r1:greenhouse:snow:large:001' && pose.turns === 0 &&
++   originalInventoryInspections.some(row => row.canonicalId === contract.canonicalId && row.sourceVersion === contract.sourceVersion) &&
++   js(contract.dimensions) === '[35,21,41]' && js(contract.orientations) === '[0]' &&
++   js(contract.surfaceKinds) === '["snow"]' && contract.foundations?.length === 968 &&
++   contract.setbacks === 1 && contract.maxFoundationDepth === 4 && contract.maxSurfaceRise === 4 &&
++   contract.maxFoundationCells === 3872 &&
++   js(doors) === js([6,28].map(x => ({at:[x,1,1], facing:'north', road:true})));
++ if(doors.length===2&&!stockBarn&&!bridgefrost){const [a,b]=doors.map(q=>q.at);
+   const adjacent=a[1]===b[1]&&a[2]===b[2]&&Math.abs(a[0]-b[0])===1&&doors.every(q=>!q.facing||q.facing==='north');
+   const opposite=contract.canonicalId?.startsWith('r3:gatehouse:')&&doors.every(q=>q.road===true)&&a[1]===b[1]&&a[0]===b[0]&&
+    doors.some(q=>q.at[2]===0&&q.facing==='north')&&doors.some(q=>q.at[2]===d-1&&q.facing==='south');
+diff --git a/src/civilization/reviewed-hearth-overlay.mjs b/src/civilization/reviewed-hearth-overlay.mjs
+index 3d48f4831d07b7883a5416317f0a7b0c15f5e661..24295d2204e18f4c44dac97887b153c9dd20063c 100644
+--- a/src/civilization/reviewed-hearth-overlay.mjs
++++ b/src/civilization/reviewed-hearth-overlay.mjs
+@@ -2,6 +2,44 @@ import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.m
+ 
+ const cellKey = at => at.join(',');
+ 
++// These original, non-operational wood furnishings alone accept the two
++// inventory stations. The indices refer to the frozen, door-free static list.
++const inventoryTables = new Map([
++  ['r1:farm-barn:enchanted-forest:large:002', {
++    version: 'f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544',
++    cells: [[4103, [16,1,5], 'disused-root-crate'], [4106, [39,1,19], 'dry-seed-counter']],
++  }],
++  ['r1:greenhouse:mountain:large:002', {
++    version: 'c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031',
++    cells: [[5115, [22,1,5], 'mountain-seed-catalogue'], [5117, [6,1,22], 'dry-cliff-planter']],
++  }],
++  ['r1:greenhouse:snow:large:001', {
++    version: 'd431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7',
++    cells: [[3424, [6,1,6], 'unpowered-winter-storage'], [3427, [28,1,7], 'snow-seed-bin']],
++  }],
++]);
++
++export function inventoryWorktableOverrides(blueprint, sourceVersion) {
++  const approved = inventoryTables.get(blueprint.id);
++  if (!approved) return [];
++  if (approved.version !== sourceVersion) throw Error('Inventory worktable source changed');
++  const occupied = new Map(blueprint.placements.map(cell => [cellKey(cell.at), cell]));
++  const reserved = new Set([...blueprint.walkable, ...blueprint.portals.map(p => p.at),
++    ...(blueprint.footprintReservations ?? []).flatMap(r => r.extraCells)].map(cellKey));
++  if (occupied.size !== blueprint.placements.length || blueprint.placements.some(c => c.role === 'door'))
++    throw Error('Inventory worktable geometry changed');
++  return approved.cells.map(([index, at, purpose]) => {
++    const [x, y, z] = at, key = cellKey(at), cell = occupied.get(key);
++    const floor = occupied.get(cellKey([x, y - 1, z]));
++    if (!cell || cell !== blueprint.placements[index] || cell.asset !== 'live:wood' || cell.role !== 'furnishing' ||
++        cell.purpose !== purpose || cell.orientation !== 'north' || cell.workingMechanics !== false ||
++        reserved.has(key) || occupied.has(cellKey([x, y + 1, z])) || floor?.role !== 'foundation' ||
++        floor.asset !== 'live:stone' || floor.occupancy?.kind !== 'full-cell')
++      throw Error('Inventory worktable furnishing or support changed');
++    return [index, { asset: 'pack4:059', numericId: 172 }];
++  });
++}
++
+ export function prepareHearthDoorFixtureInput(blueprint, overrides) {
+   const moved = overrides.filter(([index, patch]) => patch.at && blueprint.placements[index]?.asset === 'pack4:064');
+   if (!moved.length) return blueprint;
+@@ -108,9 +146,18 @@ function replayReviewedStableDividers(blueprint, staticPlacements, pairs, single
+ }
+ 
+ export function buildReviewedHearthOverlay(blueprint, sourceVersion, review, buildHearthsDoorSuccessor) {
+-  const fixture = review.fixtureOverlays?.[blueprint.id];
++  let fixture = review.fixtureOverlays?.[blueprint.id];
+   if (fixture && fixture.sourceVersion !== sourceVersion) throw Error('Reviewed hearth fixture source changed');
+   const doors = review.doorOverlays?.[blueprint.id];
++  const tables = inventoryWorktableOverrides(blueprint, sourceVersion);
++  if (tables.length) {
++    if (doors?.length || fixture && JSON.stringify(fixture.overrides) !== JSON.stringify(tables))
++      throw Error('Inventory worktable receiving changed');
++    fixture = { sourceVersion, overrides: tables };
++  } else if (['farm-barn', 'greenhouse'].includes(blueprint.category) &&
++      fixture?.overrides.some(([, patch]) => patch.asset === 'pack4:059' || patch.numericId === 172)) {
++    throw Error('Unapproved inventory worktable source');
++  }
+   const received = fixture && !doors ? prepareHearthDoorFixtureInput(blueprint, fixture.overrides) : blueprint;
+   const authored = doors || !blueprint.placements.some(cell => cell.role === 'door')
+     ? { original: blueprint, staticPlacements: blueprint.placements, doors: doors ?? [] }
+diff --git a/src/civilization/settlement-materializer.mjs b/src/civilization/settlement-materializer.mjs
+index f22b70866c4a12033f3e9e792c8c5971b6e80faa..7a7c67e68c975ef27f8e96a2b396c149fa400440 100644
+--- a/src/civilization/settlement-materializer.mjs
++++ b/src/civilization/settlement-materializer.mjs
+@@ -1,3 +1,4 @@
++import { inventoryInspectionFor } from './original-inventory-inspection.mjs';
+ import { seedSortingFor } from './original-seed-sorting.mjs';
+ import {inactiveSecondForgeAnvilAt} from './original-blacksmith-second-layout.mjs';
+ import {isRegisteredTownPetShop} from './original-pet-shops.mjs';
+@@ -605,7 +606,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
+         buildHearthsDoorSuccessor(blueprint);
+       const house = { plan, overlay, approach: approaches[0], approachFill, ...housePositions(overlay, plan) };
+       if (ordinaryInstitutionHill && (institution || ['stable','inn','farm-barn','bathhouse'].includes(blueprint.category) ||
+-          blueprint.category === 'greenhouse' && seedSortingFor(plan)?.settlement === site.classification ||
++          blueprint.category === 'greenhouse' && (seedSortingFor(plan) ?? inventoryInspectionFor(plan))?.settlement === site.classification ||
+           blueprint.category === 'tavern' && villagePublicanForPlot(plan)?.settlement === site.classification))
+         institutionHillBlueprint = blueprint;
+       if (planned.hillside) hillsideHearth = house;
+diff --git a/src/civilization/village-plot.mjs b/src/civilization/village-plot.mjs
+index 436afd9da23ea387dc8b19287a1ea965ffc87163..5347f6244d85dc96e98649c9dc622d516de23dbb 100644
+--- a/src/civilization/village-plot.mjs
++++ b/src/civilization/village-plot.mjs
+@@ -1,3 +1,4 @@
++import { inventoryInspectionFor } from './original-inventory-inspection.mjs';
+ import { seedSortingFor } from './original-seed-sorting.mjs';
+ import { orientFoundationContact } from './settlement-foundation-centers.mjs';
+ import { villageBakeryForPlot } from './original-village-bakeries.mjs';
+@@ -29,11 +30,17 @@ const seedEntrances = new Map([
+   ['r1:greenhouse:desert:large:003', [12, 48, 'south', 22, 2049, 'desert']],
+   ['r1:greenhouse:enchanted-forest:large:003', [39, 10, 'north', 19, 3227, 'enchanted']],
+   ['r1:greenhouse:snow:large:004', [44, 4, 'north', 18, 3855, 'snow']],
++  ['r1:greenhouse:enchanted-forest:medium:004', [32, 2, 'north', 50, 5039, 'enchanted']],
++  ['r1:greenhouse:desert:small:004', [57, 2, 'north', 55, 6097, 'desert']],
++  ['r1:greenhouse:enchanted-forest:medium:003', [31, 3, 'north', 41, 3134, 'enchanted']],
++  ['r1:greenhouse:mountain:small:004', [22, 2, 'north', 46, 3288, 'mountain']],
++  ['r1:farm-barn:snow:large:003', [40, 3, 'north', 49, 5528, 'snow']],
+ ]);
+ export function seedApproachLength(contract, site, normal) {
+   const spec = seedEntrances.get(contract?.canonicalId);
+   if (!spec || site?.classification !== 'town' || site.biome !== contract.canonicalId.split(':')[2]) return normal;
+-  const row = seedSortingFor({ canonicalId: contract.canonicalId, sourceVersion: contract.sourceVersion, turns: 0 });
++  const source = { canonicalId: contract.canonicalId, sourceVersion: contract.sourceVersion, turns: 0 };
++  const row = seedSortingFor(source) ?? inventoryInspectionFor(source);
+   const [x, z, facing, height, contacts, surface] = spec;
+   if (!row || contract.setbacks !== 1 || contract.maxFoundationDepth !== 4 || contract.maxSurfaceRise !== 4 ||
+       contract.maxFoundationCells !== contacts * 4 || !Array.isArray(contract.foundations) ||
+diff --git a/src/civilization/workplace-citizen.mjs b/src/civilization/workplace-citizen.mjs
+index 0b39d989f45a19aa5cd5ff2fc7e180951f1720c8..2b22ff76ee13c93a148c5b0270c8cd85617e026c 100644
+--- a/src/civilization/workplace-citizen.mjs
++++ b/src/civilization/workplace-citizen.mjs
+@@ -52,7 +52,8 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
+       ...(active === isCurrent ? {} : { isRegistered: isCurrent }),
+       registrationRevision: receipt.receipt.revision, placementRevision: placementReceipt.revision,
+       createWorkday: workday.open, saveWorkday: workday.save,
+-      ...(visitorHandoff && trackCycles ? { readHandoff: workday.readHandoff, confirmHandoff: workday.confirmHandoff } : {}),
++      ...(visitorHandoff && trackCycles ? { readHandoff: workday.readHandoff, confirmHandoff: workday.confirmHandoff,
++        ...(visitorHandoff.inspection && { readInspection: workday.readInspection }) } : {}),
+       ...(canStartAtWorkplace ? { firstWorkdayAtWorkplace: workday.openAtWorkplace } : {}),
+       ...(servesAtStation || canStartAtWorkplace ? {
+         servesAtWorkplace: observer => isCurrent() && (servesAtStation ?? canStartAtWorkplace)(observer) === true,
+@@ -89,6 +90,12 @@ export function routePosition(movement, home, shifts) {
+ export function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents, isCurrent, trackCycles, canStartAtWorkplace,
+   workplaceSeconds, serviceShift, visitorHandoff }) {
+   let savedBytes, restored = null, handoff;
++  // Record only complete inspection circuits. Keep the latest record and its
++  // acknowledgement in the same placement-bound save as the actual worker.
++  const tables = visitorHandoff?.inspection;
++  const inspectionFor = cycle => tables && cycle > 0 ? {
++    kind: tables.kind, inspected: [...tables.tables[0]], recorded: [...tables.tables[1]], cycle,
++  } : undefined;
+   // The optional visitor acknowledgement shares the placement, cycle and atomic write of its worker.
+   const validVisit = visit => visitorHandoff && visit?.canonicalId === visitorHandoff.canonicalId &&
+     visit.sourceVersion === visitorHandoff.sourceVersion && Array.isArray(visit.point) &&
+@@ -104,7 +111,8 @@ export function openWorkdayStorage({ storage, key, id, placement, home, shifts,
+       if (saveFingerprint(payload) === checksum) {
+         const record = JSON.parse(payload);
+         if (record.version === 1 && record.id === id && record.placement === placement &&
+-            routePosition(record.movement, home, shifts) && validCycles(record.movement)) {
++            routePosition(record.movement, home, shifts) && validCycles(record.movement) &&
++            (!tables || JSON.stringify(record.inspection) === JSON.stringify(inspectionFor(record.movement.completedCycles)))) {
+           restored = record.movement;
+           const visit = record.handoff;
+           if (trackCycles && validVisit(visit) && Number.isSafeInteger(visit.cycle) &&
+@@ -116,7 +124,8 @@ export function openWorkdayStorage({ storage, key, id, placement, home, shifts,
+   function persist(movement, visit) {
+     if (!isCurrent() || !routePosition(movement, home, shifts) || !validCycles(movement) ||
+         trackCycles && (movement.completedCycles ?? 0) < (restored?.completedCycles ?? 0)) return false;
+-    const payload = JSON.stringify({ version: 1, id, placement, movement, handoff: visit });
++    const payload = JSON.stringify({ version: 1, id, placement, movement, handoff: visit,
++      inspection: inspectionFor(movement.completedCycles) });
+     const bytes = JSON.stringify({ payload, checksum: saveFingerprint(payload) });
+     try {
+       if (storage.getItem(key) !== savedBytes || !isCurrent()) return false;
+@@ -137,6 +146,7 @@ export function openWorkdayStorage({ storage, key, id, placement, home, shifts,
+     },
+     readCompletedCycles: () => isCurrent() ? restored?.completedCycles ?? 0 : null,
+     save: movement => persist(movement, handoff),
++    readInspection: () => isCurrent() ? inspectionFor(restored?.completedCycles) ?? null : null,
+     readHandoff: () => handoff && isCurrent() ? receiptFor(handoff.cycle) : null,
+     confirmHandoff() {
+       const cycle = restored?.completedCycles;
+diff --git a/src/main.mjs b/src/main.mjs
+index f502142cace68cbe8dc51fffff79f069bc0a1e2e..8be85b52c5f94a3a6997e67ea3407fda16258d00 100644
+--- a/src/main.mjs
++++ b/src/main.mjs
+@@ -3251,6 +3251,21 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
+     }
+     return stockSettlement?.[method]?.()??null;
+   };
++  const inspectionControls=document.createElement('div');
++  inspectionControls.className='world-context-actions';
++  inspectionControls.hidden=true;
++  const acknowledgeInspection=document.createElement('button');
++  acknowledgeInspection.type='button';
++  acknowledgeInspection.className='action';
++  inspectionControls.append(acknowledgeInspection);
++  if(isolatedMountain&&!developmentHost)canvas.parentElement.append(inspectionControls);
++  acknowledgeInspection.onclick=()=>{
++    const visit=ordinaryService('acknowledgeInspection');
++    if(!visit){message('The clerk is no longer presenting this record.');return;}
++    inspectionControls.hidden=true;
++    message('You acknowledge the '+visit.record.kind+' record with the clerk at '+visit.label+'.');
++    canvas.focus({preventScroll:true});
++  };
+   const seedControls=document.createElement('div');
+   seedControls.className='world-context-actions';
+   seedControls.hidden=true;
+@@ -6694,6 +6709,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
+     delete canvas.dataset.aetherwildsOwners;
+     updateInstitutionDiscovery();
+     seedControls.hidden=!ordinaryService('readSeedOffer');
++    const inspection=ordinaryService('readInspectionOffer');
++    inspectionControls.hidden=!inspection;
++    if(inspection){
++      const label='Acknowledge '+inspection.record.kind+' record';
++      if(acknowledgeInspection.textContent!==label)acknowledgeInspection.textContent=label;
++    }
+     const publicBath=readWarmRoom();
+     warmRoomControls.hidden=!publicBath;
+     if(publicBath){
+@@ -9303,6 +9324,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
+       rimecroftFeedStatus(){return rimecroftPreview?{bound:!!rimecroftFeedBinding,result:rimecroftFeedResult,recovery:rimecroftFeedRecovery}:null;},
+       ordinaryRegisteredSchoolVisit(site){const visit=ordinaryStock.find(owner=>owner.site===site)?.observe?.()??null;return isRegisteredSchoolVisit(site,visit?.id)?visit:null;},
+       ordinaryRegisteredLibraryVisit(site){const visit=ordinaryStock.find(owner=>owner.site===site)?.observe?.()??null;return visit?.service==='library-visit'?visit:null;},
++      ordinaryInventoryInspection(site){
++        const owner=ordinaryStock.find(row=>row.site===site&&row.readInspectionOffer);
++        return owner?{offer:owner.readInspectionOffer(),record:owner.readInspectionRecord(),handoff:owner.readInspectionVisit()}:null;
++      },
+       ordinarySeedSorting(site){
+         const owner=ordinaryStock.find(row=>row.site===site&&row.readSeedOffer);
+         return owner?{offer:owner.readSeedOffer(),handoff:owner.readSeedHandoff()}:null;
+diff --git a/sw-m5.js b/sw-m5.js
+index 2079a7c9be0c0c7f4fc1cc1f44367f253f1b7c53..7441de505d17e3689ec3c9b0e212088053f408fc 100644
+--- a/sw-m5.js
++++ b/sw-m5.js
+@@ -1024,6 +1024,7 @@ const SOURCE_ASSETS=[
+   "./src/civilization/ordinary-garden-court-healer.mjs",
+   "./src/civilization/ordinary-frostmug.mjs",
+   "./src/civilization/original-grain-barns.mjs",
++  "./src/civilization/original-inventory-inspection.mjs",
+   "./src/civilization/original-seed-sorting.mjs",
+   "./src/civilization/original-fiber-barns.mjs",
+   "./src/civilization/caravan-shelters.mjs",
+diff --git a/tools/civilization/audit-original-city-service-terrain.mjs b/tools/civilization/audit-original-city-service-terrain.mjs
+index e4a84882403d3d99a1f1859a0cd1a8ce070bf932..7e2d021f2a69f5cc292ddc43313a1fac556823ae 100644
+--- a/tools/civilization/audit-original-city-service-terrain.mjs
++++ b/tools/civilization/audit-original-city-service-terrain.mjs
+@@ -107,6 +107,7 @@ import { openPinnedOriginalGeometryTransfers, readOriginalGeometryTransfer } fro
+ import { walkResidentRoute } from './resident-route-traversal.mjs';
+ import { storageForVillageImage } from './village-plot-replay.mjs';
+ 
++import { inventoryInspectionFor } from '../../src/civilization/original-inventory-inspection.mjs';
+ import { seedSortingFor } from '../../src/civilization/original-seed-sorting.mjs';
+ import {freshRegions,confirmFreshSite} from './prestige-fresh-regions.mjs';
+ const [builder, output, requestedSeed, generator, regionText, ...selection] = process.argv.slice(2);
+@@ -233,7 +234,8 @@ const ids = selection.filter(value => ![directoryOption, geometryManifestOption,
+   '--town-institution-probe', '--village-institution-probe', '--village-bank-probe', '--town-bank-probe'].includes(value));
+ let seed = Number(seedText), region = regionText?.split(',').map(Number);
+ const seedStore = townHearth && ids.length === 1 && terrainReachFlag && commonTurn === 0 &&
+-  paveWorkplaces && capturePublicApproach && seedSortingFor(hearthReport.results.find(r => r.canonicalId === ids[0]));
++  paveWorkplaces && capturePublicApproach && (seedSortingFor(hearthReport.results.find(r => r.canonicalId === ids[0])) ??
++    inventoryInspectionFor(hearthReport.results.find(r => r.canonicalId === ids[0])));
+ if (seedStore) {
+   const record = hearthReport.results.find(r => r.canonicalId === seedStore.canonicalId);
+   assert.equal(createHash('sha256').update(JSON.stringify(record.placement)).digest('hex'), seedStore.placementContractSha256);
+diff --git a/tools/civilization/native-hearth-overlay.mjs b/tools/civilization/native-hearth-overlay.mjs
+index 72ddc4daa2fc5af7770e181f5d2c319ec4314586..48bac5e1a9659bcba7287fb9a0076001236a41f6 100644
+--- a/tools/civilization/native-hearth-overlay.mjs
++++ b/tools/civilization/native-hearth-overlay.mjs
+@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
+ import { pathToFileURL } from 'node:url';
+ import { pack4BuilderAsset } from '../../src/block-packs/pack-4/builder-handoff.mjs';
+ import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
+-import { prepareHearthDoorFixtureInput, approvedStableDividerLayout } from '../../src/civilization/reviewed-hearth-overlay.mjs';
++import { prepareHearthDoorFixtureInput, approvedStableDividerLayout, inventoryWorktableOverrides } from '../../src/civilization/reviewed-hearth-overlay.mjs';
+ import { PACK5_FIRED_BRICK } from '../../src/pack5-integration/construction-layer.mjs';
+ 
+ const facings = ['north', 'east', 'south', 'west'];
+@@ -100,6 +100,9 @@ export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, audi
+     numericId: pack4BuilderAsset(cell.asset).id,
+   }]));
+   const fixtureVariants = new Map([...glazing, ...originalStableTroughs(blueprint)]);
++  const tables = ['farm-barn', 'greenhouse'].includes(blueprint.category)
++    ? inventoryWorktableOverrides(blueprint, createHash('sha256').update(JSON.stringify(blueprint)).digest('hex')) : [];
++  for (const [index, patch] of tables) fixtureVariants.set(blueprint.placements[index].at.join(','), patch);
+   const occupied = new Map(authored.staticPlacements.map(cell => [cell.at.join(','), cell]));
+   // Exact reviewed partitions are independently revalidated by stock replay; the pinned old builder
+   // cannot express the new single rail. Every other cell still runs its original physical audit.
+@@ -122,7 +125,8 @@ export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, audi
+     if (mountedForPortal.has(index)||dividerKeys.has(cell.at.join(','))) return cell;
+     const fixture = fixtureVariants.get(cell.at.join(','));
+     if (fixture) {
+-      assert.ok(cell.asset === 'pack4:031' || cell.asset === 'pack5:096');
++      assert.ok(cell.asset === 'pack4:031' || cell.asset === 'pack5:096' ||
++        tables.some(([i, patch]) => i === index && patch === fixture));
+       overrides.push([index, fixture]);
+       return { ...cell, ...fixture };
+     }
+@@ -148,6 +152,10 @@ export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, audi
+     overrides.push([index, { variant }]);
+     return { ...cell, variant };
+   });
++  if (tables.length) {
++    assert.equal(authored.doors.length, 0);
++    assert.deepEqual(overrides, tables, 'Expected only the two approved inventory worktables');
++  }
+   return { overlay: { ...authored, staticPlacements }, variants, overrides };
+ }
+ 
+diff --git a/tools/civilization/pending-prestige-source.mjs b/tools/civilization/pending-prestige-source.mjs
+index 411eb54f0b4378813ddcb49a1923969f6ceddfa9..eca0bb72e6071d403ca1415163671c757dbb1957 100644
+--- a/tools/civilization/pending-prestige-source.mjs
++++ b/tools/civilization/pending-prestige-source.mjs
+@@ -12,7 +12,7 @@ import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/cata
+ import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
+ import { orientFoundationContact } from '../../src/civilization/settlement-foundation-centers.mjs';
+ import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
+-import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
++import { buildReviewedHearthOverlay, inventoryWorktableOverrides } from '../../src/civilization/reviewed-hearth-overlay.mjs';
+ import { villagePublicanForPlot, hasPublicanTable } from '../../src/civilization/original-village-publicans.mjs';
+ import { isHearthLiveMaterial, resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
+ import { authenticatePinnedBlueprint, openPinnedBuilderSources, readPinnedHearthDoors, readPinnedBlueprint, standardDoorsMatchPinned } from './pinned-builder-sources.mjs';
+@@ -525,8 +525,9 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
+       const {originalRegionalStableShelters}=await import('../../src/civilization/original-stable-shelters.mjs');
+       const {originalSnowTownGrainBarns}=await import('../../src/civilization/original-snow-hearth-workplaces.mjs');
+       const {originalTownGrainBarns}=await import('../../src/civilization/original-grain-barns.mjs');
++      const {originalInventoryInspections}=await import('../../src/civilization/original-inventory-inspection.mjs');
+       const {originalSeedSorting}=await import('../../src/civilization/original-seed-sorting.mjs');
+-      const policy=[...originalRegionalStableShelters,...originalSnowTownGrainBarns,...originalTownGrainBarns,...originalSeedSorting].find(p=>p.canonicalId===canonicalId&&p.sourceVersion===sourceVersion&&p.turns===0&&p.placementContractSha256);
++      const policy=[...originalRegionalStableShelters,...originalSnowTownGrainBarns,...originalTownGrainBarns,...originalSeedSorting,...originalInventoryInspections].find(p=>p.canonicalId===canonicalId&&p.sourceVersion===sourceVersion&&p.turns===0&&p.placementContractSha256);
+       if(policy){
+         const {intrinsicHearthContract}=await import('./qualify-residential-building-family.mjs');
+         registeredStablePlacement=intrinsicHearthContract(blueprint,sourceVersion,0,createHearthFixtureContract,createPlacementContract);
+@@ -628,9 +629,24 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
+       check(report.pack5.state==='verified','unresolved-pack5-source');
+       const upper=checkAuthoredUpperRoute(blueprint,mounted,turns);
+       if(upper)report.upperRoute=upper;
+-      if(['lighthouse','greenhouse'].includes(category)||original.pairedDoorOverlay&&mounted.doors.length){
++      const tables=inventoryWorktableOverrides(blueprint,sourceVersion);
++      if(tables.length||['lighthouse','greenhouse'].includes(category)||original.pairedDoorOverlay&&mounted.doors.length){
+         const {describePendingReceivingParity}=await import('./passive-production-receiving-parity.mjs');
+-        report.receivingParity=describePendingReceivingParity({source:{canonicalId,sourceVersion,placementContractSha256:contractSha256},mounted,installed:production.buildHearthsDoorSuccessor(mounted.original)});
++        let receive=production.buildHearthsDoorSuccessor;
++        if(tables.length){
++          // The unadmitted production slot has no version. Use the authenticated
++          // frozen entry for this receiver check only, keeping all stock fixtures.
++          const {createOrdinaryHearthReceiving}=await import('../../src/civilization/ordinary-desert-production.mjs');
++          const {readProductionResidenceCatalog}=await import('../../src/civilization/desert-village-residents.mjs');
++          const lookup={get:id=>id===canonicalId?entry:production.catalog.get(id)};
++          receive=createOrdinaryHearthReceiving(lookup,await readProductionResidenceCatalog()).build;
++          report.fixtureSha256=hash({sourceVersion,overrides:tables});
++        }
++        report.receivingParity=describePendingReceivingParity({source:{canonicalId,sourceVersion,placementContractSha256:contractSha256},mounted,installed:receive(mounted.original)});
++        if(tables.length){
++          check(report.receivingParity.state==='receiving-parity-current','inventory-worktable-receiving-mismatch');
++          report.receivingParity.basis='frozen-entry-stock-receiver';
++        }
+       }
+       for(const cell of mounted.staticPlacements) {
+         if(isHearthLiveMaterial(cell.asset))continue;
+diff --git a/tools/civilization/prestige-hearth-variants.mjs b/tools/civilization/prestige-hearth-variants.mjs
+index 01322163df3c77b98b77de709b5a8f56d8b30336..88c33f65e08babffe55aed1056bc4d64676bb25e 100644
+--- a/tools/civilization/prestige-hearth-variants.mjs
++++ b/tools/civilization/prestige-hearth-variants.mjs
+@@ -3,7 +3,7 @@
+ import assert from 'node:assert/strict';
+ import {createHash} from 'node:crypto';
+ import {buildHearthsDoorSuccessor} from '../../assets/civilization/seed42/catalog-runtime.mjs';
+-import {buildReviewedHearthOverlay} from '../../src/civilization/reviewed-hearth-overlay.mjs';
++import {buildReviewedHearthOverlay,inventoryWorktableOverrides} from '../../src/civilization/reviewed-hearth-overlay.mjs';
+ import {housePositions,resolveHearthCell} from '../../src/civilization/hearth-materializer.mjs';
+ import {resolvePack2BuilderAsset} from '../../src/builder-assets/pack2.mjs';
+ import {inspectPack5SourceAdmissibility} from './prestige-pack5-source-precheck.mjs';
+@@ -19,9 +19,15 @@ export function deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSour
+   const {overlay,overrides}=nativeHearthOverlay(blueprint,{buildHearthsDoorSuccessor,auditM1PhysicalSources,pairedDoors});
+   const review=pairedDoors?{doorOverlays:{[canonicalId]:pairedDoors}}:{};
+   const base=buildReviewedHearthOverlay(blueprint,sourceVersion,review,buildHearthsDoorSuccessor);
++  const tables=inventoryWorktableOverrides(blueprint,sourceVersion);
++  if(tables.length)assert.deepEqual(overrides,tables,'Inventory worktable receipt differs');
+   const seen=new Set();
+   for(const [index,patch] of overrides){
+     const cell=base.staticPlacements[index];
++    if(tables.length){
++      assert.equal(resolveHearthCell(cell).numericId,172);
++      continue;
++    }
+     if(blueprint.category==='inn'&&blueprint.placements[index]?.asset==='pack4:064'){
+       assert(Number.isSafeInteger(index)&&!seen.has(index)&&validInnSconceReceiving(blueprint,index,patch,patch),'Unverified inn wall mount');
+       seen.add(index);continue;
+diff --git a/tools/civilization/qualify-residential-building-family.mjs b/tools/civilization/qualify-residential-building-family.mjs
+index 99d930d7fea6751a077ad1b8494d57086f9be8b4..9c9c9d8b0a735ba298226d4faaf1d6fd97643b45 100644
+--- a/tools/civilization/qualify-residential-building-family.mjs
++++ b/tools/civilization/qualify-residential-building-family.mjs
+@@ -44,6 +44,7 @@ import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
+ import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
+ import { verifyAuthoredHearthWorkday, verifyAuthoredInnReception } from './original-service-workday.mjs';
+ import { verifyOriginalStableShelter } from './original-stable-shelter.mjs';
++import { originalInventoryInspections, inventoryInspectionFor } from '../../src/civilization/original-inventory-inspection.mjs';
+ import { seedSortingFor, originalSeedSorting } from '../../src/civilization/original-seed-sorting.mjs';
+ import { walkResidentRoute } from './resident-route-traversal.mjs';
+ import { walkHouse } from './mounted-hearth-access.mjs';
+@@ -90,7 +91,7 @@ function viaUnobstructedAperture(opening) {
+   return opening===undefined || ['two-high-authored-opening','two-wide three-high entry','passage'].includes(opening);
+ }
+ 
+-function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementContract) {
++function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementContract, bridgefrost = false) {
+   const { width, height, depth } = blueprint.footprint;
+   const occupied = new Set(blueprint.placements.map(({ at }) => at.join(',')));
+   const walk = new Set(blueprint.walkable.map(at => at.join(',')));
+@@ -105,10 +106,20 @@ function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementCon
+     // Two cells side by side and three high. The name alone is not enough: `whole` checks both cells below.
+     const paired = opening === 'three-high paired aperture';
+     const tripleSled = blueprint.category==='farm-barn'&&opening==='triple-separated-sled-doors'&&blueprint.portals.filter(p=>p.from==='outside'&&p.passable&&p.opening===opening).length===3;
+-    assert.ok(passable && (opening === 'two-high-physical-opening' || walkway || paired || authoredLighthouseOpening || tripleSled), 'Expected a passable original open exterior portal');
++    const winterhouse = bridgefrost && opening === 'two-high-authored-opening';
++    assert.ok(passable && (opening === 'two-high-physical-opening' || walkway || paired || authoredLighthouseOpening || tripleSled || winterhouse), 'Expected a passable original open exterior portal');
+     if (authoredLighthouseOpening) assert(!occupied.has(at.join(',')) && !occupied.has([x,y+1,z].join(',')), 'Authored open lighthouse aperture is blocked');
+     const grounded = (px, pz) => blueprint.placements.some(cell => cell.at[0] === px && cell.at[1] === y - 1 && cell.at[2] === pz &&
+       ['floor', 'foundation'].includes(cell.role) && cell.occupancy?.kind === 'full-cell');
++    // Both original winterhouse thresholds retain the ordinary inward room
++    // and outward clearance tests below. Check the lintel clearance and floor here.
++    if (winterhouse) {
++      for (const pz of [z, z + 1]) {
++        assert(grounded(x, pz) && walk.has([x, y, pz].join(',')) &&
++          !occupied.has([x, y, pz].join(',')) && !occupied.has([x, y + 1, pz].join(',')),
++          'Bridgefrost needs two clear cells over each supported tread');
++      }
++    }
+     const clearance = ([dx, dz], cx = x, cz = z) => {
+       let px = cx + dx, pz = cz + dz;
+       const inward = [cx - dx, y, cz - dz];
+@@ -151,6 +162,13 @@ function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementCon
+ 
+ export function intrinsicHearthContract(blueprint,sourceVersion,turns,createHearthFixtureContract,createPlacementContract) {
+   const portals = blueprint.portals.filter(({ from }) => from === 'outside');
++  // Hold both doors to the exact Alpha payload before any single-door fallback.
++  if (blueprint.id === 'r1:greenhouse:snow:large:001') {
++    assert(turns === 0 && sourceVersion === 'd431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7' &&
++      sha(JSON.stringify(blueprint)) === sourceVersion && portals.length === 2,
++      'Bridgefrost requires both authenticated entrances');
++    return openPortalPlacement(blueprint, sourceVersion, turns, createPlacementContract, true);
++  }
+   return portals.length === 1 && portals[0].at[2] === 1 ?
+     createHearthFixtureContract(blueprint, {
+       sourceVersion, turns, maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4,
+@@ -457,13 +475,21 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
+           }
+           catch (error) { result.receptionRefusal = String(error.message).split('\n')[0]; }
+         }
+-      } else if (originalSeedSorting.some(row => row.canonicalId === canonicalId)) {
+-        check = 'original-seed-sorting-workday';
+-        const plot = { ...plan, canonicalId, sourceVersion, turns }, binding = seedSortingFor(plot);
++      } else if ([...originalSeedSorting, ...originalInventoryInspections].some(row => row.canonicalId === canonicalId)) {
++        const plot = { ...plan, canonicalId, sourceVersion, turns }, inspection = inventoryInspectionFor(plot);
++        check = inspection ? 'original-inventory-inspection-workday' : 'original-seed-sorting-workday';
++        const binding = inspection ?? seedSortingFor(plot);
+         assert(binding && sha(JSON.stringify(blueprint)) === sourceVersion);
+         assert.equal(sha(JSON.stringify(contract)), binding.placementContractSha256);
+-        assert.deepEqual(overrides, []);
+-        const { routeOffset, publicCell, seedStations, fixtures, occupation, appearance, floor } = binding;
++        const { routeOffset, publicCell, fixtures, occupation, appearance, floor } = binding;
++        const stations = binding.inspectionStations ?? binding.seedStations;
++        if (inspection) {
++          assert.equal(new Set(stations.map(s => s.fixture)).size, 2);
++          const replacements = stations.map(s => fixtures[s.fixture]).map(table =>
++            blueprint.placements.findIndex(cell => String(cell.at) === String(table.at) && cell.asset === 'live:wood'));
++          assert.deepEqual(overrides, replacements.filter(i => i >= 0).sort((a,b) => a-b)
++            .map(i => [i, {asset:'pack4:059',numericId:172}]));
++        } else assert.deepEqual(overrides, []);
+         const walkable = new Set(blueprint.walkable.map(String));
+         const inside = (p, room) => p.every((v,i) => v >= room.min[i] && v < room.max[i]);
+         const cells = routeOffset.map(p => p.map(Math.floor));
+@@ -471,16 +497,16 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
+         assert([...cells, publicCell].every(p => walkable.has(String(p))));
+         assert(!cells.some(p => String(p) === String(publicCell)) && adjacent(publicCell, cells.at(-1)));
+         assert.equal(blueprint.placements.filter(c => c.role === 'furnishing').length, fixtures.length);
+-        assert.deepEqual(new Set(seedStations.map(s => fixtures[s.fixture].numericId)), new Set([170,171,172]));
+-        for (const [i, {fixture, waypoint, room, label}] of seedStations.entries()) {
++        assert.deepEqual(new Set(stations.map(s => fixtures[s.fixture].numericId)), new Set(inspection ? [172] : [170,171,172]));
++        for (const [i, {fixture, waypoint, room, label}] of stations.entries()) {
+           const station = fixtures[fixture], bounds = blueprint.rooms.find(r => r.id === room);
+           assert(bounds && inside(station.at,bounds) && inside(cells[waypoint],bounds));
+-          assert(adjacent(station.at, cells[waypoint]) && (i ? waypoint > seedStations[i-1].waypoint : waypoint === 0));
+-          assert.equal(blueprint.placements.filter(c => c.role === 'furnishing' && c.asset === station.asset &&
++          assert(adjacent(station.at, cells[waypoint]) && (i ? waypoint > stations[i-1].waypoint : waypoint === 0));
++          assert.equal(overlay.staticPlacements.filter(c => c.role === 'furnishing' && c.asset === station.asset &&
+             String(c.at) === String(station.at) && (c.purpose ?? c.label) === label).length, 1);
+         }
+-        assert.equal(seedStations.at(-1).waypoint, cells.length-1);
+-        assert(inside(publicCell,blueprint.rooms.find(r => r.id === seedStations.at(-1).room)));
++        assert.equal(stations.at(-1).waypoint, cells.length-1);
++        assert(inside(publicCell,blueprint.rooms.find(r => r.id === stations.at(-1).room)));
+         const [work] = inspectVillageWorkplaces(cold, [plot], [binding]);
+         assert(work);
+         const query = createWorldQuery(createM7MobCollisionReader(cold), { resident: () => true, sectionAt: runtimeSectionForY });
+@@ -489,10 +515,10 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
+           assert.ok(movement.ok && movement.grounded, JSON.stringify(movement));
+           return movement.ticks;
+         });
+-        result.workday = { occupation, appearance, activity: 'seed sorting', liveCoverage: true,
++        result.workday = { occupation, appearance, activity: inspection ? inspection.recordKind + ' inspection and records' : 'seed sorting', liveCoverage: true,
+           derivedFromOriginalRooms: true, nativeBinding: binding, verifiedMovementTicks,
+-          visitor: { room: seedStations.at(-1).room, cell: publicCell, floor },
+-          staff: { room: seedStations[0].room, cell: cells[0] }, route: routeOffset };
++          visitor: { room: stations.at(-1).room, cell: publicCell, floor },
++          staff: { room: stations[0].room, cell: cells[0] }, route: routeOffset };
+       } else if (category === 'tavern' && villagePublicanForPlot({ canonicalId, sourceVersion, turns })) {
+         check = 'original-publican-counter-and-workday';
+         const plot = { ...plan, canonicalId, sourceVersion, turns }, binding = villagePublicanForPlot(plot);
+diff --git a/src/civilization/original-inventory-inspection.mjs b/src/civilization/original-inventory-inspection.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..7148503a25565fc287c3cf5a77b797db5856a27a
+--- /dev/null
++++ b/src/civilization/original-inventory-inspection.mjs
+@@ -0,0 +1,220 @@
++// Source-specific non-trading workdays. The first table is inspected and
++// the second records the visit. Neither the table nor its contents are consumed.
++const intents = { travel: ['carry-inspection-notes', 'return-to-inventory'],
++  rest: ['present-inventory-record', 'inspect-inventory'] };
++function freeze(row) {
++  if (row && typeof row === 'object' && !Object.isFrozen(row)) {
++    Object.values(row).forEach(freeze);
++    Object.freeze(row);
++  }
++  return row;
++}
++function inspection(row) {
++  return freeze({ ...row, turns: 0, settlement: 'town', occupation: 'inventory-clerk',
++    displayName: row.building + ' Inventory Clerk', appearance: 'aw:seed-trader',
++    publicShift: 0, publicService: 'inventory-inspection', intents,
++    registryGeneration: 'civ-' + row.key + '-inventory-clerk' });
++}
++
++export const originalInventoryInspections = Object.freeze([
++  inspection({
++    key: "enchanted-forest-vesperroot",
++    canonicalId: "r1:greenhouse:enchanted-forest:medium:004",
++    sourceVersion: "127b4ed38a1cea28086dd73d64a9609cf30ea35fe6d02d177249839d91421461",
++    placementContractSha256: "14c3f2d0a80f50983d2b5645dce42bd4d8c4b5ab94f22faaae81582edf58884a",
++    building: "Vesperroot Lantern-Braid Conservatory",
++    recordKind: "inventory",
++    extents: {"x":64,"z":108},
++    fixtures: [
++      {"at":[28,1,6],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[11,1,14],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[43,1,17],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[20,1,34],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[7,1,48],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[49,1,44],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[27,1,52],"asset":"pack4:059","numericId":172,"orientation":0}
++    ],
++    inspectionStations: [
++      {"fixture":2,"waypoint":0,"room":"western specialized suite","label":"wave14-greenhouse-inert-inventory"},
++      {"fixture":0,"waypoint":24,"room":"public atrium","label":"wave14-greenhouse-inert-records"}
++    ],
++    publicCell: [29,1,7],
++    floor: 4,
++    routeOffset: [[42.5,1,17.5],[41.5,1,17.5],[40.5,1,17.5],[40.5,1,16.5],[40.5,1,15.5],[39.5,1,15.5],[39.5,1,14.5],[38.5,1,14.5],[37.5,1,14.5],[36.5,1,14.5],[35.5,1,14.5],[34.5,1,14.5],[33.5,1,14.5],[32.5,1,14.5],[31.5,1,14.5],[30.5,1,14.5],[29.5,1,14.5],[28.5,1,14.5],[28.5,1,13.5],[28.5,1,12.5],[28.5,1,11.5],[28.5,1,10.5],[28.5,1,9.5],[28.5,1,8.5],[28.5,1,7.5]],
++  }),
++  inspection({
++    key: "desert-sunshear",
++    canonicalId: "r1:greenhouse:desert:small:004",
++    sourceVersion: "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
++    placementContractSha256: "36dee459aa7f66e569bfdfb886ac24a796f2e023cc1e7969bc922e96b4dd9bba",
++    building: "Sunshear Crescent Reed Conservatory",
++    recordKind: "inventory",
++    extents: {"x":114,"z":78},
++    fixtures: [
++      {"at":[60,1,12],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[35,1,24],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[87,1,22],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[61,1,36],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[19,1,51],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[101,1,52],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[39,1,62],"asset":"pack4:059","numericId":172,"orientation":0}
++    ],
++    inspectionStations: [
++      {"fixture":2,"waypoint":0,"room":"protected craft wing","label":"wave15-greenhouse-inert-inventory"},
++      {"fixture":0,"waypoint":35,"room":"public approach hall","label":"wave15-greenhouse-inert-records"}
++    ],
++    publicCell: [59,1,13],
++    floor: 4,
++    routeOffset: [[86.5,1,22.5],[85.5,1,22.5],[84.5,1,22.5],[83.5,1,22.5],[82.5,1,22.5],[81.5,1,22.5],[80.5,1,22.5],[79.5,1,22.5],[78.5,1,22.5],[77.5,1,22.5],[76.5,1,22.5],[75.5,1,22.5],[74.5,1,22.5],[73.5,1,22.5],[72.5,1,22.5],[71.5,1,22.5],[70.5,1,22.5],[69.5,1,22.5],[68.5,1,22.5],[67.5,1,22.5],[67.5,1,21.5],[67.5,1,20.5],[67.5,1,19.5],[67.5,1,18.5],[67.5,1,17.5],[67.5,1,16.5],[67.5,1,15.5],[66.5,1,15.5],[66.5,1,14.5],[65.5,1,14.5],[64.5,1,14.5],[63.5,1,14.5],[62.5,1,14.5],[61.5,1,14.5],[60.5,1,14.5],[60.5,1,13.5]],
++  }),
++  inspection({
++    key: "enchanted-forest-starpetal",
++    canonicalId: "r1:greenhouse:enchanted-forest:medium:003",
++    sourceVersion: "eafa15a9329a833c403513b14000599f16960c4dcd05fdf47f4bfbc17027e79a",
++    placementContractSha256: "f4ccead8bc97877975228f69c44d6032c4da35579de2339365281c1d3608dc95",
++    building: "Starpetal Double-Garden Orchidarium",
++    recordKind: "inventory",
++    extents: {"x":64,"z":65},
++    fixtures: [
++      {"at":[30,1,8],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[10,1,28],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[51,1,35],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[42,1,55],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[57,1,14],"asset":"pack4:059","numericId":172,"orientation":0}
++    ],
++    inspectionStations: [
++      {"fixture":2,"waypoint":0,"room":"east-spore-and-root-hall","label":"sealed-spore-packets"},
++      {"fixture":0,"waypoint":46,"room":"north-twilight-archive","label":"empty-silverleaf-counter"}
++    ],
++    publicCell: [29,1,9],
++    floor: 3,
++    routeOffset: [[50.5,1,35.5],[49.5,1,35.5],[48.5,1,35.5],[47.5,1,35.5],[46.5,1,35.5],[45.5,1,35.5],[44.5,1,35.5],[43.5,1,35.5],[43.5,1,34.5],[43.5,1,33.5],[43.5,1,32.5],[43.5,1,31.5],[43.5,1,30.5],[42.5,1,30.5],[41.5,1,30.5],[40.5,1,30.5],[39.5,1,30.5],[38.5,1,30.5],[37.5,1,30.5],[36.5,1,30.5],[35.5,1,30.5],[34.5,1,30.5],[33.5,1,30.5],[32.5,1,30.5],[31.5,1,30.5],[30.5,1,30.5],[30.5,1,29.5],[30.5,1,28.5],[30.5,1,27.5],[30.5,1,26.5],[30.5,1,25.5],[30.5,1,24.5],[30.5,1,23.5],[30.5,1,22.5],[30.5,1,21.5],[30.5,1,20.5],[30.5,1,19.5],[30.5,1,18.5],[30.5,1,17.5],[30.5,1,16.5],[30.5,1,15.5],[30.5,1,14.5],[30.5,1,13.5],[30.5,1,12.5],[30.5,1,11.5],[30.5,1,10.5],[30.5,1,9.5]],
++  }),
++  inspection({
++    key: "mountain-slatefern",
++    canonicalId: "r1:greenhouse:mountain:small:004",
++    sourceVersion: "35510e711ebf3d324ab58f614e6783d67d3ead0cdbda9d510716ef1faf79f76a",
++    placementContractSha256: "190dbd8b97dafecfcdcd92eebc437c275f8e093f4cfe9152f4c0f269401c2f62",
++    building: "Slatefern Tallglass Switchback Conservatory",
++    recordKind: "inventory",
++    extents: {"x":45,"z":97},
++    fixtures: [
++      {"at":[19,1,6],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[7,1,15],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[29,1,17],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[13,1,34],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[6,1,46],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[32,1,44],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[17,1,55],"asset":"pack4:059","numericId":172,"orientation":0}
++    ],
++    inspectionStations: [
++      {"fixture":4,"waypoint":0,"room":"rear stores and records","label":"wave12-greenhouse-inert-supply"},
++      {"fixture":0,"waypoint":51,"room":"public forehall","label":"wave12-greenhouse-inert-inspection"}
++    ],
++    publicCell: [20,1,7],
++    floor: 4,
++    routeOffset: [[7.5,1,46.5],[8.5,1,46.5],[9.5,1,46.5],[10.5,1,46.5],[11.5,1,46.5],[12.5,1,46.5],[13.5,1,46.5],[14.5,1,46.5],[15.5,1,46.5],[15.5,1,45.5],[15.5,1,44.5],[15.5,1,43.5],[16.5,1,43.5],[16.5,1,42.5],[17.5,1,42.5],[18.5,1,42.5],[19.5,1,42.5],[19.5,1,41.5],[19.5,1,40.5],[19.5,1,39.5],[19.5,1,38.5],[19.5,1,37.5],[19.5,1,36.5],[19.5,1,35.5],[19.5,1,34.5],[19.5,1,33.5],[19.5,1,32.5],[19.5,1,31.5],[19.5,1,30.5],[19.5,1,29.5],[19.5,1,28.5],[19.5,1,27.5],[19.5,1,26.5],[19.5,1,25.5],[19.5,1,24.5],[19.5,1,23.5],[19.5,1,22.5],[19.5,1,21.5],[19.5,1,20.5],[19.5,1,19.5],[19.5,1,18.5],[19.5,1,17.5],[19.5,1,16.5],[19.5,1,15.5],[19.5,1,14.5],[19.5,1,13.5],[19.5,1,12.5],[19.5,1,11.5],[19.5,1,10.5],[19.5,1,9.5],[19.5,1,8.5],[19.5,1,7.5]],
++  }),
++  inspection({
++    key: "snow-sleetgrove",
++    canonicalId: "r1:farm-barn:snow:large:003",
++    sourceVersion: "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
++    placementContractSha256: "45c544ffe15adb85817768eba0796a172bf42a0ce869134037848e5763e65046",
++    building: "Sleetgrove Rafter-Lattice Winter Barn",
++    recordKind: "storage",
++    extents: {"x":79,"z":80},
++    fixtures: [
++      {"at":[61,1,40],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[32,1,59],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[52,1,60],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[70,1,16],"asset":"pack4:059","numericId":172,"orientation":0}
++    ],
++    inspectionStations: [
++      {"fixture":2,"waypoint":0,"room":"east-empty-seed-drying-hall","label":"inert-hay-hook"},
++      {"fixture":3,"waypoint":60,"room":"east-empty-seed-drying-hall","label":"closed-winter-leaf-label"}
++    ],
++    publicCell: [69,1,17],
++    floor: 3,
++    routeOffset: [[53.5,1,60.5],[54.5,1,60.5],[55.5,1,60.5],[56.5,1,60.5],[57.5,1,60.5],[58.5,1,60.5],[59.5,1,60.5],[60.5,1,60.5],[61.5,1,60.5],[62.5,1,60.5],[63.5,1,60.5],[64.5,1,60.5],[65.5,1,60.5],[66.5,1,60.5],[66.5,1,59.5],[66.5,1,58.5],[66.5,1,57.5],[66.5,1,56.5],[67.5,1,56.5],[68.5,1,56.5],[69.5,1,56.5],[69.5,1,55.5],[69.5,1,54.5],[69.5,1,53.5],[69.5,1,52.5],[69.5,1,51.5],[69.5,1,50.5],[69.5,1,49.5],[69.5,1,48.5],[69.5,1,47.5],[69.5,1,46.5],[69.5,1,45.5],[69.5,1,44.5],[69.5,1,43.5],[69.5,1,42.5],[69.5,1,41.5],[69.5,1,40.5],[69.5,1,39.5],[69.5,1,38.5],[69.5,1,37.5],[69.5,1,36.5],[69.5,1,35.5],[69.5,1,34.5],[69.5,1,33.5],[69.5,1,32.5],[69.5,1,31.5],[69.5,1,30.5],[69.5,1,29.5],[69.5,1,28.5],[69.5,1,27.5],[69.5,1,26.5],[69.5,1,25.5],[69.5,1,24.5],[69.5,1,23.5],[70.5,1,23.5],[70.5,1,22.5],[70.5,1,21.5],[70.5,1,20.5],[70.5,1,19.5],[70.5,1,18.5],[70.5,1,17.5]],
++  }),
++  inspection({
++    key: "enchanted-forest-glimmerroot",
++    canonicalId: "r1:farm-barn:enchanted-forest:large:002",
++    sourceVersion: "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
++    placementContractSha256: "1bba758dfc2fb455349b1ff8891235cda913aa508eb4683f4e3cc18d2fcc76cd",
++    building: "Glimmerroot Staggered Canopy Barn",
++    recordKind: "inventory",
++    extents: {"x":45,"z":49},
++    fixtures: [
++      {"at":[16,1,5],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[26,1,5],"block":4},
++      {"at":[5,1,20],"block":4},
++      {"at":[39,1,19],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[20,1,26],"block":4},
++      {"at":[21,1,38],"block":4},
++      {"at":[17,1,6],"asset":"pack2:013","numericId":59,"orientation":0,"pack2":true}
++    ],
++    inspectionStations: [
++      {"fixture":3,"waypoint":0,"room":"east-high-coppice-loft","label":"dry-seed-counter"},
++      {"fixture":0,"waypoint":35,"room":"front-hollow-tree-loading","label":"disused-root-crate"}
++    ],
++    publicCell: [15,1,6],
++    floor: 3,
++    routeOffset: [[39.5,1,18.5],[38.5,1,18.5],[37.5,1,18.5],[36.5,1,18.5],[35.5,1,18.5],[34.5,1,18.5],[34.5,1,17.5],[34.5,1,16.5],[34.5,1,15.5],[34.5,1,14.5],[34.5,1,13.5],[34.5,1,12.5],[33.5,1,12.5],[33.5,1,11.5],[32.5,1,11.5],[31.5,1,11.5],[30.5,1,11.5],[29.5,1,11.5],[28.5,1,11.5],[27.5,1,11.5],[26.5,1,11.5],[25.5,1,11.5],[24.5,1,11.5],[23.5,1,11.5],[22.5,1,11.5],[21.5,1,11.5],[20.5,1,11.5],[19.5,1,11.5],[18.5,1,11.5],[17.5,1,11.5],[16.5,1,11.5],[16.5,1,10.5],[16.5,1,9.5],[16.5,1,8.5],[16.5,1,7.5],[16.5,1,6.5]],
++  }),
++  inspection({
++    key: "mountain-skyterrace",
++    canonicalId: "r1:greenhouse:mountain:large:002",
++    sourceVersion: "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
++    placementContractSha256: "e2d499ec9c4d7d6f878b4b39aabbf4da7f20aa0bffaa1aa349bc7e8813a6a608",
++    building: "Skyterrace Seven-Range Cliff Conservatory",
++    recordKind: "inventory",
++    extents: {"x":48,"z":53},
++    fixtures: [
++      {"at":[22,1,5],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[30,1,5],"block":4},
++      {"at":[6,1,22],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[39,1,21],"block":4},
++      {"at":[21,1,26],"block":4},
++      {"at":[36,1,35],"block":4},
++      {"at":[23,1,46],"block":4},
++      {"at":[8,1,42],"block":4},
++      {"at":[27,1,7],"asset":"pack1:006","numericId":14,"orientation":0}
++    ],
++    inspectionStations: [
++      {"fixture":2,"waypoint":0,"room":"west-long-stone-greenhouse","label":"dry-cliff-planter"},
++      {"fixture":0,"waypoint":31,"room":"front-cliff-seed-exhibition","label":"mountain-seed-catalogue"}
++    ],
++    publicCell: [23,1,6],
++    floor: 3,
++    routeOffset: [[7.5,1,22.5],[8.5,1,22.5],[9.5,1,22.5],[10.5,1,22.5],[11.5,1,22.5],[12.5,1,22.5],[13.5,1,22.5],[13.5,1,21.5],[13.5,1,20.5],[13.5,1,19.5],[13.5,1,18.5],[13.5,1,17.5],[13.5,1,16.5],[13.5,1,15.5],[13.5,1,14.5],[14.5,1,14.5],[14.5,1,13.5],[15.5,1,13.5],[16.5,1,13.5],[16.5,1,12.5],[17.5,1,12.5],[17.5,1,11.5],[18.5,1,11.5],[19.5,1,11.5],[20.5,1,11.5],[21.5,1,11.5],[22.5,1,11.5],[22.5,1,10.5],[22.5,1,9.5],[22.5,1,8.5],[22.5,1,7.5],[22.5,1,6.5]],
++  }),
++  inspection({
++    key: "snow-bridgefrost",
++    canonicalId: "r1:greenhouse:snow:large:001",
++    sourceVersion: "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
++    placementContractSha256: "bc862c671e4b7dac402b0b14de2fbae9c7462f8c70b3be5c6de1a0c80b2a5f51",
++    building: "Bridgefrost H-Bridge Seed Conservatory",
++    recordKind: "inventory",
++    extents: {"x":35,"z":41},
++    fixtures: [
++      {"at":[6,1,6],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[6,1,27],"block":4},
++      {"at":[16,1,19],"block":4},
++      {"at":[28,1,7],"asset":"pack4:059","numericId":172,"orientation":0},
++      {"at":[27,1,30],"block":4}
++    ],
++    inspectionStations: [
++      {"fixture":3,"waypoint":0,"room":"eastern-winter-tool-and-nursery","label":"snow-seed-bin"},
++      {"fixture":0,"waypoint":49,"room":"western-long-seed-winterhouse","label":"unpowered-winter-storage"}
++    ],
++    publicCell: [7,1,7],
++    floor: 3,
++    routeOffset: [[27.5,1,7.5],[26.5,1,7.5],[25.5,1,7.5],[24.5,1,7.5],[24.5,1,8.5],[24.5,1,9.5],[24.5,1,10.5],[24.5,1,11.5],[24.5,1,12.5],[24.5,1,13.5],[24.5,1,14.5],[24.5,1,15.5],[24.5,1,16.5],[24.5,1,17.5],[24.5,1,18.5],[24.5,1,19.5],[24.5,1,20.5],[23.5,1,20.5],[22.5,1,20.5],[21.5,1,20.5],[20.5,1,20.5],[19.5,1,20.5],[18.5,1,20.5],[17.5,1,20.5],[17.5,1,21.5],[16.5,1,21.5],[15.5,1,21.5],[14.5,1,21.5],[13.5,1,21.5],[12.5,1,21.5],[12.5,1,20.5],[11.5,1,20.5],[10.5,1,20.5],[9.5,1,20.5],[8.5,1,20.5],[7.5,1,20.5],[6.5,1,20.5],[6.5,1,19.5],[6.5,1,18.5],[6.5,1,17.5],[6.5,1,16.5],[6.5,1,15.5],[6.5,1,14.5],[6.5,1,13.5],[6.5,1,12.5],[6.5,1,11.5],[6.5,1,10.5],[6.5,1,9.5],[6.5,1,8.5],[6.5,1,7.5]],
++  }),
++]);
++
++export function inventoryInspectionFor(plot) {
++  return originalInventoryInspections.find(p => p.canonicalId === plot?.canonicalId &&
++    p.sourceVersion === plot.sourceVersion && p.turns === plot.turns);
++}
+diff --git a/tests/civ-bridgefrost-entrances.test.mjs b/tests/civ-bridgefrost-entrances.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..fc07d910b1a7ff9b612345333f5f808106862c99
+--- /dev/null
++++ b/tests/civ-bridgefrost-entrances.test.mjs
+@@ -0,0 +1,61 @@
++import { ordinaryTheaterHillDoorLanes } from '../src/civilization/ordinary-theater-hill.mjs';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { createHash } from 'node:crypto';
++import { resolve } from 'node:path';
++import { pathToFileURL } from 'node:url';
++import { intrinsicHearthContract } from '../tools/civilization/qualify-residential-building-family.mjs';
++import { openPinnedBuilderSources, readPinnedBlueprint } from '../tools/civilization/pinned-builder-sources.mjs';
++import { twoDoorContract, throughRoute } from '../tools/civilization/two-door-plan.mjs';
++import { verifyAuthoredHearthWorkday } from '../tools/civilization/original-service-workday.mjs';
++
++const id = 'r1:greenhouse:snow:large:001';
++const version = 'd431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7';
++const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
++const probe = (source, pin = version, turn = 0) => intrinsicHearthContract(source, pin, turn,
++  () => assert.fail('both outside portals are required'), x => x);
++
++test('an ID or a copied pair of portal labels cannot establish a greenhouse fixture', () => {
++  const portals = [6,28].map(x => ({ at:[x,1,1], from:'outside', to:'room', passable:true, opening:'two-high-authored-opening' }));
++  const copy = { id, category:'greenhouse', footprint:{width:35,height:21,depth:41}, walkable:[], placements:[],
++    rooms:[{id:'room',min:[1,1,2],max:[34,5,40]}], portals };
++  assert.throws(() => probe(copy), /authenticated entrances/);
++  assert.throws(() => probe({ ...copy, id:'r1:greenhouse:snow:large:002' }), /Expected a passable/);
++  assert.throws(() => probe({ ...copy, portals:portals.slice(0,1) }), /authenticated entrances/);
++});
++
++const builder = process.env.BUILDER;
++test('Bridgefrost retains its two stone thresholds and connected gallery, without creating a duty',
++  {skip: !builder && 'set BUILDER to the frozen checkout'}, async () => {
++    const { inherited, sources } = await openPinnedBuilderSources(builder);
++    const { blueprint } = await readPinnedBlueprint(inherited, sources.get(id));
++    const load = file => import(pathToFileURL(resolve(builder, file)));
++    const contract = await twoDoorContract(blueprint, version, load);
++    assert.equal(hash(contract), 'bc862c671e4b7dac402b0b14de2fbae9c7462f8c70b3be5c6de1a0c80b2a5f51');
++    assert.deepEqual(contract.entrances, [6,28].map(x => ({at:[x,1,1], facing:'north', road:true})));
++    assert.equal(contract.foundations.length,968);
++    const pose = { origin: [0,11,0], turns: 0 };
++    const lanes = ordinaryTheaterHillDoorLanes(contract, pose);
++    assert.deepEqual(lanes, new Set([6,28].flatMap(x => Array.from({length:8}, (_,i) => [x,-i].join(',')))));
++    for (const patch of [{sourceVersion:'0'.repeat(64)}, {canonicalId:'foreign'}, {dimensions:[34,21,41]},
++                         {entrances:contract.entrances.map(d => ({...d,road:false}))}])
++      assert.equal(ordinaryTheaterHillDoorLanes({...contract,...patch}, pose), null);
++    assert.equal(ordinaryTheaterHillDoorLanes(contract, {...pose, turns:1}), null);
++    assert.deepEqual(throughRoute(blueprint,contract).openings, [[6,1,1],[11,1,20],[23,1,20],[28,1,1]]);
++    assert.equal(verifyAuthoredHearthWorkday(null,blueprint,null,null,null), undefined);
++    assert.throws(() => probe(blueprint, '0'.repeat(64)), /authenticated entrances/);
++    assert.throws(() => probe(blueprint, version, 1), /authenticated entrances/);
++    for (const change of [
++      b => b.portals.pop(), b => b.portals[0].passable = false,
++      b => b.placements.push({ at:[28,2,1], role:'wall' }),
++      b => b.placements = b.placements.filter(p => p.at.join() !== '6,0,1'),
++      b => b.walkable = b.walkable.filter(p => p.join() !== '28,1,2'),
++      b => b.portals[1].to = 'outside', b => b.portals.reverse(),
++      b => b.architecturalIdentity.nurseryPlantGrowth = true,
++    ]) {
++      const changed = structuredClone(blueprint);
++      change(changed);
++      assert.throws(() => probe(changed), /authenticated entrances/);
++      assert.throws(() => probe(changed,hash(changed)), /authenticated entrances/);
++    }
++  });
+diff --git a/tests/civ-inventory-approaches.test.mjs b/tests/civ-inventory-approaches.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..a4a650c189a101932ecacc0169a3f78cb6597adf
+--- /dev/null
++++ b/tests/civ-inventory-approaches.test.mjs
+@@ -0,0 +1,44 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { createHash } from 'node:crypto';
++import { pathToFileURL } from 'node:url';
++import { resolve } from 'node:path';
++import { originalInventoryInspections } from '../src/civilization/original-inventory-inspection.mjs';
++import { seedApproachLength } from '../src/civilization/village-plot.mjs';
++import { authorizeOrdinaryInstitutionHill, ordinaryTheaterHillDoorLanes } from '../src/civilization/ordinary-theater-hill.mjs';
++import { intrinsicHearthContract } from '../tools/civilization/qualify-residential-building-family.mjs';
++import { openPinnedBuilderSources, readPinnedBlueprint } from '../tools/civilization/pinned-builder-sources.mjs';
++
++const root = process.env.BUILDER;
++test('inspection approaches preserve each original north opening, terrain limits and biome',
++  { skip: !root && 'set BUILDER to the frozen checkout' }, async () => {
++    const { sources, inherited } = await openPinnedBuilderSources(root);
++    const load = path => import(pathToFileURL(resolve(root,path)));
++    const { createHearthFixtureContract } = await load('tools/building-pool/fixture-placement-contracts.mjs');
++    const { createPlacementContract } = await load('src/building-pool/unified/placement.mjs');
++    for (const row of originalInventoryInspections) {
++      const { blueprint } = await readPinnedBlueprint(inherited, sources.get(row.canonicalId));
++      const c = intrinsicHearthContract(blueprint, row.sourceVersion, 0, createHearthFixtureContract, createPlacementContract);
++      const site = { classification: 'town', biome: blueprint.biome };
++      assert.equal(createHash('sha256').update(JSON.stringify(c)).digest('hex'), row.placementContractSha256);
++      const openings = blueprint.portals.filter(p => p.from === 'outside').map(p => p.at);
++      assert.deepEqual(c.entrances, openings.map(at => ({ at, facing: 'north', road: true })));
++      assert.equal(seedApproachLength(c,site,5), Math.max(5, openings[0][2] + 4));
++      assert.equal(seedApproachLength(c,site,20),20);
++      const lanes = ordinaryTheaterHillDoorLanes(c, { origin: [100,10,200], turns: 0 });
++      assert.deepEqual(lanes, new Set(openings.flatMap(([x,,z]) =>
++        Array.from({length:8}, (_,i) => [100+x, 200+z-i-1].join(',')))));
++      assert.ok(await authorizeOrdinaryInstitutionHill(site,blueprint,c));
++      for (const other of [{...site,classification:'city'}, {...site,biome:'foreign'}]) {
++        assert.equal(seedApproachLength(c,other,5),5);
++        assert.equal(await authorizeOrdinaryInstitutionHill(other,blueprint,c),null);
++      }
++      for (const mutation of [{sourceVersion:'0'.repeat(64)}, {orientations:[1]}, {setbacks:0},
++          {maxFoundationDepth:5}, {maxSurfaceRise:5}, {foundations:c.foundations.slice(1)},
++          {entrances:c.entrances.map(e => ({...e,road:false}))}]) {
++        const altered = {...c,...mutation};
++        assert.equal(seedApproachLength(altered,site,5),5);
++        assert.equal(await authorizeOrdinaryInstitutionHill(site,blueprint,altered),null);
++      }
++    }
++  });
+diff --git a/tests/civ-inventory-inspection.test.mjs b/tests/civ-inventory-inspection.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..254768f27b27ea0c26696f7f77181a183348b434
+--- /dev/null
++++ b/tests/civ-inventory-inspection.test.mjs
+@@ -0,0 +1,139 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { saveFingerprint } from '../src/persistence.mjs';
++import { allowsNewAlphaBuilding } from '../src/civilization/alpha-building-scope.mjs';
++import { originalInventoryInspections, inventoryInspectionFor } from '../src/civilization/original-inventory-inspection.mjs';
++import { openWorkdayStorage } from '../src/civilization/workplace-citizen.mjs';
++import { inspectVillageWorkplaces } from '../src/civilization/desert-village-workplaces.mjs';
++import { observeGroundedService } from '../src/civilization/grounded-service-visit.mjs';
++import { BLOCK } from '../src/voxel.mjs';
++
++test('only the eight reviewed originals offer inspection records', () => {
++  assert.deepEqual(originalInventoryInspections.map(r => r.building.split(' ')[0]).sort(),
++    ['Bridgefrost','Glimmerroot','Skyterrace','Slatefern','Sleetgrove','Starpetal','Sunshear','Vesperroot']);
++  for (const field of ['canonicalId', 'sourceVersion', 'placementContractSha256', 'registryGeneration'])
++    assert.equal(new Set(originalInventoryInspections.map(row => row[field])).size, 8);
++  for (const row of originalInventoryInspections) {
++    assert.ok(allowsNewAlphaBuilding(row));
++    assert.deepEqual([row.occupation, row.publicService, row.publicShift, row.settlement],
++      ['inventory-clerk', 'inventory-inspection', 0, 'town']);
++    for (const field of ['stall', 'stockPolicyRevision', 'itemId', 'price', 'recipe']) assert.ok(!(field in row));
++    assert.equal(inventoryInspectionFor(row), row);
++    for (const mismatch of [{ canonicalId: 'r1:greenhouse:snow:large:004' }, { turns: 1 }, { sourceVersion: '0'.repeat(64) }])
++      assert.equal(inventoryInspectionFor({ ...row, ...mismatch }), undefined);
++  }
++});
++
++// A controlled floor isolates the stock inspector and workday owner. Real plots are tested separately.
++for (const row of originalInventoryInspections) {
++  const { canonicalId, sourceVersion, turns, floor, intents } = row;
++  const plot = { canonicalId, sourceVersion, turns, origin: [0, 8, 0] };
++  const at = p => p.map((v, i) => v + plot.origin[i]);
++  const fixtures = new Map(row.fixtures.map(f => [at(f.at).join(','), f]));
++  const world = {
++    generationProfile: { generator: 'mythwrought-world-ascension-v120' },
++    get: (x, y, z) => y === 8 ? floor : fixtures.get([x,y,z].join(','))?.block ?? BLOCK.AIR,
++    getPack2State: (...point) => {
++      const cell = fixtures.get(point.join(','));
++      if (cell?.pack2) return { id: cell.numericId, rotation: cell.orientation };
++    },
++    manual14Layer: { get: point => fixtures.get(point.join(',')) },
++  };
++  const route = row.routeOffset.map(at), point = at(row.publicCell), home = route[0];
++  const shifts = [route.slice(1), route.slice(0, -1).reverse()];
++  test(row.key + ' requires every original station and a grounded free visitor cell', () => {
++    const inspect = () => inspectVillageWorkplaces(world, [plot], [row]);
++    assert.deepEqual(inspect(), [{ contract: row, route, publicCell: point }]);
++    const stationIds = new Set();
++    for (const { fixture, waypoint } of row.inspectionStations) {
++      const f = row.fixtures[fixture], cell = at(f.at);
++      stationIds.add(f.numericId);
++      assert.equal(Math.hypot(...route[waypoint].map((n, i) => Math.floor(n) - cell[i])), 1);
++    }
++    assert.deepEqual(stationIds, new Set([172]));
++    assert.equal(row.inspectionStations.length, 2);
++    for (const { fixture } of row.inspectionStations) {
++      const f = row.fixtures[fixture], key = at(f.at).join(',');
++      fixtures.delete(key);
++      assert.deepEqual(inspect(), []);
++      fixtures.set(key, f);
++    }
++    assert.equal(Math.hypot(...point.map((v, i) => v + (i === 1 ? 0 : .5) - route.at(-1)[i])), 1);
++    assert.ok(!route.some(p => p.map(Math.floor).join(',') === point.join(',')));
++    fixtures.set(point.join(','), { block: BLOCK.STONE });
++    assert.deepEqual(inspect(), []);
++    fixtures.delete(point.join(','));
++  });
++
++  test(row.key + ' saves a single witnessed handoff per completed inspection and reopens it', () => {
++    const [x, feet, z] = point;
++    let current = true, bytes = null, active = null;
++    const player = { x: x + .5, feet, z: z + .5, onGround: true };
++    const service = observeGroundedService({ point, floor, getWorld: () => world,
++      readPlayer: () => player, isCurrent: () => current, source: { canonicalId, sourceVersion } });
++    const visitorHandoff = { canonicalId, sourceVersion, point,
++      inspection: { kind: row.recordKind, tables: row.inspectionStations.map(s => row.fixtures[s.fixture].at) },
++      observe: () => day.intent === intents.rest[row.publicShift] ? active : null };
++    const storage = { getItem: () => bytes, setItem: (key, next) => { bytes = next; } };
++    const options = { storage, id: 'civ:surface-v1:1417612859:-201:200:' + row.key + ':inventory-clerk',
++      placement: 'a'.repeat(64), home, shifts, intents, isCurrent: () => current, trackCycles: true, visitorHandoff };
++    const worker = openWorkdayStorage(options), day = worker.open();
++    active = service.read();
++    assert.equal(worker.confirmHandoff(), false);
++    assert.equal(worker.readInspection(), null);
++    // Drive the stock schedule through both legs with known resident, supported stances.
++    for (let step = 0; day.completedCycles === 0 && step < route.length * 2 + 15; step++) {
++      day.command({ position: day.goal }, 1, () => true);
++    }
++    assert.equal(day.completedCycles, 1);
++    assert.ok(worker.save(day.snapshot(home)));
++    const inspection = { kind: row.key === 'snow-sleetgrove' ? 'storage' : 'inventory',
++      inspected: row.fixtures[row.inspectionStations[0].fixture].at,
++      recorded: row.fixtures[row.inspectionStations[1].fixture].at, cycle: 1 };
++    assert.deepEqual(worker.readInspection(), inspection);
++    assert.deepEqual(openWorkdayStorage(options).readInspection(), inspection);
++    assert.equal(worker.confirmHandoff(), false);
++    for (let step = 0; day.intent !== intents.rest[0] && step < route.length; step++)
++      day.command({ position: day.goal }, 1, () => true, true);
++    assert.equal(day.intent, intents.rest[0]);
++    assert.deepEqual(day.goal, route.at(-1));
++    player.onGround = false;
++    active = service.read();
++    assert.equal(worker.confirmHandoff(), false);
++    player.onGround = true;
++    for (const mismatch of [{ canonicalId: 'foreign' }, { sourceVersion: '0'.repeat(64) }, { point: [x+1,feet,z] }]) {
++      active = { ...service.read(), ...mismatch };
++      assert.equal(worker.confirmHandoff(), false);
++    }
++    active = service.read();
++    current = false;
++    assert.equal(worker.confirmHandoff(), false);
++    current = true;
++    const stale = openWorkdayStorage(options);
++    assert.ok(worker.confirmHandoff());
++    assert.equal(stale.confirmHandoff(), false);
++    assert.equal(worker.confirmHandoff(), false);
++    assert.ok(worker.save(day.snapshot(day.goal)));
++    assert.ok(bytes.length <= 768);
++    const receipt = { canonicalId, sourceVersion, point, cycle: 1 };
++    const reopened = openWorkdayStorage(options);
++    assert.deepEqual(reopened.readHandoff(), receipt);
++    assert.deepEqual(reopened.readInspection(), inspection);
++    assert.equal(reopened.open().intent, intents.rest[0]);
++    assert.equal(reopened.confirmHandoff(), false);
++    assert.equal(openWorkdayStorage({ ...options, placement: 'b'.repeat(64) }).readHandoff(), null);
++    const saved = JSON.parse(JSON.parse(bytes).payload);
++    for (const mismatch of [{ kind: 'foreign' }, { recorded: inspection.inspected }, { cycle: 2 }]) {
++      const payload = JSON.stringify({ ...saved, inspection: { ...inspection, ...mismatch } });
++      bytes = JSON.stringify({ payload, checksum: saveFingerprint(payload) });
++      const changed = openWorkdayStorage(options);
++      assert.equal(changed.readInspection(), null);
++      assert.equal(changed.readHandoff(), null);
++    }
++    for (const mismatch of [{ sourceVersion: '0'.repeat(64) }, { cycle: 2 }, { cycle: 0 }, { point: [x-1,feet,z] }]) {
++      const payload = JSON.stringify({ ...saved, handoff: { ...receipt, ...mismatch } });
++      bytes = JSON.stringify({ payload, checksum: saveFingerprint(payload) });
++      assert.equal(openWorkdayStorage(options).readHandoff(), null);
++    }
++  });
++}
+diff --git a/tests/civ-inventory-worktables.test.mjs b/tests/civ-inventory-worktables.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..6c739cc0d859a6122e84fa10490c64bb70c22a82
+--- /dev/null
++++ b/tests/civ-inventory-worktables.test.mjs
+@@ -0,0 +1,82 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { createHash } from 'node:crypto';
++import { resolve } from 'node:path';
++import { pathToFileURL } from 'node:url';
++import { buildReviewedHearthOverlay, inventoryWorktableOverrides } from '../src/civilization/reviewed-hearth-overlay.mjs';
++import { resolveHearthCell } from '../src/civilization/hearth-materializer.mjs';
++import { deriveHearthVariants } from '../tools/civilization/prestige-hearth-variants.mjs';
++import { openPinnedBuilderSources, readPinnedBlueprint } from '../tools/civilization/pinned-builder-sources.mjs';
++
++const targets = [
++  ['r1:farm-barn:enchanted-forest:large:002', [4103,4106], [[16,1,5],[39,1,19]]],
++  ['r1:greenhouse:mountain:large:002', [5115,5117], [[22,1,5],[6,1,22]]],
++  ['r1:greenhouse:snow:large:001', [3424,3427], [[6,1,6],[28,1,7]]],
++];
++const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
++const table = { asset: 'pack4:059', numericId: 172 };
++const review = (id, sourceVersion, overrides) => ({ fixtureOverlays: { [id]: { sourceVersion, overrides } } });
++
++test('worktable substitutions reject stale versions and injection into other originals', () => {
++  for (const [id] of targets) assert.throws(() => inventoryWorktableOverrides({ id }, '0'.repeat(64)), /source changed/);
++  for (const category of ['greenhouse', 'farm-barn']) {
++    const id = 'r1:' + category + ':snow:large:999';
++    const source = { id, category, placements: [{ asset: 'live:wood' }] };
++    assert.deepEqual(inventoryWorktableOverrides(source, digest(source)), []);
++    assert.throws(() => buildReviewedHearthOverlay(source, digest(source),
++      review(id, digest(source), [[0, table]])), /Unapproved inventory/);
++  }
++});
++
++const builder = process.env.BUILDER;
++let pinned;
++for (const [id, indices, positions] of targets) {
++  test(id + ' mounts only the approved pair, with unchanged supports and inert mechanics',
++    { skip: !builder && 'set BUILDER to the frozen checkout' }, async () => {
++      const { sources, inherited } = await (pinned ??= openPinnedBuilderSources(builder));
++      const source = sources.get(id), version = source.version;
++      const { blueprint } = await readPinnedBlueprint(inherited, source);
++      const { auditM1PhysicalSources } = await import(pathToFileURL(resolve(builder,
++        'src/building-pool/roadmap-1a/m1-physical-sources.mjs')));
++      const overrides = indices.map(i => [i, table]);
++      assert.deepEqual(inventoryWorktableOverrides(blueprint, version), overrides);
++      const { binding, mounted, overlaySha256 } = deriveHearthVariants(blueprint, version, auditM1PhysicalSources);
++      assert.deepEqual(binding, { sourceVersion: version, overrides });
++      assert.equal(digest(blueprint), version);
++      assert.equal(digest(mounted.original), version);
++      assert.deepEqual(mounted.doors, []);
++      assert.equal(mounted.staticPlacements.length, blueprint.placements.length);
++      assert.equal(digest(buildReviewedHearthOverlay(blueprint, version, {})), overlaySha256);
++      assert.deepEqual(mounted.staticPlacements.filter(p => p.asset === table.asset).map(p => p.at), positions);
++      for (const [i, original] of blueprint.placements.entries()) {
++        const actual = mounted.staticPlacements[i];
++        if (!indices.includes(i)) {
++          assert.equal(actual, original);
++          continue;
++        }
++        assert.equal(original.asset, 'live:wood');
++        assert.deepEqual(actual, { ...original, ...table });
++        assert.equal(actual.workingMechanics, false);
++        const shape = resolveHearthCell(actual);
++        assert.equal(shape.numericId, 172);
++        assert.deepEqual(shape.occupiedOffsets, [[0,0,0]]);
++        assert.deepEqual(shape.supportOffsets, [[0,-1,0]]);
++        const [x,y,z] = actual.at;
++        const floor = blueprint.placements.find(p => String(p.at) === String([x,y-1,z]));
++        assert.equal(floor.asset, 'live:stone');
++        assert.equal(floor.role, 'foundation');
++      }
++      for (const changed of [overrides.slice(1), overrides.toReversed(), [...overrides, [0,table]],
++        [[indices[0], { ...table, numericId: 171 }], overrides[1]]]) {
++        assert.throws(() => buildReviewedHearthOverlay(blueprint, version, review(id, version, changed)),
++          /worktable receiving changed/);
++      }
++      const moved = structuredClone(blueprint);
++      moved.placements[indices[1]].at[0]++;
++      assert.throws(() => buildReviewedHearthOverlay(moved, version, {}), /worktable/);
++      const unsupported = structuredClone(blueprint);
++      const [x,y,z] = positions[0];
++      unsupported.placements.find(p => String(p.at) === String([x,y-1,z])).asset = 'live:wood';
++      assert.throws(() => buildReviewedHearthOverlay(unsupported, version, {}), /support changed/);
++    });
++}

@@ -1,0 +1,1042 @@
+{
+  "schema": "mythwrought.lane08-inventory-inspection-batch.v1",
+  "development": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "official": 610,
+  "queue": 1163,
+  "approvalSha256": "0981d12837e8f14e98e2f98df28e3030149ae5b9027cc5a1ea8a1421006b71d9",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "patch": "Lane08-inspections.patch",
+  "patchSha256": "76c475b9a1905b7ad975d98f990580f122f2e2cad7aa824ac111ead5be92b22a",
+  "poolCredit": false,
+  "cataloged": false,
+  "pendingIndependentReview": true,
+  "liveQueueSupplied": false,
+  "reservationAuthority": false,
+  "policy": "Hunter 11:20 PM CST. Inspection, records and visitor acknowledgment. Two exact worktables per duty. No commerce, harvesting or livestock.",
+  "patchFiles": [
+    {
+      "path": "src/civilization/desert-village-workplaces.mjs",
+      "sha256": "8f8a5efe6e522abb6c94702079959129b84d1d2e59caeb80d631c99fb8b19977"
+    },
+    {
+      "path": "src/civilization/ordinary-desert-village.mjs",
+      "sha256": "b0d26b4e1b02c372083b076b743faa8645e3e777bb57d2e3983b86b0aa0056d3"
+    },
+    {
+      "path": "src/civilization/ordinary-theater-hill.mjs",
+      "sha256": "851e918564fff14995599feb451853f1cb0ac756279eb4267ab182382c28402f"
+    },
+    {
+      "path": "src/civilization/reviewed-hearth-overlay.mjs",
+      "sha256": "bbf4c28ead4d2b747c1a8999ac6f0a230944eaa49eef665b9f7b1c4ad0624df7"
+    },
+    {
+      "path": "src/civilization/settlement-materializer.mjs",
+      "sha256": "73b8ebbbdd2c68294ead11c7ac36d22fa319b530160dbd496d2544327b2c614d"
+    },
+    {
+      "path": "src/civilization/village-plot.mjs",
+      "sha256": "b8565a388532c9a2e5ba91209829ffa38922910c6c8b235b669a11f4b2c97401"
+    },
+    {
+      "path": "src/civilization/workplace-citizen.mjs",
+      "sha256": "21a5bf72745f8d87ad8901b3db1124e4f85502c7e60ad494724904146e363150"
+    },
+    {
+      "path": "src/main.mjs",
+      "sha256": "bff8602e8ee333f0c571bb27cd466418da272aa1349c2c37ed4a34a5ddbcd897"
+    },
+    {
+      "path": "sw-m5.js",
+      "sha256": "fff83266837ec614ba3e53e34bca2ec281e62f4250dd9b41a166198f103951a4"
+    },
+    {
+      "path": "tools/civilization/audit-original-city-service-terrain.mjs",
+      "sha256": "fa7d3b4d92470eb1d3e52e72bde0e5fa0ac05d854d008bb96386000b3eda4c20"
+    },
+    {
+      "path": "tools/civilization/native-hearth-overlay.mjs",
+      "sha256": "f9a888f1af8cf968c49ff2ef4acdbb27cbc364fc9ba542d8e1a1720f35d0a7e2"
+    },
+    {
+      "path": "tools/civilization/pending-prestige-source.mjs",
+      "sha256": "3f37dbf3238d08b9c48b4ff52733eb7761151c53d4df8751ed7ce7235601e465"
+    },
+    {
+      "path": "tools/civilization/prestige-hearth-variants.mjs",
+      "sha256": "4d841f04eb96da5e5f08690b13ace31f2ed01584d0e258047907aed6a72b98c6"
+    },
+    {
+      "path": "tools/civilization/qualify-residential-building-family.mjs",
+      "sha256": "1d9d01e70d478d6b1e4aa1863c852fa0041527fbc6d29f30702bbece987ab995"
+    },
+    {
+      "path": "src/civilization/original-inventory-inspection.mjs",
+      "sha256": "0f26d61d06a35611f7d29efa981f003084279b4c4902a5471e55e6c6b6e8246a"
+    },
+    {
+      "path": "tests/civ-bridgefrost-entrances.test.mjs",
+      "sha256": "65826cdd57847d7a7d79deffe57f5358f2076e5b4b14dda8df6d970fe7eeda10"
+    },
+    {
+      "path": "tests/civ-inventory-approaches.test.mjs",
+      "sha256": "414c16300900b815fa1c3430144a546b10ba923f68b2d3f6c5e9c9689c02d975"
+    },
+    {
+      "path": "tests/civ-inventory-inspection.test.mjs",
+      "sha256": "cb948b92f88a9e3aaef22812efd1649d8b15ff4253f79324bae7a5cfd513e322"
+    },
+    {
+      "path": "tests/civ-inventory-worktables.test.mjs",
+      "sha256": "c6c6fc1ddb06b5b038e950063f4f817a711de2cef77c3e41e68319e746277c11"
+    }
+  ],
+  "rows": [
+    {
+      "key": "vesperroot",
+      "receipt": "sites/vesperroot/receipt.json",
+      "receiptSha256": "3786af154333d5405ded5a0f3b19ab999f8e01efc8b605aa013eb7d248098f59",
+      "status": "one-site-installed-pending-independent-review",
+      "stage": "orig",
+      "observer": "public cell",
+      "nativeRun": "a2",
+      "development": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+      "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+      "source": "r1:greenhouse:enchanted-forest:medium:004",
+      "version": "127b4ed38a1cea28086dd73d64a9609cf30ea35fe6d02d177249839d91421461",
+      "contract": "14c3f2d0a80f50983d2b5645dce42bd4d8c4b5ab94f22faaae81582edf58884a",
+      "building": "Vesperroot Lantern-Braid Conservatory",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:869:-443",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:greenhouse:enchanted-forest:medium:004",
+        "sourceVersion": "127b4ed38a1cea28086dd73d64a9609cf30ea35fe6d02d177249839d91421461",
+        "origin": [
+          667838,
+          7,
+          -339832
+        ],
+        "turns": 0
+      },
+      "name": "Moonbridge",
+      "occupation": "inventory-clerk",
+      "worker": "civ:surface-v1:1417612859:869:-443:enchanted-forest-vesperroot:inventory-clerk",
+      "fixtures": 7,
+      "stationFixtures": [
+        {
+          "label": "wave14-greenhouse-inert-inventory",
+          "room": "western specialized suite",
+          "at": [
+            43,
+            1,
+            17
+          ],
+          "numericId": 172,
+          "waypoint": 0
+        },
+        {
+          "label": "wave14-greenhouse-inert-records",
+          "room": "public atrium",
+          "at": [
+            28,
+            1,
+            6
+          ],
+          "numericId": 172,
+          "waypoint": 24
+        }
+      ],
+      "routePoints": 25,
+      "routeSha256": "350ca9fb4211777ffee2106f57a7aab3b4143b1e8f829abdda9a067c23cad637",
+      "verifiedMovementTicks": [
+        782,
+        782
+      ],
+      "roadCells": 3,
+      "supervisedMs": 86729,
+      "handoff": {
+        "canonicalId": "r1:greenhouse:enchanted-forest:medium:004",
+        "sourceVersion": "127b4ed38a1cea28086dd73d64a9609cf30ea35fe6d02d177249839d91421461",
+        "point": [
+          667867,
+          8,
+          -339825
+        ],
+        "cycle": 1
+      },
+      "inspection": {
+        "kind": "inventory",
+        "inspected": [
+          43,
+          1,
+          17
+        ],
+        "recorded": [
+          28,
+          1,
+          6
+        ],
+        "cycle": 1
+      },
+      "substitutions": [],
+      "visitorReturns": 0,
+      "commerce": false,
+      "ledgerUnchanged": true,
+      "settingsSave": "World edits verified and saved",
+      "offlineOrigin": "ECONNREFUSED",
+      "coldWorkdayByteIdentical": true,
+      "reportSha256": "1c7d90ec4f6a7ce9ffc4e70c2e291058de1d4c5790795aebe9baf3590d4ed811",
+      "nativePairSha256": "78a89289f3e9a9af6ad70a877591f0fdeb12a414d98a013d5d17a6c9e0b802e7",
+      "manifestSha256": "601171ab9fb2890198f6cb27cd906633ae3f9900e85b62e6827a09afd8f61166",
+      "nativeReportSha256": "2c26bb0f3ddbbda47ee7e127e05868c859f9fa435d20893eeecd3ab10d5901d8",
+      "pins": {
+        "intrinsic": "e82309b9e4127840090516cda0858e7f7e2a5caa762ad1909804c7c7fbdf2006",
+        "workday": "d5e96e6a4832b9c7b115366391f40f60d0875cadfdd31b2f2501a6fac71ac603",
+        "ledger": "38b44ca8249d429eb90dac39ca4515f9a66ed23c75b130cbcf9c914a9531cfd8",
+        "ownerGeometry": "e9d294c36a59917a494dfa7c5a630dd5e07825c3fc0feb532d6234061051a355",
+        "visitAudit": "4c8bcf6f4eb978ff6b60299b0f88f92c21fb759863b34fe9763934363ded4498",
+        "runner": "4c6be7a639bd37c2e7ab7eaa9b170259fdbed34ab10a444f771e8d1fa31c6d4a",
+        "localVerification": "310857d5fbf37ad5536966634dbf72fe4a923e6a7f111ffd6f6543cd58ef89f6"
+      },
+      "screenshots": {
+        "counter.png": "67ef0657c32a6bcc4561e1d7314aa1e28bd9af81650319b344d8de441b2a8fba",
+        "confirmed.png": "7a615e5dc381d10c1629dc34b4b4c45dbac24b56bfdbc30e2617a9b875845c9d",
+        "saved.png": "a1eb374922a98e5a38594e505831871b524cf3c2264557f0cc58beb5fce54eea",
+        "cold-counter.png": "823aa8b8193d2d8abc8522332ea841eb1013c0a07b9c9d18a9f75c4e20cada19"
+      },
+      "verifiedFunctional": true,
+      "installedFunctional": true,
+      "jobReady": false,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "cataloged": false,
+      "poolCredit": false,
+      "pendingIndependentReview": true
+    },
+    {
+      "key": "sunshear",
+      "source": "r1:greenhouse:desert:small:004",
+      "version": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+      "contract": "36dee459aa7f66e569bfdfb886ac24a796f2e023cc1e7969bc922e96b4dd9bba",
+      "status": "no-installed-proof",
+      "building": "Sunshear Crescent Reed Conservatory",
+      "poolCredit": false,
+      "admitted": false,
+      "installedFunctional": false,
+      "hold": "holds/sunshear/inv-sun-hold.json",
+      "nativeRefusal": {
+        "phase": "section-resident",
+        "bytes": 936960,
+        "cap": 884736
+      },
+      "section": "sky:6451,6264,0",
+      "origin": [
+        103146,
+        9,
+        100214
+      ]
+    },
+    {
+      "key": "starpetal",
+      "receipt": "sites/starpetal/receipt.json",
+      "receiptSha256": "fd3e37441c6a63ea294f2883f63d78bef5825a3b28ecae3c1ea43b08433ca3ce",
+      "status": "one-site-installed-pending-independent-review",
+      "stage": "orig",
+      "observer": "public cell",
+      "nativeRun": "a1",
+      "development": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+      "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+      "source": "r1:greenhouse:enchanted-forest:medium:003",
+      "version": "eafa15a9329a833c403513b14000599f16960c4dcd05fdf47f4bfbc17027e79a",
+      "contract": "f4ccead8bc97877975228f69c44d6032c4da35579de2339365281c1d3608dc95",
+      "building": "Starpetal Double-Garden Orchidarium",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-107:37",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:greenhouse:enchanted-forest:medium:003",
+        "sourceVersion": "eafa15a9329a833c403513b14000599f16960c4dcd05fdf47f4bfbc17027e79a",
+        "origin": [
+          -81802,
+          11,
+          28767
+        ],
+        "turns": 0
+      },
+      "name": "Moonbridge",
+      "occupation": "inventory-clerk",
+      "worker": "civ:surface-v1:1417612859:-107:37:enchanted-forest-starpetal:inventory-clerk",
+      "fixtures": 5,
+      "stationFixtures": [
+        {
+          "label": "sealed-spore-packets",
+          "room": "east-spore-and-root-hall",
+          "at": [
+            51,
+            1,
+            35
+          ],
+          "numericId": 172,
+          "waypoint": 0
+        },
+        {
+          "label": "empty-silverleaf-counter",
+          "room": "north-twilight-archive",
+          "at": [
+            30,
+            1,
+            8
+          ],
+          "numericId": 172,
+          "waypoint": 46
+        }
+      ],
+      "routePoints": 47,
+      "routeSha256": "c6703fe143684994f320c2073ed9bbaba73925be8297eaa5fea7b821e3309a91",
+      "verifiedMovementTicks": [
+        1522,
+        1522
+      ],
+      "roadCells": 3,
+      "supervisedMs": 72451,
+      "handoff": {
+        "canonicalId": "r1:greenhouse:enchanted-forest:medium:003",
+        "sourceVersion": "eafa15a9329a833c403513b14000599f16960c4dcd05fdf47f4bfbc17027e79a",
+        "point": [
+          -81773,
+          12,
+          28776
+        ],
+        "cycle": 1
+      },
+      "inspection": {
+        "kind": "inventory",
+        "inspected": [
+          51,
+          1,
+          35
+        ],
+        "recorded": [
+          30,
+          1,
+          8
+        ],
+        "cycle": 1
+      },
+      "substitutions": [],
+      "visitorReturns": 0,
+      "commerce": false,
+      "ledgerUnchanged": true,
+      "settingsSave": "World edits verified and saved",
+      "offlineOrigin": "ECONNREFUSED",
+      "coldWorkdayByteIdentical": true,
+      "reportSha256": "4f2a24da688c28e2853e86f86e8c3d7ab51218f9a5d963bc0897168338c5f551",
+      "nativePairSha256": "188976ae61c00ed0a9cfae01f1bd510f28d6a636ebb313d3195f7cd97e56861c",
+      "manifestSha256": "601171ab9fb2890198f6cb27cd906633ae3f9900e85b62e6827a09afd8f61166",
+      "nativeReportSha256": "3de8f62f8a89524f4ab4d8645d32f72a859dfa15173220a9cade9e662411cc2a",
+      "pins": {
+        "intrinsic": "b678c425011f209993e0916b18d74a3b2de7f9a6689117e48c675232416f18bd",
+        "workday": "8744a21515f0fe176bf9d9e20405db321b94ff91dc144c89f1a0f821ea33c231",
+        "ledger": "add8b28aab390e6d2e8e736e9296b9abb34b7e4e555acaa33cce3395c3e9e89a",
+        "ownerGeometry": "b9c694c6f013492c146d8a41882c1f597e5b9543e93701bc6c4e503131ae5ebe",
+        "visitAudit": "a816854ccc4cca6bd9f5e68450b6c02f96b89deecf5bc83d8c5e6244d41bbd61",
+        "runner": "4c6be7a639bd37c2e7ab7eaa9b170259fdbed34ab10a444f771e8d1fa31c6d4a",
+        "localVerification": "8ee85cdc30b9aba8f4f73fa53e4bd637d6502d9d1532f4ddf35caf2c5a0abe0a"
+      },
+      "screenshots": {
+        "counter.png": "1606faf066ccfa0d732d5cf84c7c70390bbf4ff1c27a6ad996582959bf5121e7",
+        "confirmed.png": "93816a8fe75f33fd163690a2a723d5319bc9a2e175302245f9a81a22d60fa938",
+        "saved.png": "381ea53db26ef2c3bf38254f58898525e12a6b8c0028c43b5609f8bdee8ef761",
+        "cold-counter.png": "77dd67d1f34d4012195c49a34f29f84dc1899865e8fe1e23ae11e5172e929a81"
+      },
+      "verifiedFunctional": true,
+      "installedFunctional": true,
+      "jobReady": false,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "cataloged": false,
+      "poolCredit": false,
+      "pendingIndependentReview": true
+    },
+    {
+      "key": "slatefern",
+      "receipt": "sites/slatefern/receipt.json",
+      "receiptSha256": "48b826f7acad7247e00bb33c44d1d7a95ccdd0eabe9933615d04a3afb398b3fd",
+      "status": "one-site-installed-pending-independent-review",
+      "stage": "orig",
+      "observer": "aisle then public cell",
+      "nativeRun": "a1",
+      "development": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+      "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+      "source": "r1:greenhouse:mountain:small:004",
+      "version": "35510e711ebf3d324ab58f614e6783d67d3ead0cdbda9d510716ef1faf79f76a",
+      "contract": "190dbd8b97dafecfcdcd92eebc437c275f8e093f4cfe9152f4c0f269401c2f62",
+      "building": "Slatefern Tallglass Switchback Conservatory",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:212:-69",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:greenhouse:mountain:small:004",
+        "sourceVersion": "35510e711ebf3d324ab58f614e6783d67d3ead0cdbda9d510716ef1faf79f76a",
+        "origin": [
+          163048,
+          14,
+          -52902
+        ],
+        "turns": 0
+      },
+      "name": "Cragreach",
+      "occupation": "inventory-clerk",
+      "worker": "civ:surface-v1:1417612859:212:-69:mountain-slatefern:inventory-clerk",
+      "fixtures": 7,
+      "stationFixtures": [
+        {
+          "label": "wave12-greenhouse-inert-supply",
+          "room": "rear stores and records",
+          "at": [
+            6,
+            1,
+            46
+          ],
+          "numericId": 172,
+          "waypoint": 0
+        },
+        {
+          "label": "wave12-greenhouse-inert-inspection",
+          "room": "public forehall",
+          "at": [
+            19,
+            1,
+            6
+          ],
+          "numericId": 172,
+          "waypoint": 51
+        }
+      ],
+      "routePoints": 52,
+      "routeSha256": "0c6b35e2f908d79155bfd3807dde05845c655a9cd84665e1340e8731487e6e5c",
+      "verifiedMovementTicks": [
+        1676,
+        1676
+      ],
+      "roadCells": 3,
+      "supervisedMs": 43666,
+      "handoff": {
+        "canonicalId": "r1:greenhouse:mountain:small:004",
+        "sourceVersion": "35510e711ebf3d324ab58f614e6783d67d3ead0cdbda9d510716ef1faf79f76a",
+        "point": [
+          163068,
+          15,
+          -52895
+        ],
+        "cycle": 1
+      },
+      "inspection": {
+        "kind": "inventory",
+        "inspected": [
+          6,
+          1,
+          46
+        ],
+        "recorded": [
+          19,
+          1,
+          6
+        ],
+        "cycle": 1
+      },
+      "substitutions": [],
+      "visitorReturns": 0,
+      "commerce": false,
+      "ledgerUnchanged": true,
+      "settingsSave": "World edits verified and saved",
+      "offlineOrigin": "ECONNREFUSED",
+      "coldWorkdayByteIdentical": true,
+      "reportSha256": "262d6c7256d29750c3d4501e4ba1382dc7ac842ba272cdfdbceb360e73a935e6",
+      "nativePairSha256": "6ab274e6b0174c7c8ce9f9ff049dc4168b591a43c7980c8b6713216c8cbbd5bc",
+      "manifestSha256": "601171ab9fb2890198f6cb27cd906633ae3f9900e85b62e6827a09afd8f61166",
+      "nativeReportSha256": "ff339441f81941e8a787cdffe9268877d8781caf98b5947d810a698dd69044b5",
+      "pins": {
+        "intrinsic": "6c628a0e5b1e71f7463966de1b387d0cbac6c17c5b49499680bf28cecc0593e2",
+        "workday": "51132a0cfd29142bcafbc8fcd4c8334ab5be308dac1ba33a386c447aa60b2f7a",
+        "ledger": "2196b5b8c6accc9b9686c9cc24bfd388e0460442c95213f14f2311be39e640d5",
+        "ownerGeometry": "ffb52537ae219a32ab147c1970f503143bcd95e78312aa5389d16cd6f3267648",
+        "visitAudit": "93fac0655669fd8c4cefea19e299cb70b64d8f49f7699aeedbcc86bc6da2acf2",
+        "runner": "a9536ef79f16edcfe82e7f2d67450d414041e76cbbc897e95e2b6911074f1828",
+        "localVerification": "de119c8cc5b2cef52162a2fc5fffddec38da267ac19e02d4445e980909a89001"
+      },
+      "screenshots": {
+        "counter.png": "2e37cef4cda43a203abc158cbc04146da4f0b3303ef48901e9ee7d330bf8fd96",
+        "confirmed.png": "ffb268d13d3bdb968af5ac874584b797a74587643f4d357b1a0092f2d57e16ae",
+        "saved.png": "0808dd729f6a134f251e562275505b5c2fccaf402fd30c55992c74bc83e7a285",
+        "cold-counter.png": "c1bdaaf40ae16351a4102c9f78cbd10623e234e0f1c117f7b98404ebb32926de"
+      },
+      "verifiedFunctional": true,
+      "installedFunctional": true,
+      "jobReady": false,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "cataloged": false,
+      "poolCredit": false,
+      "pendingIndependentReview": true
+    },
+    {
+      "key": "sleetgrove",
+      "receipt": "sites/sleetgrove/receipt.json",
+      "receiptSha256": "fc14621d776be8de56a4f602702b7176da3a81925c553c95afec6487c613803a",
+      "status": "one-site-installed-pending-independent-review",
+      "stage": "orig",
+      "observer": "aisle then public cell",
+      "nativeRun": "a1",
+      "development": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+      "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+      "source": "r1:farm-barn:snow:large:003",
+      "version": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+      "contract": "45c544ffe15adb85817768eba0796a172bf42a0ce869134037848e5763e65046",
+      "building": "Sleetgrove Rafter-Lattice Winter Barn",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:109:61",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:farm-barn:snow:large:003",
+        "sourceVersion": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+        "origin": [
+          84047,
+          10,
+          46972
+        ],
+        "turns": 0
+      },
+      "name": "Glazeway",
+      "occupation": "inventory-clerk",
+      "worker": "civ:surface-v1:1417612859:109:61:snow-sleetgrove:inventory-clerk",
+      "fixtures": 4,
+      "stationFixtures": [
+        {
+          "label": "inert-hay-hook",
+          "room": "east-empty-seed-drying-hall",
+          "at": [
+            52,
+            1,
+            60
+          ],
+          "numericId": 172,
+          "waypoint": 0
+        },
+        {
+          "label": "closed-winter-leaf-label",
+          "room": "east-empty-seed-drying-hall",
+          "at": [
+            70,
+            1,
+            16
+          ],
+          "numericId": 172,
+          "waypoint": 60
+        }
+      ],
+      "routePoints": 61,
+      "routeSha256": "13c512d78c3c89793e4df066878f6141d3a5fa8b6b331318050b99189fbfc392",
+      "verifiedMovementTicks": [
+        1978,
+        1978
+      ],
+      "roadCells": 3,
+      "supervisedMs": 71867,
+      "handoff": {
+        "canonicalId": "r1:farm-barn:snow:large:003",
+        "sourceVersion": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+        "point": [
+          84116,
+          11,
+          46989
+        ],
+        "cycle": 1
+      },
+      "inspection": {
+        "kind": "storage",
+        "inspected": [
+          52,
+          1,
+          60
+        ],
+        "recorded": [
+          70,
+          1,
+          16
+        ],
+        "cycle": 1
+      },
+      "substitutions": [],
+      "visitorReturns": 0,
+      "commerce": false,
+      "ledgerUnchanged": true,
+      "settingsSave": "World edits verified and saved",
+      "offlineOrigin": "ECONNREFUSED",
+      "coldWorkdayByteIdentical": true,
+      "reportSha256": "9f5e84b2150eb562f7cac96462208c1fb719dfb96f29659a24ca9e307edcbcac",
+      "nativePairSha256": "6ad7339deb0ffefee55adebbd04144a907dc534bf8728118976be3295d6a907c",
+      "manifestSha256": "601171ab9fb2890198f6cb27cd906633ae3f9900e85b62e6827a09afd8f61166",
+      "nativeReportSha256": "a5b92a97d6f5407a9c852ecb06455212ce7e62a04f7b2f1db5b939126cae2138",
+      "pins": {
+        "intrinsic": "565a2a551c784ffb9eee752500c0984e208ad97f6dd8bd6747246dd8b9031b26",
+        "workday": "6ead43a99184b90396c80d97dce3396f1a2c6f5b8d28c3a32fec121cb56e7c8e",
+        "ledger": "e0630d7d72d063e11eb212bc5db23aa4c85ff038de61ae536a162a4c10c8bd88",
+        "ownerGeometry": "ceebf62231ecfc64378182066a40e886ef54e7316eae89c20af7ac7f206341e1",
+        "visitAudit": "a21c642f2d7e6ecfd12084dde2d93c48ea51d9c93dac99e506e038710a137e52",
+        "runner": "a9536ef79f16edcfe82e7f2d67450d414041e76cbbc897e95e2b6911074f1828",
+        "localVerification": "f0bcdfc805fba0dbcf33a8fcf15c534864a955ace20d5132b5b05541aee57d00"
+      },
+      "screenshots": {
+        "counter.png": "3b948295c2bdb0ac968def8ae344f659c36a0a637d2bc3e9138a9941108c69a9",
+        "confirmed.png": "5458b3bf7500170512c4f5d1f99c4fd5d4c7a3ad5abcc24df5c8a6035827ee01",
+        "saved.png": "f04efb438d6794b653182403eb9a5dafd8aa1c21866db6c6dcf0f487369379ac",
+        "cold-counter.png": "a9004d447ec1ec6b15ce63d55cba883888c8615b5fe854158b171762f0e88fa8"
+      },
+      "verifiedFunctional": true,
+      "installedFunctional": true,
+      "jobReady": false,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "cataloged": false,
+      "poolCredit": false,
+      "pendingIndependentReview": true
+    },
+    {
+      "key": "glimmerroot",
+      "receipt": "sites/glimmerroot/receipt.json",
+      "receiptSha256": "2125b3b84666f2c328e0373d6825f5756d18803258af3e7d2dea14e49e590107",
+      "status": "one-site-installed-pending-independent-review",
+      "stage": "swaps",
+      "observer": "public cell",
+      "nativeRun": "1",
+      "development": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+      "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+      "source": "r1:farm-barn:enchanted-forest:large:002",
+      "version": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+      "contract": "1bba758dfc2fb455349b1ff8891235cda913aa508eb4683f4e3cc18d2fcc76cd",
+      "building": "Glimmerroot Staggered Canopy Barn",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:253:-34",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+        "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+        "origin": [
+          194522,
+          12,
+          -25633
+        ],
+        "turns": 0
+      },
+      "name": "Larkspan",
+      "occupation": "inventory-clerk",
+      "worker": "civ:surface-v1:1417612859:253:-34:enchanted-forest-glimmerroot:inventory-clerk",
+      "fixtures": 7,
+      "stationFixtures": [
+        {
+          "label": "dry-seed-counter",
+          "room": "east-high-coppice-loft",
+          "at": [
+            39,
+            1,
+            19
+          ],
+          "numericId": 172,
+          "waypoint": 0
+        },
+        {
+          "label": "disused-root-crate",
+          "room": "front-hollow-tree-loading",
+          "at": [
+            16,
+            1,
+            5
+          ],
+          "numericId": 172,
+          "waypoint": 35
+        }
+      ],
+      "routePoints": 36,
+      "routeSha256": "5927081dc78073a2d922d6b634cc6b9af66b0afb737b2f46a44ee565c5116cc3",
+      "verifiedMovementTicks": [
+        1148,
+        1148
+      ],
+      "roadCells": 3,
+      "supervisedMs": 28391,
+      "handoff": {
+        "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+        "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+        "point": [
+          194537,
+          13,
+          -25627
+        ],
+        "cycle": 1
+      },
+      "inspection": {
+        "kind": "inventory",
+        "inspected": [
+          39,
+          1,
+          19
+        ],
+        "recorded": [
+          16,
+          1,
+          5
+        ],
+        "cycle": 1
+      },
+      "substitutions": [
+        [
+          4103,
+          {
+            "asset": "pack4:059",
+            "numericId": 172
+          }
+        ],
+        [
+          4106,
+          {
+            "asset": "pack4:059",
+            "numericId": 172
+          }
+        ]
+      ],
+      "visitorReturns": 0,
+      "commerce": false,
+      "ledgerUnchanged": true,
+      "settingsSave": "World edits verified and saved",
+      "offlineOrigin": "ECONNREFUSED",
+      "coldWorkdayByteIdentical": true,
+      "reportSha256": "8846d8e99203bd69c11f4bfb57e15cd70f8a0a8637292682ea1b060ba151ec92",
+      "nativePairSha256": "5a73ce975b4a754161d09d2115a9d2b231ebb15d648247dec67b47a4083834d6",
+      "manifestSha256": "8258aac717351ea11dc246ee76b995415595fdf0b77b1c7383a14b2ed9b980da",
+      "nativeReportSha256": "891bd6a1c24f7512c5a68ef43070a570858dcbfcebf603cfce26007bb4a07f0d",
+      "pins": {
+        "intrinsic": "0a67d6446d7da2a73ace11559174a5f2587da576230b3b7da99b2dcf33d83c57",
+        "workday": "8a4d7f34ff20472420fc9a9909d58032e45a0e3133006bd4409d613888e7ba98",
+        "ledger": "135c12e40c7a607b8cc885d927b20d74fe660546379378ef5b9725cfc0b7adf6",
+        "ownerGeometry": "762bc8da0bce93e0a087af9f11f1ad3941b346e18f6f0574d232a008871cf49f",
+        "visitAudit": "0db97096532e66d92afb917d18f0bc4c84c33b777fe79ddd6fa16e5b428ca7bd",
+        "runner": "4c6be7a639bd37c2e7ab7eaa9b170259fdbed34ab10a444f771e8d1fa31c6d4a",
+        "localVerification": "9055b2e1aa01de2b612f179ef8f27418555767df0ca79ddd7f7cbcbf0ba0f741"
+      },
+      "screenshots": {
+        "counter.png": "a459bd227a50bc3f891260f4ddab724c96d86012921f47a4780df7958084be7d",
+        "confirmed.png": "b679bd1de38b8ec36eb12ada425d854c951db7a8f7dc376dbdd5c9e9f972a458",
+        "saved.png": "af3501730f888cf5b2932655bff1649b1b974e4080f876c7b70388b3edbe0867",
+        "cold-counter.png": "fff5d97bcbd2b8d3b7063c22c92562948b63556918a2222f38c421d2274f4bd6"
+      },
+      "verifiedFunctional": true,
+      "installedFunctional": true,
+      "jobReady": false,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "cataloged": false,
+      "poolCredit": false,
+      "pendingIndependentReview": true
+    },
+    {
+      "key": "skyterrace",
+      "receipt": "sites/skyterrace/receipt.json",
+      "receiptSha256": "89223e2e973509ea40c61ce50da7dbf1cccab97aa9bd5d4588cace77d858b76b",
+      "status": "one-site-installed-pending-independent-review",
+      "stage": "swaps",
+      "observer": "public cell",
+      "nativeRun": "1",
+      "development": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+      "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+      "source": "r1:greenhouse:mountain:large:002",
+      "version": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+      "contract": "e2d499ec9c4d7d6f878b4b39aabbf4da7f20aa0bffaa1aa349bc7e8813a6a608",
+      "building": "Skyterrace Seven-Range Cliff Conservatory",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-131:75",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:greenhouse:mountain:large:002",
+        "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+        "origin": [
+          -100127,
+          16,
+          57707
+        ],
+        "turns": 0
+      },
+      "name": "Stonecross",
+      "occupation": "inventory-clerk",
+      "worker": "civ:surface-v1:1417612859:-131:75:mountain-skyterrace:inventory-clerk",
+      "fixtures": 9,
+      "stationFixtures": [
+        {
+          "label": "dry-cliff-planter",
+          "room": "west-long-stone-greenhouse",
+          "at": [
+            6,
+            1,
+            22
+          ],
+          "numericId": 172,
+          "waypoint": 0
+        },
+        {
+          "label": "mountain-seed-catalogue",
+          "room": "front-cliff-seed-exhibition",
+          "at": [
+            22,
+            1,
+            5
+          ],
+          "numericId": 172,
+          "waypoint": 31
+        }
+      ],
+      "routePoints": 32,
+      "routeSha256": "9c324b20bf57672c113f54ba790797d7a68392be822820e67360f575ee2e6fb4",
+      "verifiedMovementTicks": [
+        1002,
+        1004
+      ],
+      "roadCells": 3,
+      "supervisedMs": 38125,
+      "handoff": {
+        "canonicalId": "r1:greenhouse:mountain:large:002",
+        "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+        "point": [
+          -100104,
+          17,
+          57713
+        ],
+        "cycle": 1
+      },
+      "inspection": {
+        "kind": "inventory",
+        "inspected": [
+          6,
+          1,
+          22
+        ],
+        "recorded": [
+          22,
+          1,
+          5
+        ],
+        "cycle": 1
+      },
+      "substitutions": [
+        [
+          5115,
+          {
+            "asset": "pack4:059",
+            "numericId": 172
+          }
+        ],
+        [
+          5117,
+          {
+            "asset": "pack4:059",
+            "numericId": 172
+          }
+        ]
+      ],
+      "visitorReturns": 0,
+      "commerce": false,
+      "ledgerUnchanged": true,
+      "settingsSave": "World edits verified and saved",
+      "offlineOrigin": "ECONNREFUSED",
+      "coldWorkdayByteIdentical": true,
+      "reportSha256": "feeb0174439500a0c9db7ed608bc59e14ed0d364e8c201e075d953e99d031e13",
+      "nativePairSha256": "dbe31b0ef7f954bd4355bbf289a9b00932da627c54a5ef040bb8774e13b9b44c",
+      "manifestSha256": "8258aac717351ea11dc246ee76b995415595fdf0b77b1c7383a14b2ed9b980da",
+      "nativeReportSha256": "e1b6fccfd19a243eb8465be130c0394d3228ab76203ce673e09c8112adc59b89",
+      "pins": {
+        "intrinsic": "54a94d7411b395319c18be0b9f4a468a20d1484853e0b02947ba7184768dd0e9",
+        "workday": "84b12c83f4be97ce211497ef40218be2d660969d6948fb9818dc8b311beb6ee3",
+        "ledger": "4b93159779a0a3fee3f09a0ed010e1f6a577dd449700dd90bcd7dfc92c3d2d1d",
+        "ownerGeometry": "8ab53b0f4548cb87d78348ad3fa91f02f369c71874242b95445ddebbdad2667c",
+        "visitAudit": "31aef8f36e65c923ce01401e804db67d079d086937eb4d30e2426171b4cbf31f",
+        "runner": "4c6be7a639bd37c2e7ab7eaa9b170259fdbed34ab10a444f771e8d1fa31c6d4a",
+        "localVerification": "ac47361ba5157fb182a340341871c250ec05066df5f2f68d79481b63d7b50cbb"
+      },
+      "screenshots": {
+        "counter.png": "b2ceec057dc6a9adf65d3490986de4ece3746d0def4d3946f19654ca8e0e34d9",
+        "confirmed.png": "5a9ebb50fb4da1cdb1c530ce3ced98211807fbf5e990ab8f18d537fa525308d0",
+        "saved.png": "de8847dc9a176f15974f3eb70ff865da5fd36b699a0a63a1519726cc0a1e19e7",
+        "cold-counter.png": "089b4fb8281f593d110141317a4a0ec832cd02010f5d8893bef9b5b41c08c14f"
+      },
+      "verifiedFunctional": true,
+      "installedFunctional": true,
+      "jobReady": false,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "cataloged": false,
+      "poolCredit": false,
+      "pendingIndependentReview": true
+    },
+    {
+      "key": "bridgefrost",
+      "receipt": "sites/bridgefrost/receipt.json",
+      "receiptSha256": "5d356c5355e5fee0575f55cae9819d1b476ed2e220e47e0b11a0a6e0e3cfdf7e",
+      "status": "one-site-installed-pending-independent-review",
+      "stage": "bridge",
+      "observer": "public cell",
+      "nativeRun": "2",
+      "development": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+      "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+      "source": "r1:greenhouse:snow:large:001",
+      "version": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+      "contract": "bc862c671e4b7dac402b0b14de2fbae9c7462f8c70b3be5c6de1a0c80b2a5f51",
+      "building": "Bridgefrost H-Bridge Seed Conservatory",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:116:111",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:greenhouse:snow:large:001",
+        "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+        "origin": [
+          89567,
+          11,
+          85602
+        ],
+        "turns": 0
+      },
+      "name": "Glazeway",
+      "occupation": "inventory-clerk",
+      "worker": "civ:surface-v1:1417612859:116:111:snow-bridgefrost:inventory-clerk",
+      "fixtures": 5,
+      "stationFixtures": [
+        {
+          "label": "snow-seed-bin",
+          "room": "eastern-winter-tool-and-nursery",
+          "at": [
+            28,
+            1,
+            7
+          ],
+          "numericId": 172,
+          "waypoint": 0
+        },
+        {
+          "label": "unpowered-winter-storage",
+          "room": "western-long-seed-winterhouse",
+          "at": [
+            6,
+            1,
+            6
+          ],
+          "numericId": 172,
+          "waypoint": 49
+        }
+      ],
+      "routePoints": 50,
+      "routeSha256": "dc79921d92101a23131b8c8af56d18ffdb4397ec3e2c2e65e3a39ac7ccf8c83a",
+      "verifiedMovementTicks": [
+        1608,
+        1608
+      ],
+      "roadCells": 3,
+      "supervisedMs": 25007,
+      "handoff": {
+        "canonicalId": "r1:greenhouse:snow:large:001",
+        "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+        "point": [
+          89574,
+          12,
+          85609
+        ],
+        "cycle": 1
+      },
+      "inspection": {
+        "kind": "inventory",
+        "inspected": [
+          28,
+          1,
+          7
+        ],
+        "recorded": [
+          6,
+          1,
+          6
+        ],
+        "cycle": 1
+      },
+      "substitutions": [
+        [
+          3424,
+          {
+            "asset": "pack4:059",
+            "numericId": 172
+          }
+        ],
+        [
+          3427,
+          {
+            "asset": "pack4:059",
+            "numericId": 172
+          }
+        ]
+      ],
+      "visitorReturns": 2,
+      "commerce": false,
+      "ledgerUnchanged": true,
+      "settingsSave": "World edits verified and saved",
+      "offlineOrigin": "ECONNREFUSED",
+      "coldWorkdayByteIdentical": true,
+      "reportSha256": "f66c4c34b919168447b4aa2c596fd9fa03966b332ae41a0830bee55e03c94d72",
+      "nativePairSha256": "310ff324d0624245087de97c88538e573c90f71b4c6f872ea723a814c81e8621",
+      "manifestSha256": "1f4e8b87b0eb5125f4dd5a13d8499475b47edf5fc4848c7d0b457280bd15522f",
+      "nativeReportSha256": "af6ff25133a31dc7d4fcf1c5d21fcfe1e53351a6c2c4e7dce342d071f50edd5d",
+      "pins": {
+        "intrinsic": "01c380d59c44c9ec8e6663639985227915bab8243bf1a4d487eee1d42370a539",
+        "workday": "f1cf1b2beb593a1fce4150cbb90eaca9012734df558a524c7c648ff9db97b0eb",
+        "ledger": "b1b3bdc41eabbdf1b48b2ee9d677dabe8d21a66cd037443d8d56297d631f6513",
+        "ownerGeometry": "87921c5f2bd2b89daff8ee0a51739961021a14a680160e4917ff44762ae26860",
+        "visitAudit": "e7fe633bd4b8704bd11ba189cfd12d30a133c6ef285c20ca5e91c8cf31d6fa0d",
+        "runner": "4c6be7a639bd37c2e7ab7eaa9b170259fdbed34ab10a444f771e8d1fa31c6d4a",
+        "localVerification": "78d7ef4daa4af6e9dfbf7e90eac2e03395e12edb46972731b777b635baa3292d"
+      },
+      "screenshots": {
+        "counter.png": "59e4c00610e65e28d053a019fc2db9ab3f0f0147eb39fd7c9070f791a9250e7e",
+        "confirmed.png": "60d0a4c5ec924e189aff0fdc940c0b6bb5adc4ad5c4765baca12578a25c5594a",
+        "saved.png": "ccc48741ab0fb5fcb28169dc311e78a48e8c2ccbdd5cd849564ec65b81863807",
+        "cold-counter.png": "1709549a23092e0d3c1f0225da642596338d3b83f706f45784840f8bf17f69d9"
+      },
+      "verifiedFunctional": true,
+      "installedFunctional": true,
+      "jobReady": false,
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "admitted": false,
+      "cataloged": false,
+      "poolCredit": false,
+      "pendingIndependentReview": true
+    }
+  ],
+  "installedSources": 7
+}

@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261227-alpha-forest-mixed-forge-butcher-613';
-const ASSET_RELEASE='20261227-alpha-forest-mixed-forge-butcher-613';
+const CACHE_NAME=CACHE_PREFIX+'20261227-alpha-inventory-inspection-roles';
+const ASSET_RELEASE='20261227-alpha-inventory-inspection-roles';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/6d1301d12ef2dcc6c43ae32664ba650f5447155ad08f18ce6fdcb352fedb4077.json.gz",
   "./assets/civilization/ordinary-desert-production/services/394d5b9bf7bea43173c4e07e88ef9bd8663573c6b6bd03a1ea6a417ae6eb570d.json.gz",
@@ -1027,6 +1027,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/ordinary-garden-court-healer.mjs",
   "./src/civilization/ordinary-frostmug.mjs",
   "./src/civilization/original-grain-barns.mjs",
+  "./src/civilization/original-inventory-inspection.mjs",
   "./src/civilization/original-seed-sorting.mjs",
   "./src/civilization/original-fiber-barns.mjs",
   "./src/civilization/caravan-shelters.mjs",

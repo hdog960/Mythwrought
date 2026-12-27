@@ -1,0 +1,2422 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-131:75",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:mountain:large:002",
+    "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+    "origin": [
+      -100127,
+      16,
+      57707
+    ],
+    "turns": 0
+  },
+  "name": "Stonecross",
+  "biome": "mountain",
+  "classification": "town",
+  "placementSha256": "042bd05d2a567b4dfb23620a7769668fd18dae502507eff55a680608a8a5c118",
+  "pavingSha256": "54d5dc546164ac5de990c0e558ed5df87468f92ae392021fc7df79702864a57d",
+  "sourceContractSha256": "e2d499ec9c4d7d6f878b4b39aabbf4da7f20aa0bffaa1aa349bc7e8813a6a608",
+  "overrides": [
+    [
+      5115,
+      {
+        "asset": "pack4:059",
+        "numericId": 172
+      }
+    ],
+    [
+      5117,
+      {
+        "asset": "pack4:059",
+        "numericId": 172
+      }
+    ]
+  ],
+  "runnerSha256": "4c6be7a639bd37c2e7ab7eaa9b170259fdbed34ab10a444f771e8d1fa31c6d4a",
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "node": "v24.22.3",
+  "screenshots": {
+    "counter.png": "b2ceec057dc6a9adf65d3490986de4ece3746d0def4d3946f19654ca8e0e34d9",
+    "confirmed.png": "5a9ebb50fb4da1cdb1c530ce3ced98211807fbf5e990ab8f18d537fa525308d0",
+    "saved.png": "de8847dc9a176f15974f3eb70ff865da5fd36b699a0a63a1519726cc0a1e19e7",
+    "cold-counter.png": "089b4fb8281f593d110141317a4a0ec832cd02010f5d8893bef9b5b41c08c14f"
+  },
+  "nativeReportSha256": "e1b6fccfd19a243eb8465be130c0394d3228ab76203ce673e09c8112adc59b89",
+  "nativeSummarySha256": "28eacc4f7909ac403ffae57e3f04fa3ee047d7362360cf245cc008bc320d4725",
+  "source": "r1:greenhouse:mountain:large:002",
+  "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+  "pairSha256": "dbe31b0ef7f954bd4355bbf289a9b00932da627c54a5ef040bb8774e13b9b44c",
+  "manifestSha256": "8258aac717351ea11dc246ee76b995415595fdf0b77b1c7383a14b2ed9b980da",
+  "nativeWorkers": [
+    {
+      "contract": {
+        "key": "mountain-skyterrace",
+        "canonicalId": "r1:greenhouse:mountain:large:002",
+        "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+        "placementContractSha256": "e2d499ec9c4d7d6f878b4b39aabbf4da7f20aa0bffaa1aa349bc7e8813a6a608",
+        "building": "Skyterrace Seven-Range Cliff Conservatory",
+        "recordKind": "inventory",
+        "extents": {
+          "x": 48,
+          "z": 53
+        },
+        "fixtures": [
+          {
+            "at": [
+              22,
+              1,
+              5
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              30,
+              1,
+              5
+            ],
+            "block": 4
+          },
+          {
+            "at": [
+              6,
+              1,
+              22
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              39,
+              1,
+              21
+            ],
+            "block": 4
+          },
+          {
+            "at": [
+              21,
+              1,
+              26
+            ],
+            "block": 4
+          },
+          {
+            "at": [
+              36,
+              1,
+              35
+            ],
+            "block": 4
+          },
+          {
+            "at": [
+              23,
+              1,
+              46
+            ],
+            "block": 4
+          },
+          {
+            "at": [
+              8,
+              1,
+              42
+            ],
+            "block": 4
+          },
+          {
+            "at": [
+              27,
+              1,
+              7
+            ],
+            "asset": "pack1:006",
+            "numericId": 14,
+            "orientation": 0
+          }
+        ],
+        "inspectionStations": [
+          {
+            "fixture": 2,
+            "waypoint": 0,
+            "room": "west-long-stone-greenhouse",
+            "label": "dry-cliff-planter"
+          },
+          {
+            "fixture": 0,
+            "waypoint": 31,
+            "room": "front-cliff-seed-exhibition",
+            "label": "mountain-seed-catalogue"
+          }
+        ],
+        "publicCell": [
+          23,
+          1,
+          6
+        ],
+        "floor": 3,
+        "routeOffset": [
+          [
+            7.5,
+            1,
+            22.5
+          ],
+          [
+            8.5,
+            1,
+            22.5
+          ],
+          [
+            9.5,
+            1,
+            22.5
+          ],
+          [
+            10.5,
+            1,
+            22.5
+          ],
+          [
+            11.5,
+            1,
+            22.5
+          ],
+          [
+            12.5,
+            1,
+            22.5
+          ],
+          [
+            13.5,
+            1,
+            22.5
+          ],
+          [
+            13.5,
+            1,
+            21.5
+          ],
+          [
+            13.5,
+            1,
+            20.5
+          ],
+          [
+            13.5,
+            1,
+            19.5
+          ],
+          [
+            13.5,
+            1,
+            18.5
+          ],
+          [
+            13.5,
+            1,
+            17.5
+          ],
+          [
+            13.5,
+            1,
+            16.5
+          ],
+          [
+            13.5,
+            1,
+            15.5
+          ],
+          [
+            13.5,
+            1,
+            14.5
+          ],
+          [
+            14.5,
+            1,
+            14.5
+          ],
+          [
+            14.5,
+            1,
+            13.5
+          ],
+          [
+            15.5,
+            1,
+            13.5
+          ],
+          [
+            16.5,
+            1,
+            13.5
+          ],
+          [
+            16.5,
+            1,
+            12.5
+          ],
+          [
+            17.5,
+            1,
+            12.5
+          ],
+          [
+            17.5,
+            1,
+            11.5
+          ],
+          [
+            18.5,
+            1,
+            11.5
+          ],
+          [
+            19.5,
+            1,
+            11.5
+          ],
+          [
+            20.5,
+            1,
+            11.5
+          ],
+          [
+            21.5,
+            1,
+            11.5
+          ],
+          [
+            22.5,
+            1,
+            11.5
+          ],
+          [
+            22.5,
+            1,
+            10.5
+          ],
+          [
+            22.5,
+            1,
+            9.5
+          ],
+          [
+            22.5,
+            1,
+            8.5
+          ],
+          [
+            22.5,
+            1,
+            7.5
+          ],
+          [
+            22.5,
+            1,
+            6.5
+          ]
+        ],
+        "turns": 0,
+        "settlement": "town",
+        "occupation": "inventory-clerk",
+        "displayName": "Skyterrace Seven-Range Cliff Conservatory Inventory Clerk",
+        "appearance": "aw:seed-trader",
+        "publicShift": 0,
+        "publicService": "inventory-inspection",
+        "intents": {
+          "travel": [
+            "carry-inspection-notes",
+            "return-to-inventory"
+          ],
+          "rest": [
+            "present-inventory-record",
+            "inspect-inventory"
+          ]
+        },
+        "registryGeneration": "civ-mountain-skyterrace-inventory-clerk"
+      },
+      "route": [
+        [
+          -100119.5,
+          17,
+          57729.5
+        ],
+        [
+          -100118.5,
+          17,
+          57729.5
+        ],
+        [
+          -100117.5,
+          17,
+          57729.5
+        ],
+        [
+          -100116.5,
+          17,
+          57729.5
+        ],
+        [
+          -100115.5,
+          17,
+          57729.5
+        ],
+        [
+          -100114.5,
+          17,
+          57729.5
+        ],
+        [
+          -100113.5,
+          17,
+          57729.5
+        ],
+        [
+          -100113.5,
+          17,
+          57728.5
+        ],
+        [
+          -100113.5,
+          17,
+          57727.5
+        ],
+        [
+          -100113.5,
+          17,
+          57726.5
+        ],
+        [
+          -100113.5,
+          17,
+          57725.5
+        ],
+        [
+          -100113.5,
+          17,
+          57724.5
+        ],
+        [
+          -100113.5,
+          17,
+          57723.5
+        ],
+        [
+          -100113.5,
+          17,
+          57722.5
+        ],
+        [
+          -100113.5,
+          17,
+          57721.5
+        ],
+        [
+          -100112.5,
+          17,
+          57721.5
+        ],
+        [
+          -100112.5,
+          17,
+          57720.5
+        ],
+        [
+          -100111.5,
+          17,
+          57720.5
+        ],
+        [
+          -100110.5,
+          17,
+          57720.5
+        ],
+        [
+          -100110.5,
+          17,
+          57719.5
+        ],
+        [
+          -100109.5,
+          17,
+          57719.5
+        ],
+        [
+          -100109.5,
+          17,
+          57718.5
+        ],
+        [
+          -100108.5,
+          17,
+          57718.5
+        ],
+        [
+          -100107.5,
+          17,
+          57718.5
+        ],
+        [
+          -100106.5,
+          17,
+          57718.5
+        ],
+        [
+          -100105.5,
+          17,
+          57718.5
+        ],
+        [
+          -100104.5,
+          17,
+          57718.5
+        ],
+        [
+          -100104.5,
+          17,
+          57717.5
+        ],
+        [
+          -100104.5,
+          17,
+          57716.5
+        ],
+        [
+          -100104.5,
+          17,
+          57715.5
+        ],
+        [
+          -100104.5,
+          17,
+          57714.5
+        ],
+        [
+          -100104.5,
+          17,
+          57713.5
+        ]
+      ],
+      "publicCell": [
+        -100104,
+        17,
+        57713
+      ]
+    }
+  ],
+  "adjacentStations": [
+    {
+      "numericId": 172,
+      "hits": [
+        {
+          "at": [
+            -100105,
+            17,
+            57712
+          ],
+          "index": 31
+        },
+        {
+          "at": [
+            -100121,
+            17,
+            57729
+          ],
+          "index": 0
+        }
+      ]
+    }
+  ],
+  "role": {
+    "key": "mountain-skyterrace",
+    "canonicalId": "r1:greenhouse:mountain:large:002",
+    "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+    "placementContractSha256": "e2d499ec9c4d7d6f878b4b39aabbf4da7f20aa0bffaa1aa349bc7e8813a6a608",
+    "building": "Skyterrace Seven-Range Cliff Conservatory",
+    "recordKind": "inventory",
+    "extents": {
+      "x": 48,
+      "z": 53
+    },
+    "fixtures": [
+      {
+        "at": [
+          22,
+          1,
+          5
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          30,
+          1,
+          5
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          6,
+          1,
+          22
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          39,
+          1,
+          21
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          21,
+          1,
+          26
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          36,
+          1,
+          35
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          23,
+          1,
+          46
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          8,
+          1,
+          42
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          27,
+          1,
+          7
+        ],
+        "asset": "pack1:006",
+        "numericId": 14,
+        "orientation": 0
+      }
+    ],
+    "inspectionStations": [
+      {
+        "fixture": 2,
+        "waypoint": 0,
+        "room": "west-long-stone-greenhouse",
+        "label": "dry-cliff-planter"
+      },
+      {
+        "fixture": 0,
+        "waypoint": 31,
+        "room": "front-cliff-seed-exhibition",
+        "label": "mountain-seed-catalogue"
+      }
+    ],
+    "publicCell": [
+      23,
+      1,
+      6
+    ],
+    "floor": 3,
+    "routeOffset": [
+      [
+        7.5,
+        1,
+        22.5
+      ],
+      [
+        8.5,
+        1,
+        22.5
+      ],
+      [
+        9.5,
+        1,
+        22.5
+      ],
+      [
+        10.5,
+        1,
+        22.5
+      ],
+      [
+        11.5,
+        1,
+        22.5
+      ],
+      [
+        12.5,
+        1,
+        22.5
+      ],
+      [
+        13.5,
+        1,
+        22.5
+      ],
+      [
+        13.5,
+        1,
+        21.5
+      ],
+      [
+        13.5,
+        1,
+        20.5
+      ],
+      [
+        13.5,
+        1,
+        19.5
+      ],
+      [
+        13.5,
+        1,
+        18.5
+      ],
+      [
+        13.5,
+        1,
+        17.5
+      ],
+      [
+        13.5,
+        1,
+        16.5
+      ],
+      [
+        13.5,
+        1,
+        15.5
+      ],
+      [
+        13.5,
+        1,
+        14.5
+      ],
+      [
+        14.5,
+        1,
+        14.5
+      ],
+      [
+        14.5,
+        1,
+        13.5
+      ],
+      [
+        15.5,
+        1,
+        13.5
+      ],
+      [
+        16.5,
+        1,
+        13.5
+      ],
+      [
+        16.5,
+        1,
+        12.5
+      ],
+      [
+        17.5,
+        1,
+        12.5
+      ],
+      [
+        17.5,
+        1,
+        11.5
+      ],
+      [
+        18.5,
+        1,
+        11.5
+      ],
+      [
+        19.5,
+        1,
+        11.5
+      ],
+      [
+        20.5,
+        1,
+        11.5
+      ],
+      [
+        21.5,
+        1,
+        11.5
+      ],
+      [
+        22.5,
+        1,
+        11.5
+      ],
+      [
+        22.5,
+        1,
+        10.5
+      ],
+      [
+        22.5,
+        1,
+        9.5
+      ],
+      [
+        22.5,
+        1,
+        8.5
+      ],
+      [
+        22.5,
+        1,
+        7.5
+      ],
+      [
+        22.5,
+        1,
+        6.5
+      ]
+    ],
+    "turns": 0,
+    "settlement": "town",
+    "occupation": "inventory-clerk",
+    "displayName": "Skyterrace Seven-Range Cliff Conservatory Inventory Clerk",
+    "appearance": "aw:seed-trader",
+    "publicShift": 0,
+    "publicService": "inventory-inspection",
+    "intents": {
+      "travel": [
+        "carry-inspection-notes",
+        "return-to-inventory"
+      ],
+      "rest": [
+        "present-inventory-record",
+        "inspect-inventory"
+      ]
+    },
+    "registryGeneration": "civ-mountain-skyterrace-inventory-clerk"
+  },
+  "steps": [
+    {
+      "phase": "installed service worker and recovered native road pair",
+      "elapsedMs": 28934
+    },
+    {
+      "phase": "offline shell and save lease active",
+      "elapsedMs": 48130
+    },
+    {
+      "phase": "exact source site, paved road and owner banks loaded",
+      "elapsedMs": 48468
+    },
+    {
+      "phase": "grounded player at the original visitor cell",
+      "elapsedMs": 51134
+    },
+    {
+      "phase": "original inventory clerk completed a full cycle and offered a visitor handoff",
+      "elapsedMs": 118880
+    },
+    {
+      "phase": "player confirmed the inspection record without inventory or commerce changes",
+      "elapsedMs": 123614
+    },
+    {
+      "phase": "normal Settings Save retained the exact inventory clerk workday and visitor handoff",
+      "elapsedMs": 133428
+    },
+    {
+      "phase": "origin stopped, connection refused, fresh Chromium process",
+      "elapsedMs": 137781
+    },
+    {
+      "phase": "cold cache and save lease active",
+      "elapsedMs": 163449
+    },
+    {
+      "phase": "actual stopped-origin offline worker, handoff, unchanged ledger and owner banks restored",
+      "elapsedMs": 174178
+    }
+  ],
+  "errors": [],
+  "candidateOnly": true,
+  "jobReady": false,
+  "poolCredit": false,
+  "pendingIndependentReview": true,
+  "installed": true,
+  "admitted": false,
+  "browserVersion": "156.0.8078.79",
+  "boots": [
+    {
+      "fromServiceWorker": true,
+      "offline": true,
+      "originStopped": false,
+      "htmlSha256": "df2ec36a7ee8a5146881645be4e2c2de008e9fa82cf935640d3df8237da279d0"
+    },
+    {
+      "fromServiceWorker": true,
+      "offline": true,
+      "originStopped": true,
+      "htmlSha256": "df2ec36a7ee8a5146881645be4e2c2de008e9fa82cf935640d3df8237da279d0"
+    }
+  ],
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "042bd05d2a567b4dfb23620a7769668fd18dae502507eff55a680608a8a5c118",
+      "pavedStageSha256": "54d5dc546164ac5de990c0e558ed5df87468f92ae392021fc7df79702864a57d",
+      "plots": [
+        {
+          "canonicalId": "r1:greenhouse:mountain:large:002",
+          "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+          "origin": [
+            -100127,
+            16,
+            57707
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -100105,
+          17,
+          57712
+        ],
+        "asset": "pack4:059",
+        "purpose": "mountain-seed-catalogue",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          -100097,
+          17,
+          57712
+        ],
+        "asset": "live:wood",
+        "purpose": "altitude-botany-guide",
+        "expected": 4,
+        "live": true,
+        "id": 4
+      },
+      {
+        "at": [
+          -100121,
+          17,
+          57729
+        ],
+        "asset": "pack4:059",
+        "purpose": "dry-cliff-planter",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          -100088,
+          17,
+          57728
+        ],
+        "asset": "live:wood",
+        "purpose": "inactive-cloud-irrigator",
+        "expected": 4,
+        "live": true,
+        "id": 4
+      },
+      {
+        "at": [
+          -100106,
+          17,
+          57733
+        ],
+        "asset": "live:wood",
+        "purpose": "glass-bridge-survey",
+        "expected": 4,
+        "live": true,
+        "id": 4
+      },
+      {
+        "at": [
+          -100091,
+          17,
+          57742
+        ],
+        "asset": "live:wood",
+        "purpose": "ledge-collection-tag",
+        "expected": 4,
+        "live": true,
+        "id": 4
+      },
+      {
+        "at": [
+          -100104,
+          17,
+          57753
+        ],
+        "asset": "live:wood",
+        "purpose": "rare-fern-index",
+        "expected": 4,
+        "live": true,
+        "id": 4
+      },
+      {
+        "at": [
+          -100119,
+          17,
+          57749
+        ],
+        "asset": "live:wood",
+        "purpose": "stone-specimen-record",
+        "expected": 4,
+        "live": true,
+        "id": 4
+      },
+      {
+        "at": [
+          -100100,
+          17,
+          57714
+        ],
+        "asset": "pack1:006",
+        "purpose": "mountain-glazing-support-sample",
+        "expected": 14,
+        "live": false,
+        "orientation": 0,
+        "id": 14,
+        "facing": 0
+      }
+    ],
+    "banks": {
+      "base": "b130f4cbea28b990a9da6b31a8fc37702b6d2fe06104e8e2dd0bd99699b8023b",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "3f0a26c9f9c9464b924e8b519692d69982ecd5d474c5f92546ee6947c2f14f17",
+      "manual14": "ee9934102e90ef62c5edb0b505cdd94f8bb5811511252772d3f517efc2c9f9ca",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "a8676251e68cb841791499c9b36a9c1ad7f71840f83f8d6884e43b889cd1aa80"
+    }
+  },
+  "ledgerBeforeSha256": "4b93159779a0a3fee3f09a0ed010e1f6a577dd449700dd90bcd7dfc92c3d2d1d",
+  "inspectionStance": {
+    "x": -100103.5,
+    "z": 57713.5,
+    "feet": 17.000996250000004,
+    "yaw": 0,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "inspectionWorkday": {
+    "id": "civ:surface-v1:1417612859:-131:75:mountain-skyterrace:inventory-clerk",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "present-inventory-record",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-ng0d2z-2",
+      "position": [
+        -100104.50000045501,
+        17,
+        57713.58363396511
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "warmTrace": [
+    {
+      "elapsedMs": 22739,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "unloaded": false
+    },
+    {
+      "elapsedMs": 23841,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "unloaded": false
+    },
+    {
+      "elapsedMs": 25194,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        -100117.09489563816,
+        17,
+        57729.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 26250,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        -100115.22563765231,
+        17,
+        57729.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 27465,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        -100113.84746954881,
+        17,
+        57729.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 28564,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        -100113.50318795278,
+        17,
+        57727.80448882038
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 29587,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        -100113.50004400083,
+        17,
+        57726.002735860005
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 30589,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        -100113.50000041706,
+        17,
+        57724.21576518039
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 31659,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        -100113.50000000461,
+        17,
+        57722.40903868325
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 32700,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        -100112.58990440324,
+        17,
+        57721.3902190292
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 33716,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        -100111.24114137319,
+        17,
+        57720.507897631316
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 34868,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        -100110.08199048036,
+        17,
+        57719.55830642865
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 35973,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        -100108.90173223689,
+        17,
+        57718.543199125575
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 36987,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        -100107.16174394313,
+        17,
+        57718.50058580432
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 38086,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        -100105.04347581991,
+        17,
+        57718.50000444618
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 39089,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        -100104.50514843747,
+        17,
+        57717.17077772871
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 40162,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        -100104.50004733913,
+        17,
+        57715.24750136636
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 41156,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        -100104.50000045501,
+        17,
+        57713.58363396511
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 42277,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        -100104.50000045501,
+        17,
+        57713.58363396511
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 43279,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        -100104.50000045501,
+        17,
+        57713.58363396511
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 44343,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        -100104.50000045501,
+        17,
+        57713.58363396511
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 45399,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        -100104.50000045501,
+        17,
+        57713.58363396511
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 46238,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100104.50000033318,
+        17,
+        57713.82896729843
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 47375,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100104.50000000259,
+        17,
+        57715.875085256404
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 48469,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100104.50000000003,
+        17,
+        57717.96834753834
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 49590,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100106.13417271184,
+        17,
+        57718.49616526964
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 50664,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100107.93592796674,
+        17,
+        57718.49995056867
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 51709,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100109.45719179853,
+        17,
+        57718.9889536088
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 52777,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100110.45125307876,
+        17,
+        57720.0383581181
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 53839,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100112.00395145275,
+        17,
+        57720.49474899532
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 54885,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100112.97902606147,
+        17,
+        57721.447805930045
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 56048,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100113.49863612068,
+        17,
+        57723.3690812273
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 57212,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100113.49995927457,
+        17,
+        57725.05626564882
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 58214,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100113.49999978361,
+        17,
+        57727.15169597424
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 59253,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100113.49999999408,
+        17,
+        57728.40678172335
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 60261,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100114.76794509012,
+        17,
+        57729.49445624619
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 61475,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100115.59743796231,
+        17,
+        57729.49945548464
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 62490,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100117.7740290982,
+        17,
+        57729.4999961051
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 63700,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100119.3865500431,
+        17,
+        57729.49999995303
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 64755,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100119.3865500431,
+        17,
+        57729.49999995303
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 65881,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100119.3865500431,
+        17,
+        57729.49999995303
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 66898,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100119.3865500431,
+        17,
+        57729.49999995303
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 68180,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        -100119.3865500431,
+        17,
+        57729.49999995303
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 68503,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100119.26388337644,
+        17,
+        57729.49999995953
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 69575,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100117.34330083668,
+        17,
+        57729.49999999965
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 70647,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100115.41066148359,
+        17,
+        57729.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 71738,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100113.5998246025,
+        17,
+        57729.378118353874
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 72801,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100113.5007628301,
+        17,
+        57727.40341825701
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 73864,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100113.5000073496,
+        17,
+        57725.47158965071
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 74961,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100113.50000006639,
+        17,
+        57723.61354508394
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 76095,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100113.50000000061,
+        17,
+        57721.61997389553
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 77202,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100112.26715247682,
+        17,
+        57720.5830902506
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 78280,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100110.55764197253,
+        17,
+        57720.13447836101
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 79351,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100109.60732498964,
+        17,
+        57719.51075230108
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 80383,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100108.11877248214,
+        17,
+        57718.506562053815
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 81518,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100106.00528038092,
+        17,
+        57718.50004742965
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 82646,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100104.53795503435,
+        17,
+        57717.94995413534
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 83676,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100104.50051453966,
+        17,
+        57716.34125504859
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 84843,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        -100104.50000261495,
+        17,
+        57713.98064634628
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 85108,
+      "intent": "present-inventory-record",
+      "completedCycles": 1,
+      "position": [
+        -100104.50000045501,
+        17,
+        57713.58363396511
+      ],
+      "unloaded": false,
+      "grounded": true
+    }
+  ],
+  "visitorReturns": [],
+  "closestStations": {
+    "0": {
+      "fixture": 2,
+      "waypoint": 0,
+      "room": "west-long-stone-greenhouse",
+      "label": "dry-cliff-planter",
+      "point": [
+        -100119.5,
+        17,
+        57729.5
+      ],
+      "distance": 0.06133333333127666,
+      "elapsedMs": 24018,
+      "position": [
+        -100119.43866666667,
+        17,
+        57729.5
+      ],
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "mode": "grounded-actor"
+    },
+    "31": {
+      "fixture": 0,
+      "waypoint": 31,
+      "room": "front-cliff-seed-exhibition",
+      "label": "mountain-seed-catalogue",
+      "point": [
+        -100104.5,
+        17,
+        57713.5
+      ],
+      "distance": 0.08363396510809333,
+      "elapsedMs": 41156,
+      "position": [
+        -100104.50000045501,
+        17,
+        57713.58363396511
+      ],
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "mode": "grounded-actor"
+    }
+  },
+  "beforeHandoff": {
+    "pose": {
+      "x": -100103.5,
+      "z": 57713.5,
+      "feet": 17.000996250000004,
+      "yaw": -1.487356581682177,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:1417612859:-131:75",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Stonecross",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1417612859:-131:75:mountain-skyterrace:inventory-clerk"
+      ],
+      "tradeAvailable": false
+    },
+    "duty": {
+      "offer": {
+        "id": "civ_-3n_23_mountain-skyterrace",
+        "label": "Skyterrace Seven-Range Cliff Conservatory",
+        "canonicalId": "r1:greenhouse:mountain:large:002",
+        "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+        "service": "inventory-inspection",
+        "sourceRevision": 0,
+        "point": [
+          -100104,
+          17,
+          57713
+        ],
+        "cycle": 1,
+        "record": {
+          "kind": "inventory",
+          "inspected": [
+            6,
+            1,
+            22
+          ],
+          "recorded": [
+            22,
+            1,
+            5
+          ],
+          "cycle": 1
+        }
+      },
+      "record": {
+        "kind": "inventory",
+        "inspected": [
+          6,
+          1,
+          22
+        ],
+        "recorded": [
+          22,
+          1,
+          5
+        ],
+        "cycle": 1
+      },
+      "handoff": null
+    },
+    "worker": {
+      "id": "civ:surface-v1:1417612859:-131:75:mountain-skyterrace:inventory-clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "present-inventory-record",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-2",
+        "position": [
+          -100104.50000045501,
+          17,
+          57713.58363396511
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "confirmationVisible": true
+  },
+  "handoff": {
+    "canonicalId": "r1:greenhouse:mountain:large:002",
+    "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+    "point": [
+      -100104,
+      17,
+      57713
+    ],
+    "cycle": 1
+  },
+  "confirmationMessage": "You acknowledge the inventory record with the clerk at Skyterrace Seven-Range Cliff Conservatory.",
+  "afterHandoff": {
+    "pose": {
+      "x": -100103.5,
+      "z": 57713.5,
+      "feet": 17.000996250000004,
+      "yaw": -1.487356581682177,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:1417612859:-131:75",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Stonecross",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1417612859:-131:75:mountain-skyterrace:inventory-clerk"
+      ],
+      "tradeAvailable": false
+    },
+    "duty": {
+      "offer": null,
+      "record": {
+        "kind": "inventory",
+        "inspected": [
+          6,
+          1,
+          22
+        ],
+        "recorded": [
+          22,
+          1,
+          5
+        ],
+        "cycle": 1
+      },
+      "handoff": {
+        "canonicalId": "r1:greenhouse:mountain:large:002",
+        "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+        "point": [
+          -100104,
+          17,
+          57713
+        ],
+        "cycle": 1
+      }
+    },
+    "worker": {
+      "id": "civ:surface-v1:1417612859:-131:75:mountain-skyterrace:inventory-clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "present-inventory-record",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-2",
+        "position": [
+          -100104.50000045501,
+          17,
+          57713.58363396511
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "confirmationVisible": false
+  },
+  "saved": "World edits verified and saved",
+  "savedMovement": {
+    "shift": 0,
+    "waypoint": 30,
+    "wait": 4.333333333333328,
+    "position": [
+      -100104.50000045501,
+      17,
+      57713.58363396511
+    ],
+    "completedCycles": 1
+  },
+  "workdaySha256": "84b12c83f4be97ce211497ef40218be2d660969d6948fb9818dc8b311beb6ee3",
+  "ledgerSha256": "4b93159779a0a3fee3f09a0ed010e1f6a577dd449700dd90bcd7dfc92c3d2d1d",
+  "coldStance": {
+    "x": -100103.5,
+    "z": 57713.5,
+    "feet": 17.000996250000004,
+    "yaw": 0,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "cold": {
+    "originState": "ECONNREFUSED",
+    "worker": {
+      "id": "civ:surface-v1:1417612859:-131:75:mountain-skyterrace:inventory-clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "present-inventory-record",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-c",
+        "position": [
+          -100104.50000045501,
+          17,
+          57713.58363396511
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "snapshot": {
+      "pose": {
+        "x": -100103.5,
+        "z": 57713.5,
+        "feet": 17.000996250000004,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "acceptance": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-131:75",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Stonecross",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-131:75:mountain-skyterrace:inventory-clerk"
+        ],
+        "tradeAvailable": false
+      },
+      "duty": {
+        "offer": null,
+        "record": {
+          "kind": "inventory",
+          "inspected": [
+            6,
+            1,
+            22
+          ],
+          "recorded": [
+            22,
+            1,
+            5
+          ],
+          "cycle": 1
+        },
+        "handoff": {
+          "canonicalId": "r1:greenhouse:mountain:large:002",
+          "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+          "point": [
+            -100104,
+            17,
+            57713
+          ],
+          "cycle": 1
+        }
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:-131:75:mountain-skyterrace:inventory-clerk",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "present-inventory-record",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-c",
+          "position": [
+            -100104.50000045501,
+            17,
+            57713.58363396511
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "confirmationVisible": false
+    },
+    "handoff": {
+      "canonicalId": "r1:greenhouse:mountain:large:002",
+      "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+      "point": [
+        -100104,
+        17,
+        57713
+      ],
+      "cycle": 1
+    },
+    "owners": {
+      "receipt": {
+        "placementSha256": "042bd05d2a567b4dfb23620a7769668fd18dae502507eff55a680608a8a5c118",
+        "pavedStageSha256": "54d5dc546164ac5de990c0e558ed5df87468f92ae392021fc7df79702864a57d",
+        "plots": [
+          {
+            "canonicalId": "r1:greenhouse:mountain:large:002",
+            "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+            "origin": [
+              -100127,
+              16,
+              57707
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "road": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            -100105,
+            17,
+            57712
+          ],
+          "asset": "pack4:059",
+          "purpose": "mountain-seed-catalogue",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        },
+        {
+          "at": [
+            -100097,
+            17,
+            57712
+          ],
+          "asset": "live:wood",
+          "purpose": "altitude-botany-guide",
+          "expected": 4,
+          "live": true,
+          "id": 4
+        },
+        {
+          "at": [
+            -100121,
+            17,
+            57729
+          ],
+          "asset": "pack4:059",
+          "purpose": "dry-cliff-planter",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        },
+        {
+          "at": [
+            -100088,
+            17,
+            57728
+          ],
+          "asset": "live:wood",
+          "purpose": "inactive-cloud-irrigator",
+          "expected": 4,
+          "live": true,
+          "id": 4
+        },
+        {
+          "at": [
+            -100106,
+            17,
+            57733
+          ],
+          "asset": "live:wood",
+          "purpose": "glass-bridge-survey",
+          "expected": 4,
+          "live": true,
+          "id": 4
+        },
+        {
+          "at": [
+            -100091,
+            17,
+            57742
+          ],
+          "asset": "live:wood",
+          "purpose": "ledge-collection-tag",
+          "expected": 4,
+          "live": true,
+          "id": 4
+        },
+        {
+          "at": [
+            -100104,
+            17,
+            57753
+          ],
+          "asset": "live:wood",
+          "purpose": "rare-fern-index",
+          "expected": 4,
+          "live": true,
+          "id": 4
+        },
+        {
+          "at": [
+            -100119,
+            17,
+            57749
+          ],
+          "asset": "live:wood",
+          "purpose": "stone-specimen-record",
+          "expected": 4,
+          "live": true,
+          "id": 4
+        },
+        {
+          "at": [
+            -100100,
+            17,
+            57714
+          ],
+          "asset": "pack1:006",
+          "purpose": "mountain-glazing-support-sample",
+          "expected": 14,
+          "live": false,
+          "orientation": 0,
+          "id": 14,
+          "facing": 0
+        }
+      ],
+      "banks": {
+        "base": "b130f4cbea28b990a9da6b31a8fc37702b6d2fe06104e8e2dd0bd99699b8023b",
+        "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+        "pack2": "3f0a26c9f9c9464b924e8b519692d69982ecd5d474c5f92546ee6947c2f14f17",
+        "manual14": "ee9934102e90ef62c5edb0b505cdd94f8bb5811511252772d3f517efc2c9f9ca",
+        "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+        "pack3": "a8676251e68cb841791499c9b36a9c1ad7f71840f83f8d6884e43b889cd1aa80"
+      }
+    },
+    "exactLedger": true,
+    "exactInitialWorkday": true,
+    "workdaySha256": "84b12c83f4be97ce211497ef40218be2d660969d6948fb9818dc8b311beb6ee3",
+    "ledgerSha256": "4b93159779a0a3fee3f09a0ed010e1f6a577dd449700dd90bcd7dfc92c3d2d1d",
+    "sameWorker": true,
+    "exactOwners": true,
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "visitAuditSha256": "31aef8f36e65c923ce01401e804db67d079d086937eb4d30e2426171b4cbf31f",
+  "verified": true,
+  "installedFunctional": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:45671",
+    "profileAbsentMs": 1798349488494,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798349489628,
+        "requests": [
+          {
+            "requestId": "DE14CBE2190D9A7D897DA955715BEAFF",
+            "method": "GET",
+            "url": "http://127.0.0.1:45671/preboot",
+            "ms": 1798349490423
+          },
+          {
+            "requestId": "86DF207186F549253D2F3AB99B3A06B3",
+            "method": "GET",
+            "url": "http://127.0.0.1:45671/?alpha-preview",
+            "ms": 1798349517462
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "DE14CBE2190D9A7D897DA955715BEAFF",
+            "url": "http://127.0.0.1:45671/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798349491081
+          },
+          {
+            "requestId": "86DF207186F549253D2F3AB99B3A06B3",
+            "url": "http://127.0.0.1:45671/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798349517470
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:45671/preboot",
+            "ms": 1798349491093
+          },
+          {
+            "url": "http://127.0.0.1:45671/?alpha-preview",
+            "ms": 1798349517499
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:45671/preboot",
+            "ms": 1798349490386
+          },
+          {
+            "url": "http://127.0.0.1:45671/?alpha-preview",
+            "ms": 1798349517437
+          }
+        ],
+        "closedMs": 1798349623799,
+        "sessions": [
+          {
+            "name": "Session_13442823091702956",
+            "bytes": 16943,
+            "sha256": "5d3df09419f0697f89b186c21bbe05242b4419e8aec0aa62b8472d303c6e8bd3",
+            "createdMs": 1798349491699.114,
+            "modifiedMs": 1798349622158.09,
+            "visits": [
+              "http://127.0.0.1:45671/preboot",
+              "http://127.0.0.1:45671/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798349626234,
+        "requests": [
+          {
+            "requestId": "872F1432FDD12E5DF1FF00008CE1E2F4",
+            "method": "GET",
+            "url": "http://127.0.0.1:45671/?alpha-preview",
+            "ms": 1798349626339
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "872F1432FDD12E5DF1FF00008CE1E2F4",
+            "url": "http://127.0.0.1:45671/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798349626412
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:45671/?alpha-preview",
+            "ms": 1798349626427
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:45671/?alpha-preview",
+            "ms": 1798349626314
+          }
+        ],
+        "closedMs": 1798349662647,
+        "sessions": [
+          {
+            "name": "Session_13442823091702956",
+            "bytes": 16943,
+            "sha256": "5d3df09419f0697f89b186c21bbe05242b4419e8aec0aa62b8472d303c6e8bd3",
+            "createdMs": 1798349491699.114,
+            "modifiedMs": 1798349622158.09,
+            "visits": [
+              "http://127.0.0.1:45671/preboot",
+              "http://127.0.0.1:45671/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442823227914819",
+            "bytes": 19259,
+            "sha256": "f9c3691a23e474b89fafc3227db56440cbdd1c166135f910cf6852be5600d79b",
+            "createdMs": 1798349627910.2246,
+            "modifiedMs": 1798349661935.0088,
+            "visits": [
+              "http://127.0.0.1:45671/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "0b61867401bd17f2697087f2711fdb462f31d3d9eccb34372d5531416b681bc6"
+      }
+    ]
+  },
+  "wallSeconds": 174.179332066
+}

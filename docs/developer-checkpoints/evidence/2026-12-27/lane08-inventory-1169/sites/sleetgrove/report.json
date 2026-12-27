@@ -1,0 +1,3511 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:109:61",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:snow:large:003",
+    "sourceVersion": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+    "origin": [
+      84047,
+      10,
+      46972
+    ],
+    "turns": 0
+  },
+  "name": "Glazeway",
+  "biome": "snow",
+  "classification": "town",
+  "placementSha256": "d3ce29a0b6777a19f83b0b7116acd923584e2c13e7b26f9c16a2adeb7d5753b9",
+  "pavingSha256": "e18c884c60dfb6593b14ad47faadb36d021d901fc18fd1e451ad90609eb1d18e",
+  "sourceContractSha256": "45c544ffe15adb85817768eba0796a172bf42a0ce869134037848e5763e65046",
+  "overrides": [],
+  "runnerSha256": "a9536ef79f16edcfe82e7f2d67450d414041e76cbbc897e95e2b6911074f1828",
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "node": "v24.22.3",
+  "screenshots": {
+    "counter.png": "3b948295c2bdb0ac968def8ae344f659c36a0a637d2bc3e9138a9941108c69a9",
+    "confirmed.png": "5458b3bf7500170512c4f5d1f99c4fd5d4c7a3ad5abcc24df5c8a6035827ee01",
+    "saved.png": "f04efb438d6794b653182403eb9a5dafd8aa1c21866db6c6dcf0f487369379ac",
+    "cold-counter.png": "a9004d447ec1ec6b15ce63d55cba883888c8615b5fe854158b171762f0e88fa8"
+  },
+  "nativeReportSha256": "a5b92a97d6f5407a9c852ecb06455212ce7e62a04f7b2f1db5b939126cae2138",
+  "nativeSummarySha256": "6b9efb83d42c1cf9e8c6a47de087b66e0d0f689af13e18861193de38928c420e",
+  "source": "r1:farm-barn:snow:large:003",
+  "sourceVersion": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+  "pairSha256": "6ad7339deb0ffefee55adebbd04144a907dc534bf8728118976be3295d6a907c",
+  "manifestSha256": "601171ab9fb2890198f6cb27cd906633ae3f9900e85b62e6827a09afd8f61166",
+  "nativeWorkers": [
+    {
+      "contract": {
+        "key": "snow-sleetgrove",
+        "canonicalId": "r1:farm-barn:snow:large:003",
+        "sourceVersion": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+        "placementContractSha256": "45c544ffe15adb85817768eba0796a172bf42a0ce869134037848e5763e65046",
+        "building": "Sleetgrove Rafter-Lattice Winter Barn",
+        "recordKind": "storage",
+        "extents": {
+          "x": 79,
+          "z": 80
+        },
+        "fixtures": [
+          {
+            "at": [
+              61,
+              1,
+              40
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              32,
+              1,
+              59
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              52,
+              1,
+              60
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              70,
+              1,
+              16
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          }
+        ],
+        "inspectionStations": [
+          {
+            "fixture": 2,
+            "waypoint": 0,
+            "room": "east-empty-seed-drying-hall",
+            "label": "inert-hay-hook"
+          },
+          {
+            "fixture": 3,
+            "waypoint": 60,
+            "room": "east-empty-seed-drying-hall",
+            "label": "closed-winter-leaf-label"
+          }
+        ],
+        "publicCell": [
+          69,
+          1,
+          17
+        ],
+        "floor": 3,
+        "routeOffset": [
+          [
+            53.5,
+            1,
+            60.5
+          ],
+          [
+            54.5,
+            1,
+            60.5
+          ],
+          [
+            55.5,
+            1,
+            60.5
+          ],
+          [
+            56.5,
+            1,
+            60.5
+          ],
+          [
+            57.5,
+            1,
+            60.5
+          ],
+          [
+            58.5,
+            1,
+            60.5
+          ],
+          [
+            59.5,
+            1,
+            60.5
+          ],
+          [
+            60.5,
+            1,
+            60.5
+          ],
+          [
+            61.5,
+            1,
+            60.5
+          ],
+          [
+            62.5,
+            1,
+            60.5
+          ],
+          [
+            63.5,
+            1,
+            60.5
+          ],
+          [
+            64.5,
+            1,
+            60.5
+          ],
+          [
+            65.5,
+            1,
+            60.5
+          ],
+          [
+            66.5,
+            1,
+            60.5
+          ],
+          [
+            66.5,
+            1,
+            59.5
+          ],
+          [
+            66.5,
+            1,
+            58.5
+          ],
+          [
+            66.5,
+            1,
+            57.5
+          ],
+          [
+            66.5,
+            1,
+            56.5
+          ],
+          [
+            67.5,
+            1,
+            56.5
+          ],
+          [
+            68.5,
+            1,
+            56.5
+          ],
+          [
+            69.5,
+            1,
+            56.5
+          ],
+          [
+            69.5,
+            1,
+            55.5
+          ],
+          [
+            69.5,
+            1,
+            54.5
+          ],
+          [
+            69.5,
+            1,
+            53.5
+          ],
+          [
+            69.5,
+            1,
+            52.5
+          ],
+          [
+            69.5,
+            1,
+            51.5
+          ],
+          [
+            69.5,
+            1,
+            50.5
+          ],
+          [
+            69.5,
+            1,
+            49.5
+          ],
+          [
+            69.5,
+            1,
+            48.5
+          ],
+          [
+            69.5,
+            1,
+            47.5
+          ],
+          [
+            69.5,
+            1,
+            46.5
+          ],
+          [
+            69.5,
+            1,
+            45.5
+          ],
+          [
+            69.5,
+            1,
+            44.5
+          ],
+          [
+            69.5,
+            1,
+            43.5
+          ],
+          [
+            69.5,
+            1,
+            42.5
+          ],
+          [
+            69.5,
+            1,
+            41.5
+          ],
+          [
+            69.5,
+            1,
+            40.5
+          ],
+          [
+            69.5,
+            1,
+            39.5
+          ],
+          [
+            69.5,
+            1,
+            38.5
+          ],
+          [
+            69.5,
+            1,
+            37.5
+          ],
+          [
+            69.5,
+            1,
+            36.5
+          ],
+          [
+            69.5,
+            1,
+            35.5
+          ],
+          [
+            69.5,
+            1,
+            34.5
+          ],
+          [
+            69.5,
+            1,
+            33.5
+          ],
+          [
+            69.5,
+            1,
+            32.5
+          ],
+          [
+            69.5,
+            1,
+            31.5
+          ],
+          [
+            69.5,
+            1,
+            30.5
+          ],
+          [
+            69.5,
+            1,
+            29.5
+          ],
+          [
+            69.5,
+            1,
+            28.5
+          ],
+          [
+            69.5,
+            1,
+            27.5
+          ],
+          [
+            69.5,
+            1,
+            26.5
+          ],
+          [
+            69.5,
+            1,
+            25.5
+          ],
+          [
+            69.5,
+            1,
+            24.5
+          ],
+          [
+            69.5,
+            1,
+            23.5
+          ],
+          [
+            70.5,
+            1,
+            23.5
+          ],
+          [
+            70.5,
+            1,
+            22.5
+          ],
+          [
+            70.5,
+            1,
+            21.5
+          ],
+          [
+            70.5,
+            1,
+            20.5
+          ],
+          [
+            70.5,
+            1,
+            19.5
+          ],
+          [
+            70.5,
+            1,
+            18.5
+          ],
+          [
+            70.5,
+            1,
+            17.5
+          ]
+        ],
+        "turns": 0,
+        "settlement": "town",
+        "occupation": "inventory-clerk",
+        "displayName": "Sleetgrove Rafter-Lattice Winter Barn Inventory Clerk",
+        "appearance": "aw:seed-trader",
+        "publicShift": 0,
+        "publicService": "inventory-inspection",
+        "intents": {
+          "travel": [
+            "carry-inspection-notes",
+            "return-to-inventory"
+          ],
+          "rest": [
+            "present-inventory-record",
+            "inspect-inventory"
+          ]
+        },
+        "registryGeneration": "civ-snow-sleetgrove-inventory-clerk"
+      },
+      "route": [
+        [
+          84100.5,
+          11,
+          47032.5
+        ],
+        [
+          84101.5,
+          11,
+          47032.5
+        ],
+        [
+          84102.5,
+          11,
+          47032.5
+        ],
+        [
+          84103.5,
+          11,
+          47032.5
+        ],
+        [
+          84104.5,
+          11,
+          47032.5
+        ],
+        [
+          84105.5,
+          11,
+          47032.5
+        ],
+        [
+          84106.5,
+          11,
+          47032.5
+        ],
+        [
+          84107.5,
+          11,
+          47032.5
+        ],
+        [
+          84108.5,
+          11,
+          47032.5
+        ],
+        [
+          84109.5,
+          11,
+          47032.5
+        ],
+        [
+          84110.5,
+          11,
+          47032.5
+        ],
+        [
+          84111.5,
+          11,
+          47032.5
+        ],
+        [
+          84112.5,
+          11,
+          47032.5
+        ],
+        [
+          84113.5,
+          11,
+          47032.5
+        ],
+        [
+          84113.5,
+          11,
+          47031.5
+        ],
+        [
+          84113.5,
+          11,
+          47030.5
+        ],
+        [
+          84113.5,
+          11,
+          47029.5
+        ],
+        [
+          84113.5,
+          11,
+          47028.5
+        ],
+        [
+          84114.5,
+          11,
+          47028.5
+        ],
+        [
+          84115.5,
+          11,
+          47028.5
+        ],
+        [
+          84116.5,
+          11,
+          47028.5
+        ],
+        [
+          84116.5,
+          11,
+          47027.5
+        ],
+        [
+          84116.5,
+          11,
+          47026.5
+        ],
+        [
+          84116.5,
+          11,
+          47025.5
+        ],
+        [
+          84116.5,
+          11,
+          47024.5
+        ],
+        [
+          84116.5,
+          11,
+          47023.5
+        ],
+        [
+          84116.5,
+          11,
+          47022.5
+        ],
+        [
+          84116.5,
+          11,
+          47021.5
+        ],
+        [
+          84116.5,
+          11,
+          47020.5
+        ],
+        [
+          84116.5,
+          11,
+          47019.5
+        ],
+        [
+          84116.5,
+          11,
+          47018.5
+        ],
+        [
+          84116.5,
+          11,
+          47017.5
+        ],
+        [
+          84116.5,
+          11,
+          47016.5
+        ],
+        [
+          84116.5,
+          11,
+          47015.5
+        ],
+        [
+          84116.5,
+          11,
+          47014.5
+        ],
+        [
+          84116.5,
+          11,
+          47013.5
+        ],
+        [
+          84116.5,
+          11,
+          47012.5
+        ],
+        [
+          84116.5,
+          11,
+          47011.5
+        ],
+        [
+          84116.5,
+          11,
+          47010.5
+        ],
+        [
+          84116.5,
+          11,
+          47009.5
+        ],
+        [
+          84116.5,
+          11,
+          47008.5
+        ],
+        [
+          84116.5,
+          11,
+          47007.5
+        ],
+        [
+          84116.5,
+          11,
+          47006.5
+        ],
+        [
+          84116.5,
+          11,
+          47005.5
+        ],
+        [
+          84116.5,
+          11,
+          47004.5
+        ],
+        [
+          84116.5,
+          11,
+          47003.5
+        ],
+        [
+          84116.5,
+          11,
+          47002.5
+        ],
+        [
+          84116.5,
+          11,
+          47001.5
+        ],
+        [
+          84116.5,
+          11,
+          47000.5
+        ],
+        [
+          84116.5,
+          11,
+          46999.5
+        ],
+        [
+          84116.5,
+          11,
+          46998.5
+        ],
+        [
+          84116.5,
+          11,
+          46997.5
+        ],
+        [
+          84116.5,
+          11,
+          46996.5
+        ],
+        [
+          84116.5,
+          11,
+          46995.5
+        ],
+        [
+          84117.5,
+          11,
+          46995.5
+        ],
+        [
+          84117.5,
+          11,
+          46994.5
+        ],
+        [
+          84117.5,
+          11,
+          46993.5
+        ],
+        [
+          84117.5,
+          11,
+          46992.5
+        ],
+        [
+          84117.5,
+          11,
+          46991.5
+        ],
+        [
+          84117.5,
+          11,
+          46990.5
+        ],
+        [
+          84117.5,
+          11,
+          46989.5
+        ]
+      ],
+      "publicCell": [
+        84116,
+        11,
+        46989
+      ]
+    }
+  ],
+  "adjacentStations": [
+    {
+      "numericId": 172,
+      "hits": [
+        {
+          "at": [
+            84099,
+            11,
+            47032
+          ],
+          "index": 0
+        },
+        {
+          "at": [
+            84117,
+            11,
+            46988
+          ],
+          "index": 60
+        }
+      ]
+    }
+  ],
+  "role": {
+    "key": "snow-sleetgrove",
+    "canonicalId": "r1:farm-barn:snow:large:003",
+    "sourceVersion": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+    "placementContractSha256": "45c544ffe15adb85817768eba0796a172bf42a0ce869134037848e5763e65046",
+    "building": "Sleetgrove Rafter-Lattice Winter Barn",
+    "recordKind": "storage",
+    "extents": {
+      "x": 79,
+      "z": 80
+    },
+    "fixtures": [
+      {
+        "at": [
+          61,
+          1,
+          40
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          32,
+          1,
+          59
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          52,
+          1,
+          60
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          70,
+          1,
+          16
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      }
+    ],
+    "inspectionStations": [
+      {
+        "fixture": 2,
+        "waypoint": 0,
+        "room": "east-empty-seed-drying-hall",
+        "label": "inert-hay-hook"
+      },
+      {
+        "fixture": 3,
+        "waypoint": 60,
+        "room": "east-empty-seed-drying-hall",
+        "label": "closed-winter-leaf-label"
+      }
+    ],
+    "publicCell": [
+      69,
+      1,
+      17
+    ],
+    "floor": 3,
+    "routeOffset": [
+      [
+        53.5,
+        1,
+        60.5
+      ],
+      [
+        54.5,
+        1,
+        60.5
+      ],
+      [
+        55.5,
+        1,
+        60.5
+      ],
+      [
+        56.5,
+        1,
+        60.5
+      ],
+      [
+        57.5,
+        1,
+        60.5
+      ],
+      [
+        58.5,
+        1,
+        60.5
+      ],
+      [
+        59.5,
+        1,
+        60.5
+      ],
+      [
+        60.5,
+        1,
+        60.5
+      ],
+      [
+        61.5,
+        1,
+        60.5
+      ],
+      [
+        62.5,
+        1,
+        60.5
+      ],
+      [
+        63.5,
+        1,
+        60.5
+      ],
+      [
+        64.5,
+        1,
+        60.5
+      ],
+      [
+        65.5,
+        1,
+        60.5
+      ],
+      [
+        66.5,
+        1,
+        60.5
+      ],
+      [
+        66.5,
+        1,
+        59.5
+      ],
+      [
+        66.5,
+        1,
+        58.5
+      ],
+      [
+        66.5,
+        1,
+        57.5
+      ],
+      [
+        66.5,
+        1,
+        56.5
+      ],
+      [
+        67.5,
+        1,
+        56.5
+      ],
+      [
+        68.5,
+        1,
+        56.5
+      ],
+      [
+        69.5,
+        1,
+        56.5
+      ],
+      [
+        69.5,
+        1,
+        55.5
+      ],
+      [
+        69.5,
+        1,
+        54.5
+      ],
+      [
+        69.5,
+        1,
+        53.5
+      ],
+      [
+        69.5,
+        1,
+        52.5
+      ],
+      [
+        69.5,
+        1,
+        51.5
+      ],
+      [
+        69.5,
+        1,
+        50.5
+      ],
+      [
+        69.5,
+        1,
+        49.5
+      ],
+      [
+        69.5,
+        1,
+        48.5
+      ],
+      [
+        69.5,
+        1,
+        47.5
+      ],
+      [
+        69.5,
+        1,
+        46.5
+      ],
+      [
+        69.5,
+        1,
+        45.5
+      ],
+      [
+        69.5,
+        1,
+        44.5
+      ],
+      [
+        69.5,
+        1,
+        43.5
+      ],
+      [
+        69.5,
+        1,
+        42.5
+      ],
+      [
+        69.5,
+        1,
+        41.5
+      ],
+      [
+        69.5,
+        1,
+        40.5
+      ],
+      [
+        69.5,
+        1,
+        39.5
+      ],
+      [
+        69.5,
+        1,
+        38.5
+      ],
+      [
+        69.5,
+        1,
+        37.5
+      ],
+      [
+        69.5,
+        1,
+        36.5
+      ],
+      [
+        69.5,
+        1,
+        35.5
+      ],
+      [
+        69.5,
+        1,
+        34.5
+      ],
+      [
+        69.5,
+        1,
+        33.5
+      ],
+      [
+        69.5,
+        1,
+        32.5
+      ],
+      [
+        69.5,
+        1,
+        31.5
+      ],
+      [
+        69.5,
+        1,
+        30.5
+      ],
+      [
+        69.5,
+        1,
+        29.5
+      ],
+      [
+        69.5,
+        1,
+        28.5
+      ],
+      [
+        69.5,
+        1,
+        27.5
+      ],
+      [
+        69.5,
+        1,
+        26.5
+      ],
+      [
+        69.5,
+        1,
+        25.5
+      ],
+      [
+        69.5,
+        1,
+        24.5
+      ],
+      [
+        69.5,
+        1,
+        23.5
+      ],
+      [
+        70.5,
+        1,
+        23.5
+      ],
+      [
+        70.5,
+        1,
+        22.5
+      ],
+      [
+        70.5,
+        1,
+        21.5
+      ],
+      [
+        70.5,
+        1,
+        20.5
+      ],
+      [
+        70.5,
+        1,
+        19.5
+      ],
+      [
+        70.5,
+        1,
+        18.5
+      ],
+      [
+        70.5,
+        1,
+        17.5
+      ]
+    ],
+    "turns": 0,
+    "settlement": "town",
+    "occupation": "inventory-clerk",
+    "displayName": "Sleetgrove Rafter-Lattice Winter Barn Inventory Clerk",
+    "appearance": "aw:seed-trader",
+    "publicShift": 0,
+    "publicService": "inventory-inspection",
+    "intents": {
+      "travel": [
+        "carry-inspection-notes",
+        "return-to-inventory"
+      ],
+      "rest": [
+        "present-inventory-record",
+        "inspect-inventory"
+      ]
+    },
+    "registryGeneration": "civ-snow-sleetgrove-inventory-clerk"
+  },
+  "steps": [
+    {
+      "phase": "installed service worker and recovered native road pair",
+      "elapsedMs": 28724
+    },
+    {
+      "phase": "offline shell and save lease active",
+      "elapsedMs": 47893
+    },
+    {
+      "phase": "exact source site, paved road and owner banks loaded",
+      "elapsedMs": 48508
+    },
+    {
+      "phase": "grounded visitor in the original aisle observing the workday",
+      "elapsedMs": 50358
+    },
+    {
+      "phase": "grounded visitor joined the records table",
+      "elapsedMs": 165665
+    },
+    {
+      "phase": "original inventory clerk completed a full cycle and offered a visitor handoff",
+      "elapsedMs": 170619
+    },
+    {
+      "phase": "player confirmed the inspection record without inventory or commerce changes",
+      "elapsedMs": 175647
+    },
+    {
+      "phase": "normal Settings Save retained the exact inventory clerk workday and visitor handoff",
+      "elapsedMs": 182934
+    },
+    {
+      "phase": "origin stopped, connection refused, fresh Chromium process",
+      "elapsedMs": 186209
+    },
+    {
+      "phase": "cold cache and save lease active",
+      "elapsedMs": 200712
+    },
+    {
+      "phase": "actual stopped-origin offline worker, handoff, unchanged ledger and owner banks restored",
+      "elapsedMs": 208271
+    }
+  ],
+  "errors": [],
+  "candidateOnly": true,
+  "jobReady": false,
+  "poolCredit": false,
+  "pendingIndependentReview": true,
+  "installed": true,
+  "admitted": false,
+  "observerCourse": {
+    "aisleLocal": [
+      68,
+      1,
+      38
+    ],
+    "aisle": [
+      84115,
+      11,
+      47010
+    ],
+    "closer": [
+      84115,
+      11,
+      47004
+    ],
+    "aislePath": [
+      [
+        69,
+        1,
+        17
+      ],
+      [
+        68,
+        1,
+        17
+      ],
+      [
+        68,
+        1,
+        18
+      ],
+      [
+        68,
+        1,
+        19
+      ],
+      [
+        68,
+        1,
+        20
+      ],
+      [
+        68,
+        1,
+        21
+      ],
+      [
+        68,
+        1,
+        22
+      ],
+      [
+        68,
+        1,
+        23
+      ],
+      [
+        68,
+        1,
+        24
+      ],
+      [
+        68,
+        1,
+        25
+      ],
+      [
+        68,
+        1,
+        26
+      ],
+      [
+        68,
+        1,
+        27
+      ],
+      [
+        68,
+        1,
+        28
+      ],
+      [
+        68,
+        1,
+        29
+      ],
+      [
+        68,
+        1,
+        30
+      ],
+      [
+        68,
+        1,
+        31
+      ],
+      [
+        68,
+        1,
+        32
+      ],
+      [
+        68,
+        1,
+        33
+      ],
+      [
+        68,
+        1,
+        34
+      ],
+      [
+        68,
+        1,
+        35
+      ],
+      [
+        68,
+        1,
+        36
+      ],
+      [
+        68,
+        1,
+        37
+      ],
+      [
+        68,
+        1,
+        38
+      ]
+    ],
+    "method": "stock visitor positioning only",
+    "pose": {
+      "x": 84115.5,
+      "z": 47010.5,
+      "feet": 11.000996249999998,
+      "yaw": 0,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "positions": [
+      {
+        "pose": {
+          "x": 84115.5,
+          "z": 47010.5,
+          "feet": 11.000996249999998,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "target": [
+          84115,
+          11,
+          47004
+        ],
+        "time": 50332.10000000149,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:109:61:snow-sleetgrove:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "carry-inspection-notes",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              84116.49999999999,
+              11,
+              47001.848643753234
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        }
+      },
+      {
+        "pose": {
+          "x": 84115.5,
+          "z": 47004.5,
+          "feet": 11.000996249999998,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        },
+        "target": [
+          84115,
+          11,
+          47010
+        ],
+        "time": 74318.80000000075,
+        "worker": {
+          "id": "civ:surface-v1:1417612859:109:61:snow-sleetgrove:inventory-clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "return-to-inventory",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              84116.50000000001,
+              11,
+              47010.12184891114
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        }
+      }
+    ],
+    "join": {
+      "pose": {
+        "x": 84115.5,
+        "z": 47010.5,
+        "feet": 11.000996249999998,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "point": [
+        84116,
+        11,
+        46989
+      ],
+      "time": 129239.10000000149,
+      "worker": {
+        "id": "civ:surface-v1:1417612859:109:61:snow-sleetgrove:inventory-clerk",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "carry-inspection-notes",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            84116.49999999999,
+            11,
+            46999.918664838806
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      }
+    }
+  },
+  "browserVersion": "156.0.8078.79",
+  "boots": [
+    {
+      "fromServiceWorker": true,
+      "offline": true,
+      "originStopped": false,
+      "htmlSha256": "18d8017b5281fb57f772814a3a474f95f13df120c83e4065497d1fcf5246a3e8"
+    },
+    {
+      "fromServiceWorker": true,
+      "offline": true,
+      "originStopped": true,
+      "htmlSha256": "18d8017b5281fb57f772814a3a474f95f13df120c83e4065497d1fcf5246a3e8"
+    }
+  ],
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "d3ce29a0b6777a19f83b0b7116acd923584e2c13e7b26f9c16a2adeb7d5753b9",
+      "pavedStageSha256": "e18c884c60dfb6593b14ad47faadb36d021d901fc18fd1e451ad90609eb1d18e",
+      "plots": [
+        {
+          "canonicalId": "r1:farm-barn:snow:large:003",
+          "sourceVersion": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+          "origin": [
+            84047,
+            10,
+            46972
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          84108,
+          11,
+          47012
+        ],
+        "asset": "pack4:059",
+        "purpose": "unused-ice-spade",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          84079,
+          11,
+          47031
+        ],
+        "asset": "pack4:059",
+        "purpose": "empty-sledge-register",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          84099,
+          11,
+          47032
+        ],
+        "asset": "pack4:059",
+        "purpose": "inert-hay-hook",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          84117,
+          11,
+          46988
+        ],
+        "asset": "pack4:059",
+        "purpose": "closed-winter-leaf-label",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      }
+    ],
+    "banks": {
+      "base": "08f822c9d4b5f97c58784d9bb86076bd62383d15485d89b0a9449b6b9002e2df",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "2cd2e0f98c84d895d5bcea6720e4fc76ca2bb57944ff5e024f6e720f2b546b1d",
+      "manual14": "4d0cf89d2f6a3a25d4c6bbfc19fe930a712517903b18cc01e912d3c538f3ba9d",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "f744b78ae0af53951303053142290bbd62a0d195f8bb24034e6b9816fa8f01e0"
+    }
+  },
+  "ledgerBeforeSha256": "e0630d7d72d063e11eb212bc5db23aa4c85ff038de61ae536a162a4c10c8bd88",
+  "inspectionWorkday": {
+    "id": "civ:surface-v1:1417612859:109:61:snow-sleetgrove:inventory-clerk",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "present-inventory-record",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        84117.49999993491,
+        11,
+        46989.61385651987
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "inspectionStance": {
+    "x": 84116.5,
+    "z": 46989.5,
+    "feet": 11.000996249999998,
+    "yaw": 0,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "warmTrace": [
+    {
+      "elapsedMs": 22873,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "unloaded": false
+    },
+    {
+      "elapsedMs": 23976,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84100.86799999999,
+        11,
+        47032.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 25027,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84102.78243769518,
+        11,
+        47032.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 26213,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84104.71302901435,
+        11,
+        47032.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 27277,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84105.41653045121,
+        11,
+        47032.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 28423,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84107.5910598487,
+        11,
+        47032.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 29495,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84109.46523669617,
+        11,
+        47032.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 30567,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84111.33534838984,
+        11,
+        47032.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 31611,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84113.20399920919,
+        11,
+        47032.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 32629,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84113.49770582565,
+        11,
+        47030.80273665142
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 33637,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84113.4999686142,
+        11,
+        47029.00215069675
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 34667,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84114.76737993467,
+        11,
+        47028.50629311444
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 35743,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.41956231942,
+        11,
+        47028.19544367801
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 36770,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49932739699,
+        11,
+        47026.280842878616
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 37783,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49999344365,
+        11,
+        47024.34895339828
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 38814,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.4999999322,
+        11,
+        47022.613555220785
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 39879,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49999999849,
+        11,
+        47020.79571081195
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 40968,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49999999999,
+        11,
+        47018.67613129766
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 41987,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49999999999,
+        11,
+        47016.87817000183
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 43000,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49999999999,
+        11,
+        47014.90865964226
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 44030,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49999999999,
+        11,
+        47013.16355907712
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 45069,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49999999999,
+        11,
+        47011.16674739215
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 46167,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49999999999,
+        11,
+        47009.184819813134
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 47228,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49999999999,
+        11,
+        47007.27665574726
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 48275,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49999999999,
+        11,
+        47005.347557778936
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 49317,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49999999999,
+        11,
+        47003.47341362613
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 50332,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49999999999,
+        11,
+        47001.848643753234
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 51372,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49999999999,
+        11,
+        46999.857331505475
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 52426,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49999999999,
+        11,
+        46997.99990351725
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 53496,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84116.49999999999,
+        11,
+        46995.94520449685
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 54577,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84117.45407254927,
+        11,
+        46994.9604033748
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 55626,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84117.49966662143,
+        11,
+        46992.91555537528
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 56710,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        84117.49999419587,
+        11,
+        46991.28852407147
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 57513,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        84117.49999993491,
+        11,
+        46989.61385651987
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 58580,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        84117.49999993491,
+        11,
+        46989.61385651987
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 59646,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        84117.49999993491,
+        11,
+        46989.61385651987
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 60686,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        84117.49999993491,
+        11,
+        46989.61385651987
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 61710,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        84117.49999993491,
+        11,
+        46989.61385651987
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 62513,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84117.49999993942,
+        11,
+        46989.6751898532
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 63548,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84117.4999999991,
+        11,
+        46991.37235769414
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 64629,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84117.49999999999,
+        11,
+        46993.46671701249
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 65685,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84117.49999999999,
+        11,
+        46995.21339332768
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 66714,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.51036320082,
+        11,
+        46996.45232461827
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 67731,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.5001408128,
+        11,
+        46998.3291209061
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 68822,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000133361,
+        11,
+        47000.32459029721
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 69840,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000002653,
+        11,
+        47002.06073716738
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 70934,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000000019,
+        11,
+        47003.96872926717
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 71966,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000000001,
+        11,
+        47005.89779277934
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 73000,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000000001,
+        11,
+        47007.83325878147
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 74016,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000000001,
+        11,
+        47009.69251557782
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 75102,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000000001,
+        11,
+        47010.40666941435
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 76109,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000000001,
+        11,
+        47010.774669414335
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 77159,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000000001,
+        11,
+        47012.69343012265
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 78176,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000000001,
+        11,
+        47013.5911090462
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 79191,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000000001,
+        11,
+        47015.64925309335
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 80277,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000000001,
+        11,
+        47017.56984701535
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 81325,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000000001,
+        11,
+        47019.26533516965
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 82387,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000000001,
+        11,
+        47021.184096485566
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 83441,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000000001,
+        11,
+        47023.36142266061
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 84537,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000000001,
+        11,
+        47025.09002291543
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 85582,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84116.50000000001,
+        11,
+        47026.958668495194
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 86613,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84115.82961766014,
+        11,
+        47028.462675134346
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 87623,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84113.9740707526,
+        11,
+        47028.499601428564
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 88714,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84113.50393330469,
+        11,
+        47030.1339295001
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 89744,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84113.50004525033,
+        11,
+        47031.99718005611
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 90793,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84112.23263975274,
+        11,
+        47032.49368407046
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 91841,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84110.18634629369,
+        11,
+        47032.49995097852
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 92897,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84108.33834182486,
+        11,
+        47032.499999602485
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 93932,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84106.53167534614,
+        11,
+        47032.49999999576
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 94995,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84104.47345281047,
+        11,
+        47032.499999999956
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 96065,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84102.66466258958,
+        11,
+        47032.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 97088,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        84100.73467111684,
+        11,
+        47032.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 97199,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        84100.5833253985,
+        11,
+        47032.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 98290,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        84100.5833253985,
+        11,
+        47032.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 99372,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        84100.5833253985,
+        11,
+        47032.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 100410,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        84100.5833253985,
+        11,
+        47032.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 101424,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        84100.5833253985,
+        11,
+        47032.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 102248,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84100.70599206517,
+        11,
+        47032.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 103275,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84102.56831574666,
+        11,
+        47032.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 104310,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84104.3259324051,
+        11,
+        47032.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 105321,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84106.0611844826,
+        11,
+        47032.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 106416,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84108.30004706854,
+        11,
+        47032.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 107500,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84110.15133735335,
+        11,
+        47032.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 108510,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84111.95866219749,
+        11,
+        47032.49999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 109522,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84113.4281683456,
+        11,
+        47032.1343369913
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 110575,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84113.4994467206,
+        11,
+        47030.158070755286
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 111594,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84113.49999175903,
+        11,
+        47028.59425156549
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 112631,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84115.65848908015,
+        11,
+        47028.500579401116
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 113691,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49082912496,
+        11,
+        47027.35667020909
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 114697,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49991094862,
+        11,
+        47025.49347363429
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 115738,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49999935292,
+        11,
+        47023.58378161262
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 116804,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49999998823,
+        11,
+        47021.69355525147
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 117894,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49999999974,
+        11,
+        47019.94531061764
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 118943,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49999999999,
+        11,
+        47017.848668274186
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 120032,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49999999999,
+        11,
+        47015.9800063448
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 121084,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49999999999,
+        11,
+        47014.36790624113
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 122119,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49999999999,
+        11,
+        47012.31320540469
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 123233,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49999999999,
+        11,
+        47010.339310627896
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 124314,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49999999999,
+        11,
+        47008.53199824145
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 125516,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49999999999,
+        11,
+        47006.90865574728
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 126596,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49999999999,
+        11,
+        47004.6728911123
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 127694,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49999999999,
+        11,
+        47002.92141362615
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 128730,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49999999999,
+        11,
+        47000.63461274825
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 130000,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49999999999,
+        11,
+        46999.62017651046
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 131484,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84116.49999999999,
+        11,
+        46996.85689110118
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 132518,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84117.17157399628,
+        11,
+        46995.53155526538
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 133602,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84117.49699145327,
+        11,
+        46993.81034498775
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 134669,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84117.49981423505,
+        11,
+        46992.73155543448
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 135702,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        84117.49999735608,
+        11,
+        46990.85919073815
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 136497,
+      "intent": "present-inventory-record",
+      "completedCycles": 1,
+      "position": [
+        84117.49999993491,
+        11,
+        46989.61385651987
+      ],
+      "unloaded": false,
+      "grounded": true
+    }
+  ],
+  "visitorReturns": [],
+  "closestStations": {
+    "0": {
+      "fixture": 2,
+      "waypoint": 0,
+      "room": "east-empty-seed-drying-hall",
+      "label": "inert-hay-hook",
+      "point": [
+        84100.5,
+        11,
+        47032.5
+      ],
+      "distance": 0.08332539850380272,
+      "elapsedMs": 97199,
+      "position": [
+        84100.5833253985,
+        11,
+        47032.49999999999
+      ],
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "mode": "grounded-actor"
+    },
+    "60": {
+      "fixture": 3,
+      "waypoint": 60,
+      "room": "east-empty-seed-drying-hall",
+      "label": "closed-winter-leaf-label",
+      "point": [
+        84117.5,
+        11,
+        46989.5
+      ],
+      "distance": 0.11385651987076968,
+      "elapsedMs": 57413,
+      "position": [
+        84117.49999993491,
+        11,
+        46989.61385651987
+      ],
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "mode": "grounded-actor"
+    }
+  },
+  "beforeHandoff": {
+    "pose": {
+      "x": 84116.5,
+      "z": 46989.5,
+      "feet": 11.000996249999998,
+      "yaw": 1.4574279937086823,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:1417612859:109:61",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Glazeway",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1417612859:109:61:snow-sleetgrove:inventory-clerk"
+      ],
+      "tradeAvailable": false
+    },
+    "duty": {
+      "offer": {
+        "id": "civ_31_1p_snow-sleetgrove",
+        "label": "Sleetgrove Rafter-Lattice Winter Barn",
+        "canonicalId": "r1:farm-barn:snow:large:003",
+        "sourceVersion": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+        "service": "inventory-inspection",
+        "sourceRevision": 0,
+        "point": [
+          84116,
+          11,
+          46989
+        ],
+        "cycle": 1,
+        "record": {
+          "kind": "storage",
+          "inspected": [
+            52,
+            1,
+            60
+          ],
+          "recorded": [
+            70,
+            1,
+            16
+          ],
+          "cycle": 1
+        }
+      },
+      "record": {
+        "kind": "storage",
+        "inspected": [
+          52,
+          1,
+          60
+        ],
+        "recorded": [
+          70,
+          1,
+          16
+        ],
+        "cycle": 1
+      },
+      "handoff": null
+    },
+    "worker": {
+      "id": "civ:surface-v1:1417612859:109:61:snow-sleetgrove:inventory-clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "present-inventory-record",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          84117.49999993491,
+          11,
+          46989.61385651987
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "confirmationVisible": true
+  },
+  "handoff": {
+    "canonicalId": "r1:farm-barn:snow:large:003",
+    "sourceVersion": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+    "point": [
+      84116,
+      11,
+      46989
+    ],
+    "cycle": 1
+  },
+  "confirmationMessage": "You acknowledge the storage record with the clerk at Sleetgrove Rafter-Lattice Winter Barn.",
+  "afterHandoff": {
+    "pose": {
+      "x": 84116.5,
+      "z": 46989.5,
+      "feet": 11.000996249999998,
+      "yaw": 1.4574279937086823,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:1417612859:109:61",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Glazeway",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1417612859:109:61:snow-sleetgrove:inventory-clerk"
+      ],
+      "tradeAvailable": false
+    },
+    "duty": {
+      "offer": null,
+      "record": {
+        "kind": "storage",
+        "inspected": [
+          52,
+          1,
+          60
+        ],
+        "recorded": [
+          70,
+          1,
+          16
+        ],
+        "cycle": 1
+      },
+      "handoff": {
+        "canonicalId": "r1:farm-barn:snow:large:003",
+        "sourceVersion": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+        "point": [
+          84116,
+          11,
+          46989
+        ],
+        "cycle": 1
+      }
+    },
+    "worker": {
+      "id": "civ:surface-v1:1417612859:109:61:snow-sleetgrove:inventory-clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "present-inventory-record",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          84117.49999993491,
+          11,
+          46989.61385651987
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "confirmationVisible": false
+  },
+  "saved": "World edits verified and saved",
+  "savedMovement": {
+    "shift": 1,
+    "waypoint": 1,
+    "wait": 0,
+    "position": [
+      84117.49999999277,
+      11,
+      46990.457233853755
+    ],
+    "completedCycles": 1
+  },
+  "workdaySha256": "6ead43a99184b90396c80d97dce3396f1a2c6f5b8d28c3a32fec121cb56e7c8e",
+  "ledgerSha256": "e0630d7d72d063e11eb212bc5db23aa4c85ff038de61ae536a162a4c10c8bd88",
+  "coldStance": {
+    "x": 84116.5,
+    "z": 46989.5,
+    "feet": 11.000996249999998,
+    "yaw": 0,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "cold": {
+    "originState": "ECONNREFUSED",
+    "worker": {
+      "id": "civ:surface-v1:1417612859:109:61:snow-sleetgrove:inventory-clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "return-to-inventory",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-e",
+        "position": [
+          84117.49999999319,
+          11,
+          46990.518567187086
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "snapshot": {
+      "pose": {
+        "x": 84116.5,
+        "z": 46989.5,
+        "feet": 11.000996249999998,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "acceptance": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:109:61",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Glazeway",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:109:61:snow-sleetgrove:inventory-clerk"
+        ],
+        "tradeAvailable": false
+      },
+      "duty": {
+        "offer": null,
+        "record": {
+          "kind": "storage",
+          "inspected": [
+            52,
+            1,
+            60
+          ],
+          "recorded": [
+            70,
+            1,
+            16
+          ],
+          "cycle": 1
+        },
+        "handoff": {
+          "canonicalId": "r1:farm-barn:snow:large:003",
+          "sourceVersion": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+          "point": [
+            84116,
+            11,
+            46989
+          ],
+          "cycle": 1
+        }
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:109:61:snow-sleetgrove:inventory-clerk",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-inventory",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-e",
+          "position": [
+            84117.49999999319,
+            11,
+            46990.518567187086
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "confirmationVisible": false
+    },
+    "handoff": {
+      "canonicalId": "r1:farm-barn:snow:large:003",
+      "sourceVersion": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+      "point": [
+        84116,
+        11,
+        46989
+      ],
+      "cycle": 1
+    },
+    "owners": {
+      "receipt": {
+        "placementSha256": "d3ce29a0b6777a19f83b0b7116acd923584e2c13e7b26f9c16a2adeb7d5753b9",
+        "pavedStageSha256": "e18c884c60dfb6593b14ad47faadb36d021d901fc18fd1e451ad90609eb1d18e",
+        "plots": [
+          {
+            "canonicalId": "r1:farm-barn:snow:large:003",
+            "sourceVersion": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+            "origin": [
+              84047,
+              10,
+              46972
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "road": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            84108,
+            11,
+            47012
+          ],
+          "asset": "pack4:059",
+          "purpose": "unused-ice-spade",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        },
+        {
+          "at": [
+            84079,
+            11,
+            47031
+          ],
+          "asset": "pack4:059",
+          "purpose": "empty-sledge-register",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        },
+        {
+          "at": [
+            84099,
+            11,
+            47032
+          ],
+          "asset": "pack4:059",
+          "purpose": "inert-hay-hook",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        },
+        {
+          "at": [
+            84117,
+            11,
+            46988
+          ],
+          "asset": "pack4:059",
+          "purpose": "closed-winter-leaf-label",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        }
+      ],
+      "banks": {
+        "base": "08f822c9d4b5f97c58784d9bb86076bd62383d15485d89b0a9449b6b9002e2df",
+        "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+        "pack2": "2cd2e0f98c84d895d5bcea6720e4fc76ca2bb57944ff5e024f6e720f2b546b1d",
+        "manual14": "4d0cf89d2f6a3a25d4c6bbfc19fe930a712517903b18cc01e912d3c538f3ba9d",
+        "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+        "pack3": "f744b78ae0af53951303053142290bbd62a0d195f8bb24034e6b9816fa8f01e0"
+      }
+    },
+    "exactLedger": true,
+    "exactInitialWorkday": true,
+    "workdaySha256": "6ead43a99184b90396c80d97dce3396f1a2c6f5b8d28c3a32fec121cb56e7c8e",
+    "ledgerSha256": "e0630d7d72d063e11eb212bc5db23aa4c85ff038de61ae536a162a4c10c8bd88",
+    "sameWorker": true,
+    "exactOwners": true,
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "visitAuditSha256": "a21c642f2d7e6ecfd12084dde2d93c48ea51d9c93dac99e506e038710a137e52",
+  "verified": true,
+  "installedFunctional": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:45787",
+    "profileAbsentMs": 1798350488392,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798350489663,
+        "requests": [
+          {
+            "requestId": "52950DDBE782ED8C6A63D3CCE97C20EE",
+            "method": "GET",
+            "url": "http://127.0.0.1:45787/preboot",
+            "ms": 1798350490442
+          },
+          {
+            "requestId": "915EDE5A94EAB97A6964F97FE627D19D",
+            "method": "GET",
+            "url": "http://127.0.0.1:45787/?alpha-preview",
+            "ms": 1798350517127
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "52950DDBE782ED8C6A63D3CCE97C20EE",
+            "url": "http://127.0.0.1:45787/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798350491112
+          },
+          {
+            "requestId": "915EDE5A94EAB97A6964F97FE627D19D",
+            "url": "http://127.0.0.1:45787/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798350517132
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:45787/preboot",
+            "ms": 1798350491126
+          },
+          {
+            "url": "http://127.0.0.1:45787/?alpha-preview",
+            "ms": 1798350517148
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:45787/preboot",
+            "ms": 1798350490430
+          },
+          {
+            "url": "http://127.0.0.1:45787/?alpha-preview",
+            "ms": 1798350517119
+          }
+        ],
+        "closedMs": 1798350673336,
+        "sessions": [
+          {
+            "name": "Session_13442824091717245",
+            "bytes": 16943,
+            "sha256": "4910765ae7689a8d23d7b09ce300f6d6edf7a76b1fad180f6a6091fc63f53f56",
+            "createdMs": 1798350491716.3018,
+            "modifiedMs": 1798350672593.8372,
+            "visits": [
+              "http://127.0.0.1:45787/preboot",
+              "http://127.0.0.1:45787/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798350674541,
+        "requests": [
+          {
+            "requestId": "B0D34A96A6CC50BB67F23BC0D13B1206",
+            "method": "GET",
+            "url": "http://127.0.0.1:45787/?alpha-preview",
+            "ms": 1798350674644
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "B0D34A96A6CC50BB67F23BC0D13B1206",
+            "url": "http://127.0.0.1:45787/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798350674717
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:45787/?alpha-preview",
+            "ms": 1798350674730
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:45787/?alpha-preview",
+            "ms": 1798350674627
+          }
+        ],
+        "closedMs": 1798350696628,
+        "sessions": [
+          {
+            "name": "Session_13442824091717245",
+            "bytes": 16943,
+            "sha256": "4910765ae7689a8d23d7b09ce300f6d6edf7a76b1fad180f6a6091fc63f53f56",
+            "createdMs": 1798350491716.3018,
+            "modifiedMs": 1798350672593.8372,
+            "visits": [
+              "http://127.0.0.1:45787/preboot",
+              "http://127.0.0.1:45787/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442824276629195",
+            "bytes": 19259,
+            "sha256": "7c31f3fd23c4150766505baf2f4ce8f18c417571abd33c14333413fd1179731a",
+            "createdMs": 1798350676625.9377,
+            "modifiedMs": 1798350695338.3975,
+            "visits": [
+              "http://127.0.0.1:45787/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "ca9095778bf1eeef98a9af811d6a759d7d940293aea0a1dd66399bc1d9e1c447"
+      }
+    ]
+  },
+  "wallSeconds": 208.273657096
+}

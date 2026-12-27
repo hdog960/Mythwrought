@@ -52,7 +52,8 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
       ...(active === isCurrent ? {} : { isRegistered: isCurrent }),
       registrationRevision: receipt.receipt.revision, placementRevision: placementReceipt.revision,
       createWorkday: workday.open, saveWorkday: workday.save,
-      ...(visitorHandoff && trackCycles ? { readHandoff: workday.readHandoff, confirmHandoff: workday.confirmHandoff } : {}),
+      ...(visitorHandoff && trackCycles ? { readHandoff: workday.readHandoff, confirmHandoff: workday.confirmHandoff,
+        ...(visitorHandoff.inspection && { readInspection: workday.readInspection }) } : {}),
       ...(canStartAtWorkplace ? { firstWorkdayAtWorkplace: workday.openAtWorkplace } : {}),
       ...(servesAtStation || canStartAtWorkplace ? {
         servesAtWorkplace: observer => isCurrent() && (servesAtStation ?? canStartAtWorkplace)(observer) === true,
@@ -89,6 +90,12 @@ export function routePosition(movement, home, shifts) {
 export function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents, isCurrent, trackCycles, canStartAtWorkplace,
   workplaceSeconds, serviceShift, visitorHandoff }) {
   let savedBytes, restored = null, handoff;
+  // Record only complete inspection circuits. Keep the latest record and its
+  // acknowledgement in the same placement-bound save as the actual worker.
+  const tables = visitorHandoff?.inspection;
+  const inspectionFor = cycle => tables && cycle > 0 ? {
+    kind: tables.kind, inspected: [...tables.tables[0]], recorded: [...tables.tables[1]], cycle,
+  } : undefined;
   // The optional visitor acknowledgement shares the placement, cycle and atomic write of its worker.
   const validVisit = visit => visitorHandoff && visit?.canonicalId === visitorHandoff.canonicalId &&
     visit.sourceVersion === visitorHandoff.sourceVersion && Array.isArray(visit.point) &&
@@ -104,7 +111,8 @@ export function openWorkdayStorage({ storage, key, id, placement, home, shifts, 
       if (saveFingerprint(payload) === checksum) {
         const record = JSON.parse(payload);
         if (record.version === 1 && record.id === id && record.placement === placement &&
-            routePosition(record.movement, home, shifts) && validCycles(record.movement)) {
+            routePosition(record.movement, home, shifts) && validCycles(record.movement) &&
+            (!tables || JSON.stringify(record.inspection) === JSON.stringify(inspectionFor(record.movement.completedCycles)))) {
           restored = record.movement;
           const visit = record.handoff;
           if (trackCycles && validVisit(visit) && Number.isSafeInteger(visit.cycle) &&
@@ -116,7 +124,8 @@ export function openWorkdayStorage({ storage, key, id, placement, home, shifts, 
   function persist(movement, visit) {
     if (!isCurrent() || !routePosition(movement, home, shifts) || !validCycles(movement) ||
         trackCycles && (movement.completedCycles ?? 0) < (restored?.completedCycles ?? 0)) return false;
-    const payload = JSON.stringify({ version: 1, id, placement, movement, handoff: visit });
+    const payload = JSON.stringify({ version: 1, id, placement, movement, handoff: visit,
+      inspection: inspectionFor(movement.completedCycles) });
     const bytes = JSON.stringify({ payload, checksum: saveFingerprint(payload) });
     try {
       if (storage.getItem(key) !== savedBytes || !isCurrent()) return false;
@@ -137,6 +146,7 @@ export function openWorkdayStorage({ storage, key, id, placement, home, shifts, 
     },
     readCompletedCycles: () => isCurrent() ? restored?.completedCycles ?? 0 : null,
     save: movement => persist(movement, handoff),
+    readInspection: () => isCurrent() ? inspectionFor(restored?.completedCycles) ?? null : null,
     readHandoff: () => handoff && isCurrent() ? receiptFor(handoff.cycle) : null,
     confirmHandoff() {
       const cycle = restored?.completedCycles;

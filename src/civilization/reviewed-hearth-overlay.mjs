@@ -2,6 +2,44 @@ import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.m
 
 const cellKey = at => at.join(',');
 
+// These original, non-operational wood furnishings alone accept the two
+// inventory stations. The indices refer to the frozen, door-free static list.
+const inventoryTables = new Map([
+  ['r1:farm-barn:enchanted-forest:large:002', {
+    version: 'f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544',
+    cells: [[4103, [16,1,5], 'disused-root-crate'], [4106, [39,1,19], 'dry-seed-counter']],
+  }],
+  ['r1:greenhouse:mountain:large:002', {
+    version: 'c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031',
+    cells: [[5115, [22,1,5], 'mountain-seed-catalogue'], [5117, [6,1,22], 'dry-cliff-planter']],
+  }],
+  ['r1:greenhouse:snow:large:001', {
+    version: 'd431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7',
+    cells: [[3424, [6,1,6], 'unpowered-winter-storage'], [3427, [28,1,7], 'snow-seed-bin']],
+  }],
+]);
+
+export function inventoryWorktableOverrides(blueprint, sourceVersion) {
+  const approved = inventoryTables.get(blueprint.id);
+  if (!approved) return [];
+  if (approved.version !== sourceVersion) throw Error('Inventory worktable source changed');
+  const occupied = new Map(blueprint.placements.map(cell => [cellKey(cell.at), cell]));
+  const reserved = new Set([...blueprint.walkable, ...blueprint.portals.map(p => p.at),
+    ...(blueprint.footprintReservations ?? []).flatMap(r => r.extraCells)].map(cellKey));
+  if (occupied.size !== blueprint.placements.length || blueprint.placements.some(c => c.role === 'door'))
+    throw Error('Inventory worktable geometry changed');
+  return approved.cells.map(([index, at, purpose]) => {
+    const [x, y, z] = at, key = cellKey(at), cell = occupied.get(key);
+    const floor = occupied.get(cellKey([x, y - 1, z]));
+    if (!cell || cell !== blueprint.placements[index] || cell.asset !== 'live:wood' || cell.role !== 'furnishing' ||
+        cell.purpose !== purpose || cell.orientation !== 'north' || cell.workingMechanics !== false ||
+        reserved.has(key) || occupied.has(cellKey([x, y + 1, z])) || floor?.role !== 'foundation' ||
+        floor.asset !== 'live:stone' || floor.occupancy?.kind !== 'full-cell')
+      throw Error('Inventory worktable furnishing or support changed');
+    return [index, { asset: 'pack4:059', numericId: 172 }];
+  });
+}
+
 export function prepareHearthDoorFixtureInput(blueprint, overrides) {
   const moved = overrides.filter(([index, patch]) => patch.at && blueprint.placements[index]?.asset === 'pack4:064');
   if (!moved.length) return blueprint;
@@ -108,9 +146,18 @@ function replayReviewedStableDividers(blueprint, staticPlacements, pairs, single
 }
 
 export function buildReviewedHearthOverlay(blueprint, sourceVersion, review, buildHearthsDoorSuccessor) {
-  const fixture = review.fixtureOverlays?.[blueprint.id];
+  let fixture = review.fixtureOverlays?.[blueprint.id];
   if (fixture && fixture.sourceVersion !== sourceVersion) throw Error('Reviewed hearth fixture source changed');
   const doors = review.doorOverlays?.[blueprint.id];
+  const tables = inventoryWorktableOverrides(blueprint, sourceVersion);
+  if (tables.length) {
+    if (doors?.length || fixture && JSON.stringify(fixture.overrides) !== JSON.stringify(tables))
+      throw Error('Inventory worktable receiving changed');
+    fixture = { sourceVersion, overrides: tables };
+  } else if (['farm-barn', 'greenhouse'].includes(blueprint.category) &&
+      fixture?.overrides.some(([, patch]) => patch.asset === 'pack4:059' || patch.numericId === 172)) {
+    throw Error('Unapproved inventory worktable source');
+  }
   const received = fixture && !doors ? prepareHearthDoorFixtureInput(blueprint, fixture.overrides) : blueprint;
   const authored = doors || !blueprint.placements.some(cell => cell.role === 'door')
     ? { original: blueprint, staticPlacements: blueprint.placements, doors: doors ?? [] }

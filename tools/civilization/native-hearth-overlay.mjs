@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { pack4BuilderAsset } from '../../src/block-packs/pack-4/builder-handoff.mjs';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
-import { prepareHearthDoorFixtureInput, approvedStableDividerLayout } from '../../src/civilization/reviewed-hearth-overlay.mjs';
+import { prepareHearthDoorFixtureInput, approvedStableDividerLayout, inventoryWorktableOverrides } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { PACK5_FIRED_BRICK } from '../../src/pack5-integration/construction-layer.mjs';
 
 const facings = ['north', 'east', 'south', 'west'];
@@ -100,6 +100,9 @@ export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, audi
     numericId: pack4BuilderAsset(cell.asset).id,
   }]));
   const fixtureVariants = new Map([...glazing, ...originalStableTroughs(blueprint)]);
+  const tables = ['farm-barn', 'greenhouse'].includes(blueprint.category)
+    ? inventoryWorktableOverrides(blueprint, createHash('sha256').update(JSON.stringify(blueprint)).digest('hex')) : [];
+  for (const [index, patch] of tables) fixtureVariants.set(blueprint.placements[index].at.join(','), patch);
   const occupied = new Map(authored.staticPlacements.map(cell => [cell.at.join(','), cell]));
   // Exact reviewed partitions are independently revalidated by stock replay; the pinned old builder
   // cannot express the new single rail. Every other cell still runs its original physical audit.
@@ -122,7 +125,8 @@ export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, audi
     if (mountedForPortal.has(index)||dividerKeys.has(cell.at.join(','))) return cell;
     const fixture = fixtureVariants.get(cell.at.join(','));
     if (fixture) {
-      assert.ok(cell.asset === 'pack4:031' || cell.asset === 'pack5:096');
+      assert.ok(cell.asset === 'pack4:031' || cell.asset === 'pack5:096' ||
+        tables.some(([i, patch]) => i === index && patch === fixture));
       overrides.push([index, fixture]);
       return { ...cell, ...fixture };
     }
@@ -148,6 +152,10 @@ export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, audi
     overrides.push([index, { variant }]);
     return { ...cell, variant };
   });
+  if (tables.length) {
+    assert.equal(authored.doors.length, 0);
+    assert.deepEqual(overrides, tables, 'Expected only the two approved inventory worktables');
+  }
   return { overlay: { ...authored, staticPlacements }, variants, overrides };
 }
 

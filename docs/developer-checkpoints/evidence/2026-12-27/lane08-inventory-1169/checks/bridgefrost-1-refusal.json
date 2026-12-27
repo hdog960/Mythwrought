@@ -1,0 +1,671 @@
+{
+  "summary": {
+    "source": {
+      "canonicalId": "r1:greenhouse:snow:large:001",
+      "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+      "placementContractSha256": "bc862c671e4b7dac402b0b14de2fbae9c7462f8c70b3be5c6de1a0c80b2a5f51"
+    },
+    "scope": {
+      "site": "civ:surface-v1:1417612859:116:57",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "admitted": false,
+    "authority": "detached-only",
+    "ok": false,
+    "jobReady": false,
+    "installed": false,
+    "scriptSha256": "3781278cfab00b94d7921fff67bcada147c44f2939509b3d73b48b2b1cc30aa9",
+    "checkedTip": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+    "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+    "intrinsicSha256": "2d3d0164f4b46ea2e034619e4b81e62e9b2ac499a83f91addeb78fa964b0b142",
+    "audit": {
+      "path": "tools/civilization/audit-original-city-service-terrain.mjs",
+      "original": "68e20d8e8feb4887069c11039e502fc46300693789622dfaa710a117d1b33d08",
+      "candidate": "fa7d3b4d92470eb1d3e52e72bde0e5fa0ac05d854d008bb96386000b3eda4c20"
+    },
+    "requestSha256": "5bd87d5ef71c98762febd136f8c86120dc99786a5e20c640522277cd770289b6",
+    "nativeReportSha256": "3aa2a535e9dd7fc90f22b77f80ae1a7ffdd0cefa0b3b30c760775fceabaef822",
+    "failure": "AssertionError [ERR_ASSERTION]: [{},[],null]\n+ actual - expected\n\n+ 'terrain-refusal'\n- 'native-placement'\n\n    at file:///workspace/inv1163-open.mjs:147:14",
+    "milliseconds": 10527
+  },
+  "timing": {
+    "budgetMs": 90000,
+    "phases": [
+      {
+        "phase": "worker-startup",
+        "atMs": 461
+      },
+      {
+        "phase": "verify-frozen-source",
+        "atMs": 585
+      },
+      {
+        "phase": "discover-and-audit-ordinary-town",
+        "atMs": 2522
+      },
+      {
+        "phase": "ranked-hill-poses",
+        "atMs": 10971
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 10976
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 10981
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 10985
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 10986
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 10987
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 10999
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11000
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11003
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11004
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11009
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11009
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11009
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11009
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11010
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11012
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11012
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11013
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11015
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11017
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11018
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11018
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11021
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11022
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11022
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11023
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11023
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11024
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11025
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11025
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11025
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11026
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11026
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11027
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11027
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11027
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11027
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11027
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11028
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11028
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11029
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11029
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11030
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11030
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11030
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11031
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11032
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11032
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11032
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11032
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11036
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11037
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11037
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11037
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11037
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11037
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11037
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11037
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11037
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11037
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11037
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11037
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11037
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11037
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11038
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11038
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11039
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11039
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11043
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11043
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11043
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11043
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11043
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11043
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11043
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11043
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11043
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11043
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11043
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11043
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11043
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11044
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11044
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11044
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11045
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11045
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11046
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11047
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11047
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11047
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11047
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11047
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11047
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11048
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11048
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11048
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11049
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11049
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11049
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11050
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11050
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11050
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11051
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11051
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11051
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11053
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11054
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11054
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11054
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 11054
+      }
+    ],
+    "elapsedMs": 11126
+  },
+  "report": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": {
+      "id": "civ:surface-v1:1417612859:116:57",
+      "classification": "town",
+      "biome": "snow",
+      "center": [
+        89540,
+        10,
+        44111
+      ],
+      "radius": 30,
+      "minY": 5,
+      "maxY": 10,
+      "bearingSamples": 25,
+      "surfaceMaterials": [
+        3,
+        272,
+        276
+      ],
+      "waterSamples": 0
+    },
+    "geometryReads": 1,
+    "requestedTurn": 0,
+    "terrainReach": 34,
+    "terrainCenter": [
+      89709,
+      44163
+    ],
+    "archiveReads": 0,
+    "transferReads": 1,
+    "rejectedBeforeRead": 0,
+    "results": [
+      {
+        "canonicalId": "r1:greenhouse:snow:large:001",
+        "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+        "role": "auxiliary",
+        "state": "terrain-refusal",
+        "reason": "no-hill-fit",
+        "terrainSurvey": {
+          "flat": {
+            "reason": "no-complete-dry-bearing",
+            "center": [
+              89709,
+              44163
+            ],
+            "reach": 34,
+            "distance": 34,
+            "dimensions": [
+              35,
+              21,
+              41
+            ],
+            "margin": 1,
+            "orientations": [
+              0
+            ],
+            "windows": 891,
+            "dry": 0,
+            "reserved": 0,
+            "best": {
+              "left": 89678,
+              "front": 44134,
+              "width": 37,
+              "depth": 43,
+              "absent": 77,
+              "first": {
+                "x": 89687,
+                "z": 44136,
+                "kind": "noBearing"
+              },
+              "counts": {
+                "offBiome": 0,
+                "noBearing": 77,
+                "water": 0
+              }
+            }
+          },
+          "hill": {
+            "entered": true,
+            "startedMs": 10205,
+            "deadlineMs": 90000,
+            "parcels": 192,
+            "rank": {
+              "candidates": 400,
+              "refusals": {
+                "landmark": 282,
+                "reservedOrWet": 0,
+                "bearing": 55,
+                "road": 38
+              }
+            },
+            "noDoorLanes": 192
+          }
+        },
+        "centers": 0,
+        "attempts": 0,
+        "indexedRefusals": 0,
+        "screenedPoseRefusals": 0,
+        "refusals": {},
+        "mountedRefusals": []
+      }
+    ],
+    "hearthEvidenceSha256": "2d3d0164f4b46ea2e034619e4b81e62e9b2ac499a83f91addeb78fa964b0b142",
+    "worldMilliseconds": 6649,
+    "sourcePlacementStage": {
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-4:-3",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "archiveSha256": "a621e1d9d8eba08b7be3ab75798a9eec3fd11307575790b76fdae41bccef0981",
+      "slot": "before"
+    },
+    "saveUnchanged": true,
+    "productionQualified": false,
+    "milliseconds": 8455
+  }
+}

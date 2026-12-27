@@ -1,0 +1,2518 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:253:-34",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+    "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+    "origin": [
+      194522,
+      12,
+      -25633
+    ],
+    "turns": 0
+  },
+  "name": "Larkspan",
+  "biome": "enchanted-forest",
+  "classification": "town",
+  "placementSha256": "c3e3603a8a6b1718b24ecac11aac22fe1f7211dc657226e8aff9efdb6af41db3",
+  "pavingSha256": "d96a0e818be4929ae4dfd310fb690f8f30c870b71de4a3a4c15b058e7adfd4b8",
+  "sourceContractSha256": "1bba758dfc2fb455349b1ff8891235cda913aa508eb4683f4e3cc18d2fcc76cd",
+  "overrides": [
+    [
+      4103,
+      {
+        "asset": "pack4:059",
+        "numericId": 172
+      }
+    ],
+    [
+      4106,
+      {
+        "asset": "pack4:059",
+        "numericId": 172
+      }
+    ]
+  ],
+  "runnerSha256": "4c6be7a639bd37c2e7ab7eaa9b170259fdbed34ab10a444f771e8d1fa31c6d4a",
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "node": "v24.22.3",
+  "screenshots": {
+    "counter.png": "a459bd227a50bc3f891260f4ddab724c96d86012921f47a4780df7958084be7d",
+    "confirmed.png": "b679bd1de38b8ec36eb12ada425d854c951db7a8f7dc376dbdd5c9e9f972a458",
+    "saved.png": "af3501730f888cf5b2932655bff1649b1b974e4080f876c7b70388b3edbe0867",
+    "cold-counter.png": "fff5d97bcbd2b8d3b7063c22c92562948b63556918a2222f38c421d2274f4bd6"
+  },
+  "nativeReportSha256": "891bd6a1c24f7512c5a68ef43070a570858dcbfcebf603cfce26007bb4a07f0d",
+  "nativeSummarySha256": "4cab329010f7122590a12506b306b2622ad8c92958ed9cefecb1862e21ddd191",
+  "source": "r1:farm-barn:enchanted-forest:large:002",
+  "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+  "pairSha256": "5a73ce975b4a754161d09d2115a9d2b231ebb15d648247dec67b47a4083834d6",
+  "manifestSha256": "8258aac717351ea11dc246ee76b995415595fdf0b77b1c7383a14b2ed9b980da",
+  "nativeWorkers": [
+    {
+      "contract": {
+        "key": "enchanted-forest-glimmerroot",
+        "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+        "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+        "placementContractSha256": "1bba758dfc2fb455349b1ff8891235cda913aa508eb4683f4e3cc18d2fcc76cd",
+        "building": "Glimmerroot Staggered Canopy Barn",
+        "recordKind": "inventory",
+        "extents": {
+          "x": 45,
+          "z": 49
+        },
+        "fixtures": [
+          {
+            "at": [
+              16,
+              1,
+              5
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              26,
+              1,
+              5
+            ],
+            "block": 4
+          },
+          {
+            "at": [
+              5,
+              1,
+              20
+            ],
+            "block": 4
+          },
+          {
+            "at": [
+              39,
+              1,
+              19
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              20,
+              1,
+              26
+            ],
+            "block": 4
+          },
+          {
+            "at": [
+              21,
+              1,
+              38
+            ],
+            "block": 4
+          },
+          {
+            "at": [
+              17,
+              1,
+              6
+            ],
+            "asset": "pack2:013",
+            "numericId": 59,
+            "orientation": 0,
+            "pack2": true
+          }
+        ],
+        "inspectionStations": [
+          {
+            "fixture": 3,
+            "waypoint": 0,
+            "room": "east-high-coppice-loft",
+            "label": "dry-seed-counter"
+          },
+          {
+            "fixture": 0,
+            "waypoint": 35,
+            "room": "front-hollow-tree-loading",
+            "label": "disused-root-crate"
+          }
+        ],
+        "publicCell": [
+          15,
+          1,
+          6
+        ],
+        "floor": 3,
+        "routeOffset": [
+          [
+            39.5,
+            1,
+            18.5
+          ],
+          [
+            38.5,
+            1,
+            18.5
+          ],
+          [
+            37.5,
+            1,
+            18.5
+          ],
+          [
+            36.5,
+            1,
+            18.5
+          ],
+          [
+            35.5,
+            1,
+            18.5
+          ],
+          [
+            34.5,
+            1,
+            18.5
+          ],
+          [
+            34.5,
+            1,
+            17.5
+          ],
+          [
+            34.5,
+            1,
+            16.5
+          ],
+          [
+            34.5,
+            1,
+            15.5
+          ],
+          [
+            34.5,
+            1,
+            14.5
+          ],
+          [
+            34.5,
+            1,
+            13.5
+          ],
+          [
+            34.5,
+            1,
+            12.5
+          ],
+          [
+            33.5,
+            1,
+            12.5
+          ],
+          [
+            33.5,
+            1,
+            11.5
+          ],
+          [
+            32.5,
+            1,
+            11.5
+          ],
+          [
+            31.5,
+            1,
+            11.5
+          ],
+          [
+            30.5,
+            1,
+            11.5
+          ],
+          [
+            29.5,
+            1,
+            11.5
+          ],
+          [
+            28.5,
+            1,
+            11.5
+          ],
+          [
+            27.5,
+            1,
+            11.5
+          ],
+          [
+            26.5,
+            1,
+            11.5
+          ],
+          [
+            25.5,
+            1,
+            11.5
+          ],
+          [
+            24.5,
+            1,
+            11.5
+          ],
+          [
+            23.5,
+            1,
+            11.5
+          ],
+          [
+            22.5,
+            1,
+            11.5
+          ],
+          [
+            21.5,
+            1,
+            11.5
+          ],
+          [
+            20.5,
+            1,
+            11.5
+          ],
+          [
+            19.5,
+            1,
+            11.5
+          ],
+          [
+            18.5,
+            1,
+            11.5
+          ],
+          [
+            17.5,
+            1,
+            11.5
+          ],
+          [
+            16.5,
+            1,
+            11.5
+          ],
+          [
+            16.5,
+            1,
+            10.5
+          ],
+          [
+            16.5,
+            1,
+            9.5
+          ],
+          [
+            16.5,
+            1,
+            8.5
+          ],
+          [
+            16.5,
+            1,
+            7.5
+          ],
+          [
+            16.5,
+            1,
+            6.5
+          ]
+        ],
+        "turns": 0,
+        "settlement": "town",
+        "occupation": "inventory-clerk",
+        "displayName": "Glimmerroot Staggered Canopy Barn Inventory Clerk",
+        "appearance": "aw:seed-trader",
+        "publicShift": 0,
+        "publicService": "inventory-inspection",
+        "intents": {
+          "travel": [
+            "carry-inspection-notes",
+            "return-to-inventory"
+          ],
+          "rest": [
+            "present-inventory-record",
+            "inspect-inventory"
+          ]
+        },
+        "registryGeneration": "civ-enchanted-forest-glimmerroot-inventory-clerk"
+      },
+      "route": [
+        [
+          194561.5,
+          13,
+          -25614.5
+        ],
+        [
+          194560.5,
+          13,
+          -25614.5
+        ],
+        [
+          194559.5,
+          13,
+          -25614.5
+        ],
+        [
+          194558.5,
+          13,
+          -25614.5
+        ],
+        [
+          194557.5,
+          13,
+          -25614.5
+        ],
+        [
+          194556.5,
+          13,
+          -25614.5
+        ],
+        [
+          194556.5,
+          13,
+          -25615.5
+        ],
+        [
+          194556.5,
+          13,
+          -25616.5
+        ],
+        [
+          194556.5,
+          13,
+          -25617.5
+        ],
+        [
+          194556.5,
+          13,
+          -25618.5
+        ],
+        [
+          194556.5,
+          13,
+          -25619.5
+        ],
+        [
+          194556.5,
+          13,
+          -25620.5
+        ],
+        [
+          194555.5,
+          13,
+          -25620.5
+        ],
+        [
+          194555.5,
+          13,
+          -25621.5
+        ],
+        [
+          194554.5,
+          13,
+          -25621.5
+        ],
+        [
+          194553.5,
+          13,
+          -25621.5
+        ],
+        [
+          194552.5,
+          13,
+          -25621.5
+        ],
+        [
+          194551.5,
+          13,
+          -25621.5
+        ],
+        [
+          194550.5,
+          13,
+          -25621.5
+        ],
+        [
+          194549.5,
+          13,
+          -25621.5
+        ],
+        [
+          194548.5,
+          13,
+          -25621.5
+        ],
+        [
+          194547.5,
+          13,
+          -25621.5
+        ],
+        [
+          194546.5,
+          13,
+          -25621.5
+        ],
+        [
+          194545.5,
+          13,
+          -25621.5
+        ],
+        [
+          194544.5,
+          13,
+          -25621.5
+        ],
+        [
+          194543.5,
+          13,
+          -25621.5
+        ],
+        [
+          194542.5,
+          13,
+          -25621.5
+        ],
+        [
+          194541.5,
+          13,
+          -25621.5
+        ],
+        [
+          194540.5,
+          13,
+          -25621.5
+        ],
+        [
+          194539.5,
+          13,
+          -25621.5
+        ],
+        [
+          194538.5,
+          13,
+          -25621.5
+        ],
+        [
+          194538.5,
+          13,
+          -25622.5
+        ],
+        [
+          194538.5,
+          13,
+          -25623.5
+        ],
+        [
+          194538.5,
+          13,
+          -25624.5
+        ],
+        [
+          194538.5,
+          13,
+          -25625.5
+        ],
+        [
+          194538.5,
+          13,
+          -25626.5
+        ]
+      ],
+      "publicCell": [
+        194537,
+        13,
+        -25627
+      ]
+    }
+  ],
+  "adjacentStations": [
+    {
+      "numericId": 172,
+      "hits": [
+        {
+          "at": [
+            194538,
+            13,
+            -25628
+          ],
+          "index": 35
+        },
+        {
+          "at": [
+            194561,
+            13,
+            -25614
+          ],
+          "index": 0
+        }
+      ]
+    }
+  ],
+  "role": {
+    "key": "enchanted-forest-glimmerroot",
+    "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+    "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+    "placementContractSha256": "1bba758dfc2fb455349b1ff8891235cda913aa508eb4683f4e3cc18d2fcc76cd",
+    "building": "Glimmerroot Staggered Canopy Barn",
+    "recordKind": "inventory",
+    "extents": {
+      "x": 45,
+      "z": 49
+    },
+    "fixtures": [
+      {
+        "at": [
+          16,
+          1,
+          5
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          26,
+          1,
+          5
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          5,
+          1,
+          20
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          39,
+          1,
+          19
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          20,
+          1,
+          26
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          21,
+          1,
+          38
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          17,
+          1,
+          6
+        ],
+        "asset": "pack2:013",
+        "numericId": 59,
+        "orientation": 0,
+        "pack2": true
+      }
+    ],
+    "inspectionStations": [
+      {
+        "fixture": 3,
+        "waypoint": 0,
+        "room": "east-high-coppice-loft",
+        "label": "dry-seed-counter"
+      },
+      {
+        "fixture": 0,
+        "waypoint": 35,
+        "room": "front-hollow-tree-loading",
+        "label": "disused-root-crate"
+      }
+    ],
+    "publicCell": [
+      15,
+      1,
+      6
+    ],
+    "floor": 3,
+    "routeOffset": [
+      [
+        39.5,
+        1,
+        18.5
+      ],
+      [
+        38.5,
+        1,
+        18.5
+      ],
+      [
+        37.5,
+        1,
+        18.5
+      ],
+      [
+        36.5,
+        1,
+        18.5
+      ],
+      [
+        35.5,
+        1,
+        18.5
+      ],
+      [
+        34.5,
+        1,
+        18.5
+      ],
+      [
+        34.5,
+        1,
+        17.5
+      ],
+      [
+        34.5,
+        1,
+        16.5
+      ],
+      [
+        34.5,
+        1,
+        15.5
+      ],
+      [
+        34.5,
+        1,
+        14.5
+      ],
+      [
+        34.5,
+        1,
+        13.5
+      ],
+      [
+        34.5,
+        1,
+        12.5
+      ],
+      [
+        33.5,
+        1,
+        12.5
+      ],
+      [
+        33.5,
+        1,
+        11.5
+      ],
+      [
+        32.5,
+        1,
+        11.5
+      ],
+      [
+        31.5,
+        1,
+        11.5
+      ],
+      [
+        30.5,
+        1,
+        11.5
+      ],
+      [
+        29.5,
+        1,
+        11.5
+      ],
+      [
+        28.5,
+        1,
+        11.5
+      ],
+      [
+        27.5,
+        1,
+        11.5
+      ],
+      [
+        26.5,
+        1,
+        11.5
+      ],
+      [
+        25.5,
+        1,
+        11.5
+      ],
+      [
+        24.5,
+        1,
+        11.5
+      ],
+      [
+        23.5,
+        1,
+        11.5
+      ],
+      [
+        22.5,
+        1,
+        11.5
+      ],
+      [
+        21.5,
+        1,
+        11.5
+      ],
+      [
+        20.5,
+        1,
+        11.5
+      ],
+      [
+        19.5,
+        1,
+        11.5
+      ],
+      [
+        18.5,
+        1,
+        11.5
+      ],
+      [
+        17.5,
+        1,
+        11.5
+      ],
+      [
+        16.5,
+        1,
+        11.5
+      ],
+      [
+        16.5,
+        1,
+        10.5
+      ],
+      [
+        16.5,
+        1,
+        9.5
+      ],
+      [
+        16.5,
+        1,
+        8.5
+      ],
+      [
+        16.5,
+        1,
+        7.5
+      ],
+      [
+        16.5,
+        1,
+        6.5
+      ]
+    ],
+    "turns": 0,
+    "settlement": "town",
+    "occupation": "inventory-clerk",
+    "displayName": "Glimmerroot Staggered Canopy Barn Inventory Clerk",
+    "appearance": "aw:seed-trader",
+    "publicShift": 0,
+    "publicService": "inventory-inspection",
+    "intents": {
+      "travel": [
+        "carry-inspection-notes",
+        "return-to-inventory"
+      ],
+      "rest": [
+        "present-inventory-record",
+        "inspect-inventory"
+      ]
+    },
+    "registryGeneration": "civ-enchanted-forest-glimmerroot-inventory-clerk"
+  },
+  "steps": [
+    {
+      "phase": "installed service worker and recovered native road pair",
+      "elapsedMs": 32929
+    },
+    {
+      "phase": "offline shell and save lease active",
+      "elapsedMs": 53925
+    },
+    {
+      "phase": "exact source site, paved road and owner banks loaded",
+      "elapsedMs": 54321
+    },
+    {
+      "phase": "grounded player at the original visitor cell",
+      "elapsedMs": 57208
+    },
+    {
+      "phase": "original inventory clerk completed a full cycle and offered a visitor handoff",
+      "elapsedMs": 136687
+    },
+    {
+      "phase": "player confirmed the inspection record without inventory or commerce changes",
+      "elapsedMs": 143331
+    },
+    {
+      "phase": "normal Settings Save retained the exact inventory clerk workday and visitor handoff",
+      "elapsedMs": 154327
+    },
+    {
+      "phase": "origin stopped, connection refused, fresh Chromium process",
+      "elapsedMs": 159705
+    },
+    {
+      "phase": "cold cache and save lease active",
+      "elapsedMs": 183018
+    },
+    {
+      "phase": "actual stopped-origin offline worker, handoff, unchanged ledger and owner banks restored",
+      "elapsedMs": 191798
+    }
+  ],
+  "errors": [],
+  "candidateOnly": true,
+  "jobReady": false,
+  "poolCredit": false,
+  "pendingIndependentReview": true,
+  "installed": true,
+  "admitted": false,
+  "browserVersion": "156.0.8078.79",
+  "boots": [
+    {
+      "fromServiceWorker": true,
+      "offline": true,
+      "originStopped": false,
+      "htmlSha256": "df2ec36a7ee8a5146881645be4e2c2de008e9fa82cf935640d3df8237da279d0"
+    },
+    {
+      "fromServiceWorker": true,
+      "offline": true,
+      "originStopped": true,
+      "htmlSha256": "df2ec36a7ee8a5146881645be4e2c2de008e9fa82cf935640d3df8237da279d0"
+    }
+  ],
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "c3e3603a8a6b1718b24ecac11aac22fe1f7211dc657226e8aff9efdb6af41db3",
+      "pavedStageSha256": "d96a0e818be4929ae4dfd310fb690f8f30c870b71de4a3a4c15b058e7adfd4b8",
+      "plots": [
+        {
+          "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+          "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+          "origin": [
+            194522,
+            12,
+            -25633
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          194538,
+          13,
+          -25628
+        ],
+        "asset": "pack4:059",
+        "purpose": "disused-root-crate",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          194548,
+          13,
+          -25628
+        ],
+        "asset": "live:wood",
+        "purpose": "forest-trade-book",
+        "expected": 4,
+        "live": true,
+        "id": 4
+      },
+      {
+        "at": [
+          194527,
+          13,
+          -25613
+        ],
+        "asset": "live:wood",
+        "purpose": "empty-mushroom-loft",
+        "expected": 4,
+        "live": true,
+        "id": 4
+      },
+      {
+        "at": [
+          194561,
+          13,
+          -25614
+        ],
+        "asset": "pack4:059",
+        "purpose": "dry-seed-counter",
+        "expected": 172,
+        "live": false,
+        "orientation": 0,
+        "id": 172,
+        "facing": 0
+      },
+      {
+        "at": [
+          194542,
+          13,
+          -25607
+        ],
+        "asset": "live:wood",
+        "purpose": "woodland-trade-record",
+        "expected": 4,
+        "live": true,
+        "id": 4
+      },
+      {
+        "at": [
+          194543,
+          13,
+          -25595
+        ],
+        "asset": "live:wood",
+        "purpose": "hay-shelter-rack",
+        "expected": 4,
+        "live": true,
+        "id": 4
+      },
+      {
+        "at": [
+          194539,
+          13,
+          -25627
+        ],
+        "asset": "pack2:013",
+        "purpose": "enchanted-rootstone-brace-sample",
+        "expected": 59,
+        "live": false,
+        "orientation": 0,
+        "id": 59,
+        "facing": 0
+      }
+    ],
+    "banks": {
+      "base": "371cfa14e4be66f031ea60e2e277a58d89ac019eed568c2b85c81a9284ea4ffe",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "45c8f94d423a7bc22124f2bf4a607495d2c59264e17d233538f4d135c465af91",
+      "manual14": "fbf5f5b32251886901e2203743ce2f7d5fedec4155edd9b05dd5c1287801c62e",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "4c28066de26b3f9390c58046b460b1b25cb2fc6729ca0b0bbd93cb3234b8df33"
+    }
+  },
+  "ledgerBeforeSha256": "135c12e40c7a607b8cc885d927b20d74fe660546379378ef5b9725cfc0b7adf6",
+  "inspectionStance": {
+    "x": 194537.5,
+    "z": -25626.5,
+    "feet": 13.000996249999998,
+    "yaw": 0,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "inspectionWorkday": {
+    "id": "civ:surface-v1:1417612859:253:-34:enchanted-forest-glimmerroot:inventory-clerk",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "present-inventory-record",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-ng0d2z-2",
+      "position": [
+        194538.50000063083,
+        13,
+        -25626.416235348748
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "warmTrace": [
+    {
+      "elapsedMs": 24426,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "unloaded": false
+    },
+    {
+      "elapsedMs": 25448,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "unloaded": false
+    },
+    {
+      "elapsedMs": 26699,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "unloaded": false
+    },
+    {
+      "elapsedMs": 27999,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "unloaded": false
+    },
+    {
+      "elapsedMs": 29262,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "unloaded": false
+    },
+    {
+      "elapsedMs": 30264,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194560.88666666654,
+        13,
+        -25614.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 31321,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194558.97222897116,
+        13,
+        -25614.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 32525,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194557.16430431863,
+        13,
+        -25614.5
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 33629,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194556.5022983965,
+        13,
+        -25616.19725609597
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 34696,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194556.500027604,
+        13,
+        -25618.05918021453
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 35763,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194556.50000027157,
+        13,
+        -25619.845702814822
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 36846,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194555.5280987902,
+        13,
+        -25621.22075433792
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 37909,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194553.75040609934,
+        13,
+        -25621.497346171654
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 39036,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194551.63761606134,
+        13,
+        -25621.49998712732
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 40131,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194549.72565669697,
+        13,
+        -25621.499999857017
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 41168,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194548.04122472162,
+        13,
+        -25621.499999997002
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 42228,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194545.93853459327,
+        13,
+        -25621.499999999985
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 43239,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194544.06785930108,
+        13,
+        -25621.499999999996
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 44327,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194542.15530767667,
+        13,
+        -25621.499999999996
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 45357,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194540.63461142933,
+        13,
+        -25621.499999999996
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 46410,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194538.61323654556,
+        13,
+        -25621.499999999996
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 47623,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194538.50086265852,
+        13,
+        -25623.47392945232
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 48704,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "position": [
+        194538.50000593124,
+        13,
+        -25625.71241512701
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 49146,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        194538.50000063083,
+        13,
+        -25626.416235348748
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 50235,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        194538.50000063083,
+        13,
+        -25626.416235348748
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 51325,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        194538.50000063083,
+        13,
+        -25626.416235348748
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 52397,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        194538.50000063083,
+        13,
+        -25626.416235348748
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 53445,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        194538.50000063083,
+        13,
+        -25626.416235348748
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 54445,
+      "intent": "present-inventory-record",
+      "completedCycles": 0,
+      "position": [
+        194538.50000063083,
+        13,
+        -25626.416235348748
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 54704,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194538.5000005886,
+        13,
+        -25626.354902015413
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 55797,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194538.5000000046,
+        13,
+        -25624.308871186735
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 56896,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194538.50000000003,
+        13,
+        -25622.460975729682
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 57900,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194539.58220349977,
+        13,
+        -25621.509620034507
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 59090,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194541.3839281253,
+        13,
+        -25621.500097797947
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 60156,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194543.6615675329,
+        13,
+        -25621.500000489126
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 61236,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194545.24512237863,
+        13,
+        -25621.500000015156
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 62323,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194547.5878704542,
+        13,
+        -25621.500000000044
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 63468,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194549.27399923725,
+        13,
+        -25621.500000000004
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 64498,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194551.47800715957,
+        13,
+        -25621.500000000004
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 65606,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194553.4071076348,
+        13,
+        -25621.500000000004
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 66619,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194555.36142205258,
+        13,
+        -25621.500000000004
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 67797,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194556.42483465385,
+        13,
+        -25620.20579543594
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 68839,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194556.4992648642,
+        13,
+        -25618.3454412525
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 70165,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194556.49999171178,
+        13,
+        -25616.534041622803
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 71238,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194557.0484526849,
+        13,
+        -25614.551439326537
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 72424,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194559.27124043883,
+        13,
+        -25614.500193607575
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 73497,
+      "intent": "return-to-inventory",
+      "completedCycles": 0,
+      "position": [
+        194561.1417411062,
+        13,
+        -25614.500002716515
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 73702,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        194561.41623181355,
+        13,
+        -25614.500000635177
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 74795,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        194561.41623181355,
+        13,
+        -25614.500000635177
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 75825,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        194561.41623181355,
+        13,
+        -25614.500000635177
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 76900,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        194561.41623181355,
+        13,
+        -25614.500000635177
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 77992,
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "position": [
+        194561.41623181355,
+        13,
+        -25614.500000635177
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 78790,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194561.17089848017,
+        13,
+        -25614.500000465094
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 79804,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194559.2475366749,
+        13,
+        -25614.50000000428
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 80890,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194557.46097545722,
+        13,
+        -25614.500000000036
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 81944,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194556.50833433936,
+        13,
+        -25615.704863441264
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 82998,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194556.5000870489,
+        13,
+        -25617.506594795617
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 84063,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194556.5000009119,
+        13,
+        -25619.379183942914
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 85154,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194555.6468155437,
+        13,
+        -25620.48332993477
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 86196,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194554.4863661293,
+        13,
+        -25621.489545580214
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 87263,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194552.4958184892,
+        13,
+        -25621.499906842408
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 88330,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194550.5843234691,
+        13,
+        -25621.4999993129
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 89424,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194548.7552642716,
+        13,
+        -25621.499999983458
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 90498,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194546.7246043984,
+        13,
+        -25621.4999999999
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 91562,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194544.7342073311,
+        13,
+        -25621.499999999996
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 92605,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194543.04407458843,
+        13,
+        -25621.499999999996
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 93633,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194541.00081776737,
+        13,
+        -25621.499999999996
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 94649,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194539.21532194098,
+        13,
+        -25621.499999999996
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 95745,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194538.50703379343,
+        13,
+        -25622.827538164554
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 96833,
+      "intent": "carry-inspection-notes",
+      "completedCycles": 1,
+      "position": [
+        194538.50007076902,
+        13,
+        -25624.690599764243
+      ],
+      "unloaded": false,
+      "grounded": true
+    },
+    {
+      "elapsedMs": 97833,
+      "intent": "present-inventory-record",
+      "completedCycles": 1,
+      "position": [
+        194538.50000063083,
+        13,
+        -25626.416235348748
+      ],
+      "unloaded": false,
+      "grounded": true
+    }
+  ],
+  "visitorReturns": [],
+  "closestStations": {
+    "0": {
+      "fixture": 3,
+      "waypoint": 0,
+      "room": "east-high-coppice-loft",
+      "label": "dry-seed-counter",
+      "point": [
+        194561.5,
+        13,
+        -25614.5
+      ],
+      "distance": 0.08376818645287835,
+      "elapsedMs": 73702,
+      "position": [
+        194561.41623181355,
+        13,
+        -25614.500000635177
+      ],
+      "intent": "inspect-inventory",
+      "completedCycles": 0,
+      "mode": "grounded-actor"
+    },
+    "35": {
+      "fixture": 0,
+      "waypoint": 35,
+      "room": "front-hollow-tree-loading",
+      "label": "disused-root-crate",
+      "point": [
+        194538.5,
+        13,
+        -25626.5
+      ],
+      "distance": 0.08376465125421574,
+      "elapsedMs": 49032,
+      "position": [
+        194538.50000063083,
+        13,
+        -25626.416235348748
+      ],
+      "intent": "carry-inspection-notes",
+      "completedCycles": 0,
+      "mode": "grounded-actor"
+    }
+  },
+  "beforeHandoff": {
+    "pose": {
+      "x": 194537.5,
+      "z": -25626.5,
+      "feet": 13.000996249999998,
+      "yaw": 1.4872268193824358,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:1417612859:253:-34",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Larkspan",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1417612859:253:-34:enchanted-forest-glimmerroot:inventory-clerk"
+      ],
+      "tradeAvailable": false
+    },
+    "duty": {
+      "offer": {
+        "id": "civ_71_-y_enchanted-forest-glimmerroot",
+        "label": "Glimmerroot Staggered Canopy Barn",
+        "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+        "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+        "service": "inventory-inspection",
+        "sourceRevision": 0,
+        "point": [
+          194537,
+          13,
+          -25627
+        ],
+        "cycle": 1,
+        "record": {
+          "kind": "inventory",
+          "inspected": [
+            39,
+            1,
+            19
+          ],
+          "recorded": [
+            16,
+            1,
+            5
+          ],
+          "cycle": 1
+        }
+      },
+      "record": {
+        "kind": "inventory",
+        "inspected": [
+          39,
+          1,
+          19
+        ],
+        "recorded": [
+          16,
+          1,
+          5
+        ],
+        "cycle": 1
+      },
+      "handoff": null
+    },
+    "worker": {
+      "id": "civ:surface-v1:1417612859:253:-34:enchanted-forest-glimmerroot:inventory-clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "present-inventory-record",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-2",
+        "position": [
+          194538.50000063083,
+          13,
+          -25626.416235348748
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "confirmationVisible": true
+  },
+  "handoff": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+    "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+    "point": [
+      194537,
+      13,
+      -25627
+    ],
+    "cycle": 1
+  },
+  "confirmationMessage": "You acknowledge the inventory record with the clerk at Glimmerroot Staggered Canopy Barn.",
+  "afterHandoff": {
+    "pose": {
+      "x": 194537.5,
+      "z": -25626.5,
+      "feet": 13.000996249999998,
+      "yaw": 1.4872268193824358,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:1417612859:253:-34",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Larkspan",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1417612859:253:-34:enchanted-forest-glimmerroot:inventory-clerk"
+      ],
+      "tradeAvailable": false
+    },
+    "duty": {
+      "offer": null,
+      "record": {
+        "kind": "inventory",
+        "inspected": [
+          39,
+          1,
+          19
+        ],
+        "recorded": [
+          16,
+          1,
+          5
+        ],
+        "cycle": 1
+      },
+      "handoff": {
+        "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+        "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+        "point": [
+          194537,
+          13,
+          -25627
+        ],
+        "cycle": 1
+      }
+    },
+    "worker": {
+      "id": "civ:surface-v1:1417612859:253:-34:enchanted-forest-glimmerroot:inventory-clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "present-inventory-record",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-2",
+        "position": [
+          194538.50000063083,
+          13,
+          -25626.416235348748
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "confirmationVisible": false
+  },
+  "saved": "World edits verified and saved",
+  "savedMovement": {
+    "shift": 0,
+    "waypoint": 34,
+    "wait": 2.0000000000000027,
+    "position": [
+      194538.50000063083,
+      13,
+      -25626.416235348748
+    ],
+    "completedCycles": 1
+  },
+  "workdaySha256": "8a4d7f34ff20472420fc9a9909d58032e45a0e3133006bd4409d613888e7ba98",
+  "ledgerSha256": "135c12e40c7a607b8cc885d927b20d74fe660546379378ef5b9725cfc0b7adf6",
+  "coldStance": {
+    "x": 194537.5,
+    "z": -25626.5,
+    "feet": 13.000996249999998,
+    "yaw": 0,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "cold": {
+    "originState": "ECONNREFUSED",
+    "worker": {
+      "id": "civ:surface-v1:1417612859:253:-34:enchanted-forest-glimmerroot:inventory-clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "present-inventory-record",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-h",
+        "position": [
+          194538.50000063083,
+          13,
+          -25626.416235348748
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "snapshot": {
+      "pose": {
+        "x": 194537.5,
+        "z": -25626.5,
+        "feet": 13.000996249999998,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "acceptance": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:253:-34",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Larkspan",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:253:-34:enchanted-forest-glimmerroot:inventory-clerk"
+        ],
+        "tradeAvailable": false
+      },
+      "duty": {
+        "offer": null,
+        "record": {
+          "kind": "inventory",
+          "inspected": [
+            39,
+            1,
+            19
+          ],
+          "recorded": [
+            16,
+            1,
+            5
+          ],
+          "cycle": 1
+        },
+        "handoff": {
+          "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+          "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+          "point": [
+            194537,
+            13,
+            -25627
+          ],
+          "cycle": 1
+        }
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:253:-34:enchanted-forest-glimmerroot:inventory-clerk",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "present-inventory-record",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-h",
+          "position": [
+            194538.50000063083,
+            13,
+            -25626.416235348748
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "confirmationVisible": false
+    },
+    "handoff": {
+      "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+      "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+      "point": [
+        194537,
+        13,
+        -25627
+      ],
+      "cycle": 1
+    },
+    "owners": {
+      "receipt": {
+        "placementSha256": "c3e3603a8a6b1718b24ecac11aac22fe1f7211dc657226e8aff9efdb6af41db3",
+        "pavedStageSha256": "d96a0e818be4929ae4dfd310fb690f8f30c870b71de4a3a4c15b058e7adfd4b8",
+        "plots": [
+          {
+            "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+            "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+            "origin": [
+              194522,
+              12,
+              -25633
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "road": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            194538,
+            13,
+            -25628
+          ],
+          "asset": "pack4:059",
+          "purpose": "disused-root-crate",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        },
+        {
+          "at": [
+            194548,
+            13,
+            -25628
+          ],
+          "asset": "live:wood",
+          "purpose": "forest-trade-book",
+          "expected": 4,
+          "live": true,
+          "id": 4
+        },
+        {
+          "at": [
+            194527,
+            13,
+            -25613
+          ],
+          "asset": "live:wood",
+          "purpose": "empty-mushroom-loft",
+          "expected": 4,
+          "live": true,
+          "id": 4
+        },
+        {
+          "at": [
+            194561,
+            13,
+            -25614
+          ],
+          "asset": "pack4:059",
+          "purpose": "dry-seed-counter",
+          "expected": 172,
+          "live": false,
+          "orientation": 0,
+          "id": 172,
+          "facing": 0
+        },
+        {
+          "at": [
+            194542,
+            13,
+            -25607
+          ],
+          "asset": "live:wood",
+          "purpose": "woodland-trade-record",
+          "expected": 4,
+          "live": true,
+          "id": 4
+        },
+        {
+          "at": [
+            194543,
+            13,
+            -25595
+          ],
+          "asset": "live:wood",
+          "purpose": "hay-shelter-rack",
+          "expected": 4,
+          "live": true,
+          "id": 4
+        },
+        {
+          "at": [
+            194539,
+            13,
+            -25627
+          ],
+          "asset": "pack2:013",
+          "purpose": "enchanted-rootstone-brace-sample",
+          "expected": 59,
+          "live": false,
+          "orientation": 0,
+          "id": 59,
+          "facing": 0
+        }
+      ],
+      "banks": {
+        "base": "371cfa14e4be66f031ea60e2e277a58d89ac019eed568c2b85c81a9284ea4ffe",
+        "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+        "pack2": "45c8f94d423a7bc22124f2bf4a607495d2c59264e17d233538f4d135c465af91",
+        "manual14": "fbf5f5b32251886901e2203743ce2f7d5fedec4155edd9b05dd5c1287801c62e",
+        "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+        "pack3": "4c28066de26b3f9390c58046b460b1b25cb2fc6729ca0b0bbd93cb3234b8df33"
+      }
+    },
+    "exactLedger": true,
+    "exactInitialWorkday": true,
+    "workdaySha256": "8a4d7f34ff20472420fc9a9909d58032e45a0e3133006bd4409d613888e7ba98",
+    "ledgerSha256": "135c12e40c7a607b8cc885d927b20d74fe660546379378ef5b9725cfc0b7adf6",
+    "sameWorker": true,
+    "exactOwners": true,
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "visitAuditSha256": "0db97096532e66d92afb917d18f0bc4c84c33b777fe79ddd6fa16e5b428ca7bd",
+  "verified": true,
+  "installedFunctional": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:38589",
+    "profileAbsentMs": 1798349489131,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798349490487,
+        "requests": [
+          {
+            "requestId": "418B92219BCDE5D1CB5658107B67B0A9",
+            "method": "GET",
+            "url": "http://127.0.0.1:38589/preboot",
+            "ms": 1798349491286
+          },
+          {
+            "requestId": "12B71841827B1412BFB85C569883AE42",
+            "method": "GET",
+            "url": "http://127.0.0.1:38589/?alpha-preview",
+            "ms": 1798349522104
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "418B92219BCDE5D1CB5658107B67B0A9",
+            "url": "http://127.0.0.1:38589/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798349491944
+          },
+          {
+            "requestId": "12B71841827B1412BFB85C569883AE42",
+            "url": "http://127.0.0.1:38589/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798349522131
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:38589/preboot",
+            "ms": 1798349491960
+          },
+          {
+            "url": "http://127.0.0.1:38589/?alpha-preview",
+            "ms": 1798349522161
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:38589/preboot",
+            "ms": 1798349491261
+          },
+          {
+            "url": "http://127.0.0.1:38589/?alpha-preview",
+            "ms": 1798349522092
+          }
+        ],
+        "closedMs": 1798349647176,
+        "sessions": [
+          {
+            "name": "Session_13442823092568542",
+            "bytes": 16943,
+            "sha256": "98adbe47c84f8df05cf4190f4a85c8a9c91d208de7d82ecd7c8f8764585f1321",
+            "createdMs": 1798349492567.133,
+            "modifiedMs": 1798349646550.6582,
+            "visits": [
+              "http://127.0.0.1:38589/preboot",
+              "http://127.0.0.1:38589/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798349648756,
+        "requests": [
+          {
+            "requestId": "AA3E21CBA5DFD824FD64BC9376DF6059",
+            "method": "GET",
+            "url": "http://127.0.0.1:38589/?alpha-preview",
+            "ms": 1798349648897
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "AA3E21CBA5DFD824FD64BC9376DF6059",
+            "url": "http://127.0.0.1:38589/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798349648961
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:38589/?alpha-preview",
+            "ms": 1798349649009
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:38589/?alpha-preview",
+            "ms": 1798349648856
+          }
+        ],
+        "closedMs": 1798349680906,
+        "sessions": [
+          {
+            "name": "Session_13442823092568542",
+            "bytes": 16943,
+            "sha256": "98adbe47c84f8df05cf4190f4a85c8a9c91d208de7d82ecd7c8f8764585f1321",
+            "createdMs": 1798349492567.133,
+            "modifiedMs": 1798349646550.6582,
+            "visits": [
+              "http://127.0.0.1:38589/preboot",
+              "http://127.0.0.1:38589/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442823250683302",
+            "bytes": 19259,
+            "sha256": "7de073be0c85aff3af59c0a37b4b62ffe9b1a9c37b8ef5ead73f9319357e6615",
+            "createdMs": 1798349650682.7532,
+            "modifiedMs": 1798349680527.4216,
+            "visits": [
+              "http://127.0.0.1:38589/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "c4b42ab7871729e698b9b35b16d3b80b3d49acdb154401c53d28d5b079a02347"
+      }
+    ]
+  },
+  "wallSeconds": 191.798524394
+}

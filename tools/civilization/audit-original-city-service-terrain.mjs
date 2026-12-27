@@ -107,6 +107,7 @@ import { openPinnedOriginalGeometryTransfers, readOriginalGeometryTransfer } fro
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
+import { inventoryInspectionFor } from '../../src/civilization/original-inventory-inspection.mjs';
 import { seedSortingFor } from '../../src/civilization/original-seed-sorting.mjs';
 import {freshRegions,confirmFreshSite} from './prestige-fresh-regions.mjs';
 const [builder, output, requestedSeed, generator, regionText, ...selection] = process.argv.slice(2);
@@ -233,7 +234,8 @@ const ids = selection.filter(value => ![directoryOption, geometryManifestOption,
   '--town-institution-probe', '--village-institution-probe', '--village-bank-probe', '--town-bank-probe'].includes(value));
 let seed = Number(seedText), region = regionText?.split(',').map(Number);
 const seedStore = townHearth && ids.length === 1 && terrainReachFlag && commonTurn === 0 &&
-  paveWorkplaces && capturePublicApproach && seedSortingFor(hearthReport.results.find(r => r.canonicalId === ids[0]));
+  paveWorkplaces && capturePublicApproach && (seedSortingFor(hearthReport.results.find(r => r.canonicalId === ids[0])) ??
+    inventoryInspectionFor(hearthReport.results.find(r => r.canonicalId === ids[0])));
 if (seedStore) {
   const record = hearthReport.results.find(r => r.canonicalId === seedStore.canonicalId);
   assert.equal(createHash('sha256').update(JSON.stringify(record.placement)).digest('hex'), seedStore.placementContractSha256);

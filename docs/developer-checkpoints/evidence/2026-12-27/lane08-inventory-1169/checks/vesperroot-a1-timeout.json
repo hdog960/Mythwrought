@@ -1,0 +1,37 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-105:209",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "supervisor": {
+    "code": 124,
+    "state": "site-timed-out",
+    "timing": {
+      "budgetMs": 90000,
+      "phases": [
+        {
+          "phase": "worker-startup",
+          "atMs": 766
+        },
+        {
+          "phase": "verify-frozen-source",
+          "atMs": 873
+        },
+        {
+          "phase": "discover-and-audit-ordinary-town",
+          "atMs": 3758
+        },
+        {
+          "phase": "ranked-hill-poses",
+          "atMs": 20201
+        },
+        {
+          "phase": "evaluate-hill-pose",
+          "atMs": 20212
+        }
+      ],
+      "elapsedMs": 90117
+    }
+  }
+}

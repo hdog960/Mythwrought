@@ -1,0 +1,119 @@
+{
+  "schema": "mythwrought.inventory-inspection-site-candidate.v1",
+  "development": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "source": "r1:greenhouse:enchanted-forest:medium:003",
+  "version": "eafa15a9329a833c403513b14000599f16960c4dcd05fdf47f4bfbc17027e79a",
+  "contract": "f4ccead8bc97877975228f69c44d6032c4da35579de2339365281c1d3608dc95",
+  "building": "Starpetal Double-Garden Orchidarium",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-107:37",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:enchanted-forest:medium:003",
+    "sourceVersion": "eafa15a9329a833c403513b14000599f16960c4dcd05fdf47f4bfbc17027e79a",
+    "origin": [
+      -81802,
+      11,
+      28767
+    ],
+    "turns": 0
+  },
+  "name": "Moonbridge",
+  "occupation": "inventory-clerk",
+  "worker": "civ:surface-v1:1417612859:-107:37:enchanted-forest-starpetal:inventory-clerk",
+  "fixtures": 5,
+  "stationFixtures": [
+    {
+      "label": "sealed-spore-packets",
+      "room": "east-spore-and-root-hall",
+      "at": [
+        51,
+        1,
+        35
+      ],
+      "numericId": 172,
+      "waypoint": 0
+    },
+    {
+      "label": "empty-silverleaf-counter",
+      "room": "north-twilight-archive",
+      "at": [
+        30,
+        1,
+        8
+      ],
+      "numericId": 172,
+      "waypoint": 46
+    }
+  ],
+  "routePoints": 47,
+  "routeSha256": "c6703fe143684994f320c2073ed9bbaba73925be8297eaa5fea7b821e3309a91",
+  "verifiedMovementTicks": [
+    1522,
+    1522
+  ],
+  "roadCells": 3,
+  "supervisedMs": 72451,
+  "handoff": {
+    "canonicalId": "r1:greenhouse:enchanted-forest:medium:003",
+    "sourceVersion": "eafa15a9329a833c403513b14000599f16960c4dcd05fdf47f4bfbc17027e79a",
+    "point": [
+      -81773,
+      12,
+      28776
+    ],
+    "cycle": 1
+  },
+  "inspection": {
+    "kind": "inventory",
+    "inspected": [
+      51,
+      1,
+      35
+    ],
+    "recorded": [
+      30,
+      1,
+      8
+    ],
+    "cycle": 1
+  },
+  "substitutions": [],
+  "visitorReturns": 0,
+  "commerce": false,
+  "ledgerUnchanged": true,
+  "settingsSave": "World edits verified and saved",
+  "offlineOrigin": "ECONNREFUSED",
+  "coldWorkdayByteIdentical": true,
+  "reportSha256": "4f2a24da688c28e2853e86f86e8c3d7ab51218f9a5d963bc0897168338c5f551",
+  "nativePairSha256": "188976ae61c00ed0a9cfae01f1bd510f28d6a636ebb313d3195f7cd97e56861c",
+  "manifestSha256": "601171ab9fb2890198f6cb27cd906633ae3f9900e85b62e6827a09afd8f61166",
+  "nativeReportSha256": "3de8f62f8a89524f4ab4d8645d32f72a859dfa15173220a9cade9e662411cc2a",
+  "pins": {
+    "intrinsic": "b678c425011f209993e0916b18d74a3b2de7f9a6689117e48c675232416f18bd",
+    "workday": "8744a21515f0fe176bf9d9e20405db321b94ff91dc144c89f1a0f821ea33c231",
+    "ledger": "add8b28aab390e6d2e8e736e9296b9abb34b7e4e555acaa33cce3395c3e9e89a",
+    "ownerGeometry": "b9c694c6f013492c146d8a41882c1f597e5b9543e93701bc6c4e503131ae5ebe",
+    "visitAudit": "a816854ccc4cca6bd9f5e68450b6c02f96b89deecf5bc83d8c5e6244d41bbd61",
+    "runner": "4c6be7a639bd37c2e7ab7eaa9b170259fdbed34ab10a444f771e8d1fa31c6d4a",
+    "localVerification": "8ee85cdc30b9aba8f4f73fa53e4bd637d6502d9d1532f4ddf35caf2c5a0abe0a"
+  },
+  "screenshots": {
+    "counter.png": "1606faf066ccfa0d732d5cf84c7c70390bbf4ff1c27a6ad996582959bf5121e7",
+    "confirmed.png": "93816a8fe75f33fd163690a2a723d5319bc9a2e175302245f9a81a22d60fa938",
+    "saved.png": "381ea53db26ef2c3bf38254f58898525e12a6b8c0028c43b5609f8bdee8ef761",
+    "cold-counter.png": "77dd67d1f34d4012195c49a34f29f84dc1899865e8fe1e23ae11e5172e929a81"
+  },
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "jobReady": false,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "cataloged": false,
+  "poolCredit": false,
+  "pendingIndependentReview": true
+}

@@ -1,0 +1,204 @@
+{
+  "schema": "lane08.inventory-worktable-parity.v1",
+  "scope": "Exact frozen originals, native physical descriptor audit, pending writer transfer and ordinary receiver. No placement, worker, save or admission claim.",
+  "head": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "stockAdmissions": 610,
+  "stockIndexSha256": "f1f14fc204b6b9b102292a5101f8d78e232b6db5f992295286c004602b8002c5",
+  "stockApprovalSha256": "0386aed649bcdb0cfa7e2eefdb4a11f81e786be09390a44ae61f438132f41a3e",
+  "rows": [
+    {
+      "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+      "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+      "placementContractSha256": "1bba758dfc2fb455349b1ff8891235cda913aa508eb4683f4e3cc18d2fcc76cd",
+      "fixtureSha256": "c37732e7c44db8b918837c32b58fc60b18becfda2dca9b4f38681db790b4c992",
+      "overlaySha256": "324bf38c4b49677e4fa666145121cfdd3b1498b1f5db34075bb02b52b93ec244",
+      "staticCells": 4110,
+      "unchangedCells": 4108,
+      "delta": [
+        {
+          "index": 4103,
+          "at": [
+            16,
+            1,
+            5
+          ],
+          "purpose": "disused-root-crate",
+          "from": "live:wood",
+          "to": "pack4:059",
+          "numericId": 172,
+          "workingMechanics": false
+        },
+        {
+          "index": 4106,
+          "at": [
+            39,
+            1,
+            19
+          ],
+          "purpose": "dry-seed-counter",
+          "from": "live:wood",
+          "to": "pack4:059",
+          "numericId": 172,
+          "workingMechanics": false
+        }
+      ],
+      "supports": [
+        {
+          "asset": "pack4:059",
+          "cell": [
+            16,
+            0,
+            5
+          ],
+          "authorSolid": true
+        },
+        {
+          "asset": "pack4:059",
+          "cell": [
+            39,
+            0,
+            19
+          ],
+          "authorSolid": true
+        }
+      ],
+      "physicalErrors": 0,
+      "unresolved": 0,
+      "parity": [
+        "native",
+        "pending-transfer",
+        "ordinary-receiver"
+      ]
+    },
+    {
+      "canonicalId": "r1:greenhouse:mountain:large:002",
+      "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+      "placementContractSha256": "e2d499ec9c4d7d6f878b4b39aabbf4da7f20aa0bffaa1aa349bc7e8813a6a608",
+      "fixtureSha256": "0673bf67f77b3e14c1d90deb2e14cd12bc975e2ddd3b2b3376d7ee95a4d207e7",
+      "overlaySha256": "ec562e283202bd45041b6b46675c697080218a6f7c125a4c7ad9678351078e8f",
+      "staticCells": 5124,
+      "unchangedCells": 5122,
+      "delta": [
+        {
+          "index": 5115,
+          "at": [
+            22,
+            1,
+            5
+          ],
+          "purpose": "mountain-seed-catalogue",
+          "from": "live:wood",
+          "to": "pack4:059",
+          "numericId": 172,
+          "workingMechanics": false
+        },
+        {
+          "index": 5117,
+          "at": [
+            6,
+            1,
+            22
+          ],
+          "purpose": "dry-cliff-planter",
+          "from": "live:wood",
+          "to": "pack4:059",
+          "numericId": 172,
+          "workingMechanics": false
+        }
+      ],
+      "supports": [
+        {
+          "asset": "pack4:059",
+          "cell": [
+            22,
+            0,
+            5
+          ],
+          "authorSolid": true
+        },
+        {
+          "asset": "pack4:059",
+          "cell": [
+            6,
+            0,
+            22
+          ],
+          "authorSolid": true
+        }
+      ],
+      "physicalErrors": 0,
+      "unresolved": 0,
+      "parity": [
+        "native",
+        "pending-transfer",
+        "ordinary-receiver"
+      ]
+    },
+    {
+      "canonicalId": "r1:greenhouse:snow:large:001",
+      "sourceVersion": "d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7",
+      "placementContractSha256": "bc862c671e4b7dac402b0b14de2fbae9c7462f8c70b3be5c6de1a0c80b2a5f51",
+      "fixtureSha256": "242b5b3601a0e4d748467a6907fd13202a91d1ffb6ff5db73ff6b09eb863909e",
+      "overlaySha256": "7b4973713fb7fcd1724d5caf05fbacf59d247850300d1ee611565db9bf12d09e",
+      "staticCells": 3429,
+      "unchangedCells": 3427,
+      "delta": [
+        {
+          "index": 3424,
+          "at": [
+            6,
+            1,
+            6
+          ],
+          "purpose": "unpowered-winter-storage",
+          "from": "live:wood",
+          "to": "pack4:059",
+          "numericId": 172,
+          "workingMechanics": false
+        },
+        {
+          "index": 3427,
+          "at": [
+            28,
+            1,
+            7
+          ],
+          "purpose": "snow-seed-bin",
+          "from": "live:wood",
+          "to": "pack4:059",
+          "numericId": 172,
+          "workingMechanics": false
+        }
+      ],
+      "supports": [
+        {
+          "asset": "pack4:059",
+          "cell": [
+            6,
+            0,
+            6
+          ],
+          "authorSolid": true
+        },
+        {
+          "asset": "pack4:059",
+          "cell": [
+            28,
+            0,
+            7
+          ],
+          "authorSolid": true
+        }
+      ],
+      "physicalErrors": 0,
+      "unresolved": 0,
+      "parity": [
+        "native",
+        "pending-transfer",
+        "ordinary-receiver"
+      ]
+    }
+  ]
+}

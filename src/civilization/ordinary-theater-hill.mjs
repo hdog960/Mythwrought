@@ -15,6 +15,7 @@ import {verifyPavedVillageConnections} from './village-connection.mjs';
 import {PHYSICAL_MAX_Y} from '../world-height.mjs';
 import {originalRegionalStableShelters} from './original-stable-shelters.mjs';
 import {originalRegionalInns} from './original-regional-inns.mjs';
+import { originalInventoryInspections } from './original-inventory-inspection.mjs';
 import { originalSeedSorting } from './original-seed-sorting.mjs';
 import { originalTownGrainBarns } from './original-grain-barns.mjs';
 import {originalSnowTownGrainBarns} from './original-snow-hearth-workplaces.mjs';
@@ -36,7 +37,7 @@ const reviewedButchers=()=>generalStoreSources.filter(s=>s.category==='butcher'|
 const northPetHills=()=>generalStoreSources.filter(s=>((s.category==='pet-shop'&&(s.size==='medium'||s.key==='rimefin'||s.key==='fernmantle'))||isRegisteredTownPetShop(s))&&
   s.paired?.entrances.length===2&&s.paired.entrances.every(d=>d.road&&d.facing==='north'))
   .map(s=>({...s,placementContractSha256:s.placementSha256}));
-const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,originalMossbasinBath,originalRimevaultBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...originalTownGrainBarns,...originalSeedSorting,...villageButchers,...villageBakeries,...originalVillagePublicans,...reviewedButchers(),...northPetHills()].filter(p=>p.placementContractSha256);
+const exactHearthHillPolicies=()=>[originalStonefallBath,originalFrostspireBath,originalMossbasinBath,originalRimevaultBath,...exactTownBathHillPolicies,...originalRegionalStableShelters,...originalRegionalInns,...originalSnowTownGrainBarns,...originalTownGrainBarns,...originalSeedSorting,...originalInventoryInspections,...villageButchers,...villageBakeries,...originalVillagePublicans,...reviewedButchers(),...northPetHills()].filter(p=>p.placementContractSha256);
 import {originalInstitutionPlacement} from './original-institution.mjs';
 import {allowsNewAlphaBuilding} from './alpha-building-scope.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
@@ -247,7 +248,15 @@ export function ordinaryTheaterHillDoorLanes(contract,pose){
  if(!Array.isArray(doors)||(![1,2].includes(doors.length)&&!stockBarn&&!arcade)||!Array.isArray(origin)||origin.length!==3||!origin.every(Number.isSafeInteger)||
     !Number.isSafeInteger(w)||!Number.isSafeInteger(d)||!contract.orientations?.includes(pose.turns)||
     !doors.every(q=>Array.isArray(q.at)&&q.at.length===3&&q.at.every(Number.isSafeInteger)))return null;
- if(doors.length===2&&!stockBarn){const [a,b]=doors.map(q=>q.at);
+ // Bridgefrost has two separate north doors. Preserve both independent lanes.
+ const bridgefrost = contract.canonicalId === 'r1:greenhouse:snow:large:001' && pose.turns === 0 &&
+   originalInventoryInspections.some(row => row.canonicalId === contract.canonicalId && row.sourceVersion === contract.sourceVersion) &&
+   js(contract.dimensions) === '[35,21,41]' && js(contract.orientations) === '[0]' &&
+   js(contract.surfaceKinds) === '["snow"]' && contract.foundations?.length === 968 &&
+   contract.setbacks === 1 && contract.maxFoundationDepth === 4 && contract.maxSurfaceRise === 4 &&
+   contract.maxFoundationCells === 3872 &&
+   js(doors) === js([6,28].map(x => ({at:[x,1,1], facing:'north', road:true})));
+ if(doors.length===2&&!stockBarn&&!bridgefrost){const [a,b]=doors.map(q=>q.at);
   const adjacent=a[1]===b[1]&&a[2]===b[2]&&Math.abs(a[0]-b[0])===1&&doors.every(q=>!q.facing||q.facing==='north');
   const opposite=contract.canonicalId?.startsWith('r3:gatehouse:')&&doors.every(q=>q.road===true)&&a[1]===b[1]&&a[0]===b[0]&&
    doors.some(q=>q.at[2]===0&&q.facing==='north')&&doors.some(q=>q.at[2]===d-1&&q.facing==='south');

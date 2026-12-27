@@ -1,0 +1,134 @@
+{
+  "schema": "mythwrought.inventory-inspection-site-candidate.v1",
+  "development": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "source": "r1:greenhouse:mountain:large:002",
+  "version": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+  "contract": "e2d499ec9c4d7d6f878b4b39aabbf4da7f20aa0bffaa1aa349bc7e8813a6a608",
+  "building": "Skyterrace Seven-Range Cliff Conservatory",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-131:75",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:mountain:large:002",
+    "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+    "origin": [
+      -100127,
+      16,
+      57707
+    ],
+    "turns": 0
+  },
+  "name": "Stonecross",
+  "occupation": "inventory-clerk",
+  "worker": "civ:surface-v1:1417612859:-131:75:mountain-skyterrace:inventory-clerk",
+  "fixtures": 9,
+  "stationFixtures": [
+    {
+      "label": "dry-cliff-planter",
+      "room": "west-long-stone-greenhouse",
+      "at": [
+        6,
+        1,
+        22
+      ],
+      "numericId": 172,
+      "waypoint": 0
+    },
+    {
+      "label": "mountain-seed-catalogue",
+      "room": "front-cliff-seed-exhibition",
+      "at": [
+        22,
+        1,
+        5
+      ],
+      "numericId": 172,
+      "waypoint": 31
+    }
+  ],
+  "routePoints": 32,
+  "routeSha256": "9c324b20bf57672c113f54ba790797d7a68392be822820e67360f575ee2e6fb4",
+  "verifiedMovementTicks": [
+    1002,
+    1004
+  ],
+  "roadCells": 3,
+  "supervisedMs": 38125,
+  "handoff": {
+    "canonicalId": "r1:greenhouse:mountain:large:002",
+    "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+    "point": [
+      -100104,
+      17,
+      57713
+    ],
+    "cycle": 1
+  },
+  "inspection": {
+    "kind": "inventory",
+    "inspected": [
+      6,
+      1,
+      22
+    ],
+    "recorded": [
+      22,
+      1,
+      5
+    ],
+    "cycle": 1
+  },
+  "substitutions": [
+    [
+      5115,
+      {
+        "asset": "pack4:059",
+        "numericId": 172
+      }
+    ],
+    [
+      5117,
+      {
+        "asset": "pack4:059",
+        "numericId": 172
+      }
+    ]
+  ],
+  "visitorReturns": 0,
+  "commerce": false,
+  "ledgerUnchanged": true,
+  "settingsSave": "World edits verified and saved",
+  "offlineOrigin": "ECONNREFUSED",
+  "coldWorkdayByteIdentical": true,
+  "reportSha256": "feeb0174439500a0c9db7ed608bc59e14ed0d364e8c201e075d953e99d031e13",
+  "nativePairSha256": "dbe31b0ef7f954bd4355bbf289a9b00932da627c54a5ef040bb8774e13b9b44c",
+  "manifestSha256": "8258aac717351ea11dc246ee76b995415595fdf0b77b1c7383a14b2ed9b980da",
+  "nativeReportSha256": "e1b6fccfd19a243eb8465be130c0394d3228ab76203ce673e09c8112adc59b89",
+  "pins": {
+    "intrinsic": "54a94d7411b395319c18be0b9f4a468a20d1484853e0b02947ba7184768dd0e9",
+    "workday": "84b12c83f4be97ce211497ef40218be2d660969d6948fb9818dc8b311beb6ee3",
+    "ledger": "4b93159779a0a3fee3f09a0ed010e1f6a577dd449700dd90bcd7dfc92c3d2d1d",
+    "ownerGeometry": "8ab53b0f4548cb87d78348ad3fa91f02f369c71874242b95445ddebbdad2667c",
+    "visitAudit": "31aef8f36e65c923ce01401e804db67d079d086937eb4d30e2426171b4cbf31f",
+    "runner": "4c6be7a639bd37c2e7ab7eaa9b170259fdbed34ab10a444f771e8d1fa31c6d4a",
+    "localVerification": "ac47361ba5157fb182a340341871c250ec05066df5f2f68d79481b63d7b50cbb"
+  },
+  "screenshots": {
+    "counter.png": "b2ceec057dc6a9adf65d3490986de4ece3746d0def4d3946f19654ca8e0e34d9",
+    "confirmed.png": "5a9ebb50fb4da1cdb1c530ce3ced98211807fbf5e990ab8f18d537fa525308d0",
+    "saved.png": "de8847dc9a176f15974f3eb70ff865da5fd36b699a0a63a1519726cc0a1e19e7",
+    "cold-counter.png": "089b4fb8281f593d110141317a4a0ec832cd02010f5d8893bef9b5b41c08c14f"
+  },
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "jobReady": false,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "cataloged": false,
+  "poolCredit": false,
+  "pendingIndependentReview": true
+}

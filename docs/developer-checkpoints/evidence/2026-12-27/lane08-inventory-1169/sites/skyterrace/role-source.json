@@ -1,0 +1,297 @@
+{
+  "source": "r1:greenhouse:mountain:large:002",
+  "version": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+  "contract": "e2d499ec9c4d7d6f878b4b39aabbf4da7f20aa0bffaa1aa349bc7e8813a6a608",
+  "role": {
+    "key": "mountain-skyterrace",
+    "canonicalId": "r1:greenhouse:mountain:large:002",
+    "sourceVersion": "c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031",
+    "placementContractSha256": "e2d499ec9c4d7d6f878b4b39aabbf4da7f20aa0bffaa1aa349bc7e8813a6a608",
+    "building": "Skyterrace Seven-Range Cliff Conservatory",
+    "recordKind": "inventory",
+    "extents": {
+      "x": 48,
+      "z": 53
+    },
+    "fixtures": [
+      {
+        "at": [
+          22,
+          1,
+          5
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          30,
+          1,
+          5
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          6,
+          1,
+          22
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          39,
+          1,
+          21
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          21,
+          1,
+          26
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          36,
+          1,
+          35
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          23,
+          1,
+          46
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          8,
+          1,
+          42
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          27,
+          1,
+          7
+        ],
+        "asset": "pack1:006",
+        "numericId": 14,
+        "orientation": 0
+      }
+    ],
+    "inspectionStations": [
+      {
+        "fixture": 2,
+        "waypoint": 0,
+        "room": "west-long-stone-greenhouse",
+        "label": "dry-cliff-planter"
+      },
+      {
+        "fixture": 0,
+        "waypoint": 31,
+        "room": "front-cliff-seed-exhibition",
+        "label": "mountain-seed-catalogue"
+      }
+    ],
+    "publicCell": [
+      23,
+      1,
+      6
+    ],
+    "floor": 3,
+    "routeOffset": [
+      [
+        7.5,
+        1,
+        22.5
+      ],
+      [
+        8.5,
+        1,
+        22.5
+      ],
+      [
+        9.5,
+        1,
+        22.5
+      ],
+      [
+        10.5,
+        1,
+        22.5
+      ],
+      [
+        11.5,
+        1,
+        22.5
+      ],
+      [
+        12.5,
+        1,
+        22.5
+      ],
+      [
+        13.5,
+        1,
+        22.5
+      ],
+      [
+        13.5,
+        1,
+        21.5
+      ],
+      [
+        13.5,
+        1,
+        20.5
+      ],
+      [
+        13.5,
+        1,
+        19.5
+      ],
+      [
+        13.5,
+        1,
+        18.5
+      ],
+      [
+        13.5,
+        1,
+        17.5
+      ],
+      [
+        13.5,
+        1,
+        16.5
+      ],
+      [
+        13.5,
+        1,
+        15.5
+      ],
+      [
+        13.5,
+        1,
+        14.5
+      ],
+      [
+        14.5,
+        1,
+        14.5
+      ],
+      [
+        14.5,
+        1,
+        13.5
+      ],
+      [
+        15.5,
+        1,
+        13.5
+      ],
+      [
+        16.5,
+        1,
+        13.5
+      ],
+      [
+        16.5,
+        1,
+        12.5
+      ],
+      [
+        17.5,
+        1,
+        12.5
+      ],
+      [
+        17.5,
+        1,
+        11.5
+      ],
+      [
+        18.5,
+        1,
+        11.5
+      ],
+      [
+        19.5,
+        1,
+        11.5
+      ],
+      [
+        20.5,
+        1,
+        11.5
+      ],
+      [
+        21.5,
+        1,
+        11.5
+      ],
+      [
+        22.5,
+        1,
+        11.5
+      ],
+      [
+        22.5,
+        1,
+        10.5
+      ],
+      [
+        22.5,
+        1,
+        9.5
+      ],
+      [
+        22.5,
+        1,
+        8.5
+      ],
+      [
+        22.5,
+        1,
+        7.5
+      ],
+      [
+        22.5,
+        1,
+        6.5
+      ]
+    ],
+    "turns": 0,
+    "settlement": "town",
+    "occupation": "inventory-clerk",
+    "displayName": "Skyterrace Seven-Range Cliff Conservatory Inventory Clerk",
+    "appearance": "aw:seed-trader",
+    "publicShift": 0,
+    "publicService": "inventory-inspection",
+    "intents": {
+      "travel": [
+        "carry-inspection-notes",
+        "return-to-inventory"
+      ],
+      "rest": [
+        "present-inventory-record",
+        "inspect-inventory"
+      ]
+    },
+    "registryGeneration": "civ-mountain-skyterrace-inventory-clerk"
+  }
+}

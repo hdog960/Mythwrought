@@ -23,6 +23,7 @@ import { isExactElderwillowPlot, ordinaryForestSettlementBaths, originalForestBa
 import { authorizesElderwillowTownService } from './elderwillow-town-capability.mjs';
 import { admittedForestLumberyardPlot, forestLumberyardTrade, forestLumberyardWorkday, isExactForestLumberyardPlot,
   openForestLumberyardCommerce } from './original-forest-lumberyard.mjs';
+import { inventoryInspectionFor } from './original-inventory-inspection.mjs';
 import { seedSortingFor } from './original-seed-sorting.mjs';
 import { originalRegionalGrainBarns, originalTownGrainBarns } from './original-grain-barns.mjs';
 import {petShopSources} from './original-pet-shops.mjs';
@@ -199,13 +200,13 @@ async function attachRegisteredTownStable(ports,scope,{catalog,readCatalog,roads
   if(!settlement)return Object.freeze({site:scope.site,citizens:[],isCurrent,readAnimalShelter,isTradeAvailable:()=>false});
   return Object.freeze(Object.defineProperties({}, {...Object.getOwnPropertyDescriptors(settlement),readAnimalShelter:{enumerable:true,value:readAnimalShelter}}));
 }
-// Share the verified Town placement and paved road intake. A sorter has no stock,
-// does not open a merchant venue and cannot replace another registered service.
-async function attachSeedSorting(ports, receipts, plots, catalog, digest, settlement) {
+// Bind non-trading visits through the verified Town placement and paved roads.
+// Keep independent services on the same site, including any other registered jobs.
+async function attachAgriculturalVisits(ports, receipts, plots, catalog, digest, settlement, lookup) {
   const { scope } = receipts;
   const contracts = [];
   for (const plot of plots) {
-    const role = seedSortingFor(plot);
+    const role = lookup(plot);
     if (!role) continue;
     const { canonicalId, sourceVersion, settlement: classification } = role;
     const [, category, biome, size] = canonicalId.split(':');
@@ -226,8 +227,11 @@ async function attachSeedSorting(ports, receipts, plots, catalog, digest, settle
     for (const { citizen, observe } of workers) {
       const cycle = citizen.readCompletedCycles();
       if (!cycle || cycle <= (citizen.readHandoff()?.cycle ?? 0)) continue;
-      const offer = observe();
-      if (offer && (!confirm || citizen.confirmHandoff())) return { ...offer, point: [...offer.point], cycle };
+      const offer = observe(), record = citizen.readInspection?.();
+      if (lookup === inventoryInspectionFor && record?.cycle !== cycle) continue;
+      if (offer && (!confirm || citizen.confirmHandoff())) {
+        return { ...offer, point: [...offer.point], cycle, ...(record && { record }) };
+      }
     }
     return null;
   }
@@ -235,9 +239,16 @@ async function attachSeedSorting(ports, receipts, plots, catalog, digest, settle
   return Object.freeze(Object.defineProperties({}, {
     ...Object.getOwnPropertyDescriptors(prior),
     citizens: { enumerable: true, value: Object.freeze([...(prior.citizens ?? []), ...workers.map(w => w.citizen)]) },
-    readSeedOffer: { enumerable: true, value: () => visit() },
-    confirmSeedSorting: { enumerable: true, value: () => visit(true) },
-    readSeedHandoff: { enumerable: true, value: () => workers.reduce((h, w) => h ?? w.citizen.readHandoff(), null) },
+    ...(lookup === inventoryInspectionFor ? {
+      readInspectionOffer: { enumerable: true, value: () => visit() },
+      acknowledgeInspection: { enumerable: true, value: () => visit(true) },
+      readInspectionRecord: { enumerable: true, value: () => workers.reduce((r,w) => r ?? w.citizen.readInspection(), null) },
+      readInspectionVisit: { enumerable: true, value: () => workers.reduce((h,w) => h ?? w.citizen.readHandoff(), null) },
+    } : {
+      readSeedOffer: { enumerable: true, value: () => visit() },
+      confirmSeedSorting: { enumerable: true, value: () => visit(true) },
+      readSeedHandoff: { enumerable: true, value: () => workers.reduce((h, w) => h ?? w.citizen.readHandoff(), null) },
+    }),
   }));
 }
 
@@ -252,8 +263,8 @@ async function attachRegisteredTownGrain(ports,scope,{catalog,readCatalog,roads}
   const actual=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
   const digest=async value=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value))))].map(x=>x.toString(16).padStart(2,'0')).join('');
   const receipts={scope,placement,paving,placementSha256,pavedStageSha256},activePorts={...ports,isCurrent};
-  if (plots.some(seedSortingFor)) {
-    settlement = await attachSeedSorting(activePorts, receipts, plots, actual, digest, settlement);
+  for (const lookup of [seedSortingFor, inventoryInspectionFor]) {
+    if (plots.some(lookup)) settlement = await attachAgriculturalVisits(activePorts, receipts, plots, actual, digest, settlement, lookup);
   }
   const authorized=[];
   for(const policy of [...originalSnowTownGrainBarns, ...originalTownGrainBarns]){

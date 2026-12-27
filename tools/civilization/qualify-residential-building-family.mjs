@@ -44,6 +44,7 @@ import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
 import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
 import { verifyAuthoredHearthWorkday, verifyAuthoredInnReception } from './original-service-workday.mjs';
 import { verifyOriginalStableShelter } from './original-stable-shelter.mjs';
+import { originalInventoryInspections, inventoryInspectionFor } from '../../src/civilization/original-inventory-inspection.mjs';
 import { seedSortingFor, originalSeedSorting } from '../../src/civilization/original-seed-sorting.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { walkHouse } from './mounted-hearth-access.mjs';
@@ -90,7 +91,7 @@ function viaUnobstructedAperture(opening) {
   return opening===undefined || ['two-high-authored-opening','two-wide three-high entry','passage'].includes(opening);
 }
 
-function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementContract) {
+function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementContract, bridgefrost = false) {
   const { width, height, depth } = blueprint.footprint;
   const occupied = new Set(blueprint.placements.map(({ at }) => at.join(',')));
   const walk = new Set(blueprint.walkable.map(at => at.join(',')));
@@ -105,10 +106,20 @@ function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementCon
     // Two cells side by side and three high. The name alone is not enough: `whole` checks both cells below.
     const paired = opening === 'three-high paired aperture';
     const tripleSled = blueprint.category==='farm-barn'&&opening==='triple-separated-sled-doors'&&blueprint.portals.filter(p=>p.from==='outside'&&p.passable&&p.opening===opening).length===3;
-    assert.ok(passable && (opening === 'two-high-physical-opening' || walkway || paired || authoredLighthouseOpening || tripleSled), 'Expected a passable original open exterior portal');
+    const winterhouse = bridgefrost && opening === 'two-high-authored-opening';
+    assert.ok(passable && (opening === 'two-high-physical-opening' || walkway || paired || authoredLighthouseOpening || tripleSled || winterhouse), 'Expected a passable original open exterior portal');
     if (authoredLighthouseOpening) assert(!occupied.has(at.join(',')) && !occupied.has([x,y+1,z].join(',')), 'Authored open lighthouse aperture is blocked');
     const grounded = (px, pz) => blueprint.placements.some(cell => cell.at[0] === px && cell.at[1] === y - 1 && cell.at[2] === pz &&
       ['floor', 'foundation'].includes(cell.role) && cell.occupancy?.kind === 'full-cell');
+    // Both original winterhouse thresholds retain the ordinary inward room
+    // and outward clearance tests below. Check the lintel clearance and floor here.
+    if (winterhouse) {
+      for (const pz of [z, z + 1]) {
+        assert(grounded(x, pz) && walk.has([x, y, pz].join(',')) &&
+          !occupied.has([x, y, pz].join(',')) && !occupied.has([x, y + 1, pz].join(',')),
+          'Bridgefrost needs two clear cells over each supported tread');
+      }
+    }
     const clearance = ([dx, dz], cx = x, cz = z) => {
       let px = cx + dx, pz = cz + dz;
       const inward = [cx - dx, y, cz - dz];
@@ -151,6 +162,13 @@ function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementCon
 
 export function intrinsicHearthContract(blueprint,sourceVersion,turns,createHearthFixtureContract,createPlacementContract) {
   const portals = blueprint.portals.filter(({ from }) => from === 'outside');
+  // Hold both doors to the exact Alpha payload before any single-door fallback.
+  if (blueprint.id === 'r1:greenhouse:snow:large:001') {
+    assert(turns === 0 && sourceVersion === 'd431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7' &&
+      sha(JSON.stringify(blueprint)) === sourceVersion && portals.length === 2,
+      'Bridgefrost requires both authenticated entrances');
+    return openPortalPlacement(blueprint, sourceVersion, turns, createPlacementContract, true);
+  }
   return portals.length === 1 && portals[0].at[2] === 1 ?
     createHearthFixtureContract(blueprint, {
       sourceVersion, turns, maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4,
@@ -457,13 +475,21 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
           }
           catch (error) { result.receptionRefusal = String(error.message).split('\n')[0]; }
         }
-      } else if (originalSeedSorting.some(row => row.canonicalId === canonicalId)) {
-        check = 'original-seed-sorting-workday';
-        const plot = { ...plan, canonicalId, sourceVersion, turns }, binding = seedSortingFor(plot);
+      } else if ([...originalSeedSorting, ...originalInventoryInspections].some(row => row.canonicalId === canonicalId)) {
+        const plot = { ...plan, canonicalId, sourceVersion, turns }, inspection = inventoryInspectionFor(plot);
+        check = inspection ? 'original-inventory-inspection-workday' : 'original-seed-sorting-workday';
+        const binding = inspection ?? seedSortingFor(plot);
         assert(binding && sha(JSON.stringify(blueprint)) === sourceVersion);
         assert.equal(sha(JSON.stringify(contract)), binding.placementContractSha256);
-        assert.deepEqual(overrides, []);
-        const { routeOffset, publicCell, seedStations, fixtures, occupation, appearance, floor } = binding;
+        const { routeOffset, publicCell, fixtures, occupation, appearance, floor } = binding;
+        const stations = binding.inspectionStations ?? binding.seedStations;
+        if (inspection) {
+          assert.equal(new Set(stations.map(s => s.fixture)).size, 2);
+          const replacements = stations.map(s => fixtures[s.fixture]).map(table =>
+            blueprint.placements.findIndex(cell => String(cell.at) === String(table.at) && cell.asset === 'live:wood'));
+          assert.deepEqual(overrides, replacements.filter(i => i >= 0).sort((a,b) => a-b)
+            .map(i => [i, {asset:'pack4:059',numericId:172}]));
+        } else assert.deepEqual(overrides, []);
         const walkable = new Set(blueprint.walkable.map(String));
         const inside = (p, room) => p.every((v,i) => v >= room.min[i] && v < room.max[i]);
         const cells = routeOffset.map(p => p.map(Math.floor));
@@ -471,16 +497,16 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         assert([...cells, publicCell].every(p => walkable.has(String(p))));
         assert(!cells.some(p => String(p) === String(publicCell)) && adjacent(publicCell, cells.at(-1)));
         assert.equal(blueprint.placements.filter(c => c.role === 'furnishing').length, fixtures.length);
-        assert.deepEqual(new Set(seedStations.map(s => fixtures[s.fixture].numericId)), new Set([170,171,172]));
-        for (const [i, {fixture, waypoint, room, label}] of seedStations.entries()) {
+        assert.deepEqual(new Set(stations.map(s => fixtures[s.fixture].numericId)), new Set(inspection ? [172] : [170,171,172]));
+        for (const [i, {fixture, waypoint, room, label}] of stations.entries()) {
           const station = fixtures[fixture], bounds = blueprint.rooms.find(r => r.id === room);
           assert(bounds && inside(station.at,bounds) && inside(cells[waypoint],bounds));
-          assert(adjacent(station.at, cells[waypoint]) && (i ? waypoint > seedStations[i-1].waypoint : waypoint === 0));
-          assert.equal(blueprint.placements.filter(c => c.role === 'furnishing' && c.asset === station.asset &&
+          assert(adjacent(station.at, cells[waypoint]) && (i ? waypoint > stations[i-1].waypoint : waypoint === 0));
+          assert.equal(overlay.staticPlacements.filter(c => c.role === 'furnishing' && c.asset === station.asset &&
             String(c.at) === String(station.at) && (c.purpose ?? c.label) === label).length, 1);
         }
-        assert.equal(seedStations.at(-1).waypoint, cells.length-1);
-        assert(inside(publicCell,blueprint.rooms.find(r => r.id === seedStations.at(-1).room)));
+        assert.equal(stations.at(-1).waypoint, cells.length-1);
+        assert(inside(publicCell,blueprint.rooms.find(r => r.id === stations.at(-1).room)));
         const [work] = inspectVillageWorkplaces(cold, [plot], [binding]);
         assert(work);
         const query = createWorldQuery(createM7MobCollisionReader(cold), { resident: () => true, sectionAt: runtimeSectionForY });
@@ -489,10 +515,10 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
           assert.ok(movement.ok && movement.grounded, JSON.stringify(movement));
           return movement.ticks;
         });
-        result.workday = { occupation, appearance, activity: 'seed sorting', liveCoverage: true,
+        result.workday = { occupation, appearance, activity: inspection ? inspection.recordKind + ' inspection and records' : 'seed sorting', liveCoverage: true,
           derivedFromOriginalRooms: true, nativeBinding: binding, verifiedMovementTicks,
-          visitor: { room: seedStations.at(-1).room, cell: publicCell, floor },
-          staff: { room: seedStations[0].room, cell: cells[0] }, route: routeOffset };
+          visitor: { room: stations.at(-1).room, cell: publicCell, floor },
+          staff: { room: stations[0].room, cell: cells[0] }, route: routeOffset };
       } else if (category === 'tavern' && villagePublicanForPlot({ canonicalId, sourceVersion, turns })) {
         check = 'original-publican-counter-and-workday';
         const plot = { ...plan, canonicalId, sourceVersion, turns }, binding = villagePublicanForPlot(plot);

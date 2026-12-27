@@ -1,0 +1,47 @@
+{
+  "source": "r1:greenhouse:mountain:small:004",
+  "sourceVersion": "35510e711ebf3d324ab58f614e6783d67d3ead0cdbda9d510716ef1faf79f76a",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:212:-69",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pairSha256": "6ab274e6b0174c7c8ce9f9ff049dc4168b591a43c7980c8b6713216c8cbbd5bc",
+  "manifestSha256": "601171ab9fb2890198f6cb27cd906633ae3f9900e85b62e6827a09afd8f61166",
+  "runnerSha256": "4c6be7a639bd37c2e7ab7eaa9b170259fdbed34ab10a444f771e8d1fa31c6d4a",
+  "steps": [
+    {
+      "phase": "installed service worker and recovered native road pair",
+      "elapsedMs": 32008
+    },
+    {
+      "phase": "offline shell and save lease active",
+      "elapsedMs": 52185
+    },
+    {
+      "phase": "exact source site, paved road and owner banks loaded",
+      "elapsedMs": 52604
+    },
+    {
+      "phase": "grounded player at the original visitor cell",
+      "elapsedMs": 55056
+    }
+  ],
+  "failure": "page.waitForFunction: Timeout 420000ms exceeded.\n    at wait (/workspace/inv1163-stage-orig/inv1163-continue.mjs:222:8)\n    at worker (/workspace/inv1163-stage-orig/inv1163-continue.mjs:349:10)\n    at /workspace/inv1163-stage-orig/inv1163-continue.mjs:493:36",
+  "installed": true,
+  "jobReady": false,
+  "poolCredit": false,
+  "lastPose": {
+    "x": 163068.5,
+    "z": -52894.5,
+    "feet": 15.000996249999998,
+    "yaw": 0,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "lastIntent": "carry-inspection-notes",
+  "completedCycles": 0,
+  "lastActor": null,
+  "offer": null
+}

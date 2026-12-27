@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {buildHearthsDoorSuccessor} from '../../assets/civilization/seed42/catalog-runtime.mjs';
-import {buildReviewedHearthOverlay} from '../../src/civilization/reviewed-hearth-overlay.mjs';
+import {buildReviewedHearthOverlay,inventoryWorktableOverrides} from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import {housePositions,resolveHearthCell} from '../../src/civilization/hearth-materializer.mjs';
 import {resolvePack2BuilderAsset} from '../../src/builder-assets/pack2.mjs';
 import {inspectPack5SourceAdmissibility} from './prestige-pack5-source-precheck.mjs';
@@ -19,9 +19,15 @@ export function deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSour
   const {overlay,overrides}=nativeHearthOverlay(blueprint,{buildHearthsDoorSuccessor,auditM1PhysicalSources,pairedDoors});
   const review=pairedDoors?{doorOverlays:{[canonicalId]:pairedDoors}}:{};
   const base=buildReviewedHearthOverlay(blueprint,sourceVersion,review,buildHearthsDoorSuccessor);
+  const tables=inventoryWorktableOverrides(blueprint,sourceVersion);
+  if(tables.length)assert.deepEqual(overrides,tables,'Inventory worktable receipt differs');
   const seen=new Set();
   for(const [index,patch] of overrides){
     const cell=base.staticPlacements[index];
+    if(tables.length){
+      assert.equal(resolveHearthCell(cell).numericId,172);
+      continue;
+    }
     if(blueprint.category==='inn'&&blueprint.placements[index]?.asset==='pack4:064'){
       assert(Number.isSafeInteger(index)&&!seen.has(index)&&validInnSconceReceiving(blueprint,index,patch,patch),'Unverified inn wall mount');
       seen.add(index);continue;

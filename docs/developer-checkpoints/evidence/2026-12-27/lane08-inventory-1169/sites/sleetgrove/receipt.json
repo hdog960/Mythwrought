@@ -1,0 +1,119 @@
+{
+  "schema": "mythwrought.inventory-inspection-site-candidate.v1",
+  "development": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "source": "r1:farm-barn:snow:large:003",
+  "version": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+  "contract": "45c544ffe15adb85817768eba0796a172bf42a0ce869134037848e5763e65046",
+  "building": "Sleetgrove Rafter-Lattice Winter Barn",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:109:61",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:snow:large:003",
+    "sourceVersion": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+    "origin": [
+      84047,
+      10,
+      46972
+    ],
+    "turns": 0
+  },
+  "name": "Glazeway",
+  "occupation": "inventory-clerk",
+  "worker": "civ:surface-v1:1417612859:109:61:snow-sleetgrove:inventory-clerk",
+  "fixtures": 4,
+  "stationFixtures": [
+    {
+      "label": "inert-hay-hook",
+      "room": "east-empty-seed-drying-hall",
+      "at": [
+        52,
+        1,
+        60
+      ],
+      "numericId": 172,
+      "waypoint": 0
+    },
+    {
+      "label": "closed-winter-leaf-label",
+      "room": "east-empty-seed-drying-hall",
+      "at": [
+        70,
+        1,
+        16
+      ],
+      "numericId": 172,
+      "waypoint": 60
+    }
+  ],
+  "routePoints": 61,
+  "routeSha256": "13c512d78c3c89793e4df066878f6141d3a5fa8b6b331318050b99189fbfc392",
+  "verifiedMovementTicks": [
+    1978,
+    1978
+  ],
+  "roadCells": 3,
+  "supervisedMs": 71867,
+  "handoff": {
+    "canonicalId": "r1:farm-barn:snow:large:003",
+    "sourceVersion": "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
+    "point": [
+      84116,
+      11,
+      46989
+    ],
+    "cycle": 1
+  },
+  "inspection": {
+    "kind": "storage",
+    "inspected": [
+      52,
+      1,
+      60
+    ],
+    "recorded": [
+      70,
+      1,
+      16
+    ],
+    "cycle": 1
+  },
+  "substitutions": [],
+  "visitorReturns": 0,
+  "commerce": false,
+  "ledgerUnchanged": true,
+  "settingsSave": "World edits verified and saved",
+  "offlineOrigin": "ECONNREFUSED",
+  "coldWorkdayByteIdentical": true,
+  "reportSha256": "9f5e84b2150eb562f7cac96462208c1fb719dfb96f29659a24ca9e307edcbcac",
+  "nativePairSha256": "6ad7339deb0ffefee55adebbd04144a907dc534bf8728118976be3295d6a907c",
+  "manifestSha256": "601171ab9fb2890198f6cb27cd906633ae3f9900e85b62e6827a09afd8f61166",
+  "nativeReportSha256": "a5b92a97d6f5407a9c852ecb06455212ce7e62a04f7b2f1db5b939126cae2138",
+  "pins": {
+    "intrinsic": "565a2a551c784ffb9eee752500c0984e208ad97f6dd8bd6747246dd8b9031b26",
+    "workday": "6ead43a99184b90396c80d97dce3396f1a2c6f5b8d28c3a32fec121cb56e7c8e",
+    "ledger": "e0630d7d72d063e11eb212bc5db23aa4c85ff038de61ae536a162a4c10c8bd88",
+    "ownerGeometry": "ceebf62231ecfc64378182066a40e886ef54e7316eae89c20af7ac7f206341e1",
+    "visitAudit": "a21c642f2d7e6ecfd12084dde2d93c48ea51d9c93dac99e506e038710a137e52",
+    "runner": "a9536ef79f16edcfe82e7f2d67450d414041e76cbbc897e95e2b6911074f1828",
+    "localVerification": "f0bcdfc805fba0dbcf33a8fcf15c534864a955ace20d5132b5b05541aee57d00"
+  },
+  "screenshots": {
+    "counter.png": "3b948295c2bdb0ac968def8ae344f659c36a0a637d2bc3e9138a9941108c69a9",
+    "confirmed.png": "5458b3bf7500170512c4f5d1f99c4fd5d4c7a3ad5abcc24df5c8a6035827ee01",
+    "saved.png": "f04efb438d6794b653182403eb9a5dafd8aa1c21866db6c6dcf0f487369379ac",
+    "cold-counter.png": "a9004d447ec1ec6b15ce63d55cba883888c8615b5fe854158b171762f0e88fa8"
+  },
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "jobReady": false,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "cataloged": false,
+  "poolCredit": false,
+  "pendingIndependentReview": true
+}

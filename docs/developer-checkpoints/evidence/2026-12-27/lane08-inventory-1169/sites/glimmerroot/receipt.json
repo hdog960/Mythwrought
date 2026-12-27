@@ -1,0 +1,134 @@
+{
+  "schema": "mythwrought.inventory-inspection-site-candidate.v1",
+  "development": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "source": "r1:farm-barn:enchanted-forest:large:002",
+  "version": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+  "contract": "1bba758dfc2fb455349b1ff8891235cda913aa508eb4683f4e3cc18d2fcc76cd",
+  "building": "Glimmerroot Staggered Canopy Barn",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:253:-34",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+    "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+    "origin": [
+      194522,
+      12,
+      -25633
+    ],
+    "turns": 0
+  },
+  "name": "Larkspan",
+  "occupation": "inventory-clerk",
+  "worker": "civ:surface-v1:1417612859:253:-34:enchanted-forest-glimmerroot:inventory-clerk",
+  "fixtures": 7,
+  "stationFixtures": [
+    {
+      "label": "dry-seed-counter",
+      "room": "east-high-coppice-loft",
+      "at": [
+        39,
+        1,
+        19
+      ],
+      "numericId": 172,
+      "waypoint": 0
+    },
+    {
+      "label": "disused-root-crate",
+      "room": "front-hollow-tree-loading",
+      "at": [
+        16,
+        1,
+        5
+      ],
+      "numericId": 172,
+      "waypoint": 35
+    }
+  ],
+  "routePoints": 36,
+  "routeSha256": "5927081dc78073a2d922d6b634cc6b9af66b0afb737b2f46a44ee565c5116cc3",
+  "verifiedMovementTicks": [
+    1148,
+    1148
+  ],
+  "roadCells": 3,
+  "supervisedMs": 28391,
+  "handoff": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:large:002",
+    "sourceVersion": "f6c485162c39f96662856043fe2532e835ed1f85a263d449e33004ab8ecfa544",
+    "point": [
+      194537,
+      13,
+      -25627
+    ],
+    "cycle": 1
+  },
+  "inspection": {
+    "kind": "inventory",
+    "inspected": [
+      39,
+      1,
+      19
+    ],
+    "recorded": [
+      16,
+      1,
+      5
+    ],
+    "cycle": 1
+  },
+  "substitutions": [
+    [
+      4103,
+      {
+        "asset": "pack4:059",
+        "numericId": 172
+      }
+    ],
+    [
+      4106,
+      {
+        "asset": "pack4:059",
+        "numericId": 172
+      }
+    ]
+  ],
+  "visitorReturns": 0,
+  "commerce": false,
+  "ledgerUnchanged": true,
+  "settingsSave": "World edits verified and saved",
+  "offlineOrigin": "ECONNREFUSED",
+  "coldWorkdayByteIdentical": true,
+  "reportSha256": "8846d8e99203bd69c11f4bfb57e15cd70f8a0a8637292682ea1b060ba151ec92",
+  "nativePairSha256": "5a73ce975b4a754161d09d2115a9d2b231ebb15d648247dec67b47a4083834d6",
+  "manifestSha256": "8258aac717351ea11dc246ee76b995415595fdf0b77b1c7383a14b2ed9b980da",
+  "nativeReportSha256": "891bd6a1c24f7512c5a68ef43070a570858dcbfcebf603cfce26007bb4a07f0d",
+  "pins": {
+    "intrinsic": "0a67d6446d7da2a73ace11559174a5f2587da576230b3b7da99b2dcf33d83c57",
+    "workday": "8a4d7f34ff20472420fc9a9909d58032e45a0e3133006bd4409d613888e7ba98",
+    "ledger": "135c12e40c7a607b8cc885d927b20d74fe660546379378ef5b9725cfc0b7adf6",
+    "ownerGeometry": "762bc8da0bce93e0a087af9f11f1ad3941b346e18f6f0574d232a008871cf49f",
+    "visitAudit": "0db97096532e66d92afb917d18f0bc4c84c33b777fe79ddd6fa16e5b428ca7bd",
+    "runner": "4c6be7a639bd37c2e7ab7eaa9b170259fdbed34ab10a444f771e8d1fa31c6d4a",
+    "localVerification": "9055b2e1aa01de2b612f179ef8f27418555767df0ca79ddd7f7cbcbf0ba0f741"
+  },
+  "screenshots": {
+    "counter.png": "a459bd227a50bc3f891260f4ddab724c96d86012921f47a4780df7958084be7d",
+    "confirmed.png": "b679bd1de38b8ec36eb12ada425d854c951db7a8f7dc376dbdd5c9e9f972a458",
+    "saved.png": "af3501730f888cf5b2932655bff1649b1b974e4080f876c7b70388b3edbe0867",
+    "cold-counter.png": "fff5d97bcbd2b8d3b7063c22c92562948b63556918a2222f38c421d2274f4bd6"
+  },
+  "verifiedFunctional": true,
+  "installedFunctional": true,
+  "jobReady": false,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "cataloged": false,
+  "poolCredit": false,
+  "pendingIndependentReview": true
+}

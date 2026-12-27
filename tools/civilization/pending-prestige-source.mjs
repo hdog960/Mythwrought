@@ -12,7 +12,7 @@ import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/cata
 import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { orientFoundationContact } from '../../src/civilization/settlement-foundation-centers.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
-import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
+import { buildReviewedHearthOverlay, inventoryWorktableOverrides } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { villagePublicanForPlot, hasPublicanTable } from '../../src/civilization/original-village-publicans.mjs';
 import { isHearthLiveMaterial, resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources, readPinnedHearthDoors, readPinnedBlueprint, standardDoorsMatchPinned } from './pinned-builder-sources.mjs';
@@ -525,8 +525,9 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
       const {originalRegionalStableShelters}=await import('../../src/civilization/original-stable-shelters.mjs');
       const {originalSnowTownGrainBarns}=await import('../../src/civilization/original-snow-hearth-workplaces.mjs');
       const {originalTownGrainBarns}=await import('../../src/civilization/original-grain-barns.mjs');
+      const {originalInventoryInspections}=await import('../../src/civilization/original-inventory-inspection.mjs');
       const {originalSeedSorting}=await import('../../src/civilization/original-seed-sorting.mjs');
-      const policy=[...originalRegionalStableShelters,...originalSnowTownGrainBarns,...originalTownGrainBarns,...originalSeedSorting].find(p=>p.canonicalId===canonicalId&&p.sourceVersion===sourceVersion&&p.turns===0&&p.placementContractSha256);
+      const policy=[...originalRegionalStableShelters,...originalSnowTownGrainBarns,...originalTownGrainBarns,...originalSeedSorting,...originalInventoryInspections].find(p=>p.canonicalId===canonicalId&&p.sourceVersion===sourceVersion&&p.turns===0&&p.placementContractSha256);
       if(policy){
         const {intrinsicHearthContract}=await import('./qualify-residential-building-family.mjs');
         registeredStablePlacement=intrinsicHearthContract(blueprint,sourceVersion,0,createHearthFixtureContract,createPlacementContract);
@@ -628,9 +629,24 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
       check(report.pack5.state==='verified','unresolved-pack5-source');
       const upper=checkAuthoredUpperRoute(blueprint,mounted,turns);
       if(upper)report.upperRoute=upper;
-      if(['lighthouse','greenhouse'].includes(category)||original.pairedDoorOverlay&&mounted.doors.length){
+      const tables=inventoryWorktableOverrides(blueprint,sourceVersion);
+      if(tables.length||['lighthouse','greenhouse'].includes(category)||original.pairedDoorOverlay&&mounted.doors.length){
         const {describePendingReceivingParity}=await import('./passive-production-receiving-parity.mjs');
-        report.receivingParity=describePendingReceivingParity({source:{canonicalId,sourceVersion,placementContractSha256:contractSha256},mounted,installed:production.buildHearthsDoorSuccessor(mounted.original)});
+        let receive=production.buildHearthsDoorSuccessor;
+        if(tables.length){
+          // The unadmitted production slot has no version. Use the authenticated
+          // frozen entry for this receiver check only, keeping all stock fixtures.
+          const {createOrdinaryHearthReceiving}=await import('../../src/civilization/ordinary-desert-production.mjs');
+          const {readProductionResidenceCatalog}=await import('../../src/civilization/desert-village-residents.mjs');
+          const lookup={get:id=>id===canonicalId?entry:production.catalog.get(id)};
+          receive=createOrdinaryHearthReceiving(lookup,await readProductionResidenceCatalog()).build;
+          report.fixtureSha256=hash({sourceVersion,overrides:tables});
+        }
+        report.receivingParity=describePendingReceivingParity({source:{canonicalId,sourceVersion,placementContractSha256:contractSha256},mounted,installed:receive(mounted.original)});
+        if(tables.length){
+          check(report.receivingParity.state==='receiving-parity-current','inventory-worktable-receiving-mismatch');
+          report.receivingParity.basis='frozen-entry-stock-receiver';
+        }
       }
       for(const cell of mounted.staticPlacements) {
         if(isHearthLiveMaterial(cell.asset))continue;

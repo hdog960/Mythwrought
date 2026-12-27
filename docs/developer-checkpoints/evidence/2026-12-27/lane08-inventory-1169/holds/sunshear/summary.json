@@ -1,0 +1,30 @@
+{
+  "source": {
+    "canonicalId": "r1:greenhouse:desert:small:004",
+    "sourceVersion": "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
+    "placementContractSha256": "36dee459aa7f66e569bfdfb886ac24a796f2e023cc1e7969bc922e96b4dd9bba"
+  },
+  "scope": {
+    "site": "civ:surface-v1:1417612859:134:130",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "admitted": false,
+  "authority": "detached-only",
+  "ok": false,
+  "jobReady": false,
+  "installed": false,
+  "scriptSha256": "3781278cfab00b94d7921fff67bcada147c44f2939509b3d73b48b2b1cc30aa9",
+  "checkedTip": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+  "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "intrinsicSha256": "9efa74fb05037a6bbfc1ff95cc4be4023cfab8370bae2d4291998879eadf0b11",
+  "audit": {
+    "path": "tools/civilization/audit-original-city-service-terrain.mjs",
+    "original": "68e20d8e8feb4887069c11039e502fc46300693789622dfaa710a117d1b33d08",
+    "candidate": "fa7d3b4d92470eb1d3e52e72bde0e5fa0ac05d854d008bb96386000b3eda4c20"
+  },
+  "requestSha256": "5112d1eb274a76dc01a1681651018d82ca2a42662e54b13781ec8b1fe294e362",
+  "nativeReportSha256": "a34bdc611065a182f0cec7aa189e1242e36cf682f5b6ac8dff655f503f27c9be",
+  "failure": "AssertionError [ERR_ASSERTION]: [{},[{\"origin\":[103146,9,100214],\"turns\":0,\"type\":\"Error\",\"reason\":\"Upper section exceeds inherited 864 KiB budget\",\"sectionKey\":\"sky:6451,6264,0\",\"stack\":\"Error: Upper section exceeds inherited 864 KiB budget\\n    at Object.validateUpperFurnishings (file:///workspace/inv1163/src/civilization/settlement-materializer.mjs:394:23)\\n    at place (file:///workspace/inv1163/src/civilization/settlement-materializer.mjs:788:12)\\n    at saveNative (file:///workspace/inv1163/src/civilization/settlement-materializer.mjs:802:5)\\n    at stage (file:///workspace/inv1163/src/civilization/settlement-materializer.mjs:836:22)\\n    at Object.stageForWorld (file:///workspace/inv1163/src/civilization/settlement-materializer.mjs:976:12)\\n    at file:///workspace/inv1163/tools/civilization/audit-original-city-service-terrain.mjs:1570:34\",\"renderBudget\":{\"phase\":\"section-resident\",\"bytes\":936960,\"cap\":884736}}],null]\n+ actual - expected\n\n+ 'exception'\n- 'native-placement'\n\n    at file:///workspace/inv1163-open.mjs:147:14",
+  "milliseconds": 53777
+}

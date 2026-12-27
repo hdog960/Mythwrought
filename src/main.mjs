@@ -3251,6 +3251,21 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     return stockSettlement?.[method]?.()??null;
   };
+  const inspectionControls=document.createElement('div');
+  inspectionControls.className='world-context-actions';
+  inspectionControls.hidden=true;
+  const acknowledgeInspection=document.createElement('button');
+  acknowledgeInspection.type='button';
+  acknowledgeInspection.className='action';
+  inspectionControls.append(acknowledgeInspection);
+  if(isolatedMountain&&!developmentHost)canvas.parentElement.append(inspectionControls);
+  acknowledgeInspection.onclick=()=>{
+    const visit=ordinaryService('acknowledgeInspection');
+    if(!visit){message('The clerk is no longer presenting this record.');return;}
+    inspectionControls.hidden=true;
+    message('You acknowledge the '+visit.record.kind+' record with the clerk at '+visit.label+'.');
+    canvas.focus({preventScroll:true});
+  };
   const seedControls=document.createElement('div');
   seedControls.className='world-context-actions';
   seedControls.hidden=true;
@@ -6694,6 +6709,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     delete canvas.dataset.aetherwildsOwners;
     updateInstitutionDiscovery();
     seedControls.hidden=!ordinaryService('readSeedOffer');
+    const inspection=ordinaryService('readInspectionOffer');
+    inspectionControls.hidden=!inspection;
+    if(inspection){
+      const label='Acknowledge '+inspection.record.kind+' record';
+      if(acknowledgeInspection.textContent!==label)acknowledgeInspection.textContent=label;
+    }
     const publicBath=readWarmRoom();
     warmRoomControls.hidden=!publicBath;
     if(publicBath){
@@ -9303,6 +9324,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       rimecroftFeedStatus(){return rimecroftPreview?{bound:!!rimecroftFeedBinding,result:rimecroftFeedResult,recovery:rimecroftFeedRecovery}:null;},
       ordinaryRegisteredSchoolVisit(site){const visit=ordinaryStock.find(owner=>owner.site===site)?.observe?.()??null;return isRegisteredSchoolVisit(site,visit?.id)?visit:null;},
       ordinaryRegisteredLibraryVisit(site){const visit=ordinaryStock.find(owner=>owner.site===site)?.observe?.()??null;return visit?.service==='library-visit'?visit:null;},
+      ordinaryInventoryInspection(site){
+        const owner=ordinaryStock.find(row=>row.site===site&&row.readInspectionOffer);
+        return owner?{offer:owner.readInspectionOffer(),record:owner.readInspectionRecord(),handoff:owner.readInspectionVisit()}:null;
+      },
       ordinarySeedSorting(site){
         const owner=ordinaryStock.find(row=>row.site===site&&row.readSeedOffer);
         return owner?{offer:owner.readSeedOffer(),handoff:owner.readSeedHandoff()}:null;

@@ -1,0 +1,148 @@
+{
+  "summary": {
+    "source": {
+      "canonicalId": "r1:greenhouse:enchanted-forest:medium:004",
+      "sourceVersion": "127b4ed38a1cea28086dd73d64a9609cf30ea35fe6d02d177249839d91421461",
+      "placementContractSha256": "14c3f2d0a80f50983d2b5645dce42bd4d8c4b5ab94f22faaae81582edf58884a"
+    },
+    "scope": {
+      "site": "civ:surface-v1:1417612859:187:-197",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "admitted": false,
+    "authority": "detached-only",
+    "ok": false,
+    "jobReady": false,
+    "installed": false,
+    "scriptSha256": "3781278cfab00b94d7921fff67bcada147c44f2939509b3d73b48b2b1cc30aa9",
+    "checkedTip": "15a1da0add3900df17bd384ed09ab37e6627fcd4",
+    "alphaSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+    "intrinsicSha256": "e82309b9e4127840090516cda0858e7f7e2a5caa762ad1909804c7c7fbdf2006",
+    "audit": {
+      "path": "tools/civilization/audit-original-city-service-terrain.mjs",
+      "original": "68e20d8e8feb4887069c11039e502fc46300693789622dfaa710a117d1b33d08",
+      "candidate": "fa7d3b4d92470eb1d3e52e72bde0e5fa0ac05d854d008bb96386000b3eda4c20"
+    },
+    "requestSha256": "d09bd83d0858f8a53ede1c4f4c561b26184d8edcfdc269a879f58be8a55ca9cc",
+    "nativeReportSha256": "3086ea9b1a401bed2230f35ba32fe348fdc5a196ce934c70342c018cd1e269aa",
+    "failure": "AssertionError [ERR_ASSERTION]: [{},[{\"origin\":[144015,9,-150942],\"turns\":0,\"type\":\"Error\",\"reason\":\"Upper section exceeds inherited 864 KiB budget\",\"sectionKey\":\"sky:9002,-9433,1\",\"stack\":\"Error: Upper section exceeds inherited 864 KiB budget\\n    at Object.validateUpperFurnishings (file:///workspace/inv1163/src/civilization/settlement-materializer.mjs:394:23)\\n    at place (file:///workspace/inv1163/src/civilization/settlement-materializer.mjs:788:12)\\n    at saveNative (file:///workspace/inv1163/src/civilization/settlement-materializer.mjs:802:5)\\n    at stage (file:///workspace/inv1163/src/civilization/settlement-materializer.mjs:836:22)\\n    at Object.stageForWorld (file:///workspace/inv1163/src/civilization/settlement-materializer.mjs:976:12)\\n    at file:///workspace/inv1163/tools/civilization/audit-original-city-service-terrain.mjs:1570:34\",\"renderBudget\":{\"phase\":\"section-resident\",\"bytes\":1022724,\"cap\":884736}}],null]\n+ actual - expected\n\n+ 'exception'\n- 'native-placement'\n\n    at file:///workspace/inv1163-open.mjs:147:14",
+    "milliseconds": 54321
+  },
+  "timing": {
+    "budgetMs": 90000,
+    "phases": [
+      {
+        "phase": "worker-startup",
+        "atMs": 595
+      },
+      {
+        "phase": "verify-frozen-source",
+        "atMs": 722
+      },
+      {
+        "phase": "discover-and-audit-ordinary-town",
+        "atMs": 3041
+      },
+      {
+        "phase": "ranked-hill-poses",
+        "atMs": 17016
+      },
+      {
+        "phase": "evaluate-hill-pose",
+        "atMs": 17020
+      },
+      {
+        "phase": "finished-source",
+        "atMs": 54972
+      },
+      {
+        "phase": "verify-and-seal-detached-result",
+        "atMs": 54974
+      }
+    ],
+    "elapsedMs": 55138
+  },
+  "report": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": {
+      "id": "civ:surface-v1:1417612859:187:-197",
+      "classification": "town",
+      "biome": "enchanted-forest",
+      "center": [
+        144031,
+        10,
+        -150939
+      ],
+      "radius": 30,
+      "minY": 6,
+      "maxY": 10,
+      "bearingSamples": 21,
+      "surfaceMaterials": [
+        403,
+        404,
+        405
+      ],
+      "waterSamples": 0
+    },
+    "geometryReads": 1,
+    "requestedTurn": 0,
+    "terrainReach": 70,
+    "terrainCenter": [
+      144047,
+      -150888
+    ],
+    "archiveReads": 0,
+    "transferReads": 1,
+    "rejectedBeforeRead": 0,
+    "results": [
+      {
+        "canonicalId": "r1:greenhouse:enchanted-forest:medium:004",
+        "sourceVersion": "127b4ed38a1cea28086dd73d64a9609cf30ea35fe6d02d177249839d91421461",
+        "role": "auxiliary",
+        "state": "exception",
+        "centers": 0,
+        "attempts": 0,
+        "indexedRefusals": 0,
+        "screenedPoseRefusals": 0,
+        "refusals": {},
+        "mountedRefusals": [
+          {
+            "origin": [
+              144015,
+              9,
+              -150942
+            ],
+            "turns": 0,
+            "type": "Error",
+            "reason": "Upper section exceeds inherited 864 KiB budget",
+            "sectionKey": "sky:9002,-9433,1",
+            "stack": "Error: Upper section exceeds inherited 864 KiB budget\n    at Object.validateUpperFurnishings (file:///workspace/inv1163/src/civilization/settlement-materializer.mjs:394:23)\n    at place (file:///workspace/inv1163/src/civilization/settlement-materializer.mjs:788:12)\n    at saveNative (file:///workspace/inv1163/src/civilization/settlement-materializer.mjs:802:5)\n    at stage (file:///workspace/inv1163/src/civilization/settlement-materializer.mjs:836:22)\n    at Object.stageForWorld (file:///workspace/inv1163/src/civilization/settlement-materializer.mjs:976:12)\n    at file:///workspace/inv1163/tools/civilization/audit-original-city-service-terrain.mjs:1570:34",
+            "renderBudget": {
+              "phase": "section-resident",
+              "bytes": 1022724,
+              "cap": 884736
+            }
+          }
+        ]
+      }
+    ],
+    "hearthEvidenceSha256": "e82309b9e4127840090516cda0858e7f7e2a5caa762ad1909804c7c7fbdf2006",
+    "worldMilliseconds": 6853,
+    "sourcePlacementStage": {
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-4:-3",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "archiveSha256": "a621e1d9d8eba08b7be3ab75798a9eec3fd11307575790b76fdae41bccef0981",
+      "slot": "before"
+    },
+    "saveUnchanged": true,
+    "productionQualified": false,
+    "milliseconds": 51760
+  }
+}

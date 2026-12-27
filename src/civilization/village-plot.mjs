@@ -1,3 +1,4 @@
+import { inventoryInspectionFor } from './original-inventory-inspection.mjs';
 import { seedSortingFor } from './original-seed-sorting.mjs';
 import { orientFoundationContact } from './settlement-foundation-centers.mjs';
 import { villageBakeryForPlot } from './original-village-bakeries.mjs';
@@ -29,11 +30,17 @@ const seedEntrances = new Map([
   ['r1:greenhouse:desert:large:003', [12, 48, 'south', 22, 2049, 'desert']],
   ['r1:greenhouse:enchanted-forest:large:003', [39, 10, 'north', 19, 3227, 'enchanted']],
   ['r1:greenhouse:snow:large:004', [44, 4, 'north', 18, 3855, 'snow']],
+  ['r1:greenhouse:enchanted-forest:medium:004', [32, 2, 'north', 50, 5039, 'enchanted']],
+  ['r1:greenhouse:desert:small:004', [57, 2, 'north', 55, 6097, 'desert']],
+  ['r1:greenhouse:enchanted-forest:medium:003', [31, 3, 'north', 41, 3134, 'enchanted']],
+  ['r1:greenhouse:mountain:small:004', [22, 2, 'north', 46, 3288, 'mountain']],
+  ['r1:farm-barn:snow:large:003', [40, 3, 'north', 49, 5528, 'snow']],
 ]);
 export function seedApproachLength(contract, site, normal) {
   const spec = seedEntrances.get(contract?.canonicalId);
   if (!spec || site?.classification !== 'town' || site.biome !== contract.canonicalId.split(':')[2]) return normal;
-  const row = seedSortingFor({ canonicalId: contract.canonicalId, sourceVersion: contract.sourceVersion, turns: 0 });
+  const source = { canonicalId: contract.canonicalId, sourceVersion: contract.sourceVersion, turns: 0 };
+  const row = seedSortingFor(source) ?? inventoryInspectionFor(source);
   const [x, z, facing, height, contacts, surface] = spec;
   if (!row || contract.setbacks !== 1 || contract.maxFoundationDepth !== 4 || contract.maxSurfaceRise !== 4 ||
       contract.maxFoundationCells !== contacts * 4 || !Array.isArray(contract.foundations) ||

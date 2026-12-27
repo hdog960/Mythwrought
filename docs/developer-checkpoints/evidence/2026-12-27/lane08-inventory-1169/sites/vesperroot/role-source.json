@@ -1,0 +1,254 @@
+{
+  "source": "r1:greenhouse:enchanted-forest:medium:004",
+  "version": "127b4ed38a1cea28086dd73d64a9609cf30ea35fe6d02d177249839d91421461",
+  "contract": "14c3f2d0a80f50983d2b5645dce42bd4d8c4b5ab94f22faaae81582edf58884a",
+  "role": {
+    "key": "enchanted-forest-vesperroot",
+    "canonicalId": "r1:greenhouse:enchanted-forest:medium:004",
+    "sourceVersion": "127b4ed38a1cea28086dd73d64a9609cf30ea35fe6d02d177249839d91421461",
+    "placementContractSha256": "14c3f2d0a80f50983d2b5645dce42bd4d8c4b5ab94f22faaae81582edf58884a",
+    "building": "Vesperroot Lantern-Braid Conservatory",
+    "recordKind": "inventory",
+    "extents": {
+      "x": 64,
+      "z": 108
+    },
+    "fixtures": [
+      {
+        "at": [
+          28,
+          1,
+          6
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          11,
+          1,
+          14
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          43,
+          1,
+          17
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          20,
+          1,
+          34
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          7,
+          1,
+          48
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          49,
+          1,
+          44
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          27,
+          1,
+          52
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      }
+    ],
+    "inspectionStations": [
+      {
+        "fixture": 2,
+        "waypoint": 0,
+        "room": "western specialized suite",
+        "label": "wave14-greenhouse-inert-inventory"
+      },
+      {
+        "fixture": 0,
+        "waypoint": 24,
+        "room": "public atrium",
+        "label": "wave14-greenhouse-inert-records"
+      }
+    ],
+    "publicCell": [
+      29,
+      1,
+      7
+    ],
+    "floor": 4,
+    "routeOffset": [
+      [
+        42.5,
+        1,
+        17.5
+      ],
+      [
+        41.5,
+        1,
+        17.5
+      ],
+      [
+        40.5,
+        1,
+        17.5
+      ],
+      [
+        40.5,
+        1,
+        16.5
+      ],
+      [
+        40.5,
+        1,
+        15.5
+      ],
+      [
+        39.5,
+        1,
+        15.5
+      ],
+      [
+        39.5,
+        1,
+        14.5
+      ],
+      [
+        38.5,
+        1,
+        14.5
+      ],
+      [
+        37.5,
+        1,
+        14.5
+      ],
+      [
+        36.5,
+        1,
+        14.5
+      ],
+      [
+        35.5,
+        1,
+        14.5
+      ],
+      [
+        34.5,
+        1,
+        14.5
+      ],
+      [
+        33.5,
+        1,
+        14.5
+      ],
+      [
+        32.5,
+        1,
+        14.5
+      ],
+      [
+        31.5,
+        1,
+        14.5
+      ],
+      [
+        30.5,
+        1,
+        14.5
+      ],
+      [
+        29.5,
+        1,
+        14.5
+      ],
+      [
+        28.5,
+        1,
+        14.5
+      ],
+      [
+        28.5,
+        1,
+        13.5
+      ],
+      [
+        28.5,
+        1,
+        12.5
+      ],
+      [
+        28.5,
+        1,
+        11.5
+      ],
+      [
+        28.5,
+        1,
+        10.5
+      ],
+      [
+        28.5,
+        1,
+        9.5
+      ],
+      [
+        28.5,
+        1,
+        8.5
+      ],
+      [
+        28.5,
+        1,
+        7.5
+      ]
+    ],
+    "turns": 0,
+    "settlement": "town",
+    "occupation": "inventory-clerk",
+    "displayName": "Vesperroot Lantern-Braid Conservatory Inventory Clerk",
+    "appearance": "aw:seed-trader",
+    "publicShift": 0,
+    "publicService": "inventory-inspection",
+    "intents": {
+      "travel": [
+        "carry-inspection-notes",
+        "return-to-inventory"
+      ],
+      "rest": [
+        "present-inventory-record",
+        "inspect-inventory"
+      ]
+    },
+    "registryGeneration": "civ-enchanted-forest-vesperroot-inventory-clerk"
+  }
+}
