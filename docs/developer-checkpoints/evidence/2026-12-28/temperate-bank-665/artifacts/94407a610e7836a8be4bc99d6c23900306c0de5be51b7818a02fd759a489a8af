@@ -1,0 +1,7677 @@
+{
+  "schema": "mythwrought.finance-clerk-installed.v1",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-3:1",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "site": {
+    "id": "civ:surface-v1:2131249359:-3:1",
+    "biome": "temperate",
+    "classification": "town",
+    "name": "Oakwell"
+  },
+  "plot": {
+    "canonicalId": "r2:bank:temperate:large:01",
+    "sourceVersion": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+    "origin": [
+      -1986,
+      7,
+      1090
+    ],
+    "turns": 0
+  },
+  "canonicalId": "r2:bank:temperate:large:01",
+  "sourceVersion": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+  "category": "bank",
+  "pairSha256": "116100d16a2cb1d2302cd749f6dae6ccbafdd1235f960897480dbb33454bf238",
+  "nativeReportSha256": "d8c5cc2b42455f2a489f99b4588b2d77d8c42419dac4f7ced409402edde2868b",
+  "manifestSha256": "4fea3ac5937b7cb7667e4315965227c3c0a29ac15b09df73b2c79c4b7de2f5f5",
+  "runnerSha256": "018c2f39b8449bf51859fdb8c0c1bbab55fc3a5354dda7bcf279d832b2f5185b",
+  "version": "20261224-v1562719",
+  "placementContractSha256": "2c7f31776ca9a7af1f7d0db6ea7e9b047e493991d5dd6454544eb041d27fae5e",
+  "placementSha256": "3977e3b78b67924258ab55c895ca442578a015c2d5ebaf5d7f5fcc161cb46497",
+  "pavingSha256": "d32bfa4813359be6c069d2c5f3dfc3681252960c448bf4a883bfa9a8f33174a1",
+  "workerId": "civ:surface-v1:2131249359:-3:1:bank:clerk",
+  "service": {
+    "name": "Check the bank ledger",
+    "title": "Bank ledger",
+    "arrival": "bank-counter",
+    "destination": "bank-ledger",
+    "arrivalLabel": "Bank Counter",
+    "destinationLabel": "Bank Ledger",
+    "instruction": "Check the records with the clerk in the office, then return to the counter.",
+    "recordedMessage": "Ledger visit registered in the Adventure Journal",
+    "intents": {
+      "travel": [
+        "walk-to-ledger",
+        "return-to-counter"
+      ],
+      "rest": [
+        "staff-ledger",
+        "staff-counter"
+      ]
+    }
+  },
+  "route": [
+    [
+      -1960.5,
+      9,
+      1101.5
+    ],
+    [
+      -1959.5,
+      9,
+      1101.5
+    ],
+    [
+      -1958.5,
+      9,
+      1101.5
+    ],
+    [
+      -1957.5,
+      9,
+      1101.5
+    ],
+    [
+      -1956.5,
+      9,
+      1101.5
+    ],
+    [
+      -1955.5,
+      9,
+      1101.5
+    ],
+    [
+      -1954.5,
+      9,
+      1101.5
+    ],
+    [
+      -1953.5,
+      9,
+      1101.5
+    ],
+    [
+      -1952.5,
+      9,
+      1101.5
+    ],
+    [
+      -1951.5,
+      9,
+      1101.5
+    ],
+    [
+      -1950.5,
+      9,
+      1101.5
+    ],
+    [
+      -1949.5,
+      9,
+      1101.5
+    ],
+    [
+      -1948.5,
+      9,
+      1101.5
+    ],
+    [
+      -1947.5,
+      9,
+      1101.5
+    ],
+    [
+      -1946.5,
+      9,
+      1101.5
+    ],
+    [
+      -1945.5,
+      9,
+      1101.5
+    ],
+    [
+      -1944.5,
+      9,
+      1101.5
+    ],
+    [
+      -1943.5,
+      9,
+      1101.5
+    ],
+    [
+      -1942.5,
+      9,
+      1101.5
+    ],
+    [
+      -1941.5,
+      9,
+      1101.5
+    ],
+    [
+      -1940.5,
+      9,
+      1101.5
+    ],
+    [
+      -1939.5,
+      9,
+      1101.5
+    ],
+    [
+      -1938.5,
+      9,
+      1101.5
+    ],
+    [
+      -1937.5,
+      9,
+      1101.5
+    ],
+    [
+      -1936.5,
+      9,
+      1101.5
+    ],
+    [
+      -1935.5,
+      9,
+      1101.5
+    ],
+    [
+      -1934.5,
+      9,
+      1101.5
+    ],
+    [
+      -1933.5,
+      9,
+      1101.5
+    ],
+    [
+      -1932.5,
+      9,
+      1101.5
+    ],
+    [
+      -1931.5,
+      9,
+      1101.5
+    ],
+    [
+      -1930.5,
+      9,
+      1101.5
+    ],
+    [
+      -1929.5,
+      9,
+      1101.5
+    ],
+    [
+      -1928.5,
+      9,
+      1101.5
+    ],
+    [
+      -1927.5,
+      9,
+      1101.5
+    ],
+    [
+      -1926.5,
+      9,
+      1101.5
+    ],
+    [
+      -1925.5,
+      9,
+      1101.5
+    ],
+    [
+      -1924.5,
+      9,
+      1101.5
+    ],
+    [
+      -1923.5,
+      9,
+      1101.5
+    ],
+    [
+      -1922.5,
+      9,
+      1101.5
+    ],
+    [
+      -1921.5,
+      9,
+      1101.5
+    ],
+    [
+      -1920.5,
+      9,
+      1101.5
+    ],
+    [
+      -1920.5,
+      9,
+      1102.5
+    ],
+    [
+      -1920.5,
+      9,
+      1103.5
+    ],
+    [
+      -1920.5,
+      9,
+      1104.5
+    ],
+    [
+      -1920.5,
+      9,
+      1105.5
+    ],
+    [
+      -1920.5,
+      9,
+      1106.5
+    ],
+    [
+      -1920.5,
+      9,
+      1107.5
+    ],
+    [
+      -1920.5,
+      9,
+      1108.5
+    ],
+    [
+      -1920.5,
+      9,
+      1109.5
+    ],
+    [
+      -1920.5,
+      9,
+      1110.5
+    ],
+    [
+      -1920.5,
+      9,
+      1111.5
+    ],
+    [
+      -1920.5,
+      9,
+      1112.5
+    ],
+    [
+      -1920.5,
+      9,
+      1113.5
+    ],
+    [
+      -1920.5,
+      9,
+      1114.5
+    ],
+    [
+      -1920.5,
+      9,
+      1115.5
+    ],
+    [
+      -1920.5,
+      9,
+      1116.5
+    ],
+    [
+      -1920.5,
+      9,
+      1117.5
+    ],
+    [
+      -1920.5,
+      9,
+      1118.5
+    ],
+    [
+      -1920.5,
+      9,
+      1119.5
+    ],
+    [
+      -1920.5,
+      9,
+      1120.5
+    ],
+    [
+      -1920.5,
+      9,
+      1121.5
+    ],
+    [
+      -1920.5,
+      9,
+      1122.5
+    ],
+    [
+      -1920.5,
+      9,
+      1123.5
+    ],
+    [
+      -1921.5,
+      9,
+      1123.5
+    ]
+  ],
+  "records": [
+    -1961,
+    9,
+    1103
+  ],
+  "council": 2,
+  "fixtures": [
+    {
+      "at": [
+        -1947,
+        9,
+        1100
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1961,
+        9,
+        1102
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -1931,
+        9,
+        1102
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1919,
+        9,
+        1121
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1922,
+        9,
+        1124
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -1942,
+        9,
+        1125
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1976,
+        9,
+        1126
+      ],
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "curio-arcade",
+      "pack5": "pack5:087"
+    },
+    {
+      "at": [
+        -1913,
+        9,
+        1126
+      ],
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "curio-arcade",
+      "pack5": "pack5:087"
+    },
+    {
+      "at": [
+        -1946,
+        9,
+        1129
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1968,
+        9,
+        1130
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1974,
+        9,
+        1132
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1938,
+        9,
+        1144
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1925,
+        9,
+        1147
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1916,
+        9,
+        1148
+      ],
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "curio-arcade",
+      "pack5": "pack5:087"
+    },
+    {
+      "at": [
+        -1921,
+        9,
+        1151
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1969,
+        10,
+        1094
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1962,
+        10,
+        1094
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1955,
+        10,
+        1094
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1948,
+        10,
+        1094
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1941,
+        10,
+        1094
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1934,
+        10,
+        1094
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1927,
+        10,
+        1094
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1920,
+        10,
+        1094
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1974,
+        10,
+        1099
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1919,
+        10,
+        1100
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1974,
+        10,
+        1106
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1919,
+        10,
+        1107
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1971,
+        10,
+        1110
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1957,
+        10,
+        1110
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1950,
+        10,
+        1110
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1936,
+        10,
+        1110
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1929,
+        10,
+        1110
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1938,
+        10,
+        1112
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1917,
+        10,
+        1112
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1925,
+        10,
+        1113
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1962,
+        10,
+        1115
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1948,
+        10,
+        1115
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1927,
+        10,
+        1115
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1913,
+        10,
+        1115
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1977,
+        10,
+        1116
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1928,
+        10,
+        1116
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1908,
+        10,
+        1117
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1937,
+        10,
+        1118
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1982,
+        10,
+        1121
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1962,
+        10,
+        1122
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1934,
+        10,
+        1122
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1928,
+        10,
+        1123
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1908,
+        10,
+        1124
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1951,
+        10,
+        1125
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1982,
+        10,
+        1128
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1962,
+        10,
+        1129
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1934,
+        10,
+        1129
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1928,
+        10,
+        1130
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1908,
+        10,
+        1131
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1951,
+        10,
+        1132
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1925,
+        10,
+        1134
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1918,
+        10,
+        1134
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1911,
+        10,
+        1134
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1982,
+        10,
+        1135
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1962,
+        10,
+        1136
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1934,
+        10,
+        1136
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1951,
+        10,
+        1139
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1930,
+        10,
+        1139
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1923,
+        10,
+        1139
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1916,
+        10,
+        1139
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1980,
+        10,
+        1140
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1973,
+        10,
+        1140
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1966,
+        10,
+        1140
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1931,
+        10,
+        1140
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1951,
+        10,
+        1146
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1909,
+        10,
+        1146
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1932,
+        10,
+        1148
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1948,
+        10,
+        1150
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1941,
+        10,
+        1150
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1909,
+        10,
+        1153
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        -1931,
+        10,
+        1154
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        -1925,
+        10,
+        1155
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1918,
+        10,
+        1155
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1911,
+        10,
+        1155
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        -1947,
+        9,
+        1094
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        -1947,
+        10,
+        1094
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        -1946,
+        9,
+        1094
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        -1946,
+        10,
+        1094
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "screenshots": {
+    "front": "30b6cc1b787faa648c6af4ad1134c44474758bf50537c8116b667cb13ec1d38e",
+    "interior": "bfacda4df18f0f601411e40337ffc58d81325487802a79abf2a2209092168299",
+    "journal": "72dfa7858cd42cba7bd815afe64b20610603a04b47755dca2f5dd9c8dc0ea94b",
+    "settings-save": "2d01bf0aae89166cc7a9ce13c990fa9b7d25c8d96f9b9a5b72d1e01304c1270d",
+    "cold-front": "15e8c744e30e3821c4eb756cc9eeadbf6348bae6131b651260d22e92e5616b09",
+    "cold-clerk": "b249a2d248b0e106233d5ab14ad735e6cab717c99a0c20e93357297b47252e3a"
+  },
+  "elapsedMs": {
+    "mounted": 17518,
+    "warm": 31328,
+    "front": 44693,
+    "accepted": 113091,
+    "recorded": 153308,
+    "completed": 193688,
+    "saved": 195075,
+    "cold-front": 210655,
+    "cold": 212378
+  },
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "verified": true,
+  "jobReady": true,
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "shellAttempts": [
+    {
+      "profileId": "mw-KFkGqS",
+      "shellRequests": 2120,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261228-alpha-native-ore-bearing",
+      "verified": 2121,
+      "elapsedMs": 6027
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:59384",
+    "profileAbsentMs": 1798438723481,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798438724255,
+        "requests": [
+          {
+            "requestId": "57A96BDC2099799B2FD5F00FC1D3845E",
+            "method": "GET",
+            "url": "http://127.0.0.1:59384/preboot",
+            "ms": 1798438724266
+          },
+          {
+            "requestId": "36F53E45636BA2FAA2C14FE8E7E182AB",
+            "method": "GET",
+            "url": "http://127.0.0.1:59384/?alpha-preview",
+            "ms": 1798438740988
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "57A96BDC2099799B2FD5F00FC1D3845E",
+            "url": "http://127.0.0.1:59384/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798438724308
+          },
+          {
+            "requestId": "36F53E45636BA2FAA2C14FE8E7E182AB",
+            "url": "http://127.0.0.1:59384/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798438740991
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:59384/preboot",
+            "ms": 1798438724310
+          },
+          {
+            "url": "http://127.0.0.1:59384/?alpha-preview",
+            "ms": 1798438740996
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:59384/preboot",
+            "ms": 1798438724259
+          },
+          {
+            "url": "http://127.0.0.1:59384/?alpha-preview",
+            "ms": 1798438740980
+          }
+        ],
+        "closedMs": 1798438918540,
+        "sessions": [
+          {
+            "name": "Session_13442912326433966",
+            "bytes": 12285,
+            "sha256": "7a2bbd2a91c7f7dba6ea11ce7b6c919632d5792dae4ff519e16f62d4cb437c81",
+            "createdMs": 1798438726428.1248,
+            "modifiedMs": 1798438918334.4106,
+            "visits": [
+              "http://127.0.0.1:59384/preboot",
+              "http://127.0.0.1:59384/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798438918959,
+        "requests": [
+          {
+            "requestId": "0C81B450E4A6418119210905DCDFB37A",
+            "method": "GET",
+            "url": "http://127.0.0.1:59384/?alpha-preview",
+            "ms": 1798438918968
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "0C81B450E4A6418119210905DCDFB37A",
+            "url": "http://127.0.0.1:59384/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798438918984
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:59384/?alpha-preview",
+            "ms": 1798438918987
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:59384/?alpha-preview",
+            "ms": 1798438918963
+          }
+        ],
+        "closedMs": 1798438935832,
+        "sessions": [
+          {
+            "name": "Session_13442912326433966",
+            "bytes": 12285,
+            "sha256": "7a2bbd2a91c7f7dba6ea11ce7b6c919632d5792dae4ff519e16f62d4cb437c81",
+            "createdMs": 1798438726428.1248,
+            "modifiedMs": 1798438918334.4106,
+            "visits": [
+              "http://127.0.0.1:59384/preboot",
+              "http://127.0.0.1:59384/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442912521334823",
+            "bytes": 9623,
+            "sha256": "9a66f48a0b4e7392bc7e12b0bba7abd7607392d8afbe90b3b589c6a82a7ebeb0",
+            "createdMs": 1798438921334.1548,
+            "modifiedMs": 1798438931009.3977,
+            "visits": [
+              "http://127.0.0.1:59384/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "38d9d4658bf1fdcafddf0893b78b0b381ed9405fdaaf63858c658d7810ca1b43"
+      }
+    ]
+  },
+  "foreignNetwork": [],
+  "renderPreset": "economy",
+  "network": [
+    {
+      "online": true,
+      "blocked": true
+    },
+    {
+      "online": true,
+      "blocked": true
+    }
+  ],
+  "observedPresets": [
+    "economy",
+    "economy"
+  ],
+  "qualification": [
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:2131249359:-3:1",
+      "seed": 2131249359,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "3977e3b78b67924258ab55c895ca442578a015c2d5ebaf5d7f5fcc161cb46497",
+      "pavedStageSha256": "d32bfa4813359be6c069d2c5f3dfc3681252960c448bf4a883bfa9a8f33174a1"
+    },
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:2131249359:-3:1",
+      "seed": 2131249359,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "3977e3b78b67924258ab55c895ca442578a015c2d5ebaf5d7f5fcc161cb46497",
+      "pavedStageSha256": "d32bfa4813359be6c069d2c5f3dfc3681252960c448bf4a883bfa9a8f33174a1"
+    }
+  ],
+  "healthChecks": [
+    {
+      "phase": "boot",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.1015,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 9,
+        "yaw": 3.141592653589793,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "before-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 6.126300000000022,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1907.5,
+        "z": 1167.5,
+        "feet": 6.001535642000002,
+        "yaw": -2.425266822356431,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "warm-after-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 153.4590000000089,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1960.5,
+        "z": 1103.5,
+        "feet": 9.001535641999993,
+        "yaw": 0,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "warm-after-save",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 153.52570000000892,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1960.5,
+        "z": 1103.5,
+        "feet": 9.001535641999993,
+        "yaw": 0,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "before-cold-close",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 153.52570000000892,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1960.5,
+        "z": 1103.5,
+        "feet": 9.001535641999993,
+        "yaw": 0,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "boot",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.05,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 9,
+        "yaw": 3.141592653589793,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "cold-before-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 2.0708999999999995,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1943.5,
+        "z": 1075.5,
+        "feet": 4.001469247,
+        "yaw": 0,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "cold-after-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 2.7128,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1960.5,
+        "z": 1103.5,
+        "feet": 9.001469247000001,
+        "yaw": 3.141592653589793,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    }
+  ],
+  "before": {
+    "receipt": {
+      "placementSha256": "3977e3b78b67924258ab55c895ca442578a015c2d5ebaf5d7f5fcc161cb46497",
+      "pavedStageSha256": "d32bfa4813359be6c069d2c5f3dfc3681252960c448bf4a883bfa9a8f33174a1",
+      "plots": [
+        {
+          "canonicalId": "r2:bank:temperate:large:01",
+          "sourceVersion": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+          "origin": [
+            -1986,
+            7,
+            1090
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -1947,
+          9,
+          1100
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1961,
+          9,
+          1102
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1931,
+          9,
+          1102
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1919,
+          9,
+          1121
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1922,
+          9,
+          1124
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1942,
+          9,
+          1125
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1976,
+          9,
+          1126
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1913,
+          9,
+          1126
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1946,
+          9,
+          1129
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1968,
+          9,
+          1130
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1974,
+          9,
+          1132
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1938,
+          9,
+          1144
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1925,
+          9,
+          1147
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1916,
+          9,
+          1148
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1921,
+          9,
+          1151
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1969,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1962,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1955,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1948,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1941,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1934,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1927,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1920,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1974,
+          10,
+          1099
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1919,
+          10,
+          1100
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1974,
+          10,
+          1106
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1919,
+          10,
+          1107
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1971,
+          10,
+          1110
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1957,
+          10,
+          1110
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1950,
+          10,
+          1110
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1936,
+          10,
+          1110
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1929,
+          10,
+          1110
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1938,
+          10,
+          1112
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1917,
+          10,
+          1112
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1925,
+          10,
+          1113
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1962,
+          10,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1948,
+          10,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1927,
+          10,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1913,
+          10,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1977,
+          10,
+          1116
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1928,
+          10,
+          1116
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1908,
+          10,
+          1117
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1937,
+          10,
+          1118
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1982,
+          10,
+          1121
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1962,
+          10,
+          1122
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1934,
+          10,
+          1122
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1928,
+          10,
+          1123
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1908,
+          10,
+          1124
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1951,
+          10,
+          1125
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1982,
+          10,
+          1128
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1962,
+          10,
+          1129
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1934,
+          10,
+          1129
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1928,
+          10,
+          1130
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1908,
+          10,
+          1131
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1951,
+          10,
+          1132
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1925,
+          10,
+          1134
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1918,
+          10,
+          1134
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1911,
+          10,
+          1134
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1982,
+          10,
+          1135
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1962,
+          10,
+          1136
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1934,
+          10,
+          1136
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1951,
+          10,
+          1139
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1930,
+          10,
+          1139
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1923,
+          10,
+          1139
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1916,
+          10,
+          1139
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1980,
+          10,
+          1140
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1973,
+          10,
+          1140
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1966,
+          10,
+          1140
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1931,
+          10,
+          1140
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1951,
+          10,
+          1146
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1909,
+          10,
+          1146
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1932,
+          10,
+          1148
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1948,
+          10,
+          1150
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1941,
+          10,
+          1150
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1909,
+          10,
+          1153
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1931,
+          10,
+          1154
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1925,
+          10,
+          1155
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1918,
+          10,
+          1155
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1911,
+          10,
+          1155
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1947,
+          9,
+          1094
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1947,
+          10,
+          1094
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1946,
+          9,
+          1094
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1946,
+          10,
+          1094
+        ],
+        "numericId": 67,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "c9a76e78098e3013124f10d7659ee09efd7252ea103c0be902914b89200e6bcd",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "f3af9a466aa5aa63fe35690de44e900068e5beab982578b1b2dc6c00ba3838a9",
+      "manual14": "329a7108d15b436daf1d21172d86ab1721c312c14fac4766711c9719fb02e84f",
+      "pack5": "146c1e72e4ae3f8bb52e1490c0aed2fcf41c897f344f842c48a3ffe52e3d44b1",
+      "pack3": "cb1b80ea3b3732e9be30618ada186ec70d01bc50380d271d12d342e5f5a6977c",
+      "constructionFence": "5bd9c4f5520c96491f2fe3f227e34e4f9dd1962a8a221c9f8aba039a80eab56f"
+    }
+  },
+  "strictWarm": {
+    "schema": "mythwrought.bank-strict-exterior-supplement.v1",
+    "phase": "B-warm",
+    "planSha256": "c9271c16fbed39a875e15aed96f99e4bbc132c8b51f259b175062ade5a14cbf4",
+    "owners": [
+      "-120,68",
+      "-120,69",
+      "-120,70",
+      "-120,71",
+      "-120,72",
+      "-121,68",
+      "-121,69",
+      "-121,70",
+      "-121,71",
+      "-121,72",
+      "-122,68",
+      "-122,69",
+      "-122,70",
+      "-122,71",
+      "-123,68",
+      "-123,69",
+      "-123,70",
+      "-123,71",
+      "-124,68",
+      "-124,69",
+      "-124,70",
+      "-124,71"
+    ],
+    "covered": [
+      "-120,68",
+      "-120,69",
+      "-120,70",
+      "-120,71",
+      "-120,72",
+      "-121,68",
+      "-121,69",
+      "-121,70",
+      "-121,71",
+      "-121,72",
+      "-122,68",
+      "-122,69",
+      "-122,70",
+      "-122,71",
+      "-123,68",
+      "-123,69",
+      "-123,70",
+      "-123,71",
+      "-124,68",
+      "-124,69",
+      "-124,70",
+      "-124,71"
+    ],
+    "uncovered": [],
+    "captured": [
+      {
+        "label": "foreground-clear@-1984,7,1091/0.5",
+        "seat": [
+          -1984,
+          7,
+          1091
+        ],
+        "target": [
+          -1944.5,
+          11,
+          1125
+        ],
+        "angle": 3.998390650023373,
+        "gap": 4,
+        "visible": [
+          "-120,68",
+          "-120,69",
+          "-120,70",
+          "-120,71",
+          "-120,72",
+          "-121,68",
+          "-121,69",
+          "-121,70",
+          "-121,71",
+          "-121,72",
+          "-122,68",
+          "-122,69",
+          "-122,70",
+          "-122,71",
+          "-123,68",
+          "-123,69",
+          "-123,70",
+          "-123,71",
+          "-124,68",
+          "-124,69",
+          "-124,70",
+          "-124,71"
+        ],
+        "ineligible": [
+          "-120,68",
+          "-120,69",
+          "-120,70",
+          "-120,71",
+          "-120,72",
+          "-121,68",
+          "-121,69",
+          "-121,70",
+          "-121,71",
+          "-121,72",
+          "-122,71",
+          "-123,71",
+          "-124,71"
+        ],
+        "countable": [
+          "-122,68",
+          "-122,69",
+          "-122,70",
+          "-123,68",
+          "-123,69",
+          "-123,70",
+          "-124,68",
+          "-124,69",
+          "-124,70"
+        ],
+        "foreground": {
+          "face": "north",
+          "rays": [
+            {
+              "f": 0.15,
+              "h": 0.18,
+              "point": [
+                -1970.75,
+                8.44,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.43,
+              "point": [
+                -1970.75,
+                10.44,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.7,
+              "point": [
+                -1970.75,
+                12.6,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.9,
+              "point": [
+                -1970.75,
+                14.2,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.18,
+              "point": [
+                -1955.75,
+                8.44,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.43,
+              "point": [
+                -1955.75,
+                10.44,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.7,
+              "point": [
+                -1955.75,
+                12.6,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.9,
+              "point": [
+                -1955.75,
+                14.2,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.18,
+              "point": [
+                -1940.75,
+                8.44,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.43,
+              "point": [
+                -1940.75,
+                10.44,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.7,
+              "point": [
+                -1940.75,
+                12.6,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.9,
+              "point": [
+                -1940.75,
+                14.2,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.18,
+              "point": [
+                -1925.75,
+                8.44,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.43,
+              "point": [
+                -1925.75,
+                10.44,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.7,
+              "point": [
+                -1925.75,
+                12.6,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.9,
+              "point": [
+                -1925.75,
+                14.2,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.18,
+              "point": [
+                -1914.5,
+                8.44,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.43,
+              "point": [
+                -1914.5,
+                10.44,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.7,
+              "point": [
+                -1914.5,
+                12.6,
+                1094.3
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.9,
+              "point": [
+                -1914.5,
+                14.2,
+                1094.3
+              ],
+              "blocker": null
+            }
+          ],
+          "clear": 20,
+          "blocked": 0,
+          "total": 20
+        },
+        "sight": {
+          "hits": 30,
+          "blocked": 1,
+          "misses": 0,
+          "bins": 31,
+          "ratio": 0.967741935483871,
+          "occupancy": 0.3555534875227994,
+          "bounds": [
+            -0.6065771482041467,
+            0.8324583422970853,
+            -0.21940268420273154,
+            0.7689078609359605
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.6168900710584212,
+            0.8507903739333922,
+            -0.3109452107085406,
+            0.9065449376719961
+          ],
+          "behind": 0,
+          "corners": 114856
+        },
+        "priorFrame": 91,
+        "sustained": [
+          {
+            "frame": 180,
+            "camera": {
+              "eye": [
+                -1983.5,
+                8.551535642,
+                1091.5
+              ],
+              "forward": [
+                0.7577168388717639,
+                0.047405874021720605,
+                0.6508593359539511
+              ],
+              "right": [
+                -0.651591914527529,
+                0,
+                0.7585696915395114
+              ],
+              "up": [
+                -0.035960659233817534,
+                0.9988757095395987,
+                -0.030889284213663777
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -1983.5,
+              "z": 1091.5,
+              "feet": 7.0015356419999994,
+              "onGround": true,
+              "creative": false,
+              "seed": 2131249359
+            },
+            "yaw": 0.8611152027378004,
+            "pitch": 0.04742364800586898,
+            "wanted": [
+              "-124,68",
+              "-124,67",
+              "-125,68",
+              "-123,68",
+              "-124,69",
+              "-125,67",
+              "-123,67",
+              "-125,69",
+              "-123,69",
+              "-124,66",
+              "-126,68",
+              "-122,68",
+              "-124,70",
+              "-125,66",
+              "-123,66",
+              "-126,67",
+              "-122,67",
+              "-126,69",
+              "-122,69",
+              "-125,70",
+              "-123,70",
+              "-126,66",
+              "-122,66",
+              "-126,70",
+              "-122,70",
+              "-121,68",
+              "-120,68",
+              "-121,69",
+              "-120,69",
+              "-121,70",
+              "-120,70",
+              "-124,71",
+              "-123,71",
+              "-122,71",
+              "-121,71",
+              "-120,71",
+              "-121,72",
+              "-120,72"
+            ],
+            "resident": [
+              "-124,68",
+              "-124,67",
+              "-125,68",
+              "-123,68",
+              "-124,69",
+              "-125,67",
+              "-123,67",
+              "-125,69",
+              "-123,69",
+              "-124,66",
+              "-126,68",
+              "-122,68",
+              "-124,70",
+              "-125,66",
+              "-123,66",
+              "-126,67",
+              "-122,67",
+              "-126,69",
+              "-122,69",
+              "-125,70",
+              "-123,70",
+              "-126,66",
+              "-122,66",
+              "-126,70",
+              "-122,70",
+              "-121,68",
+              "-124,71",
+              "-121,69",
+              "-123,71",
+              "-121,70",
+              "-122,71",
+              "-120,68",
+              "-120,69",
+              "-121,71",
+              "-120,70",
+              "-120,71",
+              "-121,72",
+              "-120,72"
+            ],
+            "pending": [],
+            "drawn": [
+              "-124,68",
+              "-124,67",
+              "-125,68",
+              "-123,68",
+              "-124,69",
+              "-125,67",
+              "-123,67",
+              "-125,69",
+              "-123,69",
+              "-122,68",
+              "-124,70",
+              "-122,67",
+              "-122,69",
+              "-125,70",
+              "-123,70",
+              "-122,70",
+              "-121,68",
+              "-124,71",
+              "-121,69",
+              "-123,71",
+              "-121,70",
+              "-122,71",
+              "-120,68",
+              "-120,69",
+              "-121,71",
+              "-120,70",
+              "-120,71",
+              "-121,72",
+              "-120,72"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "-1961,9,1102/pack5:086/0/ledger-service",
+              "-1976,9,1126/pack5:087/0/curio-arcade"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 181,
+            "camera": {
+              "eye": [
+                -1983.5,
+                8.551535642,
+                1091.5
+              ],
+              "forward": [
+                0.7577168388717639,
+                0.047405874021720605,
+                0.6508593359539511
+              ],
+              "right": [
+                -0.651591914527529,
+                0,
+                0.7585696915395114
+              ],
+              "up": [
+                -0.035960659233817534,
+                0.9988757095395987,
+                -0.030889284213663777
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -1983.5,
+              "z": 1091.5,
+              "feet": 7.0015356419999994,
+              "onGround": true,
+              "creative": false,
+              "seed": 2131249359
+            },
+            "yaw": 0.8611152027378004,
+            "pitch": 0.04742364800586898,
+            "wanted": [
+              "-124,68",
+              "-124,67",
+              "-125,68",
+              "-123,68",
+              "-124,69",
+              "-125,67",
+              "-123,67",
+              "-125,69",
+              "-123,69",
+              "-124,66",
+              "-126,68",
+              "-122,68",
+              "-124,70",
+              "-125,66",
+              "-123,66",
+              "-126,67",
+              "-122,67",
+              "-126,69",
+              "-122,69",
+              "-125,70",
+              "-123,70",
+              "-126,66",
+              "-122,66",
+              "-126,70",
+              "-122,70",
+              "-121,68",
+              "-120,68",
+              "-121,69",
+              "-120,69",
+              "-121,70",
+              "-120,70",
+              "-124,71",
+              "-123,71",
+              "-122,71",
+              "-121,71",
+              "-120,71",
+              "-121,72",
+              "-120,72"
+            ],
+            "resident": [
+              "-124,68",
+              "-124,67",
+              "-125,68",
+              "-123,68",
+              "-124,69",
+              "-125,67",
+              "-123,67",
+              "-125,69",
+              "-123,69",
+              "-124,66",
+              "-126,68",
+              "-122,68",
+              "-124,70",
+              "-125,66",
+              "-123,66",
+              "-126,67",
+              "-122,67",
+              "-126,69",
+              "-122,69",
+              "-125,70",
+              "-123,70",
+              "-126,66",
+              "-122,66",
+              "-126,70",
+              "-122,70",
+              "-121,68",
+              "-124,71",
+              "-121,69",
+              "-123,71",
+              "-121,70",
+              "-122,71",
+              "-120,68",
+              "-120,69",
+              "-121,71",
+              "-120,70",
+              "-120,71",
+              "-121,72",
+              "-120,72"
+            ],
+            "pending": [],
+            "drawn": [
+              "-124,68",
+              "-124,67",
+              "-125,68",
+              "-123,68",
+              "-124,69",
+              "-125,67",
+              "-123,67",
+              "-125,69",
+              "-123,69",
+              "-122,68",
+              "-124,70",
+              "-122,67",
+              "-122,69",
+              "-125,70",
+              "-123,70",
+              "-122,70",
+              "-121,68",
+              "-124,71",
+              "-121,69",
+              "-123,71",
+              "-121,70",
+              "-122,71",
+              "-120,68",
+              "-120,69",
+              "-121,71",
+              "-120,70",
+              "-120,71",
+              "-121,72",
+              "-120,72"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "-1961,9,1102/pack5:086/0/ledger-service",
+              "-1976,9,1126/pack5:087/0/curio-arcade"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 182,
+            "camera": {
+              "eye": [
+                -1983.5,
+                8.551535642,
+                1091.5
+              ],
+              "forward": [
+                0.7577168388717639,
+                0.047405874021720605,
+                0.6508593359539511
+              ],
+              "right": [
+                -0.651591914527529,
+                0,
+                0.7585696915395114
+              ],
+              "up": [
+                -0.035960659233817534,
+                0.9988757095395987,
+                -0.030889284213663777
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -1983.5,
+              "z": 1091.5,
+              "feet": 7.0015356419999994,
+              "onGround": true,
+              "creative": false,
+              "seed": 2131249359
+            },
+            "yaw": 0.8611152027378004,
+            "pitch": 0.04742364800586898,
+            "wanted": [
+              "-124,68",
+              "-124,67",
+              "-125,68",
+              "-123,68",
+              "-124,69",
+              "-125,67",
+              "-123,67",
+              "-125,69",
+              "-123,69",
+              "-124,66",
+              "-126,68",
+              "-122,68",
+              "-124,70",
+              "-125,66",
+              "-123,66",
+              "-126,67",
+              "-122,67",
+              "-126,69",
+              "-122,69",
+              "-125,70",
+              "-123,70",
+              "-126,66",
+              "-122,66",
+              "-126,70",
+              "-122,70",
+              "-121,68",
+              "-120,68",
+              "-121,69",
+              "-120,69",
+              "-121,70",
+              "-120,70",
+              "-124,71",
+              "-123,71",
+              "-122,71",
+              "-121,71",
+              "-120,71",
+              "-121,72",
+              "-120,72"
+            ],
+            "resident": [
+              "-124,68",
+              "-124,67",
+              "-125,68",
+              "-123,68",
+              "-124,69",
+              "-125,67",
+              "-123,67",
+              "-125,69",
+              "-123,69",
+              "-124,66",
+              "-126,68",
+              "-122,68",
+              "-124,70",
+              "-125,66",
+              "-123,66",
+              "-126,67",
+              "-122,67",
+              "-126,69",
+              "-122,69",
+              "-125,70",
+              "-123,70",
+              "-126,66",
+              "-122,66",
+              "-126,70",
+              "-122,70",
+              "-121,68",
+              "-124,71",
+              "-121,69",
+              "-123,71",
+              "-121,70",
+              "-122,71",
+              "-120,68",
+              "-120,69",
+              "-121,71",
+              "-120,70",
+              "-120,71",
+              "-121,72",
+              "-120,72"
+            ],
+            "pending": [],
+            "drawn": [
+              "-124,68",
+              "-124,67",
+              "-125,68",
+              "-123,68",
+              "-124,69",
+              "-125,67",
+              "-123,67",
+              "-125,69",
+              "-123,69",
+              "-122,68",
+              "-124,70",
+              "-122,67",
+              "-122,69",
+              "-125,70",
+              "-123,70",
+              "-122,70",
+              "-121,68",
+              "-124,71",
+              "-121,69",
+              "-123,71",
+              "-121,70",
+              "-122,71",
+              "-120,68",
+              "-120,69",
+              "-121,71",
+              "-120,70",
+              "-120,71",
+              "-121,72",
+              "-120,72"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "-1961,9,1102/pack5:086/0/ledger-service",
+              "-1976,9,1126/pack5:087/0/curio-arcade"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 183,
+            "camera": {
+              "eye": [
+                -1983.5,
+                8.551535642,
+                1091.5
+              ],
+              "forward": [
+                0.7577168388717639,
+                0.047405874021720605,
+                0.6508593359539511
+              ],
+              "right": [
+                -0.651591914527529,
+                0,
+                0.7585696915395114
+              ],
+              "up": [
+                -0.035960659233817534,
+                0.9988757095395987,
+                -0.030889284213663777
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -1983.5,
+              "z": 1091.5,
+              "feet": 7.0015356419999994,
+              "onGround": true,
+              "creative": false,
+              "seed": 2131249359
+            },
+            "yaw": 0.8611152027378004,
+            "pitch": 0.04742364800586898,
+            "wanted": [
+              "-124,68",
+              "-124,67",
+              "-125,68",
+              "-123,68",
+              "-124,69",
+              "-125,67",
+              "-123,67",
+              "-125,69",
+              "-123,69",
+              "-124,66",
+              "-126,68",
+              "-122,68",
+              "-124,70",
+              "-125,66",
+              "-123,66",
+              "-126,67",
+              "-122,67",
+              "-126,69",
+              "-122,69",
+              "-125,70",
+              "-123,70",
+              "-126,66",
+              "-122,66",
+              "-126,70",
+              "-122,70",
+              "-121,68",
+              "-120,68",
+              "-121,69",
+              "-120,69",
+              "-121,70",
+              "-120,70",
+              "-124,71",
+              "-123,71",
+              "-122,71",
+              "-121,71",
+              "-120,71",
+              "-121,72",
+              "-120,72"
+            ],
+            "resident": [
+              "-124,68",
+              "-124,67",
+              "-125,68",
+              "-123,68",
+              "-124,69",
+              "-125,67",
+              "-123,67",
+              "-125,69",
+              "-123,69",
+              "-124,66",
+              "-126,68",
+              "-122,68",
+              "-124,70",
+              "-125,66",
+              "-123,66",
+              "-126,67",
+              "-122,67",
+              "-126,69",
+              "-122,69",
+              "-125,70",
+              "-123,70",
+              "-126,66",
+              "-122,66",
+              "-126,70",
+              "-122,70",
+              "-121,68",
+              "-124,71",
+              "-121,69",
+              "-123,71",
+              "-121,70",
+              "-122,71",
+              "-120,68",
+              "-120,69",
+              "-121,71",
+              "-120,70",
+              "-120,71",
+              "-121,72",
+              "-120,72"
+            ],
+            "pending": [],
+            "drawn": [
+              "-124,68",
+              "-124,67",
+              "-125,68",
+              "-123,68",
+              "-124,69",
+              "-125,67",
+              "-123,67",
+              "-125,69",
+              "-123,69",
+              "-122,68",
+              "-124,70",
+              "-122,67",
+              "-122,69",
+              "-125,70",
+              "-123,70",
+              "-122,70",
+              "-121,68",
+              "-124,71",
+              "-121,69",
+              "-123,71",
+              "-121,70",
+              "-122,71",
+              "-120,68",
+              "-120,69",
+              "-121,71",
+              "-120,70",
+              "-120,71",
+              "-121,72",
+              "-120,72"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "-1961,9,1102/pack5:086/0/ledger-service",
+              "-1976,9,1126/pack5:087/0/curio-arcade"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "frame": {
+          "frame": 183,
+          "camera": {
+            "eye": [
+              -1983.5,
+              8.551535642,
+              1091.5
+            ],
+            "forward": [
+              0.7577168388717639,
+              0.047405874021720605,
+              0.6508593359539511
+            ],
+            "right": [
+              -0.651591914527529,
+              0,
+              0.7585696915395114
+            ],
+            "up": [
+              -0.035960659233817534,
+              0.9988757095395987,
+              -0.030889284213663777
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": -1983.5,
+            "z": 1091.5,
+            "feet": 7.0015356419999994,
+            "onGround": true,
+            "creative": false,
+            "seed": 2131249359
+          },
+          "yaw": 0.8611152027378004,
+          "pitch": 0.04742364800586898,
+          "wanted": [
+            "-124,68",
+            "-124,67",
+            "-125,68",
+            "-123,68",
+            "-124,69",
+            "-125,67",
+            "-123,67",
+            "-125,69",
+            "-123,69",
+            "-124,66",
+            "-126,68",
+            "-122,68",
+            "-124,70",
+            "-125,66",
+            "-123,66",
+            "-126,67",
+            "-122,67",
+            "-126,69",
+            "-122,69",
+            "-125,70",
+            "-123,70",
+            "-126,66",
+            "-122,66",
+            "-126,70",
+            "-122,70",
+            "-121,68",
+            "-120,68",
+            "-121,69",
+            "-120,69",
+            "-121,70",
+            "-120,70",
+            "-124,71",
+            "-123,71",
+            "-122,71",
+            "-121,71",
+            "-120,71",
+            "-121,72",
+            "-120,72"
+          ],
+          "resident": [
+            "-124,68",
+            "-124,67",
+            "-125,68",
+            "-123,68",
+            "-124,69",
+            "-125,67",
+            "-123,67",
+            "-125,69",
+            "-123,69",
+            "-124,66",
+            "-126,68",
+            "-122,68",
+            "-124,70",
+            "-125,66",
+            "-123,66",
+            "-126,67",
+            "-122,67",
+            "-126,69",
+            "-122,69",
+            "-125,70",
+            "-123,70",
+            "-126,66",
+            "-122,66",
+            "-126,70",
+            "-122,70",
+            "-121,68",
+            "-124,71",
+            "-121,69",
+            "-123,71",
+            "-121,70",
+            "-122,71",
+            "-120,68",
+            "-120,69",
+            "-121,71",
+            "-120,70",
+            "-120,71",
+            "-121,72",
+            "-120,72"
+          ],
+          "pending": [],
+          "drawn": [
+            "-124,68",
+            "-124,67",
+            "-125,68",
+            "-123,68",
+            "-124,69",
+            "-125,67",
+            "-123,67",
+            "-125,69",
+            "-123,69",
+            "-122,68",
+            "-124,70",
+            "-122,67",
+            "-122,69",
+            "-125,70",
+            "-123,70",
+            "-122,70",
+            "-121,68",
+            "-124,71",
+            "-121,69",
+            "-123,71",
+            "-121,70",
+            "-122,71",
+            "-120,68",
+            "-120,69",
+            "-121,71",
+            "-120,70",
+            "-120,71",
+            "-121,72",
+            "-120,72"
+          ],
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [
+            "-1961,9,1102/pack5:086/0/ledger-service",
+            "-1976,9,1126/pack5:087/0/curio-arcade"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "-120,68",
+            "-120,69",
+            "-120,70",
+            "-120,71",
+            "-120,72",
+            "-121,68",
+            "-121,69",
+            "-121,70",
+            "-121,71",
+            "-121,72",
+            "-122,68",
+            "-122,69",
+            "-122,70",
+            "-122,71",
+            "-123,68",
+            "-123,69",
+            "-123,70",
+            "-123,71",
+            "-124,68",
+            "-124,69",
+            "-124,70",
+            "-124,71"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.00016426476542737156
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 183
+        },
+        "postFrame": {
+          "frame": 207,
+          "camera": {
+            "eye": [
+              -1983.5,
+              8.551535642,
+              1091.5
+            ],
+            "forward": [
+              0.7577168388717639,
+              0.047405874021720605,
+              0.6508593359539511
+            ],
+            "right": [
+              -0.651591914527529,
+              0,
+              0.7585696915395114
+            ],
+            "up": [
+              -0.035960659233817534,
+              0.9988757095395987,
+              -0.030889284213663777
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": -1983.5,
+            "z": 1091.5,
+            "feet": 7.0015356419999994,
+            "onGround": true,
+            "creative": false,
+            "seed": 2131249359
+          },
+          "yaw": 0.8611152027378004,
+          "pitch": 0.04742364800586898,
+          "wanted": [
+            "-124,68",
+            "-124,67",
+            "-125,68",
+            "-123,68",
+            "-124,69",
+            "-125,67",
+            "-123,67",
+            "-125,69",
+            "-123,69",
+            "-124,66",
+            "-126,68",
+            "-122,68",
+            "-124,70",
+            "-125,66",
+            "-123,66",
+            "-126,67",
+            "-122,67",
+            "-126,69",
+            "-122,69",
+            "-125,70",
+            "-123,70",
+            "-126,66",
+            "-122,66",
+            "-126,70",
+            "-122,70",
+            "-121,68",
+            "-120,68",
+            "-121,69",
+            "-120,69",
+            "-121,70",
+            "-120,70",
+            "-124,71",
+            "-123,71",
+            "-122,71",
+            "-121,71",
+            "-120,71",
+            "-121,72",
+            "-120,72"
+          ],
+          "resident": [
+            "-124,68",
+            "-124,67",
+            "-125,68",
+            "-123,68",
+            "-124,69",
+            "-125,67",
+            "-123,67",
+            "-125,69",
+            "-123,69",
+            "-124,66",
+            "-126,68",
+            "-122,68",
+            "-124,70",
+            "-125,66",
+            "-123,66",
+            "-126,67",
+            "-122,67",
+            "-126,69",
+            "-122,69",
+            "-125,70",
+            "-123,70",
+            "-126,66",
+            "-122,66",
+            "-126,70",
+            "-122,70",
+            "-121,68",
+            "-124,71",
+            "-121,69",
+            "-123,71",
+            "-121,70",
+            "-122,71",
+            "-120,68",
+            "-120,69",
+            "-121,71",
+            "-120,70",
+            "-120,71",
+            "-121,72",
+            "-120,72"
+          ],
+          "pending": [],
+          "drawn": [
+            "-124,68",
+            "-124,67",
+            "-125,68",
+            "-123,68",
+            "-124,69",
+            "-125,67",
+            "-123,67",
+            "-125,69",
+            "-123,69",
+            "-122,68",
+            "-124,70",
+            "-122,67",
+            "-122,69",
+            "-125,70",
+            "-123,70",
+            "-122,70",
+            "-121,68",
+            "-124,71",
+            "-121,69",
+            "-123,71",
+            "-121,70",
+            "-122,71",
+            "-120,68",
+            "-120,69",
+            "-121,71",
+            "-120,70",
+            "-120,71",
+            "-121,72",
+            "-120,72"
+          ],
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [
+            "-1961,9,1102/pack5:086/0/ledger-service",
+            "-1976,9,1126/pack5:087/0/curio-arcade"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "before": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 2.900800000000004,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": -1983.5,
+            "z": 1091.5,
+            "feet": 7.0015356419999994,
+            "yaw": 0.8611152027378004,
+            "seed": 2131249359,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "after": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 3.117400000000006,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": -1983.5,
+            "z": 1091.5,
+            "feet": 7.0015356419999994,
+            "yaw": 0.8611152027378004,
+            "seed": 2131249359,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "imageName": "B-warm-source-exterior-0.png",
+        "imageSha256": "a7fd945802f205e358a41d77b631a732a39c3446955212b3f6e26e49f2c184bb",
+        "preview": {
+          "verifiedWholeSource": true,
+          "budget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:2131249359:-3:1",
+              "seed": 2131249359,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:temperate:large:01",
+              "sourceVersion": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+              "origin": [
+                -1986,
+                7,
+                1090
+              ],
+              "turns": 0
+            },
+            "pairSha256": "116100d16a2cb1d2302cd749f6dae6ccbafdd1235f960897480dbb33454bf238",
+            "manifestSha256": "4fea3ac5937b7cb7667e4315965227c3c0a29ac15b09df73b2c79c4b7de2f5f5",
+            "sourceOwners": [
+              "-120,68",
+              "-120,69",
+              "-120,70",
+              "-120,71",
+              "-120,72",
+              "-121,68",
+              "-121,69",
+              "-121,70",
+              "-121,71",
+              "-121,72",
+              "-122,68",
+              "-122,69",
+              "-122,70",
+              "-122,71",
+              "-123,68",
+              "-123,69",
+              "-123,70",
+              "-123,71",
+              "-124,68",
+              "-124,69",
+              "-124,70",
+              "-124,71"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "-120,68",
+              "-120,69",
+              "-120,70",
+              "-120,71",
+              "-120,72",
+              "-121,68",
+              "-121,69",
+              "-121,70",
+              "-121,71",
+              "-121,72",
+              "-122,66",
+              "-122,67",
+              "-122,68",
+              "-122,69",
+              "-122,70",
+              "-122,71",
+              "-123,66",
+              "-123,67",
+              "-123,68",
+              "-123,69",
+              "-123,70",
+              "-123,71",
+              "-124,66",
+              "-124,67",
+              "-124,68",
+              "-124,69",
+              "-124,70",
+              "-124,71",
+              "-125,66",
+              "-125,67",
+              "-125,68",
+              "-125,69",
+              "-125,70",
+              "-126,66",
+              "-126,67",
+              "-126,68",
+              "-126,69",
+              "-126,70"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 62213184,
+            "budgetVerified": true,
+            "residentBytes": 62213184,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+            "residentOwners": 38
+          },
+          "afterBudget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:2131249359:-3:1",
+              "seed": 2131249359,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:temperate:large:01",
+              "sourceVersion": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+              "origin": [
+                -1986,
+                7,
+                1090
+              ],
+              "turns": 0
+            },
+            "pairSha256": "116100d16a2cb1d2302cd749f6dae6ccbafdd1235f960897480dbb33454bf238",
+            "manifestSha256": "4fea3ac5937b7cb7667e4315965227c3c0a29ac15b09df73b2c79c4b7de2f5f5",
+            "sourceOwners": [
+              "-120,68",
+              "-120,69",
+              "-120,70",
+              "-120,71",
+              "-120,72",
+              "-121,68",
+              "-121,69",
+              "-121,70",
+              "-121,71",
+              "-121,72",
+              "-122,68",
+              "-122,69",
+              "-122,70",
+              "-122,71",
+              "-123,68",
+              "-123,69",
+              "-123,70",
+              "-123,71",
+              "-124,68",
+              "-124,69",
+              "-124,70",
+              "-124,71"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "-120,68",
+              "-120,69",
+              "-120,70",
+              "-120,71",
+              "-120,72",
+              "-121,68",
+              "-121,69",
+              "-121,70",
+              "-121,71",
+              "-121,72",
+              "-122,66",
+              "-122,67",
+              "-122,68",
+              "-122,69",
+              "-122,70",
+              "-122,71",
+              "-123,66",
+              "-123,67",
+              "-123,68",
+              "-123,69",
+              "-123,70",
+              "-123,71",
+              "-124,66",
+              "-124,67",
+              "-124,68",
+              "-124,69",
+              "-124,70",
+              "-124,71",
+              "-125,66",
+              "-125,67",
+              "-125,68",
+              "-125,69",
+              "-125,70",
+              "-126,66",
+              "-126,67",
+              "-126,68",
+              "-126,69",
+              "-126,70"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 62213184,
+            "budgetVerified": true,
+            "residentBytes": 62213184,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+            "residentOwners": 38
+          },
+          "manifestRead": {
+            "reads": 1,
+            "serviceWorkerChecks": [],
+            "rejected": [],
+            "manifestSha256": "4fea3ac5937b7cb7667e4315965227c3c0a29ac15b09df73b2c79c4b7de2f5f5"
+          },
+          "offlineBeforeImage": true
+        }
+      },
+      {
+        "label": "foreground-clear@-1908,6,1167/0.58",
+        "seat": [
+          -1908,
+          6,
+          1167
+        ],
+        "target": [
+          -1944.5,
+          11.64,
+          1125
+        ],
+        "angle": 0.7139983303613167,
+        "gap": 15,
+        "visible": [
+          "-120,68",
+          "-120,69",
+          "-120,70",
+          "-120,71",
+          "-120,72",
+          "-121,68",
+          "-121,69",
+          "-121,70",
+          "-121,71",
+          "-121,72",
+          "-122,68",
+          "-122,69",
+          "-122,70",
+          "-122,71",
+          "-123,68",
+          "-123,69",
+          "-123,70",
+          "-123,71",
+          "-124,68",
+          "-124,69",
+          "-124,70",
+          "-124,71"
+        ],
+        "ineligible": [
+          "-120,68",
+          "-120,69",
+          "-121,68",
+          "-121,69",
+          "-122,68",
+          "-122,69",
+          "-123,68",
+          "-123,69",
+          "-123,70",
+          "-123,71",
+          "-124,68",
+          "-124,69",
+          "-124,70",
+          "-124,71"
+        ],
+        "countable": [
+          "-120,70",
+          "-120,71",
+          "-120,72",
+          "-121,70",
+          "-121,71",
+          "-121,72",
+          "-122,70",
+          "-122,71"
+        ],
+        "foreground": {
+          "face": "south",
+          "rays": [
+            {
+              "f": 0.15,
+              "h": 0.18,
+              "point": [
+                -1970.75,
+                8.44,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.43,
+              "point": [
+                -1970.75,
+                10.44,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.7,
+              "point": [
+                -1970.75,
+                12.6,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.9,
+              "point": [
+                -1970.75,
+                14.2,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.18,
+              "point": [
+                -1955.75,
+                8.44,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.43,
+              "point": [
+                -1955.75,
+                10.44,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.7,
+              "point": [
+                -1955.75,
+                12.6,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.9,
+              "point": [
+                -1955.75,
+                14.2,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.18,
+              "point": [
+                -1940.75,
+                8.44,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.43,
+              "point": [
+                -1940.75,
+                10.44,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.7,
+              "point": [
+                -1940.75,
+                12.6,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.9,
+              "point": [
+                -1940.75,
+                14.2,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.18,
+              "point": [
+                -1925.75,
+                8.44,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.43,
+              "point": [
+                -1925.75,
+                10.44,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.7,
+              "point": [
+                -1925.75,
+                12.6,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.9,
+              "point": [
+                -1925.75,
+                14.2,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.18,
+              "point": [
+                -1914.5,
+                8.44,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.43,
+              "point": [
+                -1914.5,
+                10.44,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.7,
+              "point": [
+                -1914.5,
+                12.6,
+                1155.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.9,
+              "point": [
+                -1914.5,
+                14.2,
+                1155.7
+              ],
+              "blocker": null
+            }
+          ],
+          "clear": 20,
+          "blocked": 0,
+          "total": 20
+        },
+        "sight": {
+          "hits": 24,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 24,
+          "ratio": 1,
+          "occupancy": 0.2620916063394348,
+          "bounds": [
+            -0.4287529137258781,
+            0.6759047864808515,
+            -0.10821327022321173,
+            0.8408286141193718
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.43723368307164756,
+            0.6982359166302555,
+            -0.1861195561694478,
+            0.9793097004683861
+          ],
+          "behind": 0,
+          "corners": 114856
+        },
+        "priorFrame": 227,
+        "sustained": [
+          {
+            "frame": 319,
+            "camera": {
+              "eye": [
+                -1907.5,
+                7.551535642000002,
+                1167.5
+              ],
+              "forward": [
+                -0.6549035289060905,
+                0.07221638913342839,
+                -0.7522540534732124
+              ],
+              "right": [
+                0.7542233397559243,
+                0,
+                -0.6566179663757455
+              ],
+              "up": [
+                0.047418578571791235,
+                0.9973889878781143,
+                0.0544672861973278
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -1907.5,
+              "z": 1167.5,
+              "feet": 6.001535642000002,
+              "onGround": true,
+              "creative": false,
+              "seed": 2131249359
+            },
+            "yaw": -2.425266822356431,
+            "pitch": 0.07227930747302831,
+            "wanted": [
+              "-120,72",
+              "-120,71",
+              "-121,72",
+              "-119,72",
+              "-120,73",
+              "-121,71",
+              "-119,71",
+              "-121,73",
+              "-119,73",
+              "-120,70",
+              "-122,72",
+              "-118,72",
+              "-120,74",
+              "-121,70",
+              "-119,70",
+              "-122,71",
+              "-118,71",
+              "-122,73",
+              "-118,73",
+              "-121,74",
+              "-119,74",
+              "-122,70",
+              "-118,70",
+              "-122,74",
+              "-118,74",
+              "-124,68",
+              "-123,68",
+              "-122,68",
+              "-121,68",
+              "-120,68",
+              "-124,69",
+              "-123,69",
+              "-122,69",
+              "-121,69",
+              "-120,69",
+              "-124,70",
+              "-123,70",
+              "-124,71",
+              "-123,71"
+            ],
+            "resident": [
+              "-122,70",
+              "-120,72",
+              "-120,71",
+              "-121,72",
+              "-119,72",
+              "-120,73",
+              "-121,71",
+              "-119,71",
+              "-121,73",
+              "-119,73",
+              "-120,70",
+              "-122,72",
+              "-118,72",
+              "-120,74",
+              "-121,70",
+              "-119,70",
+              "-122,71",
+              "-118,71",
+              "-122,73",
+              "-118,73",
+              "-121,74",
+              "-119,74",
+              "-118,70",
+              "-122,74",
+              "-118,74",
+              "-120,69",
+              "-121,69",
+              "-123,71",
+              "-122,69",
+              "-123,70",
+              "-120,68",
+              "-121,68",
+              "-124,71",
+              "-123,69",
+              "-122,68",
+              "-124,70",
+              "-123,68",
+              "-124,69",
+              "-124,68"
+            ],
+            "pending": [],
+            "drawn": [
+              "-122,70",
+              "-120,72",
+              "-120,71",
+              "-121,72",
+              "-119,72",
+              "-120,73",
+              "-121,71",
+              "-119,71",
+              "-121,73",
+              "-119,73",
+              "-120,70",
+              "-122,72",
+              "-121,70",
+              "-119,70",
+              "-122,71",
+              "-122,73",
+              "-120,69",
+              "-121,69",
+              "-123,71",
+              "-122,69",
+              "-123,70",
+              "-120,68",
+              "-121,68",
+              "-124,71",
+              "-123,69",
+              "-122,68",
+              "-124,70",
+              "-123,68",
+              "-124,69",
+              "-124,68"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "-1916,9,1148/pack5:087/0/curio-arcade",
+              "-1913,9,1126/pack5:087/0/curio-arcade",
+              "-1922,9,1124/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 320,
+            "camera": {
+              "eye": [
+                -1907.5,
+                7.551535642000002,
+                1167.5
+              ],
+              "forward": [
+                -0.6549035289060905,
+                0.07221638913342839,
+                -0.7522540534732124
+              ],
+              "right": [
+                0.7542233397559243,
+                0,
+                -0.6566179663757455
+              ],
+              "up": [
+                0.047418578571791235,
+                0.9973889878781143,
+                0.0544672861973278
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -1907.5,
+              "z": 1167.5,
+              "feet": 6.001535642000002,
+              "onGround": true,
+              "creative": false,
+              "seed": 2131249359
+            },
+            "yaw": -2.425266822356431,
+            "pitch": 0.07227930747302831,
+            "wanted": [
+              "-120,72",
+              "-120,71",
+              "-121,72",
+              "-119,72",
+              "-120,73",
+              "-121,71",
+              "-119,71",
+              "-121,73",
+              "-119,73",
+              "-120,70",
+              "-122,72",
+              "-118,72",
+              "-120,74",
+              "-121,70",
+              "-119,70",
+              "-122,71",
+              "-118,71",
+              "-122,73",
+              "-118,73",
+              "-121,74",
+              "-119,74",
+              "-122,70",
+              "-118,70",
+              "-122,74",
+              "-118,74",
+              "-124,68",
+              "-123,68",
+              "-122,68",
+              "-121,68",
+              "-120,68",
+              "-124,69",
+              "-123,69",
+              "-122,69",
+              "-121,69",
+              "-120,69",
+              "-124,70",
+              "-123,70",
+              "-124,71",
+              "-123,71"
+            ],
+            "resident": [
+              "-122,70",
+              "-120,72",
+              "-120,71",
+              "-121,72",
+              "-119,72",
+              "-120,73",
+              "-121,71",
+              "-119,71",
+              "-121,73",
+              "-119,73",
+              "-120,70",
+              "-122,72",
+              "-118,72",
+              "-120,74",
+              "-121,70",
+              "-119,70",
+              "-122,71",
+              "-118,71",
+              "-122,73",
+              "-118,73",
+              "-121,74",
+              "-119,74",
+              "-118,70",
+              "-122,74",
+              "-118,74",
+              "-120,69",
+              "-121,69",
+              "-123,71",
+              "-122,69",
+              "-123,70",
+              "-120,68",
+              "-121,68",
+              "-124,71",
+              "-123,69",
+              "-122,68",
+              "-124,70",
+              "-123,68",
+              "-124,69",
+              "-124,68"
+            ],
+            "pending": [],
+            "drawn": [
+              "-122,70",
+              "-120,72",
+              "-120,71",
+              "-121,72",
+              "-119,72",
+              "-120,73",
+              "-121,71",
+              "-119,71",
+              "-121,73",
+              "-119,73",
+              "-120,70",
+              "-122,72",
+              "-121,70",
+              "-119,70",
+              "-122,71",
+              "-122,73",
+              "-120,69",
+              "-121,69",
+              "-123,71",
+              "-122,69",
+              "-123,70",
+              "-120,68",
+              "-121,68",
+              "-124,71",
+              "-123,69",
+              "-122,68",
+              "-124,70",
+              "-123,68",
+              "-124,69",
+              "-124,68"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "-1916,9,1148/pack5:087/0/curio-arcade",
+              "-1913,9,1126/pack5:087/0/curio-arcade",
+              "-1922,9,1124/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 321,
+            "camera": {
+              "eye": [
+                -1907.5,
+                7.551535642000002,
+                1167.5
+              ],
+              "forward": [
+                -0.6549035289060905,
+                0.07221638913342839,
+                -0.7522540534732124
+              ],
+              "right": [
+                0.7542233397559243,
+                0,
+                -0.6566179663757455
+              ],
+              "up": [
+                0.047418578571791235,
+                0.9973889878781143,
+                0.0544672861973278
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -1907.5,
+              "z": 1167.5,
+              "feet": 6.001535642000002,
+              "onGround": true,
+              "creative": false,
+              "seed": 2131249359
+            },
+            "yaw": -2.425266822356431,
+            "pitch": 0.07227930747302831,
+            "wanted": [
+              "-120,72",
+              "-120,71",
+              "-121,72",
+              "-119,72",
+              "-120,73",
+              "-121,71",
+              "-119,71",
+              "-121,73",
+              "-119,73",
+              "-120,70",
+              "-122,72",
+              "-118,72",
+              "-120,74",
+              "-121,70",
+              "-119,70",
+              "-122,71",
+              "-118,71",
+              "-122,73",
+              "-118,73",
+              "-121,74",
+              "-119,74",
+              "-122,70",
+              "-118,70",
+              "-122,74",
+              "-118,74",
+              "-124,68",
+              "-123,68",
+              "-122,68",
+              "-121,68",
+              "-120,68",
+              "-124,69",
+              "-123,69",
+              "-122,69",
+              "-121,69",
+              "-120,69",
+              "-124,70",
+              "-123,70",
+              "-124,71",
+              "-123,71"
+            ],
+            "resident": [
+              "-122,70",
+              "-120,72",
+              "-120,71",
+              "-121,72",
+              "-119,72",
+              "-120,73",
+              "-121,71",
+              "-119,71",
+              "-121,73",
+              "-119,73",
+              "-120,70",
+              "-122,72",
+              "-118,72",
+              "-120,74",
+              "-121,70",
+              "-119,70",
+              "-122,71",
+              "-118,71",
+              "-122,73",
+              "-118,73",
+              "-121,74",
+              "-119,74",
+              "-118,70",
+              "-122,74",
+              "-118,74",
+              "-120,69",
+              "-121,69",
+              "-123,71",
+              "-122,69",
+              "-123,70",
+              "-120,68",
+              "-121,68",
+              "-124,71",
+              "-123,69",
+              "-122,68",
+              "-124,70",
+              "-123,68",
+              "-124,69",
+              "-124,68"
+            ],
+            "pending": [],
+            "drawn": [
+              "-122,70",
+              "-120,72",
+              "-120,71",
+              "-121,72",
+              "-119,72",
+              "-120,73",
+              "-121,71",
+              "-119,71",
+              "-121,73",
+              "-119,73",
+              "-120,70",
+              "-122,72",
+              "-121,70",
+              "-119,70",
+              "-122,71",
+              "-122,73",
+              "-120,69",
+              "-121,69",
+              "-123,71",
+              "-122,69",
+              "-123,70",
+              "-120,68",
+              "-121,68",
+              "-124,71",
+              "-123,69",
+              "-122,68",
+              "-124,70",
+              "-123,68",
+              "-124,69",
+              "-124,68"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "-1916,9,1148/pack5:087/0/curio-arcade",
+              "-1913,9,1126/pack5:087/0/curio-arcade",
+              "-1922,9,1124/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 322,
+            "camera": {
+              "eye": [
+                -1907.5,
+                7.551535642000002,
+                1167.5
+              ],
+              "forward": [
+                -0.6549035289060905,
+                0.07221638913342839,
+                -0.7522540534732124
+              ],
+              "right": [
+                0.7542233397559243,
+                0,
+                -0.6566179663757455
+              ],
+              "up": [
+                0.047418578571791235,
+                0.9973889878781143,
+                0.0544672861973278
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -1907.5,
+              "z": 1167.5,
+              "feet": 6.001535642000002,
+              "onGround": true,
+              "creative": false,
+              "seed": 2131249359
+            },
+            "yaw": -2.425266822356431,
+            "pitch": 0.07227930747302831,
+            "wanted": [
+              "-120,72",
+              "-120,71",
+              "-121,72",
+              "-119,72",
+              "-120,73",
+              "-121,71",
+              "-119,71",
+              "-121,73",
+              "-119,73",
+              "-120,70",
+              "-122,72",
+              "-118,72",
+              "-120,74",
+              "-121,70",
+              "-119,70",
+              "-122,71",
+              "-118,71",
+              "-122,73",
+              "-118,73",
+              "-121,74",
+              "-119,74",
+              "-122,70",
+              "-118,70",
+              "-122,74",
+              "-118,74",
+              "-124,68",
+              "-123,68",
+              "-122,68",
+              "-121,68",
+              "-120,68",
+              "-124,69",
+              "-123,69",
+              "-122,69",
+              "-121,69",
+              "-120,69",
+              "-124,70",
+              "-123,70",
+              "-124,71",
+              "-123,71"
+            ],
+            "resident": [
+              "-122,70",
+              "-120,72",
+              "-120,71",
+              "-121,72",
+              "-119,72",
+              "-120,73",
+              "-121,71",
+              "-119,71",
+              "-121,73",
+              "-119,73",
+              "-120,70",
+              "-122,72",
+              "-118,72",
+              "-120,74",
+              "-121,70",
+              "-119,70",
+              "-122,71",
+              "-118,71",
+              "-122,73",
+              "-118,73",
+              "-121,74",
+              "-119,74",
+              "-118,70",
+              "-122,74",
+              "-118,74",
+              "-120,69",
+              "-121,69",
+              "-123,71",
+              "-122,69",
+              "-123,70",
+              "-120,68",
+              "-121,68",
+              "-124,71",
+              "-123,69",
+              "-122,68",
+              "-124,70",
+              "-123,68",
+              "-124,69",
+              "-124,68"
+            ],
+            "pending": [],
+            "drawn": [
+              "-122,70",
+              "-120,72",
+              "-120,71",
+              "-121,72",
+              "-119,72",
+              "-120,73",
+              "-121,71",
+              "-119,71",
+              "-121,73",
+              "-119,73",
+              "-120,70",
+              "-122,72",
+              "-121,70",
+              "-119,70",
+              "-122,71",
+              "-122,73",
+              "-120,69",
+              "-121,69",
+              "-123,71",
+              "-122,69",
+              "-123,70",
+              "-120,68",
+              "-121,68",
+              "-124,71",
+              "-123,69",
+              "-122,68",
+              "-124,70",
+              "-123,68",
+              "-124,69",
+              "-124,68"
+            ],
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "-1916,9,1148/pack5:087/0/curio-arcade",
+              "-1913,9,1126/pack5:087/0/curio-arcade",
+              "-1922,9,1124/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "frame": {
+          "frame": 322,
+          "camera": {
+            "eye": [
+              -1907.5,
+              7.551535642000002,
+              1167.5
+            ],
+            "forward": [
+              -0.6549035289060905,
+              0.07221638913342839,
+              -0.7522540534732124
+            ],
+            "right": [
+              0.7542233397559243,
+              0,
+              -0.6566179663757455
+            ],
+            "up": [
+              0.047418578571791235,
+              0.9973889878781143,
+              0.0544672861973278
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": -1907.5,
+            "z": 1167.5,
+            "feet": 6.001535642000002,
+            "onGround": true,
+            "creative": false,
+            "seed": 2131249359
+          },
+          "yaw": -2.425266822356431,
+          "pitch": 0.07227930747302831,
+          "wanted": [
+            "-120,72",
+            "-120,71",
+            "-121,72",
+            "-119,72",
+            "-120,73",
+            "-121,71",
+            "-119,71",
+            "-121,73",
+            "-119,73",
+            "-120,70",
+            "-122,72",
+            "-118,72",
+            "-120,74",
+            "-121,70",
+            "-119,70",
+            "-122,71",
+            "-118,71",
+            "-122,73",
+            "-118,73",
+            "-121,74",
+            "-119,74",
+            "-122,70",
+            "-118,70",
+            "-122,74",
+            "-118,74",
+            "-124,68",
+            "-123,68",
+            "-122,68",
+            "-121,68",
+            "-120,68",
+            "-124,69",
+            "-123,69",
+            "-122,69",
+            "-121,69",
+            "-120,69",
+            "-124,70",
+            "-123,70",
+            "-124,71",
+            "-123,71"
+          ],
+          "resident": [
+            "-122,70",
+            "-120,72",
+            "-120,71",
+            "-121,72",
+            "-119,72",
+            "-120,73",
+            "-121,71",
+            "-119,71",
+            "-121,73",
+            "-119,73",
+            "-120,70",
+            "-122,72",
+            "-118,72",
+            "-120,74",
+            "-121,70",
+            "-119,70",
+            "-122,71",
+            "-118,71",
+            "-122,73",
+            "-118,73",
+            "-121,74",
+            "-119,74",
+            "-118,70",
+            "-122,74",
+            "-118,74",
+            "-120,69",
+            "-121,69",
+            "-123,71",
+            "-122,69",
+            "-123,70",
+            "-120,68",
+            "-121,68",
+            "-124,71",
+            "-123,69",
+            "-122,68",
+            "-124,70",
+            "-123,68",
+            "-124,69",
+            "-124,68"
+          ],
+          "pending": [],
+          "drawn": [
+            "-122,70",
+            "-120,72",
+            "-120,71",
+            "-121,72",
+            "-119,72",
+            "-120,73",
+            "-121,71",
+            "-119,71",
+            "-121,73",
+            "-119,73",
+            "-120,70",
+            "-122,72",
+            "-121,70",
+            "-119,70",
+            "-122,71",
+            "-122,73",
+            "-120,69",
+            "-121,69",
+            "-123,71",
+            "-122,69",
+            "-123,70",
+            "-120,68",
+            "-121,68",
+            "-124,71",
+            "-123,69",
+            "-122,68",
+            "-124,70",
+            "-123,68",
+            "-124,69",
+            "-124,68"
+          ],
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [
+            "-1916,9,1148/pack5:087/0/curio-arcade",
+            "-1913,9,1126/pack5:087/0/curio-arcade",
+            "-1922,9,1124/pack5:086/0/ledger-service"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "-120,68",
+            "-120,69",
+            "-120,70",
+            "-120,71",
+            "-120,72",
+            "-121,68",
+            "-121,69",
+            "-121,70",
+            "-121,71",
+            "-121,72",
+            "-122,68",
+            "-122,69",
+            "-122,70",
+            "-122,71",
+            "-123,68",
+            "-123,69",
+            "-123,70",
+            "-123,71",
+            "-124,68",
+            "-124,69",
+            "-124,70",
+            "-124,71"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 4.440892098500626e-16,
+            "pitch": 0.00014942714437310434
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 322
+        },
+        "postFrame": {
+          "frame": 345,
+          "camera": {
+            "eye": [
+              -1907.5,
+              7.551535642000002,
+              1167.5
+            ],
+            "forward": [
+              -0.6549035289060905,
+              0.07221638913342839,
+              -0.7522540534732124
+            ],
+            "right": [
+              0.7542233397559243,
+              0,
+              -0.6566179663757455
+            ],
+            "up": [
+              0.047418578571791235,
+              0.9973889878781143,
+              0.0544672861973278
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": -1907.5,
+            "z": 1167.5,
+            "feet": 6.001535642000002,
+            "onGround": true,
+            "creative": false,
+            "seed": 2131249359
+          },
+          "yaw": -2.425266822356431,
+          "pitch": 0.07227930747302831,
+          "wanted": [
+            "-120,72",
+            "-120,71",
+            "-121,72",
+            "-119,72",
+            "-120,73",
+            "-121,71",
+            "-119,71",
+            "-121,73",
+            "-119,73",
+            "-120,70",
+            "-122,72",
+            "-118,72",
+            "-120,74",
+            "-121,70",
+            "-119,70",
+            "-122,71",
+            "-118,71",
+            "-122,73",
+            "-118,73",
+            "-121,74",
+            "-119,74",
+            "-122,70",
+            "-118,70",
+            "-122,74",
+            "-118,74",
+            "-124,68",
+            "-123,68",
+            "-122,68",
+            "-121,68",
+            "-120,68",
+            "-124,69",
+            "-123,69",
+            "-122,69",
+            "-121,69",
+            "-120,69",
+            "-124,70",
+            "-123,70",
+            "-124,71",
+            "-123,71"
+          ],
+          "resident": [
+            "-122,70",
+            "-120,72",
+            "-120,71",
+            "-121,72",
+            "-119,72",
+            "-120,73",
+            "-121,71",
+            "-119,71",
+            "-121,73",
+            "-119,73",
+            "-120,70",
+            "-122,72",
+            "-118,72",
+            "-120,74",
+            "-121,70",
+            "-119,70",
+            "-122,71",
+            "-118,71",
+            "-122,73",
+            "-118,73",
+            "-121,74",
+            "-119,74",
+            "-118,70",
+            "-122,74",
+            "-118,74",
+            "-120,69",
+            "-121,69",
+            "-123,71",
+            "-122,69",
+            "-123,70",
+            "-120,68",
+            "-121,68",
+            "-124,71",
+            "-123,69",
+            "-122,68",
+            "-124,70",
+            "-123,68",
+            "-124,69",
+            "-124,68"
+          ],
+          "pending": [],
+          "drawn": [
+            "-122,70",
+            "-120,72",
+            "-120,71",
+            "-121,72",
+            "-119,72",
+            "-120,73",
+            "-121,71",
+            "-119,71",
+            "-121,73",
+            "-119,73",
+            "-120,70",
+            "-122,72",
+            "-121,70",
+            "-119,70",
+            "-122,71",
+            "-122,73",
+            "-120,69",
+            "-121,69",
+            "-123,71",
+            "-122,69",
+            "-123,70",
+            "-120,68",
+            "-121,68",
+            "-124,71",
+            "-123,69",
+            "-122,68",
+            "-124,70",
+            "-123,68",
+            "-124,69",
+            "-124,68"
+          ],
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [
+            "-1916,9,1148/pack5:087/0/curio-arcade",
+            "-1913,9,1126/pack5:087/0/curio-arcade",
+            "-1922,9,1124/pack5:086/0/ledger-service"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "before": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 5.893000000000018,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": -1907.5,
+            "z": 1167.5,
+            "feet": 6.001535642000002,
+            "yaw": -2.425266822356431,
+            "seed": 2131249359,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "after": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 6.092900000000021,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": -1907.5,
+            "z": 1167.5,
+            "feet": 6.001535642000002,
+            "yaw": -2.425266822356431,
+            "seed": 2131249359,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "imageName": "B-warm-source-exterior-1.png",
+        "imageSha256": "3170faffe13ac6bc917e812e4489834c6a47ab6724fdc85106759abc492e3d1a",
+        "preview": {
+          "verifiedWholeSource": true,
+          "budget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:2131249359:-3:1",
+              "seed": 2131249359,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:temperate:large:01",
+              "sourceVersion": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+              "origin": [
+                -1986,
+                7,
+                1090
+              ],
+              "turns": 0
+            },
+            "pairSha256": "116100d16a2cb1d2302cd749f6dae6ccbafdd1235f960897480dbb33454bf238",
+            "manifestSha256": "4fea3ac5937b7cb7667e4315965227c3c0a29ac15b09df73b2c79c4b7de2f5f5",
+            "sourceOwners": [
+              "-120,68",
+              "-120,69",
+              "-120,70",
+              "-120,71",
+              "-120,72",
+              "-121,68",
+              "-121,69",
+              "-121,70",
+              "-121,71",
+              "-121,72",
+              "-122,68",
+              "-122,69",
+              "-122,70",
+              "-122,71",
+              "-123,68",
+              "-123,69",
+              "-123,70",
+              "-123,71",
+              "-124,68",
+              "-124,69",
+              "-124,70",
+              "-124,71"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "-118,70",
+              "-118,71",
+              "-118,72",
+              "-118,73",
+              "-118,74",
+              "-119,70",
+              "-119,71",
+              "-119,72",
+              "-119,73",
+              "-119,74",
+              "-120,68",
+              "-120,69",
+              "-120,70",
+              "-120,71",
+              "-120,72",
+              "-120,73",
+              "-120,74",
+              "-121,68",
+              "-121,69",
+              "-121,70",
+              "-121,71",
+              "-121,72",
+              "-121,73",
+              "-121,74",
+              "-122,68",
+              "-122,69",
+              "-122,70",
+              "-122,71",
+              "-122,72",
+              "-122,73",
+              "-122,74",
+              "-123,68",
+              "-123,69",
+              "-123,70",
+              "-123,71",
+              "-124,68",
+              "-124,69",
+              "-124,70",
+              "-124,71"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 62472600,
+            "budgetVerified": true,
+            "residentBytes": 62472600,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+            "residentOwners": 39
+          },
+          "afterBudget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:2131249359:-3:1",
+              "seed": 2131249359,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:temperate:large:01",
+              "sourceVersion": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+              "origin": [
+                -1986,
+                7,
+                1090
+              ],
+              "turns": 0
+            },
+            "pairSha256": "116100d16a2cb1d2302cd749f6dae6ccbafdd1235f960897480dbb33454bf238",
+            "manifestSha256": "4fea3ac5937b7cb7667e4315965227c3c0a29ac15b09df73b2c79c4b7de2f5f5",
+            "sourceOwners": [
+              "-120,68",
+              "-120,69",
+              "-120,70",
+              "-120,71",
+              "-120,72",
+              "-121,68",
+              "-121,69",
+              "-121,70",
+              "-121,71",
+              "-121,72",
+              "-122,68",
+              "-122,69",
+              "-122,70",
+              "-122,71",
+              "-123,68",
+              "-123,69",
+              "-123,70",
+              "-123,71",
+              "-124,68",
+              "-124,69",
+              "-124,70",
+              "-124,71"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "-118,70",
+              "-118,71",
+              "-118,72",
+              "-118,73",
+              "-118,74",
+              "-119,70",
+              "-119,71",
+              "-119,72",
+              "-119,73",
+              "-119,74",
+              "-120,68",
+              "-120,69",
+              "-120,70",
+              "-120,71",
+              "-120,72",
+              "-120,73",
+              "-120,74",
+              "-121,68",
+              "-121,69",
+              "-121,70",
+              "-121,71",
+              "-121,72",
+              "-121,73",
+              "-121,74",
+              "-122,68",
+              "-122,69",
+              "-122,70",
+              "-122,71",
+              "-122,72",
+              "-122,73",
+              "-122,74",
+              "-123,68",
+              "-123,69",
+              "-123,70",
+              "-123,71",
+              "-124,68",
+              "-124,69",
+              "-124,70",
+              "-124,71"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 62472600,
+            "budgetVerified": true,
+            "residentBytes": 62472600,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+            "residentOwners": 39
+          },
+          "manifestRead": {
+            "reads": 1,
+            "serviceWorkerChecks": [],
+            "rejected": [],
+            "manifestSha256": "4fea3ac5937b7cb7667e4315965227c3c0a29ac15b09df73b2c79c4b7de2f5f5"
+          },
+          "offlineBeforeImage": true
+        }
+      }
+    ],
+    "optionalTargetedSkipped": 2,
+    "healths": [
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 0.2348999999999996,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 0.5,
+          "z": 0.5,
+          "feet": 9,
+          "yaw": 3.141592653589793,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 0.32160000000000033,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": -1983.5,
+          "z": 1091.5,
+          "feet": 7.0015356419999994,
+          "yaw": 0.8611152027378004,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 2.900800000000004,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": -1983.5,
+          "z": 1091.5,
+          "feet": 7.0015356419999994,
+          "yaw": 0.8611152027378004,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 3.117400000000006,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": -1983.5,
+          "z": 1091.5,
+          "feet": 7.0015356419999994,
+          "yaw": 0.8611152027378004,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 3.1342000000000056,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": -1983.5,
+          "z": 1091.5,
+          "feet": 7.0015356419999994,
+          "yaw": 0.8611152027378004,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 3.2376000000000036,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": -1907.5,
+          "z": 1167.5,
+          "feet": 6.001535642000002,
+          "yaw": -2.425266822356431,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 5.893000000000018,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": -1907.5,
+          "z": 1167.5,
+          "feet": 6.001535642000002,
+          "yaw": -2.425266822356431,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 6.092900000000021,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": -1907.5,
+          "z": 1167.5,
+          "feet": 6.001535642000002,
+          "yaw": -2.425266822356431,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      }
+    ],
+    "imageReviewPending": true,
+    "verified": false,
+    "admitted": false
+  },
+  "exterior": {
+    "target": [
+      -1944,
+      11.3,
+      1093
+    ],
+    "witness": {
+      "frame": 425,
+      "consecutive": 4,
+      "pose": {
+        "x": -1943.5,
+        "z": 1075.5,
+        "feet": 4.0015356419999994,
+        "yaw": 0,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "-124,68",
+        "-123,68",
+        "-122,68",
+        "-121,68",
+        "-120,68",
+        "-124,69",
+        "-123,69",
+        "-122,69",
+        "-121,69",
+        "-120,69"
+      ],
+      "drawn": [
+        "-122,67",
+        "-122,66",
+        "-123,67",
+        "-121,67",
+        "-122,68",
+        "-123,68",
+        "-121,68",
+        "-120,67",
+        "-122,69",
+        "-124,68",
+        "-120,68",
+        "-123,69",
+        "-121,69",
+        "-124,69",
+        "-120,69"
+      ],
+      "faults": []
+    },
+    "sha256": "30b6cc1b787faa648c6af4ad1134c44474758bf50537c8116b667cb13ec1d38e"
+  },
+  "recordsVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:2131249359:-3:1:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-counter",
+      "restored": false,
+      "actor": {
+        "id": "mob-z8w2j3-1",
+        "position": [
+          -1960.3801288366215,
+          9,
+          1101.5000000000002
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-3_1_bank-counter",
+      "label": "Bank Counter",
+      "sourceRevision": 0,
+      "point": [
+        -1961,
+        9,
+        1103
+      ]
+    },
+    "pose": {
+      "x": -1960.5,
+      "z": 1103.5,
+      "feet": 9.001535642,
+      "yaw": 0,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "started": 1,
+  "shortWalk": {
+    "completed": [
+      {
+        "point": [
+          -1921.5,
+          9,
+          1125.5
+        ],
+        "reached": {
+          "x": -1921.3611807831426,
+          "z": 1125.5,
+          "feet": 9.001535642000002,
+          "yaw": -1.5707963267948966,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "councilVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:2131249359:-3:1:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-ledger",
+      "restored": false,
+      "actor": {
+        "id": "mob-z8w2j3-1",
+        "position": [
+          -1921.3982282935128,
+          9,
+          1123.4884756900392
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-3_1_bank-ledger",
+      "label": "Bank Ledger",
+      "sourceRevision": 0,
+      "point": [
+        -1922,
+        9,
+        1125
+      ]
+    },
+    "pose": {
+      "x": -1921.3663001478503,
+      "z": 1125.5,
+      "feet": 9.001535642000002,
+      "yaw": -1.5707963267948966,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "interior": {
+    "target": [
+      -1922,
+      9,
+      1124
+    ],
+    "witness": {
+      "frame": 6775,
+      "consecutive": 4,
+      "pose": {
+        "x": -1921.3663001478503,
+        "z": 1125.5,
+        "feet": 9.001535642000002,
+        "yaw": -3.0086810218581155,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "-123,68",
+        "-122,68",
+        "-121,68",
+        "-120,68",
+        "-123,69",
+        "-122,69",
+        "-121,69",
+        "-120,69",
+        "-123,70",
+        "-122,70",
+        "-121,70",
+        "-120,70",
+        "-123,71",
+        "-122,71",
+        "-121,71",
+        "-120,71",
+        "-121,72",
+        "-120,72"
+      ],
+      "drawn": [
+        "-122,68",
+        "-123,68",
+        "-121,68",
+        "-122,69",
+        "-123,69",
+        "-121,69",
+        "-122,70",
+        "-121,70",
+        "-120,70",
+        "-120,69",
+        "-120,68",
+        "-119,69",
+        "-119,68"
+      ],
+      "faults": []
+    },
+    "sha256": "bfacda4df18f0f601411e40337ffc58d81325487802a79abf2a2209092168299"
+  },
+  "returnVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:2131249359:-3:1:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-counter",
+      "restored": false,
+      "actor": {
+        "id": "mob-z8w2j3-1",
+        "position": [
+          -1960.3801288366215,
+          9,
+          1101.5000000000002
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-3_1_bank-counter",
+      "label": "Bank Counter",
+      "sourceRevision": 0,
+      "point": [
+        -1961,
+        9,
+        1103
+      ]
+    },
+    "pose": {
+      "x": -1960.5,
+      "z": 1103.5,
+      "feet": 9.001535641999993,
+      "yaw": 0,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "journalSha256": "a1799cc4c912e11ff373b8be8ce75df599a7995970206c0a2435293f70dd88d8",
+  "journalReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:accept",
+        "attemptId": "discovery:quest:bank-ledger-2131249359--3-1",
+        "expectedRevision": 0,
+        "sourceRevision": "0",
+        "evidence": "{\"id\":\"civ_-3_1_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":0,\"point\":[-1961,9,1103]}"
+      },
+      "claim": "discovery:quest:bank-ledger-2131249359--3-1",
+      "outcome": "{\"lesson\":\"discovery:quest:bank-ledger-2131249359--3-1\",\"visit\":{\"id\":\"civ_-3_1_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":0,\"point\":[-1961,9,1103]},\"source\":\"adventure:quest:accept\"}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:civic:register",
+        "attemptId": "civ_-3_1_bank-ledger",
+        "expectedRevision": 1,
+        "sourceRevision": "1",
+        "evidence": "{\"id\":\"civ_-3_1_bank-ledger\",\"label\":\"Bank Ledger\",\"sourceRevision\":1,\"point\":[-1922,9,1125]}"
+      },
+      "claim": "civ_-3_1_bank-ledger",
+      "outcome": "{\"lesson\":\"discovery:quest:bank-ledger-2131249359--3-1\",\"visit\":{\"id\":\"civ_-3_1_bank-ledger\",\"label\":\"Bank Ledger\",\"sourceRevision\":1,\"point\":[-1922,9,1125]},\"source\":\"adventure:civic:register\"}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:complete",
+        "attemptId": "discovery:quest:bank-ledger-2131249359--3-1:complete",
+        "expectedRevision": 2,
+        "sourceRevision": "2",
+        "evidence": "{\"id\":\"civ_-3_1_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":2,\"point\":[-1961,9,1103]}"
+      },
+      "claim": "discovery:quest:bank-ledger-2131249359--3-1:complete",
+      "outcome": "{\"lesson\":\"discovery:quest:bank-ledger-2131249359--3-1\",\"visit\":{\"id\":\"civ_-3_1_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":2,\"point\":[-1961,9,1103]},\"source\":\"adventure:quest:complete\"}"
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "receipt": {
+      "placementSha256": "3977e3b78b67924258ab55c895ca442578a015c2d5ebaf5d7f5fcc161cb46497",
+      "pavedStageSha256": "d32bfa4813359be6c069d2c5f3dfc3681252960c448bf4a883bfa9a8f33174a1",
+      "plots": [
+        {
+          "canonicalId": "r2:bank:temperate:large:01",
+          "sourceVersion": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+          "origin": [
+            -1986,
+            7,
+            1090
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -1947,
+          9,
+          1100
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1961,
+          9,
+          1102
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1931,
+          9,
+          1102
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1919,
+          9,
+          1121
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1922,
+          9,
+          1124
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1942,
+          9,
+          1125
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1976,
+          9,
+          1126
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1913,
+          9,
+          1126
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1946,
+          9,
+          1129
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1968,
+          9,
+          1130
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1974,
+          9,
+          1132
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1938,
+          9,
+          1144
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1925,
+          9,
+          1147
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1916,
+          9,
+          1148
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1921,
+          9,
+          1151
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1969,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1962,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1955,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1948,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1941,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1934,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1927,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1920,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1974,
+          10,
+          1099
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1919,
+          10,
+          1100
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1974,
+          10,
+          1106
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1919,
+          10,
+          1107
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1971,
+          10,
+          1110
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1957,
+          10,
+          1110
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1950,
+          10,
+          1110
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1936,
+          10,
+          1110
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1929,
+          10,
+          1110
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1938,
+          10,
+          1112
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1917,
+          10,
+          1112
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1925,
+          10,
+          1113
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1962,
+          10,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1948,
+          10,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1927,
+          10,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1913,
+          10,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1977,
+          10,
+          1116
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1928,
+          10,
+          1116
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1908,
+          10,
+          1117
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1937,
+          10,
+          1118
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1982,
+          10,
+          1121
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1962,
+          10,
+          1122
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1934,
+          10,
+          1122
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1928,
+          10,
+          1123
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1908,
+          10,
+          1124
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1951,
+          10,
+          1125
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1982,
+          10,
+          1128
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1962,
+          10,
+          1129
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1934,
+          10,
+          1129
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1928,
+          10,
+          1130
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1908,
+          10,
+          1131
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1951,
+          10,
+          1132
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1925,
+          10,
+          1134
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1918,
+          10,
+          1134
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1911,
+          10,
+          1134
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1982,
+          10,
+          1135
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1962,
+          10,
+          1136
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1934,
+          10,
+          1136
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1951,
+          10,
+          1139
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1930,
+          10,
+          1139
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1923,
+          10,
+          1139
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1916,
+          10,
+          1139
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1980,
+          10,
+          1140
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1973,
+          10,
+          1140
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1966,
+          10,
+          1140
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1931,
+          10,
+          1140
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1951,
+          10,
+          1146
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1909,
+          10,
+          1146
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1932,
+          10,
+          1148
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1948,
+          10,
+          1150
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1941,
+          10,
+          1150
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1909,
+          10,
+          1153
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1931,
+          10,
+          1154
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1925,
+          10,
+          1155
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1918,
+          10,
+          1155
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1911,
+          10,
+          1155
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1947,
+          9,
+          1094
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1947,
+          10,
+          1094
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1946,
+          9,
+          1094
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1946,
+          10,
+          1094
+        ],
+        "numericId": 67,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "c9a76e78098e3013124f10d7659ee09efd7252ea103c0be902914b89200e6bcd",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "f3af9a466aa5aa63fe35690de44e900068e5beab982578b1b2dc6c00ba3838a9",
+      "manual14": "329a7108d15b436daf1d21172d86ab1721c312c14fac4766711c9719fb02e84f",
+      "pack5": "146c1e72e4ae3f8bb52e1490c0aed2fcf41c897f344f842c48a3ffe52e3d44b1",
+      "pack3": "cb1b80ea3b3732e9be30618ada186ec70d01bc50380d271d12d342e5f5a6977c",
+      "constructionFence": "5bd9c4f5520c96491f2fe3f227e34e4f9dd1962a8a221c9f8aba039a80eab56f"
+    }
+  },
+  "workdaySha256": "8db42094eb165a2daa1d03d036d0177bc749731fa8f90c3443480d78ac1110d3",
+  "movement": {
+    "shift": 1,
+    "waypoint": 62,
+    "wait": 0.16666666666666666,
+    "position": [
+      -1960.3801288366215,
+      9,
+      1101.5000000000002
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldWorkdaySha256": "8db42094eb165a2daa1d03d036d0177bc749731fa8f90c3443480d78ac1110d3",
+  "cold": {
+    "receipt": {
+      "placementSha256": "3977e3b78b67924258ab55c895ca442578a015c2d5ebaf5d7f5fcc161cb46497",
+      "pavedStageSha256": "d32bfa4813359be6c069d2c5f3dfc3681252960c448bf4a883bfa9a8f33174a1",
+      "plots": [
+        {
+          "canonicalId": "r2:bank:temperate:large:01",
+          "sourceVersion": "736f067e5c8d34006a15f38d22e51383156bc5b07ad17d019d609983bf8128bb",
+          "origin": [
+            -1986,
+            7,
+            1090
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -1947,
+          9,
+          1100
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1961,
+          9,
+          1102
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1931,
+          9,
+          1102
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1919,
+          9,
+          1121
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1922,
+          9,
+          1124
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1942,
+          9,
+          1125
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1976,
+          9,
+          1126
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1913,
+          9,
+          1126
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1946,
+          9,
+          1129
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1968,
+          9,
+          1130
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1974,
+          9,
+          1132
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1938,
+          9,
+          1144
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1925,
+          9,
+          1147
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1916,
+          9,
+          1148
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1921,
+          9,
+          1151
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1969,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1962,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1955,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1948,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1941,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1934,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1927,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1920,
+          10,
+          1094
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1974,
+          10,
+          1099
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1919,
+          10,
+          1100
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1974,
+          10,
+          1106
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1919,
+          10,
+          1107
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1971,
+          10,
+          1110
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1957,
+          10,
+          1110
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1950,
+          10,
+          1110
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1936,
+          10,
+          1110
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1929,
+          10,
+          1110
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1938,
+          10,
+          1112
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1917,
+          10,
+          1112
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1925,
+          10,
+          1113
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1962,
+          10,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1948,
+          10,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1927,
+          10,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1913,
+          10,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1977,
+          10,
+          1116
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1928,
+          10,
+          1116
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1908,
+          10,
+          1117
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1937,
+          10,
+          1118
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1982,
+          10,
+          1121
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1962,
+          10,
+          1122
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1934,
+          10,
+          1122
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1928,
+          10,
+          1123
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1908,
+          10,
+          1124
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1951,
+          10,
+          1125
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1982,
+          10,
+          1128
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1962,
+          10,
+          1129
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1934,
+          10,
+          1129
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1928,
+          10,
+          1130
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1908,
+          10,
+          1131
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1951,
+          10,
+          1132
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1925,
+          10,
+          1134
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1918,
+          10,
+          1134
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1911,
+          10,
+          1134
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1982,
+          10,
+          1135
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1962,
+          10,
+          1136
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1934,
+          10,
+          1136
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1951,
+          10,
+          1139
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1930,
+          10,
+          1139
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1923,
+          10,
+          1139
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1916,
+          10,
+          1139
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1980,
+          10,
+          1140
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1973,
+          10,
+          1140
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1966,
+          10,
+          1140
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1931,
+          10,
+          1140
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1951,
+          10,
+          1146
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1909,
+          10,
+          1146
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1932,
+          10,
+          1148
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1948,
+          10,
+          1150
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1941,
+          10,
+          1150
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1909,
+          10,
+          1153
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1931,
+          10,
+          1154
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1925,
+          10,
+          1155
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1918,
+          10,
+          1155
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1911,
+          10,
+          1155
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1947,
+          9,
+          1094
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1947,
+          10,
+          1094
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1946,
+          9,
+          1094
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1946,
+          10,
+          1094
+        ],
+        "numericId": 67,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "c9a76e78098e3013124f10d7659ee09efd7252ea103c0be902914b89200e6bcd",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "f3af9a466aa5aa63fe35690de44e900068e5beab982578b1b2dc6c00ba3838a9",
+      "manual14": "329a7108d15b436daf1d21172d86ab1721c312c14fac4766711c9719fb02e84f",
+      "pack5": "146c1e72e4ae3f8bb52e1490c0aed2fcf41c897f344f842c48a3ffe52e3d44b1",
+      "pack3": "cb1b80ea3b3732e9be30618ada186ec70d01bc50380d271d12d342e5f5a6977c",
+      "constructionFence": "5bd9c4f5520c96491f2fe3f227e34e4f9dd1962a8a221c9f8aba039a80eab56f"
+    }
+  },
+  "coldJournalSha256": "a1799cc4c912e11ff373b8be8ce75df599a7995970206c0a2435293f70dd88d8",
+  "coldExterior": {
+    "target": [
+      -1944,
+      11.3,
+      1093
+    ],
+    "witness": {
+      "frame": 133,
+      "consecutive": 4,
+      "pose": {
+        "x": -1943.5,
+        "z": 1075.5,
+        "feet": 4.001469247,
+        "yaw": 0,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "-124,68",
+        "-123,68",
+        "-122,68",
+        "-121,68",
+        "-120,68",
+        "-124,69",
+        "-123,69",
+        "-122,69",
+        "-121,69",
+        "-120,69"
+      ],
+      "drawn": [
+        "-122,67",
+        "-122,66",
+        "-123,67",
+        "-121,67",
+        "-122,68",
+        "-123,68",
+        "-121,68",
+        "-120,67",
+        "-122,69",
+        "-124,68",
+        "-120,68",
+        "-123,69",
+        "-121,69",
+        "-124,69",
+        "-120,69"
+      ],
+      "faults": []
+    },
+    "sha256": "15e8c744e30e3821c4eb756cc9eeadbf6348bae6131b651260d22e92e5616b09"
+  },
+  "coldClerk": {
+    "clerk": {
+      "id": "civ:surface-v1:2131249359:-3:1:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-counter",
+      "restored": true,
+      "actor": {
+        "id": "mob-z8w2j3-2",
+        "position": [
+          -1960.3801288366215,
+          9,
+          1101.5000000000002
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-3_1_bank-counter",
+      "label": "Bank Counter",
+      "sourceRevision": 0,
+      "point": [
+        -1961,
+        9,
+        1103
+      ]
+    },
+    "pose": {
+      "x": -1960.5,
+      "z": 1103.5,
+      "feet": 9.001469247000001,
+      "yaw": 0,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "clerkView": {
+    "target": [
+      -1961,
+      9,
+      1101
+    ],
+    "witness": {
+      "frame": 167,
+      "consecutive": 4,
+      "pose": {
+        "x": -1960.5,
+        "z": 1103.5,
+        "feet": 9.001469247000001,
+        "yaw": 3.141592653589793,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "-124,68",
+        "-123,68",
+        "-122,68",
+        "-121,68",
+        "-124,69",
+        "-123,69",
+        "-122,69",
+        "-121,69",
+        "-124,70",
+        "-123,70",
+        "-122,70",
+        "-121,70"
+      ],
+      "drawn": [
+        "-122,67",
+        "-122,66",
+        "-123,67",
+        "-121,67",
+        "-122,68",
+        "-123,66",
+        "-121,66",
+        "-123,68",
+        "-121,68",
+        "-124,67",
+        "-122,69",
+        "-124,66",
+        "-124,68",
+        "-123,69",
+        "-125,68",
+        "-125,67",
+        "-125,66"
+      ],
+      "faults": []
+    },
+    "sha256": "b249a2d248b0e106233d5ab14ad735e6cab717c99a0c20e93357297b47252e3a"
+  },
+  "graphics": {
+    "glError": 0,
+    "contextLost": false
+  },
+  "coldAuditSha256": "8ef44cc0e35a5517e5524e3cdd3715d254576d08b5ea098fb9f3fae3cb2e0990"
+}
