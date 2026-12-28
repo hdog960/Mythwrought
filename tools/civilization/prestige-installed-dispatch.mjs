@@ -10,6 +10,7 @@ import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {assertCatalogSecondSiteTicket} from './prestige-catalog-second-site-dispatch.mjs';
 import {checkStageDependencies} from './prestige-stage-deps.mjs';
+import {checkPrestigeOutputTarget} from './prestige-output-parent.mjs';
 import {assertSealedStageShell} from '../../scripts/ci/build-stage-cache-manifest.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 export function planInstalledDispatch({stage,runner,runnerSha256,manifestSha256,dynamicDependencies={}}) {
@@ -52,10 +53,10 @@ export function preflightPrestigeProfileRoot(){
 }
 
 export function preflightInstalledDispatch(config){
- const profile=preflightPrestigeProfileRoot();
+ const profile=preflightPrestigeProfileRoot(); const outputTarget=config.outputTarget===undefined?null:checkPrestigeOutputTarget(config.outputTarget);
  const p=planInstalledDispatch(config);
  const dep=checkStageDependencies({stage:p.stage,consumers:p.consumers,modules:config.modules,chromium:config.chromium,playwright:config.playwright});
- return {...p,profile,dependencies:dep,ready:true};
+ return {...p,profile,...(outputTarget&&{outputTarget}),dependencies:dep,ready:true};
 }
 export const d3d11InstalledFlags='--enable-gpu --use-gl=angle --use-angle=d3d11 --disable-software-rasterizer --disable-crash-reporter';
 export function installedDispatchEnvironment(config,dependencies,parent=process.env){
@@ -64,7 +65,7 @@ export function installedDispatchEnvironment(config,dependencies,parent=process.
  if(config.rendererProfile==='windows-d3d11'){assert(process.platform==='win32','D3D11 profile requires Windows');env.CHROMIUM_ARGS=d3d11InstalledFlags;}
  return env;
 }
-export function runInstalledDispatch(config,args=[],historicalTicket){ if(config.dispatchPurpose==='catalog-second-site')assertCatalogSecondSiteTicket(historicalTicket,config);else assert(config.dispatchPurpose===undefined||config.dispatchPurpose==='fresh-first-site','Unknown installed dispatch purpose'); const p=preflightInstalledDispatch(config);assert(Array.isArray(args)&&args.every(v=>typeof v==='string'),'Provide exact runner arguments');const env=installedDispatchEnvironment(config,p.dependencies);
+export function runInstalledDispatch(config,args=[],historicalTicket){ if(config.dispatchPurpose==='catalog-second-site')assertCatalogSecondSiteTicket(historicalTicket,config);else assert(config.dispatchPurpose===undefined||config.dispatchPurpose==='fresh-first-site','Unknown installed dispatch purpose'); const p=preflightInstalledDispatch(config);assert(Array.isArray(args)&&args.every(v=>typeof v==='string'),'Provide exact runner arguments');if(p.outputTarget){assert.equal(path.resolve(args[p.outputTarget.argumentIndex]??''),p.outputTarget.path,'Runner output argument differs from checked target');checkPrestigeOutputTarget(config.outputTarget);}const env=installedDispatchEnvironment(config,p.dependencies);
  // Pass the checked absolute parent across the stage cwd change. Never rewrite global TEMP or TMP.
  env.MW_PRESTIGE_PROFILE_ROOT=p.profile.root;
  const result=spawnSync(process.execPath,[path.join(p.stage,p.runner),...args],{cwd:p.stage,env,stdio:'inherit'});if(result.error)throw result.error;return{...p,exitCode:result.status};}
