@@ -278,6 +278,20 @@ export function isPrestigeOrdinaryCaveStoneShelf(world,at,{reservedAt,knownEmpty
       !protectedTerrainAt(world,base,at,'fill',true,true);
   }catch{return false;}
 }
+// A retained pad cap is not a cut/fill target. Ordinary, source-proven ore may
+// bear the pad exactly as stone below it, but no named or edited ore is admitted.
+export function isVerifiedOrdinaryHillOreBearing(world,at,{reservedAt,knownEmptyOwners=[]}={}){
+  if(!validCell(at)||typeof reservedAt!=='function')return false;
+  const base=world?.base??world,readers=world&&readOwners(world,knownEmptyOwners);
+  if(!readers||base?.generationProfile?.generator!=='mythwrought-world-ascension-v120')return false;
+  try{
+    return world.get(...at)===BLOCK.ORE&&baseBlock(...at,base.seed)===BLOCK.ORE&&
+      base.naturalAndLandmarkBlock(...at)===BLOCK.ORE&&
+      !placedSourceAt(world,base,readers,at,reservedAt)&&
+      !protectedTerrainAt(world,base,at,'observe')&&
+      collides(world,at[0]+.5,at[1]+.99,at[2]+.5);
+  }catch{return false;}
+}
 export function inspectTerrainPreparationCell(world, at, action, options) {
   return inspectNaturalCell(world, at, action, options, isOrdinarySolid);
 }
