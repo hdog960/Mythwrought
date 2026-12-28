@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261228-alpha-mountain-academy-661';
-const ASSET_RELEASE='20261228-alpha-mountain-academy-661';
+const CACHE_NAME=CACHE_PREFIX+'20261228-alpha-mountain-research-662';
+const ASSET_RELEASE='20261228-alpha-mountain-research-662';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68.json.gz",
   "./assets/civilization/ordinary-desert-production/services/025c51fdbe9e158c25198f82e66b3f96b2126b0d9cc227e30b282fd586e91209.json.gz",
@@ -18,6 +18,8 @@ const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/69ed7bfbd915209fda4370702878da7d313f274ae65c1a697794533c8d215dbd.json.gz",
   "./assets/civilization/ordinary-desert-production/services/b353c390bd007ccf333d40b8174a2955c8aa8f0978d011fe57bc3ff35116c839.json.gz",
   "./src/civilization/prestige-whole-source-preview.mjs",
+  "./src/civilization/prestige-preview-offline-manifest.mjs",
+  "./src/civilization/prestige-institution-preview-support.mjs",
   "./assets/civilization/ordinary-desert-production/services/5c635adecb096c991de41478f2f5a1bcd3319ea2cbf11659c7c5649998455745.json.gz",
   "./assets/civilization/ordinary-desert-production/services/f8510738e6ca38e4b89ec3c287f39dcc4e942ced5d53233fe8870e7055ce39a3.json.gz",
   "./assets/civilization/ordinary-desert-production/services/0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374.json.gz",
@@ -1101,6 +1103,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/alpha-building-scope.mjs",
   "./assets/civilization/alpha-1515-scope.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/4eb081f316484c52434a9eae45271c606c965016fe4832b202c0b0bdd2667a0f.json.gz",
   "./assets/civilization/ordinary-desert-production/services/8893a652a6500a7c7dbf746a82e74932c3e07e68a18db3d75ab09843a3de815e.json.gz",
   "./assets/civilization/ordinary-desert-production/services/625e5a8beb0b9991e53330a5ec06c85788532bbce04756d0d1145c2beff6aee5.json.gz",
   "./assets/civilization/ordinary-desert-production/services/d7c5f42f58a49586838a3c48d032fdf16d616687157c0cd4781fed353524ee6d.json.gz",

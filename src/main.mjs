@@ -1,3 +1,4 @@
+import{readPrivateOfflinePreviewManifest}from'./civilization/prestige-preview-offline-manifest.mjs';
 import {openWholeSourcePreview,previewSelection,previewResidentBudget,previewSourceStatus,revokeWholeSourcePreview} from './civilization/prestige-whole-source-preview.mjs';
 import {qualificationEcologyStatus,prestigeQualificationMarker} from './civilization/prestige-qualification-ecology.mjs';
 import { createOrdinaryCitizenFrameClock } from './civilization/ordinary-citizen-frame-clock.mjs';
@@ -7211,7 +7212,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(c.water)visibleIslandExtras.push({x:c.x,z:c.z,section:c.section,
           waterBuffer:c.water.buffer,waterCount:c.water.count,waterVisualBounds:c.water.bounds,indexedWater:c.water});
       }
-      if(civDrawKeys)civVisualWitnessFrame={frame,camera:veilreachCamera,pose:{x:player.x,z:player.z,feet:player.feet,onGround:player.onGround,creative:g2Active()},yaw:player.yaw,pitch:renderPitch,wanted:[...wanted],resident:[...chunks.keys(),...nearbyIslandTerrain.entries.keys()],pending:[...pending.keys()],drawn:[...civDrawKeys],transparentDrawn:[],transparentDrawFaults:[],normalStockHeightSelection:!wholePreview&&normalStockHeightSelection?structuredClone(normalStockHeightSelection):null};
+      if(civDrawKeys)civVisualWitnessFrame={frame,camera:veilreachCamera,pose:{x:player.x,z:player.z,feet:player.feet,onGround:player.onGround,creative:g2Active(),seed:world.seed},yaw:player.yaw,pitch:renderPitch,wanted:[...wanted],resident:[...chunks.keys(),...nearbyIslandTerrain.entries.keys()],pending:[...pending.keys()],drawn:[...civDrawKeys],transparentDrawn:[],transparentDrawFaults:[],normalStockHeightSelection:!wholePreview&&normalStockHeightSelection?structuredClone(normalStockHeightSelection):null};
       if(nearbyIslandStats.owners)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
       if(loopback){
         canvas.dataset.veilreachVisibleOwners=visibleIslandOwners.join(';');
@@ -9343,12 +9344,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       async beginWholeSourcePreview(request){
         if(wholePreview||!currentPrestigeQualification().active||!alphaPreview||!loopback||graphicsLost||g2Active())throw Error('Private preview scope required');
         const heldWorld=world,qualification=currentPrestigeQualification(),{catalog}=await readOrdinaryProduction();
-        const manifestResponse=await fetch('./nonblock-stage-assets.json',{cache:'no-store'});if(!manifestResponse.ok)throw Error('Preview manifest unavailable');
-        const manifestBytes=await manifestResponse.arrayBuffer(),manifestSha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',manifestBytes)),x=>x.toString(16).padStart(2,'0')).join('');if(manifestSha256!==request.manifestSha256)throw Error('Preview manifest mismatch');
+        let manifestBytes,offlineManifestProof;
+        if(request.offlineManifest===true){const cached=await readPrivateOfflinePreviewManifest(request,{origin:location.origin,cacheStorage:caches,online:navigator.onLine,qualification});manifestBytes=cached.bytes;offlineManifestProof=cached.proof;}
+        else{const manifestResponse=await fetch('./nonblock-stage-assets.json',{cache:'no-store'});if(!manifestResponse.ok)throw Error('Preview manifest unavailable');manifestBytes=await manifestResponse.arrayBuffer();}
+        const manifestSha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',manifestBytes)),x=>x.toString(16).padStart(2,'0')).join('');if(manifestSha256!==request.manifestSha256)throw Error('Preview manifest mismatch');
         if(world!==heldWorld)throw Error('Preview source changed');
         const grant=await openWholeSourcePreview({request:{...request,classification:settlementClassForSite(qualification.site)},world:heldWorld,catalog,qualification,readQualification:currentPrestigeQualification,readHealth:()=>mobSession?.status()?.health,readFaults:()=>[...gpuRetry.faults.keys(),...(graphicsLost?['graphics-lost']:[])]});
         if(world!==heldWorld){revokeWholeSourcePreview(grant);throw Error('Preview world changed');}
-        wholePreview=grant;wholePreviewFailure=null;wholePreviewStock=new Set(wanted);lastStreamingCenter='';return previewSourceStatus(grant);
+        wholePreview=grant;wholePreviewFailure=null;wholePreviewStock=new Set(wanted);lastStreamingCenter='';return {...previewSourceStatus(grant),...(offlineManifestProof&&{offlineManifestProof})};
       },
       wholeSourcePreviewStatus(){if(!wholePreview)return {active:false,failure:wholePreviewFailure};try{return {active:true,...previewSourceStatus(wholePreview,player,world),...(previewSourceStatus(wholePreview).allowed.length?previewResidentBudget(wholePreview,previewRows()):{measured:false,budgetVerified:false,pendingSelection:true})};}catch(e){stopWholePreview(e.message);return {active:false,failure:wholePreviewFailure};}},
       endWholeSourcePreview(){stopWholePreview();},

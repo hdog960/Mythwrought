@@ -1,0 +1,110 @@
+{
+  "earliestPromptUtc": "2026-12-28T02:55:01.954Z",
+  "firstNativeSeconds": 31.9786,
+  "attempts": [
+    {
+      "attempt": "actual-research-B1317",
+      "sha256": "0b0212bee01c0933b2a0fed1af5b7707c9973e4bf060a16347df90a57925a285",
+      "measuredMilestones": {
+        "installed": 15058,
+        "warm": 29332,
+        "exterior": 33208,
+        "occupancy": 33852,
+        "interior": 37213,
+        "rooms": 77148,
+        "returned": 81156,
+        "saved": 82884,
+        "groundedColdHall": 96040,
+        "cold": 97089
+      },
+      "actualLaunch": "2026-12-28T03:05:03.701Z",
+      "qualified": true,
+      "refusal": null
+    },
+    {
+      "attempt": "actual-research-A1317-visual",
+      "sha256": "1766188430b68c8715177def7f89442e7f87464480372254042174a91284bc05",
+      "measuredMilestones": {
+        "installed": 12258,
+        "warm": 21891,
+        "exterior": 26855,
+        "visual-only-complete": 27382
+      },
+      "actualLaunch": "2026-12-28T03:10:27.986Z",
+      "qualified": true,
+      "refusal": null
+    },
+    {
+      "attempt": "actual-research-whole-B-1317",
+      "sha256": "846f49b79c2988017263e7c3704386bc89e5c1f900f00a548415324cbbbd8112",
+      "measuredMilestones": {
+        "installed": 18160,
+        "warm": 31467
+      },
+      "actualLaunch": "2026-12-28T03:23:34.127Z",
+      "qualified": false,
+      "refusal": "AssertionError [ERR_ASSERTION]: Actual stock health, lease or graphics refusal\n    at sample (file:///D:/MW-PIXEL-CATALOG-1309/research-whole-stage1317/tests/helpers/civ-institution-whole-recovery.mjs:6:244)\n    at async captureInstitutionRecovery (file:///D:/MW-PIXEL-CATALOG-1309/research-whole-stage1317/tests/helpers/civ-institution-whole-recovery.mjs:9:3)\n    at async file:///D:/MW-PIXEL-CATALOG-1309/research-whole-stage1317/tests/civ-institution-whole-recovery-DOT.mjs:373:22"
+    },
+    {
+      "attempt": "actual-research-whole-B-1317-v5",
+      "sha256": "fdfd87ff23d2a72303f91197b5a3878a3a4c1da4ce4fd56f6f419134829b09ff",
+      "measuredMilestones": {
+        "installed": 15512,
+        "warm": 29161
+      },
+      "actualLaunch": "2026-12-28T03:31:08.936Z",
+      "qualified": false,
+      "refusal": "page.evaluate: TypeError: Failed to fetch\n    at Object.beginWholeSourcePreview (http://127.0.0.1:54132/src/main.mjs?mw-cache-install=mythwrought-m5-shell-20261228-alpha-mountain-academy-661:9346:38)\n    at async <anonymous>:337:30\n    at D:\\MW-PIXEL-CATALOG-1309\\research-whole-stage1317-health-v5\\tests\\helpers\\civ-institution-whole-recovery.mjs:17:270\n    at withPreviewManifest (D:\\MW-PIXEL-CATALOG-1309\\research-whole-stage1317-health-v5\\tests\\helpers\\civ-preview-manifest-boundary.mjs:19:57)\n    at async captureInstitutionRecovery (D:\\MW-PIXEL-CATALOG-1309\\research-whole-stage1317-health-v5\\tests\\helpers\\civ-institution-whole-recovery.mjs:17:214)\n    at async file:///D:/MW-PIXEL-CATALOG-1309/research-whole-stage1317-health-v5/tests/civ-institution-whole-recovery-DOT.mjs:374:22"
+    },
+    {
+      "attempt": "actual-research-whole-B-1317-v6",
+      "sha256": "9d5473439faf02d938c4b6a55ea466b0e4e1c31d59aa1be26a1694223101e3f6",
+      "measuredMilestones": {
+        "installed": 21507,
+        "warm": 40620
+      },
+      "actualLaunch": "2026-12-28T03:35:47.799Z",
+      "qualified": false,
+      "refusal": "AssertionError [ERR_ASSERTION]: Exact four consecutive frames failed AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(frame.pose?.onGround===true&&frame.pose.creative===false&&frame.pose.seed===receipt.scope.seed&&Math.hypot(frame.pose.x-seat[0]-.5,frame.pose.z-seat[2]-.5)<.025&&Math.abs(frame.pose.feet-seat[1])<.025)\n\n\n0 !== 4\n\n    at captureInstitutionRecovery (file:///D:/MW-PIXEL-CATALOG-1309/research-whole-stage1317-offline-v6/tests/helpers/civ-institution-whole-recovery.mjs:22:11)\n    at async file:///D:/MW-PIXEL-CATALOG-1309/research-whole-stage1317-offline-v6/tests/civ-institution-whole-recovery-DOT.mjs:377:22"
+    },
+    {
+      "attempt": "actual-research-whole-B-1317-v7",
+      "sha256": "4b536c14b49f94fcc70628fc835b4140ece7676f2794b82a935117bc3bf8eff0",
+      "measuredMilestones": {
+        "installed": 14827,
+        "warm": 28573
+      },
+      "actualLaunch": "2026-12-28T03:40:07.184Z",
+      "qualified": false,
+      "refusal": "AssertionError [ERR_ASSERTION]: Observer not genuinely grounded or wrong world\n    at observedQualificationHealth (file:///D:/MW-PIXEL-CATALOG-1309/research-whole-stage1317-pose-v7/tests/helpers/civ-institution-health-readiness.mjs:6:2)\n    at awaitObservedQualificationHealth (file:///D:/MW-PIXEL-CATALOG-1309/research-whole-stage1317-pose-v7/tests/helpers/civ-institution-health-readiness.mjs:19:350)\n    at async captureInstitutionRecovery (file:///D:/MW-PIXEL-CATALOG-1309/research-whole-stage1317-pose-v7/tests/helpers/civ-institution-whole-recovery.mjs:17:20)\n    at async file:///D:/MW-PIXEL-CATALOG-1309/research-whole-stage1317-pose-v7/tests/civ-institution-whole-recovery-DOT.mjs:377:22"
+    },
+    {
+      "attempt": "actual-research-whole-B-1317-v8",
+      "sha256": "2a0d8ccb797aa016004a7def9540349e8c51b63c675d809b2790f9c5e8548619",
+      "measuredMilestones": {
+        "installed": 15160,
+        "warm": 28292,
+        "visual-only-complete": 32563
+      },
+      "actualLaunch": "2026-12-28T03:45:18.392Z",
+      "qualified": true,
+      "refusal": null
+    },
+    {
+      "attempt": "actual-research-whole-A-1317-v8",
+      "sha256": "54010556b6255ed10d498f58b3f0db50bb5b710993d2df7530e8b906bfc592c1",
+      "measuredMilestones": {
+        "installed": 12210,
+        "warm": 22579,
+        "visual-only-complete": 29638
+      },
+      "actualLaunch": "2026-12-28T03:46:13.330Z",
+      "qualified": true,
+      "refusal": null
+    }
+  ],
+  "fixWaitExcludedSeconds": 0,
+  "usageExcludedSeconds": 0,
+  "publicationWallClock": "computed by root CAS at official count; no unproven waiting deductions",
+  "comment": "Measured stage milestones are not falsely treated as total refused runtime. Role B first97.089s; A historical no replay. Genuine rendered support-owner visibility, offline manifest, exact raw seed and transient true grounding corrected."
+}
