@@ -86,7 +86,9 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
   async function inspect(canonicalId) {
     const original=frozen.sources.get(canonicalId), registered=production.catalog.get(canonicalId);
     check(original && registered,'unknown-original');
-    const sourceVersion=original.version, subject={canonicalId,sourceVersion};
+    const mossglen=canonicalId==='r2:butcher:enchanted-forest:large:04'?await import('./pending-mossglen-successor.mjs'):null;
+    if(mossglen)check(original.version===mossglen.mossglenSuccessor.predecessor&&original.versionBasis!=='compiled-cells-and-source','changed-frozen-mossglen-predecessor');
+    const sourceVersion=mossglen?mossglen.mossglenSuccessor.sourceVersion:original.version, subject={canonicalId,sourceVersion};
     requireNewAlphaBuilding(subject);
     check(!registered.sourceVersion && !registered.placement && registered.settlements.length===0,'occupied-production-row');
     check(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath)===original.sourceBlob,'changed-producer');
@@ -101,12 +103,15 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
       }
     }
     if(geometryDirectory&&canonicalId==='r1:stable:enchanted-forest:small:001'){const source=await readPinnedBlueprint(frozen.inherited,original,geometryDirectory);inspected={entry:frozen.inherited.get(canonicalId),fixture:null,blueprint:source.blueprint};}
-    inspected??=await frozen.inherited.inspectPlacementSource(canonicalId,sourceVersion);
-    const {entry,fixture,blueprint}=inspected;
-    const payloadSha256=authenticatePinnedBlueprint(blueprint,original);check(original.versionBasis==='compiled-cells-and-source'||payloadSha256===sourceVersion,'requires-separate-payload-version');
-    const readTransfer=()=>({original:structuredClone(original),payload:Buffer.from(JSON.stringify(blueprint)),payloadSha256});
+    inspected??=await frozen.inherited.inspectPlacementSource(canonicalId,original.version);
+    const {entry,fixture}=inspected;
+    const originalBlueprint=inspected.blueprint, predecessorPayload=authenticatePinnedBlueprint(originalBlueprint,original);
+    const blueprint=mossglen?mossglen.deriveMossglenSuccessor(originalBlueprint):originalBlueprint;
+    const transferOriginal=mossglen?{...original,version:sourceVersion}:original;
+    const payloadSha256=authenticatePinnedBlueprint(blueprint,transferOriginal);check(original.versionBasis==='compiled-cells-and-source'||payloadSha256===sourceVersion,'requires-separate-payload-version');
+    const readTransfer=()=>({original:structuredClone(transferOriginal),payload:Buffer.from(JSON.stringify(blueprint)),payloadSha256});
     const {category,biome,size}=entry;
-    assert.deepEqual([registered.category,registered.biome,registered.size,entry.sourceVersion],[category,biome,size,sourceVersion]);
+    assert.deepEqual([registered.category,registered.biome,registered.size,entry.sourceVersion],[category,biome,size,original.version]);
     const eligibleClasses=classes.filter(c=>isSettlementSizeEligible(c,size));
     const ordinaryClasses=eligibleClasses.filter(classification=>production.acceptsSite({biome,classification}));
     // Opening a reviewed original for a detached Town probe gives it no generation weight.
