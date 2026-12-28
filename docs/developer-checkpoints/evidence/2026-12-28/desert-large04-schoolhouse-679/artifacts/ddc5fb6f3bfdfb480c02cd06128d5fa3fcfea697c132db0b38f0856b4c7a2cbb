@@ -1,0 +1,86 @@
+{
+  "results": [
+    {
+      "label": "A",
+      "owners": 43,
+      "policy": {
+        "requiresSegments": true,
+        "reason": "source-physical-owner-window-exceeds-stock-horizontal-residency",
+        "ownerCount": 43,
+        "upper": 9,
+        "surface": 34,
+        "span": [
+          7,
+          6
+        ],
+        "maxHorizontal": 5,
+        "bounds": {
+          "cx": [
+            339,
+            345
+          ],
+          "cz": [
+            438,
+            443
+          ]
+        }
+      },
+      "positiveStatic": true,
+      "actualNotClaimed": true,
+      "negative": [
+        "fake whole credit",
+        "changed source owner",
+        "missing view",
+        "changed seat",
+        "changed sight rays",
+        "wrong pair",
+        "missing four actual measured frames",
+        "wrong pinned raw plan",
+        "wrong native",
+        "wrong manifest",
+        "wrong exact source"
+      ]
+    },
+    {
+      "label": "B",
+      "owners": 38,
+      "policy": {
+        "requiresSegments": true,
+        "reason": "source-physical-owner-window-exceeds-stock-horizontal-residency",
+        "ownerCount": 38,
+        "upper": 10,
+        "surface": 28,
+        "span": [
+          6,
+          6
+        ],
+        "maxHorizontal": 5,
+        "bounds": {
+          "cx": [
+            -125,
+            -120
+          ],
+          "cz": [
+            -334,
+            -329
+          ]
+        }
+      },
+      "positiveStatic": true,
+      "actualNotClaimed": true,
+      "negative": [
+        "fake whole credit",
+        "changed source owner",
+        "missing view",
+        "changed seat",
+        "changed sight rays",
+        "wrong pair",
+        "missing four actual measured frames",
+        "wrong pinned raw plan",
+        "wrong native",
+        "wrong manifest",
+        "wrong exact source"
+      ]
+    }
+  ]
+}
