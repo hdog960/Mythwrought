@@ -27,3 +27,11 @@ export function readBakeryManual14(plot, staged, scope) {
   assert.ok(entries.every(Boolean), 'Missing authored bakery cell');
   return entries;
 }
+
+/** Exact fixture evidence contract: Pack5 has a physical anchor, Manual14 has a real numeric and optional symbolic identity. */
+export function bakeryFixtureExpectedAt(fixture, at) {
+  if (fixture.asset?.startsWith('pack5:')) return { ...fixture, at, anchor: at };
+  assert.ok(Number.isSafeInteger(fixture.numericId), 'Missing registered Manual14 numeric fixture identity');
+  if (fixture.asset) assert.ok(/^pack[14]:\d{3}$/.test(fixture.asset), 'Unregistered Manual14 fixture family');
+  return { ...fixture, at };
+}

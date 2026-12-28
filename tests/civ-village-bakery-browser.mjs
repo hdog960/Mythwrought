@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import {bakeryExteriorArguments,validateBakeryWarmExteriorPlan,validateBakeryWarmExteriorSeats,captureBakeryWarmExterior} from '../tools/civilization/bakery-warm-exterior-plan.mjs';
 import { bakeryRouteWindow } from '../tools/civilization/bakery-route-window.mjs';
+import { waitPublicanColdPack5 } from './helpers/civ-publican-cold-pack5.mjs';
 import { trackShopPlayer } from '../tools/civilization/shop-survival.mjs';
 import { checkCustomer, confirmDuty, refuseDuty, requireRefillTrace, waitForDuty } from '../tools/civilization/bakery-duty-watch.mjs';
 import { createHash } from 'node:crypto';
@@ -25,7 +26,7 @@ import { traverseRetainedDescent } from '../src/living-underworld/retained-switc
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { collides } from '../src/voxel.mjs';
 import { ordinaryTheaterBrowserDependency } from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
-import { readBakeryManual14 } from '../tools/civilization/village-bakery-construction.mjs';
+import { readBakeryManual14, bakeryFixtureExpectedAt } from '../tools/civilization/village-bakery-construction.mjs';
 import { inspectSavedVillageStage } from '../tools/civilization/village-plot-replay.mjs';
 import { aimStockVoxel, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
@@ -65,7 +66,7 @@ const blueprint = await stock.catalog.loadBlueprint(row.canonicalId, { settlemen
 const exteriorIdentity={scope,plot,canonicalId:row.canonicalId,sourceVersion:row.sourceVersion,manifestSha256:seal,pairSha256:sha(pairBytes),nativeReportSha256:sha(nativeBytes)};
 const warmExterior=exteriorPlanPath?validateBakeryWarmExteriorPlan(JSON.parse(await readFile(exteriorPlanPath)),{...exteriorIdentity,blueprint}):null;
 const ovenCells = blueprint.voxels.filter(v => row.hearth ? v.role === 'oven' && v.material === 'pack4:064' :
-  ['oven', 'unlit-oven'].includes(v.role) && v.material === 'pack5:090');
+  (['oven', 'unlit-oven'].includes(v.role)||(row.canonicalId==='r2:bakery:mountain:medium:01'&&row.sourceVersion==='b32d15c3e72f1932425e92e156cedef93dc4030a89facc59f1344dd3d943b381'&&v.role==='cold-oven'&&v.x===17&&v.y===2&&v.z===6)) && v.material === 'pack5:090');
 assert.ok(ovenCells.length && ovenCells.every(({ x, y, z }) =>
   row.fixtures.some(f => (row.hearth ? f.numericId === 177 && f.at.join() === row.hearth.join() : f.asset === 'pack5:090') &&
     f.at.join() === [x, y, z].join())), 'Missing authored oven');
@@ -256,22 +257,21 @@ async function held() {
     const banks = readVillagePlacementSave(mountainV8Storage(localStorage), seed, { includePack3: true, includeConstructionFence });
     const states = new Map(JSON.parse(banks.pack2[0]).cells.map(([x, y, z, , state]) => [[x, y, z].join(), state]));
     return { banks, doors: doors.map(point => ({ point, block: game.block(...point), state: states.get(point.join()) })),
-      road: road.map(point => game.block(...point)), fixtures: fixtures.map(({ point, pack5 }) => {
+      road: road.map(point => game.block(...point)), fixtures: fixtures.map(({ point, pack5, symbolicManual }) => {
         const cell = pack5 ? game.pack5Block(...point) : game.manual14Block(...point);
         return cell && (pack5 ? { at: point, asset: cell.symbolicId, variant: cell.variant, orientation: cell.rotation, anchor: cell.anchor } :
-          { at: point, numericId: cell.numericId, orientation: cell.orientation });
+          { at: point, numericId: cell.numericId, orientation: cell.orientation, ...(symbolicManual ? { asset: cell.asset } : {}) });
       }) };
   }, { seed: scope.seed, includeConstructionFence: Boolean(row.manual14Rows),
     road: final.road.map(paver => paver.at), doors: row.paired.doors.map(d => at(d.at)),
-    fixtures: row.fixtures.map(f => ({ point: at(f.at), pack5: f.asset?.startsWith('pack5:') })) });
+    fixtures: row.fixtures.map(f => ({ point: at(f.at), pack5: f.asset?.startsWith('pack5:'), symbolicManual: Boolean(f.asset && !f.asset.startsWith('pack5:')) })) });
   assert.deepEqual(live.road, final.road.map(() => 71));
   assert.ok(live.doors.length === row.paired.doors.length && live.doors.every(({point,block,state}, i) => {
     const door = row.paired.doors[i];
     return point.join() === at(door.at).join() && state?.open === true && block === state.id &&
       state.rotation === ['north', 'east', 'south', 'west'].indexOf(door.facing);
   }), 'All authored exterior and interior leaves must still open');
-  assert.deepEqual(live.fixtures, row.fixtures.map(f => f.asset ?
-    { ...f, at: at(f.at), anchor: at(f.at) } : { ...f, at: at(f.at) }));
+  assert.deepEqual(live.fixtures, row.fixtures.map(f => bakeryFixtureExpectedAt(f, at(f.at))));
   const base = raw => { const saved = JSON.parse(raw); return { ...saved, edits: [...saved.edits].sort((a, b) =>
     a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]) }; };
   assert.deepEqual(Object.keys(live.banks).sort(), Object.keys(final.staged).sort(), 'Unexpected saved bakery owners');
@@ -556,7 +556,32 @@ try {
   const [visitor, recovered] = await Promise.all([customer(), baker(report.warm.completedCycles, 420000)]);
   assert.equal(await readOrdinaryServiceLedger(page, scope), ledger, 'Reopening must not change a paid ledger');
   await faceBaker();
-  await capture('cold-counter.png');
+  // A fresh owner key alone does not prove the physical Pack5 wall anchors were
+  // drawn. Reuse the existing ray-selected ground Pack5 stock visual witness
+  // after the real cold HP/workday/ledger gates, not an extra gameplay replay.
+  const coldVisualHealth = async () => {
+    await guard('cold-counter-visual-health', counter);
+    const health = await player.evaluate(p => p.readiness());
+    assert(health.state === 'ready' && health.measured?.authority === 'canonical' &&
+      health.measured.health === 100 && !health.readinessFault && !health.incident &&
+      health.lease === true, 'Cold visual requires actual unchanged authoritative HP100');
+    return health;
+  };
+  const coldVisual = await waitPublicanColdPack5(page, { paving, stage: final, seat: counter,
+    seed: scope.seed, scope, reportPath: file('cold-pack5-readiness.json'), writeFile,
+    health: coldVisualHealth, capture: async () => {
+      await capture('cold-counter.png'); return report.screenshots['cold-counter.png'];
+    } });
+  if (coldVisual) {
+    report.coldPack5Readiness = coldVisual;
+    if (row.canonicalId === 'r2:bakery:enchanted-forest:medium:01' &&
+        row.sourceVersion === '8fbe7dcdd8ae6833ab04efd4bb107035a8a0c3a5c587a02f71770c0e173ccf17') {
+      const evidence = JSON.parse(await readFile(file('cold-pack5-readiness.json')));
+      const hasGroundWall = JSON.parse(final.staged.pack5[0]).entries.some(v => v[1] < 20 && v[3] === 'pack5:079');
+      if (hasGroundWall) assert(evidence.plan.required.some(k => k.includes('/pack5:079/')),
+        'Briarwood cold counter requires a physically first-hit backed wall anchor');
+    }
+  } else await capture('cold-counter.png');
   await guard('after-cold-counter', counter);
   const graphics = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
   assert.deepEqual([graphics.glError, graphics.contextLost, report.errors], [0, false, []]);

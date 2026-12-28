@@ -23,7 +23,7 @@ import { describeProceduralSettlement } from '../../src/civilization/settlement-
 import { routePosition } from '../../src/civilization/workplace-citizen.mjs';
 import { saveFingerprint } from '../../src/persistence.mjs';
 import { checkColdCustody } from '../../tests/helpers/civ-prestige-cold-custody.mjs';
-import { readBakeryManual14 } from './village-bakery-construction.mjs';
+import { readBakeryManual14, bakeryFixtureExpectedAt } from './village-bakery-construction.mjs';
 import { verifyCompanionPins } from './read-tracked-pool-receipt.mjs';
 import {historicalBakeryReports} from './reviewed-bakery-historical-reports.mjs';
 
@@ -148,11 +148,12 @@ function verifyNative(survey, pair, run) {
     const point = at(f.at);
     if (f.asset?.startsWith('pack5:')) {
       equal(pack5.find(cell => cell.slice(0, 3).join() === point.join()), [...point, f.asset, f.orientation, f.variant]);
-      return { ...f, at: point, anchor: point };
+      return bakeryFixtureExpectedAt(f, point);
     }
     const cell = manual.find(cell => cell.at.join() === point.join());
     equal([cell.numericId, cell.orientation], [f.numericId, f.orientation]);
-    return { ...f, at: point };
+    if (f.asset) equal(cell.asset, f.asset);
+    return bakeryFixtureExpectedAt(f, point);
   });
   if (row.hearth) {
     const [x, y, z] = at(row.hearth);

@@ -133,7 +133,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   const bakingFixtures = bakery && bakery.fixtures.filter(f => f.asset?.startsWith('pack5:'));
   if (bakery) {
     const original = blueprint.voxels.filter(v => v.material.startsWith('pack5:'));
-    const exactBriarwood=plan.canonicalId==='r2:bakery:enchanted-forest:medium:01'&&plan.sourceVersion==='8dd4ec7267aacd7479d298c222014b47b3762e089182c84ca30aef97473ff8a7';
+    const exactBriarwood=plan.canonicalId==='r2:bakery:enchanted-forest:medium:01'&&plan.sourceVersion==='8fbe7dcdd8ae6833ab04efd4bb107035a8a0c3a5c587a02f71770c0e173ccf17';
     const authoredWalls=exactBriarwood?original.filter(v=>v.kind==='wall'&&v.material==='pack5:079'&&v.physicalVariant==='chalk-lime-oak-backed'):[];
     if(exactBriarwood)requirePlacement(authoredWalls.length===518,'Changed exact approved Briarwood structural walls');
     const originalFixtures=original.filter(v=>!authoredWalls.includes(v));

@@ -3,6 +3,7 @@
 // Run from the root of a detached checkout. Each native report must hold one accepted placement of a registered shop, inn, Town bath or temple that the catalog does not carry yet.
 // A temple's report is the summary.json of its pending receiver.
 import assert from 'node:assert/strict';
+import {requireAuthoredRoofContact} from './prestige-authored-roof-contact.mjs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cp, readFile } from 'node:fs/promises';
@@ -73,6 +74,14 @@ const pending = await bindPendingWriterSources({ root: process.cwd(), builder: r
   entries: natives.map(({ source: { canonicalId, sourceVersion, biome, placementSha256 } }) => ({ canonicalId, sourceVersion, biome, placementContractSha256: placementSha256 })) });
 const { builderHead, builderTree } = pending, stock = await openOriginalServiceProduction(production, { builderHead, builderTree });
 const { catalog, geometry, payloads } = pending.prepareTransfer(stock), notYet = 'sha256:' + '0'.repeat(64) + '#pending-installed-run';
+// Source-sealed structural proof before candidate stage/browser. The owner writer remains untouched.
+for(const [index,entry] of pending.bound.entries()){
+  const exact=payloads.get(entry.sourceVersion);
+  assert(exact,'Missing authenticated candidate source payload');
+  const blueprint=JSON.parse(exact);
+  const roofContact=requireAuthoredRoofContact(blueprint,pending.payloadPins[index]);
+  if(roofContact.state==='verified')console.log(JSON.stringify({sourceRoofContact:entry.canonicalId,roofCells:roofContact.roofCells,rootedRoofCells:roofContact.rootedRoofCells,payloadSha256:roofContact.payloadSha256}));
+}
 const result = await writeOriginalServiceProduction({ output: resolve(output), builderHead, builderTree, catalog, packet: stock.packet, geometry, payloads, candidateOnly: true,
   entries: pending.bound.map((entry, index) => ({ ...entry, role: natives[index].source.occupation ?? natives[index].source.worker?.occupation ?? 'shopkeeper', classes: [natives[index].source.settlement ?? 'village'], turns: natives[index].source.turns ?? 0, native: natives[index].evidence, functional: notYet, originalVisual: notYet })) });
 const { status } = JSON.parse(await readFile(resolve(output, 'decision.json')));

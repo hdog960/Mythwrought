@@ -56,6 +56,7 @@ import {settlementCellProtected} from '../../src/civilization/site-discovery.mjs
 import {WORLD_MAX_Y} from '../../src/depth.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import {inspectAuthoredRoofContact} from './prestige-authored-roof-contact.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -1027,6 +1028,15 @@ for (const canonicalId of ids) {
   const budgetSource = bank?.canonicalId === 'r2:bank:mountain:large:01' ?
     { ...blueprint, voxels: blueprint.voxels.map(v => v.physicalVariant === 'unresolved' ?
       { ...v, physicalVariant: bankFixtureVariant(bank, v) } : v) } : blueprint;
+  // The frozen/successor source is authenticated above. Before any lot attempt, stop genuine physically detached roofs, not supported overhangs.
+  if(tradeOwnsVoxels){
+    const roofContact=inspectAuthoredRoofContact(authoredBlueprint,createHash('sha256').update(JSON.stringify(authoredBlueprint)).digest('hex'));
+    if(roofContact.state==='refused'){
+      results.push({canonicalId,sourceVersion,...producer,role,state:'source-roof-contact-refusal',reason:roofContact.reason,roofContact});
+      console.log(JSON.stringify({canonicalId,sourceVersion,state:'source-roof-contact-refusal',reason:roofContact.reason,unsupportedRoofCells:roofContact.unsupportedRoofCells,firstUnsupported:roofContact.unsupported?.slice(0,8)}));
+      continue;
+    }
+  }
   const tradeManualCells = tradeOwnsVoxels ? originalTradeManual14Cells(budgetSource, sourceVersion) : [];
   // Only the exact registered turn-zero bank may use the existing fenced page owner here.
   const expandedBank = bank && expandedLedgerBank(bank) && requestedTurn === 0;
