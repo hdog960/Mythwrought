@@ -180,6 +180,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedTemperateSmallForgeRows.has(entry),'Temperate Small Forge requires genuine typed two-site workday and stock owner review');
   for(const entry of entries)if(entry.canonicalId===barracksId&&!candidateOnly)
     assert.ok(approvedBarracksRows.has(entry),'Barracks requires the typed exact two-site guard owner writer');
+  for(const entry of entries)if(entry.canonicalId===suncutId&&!candidateOnly)
+    assert(approvedSuncutRows.has(entry),'Suncut requires typed exact two-site guard and brick facade proof');
   for(const entry of entries)if(entry.role==='gatehouse-guard'&&!candidateOnly)
     assert.ok(approvedTemperateGatehouseRows.has(entry),'Original Gatehouse requires the typed two-site guard and gate owner writer');
   for(const entry of entries)if(entry.canonicalId==='r1:stable:enchanted-forest:small:001'&&!candidateOnly)assert(verifiedStableRows.has(entry),'Mossbridge requires exact typed two-site animal evidence');
@@ -293,6 +295,7 @@ const snowLibraryId='r4:library:snow:medium:01';
 const approvedSnowCivicHallRows=new WeakSet();
 const approvedBarracksRows=new WeakSet();
 const barracksId='r3:barracks:temperate:small:1';
+const suncutId='r3:barracks:desert:small:2',approvedSuncutRows=new WeakSet();
 const snowCivicHallId='r4:civic-hall:snow:medium:01';
 const sandhemId='r2:tailor:desert:large:03';
 export async function writeQualifiedOriginalServiceProduction({ expectedApprovalSha256, reviewedEntries, reportVerification=false, ...ports }) {
@@ -516,6 +519,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const {assertReviewedBarracksTypedSites}=await import('./reviewed-barracks-candidate-qa.mjs');
       recordRole(row,assertReviewedBarracksTypedSites({entry,sites,readArtifact:review.readBarracksArtifact}));
       approvedBarracksRows.add(row);
+    }
+    if(entry.canonicalId===suncutId){
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const {verifyReviewedSuncut}=await import('./reviewed-suncut-guard.mjs');
+      const pins=await verifyReviewedSuncut({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      recordRole(row,pins);approvedSuncutRows.add(row);row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
     }
     if(entry.canonicalId===temperateGatehouseId){
       const {verifyReviewedTemperateVillageGatehouse}=await import('./reviewed-temperate-gatehouse-job.mjs');

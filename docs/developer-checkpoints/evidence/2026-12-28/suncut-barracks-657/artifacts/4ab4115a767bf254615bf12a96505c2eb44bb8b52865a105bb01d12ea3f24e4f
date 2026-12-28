@@ -1,0 +1,167 @@
+{
+  "schema": "mythwrought.suncut-guard-installed.v1",
+  "scope": {
+    "site": "civ:surface-v1:32232:0:3",
+    "seed": 32232,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:barracks:desert:small:2",
+    "sourceVersion": "d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68",
+    "origin": [
+      372,
+      10,
+      2678
+    ],
+    "turns": 0
+  },
+  "site": {
+    "id": "civ:surface-v1:32232:0:3",
+    "biome": "desert",
+    "classification": "village",
+    "name": "Sunfield"
+  },
+  "candidateOnly": true,
+  "admitted": false,
+  "verified": false,
+  "jobReady": false,
+  "pairSha256": "a17e4fd783d6c3902eddec77569c5c1ef2b0d3e0b43e73408dca77a3b443c024",
+  "nativeReportSha256": "8d3dc4154e0efd3f117a98495271fce2f5eb874bb69e1683ca14da3ee4fa9650",
+  "manifestSha256": "ae327faf9acc6118848fc42d99b9b7a8855a67f7186a44d3d39c5b1c7506dc13",
+  "runnerSha256": "56945af4f736bb0b00ff1b8ae916aa1587e12c7952b3953d236fe11bcc5d9cfb",
+  "cameraSha256": "eaf2f8865aa1856baea6c573dd6a64b16342fbfd05f575403623615bcf7dba76",
+  "guardNativeSha256": "5a075c746a1396f399b52f08138ce6befc384c3b24a29a5326403039383f034a",
+  "physicalSha256": "9db793d4ab2b898b99809050f9a5a6c011c6b052447b04c7154b0807213381fb",
+  "homePhotoSha256": "7a75bc1480970b64698be3558ffba6d1d7852137abb9f9d0c838969caf421315",
+  "version": "20261224-v1562704",
+  "placementSha256": "8855f1e28da5bb728010caffd51e35d79080104e1144c359cb072d6e6eddc45a",
+  "pavingSha256": "1cc0b49fccf9c093b75e6bc8d1bf3cc541ae169008d9aebc98add75484bdd90f",
+  "contractSha256": "0858596a4b977def059f931a73aa07543558bc09da8ac1436536603ec1a9cb30",
+  "workerId": "civ:surface-v1:32232:0:3:barracks:guard",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "errors": [],
+  "elapsedMs": {},
+  "screenshots": {},
+  "health": [],
+  "shellAttempts": [
+    {
+      "profileId": "mw-G8ukwj",
+      "shellRequests": 1805,
+      "state": "registration-disappeared",
+      "worker": "redundant",
+      "elapsedMs": 3206,
+      "reason": "atomic-install-aborted",
+      "refusedCustody": {
+        "schema": "mythwrought.prestige-cold-custody.v1",
+        "origin": "http://127.0.0.1:56175",
+        "profileAbsentMs": 1798417753510,
+        "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+        "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+        "launches": [
+          {
+            "label": "warm",
+            "startedMs": 1798417753914,
+            "requests": [
+              {
+                "requestId": "4FCB174555A2745612784A69EB778B2A",
+                "method": "GET",
+                "url": "http://127.0.0.1:56175/preboot",
+                "ms": 1798417753924
+              }
+            ],
+            "responses": [
+              {
+                "requestId": "4FCB174555A2745612784A69EB778B2A",
+                "url": "http://127.0.0.1:56175/preboot",
+                "status": 200,
+                "serviceWorker": false,
+                "ms": 1798417753939
+              }
+            ],
+            "visits": [
+              {
+                "url": "http://127.0.0.1:56175/preboot",
+                "ms": 1798417753941
+              }
+            ],
+            "navigationStarts": [
+              {
+                "url": "http://127.0.0.1:56175/preboot",
+                "ms": 1798417753918
+              }
+            ],
+            "closedMs": 1798417757360,
+            "sessions": [
+              {
+                "name": "Session_13442891356274929",
+                "bytes": 2944,
+                "sha256": "436e2ad223dc993ae5b2c6286cab66d12963dd08eb14aa6356db1fc19098b042",
+                "createdMs": 1798417756259.635,
+                "modifiedMs": 1798417756275.33,
+                "visits": [
+                  "http://127.0.0.1:56175/preboot"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "profileId": "mw-WRMpf8",
+      "shellRequests": 1805,
+      "state": "registration-disappeared",
+      "worker": "redundant",
+      "elapsedMs": 3198,
+      "reason": "atomic-install-aborted"
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:56175",
+    "profileAbsentMs": 1798417757363,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798417757759,
+        "requests": [
+          {
+            "requestId": "8E5B84690A8DC498471B9AE1CB985CC2",
+            "method": "GET",
+            "url": "http://127.0.0.1:56175/preboot",
+            "ms": 1798417757767
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "8E5B84690A8DC498471B9AE1CB985CC2",
+            "url": "http://127.0.0.1:56175/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798417757796
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:56175/preboot",
+            "ms": 1798417757799
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:56175/preboot",
+            "ms": 1798417757762
+          }
+        ]
+      }
+    ]
+  },
+  "failure": "Error: atomic-install-aborted\n    at installPrestigeShell (file:///D:/MW-PIXEL-NEXT-1297/suncut/stage/tests/helpers/civ-prestige-install.mjs:110:13)\n    at async file:///D:/MW-PIXEL-NEXT-1297/suncut/stage/tests/civ-suncut-barracks-installed-v2-DOT.mjs:18:5"
+}

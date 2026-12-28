@@ -1,0 +1,408 @@
+{
+  "schema": "mythwrought.dot-root-writer-copy-map.v1",
+  "rootOnly": true,
+  "head": "33ca09276000c22c846889c8f385d3c3ce5f809a",
+  "queueRevision": 1307,
+  "queueSha256": "6b76bbe6b266df37cbb3e3edda5cef7eccaee1f6b42d15cd1847cc838fc3ecf4",
+  "priorApproved": 656,
+  "newApproved": 657,
+  "candidate": "r3:barracks:desert:small:2",
+  "sourceVersion": "d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68",
+  "expectedApprovalSha256": "19b7f2c9fa45009c3d9c3ec45b13ec4a0a77342c6cc89f0cc0c7ec54552718ea",
+  "reviewSha256": "c592e722642f58347f11f8215f57f0f0fb2f2ea7a6de46720b29857335f56b71",
+  "decisionSha256": "1732ca7563738600fb34754bb5390d1abf8d9cdde321681885033dc6d5068efe",
+  "canonicalArchive": "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657",
+  "files": {
+    "assets/civilization/ordinary-desert-production/catalog-pins.mjs": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/writer/catalog-pins.mjs",
+      "sha256": "50a29b620c32c161672dee230530c5ae53ddbbec45f278be597b97b24a85c813"
+    },
+    "assets/civilization/ordinary-desert-production/catalog.json.gz": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/writer/catalog.json.gz",
+      "sha256": "b2395beec5aee5ad7409db0223189cadd9f9bed0c307cc4c75ab9aa7f541b0e9"
+    },
+    "assets/civilization/ordinary-desert-production/decision.json": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/writer/decision.json",
+      "sha256": "1732ca7563738600fb34754bb5390d1abf8d9cdde321681885033dc6d5068efe"
+    },
+    "assets/civilization/ordinary-desert-production/production-approvals.json.gz": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/writer/production-approvals.json.gz",
+      "sha256": "8e512bc1534a5002d392f14d87458bd705e9a1f46150acc106e417d75991ed09"
+    },
+    "assets/civilization/ordinary-desert-production/services/d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68.json.gz": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/writer/services/d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68.json.gz",
+      "sha256": "a99202ca741334bf38a3c99ccdae7e5c0828f04031f57ac173223b5172ab1ea3"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/0167a88bfec939a52744cbbd0d1a44a4d3617b721dc0d16691a41238eda5329b": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/0167a88bfec939a52744cbbd0d1a44a4d3617b721dc0d16691a41238eda5329b",
+      "sha256": "0167a88bfec939a52744cbbd0d1a44a4d3617b721dc0d16691a41238eda5329b"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/0858596a4b977def059f931a73aa07543558bc09da8ac1436536603ec1a9cb30": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/0858596a4b977def059f931a73aa07543558bc09da8ac1436536603ec1a9cb30",
+      "sha256": "0858596a4b977def059f931a73aa07543558bc09da8ac1436536603ec1a9cb30"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/0d543df0784a6cea6453e9bc3afbd0e6e34348383c7a3a63aae1dbd2807bb2fd": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/0d543df0784a6cea6453e9bc3afbd0e6e34348383c7a3a63aae1dbd2807bb2fd",
+      "sha256": "0d543df0784a6cea6453e9bc3afbd0e6e34348383c7a3a63aae1dbd2807bb2fd"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/15e202fb31faed6b502b949589c2f57932d50dd6b0a18e4be996d2d2ac52190c": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/15e202fb31faed6b502b949589c2f57932d50dd6b0a18e4be996d2d2ac52190c",
+      "sha256": "15e202fb31faed6b502b949589c2f57932d50dd6b0a18e4be996d2d2ac52190c"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/194ebf7d98de922dcc21f503b374254b7ef0267c1e97b55ca392c985cac1b6ea": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/194ebf7d98de922dcc21f503b374254b7ef0267c1e97b55ca392c985cac1b6ea",
+      "sha256": "194ebf7d98de922dcc21f503b374254b7ef0267c1e97b55ca392c985cac1b6ea"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/2616c28aeb3d6b36bdbb735aa92150d8bf6465963c27964189cef2c9834b8e9e": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/2616c28aeb3d6b36bdbb735aa92150d8bf6465963c27964189cef2c9834b8e9e",
+      "sha256": "2616c28aeb3d6b36bdbb735aa92150d8bf6465963c27964189cef2c9834b8e9e"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/27897af30a0a5082f30264e91e0430176a85282bcb30567707ab6672115f961a": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/27897af30a0a5082f30264e91e0430176a85282bcb30567707ab6672115f961a",
+      "sha256": "27897af30a0a5082f30264e91e0430176a85282bcb30567707ab6672115f961a"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/2bfc0250635d5ca6067e14d1159339e449893aa326bb3c8be5f8e1792f539093": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/2bfc0250635d5ca6067e14d1159339e449893aa326bb3c8be5f8e1792f539093",
+      "sha256": "2bfc0250635d5ca6067e14d1159339e449893aa326bb3c8be5f8e1792f539093"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/2c5e39b65d5f0b93a98f1e8fae31c282b7b60b52c86ef080a8a162c9601bfa06": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/2c5e39b65d5f0b93a98f1e8fae31c282b7b60b52c86ef080a8a162c9601bfa06",
+      "sha256": "2c5e39b65d5f0b93a98f1e8fae31c282b7b60b52c86ef080a8a162c9601bfa06"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/2d00d0aa65ccf56966a3f5c387bb96322960383cbb264dd36cf814ad3094d36a": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/2d00d0aa65ccf56966a3f5c387bb96322960383cbb264dd36cf814ad3094d36a",
+      "sha256": "2d00d0aa65ccf56966a3f5c387bb96322960383cbb264dd36cf814ad3094d36a"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/2fe32aba76bceb55c6f4714c22788f49fa434a457cb4d7e44849d9de8dba43a1": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/2fe32aba76bceb55c6f4714c22788f49fa434a457cb4d7e44849d9de8dba43a1",
+      "sha256": "2fe32aba76bceb55c6f4714c22788f49fa434a457cb4d7e44849d9de8dba43a1"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/3471c7259ab58d7f268af0e0b17cdc2d399e3c9bfbb705be6b3fb8bba1119848": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/3471c7259ab58d7f268af0e0b17cdc2d399e3c9bfbb705be6b3fb8bba1119848",
+      "sha256": "3471c7259ab58d7f268af0e0b17cdc2d399e3c9bfbb705be6b3fb8bba1119848"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/3653082329c652ec38ad83346db891349abe72fd7a1a9267f95c281809b84fa2": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/3653082329c652ec38ad83346db891349abe72fd7a1a9267f95c281809b84fa2",
+      "sha256": "3653082329c652ec38ad83346db891349abe72fd7a1a9267f95c281809b84fa2"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/3bd2ad6ba55b915de93a100a4dd976cdaf0a000221e966e0a8e28c7c68b4874a": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/3bd2ad6ba55b915de93a100a4dd976cdaf0a000221e966e0a8e28c7c68b4874a",
+      "sha256": "3bd2ad6ba55b915de93a100a4dd976cdaf0a000221e966e0a8e28c7c68b4874a"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/3e9cc1829eb1e1cb021bfdd7156cd2ca85e768260f215118c41d5ec90a0c6ae3": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/3e9cc1829eb1e1cb021bfdd7156cd2ca85e768260f215118c41d5ec90a0c6ae3",
+      "sha256": "3e9cc1829eb1e1cb021bfdd7156cd2ca85e768260f215118c41d5ec90a0c6ae3"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/3edf1bf6a9c304c2971a6c08861898d0e7e27c001176f784ff7c674ddeeb3bc1": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/3edf1bf6a9c304c2971a6c08861898d0e7e27c001176f784ff7c674ddeeb3bc1",
+      "sha256": "3edf1bf6a9c304c2971a6c08861898d0e7e27c001176f784ff7c674ddeeb3bc1"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/44c197087f8a1cfe040d5448d895331caf5ab5c49cc5fa3d1e13d9bafddfa414": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/44c197087f8a1cfe040d5448d895331caf5ab5c49cc5fa3d1e13d9bafddfa414",
+      "sha256": "44c197087f8a1cfe040d5448d895331caf5ab5c49cc5fa3d1e13d9bafddfa414"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/492fa199b02162a8bdcb35655afad9d71cbe934fe3f8cd76c70112f1a095a4b8": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/492fa199b02162a8bdcb35655afad9d71cbe934fe3f8cd76c70112f1a095a4b8",
+      "sha256": "492fa199b02162a8bdcb35655afad9d71cbe934fe3f8cd76c70112f1a095a4b8"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/4ab4115a767bf254615bf12a96505c2eb44bb8b52865a105bb01d12ea3f24e4f": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/4ab4115a767bf254615bf12a96505c2eb44bb8b52865a105bb01d12ea3f24e4f",
+      "sha256": "4ab4115a767bf254615bf12a96505c2eb44bb8b52865a105bb01d12ea3f24e4f"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/4ee646437c406ba2167112a43ed4645863c1094d685fc2e399b171ccaea5d730": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/4ee646437c406ba2167112a43ed4645863c1094d685fc2e399b171ccaea5d730",
+      "sha256": "4ee646437c406ba2167112a43ed4645863c1094d685fc2e399b171ccaea5d730"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/535620b09df9a3866e3bdb296fae53af9b3fbfe258d541b530ec89bc3bf42466": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/535620b09df9a3866e3bdb296fae53af9b3fbfe258d541b530ec89bc3bf42466",
+      "sha256": "535620b09df9a3866e3bdb296fae53af9b3fbfe258d541b530ec89bc3bf42466"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/595050cf936ecedd43a507d2690cd884fbb74c4bb56f3e64d54f951097bdba23": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/595050cf936ecedd43a507d2690cd884fbb74c4bb56f3e64d54f951097bdba23",
+      "sha256": "595050cf936ecedd43a507d2690cd884fbb74c4bb56f3e64d54f951097bdba23"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/5976faf11d1cabc9812f4f48335603e53d1783c3d5abe693f4f2803cda2901ca": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/5976faf11d1cabc9812f4f48335603e53d1783c3d5abe693f4f2803cda2901ca",
+      "sha256": "5976faf11d1cabc9812f4f48335603e53d1783c3d5abe693f4f2803cda2901ca"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/5a075c746a1396f399b52f08138ce6befc384c3b24a29a5326403039383f034a": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/5a075c746a1396f399b52f08138ce6befc384c3b24a29a5326403039383f034a",
+      "sha256": "5a075c746a1396f399b52f08138ce6befc384c3b24a29a5326403039383f034a"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/5be9e320d8e891a5471fe1fb9db52122705bfa87bb734b5b821270d58322a75d": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/5be9e320d8e891a5471fe1fb9db52122705bfa87bb734b5b821270d58322a75d",
+      "sha256": "5be9e320d8e891a5471fe1fb9db52122705bfa87bb734b5b821270d58322a75d"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/63e0c08454f36daae182e467e4a4fe1ae23c1b34034b603c8942b5a8e4f006d3": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/63e0c08454f36daae182e467e4a4fe1ae23c1b34034b603c8942b5a8e4f006d3",
+      "sha256": "63e0c08454f36daae182e467e4a4fe1ae23c1b34034b603c8942b5a8e4f006d3"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/669ec213887b5feec859d0363aff1be58757c394e12d8b5b48fcd3cd83aa278d": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/669ec213887b5feec859d0363aff1be58757c394e12d8b5b48fcd3cd83aa278d",
+      "sha256": "669ec213887b5feec859d0363aff1be58757c394e12d8b5b48fcd3cd83aa278d"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/6777ce869979442ea88d4f215bb321bb931f2981fc9e1bc2810db3f72794a84e": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/6777ce869979442ea88d4f215bb321bb931f2981fc9e1bc2810db3f72794a84e",
+      "sha256": "6777ce869979442ea88d4f215bb321bb931f2981fc9e1bc2810db3f72794a84e"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/6cabda0f09f36d69c8f551c43ec418a2c14ac0f73aa852bad414df2129825b82": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/6cabda0f09f36d69c8f551c43ec418a2c14ac0f73aa852bad414df2129825b82",
+      "sha256": "6cabda0f09f36d69c8f551c43ec418a2c14ac0f73aa852bad414df2129825b82"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/7a75bc1480970b64698be3558ffba6d1d7852137abb9f9d0c838969caf421315": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/7a75bc1480970b64698be3558ffba6d1d7852137abb9f9d0c838969caf421315",
+      "sha256": "7a75bc1480970b64698be3558ffba6d1d7852137abb9f9d0c838969caf421315"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/7a7e861affa4b9c6688d83a9ce90eb6b6d7ca256ce883ba10499ffc4af44aa74": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/7a7e861affa4b9c6688d83a9ce90eb6b6d7ca256ce883ba10499ffc4af44aa74",
+      "sha256": "7a7e861affa4b9c6688d83a9ce90eb6b6d7ca256ce883ba10499ffc4af44aa74"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/7bd8c2885fba3622f5a4617d253ffc590384c22d91793ca17a2546eda66a6760": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/7bd8c2885fba3622f5a4617d253ffc590384c22d91793ca17a2546eda66a6760",
+      "sha256": "7bd8c2885fba3622f5a4617d253ffc590384c22d91793ca17a2546eda66a6760"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/7c1affe024cbdcad8ddaf8c343c58ae7bb43396c98005a663a6ebf705ee3f114": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/7c1affe024cbdcad8ddaf8c343c58ae7bb43396c98005a663a6ebf705ee3f114",
+      "sha256": "7c1affe024cbdcad8ddaf8c343c58ae7bb43396c98005a663a6ebf705ee3f114"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/7efd54061cd24ad7cfde2f0418b2561ad79bedf59f0451308be2a1010717f2f6": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/7efd54061cd24ad7cfde2f0418b2561ad79bedf59f0451308be2a1010717f2f6",
+      "sha256": "7efd54061cd24ad7cfde2f0418b2561ad79bedf59f0451308be2a1010717f2f6"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/8022f15ad8a075da811f8288341fedef53d7d115badc3850e8e903941a1a97f4": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/8022f15ad8a075da811f8288341fedef53d7d115badc3850e8e903941a1a97f4",
+      "sha256": "8022f15ad8a075da811f8288341fedef53d7d115badc3850e8e903941a1a97f4"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/826690b9e6ea047463aa858081c37f155680076a5dbac062b47bf6f8629ef46b": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/826690b9e6ea047463aa858081c37f155680076a5dbac062b47bf6f8629ef46b",
+      "sha256": "826690b9e6ea047463aa858081c37f155680076a5dbac062b47bf6f8629ef46b"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/83b31ecf8523132a5237d872c7612a915a985387f65bacab2c32575f75ea1211": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/83b31ecf8523132a5237d872c7612a915a985387f65bacab2c32575f75ea1211",
+      "sha256": "83b31ecf8523132a5237d872c7612a915a985387f65bacab2c32575f75ea1211"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/8a68029b234df22f0433de1ffa13584ed7eb59890e8e51d5723e807159d3639e": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/8a68029b234df22f0433de1ffa13584ed7eb59890e8e51d5723e807159d3639e",
+      "sha256": "8a68029b234df22f0433de1ffa13584ed7eb59890e8e51d5723e807159d3639e"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/8d3dc4154e0efd3f117a98495271fce2f5eb874bb69e1683ca14da3ee4fa9650": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/8d3dc4154e0efd3f117a98495271fce2f5eb874bb69e1683ca14da3ee4fa9650",
+      "sha256": "8d3dc4154e0efd3f117a98495271fce2f5eb874bb69e1683ca14da3ee4fa9650"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/8fe0fc5b2327c38eda552a938ca9c52f98eabc1b7738d3bfacc4b9001f0c40b1": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/8fe0fc5b2327c38eda552a938ca9c52f98eabc1b7738d3bfacc4b9001f0c40b1",
+      "sha256": "8fe0fc5b2327c38eda552a938ca9c52f98eabc1b7738d3bfacc4b9001f0c40b1"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/91fa00638936029aa7ec995e48e9d658c4e5bd8f87906fdfdc8dcf81c017fa41": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/91fa00638936029aa7ec995e48e9d658c4e5bd8f87906fdfdc8dcf81c017fa41",
+      "sha256": "91fa00638936029aa7ec995e48e9d658c4e5bd8f87906fdfdc8dcf81c017fa41"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/9486f18542c520620d10eb926a1a4a8ad23abd6036aa1c2c48329a52e4f6312d": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/9486f18542c520620d10eb926a1a4a8ad23abd6036aa1c2c48329a52e4f6312d",
+      "sha256": "9486f18542c520620d10eb926a1a4a8ad23abd6036aa1c2c48329a52e4f6312d"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/9beeece777494a88e5c73c2ed6159d4cece29ae81b0da439258a8d574ef9f75e": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/9beeece777494a88e5c73c2ed6159d4cece29ae81b0da439258a8d574ef9f75e",
+      "sha256": "9beeece777494a88e5c73c2ed6159d4cece29ae81b0da439258a8d574ef9f75e"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/9db793d4ab2b898b99809050f9a5a6c011c6b052447b04c7154b0807213381fb": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/9db793d4ab2b898b99809050f9a5a6c011c6b052447b04c7154b0807213381fb",
+      "sha256": "9db793d4ab2b898b99809050f9a5a6c011c6b052447b04c7154b0807213381fb"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/a017d621b3ea78f62e831f4d698c8bba828e9951919dcbb0399e9defb7277e73": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/a017d621b3ea78f62e831f4d698c8bba828e9951919dcbb0399e9defb7277e73",
+      "sha256": "a017d621b3ea78f62e831f4d698c8bba828e9951919dcbb0399e9defb7277e73"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/a17e4fd783d6c3902eddec77569c5c1ef2b0d3e0b43e73408dca77a3b443c024": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/a17e4fd783d6c3902eddec77569c5c1ef2b0d3e0b43e73408dca77a3b443c024",
+      "sha256": "a17e4fd783d6c3902eddec77569c5c1ef2b0d3e0b43e73408dca77a3b443c024"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/a45618a03435260b962d99e26f30f4ba95f9708901bed48d201b34e1ca73c9cd": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/a45618a03435260b962d99e26f30f4ba95f9708901bed48d201b34e1ca73c9cd",
+      "sha256": "a45618a03435260b962d99e26f30f4ba95f9708901bed48d201b34e1ca73c9cd"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/aa1af9af6ca14e6739b66887a638f36368472dec1c9d08429d0a2fc7aa85ecc9": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/aa1af9af6ca14e6739b66887a638f36368472dec1c9d08429d0a2fc7aa85ecc9",
+      "sha256": "aa1af9af6ca14e6739b66887a638f36368472dec1c9d08429d0a2fc7aa85ecc9"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/ae15d2696b412eff4920dab3cc113afe7d663d0146bd81f79bccd93b3239db1b": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/ae15d2696b412eff4920dab3cc113afe7d663d0146bd81f79bccd93b3239db1b",
+      "sha256": "ae15d2696b412eff4920dab3cc113afe7d663d0146bd81f79bccd93b3239db1b"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/ae327faf9acc6118848fc42d99b9b7a8855a67f7186a44d3d39c5b1c7506dc13": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/ae327faf9acc6118848fc42d99b9b7a8855a67f7186a44d3d39c5b1c7506dc13",
+      "sha256": "ae327faf9acc6118848fc42d99b9b7a8855a67f7186a44d3d39c5b1c7506dc13"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/aee2f8dee697cdedc34776bb6de9b59d94083d906773908a90b7cf12ae40bd60": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/aee2f8dee697cdedc34776bb6de9b59d94083d906773908a90b7cf12ae40bd60",
+      "sha256": "aee2f8dee697cdedc34776bb6de9b59d94083d906773908a90b7cf12ae40bd60"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/afe5d8691735c3f88c8ee1c12899e19ad1a9f78635685705786e57bcb73ac1a1": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/afe5d8691735c3f88c8ee1c12899e19ad1a9f78635685705786e57bcb73ac1a1",
+      "sha256": "afe5d8691735c3f88c8ee1c12899e19ad1a9f78635685705786e57bcb73ac1a1"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/b13e9a7d172502f0fd8d93d168437da1900f54b420a5e2ed5809fb0eac96a946": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/b13e9a7d172502f0fd8d93d168437da1900f54b420a5e2ed5809fb0eac96a946",
+      "sha256": "b13e9a7d172502f0fd8d93d168437da1900f54b420a5e2ed5809fb0eac96a946"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/b3f5b46de0b8656912c3c8dca7336592ea3dc65f1c6152824f7c05cd68d682f5": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/b3f5b46de0b8656912c3c8dca7336592ea3dc65f1c6152824f7c05cd68d682f5",
+      "sha256": "b3f5b46de0b8656912c3c8dca7336592ea3dc65f1c6152824f7c05cd68d682f5"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/b770a6aeafa3a48d06e84dc1598b7c70591a8a36fac70d5654b0998e64bbf2a1": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/b770a6aeafa3a48d06e84dc1598b7c70591a8a36fac70d5654b0998e64bbf2a1",
+      "sha256": "b770a6aeafa3a48d06e84dc1598b7c70591a8a36fac70d5654b0998e64bbf2a1"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/b81cd3a72c0e7d04d6c92ff7ebd6c748ee38a9dabc1d973b58bd9934beb55528": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/b81cd3a72c0e7d04d6c92ff7ebd6c748ee38a9dabc1d973b58bd9934beb55528",
+      "sha256": "b81cd3a72c0e7d04d6c92ff7ebd6c748ee38a9dabc1d973b58bd9934beb55528"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/b837c7cf16f126065541c9f7f769b470ea4aa87f515ebb7ddfe437d08e4e0524": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/b837c7cf16f126065541c9f7f769b470ea4aa87f515ebb7ddfe437d08e4e0524",
+      "sha256": "b837c7cf16f126065541c9f7f769b470ea4aa87f515ebb7ddfe437d08e4e0524"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/ba0865e286f04a81f6d02b1ae6496e51967befaaf6560d7fab10dc6951a5e857": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/ba0865e286f04a81f6d02b1ae6496e51967befaaf6560d7fab10dc6951a5e857",
+      "sha256": "ba0865e286f04a81f6d02b1ae6496e51967befaaf6560d7fab10dc6951a5e857"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/bdbc0686fedabfa12efd86c4e45a15ef7a4aa32df566df0bc1f7ac4eb68e2886": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/bdbc0686fedabfa12efd86c4e45a15ef7a4aa32df566df0bc1f7ac4eb68e2886",
+      "sha256": "bdbc0686fedabfa12efd86c4e45a15ef7a4aa32df566df0bc1f7ac4eb68e2886"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/bde433259cbcf76fa99a93953b0794bf69828a67dbc9ae987dd7eedbc4a2bbfe": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/bde433259cbcf76fa99a93953b0794bf69828a67dbc9ae987dd7eedbc4a2bbfe",
+      "sha256": "bde433259cbcf76fa99a93953b0794bf69828a67dbc9ae987dd7eedbc4a2bbfe"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/c281ee8dadffe57a52b6c8e1284916f148c3e9bfd055dfb48f2de01b54530d79": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/c281ee8dadffe57a52b6c8e1284916f148c3e9bfd055dfb48f2de01b54530d79",
+      "sha256": "c281ee8dadffe57a52b6c8e1284916f148c3e9bfd055dfb48f2de01b54530d79"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/c3c1056782cad578d63a76cc3e378fcb2434c2c83782e2a9e59b8dbe856a07a1": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/c3c1056782cad578d63a76cc3e378fcb2434c2c83782e2a9e59b8dbe856a07a1",
+      "sha256": "c3c1056782cad578d63a76cc3e378fcb2434c2c83782e2a9e59b8dbe856a07a1"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/c6147c68f081088a9ffd68e0588db12e3a89e684439b7a8b4ac46946da668c5c": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/c6147c68f081088a9ffd68e0588db12e3a89e684439b7a8b4ac46946da668c5c",
+      "sha256": "c6147c68f081088a9ffd68e0588db12e3a89e684439b7a8b4ac46946da668c5c"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/cbbb0425ff17cfec4b110e95f271faa9625adfe49a2674a51634fac80072b120": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/cbbb0425ff17cfec4b110e95f271faa9625adfe49a2674a51634fac80072b120",
+      "sha256": "cbbb0425ff17cfec4b110e95f271faa9625adfe49a2674a51634fac80072b120"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/cd18769cfc3e0caccecb2495deea594bb24cb096fe41507e509ed17d1763305e": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/cd18769cfc3e0caccecb2495deea594bb24cb096fe41507e509ed17d1763305e",
+      "sha256": "cd18769cfc3e0caccecb2495deea594bb24cb096fe41507e509ed17d1763305e"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/cdff88538ba71514913d4f446df8a621e360dcbe117fabb9942c7b851c5187f5": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/cdff88538ba71514913d4f446df8a621e360dcbe117fabb9942c7b851c5187f5",
+      "sha256": "cdff88538ba71514913d4f446df8a621e360dcbe117fabb9942c7b851c5187f5"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/cea566b7ada346cce5fcf79a5b925e55ad9fb5e75764ba9ca1ab6367de24aefb": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/cea566b7ada346cce5fcf79a5b925e55ad9fb5e75764ba9ca1ab6367de24aefb",
+      "sha256": "cea566b7ada346cce5fcf79a5b925e55ad9fb5e75764ba9ca1ab6367de24aefb"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/cf0d441d2b43935155ad0fceba52e4d59bc56c41ec29d6f15f334aab06e3f4a1": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/cf0d441d2b43935155ad0fceba52e4d59bc56c41ec29d6f15f334aab06e3f4a1",
+      "sha256": "cf0d441d2b43935155ad0fceba52e4d59bc56c41ec29d6f15f334aab06e3f4a1"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68",
+      "sha256": "d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/de6c2c108ed344853afb21bd94bf3d1b7bca6137469ab7eefcbab888066fb1d8": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/de6c2c108ed344853afb21bd94bf3d1b7bca6137469ab7eefcbab888066fb1d8",
+      "sha256": "de6c2c108ed344853afb21bd94bf3d1b7bca6137469ab7eefcbab888066fb1d8"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/e78444b168a35da92a28c8491c38680500c203d0cd00b957f446d464483ae6c5": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/e78444b168a35da92a28c8491c38680500c203d0cd00b957f446d464483ae6c5",
+      "sha256": "e78444b168a35da92a28c8491c38680500c203d0cd00b957f446d464483ae6c5"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/eaf2f8865aa1856baea6c573dd6a64b16342fbfd05f575403623615bcf7dba76": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/eaf2f8865aa1856baea6c573dd6a64b16342fbfd05f575403623615bcf7dba76",
+      "sha256": "eaf2f8865aa1856baea6c573dd6a64b16342fbfd05f575403623615bcf7dba76"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/f1881b4843cd9fa1c941ba1fdca1668b7de15aa613f91a3ad57ce68495cf254e": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/f1881b4843cd9fa1c941ba1fdca1668b7de15aa613f91a3ad57ce68495cf254e",
+      "sha256": "f1881b4843cd9fa1c941ba1fdca1668b7de15aa613f91a3ad57ce68495cf254e"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/f680ac2e28ef58bf238a452fb5dcd7a9a5c6a227a7520ebb3f6d0d9eb44a7ddc": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/f680ac2e28ef58bf238a452fb5dcd7a9a5c6a227a7520ebb3f6d0d9eb44a7ddc",
+      "sha256": "f680ac2e28ef58bf238a452fb5dcd7a9a5c6a227a7520ebb3f6d0d9eb44a7ddc"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/fc0d6a027512bec15ae4b76074bcadcc6a502c4f4279f5e86190ce3ed5f9be83": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/fc0d6a027512bec15ae4b76074bcadcc6a502c4f4279f5e86190ce3ed5f9be83",
+      "sha256": "fc0d6a027512bec15ae4b76074bcadcc6a502c4f4279f5e86190ce3ed5f9be83"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/artifacts/fd5170457bbaa89b805374d71512adc98a91216a2da50e3cd849be1e840549a7": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/artifacts/fd5170457bbaa89b805374d71512adc98a91216a2da50e3cd849be1e840549a7",
+      "sha256": "fd5170457bbaa89b805374d71512adc98a91216a2da50e3cd849be1e840549a7"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/review.json": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/review.json",
+      "sha256": "c592e722642f58347f11f8215f57f0f0fb2f2ea7a6de46720b29857335f56b71"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/writer-result.json": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2/writer-result.json",
+      "sha256": "2a15d495822a53aa342951c47836783f2183db67110bf6635c4c5f035e0aed16"
+    },
+    "src/main.mjs": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/stage/src/main.mjs",
+      "sha256": "e78444b168a35da92a28c8491c38680500c203d0cd00b957f446d464483ae6c5"
+    },
+    "src/civilization/barracks-brick-binding.mjs": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/stage/src/civilization/barracks-brick-binding.mjs",
+      "sha256": "ae15d2696b412eff4920dab3cc113afe7d663d0146bd81f79bccd93b3239db1b"
+    },
+    "tools/civilization/write-original-service-production.mjs": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-stage/tools/civilization/write-original-service-production.mjs",
+      "sha256": "d0a1b189bae18fad1ea6a5e1ad1173e3bbc4570ff1317165aa9381d503f984f1"
+    },
+    "tools/civilization/reviewed-suncut-guard.mjs": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-stage/tools/civilization/reviewed-suncut-guard.mjs",
+      "sha256": "17ece8ee6c0a38ada2d18adf004828ee079693fe2975b0555e19302d47ba2c80"
+    },
+    "tests/civ-reviewed-suncut-guard.test.mjs": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/civ-reviewed-suncut-guard.test.mjs",
+      "sha256": "0d0d9c56d50b6cc5a992f035f59feaae2a8332c210df78f1552e3f988d504353"
+    },
+    "tests/civ-suncut-B-exact-brick.test.mjs": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/civ-suncut-B-exact-brick.test.mjs",
+      "sha256": "4c09dd7896128daeccd8c7a7bea1eb2ff33a2729eebf55d0a6c6695e09090f6c"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/proof/write-candidate657.mjs": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-stage/write-suncut-two-site-candidate.mjs",
+      "sha256": "6ea966ecd7e2d8aa52641e713e95949cf129d443aab2c1d717b5601dc5975316"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/proof/current-owner-review1307.json": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/suncut-A-B-current-owner1307.json",
+      "sha256": "91fa00638936029aa7ec995e48e9d658c4e5bd8f87906fdfdc8dcf81c017fa41"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/proof/root-direct-review657.json": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/suncut-root-two-site-direct1306.json",
+      "sha256": "8a68029b234df22f0433de1ffa13584ed7eb59890e8e51d5723e807159d3639e"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/proof/actual-B-launch-go.json": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/ROOT-GO-B1306.json",
+      "sha256": "3471c7259ab58d7f268af0e0b17cdc2d399e3c9bfbb705be6b3fb8bba1119848"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-28/suncut-barracks-657/proof/writer-log.txt": {
+      "path": "D:/MW-PIXEL-NEXT-1297/suncut-B1305/typed-657-1307-v2.log",
+      "sha256": "bd4178680adc1c39b1ede701c1cf509e5232b2040a1f4b573e8c7e14cdd87289"
+    }
+  },
+  "requirements": [
+    "Root checks current q/head before write; copy exact bytes only.",
+    "Preserve both root reservations, exact site geometry; integrate writer production prefix 656 plus Suncut only.",
+    "B renderer scope binding only authenticated exact new site; A/legacy and Highcrag preserve.",
+    "Run portable typed guard/brick tests after archive copy; rebuild sealed release manifest and bump release.",
+    "Root publishes then queue CAS and regenerate strict pool; no correction-free streak credited."
+  ],
+  "timing": {
+    "nativeBStartUtc": "2026-12-28T01:03:23.5159063Z",
+    "nativeBEndUtc": "2026-12-28T01:03:43.9811027Z",
+    "roleBElapsedMs": 165917,
+    "oldAAlreadyVerified": true,
+    "correctionFree": false,
+    "rootPublicationClockRequired": true
+  }
+}

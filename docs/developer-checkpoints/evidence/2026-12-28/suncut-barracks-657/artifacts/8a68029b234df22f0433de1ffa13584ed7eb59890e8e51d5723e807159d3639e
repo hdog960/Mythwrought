@@ -1,0 +1,75 @@
+{
+  "schema": "mythwrought.dot-root-two-site-direct-visual-review.v1",
+  "acceptedBy": "Dot root",
+  "sourceVersion": "d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68",
+  "sites": [
+    {
+      "site": "civ:surface-v1:32232:0:3",
+      "images": [
+        {
+          "name": "visual-source-exterior-0.png",
+          "sha256": "44c197087f8a1cfe040d5448d895331caf5ab5c49cc5fa3d1e13d9bafddfa414",
+          "accepted": true
+        },
+        {
+          "name": "visual-source-exterior-1.png",
+          "sha256": "b3f5b46de0b8656912c3c8dca7336592ea3dc65f1c6152824f7c05cd68d682f5",
+          "accepted": true
+        }
+      ],
+      "roleImages": [
+        {
+          "name": "guard-on-duty.png",
+          "sha256": "9486f18542c520620d10eb926a1a4a8ad23abd6036aa1c2c48329a52e4f6312d",
+          "accepted": true
+        },
+        {
+          "name": "settings-save.png",
+          "sha256": "c3c1056782cad578d63a76cc3e378fcb2434c2c83782e2a9e59b8dbe856a07a1",
+          "accepted": true
+        },
+        {
+          "name": "cold-guard.png",
+          "sha256": "ba0865e286f04a81f6d02b1ae6496e51967befaaf6560d7fab10dc6951a5e857",
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "site": "civ:surface-v1:937901:-2:1",
+      "images": [
+        {
+          "name": "warm-source-exterior-0.png",
+          "sha256": "2bfc0250635d5ca6067e14d1159339e449893aa326bb3c8be5f8e1792f539093",
+          "accepted": true
+        },
+        {
+          "name": "warm-source-exterior-1.png",
+          "sha256": "27897af30a0a5082f30264e91e0430176a85282bcb30567707ab6672115f961a",
+          "accepted": true
+        }
+      ],
+      "roleImages": [
+        {
+          "name": "guard-on-duty.png",
+          "sha256": "b837c7cf16f126065541c9f7f769b470ea4aa87f515ebb7ddfe437d08e4e0524",
+          "accepted": true
+        },
+        {
+          "name": "settings-save.png",
+          "sha256": "cf0d441d2b43935155ad0fceba52e4d59bc56c41ec29d6f15f334aab06e3f4a1",
+          "accepted": true
+        },
+        {
+          "name": "cold-guard.png",
+          "sha256": "2616c28aeb3d6b36bdbb735aa92150d8bf6465963c27964189cef2c9834b8e9e",
+          "accepted": true
+        }
+      ]
+    }
+  ],
+  "rootDirectAttestation": "Root approved both first-site corrected exterior PNGs and role, Save and stopped-origin cold in prior pool publication, and directly reviewed both B whole exterior PNGs, guard duty, Settings Save and cold restored guard; all approved. Both source masonry shells complete, not a Workshop aesthetic claim.",
+  "firstSiteRoleRetained": true,
+  "noReplay": true,
+  "correctionFree": false
+}

@@ -1,0 +1,144 @@
+{
+  "schema": "mythwrought.dot-exact-self-owner.v1",
+  "revision": 1306,
+  "head": "21a42c29e906753bdaac62aca8be416165764adc",
+  "queueSha256": "882ce9c69e69e49f4db7cbe84a58a653eb8212f997ee4aea78eaa1ae54fab5ed",
+  "claimsSha256": "e772ec50a302038676e96ce1efef9395943f3e5a4466c7f7d3535d6ab164d673",
+  "ownerArchiveSha256": "0ecdaef80571c4bdf908b62aec55de64bb6e7b3957d22e3b3fc3a4ab3d44fedb",
+  "rootReservationSha256": "2d00d0aa65ccf56966a3f5c387bb96322960383cbb264dd36cf814ad3094d36a",
+  "reservationSha256": "9a1ba5ae2f14a257d2978a73eaa5cfff2a7c97630f65b021033fa09046c2fe73",
+  "geometry": {
+    "owner": "r3:barracks:desert:small:2",
+    "version": "d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68",
+    "seed": 937901,
+    "site": "civ:surface-v1:937901:-2:1",
+    "origin": [
+      -1152,
+      11,
+      1081
+    ],
+    "turns": 0,
+    "dimensions": [
+      42,
+      20,
+      37
+    ],
+    "road": [
+      [
+        -1136,
+        9,
+        1122
+      ],
+      [
+        -1135,
+        9,
+        1122
+      ],
+      [
+        -1134,
+        9,
+        1122
+      ],
+      [
+        -1133,
+        9,
+        1122
+      ],
+      [
+        -1132,
+        9,
+        1122
+      ],
+      [
+        -1137,
+        9,
+        1122
+      ],
+      [
+        -1137,
+        9,
+        1121
+      ],
+      [
+        -1137,
+        10,
+        1120
+      ],
+      [
+        -1137,
+        11,
+        1119
+      ],
+      [
+        -1137,
+        12,
+        1118
+      ],
+      [
+        -1099,
+        10,
+        1099
+      ],
+      [
+        -1163,
+        12,
+        1105
+      ]
+    ],
+    "placementSha256": "654f666edfec6d7bccc5279504f1bb0b87fa5ed61d4ce87f36067da389ac19c2",
+    "pavingSha256": "4eb8f718967fa25c8c9c1694050703986eef2475f63f4d2a95da3684ddf176f6"
+  },
+  "review": {
+    "queueRevision": 1306,
+    "snapshotSha256": "e772ec50a302038676e96ce1efef9395943f3e5a4466c7f7d3535d6ab164d673",
+    "archiveSha256": "0ecdaef80571c4bdf908b62aec55de64bb6e7b3957d22e3b3fc3a4ab3d44fedb",
+    "geometrySha256": "a5ce0a255d3f040d4b644064900b7610aea26242f5ecc5f9f46bce66b15d9cde",
+    "state": "owner-overlap",
+    "advanced": false,
+    "conflicts": [
+      {
+        "owner": "r3:barracks:desert:small:2",
+        "version": "d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68",
+        "origin": [
+          -1152,
+          11,
+          1081
+        ],
+        "turns": 0,
+        "reason": "road-road",
+        "at": [
+          -1136,
+          9,
+          1122
+        ]
+      },
+      {
+        "owner": "r3:barracks:desert:small:2",
+        "version": "d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68",
+        "origin": [
+          -1152,
+          11,
+          1081
+        ],
+        "turns": 0,
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "source": "r3:barracks:desert:small:2",
+  "version": "d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68",
+  "pins": {
+    "sourceSha256": "d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68",
+    "nativeSha256": "fc0d6a027512bec15ae4b76074bcadcc6a502c4f4279f5e86190ce3ed5f9be83",
+    "pairSha256": "aa1af9af6ca14e6739b66887a638f36368472dec1c9d08429d0a2fc7aa85ecc9",
+    "cameraSha256": "c4dea012d4c48ec6387fe57ace054970826494761a9f6dd4305923ae4b5424c3",
+    "guardSha256": "7b7d4b2b3876dd0e6708716ab52aa2394fd92bbdb4c15ae41a92f76ff0cf536e",
+    "manifestSha256": "63eb50052342c563d1574c22b56c30b16cb4e81f81671e2afb526054da4fe5e9"
+  },
+  "verifiedSelfOnly": true,
+  "actualNotStarted": true
+}

@@ -1,0 +1,347 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1305,
+    "snapshotSha256": "161214da648113931969dd0ad7e06b1ba6d1075543691dbc5f144fcad3a6119e",
+    "archiveSha256": "5a94eb3fef39160f085ec610d6fd438e70914f0f86e4a6d544ef71185476a166"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 937901,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:937901:-2:1",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      -1166,
+      13,
+      1072
+    ],
+    "radius": 16,
+    "minY": 9,
+    "maxY": 13,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 90,
+  "terrainCenter": [
+    -1166,
+    1072
+  ],
+  "villageModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:barracks:desert:small:2",
+      "sourceVersion": "d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68",
+      "role": "barracks-guard",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 293,
+      "indexedRefusals": 289,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 85,
+        "plot-surface": 136,
+        "foundation-depth": 68,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            -1151,
+            11,
+            1081
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Indexed upper terrain exceeds the staging budget",
+          "sectionKey": "-72,68",
+          "stack": "Error: Indexed upper terrain exceeds the staging budget\n    at Object.validateUpperFurnishings (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:440:23)\n    at place (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:835:12)\n    at saveNative (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:849:5)\n    at stage (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:883:22)\n    at Object.stageForWorld (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:1033:12)\n    at file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/audit-original-city-service-terrain.mjs:1642:34",
+          "renderBudget": {
+            "phase": "indexed-staging",
+            "bytes": 2206562,
+            "cap": 2097152,
+            "subphase": "index-elements"
+          },
+          "causeStack": "RangeError: Indexed upper terrain exceeds the staging budget\n    at requireUpperStaging (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/terrain-mesh-composition.mjs:14:17)\n    at planIndexedTerrainFinalBuffers.allowGlobalDedup (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/terrain-mesh-composition.mjs:262:100)\n    at planIndexedTerrainFinalBuffers (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/indexed-terrain-geometry.mjs:62:3)\n    at composeTerrainMesh (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/terrain-mesh-composition.mjs:262:20)\n    at Object.validateUpperFurnishings (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:427:90)\n    at place (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:835:12)\n    at saveNative (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:849:5)\n    at stage (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:883:22)\n    at Object.stageForWorld (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:1033:12)\n    at file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/audit-original-city-service-terrain.mjs:1642:34"
+        },
+        {
+          "origin": [
+            -1151,
+            11,
+            1080
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Indexed upper terrain exceeds the staging budget",
+          "sectionKey": "-72,68",
+          "stack": "Error: Indexed upper terrain exceeds the staging budget\n    at Object.validateUpperFurnishings (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:440:23)\n    at place (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:835:12)\n    at saveNative (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:849:5)\n    at stage (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:883:22)\n    at Object.stageForWorld (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:1033:12)\n    at file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/audit-original-city-service-terrain.mjs:1642:34",
+          "renderBudget": {
+            "phase": "indexed-staging",
+            "bytes": 2125894,
+            "cap": 2097152,
+            "subphase": "roof-instance-staging"
+          },
+          "causeStack": "RangeError: Indexed upper terrain exceeds the staging budget\n    at requireUpperStaging (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/terrain-mesh-composition.mjs:14:17)\n    at refuse (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/terrain-mesh-composition.mjs:154:24)\n    at reserve (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/terrain-mesh-composition.mjs:180:34)\n    at reserveRoof (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/terrain-mesh-composition.mjs:187:38)\n    at buildPack3RoofInstances (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/builder-assets/pack3-roof-instancing.mjs:130:25)\n    at Object.compactChunkMesh (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/builder-assets/pack3-runtime.mjs:523:14)\n    at composeTerrainMesh (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/terrain-mesh-composition.mjs:226:59)\n    at Object.validateUpperFurnishings (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:427:90)\n    at place (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:835:12)\n    at saveNative (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:849:5)"
+        }
+      ],
+      "accepted": {
+        "origin": [
+          -1152,
+          11,
+          1081
+        ],
+        "turns": 0,
+        "foundations": 1969,
+        "stageSha256": "654f666edfec6d7bccc5279504f1bb0b87fa5ed61d4ce87f36067da389ac19c2",
+        "mountedEntrances": [
+          {
+            "at": [
+              -1137,
+              13,
+              1117
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "main-muster",
+              "accessNode": "muster-lane"
+            },
+            {
+              "id": "caravan-dormitory",
+              "accessNode": "room-0"
+            },
+            {
+              "id": "shade-mess-hall",
+              "accessNode": "room-1"
+            },
+            {
+              "id": "water-cellar-armory",
+              "accessNode": "room-2"
+            },
+            {
+              "id": "watch-office",
+              "accessNode": "room-3"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "muster-lane",
+              "positions": 36,
+              "movementTicks": [
+                496,
+                496
+              ]
+            },
+            {
+              "from": "muster-lane",
+              "to": "junction-0",
+              "positions": 24,
+              "movementTicks": [
+                327,
+                327
+              ]
+            },
+            {
+              "from": "junction-0",
+              "to": "room-0",
+              "positions": 6,
+              "movementTicks": [
+                72,
+                72
+              ]
+            },
+            {
+              "from": "muster-lane",
+              "to": "junction-1",
+              "positions": 10,
+              "movementTicks": [
+                129,
+                129
+              ]
+            },
+            {
+              "from": "junction-1",
+              "to": "room-1",
+              "positions": 11,
+              "movementTicks": [
+                143,
+                143
+              ]
+            },
+            {
+              "from": "muster-lane",
+              "to": "junction-2",
+              "positions": 5,
+              "movementTicks": [
+                58,
+                58
+              ]
+            },
+            {
+              "from": "junction-2",
+              "to": "room-2",
+              "positions": 8,
+              "movementTicks": [
+                101,
+                101
+              ]
+            },
+            {
+              "from": "muster-lane",
+              "to": "junction-3",
+              "positions": 30,
+              "movementTicks": [
+                411,
+                411
+              ]
+            },
+            {
+              "from": "junction-3",
+              "to": "room-3",
+              "positions": 16,
+              "movementTicks": [
+                214,
+                214
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:937901:-2:1",
+            "seed": 937901,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r3:barracks:desert:small:2",
+            "sourceVersion": "d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68",
+            "origin": [
+              -1152,
+              11,
+              1081
+            ],
+            "turns": 0
+          },
+          "contractSha256": "0858596a4b977def059f931a73aa07543558bc09da8ac1436536603ec1a9cb30",
+          "placementSha256": "654f666edfec6d7bccc5279504f1bb0b87fa5ed61d4ce87f36067da389ac19c2",
+          "mountedImageSha256": "c986d9301e5984b3ffc3a0a1dcc33adb9d7b8573d80861c552684c08b9b97970",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -1137,
+                13,
+                1117
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -1137,
+              "feet": 9,
+              "z": 1122
+            },
+            "approachRoadEnd": {
+              "x": -1137,
+              "feet": 9,
+              "z": 1122
+            },
+            "course": [
+              {
+                "x": -1137,
+                "feet": 9,
+                "z": 1122
+              },
+              {
+                "x": -1136.9,
+                "feet": 9,
+                "z": 1122
+              },
+              {
+                "x": -1136.9,
+                "feet": 9,
+                "z": 1121
+              },
+              {
+                "x": -1136.9,
+                "feet": 10,
+                "z": 1120
+              },
+              {
+                "x": -1136.9,
+                "feet": 11,
+                "z": 1119
+              },
+              {
+                "x": -1136.9,
+                "feet": 12,
+                "z": 1118
+              },
+              {
+                "x": -1136.9,
+                "feet": 12.5,
+                "z": 1117
+              },
+              {
+                "x": -1137,
+                "feet": 12.5,
+                "z": 1116
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 158,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "4eb8f718967fa25c8c9c1694050703986eef2475f63f4d2a95da3684ddf176f6"
+        },
+        "ownerReview": {
+          "queueRevision": 1305,
+          "snapshotSha256": "161214da648113931969dd0ad7e06b1ba6d1075543691dbc5f144fcad3a6119e",
+          "archiveSha256": "5a94eb3fef39160f085ec610d6fd438e70914f0f86e4a6d544ef71185476a166",
+          "geometrySha256": "53aea1ff14770a36cf7b4658b4960f4c15f1b31dbf25df128f400f85c802a5a5",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "pavedStageSha256": "4eb8f718967fa25c8c9c1694050703986eef2475f63f4d2a95da3684ddf176f6"
+      }
+    }
+  ],
+  "worldMilliseconds": 9667,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 19710
+}

@@ -1,0 +1,30 @@
+{
+  "newlyAdmitted": 1,
+  "qualifiedVersions": 657,
+  "geometryReads": 1,
+  "decisionSha256": "1732ca7563738600fb34754bb5390d1abf8d9cdde321681885033dc6d5068efe",
+  "verification": {
+    "roleEvidence": [
+      {
+        "canonicalId": "r3:barracks:desert:small:2",
+        "sourceVersion": "d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68",
+        "role": "barracks-guard",
+        "pins": [
+          "cdff88538ba71514913d4f446df8a621e360dcbe117fabb9942c7b851c5187f5",
+          "826690b9e6ea047463aa858081c37f155680076a5dbac062b47bf6f8629ef46b",
+          "535620b09df9a3866e3bdb296fae53af9b3fbfe258d541b530ec89bc3bf42466"
+        ]
+      }
+    ],
+    "counts": {
+      "writerSourceBinds": 1,
+      "verifiedRoleEntries": 1
+    },
+    "timings": {
+      "writerSourceBindMs": 557,
+      "ownerEntryChecksMs": 848,
+      "liveCatalogReadbackAndExportMs": 561,
+      "totalMs": 1993
+    }
+  }
+}
