@@ -1541,7 +1541,11 @@ for (const canonicalId of ids) {
         }
         if(!current())break;
         if(repeated(probes))continue;
-        const merchant=villageGeneralStoreProbe&&!bakerySource&&!reviewedButcher&&!isRegisteredTownPetShop(generalSource)&&(generalSource?.biome==="temperate"||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactForestMagicHill||exactTownSnowMagicHill||exactTownForestPotionHill||exactMountainTailorHill); const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:!merchant});
+        const merchant=villageGeneralStoreProbe&&!bakerySource&&!reviewedButcher&&!isRegisteredTownPetShop(generalSource)&&(generalSource?.biome==="temperate"||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactForestMagicHill||exactTownSnowMagicHill||exactTownForestPotionHill||exactMountainTailorHill); const groveActionBoundary=!merchant&&site.biome==='temperate'&&terrainReachFlag&&owners?{
+          center:[surveySite.center[0],surveySite.center[2]],reach:terrainReach,
+          independentReservedAt:(a,_y,b)=>outsideRegion(a,b)||occupiedLot(a,b)||owners.occupied(a,b)
+        }:undefined;
+        const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:!merchant,...(groveActionBoundary&&{groveActionBoundary})});
         if(!proof.ok){
           if (exactSeedHill) console.log(JSON.stringify({ seedParcelRefusal: proof.reason, pose, at:proof.at }));
           excluded?.remember(proof,pose,probes);

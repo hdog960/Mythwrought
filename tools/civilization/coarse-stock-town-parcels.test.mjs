@@ -1,0 +1,19 @@
+import test from'node:test';import assert from'node:assert/strict';
+import{rankCoarseTownMasks,coarseStockTownParcels,inspectCoarseGroveHalo}from'./coarse-stock-town-parcels.mjs';
+const side=12,S=13,contract={canonicalId:'source',sourceVersion:'a'.repeat(64),dimensions:[4,5,3],setbacks:1,orientations:[0]},prefix=cells=>{const m=new Uint32Array(S*S);for(let z=0;z<side;z++)for(let x=0;x<side;x++){const i=(z+1)*S+x+1;m[i]=m[i-1]+m[i-S]-m[i-S-1]+Number(cells.some(p=>p[0]===x&&p[1]===z));}return m;};
+test('pure prefix shortlist exactly equals brute-force owner/landmark/biome categories',()=>{
+ const landmark=[[2,2],[8,5]],owner=[[8,5],[5,8]],biome=[[10,10],[9,1]],masks=[prefix(landmark),prefix(owner),prefix(biome)],r=rankCoarseTownMasks({masks,side,x0:0,z0:0,contract,center:[7,6],districtSize:3});
+ const counts={tested:0,landmark:0,owner:0,biome:0,coarseClear:0},valid=[];const inside=(p,x,z,w,d)=>p[0]>=x&&p[0]<x+w&&p[1]>=z&&p[1]<z+d;
+ for(let z=2;z+3+2<=side;z++)for(let x=2;x+4+2<=side;x++){counts.tested++;if(owner.some(p=>inside(p,x,z,4,3)))counts.owner++;else if(landmark.some(p=>inside(p,x-2,z-2,8,7)))counts.landmark++;else if(biome.some(p=>inside(p,x-2,z-2,8,7)))counts.biome++;else {counts.coarseClear++;valid.push([x,z]);}}
+ assert.deepEqual(r.counts,counts);for(const p of r.bests.values())assert(valid.some(v=>v[0]===p.x&&v[1]===p.z));
+});
+test('entire true landmark map excludes all orientations; no fake coarse candidate',()=>{const all=[];for(let z=0;z<side;z++)for(let x=0;x<side;x++)all.push([x,z]);const r=rankCoarseTownMasks({masks:[prefix(all),prefix([]),prefix([])],side,x0:0,z0:0,contract:{...contract,orientations:[0,1]},center:[6,6]});assert.equal(r.counts.coarseClear,0);assert.equal(r.counts.landmark,r.counts.tested);assert.equal(r.bests.size,0)});
+test('owner exact footprint and biome margin remain independent',()=>{const r=rankCoarseTownMasks({masks:[prefix([]),prefix([[4,4]]),prefix([[11,11]])],side,x0:0,z0:0,contract,center:[6,6]});assert(r.counts.owner>0);assert(r.counts.biome>0);assert(r.counts.coarseClear>0)});
+test('unsupported biome/site/deadline and invalid geometry fail before terrain inspection',()=>{const world={seed:10,base:{liveDistrictAt(){throw Error('must not read')}}},site={id:'civ:surface-v1:10:0:0',biome:'temperate',classification:'town',center:[100,10,100]};assert.throws(()=>coarseStockTownParcels(world,{...site,biome:'snow'},contract,{}, {deadline:performance.now()+1000}),/Temperate/);assert.throws(()=>coarseStockTownParcels(world,{...site,classification:'village'},contract,{}, {deadline:performance.now()+1000}));assert.throws(()=>coarseStockTownParcels(world,site,contract,{}, {deadline:0}));assert.throws(()=>coarseStockTownParcels(world,site,{...contract,dimensions:[0,3,4]}, {},{deadline:performance.now()+1000}),/invalid exact source/);});
+test('whole ordinary grove halo crossing search window warns, genuine adjacent protected cell refuses',()=>{
+ const plan={cells:[[44,15,0],[43,15,0]]},ctx={inRegion:()=>true,inBiome:()=>true,occupied:()=>false,protectedAt:()=>false};
+ const ordinary=inspectCoarseGroveHalo([plan],[0,0],ctx);assert.equal(ordinary.requiredReach,45);assert.deepEqual(ordinary.blocked,[]);
+ const protectedHalo=inspectCoarseGroveHalo([plan],[0,0],{...ctx,protectedAt:(x,y,z)=>x===45&&y===15&&z===0});
+ assert.deepEqual(protectedHalo.blocked,[{at:[45,15,0],reason:'protected-cell'}]);assert.equal(protectedHalo.completeWholeGroveProofStillRequired,true);
+ const foreign=inspectCoarseGroveHalo([plan],[0,0],{...ctx,occupied:(x,z)=>x===45&&z===0});assert(foreign.blocked.some(v=>v.reason==='foreign-owner'));
+});

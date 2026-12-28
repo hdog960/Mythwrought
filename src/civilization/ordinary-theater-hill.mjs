@@ -10,7 +10,7 @@ import {materialWorkshops, matchesModuleProducer} from './original-material-work
 import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
 import {prepareReviewedGeneralStore,generalStoreSources,isDesertManuscriptShop} from './original-general-store.mjs';
 import {mountainMerchantContactInScope} from './mountain-merchant-tree-projection.mjs';
-import {readSettlementPlotBearing,settlementCellProtected} from './site-discovery.mjs';
+import {readSettlementPlotBearing,settlementCellProtected,settlementRegionAt,settlementRegionContains,settlementBiomeAt} from './site-discovery.mjs';
 import {verifyPavedVillageConnections} from './village-connection.mjs';
 import {PHYSICAL_MAX_Y} from '../world-height.mjs';
 import {originalRegionalStableShelters} from './original-stable-shelters.mjs';
@@ -116,6 +116,35 @@ function planInstitutionTemperateTrees(world,site,probes,reservedAt,current){
 
 // A live legacy grove can reach a Mountain Village. Reuse the independent seeded
 // whole-grove owner proof for its exact natural cells, not a generic leaf exemption.
+// Nomination bounds constrain search; a proven whole ordinary grove may extend
+// beyond that artificial window. Every genuine region/biome/owner/stock
+// protection still refuses, with a hard source-footprint+16 edit envelope.
+// Only exact stock tree contacts in the intended native brush can enter this
+// path. Terrain cuts, fills, candidate search and road keep original reservedAt.
+export function planVerifiedOrdinaryTemperateGroves(world,{site,contract,pose,probes,reservedAt,current,groveActionBoundary}){
+ if(groveActionBoundary===undefined)return planInstitutionTemperateTrees(world,site,probes,reservedAt,current);
+ const {center,reach,independentReservedAt}=groveActionBoundary??{},region=settlementRegionAt(...(site?.center?[site.center[0],site.center[2]]:[]));
+ if(site?.biome!=='temperate'||!['town','village'].includes(site.classification)||!region||
+    site.id!==['civ:surface-v1',world.seed,region.regionX,region.regionZ].join(':')||
+    !Array.isArray(center)||center.length!==2||!center.every(Number.isSafeInteger)||
+    !Number.isSafeInteger(reach)||reach<32||reach>192||typeof independentReservedAt!=='function'||
+    !Array.isArray(probes)||!contract?.orientations?.includes(pose?.turns))return fail('invalid-independent-grove-action-boundary');
+ const [x,,z]=pose.origin,[w,,d]=contract.dimensions,[width,depth]=pose.turns%2?[d,w]:[w,d];
+ if(!settlementRegionContains(region.regionX,region.regionZ,center[0],center[1])||
+    Math.abs(x+Math.floor(width/2)-center[0])>reach||Math.abs(z+Math.floor(depth/2)-center[1])>reach)return fail('outside-independent-grove-search');
+ if(probes.some(at=>!Array.isArray(at)||at.length!==3||!at.every(Number.isSafeInteger)||
+    !readOrdinaryInstitutionHillTreeProbes(world,site.biome,contract,pose,at[0],at[2]).some(p=>js(p)===js(at))))return fail('unrelated-independent-grove-contact');
+ const actionReserved=(a,y,b)=>{
+  if(!settlementRegionContains(region.regionX,region.regionZ,a,b)||settlementBiomeAt(a,b,world.seed)!==site.biome||
+     a<x-16||a>x+width+16||b<z-16||b>z+depth+16||independentReservedAt(a,y,b)!==false||
+     Boolean(settlementCellProtected(world,a,y,b)))return true;
+  // Preserve all original refusals inside the nomination window. Outside it,
+  // the independent immutable guards above replace only the artificial bound.
+  const inWindow=Math.abs(a-center[0])<=reach&&Math.abs(b-center[1])<=reach;
+  return inWindow&&reservedAt(a,y,b)!==false;
+ };
+ return planInstitutionTemperateTrees(world,site,probes,actionReserved,current);
+}
 function planInstitutionMountainTrees(world,site,probes,reservedAt,current){
  const legacy=[],modern=[];
  for(const at of probes){
@@ -179,7 +208,7 @@ function derive(world,input){
     world.manual14Layer?.size()!==0||world.pack3Runtime?.size()!==0||world.pack5Layer?.snapshot().entries.length!==0)return fail('unverified-pristine-theater-hill');
  const trees=input.institution&&site.biome==='snow'?
    (probes.length?planSnowTreeClearance(world,site,{probes,reservedAt}):{ok:true,groups:[],cells:[]}):input.institution&&site.biome==='temperate'?
-   planInstitutionTemperateTrees(world,site,probes,reservedAt,current):input.institution&&site.biome==='mountain'?planInstitutionMountainTrees(world,site,probes,reservedAt,current):planGeneratedTreeClearance(world,{probes,reservedAt,biome:site.biome});
+   planVerifiedOrdinaryTemperateGroves(world,{site,contract,pose,probes,reservedAt,current,groveActionBoundary:input.groveActionBoundary}):input.institution&&site.biome==='mountain'?planInstitutionMountainTrees(world,site,probes,reservedAt,current):planGeneratedTreeClearance(world,{probes,reservedAt,biome:site.biome});
  if(!trees.ok)return trees;
  const treeView=generatedTreeClearanceView(world,trees.cells);
  const excavation=input.institution?planInstitutionHillCuts(treeView,{x,y,z,width,depth,height:h,reservedAt,current,groveProofs:trees.proofs??[],biome:site.biome}):{ok:true,cuts:[]};
@@ -347,7 +376,7 @@ function prepareHill(world,input,institution,merchantSource){
  if(mountainMerchant?probes.some(at=>!mountainMerchantContactInScope(site,merchantSource,contract,[x,z],at)):!lanes||probes.some(at=>!Array.isArray(at)||at.length!==3||
    !at.every(Number.isSafeInteger)||institution&&(ordinaryInstitutionHillProbeCeiling(contract,pose,at[0],at[2])??-Infinity)<at[1]||!lanes.has([at[0],at[2]].join(','))&&
    !(at[0]>=x-1&&at[0]<x+width+1&&at[2]>=z-1&&at[2]<z+depth+1)))return fail('unrelated-theater-hill-canopy');
- const selected={...structuredClone({scope,before,site,pose,contract,probes,beforeSha256:input.beforeSha256,exteriorGrade:institution?input.exteriorGrade:undefined,autoExteriorRamp:institution&&input.autoExteriorRamp===true}),reservedAt,current,institution,merchant:Boolean(merchantSource)};
+ const selected={...structuredClone({scope,before,site,pose,contract,probes,beforeSha256:input.beforeSha256,exteriorGrade:institution?input.exteriorGrade:undefined,autoExteriorRamp:institution&&input.autoExteriorRamp===true}),reservedAt,current,institution,merchant:Boolean(merchantSource),...(institution&&site.biome==='temperate'&&input.groveActionBoundary!==undefined&&{groveActionBoundary:{center:structuredClone(input.groveActionBoundary?.center),reach:input.groveActionBoundary?.reach,independentReservedAt:input.groveActionBoundary?.independentReservedAt}})};
  const r=derive(world,selected);if(!r.ok)return r;
  const proof=Object.freeze({schema:'ordinary-theater-native-hill-v1'});
  issued.set(proof,{input:selected,rows:js(r.rows)});
