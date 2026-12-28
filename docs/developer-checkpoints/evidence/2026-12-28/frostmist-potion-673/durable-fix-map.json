@@ -1,0 +1,56 @@
+{
+  "head": "7188ab8636af65c0cff7baf2ad3ce3d18bbfe9de",
+  "source": "r2:potion-shop:snow:small:02",
+  "sourceVersion": "2ac6c77567d189fa4d1ee0ae6534c046e1a310069d897f06ea67a0993660d120",
+  "canonicalWrite": false,
+  "files": [
+    {
+      "source": "D:/MW-FROSTMIST-1371/stage/src/civilization/ordinary-theater-hill.mjs",
+      "target": "src/civilization/ordinary-theater-hill.mjs",
+      "sha256": "b3ded7aca3c4f6e8f3ab14fb5b99d6921c107c4c74eecb1a3d5eae7fe770bf47",
+      "runtime": true
+    },
+    {
+      "source": "D:/MW-FROSTMIST-1371/stage/tests/civ-snow-village-frostmist-potion-hill.test.mjs",
+      "target": "tests/civ-snow-village-frostmist-potion-hill.test.mjs",
+      "sha256": "29bed68eb5ea3b73357063f9b8408c7ae897c40cbf2715218f5c31cdba383c17",
+      "runtime": false
+    },
+    {
+      "source": "D:/MW-FROSTMIST-1371/stage/tools/civilization/prestige-native-module-closure.mjs",
+      "target": "tools/civilization/prestige-native-module-closure.mjs",
+      "sha256": "0f6ae7c2f11cfa0a134f414b871bc719432e24fa3436c5ab68e74d551f4e3267",
+      "runtime": false
+    },
+    {
+      "source": "D:/MW-FROSTMIST-1371/stage/tools/civilization/prestige-catalog-second-site-dispatch.mjs",
+      "target": "tools/civilization/prestige-catalog-second-site-dispatch.mjs",
+      "sha256": "57e0e6d39f131af0ad83b0dd52bfcb05effc5731473d6ad13e39978f0fda7846",
+      "runtime": false
+    },
+    {
+      "source": "D:/MW-FROSTMIST-1371/stage/tests/prestige-native-module-closure.test.mjs",
+      "target": "tests/prestige-native-module-closure.test.mjs",
+      "sha256": "c967cf9ddd71003168653be828a28ee4fb8fd81fb8113eea5bc4f695238a8fa6",
+      "runtime": false
+    },
+    {
+      "source": "D:/MW-FROSTMIST-1371/stage/tools/civilization/signed-ground-camera-seat.mjs",
+      "target": "tools/civilization/signed-ground-camera-seat.mjs",
+      "sha256": "87838875d2a6ebe4fdf7ee8309eac9b7af2a54f13695534c8190a9d8877b7051",
+      "runtime": false
+    },
+    {
+      "source": "D:/MW-FROSTMIST-1371/stage/tests/signed-ground-camera-seat.test.mjs",
+      "target": "tests/signed-ground-camera-seat.test.mjs",
+      "sha256": "2d8fb0d16a63f91ed6b27b56a6a31782ed3c0eeaad08661ab4ca0a32818b5880",
+      "runtime": false
+    }
+  ],
+  "tests": [
+    "node --test tests/civ-snow-village-frostmist-potion-hill.test.mjs tests/civ-snow-village-tailor-merchant-hill.test.mjs tests/prestige-ranked-temperate-potion-merchant.test.mjs",
+    "node --experimental-vm-modules --test tests/prestige-native-module-closure.test.mjs",
+    "node --test tests/civ-catalog-second-site-dispatch.test.mjs tests/signed-ground-camera-seat.test.mjs"
+  ],
+  "scope": "exact runtime hill nomination only; developer closure and signed camera no edit authority"
+}

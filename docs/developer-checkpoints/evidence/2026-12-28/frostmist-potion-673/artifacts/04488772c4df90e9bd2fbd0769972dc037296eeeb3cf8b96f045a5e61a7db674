@@ -1,0 +1,103 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1371,
+    "snapshotSha256": "4092628bf7ef2660846729989695d1f78efc6c9956de26e6d868bd9a7a608ad9",
+    "archiveSha256": "9ba0fb6147dc36ad6490d7c80500525c56b0133b97aad05d6b64681325ff12fe"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27051,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27051:0:-3",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      384,
+      7,
+      -1920
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 10,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      272,
+      276,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 90,
+  "terrainCenter": [
+    328,
+    -1906
+  ],
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:potion-shop:snow:small:02",
+      "sourceVersion": "2ac6c77567d189fa4d1ee0ae6534c046e1a310069d897f06ea67a0993660d120",
+      "role": "commerce",
+      "state": "terrain-refusal",
+      "reason": "no-complete-dry-bearing",
+      "terrainSurvey": {
+        "flat": {
+          "reason": "no-complete-dry-bearing",
+          "center": [
+            328,
+            -1906
+          ],
+          "reach": 90,
+          "distance": 90,
+          "dimensions": [
+            48,
+            10,
+            45
+          ],
+          "margin": 1,
+          "orientations": [
+            0
+          ],
+          "windows": 14122,
+          "dry": 0,
+          "reserved": 0,
+          "best": {
+            "left": 303,
+            "front": -1900,
+            "width": 50,
+            "depth": 47,
+            "absent": 70,
+            "first": {
+              "x": 330,
+              "z": -1893,
+              "kind": "noBearing"
+            },
+            "counts": {
+              "offBiome": 0,
+              "noBearing": 70,
+              "water": 0
+            }
+          }
+        },
+        "hill": {
+          "entered": false
+        }
+      },
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": []
+    }
+  ],
+  "worldMilliseconds": 3833,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 6949
+}

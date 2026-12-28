@@ -1,3 +1,5 @@
+import {withQualificationCanvasMode} from './helpers/civ-qualification-owned-canvas-mode.mjs';
+import {awaitOwnedCanvasLayout} from './helpers/civ-shop-owned-canvas-readiness.mjs';
 import {assertExactDispatchIdentity} from './helpers/civ-exact-dispatch-identity.mjs';
 import {installedBrowserDependency} from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import {shopExteriorArguments,validateShopWarmExteriorPlan,validateShopWarmExteriorSeats,captureShopWarmExterior} from '../tools/civilization/shop-warm-exterior-plan.mjs';
@@ -173,7 +175,7 @@ try {
   Object.assign(report, { held: warmHeld.held, storageWarm: warmHeld.storage });
   step('exact sealed store, paved street and saved owners opened by the installed game');
     const prior=await held();
-    const visual=await captureShopWarmExterior(page,warmExterior,exteriorIdentity,{file:out,writeFile});
+    const visual=await withQualificationCanvasMode(page,warmExterior.plan.foregroundProof?.viewport??{width:596,height:459},async()=>{if(warmExterior.plan.foregroundProof?.viewport?.width===1252)await awaitOwnedCanvasLayout(page,warmExterior.plan.foregroundProof.viewport,{record:doc=>writeFile(out('owned-canvas-layout.json'),JSON.stringify(doc,null,2)+'\n',{flag:'wx'})});return captureShopWarmExterior(page,warmExterior,exteriorIdentity,{file:out,writeFile});});
     const after=await held();assert.deepEqual(after,prior);const playerWitness=await player.evaluate(p=>p.read());assert.equal(playerWitness.health,100);assert(!playerWitness.incident);
     assert.deepEqual(report.errors,[]);
     const supplement={currentOwnerSha256:authorization.ownership.snapshotSha256,authorizationSha256:proofSha,playerWitness,schema:'mythwrought.retained-shop-visual-supplement.v1',scope,plot,pairSha256:sha(pairBytes),nativeReportSha256:sha(nativeBytes),manifestSha256,priorJobReportSha256:priorReportSha256,visualReportSha256:visual.sha256,initial:prior,after,actualSourceOwners:visual.receipt.visualUnion.owners,roleReplayed:false,saveInvoked:false,tradeInvoked:false,offlineRecoveryVerified:false,candidateOnly:true,admitted:false,...(reservedVisualProof&&{reservedVisualProof})};

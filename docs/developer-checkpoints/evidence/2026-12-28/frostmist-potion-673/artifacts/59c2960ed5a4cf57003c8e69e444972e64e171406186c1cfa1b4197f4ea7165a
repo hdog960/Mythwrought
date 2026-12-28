@@ -1,0 +1,100 @@
+{
+  "head": "7188ab8636af65c0cff7baf2ad3ce3d18bbfe9de",
+  "revision": 1372,
+  "rootPath": "D:/Mythwrought-Local-Workforce-DOT/root-frostmist-B-reservation1372.json",
+  "rootSha256": "83abab93720c08731b3e26c7c9191b0cb9cc5e7ec91ac61b880c215c22e8c63e",
+  "paths": {
+    "queue": "C:/Users/Hunter/Documents/Codex/Mythwrought-Catalog-Queue.json",
+    "claims": "D:/Mythwrought-Local-Workforce-DOT/mythwrought-claims-rev1372.json",
+    "owners": "D:/Mythwrought-Local-Workforce-DOT/owner-pairs-rev1372.json",
+    "projection": "C:/Users/Hunter/Documents/Codex/Mythwrought-Catalogable-Pool.json"
+  },
+  "pins": {
+    "queue": "effcf94432fc7683934789113fefb54a41ebfdab20031f4b06f792205d4370ac",
+    "claims": "2ebe533010fa8a39d8ac9da958a30013ca04d3ce0ffaafdcc821965e33e43881",
+    "owners": "a28d06be5deef02f6814bc1514923e703a65b992fbbec9557bcb01685e540ba2",
+    "projection": "d9817e9362825fae2b5e8474bfaf40f1cf2a314e13d47f2a8ae3ed546d1655c0"
+  },
+  "AProof": "D:/MW-Next-q1326/frostmist-current-role-owner-structure1370.json",
+  "AProofSha256": "cbc5dbe9b3e6e8f50c2cbdc894998346faaf8d93f956330814f86cd728804b25",
+  "camera": "r2:potion-shop:snow:small:02",
+  "cameraSha256": "d7f9ea19d845ad8c13c27d092630c0dc1da060764408d35fb1d617fdac68569c",
+  "identitySha256": "c8f4ca79aa7453f665a7507cdf6789ddabffb59e621d863f6bddc90fa5631a12",
+  "descriptorSha256": "da38538d4512fbf049f25f923b085f1254419bc33afe07faa3da517afdb7be45",
+  "dispatchSha256": "db690d4bb2058789ddb1bc94a8d3bd5dba1273e904c1e372191182d4bbcd49bf",
+  "helperPins": {
+    "tools/civilization/retained-shop-visual-only.mjs": "d0ef873a3e67b10ac27fab130fad63886b5c6680a5dacdd8a7eb7867f302ad71",
+    "tools/civilization/shop-warm-exterior-plan.mjs": "e1c1c53986bc878a67d55d81f949411857cb03b6d0a7fe448e51d298d8587961",
+    "tests/helpers/aetherwilds-stock-walk.mjs": "294840f67e0583eef28841285b86124d9cb9f9d057a707312093ab40c3e7dfec",
+    "tests/helpers/civ-qualification-owned-canvas-mode.mjs": "08e2d363f1e892699910aa7932a505069d5b88c0cc60afeb530c570bab2b5750",
+    "tests/helpers/civ-shop-owned-canvas-readiness.mjs": "8cc18962c97d92fb5b8615c78c01d5475c2f8daf8a9fd2077ee69df230f38203",
+    "tests/helpers/civ-owned-canvas-raster.mjs": "e30b3083349aed87ecb2e5b27c9a979672d7e91b69e128ad0bc2220019f86f38",
+    "tests/civ-reviewed-general-store-retained-visual-only.mjs": "6163123f76557cf17110a04b84d7c9849787008efb365997f8524575a40a8f39"
+  },
+  "args": [
+    "0226bb41b1c684fb7eb7adb9eb148ccfdc1bbf92684ad2e63b3ccb4fb1391fb4",
+    "C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/docs/developer-checkpoints/evidence/2026-12-27/business-pool02-lane07/frostmist/native-pair.json",
+    "C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/docs/developer-checkpoints/evidence/2026-12-27/business-pool02-lane07/frostmist/native-report.json",
+    "D:/MW-FM-A1372-wide-fixed/visual-A",
+    "--exterior-plan=D:/MW-FM-A1372-wide-fixed/camera.json",
+    "--exact-identity=D:/MW-FM-A1372-wide-fixed/identity.json#c8f4ca79aa7453f665a7507cdf6789ddabffb59e621d863f6bddc90fa5631a12",
+    "--retained-visual=D:/MW-FM-A1372-wide-fixed/visual-descriptor.json#da38538d4512fbf049f25f923b085f1254419bc33afe07faa3da517afdb7be45"
+  ],
+  "authorized": false,
+  "review": {
+    "queueRevision": 1372,
+    "snapshotSha256": "2ebe533010fa8a39d8ac9da958a30013ca04d3ce0ffaafdcc821965e33e43881",
+    "archiveSha256": "a28d06be5deef02f6814bc1514923e703a65b992fbbec9557bcb01685e540ba2",
+    "geometrySha256": "7841a9b137a138647dfd887ea7d05bdc32b2848941b1041bd23e776af326c3c7",
+    "state": "owner-overlap",
+    "advanced": false,
+    "conflicts": [
+      {
+        "owner": "r2:potion-shop:snow:small:02",
+        "version": "2ac6c77567d189fa4d1ee0ae6534c046e1a310069d897f06ea67a0993660d120",
+        "origin": [
+          73929,
+          10,
+          -29603
+        ],
+        "turns": 0,
+        "pairSha256": "1b80de0f3c14314c6f81c1cdb8bd5f3e3480503985272a54b172462b2d6a4d83",
+        "reason": "plot-road",
+        "at": [
+          73940,
+          10,
+          -29603
+        ]
+      },
+      {
+        "owner": "r2:potion-shop:snow:small:02",
+        "version": "2ac6c77567d189fa4d1ee0ae6534c046e1a310069d897f06ea67a0993660d120",
+        "origin": [
+          73929,
+          10,
+          -29603
+        ],
+        "turns": 0,
+        "pairSha256": "1b80de0f3c14314c6f81c1cdb8bd5f3e3480503985272a54b172462b2d6a4d83",
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "foreign": {
+    "queueRevision": 1372,
+    "snapshotSha256": "3524d3545f6a0676724653a1e3e3bd224486e679277ca7943e06a1e8e7b57a3e",
+    "archiveSha256": "4b43d880141b1938ef1ec4a9ff6bc482dba4540f6eb47ed6017c90d1193271ae",
+    "geometrySha256": "7841a9b137a138647dfd887ea7d05bdc32b2848941b1041bd23e776af326c3c7",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  }
+}

@@ -549,7 +549,13 @@ export function supportsOrdinaryMerchantHillSource(site,source,turns){
  // A Snow tailor enters the same stock issuer; no terrain permission changes.
  // Bind a real registered tailor, approved stock policy, and original north door(s).
  if(source.biome==='snow'){
-  if(!row||row.biome!==site.biome||row.category!=='tailor'||row.occupation!=='tailor'||(row.settlement??'village')!=='village'||!row.stockPolicyRevision||!row.itemId)return false;
+  const frostmist=row?.canonicalId==='r2:potion-shop:snow:small:02'&&
+   row.sourceVersion==='2ac6c77567d189fa4d1ee0ae6534c046e1a310069d897f06ea67a0993660d120'&&
+   row.placementSha256==='0f0dd31ab2cde8d063253c8aeb7762406f7fbfb411ce8975ac19fd5cd152ef98'&&
+   row.category==='potion-shop'&&(row.occupation??'shopkeeper')==='shopkeeper'&&
+   row.stockPolicyRevision==='adventure:ad6:frostmist-daily-v1'&&row.itemId==='artifice:material:frontier-meadow-dawn-dew';
+  const tailor=row?.category==='tailor'&&row.occupation==='tailor';
+  if(!row||row.biome!==site.biome||!(tailor||frostmist)||(row.settlement??'village')!=='village'||!row.stockPolicyRevision||!row.itemId)return false;
   if(js([source.category,source.occupation,source.stockPolicyRevision,source.itemId,source.frontWing,source.entrance,source.paired?.entrances])!==js([row.category,row.occupation,row.stockPolicyRevision,row.itemId,row.frontWing,row.entrance,row.paired?.entrances]))return false;
   const doors=row.paired?.entrances??(row.frontWing==='north'&&row.entrance?[{at:row.entrance,facing:row.frontWing,road:true}]:null);
   return Array.isArray(doors)&&[1,2].includes(doors.length)&&doors.every(d=>d.road===true&&d.facing==='north'&&d.at?.length===3&&d.at.every(Number.isSafeInteger))&&
@@ -660,3 +666,4 @@ function gradeDownhillApproach(world,view,site,{pose,contract,reservedAt,current
  if(!after||after.some(a=>a.route.length<5)||!verifyPavedVillageConnections(projected,courses).ok)return fail('institution-auto-grade-still-unwalkable');
  return {ok:true,rows:all,view:projected,courses};
 }
+
