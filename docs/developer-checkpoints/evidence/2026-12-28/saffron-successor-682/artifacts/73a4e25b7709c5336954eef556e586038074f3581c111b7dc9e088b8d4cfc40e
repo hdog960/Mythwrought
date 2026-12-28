@@ -1,0 +1,7132 @@
+{
+  "schema": "mythwrought.registered-town-grain-whole-shell-actual.v1",
+  "scope": {
+    "site": "civ:surface-v1:937901:-3:-4",
+    "seed": 937901,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:desert:large:004",
+    "sourceVersion": "15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6",
+    "origin": [
+      -2011,
+      13,
+      -2746
+    ],
+    "turns": 0
+  },
+  "role": {
+    "canonicalId": "r1:farm-barn:desert:large:004",
+    "sourceVersion": "15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6",
+    "placementContractSha256": "8a9459e5865a883c22bfb62d0511cdce55abaa9fddb06484ecc3014eb0b7a1ce",
+    "building": "Saffron Mesa Split Granary",
+    "extents": {
+      "x": 44,
+      "z": 46
+    },
+    "fixtures": [
+      {
+        "at": [
+          8,
+          1,
+          19
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          36,
+          1,
+          20
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      }
+    ],
+    "publicCell": [
+      21,
+      1,
+      7
+    ],
+    "floor": 3,
+    "routeOffset": [
+      [
+        8.5,
+        1,
+        23.5
+      ],
+      [
+        9.5,
+        1,
+        23.5
+      ],
+      [
+        10.5,
+        1,
+        23.5
+      ],
+      [
+        11.5,
+        1,
+        23.5
+      ],
+      [
+        12.5,
+        1,
+        23.5
+      ],
+      [
+        12.5,
+        1,
+        22.5
+      ],
+      [
+        13.5,
+        1,
+        22.5
+      ],
+      [
+        14.5,
+        1,
+        22.5
+      ],
+      [
+        14.5,
+        1,
+        21.5
+      ],
+      [
+        14.5,
+        1,
+        20.5
+      ],
+      [
+        14.5,
+        1,
+        19.5
+      ],
+      [
+        14.5,
+        1,
+        18.5
+      ],
+      [
+        14.5,
+        1,
+        17.5
+      ],
+      [
+        14.5,
+        1,
+        16.5
+      ],
+      [
+        14.5,
+        1,
+        15.5
+      ],
+      [
+        14.5,
+        1,
+        14.5
+      ],
+      [
+        14.5,
+        1,
+        13.5
+      ],
+      [
+        14.5,
+        1,
+        12.5
+      ],
+      [
+        14.5,
+        1,
+        11.5
+      ],
+      [
+        15.5,
+        1,
+        11.5
+      ],
+      [
+        16.5,
+        1,
+        11.5
+      ],
+      [
+        17.5,
+        1,
+        11.5
+      ],
+      [
+        18.5,
+        1,
+        11.5
+      ],
+      [
+        19.5,
+        1,
+        11.5
+      ],
+      [
+        20.5,
+        1,
+        11.5
+      ],
+      [
+        21.5,
+        1,
+        11.5
+      ],
+      [
+        22.5,
+        1,
+        11.5
+      ],
+      [
+        22.5,
+        1,
+        10.5
+      ],
+      [
+        22.5,
+        1,
+        9.5
+      ],
+      [
+        22.5,
+        1,
+        8.5
+      ],
+      [
+        22.5,
+        1,
+        7.5
+      ]
+    ],
+    "key": "r1-farm-barn-desert-large-004",
+    "settlement": "town",
+    "turns": 0,
+    "displayName": "Saffron Mesa Split Granary Barn Worker",
+    "occupation": "barn-worker",
+    "appearance": "aw:seed-trader",
+    "publicShift": 0,
+    "intents": {
+      "travel": [
+        "walk-to-grain-reception",
+        "return-to-grain-store"
+      ],
+      "rest": [
+        "attend-grain-reception",
+        "work-in-grain-store"
+      ]
+    },
+    "stockPolicyRevision": "adventure:ad6:r1-farm-barn-desert-large-004-grain-v1"
+  },
+  "nativeWorkers": [
+    {
+      "contract": {
+        "canonicalId": "r1:farm-barn:desert:large:004",
+        "sourceVersion": "15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6",
+        "placementContractSha256": "8a9459e5865a883c22bfb62d0511cdce55abaa9fddb06484ecc3014eb0b7a1ce",
+        "building": "Saffron Mesa Split Granary",
+        "extents": {
+          "x": 44,
+          "z": 46
+        },
+        "fixtures": [
+          {
+            "at": [
+              8,
+              1,
+              19
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              36,
+              1,
+              20
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          }
+        ],
+        "publicCell": [
+          21,
+          1,
+          7
+        ],
+        "floor": 3,
+        "routeOffset": [
+          [
+            8.5,
+            1,
+            23.5
+          ],
+          [
+            9.5,
+            1,
+            23.5
+          ],
+          [
+            10.5,
+            1,
+            23.5
+          ],
+          [
+            11.5,
+            1,
+            23.5
+          ],
+          [
+            12.5,
+            1,
+            23.5
+          ],
+          [
+            12.5,
+            1,
+            22.5
+          ],
+          [
+            13.5,
+            1,
+            22.5
+          ],
+          [
+            14.5,
+            1,
+            22.5
+          ],
+          [
+            14.5,
+            1,
+            21.5
+          ],
+          [
+            14.5,
+            1,
+            20.5
+          ],
+          [
+            14.5,
+            1,
+            19.5
+          ],
+          [
+            14.5,
+            1,
+            18.5
+          ],
+          [
+            14.5,
+            1,
+            17.5
+          ],
+          [
+            14.5,
+            1,
+            16.5
+          ],
+          [
+            14.5,
+            1,
+            15.5
+          ],
+          [
+            14.5,
+            1,
+            14.5
+          ],
+          [
+            14.5,
+            1,
+            13.5
+          ],
+          [
+            14.5,
+            1,
+            12.5
+          ],
+          [
+            14.5,
+            1,
+            11.5
+          ],
+          [
+            15.5,
+            1,
+            11.5
+          ],
+          [
+            16.5,
+            1,
+            11.5
+          ],
+          [
+            17.5,
+            1,
+            11.5
+          ],
+          [
+            18.5,
+            1,
+            11.5
+          ],
+          [
+            19.5,
+            1,
+            11.5
+          ],
+          [
+            20.5,
+            1,
+            11.5
+          ],
+          [
+            21.5,
+            1,
+            11.5
+          ],
+          [
+            22.5,
+            1,
+            11.5
+          ],
+          [
+            22.5,
+            1,
+            10.5
+          ],
+          [
+            22.5,
+            1,
+            9.5
+          ],
+          [
+            22.5,
+            1,
+            8.5
+          ],
+          [
+            22.5,
+            1,
+            7.5
+          ]
+        ],
+        "key": "r1-farm-barn-desert-large-004",
+        "settlement": "town",
+        "turns": 0,
+        "displayName": "Saffron Mesa Split Granary Barn Worker",
+        "occupation": "barn-worker",
+        "appearance": "aw:seed-trader",
+        "publicShift": 0,
+        "intents": {
+          "travel": [
+            "walk-to-grain-reception",
+            "return-to-grain-store"
+          ],
+          "rest": [
+            "attend-grain-reception",
+            "work-in-grain-store"
+          ]
+        },
+        "stockPolicyRevision": "adventure:ad6:r1-farm-barn-desert-large-004-grain-v1"
+      },
+      "route": [
+        [
+          -2002.5,
+          14,
+          -2722.5
+        ],
+        [
+          -2001.5,
+          14,
+          -2722.5
+        ],
+        [
+          -2000.5,
+          14,
+          -2722.5
+        ],
+        [
+          -1999.5,
+          14,
+          -2722.5
+        ],
+        [
+          -1998.5,
+          14,
+          -2722.5
+        ],
+        [
+          -1998.5,
+          14,
+          -2723.5
+        ],
+        [
+          -1997.5,
+          14,
+          -2723.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2723.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2724.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2725.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2726.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2727.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2728.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2729.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2730.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2731.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2732.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2733.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1995.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1994.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1993.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1992.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1991.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1990.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1989.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1988.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1988.5,
+          14,
+          -2735.5
+        ],
+        [
+          -1988.5,
+          14,
+          -2736.5
+        ],
+        [
+          -1988.5,
+          14,
+          -2737.5
+        ],
+        [
+          -1988.5,
+          14,
+          -2738.5
+        ]
+      ],
+      "publicCell": [
+        -1990,
+        14,
+        -2739
+      ]
+    }
+  ],
+  "source": "r1:farm-barn:desert:large:004",
+  "sourceVersion": "15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6",
+  "sourceContractSha256": "8a9459e5865a883c22bfb62d0511cdce55abaa9fddb06484ecc3014eb0b7a1ce",
+  "pairSha256": "5895026871aecafca2395822eb7d4d4f8c2c8a1405f116a243195082408eea13",
+  "nativeReportSha256": "315c3d6e46105b3eeb9e767c59ef9e1f2bbbfc7e87b724b12bf3d424380aba3a",
+  "manifestSha256": "dc2bd433f3f8e946494b078d7623155639afa54668ca6de1582ed83a6a3ba150",
+  "runnerSha256": "0248ef6db271f2c95f15b2946ae0b2cd593ceb64ad54bece798d6cba46f2e4d9",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": true,
+  "jobReady": false,
+  "health": [
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    }
+  ],
+  "errors": [],
+  "screenshots": {
+    "exterior-0.png": "d15b065ba2c480b1d8b04c5859c01b59a34dbc150ab787a94210ed5f62214129",
+    "exterior-1.png": "451c10f996e8b45cde0852e708dada2219830ae05e7644190ae2154f728ab45c",
+    "counter.png": "a4963573f7f8f4bac420f596ce914204240751608fbf02d43321791162d25f80",
+    "quote.png": "b51a82367c356c59f5707949aa3972a861ca786afd562624a26cb8c1cebf118b",
+    "confirmed.png": "8a4a9d517ac3c5971af3fe70399e1aded739d104b23f0362d44331bfc22ac254",
+    "settings-save.png": "6ca7237c43fd95b318d98112834285abad911e7aeac230ff93c152b1bbeaf35e",
+    "cold-counter.png": "89c21bedf90d95b80f27363e104d1cc68b4efa7b66da3fa58f3fd624fa3af511"
+  },
+  "wallSeconds": 147.4530386,
+  "warmQualification": {
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:937901:-3:-4",
+    "seed": 937901,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "38fe41426c67729f111d1d0e81776b2df80a38c940e5873cdef1fdec458724fd",
+    "pavedStageSha256": "012fd9a57e68cf392b3e1334ec1f333d49c7278a677525d29eb8a1c3265a7394"
+  },
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "38fe41426c67729f111d1d0e81776b2df80a38c940e5873cdef1fdec458724fd",
+      "pavedStageSha256": "012fd9a57e68cf392b3e1334ec1f333d49c7278a677525d29eb8a1c3265a7394",
+      "plots": [
+        {
+          "canonicalId": "r1:farm-barn:desert:large:004",
+          "sourceVersion": "15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6",
+          "origin": [
+            -2011,
+            13,
+            -2746
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -2003,
+          14,
+          -2727
+        ],
+        "asset": "pack4:059",
+        "id": 172
+      },
+      {
+        "at": [
+          -1975,
+          14,
+          -2726
+        ],
+        "asset": "pack4:059",
+        "id": 172
+      },
+      {
+        "at": [
+          -1986,
+          14,
+          -2710
+        ],
+        "asset": "pack4:059",
+        "id": 172
+      }
+    ],
+    "banks": {
+      "base": "d68146873edb1db179e42a7d4b89485553b6c9d16372a50f6c20171ad1636421",
+      "profile": "7cf3ac1571b3d0084b99d21fba55ed8a67aba1debd88a0829e938653a6826968",
+      "pack2": "b2b16d119bb4ccb9c930c79edef9eb0e2173df5b19acc4b9513abe63131ab0d8",
+      "manual14": "780364b3e7255e561518b3831f200938a85b23e447e02b51d0ce9d892cbaa230",
+      "pack5": "0f8abcc89d9490b6b565b6c39d9246af96a921c933091297022f61876d8d912c",
+      "pack3": "5805443188c3e26dc23403eb4c85adcf01dbae40580f63773abb1fa105873696"
+    }
+  },
+  "visual": {
+    "scope": {
+      "site": "civ:surface-v1:937901:-3:-4",
+      "seed": 937901,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r1:farm-barn:desert:large:004",
+      "sourceVersion": "15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6",
+      "origin": [
+        -2011,
+        13,
+        -2746
+      ],
+      "turns": 0
+    },
+    "pairSha256": "5895026871aecafca2395822eb7d4d4f8c2c8a1405f116a243195082408eea13",
+    "nativeSha256": "315c3d6e46105b3eeb9e767c59ef9e1f2bbbfc7e87b724b12bf3d424380aba3a",
+    "rowsSha256": "824345ea3c29e7ffb57b04e30dfbae48f300a49b3d0055547f41fb0bdd5726b0",
+    "visualOnly": false,
+    "sameInstalledRole": true,
+    "admitted": false,
+    "stockFramesAltered": false,
+    "occupancy": {
+      "count": 5221,
+      "roof": 1261,
+      "failures": [],
+      "ok": true,
+      "idsSha256": "ad2e8daea9cf29751e26f20b8e72442b917d716fd30bdff45b2877ac6c79f07e"
+    },
+    "captured": [
+      {
+        "label": "complementary@-2013,11,-2747",
+        "seat": [
+          -2013,
+          11,
+          -2747
+        ],
+        "target": [
+          -1989,
+          24.5,
+          -2723
+        ],
+        "priorFrame": 113,
+        "sustained": [
+          {
+            "frame": 179,
+            "camera": {
+              "eye": [
+                -2012.5,
+                12.551535642000001,
+                -2746.5
+              ],
+              "forward": [
+                0.6654085165600403,
+                0.33832382738839545,
+                0.6654085165600404
+              ],
+              "right": [
+                -0.7071067811865476,
+                0,
+                0.7071067811865475
+              ],
+              "up": [
+                -0.23923107258332138,
+                0.9410297486377713,
+                -0.23923107258332144
+              ],
+              "aspect": 2.104201680672269,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -2012.5,
+              "z": -2746.5,
+              "feet": 11.001535642,
+              "onGround": true,
+              "creative": false,
+              "seed": 937901
+            },
+            "yaw": 0.7853981633974483,
+            "pitch": 0.3451351148068946,
+            "wanted": [
+              "-126,-172",
+              "-126,-173",
+              "-127,-172",
+              "-125,-172",
+              "-126,-171",
+              "-127,-173",
+              "-125,-173",
+              "-127,-171",
+              "-125,-171",
+              "sky:-126,-172,0",
+              "sky:-126,-171,0",
+              "sky:-125,-172,0",
+              "sky:-125,-171,0",
+              "sky:-126,-170,0",
+              "sky:-124,-172,0",
+              "sky:-125,-170,0",
+              "sky:-124,-171,0",
+              "sky:-124,-170,0",
+              "-126,-174",
+              "-128,-172",
+              "-124,-172",
+              "-126,-170",
+              "-124,-171",
+              "-125,-170",
+              "-124,-170"
+            ],
+            "resident": [
+              "-126,-172",
+              "-126,-173",
+              "-127,-172",
+              "-125,-172",
+              "-126,-171",
+              "-127,-173",
+              "-125,-173",
+              "-127,-171",
+              "-125,-171",
+              "-126,-174",
+              "-128,-172",
+              "-124,-172",
+              "-126,-170",
+              "-124,-171",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-172,0",
+              "sky:-125,-172,0",
+              "sky:-126,-171,0",
+              "sky:-125,-171,0",
+              "sky:-124,-172,0",
+              "sky:-126,-170,0",
+              "sky:-124,-171,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0"
+            ],
+            "pending": [],
+            "drawn": [
+              "-126,-172",
+              "-126,-173",
+              "-127,-172",
+              "-125,-172",
+              "-126,-171",
+              "-127,-173",
+              "-125,-173",
+              "-127,-171",
+              "-125,-171",
+              "-124,-172",
+              "-126,-170",
+              "-124,-171",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-172,0",
+              "sky:-125,-172,0",
+              "sky:-126,-171,0",
+              "sky:-125,-171,0",
+              "sky:-124,-172,0",
+              "sky:-126,-170,0",
+              "sky:-124,-171,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 188,
+            "camera": {
+              "eye": [
+                -2012.5,
+                12.551535642000001,
+                -2746.5
+              ],
+              "forward": [
+                0.6654085165600403,
+                0.33832382738839545,
+                0.6654085165600404
+              ],
+              "right": [
+                -0.7071067811865476,
+                0,
+                0.7071067811865475
+              ],
+              "up": [
+                -0.23923107258332138,
+                0.9410297486377713,
+                -0.23923107258332144
+              ],
+              "aspect": 2.104201680672269,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -2012.5,
+              "z": -2746.5,
+              "feet": 11.001535642,
+              "onGround": true,
+              "creative": false,
+              "seed": 937901
+            },
+            "yaw": 0.7853981633974483,
+            "pitch": 0.3451351148068946,
+            "wanted": [
+              "-126,-172",
+              "-126,-173",
+              "-127,-172",
+              "-125,-172",
+              "-126,-171",
+              "-127,-173",
+              "-125,-173",
+              "-127,-171",
+              "-125,-171",
+              "sky:-126,-172,0",
+              "sky:-126,-171,0",
+              "sky:-125,-172,0",
+              "sky:-125,-171,0",
+              "sky:-126,-170,0",
+              "sky:-124,-172,0",
+              "sky:-125,-170,0",
+              "sky:-124,-171,0",
+              "sky:-124,-170,0",
+              "-126,-174",
+              "-128,-172",
+              "-124,-172",
+              "-126,-170",
+              "-124,-171",
+              "-125,-170",
+              "-124,-170"
+            ],
+            "resident": [
+              "-126,-172",
+              "-126,-173",
+              "-127,-172",
+              "-125,-172",
+              "-126,-171",
+              "-127,-173",
+              "-125,-173",
+              "-127,-171",
+              "-125,-171",
+              "-126,-174",
+              "-128,-172",
+              "-124,-172",
+              "-126,-170",
+              "-124,-171",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-172,0",
+              "sky:-125,-172,0",
+              "sky:-126,-171,0",
+              "sky:-125,-171,0",
+              "sky:-124,-172,0",
+              "sky:-126,-170,0",
+              "sky:-124,-171,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0"
+            ],
+            "pending": [],
+            "drawn": [
+              "-126,-172",
+              "-126,-173",
+              "-127,-172",
+              "-125,-172",
+              "-126,-171",
+              "-127,-173",
+              "-125,-173",
+              "-127,-171",
+              "-125,-171",
+              "-124,-172",
+              "-126,-170",
+              "-124,-171",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-172,0",
+              "sky:-125,-172,0",
+              "sky:-126,-171,0",
+              "sky:-125,-171,0",
+              "sky:-124,-172,0",
+              "sky:-126,-170,0",
+              "sky:-124,-171,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 196,
+            "camera": {
+              "eye": [
+                -2012.5,
+                12.551535642000001,
+                -2746.5
+              ],
+              "forward": [
+                0.6654085165600403,
+                0.33832382738839545,
+                0.6654085165600404
+              ],
+              "right": [
+                -0.7071067811865476,
+                0,
+                0.7071067811865475
+              ],
+              "up": [
+                -0.23923107258332138,
+                0.9410297486377713,
+                -0.23923107258332144
+              ],
+              "aspect": 2.104201680672269,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -2012.5,
+              "z": -2746.5,
+              "feet": 11.001535642,
+              "onGround": true,
+              "creative": false,
+              "seed": 937901
+            },
+            "yaw": 0.7853981633974483,
+            "pitch": 0.3451351148068946,
+            "wanted": [
+              "-126,-172",
+              "-126,-173",
+              "-127,-172",
+              "-125,-172",
+              "-126,-171",
+              "-127,-173",
+              "-125,-173",
+              "-127,-171",
+              "-125,-171",
+              "sky:-126,-172,0",
+              "sky:-126,-171,0",
+              "sky:-125,-172,0",
+              "sky:-125,-171,0",
+              "sky:-126,-170,0",
+              "sky:-124,-172,0",
+              "sky:-125,-170,0",
+              "sky:-124,-171,0",
+              "sky:-124,-170,0",
+              "-126,-174",
+              "-128,-172",
+              "-124,-172",
+              "-126,-170",
+              "-124,-171",
+              "-125,-170",
+              "-124,-170"
+            ],
+            "resident": [
+              "-126,-172",
+              "-126,-173",
+              "-127,-172",
+              "-125,-172",
+              "-126,-171",
+              "-127,-173",
+              "-125,-173",
+              "-127,-171",
+              "-125,-171",
+              "-126,-174",
+              "-128,-172",
+              "-124,-172",
+              "-126,-170",
+              "-124,-171",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-172,0",
+              "sky:-125,-172,0",
+              "sky:-126,-171,0",
+              "sky:-125,-171,0",
+              "sky:-124,-172,0",
+              "sky:-126,-170,0",
+              "sky:-124,-171,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0"
+            ],
+            "pending": [],
+            "drawn": [
+              "-126,-172",
+              "-126,-173",
+              "-127,-172",
+              "-125,-172",
+              "-126,-171",
+              "-127,-173",
+              "-125,-173",
+              "-127,-171",
+              "-125,-171",
+              "-124,-172",
+              "-126,-170",
+              "-124,-171",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-172,0",
+              "sky:-125,-172,0",
+              "sky:-126,-171,0",
+              "sky:-125,-171,0",
+              "sky:-124,-172,0",
+              "sky:-126,-170,0",
+              "sky:-124,-171,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 206,
+            "camera": {
+              "eye": [
+                -2012.5,
+                12.551535642000001,
+                -2746.5
+              ],
+              "forward": [
+                0.6654085165600403,
+                0.33832382738839545,
+                0.6654085165600404
+              ],
+              "right": [
+                -0.7071067811865476,
+                0,
+                0.7071067811865475
+              ],
+              "up": [
+                -0.23923107258332138,
+                0.9410297486377713,
+                -0.23923107258332144
+              ],
+              "aspect": 2.104201680672269,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -2012.5,
+              "z": -2746.5,
+              "feet": 11.001535642,
+              "onGround": true,
+              "creative": false,
+              "seed": 937901
+            },
+            "yaw": 0.7853981633974483,
+            "pitch": 0.3451351148068946,
+            "wanted": [
+              "-126,-172",
+              "-126,-173",
+              "-127,-172",
+              "-125,-172",
+              "-126,-171",
+              "-127,-173",
+              "-125,-173",
+              "-127,-171",
+              "-125,-171",
+              "sky:-126,-172,0",
+              "sky:-126,-171,0",
+              "sky:-125,-172,0",
+              "sky:-125,-171,0",
+              "sky:-126,-170,0",
+              "sky:-124,-172,0",
+              "sky:-125,-170,0",
+              "sky:-124,-171,0",
+              "sky:-124,-170,0",
+              "-126,-174",
+              "-128,-172",
+              "-124,-172",
+              "-126,-170",
+              "-124,-171",
+              "-125,-170",
+              "-124,-170"
+            ],
+            "resident": [
+              "-126,-172",
+              "-126,-173",
+              "-127,-172",
+              "-125,-172",
+              "-126,-171",
+              "-127,-173",
+              "-125,-173",
+              "-127,-171",
+              "-125,-171",
+              "-126,-174",
+              "-128,-172",
+              "-124,-172",
+              "-126,-170",
+              "-124,-171",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-172,0",
+              "sky:-125,-172,0",
+              "sky:-126,-171,0",
+              "sky:-125,-171,0",
+              "sky:-124,-172,0",
+              "sky:-126,-170,0",
+              "sky:-124,-171,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0"
+            ],
+            "pending": [],
+            "drawn": [
+              "-126,-172",
+              "-126,-173",
+              "-127,-172",
+              "-125,-172",
+              "-126,-171",
+              "-127,-173",
+              "-125,-173",
+              "-127,-171",
+              "-125,-171",
+              "-124,-172",
+              "-126,-170",
+              "-124,-171",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-172,0",
+              "sky:-125,-172,0",
+              "sky:-126,-171,0",
+              "sky:-125,-171,0",
+              "sky:-124,-172,0",
+              "sky:-126,-170,0",
+              "sky:-124,-171,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "frame": {
+          "frame": 206,
+          "camera": {
+            "eye": [
+              -2012.5,
+              12.551535642000001,
+              -2746.5
+            ],
+            "forward": [
+              0.6654085165600403,
+              0.33832382738839545,
+              0.6654085165600404
+            ],
+            "right": [
+              -0.7071067811865476,
+              0,
+              0.7071067811865475
+            ],
+            "up": [
+              -0.23923107258332138,
+              0.9410297486377713,
+              -0.23923107258332144
+            ],
+            "aspect": 2.104201680672269,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": -2012.5,
+            "z": -2746.5,
+            "feet": 11.001535642,
+            "onGround": true,
+            "creative": false,
+            "seed": 937901
+          },
+          "yaw": 0.7853981633974483,
+          "pitch": 0.3451351148068946,
+          "wanted": [
+            "-126,-172",
+            "-126,-173",
+            "-127,-172",
+            "-125,-172",
+            "-126,-171",
+            "-127,-173",
+            "-125,-173",
+            "-127,-171",
+            "-125,-171",
+            "sky:-126,-172,0",
+            "sky:-126,-171,0",
+            "sky:-125,-172,0",
+            "sky:-125,-171,0",
+            "sky:-126,-170,0",
+            "sky:-124,-172,0",
+            "sky:-125,-170,0",
+            "sky:-124,-171,0",
+            "sky:-124,-170,0",
+            "-126,-174",
+            "-128,-172",
+            "-124,-172",
+            "-126,-170",
+            "-124,-171",
+            "-125,-170",
+            "-124,-170"
+          ],
+          "resident": [
+            "-126,-172",
+            "-126,-173",
+            "-127,-172",
+            "-125,-172",
+            "-126,-171",
+            "-127,-173",
+            "-125,-173",
+            "-127,-171",
+            "-125,-171",
+            "-126,-174",
+            "-128,-172",
+            "-124,-172",
+            "-126,-170",
+            "-124,-171",
+            "-125,-170",
+            "-124,-170",
+            "sky:-126,-172,0",
+            "sky:-125,-172,0",
+            "sky:-126,-171,0",
+            "sky:-125,-171,0",
+            "sky:-124,-172,0",
+            "sky:-126,-170,0",
+            "sky:-124,-171,0",
+            "sky:-125,-170,0",
+            "sky:-124,-170,0"
+          ],
+          "pending": [],
+          "drawn": [
+            "-126,-172",
+            "-126,-173",
+            "-127,-172",
+            "-125,-172",
+            "-126,-171",
+            "-127,-173",
+            "-125,-173",
+            "-127,-171",
+            "-125,-171",
+            "-124,-172",
+            "-126,-170",
+            "-124,-171",
+            "-125,-170",
+            "-124,-170",
+            "sky:-126,-172,0",
+            "sky:-125,-172,0",
+            "sky:-126,-171,0",
+            "sky:-125,-171,0",
+            "sky:-124,-172,0",
+            "sky:-126,-170,0",
+            "sky:-124,-171,0",
+            "sky:-125,-170,0",
+            "sky:-124,-170,0"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "postFrame": {
+          "frame": 231,
+          "camera": {
+            "eye": [
+              -2012.5,
+              12.551535642000001,
+              -2746.5
+            ],
+            "forward": [
+              0.6654085165600403,
+              0.33832382738839545,
+              0.6654085165600404
+            ],
+            "right": [
+              -0.7071067811865476,
+              0,
+              0.7071067811865475
+            ],
+            "up": [
+              -0.23923107258332138,
+              0.9410297486377713,
+              -0.23923107258332144
+            ],
+            "aspect": 2.104201680672269,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": -2012.5,
+            "z": -2746.5,
+            "feet": 11.001535642,
+            "onGround": true,
+            "creative": false,
+            "seed": 937901
+          },
+          "yaw": 0.7853981633974483,
+          "pitch": 0.3451351148068946,
+          "wanted": [
+            "-126,-172",
+            "-126,-173",
+            "-127,-172",
+            "-125,-172",
+            "-126,-171",
+            "-127,-173",
+            "-125,-173",
+            "-127,-171",
+            "-125,-171",
+            "sky:-126,-172,0",
+            "sky:-126,-171,0",
+            "sky:-125,-172,0",
+            "sky:-125,-171,0",
+            "sky:-126,-170,0",
+            "sky:-124,-172,0",
+            "sky:-125,-170,0",
+            "sky:-124,-171,0",
+            "sky:-124,-170,0",
+            "-126,-174",
+            "-128,-172",
+            "-124,-172",
+            "-126,-170",
+            "-124,-171",
+            "-125,-170",
+            "-124,-170"
+          ],
+          "resident": [
+            "-126,-172",
+            "-126,-173",
+            "-127,-172",
+            "-125,-172",
+            "-126,-171",
+            "-127,-173",
+            "-125,-173",
+            "-127,-171",
+            "-125,-171",
+            "-126,-174",
+            "-128,-172",
+            "-124,-172",
+            "-126,-170",
+            "-124,-171",
+            "-125,-170",
+            "-124,-170",
+            "sky:-126,-172,0",
+            "sky:-125,-172,0",
+            "sky:-126,-171,0",
+            "sky:-125,-171,0",
+            "sky:-124,-172,0",
+            "sky:-126,-170,0",
+            "sky:-124,-171,0",
+            "sky:-125,-170,0",
+            "sky:-124,-170,0"
+          ],
+          "pending": [],
+          "drawn": [
+            "-126,-172",
+            "-126,-173",
+            "-127,-172",
+            "-125,-172",
+            "-126,-171",
+            "-127,-173",
+            "-125,-173",
+            "-127,-171",
+            "-125,-171",
+            "-124,-172",
+            "-126,-170",
+            "-124,-171",
+            "-125,-170",
+            "-124,-170",
+            "sky:-126,-172,0",
+            "sky:-125,-172,0",
+            "sky:-126,-171,0",
+            "sky:-125,-171,0",
+            "sky:-124,-172,0",
+            "sky:-126,-170,0",
+            "sky:-124,-171,0",
+            "sky:-125,-170,0",
+            "sky:-124,-170,0"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "samples": [
+          {
+            "mob": {
+              "health": 100,
+              "enabled": true,
+              "readonly": false,
+              "damaged": false,
+              "gpuSafe": true,
+              "lease": true,
+              "glError": 0,
+              "contextLost": false,
+              "writer": "active"
+            }
+          },
+          {
+            "mob": {
+              "health": 100,
+              "enabled": true,
+              "readonly": false,
+              "damaged": false,
+              "gpuSafe": true,
+              "lease": true,
+              "glError": 0,
+              "contextLost": false,
+              "writer": "active"
+            }
+          },
+          {
+            "mob": {
+              "health": 100,
+              "enabled": true,
+              "readonly": false,
+              "damaged": false,
+              "gpuSafe": true,
+              "lease": true,
+              "glError": 0,
+              "contextLost": false,
+              "writer": "active"
+            }
+          },
+          {
+            "mob": {
+              "health": 100,
+              "enabled": true,
+              "readonly": false,
+              "damaged": false,
+              "gpuSafe": true,
+              "lease": true,
+              "glError": 0,
+              "contextLost": false,
+              "writer": "active"
+            }
+          }
+        ],
+        "before": {
+          "mob": {
+            "health": 100,
+            "enabled": true,
+            "readonly": false,
+            "damaged": false,
+            "gpuSafe": true,
+            "lease": true,
+            "glError": 0,
+            "contextLost": false,
+            "writer": "active"
+          }
+        },
+        "after": {
+          "mob": {
+            "health": 100,
+            "enabled": true,
+            "readonly": false,
+            "damaged": false,
+            "gpuSafe": true,
+            "lease": true,
+            "glError": 0,
+            "contextLost": false,
+            "writer": "active"
+          }
+        },
+        "faults": [],
+        "imageName": "exterior-0.png",
+        "imageSha256": "d15b065ba2c480b1d8b04c5859c01b59a34dbc150ab787a94210ed5f62214129"
+      },
+      {
+        "label": "complementary@-1980,12,-2688",
+        "seat": [
+          -1980,
+          12,
+          -2688
+        ],
+        "target": [
+          -1989,
+          21.5,
+          -2723
+        ],
+        "priorFrame": 238,
+        "sustained": [
+          {
+            "frame": 281,
+            "camera": {
+              "eye": [
+                -1979.5,
+                13.551601743,
+                -2687.5
+              ],
+              "forward": [
+                -0.2526669883366566,
+                0.2113997736522653,
+                -0.9441766406264535
+              ],
+              "right": [
+                0.9660087468166754,
+                0,
+                -0.25850938295094134
+              ],
+              "up": [
+                0.05464882504281577,
+                0.9773996806321205,
+                0.20421403042315364
+              ],
+              "aspect": 2.104201680672269,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -1979.5,
+              "z": -2687.5,
+              "feet": 12.001601743,
+              "onGround": true,
+              "creative": false,
+              "seed": 937901
+            },
+            "yaw": -2.880113837877544,
+            "pitch": 0.21300687899444587,
+            "wanted": [
+              "-124,-168",
+              "-124,-169",
+              "-125,-168",
+              "-123,-168",
+              "-124,-167",
+              "-125,-169",
+              "-123,-169",
+              "-125,-167",
+              "-123,-167",
+              "sky:-124,-169,0",
+              "sky:-125,-169,0",
+              "sky:-124,-170,0",
+              "sky:-125,-170,0",
+              "sky:-126,-170,0",
+              "-124,-170",
+              "-126,-168",
+              "-122,-168",
+              "-124,-166",
+              "-125,-170",
+              "-123,-170",
+              "-126,-169",
+              "-122,-169",
+              "-126,-167",
+              "-122,-167",
+              "-126,-170"
+            ],
+            "resident": [
+              "-126,-170",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-170,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0",
+              "-124,-168",
+              "-124,-169",
+              "-125,-168",
+              "-123,-168",
+              "-124,-167",
+              "-125,-169",
+              "-123,-169",
+              "-125,-167",
+              "-123,-167",
+              "-126,-168",
+              "-122,-168",
+              "-124,-166",
+              "-123,-170",
+              "-126,-169",
+              "-122,-169",
+              "sky:-124,-169,0",
+              "sky:-125,-169,0",
+              "-126,-167"
+            ],
+            "pending": [
+              "-122,-167"
+            ],
+            "drawn": [
+              "-126,-170",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-170,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0",
+              "-124,-168",
+              "-124,-169",
+              "-125,-168",
+              "-125,-169",
+              "-123,-169",
+              "-126,-168",
+              "-123,-170",
+              "-126,-169",
+              "sky:-124,-169,0",
+              "sky:-125,-169,0"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 288,
+            "camera": {
+              "eye": [
+                -1979.5,
+                13.551601743,
+                -2687.5
+              ],
+              "forward": [
+                -0.2526669883366566,
+                0.2113997736522653,
+                -0.9441766406264535
+              ],
+              "right": [
+                0.9660087468166754,
+                0,
+                -0.25850938295094134
+              ],
+              "up": [
+                0.05464882504281577,
+                0.9773996806321205,
+                0.20421403042315364
+              ],
+              "aspect": 2.104201680672269,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -1979.5,
+              "z": -2687.5,
+              "feet": 12.001601743,
+              "onGround": true,
+              "creative": false,
+              "seed": 937901
+            },
+            "yaw": -2.880113837877544,
+            "pitch": 0.21300687899444587,
+            "wanted": [
+              "-124,-168",
+              "-124,-169",
+              "-125,-168",
+              "-123,-168",
+              "-124,-167",
+              "-125,-169",
+              "-123,-169",
+              "-125,-167",
+              "-123,-167",
+              "sky:-124,-169,0",
+              "sky:-125,-169,0",
+              "sky:-124,-170,0",
+              "sky:-125,-170,0",
+              "sky:-126,-170,0",
+              "-124,-170",
+              "-126,-168",
+              "-122,-168",
+              "-124,-166",
+              "-125,-170",
+              "-123,-170",
+              "-126,-169",
+              "-122,-169",
+              "-126,-167",
+              "-122,-167",
+              "-126,-170"
+            ],
+            "resident": [
+              "-126,-170",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-170,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0",
+              "-124,-168",
+              "-124,-169",
+              "-125,-168",
+              "-123,-168",
+              "-124,-167",
+              "-125,-169",
+              "-123,-169",
+              "-125,-167",
+              "-123,-167",
+              "-126,-168",
+              "-122,-168",
+              "-124,-166",
+              "-123,-170",
+              "-126,-169",
+              "-122,-169",
+              "sky:-124,-169,0",
+              "sky:-125,-169,0",
+              "-126,-167",
+              "-122,-167"
+            ],
+            "pending": [],
+            "drawn": [
+              "-126,-170",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-170,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0",
+              "-124,-168",
+              "-124,-169",
+              "-125,-168",
+              "-125,-169",
+              "-123,-169",
+              "-126,-168",
+              "-123,-170",
+              "-126,-169",
+              "sky:-124,-169,0",
+              "sky:-125,-169,0"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 295,
+            "camera": {
+              "eye": [
+                -1979.5,
+                13.551601743,
+                -2687.5
+              ],
+              "forward": [
+                -0.2526669883366566,
+                0.2113997736522653,
+                -0.9441766406264535
+              ],
+              "right": [
+                0.9660087468166754,
+                0,
+                -0.25850938295094134
+              ],
+              "up": [
+                0.05464882504281577,
+                0.9773996806321205,
+                0.20421403042315364
+              ],
+              "aspect": 2.104201680672269,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -1979.5,
+              "z": -2687.5,
+              "feet": 12.001601743,
+              "onGround": true,
+              "creative": false,
+              "seed": 937901
+            },
+            "yaw": -2.880113837877544,
+            "pitch": 0.21300687899444587,
+            "wanted": [
+              "-124,-168",
+              "-124,-169",
+              "-125,-168",
+              "-123,-168",
+              "-124,-167",
+              "-125,-169",
+              "-123,-169",
+              "-125,-167",
+              "-123,-167",
+              "sky:-124,-169,0",
+              "sky:-125,-169,0",
+              "sky:-124,-170,0",
+              "sky:-125,-170,0",
+              "sky:-126,-170,0",
+              "-124,-170",
+              "-126,-168",
+              "-122,-168",
+              "-124,-166",
+              "-125,-170",
+              "-123,-170",
+              "-126,-169",
+              "-122,-169",
+              "-126,-167",
+              "-122,-167",
+              "-126,-170"
+            ],
+            "resident": [
+              "-126,-170",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-170,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0",
+              "-124,-168",
+              "-124,-169",
+              "-125,-168",
+              "-123,-168",
+              "-124,-167",
+              "-125,-169",
+              "-123,-169",
+              "-125,-167",
+              "-123,-167",
+              "-126,-168",
+              "-122,-168",
+              "-124,-166",
+              "-123,-170",
+              "-126,-169",
+              "-122,-169",
+              "sky:-124,-169,0",
+              "sky:-125,-169,0",
+              "-126,-167",
+              "-122,-167"
+            ],
+            "pending": [],
+            "drawn": [
+              "-126,-170",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-170,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0",
+              "-124,-168",
+              "-124,-169",
+              "-125,-168",
+              "-125,-169",
+              "-123,-169",
+              "-126,-168",
+              "-123,-170",
+              "-126,-169",
+              "sky:-124,-169,0",
+              "sky:-125,-169,0"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 303,
+            "camera": {
+              "eye": [
+                -1979.5,
+                13.551601743,
+                -2687.5
+              ],
+              "forward": [
+                -0.2526669883366566,
+                0.2113997736522653,
+                -0.9441766406264535
+              ],
+              "right": [
+                0.9660087468166754,
+                0,
+                -0.25850938295094134
+              ],
+              "up": [
+                0.05464882504281577,
+                0.9773996806321205,
+                0.20421403042315364
+              ],
+              "aspect": 2.104201680672269,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": -1979.5,
+              "z": -2687.5,
+              "feet": 12.001601743,
+              "onGround": true,
+              "creative": false,
+              "seed": 937901
+            },
+            "yaw": -2.880113837877544,
+            "pitch": 0.21300687899444587,
+            "wanted": [
+              "-124,-168",
+              "-124,-169",
+              "-125,-168",
+              "-123,-168",
+              "-124,-167",
+              "-125,-169",
+              "-123,-169",
+              "-125,-167",
+              "-123,-167",
+              "sky:-124,-169,0",
+              "sky:-125,-169,0",
+              "sky:-124,-170,0",
+              "sky:-125,-170,0",
+              "sky:-126,-170,0",
+              "-124,-170",
+              "-126,-168",
+              "-122,-168",
+              "-124,-166",
+              "-125,-170",
+              "-123,-170",
+              "-126,-169",
+              "-122,-169",
+              "-126,-167",
+              "-122,-167",
+              "-126,-170"
+            ],
+            "resident": [
+              "-126,-170",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-170,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0",
+              "-124,-168",
+              "-124,-169",
+              "-125,-168",
+              "-123,-168",
+              "-124,-167",
+              "-125,-169",
+              "-123,-169",
+              "-125,-167",
+              "-123,-167",
+              "-126,-168",
+              "-122,-168",
+              "-124,-166",
+              "-123,-170",
+              "-126,-169",
+              "-122,-169",
+              "sky:-124,-169,0",
+              "sky:-125,-169,0",
+              "-126,-167",
+              "-122,-167"
+            ],
+            "pending": [],
+            "drawn": [
+              "-126,-170",
+              "-125,-170",
+              "-124,-170",
+              "sky:-126,-170,0",
+              "sky:-125,-170,0",
+              "sky:-124,-170,0",
+              "-124,-168",
+              "-124,-169",
+              "-125,-168",
+              "-125,-169",
+              "-123,-169",
+              "-126,-168",
+              "-123,-170",
+              "-126,-169",
+              "sky:-124,-169,0",
+              "sky:-125,-169,0"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "frame": {
+          "frame": 303,
+          "camera": {
+            "eye": [
+              -1979.5,
+              13.551601743,
+              -2687.5
+            ],
+            "forward": [
+              -0.2526669883366566,
+              0.2113997736522653,
+              -0.9441766406264535
+            ],
+            "right": [
+              0.9660087468166754,
+              0,
+              -0.25850938295094134
+            ],
+            "up": [
+              0.05464882504281577,
+              0.9773996806321205,
+              0.20421403042315364
+            ],
+            "aspect": 2.104201680672269,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": -1979.5,
+            "z": -2687.5,
+            "feet": 12.001601743,
+            "onGround": true,
+            "creative": false,
+            "seed": 937901
+          },
+          "yaw": -2.880113837877544,
+          "pitch": 0.21300687899444587,
+          "wanted": [
+            "-124,-168",
+            "-124,-169",
+            "-125,-168",
+            "-123,-168",
+            "-124,-167",
+            "-125,-169",
+            "-123,-169",
+            "-125,-167",
+            "-123,-167",
+            "sky:-124,-169,0",
+            "sky:-125,-169,0",
+            "sky:-124,-170,0",
+            "sky:-125,-170,0",
+            "sky:-126,-170,0",
+            "-124,-170",
+            "-126,-168",
+            "-122,-168",
+            "-124,-166",
+            "-125,-170",
+            "-123,-170",
+            "-126,-169",
+            "-122,-169",
+            "-126,-167",
+            "-122,-167",
+            "-126,-170"
+          ],
+          "resident": [
+            "-126,-170",
+            "-125,-170",
+            "-124,-170",
+            "sky:-126,-170,0",
+            "sky:-125,-170,0",
+            "sky:-124,-170,0",
+            "-124,-168",
+            "-124,-169",
+            "-125,-168",
+            "-123,-168",
+            "-124,-167",
+            "-125,-169",
+            "-123,-169",
+            "-125,-167",
+            "-123,-167",
+            "-126,-168",
+            "-122,-168",
+            "-124,-166",
+            "-123,-170",
+            "-126,-169",
+            "-122,-169",
+            "sky:-124,-169,0",
+            "sky:-125,-169,0",
+            "-126,-167",
+            "-122,-167"
+          ],
+          "pending": [],
+          "drawn": [
+            "-126,-170",
+            "-125,-170",
+            "-124,-170",
+            "sky:-126,-170,0",
+            "sky:-125,-170,0",
+            "sky:-124,-170,0",
+            "-124,-168",
+            "-124,-169",
+            "-125,-168",
+            "-125,-169",
+            "-123,-169",
+            "-126,-168",
+            "-123,-170",
+            "-126,-169",
+            "sky:-124,-169,0",
+            "sky:-125,-169,0"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "postFrame": {
+          "frame": 328,
+          "camera": {
+            "eye": [
+              -1979.5,
+              13.551601743,
+              -2687.5
+            ],
+            "forward": [
+              -0.2526669883366566,
+              0.2113997736522653,
+              -0.9441766406264535
+            ],
+            "right": [
+              0.9660087468166754,
+              0,
+              -0.25850938295094134
+            ],
+            "up": [
+              0.05464882504281577,
+              0.9773996806321205,
+              0.20421403042315364
+            ],
+            "aspect": 2.104201680672269,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": -1979.5,
+            "z": -2687.5,
+            "feet": 12.001601743,
+            "onGround": true,
+            "creative": false,
+            "seed": 937901
+          },
+          "yaw": -2.880113837877544,
+          "pitch": 0.21300687899444587,
+          "wanted": [
+            "-124,-168",
+            "-124,-169",
+            "-125,-168",
+            "-123,-168",
+            "-124,-167",
+            "-125,-169",
+            "-123,-169",
+            "-125,-167",
+            "-123,-167",
+            "sky:-124,-169,0",
+            "sky:-125,-169,0",
+            "sky:-124,-170,0",
+            "sky:-125,-170,0",
+            "sky:-126,-170,0",
+            "-124,-170",
+            "-126,-168",
+            "-122,-168",
+            "-124,-166",
+            "-125,-170",
+            "-123,-170",
+            "-126,-169",
+            "-122,-169",
+            "-126,-167",
+            "-122,-167",
+            "-126,-170"
+          ],
+          "resident": [
+            "-126,-170",
+            "-125,-170",
+            "-124,-170",
+            "sky:-126,-170,0",
+            "sky:-125,-170,0",
+            "sky:-124,-170,0",
+            "-124,-168",
+            "-124,-169",
+            "-125,-168",
+            "-123,-168",
+            "-124,-167",
+            "-125,-169",
+            "-123,-169",
+            "-125,-167",
+            "-123,-167",
+            "-126,-168",
+            "-122,-168",
+            "-124,-166",
+            "-123,-170",
+            "-126,-169",
+            "-122,-169",
+            "sky:-124,-169,0",
+            "sky:-125,-169,0",
+            "-126,-167",
+            "-122,-167"
+          ],
+          "pending": [],
+          "drawn": [
+            "-126,-170",
+            "-125,-170",
+            "-124,-170",
+            "sky:-126,-170,0",
+            "sky:-125,-170,0",
+            "sky:-124,-170,0",
+            "-124,-168",
+            "-124,-169",
+            "-125,-168",
+            "-125,-169",
+            "-123,-169",
+            "-126,-168",
+            "-123,-170",
+            "-126,-169",
+            "sky:-124,-169,0",
+            "sky:-125,-169,0"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "samples": [
+          {
+            "mob": {
+              "health": 100,
+              "enabled": true,
+              "readonly": false,
+              "damaged": false,
+              "gpuSafe": true,
+              "lease": true,
+              "glError": 0,
+              "contextLost": false,
+              "writer": "active"
+            }
+          },
+          {
+            "mob": {
+              "health": 100,
+              "enabled": true,
+              "readonly": false,
+              "damaged": false,
+              "gpuSafe": true,
+              "lease": true,
+              "glError": 0,
+              "contextLost": false,
+              "writer": "active"
+            }
+          },
+          {
+            "mob": {
+              "health": 100,
+              "enabled": true,
+              "readonly": false,
+              "damaged": false,
+              "gpuSafe": true,
+              "lease": true,
+              "glError": 0,
+              "contextLost": false,
+              "writer": "active"
+            }
+          },
+          {
+            "mob": {
+              "health": 100,
+              "enabled": true,
+              "readonly": false,
+              "damaged": false,
+              "gpuSafe": true,
+              "lease": true,
+              "glError": 0,
+              "contextLost": false,
+              "writer": "active"
+            }
+          }
+        ],
+        "before": {
+          "mob": {
+            "health": 100,
+            "enabled": true,
+            "readonly": false,
+            "damaged": false,
+            "gpuSafe": true,
+            "lease": true,
+            "glError": 0,
+            "contextLost": false,
+            "writer": "active"
+          }
+        },
+        "after": {
+          "mob": {
+            "health": 100,
+            "enabled": true,
+            "readonly": false,
+            "damaged": false,
+            "gpuSafe": true,
+            "lease": true,
+            "glError": 0,
+            "contextLost": false,
+            "writer": "active"
+          }
+        },
+        "faults": [],
+        "imageName": "exterior-1.png",
+        "imageSha256": "451c10f996e8b45cde0852e708dada2219830ae05e7644190ae2154f728ab45c"
+      }
+    ],
+    "finalOccupancy": {
+      "count": 5221,
+      "roof": 1261,
+      "failures": [],
+      "ok": true,
+      "idsSha256": "ad2e8daea9cf29751e26f20b8e72442b917d716fd30bdff45b2877ac6c79f07e"
+    }
+  },
+  "barnWorkday": {
+    "id": "civ:surface-v1:937901:-3:-4:r1-farm-barn-desert-large-004:barn-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-grain-reception",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-k3ot-1",
+      "position": [
+        -1988.500008804892,
+        14,
+        -2738.4056739456196
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "publicRouteWalk": [
+    {
+      "point": [
+        -1989.5,
+        14,
+        -2742.5
+      ],
+      "reached": {
+        "x": -1989.4204769501248,
+        "z": -2742.5,
+        "feet": 14.001601742999998,
+        "yaw": -1.5707963267948966,
+        "seed": 937901,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -1989.5,
+        14,
+        -2741.5
+      ],
+      "reached": {
+        "x": -1989.4938580515206,
+        "z": -2741.5829175458302,
+        "feet": 14.001601742999998,
+        "yaw": -0.07394994114086037,
+        "seed": 937901,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -1989.5,
+        14,
+        -2740.5
+      ],
+      "reached": {
+        "x": -1989.4995824266812,
+        "z": -2740.5837927448133,
+        "feet": 14.001601742999998,
+        "yaw": -0.005026573610312753,
+        "seed": 937901,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -1989.5,
+        14,
+        -2739.5
+      ],
+      "reached": {
+        "x": -1989.4999710932195,
+        "z": -2739.585506816199,
+        "feet": 14.001601742999998,
+        "yaw": -0.0003409486144891699,
+        "seed": 937901,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -1989.5,
+        14,
+        -2738.5
+      ],
+      "reached": {
+        "x": -1989.4999976828979,
+        "z": -2738.5902652772165,
+        "feet": 14.001601742999998,
+        "yaw": -0.000025669925871306836,
+        "seed": 937901,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "barnStance": {
+    "x": -1989.4999976828979,
+    "z": -2738.5902652772165,
+    "feet": 14.001601742999998,
+    "yaw": -0.000025669925871306836,
+    "seed": 937901,
+    "creative": false,
+    "onGround": true
+  },
+  "grain": {
+    "purchase": {
+      "revision": 6,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "civ:commerce:action",
+        "sourceRevision": "0",
+        "attemptId": "a52ae6d5-b233-42e9-8449-da1c41a9682a:action",
+        "expectedRevision": 5,
+        "evidence": "{\"scope\":{\"worldId\":\"world:937901:civ:surface-v1:937901:-3:-4\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"a52ae6d5-b233-42e9-8449-da1c41a9682a:action\",\"itemId\":\"artifice:material:threshed-grain\",\"merchantId\":\"r1:farm-barn:desert:large:004\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":5,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:r1-farm-barn-desert-large-004:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:r1-farm-barn-desert-large-004-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:r1-farm-barn-desert-large-004-grain-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+      },
+      "claim": "a52ae6d5-b233-42e9-8449-da1c41a9682a:action",
+      "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"a52ae6d5-b233-42e9-8449-da1c41a9682a\",\"quoteId\":\"a52ae6d5-b233-42e9-8449-da1c41a9682a\",\"merchantId\":\"r1:farm-barn:desert:large:004\",\"itemId\":\"artifice:material:threshed-grain\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+    },
+    "actual": {
+      "kind": "adventure-trade",
+      "pendingRevision": "a52ae6d5-b233-42e9-8449-da1c41a9682a",
+      "quoteId": "a52ae6d5-b233-42e9-8449-da1c41a9682a",
+      "merchantId": "r1:farm-barn:desert:large:004",
+      "itemId": "artifice:material:threshed-grain",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    "restock": {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:farm-barn:desert:large:004",
+      "itemId": "artifice:material:threshed-grain",
+      "cycle": 1,
+      "quantity": 1
+    },
+    "quote": "Commerce\nClose\nBuy Threshed Grain\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade"
+  },
+  "publicRetreat": [
+    {
+      "point": [
+        -1989.5,
+        14,
+        -2739.5
+      ],
+      "reached": {
+        "x": -1989.4999997616756,
+        "z": -2739.365877678328,
+        "feet": 14.001601742999998,
+        "yaw": -3.1415908619117157,
+        "seed": 937901,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -1989.5,
+        14,
+        -2740.5
+      ],
+      "reached": {
+        "x": -1989.4999999776894,
+        "z": -2740.3614580915078,
+        "feet": 14.001601742999998,
+        "yaw": -3.141592492041942,
+        "seed": 937901,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -1989.5,
+        14,
+        -2741.5
+      ],
+      "reached": {
+        "x": -1989.4999999978997,
+        "z": -2741.3611994703574,
+        "feet": 14.001601742999998,
+        "yaw": -3.1415926384117054,
+        "seed": 937901,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -1989.5,
+        14,
+        -2742.5
+      ],
+      "reached": {
+        "x": -1989.499999999896,
+        "z": -2742.426677216402,
+        "feet": 14.001601742999998,
+        "yaw": -3.1415926521638027,
+        "seed": 937901,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "point": [
+        -1988.5,
+        14,
+        -2742.5
+      ],
+      "reached": {
+        "x": -1988.5808024691767,
+        "z": -2742.494493714606,
+        "feet": 14.001601742999998,
+        "yaw": 1.6388363451222148,
+        "seed": 937901,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "saved": "World edits verified and saved",
+  "workdaySha256": "fc734875623d8eb3c735c6b957849be76c2514ab248e14ddfc6141b78dc82b8e",
+  "paidLedgerSha256": "1c87f65b09f91df2dd9b4c6a0d9d396427aa88b893eedd6e1a0aec2919278ae5",
+  "coldQualification": {
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:937901:-3:-4",
+    "seed": 937901,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "38fe41426c67729f111d1d0e81776b2df80a38c940e5873cdef1fdec458724fd",
+    "pavedStageSha256": "012fd9a57e68cf392b3e1334ec1f333d49c7278a677525d29eb8a1c3265a7394"
+  },
+  "coldContinuity": {
+    "exactColdInitial": true,
+    "exactPaidLedger": true,
+    "sourceBoundRoute": true,
+    "workerRestored": true,
+    "initialMovement": {
+      "shift": 1,
+      "waypoint": 0,
+      "wait": 0,
+      "position": [
+        -1988.5000046309467,
+        14,
+        -2737.976340612307
+      ],
+      "completedCycles": 1
+    },
+    "currentMovement": {
+      "shift": 0,
+      "waypoint": 0,
+      "wait": 0,
+      "position": [
+        -2002.4049029179635,
+        14,
+        -2722.500007999543
+      ],
+      "completedCycles": 2
+    },
+    "cyclesAdvanced": 1
+  },
+  "cold": {
+    "originState": "ECONNREFUSED",
+    "worker": {
+      "id": "civ:surface-v1:937901:-3:-4:r1-farm-barn-desert-large-004:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-grain-reception",
+      "restored": true,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-k3ot-2",
+        "position": [
+          -1988.500008804892,
+          14,
+          -2738.4056739456196
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "owners": {
+      "receipt": {
+        "placementSha256": "38fe41426c67729f111d1d0e81776b2df80a38c940e5873cdef1fdec458724fd",
+        "pavedStageSha256": "012fd9a57e68cf392b3e1334ec1f333d49c7278a677525d29eb8a1c3265a7394",
+        "plots": [
+          {
+            "canonicalId": "r1:farm-barn:desert:large:004",
+            "sourceVersion": "15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6",
+            "origin": [
+              -2011,
+              13,
+              -2746
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "road": [
+        71,
+        71,
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            -2003,
+            14,
+            -2727
+          ],
+          "asset": "pack4:059",
+          "id": 172
+        },
+        {
+          "at": [
+            -1975,
+            14,
+            -2726
+          ],
+          "asset": "pack4:059",
+          "id": 172
+        },
+        {
+          "at": [
+            -1986,
+            14,
+            -2710
+          ],
+          "asset": "pack4:059",
+          "id": 172
+        }
+      ],
+      "banks": {
+        "base": "d68146873edb1db179e42a7d4b89485553b6c9d16372a50f6c20171ad1636421",
+        "profile": "7cf3ac1571b3d0084b99d21fba55ed8a67aba1debd88a0829e938653a6826968",
+        "pack2": "b2b16d119bb4ccb9c930c79edef9eb0e2173df5b19acc4b9513abe63131ab0d8",
+        "manual14": "780364b3e7255e561518b3831f200938a85b23e447e02b51d0ce9d892cbaa230",
+        "pack5": "0f8abcc89d9490b6b565b6c39d9246af96a921c933091297022f61876d8d912c",
+        "pack3": "5805443188c3e26dc23403eb4c85adcf01dbae40580f63773abb1fa105873696"
+      }
+    },
+    "workdaySha256": "fc734875623d8eb3c735c6b957849be76c2514ab248e14ddfc6141b78dc82b8e",
+    "currentWorkdaySha256": "9703117cb2a64eb97b6c544c050d84ccc6d023b403bc1365f66377d0607405f0",
+    "ledgerSha256": "1c87f65b09f91df2dd9b4c6a0d9d396427aa88b893eedd6e1a0aec2919278ae5",
+    "sameWorker": true,
+    "exactOwners": true,
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "installedFunctional": true,
+  "requiresIndependentReview": true,
+  "poolCredit": false,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:63889",
+    "profileAbsentMs": 1798474682665,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798474683030,
+        "requests": [
+          {
+            "requestId": "030EF67C4FE4C59319DA6A2F777F5712",
+            "method": "GET",
+            "url": "http://127.0.0.1:63889/preboot",
+            "ms": 1798474683041
+          },
+          {
+            "requestId": "50A735E1C184F5CF98624816918CC6DC",
+            "method": "GET",
+            "url": "http://127.0.0.1:63889/?alpha-preview",
+            "ms": 1798474695906
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "030EF67C4FE4C59319DA6A2F777F5712",
+            "url": "http://127.0.0.1:63889/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798474683081
+          },
+          {
+            "requestId": "50A735E1C184F5CF98624816918CC6DC",
+            "url": "http://127.0.0.1:63889/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798474695909
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:63889/preboot",
+            "ms": 1798474683083
+          },
+          {
+            "url": "http://127.0.0.1:63889/?alpha-preview",
+            "ms": 1798474695912
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:63889/preboot",
+            "ms": 1798474683035
+          },
+          {
+            "url": "http://127.0.0.1:63889/?alpha-preview",
+            "ms": 1798474695901
+          }
+        ],
+        "closedMs": 1798474779281,
+        "sessions": [
+          {
+            "name": "Session_13442948285419113",
+            "bytes": 11328,
+            "sha256": "533711d2ef0bbed8471011246d8fd902d8662b18ea14c4ea684a8248eb933312",
+            "createdMs": 1798474685406.9795,
+            "modifiedMs": 1798474779086.7979,
+            "visits": [
+              "http://127.0.0.1:63889/preboot",
+              "http://127.0.0.1:63889/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798474779687,
+        "requests": [
+          {
+            "requestId": "B1575EB0FD6DE3C4B1E7B6DC582FC86F",
+            "method": "GET",
+            "url": "http://127.0.0.1:63889/?alpha-preview",
+            "ms": 1798474779698
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "B1575EB0FD6DE3C4B1E7B6DC582FC86F",
+            "url": "http://127.0.0.1:63889/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798474779717
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:63889/?alpha-preview",
+            "ms": 1798474779721
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:63889/?alpha-preview",
+            "ms": 1798474779693
+          }
+        ],
+        "closedMs": 1798474830109,
+        "sessions": [
+          {
+            "name": "Session_13442948285419113",
+            "bytes": 11328,
+            "sha256": "533711d2ef0bbed8471011246d8fd902d8662b18ea14c4ea684a8248eb933312",
+            "createdMs": 1798474685406.9795,
+            "modifiedMs": 1798474779086.7979,
+            "visits": [
+              "http://127.0.0.1:63889/preboot",
+              "http://127.0.0.1:63889/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442948382083456",
+            "bytes": 9623,
+            "sha256": "057781a57c73110461b81739f9911eb6e84d27f6b346389146f2b54bf10427e2",
+            "createdMs": 1798474782082.6072,
+            "modifiedMs": 1798474829957.8276,
+            "visits": [
+              "http://127.0.0.1:63889/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "6dfd5c94e2975dce6f5d8af9533aa3a47e325d6523f7c5f1037bb135a5ba2d72"
+      }
+    ]
+  }
+}
