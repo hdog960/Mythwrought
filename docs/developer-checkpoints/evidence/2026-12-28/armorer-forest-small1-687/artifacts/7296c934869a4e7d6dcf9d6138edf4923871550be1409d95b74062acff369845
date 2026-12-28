@@ -1,0 +1,254 @@
+import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {mkdir,readFile,writeFile} from 'node:fs/promises';import {createRequire} from 'node:module';import {createServer} from 'node:http';import {extname,resolve} from 'node:path';import {pathToFileURL} from 'node:url';
+const load=p=>import(pathToFileURL(resolve(p))),[manifestSha256,nativePath,pairPath,outputArgument,planPath,planPin,mode,...extra]=process.argv.slice(2);
+assert.ok(outputArgument&&planPath&&/^[a-f0-9]{64}$/.test(planPin)&&!extra.length&&(mode===undefined||mode==='--preflight')&&/^[a-f0-9]{64}$/.test(manifestSha256),'Pass MANIFEST_SHA256 NATIVE_REPORT PAIR NEW_OUTPUT [--preflight]');
+const [{openVillagePlacementStage,villagePlacementStageScope,consecutiveVillageRoadStages},{describeProceduralSettlement},{inspectSavedVillageStage},{inspectVillageWorkplaces},{armorerForPlot,armorerStreet},{openOrdinaryDesertProduction},{deliveryStockForPolicy},
+  {originalModuleStaticPlacements},{collides},{physicalRegionAt},{V8_STORAGE_PREFIX},{recoverScopedSettlementFixture},{readDocumentHistory,retireSavedTab,startColdCustody},{walkStockStopBatch},{visualFrameHandoff}]=await Promise.all(['src/civilization/placement-stage.mjs','src/civilization/settlement-identity.mjs','tools/civilization/village-plot-replay.mjs','src/civilization/desert-village-workplaces.mjs','src/civilization/ordinary-armorer.mjs','src/civilization/ordinary-desert-production.mjs','src/age-of-discovery/commerce-settlement.mjs',
+  'src/civilization/settlement-materializer.mjs','src/voxel.mjs','src/world-height.mjs','src/manual-biomes/mountain-v8-isolated-storage.mjs','tests/helpers/civ-reviewed-offline-stage.mjs','tests/helpers/civ-prestige-cold-custody.mjs','tests/helpers/aetherwilds-stock-walk.mjs','tests/helpers/civ-prestige-visual-handoff.mjs'].map(load));
+const sha=v=>createHash('sha256').update(typeof v==='string'||Buffer.isBuffer(v)?v:JSON.stringify(v)).digest('hex'),out=n=>resolve(outputArgument,n);
+
+// 1. The exact build, signed pair, native report, catalogue row and mounted worker lane.
+const manifestBytes=await readFile('nonblock-stage-assets.json'),{assets}=JSON.parse(manifestBytes);assert.equal(sha(manifestBytes),manifestSha256,'This is not the pinned build');
+const pairBytes=await readFile(pairPath),{placement,paving}=JSON.parse(pairBytes),scope=villagePlacementStageScope(placement),expected=[sha(placement),sha(paving)];assert.ok(consecutiveVillageRoadStages(placement,paving,scope),'The placement and road are not one signed pair');
+const {stage}=openVillagePlacementStage(paving,scope),[plot]=stage.plots,wanted=armorerForPlot(plot);assert.ok(wanted&&stage.plots.length===1,'The pair does not hold one registered Town armorer');
+const nativeBytes=await readFile(nativePath),native=JSON.parse(nativeBytes),accepted=native.results.find(r=>r.canonicalId===plot.canonicalId)?.accepted;
+assert.deepEqual([native.saveUnchanged,native.site.id,native.site.classification,native.site.biome,accepted?.origin,accepted?.stageSha256,accepted?.pavedStageSha256],[true,scope.site,wanted.classification??'village',wanted.biome,plot.origin,...expected],'The native report describes a different placement');
+const root=new URL('http://localhost/assets/civilization/'),{catalog}=await openOrdinaryDesertProduction({assets:root,fetcher:async url=>new Response(await readFile('assets/civilization/'+new URL(url).pathname.slice(root.pathname.length)))}),entry=catalog.get(plot.canonicalId);
+assert.ok(entry?.sourceVersion===plot.sourceVersion&&entry.settlements?.includes(wanted.classification??'village')&&sha(entry.placement)===wanted.placementContractSha256,"This build's own catalogue carries no row for this armorer under its pinned contract");
+const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:wanted.classification??'village',version:plot.sourceVersion}),roads=stage.road.map(r=>r.at.join());
+const {resolveOriginalManual14Construction}=await load('src/civilization/manual14-expanded-world.mjs');
+const approvedTerms={
+ 'artifice:material:stone-grit':['stone-grit','Stone Grit',3,'flint-shard',1],
+ 'artifice:material:flint-flake':['flint-flake','Flint Flake',2,'flint-shard',1],
+ 'artifice:material:fiber-mat':['fiber-mat','Fiber Mat',1,'plant-fiber',4]
+};
+const terms=approvedTerms[wanted.itemId];assert(terms,'No approved stock armorer recipe terms');const [slug,itemName,lot,input,count]=terms;
+assert.equal(blueprint.id,wanted.producerId??plot.canonicalId);
+const itemId='artifice:material:'+slug,job=wanted.occupation,[atStock]=wanted.intents.rest,citizenId=scope.site+':'+wanted.key+':'+job,merchantLabel='Trade at '+wanted.building,workdayKey='mythwrought-civ-'+scope.site+':'+wanted.key+'-workday-v1:'+scope.seed;
+const supply=deliveryStockForPolicy(wanted.stockPolicyRevision),freight=wanted.fixtures.at(-1).at.map((v,i)=>v+plot.origin[i]);assert.deepEqual([supply.canonicalId,supply.itemId,supply.capacity,supply.foundingLots,supply.crafting.id],[plot.canonicalId,itemId,4*lot,4,'artifice:recipe:'+slug]);
+assert.equal(wanted.itemId,itemId);
+assert.deepEqual(supply.crafting.ingredients.map(r=>[r.itemId,r.quantity]),[['artifice:material:'+input,count]]);
+assert.equal(sha(blueprint),plot.sourceVersion);
+assert.ok(accepted.publicApproachCourse.winner.forward.ok&&accepted.publicApproachCourse.winner.reverse.ok);
+assert.ok(accepted.interiors.courses.every(c=>c.movementTicks.every(t=>t>0)));
+assert.equal(accepted.publicApproachCourse.contractSha256,wanted.placementContractSha256);
+
+// One reserve only. Every physical render region is included in the warm exterior plan.
+const [{sourceOwnerKeys},{validateShopWarmExteriorSeats},{recheckMaterialShellFraming},{captureMaterialWarmExterior}]=await Promise.all([
+  'tests/helpers/civ-prestige-visual-views.mjs','tools/civilization/shop-warm-exterior-plan.mjs',
+  'tools/civilization/material-balanced-shell-plan.mjs','tools/civilization/material-workshop-warm-exterior-plan.mjs'].map(load));
+const supplement=false,planBytes=await readFile(planPath),exterior=JSON.parse(planBytes),tag=exterior.qualificationSiteLabel;assert(['A','B'].includes(tag),'Exact root-bound A or B site label required');assert.equal(sha(planBytes),planPin);assert(['strict','complete-union'].includes(exterior.coverageMode));assert(Number.isSafeInteger(exterior.queueRevision)&&exterior.queueRevision>=1434);
+const [{approvedArmorerRoofSuccessor},{allowsNewAlphaBuilding}]=await Promise.all([load('src/civilization/armorer-roof-successors.mjs'),load('src/civilization/alpha-building-scope.mjs')]);const lineage=approvedArmorerRoofSuccessor(plot.canonicalId);assert(lineage&&allowsNewAlphaBuilding(plot)&&lineage.sourceVersion===plot.sourceVersion&&lineage.placementContractSha256===wanted.placementContractSha256,'Exact current approved successor only; predecessor cannot qualify');
+const {trackShopPlayer}=await load('tools/civilization/shop-survival.mjs');
+const idPins={scope,plot,sourceVersion:plot.sourceVersion,sourcePayloadSha256:sha(blueprint),manifestSha256,pairSha256:sha(pairBytes),nativeReportSha256:sha(nativeBytes)};
+for(const [k,v] of Object.entries(idPins))assert.deepEqual(exterior[k],v,k);
+assert.deepEqual(plot.origin,exterior.plot.origin);assert.equal(exterior.canonicalId,plot.canonicalId);assert.equal(exterior.reservationSha256,exterior.authorizationSha256);
+assert.equal(plot.turns,0);
+const ownedRows=originalModuleStaticPlacements(blueprint,plot.sourceVersion).map(p=>({...p,at:p.at.map((c,i)=>c+plot.origin[i])}));
+const ownedKeys=sourceOwnerKeys(ownedRows);
+assert(ownedRows.length>0&&ownedKeys.length>0);assert.deepEqual(exterior.uncovered,[]);
+assert.deepEqual(exterior.owners,ownedKeys);
+const checked={rows:ownedRows,owners:ownedKeys,plan:exterior};
+// 2. The customer's own way in: the native approach from the road, then cell by cell over the floor to the place beside the worker.
+for(const v of exterior.views){assert(v.countable.length>0&&v.countable.every(k=>ownedKeys.includes(k)));assert.deepEqual(v.visible.filter(k=>!v.ineligible.includes(k)),v.countable);if(exterior.coverageMode==='strict')assert.deepEqual(v.ineligible,[]);}assert.deepEqual([...new Set(exterior.views.flatMap(v=>v.countable))].sort(),ownedKeys);
+const plan=await inspectSavedVillageStage(paving,world=>{
+  validateShopWarmExteriorSeats(world,checked);
+  recheckMaterialShellFraming(world,ownedRows,exterior);
+  if(supplement)return {work:null};
+  const [work]=inspectVillageWorkplaces(world,[plot],[wanted],{onRefusal:console.error});assert.ok(work,'The mounted worker lane is refused');assert.ok(armorerStreet(world,scope,plot,roads),'The road does not reach the authored gate');
+  if(wanted.stockAsset){
+    assert.equal(work.publicCell[1],plot.origin[1]+1.5);
+    for(const [x,,z] of [wanted.anvil,wanted.stock]){
+      const [ox,oy,oz]=plot.origin,slab=world.manual14Layer.get([ox+x,oy+1,oz+z]);
+      assert.deepEqual([slab.asset,slab.variant,slab.supportAt],['pack1:007','paired-stone-slab',[ox+x,oy,oz+z]]);
+      assert.equal(world.manual14Layer.get(slab.supportAt).asset,'pack1:002');
+    }
+  }
+  const free=([x,y,z])=>!collides(world,x,y,z),settle=([x,y,z])=>{for(let h=y+.02;h>y-1.1;h-=.005)if(free([x,h,z])&&collides(world,x,h-.006,z))return[x,h,z];return null;};
+  const approach=accepted.publicApproachCourse.winner.course.map(({x,feet,z})=>[x+.5,feet,z+.5]).map(p=>{const q=settle(p);assert(q,'Native approach support not verified');return q;}),last=approach.at(-1),[gx,gy,gz]=work.publicCell,goal=[gx,gz].join(),start=[Math.floor(last[0]),Math.floor(last[2])],queue=[[start]],seen=new Set([start.join()]),heights=new Map([[start.join(),last[1]]]),stand=work.route.at(-1).map(Math.floor);let inside;
+  for(const path of queue){const [x,z]=path.at(-1);if([x,z].join()===goal){inside=path;break;}for(const [dx,dz] of [[0,-1],[1,0],[-1,0],[0,1]]){const n=[x+dx,z+dz];if(n.some((v,i)=>v<plot.origin[2*i]-5||v>plot.origin[2*i]+wanted.dimensions[2*i]+5))continue;const p=settle([n[0]+.5,gy+.5,n[1]+.5]),edge=p&&[x+.5+dx/2,Math.max(p[1],heights.get([x,z].join())),z+.5+dz/2];
+    if(seen.has(n.join())||n.join()===[stand[0],stand[2]].join()||!p||Math.abs(p[1]-heights.get([x,z].join()))>.55||!free(edge))continue;seen.add(n.join());heights.set(n.join(),p[1]);queue.push([...path,n]);}}
+  assert.ok(inside,'No walkable way from the gate to the worker');const goalPoint=[gx+.5,gy,gz+.5],walk=[...approach,...inside.slice(1).map(([x,z])=>[x+.5,heights.get(x+','+z),z+.5])].filter((p,i,a)=>!i||p.join()!==a[i-1].join());
+  return {work:{route:work.route,publicCell:work.publicCell},aisle:null,walk,goal:goalPoint};
+},{allowCompactPack1:true,resolveManual14Source:source=>resolveOriginalManual14Construction(catalog,source)});
+const {work}=plan,name=describeProceduralSettlement(native.site).name;
+if(mode){console.log(JSON.stringify({ready:true,scope,plot,name,expected,route:plan.walk,work:plan.work,owners:ownedKeys,views:exterior.views.map(v=>v.at??v.seat),installed:false}));process.exit(0);}
+// 3. Only the sealed files of this build are ever served.
+const {installedBrowserDependency}=await load('tools/civilization/ordinary-theater-browser-dependency.mjs');
+const {chromium,executablePath,identity}=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
+const runnerBytes=await readFile(new URL(import.meta.url));
+await mkdir(out('.'));
+for(const [file,bytes] of Object.entries({'native-report.json':nativeBytes,'native-pair.json':pairBytes,'original-source.json':JSON.stringify(blueprint),'actual-installed-runner.mjs':runnerBytes,'private-manifest.json':manifestBytes}))await writeFile(out(file),bytes);
+const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.css':'text/css','.webmanifest':'application/manifest+json','.gz':'application/gzip','.svg':'image/svg+xml','.png':'image/png'};
+const server=createServer(async(q,s)=>{try{const path=new URL(q.url,'http://localhost').pathname;if(path==='/favicon.ico')return s.writeHead(204).end();if(path==='/preboot')return s.writeHead(200,{'content-type':'text/html'}).end('<!doctype html><title>Town armorer job</title>');const key='.'+path,body=await readFile(path==='/'?'index.html':key);assert.ok(Object.hasOwn(assets,key)&&sha(body)===assets[key]);s.writeHead(200,{'content-type':path==='/'?'text/html':mime[extname(key)]??'application/octet-stream','cache-control':'no-store'}).end(body);}catch{s.writeHead(404).end();}});
+await new Promise((ok,no)=>server.once('error',no).listen(0,'127.0.0.1',ok));const origin='http://127.0.0.1:'+server.address().port,profile=out('profile'),began=performance.now();
+const report={
+  runnerSha256:sha(runnerBytes),sourceSha256:sha(blueprint),producerId:blueprint.id,workerId:citizenId,
+  placementContractSha256:wanted.placementContractSha256,role:job,browser:identity,node:process.version,
+  supply,stockPolicyRevision:wanted.stockPolicyRevision,
+  render:'economy',viewport:[820,460],waitingViewport:[300,200],schema:'mythwrought.town-armorer-job.v1',freshSourceSuccessor:true,predecessorRoleReplayed:false,scope,plot,expected,pairSha256:sha(pairBytes),nativeSha256:sha(nativeBytes),manifestSha256,candidateOnly:true,admitted:false,installed:false,errors:[],steps:[],trades:[]},custody=await startColdCustody(profile,origin);
+const step=message=>{report.steps.push({message,seconds:Math.round(performance.now()-began)/1000});console.log(report.steps.at(-1).seconds+'s '+message);};
+const {assertPrestigeQualificationLaunch,armPrestigeQualification,verifyPrestigeQualification}=await load('tests/helpers/civ-reviewed-offline-stage.mjs');
+const {checkCustomer}=await load('tools/civilization/bakery-duty-watch.mjs');
+assertPrestigeQualificationLaunch();
+let player;
+report.qualifications=[];
+report.head=exterior.head;report.authorizationSha256=exterior.authorizationSha256;report.queueRevision=exterior.queueRevision;report.tag=tag;
+report.healthChecks=[];
+const {awaitObservedQualificationHealth,observedQualificationHealth}=await load('tests/helpers/civ-institution-health-readiness.mjs');const readHealth=()=>page.evaluate(()=>{const t=window.__mythwroughtTest,scene=document.querySelector('#scene'),graphics=t.mobAcceptanceSnapshot();return{mob:t.mobStatus(),writer:scene?.dataset.mobWriter??null,lease:t.ordinarySettlementStatus().saveLease,qualification:t.prestigeQualificationEcologyStatus(),pose:t.m5ObservedPose(),resident:t.flightInfo().resident,faults:t.gpuUploadFaults(),glError:graphics.glError,contextLost:graphics.contextLost};});
+async function checkHP(phase){const raw=await readHealth(),state=observedQualificationHealth(raw,scope,{requireCanonicalHealth:true});assert(state.ready&&raw.glError===0&&!raw.contextLost);
+ await checkCustomer(player,scope.seed,phase);
+ const read=await player.evaluate(p=>{const t=window.__mythwroughtTest;
+  return {state:p.coldHealth(),measured:p.read(),mobStatus:t.mobStatus(),customer:t.m5ObservedPose(),lease:t.ordinarySettlementStatus().saveLease};});
+ report.healthChecks.push({phase,at:Date.now(),...read});
+ assert.equal(read.state,'ready',JSON.stringify(read));
+ assert.equal(read.mobStatus.healthAuthority,'canonical');assert.equal(read.mobStatus.health,100);assert.equal(read.measured.health,100);
+ assert(!read.measured.incident&&Number.isFinite(read.measured.elapsed)&&read.measured.elapsed>=0);
+ assert(!read.incident&&read.lease&&!read.customer.creative&&read.customer.seed===scope.seed);
+ return read.measured.health;
+}
+let context,page;const stop=()=>new Promise(ok=>{server.close(ok);server.closeAllConnections();}),wait=(fn,arg,timeout=300000)=>page.waitForFunction(fn,arg,{timeout,polling:100}).then(h=>h.jsonValue());
+async function launch(label){context=await chromium.launchPersistentContext(profile,{executablePath,args:process.env.CHROMIUM_ARGS?.split(' ')??['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-crash-reporter'],viewport:label==='warm'?exterior.viewport:{width:820,height:460},isMobile:true,hasTouch:true});page=context.pages()[0]??await context.newPage();assert(await armPrestigeQualification(page,origin,scope,expected));page.on('pageerror',e=>{report.errors.push(e.message);console.error(e.message)});await custody.begin(page,label);step(label+' start');page.on('console',m=>{if(['error','warning'].includes(m.type()))console.log(m.text().slice(0,160))});
+  await page.addInitScript(key=>{globalThis.savedArmorerWorkday=localStorage.getItem(key);},V8_STORAGE_PREFIX+workdayKey);}
+async function boot(){await context.setOffline(true);const response=await custody.navigate(page,origin+'/?alpha-preview',{waitUntil:'domcontentloaded'});assert.ok(response.fromServiceWorker()&&sha(await response.body())===assets['./']);
+  await wait(s=>{const t=window.__mythwroughtTest,p=t?.fourBiomeProfile();return p?.seed===s.seed&&p.generator===s.generator&&t.ordinarySettlementStatus().saveLease;},scope);
+  const q=await verifyPrestigeQualification(page,scope,expected);assert(q);report.qualifications.push(q);
+  const label=report.healthChecks.length?'cold':'warm';await awaitObservedQualificationHealth({scope,read:readHealth,requireCanonicalHealth:true,record:proof=>writeFile(out('health-'+label+'-readiness.json'),JSON.stringify(proof,null,2)+'\n',{flag:'wx'})});player=await page.evaluateHandle(trackShopPlayer);if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
+  await checkCustomer(player,scope.seed,report.healthChecks.length?'before-cold-counter':'before-warm-first-approach');
+  await checkHP(report.healthChecks.length?'cold-ready':'warm-ready');}
+const owners={includePack3:Object.hasOwn(stage.staged,'pack3'),includeConstructionFence:Object.hasOwn(stage.staged,'constructionFence')};
+const actual=()=>page.evaluate(async({scope,key,owners})=>{const [{inspectCombinedVillagePlacement,combinedVillagePlacementScope},{mountainV8Storage,V8_STORAGE_PREFIX},{readVillagePlacementSave},{GAMEPLAY_DB,GAMEPLAY_STORE},{saveFingerprint}]=await Promise.all(['civilization/service-placement','manual-biomes/mountain-v8-isolated-storage','civilization/placement-save-repair','age-of-integration/gameplay-transactions','persistence'].map(s=>import('/src/'+s+'.mjs')));
+  const t=window.__mythwroughtTest,storage=mountainV8Storage(localStorage),journal=await inspectCombinedVillagePlacement({indexedDB,identity:scope,isCurrent:()=>t.fourBiomeProfile().seed===scope.seed,includePaving:true}),tx=combinedVillagePlacementScope(scope),ledgerKey=JSON.stringify([tx.worldId,tx.profileId,tx.generation]);
+  const ledger=await new Promise((ok,no)=>{const r=indexedDB.open(V8_STORAGE_PREFIX+GAMEPLAY_DB);r.onerror=()=>no(r.error);r.onsuccess=()=>{const db=r.result,a=db.transaction(GAMEPLAY_STORE),row=a.objectStore(GAMEPLAY_STORE).get(ledgerKey);a.oncomplete=()=>{db.close();ok(row.result);};a.onabort=()=>no(a.error);};});
+  const schedule=storage.getItem(key),parsed=schedule&&JSON.parse(schedule);if(parsed&&saveFingerprint(parsed.payload)!==parsed.checksum)throw Error('Bad workday checksum');return{ownership:[journal.placementSha256,journal.pavedStageSha256],image:readVillagePlacementSave(storage,scope.seed,owners),ledger,schedule,workday:parsed?JSON.parse(parsed.payload):null,gpuFaults:t.gpuUploadFaults()};},{scope,key:workdayKey,owners});
+async function waitingView(){
+  await page.setViewportSize({width:300,height:200});
+  await page.evaluate(()=>window.__mythwroughtTest.setOrientation(0,1.42));
+}
+const normalView=()=>page.setViewportSize({width:820,height:460});
+const project=a=>{assert.ok(a.ledger,'missing ledger');const row=JSON.parse(a.ledger);return{receipts:row.receipts.map(r=>({...r,outcome:JSON.parse(r.outcome)})),state:JSON.parse(row.state)};};
+const workerNow=()=>page.evaluate(([job,site])=>window.__mythwroughtTest.ordinaryVillageWorkday(job,site),[job,scope.site]);
+/** The worker at the freight stock with a grounded customer beside it. */
+const serving=cycles=>wait(({site,job,atStock,id,station,cell,cycles})=>{const t=window.__mythwroughtTest,w=t?.ordinaryVillageWorkday(job,site),p=t?.m5ObservedPose();return w?.id===id&&w.actor?.grounded&&w.intent===atStock&&w.completedCycles>=cycles&&Math.hypot(w.actor.position[0]-station[0],w.actor.position[2]-station[2])<=.18&&p.onGround&&!p.creative&&Math.floor(p.x)===cell[0]&&Math.floor(p.z)===cell[2]&&t.ordinaryVillageAcceptance(site).tradeAvailable&&{p,w};},{site:scope.site,job,atStock,id:citizenId,station:work.route.at(-1),cell:work.publicCell,cycles},120000);
+const walk=async stops=>{const r=await walkStockStopBatch(page,stops,0,180000,false,player);assert.ok(!r.blocked,'The customer could not walk on: '+JSON.stringify(r.blocked));return r;},aim=p=>page.evaluate(p=>window.__mythwroughtTest.aimAtStagedPoint(...p),p);
+const picture=async(n,p)=>{await aim(p);await page.waitForTimeout(700);return sha(await page.screenshot({path:out(n)}));},dialog=()=>page.locator('dialog.stock-commerce-dialog[open]'),closeTrade=async()=>{await dialog().getByRole('button',{name:'Close',exact:true}).tap();await dialog().waitFor({state:'hidden'});};
+const {projectSourceEnvelopeBounds,requireFullSourceEnvelope}=await load('tools/civilization/source-composition-screen.mjs');
+const {aimStockVoxel}=await load('tests/helpers/aetherwilds-stock-walk.mjs');
+const {qualifyVisualViews}=await load('tests/helpers/civ-prestige-visual-views.mjs');
+const {shopWarmFrameReady}=await load('tools/civilization/shop-warm-exterior-plan.mjs');
+const {armorerInteriorRows,armorerInteriorFrameStatus,verifyArmorerInteriorPhysical}=await load('tools/civilization/worker-interior-visibility-guard.mjs');
+const interiorRows=armorerInteriorRows(blueprint,plot);
+const {withQualificationCanvasMode}=await load('tests/helpers/civ-qualification-owned-canvas-mode.mjs');
+const {awaitOwnedCanvasLayout}=await load('tests/helpers/civ-shop-owned-canvas-readiness.mjs');
+const {measureOwnedCanvas,verifyCapturedCanvasRaster,verifyCaptureWitness}=await load('tests/helpers/civ-owned-canvas-raster.mjs');
+async function captureExactWideArmorer(identity){
+ assert(exterior.viewport?.width>0&&exterior.viewport?.height>0&&exterior.canvas?.width>0&&exterior.canvas?.height>0);assert.equal(exterior.aspect,exterior.canvas.width/exterior.canvas.height);
+ const measure=()=>page.evaluate(()=>{const t=window.__mythwroughtTest,c=document.querySelector('#scene'),r=c.getBoundingClientRect(),g=t.mobAcceptanceSnapshot();return{width:c.width,height:c.height,cssWidth:r.width,cssHeight:r.height,glError:g.glError,contextLost:g.contextLost,faults:t.gpuUploadFaults()};});
+  const initialMode={preset:await page.locator('#renderPreset').inputValue(),viewport:page.viewportSize(),actual:await page.evaluate(measureOwnedCanvas)};await writeFile(out('canvas-mode-before.json'),JSON.stringify(initialMode,null,2)+'\n',{flag:'wx'});
+  return withQualificationCanvasMode(page,exterior.canvas,async()=>{
+  const initial=await awaitOwnedCanvasLayout(page,exterior.canvas,{record:r=>writeFile(out('canvas-layout-readiness.json'),JSON.stringify(r,null,2)+'\n',{flag:'wx'})});
+  assert(initial);const captured=[];
+ for(const [i,v] of exterior.views.entries()){
+  const before=await measure();assert.deepEqual([before.width,before.height,before.glError,before.contextLost,before.faults],[exterior.canvas.width,exterior.canvas.height,0,false,[]]);await checkHP('exterior-before-'+i);
+  await page.evaluate(()=>window.__mythwroughtTest.startCivVisualWitness());try{
+   const priorFrame=(await page.evaluate(()=>window.__mythwroughtTest.civVisualWitnessFrame()))?.frame??0;
+   await page.evaluate(seat=>window.__mythwroughtTest.teleportCave(...seat),v.seat);
+   await wait(s=>{const t=window.__mythwroughtTest,p=t.m5ObservedPose();return t.flightInfo().resident&&p.onGround&&!p.creative&&Math.abs(p.x-s[0]-.5)<.025&&Math.abs(p.z-s[2]-.5)<.025&&Math.abs(p.feet-s[1])<.025;},v.seat,15000);
+   await aimStockVoxel(page,v.target.map(x=>x-.5));let frames=[],lastFrame=-1;
+   const judge=f=>{const w=visualFrameHandoff(ownedRows,f,{priorFrame,target:v.target});if(!shopWarmFrameReady(w,exterior.coverageMode)||JSON.stringify(w.expected)!==JSON.stringify(v.countable)||JSON.stringify(w.ineligible)!==JSON.stringify(v.ineligible)||f.camera.aspect!==exterior.aspect||f.frame<=priorFrame+8||Math.abs(f.pose.x-v.seat[0]-.5)>=.025||Math.abs(f.pose.z-v.seat[2]-.5)>=.025||Math.abs(f.pose.feet-v.seat[1])>=.025)return null;try{const composition=projectSourceEnvelopeBounds(v.kind?ownedRows.filter(r=>v.targetOwners.includes(physicalRegionAt(...r.at).key)):ownedRows,f.camera);requireFullSourceEnvelope({compositionEnvelope:composition});return{w,composition};}catch{return null;}};
+   for(const deadline=Date.now()+25000;Date.now()<deadline&&frames.length<4;await page.waitForTimeout(130)){const f=await page.evaluate(()=>window.__mythwroughtTest.civVisualWitnessFrame()),j=judge(f);if(!j){frames=[];continue;}if(f.frame>lastFrame){lastFrame=f.frame;frames.push({f,w:j.w});}}
+   assert.equal(frames.length,4,'Actual broad actor source not fully framed');const last=frames.at(-1),imageName='source-exterior-'+i+'.png',scene=page.locator('#scene'),beforeOwned=await page.evaluate(measureOwnedCanvas),beforeLocator=await scene.boundingBox(),raw=await scene.screenshot({path:out(imageName),scale:'css'}),afterOwned=await page.evaluate(measureOwnedCanvas),afterLocator=await scene.boundingBox();assert(raw.length>1000&&raw.subarray(0,8).toString('hex')==='89504e470d0a1a0a');const raster=verifyCapturedCanvasRaster(raw,beforeOwned,afterOwned,beforeLocator,afterLocator,exterior.canvas);verifyCaptureWitness({before:beforeOwned.witness,after:afterOwned.witness,last:last.f,priorFrame,plannedDrawing:exterior.canvas,countable:v.countable,seat:v.seat,frameValid:f=>judge(f)?.w});const post=afterOwned.witness;assert(judge(post),'Actual capture post-frame lost full-source proof');const after=await measure();assert.deepEqual([after.width,after.height,after.glError,after.contextLost,after.faults],[exterior.canvas.width,exterior.canvas.height,0,false,[]]);
+   const item={label:v.label,seat:v.seat,target:v.target,priorFrame,frame:last.f,witness:last.w,sustained:frames.map(x=>x.f),actualCompositionEnvelopes:frames.map(x=>projectSourceEnvelopeBounds(v.kind?ownedRows.filter(r=>v.targetOwners.includes(physicalRegionAt(...r.at).key)):ownedRows,x.f.camera)),kind:v.kind??null,targetOwners:v.targetOwners??null,postFrame:post,canvas:exterior.canvas,beforeCanvas:before,afterCanvas:after,beforeOwned,afterOwned,beforeLocator,afterLocator,raster,faults:[],imageName,imageSha256:sha(raw),ready:true};captured.push(item);await writeFile(out('source-exterior-'+i+'.json'),JSON.stringify({schema:'mythwrought.armorer-strict-wide-actual-view.v1',identity,view:item,imageReviewPending:true},null,2)+'\n',{flag:'wx'});await checkHP('exterior-after-'+i);
+  }finally{await page.evaluate(()=>window.__mythwroughtTest.stopCivVisualWitness());}
+ }
+ const union=qualifyVisualViews(ownedRows,captured.map(v=>({...v,review:{accepted:true}})),{coverageMode:exterior.coverageMode});assert(union.ok&&!union.uncovered.length);assert.deepEqual(union.owners,ownedKeys);const receipt={schema:'mythwrought.armorer-strict-wide-exterior-candidate.v1',...identity,installed:true,verified:false,jobReady:false,admitted:false,candidateOnly:true,visualOnly:true,offlineRecoveryVerified:false,workdayReplayed:false,saveInvoked:false,tradeInvoked:false,visualUnion:{...union,captured},imageReviewPending:true};const raw=JSON.stringify(receipt,null,2)+'\n';await writeFile(out('source-visual-report.json'),raw,{flag:'wx'});return{receipt,sha256:sha(raw)};
+  });
+}
+async function aimedActorPicture(n,w){
+ assert.equal(w.id,citizenId);assert(w.actor.grounded&&w.actor.position.every(Number.isFinite));const target=w.actor.position.map((v,i)=>v+(i===1?1:0)),aimed=await page.evaluate(({target})=>{const t=window.__mythwroughtTest,p=t.m5ObservedPose(),dx=target[0]-p.x,dz=target[2]-p.z,yaw=Math.atan2(dx,dz),pitch=Math.atan2(target[1]-p.feet-1.55,Math.hypot(dx,dz));t.setOrientation(yaw,pitch);const ray={};for(let i=0;i<=64;i++){const f=i/64,c=[p.x+dx*f,p.feet+1.55+(target[1]-p.feet-1.55)*f,p.z+dz*f].map(Math.floor);ray[c.join()]=t.block(...c);}return{yaw,pitch,p,ray};},{target});
+ assert(aimed.p.onGround&&!aimed.p.creative&&aimed.p.seed===scope.seed);assert(Object.values(aimed.ray).length>0&&Object.values(aimed.ray).every(x=>x===0),'Actual actor eye ray obstructed');const priorFrame=await page.evaluate(()=>Number(document.querySelector('#scene').dataset.renderedFrames));await page.evaluate(()=>window.__mythwroughtTest.startCivVisualWitness());const stable=[],diagnostics=[];let last=-1;const status=f=>armorerInteriorFrameStatus(interiorRows,f,{target,priorFrame,seed:scope.seed,pose:aimed.p});
+ try{for(const deadline=Date.now()+25000;Date.now()<deadline&&stable.length<4;await page.waitForTimeout(120)){const f=await page.evaluate(()=>window.__mythwroughtTest.civVisualWitnessFrame());if(!f||f.frame===last)continue;last=f.frame;const st=status(f);diagnostics.push({frame:last,ready:st.ready,reason:st.reason,owners:st.expected,missing:st.missing,pending:st.pending,notDrawn:st.notDrawn,wall:st.walls?.length});if(st.ready)stable.push({f,st});else stable.length=0;}await writeFile(out(n+'.visibility-diagnostics.json'),JSON.stringify({priorFrame,diagnostics},null,2)+'\n',{flag:'wx'});assert.equal(stable.length,4,'Actual interior source rays never fully drew');const lastGood=stable.at(-1),before=await workerNow();assert.equal(before.id,w.id);assert.equal(before.actor.id,w.actor.id);assert(Math.hypot(...before.actor.position.map((v,i)=>v-w.actor.position[i]))<.6,'Actor moved out of aimed frame');
+ const scene=page.locator('#scene'),beforeLocator=await scene.boundingBox(),beforeOwned=await page.evaluate(measureOwnedCanvas),bs=status(beforeOwned.witness);assert(bs.ready);const values=await page.evaluate(ps=>ps.map(p=>window.__mythwroughtTest.block(...p.at)),bs.physical);verifyArmorerInteriorPhysical(bs,values);
+ const raw=await scene.screenshot({path:out(n),scale:'css'}),afterOwned=await page.evaluate(measureOwnedCanvas),afterLocator=await scene.boundingBox(),as=status(afterOwned.witness),raster=verifyCapturedCanvasRaster(raw,beforeOwned,afterOwned,beforeLocator,afterLocator,beforeOwned.drawing);assert(as.ready);assert.deepEqual(bs.walls,as.walls);verifyCaptureWitness({before:beforeOwned.witness,after:afterOwned.witness,last:lastGood.f,priorFrame,plannedDrawing:beforeOwned.drawing,countable:bs.expected,seat:[aimed.p.x-.5,aimed.p.feet,aimed.p.z-.5],frameValid:status});
+ const after=await workerNow();assert.equal(after.id,w.id);assert.equal(after.actor.id,w.actor.id);const proof={schema:'mythwrought.armorer-actual-interior-source-draw.v1',scope,plot,workerId:w.id,target,priorFrame,pose:aimed.p,stable,beforeOwned,afterOwned,beforeLocator,afterLocator,raster,rayStatusBefore:bs,rayStatusAfter:as,physicalValues:values,imageSha256:sha(raw),imageName:n};await writeFile(out(n+'.visibility.json'),JSON.stringify(proof,null,2)+'\n',{flag:'wx'});return{worker:w,actualBefore:before,actualAfter:after,aim:aimed,imageSha256:sha(raw),imageName:n,interiorVisibilitySha256:sha(JSON.stringify(proof,null,2)+'\n')};
+ }finally{await page.evaluate(()=>window.__mythwroughtTest.stopCivVisualWitness());}
+}
+async function openTrade(){await page.getByRole('button',{name:'Trade',exact:true}).tap({timeout:20000});await dialog().waitFor();assert.equal(await dialog().getAttribute('aria-label'),merchantLabel);}
+async function trade(side,units){const offer=dialog().locator('article').filter({hasText:new RegExp('^'+side+' '+itemName,'i')});assert.equal(await offer.count(),1);await offer.getByRole('button',{name:'Review offer',exact:true}).tap();const quote=await wait(({u})=>{const d=document.querySelector('dialog.stock-commerce-dialog[open]'),raw=d?.innerText??'',normal=raw.normalize('NFKC').replace(/[\u2010-\u2015\u2212]/g,'-').replace(/\s+/g,' ');return new RegExp('(?:^|[^0-9])'+u+' coins - confirm to trade\\.','i').test(normal)?raw:null;},{u:units},12000);report[side+'Sha256']=sha(await page.screenshot({path:out(side+'.png')}));
+  await dialog().getByRole('button',{name:'Confirm trade',exact:true}).tap();await dialog().getByText('Trade confirmed.',{exact:true}).waitFor({timeout:20000});const paidState=project(await actual()),last=paidState.receipts.filter(r=>r.request.source==='civ:commerce:action').at(-1).outcome;assert.deepEqual([last.merchantId,last.itemId,last.side,last.quantity,last.totalUnits],[plot.canonicalId,itemId,side,1,units]);report.trades.push({side,units,quote,actual:last,account:paidState.state.merchantAccount,worker:await workerNow()});await checkHP(side);}
+async function delivered(cycle){for(const until=Date.now()+60000;Date.now()<until;await page.waitForTimeout(200)){const p=project(await actual());if(p.receipts.some(r=>r.request.source==='civ:commerce:restock'&&r.outcome.cycle===cycle))return p;}assert.fail('No delivery for finished shift '+cycle);}
+try{
+  report.name=name;report.fixtures=wanted.fixtures;report.job=job;report.crafting=supply.crafting;if(!supplement)report.footpath=plan.walk;
+  await launch('warm');await custody.navigate(page,origin+'/preboot');await page.evaluate(()=>navigator.serviceWorker.register('/sw-m5.js',{scope:'/',updateViaCache:'none'}).then(()=>undefined));await wait(()=>navigator.serviceWorker.controller?.state==='activated');assert.deepEqual(await page.evaluate(async()=>[localStorage.length,(await indexedDB.databases()).length]),[0,0]);
+  step('service worker activated');
+  await page.evaluate(async()=>{const {RENDER_PREF}=await import('/src/render-budget.mjs');const {mountainV8Storage}=await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');mountainV8Storage(localStorage).setItem(RENDER_PREF,'economy')});assert.ok(await recoverScopedSettlementFixture(page,{identity:scope,placement,paving,expected,name}));step('committed native pair');await boot();let a=await actual();assert.equal(await page.locator('#renderPreset').inputValue(),'economy');assert.deepEqual(a.ownership,expected);assert.deepEqual(a.image,stage.staged);const first=project(a);assert.ok(!first.receipts.some(r=>/^civ:commerce:(restock|action)$/.test(r.request.source)));report.before={ledgerSha256:sha(a.ledger),priorPayments:0,priorRestocks:0,initialStock:first.state.merchantAccount?.stock??null,account:first.state.merchantAccount??null};
+  await writeFile(out('ledger-before.json'),a.ledger);
+  step('exact sealed workshop, paved street and saved owners opened by the installed game; nothing delivered or sold yet');
+  report.samples=[];const progress=supplement?null:setInterval(async()=>{try{const w=await workerNow();if(w?.id===citizenId)report.samples.push({t:Date.now(),intent:w.intent,position:w.actor?.position,grounded:w.actor?.grounded,cycles:w.completedCycles})}catch{}},500);progress?.unref();
+  // Capture the complete source on this launch before visiting the worker. No profile or world switch.
+  const beginVisual=Date.now(),warmOwners=a.ownership;
+  const visualId={...idPins,queueRevision:exterior.queueRevision,head:exterior.head,reservationSha256:exterior.reservationSha256,authorizationSha256:exterior.authorizationSha256,workerId:citizenId,role:job,producerId:blueprint.id,placementContractSha256:wanted.placementContractSha256,
+    ownership:warmOwners,runnerSha256:report.runnerSha256,sourceRows:ownedRows.length,planSha256:sha(planBytes),assetScope:scope.site};
+  const visual=await captureExactWideArmorer(visualId);await writeFile(out('exterior-actual-checkpoint.json'),JSON.stringify({visualSha256:visual.sha256,visual:visual.receipt,identity:visualId},null,2)+'\n',{flag:'wx'});
+  const afterVisual=await actual();
+  assert.deepEqual(afterVisual.ownership,warmOwners);assert.deepEqual(afterVisual.image,stage.staged);assert.equal(afterVisual.ledger,a.ledger);
+  assert.deepEqual(visual.receipt.visualUnion.covered,ownedKeys);
+  report.sourceVisualReportSha256=visual.sha256;
+  report.warmOwners=warmOwners;
+  report.sourceVisual={beginVisual,endVisual:Date.now(),viewport:exterior.viewport,canvas:exterior.canvas,planSha256:sha(planBytes),afterOwnership:afterVisual.ownership,
+    ledgerBefore:sha(a.ledger),ledgerAfter:sha(afterVisual.ledger),owners:ownedKeys,sourceRows:ownedRows.length,visualOnlyDuringCapture:true};
+  await writeFile(out('exterior-plan.json'),planBytes,{flag:'wx'});
+  for(const v of visual.receipt.visualUnion.captured){
+   const p=exterior.views.find(x=>x.label===v.label);assert(p);assert.deepEqual(v.witness.expected,p.countable);assert.deepEqual(v.witness.ineligible,p.ineligible);
+  }
+  step('Exact installed exterior '+ownedKeys.length+'/'+ownedKeys.length+' full source owner union, stages and ledger unchanged');
+  await checkHP('exterior');
+  if(supplement){
+    assert.equal(visual.receipt.visualUnion.captured.length,1);
+    assert.deepEqual(afterVisual.gpuFaults,[]);assert.deepEqual(report.errors,[]);
+    await retireSavedTab(page,origin);await context.close();context=null;await custody.closed('warm');await stop();
+    const supplementReceipt={...visualId,priorReceiptSha256:exterior.priorReceiptSha256,schema:'mythwrought.retained-armorer-visual-supplement.v1',
+      reportSha256:visual.sha256,sourceVisual:report.sourceVisual,playerWitness:report.healthChecks,roleReplayed:false,saveInvoked:false,tradeInvoked:false,
+      offlineRecoveryVerified:false,installed:true,verified:false,candidateOnly:true,admitted:false,custody:custody.data};
+    await writeFile(out('visual-supplement.json'),JSON.stringify(supplementReceipt,null,2)+'\n',{flag:'wx'});
+    Object.assign(report,{installed:true,visualOnly:true,roleReplayed:false,saveInvoked:false,tradeInvoked:false,awaitingIndependentReview:true});
+  }else{
+  await normalView();await page.waitForTimeout(350);
+  await page.evaluate(([x,y,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),Math.ceil(y),Math.floor(z)),plan.walk[0]);await wait(([x,y,z])=>{const p=window.__mythwroughtTest.m5ObservedPose();return p.onGround&&!p.creative&&Math.hypot(p.x-x,p.z-z)<.15&&Math.abs(p.feet-y)<.05;},plan.walk[0],15000);report.gameWalk=(await walk(plan.walk.slice(1))).completed;report.walkedIn=report.gameWalk.length;step('customer walked exact full native and interior public approach');
+  await waitingView();
+  const one=await serving(1);report.health=await checkHP("workday");await normalView();step('observed the first complete workday');report.warm={serving:one};report.warmWorkerVisual=await aimedActorPicture('worker.png',one.w);report.workerSha256=report.warmWorkerVisual.imageSha256;await openTrade();const initialDelivery=await delivered(1);report.delivered=initialDelivery.state.merchantAccount;const initialRestocks=initialDelivery.receipts.filter(x=>x.outcome.kind==='adventure-merchant-restock'),initialLots=initialRestocks.length;assert(initialLots>=1&&initialLots<=supply.foundingLots&&initialLots<=one.w.completedCycles);assert.equal(report.delivered.stock,lot*initialLots);await trade('buy',120);await trade('sell',80);await closeTrade();step('the worker finished a real shift, delivered one lot, and traded: buy 120, sell 80');
+  let later=project(await actual());
+  const restock=later.receipts.filter(r=>r.request.source==='civ:commerce:restock').map(r=>r.outcome),paid=later.receipts.filter(r=>r.request.source==='civ:commerce:action').map(r=>r.outcome);report.restock=restock;report.firstPaid={receipts:paid};report.account=later.state.merchantAccount;assert(restock.length>=1&&restock.length<=supply.foundingLots);assert.equal(paid.length,2);
+  assert.equal(report.account.stock,lot*restock.length);
+  for(const [i,r] of restock.entries())assert.deepEqual([r.merchantId,r.itemId,r.quantity,r.cycle,r.recipeId,r.consumed],[plot.canonicalId,itemId,lot,i+1,supply.crafting.id,supply.crafting.ingredients]);
+  step('stock after trades: '+later.state.merchantAccount.stock+' on the shelf after '+restock.length+' deliveries');
+  await page.locator('#menu').tap();if(await page.locator('#advancedMenu').getAttribute('open')===null)await page.locator('#advancedMenu summary').first().tap();await page.locator('#save').tap();await page.getByText('World edits verified and saved',{exact:true}).waitFor({timeout:60000});report.settingsSave='World edits verified and saved';
+  await checkHP('settings-save');report.saveSha256=sha(await page.screenshot({path:out('save.png')}));const saved=await actual();assert.deepEqual(saved.ownership,expected);assert.deepEqual(saved.image,stage.staged);assert.deepEqual([saved.workday.id,saved.workday.placement],[citizenId,expected[0]]);assert.deepEqual(saved.gpuFaults,[]);await writeFile(out('ledger.json'),saved.ledger);await writeFile(out('workday.json'),saved.schedule);report.saved={ledgerSha256:sha(saved.ledger),workdaySha256:sha(saved.schedule),cycle:saved.workday.movement.completedCycles,ownership:saved.ownership};
+  await writeFile(out('warm-role-save-checkpoint.json'),JSON.stringify({verifiedWarmRole:true,settingsSave:report.settingsSave,source:plot,scope,trades:report.trades,restock:report.restock,saved:report.saved,health:report.healthChecks},null,2)+'\n',{flag:'wx'});report.warm.startedMs=custody.data.launches[0].startedMs;clearInterval(progress);await retireSavedTab(page,origin);await context.close();context=null;await custody.closed('warm');report.warm.closedMs=Date.now();step('the normal Settings Save kept the paid and delivered records');
+  await stop();report.originClosed=await fetch(origin).then(()=>'still open',e=>e.cause?.code);assert.equal(report.originClosed,'ECONNREFUSED');await launch('cold');
+  // Read the first grounded frame independently of the UI. A saved shift can resume
+  // immediately, before the customer has stepped down onto the floor.
+  await page.addInitScript(({site, job})=>{
+    const record=()=>{
+      const w=window.__mythwroughtTest?.ordinaryVillageWorkday?.(job,site);
+      if(w?.actor?.grounded&&w.restored)window.firstGroundedArmorer=structuredClone(w);
+      else requestAnimationFrame(record);
+    };
+    requestAnimationFrame(record);
+  },{site:scope.site,job});
+  await boot();const cold=await actual();assert.deepEqual(cold.ownership,expected);assert.deepEqual(cold.image,saved.image);assert.equal(cold.ledger,saved.ledger);const coldInitialWorkday=await page.evaluate(()=>globalThis.savedArmorerWorkday);assert.equal(coldInitialWorkday,saved.schedule);
+  await page.evaluate(([x,y,z])=>window.__mythwroughtTest.teleportCave(x,Math.ceil(y),z),work.publicCell);await page.bringToFront();
+  const again=await wait(({site,job,cell,id,cycle})=>{
+    const t=window.__mythwroughtTest,p=t.m5ObservedPose(),w=t.ordinaryVillageWorkday(job,site);
+    const first=window.firstGroundedArmorer;
+    return first?.id===id&&first.completedCycles===cycle&&w?.id===id&&w.restored&&w.actor?.grounded&&
+      p.onGround&&!p.creative&&Math.floor(p.x)===cell[0]&&Math.floor(p.z)===cell[2]&&Math.abs(p.feet-cell[1])<.025&&{w,p,first,tradeAvailable:t.ordinaryVillageAcceptance(site).tradeAvailable};
+  },{site:scope.site,job,id:citizenId,cell:work.publicCell,cycle:saved.workday.movement.completedCycles});
+  const pos=again.w.actor.position;
+  report.firstGrounded=again.first;
+  await writeFile(out('cold-ledger.json'),cold.ledger,{flag:'wx'});await writeFile(out('cold-workday.json'),coldInitialWorkday,{flag:'wx'});await writeFile(out('cold-restored-checkpoint.json'),JSON.stringify({saved:report.saved,restored:again.w,coldOwnership:cold.ownership,coldLedgerSha256:sha(cold.ledger),savedWorkdaySha256:sha(saved.schedule),originClosed:report.originClosed},null,2)+'\n',{flag:'wx'});report.coldWorkerVisual=await aimedActorPicture('cold-worker.png',again.w);report.coldWorkerSha256=report.coldWorkerVisual.imageSha256;
+  assert.equal((await actual()).ledger,saved.ledger);const {glError,contextLost}=await page.evaluate(()=>window.__mythwroughtTest.mobAcceptanceSnapshot());
+  assert.equal(glError,0);assert.equal(contextLost,false);report.cold={health:await checkHP('cold-service'),phase:again.w.intent,tradeAvailable:again.tradeAvailable,ledgerSha256:sha(cold.ledger),workdaySha256:sha(saved.schedule),ownership:cold.ownership,exactLedger:true,exactWorkday:true,fromServiceWorker:true,restored:again.w,customer:again.p,glError,contextLost,startedMs:custody.data.launches[1].startedMs};await retireSavedTab(page,origin);await context.close();context=null;await custody.closed('cold');await writeFile(out('cold-audit.json'),JSON.stringify({sessions:custody.data.launches[1].sessions,launcherSha256:custody.data.launcherSha256,documentHistory:await readDocumentHistory(profile,custody.data)}));assert.deepEqual(report.errors,[]);step('a separate offline start recovered the same worker, workday, ledger, workshop and road');Object.assign(report,{installed:true,verified:true,jobReady:false,awaitingIndependentReview:true});
+  }
+}catch(error){report.failure=String(error?.stack??error);if(page&&!page.isClosed()){report.failureState=await page.evaluate(site=>({pose:window.__mythwroughtTest?.m5ObservedPose(),worker:window.__mythwroughtTest?.ordinaryVillageWorkday('armorer',site),venue:window.__mythwroughtTest?.ordinaryVillageAcceptance(site),dialog:document.querySelector('dialog[open]')?.innerText,mobs:JSON.stringify(window.__mythwroughtTest?.mobAcceptanceSnapshot?.()??null).slice(0,1500)}),scope.site).catch(()=>null);await page.screenshot({path:out('failure.png')}).catch(()=>{});}throw error;}
+finally{await context?.close().catch(()=>{});if(server.listening)await stop();report.custody=custody.data;report.wallSeconds=Math.round(performance.now()-began)/1000;await writeFile(out('witness.json'),JSON.stringify({scope,plot,route:work})+'\n');await writeFile(out('report.json'),JSON.stringify(report,null,2)+'\n');}
+console.log(JSON.stringify({tag,visualOnly:supplement,installed:report.installed,admitted:false,seconds:report.wallSeconds,report:sha(await readFile(out('report.json')))}));
