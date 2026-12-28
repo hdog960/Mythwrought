@@ -14,6 +14,7 @@ export function frozenAlphaBuildingDisposition(canonicalId, sourceVersion) {
 }
 
 export function alphaBuildingDisposition(canonicalId, sourceVersion) {
+  if(canonicalId==='r1:fishing-lodge:mountain:medium:001') return sourceVersion==='025c51fdbe9e158c25198f82e66b3f96b2126b0d9cc227e30b282fd586e91209' && frozenAlphaBuildingDisposition(canonicalId,'7eadd7cd998f25bd0609f174f591b5d70cf3d53d80ab7c453d3adec5fb609a2d')==='alpha'?'alpha':undefined;
   if(canonicalId==='r1:lighthouse:mountain:small:001') return sourceVersion==='8f00650c46b278845b78dcc31ec3783ac91c23f877d2bb4b77170baf689347c5'&&
     frozenAlphaBuildingDisposition(canonicalId,'aeba5104326926938dbc2ba83a9122322a2b53ff8431c7ca667857f54105218c')==='alpha'?'alpha':undefined;
   if (canonicalId==='r1:lighthouse:snow:small:001') {

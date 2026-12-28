@@ -30,8 +30,12 @@ const bankWorker=(scope)=>scope.site+':bank:clerk';
 const embassyWorker=(scope)=>scope.site+':embassy:clerk';
 function registeredBankClerkId(scope,id){return typeof scope?.site==='string'&&scope.site.startsWith('civ:surface-v1:'+scope.seed+':')&&(id===bankWorker(scope)||id===embassyWorker(scope));}
 export function registeredOrdinaryShopOwner(scope,owner){return owner?.site===scope?.site&&Array.isArray(owner.citizens)&&(signedShopSources.some(source=>owner.citizens.some(c=>c.id===sourceWorker(scope,source)))||owner.citizens.some(c=>registeredSchoolTeacherId(scope,c.id)||registeredBankClerkId(scope,c.id)));}
+function ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,indexSites,competingHost}){
+ if(competingHost!==false||!qualification?.active||qualification.naturalBirthAllowed!==false||world?.seed!==scope?.seed||scope.generator!==generator||world.base?.generationProfile?.generator!==generator||world.base.authoredTerrain||world.base.aetherwildsGatewaySite?.artifactEligible===true||[-88,27193].includes(scope.seed)||!Number.isSafeInteger(scope.seed)||scope.isolated!==true||!Array.isArray(indexSites)||indexSites.length!==1||!same(indexSites[0],location)||!same(location?.scope,scope)||!Array.isArray(plots)||plots.length!==1||!Array.isArray(location.roads)||!location.roads.length||qualification.seed!==scope.seed||qualification.site!==scope.site||qualification.generator!==generator||!digest.test(location.placementSha256)||!digest.test(location.pavedStageSha256)||qualification.placementSha256!==location.placementSha256||qualification.pavedStageSha256!==location.pavedStageSha256)return false;
+ return true;
+}
 export function ordinarySingleShopHealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost}){
- if(competingHost!==false||!qualification?.active||qualification.naturalBirthAllowed!==false||world?.seed!==scope?.seed||scope.generator!==generator||world.base?.generationProfile?.generator!==generator||world.base.authoredTerrain||world.base.aetherwildsGatewaySite?.artifactEligible===true||[-88,27193].includes(scope.seed)||!Number.isSafeInteger(scope.seed)||scope.isolated!==true||!Array.isArray(indexSites)||indexSites.length!==1||!same(indexSites[0],location)||!same(location?.scope,scope)||!Array.isArray(plots)||plots.length!==1||!Array.isArray(location.roads)||!location.roads.length||qualification.seed!==scope.seed||qualification.site!==scope.site||qualification.generator!==generator||!digest.test(location.placementSha256)||!digest.test(location.pavedStageSha256)||qualification.placementSha256!==location.placementSha256||qualification.pavedStageSha256!==location.pavedStageSha256)return null;
+ if(!ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,indexSites,competingHost}))return null;
   const plot=plots[0],school=registeredSchoolSource(plot),ledger=ledgerSource(plot),bank=['bank','embassy'].includes(ledger?.category)?ledger:null,source=signedShopSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion)??(school?{canonicalId:plot.canonicalId,sourceVersion:plot.sourceVersion,key:plot.canonicalId.replaceAll(':','-'),occupation:'teacher',classification:school.settlement}:null)??(bank?{canonicalId:bank.canonicalId,sourceVersion:bank.sourceVersion,key:bank.category,occupation:'clerk',classification:bank.settlement,biome:bank.biome}:null);
  if(!source||plot.turns!==0||!Array.isArray(plot.origin)||plot.origin.length!==3||!plot.origin.every(Number.isSafeInteger)||source.occupation==='healer'||owner?.site!==scope.site||owner.clinic||owner.isCurrent?.()!==true)return null;
  // Material roles must agree with the stock class derived from the signed site;
@@ -42,6 +46,23 @@ export function ordinarySingleShopHealthCandidate({world,scope,plots,qualificati
  const workerId=sourceWorker(scope,source);
  if(!Array.isArray(owner.citizens)||owner.citizens.filter(c=>c.id===workerId&&c.isCurrent?.()===true).length!==1)return null;
  return Object.freeze({scope:ordinarySingleShopHealthScope(scope.seed),site:scope.site,source:source.canonicalId,sourceVersion:source.sourceVersion,placementSha256:location.placementSha256,pavedStageSha256:location.pavedStageSha256,workerId});
+}
+// Exact user-approved worker-free visitor lodges. This is a player-health host only;
+// it grants no resident, service, role, stock or Alpha admission. Unregistered
+// passive originals and ordinary Alpha remain outside this narrow receiver.
+const passiveLodgeHealthSources=Object.freeze([
+ ['r1:fishing-lodge:enchanted-forest:medium:001','86bef3f97491a24e118008dfce800268126cc74db8dc88e287f982b36fa371f3','enchanted-forest'],
+ ['r1:fishing-lodge:mountain:medium:001','025c51fdbe9e158c25198f82e66b3f96b2126b0d9cc227e30b282fd586e91209','mountain'],
+ ['r1:fishing-lodge:snow:small:004','f60a2b13b8f6b59f996b93ad8e281ac0edc7544ba8e5f6812b1f906f1aab00ad','snow'],
+].map(Object.freeze));
+export function ordinaryPassiveLodgeHealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost,verifiedPlacement}){
+ if(verifiedPlacement!==true||!ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,indexSites,competingHost}))return null;
+ const plot=plots[0],source=passiveLodgeHealthSources.find(([id,version])=>plot?.canonicalId===id&&plot.sourceVersion===version);
+ if(!source||plot.turns!==0||!Array.isArray(plot.origin)||plot.origin.length!==3||!plot.origin.every(Number.isSafeInteger)||settlementClassForSite(scope.site)!=='village')return null;
+ const [, ,rx,rz]=scope.site.split(':').slice(1).map(Number);if(!scope.site.startsWith('civ:surface-v1:'+scope.seed+':')||![rx,rz].every(Number.isSafeInteger)||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==source[2])return null;
+ // No fictitious employee: absent owner or an actual empty live owner only.
+ if(owner!=null&&(owner.site!==scope.site||owner.clinic||owner.isCurrent?.()!==true||!Array.isArray(owner.citizens)||owner.citizens.length!==0))return null;
+ return Object.freeze({scope:ordinarySingleShopHealthScope(scope.seed),site:scope.site,source:source[0],sourceVersion:source[1],placementSha256:location.placementSha256,pavedStageSha256:location.pavedStageSha256,workerFree:true});
 }
 const keyOf=s=>JSON.stringify([s.worldId,s.profileId,s.generation]);
 // A prior ward/relic/other health aggregate is not overwritten or guessed.

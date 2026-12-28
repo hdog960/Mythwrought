@@ -1,0 +1,56 @@
+{
+  "revision": 1304,
+  "head": "85466d2e525d39815595ee6a4ce41b8c63199b60",
+  "planSha256": "971969cf47136c507fd13d7764850c480bf11e1fa6766969c1b49d831466772a",
+  "rootRetainedProposalSha256": "bfc5a3900bba5f90cdfd3e2f60ef062842feefd5284df5edf8e1823207496512",
+  "queueSha256": "abf5e0b51c21566baf8bea9cdfac86350c5c3937b52a6e1f2458a43095e05629",
+  "claimsSha256": "43d4f2596daaf6e7977293d700c734043e12cd825c45afe6b1d8b41b1683182e",
+  "ownerSha256": "2d1956466fa89ed008d4db7a5cb8a0218679f81d154b4b91142af9387c7c1d80",
+  "owner": {
+    "revision": 1304,
+    "geometrySha256": "8665163262cc5a31184b74e6736845a4a1591ca6c7f782acf5d3a6900359f5a9",
+    "columns": 911
+  },
+  "negativeControls": [
+    "foreign camera",
+    "wrong prior",
+    "changed row",
+    "wrong source",
+    "wrong revision"
+  ],
+  "dependencies": {
+    "modules": "C:\\Users\\Hunter\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\node_modules",
+    "chromium": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "playwright": "1.62.1",
+    "pngjs": "7.0.0",
+    "chromiumVersion": "159.0.8154.113",
+    "node": "v26.15.0"
+  },
+  "config": {
+    "stage": "D:\\VH655",
+    "runner": "tests/civ-prestige-initial-road-browser.mjs",
+    "runnerSha256": "7372c7dc97724b3c85a00a4bfbb210181a74db9a8b407fa143f1d560950d97a8",
+    "manifestSha256": "732aba70fb81792e5582c5901f35c79abbef6bb03416475ecf230bec3eeb31fe",
+    "dynamicDependencies": {
+      "tests/helpers/civ-prestige-session-evidence.mjs": "cf985cb5b09f6a4ba8ad7702c4dd45e31aafacd225545f4749284882845b08a4"
+    }
+  },
+  "closure": {
+    "runnerSha256": "7372c7dc97724b3c85a00a4bfbb210181a74db9a8b407fa143f1d560950d97a8",
+    "manifestSha256": "732aba70fb81792e5582c5901f35c79abbef6bb03416475ecf230bec3eeb31fe",
+    "closureSha256": "4bdf10a8fc87d6cedad31ef03768fa371d060ec6af21ed9a89d9048078d18832",
+    "entries": 242,
+    "consumers": {
+      "playwright": [
+        "tools/civilization/prestige-stage-deps.mjs",
+        "tools/civilization/prestige-installed-dispatch.mjs",
+        "tests/civ-prestige-initial-road-browser.mjs"
+      ],
+      "pngjs": [
+        "tools/civilization/prestige-stage-deps.mjs",
+        "tools/civilization/prestige-installed-dispatch.mjs"
+      ]
+    }
+  },
+  "actualBrowserOpened": false
+}

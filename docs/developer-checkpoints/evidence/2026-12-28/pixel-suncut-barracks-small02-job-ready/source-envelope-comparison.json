@@ -1,0 +1,2144 @@
+{
+  "schema": "mythwrought.suncut-source-envelope-audit.v1",
+  "source": "r3:barracks:desert:small:2",
+  "origin": [
+    372,
+    10,
+    2678
+  ],
+  "architecture": {
+    "kind": "Suncut asymmetric caravan barracks with paired open shade courts",
+    "physicalFourRoomPlan": true,
+    "groundedTwoWideRoute": true,
+    "originalMaskRegions": 5,
+    "openCourtyards": 2,
+    "courtyardRects": [
+      [
+        19,
+        22,
+        22,
+        28
+      ],
+      [
+        11,
+        13,
+        12,
+        16
+      ]
+    ],
+    "actualRemovedCourtyardCells": 43,
+    "roofSpurs": [
+      [
+        3,
+        3
+      ],
+      [
+        31,
+        6
+      ]
+    ],
+    "roofAxes": [
+      "x",
+      "z",
+      "x",
+      "z"
+    ],
+    "sourceRooms": [
+      {
+        "name": "caravan-dormitory",
+        "side": "west",
+        "bounds": [
+          1,
+          13,
+          18,
+          34
+        ],
+        "doorZ": 24,
+        "bridge": [
+          10,
+          16,
+          24,
+          25
+        ]
+      },
+      {
+        "name": "shade-mess-hall",
+        "side": "east",
+        "bounds": [
+          24,
+          40,
+          1,
+          19
+        ],
+        "doorZ": 10,
+        "bridge": [
+          15,
+          26,
+          10,
+          11
+        ]
+      },
+      {
+        "name": "water-cellar-armory",
+        "side": "west",
+        "bounds": [
+          1,
+          11,
+          1,
+          10
+        ],
+        "doorZ": 5,
+        "bridge": [
+          8,
+          16,
+          5,
+          6
+        ]
+      },
+      {
+        "name": "watch-office",
+        "side": "east",
+        "bounds": [
+          29,
+          40,
+          26,
+          34
+        ],
+        "doorZ": 30,
+        "bridge": [
+          15,
+          31,
+          30,
+          31
+        ]
+      }
+    ],
+    "footprintCells": 1305,
+    "roofFamily": "terraced-double-pitch",
+    "physicalRoofMassing": true,
+    "sourceCellCount": 7998,
+    "creatorApproved": false,
+    "worldPlaced": false,
+    "perCellVariantResolved": false,
+    "perCellYawResolved": false
+  },
+  "openings": [
+    {
+      "id": "main-guard-door",
+      "facing": "south",
+      "x": 15,
+      "y": 2,
+      "z": 36,
+      "width": 2,
+      "height": 3
+    }
+  ],
+  "rows": {
+    "east": [
+      {
+        "x": 41,
+        "z": 0,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 1,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 2,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 3,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 4,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 5,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 6,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 7,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 8,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 9,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 10,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 11,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 12,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 13,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 14,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 15,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 16,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 17,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 18,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 19,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 20,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 22,
+        "z": 21,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 18,
+        "z": 22,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 18,
+        "z": 23,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 18,
+        "z": 24,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 25,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 26,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 27,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 28,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 29,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 30,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 31,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 32,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 33,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 34,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 41,
+        "z": 35,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 22,
+        "z": 36,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      }
+    ],
+    "west": [
+      {
+        "x": 0,
+        "z": 0,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 1,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 2,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 3,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 4,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 5,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 6,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 7,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 8,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 9,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 10,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 11,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 14,
+        "z": 12,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 14,
+        "z": 13,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 14,
+        "z": 14,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 14,
+        "z": 15,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 14,
+        "z": 16,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 17,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 18,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 19,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 20,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 21,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 22,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 23,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 24,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 25,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 26,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 27,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 28,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 29,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 30,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 31,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 32,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 33,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 34,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 0,
+        "z": 35,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      },
+      {
+        "x": 11,
+        "z": 36,
+        "levels": [
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          },
+          {
+            "role": "wall",
+            "asset": "pack5:080"
+          }
+        ],
+        "intendedClear": false
+      }
+    ]
+  },
+  "gaps": {
+    "east": [],
+    "west": []
+  }
+}

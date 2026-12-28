@@ -5,7 +5,8 @@ import {createMobSourceRevision} from '../mobs/source-edit-epoch.mjs';
 import {readVillageCohortPlacements} from './placement-stage.mjs';
 import {inspectCombinedVillagePlacement} from './service-placement.mjs';
 
-const scope = {seed:27193, generator:'mythwrought-world-ascension-v120', site:'civ:surface-v1:27193:0:0'};
+const legacyScope = {seed:27193, generator:'mythwrought-world-ascension-v120', site:'civ:surface-v1:27193:0:0'};
+const suncutScope = {seed:32232, generator:'mythwrought-world-ascension-v120', site:'civ:surface-v1:32232:0:3'};
 // Original Pack 5 columns in local Z,X order. Each digit counts consecutive
 // fired brick cells down from local y=6. A dot leaves the column unbound.
 // The fixture test checks every anchor, including gaps and the guard door.
@@ -106,19 +107,22 @@ const originals = [
     ],
   },
 ];
-const sameWorld = w => w?.seed===scope.seed && w.generator===scope.generator;
+const suncut = {...originals[1],origin:[372,10,2678],pairs:[['8855f1e28da5bb728010caffd51e35d79080104e1144c359cb072d6e6eddc45a','1cc0b49fccf9c093b75e6bc8d1bf3cc541ae169008d9aebc98add75484bdd90f']]};
 const isBrick = row => row?.symbolicId==='pack5:080' && row.rotation===0 && row.variant==='hearth-running-bond';
 const at = (row,[x,y,z]) => isBrick(row) && row.anchor?.length===3 &&
   row.anchor[0]===x && row.anchor[1]===y && row.anchor[2]===z;
 
 export async function readBarracksBrickBinding({indexedDB,seed,generator,isCurrent,verifySelection}) {
+  const scope=seed===legacyScope.seed?legacyScope:seed===suncutScope.seed?suncutScope:null;
+  if(!scope)return null;
+  const sameWorld=w=>w?.seed===scope.seed&&w.generator===scope.generator;
   const current = identity => sameWorld(identity) && identity.site===scope.site &&
     isCurrent?.()===true && verifySelection?.()===true;
   if (!sameWorld({seed,generator}) || !current(scope)) return null;
   const status = await inspectCombinedVillagePlacement({indexedDB,identity:scope,isCurrent:current,includePaving:true});
   if (!status.ok || status.receipt?.revision!==1 || status.paving?.revision!==2 ||
       status.revision<2 || !current(scope)) return null;
-  const source = originals.find(item=>item.pairs.some(([placement,road])=>
+  const source = (scope===suncutScope?[suncut]:originals).find(item=>item.pairs.some(([placement,road])=>
     placement===status.placementSha256 && road===status.pavedStageSha256));
   if (!source) return null;
   const {request,outcome} = status.receipt;

@@ -556,7 +556,7 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
           generator,isCurrent:()=>lease.isCurrent()&&verifyCurrent()}))
           throw Error('World requires its saved authored terrain reference');
       }
-      if(seed===27193&&generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR){
+      if((seed===27193||seed===32232)&&generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR){
         const {readBarracksBrickBinding}=await import('./civilization/barracks-brick-binding.mjs');
         const barracksBrickBinding=await readBarracksBrickBinding({indexedDB:globalThis.indexedDB,seed,generator,
           isCurrent:()=>lease.isCurrent(),verifySelection:verifyCurrent});
@@ -1636,8 +1636,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       // host must use actual durable player health, not the legacy fallback.
       // Keep the leased live session unpublished (no ticks or player actions)
       // until the measured owner has bound. Ordinary Alpha is unchanged.
-      const q=currentPrestigeQualification(),location=ordinary.length===1?ordinary[0].location:null;
-      if(q.active&&location&&!developmentHost&&!temporalSlot&&!nativeDimension&&!g2CreativeEnabled&&!settlement&&!population&&!connectAvalancheHospital&&!ordinary[0].owner.clinic&&!ownerWorld.base?.aetherwildsGatewaySite?.artifactEligible&&!ownerWorld.base?.authoredTerrain&&![-88,27193].includes(ownerWorld.seed)){
+      const q=currentPrestigeQualification(),ordinaryOwner=ordinary.length===1?ordinary[0].owner:null;
+      const qualificationSites=q.active?readOrdinarySettlementIndex(ordinaryStorage,ownerWorld.seed,q.generator)?.sites:null;
+      const location=ordinary.length===1?ordinary[0].location:ordinary.length===0&&qualificationSites?.length===1?qualificationSites[0]:null;
+      if(q.active&&location&&!developmentHost&&!temporalSlot&&!nativeDimension&&!g2CreativeEnabled&&!settlement&&!population&&!connectAvalancheHospital&&!ordinaryOwner?.clinic&&!ownerWorld.base?.aetherwildsGatewaySite?.artifactEligible&&!ownerWorld.base?.authoredTerrain&&![-88,27193].includes(ownerWorld.seed)){
         const session=writer.session;
         const isCurrent=()=>{
           if(epoch!==mobWriterEpoch||world!==ownerWorld||!writer.isCurrent()||storageReadOnly||nativeDimension||g2CreativeEnabled||mobSession&&mobSession!==session)return false;
@@ -1646,13 +1648,16 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         };
         let mounted;
         try{
-          const {registeredOrdinaryShopOwner,ordinarySingleShopHealthCandidate,openOrdinarySingleShopHealth}=await import('./civilization/ordinary-single-shop-health.mjs');
-          if(registeredOrdinaryShopOwner(location.scope,ordinary[0].owner)){
+          const {registeredOrdinaryShopOwner,ordinarySingleShopHealthCandidate,ordinaryPassiveLodgeHealthCandidate,openOrdinarySingleShopHealth}=await import('./civilization/ordinary-single-shop-health.mjs');
+          const staffed=registeredOrdinaryShopOwner(location.scope,ordinaryOwner);
+          if(staffed||ordinaryOwner==null||Array.isArray(ordinaryOwner.citizens)&&ordinaryOwner.citizens.length===0){
           const [{inspectCombinedVillagePlacement},{readVillageCohortPlacements}]=await Promise.all([import('./civilization/service-placement.mjs'),import('./civilization/placement-stage.mjs')]);
           const exact=await inspectCombinedVillagePlacement({indexedDB:rawDatabase,identity:location.scope,isCurrent,includePaving:true});
           const plots=exact.paving&&exact.placementSha256===location.placementSha256&&exact.pavedStageSha256===location.pavedStageSha256?readVillageCohortPlacements(exact.receipt.request.evidence,exact.receipt.outcome):null;
           const index=readOrdinarySettlementIndex(ordinaryStorage,ownerWorld.seed,location.scope.generator);
-          const binding=ordinarySingleShopHealthCandidate({world:ownerWorld,scope:location.scope,plots,qualification:currentPrestigeQualification(),location,owner:ordinary[0].owner,indexSites:index?.sites,competingHost:false});
+          const candidate={world:ownerWorld,scope:location.scope,plots,qualification:currentPrestigeQualification(),location,owner:ordinaryOwner,indexSites:index?.sites,competingHost:false};
+          const verifiedPlacement=!staffed&&!!plots&&await verifyOrdinarySettlementLocation(rawDatabase,location,isCurrent,async()=>(await readOrdinaryProduction()).catalog);
+          const binding=staffed?ordinarySingleShopHealthCandidate(candidate):ordinaryPassiveLodgeHealthCandidate({...candidate,verifiedPlacement});
           if(binding){
             mounted=await openOrdinarySingleShopHealth({indexedDB:databaseFactory,binding,session,isCurrent,
               authorizeDamage(event){

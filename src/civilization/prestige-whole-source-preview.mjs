@@ -9,6 +9,10 @@ import {bankSource,prepareBankDoors,readBankFixtures,bankFixtureVariant} from '.
 import {bankStructuralChoices} from './bank-lantern-support.mjs';
 import {orientedTradeShape,tradeNativeMaterialOverrides,approvedSolidTradeWallCells} from './trade-materializer.mjs';
 import {generalStoreSources,prepareReviewedGeneralStore,reviewedShopCategory,reviewedShopSize} from './original-general-store.mjs';
+import {originalModuleStaticPlacements} from './settlement-materializer.mjs';
+import {smallBarracksSource} from './small-barracks-sources.mjs';
+import {inspectPlacedBarracksGuard} from './original-barracks-guard.mjs';
+import {BLOCK} from '../voxel.mjs';
 const settlementStageDigest=async record=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(record))),x=>x.toString(16).padStart(2,'0')).join('');
 const issued=new WeakMap(),digest=/^[a-f0-9]{64}$/,same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const MAX_OWNERS=64,MAX_UPPER=24,MAX_RESIDENT_BYTES=64*1024*1024;
@@ -85,6 +89,13 @@ export async function shopPreviewCells(blueprint,plot,entry,classification){
   return {at,asset:material,bankShape:shape};
  });
 }
+// Exact registered Suncut role only; no source changes or generic module activation.
+const suncut={id:'r3:barracks:desert:small:2',version:'d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68',contract:'0858596a4b977def059f931a73aa07543558bc09da8ac1436536603ec1a9cb30',dimensions:[42,20,37]};
+export async function suncutPreviewCells(blueprint,plot,entry,classification){
+ if(plot?.canonicalId!==suncut.id||plot.sourceVersion!==suncut.version||plot.turns!==0||entry?.canonicalId!==suncut.id||entry.sourceVersion!==suncut.version||entry.category!=='barracks'||entry.biome!=='desert'||entry.size!=='small'||entry.variant!==2||classification!=='village'||!same(entry.settlements,['village'])||!same(entry.dimensions,suncut.dimensions)||blueprint?.id!==suncut.id||blueprint.type!=='barracks'||blueprint.biome!=='desert'||blueprint.size!=='small'||blueprint.variant!==2||!same([blueprint.envelope.width,blueprint.envelope.height,blueprint.envelope.depth],suncut.dimensions)||!smallBarracksSource(plot.canonicalId,plot.sourceVersion,entry.biome)||await settlementStageDigest(JSON.stringify(entry.placement))!==suncut.contract||await settlementStageDigest(JSON.stringify(blueprint))!==suncut.version)denied('compiled-suncut-source');
+ const rows=originalModuleStaticPlacements(blueprint,plot.sourceVersion);if(rows.length!==7998||new Set(rows.map(c=>c.at.join())).size!==7998)denied('suncut-source-count');
+ return rows.map(c=>{if(c.asset==='builtin:stone')return {at:c.at,bankNative:BLOCK.STONE};const shape=resolveHearthCell(c);if(![1,2,3,4,5].includes(shape.sourcePack)||shape.sourcePack===5&&!(c.asset==='pack5:080'&&shape.variant==='hearth-running-bond'))denied('unsupported-suncut-material');return {at:c.at,asset:c.asset,bankShape:shape};});
+}
 export async function openWholeSourcePreview({request,world,catalog,qualification,readQualification,readHealth,readFaults}){
  if(!request||request.visualOnly!==true||request.optIn!==true||!active(qualification,request.scope)||!validHealth(readHealth())||readFaults().length)denied('scope-health-opt-in');
  const {scope,plot,placement,paving,seat,limits,pairBytes,manifestSha256}=request;
@@ -100,10 +111,10 @@ export async function openWholeSourcePreview({request,world,catalog,qualificatio
  const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:request.classification,version:plot.sourceVersion});
  const shop=generalStoreSources.find(s=>s.canonicalId===plot.canonicalId&&s.sourceVersion===plot.sourceVersion); if(blueprint?.id!==plot.canonicalId||await settlementStageDigest(JSON.stringify(blueprint))!==(shop?.payloadSha256??plot.sourceVersion))denied('compiled-payload');
  const bankVoxels=Array.isArray(blueprint.voxels)&&blueprint.category==='bank';
- const sourceCells=bankVoxels?await bankPreviewCells(blueprint,plot,entry):shop?await shopPreviewCells(blueprint,plot,entry,request.classification):blueprint.placements;
+ const moduleBarracks=plot.canonicalId===suncut.id;const sourceCells=bankVoxels?await bankPreviewCells(blueprint,plot,entry):shop?await shopPreviewCells(blueprint,plot,entry,request.classification):moduleBarracks?await suncutPreviewCells(blueprint,plot,entry,request.classification):blueprint.placements; if(moduleBarracks&&inspectPlacedBarracksGuard(world,blueprint,plot)?.course?.length!==45)denied('actual-suncut-guard-route');
  if(!Array.isArray(sourceCells)||!sourceCells.length)denied('compiled-payload');
  if(!active(readQualification(),scope)||!same(readQualification(),qualification)||!validHealth(readHealth())||readFaults().length)denied('stale-scope');
- const rows=[],owners=new Map(),cells=new Set();for(const c of sourceCells){if(!Array.isArray(c.at)||c.at.length!==3||!c.at.every(Number.isSafeInteger))denied('source-coordinate');const at=c.at.map((n,i)=>n+plot.origin[i]),id=at.join();if(cells.has(id)||!((bankVoxels||shop)?physicalBankCell(world,c,at):physicalCell(world,c,at)))denied('actual-source-inventory');cells.add(id);rows.push({at});const region=physicalRegionAt(...at);if(!region||region.kind==='depth')denied('unsupported-source-section');owners.set(region.key,{cx:region.cx,cz:region.cz,section:region.kind==='upper'?region.section+1:0,occupied:true});}
+ const rows=[],owners=new Map(),cells=new Set();for(const c of sourceCells){if(!Array.isArray(c.at)||c.at.length!==3||!c.at.every(Number.isSafeInteger))denied('source-coordinate');const at=c.at.map((n,i)=>n+plot.origin[i]),id=at.join();if(cells.has(id)||!((bankVoxels||shop||moduleBarracks)?physicalBankCell(world,c,at):physicalCell(world,c,at)))denied('actual-source-inventory');cells.add(id);rows.push({at});const region=physicalRegionAt(...at);if(!region||region.kind==='depth')denied('unsupported-source-section');owners.set(region.key,{cx:region.cx,cz:region.cz,section:region.kind==='upper'?region.section+1:0,occupied:true});}
  if(owners.size>limits.totalOwners||[...owners.values()].filter(c=>c.section>0).length>limits.upperOwners)denied('source-owner-budget');
  const revision=createMobSourceRevision(world),sourceRevision=revision();const grant=Object.freeze({});issued.set(grant,{revision,sourceRevision,world,scope,plot,pairSha256,manifestSha256,seat:[...seat],qualification,readQualification,readHealth,readFaults,owners,limits:{...limits},rows,allowed:null,revoked:false});return grant;
 }

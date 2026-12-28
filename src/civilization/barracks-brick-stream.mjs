@@ -8,6 +8,7 @@ import {deleteExactBrickRoof, drawExactBrickRoof, uploadExactBrickRoof} from '..
 
 export function createBarracksBrickStream(gl, layer, select, shader) {
   let page = null, signature = '', remainder = null, reserved = new Set();
+  let lastDrawWitness=null;
   let waiting = false, drawn = false, uploads = 0, total = 0, peak = 0, failures = 0;
   const discard = lost => {
     if (remainder) lost ? remainder.invalidate() : remainder.dispose();
@@ -15,7 +16,7 @@ export function createBarracksBrickStream(gl, layer, select, shader) {
     page = remainder = null;
     signature = '';
     reserved.clear();
-    drawn = waiting = false;
+    drawn = waiting = false; lastDrawWitness=null;
   };
   function refresh(eye, now = Date.now()) {
     if (!Array.isArray(eye) || eye.length !== 3 || !eye.every(Number.isFinite) || !Number.isFinite(now))
@@ -67,11 +68,13 @@ export function createBarracksBrickStream(gl, layer, select, shader) {
   }
   return Object.freeze({refresh,stats,dispose:()=>discard(false),invalidate:()=>discard(true),
     draw(attributes, terrain, uniforms) {
-      drawn = false;
+      drawn = false;lastDrawWitness=null;
       const n = remainder?.draw(attributes) ?? 0;
-      if (!page) return n;
+      const witness=attributes.captureWitness?remainder?.drawWitness()??[]:null;
+      if (!page) {lastDrawWitness=witness;return n;}
       drawExactBrickRoof(gl,shader(),page,terrain,uniforms);
       drawn = true;
+      if(witness){if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR)throw Error('Exact brick draw witness refused');lastDrawWitness=[...witness,...[...reserved].map(key=>key+'/pack5:080/0/hearth-running-bond')];}
       return n + page.vertexCount;
-    }});
+    },drawWitness(){return lastDrawWitness?[...lastDrawWitness]:null;}});
 }
