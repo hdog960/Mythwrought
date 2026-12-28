@@ -8,6 +8,7 @@ import { mountainV8Material } from '../manual-biomes/mountain-v8-materials.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { BLOCK, CHUNK_SIZE, collides, worldKey } from '../voxel.mjs';
+import { isVerifiedOrdinaryHillOreBearing } from './terrain-preparation-protection.mjs';
 
 export const civilizationBiomes = Object.freeze(['temperate', 'desert', 'snow', 'enchanted-forest', 'mountain']);
 
@@ -112,7 +113,9 @@ export function readSettlementBearingColumn(world, x, z, { beneathCanopy = false
         !settlementCellProtected(world, x, y, z)) continue;
     if (id === 76 && world.getPack2State?.(x, y, z)?.source)
       return { water: true };
-    if (!bearingMaterial(id) || !(bearingMaterial(world.get(x, y - 1, z)) || world.get(x, y - 1, z) === BLOCK.ORE)) return null;
+    if (!(bearingMaterial(id) || id === BLOCK.ORE &&
+        isVerifiedOrdinaryHillOreBearing(world,[x,y,z],{reservedAt:()=>false})) ||
+        !(bearingMaterial(world.get(x, y - 1, z)) || world.get(x, y - 1, z) === BLOCK.ORE)) return null;
     for (let py = y - 2; py <= y + 2; py++) {
       if (settlementCellProtected(world, x, py, z, preparedTreeAir, preparedFootingCells)) return null;
     }
