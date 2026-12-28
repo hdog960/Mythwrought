@@ -1,0 +1,223 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 16,
+    "columns": 1541,
+    "bearingRequests": 137707,
+    "supported": 16,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 1347,
+    "refusals": {
+      "incomplete-authored-cut": 12
+    },
+    "ownerObservation": {
+      "queueRevision": 1402,
+      "snapshotSha256": "f9257d4a728d6282cc9d800fcea9fa47cc37f6aa9606997cf3ae015b141820e4",
+      "archiveSha256": "ce71858f27d56b3a6ccfdc39cc24996099ecba4090b8afc79b401cf54b1cc96e"
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 6808,
+    "coarseParcelSurvivors": 2601,
+    "sampledColumns": 842,
+    "sampleSurvivors": 2601,
+    "sparseRankedPoses": 2601,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": 4284,
+        "z": 4974,
+        "min": 7,
+        "max": 11,
+        "front": 8,
+        "landing": 8,
+        "lowest": 7,
+        "highest": 8
+      },
+      {
+        "x": 4285,
+        "z": 4974,
+        "min": 7,
+        "max": 11,
+        "front": 8,
+        "landing": 8,
+        "lowest": 7,
+        "highest": 8
+      },
+      {
+        "x": 4284,
+        "z": 4975,
+        "min": 7,
+        "max": 11,
+        "front": 8,
+        "landing": 8,
+        "lowest": 7,
+        "highest": 8
+      }
+    ],
+    "rankMs": 383,
+    "caveRepairColumns": 2,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 881,
+    "ownerReview": {
+      "queueRevision": 1402,
+      "snapshotSha256": "f9257d4a728d6282cc9d800fcea9fa47cc37f6aa9606997cf3ae015b141820e4",
+      "archiveSha256": "ce71858f27d56b3a6ccfdc39cc24996099ecba4090b8afc79b401cf54b1cc96e",
+      "geometrySha256": "d48a69890628e13f7f796da7a8ca55bd7040af1a9e74315fef8fabec978fbfb1",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [
+        "r1:lighthouse:desert:small:001"
+      ],
+      "grantsPlacementAuthority": false
+    }
+  },
+  "planSha256": "40ff513da0e3c92089ab8ce30c59e625174a71b7e45d1f8150eef1403fc079cf",
+  "ownerReview": {
+    "queueRevision": 1402,
+    "snapshotSha256": "f9257d4a728d6282cc9d800fcea9fa47cc37f6aa9606997cf3ae015b141820e4",
+    "archiveSha256": "ce71858f27d56b3a6ccfdc39cc24996099ecba4090b8afc79b401cf54b1cc96e",
+    "geometrySha256": "d48a69890628e13f7f796da7a8ca55bd7040af1a9e74315fef8fabec978fbfb1",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [
+      "r1:lighthouse:desert:small:001"
+    ],
+    "grantsPlacementAuthority": false
+  },
+  "pendingDunespire": {
+    "sha256": "e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc",
+    "settlement": "village",
+    "authority": "detached-source-only"
+  },
+  "pairSha256": "a117bf133021465a8364ac8aa5e8ffd9b87a24688b676b4ed6034e7ebef627fe",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1775983142:5:6",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+    "original": {
+      "canonicalId": "r1:lighthouse:desert:small:001",
+      "sourceVersion": "e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc"
+    },
+    "pose": {
+      "origin": [
+        4283,
+        9,
+        4980
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          4289,
+          8,
+          4977
+        ],
+        [
+          4289,
+          8,
+          4976
+        ],
+        [
+          4289,
+          8,
+          4975
+        ],
+        [
+          4289,
+          8,
+          4974
+        ],
+        [
+          4289,
+          8,
+          4973
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            4289,
+            7,
+            4976
+          ],
+          "prior": 260,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            4289,
+            7,
+            4975
+          ],
+          "prior": 260,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            4289,
+            7,
+            4974
+          ],
+          "prior": 260,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        4289,
+        9,
+        4979
+      ],
+      [
+        4289,
+        8,
+        4978
+      ],
+      [
+        4289,
+        8,
+        4977
+      ]
+    ]
+  },
+  "inputSha256": "ea4e58d598fe0a7e7c06d5a0cf33b15ad1a1d879b93ca060f9084e776a4d8710",
+  "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+  "source": {
+    "canonicalId": "r1:lighthouse:desert:small:001",
+    "sourceVersion": "e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc",
+    "placementContractSha256": "07432867354abb7db80225ef270367068a1e8e2ab3b61d38d838b05251fd7903",
+    "turns": 0
+  },
+  "siteSha256": "808c966b773629aa0a7688e70dc665da10a4e85afb2e6e1cb44d764993096a17",
+  "sourceUnchanged": true,
+  "milliseconds": 7977,
+  "authority": "detached-only",
+  "admitted": false
+}

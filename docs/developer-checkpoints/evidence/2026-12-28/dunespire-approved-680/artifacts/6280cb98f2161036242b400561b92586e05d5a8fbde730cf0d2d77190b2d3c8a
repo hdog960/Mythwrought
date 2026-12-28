@@ -1,0 +1,754 @@
+{
+  "schema": "mythwrought.lane07-public-access.v1",
+  "canonicalId": "r1:lighthouse:desert:small:001",
+  "sourceVersion": "e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:5:6",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "identity": {
+    "id": "civ:surface-v1:1775983142:5:6",
+    "biome": "desert",
+    "classification": "village",
+    "name": "Ochrehollow"
+  },
+  "plot": {
+    "canonicalId": "r1:lighthouse:desert:small:001",
+    "sourceVersion": "e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc",
+    "origin": [
+      4283,
+      9,
+      4980
+    ],
+    "turns": 0
+  },
+  "source": {
+    "key": "dunespire",
+    "canonicalId": "r1:lighthouse:desert:small:001",
+    "sourceVersion": "e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc",
+    "placementContractSha256": "07432867354abb7db80225ef270367068a1e8e2ab3b61d38d838b05251fd7903",
+    "turns": 0,
+    "biome": "desert",
+    "settlement": "village",
+    "extents": {
+      "x": 29,
+      "y": 36,
+      "z": 35
+    },
+    "entrance": [
+      6,
+      1,
+      1
+    ]
+  },
+  "nativeReportSha256": "21c6768100554db383a68d62eb314fd9a5c25de99382dbd127f44903160d1c0f",
+  "pairSha256": "a117bf133021465a8364ac8aa5e8ffd9b87a24688b676b4ed6034e7ebef627fe",
+  "manifestSha256": "510df404b169183641f0bef6b2a20d91cb6e1e1408355ac7ceabd4a08982ca3f",
+  "expected": [
+    "0e9d54aeed55ae4f90dfe5a9e3b677b9ee2bc1521a131860546d0fc71cd90946",
+    "d7fee5414a677ac8b356c6b8308cd3ea10a155c6a9ae9c928ab3af8bcba7384b"
+  ],
+  "access": {
+    "role": "passive-public-access",
+    "worker": false,
+    "signal": false,
+    "upperAccess": false,
+    "program": "source-built unequal-height recessed desert signal tower, two angular keeper ranges and no real light or climb",
+    "sourceFlags": {
+      "worldInteractionsEnabled": false,
+      "signalLightEnabled": false,
+      "upperTowerAccess": false
+    },
+    "walkableLevels": [
+      1
+    ],
+    "walkableCells": 335,
+    "portalCount": 3,
+    "rooms": [
+      "sunfold-base-hall",
+      "eastern-keeper-sandway",
+      "rear-navigation-maps"
+    ],
+    "fixtures": [
+      {
+        "at": [
+          6,
+          1,
+          7
+        ],
+        "asset": "live:wood",
+        "purpose": "inactive-desert-signal",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          19,
+          1,
+          14
+        ],
+        "asset": "live:wood",
+        "purpose": "dry-sand-chart",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          23,
+          1,
+          17
+        ],
+        "asset": "live:wood",
+        "purpose": "unoperated-dune-compass",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          20,
+          1,
+          27
+        ],
+        "asset": "live:wood",
+        "purpose": "empty-quay-paper",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          18,
+          1,
+          10
+        ],
+        "asset": "pack5:080",
+        "purpose": "sandstone-tilt-contract-sample",
+        "workingMechanics": null
+      }
+    ]
+  },
+  "physicalKeys": [
+    "267,311",
+    "267,312",
+    "268,311",
+    "268,312",
+    "268,313",
+    "269,311",
+    "269,312",
+    "269,313",
+    "sky:267,311,0",
+    "sky:267,312,0",
+    "sky:268,311,0",
+    "sky:268,311,1",
+    "sky:268,312,0",
+    "sky:268,313,0",
+    "sky:269,311,0",
+    "sky:269,312,0",
+    "sky:269,313,0"
+  ],
+  "courseSha256": "8437116a564d2841c2f786a8a8b8bd5c08ee8b07fc1cbf2e187ca54a753acf9d",
+  "compositionSha256": "7b7ea0811dc9a3fea2699f7ee6dbca63adbcaf91b2b5be780f3dbb9bd4affc4e",
+  "overlaySha256": "dc8113761c48ecd2c44338e02fa3fd43d7e6203337f46bf68a46bf05e401db2d",
+  "sourceCells": 2356,
+  "viewport": {
+    "width": 1200,
+    "height": 800
+  },
+  "node": "v26.15.0",
+  "runnerSha256": "3487b9788bb356e9f3ddedb856f83a172a2666cb0936b2e6746669b63d47d52b",
+  "exteriorHelperSha256": "f111c23cbfa8f11a90343e7da4b277c7977fa7512d97d44191aec936e199ed2e",
+  "playerTravel": "Stock movement through the entry. Grounded test positions in each room. Independent stock physics in both directions.",
+  "elapsed": {
+    "mounted": 9040,
+    "warm": 15443,
+    "front": 25421,
+    "entered": 28246,
+    "rooms": 31560,
+    "saved": 35748,
+    "cold": 48396
+  },
+  "images": {
+    "front": "bd000f597124d299c230f59a7c19b28699491fc512159099483a24938ce72d86",
+    "room-1": "c37331c4431f51f42bac9ecdc482d1dfed78191c7b78c402ad57f3f5bdbfb92a",
+    "room-2": "f9edf9cd4706943e23430b2c640c6149a494aae21b01a745e12658ac14532a75",
+    "room-3": "636c4f343e02cab6a5223bf773aead301743bccb85e204de41006583b52d7617",
+    "settings-save": "642d0d0bb65070b96ad6290160293b6648c69a4038f9f56aa86184aae04a746e",
+    "cold-interior": "5d7825a0e4b8e73fc6ef7775a60a0e40cad7e06d91767bfe9581ea7f0e003f04",
+    "cold-entry": "a29bfed7bea70e4d68f3bfc464985b6373119f03018dee5a7f46f91e0ae8b0ea"
+  },
+  "errors": [],
+  "candidateOnly": true,
+  "verified": true,
+  "admitted": false,
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:60705",
+    "profileAbsentMs": 1798471368197,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798471368648,
+        "requests": [
+          {
+            "requestId": "4645E9A70CABA48E04EAC0CA9311001D",
+            "method": "GET",
+            "url": "http://127.0.0.1:60705/preboot",
+            "ms": 1798471368657
+          },
+          {
+            "requestId": "BE94D5F5601E804D9311734BC927A432",
+            "method": "GET",
+            "url": "http://127.0.0.1:60705/?alpha-preview",
+            "ms": 1798471377239
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "4645E9A70CABA48E04EAC0CA9311001D",
+            "url": "http://127.0.0.1:60705/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798471368664
+          },
+          {
+            "requestId": "BE94D5F5601E804D9311734BC927A432",
+            "url": "http://127.0.0.1:60705/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798471377241
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:60705/preboot",
+            "ms": 1798471368688
+          },
+          {
+            "url": "http://127.0.0.1:60705/?alpha-preview",
+            "ms": 1798471377245
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:60705/preboot",
+            "ms": 1798471368650
+          },
+          {
+            "url": "http://127.0.0.1:60705/?alpha-preview",
+            "ms": 1798471377235
+          }
+        ],
+        "closedMs": 1798471403920,
+        "sessions": [
+          {
+            "name": "Session_13442944970957782",
+            "bytes": 16081,
+            "sha256": "312f71bf98e3866712a5c6dbb6a7b17b9c0c1130de7aaaee5ec5c9517e82052e",
+            "createdMs": 1798471370957.0981,
+            "modifiedMs": 1798471403469.312,
+            "visits": [
+              "http://127.0.0.1:60705/preboot",
+              "http://127.0.0.1:60705/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798471404404,
+        "requests": [
+          {
+            "requestId": "0222FD5BCB044B0EC7A6F5B6B7FC9149",
+            "method": "GET",
+            "url": "http://127.0.0.1:60705/?alpha-preview",
+            "ms": 1798471404411
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "0222FD5BCB044B0EC7A6F5B6B7FC9149",
+            "url": "http://127.0.0.1:60705/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798471404433
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:60705/?alpha-preview",
+            "ms": 1798471404436
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:60705/?alpha-preview",
+            "ms": 1798471404406
+          }
+        ],
+        "closedMs": 1798471416574,
+        "sessions": [
+          {
+            "name": "Session_13442944970957782",
+            "bytes": 16081,
+            "sha256": "312f71bf98e3866712a5c6dbb6a7b17b9c0c1130de7aaaee5ec5c9517e82052e",
+            "createdMs": 1798471370957.0981,
+            "modifiedMs": 1798471403469.312,
+            "visits": [
+              "http://127.0.0.1:60705/preboot",
+              "http://127.0.0.1:60705/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442945006745384",
+            "bytes": 14384,
+            "sha256": "eef6058de34e41530ee91145222c8057273f535f91d7a630301aa2efabc96941",
+            "createdMs": 1798471406744.7268,
+            "modifiedMs": 1798471416343.957,
+            "visits": [
+              "http://127.0.0.1:60705/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "44c8636473f1214eac5e6dd838c7ea4d661afa4511a9ca960fbbaa9eef7ac72a"
+      }
+    ]
+  },
+  "chromium": "159.0.8154.113",
+  "renderPreset": "economy",
+  "deviceScaleFactor": 0.75,
+  "before": {
+    "receipt": {
+      "placementSha256": "0e9d54aeed55ae4f90dfe5a9e3b677b9ee2bc1521a131860546d0fc71cd90946",
+      "pavedStageSha256": "d7fee5414a677ac8b356c6b8308cd3ea10a155c6a9ae9c928ab3af8bcba7384b",
+      "plots": [
+        {
+          "canonicalId": "r1:lighthouse:desert:small:001",
+          "sourceVersion": "e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc",
+          "origin": [
+            4283,
+            9,
+            4980
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "12ff3ed07fe3118b6860adaaa10aaa2d0a8d40ae74365d9acae6286ec5202d8a",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "4860925ed4f3c8ca7bccdbb51f5a986c54d12c073ba7cedb99e2db8cd2039830",
+      "manual14": "371cc0b51e59059c2633dce4eacfb66357e1b03af4d45240911758cb4d4133f3",
+      "pack5": "45832d31ebc4d05d7992ddd57bcf03e864c4b2e919610c8a10aed37ea7560ddd",
+      "pack3": "c6adfa665b621bd44ed65f32c5d82c339c49e8a69aacac21d80df0d2de513cc9"
+    },
+    "roads": [
+      71,
+      71,
+      71
+    ],
+    "cells": 2356,
+    "occupancySha256": "86d8c7507e4859e2c53acd8b62f55bb4ad12a7f72ab7d114417ecfd6282a4d6f"
+  },
+  "front": {
+    "candidate": {
+      "point": [
+        4319,
+        7,
+        4984
+      ],
+      "target": [
+        4296,
+        22,
+        4998
+      ],
+      "clear": 9,
+      "sourceRayHit": [
+        4308,
+        14,
+        4990
+      ],
+      "frameBounds": {
+        "maxX": 0.8502704999410431,
+        "maxY": 0.6915573160310945,
+        "inside": 2356
+      },
+      "aspect": 1.5,
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "predictedOwners": [
+        "267,311",
+        "267,312",
+        "268,311",
+        "268,312",
+        "268,313",
+        "269,311",
+        "269,312",
+        "269,313",
+        "sky:267,311,0",
+        "sky:267,312,0",
+        "sky:268,311,0",
+        "sky:268,311,1",
+        "sky:268,312,0",
+        "sky:268,313,0",
+        "sky:269,311,0",
+        "sky:269,312,0",
+        "sky:269,313,0"
+      ],
+      "ineligible": [],
+      "fullOwners": true,
+      "fullFrame": true
+    },
+    "pose": {
+      "x": 4319.5,
+      "z": 4984.5,
+      "feet": 7.00099625,
+      "yaw": 3.141592653589793,
+      "seed": 1775983142,
+      "creative": false,
+      "onGround": true
+    },
+    "target": [
+      4296,
+      22,
+      4998
+    ],
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "267,311",
+        "267,312",
+        "268,311",
+        "268,312",
+        "268,313",
+        "269,311",
+        "269,312",
+        "269,313",
+        "sky:267,311,0",
+        "sky:267,312,0",
+        "sky:268,311,0",
+        "sky:268,311,1",
+        "sky:268,312,0",
+        "sky:268,313,0",
+        "sky:269,311,0",
+        "sky:269,312,0",
+        "sky:269,313,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 2.220446049250313e-16,
+        "pitch": 5.551115123125783e-17
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 83
+    },
+    "consecutive": 3,
+    "priorFrame": 8
+  },
+  "entry": {
+    "start": {
+      "x": 4289.5,
+      "z": 4980.5,
+      "feet": 10.01,
+      "yaw": -1.0240074859056494,
+      "seed": 1775983142,
+      "creative": false,
+      "onGround": true
+    },
+    "steps": [
+      [
+        4289.6,
+        10,
+        4980.5
+      ],
+      [
+        4289.6,
+        10,
+        4981.5
+      ],
+      [
+        4289.5,
+        10,
+        4982.5
+      ]
+    ],
+    "completed": [
+      {
+        "point": [
+          4289.6,
+          10,
+          4981.5
+        ],
+        "reached": {
+          "x": 4289.588924189656,
+          "z": 4981.389241896562,
+          "feet": 10.000996249999998,
+          "yaw": 0.09966865248941123,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          4289.5,
+          10,
+          4982.5
+        ],
+        "reached": {
+          "x": 4289.514818969986,
+          "z": 4982.422053310555,
+          "feet": 10.000996249999998,
+          "yaw": -0.15381607751461157,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "rooms": [
+    {
+      "room": "sunfold-base-hall",
+      "at": [
+        4289,
+        10,
+        4988
+      ],
+      "pose": {
+        "x": 4289.5,
+        "z": 4988.5,
+        "feet": 10.01,
+        "yaw": -0.15381607751461157,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "target": [
+        4289,
+        10,
+        4987
+      ],
+      "image": "room-1"
+    },
+    {
+      "room": "eastern-keeper-sandway",
+      "at": [
+        4301,
+        10,
+        4993
+      ],
+      "pose": {
+        "x": 4301.5,
+        "z": 4993.5,
+        "feet": 10.01,
+        "yaw": 3.141592653589793,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "target": [
+        4302,
+        10,
+        4994
+      ],
+      "image": "room-2"
+    },
+    {
+      "room": "rear-navigation-maps",
+      "at": [
+        4303,
+        10,
+        5006
+      ],
+      "pose": {
+        "x": 4303.5,
+        "z": 5006.5,
+        "feet": 10.01,
+        "yaw": 0.7853981633974483,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "target": [
+        4303,
+        10,
+        5007
+      ],
+      "image": "room-3"
+    }
+  ],
+  "workers": [],
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "receipt": {
+      "placementSha256": "0e9d54aeed55ae4f90dfe5a9e3b677b9ee2bc1521a131860546d0fc71cd90946",
+      "pavedStageSha256": "d7fee5414a677ac8b356c6b8308cd3ea10a155c6a9ae9c928ab3af8bcba7384b",
+      "plots": [
+        {
+          "canonicalId": "r1:lighthouse:desert:small:001",
+          "sourceVersion": "e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc",
+          "origin": [
+            4283,
+            9,
+            4980
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "12ff3ed07fe3118b6860adaaa10aaa2d0a8d40ae74365d9acae6286ec5202d8a",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "4860925ed4f3c8ca7bccdbb51f5a986c54d12c073ba7cedb99e2db8cd2039830",
+      "manual14": "371cc0b51e59059c2633dce4eacfb66357e1b03af4d45240911758cb4d4133f3",
+      "pack5": "45832d31ebc4d05d7992ddd57bcf03e864c4b2e919610c8a10aed37ea7560ddd",
+      "pack3": "c6adfa665b621bd44ed65f32c5d82c339c49e8a69aacac21d80df0d2de513cc9"
+    },
+    "roads": [
+      71,
+      71,
+      71
+    ],
+    "cells": 2356,
+    "occupancySha256": "86d8c7507e4859e2c53acd8b62f55bb4ad12a7f72ab7d114417ecfd6282a4d6f"
+  },
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "receipt": {
+      "placementSha256": "0e9d54aeed55ae4f90dfe5a9e3b677b9ee2bc1521a131860546d0fc71cd90946",
+      "pavedStageSha256": "d7fee5414a677ac8b356c6b8308cd3ea10a155c6a9ae9c928ab3af8bcba7384b",
+      "plots": [
+        {
+          "canonicalId": "r1:lighthouse:desert:small:001",
+          "sourceVersion": "e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc",
+          "origin": [
+            4283,
+            9,
+            4980
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "12ff3ed07fe3118b6860adaaa10aaa2d0a8d40ae74365d9acae6286ec5202d8a",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "4860925ed4f3c8ca7bccdbb51f5a986c54d12c073ba7cedb99e2db8cd2039830",
+      "manual14": "371cc0b51e59059c2633dce4eacfb66357e1b03af4d45240911758cb4d4133f3",
+      "pack5": "45832d31ebc4d05d7992ddd57bcf03e864c4b2e919610c8a10aed37ea7560ddd",
+      "pack3": "c6adfa665b621bd44ed65f32c5d82c339c49e8a69aacac21d80df0d2de513cc9"
+    },
+    "roads": [
+      71,
+      71,
+      71
+    ],
+    "cells": 2356,
+    "occupancySha256": "86d8c7507e4859e2c53acd8b62f55bb4ad12a7f72ab7d114417ecfd6282a4d6f"
+  },
+  "coldRoom": {
+    "room": "rear-navigation-maps",
+    "at": [
+      4303,
+      10,
+      5006
+    ],
+    "pose": {
+      "x": 4303.5,
+      "z": 5006.5,
+      "feet": 10.000996249999998,
+      "yaw": 3.141592653589793,
+      "seed": 1775983142,
+      "creative": false,
+      "onGround": true
+    },
+    "target": [
+      4303,
+      10,
+      5007
+    ],
+    "image": "cold-interior"
+  },
+  "coldWorkers": [],
+  "coldEntry": {
+    "start": {
+      "x": 4289.5,
+      "z": 4980.5,
+      "feet": 10.01,
+      "yaw": 0,
+      "seed": 1775983142,
+      "creative": false,
+      "onGround": true
+    },
+    "steps": [
+      [
+        4289.6,
+        10,
+        4980.5
+      ],
+      [
+        4289.6,
+        10,
+        4981.5
+      ],
+      [
+        4289.5,
+        10,
+        4982.5
+      ]
+    ],
+    "completed": [
+      {
+        "point": [
+          4289.6,
+          10,
+          4981.5
+        ],
+        "reached": {
+          "x": 4289.588934863253,
+          "z": 4981.389348632524,
+          "feet": 10.000996249999998,
+          "yaw": 0.09966865249326387,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          4289.5,
+          10,
+          4982.5
+        ],
+        "reached": {
+          "x": 4289.50525369556,
+          "z": 4982.4851589674,
+          "feet": 10.000996249999998,
+          "yaw": -0.16092907525780592,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "graphics": {
+    "glError": 0,
+    "contextLost": false,
+    "faults": []
+  }
+}

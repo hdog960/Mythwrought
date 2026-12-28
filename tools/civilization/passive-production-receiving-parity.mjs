@@ -23,7 +23,12 @@ export function describePendingReceivingParity({source,mounted,installed}){
  // An intentional empty opening is never populated; altered variant/static geometry needs its own actual reviewed registration.
  if(expected.doors.length>0&&same(expected.staticPlacements,mounted.original.placements)&&same(actual.staticPlacements,expected.staticPlacements))
    result.requiredRegistration={sourceVersion:source.sourceVersion,overrides:[],pairedDoors:structuredClone(expected.doors)};
- else result.state='receiving-mismatch-requires-exact-registration';
+ else if(source.canonicalId==='r1:lighthouse:desert:small:001'&&source.sourceVersion==='e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc'&&source.placementContractSha256==='07432867354abb7db80225ef270367068a1e8e2ab3b61d38d838b05251fd7903'&&expected.doors.length===0&&actual.doors.length===0){
+   const row=actual.staticPlacements[1612],replacement=expected.staticPlacements[1612],patched=structuredClone(actual.staticPlacements);
+   assert(row.asset==='pack5:080'&&row.at.join()==='18,1,10'&&row.orientation==='north'&&row.variant===undefined&&same(replacement,{...row,variant:'hearth-running-bond'}),'Dunespire exact approved fixture differs');
+   patched[1612]={...row,variant:'hearth-running-bond'};assert(same(patched,expected.staticPlacements),'Dunespire receiver changed another cell');
+   result.requiredRegistration={sourceVersion:source.sourceVersion,overrides:[[1612,{variant:'hearth-running-bond'}]]};
+ }else result.state='receiving-mismatch-requires-exact-registration';
  return result;
 }
 export function receivingExpectation(entry,mounted){

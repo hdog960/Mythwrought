@@ -15,6 +15,7 @@ import { requirePrestigeHandback } from './prestige-site-handback.mjs';
 const handbackGuards = new WeakMap();
 const highcragId='r1:fishing-lodge:mountain:medium:001',approvedHighcragRows=new WeakSet();
 const passiveReceivingPlans=new WeakMap();
+const approvedDunespireRows=new WeakSet();
 const approvedAlphaRows = new WeakMap();
 const forestTownBathId='r1:bathhouse:enchanted-forest:large:001';
 const approvedForestTownBathRows=new WeakSet();
@@ -85,6 +86,7 @@ export async function openOriginalServiceProduction(directory, { builderHead, bu
 /** Authenticate the assembled catalog through the live reader and write a reproducible service packet. */
 export async function writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads,
   candidateReceiving, candidateOnly = false }) {
+  if(!candidateOnly)for(const entry of entries)if(entry.canonicalId==='r1:lighthouse:desert:small:001'&&entry.sourceVersion==='e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc')assert(approvedDunespireRows.has(entry),'Dunespire requires exact two independent genuine installed and settled cold wall proof');
   if(!candidateOnly)for(const entry of entries)if(entry.canonicalId===highcragId)assert(approvedHighcragRows.has(entry),'Highcrag requires exact approved successor and two genuine installed visitor lodge sites');
   if(!candidateOnly){
     const {villageBakeries}=await import('../../src/civilization/original-village-bakeries.mjs');
@@ -377,6 +379,11 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(!result.alphaSingleSitePolicySha256&&sites.length===2&&prestige.length===2);
       const verified=await verifyReviewedSandway({entry,prefab,sites,builder:ports.pendingBuilder,readArtifact:review.readStableArtifact,approvalSha256:expectedApprovalSha256});
       verifiedStableRows.set(row,verified.fixture);row.stableEvidenceSha256=verified.pins;handbackGuards.set(row,verified.guard);
+    }else if(entry.canonicalId==='r1:lighthouse:desert:small:001'&&entry.sourceVersion==='e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc'){
+      assert(!result.alphaSingleSitePolicySha256&&sites.length===2&&prestige.length===2);
+      const {verifyReviewedDunespire}=await import('./reviewed-dunespire-two-site.mjs');
+      const verified=await verifyReviewedDunespire({entry,prefab,sites,proof:review.dunespireProof,readArtifact:review.readDunespireArtifact,root:review.dunespireRoot,builder:review.dunespireBuilder,expectedApprovalSha256});
+      approvedDunespireRows.add(row);handbackGuards.set(row,verified.guard);passiveReceivingPlans.set(row,{entry:row,sites,mounted:verified.mounted});recordRole(row,verified.pins);
     }else if (prestige.length && (await import('./reviewed-arrival-threshing-grain-job.mjs')).arrivalThreshingGrainFor(entry)) {
       const {verifyGrainCandidateHandback}=await import('./reviewed-grain-candidate-handback.mjs');
       const verified=await verifyGrainCandidateHandback({entry,prefab,sites,readArtifact:review.readStaffedArtifact,approvalSha256:expectedApprovalSha256});
