@@ -3,7 +3,8 @@ import {captureShopWholeExterior} from './helpers/civ-shop-whole-preview.mjs';
 import {previewManifestGate} from './helpers/civ-preview-manifest-boundary.mjs';
 import {assertExactDispatchIdentity} from './helpers/civ-exact-dispatch-identity.mjs';
 import {installedBrowserDependency} from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
-import {shopExteriorArguments,validateShopWarmExteriorPlan,validateShopWarmExteriorSeats,captureShopWarmExterior} from '../tools/civilization/shop-warm-exterior-plan.mjs';
+import {shopExteriorArguments} from '../tools/civilization/shop-warm-exterior-plan.mjs';
+import {validateShopWholeExteriorPlan,validateShopWholeExteriorSeats} from '../tools/civilization/shop-whole-exterior-plan.mjs';
 // One real shopkeeper's or bookseller's day at a registered shop, in a detached build that its owner has already prepared.
 //   CHROMIUM_EXECUTABLE_PATH=... node tests/civ-reviewed-general-store-browser.mjs MANIFEST_SHA256 PAIR NATIVE_REPORT NEW_OUTPUT [--preflight]
 // Run it from the root of that build. It must already carry its registered settlement row for the store under its pinned placement contract, and the pair must already
@@ -81,8 +82,8 @@ const storageCells = storageStands(source, blueprint).map(row => at([row.x, row.
 const rows = storefrontRows(source, blueprint).map(row => ({ at: at([row.x, row.y, row.z]) })), regions = [...new Set(rows.map(row => physicalRegionAt(...row.at).key))].sort();
 const world = await openStagedShopWorld(paved.staged, scope), fenced = Object.hasOwn(paved.staged, 'constructionFence');
 const exteriorIdentity={scope,plot,sourceVersion:plot.sourceVersion,sourcePayloadSha256:source.payloadSha256??source.sourceVersion,pairSha256:sha(pairBytes),nativeReportSha256:sha(nativeBytes),manifestSha256};
-const warmExterior=exteriorPlanPath?validateShopWarmExteriorPlan(JSON.parse(await readFile(exteriorPlanPath)),{...exteriorIdentity,blueprint}):null;
-if(warmExterior)validateShopWarmExteriorSeats(world,warmExterior);
+const warmExterior=exteriorPlanPath?validateShopWholeExteriorPlan(JSON.parse(await readFile(exteriorPlanPath)),{...exteriorIdentity,blueprint}):null;
+if(warmExterior)validateShopWholeExteriorSeats(world,warmExterior);
 
 assert(exactIdentityPath&&warmExterior&&warmExterior.plan.views.filter(v=>!v.kind).length>=2,'Visual-only exact identity and broad plan mandatory');
 const descriptorBytes=await readFile(proofPath);assert.equal(sha(descriptorBytes),proofSha);
@@ -181,7 +182,7 @@ try {
     assert(warmExterior.plan.foregroundProof.viewport.width===1252&&warmExterior.plan.foregroundProof.viewport.height===595&&warmExterior.plan.views.length===2&&warmExterior.plan.views.every(v=>!v.kind));
     await page.setViewportSize({width:1600,height:656});
     await waitColdAuthoritativeHealth(page,{seed:scope.seed,player,requireFull:true});
-    const receipt=await captureShopWholeExterior(page,player,warmExterior.plan.foregroundProof,warmExterior.rows,{phase:'A',file:out,writeFile,context,manifestGate,previewRequest:{...exteriorIdentity,placement,paving,pairBytes:pairBytes.toString('utf8'),visualOnly:true,optIn:true,limits:{totalOwners:53,upperOwners:16,residentBytes:32*1024*1024}}});
+    const receipt=await captureShopWholeExterior(page,player,warmExterior.plan.foregroundProof,warmExterior.rows,{phase:'A',file:out,writeFile,context,manifestGate,previewRequest:{...exteriorIdentity,placement,paving,pairBytes:pairBytes.toString('utf8'),visualOnly:true,optIn:true,limits:warmExterior.plan.limits}});
     const visual={receipt:{visualUnion:receipt},sha256:sha(await readFile(out('A-source-visual-report.json')))};
     const after=await held();assert.deepEqual(after,prior);const playerWitness=await player.evaluate(p=>p.read());assert.equal(playerWitness.health,100);assert(!playerWitness.incident);
     assert.deepEqual(report.errors,[]);

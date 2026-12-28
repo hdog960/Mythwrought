@@ -1,0 +1,35 @@
+{
+  "newlyAdmitted": 1,
+  "qualifiedVersions": 654,
+  "geometryReads": 1,
+  "decisionSha256": "406dc2d187154bbf1fbb94c877e7958474c76ef9a8b9f476f2279f6fedfd5247",
+  "verification": {
+    "roleEvidence": [
+      {
+        "canonicalId": "r2:butcher:snow:large:01",
+        "sourceVersion": "3d3686816451a06ce0b6bdf081195a380a268d96d1f8320f272b60f195e75e58",
+        "role": "butcher",
+        "pins": [
+          "ca0a8fb0a1a90d82779a673e1ed99c000062c5ef6d7edc7644cb56fdd7106a93",
+          "07d84c57b0b56918c3174af0fe11cde3918133ec402592415f7fccda5a76b314",
+          "5bc29b19605090fb67307aa3400c77858cb8795e5004e76dc494422b3945fb3f",
+          "898f00e66fa82b015a986fd916cc1d204b72472d987f314c189c2b54ee26e7b5",
+          "f544760972ed04c67c7baee52d42780695dd8b84f901846092e056859083dcb8",
+          "18ece46ff5b82c5063334ac215bfa2a08cff86f1ae29b6019a0021c50dd463ba",
+          "64b6aeeb522f4dbe4fca5dd7c52a06cb546043cbb32dc7b99e878a7d0e471f15",
+          "12b09dca1d8ef17767e286f41cc6bc91cf326a93b1236c612710f44eed6ba65a"
+        ]
+      }
+    ],
+    "counts": {
+      "writerSourceBinds": 1,
+      "verifiedRoleEntries": 1
+    },
+    "timings": {
+      "writerSourceBindMs": 720,
+      "ownerEntryChecksMs": 86,
+      "liveCatalogReadbackAndExportMs": 530,
+      "totalMs": 1394
+    }
+  }
+}

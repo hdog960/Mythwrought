@@ -8,7 +8,7 @@ export class SettlementLayoutRefusal extends Error {
 
 export function describeSettlementLayoutRefusal(error) {
   return { reason: error.message, ...(error.sectionKey && { sectionKey: error.sectionKey }),
-    ...(error.pack3Budget && { pack3Budget: error.pack3Budget }) };
+    ...(error.pack3Budget && { pack3Budget: error.pack3Budget }), ...(error.indexBudget && { indexBudget: error.indexBudget }), ...(error.renderBudget && { renderBudget: error.renderBudget }), ...(error.causeStack && { causeStack: error.causeStack }) };
 }
 
 export function requireFittedConstruction(result) {

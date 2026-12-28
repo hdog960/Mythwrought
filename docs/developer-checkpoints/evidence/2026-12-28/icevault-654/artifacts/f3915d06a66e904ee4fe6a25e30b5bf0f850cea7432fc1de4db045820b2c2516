@@ -1,0 +1,21 @@
+28.298s exact sealed store, paved street and saved owners opened by the installed game
+31.326s the whole shop front drew from a standing place outside
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Measured actual canvas mismatch
+    at captureShopWholeExterior (file:///D:/MW-ICE1297/stage/tests/helpers/civ-shop-whole-preview.mjs:19:55)
+    at async file:///D:/MW-ICE1297/stage/tests/civ-reviewed-general-store-whole-browser.mjs:396:258 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.15.0
+{"ready":true,"exitCode":1,"runnerSha256":"b118344b3a70f67b9f097b1ca054364c66f1c26984b5b09463197b1f8bea63b9","manifestSha256":"db37a2c8c3146e229fb7529510649b2db9f927a109813c8a6ac1f2e2bf3890a2"}
+(node:28528) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

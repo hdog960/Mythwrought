@@ -1,0 +1,435 @@
+{
+  "base": "cdabac97459dde8654758d42f0c580f1a6072d45",
+  "revision": 1298,
+  "writerRoot": "D:/MW-ICE1297/writer654-v2",
+  "modulePatch": [
+    {
+      "path": "tools/civilization/shop-whole-exterior-plan.mjs",
+      "source": "D:/MW-ICE1297/stage/tools/civilization/shop-whole-exterior-plan.mjs",
+      "sha": "3cd84c821ee94ff8f768021780892f34110fdaebcd4d2cf6422deab199611d51",
+      "oldSha": null
+    },
+    {
+      "path": "tests/civ-reviewed-general-store-whole-browser.mjs",
+      "source": "D:/MW-ICE1297/stage/tests/civ-reviewed-general-store-whole-browser.mjs",
+      "sha": "b118344b3a70f67b9f097b1ca054364c66f1c26984b5b09463197b1f8bea63b9",
+      "oldSha": null
+    },
+    {
+      "path": "tests/civ-reviewed-general-store-whole-visual-only.mjs",
+      "source": "D:/MW-ICE1297/stage/tests/civ-reviewed-general-store-whole-visual-only.mjs",
+      "sha": "9eed0d12cdb4b804a06645fef00b4e8601e9e774ed08e3ff67f2f75e6e5a9600",
+      "oldSha": "713e181e40175d40d360335eda6266427fc14486ff00bfba35dd705ffdfe956a"
+    },
+    {
+      "path": "tests/helpers/civ-shop-whole-preview.mjs",
+      "source": "D:/MW-ICE1297/stage/tests/helpers/civ-shop-whole-preview.mjs",
+      "sha": "bd399d6c004fd486712071b846c832d771a268b3e365cac7f8145ec660bb6ccc",
+      "oldSha": "059b1cfcd4f0a46eeb47ad1d4405308444db876d9f02f826b17d8656356b250f"
+    },
+    {
+      "path": "tests/helpers/civ-shop-owned-canvas-readiness.mjs",
+      "source": "D:/MW-ICE1297/stage/tests/helpers/civ-shop-owned-canvas-readiness.mjs",
+      "sha": "8cc18962c97d92fb5b8615c78c01d5475c2f8daf8a9fd2077ee69df230f38203",
+      "oldSha": null
+    },
+    {
+      "path": "tests/civ-shop-owned-canvas-readiness.test.mjs",
+      "source": "D:/MW-ICE1297/stage/tests/civ-shop-owned-canvas-readiness.test.mjs",
+      "sha": "ce03f5dfa63939a5d2d5cfaa176dfeaef7b5ab6c96b957eeb1557cec5ada9135",
+      "oldSha": null
+    },
+    {
+      "path": "src/civilization/settlement-fit.mjs",
+      "source": "D:/Mythwrought-Local-Workforce-DOT/icevault-1296-dot/diagnostic-patch/src/civilization/settlement-fit.mjs",
+      "sha": "033718ef01d8c8a02153431ab7168dd271a273a184a7c30e297d1d55c9abcfc9",
+      "oldSha": "011f4b8048c353795cc921950827d9460595cdcdbd9b9d32eb6858a5443f1636",
+      "diagnosticOnly": true
+    },
+    {
+      "path": "src/civilization/settlement-materializer.mjs",
+      "source": "D:/Mythwrought-Local-Workforce-DOT/icevault-1296-dot/diagnostic-patch/src/civilization/settlement-materializer.mjs",
+      "sha": "9e171e75488b912872fbbb17d03802ccb36b71d0c3e51af63bb2537d63d05290",
+      "oldSha": "2356ea65a4d01a05d119a62fb816813c237c0b55f6fdb43368c24bc4f2e0afd1",
+      "diagnosticOnly": true
+    },
+    {
+      "path": "tools/civilization/audit-original-city-service-terrain.mjs",
+      "source": "D:/Mythwrought-Local-Workforce-DOT/icevault-1296-dot/diagnostic-patch/tools/civilization/audit-original-city-service-terrain.mjs",
+      "sha": "3107ceb8754d6e0f39dc8d70997f6c7c732b9ef942593a97ac94f1327ca001bd",
+      "oldSha": "32faae9736370aa756a2985abde4fd1f5d40bf820b9ad3cceb136fe16355496e",
+      "diagnosticOnly": true
+    }
+  ],
+  "writerFiles": [
+    {
+      "path": "catalog-pins.mjs",
+      "sha": "c355f79113509a16cd7733417b97404857e3878a0a8d62d9f2349ace1a1cd8dd"
+    },
+    {
+      "path": "catalog.json.gz",
+      "sha": "74b44698b2ece21db59e9ea434dafccd25aac09c76776b09b73e222e36e8e377"
+    },
+    {
+      "path": "decision.json",
+      "sha": "406dc2d187154bbf1fbb94c877e7958474c76ef9a8b9f476f2279f6fedfd5247"
+    },
+    {
+      "path": "production-approvals.json.gz",
+      "sha": "12d5ce9d1ccca8acf53b02f0df8da73b2a9478d48a65c18b4e75ce638f5dc352"
+    },
+    {
+      "path": "services/3d3686816451a06ce0b6bdf081195a380a268d96d1f8320f272b60f195e75e58.json.gz",
+      "sha": "521aec2dc218892beb0c2663c0ab98e17243fed7e9d19b83cd7138735db3aab3"
+    }
+  ],
+  "archiveTop": [
+    {
+      "path": "review.json",
+      "sha": "2c1f4b386e1a64095f394a0f6c468d48a6fa358d6f549a951a2a152a89a3bace"
+    },
+    {
+      "path": "writer-result.json",
+      "sha": "18399274195b41935f409d0397f2a5957e2366080e86e890bff853f90ce132cf"
+    },
+    {
+      "path": "writer-review.json",
+      "sha": "b44a2b34be2dd28c5077021b4427208d18fa34ad09ba643a2fee6fa007b371fd"
+    }
+  ],
+  "artifacts": [
+    {
+      "pin": "03deb27de62bec5db3089851bbea2d30cb6ffc6824880c86dc16b5a52f32f1cd",
+      "sha": "03deb27de62bec5db3089851bbea2d30cb6ffc6824880c86dc16b5a52f32f1cd",
+      "bytes": 125
+    },
+    {
+      "pin": "0569ddbded4fe3c15c2e6e0e26a2121111a1fed2452034866a0fef1628b9ccd8",
+      "sha": "0569ddbded4fe3c15c2e6e0e26a2121111a1fed2452034866a0fef1628b9ccd8",
+      "bytes": 718
+    },
+    {
+      "pin": "07642997dd16b03ceeacc880391a91855fbadfcaa94d974626a7f6ca96731be0",
+      "sha": "07642997dd16b03ceeacc880391a91855fbadfcaa94d974626a7f6ca96731be0",
+      "bytes": 464973
+    },
+    {
+      "pin": "07d84c57b0b56918c3174af0fe11cde3918133ec402592415f7fccda5a76b314",
+      "sha": "07d84c57b0b56918c3174af0fe11cde3918133ec402592415f7fccda5a76b314",
+      "bytes": 16898
+    },
+    {
+      "pin": "0b54819f235876f5c5f5164b0f0e309448ddbacc2e3647188facf6e8a381538c",
+      "sha": "0b54819f235876f5c5f5164b0f0e309448ddbacc2e3647188facf6e8a381538c",
+      "bytes": 16907
+    },
+    {
+      "pin": "0c743cdb4e823e5fe25c0d29da6193107b1753044643bd54179601ce72dda68c",
+      "sha": "0c743cdb4e823e5fe25c0d29da6193107b1753044643bd54179601ce72dda68c",
+      "bytes": 2684
+    },
+    {
+      "pin": "124ac7b344ca366fc09c2f0b8a8e58fd4601f5434e012496d3f447bc4b6ab109",
+      "sha": "124ac7b344ca366fc09c2f0b8a8e58fd4601f5434e012496d3f447bc4b6ab109",
+      "bytes": 27637
+    },
+    {
+      "pin": "12b09dca1d8ef17767e286f41cc6bc91cf326a93b1236c612710f44eed6ba65a",
+      "sha": "12b09dca1d8ef17767e286f41cc6bc91cf326a93b1236c612710f44eed6ba65a",
+      "bytes": 983
+    },
+    {
+      "pin": "14285b35e07a0f96d5d6ffdbef06393f396b9497536ac40bba561a31725c6712",
+      "sha": "14285b35e07a0f96d5d6ffdbef06393f396b9497536ac40bba561a31725c6712",
+      "bytes": 53466
+    },
+    {
+      "pin": "18ece46ff5b82c5063334ac215bfa2a08cff86f1ae29b6019a0021c50dd463ba",
+      "sha": "18ece46ff5b82c5063334ac215bfa2a08cff86f1ae29b6019a0021c50dd463ba",
+      "bytes": 16801
+    },
+    {
+      "pin": "1cbb5b30335172ed8111e0e0cb47cffad3b1fdc4ecf2b578b38493ba9c6bc5f3",
+      "sha": "1cbb5b30335172ed8111e0e0cb47cffad3b1fdc4ecf2b578b38493ba9c6bc5f3",
+      "bytes": 572
+    },
+    {
+      "pin": "1d7d48e5131b91b75e1d0f14d76fb852822b316a036be1681f1400ff6bff097a",
+      "sha": "1d7d48e5131b91b75e1d0f14d76fb852822b316a036be1681f1400ff6bff097a",
+      "bytes": 401290
+    },
+    {
+      "pin": "201f970785b2ec4deff5b8cf47a2024eca3b6eb3c61b246a3b81e157f5017a2c",
+      "sha": "201f970785b2ec4deff5b8cf47a2024eca3b6eb3c61b246a3b81e157f5017a2c",
+      "bytes": 18331
+    },
+    {
+      "pin": "2e29918993a7f74299d5a962a8388dd9b8c8efb3240caa58232a96e260c5e02c",
+      "sha": "2e29918993a7f74299d5a962a8388dd9b8c8efb3240caa58232a96e260c5e02c",
+      "bytes": 1530
+    },
+    {
+      "pin": "317176f09e3e758c32e880f8ed42287d171dd3eea8ae03eecb2e051e9f578cc1",
+      "sha": "317176f09e3e758c32e880f8ed42287d171dd3eea8ae03eecb2e051e9f578cc1",
+      "bytes": 413143
+    },
+    {
+      "pin": "336e52fff4afd23d909550cc4c301dc565f1263b763ea58b661075c66b267758",
+      "sha": "336e52fff4afd23d909550cc4c301dc565f1263b763ea58b661075c66b267758",
+      "bytes": 46103
+    },
+    {
+      "pin": "3569e8473641e12026c566e35fd1f0e19720e42e463d38dc32342e5e633436ef",
+      "sha": "3569e8473641e12026c566e35fd1f0e19720e42e463d38dc32342e5e633436ef",
+      "bytes": 35916
+    },
+    {
+      "pin": "37b286956f07afd76a80271999c6b01a41584600c15dc5c74647bda72eb09f6d",
+      "sha": "37b286956f07afd76a80271999c6b01a41584600c15dc5c74647bda72eb09f6d",
+      "bytes": 296616
+    },
+    {
+      "pin": "3d3686816451a06ce0b6bdf081195a380a268d96d1f8320f272b60f195e75e58",
+      "sha": "3d3686816451a06ce0b6bdf081195a380a268d96d1f8320f272b60f195e75e58",
+      "bytes": 326787
+    },
+    {
+      "pin": "3d4303b5a15acd9e4a67401ecb15273d7167b60e699c57af160c09bc2f2d0afa",
+      "sha": "3d4303b5a15acd9e4a67401ecb15273d7167b60e699c57af160c09bc2f2d0afa",
+      "bytes": 26492
+    },
+    {
+      "pin": "42a8216b036fcd98dcff2f5a47b889152a29f3ca6db16d0998d8bd00f07d48b5",
+      "sha": "42a8216b036fcd98dcff2f5a47b889152a29f3ca6db16d0998d8bd00f07d48b5",
+      "bytes": 4358
+    },
+    {
+      "pin": "4733f97f3151517ff6d624034fce937572de899318dec23028fc361a7bd3da7a",
+      "sha": "4733f97f3151517ff6d624034fce937572de899318dec23028fc361a7bd3da7a",
+      "bytes": 45680
+    },
+    {
+      "pin": "48564a434be954fe5646f87ac55e08a51683ae3d106ba0efc54a9b12006766e3",
+      "sha": "48564a434be954fe5646f87ac55e08a51683ae3d106ba0efc54a9b12006766e3",
+      "bytes": 296078
+    },
+    {
+      "pin": "4ed5835610235edd5e05f4de6ee570978175fd4be996f08a08a56eb2d6758b63",
+      "sha": "4ed5835610235edd5e05f4de6ee570978175fd4be996f08a08a56eb2d6758b63",
+      "bytes": 373035
+    },
+    {
+      "pin": "4f5db1e4b3c3081e4bf12e21e11e0e37811dbca733be32b2333c53875f6f290f",
+      "sha": "4f5db1e4b3c3081e4bf12e21e11e0e37811dbca733be32b2333c53875f6f290f",
+      "bytes": 1597
+    },
+    {
+      "pin": "5bc29b19605090fb67307aa3400c77858cb8795e5004e76dc494422b3945fb3f",
+      "sha": "5bc29b19605090fb67307aa3400c77858cb8795e5004e76dc494422b3945fb3f",
+      "bytes": 395
+    },
+    {
+      "pin": "5cb34b529b77a12bcee63f0197c0a34e5394a2398cce73345030f85ff046cb55",
+      "sha": "5cb34b529b77a12bcee63f0197c0a34e5394a2398cce73345030f85ff046cb55",
+      "bytes": 1508
+    },
+    {
+      "pin": "60b143c9455f90db5c8886622c151ebba84c9a17754c010b70ff76b5d86249e1",
+      "sha": "60b143c9455f90db5c8886622c151ebba84c9a17754c010b70ff76b5d86249e1",
+      "bytes": 2073
+    },
+    {
+      "pin": "611ba001bff1a3ead8bbad70b77e5d3264333015b0e69122f7ec1dc773a44866",
+      "sha": "611ba001bff1a3ead8bbad70b77e5d3264333015b0e69122f7ec1dc773a44866",
+      "bytes": 8685
+    },
+    {
+      "pin": "627dd78a2affb39c2d6b0796f38f6684d8bca4187fe21e6c00607b7298a74b1a",
+      "sha": "627dd78a2affb39c2d6b0796f38f6684d8bca4187fe21e6c00607b7298a74b1a",
+      "bytes": 46373
+    },
+    {
+      "pin": "64b6aeeb522f4dbe4fca5dd7c52a06cb546043cbb32dc7b99e878a7d0e471f15",
+      "sha": "64b6aeeb522f4dbe4fca5dd7c52a06cb546043cbb32dc7b99e878a7d0e471f15",
+      "bytes": 395
+    },
+    {
+      "pin": "6794f606f5292655813aa36c7dfdbd06e4e5b199e28186ee990fbd83eeffd0c5",
+      "sha": "6794f606f5292655813aa36c7dfdbd06e4e5b199e28186ee990fbd83eeffd0c5",
+      "bytes": 108332
+    },
+    {
+      "pin": "6c30c2fcf3bdeb0e340d228d5a702df323ef77a671c29f740f3154cff63a2d96",
+      "sha": "6c30c2fcf3bdeb0e340d228d5a702df323ef77a671c29f740f3154cff63a2d96",
+      "bytes": 2933
+    },
+    {
+      "pin": "71801511f52fa69f4bf32d351651d0c6f47e6a5fa2872245aa1383cc5473394d",
+      "sha": "71801511f52fa69f4bf32d351651d0c6f47e6a5fa2872245aa1383cc5473394d",
+      "bytes": 26509
+    },
+    {
+      "pin": "7636605bbffbf27ec18c40e6bea28f6f3543cf2adccd5efc5a3cd8c3f971220a",
+      "sha": "7636605bbffbf27ec18c40e6bea28f6f3543cf2adccd5efc5a3cd8c3f971220a",
+      "bytes": 356878
+    },
+    {
+      "pin": "768f80728a3c7e79ff91e53cde42ed2cd9dd4ed3e61a7bcc7bb6c8555b735fb0",
+      "sha": "768f80728a3c7e79ff91e53cde42ed2cd9dd4ed3e61a7bcc7bb6c8555b735fb0",
+      "bytes": 532017
+    },
+    {
+      "pin": "7717b67c1279d9528ba1677ffedfc476b6bf0d358462fc10baecc8679977ad8d",
+      "sha": "7717b67c1279d9528ba1677ffedfc476b6bf0d358462fc10baecc8679977ad8d",
+      "bytes": 47517
+    },
+    {
+      "pin": "78944eb2068676a568bfe69f5bdc84b48ae43a8915e0a9493f5776d5d32b30ee",
+      "sha": "78944eb2068676a568bfe69f5bdc84b48ae43a8915e0a9493f5776d5d32b30ee",
+      "bytes": 34821
+    },
+    {
+      "pin": "79edfd6f7317a74620d9f71fb71e9a78e348da21f569d484533b9e2db53e07cf",
+      "sha": "79edfd6f7317a74620d9f71fb71e9a78e348da21f569d484533b9e2db53e07cf",
+      "bytes": 355481
+    },
+    {
+      "pin": "7c2a06996745e9b1f10daf8fff42c77c9e6abd55c9b96bce7abb8d47e49b6a10",
+      "sha": "7c2a06996745e9b1f10daf8fff42c77c9e6abd55c9b96bce7abb8d47e49b6a10",
+      "bytes": 2079
+    },
+    {
+      "pin": "7ff7b468778c96027ade2ad8f85c3f796a998c9f085a53e6e9c8659467ec12cd",
+      "sha": "7ff7b468778c96027ade2ad8f85c3f796a998c9f085a53e6e9c8659467ec12cd",
+      "bytes": 356532
+    },
+    {
+      "pin": "8463b4e0f0b1834e52f0eca9ee6016f8782cfd3ac1024898ae5a41606a47d3aa",
+      "sha": "8463b4e0f0b1834e52f0eca9ee6016f8782cfd3ac1024898ae5a41606a47d3aa",
+      "bytes": 68016
+    },
+    {
+      "pin": "84ef4c96df11a9374765d41cc5570a01e6abf547e456b9b8b868942c32be788a",
+      "sha": "84ef4c96df11a9374765d41cc5570a01e6abf547e456b9b8b868942c32be788a",
+      "bytes": 540937
+    },
+    {
+      "pin": "872f1630b3c7edbccf58c3dfb35a3b222867188b6961fcb727045967f6e04f8e",
+      "sha": "872f1630b3c7edbccf58c3dfb35a3b222867188b6961fcb727045967f6e04f8e",
+      "bytes": 4184
+    },
+    {
+      "pin": "898f00e66fa82b015a986fd916cc1d204b72472d987f314c189c2b54ee26e7b5",
+      "sha": "898f00e66fa82b015a986fd916cc1d204b72472d987f314c189c2b54ee26e7b5",
+      "bytes": 979
+    },
+    {
+      "pin": "8c5c609deb8eab4677711395117bbe7b36097d5cf103287d6c001211badc7012",
+      "sha": "8c5c609deb8eab4677711395117bbe7b36097d5cf103287d6c001211badc7012",
+      "bytes": 241657
+    },
+    {
+      "pin": "9137596d7269ea870e3728909f21b36b8404df93e18666f095820b7cf69ad9ac",
+      "sha": "9137596d7269ea870e3728909f21b36b8404df93e18666f095820b7cf69ad9ac",
+      "bytes": 703
+    },
+    {
+      "pin": "93f9b9b3480228be6d6d9282a0c09ddccc24044fd13f7d2672963974e352f6bb",
+      "sha": "93f9b9b3480228be6d6d9282a0c09ddccc24044fd13f7d2672963974e352f6bb",
+      "bytes": 125
+    },
+    {
+      "pin": "998bf83f7ce2012e92b0b43a5710bfee3cb7ebef4273d5a1bd5303ef475a5f58",
+      "sha": "998bf83f7ce2012e92b0b43a5710bfee3cb7ebef4273d5a1bd5303ef475a5f58",
+      "bytes": 1170
+    },
+    {
+      "pin": "9ab4eb50fff6d32a3e2b23354dba534c3b175f982db3a65147e127ee5c4c3c91",
+      "sha": "9ab4eb50fff6d32a3e2b23354dba534c3b175f982db3a65147e127ee5c4c3c91",
+      "bytes": 17982
+    },
+    {
+      "pin": "9c665773005ddced97c92a978077096bcf05bd8f1b397430903e5e6ae5934b4c",
+      "sha": "9c665773005ddced97c92a978077096bcf05bd8f1b397430903e5e6ae5934b4c",
+      "bytes": 6106
+    },
+    {
+      "pin": "9eab5f6ae7dab82ff00d8fc69da4080110f5dfe0dfe5ba5796f755c173bf7895",
+      "sha": "9eab5f6ae7dab82ff00d8fc69da4080110f5dfe0dfe5ba5796f755c173bf7895",
+      "bytes": 104429
+    },
+    {
+      "pin": "a2ecb00b5022f8022fd4e991971aa9ed47f020ec8b68f207c32a2deb97e8ca34",
+      "sha": "a2ecb00b5022f8022fd4e991971aa9ed47f020ec8b68f207c32a2deb97e8ca34",
+      "bytes": 357171
+    },
+    {
+      "pin": "abf43969abb721747d6e8610096c9b4c9b5f980ad0b0f808412f2eb4477b3ec5",
+      "sha": "abf43969abb721747d6e8610096c9b4c9b5f980ad0b0f808412f2eb4477b3ec5",
+      "bytes": 1174
+    },
+    {
+      "pin": "bc861ec3ab1516a3d09548e75d32d184d1bf4931ff3816fdc3332fd33a772bce",
+      "sha": "bc861ec3ab1516a3d09548e75d32d184d1bf4931ff3816fdc3332fd33a772bce",
+      "bytes": 1731
+    },
+    {
+      "pin": "c8aca629a44195c364ea9c55ec2abb9be3053484d1c616a21a9bd804f2ce7e10",
+      "sha": "c8aca629a44195c364ea9c55ec2abb9be3053484d1c616a21a9bd804f2ce7e10",
+      "bytes": 2652480
+    },
+    {
+      "pin": "ca0a8fb0a1a90d82779a673e1ed99c000062c5ef6d7edc7644cb56fdd7106a93",
+      "sha": "ca0a8fb0a1a90d82779a673e1ed99c000062c5ef6d7edc7644cb56fdd7106a93",
+      "bytes": 70676
+    },
+    {
+      "pin": "d05627590303a6278f4e44dd3974388663faa698362abdf61b41a5f158e13003",
+      "sha": "d05627590303a6278f4e44dd3974388663faa698362abdf61b41a5f158e13003",
+      "bytes": 9416
+    },
+    {
+      "pin": "db37a2c8c3146e229fb7529510649b2db9f927a109813c8a6ac1f2e2bf3890a2",
+      "sha": "db37a2c8c3146e229fb7529510649b2db9f927a109813c8a6ac1f2e2bf3890a2",
+      "bytes": 321509
+    },
+    {
+      "pin": "df93dcea1142cdb7b8dcce26f26f15b4573a94cf07513aa58c51e00c3da5684f",
+      "sha": "df93dcea1142cdb7b8dcce26f26f15b4573a94cf07513aa58c51e00c3da5684f",
+      "bytes": 28907
+    },
+    {
+      "pin": "e487ab490e4a45b6f2e777bde71af987ad6477fbef9df1bc95945343d636fb21",
+      "sha": "e487ab490e4a45b6f2e777bde71af987ad6477fbef9df1bc95945343d636fb21",
+      "bytes": 6092
+    },
+    {
+      "pin": "f3915d06a66e904ee4fe6a25e30b5bf0f850cea7432fc1de4db045820b2c2516",
+      "sha": "f3915d06a66e904ee4fe6a25e30b5bf0f850cea7432fc1de4db045820b2c2516",
+      "bytes": 1028
+    },
+    {
+      "pin": "f544760972ed04c67c7baee52d42780695dd8b84f901846092e056859083dcb8",
+      "sha": "f544760972ed04c67c7baee52d42780695dd8b84f901846092e056859083dcb8",
+      "bytes": 72690
+    },
+    {
+      "pin": "f556418474f720192f48389292a6b23ccb7efeca98a8a2e09cd8d96c8f00aa18",
+      "sha": "f556418474f720192f48389292a6b23ccb7efeca98a8a2e09cd8d96c8f00aa18",
+      "bytes": 110176
+    },
+    {
+      "pin": "f7aa86d1d079324d838c9f6f14f40b046e59426fd4142cc86a6c38ba0ee289a0",
+      "sha": "f7aa86d1d079324d838c9f6f14f40b046e59426fd4142cc86a6c38ba0ee289a0",
+      "bytes": 2642836
+    }
+  ],
+  "tests": [
+    "stock actual all 653 prior approvals byte-equivalent entries, plus exact Icevault only",
+    "explicit A/B whole preview positive and 15 negative normal schema/viewport/owner/fault checks",
+    "canonical actual merchant owner candidate +5 negative scope/lease tests",
+    "owned canvas raster/readiness 4/4 focused tests",
+    "index refusal diagnostic2/2 no new capacity",
+    "A 12/12 B13/13 actual each frame, 48 MiB bounded measured, all stock role proof"
+  ]
+}

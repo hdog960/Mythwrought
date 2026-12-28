@@ -1954,7 +1954,7 @@ for (const canonicalId of ids) {
       ownerFiles?.checkCurrent();
       if(capturedMerchantPlacement)await writeFile(output+'.'+canonicalId.replaceAll(':','-')+'.unaccepted-mounted-stage'+(mountedRefusals.length?'-'+(mountedRefusals.length+1):'')+'.json',JSON.stringify({authority:false,...capturedMerchantPlacement,refusal:error.message})+'\n',{flag:'wx'});
       mountedRefusals.push({ origin: plan.origin, turns: plan.turns, type: error.name, reason: error.message,
-        ...(error.sectionKey && { sectionKey: error.sectionKey }), stack:error.stack, ...(error.renderBudget&&{renderBudget:error.renderBudget}) });
+        ...(error.sectionKey && { sectionKey: error.sectionKey }), stack:error.stack, ...(error.renderBudget&&{renderBudget:error.renderBudget}), ...(error.indexBudget&&{indexBudget:error.indexBudget}), ...(error.causeStack&&{causeStack:error.causeStack}) });
     }
   }
   // No flat center and no mounted candidate means no exception was thrown.

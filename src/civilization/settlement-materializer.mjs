@@ -440,6 +440,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
         const refusal=new SettlementLayoutRefusal(error.message, key);
         if(error.renderBudget)refusal.renderBudget=error.renderBudget;
         if(error.indexBudget)refusal.indexBudget=error.indexBudget;
+        if(error.stack)refusal.causeStack=error.stack;
         throw refusal;
       }
     }

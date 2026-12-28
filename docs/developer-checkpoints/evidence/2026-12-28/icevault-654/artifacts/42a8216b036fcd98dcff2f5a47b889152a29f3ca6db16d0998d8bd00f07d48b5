@@ -1,0 +1,119 @@
+{
+  "site": {
+    "scope": {
+      "site": "civ:surface-v1:27611:-1:-1",
+      "seed": 27611,
+      "generator": "mythwrought-world-ascension-v120",
+      "classification": "town",
+      "biome": "snow",
+      "turns": 0,
+      "origin": [
+        -451,
+        9,
+        -465
+      ],
+      "placementAuthority": "ordinary",
+      "servicePath": "ordinary",
+      "placementSha256": "c153ab8df2b34f65ba34b5a4877ce9845e1d66e6d37df296da1fa9282dc8939c",
+      "pavingSha256": "db602bbbfbf444fb1300fcd285bf328231e37fb3b14891a7e736a5ae5f2bcab6",
+      "baselineSha256": "9137596d7269ea870e3728909f21b36b8404df93e18666f095820b7cf69ad9ac",
+      "runtimeDependenciesSha256": "db37a2c8c3146e229fb7529510649b2db9f927a109813c8a6ac1f2e2bf3890a2"
+    },
+    "evidence": {
+      "bearing": {
+        "assertion": "bearing",
+        "artifactSha256": "9ab4eb50fff6d32a3e2b23354dba534c3b175f982db3a65147e127ee5c4c3c91"
+      },
+      "road": {
+        "assertion": "road",
+        "artifactSha256": "9ab4eb50fff6d32a3e2b23354dba534c3b175f982db3a65147e127ee5c4c3c91"
+      },
+      "gameplay": {
+        "assertion": "gameplay",
+        "artifactSha256": "f544760972ed04c67c7baee52d42780695dd8b84f901846092e056859083dcb8"
+      },
+      "settingsSave": {
+        "assertion": "settingsSave",
+        "artifactSha256": "f544760972ed04c67c7baee52d42780695dd8b84f901846092e056859083dcb8"
+      },
+      "offlineRecovery": {
+        "assertion": "offlineRecovery",
+        "artifactSha256": "f544760972ed04c67c7baee52d42780695dd8b84f901846092e056859083dcb8"
+      }
+    }
+  },
+  "artifact": {
+    "site": "civ:surface-v1:27611:-1:-1",
+    "pairSha256": "f7aa86d1d079324d838c9f6f14f40b046e59426fd4142cc86a6c38ba0ee289a0",
+    "ledgerSha256": "18ece46ff5b82c5063334ac215bfa2a08cff86f1ae29b6019a0021c50dd463ba",
+    "workdaysSha256": "64b6aeeb522f4dbe4fca5dd7c52a06cb546043cbb32dc7b99e878a7d0e471f15",
+    "coldAuditSha256": "12b09dca1d8ef17767e286f41cc6bc91cf326a93b1236c612710f44eed6ba65a",
+    "frontSha256": "7636605bbffbf27ec18c40e6bea28f6f3543cf2adccd5efc5a3cd8c3f971220a",
+    "counterSha256": "317176f09e3e758c32e880f8ed42287d171dd3eea8ae03eecb2e051e9f578cc1",
+    "coldCounterSha256": "1d7d48e5131b91b75e1d0f14d76fb852822b316a036be1681f1400ff6bff097a"
+  },
+  "rolePins": [
+    "f544760972ed04c67c7baee52d42780695dd8b84f901846092e056859083dcb8",
+    "18ece46ff5b82c5063334ac215bfa2a08cff86f1ae29b6019a0021c50dd463ba",
+    "64b6aeeb522f4dbe4fca5dd7c52a06cb546043cbb32dc7b99e878a7d0e471f15",
+    "12b09dca1d8ef17767e286f41cc6bc91cf326a93b1236c612710f44eed6ba65a"
+  ],
+  "source": "r2:butcher:snow:large:01",
+  "version": "3d3686816451a06ce0b6bdf081195a380a268d96d1f8320f272b60f195e75e58",
+  "sourcePath": "D:/Mythwrought-Local-Workforce-DOT/icevault-1296-dot/source.json",
+  "actualHealth": {
+    "warmObservations": 21,
+    "coldInitial": {
+      "measured": true,
+      "health": 100,
+      "elapsed": 0.016600000000000364,
+      "authority": "canonical",
+      "reads": 15,
+      "ms": 1356
+    },
+    "coldFinal": {
+      "measured": true,
+      "health": 100,
+      "elapsed": 1.3772000000000006,
+      "authority": "canonical",
+      "reads": 1,
+      "ms": 45
+    }
+  },
+  "wallSeconds": 119.473,
+  "steps": [
+    {
+      "message": "exact sealed store, paved street and saved owners opened by the installed game",
+      "seconds": 27.878
+    },
+    {
+      "message": "the whole shop front drew from a standing place outside",
+      "seconds": 31.023
+    },
+    {
+      "message": "actual complete source exterior captured in same warm session; independent review pending",
+      "seconds": 35.992
+    },
+    {
+      "message": "the customer walked from the paved road through the door to the counter",
+      "seconds": 41.933
+    },
+    {
+      "message": "the clerk finished a real shift and traded Salted Provisions: buy 120, sell 80, buy 120",
+      "seconds": 74.382
+    },
+    {
+      "message": "the next finished workday restocked 1, leaving 1 on the shelf",
+      "seconds": 103.264
+    },
+    {
+      "message": "the normal Settings Save kept the paid and restocked records",
+      "seconds": 104.249
+    },
+    {
+      "message": "a separate offline start recovered the same clerk, workday, ledger, fixtures and road",
+      "seconds": 119.472
+    }
+  ],
+  "sourceVisualReportSha256": "6794f606f5292655813aa36c7dfdbd06e4e5b199e28186ee990fbd83eeffd0c5"
+}

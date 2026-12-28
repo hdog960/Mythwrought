@@ -1,0 +1,233 @@
+{
+  "source": "r2:butcher:snow:large:01",
+  "sourceVersion": "3d3686816451a06ce0b6bdf081195a380a268d96d1f8320f272b60f195e75e58",
+  "sourceCellCount": 5023,
+  "wallLogCells": 1075,
+  "wallLogOrientations": [
+    0
+  ],
+  "wallLogShape": {
+    "symbol": "pack2:015",
+    "sourcePack": 2,
+    "numericId": 61,
+    "orientation": 0,
+    "variant": null,
+    "visibleBoxes": [
+      [
+        0,
+        0.26,
+        0.26,
+        1,
+        0.74,
+        0.74
+      ],
+      [
+        0,
+        0.2,
+        0.2,
+        0.14,
+        0.8,
+        0.8
+      ],
+      [
+        0.86,
+        0.2,
+        0.2,
+        1,
+        0.8,
+        0.8
+      ]
+    ],
+    "selectionBoxes": [
+      [
+        0,
+        0.26,
+        0.26,
+        1,
+        0.74,
+        0.74
+      ],
+      [
+        0,
+        0.2,
+        0.2,
+        0.14,
+        0.8,
+        0.8
+      ],
+      [
+        0.86,
+        0.2,
+        0.2,
+        1,
+        0.8,
+        0.8
+      ]
+    ],
+    "collisionBoxes": [
+      [
+        0,
+        0.26,
+        0.26,
+        1,
+        0.74,
+        0.74
+      ],
+      [
+        0,
+        0.2,
+        0.2,
+        0.14,
+        0.8,
+        0.8
+      ],
+      [
+        0.86,
+        0.2,
+        0.2,
+        1,
+        0.8,
+        0.8
+      ]
+    ],
+    "occupiedOffsets": [
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "supportOffsets": [],
+    "supportPolicy": "none",
+    "physical": true,
+    "builderResolvable": true,
+    "livePlaceable": false,
+    "saveWritten": false
+  },
+  "wallVerticalVisibleClearance": {
+    "centerGap": 0.52,
+    "endPostGap": 0.4
+  },
+  "solidWallApprovalCells": 0,
+  "roofCells": 1476,
+  "roofTileCells": 1475,
+  "roofVoxelComponents": [
+    {
+      "count": 1475,
+      "bounds": [
+        [
+          0,
+          36
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          0,
+          32
+        ]
+      ],
+      "verticalUnder": 391,
+      "belowMaterials": {
+        "pack2:015": 136,
+        "pack3:025": 254,
+        "pack2:022": 1
+      }
+    },
+    {
+      "count": 1,
+      "bounds": [
+        [
+          32,
+          32
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          25,
+          25
+        ]
+      ],
+      "verticalUnder": 1,
+      "belowMaterials": {
+        "pack1:002": 1
+      }
+    }
+  ],
+  "roofPhysicalFaceContactSizes": [
+    1221,
+    182,
+    72,
+    1
+  ],
+  "structuralVoxelComponents": [
+    {
+      "cells": 5002,
+      "roof": 1476,
+      "foundation": 1221
+    }
+  ],
+  "physicalRoofGroups": [
+    {
+      "count": 3668,
+      "roof": 1221,
+      "foundation": 1221,
+      "wall": 5,
+      "materials": [
+        "pack1:002",
+        "pack2:013",
+        "pack1:005",
+        "pack2:022",
+        "pack3:025"
+      ]
+    },
+    {
+      "count": 182,
+      "roof": 182,
+      "foundation": 0,
+      "wall": 0,
+      "materials": [
+        "pack3:025"
+      ]
+    },
+    {
+      "count": 72,
+      "roof": 72,
+      "foundation": 0,
+      "wall": 0,
+      "materials": [
+        "pack3:025"
+      ]
+    },
+    {
+      "count": 5,
+      "roof": 1,
+      "foundation": 0,
+      "wall": 4,
+      "materials": [
+        "pack1:002"
+      ]
+    }
+  ],
+  "staticInventorySha256": "bc861ec3ab1516a3d09548e75d32d184d1bf4931ff3816fdc3332fd33a772bce",
+  "nativeFoundationAudits": [
+    {
+      "L": "A",
+      "foundation": 1221,
+      "foundationSha256": "8f87212234b859710c5ba824392fc9f8e67ab767863abdb275b364d6aab9f562",
+      "roofExact": 1476,
+      "raw": "3569e8473641e12026c566e35fd1f0e19720e42e463d38dc32342e5e633436ef"
+    },
+    {
+      "L": "B",
+      "foundation": 1221,
+      "foundationSha256": "8b7865a7c283c43d242e8113304ce1b8cdd59ec29ca9f66abf9a93518d30f1e2",
+      "roofExact": 1476,
+      "raw": "78944eb2068676a568bfe69f5bdc84b48ae43a8915e0a9493f5776d5d32b30ee"
+    }
+  ],
+  "interpretation": "Exact source uses an inherently non-solid horizontal log model: visible boxes leave vertical slits. This is authored original material, not missing cells. Physical model contact graph is diagnostic only; no claim of structural engineering or added support. Both native foundations and exact source inventory checked."
+}
