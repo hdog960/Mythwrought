@@ -11,7 +11,7 @@ import {resolvePack5BuilderAsset} from './pack5-integration/catalog.mjs';
 // This is a sparse owner index, never a voxel scan. A Pack 5 anchor alone
 // cannot prove its footprint; only a real layer list permits physical indexing.
 const surfaceByWorld=new WeakMap();
-function constructionAtSurface(world,positive=false){
+function constructionAtSurface(world,positive=false,overlayOnly=false){
  if(typeof world.get!=='function'||!world.edits?.keys||!world.pack2Cells?.keys||
     (world.pack3Runtime!=null&&typeof world.pack3Runtime.entries!=='function')||!world.manual14Layer?.entriesInSection||
     world.pack5Layer&&world.pack5Layer.count?.()!==0&&typeof world.pack5Layer.list!=='function')return null;
@@ -22,26 +22,26 @@ function constructionAtSurface(world,positive=false){
  }
  const revision=cache.read();
  if(cache.revision!==revision){
-  const occupied=new Set(),solid=new Set();
-  const mark=([x,y,z],physical=true)=>{
+  const occupied=new Set(),solid=new Set(),overlays=new Set();
+  const mark=([x,y,z],physical=true,overlay=false)=>{
    if(runtimeSectionForY(y)!==0)return;
    const key=runtimeMeshKey(Math.floor(x/16),Math.floor(z/16),0);
-   occupied.add(key);if(physical)solid.add(key);
+   occupied.add(key);if(physical)solid.add(key);if(overlay)overlays.add(key);
   };
   for(const id of world.edits.keys())mark(id.split(',').map(Number),Number.isInteger(world.edits.get?.(id))&&world.edits.get(id)>0);
-  for(const id of world.pack2Cells.keys())mark(id.split(',').map(Number));
-  for(const row of world.pack3Runtime?.entries()??[])mark(row.at);
+  for(const id of world.pack2Cells.keys())mark(id.split(',').map(Number),true,true);
+  for(const row of world.pack3Runtime?.entries()??[])mark(row.at,true,true);
   // Use real rotated fixture backing cells, not an anchor approximation. The
   // same world mutation revision invalidates the cache on place/remove/restore.
   for(const row of world.pack5Layer?.list?.()??[]){
    const {descriptor}=resolvePack5BuilderAsset(row.symbolicId,row.variant);
    for(const part of orientedParts(descriptor,row.rotation))
-    mark(part.cell.map((v,i)=>v+row.anchor[i]));
+    mark(part.cell.map((v,i)=>v+row.anchor[i]),true,true);
   }
-  cache.occupied=occupied;cache.solid=solid;
+  cache.occupied=occupied;cache.solid=solid;cache.overlays=overlays;
   cache.revision=revision;
  }
- return c=>(positive?cache.solid:cache.occupied).has(runtimeMeshKey(c.cx,c.cz,0))||
+ return c=>(overlayOnly?cache.overlays:positive?cache.solid:cache.occupied).has(runtimeMeshKey(c.cx,c.cz,0))||
    world.manual14Layer.entriesInSection(c.cx,c.cz,0).length>0;
 }
 export function planHeightStream(world,player,legacy,surfaceCandidates,planes=null,groundCandidates,stockSelectionEvidence){
@@ -159,12 +159,13 @@ export function planHeightStream(world,player,legacy,surfaceCandidates,planes=nu
  // the roof-aware shortlist. Keep the near-body terrain and every prior owner;
  // only add a bounded actual authored ground/roof pair, never natural extras.
  if(stockSelectionEvidence)baseOwners=chosen.map(c=>runtimeMeshKey(c.cx,c.cz,c.section));
- if(moreSurfaceOwners&&active===0&&chosen.length===25){
-  const occupied=constructionAtSurface(world);
+ const visibleHighPairs=approach&&!moreSurfaceOwners&&player.onGround===true;
+ if((moreSurfaceOwners||visibleHighPairs)&&active===0&&chosen.length===25){
+  const occupied=constructionAtSurface(world,visibleHighPairs,visibleHighPairs);
   if(occupied)for(const c of ground){
    if(chosen.length>=28)break;
    const k=runtimeMeshKey(c.cx,c.cz,0),above=runtimeMeshKey(c.cx,c.cz,1);
-   if(!keys.has(k)&&occupied(c)&&keys.has(above)&&upperOccupancy(world,above,{natural:false})){chosen.push(c);keys.add(k);if(stockSelectionEvidence)pairedExtras.push({ground:k,above,authoredGround:true,authoredUpper:true});}
+   if(!keys.has(k)&&occupied(c)&&keys.has(above)&&upperOccupancy(world,above,{natural:false})&&(!visibleHighPairs||(!outside(planes,upperBounds(c))&&!outside(planes,upperBounds({...c,section:1}))))){chosen.push(c);keys.add(k);if(stockSelectionEvidence)pairedExtras.push({ground:k,above,authoredGround:true,authoredUpper:true});}
   }
  }
  // Keep the stock initial allocation. The stationary exchange below needs

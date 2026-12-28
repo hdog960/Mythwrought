@@ -27,10 +27,20 @@ export function rankedTownForestPotionMerchant({canonicalId,sourceVersion,contra
  if(!villageGeneralStoreProbe||bakerySource||reviewedButcher||classification!=='town'||biome!=='enchanted-forest'||turns!==0)return false;
  return generalStoreSources.some(row=>row.canonicalId===canonicalId&&row.sourceVersion===sourceVersion&&row.placementSha256===contractSha256&&row.category==='potion-shop'&&row.size==='large'&&supportsOrdinaryMerchantHillSource({classification,biome},row,turns));
 }
+// Geometry-only descriptor check. This is not authority: exact registry and
+// contract, source preparation and hill issuer still gate all native placement.
+export function registeredNorthMerchantDoorShape(row){
+ if(row?.frontWing!=='north')return false;
+ if(row.entrance?.length===3&&row.entrance.every(Number.isSafeInteger)&&row.entrance[2]===0)return true;
+ const doors=row.paired?.entrances,ext=row.extents;
+ if(!Array.isArray(doors)||doors.length!==2||!ext||!Number.isSafeInteger(ext.x)||!Number.isSafeInteger(ext.y)||!Number.isSafeInteger(ext.z))return false;
+ if(!doors.every(d=>d.road===true&&d.facing==='north'&&d.at?.length===3&&d.at.every(Number.isSafeInteger)&&d.at[0]>=0&&d.at[0]<ext.x&&d.at[1]>=0&&d.at[1]+1<ext.y&&[0,1].includes(d.at[2])&&d.at[2]<ext.z))return false;
+ const [a,b]=doors.map(d=>d.at);return a[1]===b[1]&&a[2]===b[2]&&Math.abs(a[0]-b[0])===1;
+}
 // Exact registered Mountain Village tailors may use the same owner-aware hill issuer.
 export function rankedVillageMountainTailorMerchant({canonicalId,sourceVersion,contractSha256,classification,biome,turns,villageGeneralStoreProbe,bakerySource,reviewedButcher}){
  if(!villageGeneralStoreProbe||bakerySource||reviewedButcher||classification!=='village'||biome!=='mountain'||turns!==0)return false;
- return generalStoreSources.some(row=>row.canonicalId===canonicalId&&row.sourceVersion===sourceVersion&&row.placementSha256===contractSha256&&row.biome==='mountain'&&row.category==='tailor'&&row.occupation==='tailor'&&(row.settlement??'village')==='village'&&row.stockPolicyRevision&&['artifice:material:cliff-wool','artifice:material:wool-winter-coat'].includes(row.itemId)&&row.frontWing==='north'&&(row.entrance?.length===3&&row.entrance.every(Number.isSafeInteger)&&row.entrance[2]===0||row.canonicalId==='r2:tailor:mountain:small:02'&&row.sourceVersion==='d6f33d36f91781b6944ffae574fabb36ddd8f33779bf7542e237ab3abc30cc95'&&row.placementSha256==='b2d4607730f89cee5699b04e70725d64e34d3cf148e72a754108c8903028d628'&&JSON.stringify(row.paired?.entrances)===JSON.stringify([8,9].map(x=>({at:[x,2,1],facing:'north',road:true}))))&&supportsOrdinaryMerchantHillSource({classification,biome},row,turns));
+ return generalStoreSources.some(row=>row.canonicalId===canonicalId&&row.sourceVersion===sourceVersion&&row.placementSha256===contractSha256&&row.biome==='mountain'&&row.category==='tailor'&&row.occupation==='tailor'&&(row.settlement??'village')==='village'&&row.stockPolicyRevision&&['artifice:material:cliff-wool','artifice:material:wool-winter-coat'].includes(row.itemId)&&registeredNorthMerchantDoorShape(row)&&supportsOrdinaryMerchantHillSource({classification,biome},row,turns));
 }
 // Only Moonspindle may nominate the existing merchant hill.
 export function rankedForestMagicMerchant({canonicalId,sourceVersion,contractSha256,classification,biome,turns,villageGeneralStoreProbe,bakerySource,reviewedButcher}){
