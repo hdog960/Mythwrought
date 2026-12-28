@@ -1,3 +1,4 @@
+import {requiresReviewedInnSegmentedVisual,verifyReviewedInnSegmentedVisual} from './reviewed-inn-segmented-visual.mjs';
 import {standingInnFixture} from './original-service-workday.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -119,5 +120,6 @@ async function verifyInnSites({entry,prefab,sites,readArtifact,expectedPayloadSh
   assert(cold.originState==='ECONNREFUSED'&&cold.sameWorker&&cold.exactOwners&&cold.offline&&cold.glError===0&&!cold.contextLost);assert.equal(cold.ledgerSha256,a.ledger);assert.equal(cold.workdaySha256,a.workday);
   const rolePath='./src/civilization/original-regional-inns.mjs';assert.match(manifest.assets[rolePath],/^[a-f0-9]{64}$/);for(const v of ['exterior','interior'])await bytes(r[v]);pins.push(reportPin,pairPin,manifestPin,a.native,a.booked,a.ledger,a.workday,r.exterior,r.interior);if(a.cold)pins.push(a.cold);
  }
+ if(siteCount===2&&requiresReviewedInnSegmentedVisual(entry))pins.push(...await verifyReviewedInnSegmentedVisual({entry,blueprint:bp,sites,basis,readArtifact}));
  return pins;
 }

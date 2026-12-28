@@ -8,6 +8,7 @@ import {createHash} from 'node:crypto';
 import {isBuiltin} from 'node:module';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
+import {assertCatalogSecondSiteTicket} from './prestige-catalog-second-site-dispatch.mjs';
 import {checkStageDependencies} from './prestige-stage-deps.mjs';
 import {assertSealedStageShell} from '../../scripts/ci/build-stage-cache-manifest.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -63,8 +64,9 @@ export function installedDispatchEnvironment(config,dependencies,parent=process.
  if(config.rendererProfile==='windows-d3d11'){assert(process.platform==='win32','D3D11 profile requires Windows');env.CHROMIUM_ARGS=d3d11InstalledFlags;}
  return env;
 }
-export function runInstalledDispatch(config,args=[]){ const p=preflightInstalledDispatch(config);assert(Array.isArray(args)&&args.every(v=>typeof v==='string'),'Provide exact runner arguments');const env=installedDispatchEnvironment(config,p.dependencies);
+export function runInstalledDispatch(config,args=[],historicalTicket){ if(config.dispatchPurpose==='catalog-second-site')assertCatalogSecondSiteTicket(historicalTicket,config);else assert(config.dispatchPurpose===undefined||config.dispatchPurpose==='fresh-first-site','Unknown installed dispatch purpose'); const p=preflightInstalledDispatch(config);assert(Array.isArray(args)&&args.every(v=>typeof v==='string'),'Provide exact runner arguments');const env=installedDispatchEnvironment(config,p.dependencies);
  // Pass the checked absolute parent across the stage cwd change. Never rewrite global TEMP or TMP.
  env.MW_PRESTIGE_PROFILE_ROOT=p.profile.root;
  const result=spawnSync(process.execPath,[path.join(p.stage,p.runner),...args],{cwd:p.stage,env,stdio:'inherit'});if(result.error)throw result.error;return{...p,exitCode:result.status};}
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){const [mode,configFile,...args]=process.argv.slice(2);assert(['probe','run'].includes(mode)&&configFile,'Usage: node --experimental-vm-modules prestige-installed-dispatch.mjs probe|run exact-plan.json [runner args]');const config=JSON.parse(fs.readFileSync(configFile,'utf8'));if(mode==='probe'){assert(!args.length);console.log(JSON.stringify(preflightInstalledDispatch(config)));}else{const result=runInstalledDispatch(config,args);console.log(JSON.stringify({ready:result.ready,exitCode:result.exitCode,runnerSha256:result.runnerSha256,manifestSha256:result.manifestSha256}));process.exitCode=result.exitCode??1;}}
+

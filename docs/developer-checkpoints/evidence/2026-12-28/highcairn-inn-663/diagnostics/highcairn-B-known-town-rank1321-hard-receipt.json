@@ -1,0 +1,15 @@
+{
+  "script": "D:/MW-PIXEL-NEXT-1317/highcairn-B-known-town-rank1321.mjs",
+  "scriptSha256": "ddfbb510d36ae3cbf7c793e2578586981a6ce6dbde7b3aef08ef23d42dca2b4a",
+  "start": "2026-12-28T04:46:27.361Z",
+  "close": "2026-12-28T04:46:34.772Z",
+  "elapsedMs": 7410.1431,
+  "hardDeadlineMs": 90000,
+  "exitCode": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "{\"phase\":\"exact prior genuine Mountain Town descriptor\",\"ms\":646,\"data\":{\"path\":\"D:/Mythwrought-Local-Workforce-DOT/prestige-switchback-market-1191/native-1193/native-report.json\",\"pin\":\"49b120c45f962349fd432992529a039f9be911d3c9a55f3a6a74614f369aab81\",\"site\":{\"id\":\"civ:surface-v1:1417612859:3:2\",\"classification\":\"town\",\"biome\":\"mountain\",\"center\":[2808,12,2040],\"radius\":30,\"minY\":6,\"maxY\":16,\"bearingSamples\":25,\"surfaceMaterials\":[1,400,401,402,502,503,504],\"waterSamples\":0}}}\n{\"phase\":\"world-opened\",\"ms\":7253}\n{\"phase\":\"source-size sparse deterministic prefilter\",\"ms\":7256,\"data\":[{\"center\":[2744,2040],\"invalid\":0,\"occupied\":0},{\"center\":[2808,1976],\"invalid\":0,\"occupied\":0},{\"center\":[2744,1976],\"invalid\":0,\"occupied\":0},{\"center\":[2872,2040],\"invalid\":0,\"occupied\":0},{\"center\":[2808,2104],\"invalid\":0,\"occupied\":0},{\"center\":[2744,2104],\"invalid\":0,\"occupied\":0}]}\n{\"phase\":\"begin stock full landmark/bearing owner rank\",\"ms\":7256,\"data\":{\"center\":[2744,2040],\"reach\":64}}\n",
+  "stderr": "node:internal/modules/run_main:111\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: Use a compiled owner mask\r\n    at ownerMask (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-owner-claims.mjs:338:5)\r\n    at rankNativeLotShortlist (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/rank-ordinary-hill-parcels.mjs:68:3)\r\n    at file:///D:/MW-PIXEL-NEXT-1317/highcairn-B-known-town-rank1321.mjs:1:3544 {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: false,\r\n  expected: true,\r\n  operator: '==',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v26.15.0\r\n",
+  "readOnly": true,
+  "grantsPlacementAuthority": false
+}
