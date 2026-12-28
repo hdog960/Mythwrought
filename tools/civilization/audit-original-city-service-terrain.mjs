@@ -1000,8 +1000,9 @@ for (const canonicalId of ids) {
       contract = institution.contract;
     } else if (isOriginalModuleBlueprint(blueprint)) {
       const staticPlacements = originalModuleStaticPlacements(blueprint, sourceVersion);
-      if (exactTownLookout && !retainedWorld && !archivedSource && !retryModuleBatch)
-        roofScreen = freshModuleRoofScreen(world, staticPlacements);
+      const exactArmorerRoofScreen = exactTownArmorer && approvedArmorerRoofSuccessor(canonicalId)?.sourceVersion === sourceVersion;
+      if ((exactTownLookout || exactArmorerRoofScreen) && !retainedWorld && !archivedSource && !retryModuleBatch)
+        roofScreen = freshModuleRoofScreen(world, staticPlacements, { exactMixedSource: exactArmorerRoofScreen });
       moduleCells = staticPlacements.filter(({ asset }) => asset.startsWith('pack1:') || asset.startsWith('pack4:'));
       const sourceCount = classification === 'town' && site.biome === 'desert' &&
         manual14OriginalCount({ canonicalId, sourceVersion, turns: requestedTurn });
