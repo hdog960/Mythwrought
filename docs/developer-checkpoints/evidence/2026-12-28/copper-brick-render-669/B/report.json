@@ -1,0 +1,538 @@
+{
+  "schema": "mythwrought.village-publican-installed-job.v1",
+  "canonicalId": "r1:tavern:desert:small:002",
+  "sourceVersion": "ed2cb34291f7a897a16f0deb29a16d0669d4fb7c6c55b8d0a84930608f108540",
+  "placementContractSha256": "10e92bb362dc12a5cda1388cb7c44ba12c7a1a367e9cc58abc46bb53c0e38895",
+  "scope": {
+    "site": "civ:surface-v1:937901:2:0",
+    "seed": 937901,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": "Sunfield",
+  "plot": {
+    "canonicalId": "r1:tavern:desert:small:002",
+    "sourceVersion": "ed2cb34291f7a897a16f0deb29a16d0669d4fb7c6c55b8d0a84930608f108540",
+    "origin": [
+      1840,
+      10,
+      291
+    ],
+    "turns": 0
+  },
+  "pairSha256": "298ecb7df85ffcbee457c906c226e47c2437df834e08606684f30747e16a6a74",
+  "nativeReportSha256": "2d4ac39376c7387a00af9d7c48902ac59b02cb7fb233ffb91d1cdbd55c5e4f2b",
+  "manifestSha256": "61cc45372b1fdd7d61f906c2829cc8dceaef0e925a94b4406448544aace25d32",
+  "runnerSha256": "fd0459021f197f952a9c1a6f8ba4774b02fe12a0594784a3a0c61853a0d429d4",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": false,
+  "jobReady": false,
+  "steps": [
+    {
+      "phase": "installed sealed service worker and mounted the native pair",
+      "elapsedMs": 13894,
+      "atUtc": "2026-12-28T09:04:40.670Z"
+    },
+    {
+      "phase": "exact site, paved road and all owner banks open offline from the installed build",
+      "elapsedMs": 26575,
+      "atUtc": "2026-12-28T09:04:53.351Z"
+    }
+  ],
+  "errors": [],
+  "trades": [],
+  "screenshots": {},
+  "occupation": "publican",
+  "building": "Copper Dune Shaded Tea House",
+  "workerId": "civ:surface-v1:937901:2:0:copper-dune:publican",
+  "route": [
+    [
+      1868.5,
+      11,
+      294.5
+    ],
+    [
+      1868.5,
+      11,
+      295.5
+    ],
+    [
+      1868.5,
+      11,
+      296.5
+    ],
+    [
+      1867.5,
+      11,
+      296.5
+    ],
+    [
+      1867.5,
+      11,
+      297.5
+    ]
+  ],
+  "counter": [
+    1865,
+    11,
+    297
+  ],
+  "fixtures": [
+    {
+      "at": [
+        26,
+        1,
+        5
+      ],
+      "asset": "pack4:059",
+      "numericId": 172,
+      "orientation": 0
+    }
+  ],
+  "item": {
+    "schemaVersion": 1,
+    "id": "artifice:material:dry-twig",
+    "name": "Dry Twig",
+    "description": "A light woody branch useful in basic assembly.",
+    "category": "wood",
+    "rarity": "common",
+    "tier": 0,
+    "stackMax": 64,
+    "icon": "assets/age-of-artifice/rm/dry-twig.svg",
+    "tags": [
+      "twig",
+      "lightweight"
+    ],
+    "properties": [
+      "lightweight"
+    ],
+    "acquisition": {
+      "status": "pending-owner-mapping",
+      "proposal": "Deadwood gathering candidate; source owner mapping pending."
+    },
+    "intendedUses": [
+      "handles",
+      "basic crafting"
+    ]
+  },
+  "policy": "adventure:ad6:saffroncup-v1",
+  "capacity": 10,
+  "ownerReview": {
+    "queueRevision": 1356,
+    "snapshotSha256": "cf448f3a08558662e82bb1f90ad49384b04018a283b3fe8a1eed3eba6da266f8",
+    "archiveSha256": "972ba21e9803fef93bb96525b4b5007136d88911b4288ca251dea818c0522f7e",
+    "geometrySha256": "ac9cc91cc36e736770fd51f38bf2276a18d387001ecf205fdc8727ab1cbe8491",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "sourceSha256": "ed2cb34291f7a897a16f0deb29a16d0669d4fb7c6c55b8d0a84930608f108540",
+  "publicPath": {
+    "walkIn": [
+      [
+        1856.5,
+        9.93017578125,
+        281.5
+      ],
+      [
+        1856.5,
+        9.93017578125,
+        282.5
+      ],
+      [
+        1856.5,
+        9.93017578125,
+        283.5
+      ],
+      [
+        1856.5,
+        9.93017578125,
+        284.5
+      ],
+      [
+        1856.5,
+        9.93017578125,
+        285.5
+      ],
+      [
+        1856.5,
+        10,
+        286.5
+      ],
+      [
+        1856.6,
+        10,
+        286.5
+      ],
+      [
+        1856.6,
+        10,
+        287.5
+      ],
+      [
+        1856.6,
+        10,
+        288.5
+      ],
+      [
+        1856.6,
+        10,
+        289.5
+      ],
+      [
+        1856.6,
+        10,
+        290.5
+      ],
+      [
+        1856.6,
+        11,
+        292.5
+      ],
+      [
+        1856.5,
+        11,
+        293.5
+      ],
+      [
+        1856.5,
+        11,
+        294.5
+      ],
+      [
+        1856.5,
+        11,
+        295.5
+      ],
+      [
+        1856.5,
+        11,
+        296.5
+      ],
+      [
+        1856.5,
+        11,
+        297.5
+      ],
+      [
+        1856.5,
+        11,
+        298.5
+      ],
+      [
+        1857.5,
+        11,
+        298.5
+      ],
+      [
+        1858.5,
+        11,
+        298.5
+      ],
+      [
+        1859.5,
+        11,
+        298.5
+      ],
+      [
+        1860.5,
+        11,
+        298.5
+      ],
+      [
+        1861.5,
+        11,
+        298.5
+      ],
+      [
+        1862.5,
+        11,
+        298.5
+      ],
+      [
+        1863.5,
+        11,
+        298.59
+      ],
+      [
+        1864.5,
+        11,
+        298.59
+      ],
+      [
+        1865.5,
+        11,
+        298.59
+      ],
+      [
+        1865.5,
+        11,
+        297.5
+      ]
+    ],
+    "start": [
+      1856,
+      10,
+      281
+    ],
+    "aside": [
+      1865.5,
+      11,
+      296.5
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 395,
+      "reached": 28,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 426,
+      "reached": 28,
+      "reason": null
+    },
+    "leaves": [
+      {
+        "at": [
+          1864,
+          11,
+          298
+        ],
+        "rotation": 1,
+        "open": true,
+        "stockCenteredClear": false,
+        "lateralAxis": 2,
+        "lateralOffset": 0.59
+      }
+    ]
+  },
+  "startedUtc": "2026-12-28T09:04:26.776Z",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "browserVersion": "159.0.8154.113",
+  "boots": [
+    {
+      "originStopped": true,
+      "fromServiceWorker": true,
+      "offline": true,
+      "htmlSha256": "5335a98d9080af4750386e6af8b7bfe97996df1da4c97f3f7e08a3aae9525514"
+    }
+  ],
+  "qualification": [
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:937901:2:0",
+      "seed": 937901,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "d93094f6ea2276d60d8accf0a27ddf2f37350cccedd3d1ad620052c9f8937315",
+      "pavedStageSha256": "2a5fc75ddd7d5d6a9971228f9f369c36ce07b45cdd46aabe67aebdf9d2d56cf0"
+    }
+  ],
+  "authoritativeHealth": [
+    {
+      "measured": true,
+      "health": 100,
+      "elapsed": 0.016600000000000364,
+      "authority": "canonical",
+      "reads": 17,
+      "ms": 1551
+    }
+  ],
+  "held": {
+    "receipt": {
+      "placementSha256": "d93094f6ea2276d60d8accf0a27ddf2f37350cccedd3d1ad620052c9f8937315",
+      "pavedStageSha256": "2a5fc75ddd7d5d6a9971228f9f369c36ce07b45cdd46aabe67aebdf9d2d56cf0",
+      "plots": [
+        {
+          "canonicalId": "r1:tavern:desert:small:002",
+          "sourceVersion": "ed2cb34291f7a897a16f0deb29a16d0669d4fb7c6c55b8d0a84930608f108540",
+          "origin": [
+            1840,
+            10,
+            291
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          1866,
+          11,
+          296
+        ],
+        "numericId": 172,
+        "orientation": 0
+      }
+    ],
+    "doors": [
+      {
+        "point": [
+          1856,
+          11,
+          292
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          1856,
+          12,
+          292
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          1852,
+          11,
+          297
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          1852,
+          12,
+          297
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          1864,
+          11,
+          298
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          1864,
+          12,
+          298
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          1848,
+          11,
+          307
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          1848,
+          12,
+          307
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          1848,
+          11,
+          315
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          1848,
+          12,
+          315
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      }
+    ],
+    "banks": {
+      "base": "4dc1b298f92be18d924104158b6df674026961e8519f450adec230b37a9d3562",
+      "profile": "7cf3ac1571b3d0084b99d21fba55ed8a67aba1debd88a0829e938653a6826968",
+      "pack2": "e0405cef0d0b0cfa8a7db72c5f69a6daed58cb2397700190c8439d1830ab7f86",
+      "manual14": "3431a47cab83a764987bd28fea73385fdf7e49d56e9b84367062dd9b70c051aa",
+      "pack5": "ad824a8004ab8723e9a49c26871635730eacc11cf246d797556b70a822944732",
+      "pack3": "4423ce4fdc53e849acae8b97b57ef3a55eb47833aa76421797adbe98510514f3"
+    }
+  }
+}

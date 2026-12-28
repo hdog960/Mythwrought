@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261228-alpha-copper-669';
-const ASSET_RELEASE='20261228-alpha-copper-669';
+const CACHE_NAME=CACHE_PREFIX+'20261228-alpha-copper-render-669';
+const ASSET_RELEASE='20261228-alpha-copper-render-669';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/ed2cb34291f7a897a16f0deb29a16d0669d4fb7c6c55b8d0a84930608f108540.json.gz",
   "./assets/civilization/ordinary-desert-production/services/14b9142764d6076814727dea78924a0590c0c1616c1fd8c9ce42d440dd492a82.json.gz",
@@ -227,6 +227,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/desert-gatehouse-small2-brick-bindings.mjs",
   "./src/civilization/small-barracks-sources.mjs",
   "./src/civilization/barracks-brick-binding.mjs",
+  "./src/civilization/copper-dune-brick-bindings.mjs",
   "./src/civilization/barracks-brick-packet.mjs",
   "./src/civilization/barracks-brick-stream.mjs",
   "./src/civilization/original-barracks-guard.mjs",

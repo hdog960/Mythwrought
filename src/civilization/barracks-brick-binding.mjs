@@ -1,6 +1,7 @@
 // Only a signed Umberbrook placement and its matching road may use the
 // renderer's brick pass. The prior and repaired roofs have identical masonry.
 // This reader never creates or edits a placement, a brick, or a workday.
+import {copperDuneBrickBindings} from './copper-dune-brick-bindings.mjs';
 import {createMobSourceRevision} from '../mobs/source-edit-epoch.mjs';
 import {readVillageCohortPlacements} from './placement-stage.mjs';
 import {inspectCombinedVillagePlacement} from './service-placement.mjs';
@@ -114,9 +115,13 @@ const isBrick = row => row?.symbolicId==='pack5:080' && row.rotation===0 && row.
 const at = (row,[x,y,z]) => isBrick(row) && row.anchor?.length===3 &&
   row.anchor[0]===x && row.anchor[1]===y && row.anchor[2]===z;
 
-export async function readBarracksBrickBinding({indexedDB,seed,generator,isCurrent,verifySelection}) {
-  const scope=seed===legacyScope.seed?legacyScope:seed===suncutScope.seed?suncutScope:seed===suncutBScope.seed?suncutBScope:null;
-  if(!scope)return null;
+export async function readBarracksBrickBinding(options) {
+  const {seed}=options;
+  const candidates=[{scope:legacyScope,sources:originals},{scope:suncutScope,sources:[suncut]},{scope:suncutBScope,sources:[suncutB]},...copperDuneBrickBindings.map(v=>({scope:v.scope,sources:[v]}))].filter(v=>v.scope.seed===seed);
+  for(const {scope,sources} of candidates){const binding=await readExactBrickScope(options,scope,sources);if(binding)return binding;}
+  return null;
+}
+async function readExactBrickScope({indexedDB,seed,generator,isCurrent,verifySelection},scope,sources) {
   const sameWorld=w=>w?.seed===scope.seed&&w.generator===scope.generator;
   const current = identity => sameWorld(identity) && identity.site===scope.site &&
     isCurrent?.()===true && verifySelection?.()===true;
@@ -124,7 +129,7 @@ export async function readBarracksBrickBinding({indexedDB,seed,generator,isCurre
   const status = await inspectCombinedVillagePlacement({indexedDB,identity:scope,isCurrent:current,includePaving:true});
   if (!status.ok || status.receipt?.revision!==1 || status.paving?.revision!==2 ||
       status.revision<2 || !current(scope)) return null;
-  const source = (scope===suncutScope?[suncut]:scope===suncutBScope?[suncutB]:originals).find(item=>item.pairs.some(([placement,road])=>
+  const source = sources.find(item=>item.pairs.some(([placement,road])=>
     placement===status.placementSha256 && road===status.pavedStageSha256));
   if (!source) return null;
   const {request,outcome} = status.receipt;
@@ -135,11 +140,12 @@ export async function readBarracksBrickBinding({indexedDB,seed,generator,isCurre
       plot.turns!==0 || !plot.origin.every((v,i)=>v===source.origin[i])) return null;
 
   const [ox,oy,oz] = source.origin;
-  const anchors = [];
-  for (const [z,line] of source.columns.entries())
+  const anchors = source.anchors?source.anchors.map(a=>a.map((v,i)=>v+source.origin[i])):[];
+  for (const [z,line] of (source.columns??[]).entries())
     for (let x=0;x<line.length;x++)
       for (let i=0;i<Number(line[x]);i++) anchors.push([ox+x,oy+6-i,oz+z]);
 
+  const exactAnchorKeys=new Set(anchors.map(a=>a.join(",")));
   return (world,layer)=>{
     if (world?.seed!==scope.seed || world.base?.generationProfile?.generator!==scope.generator ||
         typeof layer?.cell!=='function' || typeof world.get!=='function' || !isCurrent()) return null;
@@ -152,8 +158,7 @@ export async function readBarracksBrickBinding({indexedDB,seed,generator,isCurre
       if (world.pack5Layer===layer) mounted=true;
       else if (mounted || world.pack5Layer!=null) return false;
       const [x,y,z] = record.anchor;
-      const depth = oy+6-y;
-      if (!(depth>=0 && depth<Number(source.columns[z-oz]?.[x-ox]))) return false;
+      if(!exactAnchorKeys.has(record.anchor.join(',')))return false;
       const epoch = revision();
       if (epoch!==checked) {
         intact=anchors.every(anchor=>at(layer.cell(anchor),anchor));
@@ -163,3 +168,5 @@ export async function readBarracksBrickBinding({indexedDB,seed,generator,isCurre
     };
   };
 }
+
+

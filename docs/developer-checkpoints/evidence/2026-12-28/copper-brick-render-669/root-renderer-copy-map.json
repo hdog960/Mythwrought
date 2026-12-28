@@ -1,0 +1,292 @@
+{
+  "schema": "dot.exact-runtime-renderer-copy-map.v1",
+  "canonicalHead": "49d6af1f7a7f58653256e55b633c8ad36a449661",
+  "qualificationManifest": "61cc45372b1fdd7d61f906c2829cc8dceaef0e925a94b4406448544aace25d32",
+  "runtimeFiles": 3,
+  "releasePinsByRootOnly": true,
+  "noSourceRoleOrQueueCountChange": true,
+  "metrics": [
+    {
+      "side": "A",
+      "scope": {
+        "site": "civ:surface-v1:27501:10:6",
+        "seed": 27501,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "exteriorSha256": "8dfb1ef37a04ade156c01b472728dbd59bfe147031a1babc5b1fdf98fe8fbadf",
+      "counterSha256": "2cf01bab26baf14771d18cd54cde3ed0b53e86d95d7740af189a4f656e83d0be",
+      "visualSha256": "caecfdd7f7b303e5e95ef2d7cda4946522e6d096df37856c1c5860915ab94e22",
+      "ownerCount": 12,
+      "covered": 12,
+      "bricks": 652,
+      "instances": 654,
+      "bytes": 131760,
+      "drawCalls": 2,
+      "pending": 0,
+      "excluded": 0,
+      "counterStableFrames": 4
+    },
+    {
+      "side": "B",
+      "scope": {
+        "site": "civ:surface-v1:937901:2:0",
+        "seed": 937901,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "exteriorSha256": "b6c8b9c2230fc0412f8429632a3838cb197583bbb27e157c2054bb900fa57232",
+      "counterSha256": "9eeac72d4d456714f33b14a228a5baf811d853ec323b4ba6c1aa2de2ac59cc26",
+      "visualSha256": "fc19af8d1e02508cf9018245325d8af0c744335ab0ec7ba5dee726f4e7ec6224",
+      "ownerCount": 8,
+      "covered": 8,
+      "bricks": 652,
+      "instances": 654,
+      "bytes": 131760,
+      "drawCalls": 3,
+      "pending": 0,
+      "excluded": 0,
+      "counterStableFrames": 4
+    }
+  ],
+  "files": [
+    {
+      "from": "D:/MW-COP-RDR-1359/stage/src/main.mjs",
+      "to": "src/main.mjs",
+      "sha256": "617f4145f733e0ca5453fea24ffd5771db0297a3bf4d110d88374af3680fbf37",
+      "bytes": 607051
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/stage/src/civilization/barracks-brick-binding.mjs",
+      "to": "src/civilization/barracks-brick-binding.mjs",
+      "sha256": "ea8f2b52687f74dc60207eb20dd44f4fb45d891896457847cb67342446786ef1",
+      "bytes": 9229
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/stage/src/civilization/copper-dune-brick-bindings.mjs",
+      "to": "src/civilization/copper-dune-brick-bindings.mjs",
+      "sha256": "de57eecba0e5fa786ab78970847386fbc55ad0a110876175884ce2b5eb0d9552",
+      "bytes": 7117
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/stage/tests/civ-copper-brick-binding.test.mjs",
+      "to": "tests/civ-copper-brick-binding.test.mjs",
+      "sha256": "b7bdf1df9d0e5afab1f6347812c20b6ddfd936985ed5fa25fae04815c4673122",
+      "bytes": 4585
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/stage/tests/civ-publican-brick-render-only.mjs",
+      "to": "tests/civ-publican-brick-render-only.mjs",
+      "sha256": "fd0459021f197f952a9c1a6f8ba4774b02fe12a0594784a3a0c61853a0d429d4",
+      "bytes": 44789
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/stage/tests/helpers/civ-publican-exact-brick-render.mjs",
+      "to": "tests/helpers/civ-publican-exact-brick-render.mjs",
+      "sha256": "d4104693ef37c84e43712c9ef09cc0367da687706dde0c9fc511d82ff70fb60b",
+      "bytes": 9406
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/A-render/counter-brick-readiness.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A/counter-brick-readiness.json",
+      "sha256": "2cf01bab26baf14771d18cd54cde3ed0b53e86d95d7740af189a4f656e83d0be",
+      "bytes": 273737
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/A-render/counter-render.png",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A/counter-render.png",
+      "sha256": "971324cee837ccc089577e8e76b8151c6a9c8bfda6941b077a4c29dd5fec4626",
+      "bytes": 358867
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/A-render/exterior-0.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A/exterior-0.json",
+      "sha256": "bd88b2869af2c3ee8ee0f891301df1d473af2adc31614e3c9029891cfebde085",
+      "bytes": 464796
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/A-render/exterior-0.png",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A/exterior-0.png",
+      "sha256": "5c6b1dc5f91ecb281a4e34c11ce95963369f473d4ae3f761e858c8cb213639d0",
+      "bytes": 470650
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/A-render/exterior-1.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A/exterior-1.json",
+      "sha256": "d68f14bc22dc52f1be6f5cc35c15373f1a3c09ce41a96999fc359eec66e3cb0b",
+      "bytes": 473038
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/A-render/exterior-1.png",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A/exterior-1.png",
+      "sha256": "339e56408cb4c562a5c0c01a4677e03f47e5a965104d73baeb24d84600c9f278",
+      "bytes": 345630
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/A-render/exterior-report.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A/exterior-report.json",
+      "sha256": "8dfb1ef37a04ade156c01b472728dbd59bfe147031a1babc5b1fdf98fe8fbadf",
+      "bytes": 1020157
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/A-render/front.png",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A/front.png",
+      "sha256": "5c6b1dc5f91ecb281a4e34c11ce95963369f473d4ae3f761e858c8cb213639d0",
+      "bytes": 470650
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/A-render/owned-canvas-layout.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A/owned-canvas-layout.json",
+      "sha256": "a75d2be4a81d2ce9eae23e5ed7b8c64bbf7e908f05fed2eb5bcc3b0680b34c57",
+      "bytes": 2680
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/A-render/report.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A/report.json",
+      "sha256": "113b580e36d773258f26a934e46eacecf209e26928df1cba5b7ae8a91be36742",
+      "bytes": 10718
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/A-render/visual-only.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A/visual-only.json",
+      "sha256": "caecfdd7f7b303e5e95ef2d7cda4946522e6d096df37856c1c5860915ab94e22",
+      "bytes": 4898
+    },
+    {
+      "from": "D:/MW-COPPER-1356/A-pair.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A-pair.json",
+      "sha256": "cc22aa52490a8dff619fde633321867fa7ecb5c1e2ea7d8a145dd8a36ca2ebb1",
+      "bytes": 843198
+    },
+    {
+      "from": "D:/MW-COPPER-1356/A-native.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A-native.json",
+      "sha256": "555852ad15a87c60f9f153faffa51dbf691773276245fdea6e3b797f9198d05e",
+      "bytes": 7775
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/A-dispatch.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A-dispatch.json",
+      "sha256": "a1c427edf98055ed3ff147913f2fe7c27f0a60ab14510721ef7ecd4156fc0e04",
+      "bytes": 619
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/A-dependency-probe.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A-dependency-probe.json",
+      "sha256": "341fed22144dd7cf0ae132a987521a22afd409969e7025613737a960533ec706",
+      "bytes": 11216
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/A-render.preflight.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/A-render.preflight.json",
+      "sha256": "26a3ee5e17cff7263248e0649431f69ab44e0f1029bff3ef6c74466c17ea65b1",
+      "bytes": 2505
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/B-render/counter-brick-readiness.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B/counter-brick-readiness.json",
+      "sha256": "9eeac72d4d456714f33b14a228a5baf811d853ec323b4ba6c1aa2de2ac59cc26",
+      "bytes": 251969
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/B-render/counter-render.png",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B/counter-render.png",
+      "sha256": "8de6397b996aca07dd8445bc68447ff421a8dacdd9cc58c72e1e5a7f26092cb0",
+      "bytes": 358465
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/B-render/exterior-0.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B/exterior-0.json",
+      "sha256": "6e711972cfc1f13c1d661501615787284b011823776f68f48d9db5219f1d40fd",
+      "bytes": 454821
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/B-render/exterior-0.png",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B/exterior-0.png",
+      "sha256": "e11379cbf422b6b16a826c82e3e325b34672427f2d52c815a0e1ee13a42c3d2e",
+      "bytes": 475771
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/B-render/exterior-1.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B/exterior-1.json",
+      "sha256": "e8e9a54917c9d08652d95b1080cb475c5fef824ced999d9d8dc3f9bd325aef93",
+      "bytes": 462230
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/B-render/exterior-1.png",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B/exterior-1.png",
+      "sha256": "a2a646002fe253b497982a8d0697c938696269edf833972e7e63d96b4bbc2682",
+      "bytes": 442723
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/B-render/exterior-report.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B/exterior-report.json",
+      "sha256": "b6c8b9c2230fc0412f8429632a3838cb197583bbb27e157c2054bb900fa57232",
+      "bytes": 998578
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/B-render/front.png",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B/front.png",
+      "sha256": "e11379cbf422b6b16a826c82e3e325b34672427f2d52c815a0e1ee13a42c3d2e",
+      "bytes": 475771
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/B-render/owned-canvas-layout.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B/owned-canvas-layout.json",
+      "sha256": "1db6f4877891a1ec8e6361fe8f70524595936894bb906fbf983c580cb8b6c95c",
+      "bytes": 2680
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/B-render/report.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B/report.json",
+      "sha256": "e2ffac2f2a47bf47261ba4706c40264135af8c6863d7cc55aa0642d1644519da",
+      "bytes": 10680
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/B-render/visual-only.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B/visual-only.json",
+      "sha256": "fc19af8d1e02508cf9018245325d8af0c744335ab0ec7ba5dee726f4e7ec6224",
+      "bytes": 4885
+    },
+    {
+      "from": "D:/MW-COPPER-1356/B-pair.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B-pair.json",
+      "sha256": "298ecb7df85ffcbee457c906c226e47c2437df834e08606684f30747e16a6a74",
+      "bytes": 833365
+    },
+    {
+      "from": "D:/MW-COPPER-1356/B-native.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B-native.json",
+      "sha256": "2d4ac39376c7387a00af9d7c48902ac59b02cb7fb233ffb91d1cdbd55c5e4f2b",
+      "bytes": 7816
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/B-dispatch.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B-dispatch.json",
+      "sha256": "eb56560eef35445de324af65fa7e9ba19bddaa304f79421f600b14be8487e8a4",
+      "bytes": 619
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/B-dependency-probe.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B-dependency-probe.json",
+      "sha256": "091d8fbaa13cba139747d8a89818b51f722ba1d2efb79660548214dcad8c29d9",
+      "bytes": 11216
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/B-render.preflight.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/B-render.preflight.json",
+      "sha256": "7ee9d86a7ac43a5749ba9395ea9823bf1394765a666df9e666c656ac6d669c57",
+      "bytes": 2469
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/renderer-stage.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/renderer-stage.json",
+      "sha256": "0d6f5394a1db6b986d803319aa1a287a5ff57ea0a0ee6dcba0333f6b47349b51",
+      "bytes": 1189
+    },
+    {
+      "from": "D:/MW-COP-RDR-1359/stage/nonblock-stage-assets.json",
+      "to": "docs/developer-checkpoints/evidence/2026-12-28/copper-brick-render-669/tested-nonblock-stage-assets.json",
+      "sha256": "61cc45372b1fdd7d61f906c2829cc8dceaef0e925a94b4406448544aace25d32",
+      "bytes": 324991
+    }
+  ]
+}

@@ -557,7 +557,7 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
           generator,isCurrent:()=>lease.isCurrent()&&verifyCurrent()}))
           throw Error('World requires its saved authored terrain reference');
       }
-      if((seed===27193||seed===32232||seed===937901)&&generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR){
+      if((seed===27193||seed===32232||seed===937901||seed===27501)&&generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR){
         const {readBarracksBrickBinding}=await import('./civilization/barracks-brick-binding.mjs');
         const barracksBrickBinding=await readBarracksBrickBinding({indexedDB:globalThis.indexedDB,seed,generator,
           isCurrent:()=>lease.isCurrent(),verifySelection:verifyCurrent});
