@@ -1,0 +1,7 @@
+import assert from'node:assert/strict';
+import{raycast}from'../../src/voxel.mjs';
+import{veilreachProductionVP}from'../../src/veilreach/native-volume-appearance.mjs';
+import{veilreachSideFrustum,veilreachOutsideSideFrustum}from'../../src/veilreach/native-volume-frustum.mjs';
+import{PACK5_DRAW_DISTANCE}from'../../src/pack5-integration/terrain-buffer.mjs';
+const key=r=>r.slice(0,3).join(',')+'/'+r[3]+'/'+r[4]+'/'+(r[5]??'');
+export function exactVisibleGroundPack5(world,records,camera){assert(Array.isArray(records)&&camera?.eye?.length===3&&camera.eye.every(Number.isFinite));const anchors=new Map(records.filter(r=>r[1]<20).map(r=>{assert(r.slice(0,3).every(Number.isSafeInteger)&&typeof r[3]==='string'&&r[3].startsWith('pack5:'));return[r.slice(0,3).join(','),r]}));const planes=veilreachSideFrustum(veilreachProductionVP(camera)),required=new Set(),projected=new Set();for(const row of anchors.values()){const at=row.slice(0,3),d=at.map((v,i)=>v+.5-camera.eye[i]),distance=Math.hypot(...d);if(distance>PACK5_DRAW_DISTANCE||veilreachOutsideSideFrustum(planes,[...at,...at.map(v=>v+1)]))continue;projected.add(key(row));for(const y of [.25,.5,.75]){const dir=[at[0]+.5-camera.eye[0],at[1]+y-camera.eye[1],at[2]+.5-camera.eye[2]],limit=Math.hypot(...dir)+.35,base=raycast(world,camera.eye,dir,limit,{includeNaturalPack2Water:true}),hit=world.pack5Layer?.raycast(camera.eye,dir,base?.distance??limit),anchor=hit&&anchors.get(hit.cell.join());if(anchor)required.add(key(anchor));}}return{projected:[...projected].sort(),required:[...required].sort()};}

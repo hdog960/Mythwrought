@@ -1,0 +1,245 @@
+{
+  "id": "r1:tavern:desert:small:002",
+  "sourceVersion": "ed2cb34291f7a897a16f0deb29a16d0669d4fb7c6c55b8d0a84930608f108540",
+  "scope": {
+    "site": "civ:surface-v1:937901:2:0",
+    "seed": 937901,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "identity": {
+    "plot": {
+      "canonicalId": "r1:tavern:desert:small:002",
+      "sourceVersion": "ed2cb34291f7a897a16f0deb29a16d0669d4fb7c6c55b8d0a84930608f108540",
+      "origin": [
+        1840,
+        10,
+        291
+      ],
+      "turns": 0
+    },
+    "viewport": {
+      "width": 1252,
+      "height": 595
+    },
+    "manifestSha256": "002051a84b59842bef6dfb36a48c801c30d29a366c5ece47c2008106e7eb313c",
+    "pairSha256": "298ecb7df85ffcbee457c906c226e47c2437df834e08606684f30747e16a6a74",
+    "nativeSha256": "2d4ac39376c7387a00af9d7c48902ac59b02cb7fb233ffb91d1cdbd55c5e4f2b"
+  },
+  "rowsSha256": "0ab9caf5d361099e8f8a9876563be0547f54a430c2a720ec53607e9b31133059",
+  "rowsCount": 4545,
+  "plan": {
+    "aspect": 2.104201680672269,
+    "compositionPolicy": "whole-shell-margin-v1",
+    "coverageMode": "strict",
+    "owners": [
+      "115,18",
+      "115,19",
+      "115,20",
+      "116,18",
+      "116,19",
+      "116,20",
+      "117,18",
+      "117,19"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "complementary@1843,11,329",
+        "seat": [
+          1843,
+          11,
+          329
+        ],
+        "target": [
+          1856.5,
+          14.5,
+          306.5
+        ],
+        "countable": [
+          "115,18",
+          "115,19",
+          "115,20",
+          "116,18",
+          "116,19",
+          "116,20",
+          "117,18",
+          "117,19"
+        ],
+        "visible": [
+          "115,18",
+          "115,19",
+          "115,20",
+          "116,18",
+          "116,19",
+          "116,20",
+          "117,18",
+          "117,19"
+        ],
+        "ineligible": [],
+        "sight": {
+          "hits": 34,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 34,
+          "ratio": 1,
+          "occupancy": 0.4002576703534835,
+          "bounds": [
+            -0.6979469487888619,
+            0.5306559913388471,
+            -0.5038028061821512,
+            0.7993282780129689
+          ],
+          "behind": 0
+        },
+        "gap": 4,
+        "angle": 8,
+        "compositionEnvelope": {
+          "bounds": [
+            -0.796257139294703,
+            0.5651549749663365,
+            -0.6580559419426536,
+            0.9824550226919684
+          ],
+          "behind": 0,
+          "corners": 36360
+        }
+      },
+      {
+        "label": "complementary@1885,10,306",
+        "seat": [
+          1885,
+          10,
+          306
+        ],
+        "target": [
+          1856.5,
+          14.5,
+          306.5
+        ],
+        "countable": [
+          "115,18",
+          "115,19",
+          "115,20",
+          "116,18",
+          "116,19",
+          "116,20",
+          "117,18",
+          "117,19"
+        ],
+        "visible": [
+          "115,18",
+          "115,19",
+          "115,20",
+          "116,18",
+          "116,19",
+          "116,20",
+          "117,18",
+          "117,19"
+        ],
+        "ineligible": [],
+        "sight": {
+          "hits": 26,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 26,
+          "ratio": 1,
+          "occupancy": 0.2487153351981512,
+          "bounds": [
+            -0.45047131537905727,
+            0.7649355318195057,
+            -0.2538632270463111,
+            0.5646785995738844
+          ],
+          "behind": 0
+        },
+        "gap": 6,
+        "angle": 0,
+        "compositionEnvelope": {
+          "bounds": [
+            -0.47749811726775915,
+            0.8257022889083037,
+            -0.31529831126682967,
+            0.6410068942912437
+          ],
+          "behind": 0,
+          "corners": 36360
+        }
+      }
+    ],
+    "complementaryShellFraming": [
+      {
+        "label": "complementary@1843,11,329",
+        "sight": {
+          "hits": 34,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 34,
+          "ratio": 1,
+          "occupancy": 0.4002576703534835,
+          "bounds": [
+            -0.6979469487888619,
+            0.5306559913388471,
+            -0.5038028061821512,
+            0.7993282780129689
+          ],
+          "behind": 0
+        }
+      },
+      {
+        "label": "complementary@1885,10,306",
+        "sight": {
+          "hits": 26,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 26,
+          "ratio": 1,
+          "occupancy": 0.2487153351981512,
+          "bounds": [
+            -0.45047131537905727,
+            0.7649355318195057,
+            -0.2538632270463111,
+            0.5646785995738844
+          ],
+          "behind": 0
+        }
+      }
+    ]
+  },
+  "checks": [
+    {
+      "seat": [
+        1843,
+        11,
+        329
+      ],
+      "legal": true,
+      "minimumHitDistance": 10.093740634670578,
+      "hitOwners": [
+        "115,19",
+        "115,20",
+        "116,20"
+      ],
+      "safe": true
+    },
+    {
+      "seat": [
+        1885,
+        10,
+        306
+      ],
+      "legal": true,
+      "minimumHitDistance": 13.081421941058242,
+      "hitOwners": [
+        "116,19",
+        "117,18",
+        "117,19"
+      ],
+      "safe": true
+    }
+  ],
+  "ready": true,
+  "elapsedMs": 29415.655300000002,
+  "candidateOnly": true,
+  "authority": false,
+  "admitted": false
+}

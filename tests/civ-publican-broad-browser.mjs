@@ -30,6 +30,7 @@ import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
 import { assertPrestigeQualificationLaunch, armPrestigeQualification, verifyPrestigeQualification, recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 import { bindPublicanBroad,capturePublicanBroad } from './helpers/civ-publican-exact-broad.mjs';
+import { waitPublicanColdPack5 } from './helpers/civ-publican-cold-pack5.mjs';
 import { waitColdAuthoritativeHealth } from '../tools/civilization/cold-authoritative-health.mjs';
 const [nativeFile, pairFile, seal, out, mode, ...extra] = process.argv.slice(2);
 assert.ok(nativeFile && pairFile && /^[a-f0-9]{64}$/.test(seal ?? '') && out && !extra.length &&
@@ -561,7 +562,8 @@ try {
   const visitor = await customer(), recovered = await publican(report.warm.completedCycles, 420000);
   assert.equal(await readOrdinaryServiceLedger(page, scope), ledger, 'Reopening must not change a paid ledger');
   await facePublican();
-  await capture('cold-counter.png');
+  const coldMaterial=await waitPublicanColdPack5(page,{paving,stage:final,seat:counter,seed:scope.seed,scope,reportPath:file('cold-pack5-readiness.json'),writeFile,health:()=>waitColdAuthoritativeHealth(page,{seed:scope.seed,timeoutMs:15000}),capture:async()=>{await capture('cold-counter.png');return report.screenshots['cold-counter.png'];}});
+  if(coldMaterial)report.coldPack5Readiness=coldMaterial;else await capture('cold-counter.png');
   const graphics = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
   assert.deepEqual([graphics.glError, graphics.contextLost, report.errors], [0, false, []]);
   report.cold = { origin: 'ECONNREFUSED', fromServiceWorker: true, ledgerSha256: sha(coldLedger), workdaySha256: sha(coldWorkday), exactOwners: true,
