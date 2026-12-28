@@ -269,13 +269,14 @@ export class VoxelWorld{
     return world;
   }
 }
-export function meshChunk(world,cx,cz,upperSection=0,readBlock=(x,y,z)=>world.get(x,y,z)){
-  const mesh=prepareChunkMesh(world,cx,cz,upperSection,readBlock);
+export function meshChunk(world,cx,cz,upperSection=0,readBlock=(x,y,z)=>world.get(x,y,z),includeCell=null){
+  const mesh=prepareChunkMesh(world,cx,cz,upperSection,readBlock,includeCell);
   let step;
   do{step=mesh.next();}while(!step.done);
   return step.value;
 }
-export function* prepareChunkMesh(world,cx,cz,upperSection=0,readBlock=(x,y,z)=>world.get(x,y,z)){
+export function* prepareChunkMesh(world,cx,cz,upperSection=0,readBlock=(x,y,z)=>world.get(x,y,z),includeCell=null){
+  if(includeCell!==null&&typeof includeCell!=='function')throw TypeError('Invalid mesh-owned cell predicate');
   if(!Number.isSafeInteger(upperSection)||upperSection<0||upperSection>15)throw Error('Invalid upper mesh section');
   const bounds=upperSection?runtimeSectionBounds(upperSection):{minY:LEGACY_WORLD_MIN_Y,maxY:WORLD_MAX_Y};
   // A face check repeatedly visits the same neighboring voxel (often six
@@ -397,6 +398,7 @@ export function* prepareChunkMesh(world,cx,cz,upperSection=0,readBlock=(x,y,z)=>
     if(upperSection)yield upperPages.pageCount*UPPER_PAGE_BYTES+cells.byteLength;
     for(let z=cz*CHUNK_SIZE;z<(cz+1)*CHUNK_SIZE;z++)
       for(let y=bounds.minY;y<=bounds.maxY;y++){
+        if(includeCell&&!includeCell(x,y,z))continue;
         const id=blockAt(x,y,z);
         if(id===BLOCK.AIR)continue;
         if(isPack2LiveId(id)){

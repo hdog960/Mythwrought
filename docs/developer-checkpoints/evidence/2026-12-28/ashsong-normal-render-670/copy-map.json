@@ -1,0 +1,740 @@
+{
+  "schema": "ashsong-670-normal-overlay-owner-copy-map.v1",
+  "head": "805fe4e2ab4e04852952e4494341c46b9f0e257b",
+  "sourceVersion": "fd77cc595023a6f8b5a1e05dbbffe4cb40bdcc0945adb76b60c5678395ffa57a",
+  "id": "r4:arcane-academy:desert:small:01",
+  "pairSha256": "a71d2c923747277d99cd4f365b0ba3902d78f6cf6492a567836d0a2892ee6bfd",
+  "site": "civ:surface-v1:937901:-3:-2",
+  "normalActual": true,
+  "privatePreview": false,
+  "actualReportSha256": "e26d646710a2ee58cdb37d65f02e5c0a306e90a284337c8d5b6a468afedc6e56",
+  "runtime": [
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/stage2/src/main.mjs",
+      "to": "src/main.mjs",
+      "sha256": "c33e8584c68e9f88b691636378e0aa0f3f98a01446513704589c06552efc5bf9"
+    },
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/stage2/src/voxel.mjs",
+      "to": "src/voxel.mjs",
+      "sha256": "9a8e2c2989b595b484b72bd92dcf555888858e31baacd8cb39f4c643f96c12e7"
+    },
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/stage2/src/civilization/admitted-institution-stream-priority.mjs",
+      "to": "src/civilization/admitted-institution-stream-priority.mjs",
+      "sha256": "edb721c5af9e678d13244cd7eb3ffa2ab84a370df1d8d7caf1dd94ac10b2e930"
+    },
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/stage2/src/civilization/source-only-overlay-packets.mjs",
+      "to": "src/civilization/source-only-overlay-packets.mjs",
+      "sha256": "7bb9f4570d94cace324af944476ca72719c8460babb13ff334fdbec3a1ef8e4a"
+    },
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/stage2/src/civilization/atomic-source-overlay-renderer.mjs",
+      "to": "src/civilization/atomic-source-overlay-renderer.mjs",
+      "sha256": "4bc97a1ce2c4fe6ee6289d7ca4a1c4111e5a944a305295bd66c2239c6d21b4d0"
+    }
+  ],
+  "shell": {
+    "append": [
+      "./src/civilization/admitted-institution-stream-priority.mjs",
+      "./src/civilization/source-only-overlay-packets.mjs",
+      "./src/civilization/atomic-source-overlay-renderer.mjs"
+    ],
+    "worker": "sw-m5.js SOURCE_ASSETS literal list",
+    "regenerate": "scripts/ci/build-stage-cache-manifest.mjs --update generated code (run script without --check, cwd new normal staged root); rebuild normal release pins/index/import-map/app updater/recovery then --check",
+    "doNotCopyPrivate": [
+      "index.html",
+      "sw-m5.js",
+      "sw-nonblock-stage.js",
+      "src/app-update.mjs",
+      "recover.html",
+      "nonblock-stage-assets.json"
+    ]
+  },
+  "rawEvidence": [
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/actual-q1366/actual-visual-report.json",
+      "name": "actual-visual-report.json",
+      "sha256": "e26d646710a2ee58cdb37d65f02e5c0a306e90a284337c8d5b6a468afedc6e56",
+      "bytes": 243465
+    },
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/actual-q1366/cold-audit.json",
+      "name": "cold-audit.json",
+      "sha256": "fb43fb4a9ff1170b186d1af4f31f467482ecf89ee08ea82a46dc31cf478d4150",
+      "bytes": 1337
+    },
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/actual-q1366/cold-corrected.json",
+      "name": "cold-corrected.json",
+      "sha256": "41ea06890e7b56a80ee7a243febf1b507c45992deaaaaa1fd79e21fee3b64b3c",
+      "bytes": 64179
+    },
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/actual-q1366/cold-health-after.json",
+      "name": "cold-health-after.json",
+      "sha256": "63c5e0f86ae8dd339844205f87dc9fb335a0dce2fe37c6783c512a2a7264bc5a",
+      "bytes": 1918
+    },
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/actual-q1366/cold-health-before.json",
+      "name": "cold-health-before.json",
+      "sha256": "55b9d598ef2a04a67bb37ef3bc809254ea6953104b67d9fccaeee7895dcb3483",
+      "bytes": 3082
+    },
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/actual-q1366/cold-normal-corrected.png",
+      "name": "cold-normal-corrected.png",
+      "sha256": "67b430ec97537525fffab8f4fde5b43d1c6ec4d383b41c77bac4f10233a71099",
+      "bytes": 1220935
+    },
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/actual-q1366/cold-normal-observed.json",
+      "name": "cold-normal-observed.json",
+      "sha256": "a2dc5bfab4ff110b03fda8e9d0009dafc36810fc03460f31f27eb6a7a75b210f",
+      "bytes": 154420
+    },
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/actual-q1366/warm-corrected.json",
+      "name": "warm-corrected.json",
+      "sha256": "aaa31b65e968fd7db6e8f2daebf98dd8fecafade60d8908525d377d8fd413349",
+      "bytes": 78269
+    },
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/actual-q1366/warm-health-after.json",
+      "name": "warm-health-after.json",
+      "sha256": "4afbc6e171923a04d1e94e1d46cf83bb2fd0033642b17a0997fb153ca99af6f8",
+      "bytes": 1920
+    },
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/actual-q1366/warm-health-before.json",
+      "name": "warm-health-before.json",
+      "sha256": "4a1f42f37a264e71f640d7d4f2407c31a16966e68fd0ff6a9ed5a6b7862efc8a",
+      "bytes": 4247
+    },
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/actual-q1366/warm-normal-corrected.png",
+      "name": "warm-normal-corrected.png",
+      "sha256": "8bf0bfefb14c3debf4cadf2fa89ecbd4d755ff10bc8a1e3f5ba4d73cfbd42708",
+      "bytes": 1267948
+    },
+    {
+      "from": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/actual-q1366/warm-normal-observed.json",
+      "name": "warm-normal-observed.json",
+      "sha256": "0519f5472173a5a3673099be8134f32afe0a7681dc1a02497d45b16effa9d70c",
+      "bytes": 151737
+    }
+  ],
+  "privateDiagnostic": {
+    "runner": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/stage2/tests/civ-ashsong-B-normal-render-only.mjs",
+    "runnerSha256": "53c0ee60445ed599b565138bd0f30d97023348c849856fb362c39b80be0c935a",
+    "stageReceipt": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/stage-receipt.json",
+    "rootDry": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/root-dry-q1366.json",
+    "rootGo": "D:/Ashsong-B-visual-1363-DOT/normal-stream-candidate/upper-wired/ROOT-GO-q1366.json",
+    "stageReceiptSha256": "dcd0c11e78062e19b2210ec7892c46aa7c2edaf414d33ac261cfa6408c9ec481",
+    "rootDrySha256": "6bb5b89b7ea70e6c7566f2cad59e1eb6a1ba407730b87324d2f974bc843bf0c3",
+    "rootGoSha256": "cd25bbcada5e6329beea286feed548e4e3c50615e6f3647b2989e37dccf615da"
+  },
+  "summary": [
+    {
+      "side": "warm",
+      "pose": {
+        "x": -1902.5,
+        "z": -1170.5,
+        "feet": 12.001601743,
+        "onGround": true,
+        "creative": false,
+        "seed": 937901
+      },
+      "stockWanted": [
+        "-119,-74",
+        "-119,-75",
+        "-120,-74",
+        "-118,-74",
+        "-119,-73",
+        "-120,-75",
+        "-118,-75",
+        "-120,-73",
+        "-118,-73",
+        "sky:-119,-73,0",
+        "sky:-120,-73,0",
+        "sky:-119,-72,0",
+        "sky:-120,-72,0",
+        "sky:-118,-72,0",
+        "-119,-76",
+        "-121,-74",
+        "-117,-74",
+        "-119,-72",
+        "-120,-76",
+        "-121,-73",
+        "-117,-73",
+        "-120,-72",
+        "-118,-72",
+        "-121,-72",
+        "-117,-72"
+      ],
+      "stockResident": [
+        "-119,-74",
+        "-119,-75",
+        "-120,-74",
+        "-118,-74",
+        "-119,-73",
+        "-120,-75",
+        "-118,-75",
+        "-120,-73",
+        "-118,-73",
+        "-119,-76",
+        "-121,-74",
+        "-117,-74",
+        "-119,-72",
+        "-120,-76",
+        "-121,-73",
+        "-117,-73",
+        "-120,-72",
+        "-118,-72",
+        "-121,-72",
+        "-117,-72",
+        "sky:-119,-73,0",
+        "sky:-120,-73,0",
+        "sky:-119,-72,0",
+        "sky:-120,-72,0",
+        "sky:-118,-72,0"
+      ],
+      "normalDrawn": [
+        "-119,-74",
+        "-120,-74",
+        "-118,-74",
+        "-119,-73",
+        "-120,-73",
+        "-118,-73",
+        "-119,-72",
+        "-121,-73",
+        "-117,-73",
+        "-120,-72",
+        "-118,-72",
+        "-121,-72",
+        "-117,-72",
+        "sky:-119,-73,0",
+        "sky:-120,-73,0",
+        "sky:-119,-72,0",
+        "sky:-120,-72,0",
+        "sky:-118,-72,0"
+      ],
+      "overlayOwners": [
+        "-118,-71",
+        "-119,-71",
+        "-120,-71",
+        "-121,-71",
+        "-118,-70",
+        "-120,-70",
+        "-119,-70",
+        "-121,-70",
+        "sky:-120,-71,0",
+        "sky:-118,-71,0"
+      ],
+      "overlayBytes": 1089072,
+      "upperBytes": 9072,
+      "upperStockBytes": 18144,
+      "measuredResident": [
+        {
+          "key": "-119,-74",
+          "section": 0,
+          "bytes": 270216
+        },
+        {
+          "key": "-119,-75",
+          "section": 0,
+          "bytes": 87264
+        },
+        {
+          "key": "-120,-74",
+          "section": 0,
+          "bytes": 188568
+        },
+        {
+          "key": "-118,-74",
+          "section": 0,
+          "bytes": 143208
+        },
+        {
+          "key": "-119,-73",
+          "section": 0,
+          "bytes": 216216
+        },
+        {
+          "key": "-120,-75",
+          "section": 0,
+          "bytes": 70416
+        },
+        {
+          "key": "-118,-75",
+          "section": 0,
+          "bytes": 98064
+        },
+        {
+          "key": "-120,-73",
+          "section": 0,
+          "bytes": 284688
+        },
+        {
+          "key": "-118,-73",
+          "section": 0,
+          "bytes": 167400
+        },
+        {
+          "key": "-119,-76",
+          "section": 0,
+          "bytes": 80136
+        },
+        {
+          "key": "-121,-74",
+          "section": 0,
+          "bytes": 67392
+        },
+        {
+          "key": "-117,-74",
+          "section": 0,
+          "bytes": 71928
+        },
+        {
+          "key": "-119,-72",
+          "section": 0,
+          "bytes": 184680
+        },
+        {
+          "key": "-120,-76",
+          "section": 0,
+          "bytes": 150336
+        },
+        {
+          "key": "-121,-73",
+          "section": 0,
+          "bytes": 148608
+        },
+        {
+          "key": "-117,-73",
+          "section": 0,
+          "bytes": 79488
+        },
+        {
+          "key": "-120,-72",
+          "section": 0,
+          "bytes": 247536
+        },
+        {
+          "key": "-118,-72",
+          "section": 0,
+          "bytes": 296784
+        },
+        {
+          "key": "-121,-72",
+          "section": 0,
+          "bytes": 237816
+        },
+        {
+          "key": "-117,-72",
+          "section": 0,
+          "bytes": 86616
+        },
+        {
+          "key": "sky:-119,-73,0",
+          "section": 1,
+          "bytes": 4536
+        },
+        {
+          "key": "sky:-120,-73,0",
+          "section": 1,
+          "bytes": 2808
+        },
+        {
+          "key": "sky:-119,-72,0",
+          "section": 1,
+          "bytes": 4536
+        },
+        {
+          "key": "sky:-120,-72,0",
+          "section": 1,
+          "bytes": 1728
+        },
+        {
+          "key": "sky:-118,-72,0",
+          "section": 1,
+          "bytes": 4536
+        }
+      ],
+      "measuredPackets": [
+        {
+          "ownerKey": "-121,-71",
+          "section": 0,
+          "bytes": 159192,
+          "sourceCellCount": 515
+        },
+        {
+          "ownerKey": "-120,-71",
+          "section": 0,
+          "bytes": 175608,
+          "sourceCellCount": 847
+        },
+        {
+          "ownerKey": "-119,-71",
+          "section": 0,
+          "bytes": 244080,
+          "sourceCellCount": 852
+        },
+        {
+          "ownerKey": "-118,-71",
+          "section": 0,
+          "bytes": 250992,
+          "sourceCellCount": 923
+        },
+        {
+          "ownerKey": "-121,-70",
+          "section": 0,
+          "bytes": 28728,
+          "sourceCellCount": 56
+        },
+        {
+          "ownerKey": "-120,-70",
+          "section": 0,
+          "bytes": 69120,
+          "sourceCellCount": 128
+        },
+        {
+          "ownerKey": "-119,-70",
+          "section": 0,
+          "bytes": 50328,
+          "sourceCellCount": 124
+        },
+        {
+          "ownerKey": "-118,-70",
+          "section": 0,
+          "bytes": 101952,
+          "sourceCellCount": 234
+        },
+        {
+          "ownerKey": "sky:-120,-71,0",
+          "section": 1,
+          "bytes": 4536,
+          "sourceCellCount": 9
+        },
+        {
+          "ownerKey": "sky:-118,-71,0",
+          "section": 1,
+          "bytes": 4536,
+          "sourceCellCount": 9
+        }
+      ],
+      "groups": [
+        {
+          "key": "-118,-72",
+          "section": 0,
+          "baseBytes": 296784,
+          "bytes": 1376784,
+          "cap": 1572864,
+          "owners": [
+            "-118,-71",
+            "-119,-71",
+            "-120,-71",
+            "-121,-71",
+            "-118,-70",
+            "-120,-70",
+            "-119,-70",
+            "-121,-70"
+          ]
+        },
+        {
+          "key": "sky:-119,-73,0",
+          "section": 1,
+          "baseBytes": 4536,
+          "bytes": 13608,
+          "cap": 884736,
+          "owners": [
+            "sky:-120,-71,0",
+            "sky:-118,-71,0"
+          ]
+        }
+      ],
+      "required": [
+        "-119,-71",
+        "-118,-70",
+        "-119,-70",
+        "-120,-71",
+        "-120,-70"
+      ],
+      "pixelSamples": 18,
+      "minPixelDelta": 57.04384278780664,
+      "actualPngSha": "8bf0bfefb14c3debf4cadf2fa89ecbd4d755ff10bc8a1e3f5ba4d73cfbd42708"
+    },
+    {
+      "side": "cold",
+      "pose": {
+        "x": -1917.5,
+        "z": -1152.5,
+        "feet": 12.001601743,
+        "onGround": true,
+        "creative": false,
+        "seed": 937901
+      },
+      "stockWanted": [
+        "-120,-73",
+        "-120,-74",
+        "-121,-73",
+        "-119,-73",
+        "-120,-72",
+        "-121,-74",
+        "-119,-74",
+        "-121,-72",
+        "-119,-72",
+        "sky:-120,-73,0",
+        "sky:-120,-72,0",
+        "sky:-119,-73,0",
+        "sky:-119,-72,0",
+        "sky:-120,-71,0",
+        "sky:-118,-72,0",
+        "sky:-118,-71,0",
+        "-120,-75",
+        "-122,-73",
+        "-118,-73",
+        "-120,-71",
+        "-118,-74",
+        "-118,-72",
+        "-121,-71",
+        "-119,-71",
+        "-118,-71"
+      ],
+      "stockResident": [
+        "-120,-73",
+        "-120,-74",
+        "-121,-73",
+        "-119,-73",
+        "-120,-72",
+        "-121,-74",
+        "-119,-74",
+        "-121,-72",
+        "-119,-72",
+        "-120,-75",
+        "-122,-73",
+        "-118,-73",
+        "-120,-71",
+        "-118,-74",
+        "-118,-72",
+        "-121,-71",
+        "-119,-71",
+        "-118,-71",
+        "sky:-120,-73,0",
+        "sky:-119,-73,0",
+        "sky:-120,-72,0",
+        "sky:-119,-72,0",
+        "sky:-120,-71,0",
+        "sky:-118,-72,0",
+        "sky:-118,-71,0"
+      ],
+      "normalDrawn": [
+        "-120,-73",
+        "-120,-74",
+        "-121,-73",
+        "-119,-73",
+        "-120,-72",
+        "-119,-74",
+        "-121,-72",
+        "-119,-72",
+        "-118,-73",
+        "-120,-71",
+        "-118,-74",
+        "-118,-72",
+        "-119,-71",
+        "-118,-71",
+        "sky:-119,-73,0",
+        "sky:-119,-72,0",
+        "sky:-120,-71,0",
+        "sky:-118,-72,0",
+        "sky:-118,-71,0"
+      ],
+      "overlayOwners": [
+        "-118,-70",
+        "-120,-70",
+        "-119,-70",
+        "-121,-70"
+      ],
+      "overlayBytes": 250128,
+      "upperBytes": 0,
+      "upperStockBytes": 27216,
+      "measuredResident": [
+        {
+          "key": "-120,-73",
+          "section": 0,
+          "bytes": 284688
+        },
+        {
+          "key": "-120,-74",
+          "section": 0,
+          "bytes": 188568
+        },
+        {
+          "key": "-121,-73",
+          "section": 0,
+          "bytes": 148608
+        },
+        {
+          "key": "-119,-73",
+          "section": 0,
+          "bytes": 216216
+        },
+        {
+          "key": "-120,-72",
+          "section": 0,
+          "bytes": 247536
+        },
+        {
+          "key": "-121,-74",
+          "section": 0,
+          "bytes": 67392
+        },
+        {
+          "key": "-119,-74",
+          "section": 0,
+          "bytes": 270216
+        },
+        {
+          "key": "-121,-72",
+          "section": 0,
+          "bytes": 237816
+        },
+        {
+          "key": "-119,-72",
+          "section": 0,
+          "bytes": 184680
+        },
+        {
+          "key": "-120,-75",
+          "section": 0,
+          "bytes": 70416
+        },
+        {
+          "key": "-122,-73",
+          "section": 0,
+          "bytes": 75168
+        },
+        {
+          "key": "-118,-73",
+          "section": 0,
+          "bytes": 167400
+        },
+        {
+          "key": "-120,-71",
+          "section": 0,
+          "bytes": 175824
+        },
+        {
+          "key": "-118,-74",
+          "section": 0,
+          "bytes": 143208
+        },
+        {
+          "key": "-118,-72",
+          "section": 0,
+          "bytes": 296784
+        },
+        {
+          "key": "-121,-71",
+          "section": 0,
+          "bytes": 207792
+        },
+        {
+          "key": "-119,-71",
+          "section": 0,
+          "bytes": 302400
+        },
+        {
+          "key": "-118,-71",
+          "section": 0,
+          "bytes": 370440
+        },
+        {
+          "key": "sky:-120,-73,0",
+          "section": 1,
+          "bytes": 2808
+        },
+        {
+          "key": "sky:-119,-73,0",
+          "section": 1,
+          "bytes": 4536
+        },
+        {
+          "key": "sky:-120,-72,0",
+          "section": 1,
+          "bytes": 1728
+        },
+        {
+          "key": "sky:-119,-72,0",
+          "section": 1,
+          "bytes": 4536
+        },
+        {
+          "key": "sky:-120,-71,0",
+          "section": 1,
+          "bytes": 4536
+        },
+        {
+          "key": "sky:-118,-72,0",
+          "section": 1,
+          "bytes": 4536
+        },
+        {
+          "key": "sky:-118,-71,0",
+          "section": 1,
+          "bytes": 4536
+        }
+      ],
+      "measuredPackets": [
+        {
+          "ownerKey": "-121,-70",
+          "section": 0,
+          "bytes": 28728,
+          "sourceCellCount": 56
+        },
+        {
+          "ownerKey": "-120,-70",
+          "section": 0,
+          "bytes": 69120,
+          "sourceCellCount": 128
+        },
+        {
+          "ownerKey": "-119,-70",
+          "section": 0,
+          "bytes": 50328,
+          "sourceCellCount": 124
+        },
+        {
+          "ownerKey": "-118,-70",
+          "section": 0,
+          "bytes": 101952,
+          "sourceCellCount": 234
+        }
+      ],
+      "groups": [
+        {
+          "key": "-118,-71",
+          "section": 0,
+          "baseBytes": 370440,
+          "bytes": 620568,
+          "cap": 1572864,
+          "owners": [
+            "-118,-70",
+            "-120,-70",
+            "-119,-70",
+            "-121,-70"
+          ]
+        }
+      ],
+      "required": [
+        "-119,-70",
+        "-120,-70"
+      ],
+      "pixelSamples": 16,
+      "minPixelDelta": 176.13063333787227,
+      "actualPngSha": "67b430ec97537525fffab8f4fde5b43d1c6ec4d383b41c77bac4f10233a71099"
+    }
+  ]
+}

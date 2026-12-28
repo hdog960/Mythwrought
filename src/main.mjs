@@ -60,6 +60,8 @@ import {settlementClassForSite,settlementLandmarkId} from './civilization/settle
 import {enableOrdinarySettlementSlot, readOrdinarySettlementIndex, describeOrdinarySettlementLocation,
   storeOrdinarySettlementLocation, verifyOrdinarySettlementLocation, recoverOrdinarySettlementPlacement} from './civilization/ordinary-settlement-index.mjs';
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeSectionBounds,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
+import {openAdmittedInstitutionStream,admittedGroundOverlayContext} from './civilization/admitted-institution-stream-priority.mjs';
+import {createAtomicSourceOverlayRenderer} from './civilization/atomic-source-overlay-renderer.mjs';
 import {planHeightStream,surfaceTurnExchange,surfaceGroundTurnExchange,surfaceGroundPrioritySignature,surfaceVisiblePrioritySignature,pickVisibleAuthoredUpperQueue} from './world-height-stream.mjs';
 import {UPPER_GPU_OWNERS,SURFACE_CONSTRUCTION_GPU_OWNERS,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder,terrainGpuChunkBytes,hasSharedGroundStyleIndex} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
@@ -1305,6 +1307,22 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   let ordinaryStock=[],ordinaryShelters=[],ordinaryWallGates=[],ordinarySurvey=null,ordinaryDeferred=null,ordinaryCatalog=null,ordinaryProbe=0,ordinarySurveyStarts=0;
   const reviewedUpperOwnerGrants=new WeakMap();
+  const institutionStreamGrants=new WeakMap();
+  const institutionOverlay=createAtomicSourceOverlayRenderer(gl);
+  let institutionOverlayContext=null,institutionOverlaySignature=null,institutionOverlayGrant=null,institutionOverlayStatus={reason:"inactive"},institutionOverlayDrawn=[],institutionOverlayFaults=[];
+  function clearInstitutionOverlay(){institutionOverlay.clear();institutionOverlayContext=null;institutionOverlaySignature=null;institutionOverlayGrant=null;institutionOverlayStatus={reason:"inactive"};}
+  function updateInstitutionOverlay(){
+    institutionOverlayDrawn=[];institutionOverlayFaults=[];
+    const options={wanted,chunks,extras:nearbyIslandTerrain.entries,pending,disabled:wholePreview||nativeDimension||g2Active()||graphicsLost||storageReadOnly};
+    const possible=[...(institutionStreamGrants.get(world)?.values()??[])].map(grant=>admittedGroundOverlayContext(grant,world,player,options)).filter(Boolean);
+    if(possible.length!==1){clearInstitutionOverlay();return;}
+    const state=possible[0];institutionOverlayContext=state.ctx;
+    const signature=[...wanted].sort().map(k=>k+":"+terrainGpuChunkBytes(chunks.get(k)??{count:0,waterCount:0})).join(";");
+    if(!institutionOverlay.reconcile(state.ctx)||institutionOverlayGrant!==state.ctx.grant||institutionOverlaySignature!==signature){
+      institutionOverlay.clear();institutionOverlayGrant=state.ctx.grant;institutionOverlaySignature=signature;
+      try{const plan=state.materialize();institutionOverlayStatus=plan.plan?{...institutionOverlay.commit(plan.plan,state.ctx),stockMissingUpper:plan.missingUpper,capacityWitness:plan.capacityWitness}:plan;}catch(error){institutionOverlayStatus={reason:String(error.message??error)};}
+    }
+  }
   let ordinaryWorld=null,ordinaryEnabled=false,ordinaryLocations=new Map(),ordinaryRefusals=new Set(),ordinaryLastPlacement=null;
   function readOrdinaryProduction() {
     ordinaryCatalog??=import('./civilization/ordinary-desert-production.mjs')
@@ -1542,6 +1560,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
               }
               const verified=await verifyOrdinarySettlementLocation(rawDatabase,location,current,async()=>(await readOrdinaryProduction()).catalog);
               if(verified){
+                try{const grant=await openAdmittedInstitutionStream({indexedDB:rawDatabase,world:ownerWorld,location,isCurrent:current,readCatalog:async()=>(await readOrdinaryProduction()).catalog});if(grant&&current()){const map=institutionStreamGrants.get(ownerWorld)??new Map();map.set(location.scope.site,grant);institutionStreamGrants.set(ownerWorld,map);}}catch{/* no normal admitted source grant */}
                 try{
                   const assets=await readReviewedUpperOwnerAssets(location.scope);
                   const grant=assets&&await openReviewedSettlementUpperAllowance({...assets,world:ownerWorld,
@@ -5645,6 +5664,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   function deleteChunkBuffers(chunk){
     if(!chunk)return;
+    if(institutionOverlay.status().hosts.some(k=>chunks.get(k)===chunk))clearInstitutionOverlay();
     if(chunk.buffer){if(traceMeasure)traceMeasure('glDeleteRetiredBuffer',()=>gl.deleteBuffer(chunk.buffer));else gl.deleteBuffer(chunk.buffer);}
     if(chunk.waterBuffer){if(traceMeasure)traceMeasure('glDeleteRetiredBuffer',()=>gl.deleteBuffer(chunk.waterBuffer));else gl.deleteBuffer(chunk.waterBuffer);}
     if(chunk.indexBuffer){if(traceMeasure)traceMeasure('glDeleteRetiredBuffer',()=>gl.deleteBuffer(chunk.indexBuffer));else gl.deleteBuffer(chunk.indexBuffer);}
@@ -5758,6 +5778,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function publishEditedChunkBatchOriginal(batch){
     if(gl.isContextLost())throw Error('Graphics context lost before edit mesh staging');
     if(wholePreview)throw Error('Visual-only preview cannot mutate mesh through replacement path');
+    clearInstitutionOverlay();
     const admission=admitUpperGpuBatch(chunks,batch,effectiveUpperOwnerCapacity(),{sourceAuthored:key=>upperOccupancy(world,key,{natural:false})});
     nearbyIslandTerrain.fit(admission.bytes);
     const owner=world;
@@ -6563,6 +6584,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       pickVisibleAuthoredUpperQueue(world,queue,priorityPlanes,player,wanted,bodyKeys,key=>gpuRetry.ready(key,now));
     if(next&&meshCadence.ready()){
       const [k,[x,z,section]]=next;
+      if(institutionOverlay.groupBytes(k))clearInstitutionOverlay();
       const begin=performance.now();
       try{
         if(section>0)nearbyIslandTerrain.reserveStaging(2*UPPER_SECTION_BYTES);
@@ -7152,6 +7174,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           gl.useProgram(terrainPass);
         }
       };
+      updateInstitutionOverlay();
+      canvas.dataset.upperGpuBytes=String(upperStats.bytes+institutionOverlay.status().upperBytes);
+      canvas.dataset.admittedInstitutionOverlayBytes=String(institutionOverlay.status().bytes);
       const civDrawKeys=civVisualWitnessEnabled?new Set():null;
       for(const [key,c] of chunks){
         const styled=c.styledOpaque,primary=Boolean(c.buffer&&c.count||styled),packed=c.packedOpaque,instanced=c.instancedRoof,brick=c.brickRoof;
@@ -7183,6 +7208,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           groundCulledVertices+=styled?.vertexCount??c.count;
         }
       }
+      if(institutionOverlayContext)institutionOverlay.drawOpaque(institutionOverlayContext,(buffer,count,host,owners)=>{drawTerrainBuffer(buffer,count);const error=civDrawKeys?gl.getError():gl.NO_ERROR;if(error===gl.NO_ERROR&&!gl.isContextLost())institutionOverlayDrawn.push(...owners);else institutionOverlayFaults.push({phase:"opaque",host,error});});
       for(const [key,c] of nearbyIslandTerrain.entries){
         if(chunks.has(key))continue;
         const part=c.opaque;
@@ -7212,7 +7238,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(c.water)visibleIslandExtras.push({x:c.x,z:c.z,section:c.section,
           waterBuffer:c.water.buffer,waterCount:c.water.count,waterVisualBounds:c.water.bounds,indexedWater:c.water});
       }
-      if(civDrawKeys)civVisualWitnessFrame={frame,camera:veilreachCamera,pose:{x:player.x,z:player.z,feet:player.feet,onGround:player.onGround,creative:g2Active(),seed:world.seed},yaw:player.yaw,pitch:renderPitch,wanted:[...wanted],resident:[...chunks.keys(),...nearbyIslandTerrain.entries.keys()],pending:[...pending.keys()],drawn:[...civDrawKeys],transparentDrawn:[],transparentDrawFaults:[],normalStockHeightSelection:!wholePreview&&normalStockHeightSelection?structuredClone(normalStockHeightSelection):null};
+      if(civDrawKeys)civVisualWitnessFrame={frame,camera:veilreachCamera,pose:{x:player.x,z:player.z,feet:player.feet,onGround:player.onGround,creative:g2Active(),seed:world.seed},yaw:player.yaw,pitch:renderPitch,wanted:[...wanted],resident:[...chunks.keys(),...nearbyIslandTerrain.entries.keys()],pending:[...pending.keys()],drawn:[...civDrawKeys],admittedInstitutionOverlay:{...institutionOverlay.status(),...institutionOverlayStatus,opaqueDrawn:[...institutionOverlayDrawn],drawFaults:[...institutionOverlayFaults]},transparentDrawn:[],transparentDrawFaults:[],normalStockHeightSelection:!wholePreview&&normalStockHeightSelection?structuredClone(normalStockHeightSelection):null};
       if(nearbyIslandStats.owners)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
       if(loopback){
         canvas.dataset.veilreachVisibleOwners=visibleIslandOwners.join(';');
@@ -7284,7 +7310,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const waterChunks=[...chunks.values()].filter(c=>c.waterBuffer).concat(visibleIslandExtras);
       canvas.dataset.waterSections=String(waterChunks.length);
       let waterCulled=0,waterCulledVertices=0;
-      if(waterChunks.length){
+      if(waterChunks.length||institutionOverlay.status().hosts.length){
         gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
         gl.depthMask(false);
         waterChunks.sort((a,b)=>{
@@ -7305,6 +7331,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             if(receipt)civVisualWitnessFrame.transparentDrawn.push(receipt);
           }
         }
+        if(institutionOverlayContext)institutionOverlay.drawTransparent(institutionOverlayContext,(buffer,count,host,owners)=>{drawTerrainBuffer(buffer,count);if(civDrawKeys&&civVisualWitnessFrame?.frame===frame){const error=gl.getError();if(error||gl.isContextLost())civVisualWitnessFrame.admittedInstitutionOverlay.drawFaults.push({phase:"transparent",host,error});else (civVisualWitnessFrame.admittedInstitutionOverlay.transparentDrawn??=[]).push(...owners);}});
         if(visibleIslandExtras.length)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
         gl.depthMask(true);gl.disable(gl.BLEND);
       }
@@ -9249,6 +9276,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     e.preventDefault();
     if(graphicsLost)return;
     graphicsLost=true;graphicsLossCount++;
+    clearInstitutionOverlay();
     rendererFlightCapture?.contextLost();
     nearbyIslandTerrain.clear();
     worldEditSound?.suspend();
