@@ -1,0 +1,31 @@
+import assert from'node:assert/strict';import{createHash}from'node:crypto';import{prepareReviewedGeneralStore}from'../../src/civilization/original-general-store.mjs';import{openVillagePlacementStage,villagePlacementStageScope,consecutiveVillageRoadStages}from'../../src/civilization/placement-stage.mjs';import{runtimeSectionForY}from'../../src/world-height.mjs';import{routeOwners}from'./workday-observer.mjs';
+const sha=x=>createHash('sha256').update(typeof x==='string'||Buffer.isBuffer(x)?x:JSON.stringify(x)).digest('hex'),point=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite),dist=(a,b)=>a.reduce((n,x,i)=>n+Math.abs(x-b[i]),0),chunk=x=>Math.floor(x/16);
+/** Negative-only advisory from a known fitted, signed prior native worker route.
+ * It never supplies terrain, ownership, workday, visibility, or placement authority. */
+export async function prepareTranslatedShopGroundWindow({blueprint,sourceVersion,priorNative,pair}){
+ const scope=villagePlacementStageScope(pair.placement);assert(consecutiveVillageRoadStages(pair.placement,pair.paving,scope));const P=openVillagePlacementStage(pair.placement,scope).stage,[plot]=P.plots;assert(P.plots.length===1&&plot.turns===0&&plot.sourceVersion===sourceVersion&&sha(blueprint)===sourceVersion&&blueprint.id===plot.canonicalId);
+ const {role}=await prepareReviewedGeneralStore(blueprint,sourceVersion);assert(role.publicShift===0&&role.stockPolicyRevision);
+ const row=priorNative.results.find(r=>r.canonicalId===plot.canonicalId&&r.sourceVersion===sourceVersion&&r.state==='native-placement'),a=row?.accepted;
+ assert(priorNative.saveUnchanged&&priorNative.site.id===scope.site&&priorNative.seed===scope.seed&&priorNative.generator===scope.generator&&a);
+ assert.deepEqual([a.origin,a.turns,a.stageSha256,a.pavedStageSha256],[plot.origin,plot.turns,sha(pair.placement),sha(pair.paving)]);
+ const relative=p=>p.map((v,i)=>v-plot.origin[i]),n=a.interiors.nativeWorkday,shift=a.shiftPlan;assert.deepEqual(shift.route??shift.course,n.route);assert.deepEqual(shift.counter,n.publicCell);assert.equal(n.route.length,role.route.length);
+ const route=n.route.map(relative),counter=relative(shift.counter),aside=shift.aside.map(relative);assert.deepEqual(counter,role.publicCell);assert(aside.length===2&&aside.every(point)&&dist(counter,aside[0])===1&&dist(aside[0],aside[1])===1&&aside.every(p=>p[1]===counter[1]));
+ for(const [i,p]of route.entries()){const local=role.route[i].map((v,j)=>v+(j===1?0:.5));assert(point(p)&&p.every((v,j)=>Math.abs(v-local[j])<=.15),'Retained fitted route exceeds exact authored local cell bound');}
+ return function forecast(origin){
+  assert(point(origin)&&origin.every(Number.isSafeInteger));const at=p=>p.map((v,i)=>v+origin[i]),course=route.map(at),owners=routeOwners(course,role.appearance),path=[counter,...aside].map(p=>at(p).map((v,i)=>v+(i===1?0:.5))),bad=[];
+  if(owners.some(o=>runtimeSectionForY(o.cell[1])!==0)||path.some(p=>runtimeSectionForY(p[1])!==0))return{eligibleForecast:false,reason:'outside-ground-window-advisory-scope',authority:false};
+  for(let i=0;i<path.length-1;i++)for(let k=0;k<=8;k++){const q=path[i].map((v,j)=>v+(path[i+1][j]-v)*k/8);for(const o of owners)if(Math.abs(chunk(o.cell[0])-chunk(q[0]))>1||Math.abs(chunk(o.cell[2])-chunk(q[2]))>1)bad.push(o.key);}
+  return{eligibleForecast:bad.length===0,origin,owners:owners.map(x=>x.key),unprotected:[...new Set(bad)],counter:at(counter),aside:aside.map(at),advisoryOnly:true,authority:false};
+ };
+}
+
+/** Filter the already-ranked stock shortlist in original order. Does not
+ * claim a projected pose is actually grounded/mounted or grant authority. */
+export async function filterRetainedShopRankedCandidates({ranked,blueprint,sourceVersion,priorNative,pair}){
+ const forecast=await prepareTranslatedShopGroundWindow({blueprint,sourceVersion,priorNative,pair}),{role}=await prepareReviewedGeneralStore(blueprint,sourceVersion);
+ assert(ranked?.grantsPlacementAuthority===false&&Array.isArray(ranked.results)&&ranked.results.length===1);
+ const row=ranked.results[0];assert.deepEqual([row.canonicalId,row.sourceVersion,row.placementSha256],[blueprint.id,sourceVersion,role.placementSha256]);assert(Array.isArray(row.poses)&&Number.isSafeInteger(ranked.seed)&&typeof ranked.site==='string');
+ const reviewed=row.poses.map(p=>{assert(p.turns===0&&point(p.origin)&&p.origin.every(Number.isSafeInteger));return{pose:p,forecast:forecast(p.origin)};});
+ return{schema:'mythwrought.retained-shop-ranked-residency-advisory.v1',source:row.canonicalId,version:row.sourceVersion,contractSha256:row.placementSha256,seed:ranked.seed,site:ranked.site,ownerObservation:row.ownerObservation,reviewed:reviewed.length,eligible:reviewed.filter(x=>x.forecast.eligibleForecast),excluded:reviewed.filter(x=>!x.forecast.eligibleForecast),advisoryOnly:true,grantsPlacementAuthority:false};
+}
+

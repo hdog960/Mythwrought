@@ -1,0 +1,4985 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1775983142:0:2",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:magic-shop:temperate:medium:01",
+    "sourceVersion": "c5eed2cf34b7b88cff95f8bc8b50ccf3f203e3eb0928738b21b33693fc6cfb8c",
+    "origin": [
+      475,
+      8,
+      1857
+    ],
+    "turns": 0
+  },
+  "pairSha256": "640a8bb312bf1253de557d711443a8d7bc2d3b49613b4ca16375a23c293d66d5",
+  "manifestSha256": "894ec98441508f6e6e4cad5bb5ced594362d84767a3aa3a48f3ff594d8a8d9c5",
+  "reportPin": "f53cff238469e9051b10504ac835ae5e1b242c8a8d17bbf1d60c10785e56a164",
+  "candidateOnly": true,
+  "verified": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed store, paved street and saved owners opened by the installed game",
+      "seconds": 17.644
+    },
+    {
+      "message": "the whole shop front drew from a standing place outside",
+      "seconds": 20.306
+    },
+    {
+      "message": "actual complete source exterior captured in same warm session; independent review pending",
+      "seconds": 25.549
+    },
+    {
+      "message": "the customer walked from the paved road through the door to the counter",
+      "seconds": 38.416
+    },
+    {
+      "message": "the clerk finished a real shift and traded Cliff Light Dust: buy 120, sell 80, buy 120",
+      "seconds": 111.587
+    },
+    {
+      "message": "the next finished workday restocked 1, leaving 8 on the shelf",
+      "seconds": 170.528
+    },
+    {
+      "message": "the normal Settings Save kept the paid and restocked records",
+      "seconds": 171.485
+    },
+    {
+      "message": "a separate offline start recovered the same clerk, workday, ledger, fixtures and road",
+      "seconds": 181.825
+    }
+  ],
+  "trades": [
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "c1421a3f-ea04-44b6-af0d-f0835cc9c29c",
+        "quoteId": "c1421a3f-ea04-44b6-af0d-f0835cc9c29c",
+        "merchantId": "r2:magic-shop:temperate:medium:01",
+        "itemId": "artifice:material:frontier-cliff-light-dust",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Cliff Light Dust\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "0da594920c661fc3ef3c0330a5f8c809bad97db5871e3101b5a95473289f5cb6",
+      "worker": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            488.5930397360057,
+            10,
+            1877.5000000055618
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "4a3da55c-b1a2-40da-87c7-80ba19c49eab",
+        "quoteId": "4a3da55c-b1a2-40da-87c7-80ba19c49eab",
+        "merchantId": "r2:magic-shop:temperate:medium:01",
+        "itemId": "artifice:material:frontier-cliff-light-dust",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "quote": "Commerce\nClose\nBuy Cliff Light Dust\nReview offer\nSell Cliff Light Dust\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "50a33c9c73f18231525b3c3fc895222e699712ef7b88e80e1a2a4442c4a59fe0",
+      "worker": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            488.5930397360057,
+            10,
+            1877.5000000055618
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "a307a021-6495-406c-8dee-d9e56da99ef2",
+        "quoteId": "a307a021-6495-406c-8dee-d9e56da99ef2",
+        "merchantId": "r2:magic-shop:temperate:medium:01",
+        "itemId": "artifice:material:frontier-cliff-light-dust",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Cliff Light Dust\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "c4ce170fb11a1a2ae5b832698caba5680b450092b95698ed754259e1b05637a3",
+      "worker": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            488.5930397360057,
+            10,
+            1877.5000000055618
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "refills": [
+    {
+      "merchantId": "r2:magic-shop:temperate:medium:01",
+      "cycle": 2,
+      "priorCycle": 1,
+      "stock": 8,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            488.5930397360057,
+            10,
+            1877.5000000055618
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "ledgerSha256": "e52b0bc81b8a70964531dfda62808b9a786aeaf59e6a52163eb555ee5d37c3a6"
+    }
+  ],
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:1775983142:0:2",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "8e24d4eb5f6399510a78a44057431cc8a42e1d8b9595f87ef686ccacf5531122",
+      "pavedStageSha256": "de425013a58360c858064dc0470172a6a72646c0a79aeb7ea8c8035c127c9fc7"
+    },
+    {
+      "phase": "cold",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:1775983142:0:2",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "8e24d4eb5f6399510a78a44057431cc8a42e1d8b9595f87ef686ccacf5531122",
+      "pavedStageSha256": "de425013a58360c858064dc0470172a6a72646c0a79aeb7ea8c8035c127c9fc7"
+    }
+  ],
+  "held": {
+    "receipt": {
+      "placementSha256": "8e24d4eb5f6399510a78a44057431cc8a42e1d8b9595f87ef686ccacf5531122",
+      "pavedStageSha256": "de425013a58360c858064dc0470172a6a72646c0a79aeb7ea8c8035c127c9fc7",
+      "plots": [
+        {
+          "canonicalId": "r2:magic-shop:temperate:medium:01",
+          "sourceVersion": "c5eed2cf34b7b88cff95f8bc8b50ccf3f203e3eb0928738b21b33693fc6cfb8c",
+          "origin": [
+            475,
+            8,
+            1857
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          509,
+          10,
+          1870
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0,
+        "anchor": [
+          509,
+          10,
+          1870
+        ]
+      },
+      {
+        "at": [
+          488,
+          10,
+          1878
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0,
+        "anchor": [
+          488,
+          10,
+          1878
+        ]
+      },
+      {
+        "at": [
+          513,
+          10,
+          1888
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 0,
+        "anchor": [
+          513,
+          10,
+          1888
+        ]
+      },
+      {
+        "at": [
+          499,
+          10,
+          1903
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          514,
+          10,
+          1872
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          507,
+          10,
+          1862
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          507,
+          11,
+          1862
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          508,
+          10,
+          1862
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          508,
+          11,
+          1862
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          497,
+          10,
+          1872
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      },
+      {
+        "at": [
+          497,
+          11,
+          1872
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      },
+      {
+        "at": [
+          497,
+          10,
+          1873
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      },
+      {
+        "at": [
+          497,
+          11,
+          1873
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      },
+      {
+        "at": [
+          508,
+          10,
+          1879
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      },
+      {
+        "at": [
+          508,
+          11,
+          1879
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      },
+      {
+        "at": [
+          509,
+          10,
+          1879
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      },
+      {
+        "at": [
+          509,
+          11,
+          1879
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      },
+      {
+        "at": [
+          497,
+          10,
+          1882
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      },
+      {
+        "at": [
+          497,
+          11,
+          1882
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      },
+      {
+        "at": [
+          497,
+          10,
+          1883
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      },
+      {
+        "at": [
+          497,
+          11,
+          1883
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      },
+      {
+        "at": [
+          504,
+          10,
+          1897
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      },
+      {
+        "at": [
+          504,
+          11,
+          1897
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      },
+      {
+        "at": [
+          505,
+          10,
+          1897
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      },
+      {
+        "at": [
+          505,
+          11,
+          1897
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      }
+    ],
+    "owners": {
+      "base": "4c5fa8f7d58ecd07c37dd80a1da620c4ff764c0abb8cee85889a24caeb1f0f52",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "1acdcf875162f28540c160d279403680ddca73702f3dd2f978d4d75b6495072c",
+      "manual14": "1f6f81af7a64d890cbcdf06b3e6791739a337112872ba7a9ff1f813a70f74370",
+      "pack5": "cc7f4806b81eb4254e718a2e209668c798fe1da11251e98312285bac00af2fab",
+      "pack3": "4546effbf8e52c8e68b31a91e41134baf2fe5b7340f80b0f7d0d2f5baa87f909",
+      "constructionFence": "98ff130a6a53e0859b3d6816ea1f331211af6c1ff6578cc80d5b14c1db1b9aab"
+    }
+  },
+  "storageWarm": [],
+  "frontage": {
+    "candidate": {
+      "at": [
+        507,
+        8,
+        1853
+      ],
+      "clear": 8,
+      "score": 785
+    },
+    "target": [
+      507.5,
+      11.8,
+      1862.5
+    ],
+    "required": [
+      "30,116",
+      "30,117",
+      "31,116",
+      "31,117",
+      "32,116",
+      "32,117"
+    ],
+    "witness": {
+      "frame": 83,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": 507.5,
+        "z": 1853.5,
+        "feet": 8.001800634,
+        "yaw": 0,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "pack5Pending": 0,
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 6
+    },
+    "sha256": "4643a8ee2f91346cd134d78a6133533559254dae337e90cb3babda7abca92215"
+  },
+  "warmExterior": {
+    "visualReportSha256": "7a04c533b734311c40536516b4014d699d124346aa430b08b978235af6b9efab",
+    "visualOwners": 12,
+    "wallSeconds": 4.973,
+    "reviewPending": true
+  },
+  "walkedIn": 47,
+  "registeredAfterMs": 6,
+  "shiftObservations": [
+    {
+      "ms": 0,
+      "missing": [],
+      "now": 28691.399999976158,
+      "frame": 946,
+      "health": 100,
+      "elapsed": 15.851500000000033,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.585947304608,
+        "z": 1879.528607029884,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            501.0634839981331,
+            10,
+            1883.5000352184159
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 27.43651600186689,
+        "error": 0.00003521841586007213
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 5002,
+      "missing": [],
+      "now": 33692.89999997616,
+      "frame": 1246,
+      "health": 100,
+      "elapsed": 20.851699999999973,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            495.5000445143039,
+            10,
+            1879.9439200381646
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 36.556079961835394,
+        "error": 0.000044514303908727015
+      },
+      "stillMs": 13,
+      "phase": "travel"
+    },
+    {
+      "ms": 10016,
+      "missing": [],
+      "now": 38707.69999998808,
+      "frame": 1547,
+      "health": 100,
+      "elapsed": 25.868299999999827,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            488.75487938179197,
+            10,
+            1877.5000000152368
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 45.745120618208034,
+        "error": 1.5236764738801867e-8
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 10148,
+      "missing": [],
+      "now": 38839.39999997616,
+      "frame": 1555,
+      "health": 100,
+      "elapsed": 26.001499999999822,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            488.5930397360057,
+            10,
+            1877.5000000055618
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 45.90696026399428,
+        "error": 5.561787475016899e-9
+      },
+      "stillMs": 0,
+      "phase": "rest"
+    },
+    {
+      "ms": 15152,
+      "missing": [],
+      "now": 43843.69999998808,
+      "frame": 1855,
+      "health": 100,
+      "elapsed": 31.0014999999997,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            488.65437306933904,
+            10,
+            1877.5000000051857
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 45.845626930660956,
+        "error": 5.1857114158337936e-9
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 20156,
+      "missing": [],
+      "now": 48847.29999998212,
+      "frame": 2155,
+      "health": 100,
+      "elapsed": 36.00169999999982,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            495.49939537027103,
+            10,
+            1879.7805971089251
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 36.71940289107488,
+        "error": 0.0006046297289685754
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 25163,
+      "missing": [],
+      "now": 53854.29999998212,
+      "frame": 2456,
+      "health": 100,
+      "elapsed": 41.0184,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            500.9049414615361,
+            10,
+            1883.5003749111183
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 27.59505853846389,
+        "error": 0.00037491111834242474
+      },
+      "stillMs": 42,
+      "phase": "travel"
+    },
+    {
+      "ms": 30168,
+      "missing": [],
+      "now": 58859.09999999404,
+      "frame": 2756,
+      "health": 100,
+      "elapsed": 46.01830000000027,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            504.4999997258417,
+            10,
+            1889.0295680618751
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 18.470431938124875,
+        "error": 2.7415831027610693e-7
+      },
+      "stillMs": 46,
+      "phase": "travel"
+    },
+    {
+      "ms": 35179,
+      "missing": [],
+      "now": 63870.79999998212,
+      "frame": 3057,
+      "health": 100,
+      "elapsed": 51.034800000000516,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            504.4002792145663,
+            10,
+            1898.1214693317713
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 9.378530668228677,
+        "error": 0.00027921456631929686
+      },
+      "stillMs": 33,
+      "phase": "travel"
+    },
+    {
+      "ms": 40185,
+      "missing": [],
+      "now": 68876.39999997616,
+      "frame": 3357,
+      "health": 100,
+      "elapsed": 56.03500000000072,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            499.7966382195207,
+            10,
+            1902.4999984054318
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 0.2966382195206734,
+        "error": 0.0000015945681752782548
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 40351,
+      "missing": [],
+      "now": 69042.29999998212,
+      "frame": 3367,
+      "health": 100,
+      "elapsed": 56.20150000000072,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "restock-original-shelves",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            499.583630058475,
+            10,
+            1902.4999995504497
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 0.08363005847502336,
+        "error": 4.4955027078685816e-7
+      },
+      "stillMs": 0,
+      "phase": "rest"
+    },
+    {
+      "ms": 45351,
+      "missing": [],
+      "now": 74042.5,
+      "frame": 3667,
+      "health": 100,
+      "elapsed": 61.201700000000926,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            499.64496339180835,
+            10,
+            1902.4999995805385
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 0.1449633918083464,
+        "error": 4.194614575681044e-7
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 50354,
+      "missing": [],
+      "now": 79045.39999997616,
+      "frame": 3967,
+      "health": 100,
+      "elapsed": 66.20150000000113,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            504.40571593984606,
+            10,
+            1898.2281397018814
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 9.271860298118554,
+        "error": 0.005715939846083984
+      },
+      "stillMs": 38,
+      "phase": "travel"
+    },
+    {
+      "ms": 55355,
+      "missing": [],
+      "now": 84045.89999997616,
+      "frame": 4267,
+      "health": 100,
+      "elapsed": 71.20170000000141,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            504.4999999974636,
+            10,
+            1889.2248669692503
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 18.275133030749657,
+        "error": 2.5364101929881144e-9
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 60366,
+      "missing": [],
+      "now": 89057.19999998808,
+      "frame": 4568,
+      "health": 100,
+      "elapsed": 76.21830000000178,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            501.12481733202833,
+            10,
+            1883.5000390518421
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 27.37518266797167,
+        "error": 0.00003905184212271706
+      },
+      "stillMs": 45,
+      "phase": "travel"
+    },
+    {
+      "ms": 65369,
+      "missing": [],
+      "now": 94060.5,
+      "frame": 4868,
+      "health": 100,
+      "elapsed": 81.21850000000221,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            495.50005066453457,
+            10,
+            1880.0052533711898
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 36.49474662881016,
+        "error": 0.00005066453456947784
+      },
+      "stillMs": 50,
+      "phase": "travel"
+    },
+    {
+      "ms": 70383,
+      "missing": [],
+      "now": 99074.69999998808,
+      "frame": 5169,
+      "health": 100,
+      "elapsed": 86.23490000000268,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            488.8162127151253,
+            10,
+            1877.5000000189032
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 45.68378728487471,
+        "error": 1.8903165255323984e-8
+      },
+      "stillMs": 32,
+      "phase": "travel"
+    },
+    {
+      "ms": 70554,
+      "missing": [],
+      "now": 99245.29999998212,
+      "frame": 5179,
+      "health": 100,
+      "elapsed": 86.4018000000027,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -1.844264019564554,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            488.5930397360057,
+            10,
+            1877.5000000055618
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": true,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 45.90696026399428,
+        "error": 5.561787475016899e-9
+      },
+      "stillMs": 0,
+      "phase": "observed"
+    },
+    {
+      "ms": 0,
+      "missing": [],
+      "now": 101879.29999998212,
+      "frame": 5307,
+      "health": 100,
+      "elapsed": 88.55290000000295,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -3.099250856296035,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            488.5930397360057,
+            10,
+            1877.5000000055618
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": true,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 45.90696026399428,
+        "error": 5.561787475016899e-9
+      },
+      "stillMs": 0,
+      "phase": "rest"
+    },
+    {
+      "ms": 2849,
+      "missing": [],
+      "now": 104728.39999997616,
+      "frame": 5478,
+      "health": 100,
+      "elapsed": 91.40300000000298,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 486.6011081724107,
+        "z": 1879.4990069011167,
+        "feet": 10.000806430027957,
+        "yaw": -1.5628846288042015,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            488.65437306933904,
+            10,
+            1877.5000000051857
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 45.845626930660956,
+        "error": 5.1857114158337936e-9
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 7850,
+      "missing": [],
+      "now": 109729.69999998808,
+      "frame": 5778,
+      "health": 100,
+      "elapsed": 96.40310000000318,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 486.6011081724107,
+        "z": 1879.4990069011167,
+        "feet": 10.000806430027957,
+        "yaw": -1.5628846288042015,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            495.49939537027103,
+            10,
+            1879.7805971089251
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 36.71940289107488,
+        "error": 0.0006046297289685754
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 12859,
+      "missing": [],
+      "now": 114738.59999999404,
+      "frame": 6076,
+      "health": 100,
+      "elapsed": 101.38800000000383,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 486.6011081724107,
+        "z": 1879.4990069011167,
+        "feet": 10.000806430027957,
+        "yaw": -1.5628846288042015,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            500.8436081403759,
+            10,
+            1883.500413553609
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 27.65639185962408,
+        "error": 0.0004135536089506786
+      },
+      "stillMs": 10,
+      "phase": "travel"
+    },
+    {
+      "ms": 17865,
+      "missing": [],
+      "now": 119744.09999999404,
+      "frame": 6376,
+      "health": 100,
+      "elapsed": 106.38820000000406,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 486.6011081724107,
+        "z": 1879.4990069011167,
+        "feet": 10.000806430027957,
+        "yaw": -1.5628846288042015,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            504.49999969009787,
+            10,
+            1888.9682347285418
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 18.531765271458198,
+        "error": 3.0990213417680934e-7
+      },
+      "stillMs": 18,
+      "phase": "travel"
+    },
+    {
+      "ms": 22883,
+      "missing": [],
+      "now": 124762.19999998808,
+      "frame": 6677,
+      "health": 100,
+      "elapsed": 111.40470000000425,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 486.6011081724107,
+        "z": 1879.4990069011167,
+        "feet": 10.000806430027957,
+        "yaw": -1.5628846288042015,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            504.40032445569693,
+            10,
+            1898.0601360151236
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 9.43986398487641,
+        "error": 0.00032445569695482845
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 27894,
+      "missing": [],
+      "now": 129773.29999998212,
+      "frame": 6978,
+      "health": 100,
+      "elapsed": 116.42130000000452,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 486.6011081724107,
+        "z": 1879.4990069011167,
+        "feet": 10.000806430027957,
+        "yaw": -1.5628846288042015,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-stockroom",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            499.85797155285314,
+            10,
+            1902.4999980757368
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 0.35797155285314375,
+        "error": 0.0000019242631879023975
+      },
+      "stillMs": 44,
+      "phase": "travel"
+    },
+    {
+      "ms": 28083,
+      "missing": [],
+      "now": 129962.39999997616,
+      "frame": 6989,
+      "health": 100,
+      "elapsed": 116.60500000000452,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 486.6011081724107,
+        "z": 1879.4990069011167,
+        "feet": 10.000806430027957,
+        "yaw": -1.5628846288042015,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "restock-original-shelves",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            499.583630058475,
+            10,
+            1902.4999995504497
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 0.08363005847502336,
+        "error": 4.4955027078685816e-7
+      },
+      "stillMs": 0,
+      "phase": "rest"
+    },
+    {
+      "ms": 33083,
+      "missing": [],
+      "now": 134962.19999998808,
+      "frame": 7289,
+      "health": 100,
+      "elapsed": 121.60490000000476,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 486.6011081724107,
+        "z": 1879.4990069011167,
+        "feet": 10.000806430027957,
+        "yaw": -1.5628846288042015,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            499.64496339180835,
+            10,
+            1902.4999995805385
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 0.1449633918083464,
+        "error": 4.194614575681044e-7
+      },
+      "stillMs": 0,
+      "phase": "observed"
+    },
+    {
+      "ms": 0,
+      "missing": [],
+      "now": 135550.59999999404,
+      "frame": 7323,
+      "health": 100,
+      "elapsed": 122.18800000000476,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.37791351957384,
+        "z": 1879.4999980991545,
+        "feet": 10.000806430027957,
+        "yaw": 1.5707807550646655,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            500.6586274983317,
+            10,
+            1902.4999999670667
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 1.1586274983317253,
+        "error": 3.293325789854862e-8
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 5012,
+      "missing": [],
+      "now": 140562.19999998808,
+      "frame": 7624,
+      "health": 100,
+      "elapsed": 127.20470000000492,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.37801737102313,
+        "z": 1879.499998100772,
+        "feet": 10.000806430027957,
+        "yaw": 1.5707807550646655,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            504.4004016298016,
+            10,
+            1897.1553472346825
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 10.344652765317505,
+        "error": 0.00040162980161539963
+      },
+      "stillMs": 0,
+      "phase": "travel"
+    },
+    {
+      "ms": 10026,
+      "missing": [],
+      "now": 145576.29999998212,
+      "frame": 7925,
+      "health": 100,
+      "elapsed": 132.22160000000582,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.37801737102313,
+        "z": 1879.499998100772,
+        "feet": 10.000806430027957,
+        "yaw": 1.5707807550646655,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            504.4999999997643,
+            10,
+            1888.129187765347
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 19.37081223465293,
+        "error": 2.3567281459691003e-10
+      },
+      "stillMs": 54,
+      "phase": "travel"
+    },
+    {
+      "ms": 15042,
+      "missing": [],
+      "now": 150592.39999997616,
+      "frame": 8226,
+      "health": 100,
+      "elapsed": 137.23820000000688,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.37801737102313,
+        "z": 1879.499998100772,
+        "feet": 10.000806430027957,
+        "yaw": 1.5707807550646655,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            499.98063799729545,
+            10,
+            1883.5000025804534
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 28.519362002704554,
+        "error": 0.0000025804533834161703
+      },
+      "stillMs": 32,
+      "phase": "travel"
+    },
+    {
+      "ms": 20045,
+      "missing": [],
+      "now": 155595.69999998808,
+      "frame": 8526,
+      "health": 100,
+      "elapsed": 142.23810000000805,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.37801737102313,
+        "z": 1879.499998100772,
+        "feet": 10.000806430027957,
+        "yaw": 1.5707807550646655,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            495.50000314112714,
+            10,
+            1878.8594628361518
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 37.640537163848194,
+        "error": 0.0000031411271379511163
+      },
+      "stillMs": 36,
+      "phase": "travel"
+    },
+    {
+      "ms": 24609,
+      "missing": [],
+      "now": 160159.29999998212,
+      "frame": 8800,
+      "health": 100,
+      "elapsed": 146.804800000009,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.37801737102313,
+        "z": 1879.499998100772,
+        "feet": 10.000806430027957,
+        "yaw": 1.5707807550646655,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            488.5930397360057,
+            10,
+            1877.5000000055618
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": true,
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 45.90696026399428,
+        "error": 5.561787475016899e-9
+      },
+      "stillMs": 0,
+      "phase": "observed"
+    },
+    {
+      "now": 7001.9000000059605,
+      "frame": 68,
+      "health": 100,
+      "elapsed": 0.08340000000000056,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.5,
+        "z": 1879.5,
+        "feet": 10.01,
+        "yaw": 3.141592653589793,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": true,
+        "completedCycles": 2
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": false,
+      "writer": "active",
+      "citizens": [
+        "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper"
+      ],
+      "pack5Ready": true,
+      "world": {
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": false,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": false,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": false,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [],
+      "pending": [],
+      "ms": 0,
+      "phase": "grounding",
+      "missing": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ]
+    },
+    {
+      "ms": 0,
+      "missing": [
+        "31,118",
+        "31,117"
+      ],
+      "now": 7631.9000000059605,
+      "frame": 70,
+      "health": 100,
+      "elapsed": 0.135,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.5,
+        "z": 1879.5,
+        "feet": 10.001601743,
+        "yaw": 3.141592653589793,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": true,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-tddhd2-2",
+          "position": [
+            488.5930397360057,
+            10,
+            1877.5000000055618
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": true,
+      "writer": "active",
+      "citizens": [
+        "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper"
+      ],
+      "pack5Ready": true,
+      "world": {
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": false,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": false,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "30,117"
+      ],
+      "pending": [
+        "31,118",
+        "31,117"
+      ],
+      "phase": "loading"
+    },
+    {
+      "ms": 766,
+      "missing": [],
+      "now": 8397.40000000596,
+      "frame": 93,
+      "health": 100,
+      "elapsed": 0.6452,
+      "glError": 0,
+      "lost": false,
+      "p": {
+        "x": 488.5,
+        "z": 1879.5,
+        "feet": 10.001601743,
+        "yaw": 3.141592653589793,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": true,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-tddhd2-2",
+          "position": [
+            488.5930397360057,
+            10,
+            1877.5000000055618
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "site": {
+        "site": "civ:surface-v1:1775983142:0:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "registered": true,
+      "available": true,
+      "writer": "active",
+      "citizens": [
+        "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper"
+      ],
+      "pack5Ready": true,
+      "world": {
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "lease": true,
+      "graphics": {
+        "lost": false,
+        "lossCount": 0,
+        "restoredCount": 0,
+        "shaderReady": true
+      },
+      "faults": [],
+      "live": [
+        {
+          "cell": [
+            499,
+            9,
+            1902
+          ],
+          "key": "31,118",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            504,
+            9,
+            1887
+          ],
+          "key": "31,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        },
+        {
+          "cell": [
+            495,
+            9,
+            1883
+          ],
+          "key": "30,117",
+          "resident": true,
+          "nearbyResident": false,
+          "value": 59
+        }
+      ],
+      "chunks": [
+        "31,118",
+        "31,117",
+        "30,117"
+      ],
+      "pending": [],
+      "route": {
+        "at": 45.90696026399428,
+        "error": 5.561787475016899e-9
+      },
+      "stillMs": 0,
+      "phase": "observed"
+    }
+  ],
+  "warm": {
+    "startedMs": 1798458508921,
+    "workers": [
+      {
+        "p": {
+          "x": 488.58594622587344,
+          "z": 1879.5286067895654,
+          "feet": 10.000806430027957,
+          "yaw": -1.844264019564554,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-sales-counter",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-tddhd2-1",
+            "position": [
+              488.5930397360057,
+              10,
+              1877.5000000055618
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        }
+      }
+    ],
+    "ledgerSha256": "e52b0bc81b8a70964531dfda62808b9a786aeaf59e6a52163eb555ee5d37c3a6",
+    "workdaySha256": [
+      "18a4d7eea83e0e6af409af9da8505d11dfdb4e2cbfb7aaf1b7cb2179d50760e1"
+    ],
+    "closedMs": 1798458680011
+  },
+  "pictures": {
+    "counter.png": {
+      "frame": 5213,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": 488.58594622587344,
+        "z": 1879.5286067895654,
+        "feet": 10.000806430027957,
+        "yaw": -3.099250856296035,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "pack5Pending": 0,
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 4
+    },
+    "cold-counter.png": {
+      "frame": 122,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": 488.5,
+        "z": 1879.5,
+        "feet": 10.001601743,
+        "yaw": 3.141592653589793,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "pack5Pending": 0,
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 4
+    }
+  },
+  "counterSha256": "2c5c808cefd27585c7815339b24a381aaa30e41e2635962e9fe96782e759cb4c",
+  "paidPrefix": {
+    "priorCycle": 1,
+    "ledgerSha256": "c4ce170fb11a1a2ae5b832698caba5680b450092b95698ed754259e1b05637a3",
+    "workdaySha256": "aa0823feb40ed2c70c342046531e8b67ddb4c73a370a5c8e0d270adbda30bddd"
+  },
+  "shiftPlan": {
+    "job": "alderstar:shopkeeper",
+    "intents": {
+      "travel": [
+        "walk-to-sales-counter",
+        "return-to-stockroom"
+      ],
+      "rest": [
+        "staff-sales-counter",
+        "restock-original-shelves"
+      ]
+    },
+    "appearance": "aw:seed-trader",
+    "course": [
+      [
+        499.5,
+        10,
+        1902.5
+      ],
+      [
+        500.5,
+        10,
+        1902.5
+      ],
+      [
+        501.5,
+        10,
+        1902.5
+      ],
+      [
+        502.5,
+        10,
+        1902.5
+      ],
+      [
+        503.5,
+        10,
+        1902.5
+      ],
+      [
+        504.5,
+        10,
+        1902.5
+      ],
+      [
+        504.5,
+        10,
+        1901.5
+      ],
+      [
+        504.5,
+        10,
+        1900.5
+      ],
+      [
+        504.5,
+        10,
+        1899.5
+      ],
+      [
+        504.4,
+        10,
+        1898.5
+      ],
+      [
+        504.4,
+        10,
+        1897.5
+      ],
+      [
+        504.4,
+        10,
+        1896.5
+      ],
+      [
+        504.5,
+        10,
+        1895.5
+      ],
+      [
+        504.5,
+        10,
+        1894.5
+      ],
+      [
+        504.5,
+        10,
+        1893.5
+      ],
+      [
+        504.5,
+        10,
+        1892.5
+      ],
+      [
+        504.5,
+        10,
+        1891.5
+      ],
+      [
+        504.5,
+        10,
+        1890.5
+      ],
+      [
+        504.5,
+        10,
+        1889.5
+      ],
+      [
+        504.5,
+        10,
+        1888.5
+      ],
+      [
+        504.5,
+        10,
+        1887.5
+      ],
+      [
+        504.5,
+        10,
+        1886.5
+      ],
+      [
+        504.5,
+        10,
+        1885.5
+      ],
+      [
+        504.5,
+        10,
+        1884.5
+      ],
+      [
+        504.5,
+        10,
+        1883.5
+      ],
+      [
+        503.5,
+        10,
+        1883.5
+      ],
+      [
+        502.5,
+        10,
+        1883.5
+      ],
+      [
+        501.5,
+        10,
+        1883.5
+      ],
+      [
+        500.5,
+        10,
+        1883.5
+      ],
+      [
+        499.5,
+        10,
+        1883.5
+      ],
+      [
+        498.5,
+        10,
+        1883.6
+      ],
+      [
+        497.5,
+        10,
+        1883.6
+      ],
+      [
+        496.5,
+        10,
+        1883.6
+      ],
+      [
+        495.5,
+        10,
+        1883.5
+      ],
+      [
+        495.5,
+        10,
+        1882.5
+      ],
+      [
+        495.5,
+        10,
+        1881.5
+      ],
+      [
+        495.5,
+        10,
+        1880.5
+      ],
+      [
+        495.5,
+        10,
+        1879.5
+      ],
+      [
+        495.5,
+        10,
+        1878.5
+      ],
+      [
+        495.5,
+        10,
+        1877.5
+      ],
+      [
+        494.5,
+        10,
+        1877.5
+      ],
+      [
+        493.5,
+        10,
+        1877.5
+      ],
+      [
+        492.5,
+        10,
+        1877.5
+      ],
+      [
+        491.5,
+        10,
+        1877.5
+      ],
+      [
+        490.5,
+        10,
+        1877.5
+      ],
+      [
+        489.5,
+        10,
+        1877.5
+      ],
+      [
+        488.5,
+        10,
+        1877.5
+      ]
+    ],
+    "owners": [
+      {
+        "key": "31,118",
+        "cell": [
+          499,
+          9,
+          1902
+        ]
+      },
+      {
+        "key": "31,117",
+        "cell": [
+          504,
+          9,
+          1887
+        ]
+      },
+      {
+        "key": "30,117",
+        "cell": [
+          495,
+          9,
+          1883
+        ]
+      }
+    ],
+    "counter": [
+      488,
+      10,
+      1879
+    ],
+    "aside": [
+      [
+        487,
+        10,
+        1879
+      ],
+      [
+        486,
+        10,
+        1879
+      ]
+    ],
+    "point": [
+      486.5,
+      10,
+      1879.5
+    ],
+    "protectedKeys": [
+      "30,117"
+    ],
+    "ranked": [
+      [
+        [
+          487,
+          10,
+          1879
+        ],
+        [
+          486,
+          10,
+          1879
+        ]
+      ],
+      [
+        [
+          489,
+          10,
+          1879
+        ],
+        [
+          490,
+          10,
+          1879
+        ]
+      ],
+      [
+        [
+          488,
+          10,
+          1880
+        ],
+        [
+          487,
+          10,
+          1880
+        ]
+      ],
+      [
+        [
+          488,
+          10,
+          1880
+        ],
+        [
+          489,
+          10,
+          1880
+        ]
+      ],
+      [
+        [
+          487,
+          10,
+          1879
+        ],
+        [
+          487,
+          10,
+          1880
+        ]
+      ],
+      [
+        [
+          489,
+          10,
+          1879
+        ],
+        [
+          489,
+          10,
+          1880
+        ]
+      ],
+      [
+        [
+          487,
+          10,
+          1879
+        ],
+        [
+          487,
+          10,
+          1878
+        ]
+      ],
+      [
+        [
+          489,
+          10,
+          1879
+        ],
+        [
+          489,
+          10,
+          1878
+        ]
+      ]
+    ],
+    "rejected": {
+      "blocked": 2
+    }
+  },
+  "restockMovement": {
+    "walk": {
+      "completed": [
+        {
+          "point": [
+            487.5,
+            10,
+            1879.5
+          ],
+          "reached": {
+            "x": 487.5961618230675,
+            "z": 1879.5025331650604,
+            "feet": 10.000806430027957,
+            "yaw": -1.597132967147714,
+            "seed": 1775983142,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            486.5,
+            10,
+            1879.5
+          ],
+          "reached": {
+            "x": 486.6058926463961,
+            "z": 1879.498980299491,
+            "feet": 10.000806430027957,
+            "yaw": -1.5628846288042015,
+            "seed": 1775983142,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    "off": {
+      "p": {
+        "x": 486.6011081724107,
+        "z": 1879.4990069011167,
+        "feet": 10.000806430027957,
+        "yaw": -1.5628846288042015,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            499.70629672514167,
+            10,
+            1902.4999996106274
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    },
+    "back": {
+      "completed": [
+        {
+          "point": [
+            487.5,
+            10,
+            1879.5
+          ],
+          "reached": {
+            "x": 487.3822807649782,
+            "z": 1879.499869943371,
+            "feet": 10.000806430027957,
+            "yaw": 1.569691523693743,
+            "seed": 1775983142,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            488.5,
+            10,
+            1879.5
+          ],
+          "reached": {
+            "x": 488.3721973966089,
+            "z": 1879.4999980101277,
+            "feet": 10.000806430027957,
+            "yaw": 1.5707807550646655,
+            "seed": 1775983142,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    }
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1798458680484,
+    "fromServiceWorker": true,
+    "initialHealth": {
+      "measured": true,
+      "health": 100,
+      "elapsed": 0.01669999999999982,
+      "authority": "canonical",
+      "reads": 19,
+      "ms": 1892
+    },
+    "workers": [
+      {
+        "p": {
+          "x": 488.5,
+          "z": 1879.5,
+          "feet": 10.001601743,
+          "yaw": 3.141592653589793,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:1775983142:0:2:alderstar:shopkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-sales-counter",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-tddhd2-2",
+            "position": [
+              488.5930397360057,
+              10,
+              1877.5000000055618
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        }
+      }
+    ],
+    "finalHealth": {
+      "measured": true,
+      "health": 100,
+      "elapsed": 1.6745000000000012,
+      "authority": "canonical",
+      "reads": 1,
+      "ms": 5
+    },
+    "ledgerSha256": "e52b0bc81b8a70964531dfda62808b9a786aeaf59e6a52163eb555ee5d37c3a6",
+    "workdaySha256": [
+      "18a4d7eea83e0e6af409af9da8505d11dfdb4e2cbfb7aaf1b7cb2179d50760e1"
+    ],
+    "glError": 0,
+    "contextLost": false
+  },
+  "storageCold": [],
+  "coldCounterSha256": "dd5d3fe79555d1036b7321e3995d977360432b483cde242ab4e99595a00f1fce",
+  "jobReady": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:64490",
+    "profileAbsentMs": 1798458508518,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798458508921,
+        "requests": [
+          {
+            "requestId": "2575C3BDFC7E9E0666F8D4A82B09AF77",
+            "method": "GET",
+            "url": "http://127.0.0.1:64490/preboot",
+            "ms": 1798458508931
+          },
+          {
+            "requestId": "AD6FC2C5CC890CAFE22E20EA08E23C7D",
+            "method": "GET",
+            "url": "http://127.0.0.1:64490/?alpha-preview",
+            "ms": 1798458518258
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "2575C3BDFC7E9E0666F8D4A82B09AF77",
+            "url": "http://127.0.0.1:64490/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798458508939
+          },
+          {
+            "requestId": "AD6FC2C5CC890CAFE22E20EA08E23C7D",
+            "url": "http://127.0.0.1:64490/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798458518260
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64490/preboot",
+            "ms": 1798458508942
+          },
+          {
+            "url": "http://127.0.0.1:64490/?alpha-preview",
+            "ms": 1798458518263
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:64490/preboot",
+            "ms": 1798458508924
+          },
+          {
+            "url": "http://127.0.0.1:64490/?alpha-preview",
+            "ms": 1798458518251
+          }
+        ],
+        "closedMs": 1798458680009,
+        "sessions": [
+          {
+            "name": "Session_13442932111287758",
+            "bytes": 12331,
+            "sha256": "d779189f6b580a353d2b8ad620e83bf302ca746e1321c18f62eec63b90c09526",
+            "createdMs": 1798458511278.26,
+            "modifiedMs": 1798458679824.7656,
+            "visits": [
+              "http://127.0.0.1:64490/preboot",
+              "http://127.0.0.1:64490/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798458680484,
+        "requests": [
+          {
+            "requestId": "E7DB088EB728021BE014A6597D92D894",
+            "method": "GET",
+            "url": "http://127.0.0.1:64490/?alpha-preview",
+            "ms": 1798458680493
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "E7DB088EB728021BE014A6597D92D894",
+            "url": "http://127.0.0.1:64490/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798458680510
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64490/?alpha-preview",
+            "ms": 1798458680513
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:64490/?alpha-preview",
+            "ms": 1798458680488
+          }
+        ],
+        "closedMs": 1798458690346,
+        "sessions": [
+          {
+            "name": "Session_13442932111287758",
+            "bytes": 12331,
+            "sha256": "d779189f6b580a353d2b8ad620e83bf302ca746e1321c18f62eec63b90c09526",
+            "createdMs": 1798458511278.26,
+            "modifiedMs": 1798458679824.7656,
+            "visits": [
+              "http://127.0.0.1:64490/preboot",
+              "http://127.0.0.1:64490/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442932282864122",
+            "bytes": 10612,
+            "sha256": "fbb9235dddb1942af16a4e76a85f1d2f41e3aa1da2d68b5d81d43d671ac75c8f",
+            "createdMs": 1798458682863.602,
+            "modifiedMs": 1798458690193.8494,
+            "visits": [
+              "http://127.0.0.1:64490/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "b0cf994fd80a5ce7faa9cf1e8b64942fcd34fde03a7f116321e0a4621215a480"
+      }
+    ]
+  },
+  "wallSeconds": 181.825
+}

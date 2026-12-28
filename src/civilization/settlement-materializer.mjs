@@ -463,6 +463,23 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
 }
 
 // Rotation and terrain elevation cannot change how many exact instances a seed owns.
+/** Only registered, exact expanded merchant sources may bind the original
+ * pristine six-bank hill proof across the privately introduced construction
+ * fence. This is not an issuer: the caller still checks expanding/priorFence,
+ * both empty Manual14 owners, and rederives the full source/terrain receipt. */
+export async function authorizedExpandedMerchantPristineSource({site,plan,contract,manual14}){
+ const policies=[
+  ['r2:potion-shop:enchanted-forest:medium:02','b0b3e4435503baa6ad4e100da30dcaa6f7dba0dccae2939fcb152eb80b9c0b6e','enchanted-forest',3188],
+  ['r2:magic-shop:enchanted-forest:medium:02','2dbbf010d52bfd646757fbca30ba9200a1db1922f7d7272283510c2370927602','enchanted-forest',2842],
+  ['r2:magic-shop:temperate:medium:01','c5eed2cf34b7b88cff95f8bc8b50ccf3f203e3eb0928738b21b33693fc6cfb8c','temperate',2713]
+ ];
+ if(site?.classification!=='village'||plan?.turns!==0||!contract)return false;
+ if(!policies.some(([id,version,biome,count])=>id===plan.canonicalId&&version===plan.sourceVersion&&biome===site.biome&&count===manual14))return false;
+ const row=generalStoreSources.find(s=>s.canonicalId===plan.canonicalId&&s.sourceVersion===plan.sourceVersion);
+ if(!row||!supportsOrdinaryMerchantHillSource(site,row,plan.turns)||contract.canonicalId!==plan.canonicalId||contract.sourceVersion!==plan.sourceVersion)return false;
+ const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(contract))))].map(v=>v.toString(16).padStart(2,'0')).join('');
+ return digest===row.placementSha256;
+}
 function settlementOverlayAdditions(positioned) {
   const added = { manual14: 0, pack3: 0, pack5: 0 };
   function count(asset) {
@@ -987,17 +1004,12 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     // Exact native hill receipts authenticate the pristine ordinary bank before
     // the empty Manual14 owner is expanded. The full fenced before/staged
     // record remains authoritative for the subsequent save and recovery.
-    // The registered Mossvial worker also needs the pristine draft for
-    // rederiveOrdinaryMerchantHill when its original uses fenced pages.
-    const mossvialHill = ordinaryMerchantHill && site.classification === 'village' &&
-      site.biome === 'enchanted-forest' && plan?.turns === 0 && additions.manual14 === 3188 &&
-      plan.canonicalId === 'r2:potion-shop:enchanted-forest:medium:02' &&
-      plan.sourceVersion === 'b0b3e4435503baa6ad4e100da30dcaa6f7dba0dccae2939fcb152eb80b9c0b6e';
-    const moonspindleHill = ordinaryMerchantHill && site.classification === 'village' &&
-      site.biome === 'enchanted-forest' && plan?.turns === 0 && additions.manual14 === 2842 &&
-      plan.canonicalId === 'r2:magic-shop:enchanted-forest:medium:02' &&
-      plan.sourceVersion === '2dbbf010d52bfd646757fbca30ba9200a1db1922f7d7272283510c2370927602';
-    if(ordinaryInstitutionHill || mossvialHill || moonspindleHill){
+    // Expanded merchants still rederive the issuer against its original six
+    // pristine banks; the full fenced receipt below remains authoritative.
+    const expandedMerchantHill = ordinaryMerchantHill && await authorizedExpandedMerchantPristineSource({
+      site, plan, contract: catalog.get?.(plan?.canonicalId)?.placement, manual14: additions.manual14
+    });
+    if(ordinaryInstitutionHill || expandedMerchantHill){
       if(!expanding||priorFence!==null||world.manual14Layer?.size()!==0||candidate.manual14Layer?.size()!==0)
         throw new SettlementLayoutRefusal('Ordinary institution hill requires a pristine expanded owner');
       const terrainBefore=readVillagePlacementSave(storage,seed,{...owners,includeConstructionFence:false});
@@ -1035,5 +1047,6 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
 
   return Object.freeze({ includePack3, place, stage, stageExpanded, stageForWorld, writeNative });
 }
+
 
 
