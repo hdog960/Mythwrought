@@ -1,0 +1,188 @@
+{
+  "schema": "mythwrought.dot-direct-root-institution-A-visual-acceptance.v1",
+  "recordedUtc": "2026-12-28T01:48:55.817Z",
+  "subject": {
+    "id": "r4:magical-research-institute:snow:small:01",
+    "version": "d7c5f42f58a49586838a3c48d032fdf16d616687157c0cd4781fed353524ee6d",
+    "contractSha256": "11f8847b3ac05ac3fe6768f4d9ed6d30179b928c3f2bd5d0ccd6ecf97a7dde19",
+    "scope": {
+      "site": "civ:surface-v1:167826651:4:-3",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120",
+      "classification": "village",
+      "biome": "snow",
+      "origin": [
+        3519,
+        10,
+        -1956
+      ],
+      "turns": 0,
+      "placementAuthority": "ordinary",
+      "servicePath": "ordinary",
+      "placementSha256": "82ec782bd4c1de06e08c2960873c74f43b111f946d524e7149d6a3d2e4b74a97",
+      "pavingSha256": "5bd43b446d590a9a575c209e6f880864d18866c2dddf8ea01d1acb69e5c65c83",
+      "baselineSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+      "runtimeDependenciesSha256": "64e7cd3be39e27c256622f7afc921a1c1fdf9e87ec2ba42d39190e10b10a5fd9"
+    },
+    "pairSha256": "318eff21da762eb3fd9b13cbfa0c558e6b4af04c7508723a5e340b7e505690cb"
+  },
+  "immutableEvidence": {
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-27/pixel-snow-research-small01-job-ready/job-ready-receipt.json",
+    "receiptSha256": "46abdfe70b579b9a567b3ed80bf1b849356d43ea64936a5df9d0a710f720ccf5",
+    "reportPath": "docs/developer-checkpoints/evidence/2026-12-27/pixel-snow-research-small01-job-ready/actual-job-report.json",
+    "reportSha256": "a9c287a601a7e1f371a4aff1076e9f490286fec1da8eebb458b59b6d1815236b",
+    "normalizedProofPath": "docs/developer-checkpoints/evidence/2026-12-27/pixel-snow-research-small01-job-ready/normalized-proof.json",
+    "normalizedProofSha256": "0c3477f64d492fdffd6db8297733ec2bdbf4ab281cda7f8f93a42069286a9301"
+  },
+  "directReview": {
+    "reviewer": "root Dot",
+    "accepted": true,
+    "statement": "Root directly inspected both exact archived broad opposite-side images. Intact original stone shell and roofline, doors/windows as authored; no newly visible source defect. Foreground terrain/tree occlusion does not hide primary shell."
+  },
+  "images": [
+    {
+      "path": "docs/developer-checkpoints/evidence/2026-12-27/pixel-snow-research-small01-job-ready/exterior.png",
+      "sha256": "95ca3cd8adfd9daf314378ff16d1d9a3cf8be749a8113cadfb75261c7f5f77df",
+      "label": "north@3555,9,-1971:3546,15.5,-1930",
+      "seat": [
+        3555,
+        9,
+        -1971
+      ],
+      "frame": 98,
+      "expected": [
+        "220,-122",
+        "221,-122",
+        "221,-123",
+        "222,-122",
+        "sky:220,-122,0",
+        "sky:222,-122,0"
+      ],
+      "actualDrawn": [
+        "222,-124",
+        "222,-125",
+        "221,-124",
+        "223,-124",
+        "222,-123",
+        "221,-123",
+        "223,-123",
+        "220,-124",
+        "222,-122",
+        "220,-123",
+        "221,-122",
+        "223,-122",
+        "220,-122",
+        "sky:222,-122,0",
+        "sky:220,-122,0"
+      ],
+      "foregroundSight": {
+        "hits": 23,
+        "blocked": 2,
+        "misses": 0,
+        "bins": 25,
+        "ratio": 0.92,
+        "occupancy": 0.22728019841594221,
+        "bounds": [
+          -0.7834487046372519,
+          0.9119465328859054,
+          -0.1682620851437688,
+          0.3679673282359247
+        ],
+        "behind": 0
+      },
+      "accepted": true
+    },
+    {
+      "path": "docs/developer-checkpoints/evidence/2026-12-27/pixel-snow-research-small01-job-ready/exterior-2.png",
+      "sha256": "8a8348a14b7fd2734b0e58627c4e11cc1ec4de177bab8db80f425ced2bf2f260",
+      "label": "south@3530,18,-1882",
+      "seat": [
+        3530,
+        18,
+        -1882
+      ],
+      "frame": 165,
+      "expected": [
+        "220,-120",
+        "221,-120",
+        "222,-120",
+        "sky:220,-120,0",
+        "sky:222,-120,0"
+      ],
+      "actualDrawn": [
+        "220,-118",
+        "220,-119",
+        "219,-118",
+        "221,-118",
+        "219,-119",
+        "221,-119",
+        "220,-120",
+        "219,-120",
+        "221,-120",
+        "222,-119",
+        "222,-120",
+        "sky:220,-120,0",
+        "sky:222,-120,0"
+      ],
+      "foregroundSight": {
+        "hits": 24,
+        "blocked": 0,
+        "misses": 0,
+        "bins": 24,
+        "ratio": 1,
+        "occupancy": 0.20545213479895075,
+        "bounds": [
+          -0.557715571547601,
+          0.8446156947566008,
+          -0.4298554918382781,
+          0.15617475575197395
+        ],
+        "behind": 0
+      },
+      "accepted": true
+    }
+  ],
+  "actualCoverage": {
+    "allWarmColdOwnerUnion": [
+      "220,-120",
+      "220,-121",
+      "220,-122",
+      "221,-120",
+      "221,-121",
+      "221,-122",
+      "221,-123",
+      "222,-120",
+      "222,-121",
+      "222,-122",
+      "sky:220,-120,0",
+      "sky:220,-122,0",
+      "sky:221,-121,0",
+      "sky:222,-120,0",
+      "sky:222,-122,0"
+    ],
+    "allWarmColdUncovered": [],
+    "exteriorActualDrawnOwnerUnion": [
+      "220,-120",
+      "220,-122",
+      "221,-120",
+      "221,-122",
+      "221,-123",
+      "222,-120",
+      "222,-122",
+      "sky:220,-120,0",
+      "sky:220,-122,0",
+      "sky:222,-120,0",
+      "sky:222,-122,0"
+    ],
+    "exteriorOnlyComplete": false,
+    "notes": "Original actual strict whole-shell composition and combined warm/cold 15/15 coverage retained. No invented separate exterior-only owner claim; exterior direct visual acceptance is explicit and image-bound."
+  },
+  "disposition": {
+    "priorReceiptExteriorReviewPending": true,
+    "addressedDirectReviewOnly": true,
+    "priorRoleReplayed": false,
+    "secondIndependentSiteRequired": true,
+    "admitted": false,
+    "authority": false
+  }
+}
