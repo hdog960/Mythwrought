@@ -1,0 +1,135 @@
+{
+  "schema": "mythwrought.dot-verified-job-ready.v1",
+  "id": "r2:tailor:temperate:medium:04",
+  "version": "7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b",
+  "role": "tailor",
+  "scope": {
+    "site": "civ:surface-v1:17666723:6:9",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    4935,
+    10,
+    7392
+  ],
+  "verifiedFunctional": true,
+  "verifiedOnPrivateMergedReceiver": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "d52587e4995a94bd152044da532d0a9b9d2a6e91df34e417b353bcf4a62014a6",
+  "nativePairSha256": "3182205461f49b110e79342d0d8a9e0c4bf28d35893542efc5d5035d4680967c",
+  "manifestSha256": "7d599cd598f205c05e012bb353a1e082fe76d26408481f950833f843a410dd0b",
+  "sourcePayloadSha256": "a047872e6f7b83204157a0ee465be0f045844d0d78eaadc643c4420a552b1db0",
+  "contractSha256": "33971c23b4213afe8935ca5a305fe70760234d7844690981197d7f5c58b2e213",
+  "sourceRoleRegistry": {
+    "key": "larkspindle",
+    "policy": "adventure:ad6:larkspindle-workday-v1"
+  },
+  "originalReceiptSha256": "3e145e368ae628b2967492d61a794bdbc2c1bd485cb71a1ba068519583d2c91a",
+  "ledgerSha256": "d4eb8376fe6c72fa76516b89bde491b699c807f2f5e2bc8d67a9f9c5f01fad93",
+  "workdaySha256": "4c7d3d3b48c33567ad0c5d3ec80c3109e6f1aea92760ad4fbc419e1d15aba0c0",
+  "coldAuditSha256": "74a1c0f28e4e57fbc9ada5832e4c1d76134676fe3bfd490898cfcbae6a57e925",
+  "runnerSha256": "0decdf4c74f878a283cae6484f7f35e2ae01269c770c10cfa8060c65b4825a21",
+  "physicalRoof": {
+    "roof": 2224,
+    "connected": 2224
+  },
+  "workerId": "civ:surface-v1:17666723:6:9:larkspindle:tailor",
+  "realRefill": 1,
+  "verifiedPaidTrades": [
+    [
+      "buy",
+      120,
+      "artifice:material:sandhem-finished-robe",
+      1
+    ],
+    [
+      "sell",
+      80,
+      "artifice:material:sandhem-finished-robe",
+      1
+    ],
+    [
+      "buy",
+      120,
+      "artifice:material:sandhem-finished-robe",
+      1
+    ]
+  ],
+  "rootDirectVisualReview": {
+    "scope": "job-only contextual front/counter/cold; whole exterior not approved",
+    "front": "9f518d5e05b3545d0aa84e13e9fcdcabd505f36757487483b06f96c3b6ba3703",
+    "counter": "4619c508d525d135f325777e91edfb5e92d9bdb7b684514f991ec46e0816a862",
+    "coldCounter": "e8f13d60fcf524906b1076d03ff5a816c3740a824af7557a17c6181e1eaf401c"
+  },
+  "exteriorReviewPending": true,
+  "rawReviewSha256": "23cb2166f80de3b4cf2e4adf019a7e857c1ea2c84ecae9b72c6f94828f9f3e78",
+  "ownerReviewRevision": 1373,
+  "ownerReview": {
+    "queueRevision": 1373,
+    "snapshotSha256": "ba7e8609fa14ac6a4582a5b62abdbbe8f66ad6c23ada95d62a8581676ce894d8",
+    "archiveSha256": "acb7e67d6070da497d0ecc453ec3f1ed5e2b48fa4a7fb53ce627406d288e1643",
+    "geometrySha256": "dbbaa92db3b49cb0a6a97d5756093c7042a52eae422c2ae0162b3f5c4831362b",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "geometry": {
+    "owner": "r2:tailor:temperate:medium:04",
+    "version": "7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b",
+    "seed": 17666723,
+    "site": "civ:surface-v1:17666723:6:9",
+    "origin": [
+      4935,
+      10,
+      7392
+    ],
+    "turns": 0,
+    "dimensions": [
+      62,
+      10,
+      41
+    ],
+    "road": [
+      [
+        4954,
+        7,
+        7388
+      ],
+      [
+        4953,
+        6,
+        7388
+      ],
+      [
+        4952,
+        6,
+        7388
+      ],
+      [
+        4951,
+        6,
+        7388
+      ],
+      [
+        4950,
+        6,
+        7388
+      ],
+      [
+        4954,
+        7,
+        7384
+      ]
+    ],
+    "placementSha256": "07e1a680da57962c524c15dbf2f9f11aa004da03f10d8c69c6cf9184febecbef",
+    "pavingSha256": "1b752d6c4a732c7afaaf1837e6a15e21166053f81af4c9995afe9810a5a02420"
+  },
+  "portableReviewSha256": "5e94be6e7756034a3883a5d9eb455bbb80326d4f4353b2a3ab58b554c793c660"
+}
