@@ -1,0 +1,3237 @@
+{
+  "schema": "lane07.highcrag-source-repair-narrow-proposal.v1",
+  "approved": false,
+  "proposalOnly": true,
+  "source": {
+    "key": "highcrag",
+    "base": "d3b3b25ce810ec914bb86136949b0cfdd470b3cb",
+    "handoff": "320cb836e64b503f75b20a6246b0cd3699ab0e1cd2bf477df42027276d9e8b37",
+    "canonicalId": "r1:fishing-lodge:mountain:medium:001",
+    "sourceVersion": "7eadd7cd998f25bd0609f174f591b5d70cf3d53d80ab7c453d3adec5fb609a2d",
+    "contractSha256": "af7feeac8ed201142685594d07f219d7537ac0d7c0796afcb9bbcedcd99f929b",
+    "nativeReportSha256": "afffb6e44085482e03df824672cdada1b8e2d2688d720f6c04ca681dc1019726",
+    "approvedNativeSha256": "d31bb32d5f6f4559ba1fa8b574469162b15adb66aadda919c9c744d477f92044",
+    "pairSha256": "887f206f68cb9e1eb1ee5d9879c6abc2994ef28658787c2131f44e3debd6a9d3",
+    "claimSha256": "b9c53a134ff2abea4e431cb75a02c0d3cc5396da43ad7ca888827ba795ec9228",
+    "changesSha256": "9bd0f79ea7d81a39190c74beaf65e2d3f2cc2e145b7de9a217f9861202f294dc",
+    "intrinsicSha256": "833df879cf25b35eecca30068cc710d59ebdbe2216b6c0abba453bade2b0e131",
+    "routeSha256": "423acda8f3c3c4bf7c5cd7a769d21cde57aa99e8858ea87d38414fd2f15ad417",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "receivingHead": "cdabac97459dde8654758d42f0c580f1a6072d45",
+    "receivingCount": 653,
+    "originalIntrinsicSha256": "581f3d7e3134e6c5faf3a08661be38f181c43e7e760b86453da35e5744d5ec84"
+  },
+  "originalGeometrySha256": "6af432253e7ce58466d85f54fcc73085404427e4f2ad4ebc64967d17735d3479",
+  "originalDimensions": {
+    "width": 29,
+    "height": 18,
+    "depth": 31
+  },
+  "preserveAll1650": true,
+  "portalsWindowsFixturesRoutesUnchanged": true,
+  "originalRoofTopSilhouetteUnchanged": true,
+  "roofColumnsBeforeAfter": [
+    433,
+    448
+  ],
+  "faceConnectedAll": [
+    1458,
+    1961
+  ],
+  "roofUnconnectedBeforeAfter": [
+    192,
+    0
+  ],
+  "upperAirFlood": {
+    "model": "unit full-cell geometry, cardinal face open-cell flood from local y13 across y7..13; existing openings below y7 excluded, not a runtime weather guarantee",
+    "reachableExteriorAir": 4690,
+    "allUnderRoofCells": 847,
+    "reachableUnderRoofCells": []
+  },
+  "counts": {
+    "roof column missing over existing authored foundation; extend adjacent original stone roof": 15,
+    "close gap above actual authored external wall with matching timber": 291,
+    "seal actual open vertical riser, retain existing upper roof top": 5
+  },
+  "added": [
+    {
+      "at": [
+        1,
+        12,
+        26
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "roof column missing over existing authored foundation; extend adjacent original stone roof"
+    },
+    {
+      "at": [
+        1,
+        12,
+        27
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "roof column missing over existing authored foundation; extend adjacent original stone roof"
+    },
+    {
+      "at": [
+        1,
+        12,
+        28
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "roof column missing over existing authored foundation; extend adjacent original stone roof"
+    },
+    {
+      "at": [
+        2,
+        12,
+        26
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "roof column missing over existing authored foundation; extend adjacent original stone roof"
+    },
+    {
+      "at": [
+        2,
+        12,
+        27
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "roof column missing over existing authored foundation; extend adjacent original stone roof"
+    },
+    {
+      "at": [
+        2,
+        12,
+        28
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "roof column missing over existing authored foundation; extend adjacent original stone roof"
+    },
+    {
+      "at": [
+        3,
+        12,
+        26
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "roof column missing over existing authored foundation; extend adjacent original stone roof"
+    },
+    {
+      "at": [
+        3,
+        12,
+        27
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "roof column missing over existing authored foundation; extend adjacent original stone roof"
+    },
+    {
+      "at": [
+        3,
+        12,
+        28
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "roof column missing over existing authored foundation; extend adjacent original stone roof"
+    },
+    {
+      "at": [
+        11,
+        10,
+        23
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "roof column missing over existing authored foundation; extend adjacent original stone roof"
+    },
+    {
+      "at": [
+        12,
+        10,
+        23
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "roof column missing over existing authored foundation; extend adjacent original stone roof"
+    },
+    {
+      "at": [
+        13,
+        9,
+        23
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "roof column missing over existing authored foundation; extend adjacent original stone roof"
+    },
+    {
+      "at": [
+        14,
+        9,
+        23
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "roof column missing over existing authored foundation; extend adjacent original stone roof"
+    },
+    {
+      "at": [
+        15,
+        9,
+        23
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "roof column missing over existing authored foundation; extend adjacent original stone roof"
+    },
+    {
+      "at": [
+        16,
+        9,
+        23
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "roof column missing over existing authored foundation; extend adjacent original stone roof"
+    },
+    {
+      "at": [
+        1,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        2
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        3
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        4
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        5
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        6
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        7
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        8
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        9
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        11
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        12
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        13
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        14
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        15
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        8,
+        15
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        16
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        8,
+        16
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        17
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        8,
+        17
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        18
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        8,
+        18
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        19
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        8,
+        19
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        9,
+        19
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        8,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        9,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        10,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        11,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        27
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        8,
+        27
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        9,
+        27
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        10,
+        27
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        11,
+        27
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        9,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        10,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        1,
+        11,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        2,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        2,
+        7,
+        19
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        2,
+        8,
+        19
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        2,
+        9,
+        19
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        2,
+        7,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        2,
+        8,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        2,
+        9,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        2,
+        10,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        2,
+        11,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        2,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        2,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        2,
+        9,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        2,
+        10,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        2,
+        11,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        3,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        3,
+        7,
+        19
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        3,
+        8,
+        19
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        3,
+        9,
+        19
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        3,
+        7,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        3,
+        8,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        3,
+        9,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        3,
+        10,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        3,
+        11,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        3,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        3,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        3,
+        9,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        3,
+        10,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        3,
+        11,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        7,
+        20
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        8,
+        20
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        9,
+        20
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        7,
+        21
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        8,
+        21
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        9,
+        21
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        7,
+        22
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        8,
+        22
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        9,
+        22
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        7,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        8,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        9,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        10,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        7,
+        24
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        8,
+        24
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        9,
+        24
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        10,
+        24
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        11,
+        24
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        7,
+        25
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        8,
+        25
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        9,
+        25
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        10,
+        25
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        11,
+        25
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        9,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        10,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        4,
+        11,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        5,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        5,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        5,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        5,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        5,
+        9,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        5,
+        10,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        6,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        6,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        6,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        6,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        6,
+        9,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        6,
+        10,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        7,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        7,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        7,
+        9,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        7,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        7,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        7,
+        9,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        7,
+        10,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        8,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        8,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        8,
+        9,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        8,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        8,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        8,
+        9,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        8,
+        10,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        9,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        9,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        9,
+        9,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        9,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        9,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        9,
+        9,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        9,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        10,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        7,
+        11
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        7,
+        12
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        7,
+        13
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        7,
+        14
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        7,
+        15
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        8,
+        15
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        7,
+        16
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        8,
+        16
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        7,
+        17
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        8,
+        17
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        7,
+        18
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        8,
+        18
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        7,
+        19
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        8,
+        19
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        9,
+        19
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        7,
+        20
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        8,
+        20
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        9,
+        20
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        7,
+        21
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        8,
+        21
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        9,
+        21
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        7,
+        22
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        8,
+        22
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        9,
+        22
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        10,
+        9,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        11,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        11,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        11,
+        9,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        11,
+        10,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        11,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        11,
+        8,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        11,
+        9,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        11,
+        10,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        11,
+        7,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        11,
+        8,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        11,
+        9,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        11,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        11,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        11,
+        9,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        12,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        12,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        12,
+        9,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        12,
+        10,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        12,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        12,
+        8,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        12,
+        9,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        12,
+        10,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        12,
+        7,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        12,
+        8,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        12,
+        9,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        12,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        12,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        12,
+        9,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        13,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        13,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        13,
+        9,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        13,
+        10,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        13,
+        11,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        13,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        13,
+        8,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        13,
+        9,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        13,
+        10,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        13,
+        11,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        13,
+        7,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        13,
+        8,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        13,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        13,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        14,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        14,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        14,
+        9,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        14,
+        10,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        14,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        14,
+        8,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        14,
+        9,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        14,
+        10,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        14,
+        7,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        14,
+        8,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        14,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        14,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        15,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        15,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        15,
+        9,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        15,
+        10,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        15,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        15,
+        8,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        15,
+        9,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        15,
+        10,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        15,
+        7,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        15,
+        8,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        15,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        15,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        9,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        10,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        8,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        9,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        10,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        7,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        8,
+        23
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        7,
+        24
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        8,
+        24
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        7,
+        25
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        8,
+        25
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        7,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        8,
+        26
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        7,
+        27
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        8,
+        27
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        7,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        16,
+        8,
+        28
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        17,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        17,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        17,
+        9,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        17,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        17,
+        8,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        17,
+        9,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        18,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        18,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        18,
+        9,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        18,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        18,
+        8,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        18,
+        9,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        19,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        19,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        19,
+        9,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        19,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        19,
+        8,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        19,
+        9,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        20,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        20,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        20,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        20,
+        8,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        21,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        21,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        21,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        21,
+        8,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        22,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        22,
+        8,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        22,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        22,
+        8,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        23,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        23,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        24,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        24,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        25,
+        7,
+        1
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        25,
+        7,
+        2
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        25,
+        7,
+        3
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        25,
+        7,
+        4
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        25,
+        7,
+        5
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        25,
+        7,
+        6
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        25,
+        7,
+        7
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        25,
+        7,
+        8
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        25,
+        7,
+        9
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        25,
+        7,
+        10
+      ],
+      "asset": "live:wood",
+      "role": "wall",
+      "why": "close gap above actual authored external wall with matching timber"
+    },
+    {
+      "at": [
+        7,
+        9,
+        10
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "seal actual open vertical riser, retain existing upper roof top"
+    },
+    {
+      "at": [
+        8,
+        9,
+        10
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "seal actual open vertical riser, retain existing upper roof top"
+    },
+    {
+      "at": [
+        9,
+        9,
+        10
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "seal actual open vertical riser, retain existing upper roof top"
+    },
+    {
+      "at": [
+        10,
+        9,
+        10
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "seal actual open vertical riser, retain existing upper roof top"
+    },
+    {
+      "at": [
+        10,
+        10,
+        10
+      ],
+      "asset": "live:stone",
+      "role": "roof",
+      "why": "seal actual open vertical riser, retain existing upper roof top"
+    }
+  ],
+  "sectionLocalZ1": [
+    {
+      "y": 12,
+      "before": ".............R...............",
+      "after": ".............R..............."
+    },
+    {
+      "y": 11,
+      "before": "..........RRR.RRR............",
+      "after": "..........RRRwRRR............"
+    },
+    {
+      "y": 10,
+      "before": ".......RRR.......RRR.........",
+      "after": ".......RRRwwwwwwwRRR........."
+    },
+    {
+      "y": 9,
+      "before": "....RRR.............RRR......",
+      "after": "....RRRwwwwwwwwwwwwwRRR......"
+    },
+    {
+      "y": 8,
+      "before": ".RRR...................RRR...",
+      "after": ".RRRwwwwwwwwwwwwwwwwwwwRRR..."
+    },
+    {
+      "y": 7,
+      "before": ".............................",
+      "after": ".wwwwwwwwwwwwwwwwwwwwwwwww..."
+    },
+    {
+      "y": 6,
+      "before": ".WWWWWWWWWWWWWWWWWWWWWWWWW...",
+      "after": ".WWWWWWWWWWWWWWWWWWWWWWWWW..."
+    },
+    {
+      "y": 5,
+      "before": ".WWWWWWWWWWWWWWWWWWWWWWWWW...",
+      "after": ".WWWWWWWWWWWWWWWWWWWWWWWWW..."
+    },
+    {
+      "y": 4,
+      "before": ".WWWWWWWWWWWWWWWWWWWWWWWWW...",
+      "after": ".WWWWWWWWWWWWWWWWWWWWWWWWW..."
+    },
+    {
+      "y": 3,
+      "before": ".WWWWWWWWWWWWWWWWWWWWWWWWW...",
+      "after": ".WWWWWWWWWWWWWWWWWWWWWWWWW..."
+    },
+    {
+      "y": 2,
+      "before": ".WWWW#WWWWW...WWWWWWWW#WWW...",
+      "after": ".WWWW#WWWWW...WWWWWWWW#WWW..."
+    },
+    {
+      "y": 1,
+      "before": ".WWWWWWWWWW...WWWWWWWWWWWW...",
+      "after": ".WWWWWWWWWW...WWWWWWWWWWWW..."
+    },
+    {
+      "y": 0,
+      "before": ".#########################...",
+      "after": ".#########################..."
+    }
+  ],
+  "qualificationRequired": "Exact new source/version/contract and original→approved successor verification, fresh native ownership/source/road and actual physical occupancy plus strict real roof/interior visuals; re-run worker-free route + Save/cold on successor unless stock independently verifies unchanged lower geometry and safely scoped new upper-bank bridge under explicit root approval. No role proof may be repinned to new source; preserve H3 as historical."
+}

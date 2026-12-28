@@ -1,0 +1,463 @@
+{
+  "schema": "lane07.visitor-installed-plan.v1",
+  "key": "highcrag-successor-B",
+  "source": {
+    "key": "highcrag-successor-B",
+    "base": "21a42c29e906753bdaac62aca8be416165764adc",
+    "receivingHead": "21a42c29e906753bdaac62aca8be416165764adc",
+    "receivingCount": 655,
+    "canonicalId": "r1:fishing-lodge:mountain:medium:001",
+    "sourceVersion": "025c51fdbe9e158c25198f82e66b3f96b2126b0d9cc227e30b282fd586e91209",
+    "contractSha256": "9a3e25a948482a616ade01c9187acdcc3258ad5ec7a0723d2638cdf21db484d9",
+    "nativeReportSha256": "0f3f6e2e9d850cd65d9d4453d149491b2461ad7fd094cacbb9750e495d0531a6",
+    "approvedNativeSha256": "25e2972e3c3d49be1c298ba9f5402e68785d12d094eeff4154e0f7099071ca0d",
+    "pairSha256": "de2a99865a2b1cb40ba5f6afcf8b2dd8bfec9fab1798725447cb998ff4f9041e",
+    "claimSha256": "e585b6d36f0d0635db4785859f90a6b55a81cdc8a4576637318a04acd815713a",
+    "changesSha256": "ed7c12e66428041966718b6a21627c08b42ebde992d5136a782f9176a994f1d7",
+    "intrinsicSha256": "0d97868be77b080583abc0074ba4dd55cd3c1ccc03df47c04ded59e5c1743a83",
+    "routeSha256": "d454589d7e39ce484b9202128c674f363e88f73439d835cbea51e6b3b010df3f",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "originalIntrinsicSha256": "263005e2403a943ab0d27bd948fd91aebe57af5f3abf5e859381f71b5d4b3a24",
+    "successorNativeReceiverSha256": "ed7c12e66428041966718b6a21627c08b42ebde992d5136a782f9176a994f1d7",
+    "successorStrictCameraSha256": "1d4dacf503f4fb5e457322534c69b1ffb7ba05682523183b1cbfae9858a03b7a",
+    "retainedAReceiptSha256": "e24e9075d36b8ebb78ff5468a74e8f2d97a8a12cfccc28766a36044841a724bb"
+  },
+  "dependencies": {
+    "runnerSha256": "7372c7dc97724b3c85a00a4bfbb210181a74db9a8b407fa143f1d560950d97a8",
+    "manifestSha256": "7a789d2bfae5b32d003db7118c6fbb47bc9d51acfc280dec65438a7bb6efad30",
+    "closureSha256": "1f760644f41d972941377142b1aca1783c8967083d3ea1ec1f9cb613cd6e0d50",
+    "entries": 243,
+    "consumers": {
+      "playwright": [
+        "tools/civilization/prestige-stage-deps.mjs",
+        "tools/civilization/prestige-installed-dispatch.mjs",
+        "tests/civ-prestige-initial-road-browser.mjs"
+      ],
+      "pngjs": [
+        "tools/civilization/prestige-stage-deps.mjs",
+        "tools/civilization/prestige-installed-dispatch.mjs"
+      ]
+    }
+  },
+  "access": {
+    "rooms": [
+      {
+        "id": "wide-cliff-receiving-room",
+        "local": [
+          12,
+          1,
+          5
+        ],
+        "at": [
+          4991,
+          17,
+          -4222
+        ],
+        "index": 12,
+        "target": [
+          4986,
+          17,
+          -4222
+        ]
+      },
+      {
+        "id": "narrow-vertical-hook-drying-wing",
+        "local": [
+          5,
+          1,
+          16
+        ],
+        "at": [
+          4984,
+          17,
+          -4211
+        ],
+        "index": 32,
+        "target": [
+          4984,
+          17,
+          -4212
+        ]
+      },
+      {
+        "id": "offset-lookout-and-tackle-landing",
+        "local": [
+          9,
+          1,
+          25
+        ],
+        "at": [
+          4988,
+          17,
+          -4202
+        ],
+        "index": 45,
+        "target": [
+          4987,
+          17,
+          -4202
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "from": "outside",
+        "to": "wide-cliff-receiving-room",
+        "at": [
+          12,
+          1,
+          1
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening",
+        "world": [
+          4991,
+          17,
+          -4226
+        ]
+      },
+      {
+        "from": "wide-cliff-receiving-room",
+        "to": "narrow-vertical-hook-drying-wing",
+        "at": [
+          6,
+          1,
+          10
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening",
+        "world": [
+          4985,
+          17,
+          -4217
+        ]
+      },
+      {
+        "from": "narrow-vertical-hook-drying-wing",
+        "to": "offset-lookout-and-tackle-landing",
+        "at": [
+          8,
+          1,
+          23
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening",
+        "world": [
+          4987,
+          17,
+          -4204
+        ]
+      }
+    ],
+    "fixtures": [
+      {
+        "purpose": "rope-drying-rack",
+        "local": [
+          7,
+          1,
+          5
+        ],
+        "point": [
+          4986,
+          17,
+          -4222
+        ],
+        "asset": "live:wood",
+        "workingMechanics": false
+      },
+      {
+        "purpose": "cliff-fishing-ledger",
+        "local": [
+          20,
+          1,
+          5
+        ],
+        "point": [
+          4999,
+          17,
+          -4222
+        ],
+        "asset": "live:wood",
+        "workingMechanics": false
+      },
+      {
+        "purpose": "dry-hookline-shell",
+        "local": [
+          5,
+          1,
+          15
+        ],
+        "point": [
+          4984,
+          17,
+          -4212
+        ],
+        "asset": "live:wood",
+        "workingMechanics": false
+      },
+      {
+        "purpose": "lookout-stone-bench",
+        "local": [
+          8,
+          1,
+          25
+        ],
+        "point": [
+          4987,
+          17,
+          -4202
+        ],
+        "asset": "live:wood",
+        "workingMechanics": false
+      },
+      {
+        "purpose": "empty-landing-bucket",
+        "local": [
+          13,
+          1,
+          26
+        ],
+        "point": [
+          4992,
+          17,
+          -4201
+        ],
+        "asset": "live:wood",
+        "workingMechanics": false
+      }
+    ],
+    "sourceCells": 1961,
+    "physicalOwners": [
+      "311,-263",
+      "311,-264",
+      "311,-265",
+      "312,-263",
+      "312,-264",
+      "312,-265",
+      "sky:311,-263,0",
+      "sky:311,-264,0",
+      "sky:311,-265,0",
+      "sky:312,-263,0",
+      "sky:312,-264,0",
+      "sky:312,-265,0"
+    ],
+    "routePoints": 46,
+    "routeSha256": "edf8d4feccabd44f205fb546d40d8a96588a732fe6e29985b504026cf98e8661",
+    "cellSha256": "6502629189d8b3a0a88041f11d6d2955d47bc209dfd622fb99045523ae37e8bc",
+    "workerFree": true,
+    "role": "passive-public-access"
+  },
+  "camera": {
+    "aspect": 1.6151761517615175,
+    "compositionPolicy": "whole-shell-margin-v1",
+    "coverageMode": "strict",
+    "owners": [
+      "311,-263",
+      "311,-264",
+      "311,-265",
+      "312,-263",
+      "312,-264",
+      "312,-265",
+      "sky:311,-263,0",
+      "sky:311,-264,0",
+      "sky:311,-265,0",
+      "sky:312,-263,0",
+      "sky:312,-264,0",
+      "sky:312,-265,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "strict@5015,15,-4226",
+        "seat": [
+          5015,
+          15,
+          -4226
+        ],
+        "target": [
+          4992.5,
+          22.5,
+          -4212
+        ],
+        "countable": [
+          "311,-263",
+          "311,-264",
+          "311,-265",
+          "312,-263",
+          "312,-264",
+          "312,-265",
+          "sky:311,-263,0",
+          "sky:311,-264,0",
+          "sky:311,-265,0",
+          "sky:312,-263,0",
+          "sky:312,-264,0",
+          "sky:312,-265,0"
+        ],
+        "visible": [
+          "311,-263",
+          "311,-264",
+          "311,-265",
+          "312,-263",
+          "312,-264",
+          "312,-265",
+          "sky:311,-263,0",
+          "sky:311,-264,0",
+          "sky:311,-265,0",
+          "sky:312,-263,0",
+          "sky:312,-264,0",
+          "sky:312,-265,0"
+        ],
+        "ineligible": [],
+        "sight": {
+          "hits": 22,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 22,
+          "ratio": 1,
+          "occupancy": 0.22750731217182485,
+          "bounds": [
+            -0.3718234975107029,
+            0.5131575915688954,
+            -0.315709116479281,
+            0.7125944935263878
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.3948549251038296,
+            0.578129916867228,
+            -0.3997895396539343,
+            0.8348784688914918
+          ],
+          "behind": 0,
+          "corners": 15688
+        },
+        "gap": 8,
+        "angle": 22,
+        "supportId": 506
+      },
+      {
+        "label": "strict@4985,17,-4240",
+        "seat": [
+          4985,
+          17,
+          -4240
+        ],
+        "target": [
+          4992.5,
+          22.5,
+          -4212
+        ],
+        "countable": [
+          "311,-263",
+          "311,-264",
+          "311,-265",
+          "312,-263",
+          "312,-264",
+          "312,-265",
+          "sky:311,-263,0",
+          "sky:311,-264,0",
+          "sky:311,-265,0",
+          "sky:312,-263,0",
+          "sky:312,-264,0",
+          "sky:312,-265,0"
+        ],
+        "visible": [
+          "311,-263",
+          "311,-264",
+          "311,-265",
+          "312,-263",
+          "312,-264",
+          "312,-265",
+          "sky:311,-263,0",
+          "sky:311,-264,0",
+          "sky:311,-265,0",
+          "sky:312,-263,0",
+          "sky:312,-264,0",
+          "sky:312,-265,0"
+        ],
+        "ineligible": [],
+        "sight": {
+          "hits": 30,
+          "blocked": 2,
+          "misses": 0,
+          "bins": 32,
+          "ratio": 0.9375,
+          "occupancy": 0.35215364013818196,
+          "bounds": [
+            -0.7162622119937411,
+            0.5926223571307608,
+            -0.43097953314777987,
+            0.6452151090542702
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.7636705973171453,
+            0.6552528823223359,
+            -0.5069584385995822,
+            0.716596080021686
+          ],
+          "behind": 0,
+          "corners": 15688
+        },
+        "gap": 10,
+        "angle": 17,
+        "supportId": 506
+      }
+    ],
+    "complementaryShellFraming": [
+      {
+        "label": "strict@5015,15,-4226",
+        "sight": {
+          "hits": 22,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 22,
+          "ratio": 1,
+          "occupancy": 0.22750731217182485,
+          "bounds": [
+            -0.3718234975107029,
+            0.5131575915688954,
+            -0.315709116479281,
+            0.7125944935263878
+          ],
+          "behind": 0
+        }
+      },
+      {
+        "label": "strict@4985,17,-4240",
+        "sight": {
+          "hits": 30,
+          "blocked": 2,
+          "misses": 0,
+          "bins": 32,
+          "ratio": 0.9375,
+          "occupancy": 0.35215364013818196,
+          "bounds": [
+            -0.7162622119937411,
+            0.5926223571307608,
+            -0.43097953314777987,
+            0.6452151090542702
+          ],
+          "behind": 0
+        }
+      }
+    ]
+  },
+  "hold": null,
+  "viewport": {
+    "width": 932,
+    "height": 430
+  },
+  "framebuffer": [
+    596,
+    369
+  ],
+  "installed": false,
+  "reserved": false,
+  "placementAuthority": false
+}

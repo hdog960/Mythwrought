@@ -13,6 +13,7 @@ import { assessOriginalProductionIntake } from './production-qualification-recei
 import { requirePrestigeHandback } from './prestige-site-handback.mjs';
 
 const handbackGuards = new WeakMap();
+const highcragId='r1:fishing-lodge:mountain:medium:001',approvedHighcragRows=new WeakSet();
 const passiveReceivingPlans=new WeakMap();
 const approvedAlphaRows = new WeakMap();
 const forestTownBathId='r1:bathhouse:enchanted-forest:large:001';
@@ -84,6 +85,7 @@ export async function openOriginalServiceProduction(directory, { builderHead, bu
 /** Authenticate the assembled catalog through the live reader and write a reproducible service packet. */
 export async function writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads,
   candidateReceiving, candidateOnly = false }) {
+  if(!candidateOnly)for(const entry of entries)if(entry.canonicalId===highcragId)assert(approvedHighcragRows.has(entry),'Highcrag requires exact approved successor and two genuine installed visitor lodge sites');
   if(!candidateOnly){
     const {villageBakeries}=await import('../../src/civilization/original-village-bakeries.mjs');
     for(const entry of entries)if(villageBakeries.some(source=>source.canonicalId===entry.canonicalId))assert(approvedVillageBakeryRows.has(entry),'Village bakery requires typed real two-site worker and exterior verification');
@@ -307,7 +309,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
   assert.equal(current.size, ports.packet.admissions.length, 'Existing catalog contains duplicate identities');
   const entries = [];
   const seen = new Set();
-  let pending;
+  let pending,highcragTransfer;
   if (ports.pendingBuilder !== undefined) {
     const { bindPendingWriterSources } = await import('./prestige-qualification-flow.mjs');
     const bindStarted=performance.now();
@@ -705,6 +707,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       row.stableEvidenceSha256=await verifyReviewedBrambleclasp({entry,prefab,sites,readArtifact:review.readStableArtifact,builder:ports.pendingBuilder});
       approvedBrambleclaspRows.add(row);
     }
+    if(entry.canonicalId===highcragId){
+      assert(!pending&&!result.alphaSingleSitePolicySha256&&sites.length===2&&reviewedEntries.length===1);
+      const {verifyReviewedHighcrag,highcragTransport}=await import('./reviewed-highcrag-visitor.mjs');
+      const verified=await verifyReviewedHighcrag({entry,prefab,sites,proof:review.highcragProof,readArtifact:review.readStaffedArtifact,builder:review.highcragBuilder});
+      highcragTransfer=highcragTransport({...verified,ports});approvedHighcragRows.add(row);recordRole(row,verified.pins);
+      passiveReceivingPlans.set(row,{entry:row,sites,mounted:verified.mounted});
+    }
     if(isReviewedPassiveInstitutionId(entry.canonicalId)){
       const {verifyReviewedPassiveInstitution}=await import('./reviewed-passive-institution.mjs');
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
@@ -728,7 +737,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
   const withReport=result=>reportVerification?{...result,verification:{roleEvidence,counts,timings:{...timings,totalMs:elapsed(started)}}}:result;
   if (entries.length === 0) return withReport({ newlyAdmitted: 0, qualifiedVersions: current.size, geometryReads: 0 });
   const exportStarted=performance.now();
-  const { catalog, geometry, payloads } = pending ? pending.prepareTransfer(ports) : ports;
+  const { catalog, geometry, payloads } = highcragTransfer??(pending ? pending.prepareTransfer(ports) : ports);
   const packet = structuredClone(ports.packet);
   assert.equal(sha(JSON.stringify(packet)), expectedApprovalSha256, 'Production baseline changed during owner intake');
   const written=await writeOriginalServiceProduction({

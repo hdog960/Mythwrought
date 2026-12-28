@@ -1,0 +1,209 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 18,
+    "columns": 2132,
+    "bearingRequests": 161206,
+    "supported": 6,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 1581,
+    "refusals": {
+      "known-contact-conflict": 12
+    },
+    "ownerObservation": {
+      "queueRevision": 1305,
+      "snapshotSha256": "161214da648113931969dd0ad7e06b1ba6d1075543691dbc5f144fcad3a6119e",
+      "archiveSha256": "5a94eb3fef39160f085ec610d6fd438e70914f0f86e4a6d544ef71185476a166"
+    },
+    "forestTreeSurvey": {
+      "nativeProofs": 5,
+      "proofReuses": 8
+    },
+    "detour": {
+      "natural": 1,
+      "scored": 1,
+      "checks": 1
+    },
+    "coarseParcelRefusals": 6214,
+    "coarseParcelSurvivors": 3195,
+    "treeRefusalReasons": {
+      "no-ordinary-tree-bearing": 11
+    },
+    "treeRefusalSamples": [],
+    "sampledColumns": 1048,
+    "sampleSurvivors": 523,
+    "sparseRankedPoses": 3195,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": 4975,
+        "z": -4256,
+        "min": 6,
+        "max": 17,
+        "front": 17,
+        "landing": 17,
+        "lowest": 16,
+        "highest": 17
+      },
+      {
+        "x": 4974,
+        "z": -4262,
+        "min": 7,
+        "max": 18,
+        "front": 17,
+        "landing": 17,
+        "lowest": 16,
+        "highest": 17
+      },
+      {
+        "x": 4978,
+        "z": -4227,
+        "min": 15,
+        "max": 18,
+        "front": 16,
+        "landing": 16,
+        "lowest": 15,
+        "highest": 16
+      }
+    ],
+    "rankMs": 993,
+    "caveRepairColumns": 11,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "receiverMs": 6704,
+    "ownerReview": {
+      "queueRevision": 1305,
+      "snapshotSha256": "161214da648113931969dd0ad7e06b1ba6d1075543691dbc5f144fcad3a6119e",
+      "archiveSha256": "5a94eb3fef39160f085ec610d6fd438e70914f0f86e4a6d544ef71185476a166",
+      "geometrySha256": "e1571f2404e19668c0bd3b5f53841b05efa187f9b07457ff972fd8405c2be536",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    }
+  },
+  "planSha256": "9e53828aaeecea4ec5d4eb270932cba0787cb537e5d214a929e255c57549bf66",
+  "ownerReview": {
+    "queueRevision": 1305,
+    "snapshotSha256": "161214da648113931969dd0ad7e06b1ba6d1075543691dbc5f144fcad3a6119e",
+    "archiveSha256": "5a94eb3fef39160f085ec610d6fd438e70914f0f86e4a6d544ef71185476a166",
+    "geometrySha256": "e1571f2404e19668c0bd3b5f53841b05efa187f9b07457ff972fd8405c2be536",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "pairSha256": "de2a99865a2b1cb40ba5f6afcf8b2dd8bfec9fab1798725447cb998ff4f9041e",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1775983142:6:-6",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+    "original": {
+      "canonicalId": "r1:fishing-lodge:mountain:medium:001",
+      "sourceVersion": "025c51fdbe9e158c25198f82e66b3f96b2126b0d9cc227e30b282fd586e91209"
+    },
+    "pose": {
+      "origin": [
+        4979,
+        16,
+        -4227
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          4991,
+          17,
+          -4230
+        ],
+        [
+          4991,
+          17,
+          -4231
+        ],
+        [
+          4990,
+          16,
+          -4231
+        ],
+        [
+          4990,
+          16,
+          -4232
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            4991,
+            16,
+            -4231
+          ],
+          "prior": 506,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            4990,
+            15,
+            -4231
+          ],
+          "prior": 506,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        4991,
+        17,
+        -4228
+      ],
+      [
+        4991,
+        17,
+        -4229
+      ],
+      [
+        4991,
+        17,
+        -4230
+      ]
+    ]
+  },
+  "inputSha256": "93b71b43b10a43cfe882e788fbb3eea489e24b3f2f8866074e74d905f504ffd5",
+  "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+  "source": {
+    "canonicalId": "r1:fishing-lodge:mountain:medium:001",
+    "sourceVersion": "025c51fdbe9e158c25198f82e66b3f96b2126b0d9cc227e30b282fd586e91209",
+    "placementContractSha256": "9a3e25a948482a616ade01c9187acdcc3258ad5ec7a0723d2638cdf21db484d9",
+    "turns": 0
+  },
+  "siteSha256": "5fa7fb5e9c8cd6f28ebf8bdd9a0d804c845ce42bbba1f1c782ccd2a1684a9796",
+  "sourceUnchanged": true,
+  "saveUnchanged": true,
+  "milliseconds": 18092,
+  "authority": "detached-only",
+  "admitted": false,
+  "installed": false,
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37"
+}
