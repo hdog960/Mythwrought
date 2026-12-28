@@ -1,0 +1,318 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1299,
+    "snapshotSha256": "29f4fbfd05c2b5c986e229d275b80beeba92d0c188d8294f1c967c395e98a9a4",
+    "archiveSha256": "c85db078fcfbdadcd3d398a9897cc23f78c4f5cf48021e73545057001553776e"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1165802,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1165802:0:1",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      306,
+      9,
+      1089
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      258,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:embassy:enchanted-forest:small:01",
+      "sourceVersion": "dc537881b90c757c14871eec0cf2591788c29d36d11979019a09734951077320",
+      "role": "optional-institution",
+      "state": "terrain-refusal",
+      "reason": "no-hill-fit",
+      "terrainSurvey": {
+        "flat": {
+          "reason": "no-complete-dry-bearing",
+          "center": [
+            306,
+            1089
+          ],
+          "reach": 64,
+          "distance": 64,
+          "dimensions": [
+            54,
+            12,
+            49
+          ],
+          "margin": 1,
+          "orientations": [
+            0
+          ],
+          "windows": 5558,
+          "dry": 0,
+          "reserved": 0,
+          "best": {
+            "left": 289,
+            "front": 1030,
+            "width": 56,
+            "depth": 51,
+            "absent": 119,
+            "first": {
+              "x": 316,
+              "z": 1030,
+              "kind": "noBearing"
+            },
+            "counts": {
+              "offBiome": 0,
+              "noBearing": 119,
+              "water": 0
+            }
+          }
+        },
+        "hill": {
+          "entered": true,
+          "startedMs": 8485,
+          "deadlineMs": 90000,
+          "parcels": 12,
+          "rank": {
+            "candidates": 33,
+            "refusals": {
+              "landmark": 5511,
+              "reservedOrWet": 0,
+              "bearing": 0,
+              "road": 0,
+              "owned": 0
+            }
+          }
+        }
+      },
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              306,
+              9,
+              1075
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            371,
+            22,
+            1108
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              306,
+              9,
+              1074
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            371,
+            22,
+            1108
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              306,
+              9,
+              1073
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            371,
+            22,
+            1108
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              308,
+              9,
+              1075
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            371,
+            22,
+            1108
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              307,
+              9,
+              1073
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            371,
+            22,
+            1108
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              308,
+              9,
+              1074
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            371,
+            22,
+            1108
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              309,
+              9,
+              1075
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            371,
+            22,
+            1108
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              308,
+              9,
+              1073
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            371,
+            22,
+            1108
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              309,
+              9,
+              1074
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            371,
+            22,
+            1108
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              309,
+              9,
+              1073
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            371,
+            22,
+            1108
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              310,
+              13,
+              1075
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            371,
+            22,
+            1108
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              314,
+              13,
+              1074
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            371,
+            22,
+            1108
+          ],
+          "owner": null
+        }
+      ]
+    }
+  ],
+  "worldMilliseconds": 4776,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 12816
+}

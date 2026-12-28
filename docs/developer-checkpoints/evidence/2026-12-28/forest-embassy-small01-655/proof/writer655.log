@@ -1,0 +1,19 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(reserved.road.some(c=>c[0]===q.seat[0]&&c[2]===q.seat[2]))
+
+    at verifyReviewedForestEmbassy (file:///D:/MW-FE1299/typed-stage/tools/civilization/reviewed-forest-embassy-clerk.mjs:3:5216)
+    at async file:///D:/MW-FE1299/write-candidate655.mjs:1:6698 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.15.0

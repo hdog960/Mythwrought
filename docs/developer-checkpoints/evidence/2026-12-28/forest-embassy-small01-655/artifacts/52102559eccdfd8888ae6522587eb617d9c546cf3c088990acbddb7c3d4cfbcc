@@ -1,0 +1,33 @@
+Prestige preboot profile D:\MW-FE1299\temp\mw-yWYMbW\p
+r4:embassy:enchanted-forest:small:01 mounted 18580 ms
+offline check { online: true, blocked: true }
+world open civ:surface-v1:2131249359:2:-3 economy
+r4:embassy:enchanted-forest:small:01 warm 33182 ms
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Actual renderer drawing buffer differs
++ actual - expected
+
+  {
++   height: 178,
++   width: 425
+-   height: 595,
+-   width: 1252
+  }
+
+    at captureEmbassy (file:///D:/MW-FE1299/stage/tests/helpers/civ-embassy-strict-exterior.mjs:6:339)
+    at async file:///D:/MW-FE1299/stage/tests/civ-forest-embassy-second-DOT.mjs:521:24 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: { width: 425, height: 178 },
+  expected: { width: 1252, height: 595 },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.15.0
+{"ready":true,"exitCode":1,"runnerSha256":"b73aa9c75e08cd62f7572601b2905c459e7aebff8be5c0b851c92edc8cd9547a","manifestSha256":"ab0c69ca3f236b10203575883a569106ab6b8d2fb958394e0585ca825cc9ce54"}
+(node:6972) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

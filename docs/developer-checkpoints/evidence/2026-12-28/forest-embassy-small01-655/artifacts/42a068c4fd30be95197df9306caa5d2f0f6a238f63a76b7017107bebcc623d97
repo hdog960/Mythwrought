@@ -1,0 +1,109 @@
+{
+  "schema": "mythwrought.root-embassy-installed-authorization.v1",
+  "authorized": true,
+  "head": "2081092559cc41a92ccb73d7878231c447ff3ef8",
+  "queueRevision": 1301,
+  "queueSha256": "32b3d4f59ae126e4364385887958d80a7410c21c181fd9689bc2ff0a986fa152",
+  "claimsSha256": "adcf7d2495ad9d9ee57cdfcbe90dd5902d2898141b51addac85b8ed073704d6f",
+  "ownerArchiveSha256": "809830ac2101ef2ca80c16fc472bc8405268ae961b11bd16e2df2355183c1a96",
+  "dispatchSha256": "c2155334a2aa160a082034f3135af1c5db0324c232cff061684e075b3baaa9d7",
+  "rootReservationSha256": "458d2105d469ed5b42fec738c14f294432cbf727fe3074cacbf1fb1956227511",
+  "sites": [
+    {
+      "site": "civ:surface-v1:2131249359:2:-3",
+      "pairSha256": "33d281c5070c67f07959b087f1a55cb7cebee829e08fbe04d35142c22047bb87",
+      "nativeSha256": "28f7d613bad518f5c11c89ab7164ab67c560760cac4e575a31cbacf3c0e746b2",
+      "cameraSha256": "869be9f6d7182a35e0204b3269d8599b1bf64e8c68e74d9adb36b94e4cb2c85d",
+      "manifestSha256": "ab0c69ca3f236b10203575883a569106ab6b8d2fb958394e0585ca825cc9ce54",
+      "visualOnly": false
+    }
+  ],
+  "reviews": [
+    {
+      "queueRevision": 1301,
+      "snapshotSha256": "adcf7d2495ad9d9ee57cdfcbe90dd5902d2898141b51addac85b8ed073704d6f",
+      "archiveSha256": "809830ac2101ef2ca80c16fc472bc8405268ae961b11bd16e2df2355183c1a96",
+      "geometrySha256": "e3933be8393f2ee275f099aa4ab78e9bb64fe5883d80e7eaeaecf98e5e210114",
+      "state": "owner-overlap",
+      "advanced": false,
+      "conflicts": [
+        {
+          "owner": "r4:embassy:enchanted-forest:small:01",
+          "version": "dc537881b90c757c14871eec0cf2591788c29d36d11979019a09734951077320",
+          "origin": [
+            1118,
+            8,
+            1177
+          ],
+          "turns": 0,
+          "pairSha256": "57da2e97d1fc05342ebf1791222f4440e462f9b45acbbd9f77511999afd29f41",
+          "reason": "road-road",
+          "at": [
+            1144,
+            7,
+            1175
+          ]
+        },
+        {
+          "owner": "r4:embassy:enchanted-forest:small:01",
+          "version": "dc537881b90c757c14871eec0cf2591788c29d36d11979019a09734951077320",
+          "origin": [
+            1118,
+            8,
+            1177
+          ],
+          "turns": 0,
+          "pairSha256": "57da2e97d1fc05342ebf1791222f4440e462f9b45acbbd9f77511999afd29f41",
+          "reason": "plot-plot"
+        }
+      ],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    {
+      "queueRevision": 1301,
+      "snapshotSha256": "adcf7d2495ad9d9ee57cdfcbe90dd5902d2898141b51addac85b8ed073704d6f",
+      "archiveSha256": "809830ac2101ef2ca80c16fc472bc8405268ae961b11bd16e2df2355183c1a96",
+      "geometrySha256": "64b497fb53ff817d9953183c23a9d6e285c0f25354c19dcaeb8d48ea2cd9e508",
+      "state": "owner-overlap",
+      "advanced": false,
+      "conflicts": [
+        {
+          "owner": "r4:embassy:enchanted-forest:small:01",
+          "version": "dc537881b90c757c14871eec0cf2591788c29d36d11979019a09734951077320",
+          "origin": [
+            1889,
+            7,
+            -1974
+          ],
+          "turns": 0,
+          "reason": "road-road",
+          "at": [
+            1915,
+            6,
+            -1976
+          ]
+        },
+        {
+          "owner": "r4:embassy:enchanted-forest:small:01",
+          "version": "dc537881b90c757c14871eec0cf2591788c29d36d11979019a09734951077320",
+          "origin": [
+            1889,
+            7,
+            -1974
+          ],
+          "turns": 0,
+          "reason": "plot-plot"
+        }
+      ],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    }
+  ],
+  "priorAReplayed": false,
+  "preflightLogSha256": "c525801dd9cd1bc47bf0326e28cb196ce9b919a55684fa1339e89d669bbb5829"
+}
