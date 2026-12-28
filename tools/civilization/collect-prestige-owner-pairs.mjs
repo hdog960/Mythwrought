@@ -8,6 +8,7 @@ import {availableParallelism} from 'node:os';
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
 import {posix} from 'node:path';
 import {positiveOwnerClaim,readCohortOwnerMembers} from './prestige-owner-claims.mjs';
+import {legacyHashOwnerRows,matchesLegacyOwnerReference} from './legacy-hash-owner-rows.mjs';
 import {gunzipSync} from 'node:zlib';
 import {pins} from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import {openVillagePlacementStage,consecutiveVillageRoadStages} from '../../src/civilization/placement-stage.mjs';
@@ -275,6 +276,45 @@ export async function collectOwnerPairs(snapshot){
     const course=roadCourse(row,scope,proof,route,filesByHash,filesByPath);
     if(course)courses.add(id);else courses.delete(id);
     rows.set(id,{...row,road:course??row.road});
+  }
+  // Older approved reviews stored hashes of two separate typed site documents.
+  // Reconstruct only exact origin-null admitted references, preserving both
+  // authenticated sites and their real overlaps. No inferred owner or broad waiver.
+  const legacyHints=(snapshot.unknown??[]).filter(ref=>ref.stage==='admitted'&&
+    ref.origin==null&&hex(ref.version)&&entries.get(ref.owner)?.sourceVersion===ref.version);
+  // Metadata CAS may have superseded the original null-location hint with a
+  // fully authenticated legacy claim. Re-read the original official review
+  // again on every export; the marker only nominates, never authenticates it.
+  const legacyClaims=(snapshot.claims??[]).filter(ref=>ref.stage==='admitted'&&
+    point(ref.origin)&&hex(ref.legacyReviewSha256)&&hex(ref.legacySiteReceiptSha256)&&
+    hex(ref.version)&&entries.get(ref.owner)?.sourceVersion===ref.version);
+  const legacyIds=new Set([...legacyHints,...legacyClaims].map(ref=>ref.owner));
+  for(const owner of legacyIds){
+    const admission=entries.get(owner),ref=admission.receipts?.structural;
+    const match=/^sha256:([a-f0-9]{64})#(.+)$/.exec(ref??'');
+    if(!match||match[2]!==owner)continue;
+    const verified=[];
+    for(const file of files.filter(f=>f.name===match[1])){
+      if(posix.basename(posix.dirname(file.path))!=='artifacts')continue;
+      const base=posix.dirname(posix.dirname(file.path));
+      if(!filesByPath.has(base+'/review.json'))continue;
+      try{verified.push(legacyHashOwnerRows({admission,base,readBlob:path=>{
+        const pinnedFile=filesByPath.get(path);assert(pinnedFile,'Missing committed historical evidence');return committed(pinnedFile);
+      }}));}catch{ /* An incomplete or forged review retains its unresolved hint. */ }
+    }
+    if(verified.length!==1)continue;
+    if(!verified[0].some(row=>legacyHints.some(ref=>matchesLegacyOwnerReference(ref,row))||
+      legacyClaims.some(ref=>matchesLegacyOwnerReference(ref,row,{positive:true}))))continue;
+    for(const row of verified[0]){
+      const id=identity(row.owner,row.version,siteOf(row.seed,row.region),row.origin),prior=rows.get(id);
+      if(prior?.kind==='admitted'){
+        // Modern exact owner proof takes precedence. Do not conflate differing pairs.
+        if(prior.pairSha256!==row.pairSha256||!same(prior.dimensions,row.dimensions)||prior.turns!==row.turns)continue;
+        rows.set(id,{...row,...prior,legacyReviewSha256:row.legacyReviewSha256,
+          legacySiteReceiptSha256:row.legacySiteReceiptSha256,roadCoverage:prior.road.length>row.road.length?'sealed-paved-route-and-recorded-approach':row.roadCoverage});
+      }else rows.set(id,row);
+      if(row.roadCoverage!=='sealed-paved-cells-only')courses.add(id);
+    }
   }
   const out=[...rows.values()];
   for(const row of out)stats[row.kind]++;

@@ -205,6 +205,7 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
   ownerSnapshot=structuredClone(ownerSnapshot);
   ownerPairs=structuredClone(ownerPairs);
   const snapshots=new Map(), hints=new Map();
+  const legacyResolved = ownerPairs.filter(row=>row.kind==='admitted'&&pin(row.legacyReviewSha256)&&pin(row.legacySiteReceiptSha256)&&point(row.region,2)&&pin(row.pairSha256));
   const remember=row=>{
     const id=identity(row), previous=snapshots.get(id);
     if(!previous){snapshots.set(id,row);return;}
@@ -218,10 +219,12 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
     }
     if(row.stage==='admitted')previous.stage='admitted';
     if(row.pairSha256)Object.assign(previous,{pairSha256:row.pairSha256,placementSha256:row.placementSha256,
-      pavingSha256:row.pavingSha256,kind:row.kind});
+      pavingSha256:row.pavingSha256,kind:row.kind,roadCoverage:row.roadCoverage,legacyReviewSha256:row.legacyReviewSha256,legacySiteReceiptSha256:row.legacySiteReceiptSha256});
   };
   const hint=row=>{
     if(!integer(row.seed)||!point(row.region,2))return;
+    // Only the same canonical admitted historical reference is resolved. A released or foreign hint survives.
+    if(row.stage==='admitted'&&row.origin==null&&legacyResolved.some(r=>r.owner===row.owner&&r.version===row.version&&r.seed===row.seed&&JSON.stringify(r.region)===JSON.stringify(row.region)&&JSON.stringify(r.dimensions)===JSON.stringify(row.dimensions)&&(row.turns==null||row.turns===r.turns)&&[row.pairSha256,row.nativePairSha256].every(p=>p==null||p===r.pairSha256)))return;
     const site=[row.seed,...row.region].join(':');
     if(!hints.has(site))hints.set(site,new Set());
     hints.get(site).add(row.owner);
@@ -287,6 +290,7 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
       const footprint=area(candidate), conflicts=[],unresolved=[],existing=[];
       for(const r of rows){
         const reference={owner:r.owner,version:r.version,origin:[...r.origin],turns:r.turns,pairSha256:r.pairSha256};
+        const beforeConflicts=conflicts.length;
         // Re-reservation may recognize only the same active evidence, never
         // another turn, an admission, or a different placement by that owner.
         if((self||prior)&&r.kind==='active'&&r.stage!=='admitted'&&identity(r)===identity(candidate)&&
@@ -307,6 +311,14 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
         } else {
           const reason=hits(area(r));
           if(reason)conflicts.push({...reference,reason});
+          // Old signed pairs may retain only paved cells, not their full natural
+          // access. Refuse ambiguous proximity conservatively, never mark that
+          // unknown rectangle as an actual road or erase its real owner.
+          if(conflicts.length===beforeConflicts&&r.roadCoverage==='sealed-paved-cells-only'&&pin(r.legacyReviewSha256)&&pin(r.legacySiteReceiptSha256)){
+            const [x,z,right,bottom]=area(r), envelope=[Math.min(x,...r.road.map(p=>p[0])),Math.min(z,...r.road.map(p=>p[2])),Math.max(right,...r.road.map(p=>p[0]+1)),Math.max(bottom,...r.road.map(p=>p[2]+1))];
+            if(overlap(footprint,envelope)||candidate.road.some(([a,,b])=>contains(envelope,a,b)))
+              unresolved.push({...reference,reason:'historical-road-access-envelope'});
+          }
         }
       }
       const advanced=!!prior&&prior.queueRevision<queueRevision;
