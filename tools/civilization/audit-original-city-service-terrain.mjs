@@ -42,6 +42,8 @@ import { villagePublicanStreet, villagePublicanTerms } from '../../src/civilizat
 import { villageBakeries } from '../../src/civilization/original-village-bakeries.mjs';
 import { villageBakeryStreet } from '../../src/civilization/ordinary-village-bakery.mjs';
 import { villageBakeryPlacement } from './village-bakery-source.mjs';
+import {approvedMediumBakerySuccessor,deriveApprovedMediumBakerySuccessor} from './pending-medium-bakery-successor.mjs';
+import {prepareApprovedMediumBakeryUpperFit} from './approved-medium-bakery-upper-fit.mjs';
 import {institutionRoadIntermediatesClear,hasAdjacentPavedFrontage} from './rank-local-road-outlets.mjs';
 import { inspectLedgerClerk, ledgerSource } from '../../src/civilization/ordinary-ledger-clerk.mjs';
 import {civicVillageStreet} from '../../src/civilization/original-civic-hall.mjs';
@@ -886,8 +888,11 @@ for (const canonicalId of ids) {
   }
   if (!producerBlobs.has(source.sourcePath)) producerBlobs.set(source.sourcePath, git('rev-parse', builderHead + ':' + source.sourcePath));
   assert.equal(source.sourceBlob, producerBlobs.get(source.sourcePath));
-  const { sourceVersion } = entry;
-  const { blueprint: authoredBlueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, geometryDirectory, loadPinnedTransfer);
+  const bakeryRepair=bakerySource&&approvedMediumBakerySuccessor(canonicalId);
+  if(bakeryRepair)assert.deepEqual([entry.sourceVersion,source.version,bakerySource.sourceVersion],[bakeryRepair.predecessor,bakeryRepair.predecessor,bakeryRepair.sourceVersion]);
+  const sourceVersion=bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion;
+  const { blueprint: frozenBlueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, geometryDirectory, loadPinnedTransfer);
+  const authoredBlueprint=bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
   archiveReads += Number(archiveRead);
   transferReads += Number(!archiveRead);
   const producerId = authoredBlueprint.id;
@@ -1230,7 +1235,9 @@ for (const canonicalId of ids) {
     }
     if (!coverageCache.get(key)) return 'publican-source-outside-stock-north-views';
   }
+  const approvedMediumBakeryUpperFit=bakeryRepair?prepareApprovedMediumBakeryUpperFit(blueprint,bakerySource):null;
   function screenMaterialBudget(plan) {
+    if(approvedMediumBakeryUpperFit&&!approvedMediumBakeryUpperFit(plan).ok)return 'pack5-approved-bakery-upper-section-budget';
     const outsideView = rejectOutsideWindow(plan);
     if (outsideView) return outsideView;
     if (retryModuleBatch && !isFixedOrigin(plan.origin)) return 'changed-retained-foundation';

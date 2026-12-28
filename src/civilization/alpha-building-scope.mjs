@@ -14,7 +14,14 @@ export function frozenAlphaBuildingDisposition(canonicalId, sourceVersion) {
 }
 
 export function alphaBuildingDisposition(canonicalId, sourceVersion) {
+  if(canonicalId==='r1:lighthouse:desert:small:001') return sourceVersion==='e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc'&&frozenAlphaBuildingDisposition(canonicalId,'90e69c6c66a89d52262d7f77909ccfbfe50246f24e358d8bfff8a8c865359d99')==='alpha'?'alpha':undefined;
+  if(canonicalId==='r2:bakery:mountain:medium:01')return sourceVersion==='f4516c4a0ac404cf30fc0b140cf8bac604567ff374bdd3534da3b6fb6a6d8e58'&&frozenAlphaBuildingDisposition(canonicalId,'93772411748b90d3499fc8ea2766e25a3c01f104eb40d9be7035d4a554614065')==='alpha'?'alpha':undefined;
+  if(canonicalId==='r2:bakery:enchanted-forest:medium:01')return sourceVersion==='8dd4ec7267aacd7479d298c222014b47b3762e089182c84ca30aef97473ff8a7'&&frozenAlphaBuildingDisposition(canonicalId,'0e72f7a6a7b4d4f8fd9e8622508f5b01f65846974dde2c43f5e127230e1d10fe')==='alpha'?'alpha':undefined;
+  // Creator-approved exact structural successors only; frozen census/predecessor stays untouched.
+  if(canonicalId==='r1:farm-barn:desert:large:004')return sourceVersion==='15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6'&&frozenAlphaBuildingDisposition(canonicalId,'4ed822328d12859f7762e0019485a87a3842066901c7cb8167077ce1cf0cde30')==='alpha'?'alpha':undefined;
+  if(canonicalId==='r2:butcher:temperate:large:04')return sourceVersion==='4779b8ff6115ddac8d4cde6f67b55e1092c60a91dd87d6007687f6965750b9b6'&&frozenAlphaBuildingDisposition(canonicalId,'56f3af589d4b998475972b38df68864004b59640bdee2149a8f7a360c5065cd4')==='alpha'?'alpha':undefined;
   if(canonicalId==='r2:butcher:enchanted-forest:large:04') return sourceVersion==='960c9b2cf9d2ecf0a30e596105d7a51dae83212c63ff0b692cc7d19f7559ad0c'&&frozenAlphaBuildingDisposition(canonicalId,'b6cfafb211ab8ddb37ff78d4e9135c66220739785a6c9daadc446a4d95471990')==='alpha'?'alpha':undefined;
+  if(canonicalId==='r1:fishing-lodge:enchanted-forest:medium:001') return sourceVersion==='391854791d0bedd531979153ebff2cae4f44e2a3687a7eed650586b19674559a' && frozenAlphaBuildingDisposition(canonicalId,'86bef3f97491a24e118008dfce800268126cc74db8dc88e287f982b36fa371f3')==='alpha'?'alpha':undefined;
   if(canonicalId==='r1:fishing-lodge:mountain:medium:001') return sourceVersion==='025c51fdbe9e158c25198f82e66b3f96b2126b0d9cc227e30b282fd586e91209' && frozenAlphaBuildingDisposition(canonicalId,'7eadd7cd998f25bd0609f174f591b5d70cf3d53d80ab7c453d3adec5fb609a2d')==='alpha'?'alpha':undefined;
   if(canonicalId==='r1:lighthouse:mountain:small:001') return sourceVersion==='8f00650c46b278845b78dcc31ec3783ac91c23f877d2bb4b77170baf689347c5'&&
     frozenAlphaBuildingDisposition(canonicalId,'aeba5104326926938dbc2ba83a9122322a2b53ff8431c7ca667857f54105218c')==='alpha'?'alpha':undefined;

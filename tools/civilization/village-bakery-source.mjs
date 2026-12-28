@@ -18,6 +18,9 @@ export function villageBakeryPlacement(blueprint, row, createTradeFixtureContrac
   const cells = new Map(blueprint.voxels.map(cell => [key([cell.x, cell.y, cell.z]), cell]));
   assert.equal(cells.size, blueprint.voxels.length, 'Repeated original cell');
   const { route, paired, publicCell, fixtures } = row;
+  const bouldercrumb=row.canonicalId==='r2:bakery:mountain:medium:01'&&row.sourceVersion==='f4516c4a0ac404cf30fc0b140cf8bac604567ff374bdd3534da3b6fb6a6d8e58',briarwood=row.canonicalId==='r2:bakery:enchanted-forest:medium:01'&&row.sourceVersion==='8dd4ec7267aacd7479d298c222014b47b3762e089182c84ca30aef97473ff8a7',mediumRepair=bouldercrumb||briarwood;
+  if(mediumRepair){const lamp=cells.get('3,2,4'),floor=cells.get('3,1,4');assert.deepEqual([lamp?.material,lamp?.kind,floor?.material,floor?.kind],['pack4:035','decor','pack2:013','floor']);assert(!cells.has('10,8,3'));assert.deepEqual(resolveManualFivePackAsset(lamp.material,{orientation:0}).supportOffsets,[[0,-1,0]]);assert.deepEqual(resolveManualFivePackAsset(floor.material,{orientation:0}).collisionBoxes,[[0,0,0,1,1,1]]);assert(fixtures.some(f=>f.at.join()==='3,2,4'&&f.numericId===165));}
+  if(briarwood){const walls=blueprint.voxels.filter(v=>v.material==='pack5:079');assert.equal(walls.length,518);assert(walls.every(v=>v.kind==='wall'&&v.physicalVariant==='chalk-lime-oak-backed'));assert.deepEqual(resolveManualFivePackAsset('pack5:079',{orientation:0,variant:'chalk-lime-oak-backed'}).collisionBoxes,[[0,0,0,1,1,1]]); }
   const { x: width, y: height, z: depth } = row.extents;
   assert.deepEqual(row.contractDimensions, [width, height, depth]);
   const inside = ([x, , z], use) => blueprint.rooms.some(({ uses, bounds }) => uses?.includes(use) &&
@@ -35,14 +38,15 @@ export function villageBakeryPlacement(blueprint, row, createTradeFixtureContrac
   // The original doors are recessed. Both leaves must open across empty columns to the same outer edge.
   const closures = blueprint.openings.filter(o => o.type === 'entrance' || o.doorSymbol === 'pack2:020');
   const doors = closures.filter(o => o.type === 'entrance');
-  assert.ok(doors.length === 2 && doors.every(o => o.type === 'entrance' && o.doorSymbol === 'pack2:020' && o.clearHeightCells >= 2));
+  assert.ok(doors.length === 2 && doors.every(o => o.type === 'entrance' && o.clearHeightCells >= 2));
+  if(mediumRepair)assert.deepEqual(doors.map(o=>o.doorSymbol??null),['pack2:020',null]);else assert.ok(doors.every(o=>o.doorSymbol==='pack2:020'));
   const [a, b] = doors;
   const facing = a.x === b.x ? 'west' : 'north';
   assert.ok(a.y === b.y && Math.abs(a.x - b.x) + Math.abs(a.z - b.z) === 1 &&
     doors.every(o => !o.intendedFacing || o.intendedFacing === facing), 'Expected adjacent original front doors');
   const entrances = doors.map(({ x, y, z }) => ({ at: [x, y, z], facing, road: true }));
   assert.deepEqual(paired.entrances, entrances);
-  assert.deepEqual(paired.doors, closures.map(({x, y, z, type, intendedFacing, clearHeightCells}) => {
+  assert.deepEqual(paired.doors, (mediumRepair?closures.filter(o=>o.doorSymbol==='pack2:020'):closures).map(({x, y, z, type, intendedFacing, clearHeightCells}) => {
     const external = type === 'entrance', at = [x, y, z];
     assert.ok(external || (row.hearth && type === 'internal-doorway' && clearHeightCells >= 2 &&
       ['east', 'west', 'south'].includes(intendedFacing) && clear(at)), 'Changed interior bakery door');
@@ -83,14 +87,15 @@ export function villageBakeryPlacement(blueprint, row, createTradeFixtureContrac
     seen.add(key(at));
     remaining.delete(key(at));
     if (asset?.startsWith('pack5:')) {
-      assert.ok(v.kind === 'fixture' && asset === v.material && variants[asset] === variant && variant &&
+      assert.ok(v.kind === 'fixture' && asset === v.material && (variants[asset] === variant || (mediumRepair && asset==='pack5:087'&&variant==='curio-arcade')) && variant &&
         (v.physicalVariant === undefined || v.physicalVariant === variant) &&
         (v.orientation === undefined || normalizeBuilderOrientation(v.orientation) === orientation), 'Changed stock bakery furnishing');
       const shape = resolveManualFivePackAsset(asset, { orientation, variant });
       assert.equal(shape.sourcePack, 5);
       if (asset === 'pack5:091') {
-        assert.ok(blueprint.id === 'r2:bakery:desert:small:03' && v.role === 'food-preparation' &&
-          inside(at, v.role) && orientation === 0 && ['7,2,18', '26,2,18'].includes(key(at)), 'Changed original preparation desk');
+        assert.ok((blueprint.id === 'r2:bakery:desert:small:03' && v.role === 'food-preparation' &&
+          inside(at, v.role) && orientation === 0 && ['7,2,18', '26,2,18'].includes(key(at))) ||
+          ((bouldercrumb&&v.role==='ledger'&&key(at)==='18,2,10'||briarwood&&v.role==='desk'&&key(at)==='17,2,9')&&inside(at,'food-preparation')&&orientation===0), 'Changed original preparation desk');
         const desk = getCivicInterior(asset, variant);
         assert.deepEqual([desk.inventory, desk.trade, desk.interaction, desk.magic], [false, false, false, false]);
         assert.deepEqual(shape.occupiedOffsets, [[0, 0, 0]]);
@@ -121,7 +126,7 @@ export function villageBakeryPlacement(blueprint, row, createTradeFixtureContrac
       fixtures.some(f => f.numericId === 171 && cells.get(key(f.at)).role === 'food-preparation' && inside(f.at, 'food-preparation')));
   } else {
     const oven = fixtures.find(f => f.asset === 'pack5:090');
-    assert.ok(oven && inside(oven.at, 'oven') && ['oven', 'unlit-oven'].includes(cells.get(key(oven.at)).role),
+    assert.ok(oven && inside(oven.at, 'oven') && (['oven', 'unlit-oven'].includes(cells.get(key(oven.at)).role)||(bouldercrumb&&cells.get(key(oven.at)).role==='cold-oven')),
       'Missing original bake oven');
     const [x, y, z] = oven.at, [dx, dz] = directions[oven.orientation];
     assert.deepEqual(route[0], [x + dx, y, z + dz], 'Baker must start at the working face of the oven');

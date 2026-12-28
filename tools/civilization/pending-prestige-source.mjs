@@ -17,6 +17,7 @@ import { isSettlementSizeEligible } from '../../src/civilization/settlement-cata
 import { buildReviewedHearthOverlay, inventoryWorktableOverrides } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { villagePublicanForPlot, hasPublicanTable } from '../../src/civilization/original-village-publicans.mjs';
 import { isHearthLiveMaterial, resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
+import {approvedMediumBakerySuccessor,deriveApprovedMediumBakerySuccessor} from './pending-medium-bakery-successor.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources, readPinnedHearthDoors, readPinnedBlueprint, standardDoorsMatchPinned } from './pinned-builder-sources.mjs';
 import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
 import { isTwoDoorOriginal, twoDoorContract } from './two-door-plan.mjs';
@@ -87,9 +88,13 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
   async function inspect(canonicalId) {
     const original=frozen.sources.get(canonicalId), registered=production.catalog.get(canonicalId);
     check(original && registered,'unknown-original');
+    const {approvedSaffronRiverbendSuccessor,deriveApprovedSaffronRiverbendSuccessor}=await import('./pending-approved-saffron-riverbend-successor.mjs');
+    const repaired=approvedSaffronRiverbendSuccessor(canonicalId);
+    if(repaired)check(original.version===repaired.predecessor&&original.versionBasis!=='compiled-cells-and-source','changed-frozen-approved-structural-predecessor');
     const mossglen=canonicalId==='r2:butcher:enchanted-forest:large:04'?await import('./pending-mossglen-successor.mjs'):null;
     if(mossglen)check(original.version===mossglen.mossglenSuccessor.predecessor&&original.versionBasis!=='compiled-cells-and-source','changed-frozen-mossglen-predecessor');
-    const sourceVersion=mossglen?mossglen.mossglenSuccessor.sourceVersion:original.version, subject={canonicalId,sourceVersion};
+    const bakeryRepair=approvedMediumBakerySuccessor(canonicalId);if(bakeryRepair)check(original.version===bakeryRepair.predecessor&&original.versionBasis!=='compiled-cells-and-source','changed-frozen-medium-bakery-predecessor');
+    const sourceVersion=repaired?.sourceVersion??(mossglen?mossglen.mossglenSuccessor.sourceVersion:bakeryRepair?bakeryRepair.sourceVersion:original.version), subject={canonicalId,sourceVersion};
     requireNewAlphaBuilding(subject);
     check(!registered.sourceVersion && !registered.placement && registered.settlements.length===0,'occupied-production-row');
     check(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath)===original.sourceBlob,'changed-producer');
@@ -105,10 +110,10 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     }
     if(geometryDirectory&&canonicalId==='r1:stable:enchanted-forest:small:001'){const source=await readPinnedBlueprint(frozen.inherited,original,geometryDirectory);inspected={entry:frozen.inherited.get(canonicalId),fixture:null,blueprint:source.blueprint};}
     inspected??=await frozen.inherited.inspectPlacementSource(canonicalId,original.version);
-    const {entry,fixture}=inspected;
+    const {entry}=inspected,fixture=repaired?null:inspected.fixture;
     const originalBlueprint=inspected.blueprint, predecessorPayload=authenticatePinnedBlueprint(originalBlueprint,original);
-    const blueprint=mossglen?mossglen.deriveMossglenSuccessor(originalBlueprint):originalBlueprint;
-    const transferOriginal=mossglen?{...original,version:sourceVersion}:original;
+    const blueprint=repaired?deriveApprovedSaffronRiverbendSuccessor(originalBlueprint):mossglen?mossglen.deriveMossglenSuccessor(originalBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(originalBlueprint):originalBlueprint;
+    const transferOriginal=repaired||mossglen||bakeryRepair?{...original,version:sourceVersion}:original;
     const payloadSha256=authenticatePinnedBlueprint(blueprint,transferOriginal);check(original.versionBasis==='compiled-cells-and-source'||payloadSha256===sourceVersion,'requires-separate-payload-version');
     const readTransfer=()=>({original:structuredClone(transferOriginal),payload:Buffer.from(JSON.stringify(blueprint)),payloadSha256});
     const {category,biome,size}=entry;

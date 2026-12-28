@@ -133,8 +133,12 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   const bakingFixtures = bakery && bakery.fixtures.filter(f => f.asset?.startsWith('pack5:'));
   if (bakery) {
     const original = blueprint.voxels.filter(v => v.material.startsWith('pack5:'));
-    requirePlacement(blueprint.id === bakery.canonicalId && original.length === bakingFixtures.length &&
-      original.every(v => v.kind === 'fixture' && bakingFixtures.some(f => f.asset === v.material &&
+    const exactBriarwood=plan.canonicalId==='r2:bakery:enchanted-forest:medium:01'&&plan.sourceVersion==='8dd4ec7267aacd7479d298c222014b47b3762e089182c84ca30aef97473ff8a7';
+    const authoredWalls=exactBriarwood?original.filter(v=>v.kind==='wall'&&v.material==='pack5:079'&&v.physicalVariant==='chalk-lime-oak-backed'):[];
+    if(exactBriarwood)requirePlacement(authoredWalls.length===518,'Changed exact approved Briarwood structural walls');
+    const originalFixtures=original.filter(v=>!authoredWalls.includes(v));
+    requirePlacement(blueprint.id === bakery.canonicalId && originalFixtures.length === bakingFixtures.length &&
+      originalFixtures.every(v => v.kind === 'fixture' && bakingFixtures.some(f => f.asset === v.material &&
         f.at[0] === v.x && f.at[1] === v.y && f.at[2] === v.z && (!v.physicalVariant || f.variant === v.physicalVariant))),
     'Changed original bakery fixtures');
     requirePlacement(plan.entrances.length === 2 && bakery.paired.entrances.every(({ at, facing }, index) =>

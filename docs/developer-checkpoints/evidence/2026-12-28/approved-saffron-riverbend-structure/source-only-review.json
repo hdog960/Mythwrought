@@ -1,0 +1,43 @@
+{
+  "schema": "mythwrought.approved-structural-source-only-review.v1",
+  "base": "45117fbce7093d344e88560faa521e8cc6acb517",
+  "sourceOnly": true,
+  "installed": false,
+  "admitted": false,
+  "roleRequalificationRequired": true,
+  "ownerRebindRequired": true,
+  "noOldSiteReuseAsSuccessorEvidence": true,
+  "approvedProposalPins": {
+    "saffron": "0b43ecab28d4cc24ee0d94152be465218475c64a4ff58fb79b995c1671aed405",
+    "riverbend": "54349778062c0533a456812e0dbd908b9d99e4d891a94272a43c7ec2c752483c"
+  },
+  "physicalReview": "0e9162ea327e1cca30d495879c406e7bb9fbbb24580ea9688f393747b4db6ec8",
+  "focused": {
+    "pass": 3,
+    "fail": 0
+  },
+  "stockFocused": {
+    "pass": 70,
+    "fail": 1,
+    "baselineSameFailure": "Highcrag test line85 false!==true, existing on canonical 45117fb"
+  },
+  "rows": [
+    {
+      "name": "saffron",
+      "predecessor": "4ed822328d12859f7762e0019485a87a3842066901c7cb8167077ce1cf0cde30",
+      "sourceVersion": "15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6",
+      "contractSha256": "8a9459e5865a883c22bfb62d0511cdce55abaa9fddb06484ecc3014eb0b7a1ce",
+      "approvedDelta": "b9d4d81687d8c9b501483f57739fb7510b39fde9cd605ea4c85c8976d774d065",
+      "role": "5693818c7bff679b26752a02c0cecc8163c319f644e7aed275b92b5a30c7c568"
+    },
+    {
+      "name": "riverbend",
+      "predecessor": "56f3af589d4b998475972b38df68864004b59640bdee2149a8f7a360c5065cd4",
+      "sourceVersion": "4779b8ff6115ddac8d4cde6f67b55e1092c60a91dd87d6007687f6965750b9b6",
+      "contractSha256": "3ae55b8212da2f5a50ca38b29aa0fb9faa0ea690db8cb88e048577af53aa8d90",
+      "approvedDelta": "def1a3e285df9d8d1921fd4d59b49943503dff9205431b7fdd94ca092e4f0329",
+      "role": "7be553874b1924512a28ae2ea5de6fc4ecfb0cd662bd40b24a49b55782d7f460"
+    }
+  ],
+  "approvalBasis": "Creator explicitly approved both exact source-specific structural proposals; all unlisted cells and original ground role preserved."
+}

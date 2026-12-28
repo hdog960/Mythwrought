@@ -133,8 +133,8 @@ export const originalTownGrainBarns = Object.freeze([
   }),
   townGrainBarn({
     canonicalId: "r1:farm-barn:desert:large:004",
-    sourceVersion: "4ed822328d12859f7762e0019485a87a3842066901c7cb8167077ce1cf0cde30",
-    placementContractSha256: "137fe4b17a113f932263e05e9dd003153447e299d0b1b98880386786c0e6174f",
+    sourceVersion: "15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6",
+    placementContractSha256: "8a9459e5865a883c22bfb62d0511cdce55abaa9fddb06484ecc3014eb0b7a1ce",
     building: "Saffron Mesa Split Granary",
     extents: {"x":44,"z":46},
     fixtures: [{"at":[8,1,19],"asset":"pack4:059","numericId":172,"orientation":0},{"at":[36,1,20],"asset":"pack4:059","numericId":172,"orientation":0}],

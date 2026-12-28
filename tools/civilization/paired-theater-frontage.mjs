@@ -5,6 +5,7 @@ import {prepareAuthoredStageStairs,readPreparedAuthoredStageStairs,requiresAutho
 import {theaterPlacementChoices} from './nominate-temperate-theater-tree-contacts.mjs';
 // Developer-only ordinary plot path. No hillside, cohort, worker, installer or admission authority.
 import assert from 'node:assert/strict';
+import {hasRegisteredNativePairedTemple} from './registered-native-paired-temple.mjs';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -94,12 +95,13 @@ export function singleTheaterContract(blueprint,original,createTradeFixtureContr
   return deriveTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation,false);
 }
 export function nativeTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation) {
-  const paired=hasDerivedRecessedTheaterPair(blueprint)&&digest(blueprint)===original.version;
-  return deriveTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation,paired);
+  const registeredTemple=hasRegisteredNativePairedTemple(blueprint,original);
+  const paired=registeredTemple||hasDerivedRecessedTheaterPair(blueprint)&&digest(blueprint)===original.version;
+  return deriveTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation,paired,registeredTemple);
 }
-function deriveTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation,paired) {
+function deriveTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation,paired,registeredTemple=false) {
   assert(paired||hasSinglePublicEntrance(blueprint),'invalid or obstructed original Y2 north theater entrance');
-  assert(!blueprint.nativeMaterialOverrides?.length && blueprint.voxels.length===original.placements);
+  assert((registeredTemple||!blueprint.nativeMaterialOverrides?.length) && blueprint.voxels.length===original.placements);
   const placements=[],turnContracts=[],refusedTurns=[];
   assert(blueprint.routeTargets?.length,'missing original route targets');
   const targets=readOriginalTradeRouteTargets(blueprint);

@@ -16,8 +16,8 @@ export const approvedVisitorLodges=frozen([
   {
     key:'glimmerhook',
     canonicalId:'r1:fishing-lodge:enchanted-forest:medium:001',
-    sourceVersion:'86bef3f97491a24e118008dfce800268126cc74db8dc88e287f982b36fa371f3',
-    placementContractSha256:'4e6c1a15057410eb42db2010c4a771b4ab88f2db8b25baebe55219e3d8f979a5',
+    sourceVersion:'391854791d0bedd531979153ebff2cae4f44e2a3687a7eed650586b19674559a',
+    placementContractSha256:'f641091981338cc2d3ae9a9790a1fa4648180dd2fcca7512c077f4afd98278b3',
     entrance:[13, 1, 1],
     fixtureAsset:'live:wood',
     fixtures:[

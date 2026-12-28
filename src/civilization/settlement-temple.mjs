@@ -88,6 +88,12 @@ export const villageTempleServices = Object.freeze([
     sourceVersion: '8fb763fa9872be197a1b013be5afc8d7e80a86b0377d99a071a73800842aa553',
     placementContractSha256: 'ed060be03eb4a59ea55fcaa6b1fcc8d50f2315967a21d3541554c4a6c124ed4c',
     extents: { x: 35, z: 34 }, altar: [25, 2, 26], fitting: { point: [24, 2, 28], block: BLOCK.STONE } }),
+  // Creator-approved self-service: the authored attendants wing remains decorative, no worker.
+  villageTemple({ key: 'frostbloom', covenant: 'wandering-light', label: 'Frostbloom Three-Lantern Sanctuary',
+    canonicalId: 'r2:temple:snow:small:03',
+    sourceVersion: 'ad537f55370b499a05939c7f667ed8849d2a21f74d2f0758e5fbe337b6d28d1b',
+    placementContractSha256: 'b2ff4bfa3d1e5f286f11fdab65d6186056516daadbad22372e612484b439e83c',
+    extents: { x: 34, z: 36 }, altar: [17, 2, 28], fitting: { point: [16, 2, 30], block: BLOCK.STONE } }),
   // The sealed choir records behind the altar fit the archivist covenant, as Saffronvault's sealed texts do.
   villageTemple({ key: 'shalechoir', covenant: 'veiled-order', label: 'Shalechoir Ridge Shrine',
     canonicalId: 'r2:temple:mountain:small:03',

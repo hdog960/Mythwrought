@@ -25,6 +25,7 @@ import { saveFingerprint } from '../../src/persistence.mjs';
 import { checkColdCustody } from '../../tests/helpers/civ-prestige-cold-custody.mjs';
 import { readBakeryManual14 } from './village-bakery-construction.mjs';
 import { verifyCompanionPins } from './read-tracked-pool-receipt.mjs';
+import {historicalBakeryReports} from './reviewed-bakery-historical-reports.mjs';
 
 const sha = value => createHash('sha256').update(typeof value === 'string' || Buffer.isBuffer(value) ? value : JSON.stringify(value)).digest('hex');
 const readCode = path => readFileSync(new URL('../../' + path, import.meta.url));
@@ -339,7 +340,10 @@ export function verifyVillageBakerySite({ native, pair, manifest, report, ledger
   const registry = 'src/civilization/original-village-bakeries.mjs';
   const archived = build.assets['./' + registry] !== sha(readCode(registry));
   const historical = archived && archivedBuild(row.key);
-  if (archived) {
+  const exactHistorical=Object.hasOwn(historicalBakeryReports,hashes.report)?historicalBakeryReports[hashes.report]:null;
+  if(exactHistorical){
+    equal([row.key,hashes.manifest,run.runnerSha256],[exactHistorical.key,exactHistorical.manifest,exactHistorical.runner],'Changed pinned historical bakery identity');
+  } else if (archived) {
     assert.ok(historical && Object.hasOwn(archivedReceipt, row.key), 'Unknown archived bakery');
     equal(run.runnerSha256, historical.runner, 'Changed archived bakery runner');
   } else if (run.runnerSha256 === '88d3df920ddd0fc53c4f89c5cd6989b152f224983af99c3ca81fcec30c366b20') {
@@ -402,6 +406,7 @@ export function verifyVillageBakerySite({ native, pair, manifest, report, ledger
     if (retainedWares && path === 'src/civilization/original-shop-wares.mjs') expected = '1f7f3ddf430595b3d8604e6452716e68108fe6c1d799622c355446f44e6ac325';
     // Exact archived receipt and historical delivery implementation are both pinned; later workshop-only additions preserve Bread behavior.
     if (historical?.commerce && path === 'src/age-of-discovery/commerce-settlement.mjs') expected = historical.commerce;
+    if(exactHistorical){assert.ok(Object.hasOwn(exactHistorical.dependencies,path),'Missing pinned historical dependency');expected=exactHistorical.dependencies[path];}
     equal(build.assets['./' + path], expected, 'Changed sealed dependency ' + path);
   }
   const cycles = verifyService(run, workday, context);
@@ -439,7 +444,8 @@ export function verifyVillageBakerySite({ native, pair, manifest, report, ledger
   };
   const companions = { 'report.json': report, 'pair.json': pair, 'private-manifest.json': manifest };
   assert.ok(verifyCompanionPins(receipt, name => companions[name]));
-  if (archived) equal(sha(JSON.stringify(receipt, null, 2) + '\n'), archivedReceipt[row.key], 'Changed archived bakery proof');
+  if(exactHistorical?.receipt)equal(sha(JSON.stringify(receipt,null,2)+'\n'),exactHistorical.receipt,'Changed pinned historical bakery proof');
+  else if(archived&&!exactHistorical) equal(sha(JSON.stringify(receipt, null, 2) + '\n'), archivedReceipt[row.key], 'Changed archived bakery proof');
   return receipt;
 }
 
