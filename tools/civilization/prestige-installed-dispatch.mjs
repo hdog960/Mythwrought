@@ -52,11 +52,25 @@ export function preflightPrestigeProfileRoot(){
  return checkPrestigeProfilePath(parent);
 }
 
+// New exact ordinary player-health jobs declare this gate explicitly. Legacy
+// runners without the declaration retain their original (unassessed) behavior;
+// a required declaration cannot silently fall back to file-only preflight.
+export function preflightInstalledPlayerHealth(config){
+ const gate=config.playerHealthPreflight;
+ if(gate===undefined){assert(config.requireCanonicalHealthPreflight!==true,'Required semantic player health preflight missing');return null;}
+ assert(gate&&typeof gate==='object'&&/^[a-f0-9]{64}$/.test(gate.helperSha256)&&/^[a-f0-9]{64}$/.test(gate.planSha256)&&typeof gate.planPath==='string'&&path.isAbsolute(gate.planPath),'Exact semantic player health plan required');
+ const stage=fs.realpathSync(config.stage),script=fs.realpathSync(path.join(stage,'tools/civilization/prestige-player-health-preflight.mjs'));assert(script.startsWith(stage+path.sep),'Semantic health helper escapes installed stage');assert.equal(sha(fs.readFileSync(script)),gate.helperSha256,'Semantic health helper changed');assert.equal(sha(fs.readFileSync(gate.planPath)),gate.planSha256,'Semantic health plan changed');
+ const declaration=JSON.parse(fs.readFileSync(gate.planPath,'utf8'));assert.equal(declaration.manifestSha256,config.manifestSha256,'Semantic health plan not bound to installed manifest');
+ const child=spawnSync(process.execPath,[script,gate.planPath,gate.planSha256],{cwd:stage,encoding:'utf8',timeout:30000,maxBuffer:1024*1024,windowsHide:true});if(child.error)throw child.error;
+ let result;try{result=JSON.parse(child.stdout);}catch{throw Error('Semantic player health preflight could not execute: '+String(child.stderr).slice(0,600));}
+ assert(child.status===0&&result.ready===true&&result.actualHealth===false&&result.authority===false&&result.state==='canonical-health-wiring-and-native-scope-ready','Semantic player health refused: '+result.state+' '+(result.detail??''));return result;
+}
 export function preflightInstalledDispatch(config){
  const profile=preflightPrestigeProfileRoot(); const outputTarget=config.outputTarget===undefined?null:checkPrestigeOutputTarget(config.outputTarget);
  const p=planInstalledDispatch(config);
+ const health=preflightInstalledPlayerHealth(config);
  const dep=checkStageDependencies({stage:p.stage,consumers:p.consumers,modules:config.modules,chromium:config.chromium,playwright:config.playwright});
- return {...p,profile,...(outputTarget&&{outputTarget}),dependencies:dep,ready:true};
+ return {...p,profile,...(outputTarget&&{outputTarget}),...(health&&{playerHealthPreflight:health}),dependencies:dep,ready:true};
 }
 export const d3d11InstalledFlags='--enable-gpu --use-gl=angle --use-angle=d3d11 --disable-software-rasterizer --disable-crash-reporter';
 export function installedDispatchEnvironment(config,dependencies,parent=process.env){

@@ -1668,7 +1668,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         };
         let mounted;
         try{
-          const {registeredOrdinaryShopOwner,ordinarySingleShopHealthCandidate,ordinaryPassiveLodgeHealthCandidate,ordinaryPassiveTempleHealthCandidate,openOrdinarySingleShopHealth}=await import('./civilization/ordinary-single-shop-health.mjs');
+          const {registeredOrdinaryShopOwner,resolveOrdinaryQualificationHealthCandidate,openOrdinarySingleShopHealth}=await import('./civilization/ordinary-single-shop-health.mjs');
           const staffed=registeredOrdinaryShopOwner(location.scope,ordinaryOwner);
           if(staffed||ordinaryOwner==null||Array.isArray(ordinaryOwner.citizens)&&ordinaryOwner.citizens.length===0){
           const [{inspectCombinedVillagePlacement},{readVillageCohortPlacements}]=await Promise.all([import('./civilization/service-placement.mjs'),import('./civilization/placement-stage.mjs')]);
@@ -1677,7 +1677,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const index=readOrdinarySettlementIndex(ordinaryStorage,ownerWorld.seed,location.scope.generator);
           const candidate={world:ownerWorld,scope:location.scope,plots,qualification:currentPrestigeQualification(),location,owner:ordinaryOwner,indexSites:index?.sites,competingHost:false};
           const verifiedPlacement=!staffed&&!!plots&&await verifyOrdinarySettlementLocation(rawDatabase,location,isCurrent,async()=>(await readOrdinaryProduction()).catalog);
-          const binding=staffed?ordinarySingleShopHealthCandidate(candidate):(ordinaryPassiveLodgeHealthCandidate({...candidate,verifiedPlacement})??ordinaryPassiveTempleHealthCandidate({...candidate,verifiedPlacement}));
+          const binding=resolveOrdinaryQualificationHealthCandidate({...candidate,verifiedPlacement});
           if(binding){
             mounted=await openOrdinarySingleShopHealth({indexedDB:databaseFactory,binding,session,isCurrent,
               authorizeDamage(event){

@@ -41,9 +41,13 @@ function ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,in
  if(competingHost!==false||!qualification?.active||qualification.naturalBirthAllowed!==false||world?.seed!==scope?.seed||scope.generator!==generator||world.base?.generationProfile?.generator!==generator||world.base.authoredTerrain||world.base.aetherwildsGatewaySite?.artifactEligible===true||[-88,27193].includes(scope.seed)||!Number.isSafeInteger(scope.seed)||scope.isolated!==true||!Array.isArray(indexSites)||indexSites.length!==1||!same(indexSites[0],location)||!same(location?.scope,scope)||!Array.isArray(plots)||plots.length!==1||!Array.isArray(location.roads)||!location.roads.length||qualification.seed!==scope.seed||qualification.site!==scope.site||qualification.generator!==generator||!digest.test(location.placementSha256)||!digest.test(location.pavedStageSha256)||qualification.placementSha256!==location.placementSha256||qualification.pavedStageSha256!==location.pavedStageSha256)return false;
  return true;
 }
+function registeredStaffedHealthSource(plot){
+  const bakery=villageBakeryForPlot(plot),school=registeredSchoolSource(plot),ledger=ledgerSource(plot),bank=['bank','embassy'].includes(ledger?.category)?ledger:null,source=signedShopSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion&&(!bakerySources.includes(s)||s===bakery))??(school?{canonicalId:plot.canonicalId,sourceVersion:plot.sourceVersion,key:plot.canonicalId.replaceAll(':','-'),occupation:'teacher',classification:school.settlement}:null)??(bank?{canonicalId:bank.canonicalId,sourceVersion:bank.sourceVersion,key:bank.category,occupation:'clerk',classification:bank.settlement,biome:bank.biome}:null);
+ return {bakery,school,bank,source};
+}
 export function ordinarySingleShopHealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost}){
  if(!ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,indexSites,competingHost}))return null;
-  const plot=plots[0],bakery=villageBakeryForPlot(plot),school=registeredSchoolSource(plot),ledger=ledgerSource(plot),bank=['bank','embassy'].includes(ledger?.category)?ledger:null,source=signedShopSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion&&(!bakerySources.includes(s)||s===bakery))??(school?{canonicalId:plot.canonicalId,sourceVersion:plot.sourceVersion,key:plot.canonicalId.replaceAll(':','-'),occupation:'teacher',classification:school.settlement}:null)??(bank?{canonicalId:bank.canonicalId,sourceVersion:bank.sourceVersion,key:bank.category,occupation:'clerk',classification:bank.settlement,biome:bank.biome}:null);
+ const plot=plots[0],{bakery,school,bank,source}=registeredStaffedHealthSource(plot);
  if(!source||plot.turns!==0||!Array.isArray(plot.origin)||plot.origin.length!==3||!plot.origin.every(Number.isSafeInteger)||source.occupation==='healer'||owner?.site!==scope.site||owner.clinic||owner.isCurrent?.()!==true)return null;
  // Material roles must agree with the stock class derived from the signed site;
  // an exact source version and live source-bound citizen remain mandatory.
@@ -62,6 +66,8 @@ export function ordinarySingleShopHealthCandidate({world,scope,plots,qualificati
 // passive originals and ordinary Alpha remain outside this narrow receiver.
 const passiveLodgeHealthSources=Object.freeze([
  ['r1:fishing-lodge:enchanted-forest:medium:001','86bef3f97491a24e118008dfce800268126cc74db8dc88e287f982b36fa371f3','enchanted-forest'],
+ // Creator-approved repaired exact Glimmerhook source; old row remains historical save compatibility only.
+ ['r1:fishing-lodge:enchanted-forest:medium:001','391854791d0bedd531979153ebff2cae4f44e2a3687a7eed650586b19674559a','enchanted-forest','f641091981338cc2d3ae9a9790a1fa4648180dd2fcca7512c077f4afd98278b3'],
  ['r1:fishing-lodge:mountain:medium:001','025c51fdbe9e158c25198f82e66b3f96b2126b0d9cc227e30b282fd586e91209','mountain'],
  ['r1:fishing-lodge:snow:small:004','f60a2b13b8f6b59f996b93ad8e281ac0edc7544ba8e5f6812b1f906f1aab00ad','snow'],
 ].map(Object.freeze));
@@ -83,6 +89,22 @@ export function ordinaryPassiveTempleHealthCandidate({world,scope,plots,qualific
  const [, ,rx,rz]=scope.site.split(':').slice(1).map(Number),biome=source.canonicalId.split(':')[2];if(!scope.site.startsWith('civ:surface-v1:'+scope.seed+':')||![rx,rz].every(Number.isSafeInteger)||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==biome)return null;
  if(owner!=null&&(owner.site!==scope.site||owner.clinic||owner.isCurrent?.()!==true||!Array.isArray(owner.citizens)||owner.citizens.length!==0))return null;
  return Object.freeze({scope:ordinarySingleShopHealthScope(scope.seed),site:scope.site,source:source.canonicalId,sourceVersion:source.sourceVersion,placementSha256:location.placementSha256,pavedStageSha256:location.pavedStageSha256,workerFree:true});
+}
+// Same pure selection as the runtime; metadata inspection is never an actual health sample or placement authority.
+export function ordinaryQualificationHealthSource(plot){
+ if(!plot||plot.turns!==0)return null;
+ const {source}=registeredStaffedHealthSource(plot);
+ if(source)return Object.freeze({mode:'staffed',source:source.canonicalId,version:source.sourceVersion,occupation:source.worker?.occupation??source.occupation??'shopkeeper',workerKey:source.key,contractSha256:source.placementContractSha256??null});
+ const lodge=passiveLodgeHealthSources.find(([id,version])=>plot.canonicalId===id&&plot.sourceVersion===version),temple=villageTempleForPlot(plot);
+ if(lodge||temple)return Object.freeze({mode:'worker-free',source:plot.canonicalId,version:plot.sourceVersion,occupation:null,workerKey:null,contractSha256:lodge?.[3]??temple?.placementContractSha256??null});
+ return null;
+}
+export function resolveOrdinaryQualificationHealthCandidate(candidate){
+ const staffed=registeredOrdinaryShopOwner(candidate?.scope,candidate?.owner);
+ if(staffed)return ordinarySingleShopHealthCandidate(candidate);
+ const owner=candidate?.owner;
+ if(owner!=null&&(!Array.isArray(owner.citizens)||owner.citizens.length!==0))return null;
+ return ordinaryPassiveLodgeHealthCandidate(candidate)??ordinaryPassiveTempleHealthCandidate(candidate);
 }
 const keyOf=s=>JSON.stringify([s.worldId,s.profileId,s.generation]);
 // A prior ward/relic/other health aggregate is not overwritten or guessed.
@@ -135,3 +157,4 @@ export async function openOrdinarySingleShopHealth({indexedDB,binding,session,is
   attached=true;return Object.freeze({health,close(){health.retire();tx.close();}});
  }finally{if(!attached){health?.retire();tx.close();}}
 }
+

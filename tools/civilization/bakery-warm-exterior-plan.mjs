@@ -30,12 +30,21 @@ export function validateBakeryWarmExteriorPlan(plan,{scope,plot,blueprint,manife
  assert(owners.every(k=>covered.has(k)),'Incomplete predicted source owner union');
  return {plan,rows,owners};
 }
+/** Exact stock bakery center-aim ray shared by camera nomination and final seat verification. */
+export function bakeryStockPhysicalAim(world,cells,v,aspect){
+ const {camera}=stockCamera(v.seat,v.target,aspect),direction=v.target.map((n,j)=>n-camera.eye[j]),length=Math.hypot(...direction);
+ const sample=reach=>{const ground=raycast(world,camera.eye,direction,reach,{includeNaturalPack2Water:true}),pack5=world.pack5Layer?.raycast(camera.eye,direction,ground?.distance??reach),base=ground?{layer:'ground-pack2-pack3-manual14',cell:ground.hit,distance:ground.distance}:null,fixture=pack5?{layer:'pack5',cell:pack5.cell,distance:pack5.distance}:null;
+ const hit=fixture&&(!base||fixture.distance<base.distance)?fixture:base;return {base,fixture,hit,source:Boolean(hit&&cells.has(hit.cell.join()))};};
+ const exact=sample(length);return {length,exact,probe:sample(length+1)};
+}
+export function bakeryStockAimTouchesSource(world,cells,v,aspect){
+ return bakeryStockPhysicalAim(world,cells,v,aspect).exact.source;
+}
 /** Exact paved native world preflight, before any browser; no seat may be unsupported or aimed through terrain. */
 export function validateBakeryWarmExteriorSeats(world,{plan,rows}){
  const cells=new Set(rows.map(q=>q.at.join()));
  for(const v of plan.views){const [x,y,z]=v.seat;assert(!collides(world,x+.5,y+.01,z+.5)&&collides(world,x+.5,y-.04,z+.5),'Exterior seat is not clear grounded terrain');
-  const {camera}=stockCamera(v.seat,v.target,plan.aspect),direction=v.target.map((n,j)=>n-camera.eye[j]),hit=raycast(world,camera.eye,direction,Math.hypot(...direction));
-  assert(hit&&cells.has(hit.hit.join()),'Exterior camera sight does not touch exact source first');
+  assert(bakeryStockAimTouchesSource(world,cells,v,plan.aspect),'Exterior camera sight does not touch exact source first');
  }
  return true;
 }
