@@ -1,0 +1,144 @@
+{
+  "schema": "mythwrought.glimmerhook-root-installed-dispatch.v1",
+  "head": "02a793cfe4a743453ac2fc2502310224b7b6d9c1",
+  "receiptPin": "4e5205ab2a3060bdb1d12548063b66c7ae0d9db8d762814e7ec0eda4273b6b68",
+  "inputPin": "0ed5e2edf77a800b944f327114a12ea19e7e0726c8a9bf263a909e5b96f8bf95",
+  "config": {
+    "stage": "D:/MW-Glimmerhook-Installed1421-DOT",
+    "runner": "tests/civ-glimmerhook-fresh-visitor-DOT.mjs",
+    "runnerSha256": "016814042a529eacb22549dc9740cb175733a245d8158c381e2ed5bd275085a6",
+    "manifestSha256": "97a455af02ad13e6096477b9da1b39bc66f2b0692902431837ca243460d11e5b",
+    "dynamicDependencies": {
+      "tests/helpers/civ-glimmerhook-fresh-observer.mjs": "474a762ed904655911607ecb1e2786ed8c5ae6fb7b300d268b6f7adee28f96f4"
+    },
+    "modules": "C:/Users/Hunter/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
+    "chromium": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "playwright": "1.62.1",
+    "rendererProfile": "windows-d3d11",
+    "dispatchPurpose": "fresh-first-site",
+    "requireCanonicalHealthPreflight": true,
+    "playerHealthPreflight": {
+      "planPath": "D:/MW-PIXEL-NEXT-1317/glimmerhook-health-plan1421.json",
+      "planSha256": "25c1cbae8cbdaf17389ceed44bc292e73b0bdb6982cddf96ce1014d6a29e5c43",
+      "helperSha256": "d6721803e04f5a691aa0b0595106d5fdc2afabad3f5e830b9d4230838a576d35"
+    },
+    "outputTarget": {
+      "path": "D:/MW-Glimmerhook-Actual1421-DOT",
+      "argumentIndex": 7
+    }
+  },
+  "args": [
+    "D:/MW-PIXEL-NEXT-1317/glimmerhook-fresh-installed-input-draft1419.json",
+    "0ed5e2edf77a800b944f327114a12ea19e7e0726c8a9bf263a909e5b96f8bf95",
+    "97a455af02ad13e6096477b9da1b39bc66f2b0692902431837ca243460d11e5b",
+    "D:/Mythwrought-Local-Workforce-DOT/root-glimmerhook-A-reservation1421.json",
+    "4e5205ab2a3060bdb1d12548063b66c7ae0d9db8d762814e7ec0eda4273b6b68",
+    "D:/MW-PIXEL-NEXT-1317/glimmerhook-health-plan1421.json",
+    "25c1cbae8cbdaf17389ceed44bc292e73b0bdb6982cddf96ce1014d6a29e5c43",
+    "D:/MW-Glimmerhook-Actual1421-DOT"
+  ],
+  "report": {
+    "stage": "D:\\MW-Glimmerhook-Installed1421-DOT",
+    "runner": "tests/civ-glimmerhook-fresh-visitor-DOT.mjs",
+    "runnerSha256": "016814042a529eacb22549dc9740cb175733a245d8158c381e2ed5bd275085a6",
+    "manifestSha256": "97a455af02ad13e6096477b9da1b39bc66f2b0692902431837ca243460d11e5b",
+    "consumers": {
+      "playwright": [
+        "tests/civ-glimmerhook-fresh-visitor-DOT.mjs"
+      ]
+    },
+    "pins": {
+      "tests/civ-glimmerhook-fresh-visitor-DOT.mjs": "016814042a529eacb22549dc9740cb175733a245d8158c381e2ed5bd275085a6",
+      "tools/civilization/ordinary-theater-browser-dependency.mjs": "1c4dd6e7971b264d95dddb653ca59fb8201bf85c3553be2edc2ecef26fe4bce8",
+      "src/civilization/placement-stage.mjs": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde",
+      "src/civilization/settlement-identity.mjs": "41d9a49aefe827295c6e9bd2dfd66a4bdef86ed8da1da99676180a554ac259b9",
+      "tests/helpers/civ-reviewed-offline-stage.mjs": "cdd34f5a694e95d9f001008e9f137b24f9c8f394094efc1f1dd8dc433a84d6bd",
+      "src/manual-biomes/mountain-v8-isolated-storage.mjs": "faa3c54207803a60d2f2c9fb85199565468fb63b27b392804047cbe83a7d5fe0",
+      "src/civilization/placement-owner.mjs": "ae57b99ca3cfd0a4f11e6d23a7d5f44a48efba880ba0644f95cdf87b8c51e76a",
+      "src/civilization/service-placement.mjs": "09a5c342d0e9e4d1a65a1c3ada943ba0865837588dc5e3abf0310b00b08d3440",
+      "src/civilization/placement-save-repair.mjs": "170bbca28b1c972a51333674f2b6ca2e3e9ef489ba3e80c09b6a76119380ee16",
+      "src/civilization/ordinary-settlement-index.mjs": "9e4ba32390053c520554ffde4da1393852e258d0d1ae023c265ad28c82038616",
+      "src/seeds.mjs": "524aadad152dc4f7ba3a1d59488c021a2119f22b0bcaa69296abb1e35db13925",
+      "tests/helpers/civ-prestige-cold-custody-observed.mjs": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+      "tests/civ-prestige-initial-road-browser.mjs": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+      "tests/helpers/civ-private-offline-navigation.mjs": "9ee0a13900950b3ee2892f1019661c1a396aaf794dc3a7a5463896d1c1c42b5c",
+      "tests/helpers/civ-institution-health-readiness.mjs": "cabcc66c17a792653fbd231f3f581f542ffe335aadd4b3345caf38439b598f9a",
+      "tests/helpers/civ-shop-owned-canvas-readiness.mjs": "8cc18962c97d92fb5b8615c78c01d5475c2f8daf8a9fd2077ee69df230f38203",
+      "tests/helpers/civ-owned-canvas-raster.mjs": "e30b3083349aed87ecb2e5b27c9a979672d7e91b69e128ad0bc2220019f86f38",
+      "src/render-budget.mjs": "2da16f5acfddb3e6d1989b337c5b80ae40987336be2f3cff680cd038400218b3",
+      "tests/helpers/aetherwilds-stock-walk.mjs": "294840f67e0583eef28841285b86124d9cb9f9d057a707312093ab40c3e7dfec",
+      "tests/helpers/civ-prestige-visual-handoff.mjs": "faaca1c9168952720f248326e174646037dc7ee250237e1c93c971c28cb29f6f",
+      "src/world-height.mjs": "b8695447c4a642968415acf17c482bd154e885ea0d3e4daac1b355c58eb8ecae",
+      "src/prestige-transparent-owner-witness.mjs": "baba8981703fec9376acc1f686a35e6580ed91d749d6b9106eab0217cc3d1854",
+      "src/veilreach/native-volume-appearance.mjs": "03436ee515a98f316eb1c8a856b97d27deead0bdc1fefcd8bd84e22b1141b900",
+      "src/veilreach/native-volume-frustum.mjs": "936d20229c0d5072b4eb5f891be2a35cf7064ccf1ff84411616d7dfd440a4a14",
+      "tests/helpers/civ-glimmerhook-fresh-observer.mjs": "474a762ed904655911607ecb1e2786ed8c5ae6fb7b300d268b6f7adee28f96f4",
+      "tools/civilization/source-composition-screen.mjs": "76229ca250385cbd8789eb9c5142f5527c315b356105b7526797bc90ad2fadd3",
+      "tools/civilization/prestige-player-health-preflight.mjs": "d6721803e04f5a691aa0b0595106d5fdc2afabad3f5e830b9d4230838a576d35",
+      "src/civilization/ordinary-single-shop-health.mjs": "cb46b29c53f24276c688f02172006781315b20be1b2abd7f12f17467f88f05f8",
+      "src/civilization/alpha-building-scope.mjs": "3df14b251a4c656acf94b75a776cb3b8c054e054c56cd760f6e859c8ca12e76d",
+      "src/civilization/site-discovery.mjs": "3efc50bd715ce2b6691a5e7c013ab52470518db4eddbb13cffa071ad9e1085e9",
+      "src/civilization/ordinary-desert-production.mjs": "9fcc130449d89dc8f52dc2ba3784d065831254d465e7ca1074fd6091d679be2f",
+      "src/civilization/combined-settlement-region.mjs": "1c08296bb4403ecccfaecea0a3284b896a2b8a65463d1917ef660de7a7985c13"
+    },
+    "shell": {
+      "version": "20261228-v1562745101",
+      "release": "20261228-alpha-glimmerhook-private-683",
+      "modulePins": 1202,
+      "assets": 2146
+    },
+    "profile": {
+      "root": "C:\\Users\\Hunter\\AppData\\Local\\Temp",
+      "length": 46
+    },
+    "outputTarget": {
+      "path": "D:\\MW-Glimmerhook-Actual1421-DOT",
+      "parent": "D:\\",
+      "argumentIndex": 7
+    },
+    "playerHealthPreflight": {
+      "ready": true,
+      "state": "canonical-health-wiring-and-native-scope-ready",
+      "registration": {
+        "mode": "worker-free",
+        "source": "r1:fishing-lodge:enchanted-forest:medium:001",
+        "version": "391854791d0bedd531979153ebff2cae4f44e2a3687a7eed650586b19674559a",
+        "occupation": null,
+        "workerKey": null,
+        "contractSha256": "f641091981338cc2d3ae9a9790a1fa4648180dd2fcca7512c077f4afd98278b3"
+      },
+      "binding": {
+        "scope": {
+          "worldId": "world:167826651",
+          "profileId": "mythwrought-world-ascension-v120",
+          "generation": "civ:ordinary-single-shop-player-health"
+        },
+        "site": "civ:surface-v1:167826651:46:57",
+        "source": "r1:fishing-lodge:enchanted-forest:medium:001",
+        "sourceVersion": "391854791d0bedd531979153ebff2cae4f44e2a3687a7eed650586b19674559a",
+        "placementSha256": "fa7b91531e75305d6de8e648bbb449399968ec55c831d7ec9960310ba854d684",
+        "pavedStageSha256": "793eee6acce583cd0b85d57e2ac093049b260839de00d586f50c470a1da90920",
+        "workerFree": true
+      },
+      "authority": false,
+      "actualHealth": false,
+      "restore": "runtime-only-not-proven",
+      "source": "r1:fishing-lodge:enchanted-forest:medium:001",
+      "version": "391854791d0bedd531979153ebff2cae4f44e2a3687a7eed650586b19674559a",
+      "placementContractSha256": "f641091981338cc2d3ae9a9790a1fa4648180dd2fcca7512c077f4afd98278b3",
+      "manifestSha256": "97a455af02ad13e6096477b9da1b39bc66f2b0692902431837ca243460d11e5b",
+      "pairSha256": "df9258609822115e51e2a3f12504d8bde66cc976939b5a8cd55703cc2cf62d01",
+      "nativeSha256": "12b633229e26f418f90d74633bba96b1309d887ab5a956ead71f01815fdda4b1",
+      "classification": "village"
+    },
+    "dependencies": {
+      "modules": "C:\\Users\\Hunter\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\node_modules",
+      "chromium": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "playwright": "1.62.1",
+      "chromiumVersion": "159.0.8154.113",
+      "node": "v26.15.0"
+    },
+    "ready": true
+  },
+  "actualAuthority": false
+}
