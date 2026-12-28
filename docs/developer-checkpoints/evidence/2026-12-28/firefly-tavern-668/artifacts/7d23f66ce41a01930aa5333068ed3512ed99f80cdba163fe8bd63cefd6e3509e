@@ -1,0 +1,736 @@
+{
+  "schema": "mythwrought.village-publican-installed-job.v1",
+  "canonicalId": "r1:tavern:enchanted-forest:small:002",
+  "sourceVersion": "14b9142764d6076814727dea78924a0590c0c1616c1fd8c9ce42d440dd492a82",
+  "placementContractSha256": "faf2351a4ce9a8d3715da1108fa7da9fee07c44f056ac976e0068834be511b60",
+  "scope": {
+    "site": "civ:surface-v1:27501:-8:-1",
+    "seed": 27501,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": "Fernfold",
+  "plot": {
+    "canonicalId": "r1:tavern:enchanted-forest:small:002",
+    "sourceVersion": "14b9142764d6076814727dea78924a0590c0c1616c1fd8c9ce42d440dd492a82",
+    "origin": [
+      -5729,
+      8,
+      -534
+    ],
+    "turns": 0
+  },
+  "pairSha256": "3a6d652409cdb1d6a7e19a57aac0d1bc8d1bb4c516b4cde7ee3b6d2e93fd973b",
+  "nativeReportSha256": "9516c91b6e0464249be51bed14f94abeae6265e3b36403677577c51257d0d33d",
+  "manifestSha256": "024b9d79455264d65a45b8f741901a432e7063334170ef74f129dda2b2bc651c",
+  "runnerSha256": "0db8ea888d787248037ad50dfb540e0c78762e475eb42b7a040038df2e5fa1ed",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": false,
+  "jobReady": false,
+  "steps": [
+    {
+      "phase": "installed sealed service worker and mounted the native pair",
+      "elapsedMs": 17096,
+      "atUtc": "2026-12-28T08:20:25.888Z"
+    },
+    {
+      "phase": "exact site, paved road and all owner banks open offline from the installed build",
+      "elapsedMs": 31649,
+      "atUtc": "2026-12-28T08:20:40.441Z"
+    }
+  ],
+  "errors": [],
+  "trades": [],
+  "screenshots": {},
+  "occupation": "publican",
+  "building": "Firefly Fernwood Gathering Hut",
+  "workerId": "civ:surface-v1:27501:-8:-1:firefly-fernwood:publican",
+  "route": [
+    [
+      -5699.5,
+      9,
+      -530.5
+    ],
+    [
+      -5699.5,
+      9,
+      -529.5
+    ],
+    [
+      -5699.5,
+      9,
+      -528.5
+    ],
+    [
+      -5700.5,
+      9,
+      -528.5
+    ],
+    [
+      -5700.5,
+      9,
+      -527.5
+    ]
+  ],
+  "counter": [
+    -5703,
+    9,
+    -528
+  ],
+  "fixtures": [
+    {
+      "at": [
+        27,
+        1,
+        5
+      ],
+      "asset": "pack4:059",
+      "numericId": 172,
+      "orientation": 0
+    }
+  ],
+  "item": {
+    "schemaVersion": 1,
+    "id": "artifice:material:dry-twig",
+    "name": "Dry Twig",
+    "description": "A light woody branch useful in basic assembly.",
+    "category": "wood",
+    "rarity": "common",
+    "tier": 0,
+    "stackMax": 64,
+    "icon": "assets/age-of-artifice/rm/dry-twig.svg",
+    "tags": [
+      "twig",
+      "lightweight"
+    ],
+    "properties": [
+      "lightweight"
+    ],
+    "acquisition": {
+      "status": "pending-owner-mapping",
+      "proposal": "Deadwood gathering candidate; source owner mapping pending."
+    },
+    "intendedUses": [
+      "handles",
+      "basic crafting"
+    ]
+  },
+  "policy": "adventure:ad6:saffroncup-v1",
+  "capacity": 10,
+  "ownerReview": {
+    "queueRevision": 1102,
+    "snapshotSha256": "1f87d4f7c0422690960f11de9c99e405b6e87f1798c4cc810fcd1a8fc469db5a",
+    "archiveSha256": "3b72e184641a23dc4d9c2a9482c8650a87dc55998ee21208e159afea5290f1f6",
+    "geometrySha256": "4e6a4d2ce1a3c3cd5e4551e03dc0464189abc260a6390375a07761dc30e9c8bf",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "sourceSha256": "14b9142764d6076814727dea78924a0590c0c1616c1fd8c9ce42d440dd492a82",
+  "publicPath": {
+    "walkIn": [
+      [
+        -5715.5,
+        7.93017578125,
+        -537.5
+      ],
+      [
+        -5714.5,
+        7.93017578125,
+        -537.5
+      ],
+      [
+        -5713.5,
+        7.93017578125,
+        -537.5
+      ],
+      [
+        -5712.5,
+        8,
+        -537.5
+      ],
+      [
+        -5712.4,
+        8,
+        -537.5
+      ],
+      [
+        -5712.4,
+        8,
+        -536.5
+      ],
+      [
+        -5712.4,
+        8,
+        -535.5
+      ],
+      [
+        -5712.4,
+        8,
+        -534.5
+      ],
+      [
+        -5712.4,
+        9,
+        -533.5
+      ],
+      [
+        -5712.4,
+        9,
+        -532.5
+      ],
+      [
+        -5712.5,
+        9,
+        -531.5
+      ],
+      [
+        -5712.5,
+        9,
+        -530.5
+      ],
+      [
+        -5712.5,
+        9,
+        -529.5
+      ],
+      [
+        -5712.5,
+        9,
+        -528.5
+      ],
+      [
+        -5712.5,
+        9,
+        -527.5
+      ],
+      [
+        -5712.5,
+        9,
+        -526.5
+      ],
+      [
+        -5711.5,
+        9,
+        -526.5
+      ],
+      [
+        -5710.5,
+        9,
+        -526.5
+      ],
+      [
+        -5709.5,
+        9,
+        -526.5
+      ],
+      [
+        -5708.5,
+        9,
+        -526.5
+      ],
+      [
+        -5707.5,
+        9,
+        -526.5
+      ],
+      [
+        -5706.5,
+        9,
+        -526.5
+      ],
+      [
+        -5705.5,
+        9,
+        -526.41
+      ],
+      [
+        -5704.5,
+        9,
+        -526.41
+      ],
+      [
+        -5703.5,
+        9,
+        -526.41
+      ],
+      [
+        -5702.5,
+        9,
+        -526.5
+      ],
+      [
+        -5702.5,
+        9,
+        -527.5
+      ]
+    ],
+    "start": [
+      -5716,
+      8,
+      -538
+    ],
+    "aside": [
+      -5703.5,
+      9,
+      -527.5
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 366,
+      "reached": 27,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 396,
+      "reached": 27,
+      "reason": null
+    },
+    "leaves": [
+      {
+        "at": [
+          -5705,
+          9,
+          -527
+        ],
+        "rotation": 1,
+        "open": true,
+        "stockCenteredClear": false,
+        "lateralAxis": 2,
+        "lateralOffset": 0.59
+      }
+    ]
+  },
+  "startedUtc": "2026-12-28T08:20:08.792Z",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "browserVersion": "159.0.8154.113",
+  "boots": [
+    {
+      "originStopped": false,
+      "fromServiceWorker": true,
+      "offline": true,
+      "htmlSha256": "fcb7a41fd6b465dd1b60973d9ef0f737bae8739f96467791bba6428ea8997b72"
+    }
+  ],
+  "qualification": [
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27501:-8:-1",
+      "seed": 27501,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "eea9163183b1f822773a23f3c4455ebc108657bb021c7eb973420549e05a8989",
+      "pavedStageSha256": "7a00df1180fdcf631a798c5396ff99c87f703be514333200d11a3bfd75845733"
+    }
+  ],
+  "authoritativeHealth": [
+    {
+      "measured": true,
+      "health": 100,
+      "elapsed": 0.050100000000000366,
+      "authority": "canonical",
+      "reads": 16,
+      "ms": 1387
+    }
+  ],
+  "held": {
+    "receipt": {
+      "placementSha256": "eea9163183b1f822773a23f3c4455ebc108657bb021c7eb973420549e05a8989",
+      "pavedStageSha256": "7a00df1180fdcf631a798c5396ff99c87f703be514333200d11a3bfd75845733",
+      "plots": [
+        {
+          "canonicalId": "r1:tavern:enchanted-forest:small:002",
+          "sourceVersion": "14b9142764d6076814727dea78924a0590c0c1616c1fd8c9ce42d440dd492a82",
+          "origin": [
+            -5729,
+            8,
+            -534
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -5702,
+          9,
+          -529
+        ],
+        "numericId": 172,
+        "orientation": 0
+      }
+    ],
+    "doors": [
+      {
+        "point": [
+          -5713,
+          9,
+          -533
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -5713,
+          10,
+          -533
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -5717,
+          9,
+          -528
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -5717,
+          10,
+          -528
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -5705,
+          9,
+          -527
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -5705,
+          10,
+          -527
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -5703,
+          9,
+          -518
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -5703,
+          10,
+          -518
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -5703,
+          9,
+          -510
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      },
+      {
+        "point": [
+          -5703,
+          10,
+          -510
+        ],
+        "block": 67,
+        "state": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        }
+      }
+    ],
+    "banks": {
+      "base": "d3c43ecef1f43624fafb4332ed7434410d7f4df53fa6c0218d963014788a5efb",
+      "profile": "3622c97300bda8615d6477580ccdfa3d866acc8babdc68a0d85d6be18c768f79",
+      "pack2": "f503f9fdea5f1677558c0277dbc71858fa2e321aca35eca3d028a08fdea4f726",
+      "manual14": "24fe7b16604c91b31734dc0614399f8a172137d145ee5c5aad4c5b1e10817b0f",
+      "pack5": "9f833ede2435b72df7e8b17cd48a5c8d2a490ab5fa294f487e2f0229b862b013",
+      "pack3": "74ba4104361b79a7336142c589df880f2856d65b8881795c356088d82b4a7359"
+    }
+  },
+  "broadExteriorSha256": "66db8dd2ba7a35ff39c46f98a0649903c133fee779895fa1c5d2a1ca16947942",
+  "front": {
+    "ready": false,
+    "reason": "camera-selection",
+    "expected": [
+      "-356,-32",
+      "-356,-33",
+      "-356,-34",
+      "-357,-32",
+      "-357,-33",
+      "-357,-34",
+      "-358,-32",
+      "-358,-33",
+      "-358,-34"
+    ],
+    "offscreen": [],
+    "ineligible": [
+      "-359,-33",
+      "-359,-34"
+    ],
+    "missing": [],
+    "pending": [],
+    "notDrawn": [],
+    "aimError": {
+      "yaw": 0,
+      "pitch": 2.7755575615628914e-17
+    },
+    "legal": true,
+    "aimed": true,
+    "fresh": true,
+    "healthy": true,
+    "frame": 139,
+    "from": [
+      -5687,
+      8,
+      -534
+    ]
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Exact first broad full-source frame required\n    at file:///D:/MW-FIREFLY-1351/installed-stage/tests/civ-publican-broad-browser.mjs:484:3",
+  "failureState": {
+    "pose": {
+      "x": -5737.5,
+      "z": -533.5,
+      "feet": 8.001535642,
+      "yaw": 1.039072259536091,
+      "seed": 27501,
+      "creative": false,
+      "onGround": true
+    },
+    "trace": [
+      {
+        "elapsedMs": 15523,
+        "intent": "walk-to-tavern-counter",
+        "completedCycles": 0,
+        "position": [
+          -5699.5,
+          9,
+          -530.2546666666667
+        ],
+        "grounded": true
+      },
+      {
+        "elapsedMs": 16589,
+        "intent": "walk-to-tavern-counter",
+        "completedCycles": 0,
+        "position": [
+          -5699.8055502535835,
+          9,
+          -528.5594187208645
+        ],
+        "grounded": true
+      },
+      {
+        "elapsedMs": 17637,
+        "intent": "walk-to-tavern-counter",
+        "completedCycles": 0,
+        "position": [
+          -5700.478635081428,
+          9,
+          -527.7151392448817
+        ],
+        "grounded": true
+      },
+      {
+        "elapsedMs": 18697,
+        "intent": "walk-to-tavern-counter",
+        "completedCycles": 0,
+        "position": [
+          -5700.489389310988,
+          9,
+          -527.6068469142018
+        ],
+        "grounded": true
+      },
+      {
+        "elapsedMs": 18804,
+        "intent": "staff-tavern-counter",
+        "completedCycles": 0,
+        "position": [
+          -5700.489389310988,
+          9,
+          -527.6068469142018
+        ],
+        "grounded": true
+      }
+    ],
+    "worker": {
+      "id": "civ:surface-v1:27501:-8:-1:firefly-fernwood:publican",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-tavern-counter",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-l7x-1",
+        "position": [
+          -5700.489389310988,
+          9,
+          -527.6068469142018
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "venue": {
+      "site": {
+        "site": "civ:surface-v1:27501:-8:-1",
+        "seed": 27501,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Fernfold",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:27501:-8:-1:firefly-fernwood:publican"
+      ],
+      "tradeAvailable": false
+    },
+    "status": "3D pixel workload: Balanced — existing appearance"
+  },
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:52722",
+    "profileAbsentMs": 1798446008800,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798446009373,
+        "requests": [
+          {
+            "requestId": "D18B8AA9CF608C10006765BB04FB352E",
+            "method": "GET",
+            "url": "http://127.0.0.1:52722/preboot",
+            "ms": 1798446009388
+          },
+          {
+            "requestId": "14E52CFDBC8BE4F23C4EF601E1AE0186",
+            "method": "GET",
+            "url": "http://127.0.0.1:52722/?alpha-preview",
+            "ms": 1798446025924
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "D18B8AA9CF608C10006765BB04FB352E",
+            "url": "http://127.0.0.1:52722/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798446010061
+          },
+          {
+            "requestId": "14E52CFDBC8BE4F23C4EF601E1AE0186",
+            "url": "http://127.0.0.1:52722/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798446025926
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:52722/preboot",
+            "ms": 1798446010067
+          },
+          {
+            "url": "http://127.0.0.1:52722/?alpha-preview",
+            "ms": 1798446025931
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:52722/preboot",
+            "ms": 1798446009380
+          },
+          {
+            "url": "http://127.0.0.1:52722/?alpha-preview",
+            "ms": 1798446025919
+          }
+        ]
+      }
+    ]
+  },
+  "elapsedMs": 36861,
+  "finishedUtc": "2026-12-28T08:20:45.653Z"
+}
