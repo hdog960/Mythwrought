@@ -9,12 +9,13 @@ import {originalVillagePublicans} from './original-village-publicans.mjs';
 import {villageBakeries,villageBakeryForPlot} from './original-village-bakeries.mjs';
 import {materialWorkshops} from './original-material-workshops.mjs';
 import {stonemasons} from './original-stonemasons.mjs';
+import {armorers} from './original-armorers.mjs';
 import {settlementClassForSite} from './settlement-identity.mjs';
 import {ledgerSource} from './ordinary-ledger-clerk.mjs';
 import {settlementBiomeAt,settlementRegionContains} from './site-discovery.mjs';
 import {registeredSchoolSource,isRegisteredSchoolId} from './ordinary-registered-school.mjs';
 import {villageTempleForPlot} from './settlement-temple.mjs';
-const materialSources=Object.freeze([...materialWorkshops,...stonemasons]);
+const materialSources=Object.freeze([...materialWorkshops,...stonemasons,...armorers]);
 const publicanSources=originalVillagePublicans;
 const bakerySources=Object.freeze(villageBakeries.filter(s=>s.occupation==='baker'&&s.turns===0));
 const townInnSources=originalRegionalInns.filter(s=>s.settlement==='town'&&s.occupation==='innkeeper'&&s.turns===0);
@@ -52,6 +53,7 @@ export function ordinarySingleShopHealthCandidate({world,scope,plots,qualificati
  // Material roles must agree with the stock class derived from the signed site;
  // an exact source version and live source-bound citizen remain mandatory.
  if((materialSources.includes(source)||school||bank)&&(!scope.site.startsWith(`civ:surface-v1:${scope.seed}:`)||settlementClassForSite(scope.site)!==source.classification))return null;
+ if(armorers.includes(source)){const [,,rx,rz]=scope.site.split(':' ).slice(1).map(Number);if(![rx,rz].every(Number.isSafeInteger)||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==source.biome)return null;}
  if(bank){const [, ,rx,rz]=scope.site.split(':').slice(1).map(Number);if(![rx,rz].every(Number.isSafeInteger)||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==bank.biome)return null;}
  if(townInnSources.includes(source)){const [,,rx,rz]=scope.site.split(':').slice(1).map(Number);const biome=source.canonicalId.split(':')[2];if(![rx,rz].every(Number.isSafeInteger)||settlementClassForSite(scope.site)!==source.settlement||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==biome)return null;} 
  if(saffronHealthSources.includes(source)){const [,,rx,rz]=scope.site.split(':').slice(1).map(Number);if(![rx,rz].every(Number.isSafeInteger)||settlementClassForSite(scope.site)!=='town'||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!=='desert')return null;}
