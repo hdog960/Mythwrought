@@ -42,6 +42,7 @@ import { villagePublicanStreet, villagePublicanTerms } from '../../src/civilizat
 import { villageBakeries } from '../../src/civilization/original-village-bakeries.mjs';
 import { villageBakeryStreet } from '../../src/civilization/ordinary-village-bakery.mjs';
 import { villageBakeryPlacement } from './village-bakery-source.mjs';
+import {approvedSaffronRiverbendSuccessor,deriveApprovedSaffronRiverbendSuccessor} from './pending-approved-saffron-riverbend-successor.mjs';
 import {approvedMediumBakerySuccessor,deriveApprovedMediumBakerySuccessor} from './pending-medium-bakery-successor.mjs';
 import {prepareApprovedMediumBakeryUpperFit} from './approved-medium-bakery-upper-fit.mjs';
 import {institutionRoadIntermediatesClear,hasAdjacentPavedFrontage} from './rank-local-road-outlets.mjs';
@@ -249,6 +250,8 @@ if (seedStore) {
   assert(record.workday.liveCoverage && record.workday.verifiedMovementTicks.length === 2 &&
     record.workday.verifiedMovementTicks.every(n => Number.isSafeInteger(n) && n > 0));
 }
+const {registeredTownGrainProbe}=await import('./registered-town-grain-probe.mjs');
+const townGrain=townHearth&&registeredTownGrainProbe({ids,hearthReport,commonTurn,terrainReachFlag,paveWorkplaces,capturePublicApproach});
 const townCounter = townHearth && ids.length === 1 && terrainReachFlag && commonTurn === 0 &&
   hearthReport?.results?.some(service => {
     if (service.canonicalId !== ids[0] || service.turns !== commonTurn) return false;
@@ -291,7 +294,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   (!minBaseYFlag || ids.length === 1 && Number.isSafeInteger(minBaseY) && minBaseY >= 4 && minBaseY <= (maxBaseY ?? 22)) &&
   (!(wideCityOption || authoredTradeOption) || classification === 'city') &&
   (!boundedFooting || wideCityOption && ids.length === 1) &&
-  (!paveWorkplaces || hearthReport && (classification === 'village' || cityHearth || townHearth)) && (!townHearth || seedStore || townCounter || ids.length===1&&terrainReachFlag&&originalRegionalInns.some(inn=>inn.canonicalId===ids[0]&&inn.settlement==='town'&&inn.placementContractSha256&&inn.turns===commonTurn)||ids.length===1&&terrainReachFlag&&registeredTownBaths.some(bath=>bath.canonicalId===ids[0]&&bath.placementContractSha256&&bath.turns===commonTurn)||ids.length===1&&(ids[0].startsWith('r1:inn:mountain:')||ids[0]==='r1:inn:temperate:large:001'||ids[0]==='r1:inn:desert:large:004'||ids[0]==='r1:farm-barn:snow:large:001'||ids[0]==='r1:farm-barn:enchanted-forest:large:003'||ids[0]==='r1:farm-barn:mountain:large:002'||ids[0]==='r1:farm-barn:mountain:small:004'||ids[0]==='r1:bathhouse:temperate:large:001'||ids[0]==='r1:bathhouse:temperate:large:002'||ids[0]==='r1:bathhouse:snow:large:001'||ids[0]==='r1:bathhouse:mountain:large:001')&&terrainReachFlag&&commonTurn===0) &&
+  (!paveWorkplaces || hearthReport && (classification === 'village' || cityHearth || townHearth)) && (!townHearth || seedStore || townCounter || townGrain || ids.length===1&&terrainReachFlag&&originalRegionalInns.some(inn=>inn.canonicalId===ids[0]&&inn.settlement==='town'&&inn.placementContractSha256&&inn.turns===commonTurn)||ids.length===1&&terrainReachFlag&&registeredTownBaths.some(bath=>bath.canonicalId===ids[0]&&bath.placementContractSha256&&bath.turns===commonTurn)||ids.length===1&&(ids[0].startsWith('r1:inn:mountain:')||ids[0]==='r1:inn:temperate:large:001'||ids[0]==='r1:inn:desert:large:004'||ids[0]==='r1:farm-barn:snow:large:001'||ids[0]==='r1:farm-barn:enchanted-forest:large:003'||ids[0]==='r1:farm-barn:mountain:large:002'||ids[0]==='r1:farm-barn:mountain:small:004'||ids[0]==='r1:bathhouse:temperate:large:001'||ids[0]==='r1:bathhouse:temperate:large:002'||ids[0]==='r1:bathhouse:snow:large:001'||ids[0]==='r1:bathhouse:mountain:large:001')&&terrainReachFlag&&commonTurn===0) &&
   [homeOption, villageHomeOption, forestOption, hearthOption, shelterOption].filter(Boolean).length <= 1 &&
   (!retainedOption || !priorOption && (retainedWorkplace ? hearthReport : shelterReport)) &&
   (!retryModuleBatch || classification === 'city' && ids.length === 1 && !wideSurvey && !terrainReachFlag) &&
@@ -843,7 +846,9 @@ for (const canonicalId of ids) {
   assert.ok(!civicCourse || entry?.category === 'civic-hall', 'Council workday verification requires original civic halls');
   const requestedTurn = turns.get(canonicalId) ?? commonTurn;
   const authoredTrade = authoredTradeFixtures.get(canonicalId);
-  const scopedService = serviceReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
+  const repaired=approvedSaffronRiverbendSuccessor(canonicalId);
+  if(repaired){assert.equal(source?.version,repaired.predecessor);assert.equal(entry?.sourceVersion,repaired.predecessor);assert(repaired.name==='saffron'?Boolean(townHearth&&hearthReport):Boolean(townShop&&storeBank),'Exact repaired source requires stock Town role receiver');}
+  const scopedService = serviceReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === (repaired?.sourceVersion??source?.version));
   const stable = entry?.category === 'stable';
   const inn = hearthReport && entry?.category === 'inn' && innWorkplaces.find(row =>
     row.canonicalId === canonicalId && row.sourceVersion === source?.version && row.turns === scopedService?.turns);
@@ -890,9 +895,9 @@ for (const canonicalId of ids) {
   assert.equal(source.sourceBlob, producerBlobs.get(source.sourcePath));
   const bakeryRepair=bakerySource&&approvedMediumBakerySuccessor(canonicalId);
   if(bakeryRepair)assert.deepEqual([entry.sourceVersion,source.version,bakerySource.sourceVersion],[bakeryRepair.predecessor,bakeryRepair.predecessor,bakeryRepair.sourceVersion]);
-  const sourceVersion=bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion;
+  const sourceVersion=repaired?.sourceVersion??(bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion);
   const { blueprint: frozenBlueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, geometryDirectory, loadPinnedTransfer);
-  const authoredBlueprint=bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
+  const authoredBlueprint=repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
   archiveReads += Number(archiveRead);
   transferReads += Number(!archiveRead);
   const producerId = authoredBlueprint.id;
@@ -1154,7 +1159,7 @@ for (const canonicalId of ids) {
     assert(terrain && !fixedPose && !archivedSource && !retainedWorld && scopedService && hearth &&
       blueprint.size === 'large' && contract.canonicalId === canonicalId && contract.sourceVersion === sourceVersion,
       'Expected an authorized fresh large hearth');
-    const { nativeUpperSelection } = await import('./upper-resident-alignment.mjs');
+    const { nativeUpperSelection } = await import(repaired?.name==='saffron' ? './upper-resident-alignment-stock-bounded-v3.mjs' : './upper-resident-alignment.mjs');
     upper = nativeUpperSelection(world,site,contract,hearth,{
       owners, queueRevision: ownerFiles.queueRevision, isReserved: outsideWindow,
       current: () => snapshot() === before, withinDeadline: () => performance.now() < 90000,

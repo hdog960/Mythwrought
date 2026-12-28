@@ -1,0 +1,136 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1406,
+    "snapshotSha256": "811928280fdccc5bcdff6c1fd37d4b11e76eb63dadced1f6daa0501c321319c3",
+    "archiveSha256": "07adf22530d2214e375ad573cb9b1b169d7257a6c61e85a2b919c31212763467"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 937901,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:937901:-3:-4",
+    "classification": "town",
+    "biome": "desert",
+    "center": [
+      -1929,
+      6,
+      -2706
+    ],
+    "radius": 30,
+    "minY": 4,
+    "maxY": 11,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      256,
+      257,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 90,
+  "terrainCenter": [
+    -1929,
+    -2706
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:farm-barn:desert:large:004",
+      "sourceVersion": "15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6",
+      "role": "auxiliary",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 5,
+      "indexedRefusals": 1,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3,
+        "foundation-depth": 1
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            -2009,
+            13,
+            -2746
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Upper section exceeds inherited 864 KiB budget",
+          "sectionKey": "sky:-125,-170,0",
+          "stack": "Error: Upper section exceeds inherited 864 KiB budget\n    at Object.validateUpperFurnishings (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:440:23)\n    at place (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:853:12)\n    at saveNative (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:867:5)\n    at stage (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:901:22)\n    at Object.stageForWorld (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:1046:12)\n    at file:///D:/MW-Saffron-1406-DOT/tools/civilization/audit-original-city-service-terrain-saffron-v2.mjs:1667:34",
+          "renderBudget": {
+            "phase": "section-resident",
+            "bytes": 919296,
+            "cap": 884736
+          },
+          "causeStack": "RangeError: Upper section exceeds inherited 864 KiB budget\n    at validateUpperSectionGeometry (file:///D:/MW-Saffron-1406-DOT/src/world-height-budget.mjs:106:26)\n    at Object.validateUpperFurnishings (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:435:37)\n    at place (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:853:12)\n    at saveNative (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:867:5)\n    at stage (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:901:22)\n    at Object.stageForWorld (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:1046:12)\n    at file:///D:/MW-Saffron-1406-DOT/tools/civilization/audit-original-city-service-terrain-saffron-v2.mjs:1667:34"
+        },
+        {
+          "origin": [
+            -2010,
+            13,
+            -2746
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Upper section exceeds inherited 864 KiB budget",
+          "sectionKey": "sky:-125,-170,0",
+          "stack": "Error: Upper section exceeds inherited 864 KiB budget\n    at Object.validateUpperFurnishings (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:440:23)\n    at place (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:853:12)\n    at saveNative (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:867:5)\n    at stage (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:901:22)\n    at Object.stageForWorld (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:1046:12)\n    at file:///D:/MW-Saffron-1406-DOT/tools/civilization/audit-original-city-service-terrain-saffron-v2.mjs:1667:34",
+          "renderBudget": {
+            "phase": "section-resident",
+            "bytes": 937752,
+            "cap": 884736
+          },
+          "causeStack": "RangeError: Upper section exceeds inherited 864 KiB budget\n    at validateUpperSectionGeometry (file:///D:/MW-Saffron-1406-DOT/src/world-height-budget.mjs:106:26)\n    at Object.validateUpperFurnishings (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:435:37)\n    at place (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:853:12)\n    at saveNative (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:867:5)\n    at stage (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:901:22)\n    at Object.stageForWorld (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:1046:12)\n    at file:///D:/MW-Saffron-1406-DOT/tools/civilization/audit-original-city-service-terrain-saffron-v2.mjs:1667:34"
+        },
+        {
+          "origin": [
+            -2008,
+            13,
+            -2746
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Upper section exceeds inherited 864 KiB budget",
+          "sectionKey": "sky:-125,-170,0",
+          "stack": "Error: Upper section exceeds inherited 864 KiB budget\n    at Object.validateUpperFurnishings (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:440:23)\n    at place (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:853:12)\n    at saveNative (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:867:5)\n    at stage (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:901:22)\n    at Object.stageForWorld (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:1046:12)\n    at file:///D:/MW-Saffron-1406-DOT/tools/civilization/audit-original-city-service-terrain-saffron-v2.mjs:1667:34",
+          "renderBudget": {
+            "phase": "section-resident",
+            "bytes": 900840,
+            "cap": 884736
+          },
+          "causeStack": "RangeError: Upper section exceeds inherited 864 KiB budget\n    at validateUpperSectionGeometry (file:///D:/MW-Saffron-1406-DOT/src/world-height-budget.mjs:106:26)\n    at Object.validateUpperFurnishings (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:435:37)\n    at place (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:853:12)\n    at saveNative (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:867:5)\n    at stage (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:901:22)\n    at Object.stageForWorld (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:1046:12)\n    at file:///D:/MW-Saffron-1406-DOT/tools/civilization/audit-original-city-service-terrain-saffron-v2.mjs:1667:34"
+        },
+        {
+          "origin": [
+            -2009,
+            13,
+            -2745
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Upper section exceeds inherited 864 KiB budget",
+          "sectionKey": "sky:-125,-170,0",
+          "stack": "Error: Upper section exceeds inherited 864 KiB budget\n    at Object.validateUpperFurnishings (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:440:23)\n    at place (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:853:12)\n    at saveNative (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:867:5)\n    at stage (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:901:22)\n    at Object.stageForWorld (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:1046:12)\n    at file:///D:/MW-Saffron-1406-DOT/tools/civilization/audit-original-city-service-terrain-saffron-v2.mjs:1667:34",
+          "renderBudget": {
+            "phase": "section-resident",
+            "bytes": 954528,
+            "cap": 884736
+          },
+          "causeStack": "RangeError: Upper section exceeds inherited 864 KiB budget\n    at validateUpperSectionGeometry (file:///D:/MW-Saffron-1406-DOT/src/world-height-budget.mjs:106:26)\n    at Object.validateUpperFurnishings (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:435:37)\n    at place (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:853:12)\n    at saveNative (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:867:5)\n    at stage (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:901:22)\n    at Object.stageForWorld (file:///D:/MW-Saffron-1406-DOT/src/civilization/settlement-materializer.mjs:1046:12)\n    at file:///D:/MW-Saffron-1406-DOT/tools/civilization/audit-original-city-service-terrain-saffron-v2.mjs:1667:34"
+        }
+      ]
+    }
+  ],
+  "hearthEvidenceSha256": "9c3edd4e69e13db6ef3b57d44c6b2952839f4525ed2da29042675e2f8f51e862",
+  "worldMilliseconds": 10825,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 17314
+}

@@ -199,6 +199,9 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
   if (geometryDirectory) await mkdir(geometryDirectory, { recursive: true });
   for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
     const original = sources.get(canonicalId);
+    const {approvedSaffronRiverbendSuccessor,deriveApprovedSaffronRiverbendSuccessor}=await import('./pending-approved-saffron-riverbend-successor.mjs');
+    const repaired=approvedSaffronRiverbendSuccessor(canonicalId);
+    if(repaired)assert(repaired.name==='saffron'&&sourceVersion===repaired.sourceVersion&&original.version===repaired.predecessor&&!testedSite&&!placement&&!transfers&&!previous?.get(canonicalId),'Fresh exact repaired granary intrinsic qualification required');
     const { biome, category } = inherited.get(canonicalId);
     const result = { canonicalId, sourceVersion, biome, category,
       producer: { path: original.sourcePath, blob: original.sourceBlob } };
@@ -252,7 +255,8 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         assert.equal(existing.replay.snapshotSha256 ?? existing.replay.snapshotDigest, testedSite.snapshotSha256);
         result.originalWitness = { file: testedSite.evidence, digest: prior.digest, snapshot: testedSite.snapshotSha256 };
       }
-      const { blueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, original, transfers);
+      const { blueprint: frozenBlueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, original, transfers);
+      const blueprint=repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):frozenBlueprint;
       geometryReads += Number(archiveRead);
       transferReads += Number(!archiveRead);
       const geometry = JSON.stringify(blueprint);

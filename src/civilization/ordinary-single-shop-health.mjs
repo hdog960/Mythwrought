@@ -2,6 +2,7 @@
 // Uses stock world health/strict gameplay transactions, not a QA health value.
 // Ordinary Alpha, clinic/relic/temporal hosts and migration of prior owners are
 // deliberately outside this first isolated receiver.
+import {originalTownGrainBarns} from './original-grain-barns.mjs';
 import {originalRegionalInns} from './original-regional-inns.mjs';
 import {generalStoreSources} from './original-general-store.mjs';
 import {originalVillagePublicans} from './original-village-publicans.mjs';
@@ -15,7 +16,8 @@ import {villageTempleForPlot} from './settlement-temple.mjs';
 const materialSources=Object.freeze([...materialWorkshops,...stonemasons]);
 const publicanSources=originalVillagePublicans;
 const townInnSources=originalRegionalInns.filter(s=>s.settlement==='town'&&s.occupation==='innkeeper'&&s.turns===0);
-const signedShopSources=Object.freeze([...generalStoreSources,...materialSources,...publicanSources,...townInnSources]);
+const saffronHealthSources=Object.freeze(originalTownGrainBarns.filter(s=>s.canonicalId==='r1:farm-barn:desert:large:004'&&s.sourceVersion==='15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6'&&s.placementContractSha256==='8a9459e5865a883c22bfb62d0511cdce55abaa9fddb06484ecc3014eb0b7a1ce'&&s.settlement==='town'&&s.occupation==='barn-worker'&&s.turns===0));
+const signedShopSources=Object.freeze([...saffronHealthSources,...generalStoreSources,...materialSources,...publicanSources,...townInnSources]);
 import {GAMEPLAY_DB,GAMEPLAY_STORE,openGameplayTransactions} from '../age-of-integration/gameplay-transactions.mjs';
 import {createWorldHealthHost,validWorldHealth} from '../age-of-integration/world-health-owner.mjs';
 import {WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as generator} from '../environment-ground.mjs';
@@ -46,6 +48,7 @@ export function ordinarySingleShopHealthCandidate({world,scope,plots,qualificati
  if((materialSources.includes(source)||school||bank)&&(!scope.site.startsWith(`civ:surface-v1:${scope.seed}:`)||settlementClassForSite(scope.site)!==source.classification))return null;
  if(bank){const [, ,rx,rz]=scope.site.split(':').slice(1).map(Number);if(![rx,rz].every(Number.isSafeInteger)||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==bank.biome)return null;}
  if(townInnSources.includes(source)){const [,,rx,rz]=scope.site.split(':').slice(1).map(Number);const biome=source.canonicalId.split(':')[2];if(![rx,rz].every(Number.isSafeInteger)||settlementClassForSite(scope.site)!==source.settlement||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==biome)return null;} 
+ if(saffronHealthSources.includes(source)){const [,,rx,rz]=scope.site.split(':').slice(1).map(Number);if(![rx,rz].every(Number.isSafeInteger)||settlementClassForSite(scope.site)!=='town'||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!=='desert')return null;}
  if(publicanSources.includes(source)&&(!scope.site.startsWith('civ:surface-v1:'+scope.seed+':')||settlementClassForSite(scope.site)!==source.settlement))return null;
  const workerId=sourceWorker(scope,source);
  if(!Array.isArray(owner.citizens)||owner.citizens.filter(c=>c.id===workerId&&c.isCurrent?.()===true).length!==1)return null;

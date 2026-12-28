@@ -1,0 +1,43 @@
+{
+  "schema": "mythwrought.stock-closed-profile-final-grain-movement.v1",
+  "originalRoleSha256": "73a4e25b7709c5336954eef556e586038074f3581c111b7dc9e088b8d4cfc40e",
+  "walSha256": "6f89790175f1f407c6d6b18080c5f3bd51017bf0fb88f75722ba2c823fd466a3",
+  "recordSequence": 37,
+  "keySha256": "dceb0ec7355de9bc04a5bd2ecb6092b45e8ce24d51dad5b3eee2bbea5ac93019",
+  "workdaySha256": "445a6fd1e8ae7dadcd01825afdecbfb2ab40091e80425bd6c549259bc2f8b105",
+  "raw": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:937901:-3:-4:r1-farm-barn-desert-large-004:barn-worker\\\",\\\"placement\\\":\\\"38fe41426c67729f111d1d0e81776b2df80a38c940e5873cdef1fdec458724fd\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":29,\\\"wait\\\":2.066666666666669,\\\"position\\\":[-1988.500008804892,14,-2738.4056739456196],\\\"completedCycles\\\":2}}\",\"checksum\":\"0fdc726c\"}",
+  "decoded": {
+    "version": 1,
+    "id": "civ:surface-v1:937901:-3:-4:r1-farm-barn-desert-large-004:barn-worker",
+    "placement": "38fe41426c67729f111d1d0e81776b2df80a38c940e5873cdef1fdec458724fd",
+    "movement": {
+      "shift": 0,
+      "waypoint": 29,
+      "wait": 2.066666666666669,
+      "position": [
+        -1988.500008804892,
+        14,
+        -2738.4056739456196
+      ],
+      "completedCycles": 2
+    }
+  },
+  "priorColdCurrent": {
+    "version": 1,
+    "id": "civ:surface-v1:937901:-3:-4:r1-farm-barn-desert-large-004:barn-worker",
+    "placement": "38fe41426c67729f111d1d0e81776b2df80a38c940e5873cdef1fdec458724fd",
+    "movement": {
+      "shift": 0,
+      "waypoint": 0,
+      "wait": 0,
+      "position": [
+        -2002.4049029179635,
+        14,
+        -2722.500007999543
+      ],
+      "completedCycles": 2
+    }
+  },
+  "priorSavedSha256": "fc734875623d8eb3c735c6b957849be76c2514ab248e14ddfc6141b78dc82b8e",
+  "paidLedgerSha256": "1c87f65b09f91df2dd9b4c6a0d9d396427aa88b893eedd6e1a0aec2919278ae5"
+}

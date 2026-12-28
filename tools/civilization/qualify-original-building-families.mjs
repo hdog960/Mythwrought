@@ -134,9 +134,14 @@ if (mode === '--reconcile') {
     (!biome || members.some(row => row.biome === biome)) && (!category || members.some(row => row.category === category)) &&
     Boolean(sourceList) === selected &&
     /^\d+$/.test(start) && /^\d+$/.test(limit) && Number(limit) > 0 && Number(limit) <= (cohort ? 480 : 30));
+  const {approvedSaffronRiverbendSuccessor}=await import('./pending-approved-saffron-riverbend-successor.mjs');
   const candidates = mode === '--derived-residential' ? members.filter(row => row.category === 'house' && !originalFixtures.has(row.canonicalId)) :
     selected ? members.filter(row => selection.has(row.canonicalId) && row.canonicalId.startsWith('r1:') &&
-      (row.category === 'house') === (mode === '--selected-houses')).map(row => originalFixtures.get(row.canonicalId) ?? row) :
+      (row.category === 'house') === (mode === '--selected-houses')).map(row => {
+        const repair=approvedSaffronRiverbendSuccessor(row.canonicalId);
+        if(repair?.name==='saffron'){assert(mode==='--selected-hearth-services'&&pending&&row.sourceVersion===repair.predecessor&&!transfers&&!reuse.length&&!reuseDirectories.length,'Exact repaired granary needs fresh intrinsic qualification');return {...row,sourceVersion:repair.sourceVersion};}
+        return originalFixtures.get(row.canonicalId) ?? row;
+      }) :
     fixtures.filter(({ canonicalId }) => {
       const entry = inherited.get(canonicalId);
       return mode === '--hearth-services' ? canonicalId.startsWith('r1:') && entry.category !== 'house' : entry.category === 'house';

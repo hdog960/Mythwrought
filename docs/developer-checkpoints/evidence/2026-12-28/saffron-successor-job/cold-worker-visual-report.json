@@ -1,0 +1,930 @@
+{
+  "schema": "mythwrought.registered-town-grain-whole-shell-actual.v1",
+  "scope": {
+    "site": "civ:surface-v1:937901:-3:-4",
+    "seed": 937901,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:desert:large:004",
+    "sourceVersion": "15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6",
+    "origin": [
+      -2011,
+      13,
+      -2746
+    ],
+    "turns": 0
+  },
+  "role": {
+    "canonicalId": "r1:farm-barn:desert:large:004",
+    "sourceVersion": "15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6",
+    "placementContractSha256": "8a9459e5865a883c22bfb62d0511cdce55abaa9fddb06484ecc3014eb0b7a1ce",
+    "building": "Saffron Mesa Split Granary",
+    "extents": {
+      "x": 44,
+      "z": 46
+    },
+    "fixtures": [
+      {
+        "at": [
+          8,
+          1,
+          19
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          36,
+          1,
+          20
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      }
+    ],
+    "publicCell": [
+      21,
+      1,
+      7
+    ],
+    "floor": 3,
+    "routeOffset": [
+      [
+        8.5,
+        1,
+        23.5
+      ],
+      [
+        9.5,
+        1,
+        23.5
+      ],
+      [
+        10.5,
+        1,
+        23.5
+      ],
+      [
+        11.5,
+        1,
+        23.5
+      ],
+      [
+        12.5,
+        1,
+        23.5
+      ],
+      [
+        12.5,
+        1,
+        22.5
+      ],
+      [
+        13.5,
+        1,
+        22.5
+      ],
+      [
+        14.5,
+        1,
+        22.5
+      ],
+      [
+        14.5,
+        1,
+        21.5
+      ],
+      [
+        14.5,
+        1,
+        20.5
+      ],
+      [
+        14.5,
+        1,
+        19.5
+      ],
+      [
+        14.5,
+        1,
+        18.5
+      ],
+      [
+        14.5,
+        1,
+        17.5
+      ],
+      [
+        14.5,
+        1,
+        16.5
+      ],
+      [
+        14.5,
+        1,
+        15.5
+      ],
+      [
+        14.5,
+        1,
+        14.5
+      ],
+      [
+        14.5,
+        1,
+        13.5
+      ],
+      [
+        14.5,
+        1,
+        12.5
+      ],
+      [
+        14.5,
+        1,
+        11.5
+      ],
+      [
+        15.5,
+        1,
+        11.5
+      ],
+      [
+        16.5,
+        1,
+        11.5
+      ],
+      [
+        17.5,
+        1,
+        11.5
+      ],
+      [
+        18.5,
+        1,
+        11.5
+      ],
+      [
+        19.5,
+        1,
+        11.5
+      ],
+      [
+        20.5,
+        1,
+        11.5
+      ],
+      [
+        21.5,
+        1,
+        11.5
+      ],
+      [
+        22.5,
+        1,
+        11.5
+      ],
+      [
+        22.5,
+        1,
+        10.5
+      ],
+      [
+        22.5,
+        1,
+        9.5
+      ],
+      [
+        22.5,
+        1,
+        8.5
+      ],
+      [
+        22.5,
+        1,
+        7.5
+      ]
+    ],
+    "key": "r1-farm-barn-desert-large-004",
+    "settlement": "town",
+    "turns": 0,
+    "displayName": "Saffron Mesa Split Granary Barn Worker",
+    "occupation": "barn-worker",
+    "appearance": "aw:seed-trader",
+    "publicShift": 0,
+    "intents": {
+      "travel": [
+        "walk-to-grain-reception",
+        "return-to-grain-store"
+      ],
+      "rest": [
+        "attend-grain-reception",
+        "work-in-grain-store"
+      ]
+    },
+    "stockPolicyRevision": "adventure:ad6:r1-farm-barn-desert-large-004-grain-v1"
+  },
+  "nativeWorkers": [
+    {
+      "contract": {
+        "canonicalId": "r1:farm-barn:desert:large:004",
+        "sourceVersion": "15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6",
+        "placementContractSha256": "8a9459e5865a883c22bfb62d0511cdce55abaa9fddb06484ecc3014eb0b7a1ce",
+        "building": "Saffron Mesa Split Granary",
+        "extents": {
+          "x": 44,
+          "z": 46
+        },
+        "fixtures": [
+          {
+            "at": [
+              8,
+              1,
+              19
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          },
+          {
+            "at": [
+              36,
+              1,
+              20
+            ],
+            "asset": "pack4:059",
+            "numericId": 172,
+            "orientation": 0
+          }
+        ],
+        "publicCell": [
+          21,
+          1,
+          7
+        ],
+        "floor": 3,
+        "routeOffset": [
+          [
+            8.5,
+            1,
+            23.5
+          ],
+          [
+            9.5,
+            1,
+            23.5
+          ],
+          [
+            10.5,
+            1,
+            23.5
+          ],
+          [
+            11.5,
+            1,
+            23.5
+          ],
+          [
+            12.5,
+            1,
+            23.5
+          ],
+          [
+            12.5,
+            1,
+            22.5
+          ],
+          [
+            13.5,
+            1,
+            22.5
+          ],
+          [
+            14.5,
+            1,
+            22.5
+          ],
+          [
+            14.5,
+            1,
+            21.5
+          ],
+          [
+            14.5,
+            1,
+            20.5
+          ],
+          [
+            14.5,
+            1,
+            19.5
+          ],
+          [
+            14.5,
+            1,
+            18.5
+          ],
+          [
+            14.5,
+            1,
+            17.5
+          ],
+          [
+            14.5,
+            1,
+            16.5
+          ],
+          [
+            14.5,
+            1,
+            15.5
+          ],
+          [
+            14.5,
+            1,
+            14.5
+          ],
+          [
+            14.5,
+            1,
+            13.5
+          ],
+          [
+            14.5,
+            1,
+            12.5
+          ],
+          [
+            14.5,
+            1,
+            11.5
+          ],
+          [
+            15.5,
+            1,
+            11.5
+          ],
+          [
+            16.5,
+            1,
+            11.5
+          ],
+          [
+            17.5,
+            1,
+            11.5
+          ],
+          [
+            18.5,
+            1,
+            11.5
+          ],
+          [
+            19.5,
+            1,
+            11.5
+          ],
+          [
+            20.5,
+            1,
+            11.5
+          ],
+          [
+            21.5,
+            1,
+            11.5
+          ],
+          [
+            22.5,
+            1,
+            11.5
+          ],
+          [
+            22.5,
+            1,
+            10.5
+          ],
+          [
+            22.5,
+            1,
+            9.5
+          ],
+          [
+            22.5,
+            1,
+            8.5
+          ],
+          [
+            22.5,
+            1,
+            7.5
+          ]
+        ],
+        "key": "r1-farm-barn-desert-large-004",
+        "settlement": "town",
+        "turns": 0,
+        "displayName": "Saffron Mesa Split Granary Barn Worker",
+        "occupation": "barn-worker",
+        "appearance": "aw:seed-trader",
+        "publicShift": 0,
+        "intents": {
+          "travel": [
+            "walk-to-grain-reception",
+            "return-to-grain-store"
+          ],
+          "rest": [
+            "attend-grain-reception",
+            "work-in-grain-store"
+          ]
+        },
+        "stockPolicyRevision": "adventure:ad6:r1-farm-barn-desert-large-004-grain-v1"
+      },
+      "route": [
+        [
+          -2002.5,
+          14,
+          -2722.5
+        ],
+        [
+          -2001.5,
+          14,
+          -2722.5
+        ],
+        [
+          -2000.5,
+          14,
+          -2722.5
+        ],
+        [
+          -1999.5,
+          14,
+          -2722.5
+        ],
+        [
+          -1998.5,
+          14,
+          -2722.5
+        ],
+        [
+          -1998.5,
+          14,
+          -2723.5
+        ],
+        [
+          -1997.5,
+          14,
+          -2723.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2723.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2724.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2725.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2726.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2727.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2728.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2729.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2730.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2731.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2732.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2733.5
+        ],
+        [
+          -1996.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1995.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1994.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1993.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1992.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1991.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1990.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1989.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1988.5,
+          14,
+          -2734.5
+        ],
+        [
+          -1988.5,
+          14,
+          -2735.5
+        ],
+        [
+          -1988.5,
+          14,
+          -2736.5
+        ],
+        [
+          -1988.5,
+          14,
+          -2737.5
+        ],
+        [
+          -1988.5,
+          14,
+          -2738.5
+        ]
+      ],
+      "publicCell": [
+        -1990,
+        14,
+        -2739
+      ]
+    }
+  ],
+  "source": "r1:farm-barn:desert:large:004",
+  "sourceVersion": "15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6",
+  "sourceContractSha256": "8a9459e5865a883c22bfb62d0511cdce55abaa9fddb06484ecc3014eb0b7a1ce",
+  "pairSha256": "5895026871aecafca2395822eb7d4d4f8c2c8a1405f116a243195082408eea13",
+  "nativeReportSha256": "315c3d6e46105b3eeb9e767c59ef9e1f2bbbfc7e87b724b12bf3d424380aba3a",
+  "manifestSha256": "dc2bd433f3f8e946494b078d7623155639afa54668ca6de1582ed83a6a3ba150",
+  "runnerSha256": "4bb531b3ad21a8c4fcfa5e8be205b33937092dd7394d43c0b7c572d9f5aab2db",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": false,
+  "verified": true,
+  "jobReady": false,
+  "health": [
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    },
+    {
+      "health": 100,
+      "enabled": true,
+      "readonly": false,
+      "damaged": false,
+      "gpuSafe": true,
+      "lease": true,
+      "glError": 0,
+      "contextLost": false,
+      "writer": "active"
+    }
+  ],
+  "errors": [],
+  "screenshots": {
+    "cold-worker-aimed.png": "a36577a6531093be1666537266609c453bef76cf904ea9c86927f8eb315e008c"
+  },
+  "wallSeconds": 15.9170673,
+  "coldQualification": {
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:937901:-3:-4",
+    "seed": 937901,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "38fe41426c67729f111d1d0e81776b2df80a38c940e5873cdef1fdec458724fd",
+    "pavedStageSha256": "012fd9a57e68cf392b3e1334ec1f333d49c7278a677525d29eb8a1c3265a7394"
+  },
+  "closedProfileWorkdayProofSha256": "bf891cdc6440a056a923ada7162b087a8fa52a1c855b6e702f3225fe3c77d749",
+  "closedProfileInitialWorkdaySha256": "445a6fd1e8ae7dadcd01825afdecbfb2ab40091e80425bd6c549259bc2f8b105",
+  "visualOnly": true,
+  "roleReplay": false,
+  "saveReplay": false,
+  "paidReplay": false,
+  "priorReportSha256": "73a4e25b7709c5336954eef556e586038074f3581c111b7dc9e088b8d4cfc40e",
+  "initialHistory": {
+    "pin": "6dfd5c94e2975dce6f5d8af9533aa3a47e325d6523f7c5f1037bb135a5ba2d72",
+    "rows": [
+      {
+        "id": 1,
+        "url": "http://127.0.0.1:63889/preboot",
+        "visitUs": 1798474683093755,
+        "core": 1
+      },
+      {
+        "id": 2,
+        "url": "http://127.0.0.1:63889/?alpha-preview",
+        "visitUs": 1798474695921980,
+        "core": 1
+      },
+      {
+        "id": 3,
+        "url": "http://127.0.0.1:63889/?alpha-preview",
+        "visitUs": 1798474779726866,
+        "core": 1
+      }
+    ]
+  },
+  "initialSessionPins": [
+    [
+      "Session_13442948285419113",
+      "533711d2ef0bbed8471011246d8fd902d8662b18ea14c4ea684a8248eb933312"
+    ],
+    [
+      "Session_13442948382083456",
+      "057781a57c73110461b81739f9911eb6e84d27f6b346389146f2b54bf10427e2"
+    ],
+    [
+      "Tabs_13442948379107849",
+      "147e3d4f6fadb6c957087690f4385af2896061a1f5805ae0bd4882f3855638d8"
+    ],
+    [
+      "Tabs_13442948382178181",
+      "d7520e3eb33f38f38703a553645e71352b0b6b5298ad7cdffe9f6811c9e3eedb"
+    ]
+  ],
+  "pose": {
+    "x": -1989.4999966857376,
+    "z": -2738.618519449133,
+    "feet": 14.001469247000001,
+    "yaw": -0.000027968982307149786,
+    "seed": 937901,
+    "creative": false,
+    "onGround": true
+  },
+  "worker": {
+    "id": "civ:surface-v1:937901:-3:-4:r1-farm-barn-desert-large-004:barn-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-grain-reception",
+    "restored": true,
+    "completedCycles": 2,
+    "actor": {
+      "id": "mob-k3ot-3",
+      "position": [
+        -1988.500008804892,
+        14,
+        -2738.4056739456196
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "aim": {
+    "yaw": 1.3610779133894342,
+    "pitch": -0.49466307498474144,
+    "target": [
+      -1988.500008804892,
+      14,
+      -2738.4056739456196
+    ],
+    "pose": {
+      "x": -1989.4999966857376,
+      "z": -2738.618519449133,
+      "feet": 14.001469247000001,
+      "yaw": -0.000027968982307149786,
+      "seed": 937901,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "ray": {
+    "-1990,15,-2739": 0,
+    "-1989,15,-2739": 0
+  },
+  "imageSha256": "a36577a6531093be1666537266609c453bef76cf904ea9c86927f8eb315e008c",
+  "finalWorker": {
+    "id": "civ:surface-v1:937901:-3:-4:r1-farm-barn-desert-large-004:barn-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-grain-reception",
+    "restored": true,
+    "completedCycles": 2,
+    "actor": {
+      "id": "mob-k3ot-3",
+      "position": [
+        -1988.500008804892,
+        14,
+        -2738.4056739456196
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "ledgerSha256": "1c87f65b09f91df2dd9b4c6a0d9d396427aa88b893eedd6e1a0aec2919278ae5",
+  "initialWorkdaySha256": "fc734875623d8eb3c735c6b957849be76c2514ab248e14ddfc6141b78dc82b8e",
+  "originState": "ECONNREFUSED",
+  "historyAfter": {
+    "pin": "b5933d47575ef990b92f1b4221e727a9648ec3b18f7d8fc1f5bd947488d6dac1",
+    "rows": [
+      {
+        "id": 1,
+        "url": "http://127.0.0.1:63889/preboot",
+        "visitUs": 1798474683093755,
+        "core": 1
+      },
+      {
+        "id": 2,
+        "url": "http://127.0.0.1:63889/?alpha-preview",
+        "visitUs": 1798474695921980,
+        "core": 1
+      },
+      {
+        "id": 3,
+        "url": "http://127.0.0.1:63889/?alpha-preview",
+        "visitUs": 1798474779726866,
+        "core": 1
+      },
+      {
+        "id": 4,
+        "url": "http://127.0.0.1:63889/?alpha-preview",
+        "visitUs": 1798475248709098,
+        "core": 1
+      }
+    ]
+  },
+  "custody": {
+    "label": "cold-visual-only",
+    "requests": [
+      {
+        "requestId": "026925E564A63714E88AF74A006E038F",
+        "method": "GET",
+        "url": "http://127.0.0.1:63889/?alpha-preview",
+        "ms": 1798475248678
+      }
+    ],
+    "responses": [
+      {
+        "requestId": "026925E564A63714E88AF74A006E038F",
+        "status": 200,
+        "url": "http://127.0.0.1:63889/?alpha-preview",
+        "serviceWorker": true,
+        "ms": 1798475248697
+      }
+    ],
+    "visits": [
+      {
+        "url": "http://127.0.0.1:63889/?alpha-preview",
+        "ms": 1798475248700
+      }
+    ],
+    "navigationStarts": [
+      {
+        "url": "http://127.0.0.1:63889/?alpha-preview",
+        "ms": 1798475248671
+      }
+    ],
+    "startedMs": 1798475248662,
+    "closedMs": 1798475263319
+  }
+}
