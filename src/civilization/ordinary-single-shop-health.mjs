@@ -6,6 +6,7 @@ import {originalTownGrainBarns} from './original-grain-barns.mjs';
 import {originalRegionalInns} from './original-regional-inns.mjs';
 import {generalStoreSources} from './original-general-store.mjs';
 import {originalVillagePublicans} from './original-village-publicans.mjs';
+import {villageBakeries,villageBakeryForPlot} from './original-village-bakeries.mjs';
 import {materialWorkshops} from './original-material-workshops.mjs';
 import {stonemasons} from './original-stonemasons.mjs';
 import {settlementClassForSite} from './settlement-identity.mjs';
@@ -15,9 +16,10 @@ import {registeredSchoolSource,isRegisteredSchoolId} from './ordinary-registered
 import {villageTempleForPlot} from './settlement-temple.mjs';
 const materialSources=Object.freeze([...materialWorkshops,...stonemasons]);
 const publicanSources=originalVillagePublicans;
+const bakerySources=Object.freeze(villageBakeries.filter(s=>s.occupation==='baker'&&s.turns===0));
 const townInnSources=originalRegionalInns.filter(s=>s.settlement==='town'&&s.occupation==='innkeeper'&&s.turns===0);
 const saffronHealthSources=Object.freeze(originalTownGrainBarns.filter(s=>s.canonicalId==='r1:farm-barn:desert:large:004'&&s.sourceVersion==='15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6'&&s.placementContractSha256==='8a9459e5865a883c22bfb62d0511cdce55abaa9fddb06484ecc3014eb0b7a1ce'&&s.settlement==='town'&&s.occupation==='barn-worker'&&s.turns===0));
-const signedShopSources=Object.freeze([...saffronHealthSources,...generalStoreSources,...materialSources,...publicanSources,...townInnSources]);
+const signedShopSources=Object.freeze([...saffronHealthSources,...generalStoreSources,...materialSources,...publicanSources,...townInnSources,...bakerySources]);
 import {GAMEPLAY_DB,GAMEPLAY_STORE,openGameplayTransactions} from '../age-of-integration/gameplay-transactions.mjs';
 import {createWorldHealthHost,validWorldHealth} from '../age-of-integration/world-health-owner.mjs';
 import {WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as generator} from '../environment-ground.mjs';
@@ -41,7 +43,7 @@ function ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,in
 }
 export function ordinarySingleShopHealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost}){
  if(!ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,indexSites,competingHost}))return null;
-  const plot=plots[0],school=registeredSchoolSource(plot),ledger=ledgerSource(plot),bank=['bank','embassy'].includes(ledger?.category)?ledger:null,source=signedShopSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion)??(school?{canonicalId:plot.canonicalId,sourceVersion:plot.sourceVersion,key:plot.canonicalId.replaceAll(':','-'),occupation:'teacher',classification:school.settlement}:null)??(bank?{canonicalId:bank.canonicalId,sourceVersion:bank.sourceVersion,key:bank.category,occupation:'clerk',classification:bank.settlement,biome:bank.biome}:null);
+  const plot=plots[0],bakery=villageBakeryForPlot(plot),school=registeredSchoolSource(plot),ledger=ledgerSource(plot),bank=['bank','embassy'].includes(ledger?.category)?ledger:null,source=signedShopSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion&&(!bakerySources.includes(s)||s===bakery))??(school?{canonicalId:plot.canonicalId,sourceVersion:plot.sourceVersion,key:plot.canonicalId.replaceAll(':','-'),occupation:'teacher',classification:school.settlement}:null)??(bank?{canonicalId:bank.canonicalId,sourceVersion:bank.sourceVersion,key:bank.category,occupation:'clerk',classification:bank.settlement,biome:bank.biome}:null);
  if(!source||plot.turns!==0||!Array.isArray(plot.origin)||plot.origin.length!==3||!plot.origin.every(Number.isSafeInteger)||source.occupation==='healer'||owner?.site!==scope.site||owner.clinic||owner.isCurrent?.()!==true)return null;
  // Material roles must agree with the stock class derived from the signed site;
  // an exact source version and live source-bound citizen remain mandatory.
@@ -50,6 +52,7 @@ export function ordinarySingleShopHealthCandidate({world,scope,plots,qualificati
  if(townInnSources.includes(source)){const [,,rx,rz]=scope.site.split(':').slice(1).map(Number);const biome=source.canonicalId.split(':')[2];if(![rx,rz].every(Number.isSafeInteger)||settlementClassForSite(scope.site)!==source.settlement||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==biome)return null;} 
  if(saffronHealthSources.includes(source)){const [,,rx,rz]=scope.site.split(':').slice(1).map(Number);if(![rx,rz].every(Number.isSafeInteger)||settlementClassForSite(scope.site)!=='town'||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!=='desert')return null;}
  if(publicanSources.includes(source)&&(!scope.site.startsWith('civ:surface-v1:'+scope.seed+':')||settlementClassForSite(scope.site)!==source.settlement))return null;
+ if(bakerySources.includes(source)){const [,,rx,rz]=scope.site.split(':').slice(1).map(Number);if(source!==bakery||source.occupation!=='baker'||!scope.site.startsWith('civ:surface-v1:'+scope.seed+':')||![rx,rz].every(Number.isSafeInteger)||settlementClassForSite(scope.site)!=='village'||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==source.biome)return null;}
  const workerId=sourceWorker(scope,source);
  if(!Array.isArray(owner.citizens)||owner.citizens.filter(c=>c.id===workerId&&c.isCurrent?.()===true).length!==1)return null;
  return Object.freeze({scope:ordinarySingleShopHealthScope(scope.seed),site:scope.site,source:source.canonicalId,sourceVersion:source.sourceVersion,placementSha256:location.placementSha256,pavedStageSha256:location.pavedStageSha256,workerId});
