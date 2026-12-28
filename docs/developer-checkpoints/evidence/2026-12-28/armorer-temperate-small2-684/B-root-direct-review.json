@@ -1,0 +1,52 @@
+{
+  "schema": "mythwrought.armorer-direct-visual-review.v1",
+  "sourceVersion": "13e4186317bce019969f4e200b7650bb98fb1f1b9a07e9692a9fbb31f970d9a7",
+  "site": "civ:surface-v1:1417612859:-4:-4",
+  "roleReportSha256": "c7d9c63e97901d36ef34c7fdb4b9b121d0895ce7aea81df7193eb744480de56e",
+  "visualReportSha256": "d8835aba9708891f18c454ec7665a43e9d9d86066242740047d38f330b38b4b5",
+  "accepted": true,
+  "images": [
+    {
+      "name": "source-exterior-0.png",
+      "sha256": "777f44a1b680b988690f8fe5d4de4991e7292e3d9b9b397e673bf6f1752e7911",
+      "accepted": true
+    },
+    {
+      "name": "source-exterior-1.png",
+      "sha256": "e27ce2a13d8f81aeaea81b698561f140e97cad410302b58cc00772d3c372d0e9",
+      "accepted": true
+    },
+    {
+      "name": "warmWorker",
+      "sha256": "2e1971c28ddb4f39703663a7760697cd48ff290665756d3084587fe890d0b315",
+      "accepted": true
+    },
+    {
+      "name": "coldWorker",
+      "sha256": "df05b0000d40602ece8a26e595df1487c419969a1dd1650d604d47fff2d45c84",
+      "accepted": true
+    },
+    {
+      "name": "buy",
+      "sha256": "11be2b91b85aeb93cb2042f96e11a92da11d4181e0cf85105b833a1d9ac96ad1",
+      "accepted": true
+    },
+    {
+      "name": "sell",
+      "sha256": "de94fccf336ebf6224dbfe69c29063d57a7ee8f3f35305614a08cb5a59f4899f",
+      "accepted": true
+    },
+    {
+      "name": "save",
+      "sha256": "eb60e642dede5ddcc01fd796ba7ba750ec4924a56daf3e603705e8517975fb6b",
+      "accepted": true
+    }
+  ],
+  "rejectedOriginalCold": {
+    "name": "cold-worker.png",
+    "sha256": "3cc9eaea8142d6cea2a3c188d50a0e4a313bdb119e25c25c64e5a85bfd0a0eed",
+    "accepted": false,
+    "reason": "Visible missing upper-left authored wall"
+  },
+  "coldVisualSupplementSha256": "a572a3d2f4ed046800e0cc187bc126a42fc7b36d0275a2549ba8312be844277e"
+}

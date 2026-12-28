@@ -1,0 +1,271 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1429,
+    "snapshotSha256": "051436c3eeb48ec7f19208de5edb30debf90ff3208095c81969217ebdeba19a4",
+    "archiveSha256": "0550c4ad164acdb70aa6aa7f787166233433e6c4f6216ed8c2c6585ba183a41c"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:-4:-4",
+    "classification": "town",
+    "biome": "temperate",
+    "center": [
+      -2609,
+      11,
+      -2749
+    ],
+    "radius": 30,
+    "minY": 4,
+    "maxY": 10,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      1
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 32,
+  "terrainCenter": [
+    -2584,
+    -2712
+  ],
+  "maxBaseY": 10,
+  "minBaseY": 10,
+  "townModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:armorer:temperate:small:2",
+      "sourceVersion": "13e4186317bce019969f4e200b7650bb98fb1f1b9a07e9692a9fbb31f970d9a7",
+      "producerId": "r3a:armorer:temperate:small:2",
+      "role": "craft",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 2936,
+      "indexedRefusals": 1252,
+      "screenedPoseRefusals": 835,
+      "refusals": {
+        "outside-exact-measured-owner-clear-pose": 835,
+        "plot-surface": 538,
+        "plot-reserved": 815,
+        "foundation-depth": 346,
+        "surface-rise": 402
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -2595,
+          10,
+          -2723
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "178a286471f8119c9016d8ef96ecab6fe7e4c7fc1f9e7cee6292d216f23aebee",
+        "mountedEntrances": [
+          {
+            "at": [
+              -2585,
+              12,
+              -2701
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "front-work-bay",
+              "accessNode": "work"
+            },
+            {
+              "id": "rear-stock-bay",
+              "accessNode": "stock"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "work",
+              "positions": 8,
+              "movementTicks": [
+                101,
+                101
+              ]
+            },
+            {
+              "from": "work",
+              "to": "stock",
+              "positions": 12,
+              "movementTicks": [
+                157,
+                157
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:1417612859:-4:-4",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r3:armorer:temperate:small:2",
+            "sourceVersion": "13e4186317bce019969f4e200b7650bb98fb1f1b9a07e9692a9fbb31f970d9a7",
+            "origin": [
+              -2595,
+              10,
+              -2723
+            ],
+            "turns": 0
+          },
+          "contractSha256": "fd081542a1f30f6f0299f56c251f227dbe4105b97aa0b6fea0fcf1428f222f19",
+          "placementSha256": "178a286471f8119c9016d8ef96ecab6fe7e4c7fc1f9e7cee6292d216f23aebee",
+          "mountedImageSha256": "a1980d1b0ca720d0800f33e375ecae7583fa5e472ab0a72c4b2645c97faf5a3c",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -2585,
+                12,
+                -2701
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -2585,
+              "feet": 11,
+              "z": -2696
+            },
+            "approachRoadEnd": {
+              "x": -2585,
+              "feet": 11,
+              "z": -2696
+            },
+            "course": [
+              {
+                "x": -2585,
+                "feet": 11,
+                "z": -2696
+              },
+              {
+                "x": -2584.9,
+                "feet": 11,
+                "z": -2696
+              },
+              {
+                "x": -2584.9,
+                "feet": 11,
+                "z": -2697
+              },
+              {
+                "x": -2584.9,
+                "feet": 11,
+                "z": -2698
+              },
+              {
+                "x": -2584.9,
+                "feet": 11,
+                "z": -2699
+              },
+              {
+                "x": -2584.9,
+                "feet": 11,
+                "z": -2700
+              },
+              {
+                "x": -2584.9,
+                "feet": 12,
+                "z": -2701
+              },
+              {
+                "x": -2585,
+                "feet": 12,
+                "z": -2702
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "72171f42f59826e4453138a12bf3230146bf4da44548ca5d4e1be7279427ff97"
+        },
+        "ownerReview": {
+          "queueRevision": 1429,
+          "snapshotSha256": "051436c3eeb48ec7f19208de5edb30debf90ff3208095c81969217ebdeba19a4",
+          "archiveSha256": "0550c4ad164acdb70aa6aa7f787166233433e6c4f6216ed8c2c6585ba183a41c",
+          "geometrySha256": "dfba4decf8e3804aab36dcbcf49617ada184e63b759b9e81dfbd3f05d98b7c2e",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "institutionRoad": {
+          "end": [
+            -2589,
+            11,
+            -2696
+          ],
+          "counts": {},
+          "course": [
+            [
+              -2585,
+              11,
+              -2696
+            ],
+            [
+              -2586,
+              11,
+              -2696
+            ],
+            [
+              -2587,
+              11,
+              -2696
+            ],
+            [
+              -2588,
+              11,
+              -2696
+            ],
+            [
+              -2589,
+              11,
+              -2696
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "72171f42f59826e4453138a12bf3230146bf4da44548ca5d4e1be7279427ff97"
+      }
+    }
+  ],
+  "worldMilliseconds": 4343,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 8578
+}

@@ -42,6 +42,7 @@ const approvedGardenCourtRows=new WeakSet();
 const approvedVillageHealerRows=new WeakSet();
 const approvedVillageCivicClerkRows=new WeakSet();
 const approvedRegisteredBankRows=new WeakSet();
+const approvedFreshArmorerRows=new WeakSet();
 const approvedEmbassyClerkRows=new WeakSet();
 const approvedReviewedGeneralStoreRows=new WeakSet();
 const approvedVillageButcherRows=new WeakSet();
@@ -106,6 +107,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   if(!candidateOnly){
     const {bankSource}=await import('../../src/civilization/bank-source.mjs');
     for(const entry of entries)if(bankSource(entry))assert(approvedRegisteredBankRows.has(entry),'Registered bank requires exact two-site ledger clerk and whole-source visual evidence');
+    const {approvedArmorerRoofSuccessor}=await import('../../src/civilization/armorer-roof-successors.mjs');
+    for(const entry of entries)if(approvedArmorerRoofSuccessor(entry.canonicalId)?.sourceVersion===entry.sourceVersion)assert(approvedFreshArmorerRows.has(entry),'Approved armorer roof successor requires two fresh actual worker/stock/save/cold and direct whole-source visual reviews');
     for(const entry of entries)if(['r4:embassy:temperate:medium:02','r4:embassy:enchanted-forest:small:01'].includes(entry.canonicalId))assert(approvedEmbassyClerkRows.has(entry),'Reviewed Embassy requires exact two-site ledger clerk and segmented source visual evidence');
   }
   if(!candidateOnly){
@@ -433,6 +436,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(isReviewedRegisteredBank(entry)&&!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const pins=await verifyReviewedRegisteredBank({entry,prefab,sites,readArtifact:review.readStaffedArtifact,expectedPayloadSha256:pending?.payloadPins?.[index]??entry.sourceVersion});
       recordRole(row,pins);approvedRegisteredBankRows.add(row);
+    }
+    const {approvedArmorerRoofSuccessor}=await import('../../src/civilization/armorer-roof-successors.mjs');
+    if(approvedArmorerRoofSuccessor(entry.canonicalId)?.sourceVersion===entry.sourceVersion){
+      const {verifyReviewedFreshArmorers}=await import('./reviewed-fresh-armorer-two-site.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const pins=await verifyReviewedFreshArmorers({entry,prefab,sites,proofs:review.reviewedFreshArmorerProofs,readArtifact:review.readStaffedArtifact});
+      recordRole(row,pins);approvedFreshArmorerRows.add(row);row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
     }
     if(entry.canonicalId==='r4:embassy:temperate:medium:02'){
       const {verifyReviewedEmbassy}=await import('./reviewed-embassy-clerk.mjs');
