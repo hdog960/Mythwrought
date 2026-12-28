@@ -1,3 +1,4 @@
+import{approvedArmorerRoofSuccessors}from'./armorer-roof-successors.mjs';
 import { PAIRED_STONE_SLAB } from '../block-packs/pack-1/stone-shapes.mjs';
 import { saveFingerprint } from '../persistence.mjs';
 
@@ -292,16 +293,20 @@ function bind(row) {
   });
 }
 
-export const armorers = Object.freeze([...originals, ...stoneOriginals].map(bind));
-export const armorerForPlot = plot => plot?.turns === 0 ? armorers.find(r =>
+const frozenArmorers=[...originals,...stoneOriginals];
+const successorArmorers=approvedArmorerRoofSuccessors.map(s=>{const base=frozenArmorers.find(r=>r.canonicalId===s.canonicalId&&r.sourceVersion===s.predecessor&&r.placementContractSha256===s.predecessorContractSha256&&(r.producerId??r.canonicalId)===s.producerId);if(!base||Boolean(base.fingerprint)!==Boolean(s.fingerprint))throw Error('Unverified exact armorer successor registry lineage');return {...base,sourceVersion:s.sourceVersion,placementContractSha256:s.placementContractSha256,...(base.fingerprint&&{fingerprint:s.fingerprint})};});
+export const armorerReceivers=Object.freeze([...frozenArmorers,...successorArmorers].map(bind));
+export const armorers=Object.freeze(frozenArmorers.map(r=>armorerReceivers.find(q=>q.canonicalId===r.canonicalId&&q.sourceVersion===(approvedArmorerRoofSuccessors.find(s=>s.canonicalId===r.canonicalId)?.sourceVersion??r.sourceVersion))));
+export const armorerForPlot = plot => plot?.turns === 0 ? armorerReceivers.find(r =>
   r.canonicalId === plot.canonicalId && r.sourceVersion === plot.sourceVersion) : undefined;
 
 // Bind only the original slab immediately below each authenticated fixture.
 // Keep the lower walking surface at every other coordinate, including the gate.
 export function bindArmorerBearings(blueprint, sourceVersion, placements) {
-  const row = stoneOriginals.find(r => r.canonicalId === blueprint.id || r.producerId === blueprint.id ||
-    r.sourceVersion === sourceVersion);
-  if (!row) return placements;
+  const stone=[...stoneOriginals,...successorArmorers.filter(r=>r.fingerprint)];
+  const family=stone.filter(r=>r.canonicalId===blueprint.id||r.producerId===blueprint.id||r.sourceVersion===sourceVersion);
+  if(!family.length)return placements;
+  const row=family.find(r=>r.sourceVersion===sourceVersion);if(!row)throw Error('Unverified armorer bearing source version');
   if (blueprint.id !== (row.producerId ?? row.canonicalId) || row.sourceVersion !== sourceVersion ||
       blueprint.type !== 'armorer' || blueprint.variant !== 1 || blueprint.features?.length !== 2 ||
       saveFingerprint(JSON.stringify(blueprint)) !== row.fingerprint)

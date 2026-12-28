@@ -20,6 +20,7 @@ import { allowsNewAlphaBuilding } from '../src/civilization/alpha-building-scope
 import { authorizeOrdinaryInstitutionHill } from '../src/civilization/ordinary-theater-hill.mjs';
 import { originalModulePlacement } from '../src/civilization/original-module-placement-contract.mjs';
 import { originalModuleStaticPlacements } from '../src/civilization/settlement-materializer.mjs';
+import{approvedArmorerRoofSuccessor,deriveApprovedArmorerRoofSuccessor}from'../tools/civilization/pending-armorer-roof-successor.mjs';
 import { armorers, armorerForPlot } from '../src/civilization/original-armorers.mjs';
 import { openArmorer, armorerStreet } from '../src/civilization/ordinary-armorer.mjs';
 import { redwashTerms } from '../src/civilization/redwash-stock-commerce.mjs';
@@ -187,7 +188,8 @@ test('exact producer, passive fixtures, supported route and trade cell match eac
   assert.ok(!originalModuleStaticPlacements(display, hash(display)).some(c => c.variant === PAIRED_STONE_SLAB));
   let paired = 0;
   for (const row of armorers) {
-    const original = await inherited.inspectBlueprint(row.canonicalId, row.sourceVersion);
+    const successor=approvedArmorerRoofSuccessor(row.canonicalId),frozen=await inherited.inspectBlueprint(row.canonicalId, successor?.predecessor??row.sourceVersion);
+    const original=successor?deriveApprovedArmorerRoofSuccessor(row.canonicalId,frozen):frozen;
     assert.equal(hash(original), row.sourceVersion);
     const placement = createPlacementContract(originalModulePlacement(original, row.sourceVersion, row.biome));
     assert.equal(hash(placement), row.placementContractSha256);

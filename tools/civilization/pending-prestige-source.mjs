@@ -17,6 +17,7 @@ import { isSettlementSizeEligible } from '../../src/civilization/settlement-cata
 import { buildReviewedHearthOverlay, inventoryWorktableOverrides } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { villagePublicanForPlot, hasPublicanTable } from '../../src/civilization/original-village-publicans.mjs';
 import { isHearthLiveMaterial, resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
+import {approvedArmorerRoofSuccessor,deriveApprovedArmorerRoofSuccessor} from './pending-armorer-roof-successor.mjs';
 import {approvedMediumBakerySuccessor,deriveApprovedMediumBakerySuccessor} from './pending-medium-bakery-successor.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources, readPinnedHearthDoors, readPinnedBlueprint, standardDoorsMatchPinned } from './pinned-builder-sources.mjs';
 import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
@@ -94,7 +95,8 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     const mossglen=canonicalId==='r2:butcher:enchanted-forest:large:04'?await import('./pending-mossglen-successor.mjs'):null;
     if(mossglen)check(original.version===mossglen.mossglenSuccessor.predecessor&&original.versionBasis!=='compiled-cells-and-source','changed-frozen-mossglen-predecessor');
     const bakeryRepair=approvedMediumBakerySuccessor(canonicalId);if(bakeryRepair)check(original.version===bakeryRepair.predecessor&&original.versionBasis!=='compiled-cells-and-source','changed-frozen-medium-bakery-predecessor');
-    const sourceVersion=repaired?.sourceVersion??(mossglen?mossglen.mossglenSuccessor.sourceVersion:bakeryRepair?bakeryRepair.sourceVersion:original.version), subject={canonicalId,sourceVersion};
+    const armorerRepair=approvedArmorerRoofSuccessor(canonicalId);if(armorerRepair)check(original.version===armorerRepair.predecessor&&original.versionBasis!=='compiled-cells-and-source','changed-frozen-armorer-roof-predecessor');
+    const sourceVersion=armorerRepair?.sourceVersion??repaired?.sourceVersion??(mossglen?mossglen.mossglenSuccessor.sourceVersion:bakeryRepair?bakeryRepair.sourceVersion:original.version), subject={canonicalId,sourceVersion};
     requireNewAlphaBuilding(subject);
     check(!registered.sourceVersion && !registered.placement && registered.settlements.length===0,'occupied-production-row');
     check(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath)===original.sourceBlob,'changed-producer');
@@ -112,8 +114,8 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     inspected??=await frozen.inherited.inspectPlacementSource(canonicalId,original.version);
     const {entry}=inspected,fixture=repaired?null:inspected.fixture;
     const originalBlueprint=inspected.blueprint, predecessorPayload=authenticatePinnedBlueprint(originalBlueprint,original);
-    const blueprint=repaired?deriveApprovedSaffronRiverbendSuccessor(originalBlueprint):mossglen?mossglen.deriveMossglenSuccessor(originalBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(originalBlueprint):originalBlueprint;
-    const transferOriginal=repaired||mossglen||bakeryRepair?{...original,version:sourceVersion}:original;
+    const blueprint=armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,originalBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(originalBlueprint):mossglen?mossglen.deriveMossglenSuccessor(originalBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(originalBlueprint):originalBlueprint;
+    const transferOriginal=armorerRepair||repaired||mossglen||bakeryRepair?{...original,version:sourceVersion}:original;
     const payloadSha256=authenticatePinnedBlueprint(blueprint,transferOriginal);check(original.versionBasis==='compiled-cells-and-source'||payloadSha256===sourceVersion,'requires-separate-payload-version');
     const readTransfer=()=>({original:structuredClone(transferOriginal),payload:Buffer.from(JSON.stringify(blueprint)),payloadSha256});
     const {category,biome,size}=entry;
@@ -314,12 +316,14 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
         assert.deepEqual(placement.entrances,blueprint.openings.map(({x,y,z,facing})=>({at:[x,y,z],facing,road:true})));
         assert.deepEqual(placement.entrances,[{at:forge.entrance??[6,2,biome==='snow'?17:15],facing:'south',road:true}]);
       }else assert.deepEqual(placement.entrances,inspected.entrances.map(({at,facing})=>({at,facing,road:true})));
+      const armorerRole=armorerRepair?(await import('../../src/civilization/original-armorers.mjs')).armorerForPlot({canonicalId,sourceVersion,turns:0}):null;
+      if(armorerRepair)check(armorerRole?.classification==='town'&&eligibleClasses.includes('town')&&armorerRole.placementContractSha256===hash(placement),'unverified-successor-town-armorer-role');
       const cells=originalModuleStaticPlacements(blueprint,sourceVersion);
       check(cells.length>0,'missing-module-cells');
       return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
         sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
         dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,
-        openings:inspected.entrances,cells:cells.length,state:'source-bound-only',basis:'frozen-original-module',
+        openings:inspected.entrances,cells:cells.length,state:'source-bound-only',basis:'frozen-original-module',...(armorerRole&&{registeredRoleClass:'town',qualificationClasses:['town'],priorRoleCredit:false}),
         requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-module-placement-receiver'};
     }
     // Frozen palace public-access originals carry no authored staffed service. This binding is not admission authority.

@@ -540,15 +540,15 @@ export const materialWorkshopForPlot = plot => plot?.turns === 0 ? materialWorks
 // Some frozen Builder slots have an explicit producer ID distinct from the
 // Alpha catalog ID. Only these exact rows may place the unchanged producer bytes.
 import { masonAliases } from './stonemason-identities.mjs';
-import { armorers } from './original-armorers.mjs';
-const mapped = [...armorers.filter(row => row.producerId), ...masonAliases, ...materialWorkshops.filter(row => row.producerId),...familyForgeCandidates.filter(row=>row.producerId!==row.canonicalId)];
+import { armorerReceivers } from './original-armorers.mjs';
+const mapped = [...armorerReceivers.filter(row => row.producerId), ...masonAliases, ...materialWorkshops.filter(row => row.producerId),...familyForgeCandidates.filter(row=>row.producerId!==row.canonicalId)];
 export const workshopForProducer = (producerId, sourceVersion) =>
   mapped.find(row => row.producerId === producerId && row.sourceVersion === sourceVersion);
 
 export function matchesModuleProducer({ canonicalId, sourceVersion }, producerId) {
-  const row = mapped.find(r => r.canonicalId === canonicalId);
-  return row ? row.sourceVersion === sourceVersion && row.producerId === producerId :
-    canonicalId === producerId && !mapped.some(r => r.producerId === canonicalId);
+  const family=mapped.filter(r=>r.canonicalId===canonicalId);
+  return family.length ? family.some(r=>r.sourceVersion===sourceVersion&&r.producerId===producerId) :
+    canonicalId===producerId&&!mapped.some(r=>r.producerId===canonicalId);
 }
 
 import {familyForgeCandidates} from './original-blacksmith-family-candidates.mjs';

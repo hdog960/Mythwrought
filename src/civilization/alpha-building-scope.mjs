@@ -1,3 +1,4 @@
+import{approvedArmorerRoofSuccessor}from'./armorer-roof-successors.mjs';
 import { alphaBuildingScope } from '../../assets/civilization/alpha-1515-scope.mjs';
 
 const membership = new Map(alphaBuildingScope.originals.map(([id, version, disposition]) => [id, { version, disposition }]));
@@ -14,6 +15,7 @@ export function frozenAlphaBuildingDisposition(canonicalId, sourceVersion) {
 }
 
 export function alphaBuildingDisposition(canonicalId, sourceVersion) {
+  const armorer=approvedArmorerRoofSuccessor(canonicalId);if(armorer)return sourceVersion===armorer.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,armorer.predecessor)==='alpha'?'alpha':undefined;
   if(canonicalId==='r1:lighthouse:desert:small:001') return sourceVersion==='e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc'&&frozenAlphaBuildingDisposition(canonicalId,'90e69c6c66a89d52262d7f77909ccfbfe50246f24e358d8bfff8a8c865359d99')==='alpha'?'alpha':undefined;
   if(canonicalId==='r2:bakery:mountain:medium:01')return sourceVersion==='b32d15c3e72f1932425e92e156cedef93dc4030a89facc59f1344dd3d943b381'&&frozenAlphaBuildingDisposition(canonicalId,'93772411748b90d3499fc8ea2766e25a3c01f104eb40d9be7035d4a554614065')==='alpha'?'alpha':undefined;
   if(canonicalId==='r2:bakery:enchanted-forest:medium:01')return sourceVersion==='8fbe7dcdd8ae6833ab04efd4bb107035a8a0c3a5c587a02f71770c0e173ccf17'&&frozenAlphaBuildingDisposition(canonicalId,'0e72f7a6a7b4d4f8fd9e8622508f5b01f65846974dde2c43f5e127230e1d10fe')==='alpha'?'alpha':undefined;

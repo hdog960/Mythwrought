@@ -9,7 +9,7 @@ import {originalVillagePublicans} from './original-village-publicans.mjs';
 import {villageBakeries,villageBakeryForPlot} from './original-village-bakeries.mjs';
 import {materialWorkshops} from './original-material-workshops.mjs';
 import {stonemasons} from './original-stonemasons.mjs';
-import {armorers} from './original-armorers.mjs';
+import {armorerReceivers as armorers} from './original-armorers.mjs';
 import {settlementClassForSite} from './settlement-identity.mjs';
 import {ledgerSource} from './ordinary-ledger-clerk.mjs';
 import {settlementBiomeAt,settlementRegionContains} from './site-discovery.mjs';

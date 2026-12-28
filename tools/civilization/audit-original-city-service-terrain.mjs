@@ -43,6 +43,7 @@ import { villageBakeries } from '../../src/civilization/original-village-bakerie
 import { villageBakeryStreet } from '../../src/civilization/ordinary-village-bakery.mjs';
 import { villageBakeryPlacement } from './village-bakery-source.mjs';
 import {approvedSaffronRiverbendSuccessor,deriveApprovedSaffronRiverbendSuccessor} from './pending-approved-saffron-riverbend-successor.mjs';
+import {approvedArmorerRoofSuccessor,deriveApprovedArmorerRoofSuccessor} from './pending-armorer-roof-successor.mjs';
 import {approvedMediumBakerySuccessor,deriveApprovedMediumBakerySuccessor} from './pending-medium-bakery-successor.mjs';
 import {prepareApprovedMediumBakeryUpperFit} from './approved-medium-bakery-upper-fit.mjs';
 import {institutionRoadIntermediatesClear,hasAdjacentPavedFrontage} from './rank-local-road-outlets.mjs';
@@ -871,10 +872,10 @@ for (const canonicalId of ids) {
   const exactTownLookout=townModuleProbe&&entry?.category==='watchtower'&&requestedTurn===0&&lookoutSources.some(r=>r.canonicalId===canonicalId&&r.sourceVersion===source?.version&&r.biome===site.biome&&r.settlement===classification);
   const exactVillageGatehouse=villageModuleProbe && entry?.category==="gatehouse" && requestedTurn===0 && registeredVillageGatehouse(canonicalId,source?.version??null,site.biome);
   const exactTownMason = townModuleProbe && entry?.category === 'stonemason' && requestedTurn === 0 &&
-    stonemasons.some(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version &&
+    stonemasons.some(row => row.canonicalId === canonicalId && row.sourceVersion === (approvedArmorerRoofSuccessor(canonicalId)?.sourceVersion??source?.version) &&
       row.biome === site.biome && row.classification === classification);
   const exactTownArmorer = townModuleProbe && entry?.category === 'armorer' && requestedTurn === 0 &&
-    armorers.some(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version &&
+    armorers.some(row => row.canonicalId === canonicalId && row.sourceVersion === (approvedArmorerRoofSuccessor(canonicalId)?.sourceVersion??source?.version) &&
       row.biome === site.biome && row.classification === classification);
   const exactVillageCraft=exactTownArmorer || exactTownMason || moduleProbe&&['blacksmith','lumberyard','carpenter','mining-workshop'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,source?.version??null,site.biome,classification);
   const bank = bankProbe && bankClerkSources.find(b => b.canonicalId === canonicalId && b.sourceVersion === source?.version);
@@ -897,9 +898,10 @@ for (const canonicalId of ids) {
   assert.equal(source.sourceBlob, producerBlobs.get(source.sourcePath));
   const bakeryRepair=bakerySource&&approvedMediumBakerySuccessor(canonicalId);
   if(bakeryRepair)assert.deepEqual([entry.sourceVersion,source.version,bakerySource.sourceVersion],[bakeryRepair.predecessor,bakeryRepair.predecessor,bakeryRepair.sourceVersion]);
-  const sourceVersion=repaired?.sourceVersion??(bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion);
+  const armorerRepair=approvedArmorerRoofSuccessor(canonicalId);if(armorerRepair)assert.deepEqual([entry.sourceVersion,source.version,exactTownArmorer],[armorerRepair.predecessor,armorerRepair.predecessor,true]);
+  const sourceVersion=armorerRepair?.sourceVersion??repaired?.sourceVersion??(bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion);
   const { blueprint: frozenBlueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, geometryDirectory, loadPinnedTransfer);
-  const authoredBlueprint=repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
+  const authoredBlueprint=armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,frozenBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
   archiveReads += Number(archiveRead);
   transferReads += Number(!archiveRead);
   const producerId = authoredBlueprint.id;
