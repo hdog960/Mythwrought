@@ -25,7 +25,7 @@ test('a Snow tailor, or one with authored wool-garment displays, sells the appro
   for(const ware of reviewedSnowTailorWares){
     const s=tailors.find(t=>t.canonicalId===ware.canonicalId),delivery=deliveryStockForPolicy(s.stockPolicyRevision);
     assert.equal(ware.item,lodge.item);assert.equal(ware.policy,s.stockPolicyRevision);assert.notEqual(ware.policy,lodge.policy);
-    assert.deepEqual(delivery,{...approved,canonicalId:s.canonicalId});assert.deepEqual([delivery.itemId,delivery.capacity,delivery.dailyTopUp],[s.itemId,8,true]);assert(s.biome==='snow'||s.canonicalId==='r2:tailor:mountain:small:01');
+    assert.deepEqual(delivery,{...approved,canonicalId:s.canonicalId});assert.deepEqual([delivery.itemId,delivery.capacity,delivery.dailyTopUp],[s.itemId,8,true]);assert(s.biome==='snow'||['r2:tailor:mountain:small:01','r2:tailor:mountain:small:02'].includes(s.canonicalId));
     const terms={...redwashTerms,itemId:delivery.itemId,merchantId:s.canonicalId,stockCapacity:8,stockPolicyRevision:s.stockPolicyRevision,stock:7,revision:0,quantity:1};
     assert.deepEqual(['buy','sell'].map(side=>priceQuote({...terms,side},()=>true).unitUnits),[120,80]);
     assert.deepEqual([[0,0,0],[0,0,1],[3,1,1],[3,1,2]].map(([stock,prior,done])=>merchantRestockQuantity(terms,stock,prior,done)),[0,8,0,5]);

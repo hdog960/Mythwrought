@@ -15,7 +15,7 @@ import { armorers, bindArmorerBearings } from './original-armorers.mjs';
 import {materialWorkshops, matchesModuleProducer} from './original-material-workshops.mjs';
 import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
 import {mountainMerchantContactInScope} from './mountain-merchant-tree-projection.mjs';
-import {prepareReviewedGeneralStore,generalStoreSources,isDesertManuscriptShop} from './original-general-store.mjs';
+import {prepareReviewedGeneralStore,generalStoreSources,isDesertManuscriptShop,registeredTownTailorSource} from './original-general-store.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
 import {prepareAuthoredStageStairs, requiresAuthoredStageStairs} from './authored-stage-stair-receiving.mjs';
 import {exactTownMasonHill,rederiveOrdinaryMerchantHill,rederiveOrdinaryInstitutionHill,rederiveOrdinaryTheaterHill,supportsOrdinaryInstitutionHillBiome,supportsOrdinaryInstitutionHillSite,registeredTownForgeHillPolicy,supportsOrdinaryMerchantHillSource} from './ordinary-theater-hill.mjs';
@@ -679,6 +679,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       const orient = tradePlacementTransform(blueprint, plan);
       // The hill proof itself binds the exact registered trade source and contract before any terrain is read.
       if (ordinaryInstitutionHill && (blueprint.category === 'butcher' || blueprint.category === 'bakery' ||
+          blueprint.category === 'tailor' && site.classification === 'town' && registeredTownTailorSource(plan)?.biome===site.biome ||
           blueprint.category === 'pet-shop' && generalStoreSources.some(s => ((s.category==='pet-shop'&&(s.size==='medium'||s.key==='rimefin'||s.key==='fernmantle')) ||
             (isRegisteredTownPetShop(s) && site.classification === 'town')) &&
             s.canonicalId === plan.canonicalId && s.sourceVersion === plan.sourceVersion && s.frontWing === 'north') ||

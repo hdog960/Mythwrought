@@ -8,7 +8,7 @@ import {villageLumberyards} from './original-village-lumberyards.mjs';
 import { armorers } from './original-armorers.mjs';
 import {materialWorkshops, matchesModuleProducer} from './original-material-workshops.mjs';
 import {smallForgeCandidates} from './original-blacksmith-workplace.mjs';
-import {prepareReviewedGeneralStore,generalStoreSources,isDesertManuscriptShop} from './original-general-store.mjs';
+import {prepareReviewedGeneralStore,generalStoreSources,isDesertManuscriptShop,registeredTownTailorSource} from './original-general-store.mjs';
 import {mountainMerchantContactInScope} from './mountain-merchant-tree-projection.mjs';
 import {readSettlementPlotBearing,settlementCellProtected,settlementRegionAt,settlementRegionContains,settlementBiomeAt} from './site-discovery.mjs';
 import {verifyPavedVillageConnections} from './village-connection.mjs';
@@ -78,7 +78,13 @@ export function registeredTownForgeHillPolicy(site,contract){
  if(site?.classification!=='town'||!contract||(Object.hasOwn(contract,'orientations')?js(contract.orientations)!=='[0]':contract.turns!==0)||!allowsNewAlphaBuilding(contract))return null;
  return smallForgeCandidates.find(row=>row.classification==='town'&&row.turns===0&&row.canonicalId===contract.canonicalId&&row.sourceVersion===contract.sourceVersion&&row.biome===site.biome&&/^[a-f0-9]{64}$/.test(row.placementContractSha256??''))??null;
 }
+// Source-bound Town clothier lane: no generic merchant or protected-ground waiver.
+export function registeredTownTailorHillSource(site,contract){
+ const s=registeredTownTailorSource(contract);if(!s||site?.classification!=='town'||site.biome!==s.biome||!allowsNewAlphaBuilding(contract))return null;
+ return js(contract.dimensions)===js(s.contractDimensions)&&js(contract.orientations)===js([0])&&js(contract.entrances)===js(s.paired.entrances)?s:null;
+}
 export function supportsOrdinaryInstitutionHillSite(site,contract){
+ if(registeredTownTailorHillSource(site,contract))return true;
  if(registeredTownForgeHillPolicy(site,contract))return true;
  if(exactTownMasonHill(site,contract))return allowsNewAlphaBuilding(contract);
  if(exactHearthHillPolicies().some(p=>p.placementContractSha256&&p.canonicalId===contract?.canonicalId&&p.sourceVersion===contract?.sourceVersion&&(p.settlement??'village')===site?.classification&&p.canonicalId.split(':')[2]===site.biome))return true;
@@ -400,6 +406,12 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
     blueprint?.biome!==site.biome||!contract||!(/^[a-f0-9]{64}$/).test(contract.sourceVersion))return null;
  const serialized=js(blueprint), expectedContract=js(contract);
  try{
+  const townTailor=registeredTownTailorHillSource(site,contract);
+  if(townTailor){
+    const digest=async s=>[...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(blueprint.id!==townTailor.canonicalId||blueprint.category!=='tailor'||await digest(serialized)!==(townTailor.payloadSha256??townTailor.sourceVersion)||await digest(expectedContract)!==townTailor.placementSha256||!await prepareReviewedGeneralStore(blueprint,contract.sourceVersion)||serialized!==js(blueprint)||expectedContract!==js(contract))return null;
+    return {source:serialized,contract:expectedContract};
+  }
   const source=JSON.parse(serialized), exactStable=exactHearthHillPolicies().find(p=>p.placementContractSha256&&p.canonicalId===contract.canonicalId&&p.sourceVersion===contract.sourceVersion&&(p.settlement??'village')===site.classification&&p.canonicalId.split(':')[2]===site.biome);
   // The trade receiver already authenticates the paired bank doors. Only the
   // matching settlement, physical contract and original payload can issue a hill.

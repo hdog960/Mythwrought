@@ -60,6 +60,8 @@ export const reviewedGeneralStoreWares=Object.freeze([
 // finite rule (one robe per completed workday, eight in all) under its own merchant policy.
 const sandhemFinishedRobe = Object.freeze({ id: 'artifice:material:sandhem-finished-robe', name: 'Sandhem Finished Robe', stackMax: 16 });
 export const reviewedTailorWares = Object.freeze([
+  Object.freeze({ canonicalId: 'r2:tailor:enchanted-forest:large:01', policy: 'adventure:ad6:thornweave-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:tailor:temperate:medium:04', policy: 'adventure:ad6:larkspindle-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:tailor:desert:small:03', policy: 'adventure:ad6:silkshade-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:tailor:enchanted-forest:small:01', policy: 'adventure:ad6:mossstitch-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:tailor:desert:medium:03', policy: 'adventure:ad6:mirageweave-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
@@ -70,11 +72,14 @@ export const reviewedTailorWares = Object.freeze([
 // Ironridge's own tray holds cliff-wool bolts. It sells Switchback's approved Cliff Wool on that stall's finite rule
 // (one lot per completed workday, eight in all) under its own merchant policy.
 export const reviewedWoolTailorWares = Object.freeze([
+  Object.freeze({ canonicalId: 'r2:tailor:mountain:medium:01', policy: 'adventure:ad6:cliffseam-workday-v1', item: switchbackCliffWoolWare.item, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:tailor:mountain:medium:02', policy: 'adventure:ad6:ironridge-workday-v1', item: switchbackCliffWoolWare.item, capacity: 8 }),
 ]);
 // The Four-Winds winter coat is the approved Snow garment. A Snow clothier sells that same item on the same daily supply
 // under its own merchant policy; it stays a tradable item only, with no equip or heat mechanics.
 export const reviewedSnowTailorWares = Object.freeze([
+  Object.freeze({ canonicalId: 'r2:tailor:snow:large:02', policy: 'adventure:ad6:snowbobbin-daily-v1', item: fourWindsWares.at(-1).item, capacity: 8, dailyTopUp: true }),
+  Object.freeze({ canonicalId: 'r2:tailor:mountain:small:02', policy: 'adventure:ad6:rimstitch-daily-v1', item: fourWindsWares.at(-1).item, capacity: 8, dailyTopUp: true }),
   Object.freeze({ canonicalId: 'r2:tailor:snow:small:03', policy: 'adventure:ad6:winterthread-daily-v1',
     item: fourWindsWares.at(-1).item, capacity: 8, dailyTopUp: true }),
   Object.freeze({ canonicalId: 'r2:tailor:snow:small:02', policy: 'adventure:ad6:froststep-daily-v1', item: fourWindsWares.at(-1).item, capacity: 8, dailyTopUp: true }),

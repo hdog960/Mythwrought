@@ -1,0 +1,827 @@
+{
+  "source": {
+    "path": "src/building-pool/unified/workshops-and-markets.mjs",
+    "blob": "6a74e050370d1668c1e8ababf06d510811702369",
+    "payload": "d6f33d36f91781b6944ffae574fabb36ddd8f33779bf7542e237ab3abc30cc95"
+  },
+  "contractSha256": "b2d4607730f89cee5699b04e70725d64e34d3cf148e72a754108c8903028d628",
+  "role": {
+    "key": "rimstitch",
+    "canonicalId": "r2:tailor:mountain:small:02",
+    "sourceVersion": "d6f33d36f91781b6944ffae574fabb36ddd8f33779bf7542e237ab3abc30cc95",
+    "biome": "mountain",
+    "category": "tailor",
+    "displayName": "Tailor",
+    "occupation": "tailor",
+    "appearance": "aw:seed-trader",
+    "dailyTopUp": true,
+    "intents": {
+      "travel": [
+        "walk-to-tailor-counter",
+        "return-to-cutting-hall"
+      ],
+      "rest": [
+        "staff-tailor-counter",
+        "prepare-winter-coats"
+      ]
+    },
+    "placementSha256": "b2d4607730f89cee5699b04e70725d64e34d3cf148e72a754108c8903028d628",
+    "originalPlacementSha256": "b2d4607730f89cee5699b04e70725d64e34d3cf148e72a754108c8903028d628",
+    "building": "Rimstitch Cloth Workshop",
+    "extents": {
+      "x": 36,
+      "y": 13,
+      "z": 32
+    },
+    "frontWing": "north",
+    "counterVariant": "ledger-service",
+    "stockPolicyRevision": "adventure:ad6:rimstitch-daily-v1",
+    "itemId": "artifice:material:wool-winter-coat",
+    "floor": 4,
+    "floorSymbol": "pack2:013",
+    "publicCell": [
+      7,
+      2,
+      4
+    ],
+    "route": [
+      [
+        20,
+        2,
+        13
+      ],
+      [
+        20,
+        2,
+        12
+      ],
+      [
+        20,
+        2,
+        11
+      ],
+      [
+        19,
+        2,
+        11
+      ],
+      [
+        18,
+        2,
+        11
+      ],
+      [
+        17,
+        2,
+        11
+      ],
+      [
+        16,
+        2,
+        11
+      ],
+      [
+        15,
+        2,
+        11
+      ],
+      [
+        14,
+        2,
+        11
+      ],
+      [
+        13,
+        2,
+        11
+      ],
+      [
+        12,
+        2,
+        11
+      ],
+      [
+        11,
+        2,
+        11
+      ],
+      [
+        10,
+        2,
+        11
+      ],
+      [
+        9,
+        2,
+        11
+      ],
+      [
+        8,
+        2,
+        11
+      ],
+      [
+        7,
+        2,
+        11
+      ],
+      [
+        6,
+        2,
+        11
+      ],
+      [
+        5,
+        2,
+        11
+      ],
+      [
+        5,
+        2,
+        10
+      ],
+      [
+        5,
+        2,
+        9
+      ],
+      [
+        5,
+        2,
+        8
+      ],
+      [
+        5,
+        2,
+        7
+      ],
+      [
+        5,
+        2,
+        6
+      ],
+      [
+        5,
+        2,
+        5
+      ],
+      [
+        5,
+        2,
+        4
+      ]
+    ],
+    "counters": 1,
+    "stacks": 0,
+    "mixedStacks": 0,
+    "singleShelves": 2,
+    "plaster": 0,
+    "workstations": [
+      {
+        "at": [
+          20,
+          2,
+          14
+        ],
+        "asset": "pack4:059",
+        "role": "bolt table"
+      },
+      {
+        "at": [
+          8,
+          2,
+          20
+        ],
+        "asset": "pack4:058",
+        "role": "fitting bench"
+      },
+      {
+        "at": [
+          9,
+          2,
+          22
+        ],
+        "asset": "pack4:059",
+        "role": "fitting table"
+      },
+      {
+        "at": [
+          24,
+          2,
+          25
+        ],
+        "asset": "pack4:059",
+        "role": "cutting table"
+      },
+      {
+        "at": [
+          32,
+          2,
+          26
+        ],
+        "asset": "pack4:057",
+        "role": "clothing dispatch box"
+      },
+      {
+        "at": [
+          7,
+          2,
+          27
+        ],
+        "asset": "pack4:057",
+        "role": "unfinished fittings box"
+      }
+    ],
+    "lanternAsset": "pack4:035",
+    "lanternMoves": [],
+    "lanternSupports": [],
+    "lanternRetained": [
+      [
+        4,
+        2,
+        5
+      ],
+      [
+        13,
+        2,
+        8
+      ],
+      [
+        16,
+        2,
+        14
+      ],
+      [
+        27,
+        2,
+        16
+      ],
+      [
+        5,
+        2,
+        18
+      ],
+      [
+        5,
+        2,
+        26
+      ],
+      [
+        23,
+        2,
+        26
+      ],
+      [
+        31,
+        2,
+        27
+      ]
+    ],
+    "paired": {
+      "entrances": [
+        {
+          "at": [
+            8,
+            2,
+            1
+          ],
+          "facing": "north",
+          "road": true
+        },
+        {
+          "at": [
+            9,
+            2,
+            1
+          ],
+          "facing": "north",
+          "road": true
+        }
+      ],
+      "corridors": [
+        {
+          "entry": [
+            8,
+            2,
+            1
+          ],
+          "facing": "north",
+          "clearSourceColumns": [
+            [
+              8,
+              0
+            ]
+          ],
+          "boundaryExit": [
+            8,
+            -1
+          ]
+        },
+        {
+          "entry": [
+            9,
+            2,
+            1
+          ],
+          "facing": "north",
+          "clearSourceColumns": [
+            [
+              9,
+              0
+            ]
+          ],
+          "boundaryExit": [
+            9,
+            -1
+          ]
+        }
+      ],
+      "publicCourses": [
+        {
+          "entry": [
+            8,
+            2,
+            1
+          ],
+          "facing": "north",
+          "route": [
+            [
+              8,
+              2,
+              1
+            ],
+            [
+              8,
+              2,
+              2
+            ],
+            [
+              8,
+              2,
+              3
+            ],
+            [
+              8,
+              2,
+              4
+            ],
+            [
+              7,
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "entry": [
+            9,
+            2,
+            1
+          ],
+          "facing": "north",
+          "route": [
+            [
+              9,
+              2,
+              1
+            ],
+            [
+              9,
+              2,
+              2
+            ],
+            [
+              9,
+              2,
+              3
+            ],
+            [
+              9,
+              2,
+              4
+            ],
+            [
+              8,
+              2,
+              4
+            ],
+            [
+              7,
+              2,
+              4
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "at": [
+            6,
+            2,
+            4
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 3,
+          "authoredUse": "tailor service counter"
+        },
+        {
+          "at": [
+            12,
+            2,
+            6
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 1,
+          "authoredUse": "outdoor clothing display"
+        },
+        {
+          "at": [
+            25,
+            2,
+            19
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 1,
+          "authoredUse": "public garment display"
+        }
+      ],
+      "doors": [
+        {
+          "at": [
+            8,
+            2,
+            1
+          ],
+          "facing": "north",
+          "external": true
+        },
+        {
+          "at": [
+            9,
+            2,
+            1
+          ],
+          "facing": "north",
+          "external": true
+        }
+      ]
+    },
+    "contractDimensions": [
+      36,
+      13,
+      32
+    ],
+    "turns": 0,
+    "registryGeneration": "civ-rimstitch-clerk-v1",
+    "publicShift": 0,
+    "fixtures": [
+      {
+        "at": [
+          6,
+          2,
+          4
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "authoredUse": "tailor service counter"
+      },
+      {
+        "at": [
+          12,
+          2,
+          6
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 1,
+        "authoredUse": "outdoor clothing display"
+      },
+      {
+        "at": [
+          25,
+          2,
+          19
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 1,
+        "authoredUse": "public garment display"
+      },
+      {
+        "at": [
+          20,
+          2,
+          14
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          8,
+          2,
+          20
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "orientation": 0
+      },
+      {
+        "at": [
+          9,
+          2,
+          22
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          24,
+          2,
+          25
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          32,
+          2,
+          26
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          7,
+          2,
+          27
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          4,
+          2,
+          5
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          13,
+          2,
+          8
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          16,
+          2,
+          14
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          27,
+          2,
+          16
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          5,
+          2,
+          18
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          5,
+          2,
+          26
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          23,
+          2,
+          26
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          31,
+          2,
+          27
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          8,
+          2,
+          1
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          8,
+          3,
+          1
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          9,
+          2,
+          1
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          9,
+          3,
+          1
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      }
+    ]
+  },
+  "physical": {
+    "roof": 2277,
+    "connected": 2277
+  },
+  "exactPaid": [
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "8f23408f-8047-455c-8ebb-78210bee67b6",
+      "quoteId": "8f23408f-8047-455c-8ebb-78210bee67b6",
+      "merchantId": "r2:tailor:mountain:small:02",
+      "itemId": "artifice:material:wool-winter-coat",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "5d3b37d0-04c2-42d7-9416-e28f2057522c",
+      "quoteId": "5d3b37d0-04c2-42d7-9416-e28f2057522c",
+      "merchantId": "r2:tailor:mountain:small:02",
+      "itemId": "artifice:material:wool-winter-coat",
+      "side": "sell",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 80
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "06e525e1-f0d9-471e-a3dc-86a3670656a0",
+      "quoteId": "06e525e1-f0d9-471e-a3dc-86a3670656a0",
+      "merchantId": "r2:tailor:mountain:small:02",
+      "itemId": "artifice:material:wool-winter-coat",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    }
+  ],
+  "geometry": {
+    "owner": "r2:tailor:mountain:small:02",
+    "version": "d6f33d36f91781b6944ffae574fabb36ddd8f33779bf7542e237ab3abc30cc95",
+    "seed": 2131249359,
+    "site": "civ:surface-v1:2131249359:-5:3",
+    "origin": [
+      -3392,
+      11,
+      2811
+    ],
+    "turns": 0,
+    "dimensions": [
+      36,
+      13,
+      32
+    ],
+    "road": [
+      [
+        -3384,
+        8,
+        2806
+      ],
+      [
+        -3384,
+        8,
+        2805
+      ],
+      [
+        -3384,
+        8,
+        2804
+      ],
+      [
+        -3384,
+        8,
+        2803
+      ],
+      [
+        -3384,
+        9,
+        2802
+      ],
+      [
+        -3384,
+        9,
+        2809
+      ],
+      [
+        -3384,
+        9,
+        2810
+      ],
+      [
+        -3383,
+        8,
+        2809
+      ],
+      [
+        -3383,
+        8,
+        2810
+      ],
+      [
+        -3384,
+        10,
+        2800
+      ]
+    ],
+    "placementSha256": "ae0b6eb5d90526ec9139b2e5e3af2ced4f4f55e62b1caf136ca7e70d3666218a",
+    "pavingSha256": "f8f2a59cd25c1a3b1c8aa8c8948d2d45785b31a1045ae8c9692b166553983cf7"
+  },
+  "ownerReview": {
+    "queueRevision": 1373,
+    "snapshotSha256": "ba7e8609fa14ac6a4582a5b62abdbbe8f66ad6c23ada95d62a8581676ce894d8",
+    "archiveSha256": "acb7e67d6070da497d0ecc453ec3f1ed5e2b48fa4a7fb53ce627406d288e1643",
+    "geometrySha256": "dde74620c558ab1548425d5b06463a3c7c014c22ff177377673e978aec461b29",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  }
+}

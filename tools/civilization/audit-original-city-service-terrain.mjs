@@ -25,7 +25,7 @@ import {projectMountainMerchantFootprint} from '../../src/civilization/mountain-
 import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
 import {hillRefusalOwner,nominateClearHillCenters} from './clear-hill-centers.mjs';
 import {sharedGatehouseGateSources} from '../../src/civilization/original-gatehouse-gate.mjs';
-import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement,isDesertManuscriptShop} from '../../src/civilization/original-general-store.mjs';
+import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement,isDesertManuscriptShop,registeredTownTailorSource} from '../../src/civilization/original-general-store.mjs';
 import {planShiftAside,shopLotScreen,shopHillPoseScreen,checkMountedShopSeats} from './workday-observer.mjs';
 import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
 import {customerCourse} from './reviewed-general-store.mjs';
@@ -200,7 +200,7 @@ if(storeBank?.roadRetry){const {path,sha256,origin}=storeBank.roadRetry,raw=awai
  assert.deepEqual(row.mountedRefusals,[{origin,turns:0,type:'AssertionError',reason:'Cold stock merchant entrance/road refused'}]);}
 // Shop banks derive the class from the pinned registration, never the supplied site.
 const townShop = villageGeneralStoreProbe && generalStoreSources.some(shop =>
-  shop.settlement === 'town' && shop.size === 'large' && (['potion-shop','magic-shop','butcher'].includes(shop.category)||isRegisteredTownPetShop(shop)||isDesertManuscriptShop(shop)) &&
+  shop.settlement === 'town' && shop.size === 'large' && (['potion-shop','magic-shop','butcher'].includes(shop.category)||isRegisteredTownPetShop(shop)||isDesertManuscriptShop(shop)||registeredTownTailorSource(shop)) &&
   shop.canonicalId === storeBank?.source?.canonicalId && shop.sourceVersion === storeBank.source.sourceVersion &&
   shop.placementSha256 === storeBank.source.placementContractSha256);
 const classification = townShop || townBankProbe ? 'town' : bankProbe || villageInstitutionProbe || villageGeneralStoreProbe || villageModuleProbe ? 'village' : townTradeProbe || townModuleProbe || townInstitutionProbe || townShelterProbe || townHearth ? 'town' :
@@ -1321,7 +1321,8 @@ for (const canonicalId of ids) {
   const reviewedButcher=generalStoreSources.includes(generalSource)&&generalSource.category==='butcher';
   const registeredPetHill=generalStoreSources.includes(generalSource)&&generalSource.category==='pet-shop'&&
     (generalSource.size==='medium'||generalSource.key==='rimefin'||generalSource.key==='fernmantle'||isRegisteredTownPetShop(generalSource))&&generalSource.paired?.entrances.length===2&&generalSource.paired.entrances.every(d=>d.road&&d.facing==='north');
-  const exactFoodShopHill=Boolean((butcherSource||bakerySource||reviewedButcher||registeredPetHill||isDesertManuscriptShop(generalSource))&&supportsOrdinaryInstitutionHillSite(site,contract));
+  const registeredTownTailorHill=classification==='town'&&registeredTownTailorSource(generalSource)?.biome===site.biome;
+  const exactFoodShopHill=Boolean((butcherSource||bakerySource||reviewedButcher||registeredPetHill||registeredTownTailorHill||isDesertManuscriptShop(generalSource))&&supportsOrdinaryInstitutionHillSite(site,contract));
   const exactPotionMerchantHill=rankedVillagePotionMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
   const exactSnowTailorMerchantHill=rankedVillageSnowTailorMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
   const exactForestMagicHill=rankedForestMagicMerchant({canonicalId,sourceVersion,contractSha256:storeBank?.source?.placementContractSha256,classification,biome:site.biome,turns:requestedTurn,villageGeneralStoreProbe,bakerySource,reviewedButcher});
@@ -1541,7 +1542,7 @@ for (const canonicalId of ids) {
         }
         if(!current())break;
         if(repeated(probes))continue;
-        const merchant=villageGeneralStoreProbe&&!bakerySource&&!reviewedButcher&&!isRegisteredTownPetShop(generalSource)&&(generalSource?.biome==="temperate"||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactForestMagicHill||exactTownSnowMagicHill||exactTownForestPotionHill||exactMountainTailorHill); const groveActionBoundary=!merchant&&site.biome==='temperate'&&terrainReachFlag&&owners?{
+        const merchant=villageGeneralStoreProbe&&!bakerySource&&!reviewedButcher&&!registeredTownTailorHill&&!isRegisteredTownPetShop(generalSource)&&(generalSource?.biome==="temperate"||exactPotionMerchantHill||exactSnowTailorMerchantHill||exactForestMagicHill||exactTownSnowMagicHill||exactTownForestPotionHill||exactMountainTailorHill); const groveActionBoundary=!merchant&&site.biome==='temperate'&&terrainReachFlag&&owners?{
           center:[surveySite.center[0],surveySite.center[2]],reach:terrainReach,
           independentReservedAt:(a,_y,b)=>outsideRegion(a,b)||occupiedLot(a,b)||owners.occupied(a,b)
         }:undefined;
@@ -1825,6 +1826,8 @@ for (const canonicalId of ids) {
             const entrances=plan.entrances.map(e=>({facing:e.facing,at:e.at,ok:hasWalkableSettlementEntrance(reopened.world,candidate,e)})),network=verifyPavedVillageConnections(reopened.world,scopedRoad.institutionRoad.network);
             assert(entrances.every(e=>e.ok)&&scopedRoad.institutionRoad.courses.length===2&&network.ok,JSON.stringify({state:'cold-gatehouse-access',entrances,network}));
             verifyOriginalModuleNavigation(reopened.world,blueprint,plan);
+          } else if (registeredTownTailorHill) {
+            assert(general.role.occupation==='tailor'&&inspectVillageWorkplaces(reopened.world,[{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns}],[general.role]).length===1,'Cold exact Town tailor fixtures or workday lost after hill/road');
           } else if (registeredPetHill) {
             // A paired merchant uses the source-authenticated shop workplace.
             // The complete merchant street and workday are checked again below.

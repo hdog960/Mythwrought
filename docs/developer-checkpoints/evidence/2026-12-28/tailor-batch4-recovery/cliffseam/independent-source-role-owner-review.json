@@ -1,0 +1,869 @@
+{
+  "source": {
+    "path": "src/building-pool/unified/regional-tailors.mjs",
+    "blob": "6b85bef6ee51136ddcdeb59cc0ee1382f451d1ef",
+    "payload": "7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b"
+  },
+  "contractSha256": "c1bab60d18497e514d7590bfbbe14b361ef9c251908d070a5a87b8002d8c2021",
+  "role": {
+    "key": "cliffseam",
+    "canonicalId": "r2:tailor:mountain:medium:01",
+    "sourceVersion": "7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b",
+    "biome": "mountain",
+    "size": "medium",
+    "category": "tailor",
+    "displayName": "Tailor",
+    "occupation": "tailor",
+    "appearance": "aw:seed-trader",
+    "dailyTopUp": false,
+    "intents": {
+      "travel": [
+        "walk-to-tailor-counter",
+        "return-to-cutting-hall"
+      ],
+      "rest": [
+        "staff-tailor-counter",
+        "prepare-cliff-wool"
+      ]
+    },
+    "placementSha256": "c1bab60d18497e514d7590bfbbe14b361ef9c251908d070a5a87b8002d8c2021",
+    "originalPlacementSha256": "c1bab60d18497e514d7590bfbbe14b361ef9c251908d070a5a87b8002d8c2021",
+    "building": "Cliffseam Split Loom Shop",
+    "extents": {
+      "x": 41,
+      "y": 13,
+      "z": 34
+    },
+    "frontWing": "north",
+    "counterVariant": "ledger-service",
+    "stockPolicyRevision": "adventure:ad6:cliffseam-workday-v1",
+    "itemId": "artifice:material:cliff-wool",
+    "floor": 4,
+    "floorSymbol": "pack2:013",
+    "publicCell": [
+      26,
+      2,
+      6
+    ],
+    "route": [
+      [
+        30,
+        2,
+        23
+      ],
+      [
+        30,
+        2,
+        22
+      ],
+      [
+        30,
+        2,
+        21
+      ],
+      [
+        30,
+        2,
+        20
+      ],
+      [
+        29,
+        2,
+        20
+      ],
+      [
+        28,
+        2,
+        20
+      ],
+      [
+        28,
+        2,
+        19
+      ],
+      [
+        28,
+        2,
+        18
+      ],
+      [
+        28,
+        2,
+        17
+      ],
+      [
+        28,
+        2,
+        16
+      ],
+      [
+        28,
+        2,
+        15
+      ],
+      [
+        28,
+        2,
+        14
+      ],
+      [
+        28,
+        2,
+        13
+      ],
+      [
+        28,
+        2,
+        12
+      ],
+      [
+        27,
+        2,
+        12
+      ],
+      [
+        26,
+        2,
+        12
+      ],
+      [
+        25,
+        2,
+        12
+      ],
+      [
+        24,
+        2,
+        12
+      ],
+      [
+        24,
+        2,
+        11
+      ],
+      [
+        24,
+        2,
+        10
+      ],
+      [
+        24,
+        2,
+        9
+      ],
+      [
+        24,
+        2,
+        8
+      ],
+      [
+        24,
+        2,
+        7
+      ],
+      [
+        24,
+        2,
+        6
+      ]
+    ],
+    "counters": 1,
+    "stacks": 0,
+    "mixedStacks": 0,
+    "singleShelves": 3,
+    "plaster": 0,
+    "workstations": [
+      {
+        "at": [
+          6,
+          2,
+          18
+        ],
+        "asset": "pack4:058",
+        "role": "fitting bench"
+      },
+      {
+        "at": [
+          23,
+          2,
+          20
+        ],
+        "asset": "pack4:059",
+        "role": "sample sorting table"
+      },
+      {
+        "at": [
+          7,
+          2,
+          21
+        ],
+        "asset": "pack4:059",
+        "role": "private fitting table"
+      },
+      {
+        "at": [
+          31,
+          2,
+          23
+        ],
+        "asset": "pack4:059",
+        "role": "wide cutting table"
+      },
+      {
+        "at": [
+          35,
+          2,
+          25
+        ],
+        "asset": "pack4:059",
+        "role": "fabric cutting board"
+      },
+      {
+        "at": [
+          7,
+          2,
+          27
+        ],
+        "asset": "pack4:057",
+        "role": "stock carriage chest"
+      },
+      {
+        "at": [
+          37,
+          2,
+          28
+        ],
+        "asset": "pack4:057",
+        "role": "unfinished orders box"
+      }
+    ],
+    "lanternAsset": "pack4:035",
+    "lanternMoves": [],
+    "lanternSupports": [],
+    "lanternRetained": [
+      [
+        22,
+        2,
+        4
+      ],
+      [
+        33,
+        2,
+        8
+      ],
+      [
+        14,
+        2,
+        14
+      ],
+      [
+        22,
+        2,
+        20
+      ],
+      [
+        6,
+        2,
+        22
+      ],
+      [
+        18,
+        2,
+        23
+      ],
+      [
+        30,
+        2,
+        24
+      ],
+      [
+        34,
+        2,
+        27
+      ],
+      [
+        9,
+        2,
+        29
+      ]
+    ],
+    "paired": {
+      "entrances": [
+        {
+          "at": [
+            26,
+            2,
+            1
+          ],
+          "facing": "north",
+          "road": true
+        },
+        {
+          "at": [
+            27,
+            2,
+            1
+          ],
+          "facing": "north",
+          "road": true
+        }
+      ],
+      "corridors": [
+        {
+          "entry": [
+            26,
+            2,
+            1
+          ],
+          "facing": "north",
+          "clearSourceColumns": [
+            [
+              26,
+              0
+            ]
+          ],
+          "boundaryExit": [
+            26,
+            -1
+          ]
+        },
+        {
+          "entry": [
+            27,
+            2,
+            1
+          ],
+          "facing": "north",
+          "clearSourceColumns": [
+            [
+              27,
+              0
+            ]
+          ],
+          "boundaryExit": [
+            27,
+            -1
+          ]
+        }
+      ],
+      "publicCourses": [
+        {
+          "entry": [
+            26,
+            2,
+            1
+          ],
+          "facing": "north",
+          "route": [
+            [
+              26,
+              2,
+              1
+            ],
+            [
+              26,
+              2,
+              2
+            ],
+            [
+              26,
+              2,
+              3
+            ],
+            [
+              26,
+              2,
+              4
+            ],
+            [
+              26,
+              2,
+              5
+            ],
+            [
+              26,
+              2,
+              6
+            ]
+          ]
+        },
+        {
+          "entry": [
+            27,
+            2,
+            1
+          ],
+          "facing": "north",
+          "route": [
+            [
+              27,
+              2,
+              1
+            ],
+            [
+              27,
+              2,
+              2
+            ],
+            [
+              27,
+              2,
+              3
+            ],
+            [
+              27,
+              2,
+              4
+            ],
+            [
+              27,
+              2,
+              5
+            ],
+            [
+              27,
+              2,
+              6
+            ],
+            [
+              26,
+              2,
+              6
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "at": [
+            25,
+            2,
+            6
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 3,
+          "authoredUse": "front order counter"
+        },
+        {
+          "at": [
+            32,
+            2,
+            7
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 1,
+          "authoredUse": "warm cloth display"
+        },
+        {
+          "at": [
+            34,
+            2,
+            10
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 1,
+          "authoredUse": "finished wool display"
+        },
+        {
+          "at": [
+            18,
+            2,
+            16
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 0,
+          "authoredUse": "sample display"
+        }
+      ],
+      "doors": [
+        {
+          "at": [
+            26,
+            2,
+            1
+          ],
+          "facing": "north",
+          "external": true
+        },
+        {
+          "at": [
+            27,
+            2,
+            1
+          ],
+          "facing": "north",
+          "external": true
+        }
+      ]
+    },
+    "contractDimensions": [
+      41,
+      13,
+      34
+    ],
+    "turns": 0,
+    "registryGeneration": "civ-cliffseam-clerk-v1",
+    "publicShift": 0,
+    "fixtures": [
+      {
+        "at": [
+          25,
+          2,
+          6
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "authoredUse": "front order counter"
+      },
+      {
+        "at": [
+          32,
+          2,
+          7
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 1,
+        "authoredUse": "warm cloth display"
+      },
+      {
+        "at": [
+          34,
+          2,
+          10
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 1,
+        "authoredUse": "finished wool display"
+      },
+      {
+        "at": [
+          18,
+          2,
+          16
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 0,
+        "authoredUse": "sample display"
+      },
+      {
+        "at": [
+          6,
+          2,
+          18
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "orientation": 0
+      },
+      {
+        "at": [
+          23,
+          2,
+          20
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          7,
+          2,
+          21
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          31,
+          2,
+          23
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          35,
+          2,
+          25
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          7,
+          2,
+          27
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          37,
+          2,
+          28
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          22,
+          2,
+          4
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          33,
+          2,
+          8
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          14,
+          2,
+          14
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          22,
+          2,
+          20
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          6,
+          2,
+          22
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          18,
+          2,
+          23
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          30,
+          2,
+          24
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          34,
+          2,
+          27
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          9,
+          2,
+          29
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          26,
+          2,
+          1
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          26,
+          3,
+          1
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          27,
+          2,
+          1
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          27,
+          3,
+          1
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      }
+    ]
+  },
+  "physical": {
+    "roof": 2887,
+    "connected": 2887
+  },
+  "exactPaid": [
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "8accf158-f255-4a29-bbb4-82789b944143",
+      "quoteId": "8accf158-f255-4a29-bbb4-82789b944143",
+      "merchantId": "r2:tailor:mountain:medium:01",
+      "itemId": "artifice:material:cliff-wool",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "3829c384-4679-427b-a641-9c193966b9f4",
+      "quoteId": "3829c384-4679-427b-a641-9c193966b9f4",
+      "merchantId": "r2:tailor:mountain:medium:01",
+      "itemId": "artifice:material:cliff-wool",
+      "side": "sell",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 80
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "8f4e0bc6-ae7e-4c09-ab5f-327a01ea813b",
+      "quoteId": "8f4e0bc6-ae7e-4c09-ab5f-327a01ea813b",
+      "merchantId": "r2:tailor:mountain:medium:01",
+      "itemId": "artifice:material:cliff-wool",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    }
+  ],
+  "geometry": {
+    "owner": "r2:tailor:mountain:medium:01",
+    "version": "7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b",
+    "seed": 2131249359,
+    "site": "civ:surface-v1:2131249359:-5:-1",
+    "origin": [
+      -3345,
+      8,
+      -527
+    ],
+    "turns": 0,
+    "dimensions": [
+      41,
+      13,
+      34
+    ],
+    "road": [
+      [
+        -3319,
+        6,
+        -532
+      ],
+      [
+        -3319,
+        6,
+        -533
+      ],
+      [
+        -3319,
+        5,
+        -534
+      ],
+      [
+        -3319,
+        5,
+        -535
+      ],
+      [
+        -3319,
+        5,
+        -536
+      ],
+      [
+        -3319,
+        5,
+        -538
+      ]
+    ],
+    "placementSha256": "f63e0a05eb3c211778e976e3b6e2c1fc90652339b7ac11750268a19cd93546b9",
+    "pavingSha256": "2fa3164d521f1c2ab7e1ce5368b0abbde82174034dbd6428cf6db6ad9fcd8c51"
+  },
+  "ownerReview": {
+    "queueRevision": 1373,
+    "snapshotSha256": "ba7e8609fa14ac6a4582a5b62abdbbe8f66ad6c23ada95d62a8581676ce894d8",
+    "archiveSha256": "acb7e67d6070da497d0ecc453ec3f1ed5e2b48fa4a7fb53ce627406d288e1643",
+    "geometrySha256": "772f010ab328d37f645267ca1fc9ce23ec201c87fc2d64f559363ac3385b21c2",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  }
+}

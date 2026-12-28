@@ -1,6 +1,7 @@
 import {isReviewedPassiveInstitutionId,requireReviewedPassiveSource} from './reviewed-passive-institution-policy.mjs';
 import { caravanShelters } from '../../src/civilization/caravan-shelters.mjs';
 import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops.mjs';
+import {registeredTownTailorSource} from '../../src/civilization/original-general-store.mjs';
 import {isOpenRecess,openRecessPlacement} from './open-hearth-recess.mjs';
 // Developer input for the existing read-only frontage screen. No catalog admission or site authority.
 import assert from 'node:assert/strict';
@@ -238,8 +239,9 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     // remain independent; no candidate approval can be inferred here.
     // A medium butcher also has an archived Builder fixture for another turn or budget; its exact row pins its own contract.
     const townPet = category === 'pet-shop' && isRegisteredTownPetShop({canonicalId,sourceVersion});
-    const merchantClass = size === 'large' && (['potion-shop','magic-shop','butcher'].includes(category) || townPet || canonicalId==='r2:bookshop:desert:large:04') ? 'town' : 'village';
-    if(['general-store','bookshop','tailor','jeweler','butcher','potion-shop','magic-shop','pet-shop'].includes(category)&&(!fixture||category==='butcher')&&(merchantClass==='town'?eligibleClasses:ordinaryClasses).includes(merchantClass)){
+    const townTailor=category==='tailor'&&registeredTownTailorSource({canonicalId,sourceVersion});
+    const merchantClass = size === 'large' && (['potion-shop','magic-shop','butcher'].includes(category) || townPet || townTailor || canonicalId==='r2:bookshop:desert:large:04') ? 'town' : 'village';
+    if(['general-store','bookshop','tailor','jeweler','butcher','potion-shop','magic-shop','pet-shop'].includes(category)&&(!fixture||category==='butcher'||townTailor||(category==='tailor'&&[["r2:tailor:mountain:small:02","d6f33d36f91781b6944ffae574fabb36ddd8f33779bf7542e237ab3abc30cc95"],["r2:tailor:mountain:medium:01","7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b"],["r2:tailor:temperate:medium:04","7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b"]].some(([id,version])=>id===canonicalId&&version===sourceVersion)))&&(merchantClass==='town'?eligibleClasses:ordinaryClasses).includes(merchantClass)){
       const {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement,reviewedShopSize}=await import('../../src/civilization/original-general-store.mjs');
       const source=generalStoreSources.find(s=>s.canonicalId===canonicalId);
       if(source){

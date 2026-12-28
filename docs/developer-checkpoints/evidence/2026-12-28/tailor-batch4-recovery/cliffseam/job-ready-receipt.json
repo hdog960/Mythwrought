@@ -1,0 +1,135 @@
+{
+  "schema": "mythwrought.dot-verified-job-ready.v1",
+  "id": "r2:tailor:mountain:medium:01",
+  "version": "7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b",
+  "role": "tailor",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-5:-1",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -3345,
+    8,
+    -527
+  ],
+  "verifiedFunctional": true,
+  "verifiedOnPrivateMergedReceiver": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "0b9993e247a5149787e5e071367cb95297fa59613c1e1d93d9a02844e17ec245",
+  "nativePairSha256": "2e8c5e8537eb8efe7dbb2d6f1eceabd8a6ea7394384ca0826d0e1c203a586b9f",
+  "manifestSha256": "691b3cb9e93295719472a566b26832c0924e51db6874631e2a3c96869b4c0a85",
+  "sourcePayloadSha256": "7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b",
+  "contractSha256": "c1bab60d18497e514d7590bfbbe14b361ef9c251908d070a5a87b8002d8c2021",
+  "sourceRoleRegistry": {
+    "key": "cliffseam",
+    "policy": "adventure:ad6:cliffseam-workday-v1"
+  },
+  "originalReceiptSha256": "43a1ba2cab2c867add592f8b031120714b4e4d2766a48031add0e0ac7725d06d",
+  "ledgerSha256": "97ea1766014d32f4ae77539113ebdf17e710c19e277aebea1f6262baa242ec3a",
+  "workdaySha256": "6a001f9d51c3b954efd41c0c1b661a19286d520323d96bd486abbee883aa1d30",
+  "coldAuditSha256": "b569165fcef482e11a3b0bf452c132f7f04e1a1e245aa35f590818900f097650",
+  "runnerSha256": "0decdf4c74f878a283cae6484f7f35e2ae01269c770c10cfa8060c65b4825a21",
+  "physicalRoof": {
+    "roof": 2887,
+    "connected": 2887
+  },
+  "workerId": "civ:surface-v1:2131249359:-5:-1:cliffseam:tailor",
+  "realRefill": 1,
+  "verifiedPaidTrades": [
+    [
+      "buy",
+      120,
+      "artifice:material:cliff-wool",
+      1
+    ],
+    [
+      "sell",
+      80,
+      "artifice:material:cliff-wool",
+      1
+    ],
+    [
+      "buy",
+      120,
+      "artifice:material:cliff-wool",
+      1
+    ]
+  ],
+  "rootDirectVisualReview": {
+    "scope": "job-only contextual front/counter/cold; whole exterior not approved",
+    "front": "62cb1fe83dcf02a74daf22a2240cacb218e03c8023f1743a229568e62fd436c2",
+    "counter": "5e5a5fbb0a0aa5e6128cf4501fd2571bd0425be0d3d97278c8dc865cddc73708",
+    "coldCounter": "4d51c8eaa3d25b5b2bdaed1fba070e606abf9f491a330780a6605a49725a4347"
+  },
+  "exteriorReviewPending": true,
+  "rawReviewSha256": "23cb2166f80de3b4cf2e4adf019a7e857c1ea2c84ecae9b72c6f94828f9f3e78",
+  "ownerReviewRevision": 1373,
+  "ownerReview": {
+    "queueRevision": 1373,
+    "snapshotSha256": "ba7e8609fa14ac6a4582a5b62abdbbe8f66ad6c23ada95d62a8581676ce894d8",
+    "archiveSha256": "acb7e67d6070da497d0ecc453ec3f1ed5e2b48fa4a7fb53ce627406d288e1643",
+    "geometrySha256": "772f010ab328d37f645267ca1fc9ce23ec201c87fc2d64f559363ac3385b21c2",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "geometry": {
+    "owner": "r2:tailor:mountain:medium:01",
+    "version": "7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b",
+    "seed": 2131249359,
+    "site": "civ:surface-v1:2131249359:-5:-1",
+    "origin": [
+      -3345,
+      8,
+      -527
+    ],
+    "turns": 0,
+    "dimensions": [
+      41,
+      13,
+      34
+    ],
+    "road": [
+      [
+        -3319,
+        6,
+        -532
+      ],
+      [
+        -3319,
+        6,
+        -533
+      ],
+      [
+        -3319,
+        5,
+        -534
+      ],
+      [
+        -3319,
+        5,
+        -535
+      ],
+      [
+        -3319,
+        5,
+        -536
+      ],
+      [
+        -3319,
+        5,
+        -538
+      ]
+    ],
+    "placementSha256": "f63e0a05eb3c211778e976e3b6e2c1fc90652339b7ac11750268a19cd93546b9",
+    "pavingSha256": "2fa3164d521f1c2ab7e1ce5368b0abbde82174034dbd6428cf6db6ad9fcd8c51"
+  },
+  "portableReviewSha256": "5e94be6e7756034a3883a5d9eb455bbb80326d4f4353b2a3ab58b554c793c660"
+}
