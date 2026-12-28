@@ -1,0 +1,66 @@
+{
+  "oldStage": "D:/Bouldercrumb-RoofSuccessor-1414-Installed-DOT",
+  "newStage": "D:/Bouldercrumb-RoofSuccessor-1416-Health-Installed-DOT",
+  "oldSeal": "1ba0ad8824510c35f3565af3e10d25b7ebfc14839182b3472334df4c11c35442",
+  "newSeal": "b050c8a4ac2f610c50c9aebd0953c7284c7d8ddb02a7481ebc17bcad0bf062f3",
+  "patchPath": "D:/Bakery-Health-Fix-q1416-DOT/exact-bakery-canonical-health.patch",
+  "patchPin": "ca08e01eecf7d07bb5f901cf41bfb0526f90225029de9210eca63af17cf4478a",
+  "changedAssets": [
+    {
+      "path": "./src/civilization/ordinary-single-shop-health.mjs",
+      "prior": "c2879484e62a32fba64f97e8fb0c76f4e5b18d96ad2d96812f3de584be035efc",
+      "next": "83da1c7d048b9af3fcebaede68dd44e8736e05755d98cf16675fd444741b7b6b"
+    }
+  ],
+  "sameRunnerSha256": "18d1bb8987def3e63c15b2a78036d42c8d25601886cc166640bd9a8053b1a29e",
+  "rootReservationSame": true,
+  "results": [
+    {
+      "site": "A",
+      "priorCameraPath": "D:\\Bouldercrumb-RoofSuccessor-q1414-DOT\\A-1414-installed-warm-foreground.json",
+      "priorCameraSha256": "306ef9ee7b97f06fc81b82e04db6ecfe2ce3ec67fe7fd518c8457862b40df844",
+      "newCameraPath": "D:\\Bouldercrumb-RoofSuccessor-q1414-DOT\\A-1416-health-warm-foreground.json",
+      "newCameraSha256": "2075000ae730ad16f3a656b0cd4c8c39c71dd3640b9e86dc47213109df5cc1e5",
+      "pairSha256": "2a6a4f0bdbb1fd83d1284d431eaaa706a43ff27df7afe292cb4f6d378bbcdd61",
+      "nativeSha256": "2a0087383ee5d90b553000d9ab09c78512b2c0685c96b717c7782e5e554cb33f",
+      "unchangedSeats": [
+        [
+          -1260,
+          18,
+          -1156
+        ],
+        [
+          -1281,
+          10,
+          -1139
+        ]
+      ],
+      "owners": 12,
+      "soleCameraDelta": "manifestSha256"
+    },
+    {
+      "site": "B",
+      "priorCameraPath": "D:\\Bouldercrumb-RoofSuccessor-q1414-DOT\\B-1414-installed-warm-foreground.json",
+      "priorCameraSha256": "702bee162297a311464dc18f550e3cb558190d97e66d77c5b3d8740e9bf24084",
+      "newCameraPath": "D:\\Bouldercrumb-RoofSuccessor-q1414-DOT\\B-1416-health-warm-foreground.json",
+      "newCameraSha256": "fe69fd74333a16bfe83d512de17d543b3c39df1ccd9cd9da1a6dfdb618e60216",
+      "pairSha256": "722a84f382c9c677715a1aebf0cddce9c33e39d8a4a6b3d322fc4223114b3221",
+      "nativeSha256": "c3622e76c1850da8f3ae1e2954ed9834b7fa3c814d48b6d70176ed8f9bb72b6f",
+      "unchangedSeats": [
+        [
+          4827,
+          16,
+          516
+        ],
+        [
+          4842,
+          16,
+          543
+        ]
+      ],
+      "owners": 8,
+      "soleCameraDelta": "manifestSha256"
+    }
+  ],
+  "authority": "Candidate reseal only; no native/site/role replay or authority"
+}

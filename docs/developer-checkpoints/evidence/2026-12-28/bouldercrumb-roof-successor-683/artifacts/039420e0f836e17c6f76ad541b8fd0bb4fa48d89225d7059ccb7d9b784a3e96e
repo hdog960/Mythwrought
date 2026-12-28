@@ -1,0 +1,976 @@
+{
+  "schema": "mythwrought.publican-cold-pack5-readiness.v1",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:6:0",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "seat": [
+    4844,
+    19,
+    518
+  ],
+  "pavingSha256": "d567c350003b6db9eb8f0c8c6e22168e4557aa1b655ca40c7b05e926727571c1",
+  "recordsCount": 4,
+  "priorFrame": 82,
+  "beforeHealth": {
+    "state": "ready",
+    "measured": {
+      "health": 100,
+      "elapsed": 0.37529999999999936,
+      "authority": "canonical"
+    },
+    "firstHealth": 100,
+    "customer": {
+      "x": 4844.5,
+      "z": 518.5,
+      "feet": 19.001469247000003,
+      "yaw": 3.141592653589793,
+      "seed": 1775983142,
+      "creative": false,
+      "onGround": true
+    },
+    "lease": true
+  },
+  "ready": true,
+  "samples": [
+    {
+      "frame": 98,
+      "ready": true,
+      "missing": [],
+      "stats": {
+        "bytes": 115344,
+        "drawCalls": 2,
+        "instances": 4,
+        "pending": 0,
+        "excluded": 0,
+        "glError": 0,
+        "contextLost": false
+      }
+    },
+    {
+      "frame": 99,
+      "ready": true,
+      "missing": [],
+      "stats": {
+        "bytes": 115344,
+        "drawCalls": 2,
+        "instances": 4,
+        "pending": 0,
+        "excluded": 0,
+        "glError": 0,
+        "contextLost": false
+      }
+    },
+    {
+      "frame": 100,
+      "ready": true,
+      "missing": [],
+      "stats": {
+        "bytes": 115344,
+        "drawCalls": 2,
+        "instances": 4,
+        "pending": 0,
+        "excluded": 0,
+        "glError": 0,
+        "contextLost": false
+      }
+    },
+    {
+      "frame": 101,
+      "ready": true,
+      "missing": [],
+      "stats": {
+        "bytes": 115344,
+        "drawCalls": 2,
+        "instances": 4,
+        "pending": 0,
+        "excluded": 0,
+        "glError": 0,
+        "contextLost": false
+      }
+    }
+  ],
+  "camera": {
+    "eye": [
+      4844.5,
+      20.551469247000004,
+      518.5
+    ],
+    "forward": [
+      1.2061636466675403e-16,
+      -0.17308232420489522,
+      -0.9849073606425284
+    ],
+    "right": [
+      1,
+      0,
+      1.2246467991473532e-16
+    ],
+    "up": [
+      2.119647143265094e-17,
+      0.9849073606425284,
+      -0.17308232420489522
+    ],
+    "aspect": 1.3105134474327629,
+    "tan": 0.7265425280053609
+  },
+  "plan": {
+    "projected": [
+      "4844,19,517/pack5:086/0/ledger-service"
+    ],
+    "required": [
+      "4844,19,517/pack5:086/0/ledger-service"
+    ]
+  },
+  "stable": [
+    {
+      "frame": {
+        "frame": 98,
+        "camera": {
+          "eye": [
+            4844.5,
+            20.551469247000004,
+            518.5
+          ],
+          "forward": [
+            1.2061636466675403e-16,
+            -0.17308232420489522,
+            -0.9849073606425284
+          ],
+          "right": [
+            1,
+            0,
+            1.2246467991473532e-16
+          ],
+          "up": [
+            2.119647143265094e-17,
+            0.9849073606425284,
+            -0.17308232420489522
+          ],
+          "aspect": 1.3105134474327629,
+          "tan": 0.7265425280053609
+        },
+        "pose": {
+          "x": 4844.5,
+          "z": 518.5,
+          "feet": 19.001469247000003,
+          "onGround": true,
+          "creative": false,
+          "seed": 1775983142
+        },
+        "yaw": 3.141592653589793,
+        "pitch": -0.17395837160785396,
+        "wanted": [
+          "sky:302,32,0",
+          "302,32",
+          "302,31",
+          "301,32",
+          "303,32",
+          "302,33",
+          "301,31",
+          "303,31",
+          "301,33",
+          "303,33",
+          "sky:303,32,0",
+          "sky:302,31,0",
+          "sky:303,31,0",
+          "sky:302,33,0",
+          "sky:303,33,0",
+          "sky:301,32,0",
+          "sky:301,31,0",
+          "sky:301,33,0",
+          "302,30",
+          "300,32",
+          "304,32",
+          "302,34",
+          "301,30",
+          "303,30",
+          "300,31"
+        ],
+        "resident": [
+          "302,32",
+          "sky:302,32,0",
+          "302,31",
+          "301,32",
+          "303,32",
+          "302,33",
+          "301,31",
+          "303,31",
+          "301,33",
+          "303,33"
+        ],
+        "pending": [
+          "sky:303,32,0",
+          "sky:302,31,0",
+          "sky:303,31,0",
+          "sky:302,33,0",
+          "sky:303,33,0",
+          "sky:301,32,0",
+          "sky:301,31,0",
+          "sky:301,33,0",
+          "302,30",
+          "300,32",
+          "304,32",
+          "302,34",
+          "301,30",
+          "303,30",
+          "300,31"
+        ],
+        "drawn": [
+          "302,32",
+          "sky:302,32,0",
+          "302,31",
+          "301,32",
+          "303,32",
+          "301,31",
+          "303,31"
+        ],
+        "admittedInstitutionOverlay": {
+          "upperBytes": 0,
+          "hosts": [],
+          "owners": [],
+          "bytes": 0,
+          "reason": "inactive",
+          "opaqueDrawn": [],
+          "drawFaults": []
+        },
+        "transparentDrawn": [],
+        "transparentDrawFaults": [],
+        "normalStockHeightSelection": null,
+        "pack5Drawn": [
+          "4844,19,517/pack5:086/0/ledger-service",
+          "4847,19,521/pack5:087/0/curio-arcade",
+          "4855,19,519/pack5:090/0/ashstone-bake-oven",
+          "4856,19,523/pack5:091/0/cartographers-oak-desk"
+        ],
+        "graphics": {
+          "lost": false,
+          "shaderReady": true,
+          "faults": []
+        }
+      },
+      "stats": {
+        "bytes": 115344,
+        "drawCalls": 2,
+        "instances": 4,
+        "pending": 0,
+        "excluded": 0,
+        "glError": 0,
+        "contextLost": false
+      }
+    },
+    {
+      "frame": {
+        "frame": 99,
+        "camera": {
+          "eye": [
+            4844.5,
+            20.551469247000004,
+            518.5
+          ],
+          "forward": [
+            1.2061636466675403e-16,
+            -0.17308232420489522,
+            -0.9849073606425284
+          ],
+          "right": [
+            1,
+            0,
+            1.2246467991473532e-16
+          ],
+          "up": [
+            2.119647143265094e-17,
+            0.9849073606425284,
+            -0.17308232420489522
+          ],
+          "aspect": 1.3105134474327629,
+          "tan": 0.7265425280053609
+        },
+        "pose": {
+          "x": 4844.5,
+          "z": 518.5,
+          "feet": 19.001469247000003,
+          "onGround": true,
+          "creative": false,
+          "seed": 1775983142
+        },
+        "yaw": 3.141592653589793,
+        "pitch": -0.17395837160785396,
+        "wanted": [
+          "sky:302,32,0",
+          "302,32",
+          "302,31",
+          "301,32",
+          "303,32",
+          "302,33",
+          "301,31",
+          "303,31",
+          "301,33",
+          "303,33",
+          "sky:303,32,0",
+          "sky:302,31,0",
+          "sky:303,31,0",
+          "sky:302,33,0",
+          "sky:303,33,0",
+          "sky:301,32,0",
+          "sky:301,31,0",
+          "sky:301,33,0",
+          "302,30",
+          "300,32",
+          "304,32",
+          "302,34",
+          "301,30",
+          "303,30",
+          "300,31"
+        ],
+        "resident": [
+          "302,32",
+          "sky:302,32,0",
+          "302,31",
+          "301,32",
+          "303,32",
+          "302,33",
+          "301,31",
+          "303,31",
+          "301,33",
+          "303,33"
+        ],
+        "pending": [
+          "sky:303,32,0",
+          "sky:302,31,0",
+          "sky:303,31,0",
+          "sky:302,33,0",
+          "sky:303,33,0",
+          "sky:301,32,0",
+          "sky:301,31,0",
+          "sky:301,33,0",
+          "302,30",
+          "300,32",
+          "304,32",
+          "302,34",
+          "301,30",
+          "303,30",
+          "300,31"
+        ],
+        "drawn": [
+          "302,32",
+          "sky:302,32,0",
+          "302,31",
+          "301,32",
+          "303,32",
+          "301,31",
+          "303,31"
+        ],
+        "admittedInstitutionOverlay": {
+          "upperBytes": 0,
+          "hosts": [],
+          "owners": [],
+          "bytes": 0,
+          "reason": "inactive",
+          "opaqueDrawn": [],
+          "drawFaults": []
+        },
+        "transparentDrawn": [],
+        "transparentDrawFaults": [],
+        "normalStockHeightSelection": null,
+        "pack5Drawn": [
+          "4844,19,517/pack5:086/0/ledger-service",
+          "4847,19,521/pack5:087/0/curio-arcade",
+          "4855,19,519/pack5:090/0/ashstone-bake-oven",
+          "4856,19,523/pack5:091/0/cartographers-oak-desk"
+        ],
+        "graphics": {
+          "lost": false,
+          "shaderReady": true,
+          "faults": []
+        }
+      },
+      "stats": {
+        "bytes": 115344,
+        "drawCalls": 2,
+        "instances": 4,
+        "pending": 0,
+        "excluded": 0,
+        "glError": 0,
+        "contextLost": false
+      }
+    },
+    {
+      "frame": {
+        "frame": 100,
+        "camera": {
+          "eye": [
+            4844.5,
+            20.551469247000004,
+            518.5
+          ],
+          "forward": [
+            1.2061636466675403e-16,
+            -0.17308232420489522,
+            -0.9849073606425284
+          ],
+          "right": [
+            1,
+            0,
+            1.2246467991473532e-16
+          ],
+          "up": [
+            2.119647143265094e-17,
+            0.9849073606425284,
+            -0.17308232420489522
+          ],
+          "aspect": 1.3105134474327629,
+          "tan": 0.7265425280053609
+        },
+        "pose": {
+          "x": 4844.5,
+          "z": 518.5,
+          "feet": 19.001469247000003,
+          "onGround": true,
+          "creative": false,
+          "seed": 1775983142
+        },
+        "yaw": 3.141592653589793,
+        "pitch": -0.17395837160785396,
+        "wanted": [
+          "sky:302,32,0",
+          "302,32",
+          "302,31",
+          "301,32",
+          "303,32",
+          "302,33",
+          "301,31",
+          "303,31",
+          "301,33",
+          "303,33",
+          "sky:303,32,0",
+          "sky:302,31,0",
+          "sky:303,31,0",
+          "sky:302,33,0",
+          "sky:303,33,0",
+          "sky:301,32,0",
+          "sky:301,31,0",
+          "sky:301,33,0",
+          "302,30",
+          "300,32",
+          "304,32",
+          "302,34",
+          "301,30",
+          "303,30",
+          "300,31"
+        ],
+        "resident": [
+          "302,32",
+          "sky:302,32,0",
+          "302,31",
+          "301,32",
+          "303,32",
+          "302,33",
+          "301,31",
+          "303,31",
+          "301,33",
+          "303,33"
+        ],
+        "pending": [
+          "sky:303,32,0",
+          "sky:302,31,0",
+          "sky:303,31,0",
+          "sky:302,33,0",
+          "sky:303,33,0",
+          "sky:301,32,0",
+          "sky:301,31,0",
+          "sky:301,33,0",
+          "302,30",
+          "300,32",
+          "304,32",
+          "302,34",
+          "301,30",
+          "303,30",
+          "300,31"
+        ],
+        "drawn": [
+          "302,32",
+          "sky:302,32,0",
+          "302,31",
+          "301,32",
+          "303,32",
+          "301,31",
+          "303,31"
+        ],
+        "admittedInstitutionOverlay": {
+          "upperBytes": 0,
+          "hosts": [],
+          "owners": [],
+          "bytes": 0,
+          "reason": "inactive",
+          "opaqueDrawn": [],
+          "drawFaults": []
+        },
+        "transparentDrawn": [],
+        "transparentDrawFaults": [],
+        "normalStockHeightSelection": null,
+        "pack5Drawn": [
+          "4844,19,517/pack5:086/0/ledger-service",
+          "4847,19,521/pack5:087/0/curio-arcade",
+          "4855,19,519/pack5:090/0/ashstone-bake-oven",
+          "4856,19,523/pack5:091/0/cartographers-oak-desk"
+        ],
+        "graphics": {
+          "lost": false,
+          "shaderReady": true,
+          "faults": []
+        }
+      },
+      "stats": {
+        "bytes": 115344,
+        "drawCalls": 2,
+        "instances": 4,
+        "pending": 0,
+        "excluded": 0,
+        "glError": 0,
+        "contextLost": false
+      }
+    },
+    {
+      "frame": {
+        "frame": 101,
+        "camera": {
+          "eye": [
+            4844.5,
+            20.551469247000004,
+            518.5
+          ],
+          "forward": [
+            1.2061636466675403e-16,
+            -0.17308232420489522,
+            -0.9849073606425284
+          ],
+          "right": [
+            1,
+            0,
+            1.2246467991473532e-16
+          ],
+          "up": [
+            2.119647143265094e-17,
+            0.9849073606425284,
+            -0.17308232420489522
+          ],
+          "aspect": 1.3105134474327629,
+          "tan": 0.7265425280053609
+        },
+        "pose": {
+          "x": 4844.5,
+          "z": 518.5,
+          "feet": 19.001469247000003,
+          "onGround": true,
+          "creative": false,
+          "seed": 1775983142
+        },
+        "yaw": 3.141592653589793,
+        "pitch": -0.17395837160785396,
+        "wanted": [
+          "sky:302,32,0",
+          "302,32",
+          "302,31",
+          "301,32",
+          "303,32",
+          "302,33",
+          "301,31",
+          "303,31",
+          "301,33",
+          "303,33",
+          "sky:303,32,0",
+          "sky:302,31,0",
+          "sky:303,31,0",
+          "sky:302,33,0",
+          "sky:303,33,0",
+          "sky:301,32,0",
+          "sky:301,31,0",
+          "sky:301,33,0",
+          "302,30",
+          "300,32",
+          "304,32",
+          "302,34",
+          "301,30",
+          "303,30",
+          "300,31"
+        ],
+        "resident": [
+          "302,32",
+          "sky:302,32,0",
+          "302,31",
+          "301,32",
+          "303,32",
+          "302,33",
+          "301,31",
+          "303,31",
+          "301,33",
+          "303,33",
+          "302,30"
+        ],
+        "pending": [
+          "sky:303,32,0",
+          "sky:302,31,0",
+          "sky:303,31,0",
+          "sky:302,33,0",
+          "sky:303,33,0",
+          "sky:301,32,0",
+          "sky:301,31,0",
+          "sky:301,33,0",
+          "300,32",
+          "304,32",
+          "302,34",
+          "301,30",
+          "303,30",
+          "300,31"
+        ],
+        "drawn": [
+          "302,32",
+          "sky:302,32,0",
+          "302,31",
+          "301,32",
+          "303,32",
+          "301,31",
+          "303,31",
+          "302,30"
+        ],
+        "admittedInstitutionOverlay": {
+          "upperBytes": 0,
+          "hosts": [],
+          "owners": [],
+          "bytes": 0,
+          "reason": "inactive",
+          "opaqueDrawn": [],
+          "drawFaults": []
+        },
+        "transparentDrawn": [],
+        "transparentDrawFaults": [],
+        "normalStockHeightSelection": null,
+        "pack5Drawn": [
+          "4844,19,517/pack5:086/0/ledger-service",
+          "4847,19,521/pack5:087/0/curio-arcade",
+          "4855,19,519/pack5:090/0/ashstone-bake-oven",
+          "4856,19,523/pack5:091/0/cartographers-oak-desk"
+        ],
+        "graphics": {
+          "lost": false,
+          "shaderReady": true,
+          "faults": []
+        }
+      },
+      "stats": {
+        "bytes": 115344,
+        "drawCalls": 2,
+        "instances": 4,
+        "pending": 0,
+        "excluded": 0,
+        "glError": 0,
+        "contextLost": false
+      }
+    }
+  ],
+  "capture": {
+    "before": {
+      "frame": {
+        "frame": 114,
+        "camera": {
+          "eye": [
+            4844.5,
+            20.551469247000004,
+            518.5
+          ],
+          "forward": [
+            1.2061636466675403e-16,
+            -0.17308232420489522,
+            -0.9849073606425284
+          ],
+          "right": [
+            1,
+            0,
+            1.2246467991473532e-16
+          ],
+          "up": [
+            2.119647143265094e-17,
+            0.9849073606425284,
+            -0.17308232420489522
+          ],
+          "aspect": 1.3105134474327629,
+          "tan": 0.7265425280053609
+        },
+        "pose": {
+          "x": 4844.5,
+          "z": 518.5,
+          "feet": 19.001469247000003,
+          "onGround": true,
+          "creative": false,
+          "seed": 1775983142
+        },
+        "yaw": 3.141592653589793,
+        "pitch": -0.17395837160785396,
+        "wanted": [
+          "sky:302,32,0",
+          "302,32",
+          "302,31",
+          "301,32",
+          "303,32",
+          "302,33",
+          "301,31",
+          "303,31",
+          "301,33",
+          "303,33",
+          "sky:303,32,0",
+          "sky:302,31,0",
+          "sky:303,31,0",
+          "sky:302,33,0",
+          "sky:303,33,0",
+          "sky:301,32,0",
+          "sky:301,31,0",
+          "sky:301,33,0",
+          "302,30",
+          "300,32",
+          "304,32",
+          "302,34",
+          "301,30",
+          "303,30",
+          "300,31"
+        ],
+        "resident": [
+          "302,32",
+          "sky:302,32,0",
+          "302,31",
+          "301,32",
+          "303,32",
+          "302,33",
+          "301,31",
+          "303,31",
+          "301,33",
+          "303,33",
+          "302,30",
+          "300,32",
+          "304,32",
+          "302,34",
+          "301,30"
+        ],
+        "pending": [
+          "sky:303,32,0",
+          "sky:302,31,0",
+          "sky:303,31,0",
+          "sky:302,33,0",
+          "sky:303,33,0",
+          "sky:301,32,0",
+          "sky:301,31,0",
+          "sky:301,33,0",
+          "303,30",
+          "300,31"
+        ],
+        "drawn": [
+          "302,32",
+          "sky:302,32,0",
+          "302,31",
+          "301,32",
+          "303,32",
+          "301,31",
+          "303,31",
+          "302,30",
+          "304,32",
+          "301,30"
+        ],
+        "admittedInstitutionOverlay": {
+          "upperBytes": 0,
+          "hosts": [],
+          "owners": [],
+          "bytes": 0,
+          "reason": "inactive",
+          "opaqueDrawn": [],
+          "drawFaults": []
+        },
+        "transparentDrawn": [],
+        "transparentDrawFaults": [],
+        "normalStockHeightSelection": null,
+        "pack5Drawn": [
+          "4844,19,517/pack5:086/0/ledger-service",
+          "4847,19,521/pack5:087/0/curio-arcade",
+          "4855,19,519/pack5:090/0/ashstone-bake-oven",
+          "4856,19,523/pack5:091/0/cartographers-oak-desk"
+        ],
+        "graphics": {
+          "lost": false,
+          "shaderReady": true,
+          "faults": []
+        }
+      },
+      "stats": {
+        "bytes": 115344,
+        "drawCalls": 2,
+        "instances": 4,
+        "pending": 0,
+        "excluded": 0,
+        "glError": 0,
+        "contextLost": false
+      }
+    },
+    "after": {
+      "frame": {
+        "frame": 128,
+        "camera": {
+          "eye": [
+            4844.5,
+            20.551469247000004,
+            518.5
+          ],
+          "forward": [
+            1.2061636466675403e-16,
+            -0.17308232420489522,
+            -0.9849073606425284
+          ],
+          "right": [
+            1,
+            0,
+            1.2246467991473532e-16
+          ],
+          "up": [
+            2.119647143265094e-17,
+            0.9849073606425284,
+            -0.17308232420489522
+          ],
+          "aspect": 1.3105134474327629,
+          "tan": 0.7265425280053609
+        },
+        "pose": {
+          "x": 4844.5,
+          "z": 518.5,
+          "feet": 19.001469247000003,
+          "onGround": true,
+          "creative": false,
+          "seed": 1775983142
+        },
+        "yaw": 3.141592653589793,
+        "pitch": -0.17395837160785396,
+        "wanted": [
+          "sky:302,32,0",
+          "302,32",
+          "302,31",
+          "301,32",
+          "303,32",
+          "302,33",
+          "301,31",
+          "303,31",
+          "301,33",
+          "303,33",
+          "sky:303,32,0",
+          "sky:302,31,0",
+          "sky:303,31,0",
+          "sky:302,33,0",
+          "sky:303,33,0",
+          "sky:301,32,0",
+          "sky:301,31,0",
+          "sky:301,33,0",
+          "302,30",
+          "300,32",
+          "304,32",
+          "302,34",
+          "301,30",
+          "303,30",
+          "300,31"
+        ],
+        "resident": [
+          "302,32",
+          "sky:302,32,0",
+          "302,31",
+          "301,32",
+          "303,32",
+          "302,33",
+          "301,31",
+          "303,31",
+          "301,33",
+          "303,33",
+          "302,30",
+          "300,32",
+          "304,32",
+          "302,34",
+          "301,30",
+          "303,30",
+          "300,31",
+          "sky:302,31,0",
+          "sky:301,32,0",
+          "sky:303,32,0",
+          "sky:302,33,0"
+        ],
+        "pending": [
+          "sky:303,31,0",
+          "sky:303,33,0",
+          "sky:301,31,0",
+          "sky:301,33,0"
+        ],
+        "drawn": [
+          "302,32",
+          "sky:302,32,0",
+          "302,31",
+          "301,32",
+          "303,32",
+          "301,31",
+          "303,31",
+          "302,30",
+          "304,32",
+          "301,30",
+          "303,30",
+          "300,31",
+          "sky:303,32,0"
+        ],
+        "admittedInstitutionOverlay": {
+          "upperBytes": 0,
+          "hosts": [],
+          "owners": [],
+          "bytes": 0,
+          "reason": "inactive",
+          "opaqueDrawn": [],
+          "drawFaults": []
+        },
+        "transparentDrawn": [],
+        "transparentDrawFaults": [],
+        "normalStockHeightSelection": null,
+        "pack5Drawn": [
+          "4844,19,517/pack5:086/0/ledger-service",
+          "4847,19,521/pack5:087/0/curio-arcade",
+          "4855,19,519/pack5:090/0/ashstone-bake-oven",
+          "4856,19,523/pack5:091/0/cartographers-oak-desk"
+        ],
+        "graphics": {
+          "lost": false,
+          "shaderReady": true,
+          "faults": []
+        }
+      },
+      "stats": {
+        "bytes": 115344,
+        "drawCalls": 2,
+        "instances": 4,
+        "pending": 0,
+        "excluded": 0,
+        "glError": 0,
+        "contextLost": false
+      }
+    },
+    "imageSha256": "43411e986b894f72e2a88a6f9f61d6c607b85fbecb409da9458910f5ecc7bbd3"
+  },
+  "afterHealth": {
+    "state": "ready",
+    "measured": {
+      "health": 100,
+      "elapsed": 1.4003000000000008,
+      "authority": "canonical"
+    },
+    "firstHealth": 100,
+    "customer": {
+      "x": 4844.5,
+      "z": 518.5,
+      "feet": 19.001469247000003,
+      "yaw": 3.141592653589793,
+      "seed": 1775983142,
+      "creative": false,
+      "onGround": true
+    },
+    "lease": true
+  }
+}
