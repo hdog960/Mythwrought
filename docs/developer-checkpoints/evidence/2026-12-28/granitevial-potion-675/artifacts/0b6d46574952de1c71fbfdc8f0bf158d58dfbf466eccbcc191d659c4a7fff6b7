@@ -1,0 +1,2111 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1378,
+    "snapshotSha256": "edf199db63632d1299fcba60a155800300fb796b375ea6d739c48b338438dc8c",
+    "archiveSha256": "384652ad3f06360d2fd7a242ee08a14b9486faf7b55e01d17963d138ce5c119f"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27051,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27051:-1:0",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      -384,
+      13,
+      264
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 16,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1,
+      400,
+      401,
+      502,
+      503,
+      504,
+      505
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 90,
+  "terrainCenter": [
+    -412,
+    244
+  ],
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:potion-shop:mountain:medium:01",
+      "sourceVersion": "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              -440,
+              15,
+              213
+            ],
+            "turns": 0
+          },
+          "reason": "retained-shop-route-residency",
+          "routeRefusal": {
+            "eligibleForecast": false,
+            "origin": [
+              -440,
+              15,
+              213
+            ],
+            "owners": [
+              "-27,15",
+              "-26,15",
+              "-25,15",
+              "-25,14"
+            ],
+            "unprotected": [
+              "-27,15"
+            ],
+            "counter": [
+              -397,
+              17,
+              229
+            ],
+            "aside": [
+              [
+                -396,
+                17,
+                229
+              ],
+              [
+                -395,
+                17,
+                229
+              ]
+            ],
+            "advisoryOnly": true,
+            "authority": false,
+            "reason": "retained-shop-route-residency"
+          }
+        },
+        {
+          "pose": {
+            "origin": [
+              -444,
+              15,
+              213
+            ],
+            "turns": 0
+          },
+          "reason": "retained-shop-route-residency",
+          "routeRefusal": {
+            "eligibleForecast": false,
+            "origin": [
+              -444,
+              15,
+              213
+            ],
+            "owners": [
+              "-27,15",
+              "-26,15",
+              "-26,14"
+            ],
+            "unprotected": [
+              "-27,15"
+            ],
+            "counter": [
+              -401,
+              17,
+              229
+            ],
+            "aside": [
+              [
+                -400,
+                17,
+                229
+              ],
+              [
+                -399,
+                17,
+                229
+              ]
+            ],
+            "advisoryOnly": true,
+            "authority": false,
+            "reason": "retained-shop-route-residency"
+          }
+        },
+        {
+          "pose": {
+            "origin": [
+              -448,
+              15,
+              213
+            ],
+            "turns": 0
+          },
+          "reason": "no-supported-merchant-exterior-ramp",
+          "at": [
+            -433,
+            15,
+            212
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              -456,
+              15,
+              213
+            ],
+            "turns": 0
+          },
+          "reason": "retained-shop-route-residency",
+          "routeRefusal": {
+            "eligibleForecast": false,
+            "origin": [
+              -456,
+              15,
+              213
+            ],
+            "owners": [
+              "-28,15",
+              "-27,15",
+              "-26,15",
+              "-26,14"
+            ],
+            "unprotected": [
+              "-28,15"
+            ],
+            "counter": [
+              -413,
+              17,
+              229
+            ],
+            "aside": [
+              [
+                -412,
+                17,
+                229
+              ],
+              [
+                -411,
+                17,
+                229
+              ]
+            ],
+            "advisoryOnly": true,
+            "authority": false,
+            "reason": "retained-shop-route-residency"
+          }
+        },
+        {
+          "pose": {
+            "origin": [
+              -439,
+              14,
+              201
+            ],
+            "turns": 0
+          },
+          "reason": "retained-shop-route-residency",
+          "routeRefusal": {
+            "eligibleForecast": false,
+            "origin": [
+              -439,
+              14,
+              201
+            ],
+            "owners": [
+              "-27,15",
+              "-27,14",
+              "-26,14",
+              "-25,14",
+              "-25,13"
+            ],
+            "unprotected": [
+              "-27,15",
+              "-27,14"
+            ],
+            "counter": [
+              -396,
+              16,
+              217
+            ],
+            "aside": [
+              [
+                -395,
+                16,
+                217
+              ],
+              [
+                -394,
+                16,
+                217
+              ]
+            ],
+            "advisoryOnly": true,
+            "authority": false,
+            "reason": "retained-shop-route-residency"
+          }
+        },
+        {
+          "pose": {
+            "origin": [
+              -455,
+              14,
+              201
+            ],
+            "turns": 0
+          },
+          "reason": "retained-shop-route-residency",
+          "routeRefusal": {
+            "eligibleForecast": false,
+            "origin": [
+              -455,
+              14,
+              201
+            ],
+            "owners": [
+              "-28,15",
+              "-28,14",
+              "-27,14",
+              "-26,14",
+              "-26,13"
+            ],
+            "unprotected": [
+              "-28,15",
+              "-28,14"
+            ],
+            "counter": [
+              -412,
+              16,
+              217
+            ],
+            "aside": [
+              [
+                -411,
+                16,
+                217
+              ],
+              [
+                -410,
+                16,
+                217
+              ]
+            ],
+            "advisoryOnly": true,
+            "authority": false,
+            "reason": "retained-shop-route-residency"
+          }
+        }
+      ],
+      "accepted": {
+        "origin": [
+          -468,
+          13,
+          213
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "6a9adbbe14dfd9e5fbf94a53b5a19cf18048012817c69eebe8fb183dbd57049b",
+        "mountedEntrances": [
+          {
+            "at": [
+              -453,
+              15,
+              221
+            ],
+            "facing": "north",
+            "road": true
+          },
+          {
+            "at": [
+              -452,
+              15,
+              221
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "shopkeeper",
+          "nativeWorkday": {
+            "route": [
+              [
+                -446.5,
+                15,
+                255.5
+              ],
+              [
+                -446.5,
+                15,
+                254.5
+              ],
+              [
+                -446.5,
+                15,
+                253.5
+              ],
+              [
+                -446.5,
+                15,
+                252.5
+              ],
+              [
+                -446.5,
+                15,
+                251.5
+              ],
+              [
+                -445.5,
+                15,
+                251.5
+              ],
+              [
+                -444.5,
+                15,
+                251.5
+              ],
+              [
+                -443.5,
+                15,
+                251.5
+              ],
+              [
+                -442.5,
+                15,
+                251.5
+              ],
+              [
+                -441.5,
+                15,
+                251.5
+              ],
+              [
+                -440.5,
+                15,
+                251.5
+              ],
+              [
+                -439.5,
+                15,
+                251.5
+              ],
+              [
+                -438.5,
+                15,
+                251.5
+              ],
+              [
+                -437.5,
+                15,
+                251.5
+              ],
+              [
+                -436.5,
+                15,
+                251.4
+              ],
+              [
+                -435.5,
+                15,
+                251.4
+              ],
+              [
+                -434.5,
+                15,
+                251.4
+              ],
+              [
+                -433.5,
+                15,
+                251.5
+              ],
+              [
+                -432.5,
+                15,
+                251.5
+              ],
+              [
+                -431.5,
+                15,
+                251.5
+              ],
+              [
+                -430.5,
+                15,
+                251.5
+              ],
+              [
+                -429.5,
+                15,
+                251.5
+              ],
+              [
+                -428.5,
+                15,
+                251.5
+              ],
+              [
+                -427.5,
+                15,
+                251.5
+              ],
+              [
+                -426.5,
+                15,
+                251.5
+              ],
+              [
+                -425.5,
+                15,
+                251.5
+              ],
+              [
+                -425.5,
+                15,
+                250.5
+              ],
+              [
+                -425.5,
+                15,
+                249.5
+              ],
+              [
+                -425.5,
+                15,
+                248.5
+              ],
+              [
+                -425.5,
+                15,
+                247.5
+              ],
+              [
+                -425.5,
+                15,
+                246.5
+              ],
+              [
+                -425.5,
+                15,
+                245.5
+              ],
+              [
+                -425.5,
+                15,
+                244.5
+              ],
+              [
+                -425.5,
+                15,
+                243.5
+              ],
+              [
+                -425.6,
+                15,
+                242.5
+              ],
+              [
+                -425.6,
+                15,
+                241.5
+              ],
+              [
+                -425.6,
+                15,
+                240.5
+              ],
+              [
+                -425.5,
+                15,
+                239.5
+              ],
+              [
+                -425.5,
+                15,
+                238.5
+              ],
+              [
+                -425.5,
+                15,
+                237.5
+              ],
+              [
+                -425.5,
+                15,
+                236.5
+              ],
+              [
+                -425.5,
+                15,
+                235.5
+              ],
+              [
+                -425.5,
+                15,
+                234.5
+              ],
+              [
+                -425.5,
+                15,
+                233.5
+              ],
+              [
+                -425.5,
+                15,
+                232.5
+              ],
+              [
+                -425.5,
+                15,
+                231.5
+              ],
+              [
+                -425.5,
+                15,
+                230.5
+              ],
+              [
+                -425.5,
+                15,
+                229.5
+              ],
+              [
+                -425.5,
+                15,
+                228.5
+              ],
+              [
+                -425.5,
+                15,
+                227.5
+              ],
+              [
+                -424.5,
+                15,
+                227.5
+              ]
+            ],
+            "publicCell": [
+              -425,
+              15,
+              229
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  43,
+                  2,
+                  15
+                ],
+                "asset": "pack5:086",
+                "variant": "ledger-service",
+                "orientation": 0,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  19,
+                  2,
+                  18
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 0,
+                "authoredUse": "sales-floor"
+              },
+              {
+                "at": [
+                  47,
+                  2,
+                  38
+                ],
+                "asset": "pack4:058",
+                "numericId": 171,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  21,
+                  2,
+                  43
+                ],
+                "asset": "pack4:057",
+                "numericId": 170,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  25,
+                  2,
+                  18
+                ],
+                "asset": "pack4:035",
+                "numericId": 165,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  15,
+                  2,
+                  8
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 0,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  15,
+                  3,
+                  8
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 0,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  16,
+                  2,
+                  8
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 0,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  16,
+                  3,
+                  8
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 0,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  32,
+                  2,
+                  17
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 1,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  32,
+                  3,
+                  17
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 1,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  32,
+                  2,
+                  18
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 1,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  32,
+                  3,
+                  18
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 1,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  19,
+                  2,
+                  28
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 2,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  19,
+                  3,
+                  28
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 2,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  20,
+                  2,
+                  28
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 2,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  20,
+                  3,
+                  28
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 2,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  42,
+                  2,
+                  28
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 2,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  42,
+                  3,
+                  28
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 2,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  43,
+                  2,
+                  28
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 2,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  43,
+                  3,
+                  28
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 2,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  32,
+                  2,
+                  37
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 3,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  32,
+                  3,
+                  37
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 3,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  32,
+                  2,
+                  38
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 3,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  32,
+                  3,
+                  38
+                ],
+                "asset": "pack2:020",
+                "numericId": 67,
+                "orientation": 3,
+                "pack2": true,
+                "open": true
+              }
+            ],
+            "sourceOwnedUpper": [],
+            "lanternMoves": [],
+            "lanternSupports": []
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 542,
+              "reached": 39,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 542,
+              "reached": 39,
+              "reason": null
+            },
+            "course": [
+              {
+                "x": -452.925,
+                "feet": 15,
+                "z": 221
+              },
+              {
+                "x": -452.925,
+                "feet": 15,
+                "z": 222
+              },
+              {
+                "x": -452.925,
+                "feet": 15,
+                "z": 223
+              },
+              {
+                "x": -453,
+                "feet": 15,
+                "z": 224
+              },
+              {
+                "x": -453,
+                "feet": 15,
+                "z": 225
+              },
+              {
+                "x": -453,
+                "feet": 15,
+                "z": 226
+              },
+              {
+                "x": -453,
+                "feet": 15,
+                "z": 227
+              },
+              {
+                "x": -453,
+                "feet": 15,
+                "z": 228
+              },
+              {
+                "x": -453,
+                "feet": 15,
+                "z": 229
+              },
+              {
+                "x": -453,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -452,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -451,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -450,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -449,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -448,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -447,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -446,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -445,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -444,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -443,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -442,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -441,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -440,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -439,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -438,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -437,
+                "feet": 15,
+                "z": 230.075
+              },
+              {
+                "x": -436,
+                "feet": 15,
+                "z": 230.075
+              },
+              {
+                "x": -435,
+                "feet": 15,
+                "z": 230.075
+              },
+              {
+                "x": -434,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -433,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -432,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -431,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -430,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -429,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -428,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -427,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -426,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -425,
+                "feet": 15,
+                "z": 230
+              },
+              {
+                "x": -425,
+                "feet": 15,
+                "z": 229
+              }
+            ]
+          },
+          "pairedPublicCourses": [
+            {
+              "forward": {
+                "ok": true,
+                "frames": 542,
+                "reached": 39,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 542,
+                "reached": 39,
+                "reason": null
+              },
+              "course": [
+                {
+                  "x": -452.925,
+                  "feet": 15,
+                  "z": 221
+                },
+                {
+                  "x": -452.925,
+                  "feet": 15,
+                  "z": 222
+                },
+                {
+                  "x": -452.925,
+                  "feet": 15,
+                  "z": 223
+                },
+                {
+                  "x": -453,
+                  "feet": 15,
+                  "z": 224
+                },
+                {
+                  "x": -453,
+                  "feet": 15,
+                  "z": 225
+                },
+                {
+                  "x": -453,
+                  "feet": 15,
+                  "z": 226
+                },
+                {
+                  "x": -453,
+                  "feet": 15,
+                  "z": 227
+                },
+                {
+                  "x": -453,
+                  "feet": 15,
+                  "z": 228
+                },
+                {
+                  "x": -453,
+                  "feet": 15,
+                  "z": 229
+                },
+                {
+                  "x": -453,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -452,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -451,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -450,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -449,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -448,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -447,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -446,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -445,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -444,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -443,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -442,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -441,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -440,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -439,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -438,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -437,
+                  "feet": 15,
+                  "z": 230.075
+                },
+                {
+                  "x": -436,
+                  "feet": 15,
+                  "z": 230.075
+                },
+                {
+                  "x": -435,
+                  "feet": 15,
+                  "z": 230.075
+                },
+                {
+                  "x": -434,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -433,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -432,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -431,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -430,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -429,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -428,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -427,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -426,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -425,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -425,
+                  "feet": 15,
+                  "z": 229
+                }
+              ]
+            },
+            {
+              "forward": {
+                "ok": true,
+                "frames": 528,
+                "reached": 38,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 528,
+                "reached": 38,
+                "reason": null
+              },
+              "course": [
+                {
+                  "x": -451.925,
+                  "feet": 15,
+                  "z": 221
+                },
+                {
+                  "x": -451.925,
+                  "feet": 15,
+                  "z": 222
+                },
+                {
+                  "x": -451.925,
+                  "feet": 15,
+                  "z": 223
+                },
+                {
+                  "x": -452,
+                  "feet": 15,
+                  "z": 224
+                },
+                {
+                  "x": -452,
+                  "feet": 15,
+                  "z": 225
+                },
+                {
+                  "x": -452,
+                  "feet": 15,
+                  "z": 226
+                },
+                {
+                  "x": -452,
+                  "feet": 15,
+                  "z": 227
+                },
+                {
+                  "x": -452,
+                  "feet": 15,
+                  "z": 228
+                },
+                {
+                  "x": -452,
+                  "feet": 15,
+                  "z": 229
+                },
+                {
+                  "x": -452,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -451,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -450,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -449,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -448,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -447,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -446,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -445,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -444,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -443,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -442,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -441,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -440,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -439,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -438,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -437,
+                  "feet": 15,
+                  "z": 230.075
+                },
+                {
+                  "x": -436,
+                  "feet": 15,
+                  "z": 230.075
+                },
+                {
+                  "x": -435,
+                  "feet": 15,
+                  "z": 230.075
+                },
+                {
+                  "x": -434,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -433,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -432,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -431,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -430,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -429,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -428,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -427,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -426,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -425,
+                  "feet": 15,
+                  "z": 230
+                },
+                {
+                  "x": -425,
+                  "feet": 15,
+                  "z": 229
+                }
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:27051:-1:0",
+            "seed": 27051,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r2:potion-shop:mountain:medium:01",
+            "sourceVersion": "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
+            "origin": [
+              -468,
+              13,
+              213
+            ],
+            "turns": 0
+          },
+          "contractSha256": "770700e87a3619a4db4912afecb12d68d9ab2041653739a0da818e46831f543e",
+          "placementSha256": "6a9adbbe14dfd9e5fbf94a53b5a19cf18048012817c69eebe8fb183dbd57049b",
+          "mountedImageSha256": "f5643f9cd8323aa00647fddfc7ef3b1d2403881ee0a551a7a4ba827de9aa42ad",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -453,
+                15,
+                221
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -453,
+              "feet": 14,
+              "z": 209
+            },
+            "approachRoadEnd": {
+              "x": -453,
+              "feet": 14,
+              "z": 209
+            },
+            "course": [
+              {
+                "x": -453,
+                "feet": 14,
+                "z": 209
+              },
+              {
+                "x": -452.9,
+                "feet": 14,
+                "z": 209
+              },
+              {
+                "x": -452.9,
+                "feet": 14,
+                "z": 210
+              },
+              {
+                "x": -452.9,
+                "feet": 14,
+                "z": 211
+              },
+              {
+                "x": -452.9,
+                "feet": 13,
+                "z": 212
+              },
+              {
+                "x": -452.9,
+                "feet": 13,
+                "z": 213
+              },
+              {
+                "x": -452.9,
+                "feet": 13,
+                "z": 214
+              },
+              {
+                "x": -452.9,
+                "feet": 13,
+                "z": 215
+              },
+              {
+                "x": -452.9,
+                "feet": 13,
+                "z": 216
+              },
+              {
+                "x": -452.9,
+                "feet": 13,
+                "z": 217
+              },
+              {
+                "x": -452.9,
+                "feet": 13,
+                "z": 218
+              },
+              {
+                "x": -452.9,
+                "feet": 13,
+                "z": 219
+              },
+              {
+                "x": -452.9,
+                "feet": 14,
+                "z": 220
+              },
+              {
+                "x": -452.9,
+                "feet": 15,
+                "z": 221
+              },
+              {
+                "x": -453,
+                "feet": 15,
+                "z": 222
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 205,
+              "reached": 15,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 228,
+              "reached": 15,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "8f7d6aba3553a472cfa166318540c8a76e4da1ff203d753c9cc836c55174bd92"
+        },
+        "shiftPlan": {
+          "job": "granitevial:shopkeeper",
+          "intents": {
+            "travel": [
+              "walk-to-sales-counter",
+              "return-to-stockroom"
+            ],
+            "rest": [
+              "staff-sales-counter",
+              "restock-original-shelves"
+            ]
+          },
+          "appearance": "aw:seed-trader",
+          "course": [
+            [
+              -446.5,
+              15,
+              255.5
+            ],
+            [
+              -446.5,
+              15,
+              254.5
+            ],
+            [
+              -446.5,
+              15,
+              253.5
+            ],
+            [
+              -446.5,
+              15,
+              252.5
+            ],
+            [
+              -446.5,
+              15,
+              251.5
+            ],
+            [
+              -445.5,
+              15,
+              251.5
+            ],
+            [
+              -444.5,
+              15,
+              251.5
+            ],
+            [
+              -443.5,
+              15,
+              251.5
+            ],
+            [
+              -442.5,
+              15,
+              251.5
+            ],
+            [
+              -441.5,
+              15,
+              251.5
+            ],
+            [
+              -440.5,
+              15,
+              251.5
+            ],
+            [
+              -439.5,
+              15,
+              251.5
+            ],
+            [
+              -438.5,
+              15,
+              251.5
+            ],
+            [
+              -437.5,
+              15,
+              251.5
+            ],
+            [
+              -436.5,
+              15,
+              251.4
+            ],
+            [
+              -435.5,
+              15,
+              251.4
+            ],
+            [
+              -434.5,
+              15,
+              251.4
+            ],
+            [
+              -433.5,
+              15,
+              251.5
+            ],
+            [
+              -432.5,
+              15,
+              251.5
+            ],
+            [
+              -431.5,
+              15,
+              251.5
+            ],
+            [
+              -430.5,
+              15,
+              251.5
+            ],
+            [
+              -429.5,
+              15,
+              251.5
+            ],
+            [
+              -428.5,
+              15,
+              251.5
+            ],
+            [
+              -427.5,
+              15,
+              251.5
+            ],
+            [
+              -426.5,
+              15,
+              251.5
+            ],
+            [
+              -425.5,
+              15,
+              251.5
+            ],
+            [
+              -425.5,
+              15,
+              250.5
+            ],
+            [
+              -425.5,
+              15,
+              249.5
+            ],
+            [
+              -425.5,
+              15,
+              248.5
+            ],
+            [
+              -425.5,
+              15,
+              247.5
+            ],
+            [
+              -425.5,
+              15,
+              246.5
+            ],
+            [
+              -425.5,
+              15,
+              245.5
+            ],
+            [
+              -425.5,
+              15,
+              244.5
+            ],
+            [
+              -425.5,
+              15,
+              243.5
+            ],
+            [
+              -425.6,
+              15,
+              242.5
+            ],
+            [
+              -425.6,
+              15,
+              241.5
+            ],
+            [
+              -425.6,
+              15,
+              240.5
+            ],
+            [
+              -425.5,
+              15,
+              239.5
+            ],
+            [
+              -425.5,
+              15,
+              238.5
+            ],
+            [
+              -425.5,
+              15,
+              237.5
+            ],
+            [
+              -425.5,
+              15,
+              236.5
+            ],
+            [
+              -425.5,
+              15,
+              235.5
+            ],
+            [
+              -425.5,
+              15,
+              234.5
+            ],
+            [
+              -425.5,
+              15,
+              233.5
+            ],
+            [
+              -425.5,
+              15,
+              232.5
+            ],
+            [
+              -425.5,
+              15,
+              231.5
+            ],
+            [
+              -425.5,
+              15,
+              230.5
+            ],
+            [
+              -425.5,
+              15,
+              229.5
+            ],
+            [
+              -425.5,
+              15,
+              228.5
+            ],
+            [
+              -425.5,
+              15,
+              227.5
+            ],
+            [
+              -424.5,
+              15,
+              227.5
+            ]
+          ],
+          "owners": [
+            {
+              "key": "-28,15",
+              "cell": [
+                -447,
+                14,
+                255
+              ]
+            },
+            {
+              "key": "-27,15",
+              "cell": [
+                -432,
+                14,
+                251
+              ]
+            },
+            {
+              "key": "-27,14",
+              "cell": [
+                -427,
+                14,
+                239
+              ]
+            }
+          ],
+          "counter": [
+            -425,
+            15,
+            229
+          ],
+          "aside": [
+            [
+              -424,
+              15,
+              229
+            ],
+            [
+              -423,
+              15,
+              229
+            ]
+          ],
+          "point": [
+            -422.5,
+            15,
+            229.5
+          ],
+          "protectedKeys": [
+            "-27,14"
+          ],
+          "ranked": [
+            [
+              [
+                -424,
+                15,
+                229
+              ],
+              [
+                -423,
+                15,
+                229
+              ]
+            ],
+            [
+              [
+                -425,
+                15,
+                230
+              ],
+              [
+                -424,
+                15,
+                230
+              ]
+            ],
+            [
+              [
+                -424,
+                15,
+                229
+              ],
+              [
+                -424,
+                15,
+                230
+              ]
+            ],
+            [
+              [
+                -424,
+                15,
+                229
+              ],
+              [
+                -424,
+                15,
+                228
+              ]
+            ]
+          ],
+          "rejected": {
+            "worker-path": 4,
+            "blocked": 2
+          }
+        },
+        "ownerReview": {
+          "queueRevision": 1378,
+          "snapshotSha256": "edf199db63632d1299fcba60a155800300fb796b375ea6d739c48b338438dc8c",
+          "archiveSha256": "384652ad3f06360d2fd7a242ee08a14b9486faf7b55e01d17963d138ce5c119f",
+          "geometrySha256": "9a2a3e6a0a6f78c2c6686cfa8e04cbef370a881869e0066f268f7898ed111732",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "institutionRoad": {
+          "end": [
+            -457,
+            16,
+            209
+          ],
+          "counts": {},
+          "course": [
+            [
+              -453,
+              14,
+              209
+            ],
+            [
+              -454,
+              15,
+              209
+            ],
+            [
+              -455,
+              15,
+              209
+            ],
+            [
+              -456,
+              16,
+              209
+            ],
+            [
+              -457,
+              16,
+              209
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "8f7d6aba3553a472cfa166318540c8a76e4da1ff203d753c9cc836c55174bd92"
+      }
+    }
+  ],
+  "worldMilliseconds": 3773,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 28716
+}

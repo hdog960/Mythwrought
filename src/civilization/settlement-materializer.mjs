@@ -467,18 +467,18 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
  * pristine six-bank hill proof across the privately introduced construction
  * fence. This is not an issuer: the caller still checks expanding/priorFence,
  * both empty Manual14 owners, and rederives the full source/terrain receipt. */
-export async function authorizedExpandedMerchantPristineSource({site,plan,contract,manual14}){
- const policies=[
-  ['r2:potion-shop:enchanted-forest:medium:02','b0b3e4435503baa6ad4e100da30dcaa6f7dba0dccae2939fcb152eb80b9c0b6e','enchanted-forest',3188],
-  ['r2:magic-shop:enchanted-forest:medium:02','2dbbf010d52bfd646757fbca30ba9200a1db1922f7d7272283510c2370927602','enchanted-forest',2842],
-  ['r2:magic-shop:temperate:medium:01','c5eed2cf34b7b88cff95f8bc8b50ccf3f203e3eb0928738b21b33693fc6cfb8c','temperate',2713]
- ];
- if(site?.classification!=='village'||plan?.turns!==0||!contract)return false;
- if(!policies.some(([id,version,biome,count])=>id===plan.canonicalId&&version===plan.sourceVersion&&biome===site.biome&&count===manual14))return false;
+export async function authorizedExpandedMerchantPristineSource({site,plan,contract,manual14,blueprint,overlay}){
+ if(site?.classification!=='village'||plan?.turns!==0||!contract||!blueprint||overlay||!Number.isSafeInteger(manual14)||manual14<=MANUAL14_MAX_CELLS||manual14>MANUAL14_EXPANDED_MAX_ROWS)return false;
  const row=generalStoreSources.find(s=>s.canonicalId===plan.canonicalId&&s.sourceVersion===plan.sourceVersion);
- if(!row||!supportsOrdinaryMerchantHillSource(site,row,plan.turns)||contract.canonicalId!==plan.canonicalId||contract.sourceVersion!==plan.sourceVersion)return false;
- const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(contract))))].map(v=>v.toString(16).padStart(2,'0')).join('');
- return digest===row.placementSha256;
+ if(!row||!supportsOrdinaryMerchantHillSource(site,row,plan.turns)||contract.canonicalId!==plan.canonicalId||contract.sourceVersion!==plan.sourceVersion||blueprint.id!==row.canonicalId)return false;
+ const serialized=JSON.stringify(contract),sourceBytes=JSON.stringify(blueprint),authenticated=await prepareReviewedGeneralStore(blueprint,plan.sourceVersion);
+ if(!authenticated||JSON.stringify(blueprint)!==sourceBytes||JSON.stringify(contract)!==serialized)return false;
+ const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(serialized)))].map(v=>v.toString(16).padStart(2,'0')).join('');
+ return digest===row.placementSha256&&JSON.stringify(contract)===serialized&&JSON.stringify(blueprint)===sourceBytes&&settlementOverlayAdditions([{blueprint}]).manual14===manual14;
+}
+/** No foreign/pre-existing construction owner is reinterpreted as pristine. */
+export function pristineExpandedHillOwners({expanding,priorFence,liveManual14,candidateManual14}){
+ return expanding===true&&priorFence===null&&liveManual14===0&&candidateManual14===0;
 }
 function settlementOverlayAdditions(positioned) {
   const added = { manual14: 0, pack3: 0, pack5: 0 };
@@ -1008,10 +1008,10 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     // Expanded merchants still rederive the issuer against its original six
     // pristine banks; the full fenced receipt below remains authoritative.
     const expandedMerchantHill = ordinaryMerchantHill && await authorizedExpandedMerchantPristineSource({
-      site, plan, contract: catalog.get?.(plan?.canonicalId)?.placement, manual14: additions.manual14
+      site, plan, contract: catalog.get?.(plan?.canonicalId)?.placement, manual14: additions.manual14, blueprint: positioned[0]?.blueprint, overlay: positioned[0]?.overlay
     });
     if(ordinaryInstitutionHill || expandedMerchantHill){
-      if(!expanding||priorFence!==null||world.manual14Layer?.size()!==0||candidate.manual14Layer?.size()!==0)
+      if(!pristineExpandedHillOwners({expanding,priorFence,liveManual14:world.manual14Layer?.size(),candidateManual14:candidate.manual14Layer?.size()}))
         throw new SettlementLayoutRefusal('Ordinary institution hill requires a pristine expanded owner');
       const terrainBefore=readVillagePlacementSave(storage,seed,{...owners,includeConstructionFence:false});
       detachedDrafts.set(candidate,terrainBefore);

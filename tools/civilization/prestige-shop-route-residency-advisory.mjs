@@ -1,4 +1,4 @@
-import assert from'node:assert/strict';import{createHash}from'node:crypto';import{prepareReviewedGeneralStore}from'../../src/civilization/original-general-store.mjs';import{openVillagePlacementStage,villagePlacementStageScope,consecutiveVillageRoadStages}from'../../src/civilization/placement-stage.mjs';import{runtimeSectionForY}from'../../src/world-height.mjs';import{routeOwners}from'./workday-observer.mjs';
+import assert from'node:assert/strict';import{readFile}from'node:fs/promises';import{createHash}from'node:crypto';import{prepareReviewedGeneralStore}from'../../src/civilization/original-general-store.mjs';import{openVillagePlacementStage,villagePlacementStageScope,consecutiveVillageRoadStages}from'../../src/civilization/placement-stage.mjs';import{runtimeSectionForY}from'../../src/world-height.mjs';import{routeOwners}from'./workday-observer.mjs';
 const sha=x=>createHash('sha256').update(typeof x==='string'||Buffer.isBuffer(x)?x:JSON.stringify(x)).digest('hex'),point=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite),dist=(a,b)=>a.reduce((n,x,i)=>n+Math.abs(x-b[i]),0),chunk=x=>Math.floor(x/16);
 /** Negative-only advisory from a known fitted, signed prior native worker route.
  * It never supplies terrain, ownership, workday, visibility, or placement authority. */
@@ -29,3 +29,16 @@ export async function filterRetainedShopRankedCandidates({ranked,blueprint,sourc
  return{schema:'mythwrought.retained-shop-ranked-residency-advisory.v1',source:row.canonicalId,version:row.sourceVersion,contractSha256:row.placementSha256,seed:ranked.seed,site:ranked.site,ownerObservation:row.ownerObservation,reviewed:reviewed.length,eligible:reviewed.filter(x=>x.forecast.eligibleForecast),excluded:reviewed.filter(x=>!x.forecast.eligibleForecast),advisoryOnly:true,grantsPlacementAuthority:false};
 }
 
+
+/** Explicit opt-in pinned prior native evidence, consumed only as a refusal filter. */
+export async function openPinnedRetainedShopPoseFilter({option,blueprint,sourceVersion,contract,destinationSeed,read=readFile}){
+ const mark=option.lastIndexOf('#'),path=option.slice(0,mark),digest=option.slice(mark+1);
+ assert(mark>0&&/^[a-f0-9]{64}$/.test(digest),'Expected pinned retained shop spec');
+ const raw=await read(path);assert.equal(sha(raw),digest,'Changed retained shop spec');
+ const spec=JSON.parse(raw);assert.deepEqual([spec.id,spec.version,spec.contractSha256],[blueprint.id,sourceVersion,sha(contract)]);
+ const pinned=async x=>{assert(x&&typeof x.path==='string'&&/^[a-f0-9]{64}$/.test(x.sha256));const bytes=await read(x.path);assert.equal(sha(bytes),x.sha256,'Changed retained shop input');return JSON.parse(bytes);};
+ const priorNative=await pinned(spec.native),pair=await pinned(spec.pair);
+ assert.notEqual(priorNative.seed,destinationSeed,'Independent retained shop seed required');
+ const forecast=await prepareTranslatedShopGroundWindow({blueprint,sourceVersion,priorNative,pair});
+ return pose=>{if(pose.turns!==0)return{reason:'retained-shop-unforecastable-turn',authority:false};const result=forecast(pose.origin);return result.eligibleForecast?null:{...result,reason:'retained-shop-route-residency',authority:false};};
+}

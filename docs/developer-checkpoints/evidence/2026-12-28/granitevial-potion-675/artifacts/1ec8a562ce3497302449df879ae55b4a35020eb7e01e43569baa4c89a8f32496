@@ -1,0 +1,1123 @@
+{
+  "schema": "mythwrought.dot-verified-job-ready.v1",
+  "source": "r2:potion-shop:mountain:medium:01",
+  "version": "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
+  "contract": "770700e87a3619a4db4912afecb12d68d9ab2041653739a0da818e46831f543e",
+  "role": "shopkeeper",
+  "ware": "artifice:material:frontier-meadow-dawn-dew",
+  "scope": {
+    "site": "civ:surface-v1:937901:-207:145",
+    "seed": 937901,
+    "generator": "mythwrought-world-ascension-v120",
+    "classification": "village",
+    "biome": "mountain",
+    "origin": [
+      -158527,
+      10,
+      111857
+    ],
+    "turns": 0,
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "placementSha256": "67a0ae6bc732655c5a92ce8e9d3ec47e32fd79c98e9079cb9bf9a9a88cd7d100",
+    "pavingSha256": "d44152e328c089fb8708224e1dbee4444bc49f9204db96576ddd7d22f1cf8eeb",
+    "runtimeDependenciesSha256": "6e68743dee8b69164fa58452645995c364dff857f5376b739fe07faa595e94ba"
+  },
+  "pins": {
+    "pair": "045546f1946493e1413d80b4f6ff5d144f3f214505658a07a76667c4476344f5",
+    "native": "64d8c27db39311b4ba06503c803d8f5b6d6ba3a71002dd80a906167ab8eeff33",
+    "manifest": "6e68743dee8b69164fa58452645995c364dff857f5376b739fe07faa595e94ba",
+    "report": "501dec71e981e0a4cd142eabed230754dc4c03ad5e7290f26329aa027fe46c41",
+    "ledger": "c82b45c3d9db347350e3d244df959c6df3f43fcc8ea0200a7edf778e07a70b5d",
+    "workdays": "4ff6c3dcdde7e170abf4d9659623c9c984a2137e535b547d867b9a39dafdd480",
+    "coldAudit": "e0445eebf96e9e60fbaae72034a6694b032f113a76774470443f835c4c150893",
+    "front": "614c54dbdf57ad361393bcaf4023e579d1251672c1322fa4cf75b31e76da0b2d",
+    "counter": "1785aff2d5c02f69f79f8b646dc0f27cb7347a5e0770160a3ee71030ac5091e9",
+    "coldCounter": "90185e57aa685012bf05ce2e0e346b9c763688272f28bfcbc09b5df2c29f180b"
+  },
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "canonicalId": "r2:potion-shop:mountain:medium:01",
+  "id": "r2:potion-shop:mountain:medium:01",
+  "sourceVersion": "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
+  "building": "Granitevial Stepped Remedy Court",
+  "directory": "jobs/granitevial",
+  "runner": "run/current.mjs",
+  "runnerSha256": "8de31967fd59a9ea3d012eb9d06065aaf206e7182ee78472d9402b936c301326",
+  "proofBase": "13bf59badc4628ac122b99e3116769da3f4bc470",
+  "classAtSite": "village",
+  "fixtureCount": 25,
+  "worker": "civ:surface-v1:937901:-207:145:granitevial:shopkeeper",
+  "settlement": "Craggrove",
+  "site": "civ:surface-v1:937901:-207:145",
+  "region": [
+    -207,
+    145
+  ],
+  "seed": 937901,
+  "origin": [
+    -158527,
+    10,
+    111857
+  ],
+  "turns": 0,
+  "placementContractSha256": "770700e87a3619a4db4912afecb12d68d9ab2041653739a0da818e46831f543e",
+  "reportSha256": "501dec71e981e0a4cd142eabed230754dc4c03ad5e7290f26329aa027fe46c41",
+  "nativePairSha256": "045546f1946493e1413d80b4f6ff5d144f3f214505658a07a76667c4476344f5",
+  "manifestSha256": "6e68743dee8b69164fa58452645995c364dff857f5376b739fe07faa595e94ba",
+  "ledgerSha256": "c82b45c3d9db347350e3d244df959c6df3f43fcc8ea0200a7edf778e07a70b5d",
+  "nativeSha256": "64d8c27db39311b4ba06503c803d8f5b6d6ba3a71002dd80a906167ab8eeff33",
+  "nativeReportSha256": "64d8c27db39311b4ba06503c803d8f5b6d6ba3a71002dd80a906167ab8eeff33",
+  "workdaysSha256": "4ff6c3dcdde7e170abf4d9659623c9c984a2137e535b547d867b9a39dafdd480",
+  "coldAuditSha256": "e0445eebf96e9e60fbaae72034a6694b032f113a76774470443f835c4c150893",
+  "stockAfter": 8,
+  "wallet": 840,
+  "publicCell": [
+    43,
+    2,
+    16
+  ],
+  "workerStops": 51,
+  "jobFixtures": [
+    {
+      "at": [
+        43,
+        2,
+        15
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 0,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        19,
+        2,
+        18
+      ],
+      "asset": "pack5:087",
+      "variant": "stepped-market-tray",
+      "orientation": 0,
+      "authoredUse": "sales-floor"
+    },
+    {
+      "at": [
+        47,
+        2,
+        38
+      ],
+      "asset": "pack4:058",
+      "numericId": 171,
+      "orientation": 0
+    },
+    {
+      "at": [
+        21,
+        2,
+        43
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        25,
+        2,
+        18
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        15,
+        2,
+        8
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        15,
+        3,
+        8
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        16,
+        2,
+        8
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        16,
+        3,
+        8
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        32,
+        2,
+        17
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        32,
+        3,
+        17
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        32,
+        2,
+        18
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        32,
+        3,
+        18
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        19,
+        2,
+        28
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        19,
+        3,
+        28
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        20,
+        2,
+        28
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        20,
+        3,
+        28
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        42,
+        2,
+        28
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        42,
+        3,
+        28
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        43,
+        2,
+        28
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        43,
+        3,
+        28
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        32,
+        2,
+        37
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        32,
+        3,
+        37
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        32,
+        2,
+        38
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        32,
+        3,
+        38
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "sourcePath": "src/building-pool/builder-4/session07-commerce.mjs",
+  "sourceBlob": "8f89da8d6885f6d79726d612cdd43c0435194d78",
+  "stockCycles": [
+    1,
+    2
+  ],
+  "elapsedBrowserSeconds": 281.575,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "workerFree": false,
+  "readyCreditClaimed": false,
+  "catalogCreditClaimed": false,
+  "queueRevision": 1182,
+  "ownerReservationSha256": "3ce6cea6033a20bfa120c5dfb3dd694c5909c6acf234d073bc093b78da0b9c12",
+  "ownerReviewSha256": "0aefafe2985b75fd87c24b3906a9a2f1c265691a7ba0e9fc3094bcbe91995124",
+  "ownerGeometrySha256": "f51adbf0a5afe5ce97cdd994ad079fb64bcffc97e6bbce9a4113a5acb4eaf2ba",
+  "ownerHashProvenance": "Root supplied the live reservation and review digests. Geometry independently recomputed.",
+  "rootGoRecordSha256": "e6d96eb04bbff2935062e5c9fe552b0598e6d84daa91db301a9b1e051aa944d2",
+  "ownerProposalSha256": "7becec28c7336bdd209cea3994afc918af38a9082adf44196b52644488803356",
+  "nativeElapsedMs": 22049,
+  "priorLedgerSha256": "25cf0b6510066c6843729e013a7f626963f02e7bac84cb6302cbfcf8f523078c",
+  "priorWorkdaySha256": "790c95d6ef94331439dbe0d780bd8a9602eeb4eb696b454e5df2041ec8fd2ae9",
+  "tradeSha256": "9799e31bf4951ca6a6c248174329702d15a796c161f11ce6ca31c78e3f447c6d",
+  "offerSha256": "adc7d6a155ed559d44ef7ce80c66c4b3745f3dfbcbf87241b979536abbf74d1e",
+  "nativeRunSha256": "1620249e3f2b36431bc67ca0b4208330dcd1c74793e10a6446a895f33a06476e",
+  "browserReceiptSha256": "d128514343a37ba3d8fe7ca4974ca97b5f545f84d6650375f0f80e85ae2b8ff2",
+  "historicalOwnerCheckSha256": "e9150b4f0d9206efe54b65d6a8cdb2c3a7b54a2711850e07d596b12185a56c0f",
+  "currentOwner": {
+    "revision": 1187,
+    "head": "0d035e81ded7a8d670ac2e601dcd3ea099f4cf79",
+    "geometry": {
+      "owner": "r2:potion-shop:mountain:medium:01",
+      "version": "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
+      "seed": 937901,
+      "site": "civ:surface-v1:937901:-207:145",
+      "origin": [
+        -158527,
+        10,
+        111857
+      ],
+      "turns": 0,
+      "dimensions": [
+        68,
+        8,
+        62
+      ],
+      "road": [
+        [
+          -158512,
+          9,
+          111852
+        ],
+        [
+          -158512,
+          9,
+          111851
+        ],
+        [
+          -158512,
+          9,
+          111850
+        ],
+        [
+          -158512,
+          9,
+          111849
+        ],
+        [
+          -158512,
+          9,
+          111848
+        ],
+        [
+          -158512,
+          10,
+          111853
+        ],
+        [
+          -158512,
+          10,
+          111854
+        ],
+        [
+          -158512,
+          10,
+          111855
+        ],
+        [
+          -158512,
+          10,
+          111856
+        ],
+        [
+          -158512,
+          10,
+          111857
+        ],
+        [
+          -158512,
+          10,
+          111858
+        ],
+        [
+          -158512,
+          10,
+          111859
+        ],
+        [
+          -158512,
+          9,
+          111860
+        ],
+        [
+          -158512,
+          9,
+          111861
+        ],
+        [
+          -158512,
+          9,
+          111862
+        ],
+        [
+          -158512,
+          10,
+          111863
+        ],
+        [
+          -158512,
+          11,
+          111864
+        ],
+        [
+          -158512,
+          12,
+          111865
+        ],
+        [
+          -158512,
+          12,
+          111866
+        ],
+        [
+          -158512,
+          12,
+          111867
+        ],
+        [
+          -158512,
+          12,
+          111868
+        ],
+        [
+          -158512,
+          12,
+          111869
+        ],
+        [
+          -158512,
+          12,
+          111870
+        ],
+        [
+          -158512,
+          12,
+          111871
+        ],
+        [
+          -158512,
+          12,
+          111872
+        ],
+        [
+          -158512,
+          12,
+          111873
+        ],
+        [
+          -158512,
+          12,
+          111874
+        ],
+        [
+          -158511,
+          12,
+          111874
+        ],
+        [
+          -158510,
+          12,
+          111874
+        ],
+        [
+          -158509,
+          12,
+          111874
+        ],
+        [
+          -158508,
+          12,
+          111874
+        ],
+        [
+          -158507,
+          12,
+          111874
+        ],
+        [
+          -158506,
+          12,
+          111874
+        ],
+        [
+          -158505,
+          12,
+          111874
+        ],
+        [
+          -158504,
+          12,
+          111874
+        ],
+        [
+          -158503,
+          12,
+          111874
+        ],
+        [
+          -158502,
+          12,
+          111874
+        ],
+        [
+          -158501,
+          12,
+          111874
+        ],
+        [
+          -158500,
+          12,
+          111874
+        ],
+        [
+          -158499,
+          12,
+          111874
+        ],
+        [
+          -158498,
+          12,
+          111874
+        ],
+        [
+          -158497,
+          12,
+          111874
+        ],
+        [
+          -158496,
+          12,
+          111874
+        ],
+        [
+          -158495,
+          12,
+          111874
+        ],
+        [
+          -158494,
+          12,
+          111874
+        ],
+        [
+          -158493,
+          12,
+          111874
+        ],
+        [
+          -158492,
+          12,
+          111874
+        ],
+        [
+          -158491,
+          12,
+          111874
+        ],
+        [
+          -158490,
+          12,
+          111874
+        ],
+        [
+          -158489,
+          12,
+          111874
+        ],
+        [
+          -158488,
+          12,
+          111874
+        ],
+        [
+          -158487,
+          12,
+          111874
+        ],
+        [
+          -158486,
+          12,
+          111874
+        ],
+        [
+          -158485,
+          12,
+          111874
+        ],
+        [
+          -158484,
+          12,
+          111874
+        ],
+        [
+          -158484,
+          12,
+          111873
+        ],
+        [
+          -158511,
+          12,
+          111865
+        ],
+        [
+          -158511,
+          12,
+          111866
+        ],
+        [
+          -158511,
+          12,
+          111867
+        ],
+        [
+          -158511,
+          12,
+          111868
+        ],
+        [
+          -158511,
+          12,
+          111869
+        ],
+        [
+          -158511,
+          12,
+          111870
+        ],
+        [
+          -158511,
+          12,
+          111871
+        ],
+        [
+          -158511,
+          12,
+          111872
+        ],
+        [
+          -158511,
+          12,
+          111873
+        ],
+        [
+          -158506,
+          12,
+          111899
+        ],
+        [
+          -158506,
+          12,
+          111898
+        ],
+        [
+          -158506,
+          12,
+          111897
+        ],
+        [
+          -158506,
+          12,
+          111896
+        ],
+        [
+          -158506,
+          12,
+          111895
+        ],
+        [
+          -158505,
+          12,
+          111895
+        ],
+        [
+          -158504,
+          12,
+          111895
+        ],
+        [
+          -158503,
+          12,
+          111895
+        ],
+        [
+          -158502,
+          12,
+          111895
+        ],
+        [
+          -158501,
+          12,
+          111895
+        ],
+        [
+          -158500,
+          12,
+          111895
+        ],
+        [
+          -158499,
+          12,
+          111895
+        ],
+        [
+          -158498,
+          12,
+          111895
+        ],
+        [
+          -158497,
+          12,
+          111895
+        ],
+        [
+          -158496,
+          12,
+          111895
+        ],
+        [
+          -158495,
+          12,
+          111895
+        ],
+        [
+          -158494,
+          12,
+          111895
+        ],
+        [
+          -158493,
+          12,
+          111895
+        ],
+        [
+          -158492,
+          12,
+          111895
+        ],
+        [
+          -158491,
+          12,
+          111895
+        ],
+        [
+          -158490,
+          12,
+          111895
+        ],
+        [
+          -158489,
+          12,
+          111895
+        ],
+        [
+          -158488,
+          12,
+          111895
+        ],
+        [
+          -158487,
+          12,
+          111895
+        ],
+        [
+          -158486,
+          12,
+          111895
+        ],
+        [
+          -158485,
+          12,
+          111895
+        ],
+        [
+          -158485,
+          12,
+          111894
+        ],
+        [
+          -158485,
+          12,
+          111893
+        ],
+        [
+          -158485,
+          12,
+          111892
+        ],
+        [
+          -158485,
+          12,
+          111891
+        ],
+        [
+          -158485,
+          12,
+          111890
+        ],
+        [
+          -158485,
+          12,
+          111889
+        ],
+        [
+          -158485,
+          12,
+          111888
+        ],
+        [
+          -158485,
+          12,
+          111887
+        ],
+        [
+          -158485,
+          12,
+          111886
+        ],
+        [
+          -158485,
+          12,
+          111885
+        ],
+        [
+          -158485,
+          12,
+          111884
+        ],
+        [
+          -158485,
+          12,
+          111883
+        ],
+        [
+          -158485,
+          12,
+          111882
+        ],
+        [
+          -158485,
+          12,
+          111881
+        ],
+        [
+          -158485,
+          12,
+          111880
+        ],
+        [
+          -158485,
+          12,
+          111879
+        ],
+        [
+          -158485,
+          12,
+          111878
+        ],
+        [
+          -158485,
+          12,
+          111877
+        ],
+        [
+          -158485,
+          12,
+          111876
+        ],
+        [
+          -158485,
+          12,
+          111875
+        ],
+        [
+          -158485,
+          12,
+          111873
+        ],
+        [
+          -158485,
+          12,
+          111872
+        ],
+        [
+          -158485,
+          12,
+          111871
+        ],
+        [
+          -158484,
+          12,
+          111871
+        ]
+      ],
+      "placementSha256": "67a0ae6bc732655c5a92ce8e9d3ec47e32fd79c98e9079cb9bf9a9a88cd7d100",
+      "pavingSha256": "d44152e328c089fb8708224e1dbee4444bc49f9204db96576ddd7d22f1cf8eeb"
+    },
+    "review": {
+      "queueRevision": 1187,
+      "snapshotSha256": "0081b6c6f1be32c36667f257ed740e6d48dd10e479954d9fe8c0bb4b7944a316",
+      "archiveSha256": "79cd2242ea873744214f1f8401bfcd31cb6887922c98b5002829a50f9dcda42f",
+      "geometrySha256": "f51adbf0a5afe5ce97cdd994ad079fb64bcffc97e6bbce9a4113a5acb4eaf2ba",
+      "state": "owner-overlap",
+      "advanced": false,
+      "conflicts": [
+        {
+          "owner": "r2:potion-shop:mountain:medium:01",
+          "version": "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
+          "origin": [
+            -158527,
+            10,
+            111857
+          ],
+          "turns": 0,
+          "reason": "plot-road",
+          "at": [
+            -158512,
+            10,
+            111857
+          ]
+        },
+        {
+          "owner": "r2:potion-shop:mountain:medium:01",
+          "version": "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
+          "origin": [
+            -158527,
+            10,
+            111857
+          ],
+          "turns": 0,
+          "reason": "plot-plot"
+        }
+      ],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "expandedAccess": {
+      "queueRevision": 1187,
+      "snapshotSha256": "0081b6c6f1be32c36667f257ed740e6d48dd10e479954d9fe8c0bb4b7944a316",
+      "archiveSha256": "79cd2242ea873744214f1f8401bfcd31cb6887922c98b5002829a50f9dcda42f",
+      "geometrySha256": "f51adbf0a5afe5ce97cdd994ad079fb64bcffc97e6bbce9a4113a5acb4eaf2ba",
+      "state": "owner-overlap",
+      "advanced": false,
+      "conflicts": [
+        {
+          "owner": "r2:potion-shop:mountain:medium:01",
+          "version": "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
+          "origin": [
+            -158527,
+            10,
+            111857
+          ],
+          "turns": 0,
+          "reason": "plot-road",
+          "at": [
+            -158512,
+            10,
+            111857
+          ]
+        },
+        {
+          "owner": "r2:potion-shop:mountain:medium:01",
+          "version": "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
+          "origin": [
+            -158527,
+            10,
+            111857
+          ],
+          "turns": 0,
+          "reason": "plot-plot"
+        }
+      ],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "accessColumns": 115,
+    "rootReservationSha256": "3ce6cea6033a20bfa120c5dfb3dd694c5909c6acf234d073bc093b78da0b9c12",
+    "exactSelfReservationOnly": true
+  },
+  "exteriorReviewPending": true,
+  "exteriorReviewReason": "Root reviewed warm/cold clerk, offer, confirmed trade and contextual front; whole-source composition still required for catalog. Existing role passes stock verification; do not replay.",
+  "independentPixelCredit": false,
+  "independentGizmoCredit": false,
+  "historicalReceiptSha256": "9eee36b23c467d1f971f54cbb7b8a1938f3dbb0c7f1598cddcebe1f7f2a18c32",
+  "artifacts": {
+    "access.json": "bc2959762b037e099fbcdd929da8c3827d439a810a31999075c209691b7986db",
+    "actual-job-report.json": "501dec71e981e0a4cd142eabed230754dc4c03ad5e7290f26329aa027fe46c41",
+    "audit.log": "1b24a4b431f071562a7e5c8268272166f23510344fa3579ac3707440b03ca460",
+    "bank.json": "bd428e6aeebe683cc764cddf5a10c89d93843bcf823607ba125004b0538977e1",
+    "browser-receipt.json": "d128514343a37ba3d8fe7ca4974ca97b5f545f84d6650375f0f80e85ae2b8ff2",
+    "cold-audit.json": "e0445eebf96e9e60fbaae72034a6694b032f113a76774470443f835c4c150893",
+    "cold-counter.png": "90185e57aa685012bf05ce2e0e346b9c763688272f28bfcbc09b5df2c29f180b",
+    "confirmed-trade.png": "9799e31bf4951ca6a6c248174329702d15a796c161f11ce6ca31c78e3f447c6d",
+    "contract.json": "770700e87a3619a4db4912afecb12d68d9ab2041653739a0da818e46831f543e",
+    "counter.png": "1785aff2d5c02f69f79f8b646dc0f27cb7347a5e0770160a3ee71030ac5091e9",
+    "front.png": "614c54dbdf57ad361393bcaf4023e579d1251672c1322fa4cf75b31e76da0b2d",
+    "historical-job-ready-receipt.json": "9eee36b23c467d1f971f54cbb7b8a1938f3dbb0c7f1598cddcebe1f7f2a18c32",
+    "ledger.json": "c82b45c3d9db347350e3d244df959c6df3f43fcc8ea0200a7edf778e07a70b5d",
+    "native-pair.json": "045546f1946493e1413d80b4f6ff5d144f3f214505658a07a76667c4476344f5",
+    "native-report.json": "64d8c27db39311b4ba06503c803d8f5b6d6ba3a71002dd80a906167ab8eeff33",
+    "native-run.json": "1620249e3f2b36431bc67ca0b4208330dcd1c74793e10a6446a895f33a06476e",
+    "offer.png": "adc7d6a155ed559d44ef7ce80c66c4b3745f3dfbcbf87241b979536abbf74d1e",
+    "original-source.json": "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
+    "owner-check.json": "e9150b4f0d9206efe54b65d6a8cdb2c3a7b54a2711850e07d596b12185a56c0f",
+    "prior-ledger.json": "25cf0b6510066c6843729e013a7f626963f02e7bac84cb6302cbfcf8f523078c",
+    "prior-workday.json": "790c95d6ef94331439dbe0d780bd8a9602eeb4eb696b454e5df2041ec8fd2ae9",
+    "private-manifest.json": "6e68743dee8b69164fa58452645995c364dff857f5376b739fe07faa595e94ba",
+    "reservation.json": "d7948d5136ab30209330943f48290bfd8f332594dc684ede85b31d5f83ec4a5a",
+    "role.json": "d227f382346659fe5fae83bdcb078836f9cf3af8cf280130d538832815d91397",
+    "workdays.json": "4ff6c3dcdde7e170abf4d9659623c9c984a2137e535b547d867b9a39dafdd480",
+    "current-owner-recheck.json": "937d0bf6060133297b96d4db1b25938988925f01e5190eb4ab5dff6aa7b2831a",
+    "root-reservation-1182.json": "3ce6cea6033a20bfa120c5dfb3dd694c5909c6acf234d073bc093b78da0b9c12"
+  }
+}

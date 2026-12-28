@@ -112,7 +112,9 @@ import { storageForVillageImage } from './village-plot-replay.mjs';
 import { inventoryInspectionFor } from '../../src/civilization/original-inventory-inspection.mjs';
 import { seedSortingFor } from '../../src/civilization/original-seed-sorting.mjs';
 import {freshRegions,confirmFreshSite} from './prestige-fresh-regions.mjs';
+import {openPinnedRetainedShopPoseFilter} from './prestige-shop-route-residency-advisory.mjs';
 const [builder, output, requestedSeed, generator, regionText, ...selection] = process.argv.slice(2);
+const retainedShopOption=selection.find(x=>x.startsWith('--retained-shop-residency='));if(retainedShopOption)selection.splice(selection.indexOf(retainedShopOption),1);
 // A Town bath registered at its own exact version and turn may use the Town hearth probe.
 const registeredTownBaths = Object.values(originalRegionalTownBaths).flat();
 let seedText=requestedSeed;
@@ -902,7 +904,7 @@ for (const canonicalId of ids) {
   const blueprint = mappedWorkshop || producerId === canonicalId ? authoredBlueprint : { ...authoredBlueprint, id: canonicalId };
   const producer = producerId === canonicalId ? {} : { producerId };
   const canAlignRetreat=exactTownLookout?createSourceLookoutRetreatAlignment(blueprint):null;
-  let institution, contract, hearthEntry, homeTemplates, buildingOverlay, moduleCells,general,roofScreen;
+  let institution, contract, hearthEntry, homeTemplates, buildingOverlay, moduleCells,general,roofScreen,retainedShopFilter;if(retainedShopOption)assert(generalSource&&!bakerySource&&!butcherSource,'Retained shop screen requires registered merchant');
   try {
     if (moduleProbe && !isOriginalModuleBlueprint(blueprint)) throw Error('Expected an original Town craft module');
     if (institutionProbe && !isOriginalInstitutionBlueprint(blueprint)) throw Error('Expected an original ' + classification + ' institution');
@@ -914,6 +916,7 @@ for (const canonicalId of ids) {
         butcherSource ? villageButcherPlacement(blueprint,butcherSource,createTradeFixtureContract) : await reviewedGeneralStorePlacement(blueprint,sourceVersion,createTradeFixtureContract(blueprint,{sourceVersion,turns:0,maxFoundationCells:blueprint.voxels.filter(v=>v.kind==='foundation').length*4}),createPlacementContract);assert(contract);
       assert.equal(createHash('sha256').update(JSON.stringify(contract)).digest('hex'),storeBank.source.placementContractSha256);
       assert.deepEqual([site.biome,storeBank.site.biome],[generalSource.biome,generalSource.biome]);
+      if(retainedShopOption){assert(!bakerySource&&!butcherSource);retainedShopFilter=await openPinnedRetainedShopPoseFilter({option:retainedShopOption.slice('--retained-shop-residency='.length),blueprint,sourceVersion,contract,destinationSeed:seed});}
     } else if (scopedService) {
       const binding = inn || scopedService.workday?.nativeBinding;
       const verified = brassfan ? scopedService.reception?.verifiedMovementTicks?.length === 2 &&
@@ -1281,6 +1284,7 @@ for (const canonicalId of ids) {
         if (seenPlots.has(key)) return 'already-tested-pose';
         seenPlots.add(key);
         if (priorRefusals.has(key)) return 'retained-public-approach-refusal';
+        if(retainedShopOption){assert(retainedShopFilter);const refusal=retainedShopFilter(candidate.plan);if(refusal){console.log(JSON.stringify({retainedShopRefusal:refusal,planOrigin:candidate.plan.origin}));return refusal.reason;}}
         if(unsuitableSeat(candidate))return 'shop-route-window';
         if (overRoofStage(candidate)) return 'ground-roof-instance-staging';
         const budget = upper?.beforeMount(candidate,world);
@@ -1508,6 +1512,7 @@ for (const canonicalId of ids) {
         const pose={origin:[x0,selection.baseY,z0],turns},held=promising.length;
         // Repeat the negative preflight at the real selected base before any
         // brush/tree probes. Do not replace the mounted-seat rejection below.
+        const retainedRefusal=retainedShopFilter?.(pose);if(retainedShopOption)assert(retainedShopFilter);if(retainedRefusal){institutionHillRefusals.push({pose,reason:retainedRefusal.reason,routeRefusal:retainedRefusal});continue;}
         const routeRefusal=hillShopScreen?.(pose);
         if(routeRefusal){
           firstSeatRefusal??={origin:pose.origin,turns:pose.turns,...routeRefusal};seatRefusals++;
@@ -1561,7 +1566,8 @@ for (const canonicalId of ids) {
           screenFoundation:(a,c,t)=>a===x&&c===z&&t===turns?undefined:'different-hill-pose',
           acceptPlacement(candidate){
             if(JSON.stringify(candidate.plan.origin)!==JSON.stringify(pose.origin))return 'changed-hill-base';
-            if(unsuitableSeat(candidate))return 'shop-route-window';
+            if(retainedShopOption){assert(retainedShopFilter);const refusal=retainedShopFilter(candidate.plan);if(refusal){console.log(JSON.stringify({retainedShopRefusal:refusal,planOrigin:candidate.plan.origin}));return refusal.reason;}}
+        if(unsuitableSeat(candidate))return 'shop-route-window';
             if (overRoofStage(candidate)) return 'ground-roof-instance-staging';
             const budget = upper?.beforeMount(candidate,proof.view,parcel,proof.rows.institutionGrade?.courses);
             if (budget) return budget;
@@ -1596,7 +1602,8 @@ for (const canonicalId of ids) {
         if(retainedMerchantHill){assert.deepEqual(pose.origin,retainedMerchantHill.origin);assert.deepEqual(merchantHillMeasurement,retainedMerchantHill.measurement);}
         if(exactVillageGatehouse||process.env.MW_INSTITUTION_ROAD_TRACE==="1")console.log(JSON.stringify({gatehouseApproaches:inspectExactTradePlotApproaches(proof.view,site,contract,pose,{isReserved:outsideSearch,onApproachRefusal:row=>console.log(JSON.stringify({gatehouseApproachRefusal:row,pose}))})}));
         const scan=scanHearthPlot(proof.view,site,contract,planBuildingPlacement,classification,{centers:[[surveySite.center[0],selection.baseY,surveySite.center[2]]],radius:1,stride:1,tradeApproach:true,isReserved:outsideSearch,screenPose:screenMaterialBudget,screenFoundation:(a,b,t)=>a===x&&b===z&&t===0?undefined:'different-merchant-hill-pose',acceptPlacement(candidate){if(JSON.stringify(candidate.plan.origin)!==JSON.stringify(pose.origin))return 'different-merchant-hill-height';
-          if(unsuitableSeat(candidate))return 'shop-route-window';
+          if(retainedShopOption){assert(retainedShopFilter);const refusal=retainedShopFilter(candidate.plan);if(refusal){console.log(JSON.stringify({retainedShopRefusal:refusal,planOrigin:candidate.plan.origin}));return refusal.reason;}}
+        if(unsuitableSeat(candidate))return 'shop-route-window';
           promising.push(candidate);hillProofs.set(candidate,{proof:proof.proof,current,dimensions:contract.dimensions,merchant:true,merchantGrade:proof.rows.merchantGrade});return true;}});
         let step;do{step=scan.next();}while(!step.done&&current());
         if(!promising.length)institutionHillRefusals.push({pose,selection,reason:'no-projected-merchant-native-fit',refusals:step.done?step.value.refusals:null});
@@ -1607,6 +1614,7 @@ for (const canonicalId of ids) {
   // A Town bank probe takes only its first legal lot into the independent cold replay.
   for (const candidate of townBankProbe ? promising.slice(0, 1) : promising) {
     const { plan } = candidate;let capturedMerchantPlacement;
+    if(retainedShopOption){assert(retainedShopFilter);const refused=retainedShopFilter(plan);if(refused){mountedRefusals.push({origin:plan.origin,turns:plan.turns,reason:refused.reason,retainedShopRefusal:refused,beforeMount:true});continue;}}
     if (institutionProbe && blueprint.type === 'embassy') console.log(JSON.stringify({embassyLot:plan.origin,elapsed:Math.round(performance.now())}));
     if (townBankProbe || bank?.paths) {
       const projected = hillProofs.get(candidate);

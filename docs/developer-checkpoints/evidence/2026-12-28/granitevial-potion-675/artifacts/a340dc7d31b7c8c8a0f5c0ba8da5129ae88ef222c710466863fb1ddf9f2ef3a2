@@ -1,0 +1,100 @@
+{
+  "head": "960e5cf93cde7a13257cd38f66631cf9560a798a",
+  "revision": 1378,
+  "rootPath": "D:/Mythwrought-Local-Workforce-DOT/root-granitevial-A-reservation1378.json",
+  "rootSha256": "93d540cc24e6580e598ad2240486b744b3b06fece9ca9f99201ebed511a3d778",
+  "paths": {
+    "queue": "C:/Users/Hunter/Documents/Codex/Mythwrought-Catalog-Queue.json",
+    "claims": "D:/Mythwrought-Local-Workforce-DOT/mythwrought-claims-rev1378.json",
+    "owners": "D:/Mythwrought-Local-Workforce-DOT/owner-pairs-rev1378.json",
+    "projection": "C:/Users/Hunter/Documents/Codex/Mythwrought-Catalogable-Pool.json"
+  },
+  "pins": {
+    "queue": "5f05cc07d2025331c8e5c594c9564859e6e5a31c6a1fb7875890a1f28f2262b4",
+    "claims": "edf199db63632d1299fcba60a155800300fb796b375ea6d739c48b338438dc8c",
+    "owners": "384652ad3f06360d2fd7a242ee08a14b9486faf7b55e01d17963d138ce5c119f",
+    "projection": "d1a020e0b3c0a7bea2a3062984f3a11909f63c7a9ea36915273291771254e537"
+  },
+  "AProof": "D:/MW-Next-q1326/granitevial-current-role-owner-structure1376.json",
+  "AProofSha256": "7d692b2b826afd4559f67d1afe52be313cb97ffd681360a30a1140e01016991f",
+  "camera": "r2:potion-shop:mountain:medium:01",
+  "cameraSha256": "2b04239cd6a07aae2dbfd09782a12818df0340efc47a3e79f09ed465ebd205d0",
+  "identitySha256": "6720013e0ca8557952249540edce473fb355b1727dab30f1d455766f59b995a5",
+  "descriptorSha256": "65e0683fb8e538552ef01970e4f8e4588063e425a4b6d8c81cd096d19a7ae9d6",
+  "dispatchSha256": "c63024bf5d3aeb5cbe58a2aadd4bed2c01b6c7b536bf67fbe5068403477fb40c",
+  "helperPins": {
+    "tools/civilization/retained-shop-visual-only.mjs": "8b2f6c93e7ea95c39f9465aa5024325d0e64529a82fb121ab33a795a8e934087",
+    "tools/civilization/shop-warm-exterior-plan.mjs": "e1c1c53986bc878a67d55d81f949411857cb03b6d0a7fe448e51d298d8587961",
+    "tests/helpers/aetherwilds-stock-walk.mjs": "294840f67e0583eef28841285b86124d9cb9f9d057a707312093ab40c3e7dfec",
+    "tests/helpers/civ-qualification-owned-canvas-mode.mjs": "08e2d363f1e892699910aa7932a505069d5b88c0cc60afeb530c570bab2b5750",
+    "tests/helpers/civ-shop-owned-canvas-readiness.mjs": "8cc18962c97d92fb5b8615c78c01d5475c2f8daf8a9fd2077ee69df230f38203",
+    "tests/helpers/civ-owned-canvas-raster.mjs": "e30b3083349aed87ecb2e5b27c9a979672d7e91b69e128ad0bc2220019f86f38",
+    "tests/civ-reviewed-general-store-retained-visual-only.mjs": "6163123f76557cf17110a04b84d7c9849787008efb365997f8524575a40a8f39"
+  },
+  "args": [
+    "2fce82011749319555bbf6e0887ec1fafa8251b4996495f315a655655f57406e",
+    "C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/docs/developer-checkpoints/evidence/2026-12-27/business-pool02-granitevial-craggrove-verified/native-pair.json",
+    "C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/docs/developer-checkpoints/evidence/2026-12-27/business-pool02-granitevial-craggrove-verified/native-report.json",
+    "D:/MW-GRANITEVIAL-A1378-commit/visual-A",
+    "--exterior-plan=D:/MW-GRANITEVIAL-A1378-commit/camera.json",
+    "--exact-identity=D:/MW-GRANITEVIAL-A1378-commit/identity.json#6720013e0ca8557952249540edce473fb355b1727dab30f1d455766f59b995a5",
+    "--retained-visual=D:/MW-GRANITEVIAL-A1378-commit/visual-descriptor.json#65e0683fb8e538552ef01970e4f8e4588063e425a4b6d8c81cd096d19a7ae9d6"
+  ],
+  "authorized": false,
+  "review": {
+    "queueRevision": 1378,
+    "snapshotSha256": "edf199db63632d1299fcba60a155800300fb796b375ea6d739c48b338438dc8c",
+    "archiveSha256": "384652ad3f06360d2fd7a242ee08a14b9486faf7b55e01d17963d138ce5c119f",
+    "geometrySha256": "bf71ef20b1ce8af8e99c1aa410757d9dbda930518d9f3bffd2535bbc266d3041",
+    "state": "owner-overlap",
+    "advanced": false,
+    "conflicts": [
+      {
+        "owner": "r2:potion-shop:mountain:medium:01",
+        "version": "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
+        "origin": [
+          -158527,
+          10,
+          111857
+        ],
+        "turns": 0,
+        "pairSha256": "045546f1946493e1413d80b4f6ff5d144f3f214505658a07a76667c4476344f5",
+        "reason": "plot-road",
+        "at": [
+          -158512,
+          10,
+          111857
+        ]
+      },
+      {
+        "owner": "r2:potion-shop:mountain:medium:01",
+        "version": "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
+        "origin": [
+          -158527,
+          10,
+          111857
+        ],
+        "turns": 0,
+        "pairSha256": "045546f1946493e1413d80b4f6ff5d144f3f214505658a07a76667c4476344f5",
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "foreign": {
+    "queueRevision": 1378,
+    "snapshotSha256": "4e4eb88ab6ec6bbfb1aa640918eab88b1915b2bbd80d46e66b677d04158e8780",
+    "archiveSha256": "40a7c955a0d8c88e43142a104f50eb4e6d41b1e88ca90c4167af5283ad79df43",
+    "geometrySha256": "bf71ef20b1ce8af8e99c1aa410757d9dbda930518d9f3bffd2535bbc266d3041",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  }
+}

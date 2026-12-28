@@ -1,0 +1,75 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1378,
+    "snapshotSha256": "edf199db63632d1299fcba60a155800300fb796b375ea6d739c48b338438dc8c",
+    "archiveSha256": "384652ad3f06360d2fd7a242ee08a14b9486faf7b55e01d17963d138ce5c119f"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27051,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27051:-1:0",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      -384,
+      13,
+      264
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 16,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1,
+      400,
+      401,
+      502,
+      503,
+      504,
+      505
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 90,
+  "terrainCenter": [
+    -412,
+    244
+  ],
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:potion-shop:mountain:medium:01",
+      "sourceVersion": "2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b",
+      "role": "commerce",
+      "state": "exception",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [
+        {
+          "origin": [
+            -440,
+            15,
+            213
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Ordinary theater hill source changed",
+          "stack": "Error: Ordinary theater hill source changed\n    at place (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:803:25)\n    at saveNative (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:867:5)\n    at stageExpanded (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/src/civilization/settlement-materializer.mjs:1019:5)\n    at async file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/audit-original-city-service-terrain.mjs:1647:21"
+        }
+      ]
+    }
+  ],
+  "worldMilliseconds": 4069,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 17686
+}
