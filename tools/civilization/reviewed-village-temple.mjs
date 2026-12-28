@@ -7,6 +7,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { divinity } from '../../src/age-of-divinity/covenants.mjs';
+import {strictTempleSource,verifyStrictTempleVisual} from './reviewed-temple-strict-visual.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { villageTempleForPlot } from '../../src/civilization/settlement-temple.mjs';
 import { compileVillageTempleRoutes,verifyFastTempleRoute } from './village-temple-fast-route.mjs';
@@ -105,8 +106,9 @@ export async function verifyReviewedVillageTemple({ entry, prefab, sites, artifa
     assert.deepEqual([scope.classification, scope.biome, scope.placementAuthority, scope.servicePath], ['village', entry.biome, 'ordinary', 'ordinary']);
     assert.deepEqual(['bearing', 'road', 'gameplay', 'settingsSave', 'offlineRecovery'].map(check => evidence[check].artifactSha256),
       [files.pair, files.pair, files.report, files.report, files.report]);
-    pins.push(files.report, files.pair);
+    pins.push(files.report, files.pair); if(entry.canonicalId===strictTempleSource)pins.push(...await verifyStrictTempleVisual({blueprint,contract,seen,pair:JSON.parse(pair),native:JSON.parse(summary),files,read,images}));
   }
+  if(entry.canonicalId===strictTempleSource){const shared=['directReview','rootReservation'].map(k=>artifacts[0][k]);for(const k of ['directReview','rootReservation'])assert.equal(artifacts[0][k],artifacts[1][k]);assert.equal(new Set(pins.filter(p=>!shared.includes(p))).size,pins.length-4,'Duplicate strict site artifact');return [...new Set(pins)];}
   assert.equal(new Set(pins).size, pins.length, 'The same visit was handed in twice');
   return pins;
 }

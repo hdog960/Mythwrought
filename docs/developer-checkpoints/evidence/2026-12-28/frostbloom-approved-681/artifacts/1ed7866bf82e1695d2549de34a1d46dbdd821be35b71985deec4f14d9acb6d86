@@ -1,0 +1,878 @@
+{
+  "schema": "dot.frostbloom-mounted-descriptor-and-native-lot-preflight.v1",
+  "head": "55ef844e8ced50c9971c27dc07b1f6f3154f2922",
+  "revision": 1399,
+  "pins": [
+    "40c068ed95a22185043a24f2bd6b7fd408caa7bc0758424681bc107df0686878",
+    "1723186e2ae0b05dd7553a6b3257d7ad8c09f6c856f04d62ff3e1f3c4a48e5d0",
+    "baeb3c1b98d3153a2b2efa220c46336072f29ce302013584ded13b992090057e",
+    "f75d8b7811776d68114d7864b90146a0dc1706628a167f37ec0b7e038924967b"
+  ],
+  "source": {
+    "canonicalId": "r2:temple:snow:small:03",
+    "sourceVersion": "ad537f55370b499a05939c7f667ed8849d2a21f74d2f0758e5fbe337b6d28d1b",
+    "placementContractSha256": "b2ff4bfa3d1e5f286f11fdab65d6186056516daadbad22372e612484b439e83c",
+    "turns": 0
+  },
+  "advisorySha256": "21f7a5b08a88ac15104940247674e952d1eda3ff9a2346de065c2da630741ddd",
+  "results": [
+    {
+      "seed": 1417612859,
+      "donorSha256": "175e7f012831263412206c0a48e6cdcc64cb102fd24905ef92ef7d96da58f479",
+      "before": {
+        "base": [
+          "{\"schema\":1,\"seed\":1417612859,\"edits\":[]}",
+          "{\"version\":1,\"seed\":1417612859,\"checksum\":\"5152478f\",\"raw\":\"{\\\"schema\\\":1,\\\"seed\\\":1417612859,\\\"edits\\\":[]}\"}",
+          null
+        ],
+        "profile": [
+          "{\"version\":1,\"checksum\":\"a8e2c742\",\"raw\":\"{\\\"kind\\\":\\\"mythwrought-generation-profile\\\",\\\"version\\\":1,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"seed\\\":1417612859}\"}",
+          "{\"version\":1,\"checksum\":\"a8e2c742\",\"raw\":\"{\\\"kind\\\":\\\"mythwrought-generation-profile\\\",\\\"version\\\":1,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"seed\\\":1417612859}\"}"
+        ],
+        "pack2": [
+          null,
+          null,
+          null
+        ],
+        "manual14": [
+          null,
+          null
+        ],
+        "pack5": [
+          null,
+          null,
+          null
+        ],
+        "pack3": [
+          null,
+          null
+        ]
+      },
+      "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+      "rows": [
+        {
+          "region": [
+            6,
+            9
+          ],
+          "primary": {
+            "site": {
+              "id": "civ:surface-v1:1417612859:6:9",
+              "classification": "village",
+              "biome": "snow",
+              "center": [
+                4926,
+                11,
+                7256
+              ],
+              "radius": 16,
+              "minY": 8,
+              "maxY": 13,
+              "bearingSamples": 22,
+              "surfaceMaterials": [
+                272,
+                276,
+                279
+              ],
+              "waterSamples": 0
+            },
+            "refusal": null
+          },
+          "stock": {
+            "id": "civ:surface-v1:1417612859:6:9",
+            "classification": "village",
+            "biome": "snow",
+            "center": [
+              4926,
+              11,
+              7256
+            ],
+            "radius": 16,
+            "minY": 8,
+            "maxY": 13,
+            "bearingSamples": 22,
+            "surfaceMaterials": [
+              272,
+              276,
+              279
+            ],
+            "waterSamples": 0
+          },
+          "refusal": null,
+          "rank": {
+            "seed": 1417612859,
+            "site": "civ:surface-v1:1417612859:6:9",
+            "center": [
+              4926,
+              7256
+            ],
+            "reach": 56,
+            "reservationsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "tables": 1,
+            "results": [
+              {
+                "canonicalId": "r2:temple:snow:small:03",
+                "sourceVersion": "ad537f55370b499a05939c7f667ed8849d2a21f74d2f0758e5fbe337b6d28d1b",
+                "placementSha256": "b2ff4bfa3d1e5f286f11fdab65d6186056516daadbad22372e612484b439e83c",
+                "poses": [
+                  {
+                    "center": [
+                      4942,
+                      12,
+                      7285
+                    ],
+                    "turns": 0,
+                    "road": 4,
+                    "work": 1642,
+                    "origin": [
+                      4925,
+                      12,
+                      7267
+                    ],
+                    "offset": [
+                      13,
+                      3
+                    ]
+                  },
+                  {
+                    "center": [
+                      4895,
+                      10,
+                      7232
+                    ],
+                    "turns": 0,
+                    "road": 6,
+                    "work": 769,
+                    "origin": [
+                      4878,
+                      9,
+                      7214
+                    ],
+                    "offset": [
+                      14,
+                      14
+                    ]
+                  },
+                  {
+                    "center": [
+                      4931,
+                      11,
+                      7272
+                    ],
+                    "turns": 0,
+                    "road": 6,
+                    "work": 835,
+                    "origin": [
+                      4914,
+                      12,
+                      7254
+                    ],
+                    "offset": [
+                      2,
+                      6
+                    ]
+                  },
+                  {
+                    "center": [
+                      4956,
+                      13,
+                      7279
+                    ],
+                    "turns": 0,
+                    "road": 6,
+                    "work": 1221,
+                    "origin": [
+                      4939,
+                      11,
+                      7261
+                    ],
+                    "offset": [
+                      11,
+                      13
+                    ]
+                  },
+                  {
+                    "center": [
+                      4908,
+                      10,
+                      7277
+                    ],
+                    "turns": 0,
+                    "road": 6,
+                    "work": 1704,
+                    "origin": [
+                      4891,
+                      10,
+                      7259
+                    ],
+                    "offset": [
+                      11,
+                      11
+                    ]
+                  },
+                  {
+                    "center": [
+                      4930,
+                      12,
+                      7284
+                    ],
+                    "turns": 0,
+                    "road": 8,
+                    "work": 1798,
+                    "origin": [
+                      4913,
+                      11,
+                      7266
+                    ],
+                    "offset": [
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "center": [
+                      4944,
+                      14,
+                      7273
+                    ],
+                    "turns": 0,
+                    "road": 11,
+                    "work": 1271,
+                    "origin": [
+                      4927,
+                      12,
+                      7255
+                    ],
+                    "offset": [
+                      15,
+                      7
+                    ]
+                  },
+                  {
+                    "center": [
+                      4913,
+                      8,
+                      7292
+                    ],
+                    "turns": 0,
+                    "road": 26,
+                    "work": 2337,
+                    "origin": [
+                      4896,
+                      8,
+                      7274
+                    ],
+                    "offset": [
+                      0,
+                      10
+                    ]
+                  }
+                ],
+                "refusals": {
+                  "landmark": 3778,
+                  "reservedOrWet": 0,
+                  "bearing": 176,
+                  "road": 86,
+                  "owned": 0
+                },
+                "candidates": 1584,
+                "ownerObservation": {
+                  "queueRevision": 1399,
+                  "snapshotSha256": "1723186e2ae0b05dd7553a6b3257d7ad8c09f6c856f04d62ff3e1f3c4a48e5d0",
+                  "archiveSha256": "baeb3c1b98d3153a2b2efa220c46336072f29ce302013584ded13b992090057e"
+                }
+              }
+            ],
+            "grantsPlacementAuthority": false
+          },
+          "poses": [
+            {
+              "center": [
+                4942,
+                12,
+                7285
+              ],
+              "turns": 0,
+              "road": 4,
+              "work": 1642,
+              "origin": [
+                4925,
+                12,
+                7267
+              ],
+              "offset": [
+                13,
+                3
+              ]
+            },
+            {
+              "center": [
+                4895,
+                10,
+                7232
+              ],
+              "turns": 0,
+              "road": 6,
+              "work": 769,
+              "origin": [
+                4878,
+                9,
+                7214
+              ],
+              "offset": [
+                14,
+                14
+              ]
+            },
+            {
+              "center": [
+                4931,
+                11,
+                7272
+              ],
+              "turns": 0,
+              "road": 6,
+              "work": 835,
+              "origin": [
+                4914,
+                12,
+                7254
+              ],
+              "offset": [
+                2,
+                6
+              ]
+            },
+            {
+              "center": [
+                4956,
+                13,
+                7279
+              ],
+              "turns": 0,
+              "road": 6,
+              "work": 1221,
+              "origin": [
+                4939,
+                11,
+                7261
+              ],
+              "offset": [
+                11,
+                13
+              ]
+            },
+            {
+              "center": [
+                4908,
+                10,
+                7277
+              ],
+              "turns": 0,
+              "road": 6,
+              "work": 1704,
+              "origin": [
+                4891,
+                10,
+                7259
+              ],
+              "offset": [
+                11,
+                11
+              ]
+            },
+            {
+              "center": [
+                4930,
+                12,
+                7284
+              ],
+              "turns": 0,
+              "road": 8,
+              "work": 1798,
+              "origin": [
+                4913,
+                11,
+                7266
+              ],
+              "offset": [
+                1,
+                2
+              ]
+            },
+            {
+              "center": [
+                4944,
+                14,
+                7273
+              ],
+              "turns": 0,
+              "road": 11,
+              "work": 1271,
+              "origin": [
+                4927,
+                12,
+                7255
+              ],
+              "offset": [
+                15,
+                7
+              ]
+            },
+            {
+              "center": [
+                4913,
+                8,
+                7292
+              ],
+              "turns": 0,
+              "road": 26,
+              "work": 2337,
+              "origin": [
+                4896,
+                8,
+                7274
+              ],
+              "offset": [
+                0,
+                10
+              ]
+            }
+          ],
+          "elapsedMs": 1748.3826,
+          "eligibleForNative": true
+        }
+      ]
+    },
+    {
+      "seed": 1775983142,
+      "donorSha256": "7d9cd56d3e40c606a2142f5bf90966a4673e58bb40936bb62de043cee744de15",
+      "before": {
+        "base": [
+          "{\"schema\":1,\"seed\":1775983142,\"edits\":[]}",
+          "{\"version\":1,\"seed\":1775983142,\"checksum\":\"f5972bc0\",\"raw\":\"{\\\"schema\\\":1,\\\"seed\\\":1775983142,\\\"edits\\\":[]}\"}",
+          null
+        ],
+        "profile": [
+          "{\"version\":1,\"checksum\":\"ebf10197\",\"raw\":\"{\\\"kind\\\":\\\"mythwrought-generation-profile\\\",\\\"version\\\":1,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"seed\\\":1775983142}\"}",
+          "{\"version\":1,\"checksum\":\"ebf10197\",\"raw\":\"{\\\"kind\\\":\\\"mythwrought-generation-profile\\\",\\\"version\\\":1,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"seed\\\":1775983142}\"}"
+        ],
+        "pack2": [
+          null,
+          null,
+          null
+        ],
+        "manual14": [
+          null,
+          null
+        ],
+        "pack5": [
+          null,
+          null,
+          null
+        ],
+        "pack3": [
+          null,
+          null
+        ]
+      },
+      "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+      "rows": [
+        {
+          "region": [
+            -3,
+            9
+          ],
+          "primary": {
+            "site": {
+              "id": "civ:surface-v1:1775983142:-3:9",
+              "classification": "village",
+              "biome": "snow",
+              "center": [
+                -1873,
+                9,
+                7207
+              ],
+              "radius": 16,
+              "minY": 5,
+              "maxY": 9,
+              "bearingSamples": 24,
+              "surfaceMaterials": [
+                3,
+                272
+              ],
+              "waterSamples": 0
+            },
+            "refusal": null
+          },
+          "stock": {
+            "id": "civ:surface-v1:1775983142:-3:9",
+            "classification": "village",
+            "biome": "snow",
+            "center": [
+              -1873,
+              9,
+              7207
+            ],
+            "radius": 16,
+            "minY": 5,
+            "maxY": 9,
+            "bearingSamples": 24,
+            "surfaceMaterials": [
+              3,
+              272
+            ],
+            "waterSamples": 0
+          },
+          "refusal": null,
+          "rank": {
+            "seed": 1775983142,
+            "site": "civ:surface-v1:1775983142:-3:9",
+            "center": [
+              -1873,
+              7207
+            ],
+            "reach": 56,
+            "reservationsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "tables": 1,
+            "results": [
+              {
+                "canonicalId": "r2:temple:snow:small:03",
+                "sourceVersion": "ad537f55370b499a05939c7f667ed8849d2a21f74d2f0758e5fbe337b6d28d1b",
+                "placementSha256": "b2ff4bfa3d1e5f286f11fdab65d6186056516daadbad22372e612484b439e83c",
+                "poses": [
+                  {
+                    "center": [
+                      -1853,
+                      8,
+                      7201
+                    ],
+                    "turns": 0,
+                    "road": 4,
+                    "work": 525,
+                    "origin": [
+                      -1870,
+                      9,
+                      7183
+                    ],
+                    "offset": [
+                      2,
+                      15
+                    ]
+                  },
+                  {
+                    "center": [
+                      -1854,
+                      9,
+                      7218
+                    ],
+                    "turns": 0,
+                    "road": 4,
+                    "work": 811,
+                    "origin": [
+                      -1871,
+                      9,
+                      7200
+                    ],
+                    "offset": [
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "center": [
+                      -1902,
+                      10,
+                      7235
+                    ],
+                    "turns": 0,
+                    "road": 4,
+                    "work": 1068,
+                    "origin": [
+                      -1919,
+                      10,
+                      7217
+                    ],
+                    "offset": [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "center": [
+                      -1891,
+                      9,
+                      7184
+                    ],
+                    "turns": 0,
+                    "road": 4,
+                    "work": 1084,
+                    "origin": [
+                      -1908,
+                      9,
+                      7166
+                    ],
+                    "offset": [
+                      12,
+                      14
+                    ]
+                  },
+                  {
+                    "center": [
+                      -1900,
+                      10,
+                      7200
+                    ],
+                    "turns": 0,
+                    "road": 4,
+                    "work": 1248,
+                    "origin": [
+                      -1917,
+                      9,
+                      7182
+                    ],
+                    "offset": [
+                      3,
+                      14
+                    ]
+                  },
+                  {
+                    "center": [
+                      -1855,
+                      7,
+                      7233
+                    ],
+                    "turns": 0,
+                    "road": 6,
+                    "work": 790,
+                    "origin": [
+                      -1872,
+                      8,
+                      7215
+                    ],
+                    "offset": [
+                      0,
+                      15
+                    ]
+                  },
+                  {
+                    "center": [
+                      -1903,
+                      10,
+                      7216
+                    ],
+                    "turns": 0,
+                    "road": 6,
+                    "work": 1103,
+                    "origin": [
+                      -1920,
+                      10,
+                      7198
+                    ],
+                    "offset": [
+                      0,
+                      14
+                    ]
+                  },
+                  {
+                    "center": [
+                      -1887,
+                      10,
+                      7233
+                    ],
+                    "turns": 0,
+                    "road": 10,
+                    "work": 1350,
+                    "origin": [
+                      -1904,
+                      10,
+                      7215
+                    ],
+                    "offset": [
+                      0,
+                      15
+                    ]
+                  }
+                ],
+                "refusals": {
+                  "landmark": 1314,
+                  "reservedOrWet": 0,
+                  "bearing": 2794,
+                  "road": 41,
+                  "owned": 0
+                },
+                "candidates": 1475,
+                "ownerObservation": {
+                  "queueRevision": 1399,
+                  "snapshotSha256": "1723186e2ae0b05dd7553a6b3257d7ad8c09f6c856f04d62ff3e1f3c4a48e5d0",
+                  "archiveSha256": "baeb3c1b98d3153a2b2efa220c46336072f29ce302013584ded13b992090057e"
+                }
+              }
+            ],
+            "grantsPlacementAuthority": false
+          },
+          "poses": [
+            {
+              "center": [
+                -1853,
+                8,
+                7201
+              ],
+              "turns": 0,
+              "road": 4,
+              "work": 525,
+              "origin": [
+                -1870,
+                9,
+                7183
+              ],
+              "offset": [
+                2,
+                15
+              ]
+            },
+            {
+              "center": [
+                -1854,
+                9,
+                7218
+              ],
+              "turns": 0,
+              "road": 4,
+              "work": 811,
+              "origin": [
+                -1871,
+                9,
+                7200
+              ],
+              "offset": [
+                1,
+                0
+              ]
+            },
+            {
+              "center": [
+                -1902,
+                10,
+                7235
+              ],
+              "turns": 0,
+              "road": 4,
+              "work": 1068,
+              "origin": [
+                -1919,
+                10,
+                7217
+              ],
+              "offset": [
+                1,
+                1
+              ]
+            },
+            {
+              "center": [
+                -1891,
+                9,
+                7184
+              ],
+              "turns": 0,
+              "road": 4,
+              "work": 1084,
+              "origin": [
+                -1908,
+                9,
+                7166
+              ],
+              "offset": [
+                12,
+                14
+              ]
+            },
+            {
+              "center": [
+                -1900,
+                10,
+                7200
+              ],
+              "turns": 0,
+              "road": 4,
+              "work": 1248,
+              "origin": [
+                -1917,
+                9,
+                7182
+              ],
+              "offset": [
+                3,
+                14
+              ]
+            },
+            {
+              "center": [
+                -1855,
+                7,
+                7233
+              ],
+              "turns": 0,
+              "road": 6,
+              "work": 790,
+              "origin": [
+                -1872,
+                8,
+                7215
+              ],
+              "offset": [
+                0,
+                15
+              ]
+            },
+            {
+              "center": [
+                -1903,
+                10,
+                7216
+              ],
+              "turns": 0,
+              "road": 6,
+              "work": 1103,
+              "origin": [
+                -1920,
+                10,
+                7198
+              ],
+              "offset": [
+                0,
+                14
+              ]
+            },
+            {
+              "center": [
+                -1887,
+                10,
+                7233
+              ],
+              "turns": 0,
+              "road": 10,
+              "work": 1350,
+              "origin": [
+                -1904,
+                10,
+                7215
+              ],
+              "offset": [
+                0,
+                15
+              ]
+            }
+          ],
+          "elapsedMs": 2046.9184999999998,
+          "eligibleForNative": true
+        }
+      ]
+    }
+  ],
+  "elapsedMs": 12297.0079,
+  "authority": false,
+  "placement": false,
+  "saveUnchanged": true
+}

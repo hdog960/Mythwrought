@@ -1,0 +1,33 @@
+{
+  "ready": true,
+  "seed": 1775983142,
+  "revision": 1402,
+  "stageMapSha256": "9cc8ba2c9a2996b6b83db03971e33acaeb032dd4de6bde4b438e7a668f4774d4",
+  "rootReceipt": "22e65d4faa973ecd54671943779dee62dc045b620ac168afe1e1e4c9526ff24f",
+  "source": {
+    "canonicalId": "r2:temple:snow:small:03",
+    "sourceVersion": "ad537f55370b499a05939c7f667ed8849d2a21f74d2f0758e5fbe337b6d28d1b",
+    "placementContractSha256": "b2ff4bfa3d1e5f286f11fdab65d6186056516daadbad22372e612484b439e83c",
+    "turns": 0
+  },
+  "requestSha256": "571236aefc4a6eb88ca69ef63c689ae2f63cc8058a000048ee52ccb466848850",
+  "descriptorSha256": "94428d30f1bab49717b6e21f1ca9b63805fd36190452e24ae7f10bced59ce2b5",
+  "runnerPin": "b050cbf0870a0c2d4c7a2ee67be545e39fb35996caf283a2df1a1da4725ca8f4",
+  "workerPin": "9697cc7e997fdbb2c0821cacabb85d79d1f0e810f94fc088fe06932629635c79",
+  "cmd": [
+    "tools/civilization/prepare-initial-prestige.mjs",
+    "--deadline-ms=90000",
+    "D:/MW-FROSTBLOOM-SANCTUARY-q1397/bound-1775983142-1399.json",
+    "571236aefc4a6eb88ca69ef63c689ae2f63cc8058a000048ee52ccb466848850",
+    "D:/MW-FROSTBLOOM-SANCTUARY-q1397/native-1775983142-1402-ownerfix",
+    "--pending-theater",
+    "D:/Mythwrought-Builder-Pinned-Theater-DotReview",
+    "--queue-revision=1402",
+    "--owner-snapshot=D:/Mythwrought-Local-Workforce-DOT/mythwrought-claims-rev1402.json",
+    "--owner-sha256=f9257d4a728d6282cc9d800fcea9fa47cc37f6aa9606997cf3ae015b141820e4",
+    "--owner-pairs=D:/Mythwrought-Local-Workforce-DOT/owner-pairs-rev1402.json",
+    "--owner-pairs-sha256=ce71858f27d56b3a6ccfdc39cc24996099ecba4090b8afc79b401cf54b1cc96e"
+  ],
+  "out": "D:/MW-FROSTBLOOM-SANCTUARY-q1397/native-1775983142-1402-ownerfix",
+  "authority": false
+}

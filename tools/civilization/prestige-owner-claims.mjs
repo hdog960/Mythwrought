@@ -367,6 +367,18 @@ export function readPinnedOwnerFile(path,sha256){
 }
 
 // Consume only the dedicated options. A partial opt-in must fail closed.
+/** Resolve only the exact current descriptor-only reservation, never an
+ * unknown/historical hint, never another same-name source or real geometry. */
+export function exactOrdinaryDescriptorReservation(snapshot,archive,{source,site,seed,requestSha256,descriptorSha256,dimensions}){
+ assert(pin(requestSha256)&&pin(descriptorSha256)&&pin(source.sourceVersion)&&Array.isArray(dimensions));
+ const region=site.id.split(':').slice(-2).map(Number);assert.deepEqual(site.id,'civ:surface-v1:'+seed+':'+region.join(':'));
+ const matches=x=>x.seed===seed&&(String(x.region)===String(region)||x.site===site.id);
+ const rows=snapshot.reservations.filter(matches);
+ if(rows.length!==1||snapshot.claims.some(matches)||snapshot.unknown.some(matches)||archive.some(matches))return null;
+ const x=rows[0];
+ if(x.owner!==source.canonicalId||x.candidate!==source.canonicalId||x.version!==source.sourceVersion||x.site!==site.id||x.requestSha256!==requestSha256||x.descriptorSha256!==descriptorSha256||x.origin!==null||x.turns!==null||!Array.isArray(x.road)||x.road.length||x.stage!=='reserved exact mounted descriptor; no lot yet'||JSON.stringify(x.dimensions)!==JSON.stringify(dimensions)||!Number.isSafeInteger(x.reservationRevision)||x.reservationRevision>snapshot.queueRevision)return null;
+ return Object.freeze({owner:x.owner,version:x.version,seed:x.seed,site:x.site,requestSha256:x.requestSha256,descriptorSha256:x.descriptorSha256,reservationRevision:x.reservationRevision,grantsPlacementAuthority:false});
+}
 export function ownerFileOptions(args){
   const keys=['queue-revision','owner-snapshot','owner-sha256','owner-pairs','owner-pairs-sha256'];
   const values={};
@@ -390,7 +402,7 @@ export function ownerFileOptions(args){
     return {ownerSnapshot:snapshot,ownerPairs:archive.rows,queueRevision,snapshotSha256,archiveSha256};
   };
   const index=createPrestigeOwnerIndex(read());
-  return {queueRevision,forSeed:index.forSeed,recheck:index.recheck,stamp:index.stamp,checkCurrent:()=>{read();}};
+  return {queueRevision,forSeed:index.forSeed,recheck:index.recheck,stamp:index.stamp,checkCurrent:()=>{read();},exactDescriptorReservation:query=>{const current=read();return exactOrdinaryDescriptorReservation(current.ownerSnapshot,current.ownerPairs,query);}};
 }
 
 

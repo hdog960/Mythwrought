@@ -11,6 +11,7 @@ import {settlementClassForSite} from './settlement-identity.mjs';
 import {ledgerSource} from './ordinary-ledger-clerk.mjs';
 import {settlementBiomeAt,settlementRegionContains} from './site-discovery.mjs';
 import {registeredSchoolSource,isRegisteredSchoolId} from './ordinary-registered-school.mjs';
+import {villageTempleForPlot} from './settlement-temple.mjs';
 const materialSources=Object.freeze([...materialWorkshops,...stonemasons]);
 const publicanSources=originalVillagePublicans;
 const townInnSources=originalRegionalInns.filter(s=>s.settlement==='town'&&s.occupation==='innkeeper'&&s.turns===0);
@@ -66,6 +67,16 @@ export function ordinaryPassiveLodgeHealthCandidate({world,scope,plots,qualifica
  // No fictitious employee: absent owner or an actual empty live owner only.
  if(owner!=null&&(owner.site!==scope.site||owner.clinic||owner.isCurrent?.()!==true||!Array.isArray(owner.citizens)||owner.citizens.length!==0))return null;
  return Object.freeze({scope:ordinarySingleShopHealthScope(scope.seed),site:scope.site,source:source[0],sourceVersion:source[1],placementSha256:location.placementSha256,pavedStageSha256:location.pavedStageSha256,workerFree:true});
+}
+// Registered self-service Village altars use the same real leased player
+// health host, not an invented attendant, shop/customer or ritual state.
+export function ordinaryPassiveTempleHealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost,verifiedPlacement}){
+ if(verifiedPlacement!==true||!ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,indexSites,competingHost}))return null;
+ const plot=plots[0],source=villageTempleForPlot(plot);
+ if(!source||plot.turns!==0||!Array.isArray(plot.origin)||plot.origin.length!==3||!plot.origin.every(Number.isSafeInteger)||settlementClassForSite(scope.site)!=='village')return null;
+ const [, ,rx,rz]=scope.site.split(':').slice(1).map(Number),biome=source.canonicalId.split(':')[2];if(!scope.site.startsWith('civ:surface-v1:'+scope.seed+':')||![rx,rz].every(Number.isSafeInteger)||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==biome)return null;
+ if(owner!=null&&(owner.site!==scope.site||owner.clinic||owner.isCurrent?.()!==true||!Array.isArray(owner.citizens)||owner.citizens.length!==0))return null;
+ return Object.freeze({scope:ordinarySingleShopHealthScope(scope.seed),site:scope.site,source:source.canonicalId,sourceVersion:source.sourceVersion,placementSha256:location.placementSha256,pavedStageSha256:location.pavedStageSha256,workerFree:true});
 }
 const keyOf=s=>JSON.stringify([s.worldId,s.profileId,s.generation]);
 // A prior ward/relic/other health aggregate is not overwritten or guessed.

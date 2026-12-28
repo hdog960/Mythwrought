@@ -1,0 +1,595 @@
+{
+  "ok": true,
+  "state": "detached-ordinary-theater",
+  "metrics": {
+    "poses": 1456,
+    "columns": 2035,
+    "bearingRequests": 4067,
+    "supported": 0,
+    "scored": 0,
+    "checks": 1,
+    "waterColumns": 2366,
+    "refusals": {
+      "plot-reserved": 1455
+    },
+    "ownerObservation": {
+      "queueRevision": 1402,
+      "snapshotSha256": "f9257d4a728d6282cc9d800fcea9fa47cc37f6aa9606997cf3ae015b141820e4",
+      "archiveSha256": "ce71858f27d56b3a6ccfdc39cc24996099ecba4090b8afc79b401cf54b1cc96e"
+    },
+    "staticClaims": {
+      "district-tree": 524,
+      "landmark": 113
+    },
+    "hardFootprintPreflight": {
+      "noRoom": false,
+      "turns": 1,
+      "poses": 9409,
+      "ms": 18
+    },
+    "snowTheaterTrees": {
+      "sourceProofs": 20,
+      "denied": 13
+    },
+    "footprintSpace": {
+      "afterStatic": {
+        "0": 3089
+      },
+      "deniedColumns": {
+        "noBearing": 13,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "deniedColumnSamples": [
+        {
+          "at": [
+            4914,
+            7252
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            4914,
+            7253
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            4915,
+            7252
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            4916,
+            7252
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            4914,
+            7254
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            4915,
+            7253
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            4917,
+            7252
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            4916,
+            7253
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            4936,
+            7254
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            4916,
+            7255
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            4934,
+            7256
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            4936,
+            7257
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        }
+      ],
+      "afterObservedColumns": {
+        "0": 2595
+      }
+    },
+    "maskRefusals": 1442,
+    "reservationReads": 2033,
+    "repairedBearingColumns": [
+      {
+        "at": [
+          4959,
+          7237
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          4960,
+          7237
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          4961,
+          7237
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          4960,
+          7238
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          4961,
+          7238
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          4960,
+          7247
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          4961,
+          7247
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          4959,
+          7248
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          4960,
+          7248
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          4961,
+          7248
+        ],
+        "fills": 3
+      }
+    ],
+    "roadOutletRefusals": {},
+    "ownerReview": {
+      "queueRevision": 1402,
+      "snapshotSha256": "f9257d4a728d6282cc9d800fcea9fa47cc37f6aa9606997cf3ae015b141820e4",
+      "archiveSha256": "ce71858f27d56b3a6ccfdc39cc24996099ecba4090b8afc79b401cf54b1cc96e",
+      "geometrySha256": "e29d953f96b3039e0bc32ed50fb4085499eae2de90bf135a8bae15291304ecb4",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [
+        "r2:temple:snow:small:03"
+      ],
+      "grantsPlacementAuthority": false
+    }
+  },
+  "pose": {
+    "origin": [
+      4899,
+      13,
+      7257
+    ],
+    "turns": 0
+  },
+  "foundationCells": 1344,
+  "contacts": 739,
+  "approaches": [
+    [
+      [
+        4912,
+        14,
+        7257
+      ],
+      [
+        4912,
+        13,
+        7256
+      ],
+      [
+        4912,
+        12,
+        7255
+      ],
+      [
+        4912,
+        12,
+        7254
+      ],
+      [
+        4912,
+        12,
+        7253
+      ]
+    ],
+    [
+      [
+        4913,
+        14,
+        7257
+      ],
+      [
+        4913,
+        13,
+        7256
+      ],
+      [
+        4913,
+        12,
+        7255
+      ],
+      [
+        4913,
+        12,
+        7254
+      ],
+      [
+        4913,
+        12,
+        7253
+      ]
+    ]
+  ],
+  "route": [
+    [
+      4912,
+      11,
+      7250
+    ],
+    [
+      4912,
+      11,
+      7251
+    ],
+    [
+      4912,
+      12,
+      7252
+    ],
+    [
+      4912,
+      12,
+      7253
+    ]
+  ],
+  "entrances": [
+    {
+      "door": {
+        "index": 0,
+        "at": [
+          4912,
+          15,
+          7258
+        ],
+        "facing": "north"
+      },
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "door": {
+        "index": 1,
+        "at": [
+          4913,
+          15,
+          7258
+        ],
+        "facing": "north"
+      },
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "ownerGeometry": {
+    "owner": "r2:temple:snow:small:03",
+    "version": "ad537f55370b499a05939c7f667ed8849d2a21f74d2f0758e5fbe337b6d28d1b",
+    "seed": 1417612859,
+    "site": "civ:surface-v1:1417612859:6:9",
+    "origin": [
+      4899,
+      13,
+      7257
+    ],
+    "turns": 0,
+    "dimensions": [
+      34,
+      13,
+      36
+    ],
+    "road": [
+      [
+        4912,
+        10,
+        7251
+      ],
+      [
+        4912,
+        11,
+        7252
+      ],
+      [
+        4912,
+        11,
+        7250
+      ],
+      [
+        4912,
+        12,
+        7253
+      ],
+      [
+        4912,
+        14,
+        7257
+      ],
+      [
+        4912,
+        13,
+        7256
+      ],
+      [
+        4912,
+        12,
+        7255
+      ],
+      [
+        4912,
+        12,
+        7254
+      ],
+      [
+        4913,
+        14,
+        7257
+      ],
+      [
+        4913,
+        13,
+        7256
+      ],
+      [
+        4913,
+        12,
+        7255
+      ],
+      [
+        4913,
+        12,
+        7254
+      ],
+      [
+        4913,
+        12,
+        7253
+      ],
+      [
+        4895,
+        13,
+        7275
+      ],
+      [
+        4895,
+        13,
+        7276
+      ],
+      [
+        4896,
+        12,
+        7276
+      ],
+      [
+        4896,
+        13,
+        7274
+      ],
+      [
+        4896,
+        13,
+        7275
+      ],
+      [
+        4896,
+        13,
+        7277
+      ],
+      [
+        4897,
+        12,
+        7276
+      ],
+      [
+        4897,
+        12,
+        7277
+      ],
+      [
+        4897,
+        12,
+        7278
+      ],
+      [
+        4897,
+        13,
+        7275
+      ],
+      [
+        4897,
+        13,
+        7279
+      ],
+      [
+        4897,
+        15,
+        7274
+      ],
+      [
+        4898,
+        10,
+        7276
+      ],
+      [
+        4898,
+        12,
+        7274
+      ],
+      [
+        4898,
+        12,
+        7275
+      ],
+      [
+        4898,
+        12,
+        7277
+      ],
+      [
+        4898,
+        12,
+        7278
+      ],
+      [
+        4898,
+        13,
+        7273
+      ],
+      [
+        4898,
+        13,
+        7279
+      ]
+    ],
+    "placementSha256": "cacc45c5352ac5943ad422eeb8582b2a2171899795c6ad7d0807fc04b2478326",
+    "pavingSha256": "7fe8e3ebbc7d17e777d23583a9fa16738af693a91b5f959aada293cace14e430"
+  },
+  "ownerDescriptorSelf": {
+    "owner": "r2:temple:snow:small:03",
+    "version": "ad537f55370b499a05939c7f667ed8849d2a21f74d2f0758e5fbe337b6d28d1b",
+    "seed": 1417612859,
+    "site": "civ:surface-v1:1417612859:6:9",
+    "requestSha256": "74f0559104984354381e0b744f5f2ed0edb75a0d9cea81b347a511a117c66e1d",
+    "descriptorSha256": "92bc2195ec0e33341eda80bb815e049100ea39d29643bc298a87c7e76ef559a2",
+    "reservationRevision": 1400,
+    "grantsPlacementAuthority": false
+  },
+  "ownerReview": {
+    "queueRevision": 1402,
+    "snapshotSha256": "f9257d4a728d6282cc9d800fcea9fa47cc37f6aa9606997cf3ae015b141820e4",
+    "archiveSha256": "ce71858f27d56b3a6ccfdc39cc24996099ecba4090b8afc79b401cf54b1cc96e",
+    "geometrySha256": "e29d953f96b3039e0bc32ed50fb4085499eae2de90bf135a8bae15291304ecb4",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [
+      "r2:temple:snow:small:03"
+    ],
+    "grantsPlacementAuthority": false
+  },
+  "pendingTheater": {
+    "canonicalId": "r2:temple:snow:small:03",
+    "sourceVersion": "ad537f55370b499a05939c7f667ed8849d2a21f74d2f0758e5fbe337b6d28d1b",
+    "placementContractSha256": "b2ff4bfa3d1e5f286f11fdab65d6186056516daadbad22372e612484b439e83c",
+    "turns": 0,
+    "biome": "snow",
+    "size": "small",
+    "category": "temple",
+    "evidenceSha256": "c2c1b5d42df8692807601052ad1bf1d22955f3d9aa6203e229e9eaf4236f138c"
+  },
+  "theaterSetupMs": 632,
+  "ordinarySha256": "aa4bc1af316a70d4e09c7bff08c05aa9cdfb6601e8cb2a5b5a09b70e4d6d2a29",
+  "inputSha256": "74f0559104984354381e0b744f5f2ed0edb75a0d9cea81b347a511a117c66e1d",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "source": {
+    "canonicalId": "r2:temple:snow:small:03",
+    "sourceVersion": "ad537f55370b499a05939c7f667ed8849d2a21f74d2f0758e5fbe337b6d28d1b",
+    "placementContractSha256": "b2ff4bfa3d1e5f286f11fdab65d6186056516daadbad22372e612484b439e83c",
+    "turns": 0
+  },
+  "siteSha256": "92bc2195ec0e33341eda80bb815e049100ea39d29643bc298a87c7e76ef559a2",
+  "sourceUnchanged": true,
+  "milliseconds": 10744,
+  "authority": "detached-only",
+  "admitted": false
+}

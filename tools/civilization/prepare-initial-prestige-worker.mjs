@@ -357,6 +357,7 @@ if (autoTurns) {
 } else result=await plan(source,initialCatalog,createPrestigeLotBudget(()=>performance.now(),deadline));
 
 phase('verify-and-seal-detached-result');
+if(owners&&pendingTheater&&result.ok&&result.ordinary){const{reviewOrdinaryTheaterOwner}=await import('./ordinary-theater-owner-review.mjs');const checked=await reviewOrdinaryTheaterOwner({result,handle:pendingTheater,source:appliedSource,site,before,owners,requestSha256:pin,descriptorSha256:siteSha256,exactDescriptorReservation:ownerFiles.exactDescriptorReservation});ownerFiles.checkCurrent();if(!checked.accepted){result={ok:false,state:'ordinary-theater-final-owner-refusal',metrics:{...result.metrics,ownerReview:checked.review},ownerRefusedGeometry:checked.geometry};}else {result.metrics.ownerReview=checked.review;result.ownerGeometry=checked.geometry;result.ownerDescriptorSelf=checked.descriptorSelf;}}
 assert.deepEqual(readVillagePlacementSave(storage,seed,{includePack3:true}), before);
 const { pair, ordinary, ...summary } = result;
 if(owners&&result.ok){
