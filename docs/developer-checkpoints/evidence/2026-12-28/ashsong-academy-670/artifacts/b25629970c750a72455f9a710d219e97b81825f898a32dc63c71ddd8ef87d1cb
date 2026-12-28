@@ -1,0 +1,55 @@
+diff --git a/src/civilization/prestige-institution-preview-support.mjs b/src/civilization/prestige-institution-preview-support.mjs
+index 73a39a6..91daad4 100644
+--- a/src/civilization/prestige-institution-preview-support.mjs
++++ b/src/civilization/prestige-institution-preview-support.mjs
+@@ -4,8 +4,17 @@ import {resolveManualFivePackAsset} from '../builder-assets/manual-five-pack.mjs
+ import {BLOCK,collides} from '../voxel.mjs';
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),digest=async v=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v)))),x=>x.toString(16).padStart(2,'0')).join('');
+ const deny=why=>{throw Error('Institution preview refused: '+why);};
+-export const reviewedInstitutionPreviewSources=Object.freeze([Object.freeze({id:'r4:magical-research-institute:mountain:small:03',version:'4eb081f316484c52434a9eae45271c606c965016fe4832b202c0b0bdd2667a0f',contract:'6998dd1a398427d86a7778789e330dd7b5ad262b4e4705d89b14fb2bffe9a9f0',category:'magical-research-institute',biome:'mountain',size:'small',variant:3,dimensions:[38,19,63],cells:4768,foundations:1068,roof:1562})]);
+-export function institutionPreviewPolicy(plot){return reviewedInstitutionPreviewSources.find(p=>p.id===plot?.canonicalId&&p.version===plot?.sourceVersion);}
++export const reviewedInstitutionPreviewSources=Object.freeze([Object.freeze({id:'r4:magical-research-institute:mountain:small:03',version:'4eb081f316484c52434a9eae45271c606c965016fe4832b202c0b0bdd2667a0f',contract:'6998dd1a398427d86a7778789e330dd7b5ad262b4e4705d89b14fb2bffe9a9f0',category:'magical-research-institute',biome:'mountain',size:'small',variant:3,dimensions:[38,19,63],cells:4768,foundations:1068,roof:1562}),Object.freeze({id:'r4:arcane-academy:desert:small:01',version:'fd77cc595023a6f8b5a1e05dbbffe4cb40bdcc0945adb76b60c5678395ffa57a',contract:'1bd5b1bfac1ad22478ede40775ed1d6bf0899061fbe1e5ff0169dbf74bae711a',category:'arcane-academy',biome:'desert',size:'small',variant:1,dimensions:[60,19,57],cells:9076,foundations:2439,roof:2937})]);
++export function institutionPreviewPolicy(plot){return reviewedInstitutionPreviewSources.find(p=>p.id===plot?.canonicalId&&p.version===plot?.sourceVersion);}
++// Exact unadmitted Ashsong B candidate, local visual-only caller under a genuine active signed lease.
++const ashsongCandidate=Object.freeze({source:'fd77cc595023a6f8b5a1e05dbbffe4cb40bdcc0945adb76b60c5678395ffa57a',contract:'1bd5b1bfac1ad22478ede40775ed1d6bf0899061fbe1e5ff0169dbf74bae711a',pair:'a71d2c923747277d99cd4f365b0ba3902d78f6cf6492a567836d0a2892ee6bfd',id:'r4:arcane-academy:desert:small:01',site:'civ:surface-v1:937901:-3:-2',origin:[-1932,10,-1173]});
++export async function exactInstitutionPreviewCandidate({candidate,scope,plot,pairSha256,classification}){
++ const p=institutionPreviewPolicy(plot),a=ashsongCandidate;if(!p||plot.canonicalId!==a.id||plot.sourceVersion!==a.source||plot.turns!==0||!same(plot.origin,a.origin)||scope.site!==a.site||scope.seed!==937901||scope.generator!=='mythwrought-world-ascension-v120'||pairSha256!==a.pair||classification!=='village'||!candidate||Object.keys(candidate).sort().join(',')!=='contract,source')deny('unreviewed-candidate-preview');
++ const blueprint=candidate.source,placement=candidate.contract;if(await digest(blueprint)!==a.source||await digest(placement)!==a.contract)deny('candidate-source-contract-pin');
++ // Descriptive input only for preview, not catalog/placement/gameplay registration.
++ const entry={canonicalId:p.id,sourceVersion:p.version,category:p.category,biome:p.biome,size:p.size,variant:p.variant,dimensions:p.dimensions,settlements:['village'],placement};
++ await institutionPreviewCells(blueprint,plot,entry,classification);return {blueprint,entry};
++}
+ export async function institutionPreviewCells(blueprint,plot,entry,classification){
+  const p=institutionPreviewPolicy(plot);
+  if(!p||plot.turns!==0||classification!=='village'||entry?.canonicalId!==p.id||entry.sourceVersion!==p.version||entry.category!==p.category||entry.biome!==p.biome||entry.size!==p.size||!same(entry.settlements,['village'])||!same(entry.dimensions,p.dimensions)||blueprint?.id!==p.id||blueprint.type!==p.category||blueprint.biome!==p.biome||blueprint.size!==p.size||blueprint.variant!==p.variant||!same(blueprint.bounds,p.dimensions)||await digest(entry.placement)!==p.contract||await digest(blueprint)!==p.version)deny('exact-source-contract');
+@@ -27,4 +36,4 @@ export function institutionSupportOwners(world,plot,policy,worldRows){
+   for(let y=oy-1;y>=oy-6;y--){if(!world.get(x,y,z)||!collides(world,x+.5,y+1-.04,z+.5))continue;const region=physicalRegionAt(x,y,z);if(!region||region.kind!=='surface'||sourceKeys.has(region.key))break;owned.set(region.key,{cx:region.cx,cz:region.cz,section:0,occupied:true});break;}
+  }
+  return owned;
+-}
++}
+diff --git a/src/civilization/prestige-whole-source-preview.mjs b/src/civilization/prestige-whole-source-preview.mjs
+index 6d634b8..24a3976 100644
+--- a/src/civilization/prestige-whole-source-preview.mjs
++++ b/src/civilization/prestige-whole-source-preview.mjs
+@@ -13,7 +13,7 @@ import {originalModuleStaticPlacements} from './settlement-materializer.mjs';
+ import {smallBarracksSource} from './small-barracks-sources.mjs';
+ import {inspectPlacedBarracksGuard} from './original-barracks-guard.mjs';
+ import {BLOCK} from '../voxel.mjs';
+-import{institutionPreviewPolicy,institutionPreviewCells,physicalInstitutionCell,institutionSupportOwners}from'./prestige-institution-preview-support.mjs';
++import{institutionPreviewPolicy,institutionPreviewCells,physicalInstitutionCell,institutionSupportOwners,exactInstitutionPreviewCandidate}from'./prestige-institution-preview-support.mjs';
+ const settlementStageDigest=async record=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(record))),x=>x.toString(16).padStart(2,'0')).join('');
+ const issued=new WeakMap(),digest=/^[a-f0-9]{64}$/,same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const MAX_OWNERS=64,MAX_UPPER=24,MAX_RESIDENT_BYTES=64*1024*1024;
+@@ -108,8 +108,9 @@ export async function openWholeSourcePreview({request,world,catalog,qualificatio
+  if(!consecutiveVillageRoadStages(placement,paving,scope))denied('signed-stage-link');
+  const P=openVillagePlacementStage(placement,scope).stage,R=openVillagePlacementStage(paving,scope).stage;
+  if(P.plots.filter(p=>same(p,plot)).length!==1||R.plots.filter(p=>same(p,plot)).length!==1)denied('exact-plot');
+- const entry=catalog.get(plot.canonicalId);if(entry?.canonicalId!==plot.canonicalId||entry.sourceVersion!==plot.sourceVersion||!entry.settlements?.includes(request.classification))denied('compiled-catalog-source');
+- const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:request.classification,version:plot.sourceVersion});
++ let entry=catalog.get(plot.canonicalId),blueprint;
++ if(entry){if(request.institutionCandidate!==undefined||entry.canonicalId!==plot.canonicalId||entry.sourceVersion!==plot.sourceVersion||!entry.settlements?.includes(request.classification))denied('compiled-catalog-source');blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:request.classification,version:plot.sourceVersion});}
++ else{const exact=await exactInstitutionPreviewCandidate({candidate:request.institutionCandidate,scope,plot,pairSha256,classification:request.classification});entry=exact.entry;blueprint=exact.blueprint;}
+  const shop=generalStoreSources.find(s=>s.canonicalId===plot.canonicalId&&s.sourceVersion===plot.sourceVersion); if(blueprint?.id!==plot.canonicalId||await settlementStageDigest(JSON.stringify(blueprint))!==(shop?.payloadSha256??plot.sourceVersion))denied('compiled-payload');
+  const bankVoxels=Array.isArray(blueprint.voxels)&&blueprint.category==='bank';
+  const moduleBarracks=plot.canonicalId===suncut.id;const institution=institutionPreviewPolicy(plot);const sourceCells=bankVoxels?await bankPreviewCells(blueprint,plot,entry):shop?await shopPreviewCells(blueprint,plot,entry,request.classification):moduleBarracks?await suncutPreviewCells(blueprint,plot,entry,request.classification):institution?await institutionPreviewCells(blueprint,plot,entry,request.classification):blueprint.placements; if(moduleBarracks&&inspectPlacedBarracksGuard(world,blueprint,plot)?.course?.length!==45)denied('actual-suncut-guard-route');

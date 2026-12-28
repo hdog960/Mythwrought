@@ -1,0 +1,13 @@
+diff --git a/src/civilization/prestige-institution-preview-support.mjs b/src/civilization/prestige-institution-preview-support.mjs
+index d9ee0b0..87f6d5b 100644
+--- a/src/civilization/prestige-institution-preview-support.mjs
++++ b/src/civilization/prestige-institution-preview-support.mjs
+@@ -4,7 +4,7 @@ import {resolveManualFivePackAsset} from '../builder-assets/manual-five-pack.mjs
+ import {BLOCK,collides} from '../voxel.mjs';
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),digest=async v=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v)))),x=>x.toString(16).padStart(2,'0')).join('');
+ const deny=why=>{throw Error('Institution preview refused: '+why);};
+-export const reviewedInstitutionPreviewSources=Object.freeze([Object.freeze({id:'r4:magical-research-institute:mountain:small:03',version:'4eb081f316484c52434a9eae45271c606c965016fe4832b202c0b0bdd2667a0f',contract:'6998dd1a398427d86a7778789e330dd7b5ad262b4e4705d89b14fb2bffe9a9f0',category:'magical-research-institute',biome:'mountain',size:'small',variant:3,dimensions:[38,19,63],cells:4768,foundations:1068,roof:1562})]);
++export const reviewedInstitutionPreviewSources=Object.freeze([Object.freeze({id:'r4:magical-research-institute:mountain:small:03',version:'4eb081f316484c52434a9eae45271c606c965016fe4832b202c0b0bdd2667a0f',contract:'6998dd1a398427d86a7778789e330dd7b5ad262b4e4705d89b14fb2bffe9a9f0',category:'magical-research-institute',biome:'mountain',size:'small',variant:3,dimensions:[38,19,63],cells:4768,foundations:1068,roof:1562}),Object.freeze({id:'r4:arcane-academy:desert:small:01',version:'fd77cc595023a6f8b5a1e05dbbffe4cb40bdcc0945adb76b60c5678395ffa57a',contract:'1bd5b1bfac1ad22478ede40775ed1d6bf0899061fbe1e5ff0169dbf74bae711a',category:'arcane-academy',biome:'desert',size:'small',variant:1,dimensions:[60,19,57],cells:9076,foundations:2439,roof:2937})]);
+ export function institutionPreviewPolicy(plot){return reviewedInstitutionPreviewSources.find(p=>p.id===plot?.canonicalId&&p.version===plot?.sourceVersion);}
+ export async function institutionPreviewCells(blueprint,plot,entry,classification){
+  const p=institutionPreviewPolicy(plot);

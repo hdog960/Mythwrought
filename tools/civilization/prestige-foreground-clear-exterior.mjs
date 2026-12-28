@@ -51,11 +51,12 @@ function checkBroad(world,rows,box,v,aspect){
  const p=predictStockView(world,rows,{seat:v.seat,target:v.target,aspect}),countable=p.visible.filter(k=>!p.ineligible.includes(k));if(!countable.length)return null;
  return {...v,visible:p.visible,ineligible:p.ineligible,countable,foreground,sight,compositionEnvelope};
 }
+export function strictTargetedSight(sight){return Boolean(balancedShellSight(sight)&&sight.hits>0&&sight.blocked===0);}
 function checkTargeted(world,rows,box,targetRows,v,aspect,initialMissing){
  if(!vec(v.seat,true)||!vec(v.target)||!outside(box,v.seat)||!grounded(world,v.seat))return null;
  const cells=new Set(targetRows.map(r=>r.at.join())),{camera}=stockCamera(v.seat,v.target,aspect),d=v.target.map((n,i)=>n-camera.eye[i]),hit=raycast(world,camera.eye,d,Math.hypot(...d)+1,{includeNaturalPack2Water:true}),fixture=world.pack5Layer?.raycast(camera.eye,d,hit?.distance??Math.hypot(...d)+1),first=fixture?.cell??hit?.hit;
  if(!first||!cells.has(first.join()))return null;
- const sight=screenSourceSight(world,targetRows,v,aspect);if(!balancedShellSight(sight))return null;
+ const sight=screenSourceSight(world,targetRows,v,aspect);if(!strictTargetedSight(sight))return null;
  const p=predictStockView(world,rows,{seat:v.seat,target:v.target,aspect}),countable=p.visible.filter(k=>!p.ineligible.includes(k)),targetOwners=countable.filter(k=>initialMissing.includes(k));if(!targetOwners.length)return null;
  return {...v,kind:'targeted-owner',visible:p.visible,ineligible:p.ineligible,countable,targetOwners,sight};
 }
@@ -101,4 +102,15 @@ export function recheckForegroundExteriorPlan(world,rows,plan,{viewport,plot,man
  const box=extent(rows),covered=new Set(),broad=plan.views.slice(0,2);assert(broad.every(v=>!v.kind));for(const v of broad){const fresh=checkBroad(world,rows,box,{label:v.label,seat:v.seat,target:v.target,angle:v.angle,gap:v.gap},plan.aspect);assert(fresh,'Grounded, foreground-clear full source view no longer valid');assert.deepEqual(fresh,v);for(const k of v.countable)covered.add(k);}
  const initialMissing=plan.owners.filter(k=>!covered.has(k)),targetRows=rows.filter(r=>initialMissing.includes(physicalRegionAt(...r.at).key));for(const v of plan.views.slice(2)){assert.equal(v.kind,'targeted-owner');assert(v.targetOwners.some(k=>!covered.has(k)),'Targeted view must add a genuinely uncovered source owner');const fresh=checkTargeted(world,rows,box,targetRows,{label:v.label,seat:v.seat,target:v.target,angle:v.angle,gap:v.gap},plan.aspect,initialMissing);assert(fresh,'Targeted owner source rays or ground changed');assert.deepEqual(fresh,v);for(const k of v.countable)covered.add(k);}
  const [a,b]=plan.views;assert(angularDifference(a.angle,b.angle)>=Math.PI/3&&Math.hypot(a.seat[0]-b.seat[0],a.seat[2]-b.seat[2])>=12);const owners=sourceOwnerKeys(rows),uncovered=owners.filter(k=>!covered.has(k));assert.deepEqual([plan.owners,plan.uncovered,plan.ready],[owners,uncovered,!uncovered.length]);return true;
+}
+
+// Bounded independent supplemental prediction. Existing actual owner coverage is
+// supplied by the caller and is not itself promoted to proof by this planner.
+export function planRemainingForegroundTargets(world,rows,retainedOwners,{viewport,seatFilter=()=>true,maxViews=3}={}){
+ const owners=sourceOwnerKeys(rows),covered=new Set(retainedOwners);assert(Array.isArray(retainedOwners)&&covered.size===retainedOwners.length&&retainedOwners.every(k=>owners.includes(k)));assert(Number.isSafeInteger(maxViews)&&maxViews>=1&&maxViews<=3&&typeof seatFilter==='function');const box=extent(rows),aspect=aspectOf(viewport),views=[];
+ for(let i=0;i<maxViews;i++){const missing=owners.filter(k=>!covered.has(k));if(!missing.length)break;const candidates=targetedCandidates(world,rows,box,missing,aspect).filter(v=>seatFilter([v.seat[0],0,v.seat[2]])&&v.targetOwners.some(k=>!covered.has(k)));candidates.sort((a,b)=>b.targetOwners.length-a.targetOwners.length||b.sight.hits-a.sight.hits);const v=candidates[0];if(!v)break;views.push({...v,targetScopeOwners:missing});for(const k of v.countable)covered.add(k);}
+ return {schema:'mythwrought.foreground-targeted-supplement-plan.v1',candidateOnly:true,verified:false,installed:false,owners,retainedOwners,views,uncovered:owners.filter(k=>!covered.has(k)),ready:owners.every(k=>covered.has(k))};
+}
+export function recheckRemainingForegroundTargets(world,rows,plan,{viewport,seatFilter=()=>true}={}){
+ assert(plan.candidateOnly&&!plan.verified&&!plan.installed&&plan.schema==='mythwrought.foreground-targeted-supplement-plan.v1');const owners=sourceOwnerKeys(rows),covered=new Set(plan.retainedOwners),box=extent(rows),aspect=aspectOf(viewport);assert.deepEqual(owners,plan.owners);assert(plan.retainedOwners.every(k=>owners.includes(k))&&covered.size===plan.retainedOwners.length&&plan.views.length<=3);for(const v of plan.views){const missing=owners.filter(k=>!covered.has(k));assert.deepEqual(v.targetScopeOwners,missing);assert(seatFilter([v.seat[0],0,v.seat[2]]));const {targetScopeOwners,...raw}=v,fresh=checkTargeted(world,rows,box,rows.filter(r=>missing.includes(physicalRegionAt(...r.at).key)),{label:v.label,seat:v.seat,target:v.target,angle:v.angle,gap:v.gap},aspect,missing);assert(fresh&&fresh.targetOwners.some(k=>!covered.has(k)));assert.deepEqual(raw,fresh);for(const k of v.countable)covered.add(k);}assert.deepEqual(plan.uncovered,owners.filter(k=>!covered.has(k)));assert.equal(plan.ready,!plan.uncovered.length);return true;
 }
