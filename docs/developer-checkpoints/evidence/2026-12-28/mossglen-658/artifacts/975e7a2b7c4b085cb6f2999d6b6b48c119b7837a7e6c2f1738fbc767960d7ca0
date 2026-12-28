@@ -1,0 +1,106 @@
+{
+  "schema": "mythwrought.dot-exact-source-successor-root-GO.v1",
+  "authorized": false,
+  "actual": false,
+  "head": "08a994b32ad26d1763f9cec0fe0ad0f576e11beb",
+  "revision": 1309,
+  "queueSha256": "f3473eea1187b1b2e0adb22bede38b61a5dd372c121b29d6a47bf363114c1cf6",
+  "claimsSha256": "a1ace0313442c04e0f74088498dd4de0ee1590301297f071649fad62fcd93286",
+  "ownersSha256": "fafb98a1651b61e721a43a89ab5d9ad69a1ed1f5a265ffc05ee5af4384519f7c",
+  "rootReservationSha256": "3087c5b9e32618da80e714b72ad9162b1f992b25a4d17025acb1ee2355d150f6",
+  "ownerRebindSha256": "926100856a4bd03b255fd28da5c96d6ee83f03cdd9f58fa035905d4ef1abe221",
+  "manifestSha256": "1fd8f2630408a7bfe964959149980fc3eab5ad5924275026265c1bf7be231412",
+  "strictOrder": "A first, B only once A genuinely completes and root separately approves as required; no historical role transferred",
+  "sites": [
+    {
+      "label": "A",
+      "site": "civ:surface-v1:17666723:1:5",
+      "sourceVersion": "960c9b2cf9d2ecf0a30e596105d7a51dae83212c63ff0b692cc7d19f7559ad0c",
+      "origin": [
+        1140,
+        8,
+        4237
+      ],
+      "pins": {
+        "whole-plan": {
+          "file": "D:/MW-MG1302/successor1304/A-successor-whole-plan1309-restore3.json",
+          "sha256": "ea835bd0dd2af3871359339829d10276daec371aa68d3c129d17d02ee32dd5f2"
+        },
+        "identity": {
+          "file": "D:/MW-MG1302/successor1304/A-successor-identity1309.json",
+          "sha256": "72847afc2bee48661c7ea812f055968ba9450da5f58c4a83addacfc0a2bc54ea"
+        },
+        "dispatch": {
+          "file": "D:/MW-MG1302/successor1304/A-successor-dispatch1309-restore3.json",
+          "sha256": "fc7c86e7c67d0cdbb72af6ab33f6a978b2419d3d56c95437bd35a4dfdc9d0c8d"
+        },
+        "pair": "09b90522ad2e66e8b1af823c53a304907ef014edd99f2b61c861230248c5e44c",
+        "native": "a7afd0ea3ab0b845705a53aefae8bbd4c51db01f66cebc0bf990a827c6286fdb",
+        "preflight": "6a43326884a31cac7b57a5db5c5c562f4f170fed774617095531b83fd34b5ec4"
+      },
+      "expectedActualOwners": 25,
+      "roleRequired": true,
+      "visualOnly": false,
+      "previousRoleCreditTransferred": false,
+      "cmd": {
+        "cwd": "D:/MW-MG1302/successor-stage-restore3",
+        "program": "node",
+        "args": [
+          "--experimental-vm-modules",
+          "tools/civilization/prestige-installed-dispatch.mjs",
+          "run",
+          "D:/MW-MG1302/successor1304/A-successor-dispatch1309-restore3.json",
+          "1fd8f2630408a7bfe964959149980fc3eab5ad5924275026265c1bf7be231412",
+          "D:/MW-MG1302/successor1304/A-successor-native1308.json.r2-butcher-enchanted-forest-large-04.general-store.json",
+          "D:/MW-MG1302/successor1304/A-successor-native1308.json",
+          "D:/MW-MGS1308/A-actual1309-retry3",
+          "--exterior-plan=D:/MW-MG1302/successor1304/A-successor-whole-plan1309-restore3.json",
+          "--exact-identity=D:/MW-MG1302/successor1304/A-successor-identity1309.json#72847afc2bee48661c7ea812f055968ba9450da5f58c4a83addacfc0a2bc54ea"
+        ],
+        "environment": {
+          "MW_PRESTIGE_PROFILE_ROOT": "D:/MW-MGS1308",
+          "TEMP": "D:/MW-MGS1308",
+          "TMP": "D:/MW-MGS1308",
+          "MW_PRESTIGE_QUALIFICATION": "1"
+        }
+      },
+      "output": "D:/MW-MGS1308/A-actual1309-retry3"
+    }
+  ],
+  "priorGOProposalSha256": "fc824ac212bfc6d32ae51884234bf678be1981e85f11c75c92e0e15e837da04d",
+  "firstFailure": {
+    "report": "D:/MW-MGS1308/A-actual1309/report.json",
+    "reportSha256": "9e931c08cb4c4913f9654717bf105a92cf7bdb97c9ab55cffe5301d902b6ad22",
+    "atomic": "D:/MW-MGS1308/A-actual1309/B-source-exterior-0.json",
+    "atomicSha256": "e49743fc308ea84e52816ce9bb3aeddac55c876687eabf8b3c61f90aae481501",
+    "image": "D:/MW-MGS1308/A-actual1309/B-source-exterior-0.png",
+    "imageSha256": "f71c71c40c81810c37bfef573c33394304f411a073a40806207eeeff6e05aaad",
+    "actualDurationSeconds": 36.474,
+    "roleCompleted": false,
+    "restoreSubpredicateUnknown": true,
+    "reason": "compound restore assertion missing raw witness; old two RAF not a fresh-frame barrier"
+  },
+  "correction": {
+    "patchMap": "D:/MW-MG1302/successor1304/restore3-patch-map1309.json",
+    "patchMapSha256": "61deab2b15b900d31b2a5b2680e1ce9178761665b0ed7f78fbd687bffd696de9",
+    "testsPassed": 20,
+    "stockBaseLimit": 25,
+    "existingAuthoredPairedGroundLimit": 3,
+    "selectionPolicyUnchanged": true,
+    "strictFreshFrames": 4
+  },
+  "rootQueueMustRebindIfChanges": true,
+  "priorRetry2GOProposalSha256": "226e0bc97b407f55c88a36ecd66e1b8603dfd97a19045773583d9d69e4aaaaa5",
+  "retry2Failure": {
+    "failure": "D:/MW-MGS1308/A-actual1309-retry2/report.json",
+    "reportSha256": "f9dc58cf7e3084e783e1603137cf3e346aed3b136c6064ae7f07699a019a8a21",
+    "actualRestore": "D:/MW-MGS1308/A-actual1309-retry2/B-source-exterior-0-restore.json",
+    "actualRestoreSha256": "876c3db8ee06a5b8bde18d1a90a7d4df0a5b2c68178852174d8f818cfe8d33c0",
+    "exactStockReplay": "D:/MW-MG1302/successor1304/A-normal-stock-exact-replay1309.json",
+    "exactStockReplaySha256": "281c6b14bca77adab85d0401aaff5cb4e5a5a48c3fb6bc5ca05895f264fe5014",
+    "exactTelemetryReplay": "D:/MW-MG1302/successor1304/A-normal-stock-telemetry-replay1309.json",
+    "exactTelemetryReplaySha256": "2d84312d43993b852cf42838fa19c58c949034731385c1c148860e13d543769b",
+    "roleCompleted": false,
+    "actualStockNormalBase25Plus2": true
+  }
+}

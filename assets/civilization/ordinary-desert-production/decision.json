@@ -2,36 +2,41 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 656,
+  "priorProductionVersions": 657,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3:barracks:desert:small:2",
-      "sourceVersion": "d515a3b8ec4b493cfca6a988516b2877a8de1ed319fae6c73f26b7854ccc6e68",
-      "biome": "desert",
+      "canonicalId": "r2:butcher:enchanted-forest:large:04",
+      "sourceVersion": "960c9b2cf9d2ecf0a30e596105d7a51dae83212c63ff0b692cc7d19f7559ad0c",
+      "biome": "enchanted-forest",
       "source": {
-        "path": "src/building-pool/roadmap-3b/m3-barracks-small-second.mjs",
-        "blob": "d75c778f5c5e2bf562f17a64229df4d373a4f686"
+        "path": "src/building-pool/roadmap-b/wave1-trades-b2.mjs",
+        "blob": "0bd2328cbba94f0aca957c52b86fca9357259cf5"
       },
-      "role": "barracks-guard",
-      "placementContractSha256": "0858596a4b977def059f931a73aa07543558bc09da8ac1436536603ec1a9cb30",
-      "prefabDependenciesSha256": "00878ed17b5a407252e060ff6adeaeeca2148c70e699b9aa4b696be95f0ec507",
+      "role": "butcher",
+      "placementContractSha256": "4b1a9257df9a22d7063424d660aa29a4d0704c726faaed2d2a979d57d4d3e2b6",
+      "prefabDependenciesSha256": "4a83cd74f6997d87da820818981c419aa88386fbb03e39dfa7e31e6061c14235",
       "classes": [
-        "village"
+        "town"
       ],
-      "native": "sha256:2fe32aba76bceb55c6f4714c22788f49fa434a457cb4d7e44849d9de8dba43a1#r3:barracks:desert:small:2",
-      "originalVisual": "sha256:8a68029b234df22f0433de1ffa13584ed7eb59890e8e51d5723e807159d3639e#r3:barracks:desert:small:2",
-      "functional": "sha256:cdff88538ba71514913d4f446df8a621e360dcbe117fabb9942c7b851c5187f5#r3:barracks:desert:small:2",
-      "placementReceipt": "sha256:14acca67d8c03f2a39cfdf55ee89a9ea1eaa919b3b9a6ef7a06adad1d150ca87#r3:barracks:desert:small:2",
-      "prefabQualificationReceiptSha256": "4e0ab5867b6e58fd71011927583b4d5b76a22e53e3f902793996ed06f02fa396",
+      "native": "sha256:5997036f18ebf0c0fa2653063a5c7e257cbc6998feea4f7e91d471549485230b#r2:butcher:enchanted-forest:large:04",
+      "originalVisual": "sha256:5997036f18ebf0c0fa2653063a5c7e257cbc6998feea4f7e91d471549485230b#r2:butcher:enchanted-forest:large:04",
+      "functional": "sha256:9af89da83d5cb3bcd5e0c1d211f19b432ada750af81a06ca25e3db0e5a117338#r2:butcher:enchanted-forest:large:04",
+      "placementReceipt": "sha256:f8824919a7b63310c7f818a67e9163c4d2bbbeaae2f1ff268b7b060ce61c0739#r2:butcher:enchanted-forest:large:04",
+      "prefabQualificationReceiptSha256": "8e094e14580d6bd50e319f51805adc082d2a6232125e72b8048dd8772a27c9e3",
       "siteQualificationReceiptsSha256": [
-        "14acca67d8c03f2a39cfdf55ee89a9ea1eaa919b3b9a6ef7a06adad1d150ca87",
-        "816dcfe19414760df35ffb6d10f5f5f4460cd3ca5270775795f3b102427e4fa0"
+        "f8824919a7b63310c7f818a67e9163c4d2bbbeaae2f1ff268b7b060ce61c0739",
+        "32d841c835730fb96f9c8ffaddb68fd1ab883b52e978233f5db0866814867c87"
       ],
       "staffedJobEvidenceSha256": [
-        "cdff88538ba71514913d4f446df8a621e360dcbe117fabb9942c7b851c5187f5",
-        "826690b9e6ea047463aa858081c37f155680076a5dbac062b47bf6f8629ef46b",
-        "535620b09df9a3866e3bdb296fae53af9b3fbfe258d541b530ec89bc3bf42466"
+        "9af89da83d5cb3bcd5e0c1d211f19b432ada750af81a06ca25e3db0e5a117338",
+        "89b197f8d2cfb74f30d0c3faa89c7b041306dc39eb17098a629d870e005fc97d",
+        "2ac674bee91fd7be15e419b69f51127e136edfa0b5e25afc9f6ded657c3b9d4b",
+        "db7a82c9722b614ceb9f375f13f4ee40602300e887629973b25554c5ae39d951",
+        "5bf5ecd8d096ba35d3e1f97a7eb005c47f2661db3b76db102de1d83fd433909c",
+        "ce1e5b8cf1e4c6b2c1bd0326984d2a431dcd297a2cb3405db517e5dbf83df048",
+        "d621216790455a22ac266ed1661fa0685237a921fee282ef38e44aa5eee20a47",
+        "b5e6e2c87dff4699c4c1f88ed530c22f06f4a07874f08e96360803f1172a0bd5"
       ]
     }
   ]

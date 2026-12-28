@@ -1,0 +1,113 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1307,
+    "snapshotSha256": "889eae0c03a56acaefb840403a92ba90482ca073cc4bc90d5ce6f5c83fc80ffb",
+    "archiveSha256": "bbf6a1ed93dcb50afa493a0da5f7f2db49d96dee824d8b8e354f56600db86c19"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 17666723,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:17666723:1:5",
+    "classification": "town",
+    "biome": "enchanted-forest",
+    "center": [
+      1103,
+      9,
+      4176
+    ],
+    "radius": 30,
+    "minY": 3,
+    "maxY": 10,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      3,
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:butcher:enchanted-forest:large:04",
+      "sourceVersion": "960c9b2cf9d2ecf0a30e596105d7a51dae83212c63ff0b692cc7d19f7559ad0c",
+      "role": "commerce",
+      "state": "terrain-refusal",
+      "reason": "no-hill-parcels",
+      "terrainSurvey": {
+        "flat": {
+          "reason": "no-complete-dry-bearing",
+          "center": [
+            1103,
+            4176
+          ],
+          "reach": 64,
+          "distance": 64,
+          "dimensions": [
+            49,
+            24,
+            48
+          ],
+          "margin": 1,
+          "orientations": [
+            0
+          ],
+          "windows": 5870,
+          "dry": 0,
+          "reserved": 0,
+          "best": {
+            "left": 1103,
+            "front": 4190,
+            "width": 51,
+            "depth": 50,
+            "absent": 106,
+            "first": {
+              "x": 1116,
+              "z": 4195,
+              "kind": "noBearing"
+            },
+            "counts": {
+              "offBiome": 0,
+              "noBearing": 106,
+              "water": 0
+            }
+          }
+        },
+        "hill": {
+          "entered": true,
+          "startedMs": 13532,
+          "deadlineMs": 90000,
+          "parcels": 0,
+          "rank": {
+            "candidates": 490,
+            "refusals": {
+              "landmark": 5470,
+              "reservedOrWet": 0,
+              "bearing": 42,
+              "road": 4,
+              "owned": 0
+            }
+          }
+        }
+      },
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": []
+    }
+  ],
+  "worldMilliseconds": 9680,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 13558
+}

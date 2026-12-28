@@ -44,12 +44,14 @@ function constructionAtSurface(world,positive=false){
  return c=>(positive?cache.solid:cache.occupied).has(runtimeMeshKey(c.cx,c.cz,0))||
    world.manual14Layer.entriesInSection(c.cx,c.cz,0).length>0;
 }
-export function planHeightStream(world,player,legacy,surfaceCandidates,planes=null,groundCandidates){
+export function planHeightStream(world,player,legacy,surfaceCandidates,planes=null,groundCandidates,stockSelectionEvidence){
+ const pairedExtras=[]; let baseOwners;
+ const finish=rows=>{if(stockSelectionEvidence){const key=c=>runtimeMeshKey(c.cx,c.cz,c.section);Object.assign(stockSelectionEvidence,{policy:"stock-height-surface-pairs-v1",baseOwners:baseOwners??rows.map(key),pairedExtras:[...pairedExtras],selected:rows.map(key)});}return rows;};
  const {x,feet,z}=player;
  const base=world.base??world;
  const active=runtimeSectionForY(feet)??0,cx=Math.floor(x/16),cz=Math.floor(z/16);
  if(active<0||feet<3){
-  return isWorldAscensionGenerator(base.generationProfile?.generator)?limitCompositionDepthWindow(player,legacy):legacy;
+  return finish(isWorldAscensionGenerator(base.generationProfile?.generator)?limitCompositionDepthWindow(player,legacy):legacy);
  }
  const near=feet>=16,natural=feet>=32,upper=[],ground=legacy.filter(c=>c.section===0);
  const body=new Set((physicalBodyRegions({x,feet,z})??[]).map(r=>r.key));
@@ -72,7 +74,7 @@ export function planHeightStream(world,player,legacy,surfaceCandidates,planes=nu
     distance(feet+.89,y.minY,y.maxY+1)**2;
   upper.push({cx:a,cz:b,section:s,required,occupied,score});
  }
- if(!upper.length)return legacy;
+ if(!upper.length)return finish(legacy);
  upper.sort((a,b)=>Number(b.required)-Number(a.required)||a.score-b.score||a.section-b.section||a.cz-b.cz||a.cx-b.cx);
  // At surface height, retain authored roofs and the terrain competing with them.
  // Preserve the original cap unless the ordinary shortlist actually drops authored construction.
@@ -156,12 +158,13 @@ export function planHeightStream(world,player,legacy,surfaceCandidates,planes=nu
  // A dense authored structure can require one more ground section even after
  // the roof-aware shortlist. Keep the near-body terrain and every prior owner;
  // only add a bounded actual authored ground/roof pair, never natural extras.
+ if(stockSelectionEvidence)baseOwners=chosen.map(c=>runtimeMeshKey(c.cx,c.cz,c.section));
  if(moreSurfaceOwners&&active===0&&chosen.length===25){
   const occupied=constructionAtSurface(world);
   if(occupied)for(const c of ground){
    if(chosen.length>=28)break;
    const k=runtimeMeshKey(c.cx,c.cz,0),above=runtimeMeshKey(c.cx,c.cz,1);
-   if(!keys.has(k)&&occupied(c)&&keys.has(above)&&upperOccupancy(world,above,{natural:false})){chosen.push(c);keys.add(k);}
+   if(!keys.has(k)&&occupied(c)&&keys.has(above)&&upperOccupancy(world,above,{natural:false})){chosen.push(c);keys.add(k);if(stockSelectionEvidence)pairedExtras.push({ground:k,above,authoredGround:true,authoredUpper:true});}
   }
  }
  // Keep the stock initial allocation. The stationary exchange below needs
@@ -176,7 +179,7 @@ export function planHeightStream(world,player,legacy,surfaceCandidates,planes=nu
   }
   if(groundCandidates.every(c=>keys.has(c.key)))groundCandidates.length=0;
  }
- return chosen;
+ return finish(chosen);
 }
 
 function upperBounds(c){

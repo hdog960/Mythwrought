@@ -1,0 +1,35 @@
+{
+  "newlyAdmitted": 1,
+  "qualifiedVersions": 658,
+  "geometryReads": 1,
+  "decisionSha256": "525b14157f52e291be11cd3a4a0e62d5f9e742e706c4b6e520c1925f9c159434",
+  "verification": {
+    "roleEvidence": [
+      {
+        "canonicalId": "r2:butcher:enchanted-forest:large:04",
+        "sourceVersion": "960c9b2cf9d2ecf0a30e596105d7a51dae83212c63ff0b692cc7d19f7559ad0c",
+        "role": "butcher",
+        "pins": [
+          "9af89da83d5cb3bcd5e0c1d211f19b432ada750af81a06ca25e3db0e5a117338",
+          "89b197f8d2cfb74f30d0c3faa89c7b041306dc39eb17098a629d870e005fc97d",
+          "2ac674bee91fd7be15e419b69f51127e136edfa0b5e25afc9f6ded657c3b9d4b",
+          "db7a82c9722b614ceb9f375f13f4ee40602300e887629973b25554c5ae39d951",
+          "5bf5ecd8d096ba35d3e1f97a7eb005c47f2661db3b76db102de1d83fd433909c",
+          "ce1e5b8cf1e4c6b2c1bd0326984d2a431dcd297a2cb3405db517e5dbf83df048",
+          "d621216790455a22ac266ed1661fa0685237a921fee282ef38e44aa5eee20a47",
+          "b5e6e2c87dff4699c4c1f88ed530c22f06f4a07874f08e96360803f1172a0bd5"
+        ]
+      }
+    ],
+    "counts": {
+      "writerSourceBinds": 1,
+      "verifiedRoleEntries": 1
+    },
+    "timings": {
+      "writerSourceBindMs": 621,
+      "ownerEntryChecksMs": 128,
+      "liveCatalogReadbackAndExportMs": 576,
+      "totalMs": 1383
+    }
+  }
+}

@@ -6448,7 +6448,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let lastStreamingCenter='';
   let wanted=new Set();
   // Local QA only; disabled unless a visual witness requests it.
-  let civVisualWitnessEnabled=false,civVisualWitnessFrame=null;
+  let civVisualWitnessEnabled=false,civVisualWitnessFrame=null,normalStockHeightSelection=null;
   let islandRangeProbes=[],islandRangeChanged=false;
   const nearbyIslandTerrain=createVeilreachNearbyTerrain(gl,{
     uploadBrickRoof,uploadInstancedRoof:(instances,indexBytes,indexedRoofSelectors)=>uploadPack3RoofInstances(gl,roofGpuForUpload(),instances,indexBytes,traceMeasure,indexedRoofSelectors)
@@ -6461,7 +6461,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!wholePreview)return;revokeWholeSourcePreview(wholePreview);wholePreview=null;wholePreviewFailure=reason;
     for(const [k,c] of chunks)if(!wholePreviewStock.has(k)){deleteChunkBuffers(c);chunks.delete(k);}
     for(const k of pending.keys())if(!wholePreviewStock.has(k))pending.delete(k);
-    wanted=new Set(wholePreviewStock);gpuRetry.keepOnly(wanted);wholePreviewStock.clear();upperOwnerCapacity=UPPER_GPU_OWNERS;lastStreamingCenter='';
+    wanted=new Set(wholePreviewStock);gpuRetry.keepOnly(wanted);wholePreviewStock.clear();upperOwnerCapacity=UPPER_GPU_OWNERS;lastStreamingCenter='';normalStockHeightSelection=null;
   }
   const previewRows=()=>[...chunks].map(([key,c])=>({key,bytes:terrainGpuChunkBytes(c)}));
   function previewCpuBytes(value,seen=new Set()){if(!value||typeof value!=='object'||seen.has(value))return 0;seen.add(value);if(ArrayBuffer.isView(value))return value.byteLength;if(value instanceof ArrayBuffer)return value.byteLength;return Object.values(value).reduce((n,v)=>n+previewCpuBytes(v,seen),0);}
@@ -6507,7 +6507,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           .map(c=>({...c,section})));
       surfaceCandidates.length=0;
       surfaceGroundCandidates.length=0;
-      const basePlan=planHeightStream(world,player,legacy,surfaceCandidates,planes,surfaceGroundCandidates);
+      const stockSelectionEvidence=civVisualWitnessEnabled&&!wholePreview?{}:undefined;
+      const basePlan=planHeightStream(world,player,legacy,surfaceCandidates,planes,surfaceGroundCandidates,stockSelectionEvidence);
+      normalStockHeightSelection=stockSelectionEvidence??null;
       let desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks,islandRangeProbes):basePlan;
       if(wholePreview){try{if(bufferedSky)throw Error('Preview surface only');wholePreviewStock=new Set(desired.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));desired=previewSelection(wholePreview,desired,player,world);}catch(e){stopWholePreview(e.message);}}
       upperOwnerCapacity=wholePreview?Math.max(UPPER_GPU_OWNERS,desired.filter(c=>c.section>0).length):bufferedSky?UPPER_GPU_OWNERS:Math.max(UPPER_GPU_OWNERS,Math.min(SURFACE_CONSTRUCTION_GPU_OWNERS,desired.filter(c=>c.section>0&&c.occupied).length));
@@ -6533,7 +6535,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         // retry, validation and upload paths; never exceed the admitted owner capacity.
         const {retire,next}=swap;
         deleteChunkBuffers(chunks.get(retire));chunks.delete(retire);
-        wanted.delete(retire);wanted.add(next.key);
+        wanted.delete(retire);wanted.add(next.key);normalStockHeightSelection=null;
         gpuRetry.keepOnly(wanted);
         pending.set(next.key,[next.cx,next.cz,next.section]);
       }
@@ -7209,7 +7211,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(c.water)visibleIslandExtras.push({x:c.x,z:c.z,section:c.section,
           waterBuffer:c.water.buffer,waterCount:c.water.count,waterVisualBounds:c.water.bounds,indexedWater:c.water});
       }
-      if(civDrawKeys)civVisualWitnessFrame={frame,camera:veilreachCamera,pose:{x:player.x,z:player.z,feet:player.feet,onGround:player.onGround,creative:g2Active()},yaw:player.yaw,pitch:renderPitch,wanted:[...wanted],resident:[...chunks.keys(),...nearbyIslandTerrain.entries.keys()],pending:[...pending.keys()],drawn:[...civDrawKeys],transparentDrawn:[],transparentDrawFaults:[]};
+      if(civDrawKeys)civVisualWitnessFrame={frame,camera:veilreachCamera,pose:{x:player.x,z:player.z,feet:player.feet,onGround:player.onGround,creative:g2Active()},yaw:player.yaw,pitch:renderPitch,wanted:[...wanted],resident:[...chunks.keys(),...nearbyIslandTerrain.entries.keys()],pending:[...pending.keys()],drawn:[...civDrawKeys],transparentDrawn:[],transparentDrawFaults:[],normalStockHeightSelection:!wholePreview&&normalStockHeightSelection?structuredClone(normalStockHeightSelection):null};
       if(nearbyIslandStats.owners)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
       if(loopback){
         canvas.dataset.veilreachVisibleOwners=visibleIslandOwners.join(';');
