@@ -1,0 +1,19 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: No lawful complementary shell source-owner union: {"count":1,"covered":5,"owners":17}
+    at materialBalancedShellPlan (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/material-balanced-shell-plan.mjs:26:52)
+    at inspectSavedVillageStage.allowCompactPack1 (file:///D:/MW-PIXEL-NEXT-1317/cloverreach-camera-owner1326-material.mjs:1:4538)
+    at inspectVillageImage (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/village-plot-replay.mjs:362:18)
+    at inspectSavedVillageStage (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/village-plot-replay.mjs:336:10)
+    at file:///D:/MW-PIXEL-NEXT-1317/cloverreach-camera-owner1326-material.mjs:1:3456 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.15.0

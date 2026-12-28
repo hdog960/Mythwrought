@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: Use node --experimental-vm-modules to inspect exact dependency closure
+    at planInstalledDispatch (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-installed-dispatch.mjs:16:2)
+    at preflightInstalledDispatch (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-installed-dispatch.mjs:56:10)
+    at runInstalledDispatch (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-installed-dispatch.mjs:67:316)
+    at runCatalogSecondSiteCli (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-catalog-second-site-dispatch.mjs:34:1094) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

@@ -62,6 +62,15 @@ function checkTargeted(world,rows,box,targetRows,v,aspect,initialMissing){
 function targetedCandidates(world,rows,box,missing,aspect){
  const targetRows=rows.filter(r=>missing.includes(physicalRegionAt(...r.at).key)),{lo,hi}=extent(targetRows),target=lo.map((v,i)=>(v+hi[i])/2),radius=Math.hypot(hi[0]-lo[0],hi[2]-lo[2])/2,options=[],seen=new Set();
  for(let a=0;a<32;a++)for(const gap of [4,7,10,14,20,26,34]){const angle=a*2*Math.PI/32,x=Math.floor(target[0]+Math.cos(angle)*(radius+gap)),z=Math.floor(target[2]+Math.sin(angle)*(radius+gap));if(!outside(box,[x,0,z]))continue;let floors=0;for(let y=box.lo[1]+22;y>=box.lo[1]-10&&floors<2;y--){const seat=[x,y,z];if(!grounded(world,seat))continue;floors++;if(seen.has(seat.join()))continue;seen.add(seat.join());const v=checkTargeted(world,rows,box,targetRows,{label:'foreground-targeted@'+seat.join(),seat,target,angle,gap},aspect,missing);if(v)options.push(v);}}
+ // A grouped missing-owner centroid can lie in authored air or a doorway. Only
+ // if the original stock search found no direct source hit, retry bounded
+ // actual-cell-centre aim points. The same checkTargeted still enforces the
+ // entire original targetRows sight, ownership, physical ground and first hit.
+ if(!options.length){
+  const aims=[];
+  for(const owner of missing){const rs=targetRows.filter(v=>physicalRegionAt(...v.at).key===owner);if(!rs.length)continue;const {lo:a,hi:b}=extent(rs),mid=a.map((n,i)=>(n+b[i])/2);const anchors=[mid,[mid[0],a[1]+2,b[2]-.5],[a[0]+.5,a[1]+2,mid[2]],[b[0]-.5,a[1]+2,mid[2]],[mid[0],b[1]-.5,mid[2]]];for(const t of anchors){let best=null,d=Infinity;for(const row of rs){const v=row.at.map(n=>n+.5),q=v.reduce((z,n,i)=>z+(n-t[i])**2,0);if(q<d){d=q;best=v;}}if(best&&!aims.some(x=>x.join()===best.join()))aims.push(best);}}
+  const tried=new Set();for(const aim of aims.slice(0,15))for(let a=0;a<24;a++)for(const gap of [7,14,26]){const angle=a*2*Math.PI/24,x=Math.floor(aim[0]+Math.cos(angle)*(radius+gap)),z=Math.floor(aim[2]+Math.sin(angle)*(radius+gap));if(!outside(box,[x,0,z]))continue;let floors=0;for(let y=box.lo[1]+22;y>=box.lo[1]-10&&floors<2;y--){const seat=[x,y,z],key=seat.join()+'@'+aim.join();if(!grounded(world,seat))continue;floors++;if(tried.has(key))continue;tried.add(key);const v=checkTargeted(world,rows,box,targetRows,{label:'foreground-targeted-cell@'+seat.join(),seat,target:aim,angle,gap},aspect,missing);if(v)options.push(v);}}
+ }
  return options;
 }
 /** Try the original best broad pair first, then at most eight distinct exact broad-coverage groups.

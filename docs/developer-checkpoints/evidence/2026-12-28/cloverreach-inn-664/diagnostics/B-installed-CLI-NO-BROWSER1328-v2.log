@@ -1,0 +1,18 @@
+Error: ENOENT: no such file or directory, lstat 'D:\MW-CL1325\installed-stage\docs\developer-checkpoints\evidence\2026-12-04'
+    at Object.realpathSync (node:fs:3483:29)
+    at safe (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-installed-dispatch.mjs:18:181)
+    at read (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-installed-dispatch.mjs:19:32)
+    at visit (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-installed-dispatch.mjs:26:215)
+    at visit (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-installed-dispatch.mjs:24:261)
+    at visit (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-installed-dispatch.mjs:24:261)
+    at visit (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-installed-dispatch.mjs:24:261)
+    at planInstalledDispatch (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-installed-dispatch.mjs:29:145)
+    at preflightInstalledDispatch (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-installed-dispatch.mjs:56:10)
+    at runInstalledDispatch (file:///C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/tools/civilization/prestige-installed-dispatch.mjs:67:316) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'lstat',
+  path: 'D:\\MW-CL1325\\installed-stage\\docs\\developer-checkpoints\\evidence\\2026-12-04'
+}
+(node:4232) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
