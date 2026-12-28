@@ -1,0 +1,155 @@
+{
+  "schema": "mythwrought.dot-verified-job-ready.v1",
+  "id": "r2:tailor:mountain:small:02",
+  "version": "d6f33d36f91781b6944ffae574fabb36ddd8f33779bf7542e237ab3abc30cc95",
+  "role": "tailor",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-5:3",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -3392,
+    11,
+    2811
+  ],
+  "verifiedFunctional": true,
+  "verifiedOnPrivateMergedReceiver": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "bd87c7443cb98826b9d0ed035ee93e39e48dc4f21adf8c57c5702812eca35fa1",
+  "nativePairSha256": "d8b4c63a12ac23ee29580e06ff9f4cacb6e588a1f0c8f08e8b65ef499bcc426e",
+  "manifestSha256": "316c63d34ec306804539ccb42294d9e72ffcb488718fc4d0eaca9fdbcbc3fc10",
+  "sourcePayloadSha256": "d6f33d36f91781b6944ffae574fabb36ddd8f33779bf7542e237ab3abc30cc95",
+  "contractSha256": "b2d4607730f89cee5699b04e70725d64e34d3cf148e72a754108c8903028d628",
+  "sourceRoleRegistry": {
+    "key": "rimstitch",
+    "policy": "adventure:ad6:rimstitch-daily-v1"
+  },
+  "originalReceiptSha256": "c84c2eb77f2a19a0d915dd260f08905c197e4f12cdd053e2be228e60168c5245",
+  "ledgerSha256": "5ff66d768770acf31dc4e410d5fa3768b929625795604e0db31177befbd523d7",
+  "workdaySha256": "b603d6261cd9c886dd03e6dd4ea7e28ff4eafc195690b74be40a1eff1ba7a869",
+  "coldAuditSha256": "90f4fa51b37d14c1ebf71603487e6474a3b0c0eae19e9587cf9871f11993094e",
+  "runnerSha256": "0decdf4c74f878a283cae6484f7f35e2ae01269c770c10cfa8060c65b4825a21",
+  "physicalRoof": {
+    "roof": 2277,
+    "connected": 2277
+  },
+  "workerId": "civ:surface-v1:2131249359:-5:3:rimstitch:tailor",
+  "realRefill": 8,
+  "verifiedPaidTrades": [
+    [
+      "buy",
+      120,
+      "artifice:material:wool-winter-coat",
+      1
+    ],
+    [
+      "sell",
+      80,
+      "artifice:material:wool-winter-coat",
+      1
+    ],
+    [
+      "buy",
+      120,
+      "artifice:material:wool-winter-coat",
+      1
+    ]
+  ],
+  "rootDirectVisualReview": {
+    "scope": "job-only contextual front/counter/cold; whole exterior not approved",
+    "front": "af24f20ddd863b68613a902a34d631afe201148deb7ebf79a3d809e4ce9cd141",
+    "counter": "2e3ecd9b6b8e813f117f06c2ee59c8f4506b68e478eb9e28a7cfd773036a287f",
+    "coldCounter": "835e43db4f9989e918af0226352c12e13a26a593857b2f96f2fe1d2e46d55ddc"
+  },
+  "exteriorReviewPending": true,
+  "rawReviewSha256": "23cb2166f80de3b4cf2e4adf019a7e857c1ea2c84ecae9b72c6f94828f9f3e78",
+  "ownerReviewRevision": 1373,
+  "ownerReview": {
+    "queueRevision": 1373,
+    "snapshotSha256": "ba7e8609fa14ac6a4582a5b62abdbbe8f66ad6c23ada95d62a8581676ce894d8",
+    "archiveSha256": "acb7e67d6070da497d0ecc453ec3f1ed5e2b48fa4a7fb53ce627406d288e1643",
+    "geometrySha256": "dde74620c558ab1548425d5b06463a3c7c014c22ff177377673e978aec461b29",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "geometry": {
+    "owner": "r2:tailor:mountain:small:02",
+    "version": "d6f33d36f91781b6944ffae574fabb36ddd8f33779bf7542e237ab3abc30cc95",
+    "seed": 2131249359,
+    "site": "civ:surface-v1:2131249359:-5:3",
+    "origin": [
+      -3392,
+      11,
+      2811
+    ],
+    "turns": 0,
+    "dimensions": [
+      36,
+      13,
+      32
+    ],
+    "road": [
+      [
+        -3384,
+        8,
+        2806
+      ],
+      [
+        -3384,
+        8,
+        2805
+      ],
+      [
+        -3384,
+        8,
+        2804
+      ],
+      [
+        -3384,
+        8,
+        2803
+      ],
+      [
+        -3384,
+        9,
+        2802
+      ],
+      [
+        -3384,
+        9,
+        2809
+      ],
+      [
+        -3384,
+        9,
+        2810
+      ],
+      [
+        -3383,
+        8,
+        2809
+      ],
+      [
+        -3383,
+        8,
+        2810
+      ],
+      [
+        -3384,
+        10,
+        2800
+      ]
+    ],
+    "placementSha256": "ae0b6eb5d90526ec9139b2e5e3af2ced4f4f55e62b1caf136ca7e70d3666218a",
+    "pavingSha256": "f8f2a59cd25c1a3b1c8aa8c8948d2d45785b31a1045ae8c9692b166553983cf7"
+  },
+  "portableReviewSha256": "5e94be6e7756034a3883a5d9eb455bbb80326d4f4353b2a3ab58b554c793c660"
+}

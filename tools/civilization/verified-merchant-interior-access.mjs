@@ -16,3 +16,13 @@ export function verifiedMerchantInteriorAccess(accepted,occupation){
  return result;
 }
 export function assertExactMerchantAccess(actual,signed){assert.deepEqual(actual,signed,'Full signed native access mismatch');return true;}
+
+/** Historical public-only receipts predate publicApproachCourse and shiftPlan.
+ * This is not a worker qualification; caller must already have verified the
+ * immutable stock paid workday and must compare the resulting signed full scope. */
+export function verifiedLegacyMerchantPublicAccess(accepted,occupation){
+ assert(accepted.publicApproachCourse===undefined&&accepted.shiftPlan===undefined,'Not historical public-only native proof');
+ const i=accepted.interiors,pc=i?.publicCourse;
+ assert(i?.role===occupation&&pc?.forward?.ok===true&&pc?.reverse?.ok===true&&Array.isArray(pc.course)&&pc.course.length>0,'Missing historical bidirectional public proof');
+ return pc.course.map(v=>{assert([v.x,v.feet,v.z].every(Number.isFinite)&&Number.isSafeInteger(v.feet));return[Math.floor(v.x),v.feet,Math.floor(v.z)];});
+}

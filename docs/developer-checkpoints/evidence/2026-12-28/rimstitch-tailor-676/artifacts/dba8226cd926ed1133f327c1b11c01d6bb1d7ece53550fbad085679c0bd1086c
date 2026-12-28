@@ -1,0 +1,101 @@
+{
+  "head": "259c1c6debc8e846b7bfb0144f5f4ed65c6d314a",
+  "revision": 1381,
+  "rootPath": "D:/Mythwrought-Local-Workforce-DOT/root-rimstitch-A-reservation1381.json",
+  "rootSha256": "1c9e8ac7c721867abeba7ffca42914a903ce4d50673ccb7264c4d9a07d3f2c63",
+  "paths": {
+    "queue": "C:/Users/Hunter/Documents/Codex/Mythwrought-Catalog-Queue.json",
+    "claims": "D:/Mythwrought-Local-Workforce-DOT/mythwrought-claims-rev1381.json",
+    "owners": "D:/Mythwrought-Local-Workforce-DOT/owner-pairs-rev1381.json",
+    "projection": "C:/Users/Hunter/Documents/Codex/Mythwrought-Catalogable-Pool.json"
+  },
+  "pins": {
+    "queue": "86b2ab9c8b6649ce85d944fb87de0188731f90684e3c39718748ef6d33229bce",
+    "claims": "bc7e339be6539c2c635a1e30ed3ef0b050b889830cb9e3bf83612d6bd0b6db82",
+    "owners": "67ee774423492de3b6ff8b1cf30daa9127bff64211ea7c2332b5f670b0f23f33",
+    "projection": "88dbd9aea06944a4c206f65635a3711ac862f327ef796fcb097b9ac68d51ee2d"
+  },
+  "AProof": "D:/MW-Next-q1326/rimstitch-current-role-owner-structure1380.json",
+  "AProofSha256": "f38385c39f08b9cb855d47ff7a2320572719e525d8e2434d101d4559b74c1de9",
+  "camera": "r2:tailor:mountain:small:02",
+  "cameraSha256": "589e8dcbc8d3c5b25c22047c514851250e13632697bae992b6d4b47060c999c6",
+  "identitySha256": "cb90bef32c1a3e3c82951a97abea7a5bab9fc91f9fff84cd538351dbff92a3fc",
+  "descriptorSha256": "f63781bdcde487b23210630795ae07bbeabcb6ebbca1c04dd6d6d34af31fc2d1",
+  "dispatchSha256": "59ac9bc92320979510807b0ebba66aa8b16001ec477c2033494c4381959ee597",
+  "helperPins": {
+    "tools/civilization/retained-shop-visual-only.mjs": "6c555defa99a0c79c7ce897525fa55081c82c5848d21435e9239ea3c438891b0",
+    "tools/civilization/prestige-owner-claims.mjs": "3bd676de597671fc449aafaefbacb15beb717e29dc2879fc0ab2b8efdda338f6",
+    "tools/civilization/shop-warm-exterior-plan.mjs": "e1c1c53986bc878a67d55d81f949411857cb03b6d0a7fe448e51d298d8587961",
+    "tests/helpers/aetherwilds-stock-walk.mjs": "294840f67e0583eef28841285b86124d9cb9f9d057a707312093ab40c3e7dfec",
+    "tests/helpers/civ-qualification-owned-canvas-mode.mjs": "08e2d363f1e892699910aa7932a505069d5b88c0cc60afeb530c570bab2b5750",
+    "tests/helpers/civ-shop-owned-canvas-readiness.mjs": "8cc18962c97d92fb5b8615c78c01d5475c2f8daf8a9fd2077ee69df230f38203",
+    "tests/helpers/civ-owned-canvas-raster.mjs": "e30b3083349aed87ecb2e5b27c9a979672d7e91b69e128ad0bc2220019f86f38",
+    "tests/civ-reviewed-general-store-retained-visual-only.mjs": "6163123f76557cf17110a04b84d7c9849787008efb365997f8524575a40a8f39"
+  },
+  "args": [
+    "68b9d47f6b753f3419d2171804181789c59887b29303e1eee8f08dbbab267223",
+    "C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/docs/developer-checkpoints/evidence/2026-12-28/tailor-batch4-recovery/rimstitch/native-pair.json",
+    "C:/Users/Hunter/AppData/Local/Temp/Mythwrought-Rimecroft-274-Integration-DOT/docs/developer-checkpoints/evidence/2026-12-28/tailor-batch4-recovery/rimstitch/native-report.json",
+    "D:/MW-RIMSTITCH-A1381-final/visual-A",
+    "--exterior-plan=D:/MW-RIMSTITCH-A1381-final/camera.json",
+    "--exact-identity=D:/MW-RIMSTITCH-A1381-final/identity.json#cb90bef32c1a3e3c82951a97abea7a5bab9fc91f9fff84cd538351dbff92a3fc",
+    "--retained-visual=D:/MW-RIMSTITCH-A1381-final/visual-descriptor.json#f63781bdcde487b23210630795ae07bbeabcb6ebbca1c04dd6d6d34af31fc2d1"
+  ],
+  "authorized": false,
+  "review": {
+    "queueRevision": 1381,
+    "snapshotSha256": "bc7e339be6539c2c635a1e30ed3ef0b050b889830cb9e3bf83612d6bd0b6db82",
+    "archiveSha256": "67ee774423492de3b6ff8b1cf30daa9127bff64211ea7c2332b5f670b0f23f33",
+    "geometrySha256": "6321626b9cceb9aeaf0a73ec28f38fd696675a93b2b2e10fc1e479e144d481f6",
+    "state": "owner-overlap",
+    "advanced": false,
+    "conflicts": [
+      {
+        "owner": "r2:tailor:mountain:small:02",
+        "version": "d6f33d36f91781b6944ffae574fabb36ddd8f33779bf7542e237ab3abc30cc95",
+        "origin": [
+          -3392,
+          11,
+          2811
+        ],
+        "turns": 0,
+        "pairSha256": "d8b4c63a12ac23ee29580e06ff9f4cacb6e588a1f0c8f08e8b65ef499bcc426e",
+        "reason": "plot-road",
+        "at": [
+          -3384,
+          13,
+          2812
+        ]
+      },
+      {
+        "owner": "r2:tailor:mountain:small:02",
+        "version": "d6f33d36f91781b6944ffae574fabb36ddd8f33779bf7542e237ab3abc30cc95",
+        "origin": [
+          -3392,
+          11,
+          2811
+        ],
+        "turns": 0,
+        "pairSha256": "d8b4c63a12ac23ee29580e06ff9f4cacb6e588a1f0c8f08e8b65ef499bcc426e",
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "foreign": {
+    "queueRevision": 1381,
+    "snapshotSha256": "70bd988ae5c154954483353f482f31b1ed6015972cb4218678344cea2a331f23",
+    "archiveSha256": "632c4deb453c1d8080569de56b86141b81e1a29e5318da9fc6c0545d8f136071",
+    "geometrySha256": "6321626b9cceb9aeaf0a73ec28f38fd696675a93b2b2e10fc1e479e144d481f6",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  }
+}

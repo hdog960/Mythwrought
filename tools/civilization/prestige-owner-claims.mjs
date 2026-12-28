@@ -169,12 +169,12 @@ function archivedClaim(snapshot,pairs,candidate,contract,pairSha256,claimSha256)
   // never accept an arbitrary legacy report or infer a missing approach.
   let legacyShop=false;
   if(!accepted?.publicApproachCourse && job.schema==='mythwrought.dot-verified-job-ready.v1' && ['tailor','butcher'].includes(job.role)){
-    const dir=claim.source.slice(0,claim.source.lastIndexOf('/'))+'/', prefix=dir+'site-1/';
+    const dir=claim.source.slice(0,claim.source.lastIndexOf('/'))+'/', flat=row.pairPath===dir+'native-pair.json'&&pin(job.originalReceiptSha256)&&job.verifiedOnPrivateMergedReceiver===true, prefix=flat?dir:dir+'site-1/';
     assert.equal(row.pairPath,prefix+'native-pair.json','Different legacy shop pair path');
-    const typed=JSON.parse(evidence(prefix+'job-ready-receipt.json'));
+    const typedBytes=evidence(prefix+(flat?'original-job-ready-receipt.json':'job-ready-receipt.json'));if(flat)assert.equal(digest(typedBytes),job.originalReceiptSha256);const typed=JSON.parse(typedBytes);
     assert(typed.schema==='mythwrought.verified-'+job.role+'-job-site.v1'&&typed.role===job.role&&typed.source===owner&&typed.version===version&&typed.contract===placementContractSha256&&typed.installedFunctional===true&&typed.admitted===false&&typed.ordinarySitesVerified===1&&typed.catalogSitesRequired===2,'Unbound historical shop receipt');
     assert.deepEqual(typed.scope,scope);assert.equal(typed.pins.pair,pairSha256);assert.equal(typed.pins.native,nativeReportSha256);assert.equal(typed.pins.report,job.reportSha256);assert.equal(typed.pins.manifest,job.manifestSha256);
-    assert.equal(digest(evidence(prefix+'actual-job-report.json')),typed.pins.report);assert.equal(digest(evidence(dir+'private-manifest.json')),typed.pins.manifest);
+    assert.equal(digest(evidence(prefix+'actual-job-report.json')),typed.pins.report);assert.equal(digest(evidence(dir+'private-manifest.json')),typed.pins.manifest);if(flat){assert.deepEqual([typed.pins.ledger,typed.pins.workdays,typed.pins.coldAudit],[job.ledgerSha256,job.workdaySha256,job.coldAuditSha256]);for(const [k,f]of Object.entries({ledger:'ledger.json',workdays:'workdays.json',coldAudit:'cold-audit.json'}))assert.equal(digest(evidence(dir+f)),typed.pins[k]);}
     legacyShop=true;
   }
   assert(matches.length===1&&report.site.id===site&&report.seed===seed&&
