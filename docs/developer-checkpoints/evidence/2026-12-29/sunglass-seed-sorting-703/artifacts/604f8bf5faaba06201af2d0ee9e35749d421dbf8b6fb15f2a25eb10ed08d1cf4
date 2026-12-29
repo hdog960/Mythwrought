@@ -1,0 +1,623 @@
+{
+  "schema": "lane08.root-go-transcription.v1",
+  "head": "50db024add3aa49f65a4ae6c3578d0b962979f4d",
+  "revision": 1463,
+  "officialCount": 700,
+  "basis": "Root GO in the user message. Root holds the current ownership snapshot. This local transcription binds the named sites and packet pins. It is not an independent signature or a new authority.",
+  "ownerReviewBy": "Root",
+  "localCurrentSnapshot": false,
+  "historicalOnly": 1454,
+  "reservations": [
+    {
+      "leg": "A2",
+      "settlement": {
+        "id": "civ:surface-v1:32232:-45:-37",
+        "biome": "desert",
+        "classification": "town",
+        "name": "Duneway"
+      },
+      "scope": {
+        "site": "civ:surface-v1:32232:-45:-37",
+        "seed": 32232,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:greenhouse:desert:large:003",
+        "sourceVersion": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+        "origin": [
+          -34457,
+          10,
+          -28030
+        ],
+        "turns": 0
+      },
+      "nativeGeneratedAt": "3a11fce9b186964983bbaf782d312514bac9f9f1",
+      "recheckedAt": "3a11fce9b186964983bbaf782d312514bac9f9f1",
+      "lotMs": 24922,
+      "pristineWorld": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-27/glimmerroot-canopy-barn-630/artifacts/824d6bbe636b9ff83c14028b683b9594aeb4aa717297c5e3337303692e4dec33",
+        "scope": {
+          "site": "civ:surface-v1:32232:21:3",
+          "seed": 32232,
+          "generator": "mythwrought-world-ascension-v120"
+        },
+        "sha256": "824d6bbe636b9ff83c14028b683b9594aeb4aa717297c5e3337303692e4dec33",
+        "beforeSha256": "194ebf7d98de922dcc21f503b374254b7ef0267c1e97b55ca392c985cac1b6ea"
+      },
+      "survey": {
+        "ok": true,
+        "requiredReach": 33,
+        "reach": 44,
+        "dimensions": [
+          64,
+          22,
+          52
+        ],
+        "margin": 1
+      },
+      "nativeSha256": "69753c40c5354f39a8e02c7db08fdb8c421a6db68970ec2fbf31bbf61b06d7ab",
+      "pairSha256": "a5561e91725a5ef31468ec38755f2d22e0608f4b02e5c36dcca1ee8cd4ae69bb",
+      "geometryFileSha256": "0ba525573bc096e12727b9f8fe0ead37ec2f240e34d775dda1823c361a6da88e",
+      "signedGeometrySha256": "261e83a1e7e9fa163f2f6aa595067a8256face80067882a827113dff428ce520",
+      "geometrySha256": "c45326a2271b61c266f090b1a49a100cea6029bd354d522e07f1a8d99cbc27a8",
+      "accessSha256": "a065d501a6f5e1298c025054b8ed2583a415314637bd9e85b6a657220503b4c2",
+      "columnsFileSha256": "376a9b726cb70c12142a2e2447114fc3bd6fa667ebfe7658473bbe2fe9704292",
+      "nativePavers": [
+        {
+          "at": [
+            -34447,
+            8,
+            -27975
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            -34448,
+            8,
+            -27975
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        }
+      ],
+      "nativeCourseSize": 5,
+      "exclusionListSize": 321,
+      "editedXZ": 3254,
+      "editedOffPlotXZ": 203,
+      "footprintXZ": 3328,
+      "unionXZ": 3540,
+      "cameraSha256": "8c0a0d0c4c454ce129eab63d23325ee5ce57073705c0236b355c5382572363e6",
+      "mode": "mythwrought.foreground-clear-exterior-plan.v1",
+      "predictedOwners": 39,
+      "views": 4,
+      "seats": [
+        [
+          -34464,
+          9,
+          -27972
+        ],
+        [
+          -34384,
+          13,
+          -27985
+        ],
+        [
+          -34465,
+          12,
+          -28017
+        ],
+        [
+          -34436,
+          9,
+          -28042
+        ]
+      ],
+      "observerRadius": 2,
+      "maxWorkerDelta": 2,
+      "workerTicks": [
+        3472,
+        3474
+      ],
+      "historicalScreenSha256": "de08bd90bd3191e59de18290a7f1175474c5af3ff84747152865c192e26cce44",
+      "key": "sunglass-A2",
+      "packetSha256": "4407b7074c97df715e28ca78301db53be828e3568768a63f06e5b17f67723388",
+      "owner": "r1:greenhouse:desert:large:003",
+      "version": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+      "placementContractSha256": "896f254fb5c38eff2f4a39f9dcbdb8081045f47862ea418323bde20d8eb1c240",
+      "roleSha256": "a257704be85032749b6a540381acface35841e44c7871fc7c03a45ef20a5349c",
+      "members": {
+        "camera.json": "8c0a0d0c4c454ce129eab63d23325ee5ce57073705c0236b355c5382572363e6",
+        "columns.json": "376a9b726cb70c12142a2e2447114fc3bd6fa667ebfe7658473bbe2fe9704292",
+        "contract.json": "9ec4c22002c5b7bb349439e318ed7808a773ad2b2e4a9c116a75b8801295e019",
+        "geometry.json": "0ba525573bc096e12727b9f8fe0ead37ec2f240e34d775dda1823c361a6da88e",
+        "native.json": "69753c40c5354f39a8e02c7db08fdb8c421a6db68970ec2fbf31bbf61b06d7ab",
+        "original-source.json": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+        "pair.json": "a5561e91725a5ef31468ec38755f2d22e0608f4b02e5c36dcca1ee8cd4ae69bb",
+        "request.json": "f8b580f3ce15826a2e20045ae09e24439ce969df6091489bb22a6d57662e14bd",
+        "role.json": "e7521db4c90f617d954e4d74b024bb54367f1697d10045b5f837da26011923ef",
+        "screen.json": "de08bd90bd3191e59de18290a7f1175474c5af3ff84747152865c192e26cce44",
+        "summary.json": "8023a85d7fc8f366726a694c46f6561270f4a06499bee6c03ad7ff008ff35e87",
+        "supervisor-timing.json": "d848cf51ba99c8142cf764a5f5257dba5e029e2fd55f55731381ba6d8f600757"
+      },
+      "ownerReviewReportedByRoot": {
+        "selfOnly": true,
+        "foreign": 0
+      },
+      "fresh": true
+    },
+    {
+      "leg": "B",
+      "settlement": {
+        "id": "civ:surface-v1:22403:-29:-5",
+        "biome": "desert",
+        "classification": "town",
+        "name": "Amberreach"
+      },
+      "scope": {
+        "site": "civ:surface-v1:22403:-29:-5",
+        "seed": 22403,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:greenhouse:desert:large:003",
+        "sourceVersion": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+        "origin": [
+          -22012,
+          10,
+          -3455
+        ],
+        "turns": 0
+      },
+      "nativeGeneratedAt": "4b152e108835c725f03de9546c6e6117b9655e97",
+      "recheckedAt": "3a11fce9b186964983bbaf782d312514bac9f9f1",
+      "lotMs": 26679,
+      "pristineWorld": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-27/lane08-barn-b-retained/mosswhorl/pair.json",
+        "scope": {
+          "site": "civ:surface-v1:22403:17:12",
+          "seed": 22403,
+          "generator": "mythwrought-world-ascension-v120"
+        },
+        "sha256": "75c727f8d76eb209b311ba537566f781a161a54fb2fd00b1c2fcb3ff793c6f88",
+        "beforeSha256": "0e99bd9049ad6fe45134658937bceb11dda127ece7068941cd910fe00622acce"
+      },
+      "survey": {
+        "ok": true,
+        "requiredReach": 33,
+        "reach": 44,
+        "dimensions": [
+          64,
+          22,
+          52
+        ],
+        "margin": 1
+      },
+      "nativeSha256": "e520493924015be806201739c9fe8c64c9e05e3087a1bb48268c86fa52e681a2",
+      "pairSha256": "785f6d2f40a76b7aa9845dfa7d5bda23ad47f231f11babe01087acc57b033ee1",
+      "geometryFileSha256": "afc0dbfec6d5ac55626b0d0d4bf38fe61f9793077d8498e64aa5fa39ec028582",
+      "signedGeometrySha256": "298ba6506fcdac092ef350bad906468f08d6c91f3ea3c1421dce9f627b0c4ced",
+      "geometrySha256": "21b8a6c6ac8c4327c71fdc079ceb52c1bca3d2148852393f81c3572e484333d8",
+      "accessSha256": "4fb793a9ffd312cd49f542912d6810fe141bbe0cea81a70322f879d5df5eef08",
+      "columnsFileSha256": "a279e904c6daa080f619fb0b5c578570421a21f411eb1e8e8aec6ca209576b13",
+      "nativePavers": [
+        {
+          "at": [
+            -22001,
+            10,
+            -3400
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            -22002,
+            10,
+            -3400
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            -22003,
+            9,
+            -3400
+          ],
+          "prior": 257,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        }
+      ],
+      "nativeCourseSize": 5,
+      "exclusionListSize": 370,
+      "editedXZ": 3404,
+      "editedOffPlotXZ": 254,
+      "footprintXZ": 3328,
+      "unionXZ": 3589,
+      "cameraSha256": "10349f229e4b6e47b6f2b3edf6253787a71a5126cf1527f49061f828075b619f",
+      "mode": "mythwrought.foreground-clear-exterior-plan.v1",
+      "predictedOwners": 32,
+      "views": 3,
+      "seats": [
+        [
+          -22028,
+          7,
+          -3408
+        ],
+        [
+          -21981,
+          9,
+          -3477
+        ],
+        [
+          -21980,
+          13,
+          -3395
+        ]
+      ],
+      "observerRadius": 2,
+      "maxWorkerDelta": 2,
+      "workerTicks": [
+        3472,
+        3474
+      ],
+      "historicalScreenSha256": "5f1d93a6146c72f2fe103c29a551ecf9b56c96a832ae2425ad4a9728604c7d26",
+      "key": "sunglass-B",
+      "packetSha256": "4407b7074c97df715e28ca78301db53be828e3568768a63f06e5b17f67723388",
+      "owner": "r1:greenhouse:desert:large:003",
+      "version": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+      "placementContractSha256": "896f254fb5c38eff2f4a39f9dcbdb8081045f47862ea418323bde20d8eb1c240",
+      "roleSha256": "a257704be85032749b6a540381acface35841e44c7871fc7c03a45ef20a5349c",
+      "members": {
+        "camera.json": "10349f229e4b6e47b6f2b3edf6253787a71a5126cf1527f49061f828075b619f",
+        "columns.json": "a279e904c6daa080f619fb0b5c578570421a21f411eb1e8e8aec6ca209576b13",
+        "contract.json": "9ec4c22002c5b7bb349439e318ed7808a773ad2b2e4a9c116a75b8801295e019",
+        "geometry.json": "afc0dbfec6d5ac55626b0d0d4bf38fe61f9793077d8498e64aa5fa39ec028582",
+        "native.json": "e520493924015be806201739c9fe8c64c9e05e3087a1bb48268c86fa52e681a2",
+        "original-source.json": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+        "pair.json": "785f6d2f40a76b7aa9845dfa7d5bda23ad47f231f11babe01087acc57b033ee1",
+        "request.json": "4aafc311c7404c39414cd3e5563e528f0f172f9a7be31f208518a2f0bb4ee1af",
+        "role.json": "e7521db4c90f617d954e4d74b024bb54367f1697d10045b5f837da26011923ef",
+        "screen.json": "5f1d93a6146c72f2fe103c29a551ecf9b56c96a832ae2425ad4a9728604c7d26",
+        "summary.json": "9c9a43e047fb88caebe16b8aeae765a903811cf31fc4d90e135f77c328ab6dcc",
+        "supervisor-timing.json": "fc72872dc66934333363728d03013321a4b32410f4154efaa565d2340fb84c10"
+      },
+      "ownerReviewReportedByRoot": {
+        "selfOnly": true,
+        "foreign": 0
+      },
+      "fresh": true
+    },
+    {
+      "leg": "A2",
+      "settlement": {
+        "id": "civ:surface-v1:22403:373:10",
+        "biome": "enchanted-forest",
+        "classification": "town",
+        "name": "Moonbridge"
+      },
+      "scope": {
+        "site": "civ:surface-v1:22403:373:10",
+        "seed": 22403,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+        "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+        "origin": [
+          286780,
+          13,
+          7946
+        ],
+        "turns": 0
+      },
+      "nativeGeneratedAt": "49916cc80bb1878be5a676f01855b93e23179bca",
+      "recheckedAt": "3a11fce9b186964983bbaf782d312514bac9f9f1",
+      "lotMs": 47223,
+      "pristineWorld": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-27/lane08-barn-b-retained/mosswhorl/pair.json",
+        "scope": {
+          "site": "civ:surface-v1:22403:17:12",
+          "seed": 22403,
+          "generator": "mythwrought-world-ascension-v120"
+        },
+        "sha256": "75c727f8d76eb209b311ba537566f781a161a54fb2fd00b1c2fcb3ff793c6f88",
+        "beforeSha256": "0e99bd9049ad6fe45134658937bceb11dda127ece7068941cd910fe00622acce"
+      },
+      "survey": {
+        "ok": true,
+        "requiredReach": 43,
+        "reach": 59,
+        "dimensions": [
+          84,
+          19,
+          83
+        ],
+        "margin": 1
+      },
+      "nativeSha256": "0cd168a266bf868e7f0a210a28e6b7ab5d3798c5810598c37bf7b22289de67fd",
+      "pairSha256": "b13e52be21502db42c117ff8c9f0803e866772dc87e91f66efbb4a650239edba",
+      "geometryFileSha256": "415e93f678686b0341fd17758dda602cea1a1238890197b16151da9c9a953bfa",
+      "signedGeometrySha256": "0ef5f0941c869b924199fe8ab615482d18f8216e64feccdd7e318ddec15d0604",
+      "geometrySha256": "eeb6d3fb4eda9f7f794e0e9f2eec94cfaef026e3af862499ce86c9b8698696af",
+      "accessSha256": "3fe4bc224ee5845d0be399f3930e025564eeda2674e3ec576c5b89d82e535c94",
+      "columnsFileSha256": "9e49ef23ed79b5729a524cf85260859077728a409d529e79df8f7478421ba61c",
+      "nativePavers": [
+        {
+          "at": [
+            286818,
+            7,
+            7940
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            286817,
+            7,
+            7940
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            286816,
+            7,
+            7940
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        }
+      ],
+      "nativeCourseSize": 7,
+      "exclusionListSize": 1238,
+      "editedXZ": 8017,
+      "editedOffPlotXZ": 1149,
+      "footprintXZ": 6972,
+      "unionXZ": 8124,
+      "cameraSha256": "d8464bb38d69e8c1fe44f9206fc8205b15d7743ba74c461b6aa1620df6fd8025",
+      "mode": "mythwrought.foreground-clear-exterior-plan.v1",
+      "predictedOwners": 46,
+      "views": 5,
+      "seats": [
+        [
+          286859,
+          13,
+          7955
+        ],
+        [
+          286864,
+          13,
+          8026
+        ],
+        [
+          286772,
+          17,
+          8024
+        ],
+        [
+          286790,
+          13,
+          7945
+        ],
+        [
+          286828,
+          13,
+          8028
+        ]
+      ],
+      "observerRadius": 2,
+      "maxWorkerDelta": 2,
+      "workerTicks": [
+        2242,
+        2242
+      ],
+      "historicalScreenSha256": "f9014fe44f048cab1540acfa18bc185b3b5ae61f8c0565f3cf39c48170c06518",
+      "key": "moonwillow-A2",
+      "packetSha256": "4da1eb7ebf87cf3c1b986d9e74d1648a79c97aff7fcee9ff15c2c2ad1c8e7cfa",
+      "owner": "r1:greenhouse:enchanted-forest:large:003",
+      "version": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+      "placementContractSha256": "0905b624d7918cc1ed594ec9dbf60bca7dae64b8143a72c4e8b4a1b206bed594",
+      "roleSha256": "fefafc27d2ca71a1e8d41d99dd5f1511790ebd7e6fb99f24fdc0d084dc572cb2",
+      "members": {
+        "camera.json": "d8464bb38d69e8c1fe44f9206fc8205b15d7743ba74c461b6aa1620df6fd8025",
+        "columns.json": "9e49ef23ed79b5729a524cf85260859077728a409d529e79df8f7478421ba61c",
+        "contract.json": "a8889c5071cd9908873e0a858be4aa47640af9118706335965d7e88547b35dca",
+        "geometry.json": "415e93f678686b0341fd17758dda602cea1a1238890197b16151da9c9a953bfa",
+        "native.json": "0cd168a266bf868e7f0a210a28e6b7ab5d3798c5810598c37bf7b22289de67fd",
+        "original-source.json": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+        "pair.json": "b13e52be21502db42c117ff8c9f0803e866772dc87e91f66efbb4a650239edba",
+        "request.json": "3306548ceca6cafe4e4d04c734e6e0b6294b6b6d06364636d2cf7fa1a2f8ae63",
+        "role.json": "aa87b2fafc5ecf2193d6a2ef4b5628fc0fdfb83fa6d782c2a7814698fb4a381d",
+        "screen.json": "f9014fe44f048cab1540acfa18bc185b3b5ae61f8c0565f3cf39c48170c06518",
+        "summary.json": "638270ddf0e1c06950ea7f1cca1e15a4fea9fe7816c714057b2c1fb8a2b0e733",
+        "supervisor-timing.json": "06d6080b0da5a726ca4b1eb4707936827efdce1a2c991761a3631fca4e4ba8e4"
+      },
+      "ownerReviewReportedByRoot": {
+        "selfOnly": true,
+        "foreign": 0
+      },
+      "fresh": true
+    },
+    {
+      "leg": "B",
+      "settlement": {
+        "id": "civ:surface-v1:32232:-474:-144",
+        "biome": "enchanted-forest",
+        "classification": "town",
+        "name": "Fernmarket"
+      },
+      "scope": {
+        "site": "civ:surface-v1:32232:-474:-144",
+        "seed": 32232,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+        "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+        "origin": [
+          -363848,
+          13,
+          -110277
+        ],
+        "turns": 0
+      },
+      "nativeGeneratedAt": "4b152e108835c725f03de9546c6e6117b9655e97",
+      "recheckedAt": "3a11fce9b186964983bbaf782d312514bac9f9f1",
+      "lotMs": 75070,
+      "pristineWorld": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-27/glimmerroot-canopy-barn-630/artifacts/824d6bbe636b9ff83c14028b683b9594aeb4aa717297c5e3337303692e4dec33",
+        "scope": {
+          "site": "civ:surface-v1:32232:21:3",
+          "seed": 32232,
+          "generator": "mythwrought-world-ascension-v120"
+        },
+        "sha256": "824d6bbe636b9ff83c14028b683b9594aeb4aa717297c5e3337303692e4dec33",
+        "beforeSha256": "194ebf7d98de922dcc21f503b374254b7ef0267c1e97b55ca392c985cac1b6ea"
+      },
+      "survey": {
+        "ok": true,
+        "requiredReach": 43,
+        "reach": 59,
+        "dimensions": [
+          84,
+          19,
+          83
+        ],
+        "margin": 1
+      },
+      "nativeSha256": "9a8971573996ecc39512e78311273f85aca930f14371225cdf1492c2d88c23fc",
+      "pairSha256": "d31e6a9e93b22aee4a1eea61edfa44fd0ed7e8cba91ed9e4e6be240d206db8b2",
+      "geometryFileSha256": "b020f578b04fe6bd5c7f047e1e5391c69bf86969cb5e955abb3a5f5528f36cc2",
+      "signedGeometrySha256": "0f72ac70fb701032afc1f6c990982ab221c811190f5699ddc0b776417162e130",
+      "geometrySha256": "4332c152572f2092093d3f07a9726413b10b723b6d85fb9cb76c60383fe13319",
+      "accessSha256": "8ab5f0b08fb0f8833ab1c6f451ec5db6e35b043f31afa392e77b5568135ff182",
+      "columnsFileSha256": "12198511b93a955bd6b8235feed01e51edd803a2f16508f03ee7bd76597107f4",
+      "nativePavers": [
+        {
+          "at": [
+            -363810,
+            10,
+            -110281
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            -363811,
+            10,
+            -110281
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            -363812,
+            9,
+            -110281
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        }
+      ],
+      "nativeCourseSize": 5,
+      "exclusionListSize": 1195,
+      "editedXZ": 8078,
+      "editedOffPlotXZ": 1106,
+      "footprintXZ": 6972,
+      "unionXZ": 8081,
+      "cameraSha256": "333aeb022f63142e6e9a52cb0b8046814ace8e566481bd6438245cc48302dc03",
+      "mode": "mythwrought.huge-shell-segments.v1",
+      "predictedOwners": 50,
+      "views": 3,
+      "seats": [
+        [
+          -363765,
+          13,
+          -110234
+        ],
+        [
+          -363834,
+          13,
+          -110196
+        ],
+        [
+          -363849,
+          13,
+          -110262
+        ]
+      ],
+      "observerRadius": 2,
+      "maxWorkerDelta": 2,
+      "workerTicks": [
+        2242,
+        2242
+      ],
+      "historicalScreenSha256": "e94a3db8420b8eaba44790f4ed67187951e8e34875d7d3681f765b915422a00b",
+      "key": "moonwillow-B",
+      "packetSha256": "4da1eb7ebf87cf3c1b986d9e74d1648a79c97aff7fcee9ff15c2c2ad1c8e7cfa",
+      "owner": "r1:greenhouse:enchanted-forest:large:003",
+      "version": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+      "placementContractSha256": "0905b624d7918cc1ed594ec9dbf60bca7dae64b8143a72c4e8b4a1b206bed594",
+      "roleSha256": "fefafc27d2ca71a1e8d41d99dd5f1511790ebd7e6fb99f24fdc0d084dc572cb2",
+      "members": {
+        "camera.json": "333aeb022f63142e6e9a52cb0b8046814ace8e566481bd6438245cc48302dc03",
+        "columns.json": "12198511b93a955bd6b8235feed01e51edd803a2f16508f03ee7bd76597107f4",
+        "contract.json": "a8889c5071cd9908873e0a858be4aa47640af9118706335965d7e88547b35dca",
+        "geometry.json": "b020f578b04fe6bd5c7f047e1e5391c69bf86969cb5e955abb3a5f5528f36cc2",
+        "native.json": "9a8971573996ecc39512e78311273f85aca930f14371225cdf1492c2d88c23fc",
+        "original-source.json": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+        "pair.json": "d31e6a9e93b22aee4a1eea61edfa44fd0ed7e8cba91ed9e4e6be240d206db8b2",
+        "request.json": "7d44933a616ce34f9cdae78fbc8730219558a84a653ca627f1cc53a68316b001",
+        "role.json": "aa87b2fafc5ecf2193d6a2ef4b5628fc0fdfb83fa6d782c2a7814698fb4a381d",
+        "screen.json": "e94a3db8420b8eaba44790f4ed67187951e8e34875d7d3681f765b915422a00b",
+        "summary.json": "06b82e5cb68771b947d504e141c5299ea335bde3147536795a02d350c89002c7",
+        "supervisor-timing.json": "2b61facae26ba200c1d9d6ab4285be03eda4444908d7316b1f3f63717a6cd34b"
+      },
+      "ownerReviewReportedByRoot": {
+        "selfOnly": true,
+        "foreign": 0
+      },
+      "fresh": true
+    }
+  ]
+}

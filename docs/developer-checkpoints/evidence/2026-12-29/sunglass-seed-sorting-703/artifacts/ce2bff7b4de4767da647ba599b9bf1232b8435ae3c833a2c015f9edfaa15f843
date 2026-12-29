@@ -1,0 +1,355 @@
+{
+  "schema": "lane08.q1463.fresh-seed-sorters.raw-check.v1",
+  "head": "50db024add3aa49f65a4ae6c3578d0b962979f4d",
+  "mode": "service",
+  "goTranscriptionSha256": "604f8bf5faaba06201af2d0ee9e35749d421dbf8b6fb15f2a25eb10ed08d1cf4",
+  "ownerReview": "Reported by Root. Current ownership files retained by Root. No local claim authentication.",
+  "authority": false,
+  "historicalRoleTransferred": false,
+  "independentImageApproval": false,
+  "writerInvoked": false,
+  "credit": false,
+  "sites": [
+    {
+      "key": "sunglass-B",
+      "scope": {
+        "site": "civ:surface-v1:22403:-29:-5",
+        "seed": 22403,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:greenhouse:desert:large:003",
+        "sourceVersion": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+        "origin": [
+          -22012,
+          10,
+          -3455
+        ],
+        "turns": 0
+      },
+      "role": "seed-sorter",
+      "sourceCells": 8043,
+      "fixtureCount": 8,
+      "waypoints": 107,
+      "stations": 4,
+      "contractSha256": "896f254fb5c38eff2f4a39f9dcbdb8081045f47862ea418323bde20d8eb1c240",
+      "intakeSha256": "268417471c60424ab7c55531833a7de025723d2454cb274ce38e666075e576cc",
+      "packetSha256": "4407b7074c97df715e28ca78301db53be828e3568768a63f06e5b17f67723388",
+      "pairSha256": "785f6d2f40a76b7aa9845dfa7d5bda23ad47f231f11babe01087acc57b033ee1",
+      "nativeSha256": "e520493924015be806201739c9fe8c64c9e05e3087a1bb48268c86fa52e681a2",
+      "geometrySha256": "21b8a6c6ac8c4327c71fdc079ceb52c1bca3d2148852393f81c3572e484333d8",
+      "columns": 3589,
+      "exclusionColumns": 370,
+      "pavers": 3,
+      "cameraSha256": "10349f229e4b6e47b6f2b3edf6253787a71a5126cf1527f49061f828075b619f",
+      "expectedOwners": 32,
+      "expectedViews": 3,
+      "service": {
+        "site": "civ:surface-v1:22403:-29:-5",
+        "reportSha256": "2a6974939f8716814691823d65452eb8230acadd05909e3a14570422161df0e7",
+        "stockClosedCustodyPass": false,
+        "originalVerified": false,
+        "originalFinalOnline": true,
+        "condition": "post-image online guard refused",
+        "seal": "81c018baf0af9b46bae2b6dc200692650bc77ec47c1af8ca77ae9abbc1043609",
+        "workerId": "civ:surface-v1:22403:-29:-5:desert-sunglass:seed-sorter",
+        "stations": 4,
+        "cycle": 1,
+        "handoff": {
+          "canonicalId": "r1:greenhouse:desert:large:003",
+          "sourceVersion": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+          "point": [
+            -22001,
+            11,
+            -3414
+          ],
+          "cycle": 1
+        },
+        "healthSamples": 12,
+        "minimumHP": 100,
+        "trades": [],
+        "ledgerSha256": "dd042d6b02dd3b8974666dc6b09174660eb0dfcfcbd17cab3de22b4a05fea6ac",
+        "workdaySha256": "7cc58c512b0b6db10617ea6639ecbaa35c46233e054fa75fceae418c8435b3f8",
+        "coldOrigin": "ECONNREFUSED",
+        "coldWorkerMs": 20107.082786000014,
+        "images": {
+          "counter.png": "523a32ff678283fdb459e1c7acb6cae9196972b5dcb6a206aafe6a7964924742",
+          "confirmed.png": "560934a472e640c97e9f92b5e5331db33842dce1f4e00fa301ff93be1574a64b",
+          "saved.png": "6f41b0793b4aab55dc06c367278073e9793778e66a34f2c73ef95ec2fe0d1b4a",
+          "cold-counter.png": "4d47e3eebc42d74f34315cbeb627dac9f8215603851132dabf346d7bfef920a1"
+        },
+        "coldInteriorSha256": "cb1948f9c808de16d410c963c934105210ac379b172732a9c6bba53e304ee917",
+        "closedProfileAuditSha256": "4ad58ac83e3c176fd970b571afad1b4c33907ce6ac68b3763c5e6383ad42fecf",
+        "recoveryWorkerSha256": "6ccc9e891819819dface2acc14b6830398daa00d3923949cb688413e6b08df11",
+        "recoveryReportSha256": "50fa572789e6641c6f6d01843aa3fb6301f3f802b6733e58ed53914b6beb8796",
+        "recoveryRunnerSha256": "6c5bf31f2266d2bc8abe31a7443ee370820a70331d63be2669a5b30b262fc0b8",
+        "copyObservationOnly": true,
+        "recoveryHealthSamples": 4,
+        "closedWorkdaySha256": "32b862149727b5526a9e14e0c15b58f264533dd5e0a80434bdedaf9b0301556c",
+        "initialWait": 2.7,
+        "closedWait": 3.899999999999996,
+        "originalImages": {
+          "counter.png": "523a32ff678283fdb459e1c7acb6cae9196972b5dcb6a206aafe6a7964924742",
+          "confirmed.png": "560934a472e640c97e9f92b5e5331db33842dce1f4e00fa301ff93be1574a64b",
+          "saved.png": "6f41b0793b4aab55dc06c367278073e9793778e66a34f2c73ef95ec2fe0d1b4a",
+          "cold-counter.png": "793f94f9f3db27e128e4c5a1a5c485fdaa3c8662069888833fc182b4357b86cf"
+        },
+        "originalInterior": {
+          "arrivalUnion": [
+            "-1374,-213",
+            "-1374,-214",
+            "-1374,-215",
+            "-1375,-213",
+            "-1375,-214",
+            "-1375,-215",
+            "-1376,-213",
+            "-1376,-214",
+            "-1376,-215",
+            "sky:-1375,-213,0",
+            "sky:-1375,-214,0",
+            "sky:-1375,-215,0",
+            "sky:-1376,-213,0",
+            "sky:-1376,-214,0",
+            "sky:-1376,-215,0",
+            "sky:-1376,-216,0"
+          ],
+          "supplements": [
+            {
+              "file": "cold-arrival-1.png",
+              "sha256": "b96f9fbc949be4079981d42c472ebcdf9df64c8c2cb21b9cf00421446ad6470b"
+            },
+            {
+              "file": "cold-arrival-2.png",
+              "sha256": "d627db646c18d3af77753aa1d0db14853eedde311797e4b79b81f42fab9fa9f8"
+            }
+          ],
+          "first": 100,
+          "preFrame": 103,
+          "postFrame": 109,
+          "through": 10,
+          "arrival": {
+            "id": "arrival",
+            "min": [
+              4,
+              1,
+              31
+            ],
+            "max": [
+              25,
+              5,
+              48
+            ]
+          },
+          "cells": 483,
+          "rows": "b68c9df29960b933716438e430fc3e9412495ff6af4c1f349e3858810ab8b70e",
+          "roomCells": 1752,
+          "roomOwners": [
+            "-1375,-213",
+            "-1375,-214",
+            "-1375,-215",
+            "-1376,-213",
+            "-1376,-214",
+            "-1376,-215",
+            "sky:-1375,-213,0",
+            "sky:-1375,-214,0",
+            "sky:-1375,-215,0",
+            "sky:-1376,-213,0",
+            "sky:-1376,-214,0",
+            "sky:-1376,-215,0"
+          ],
+          "projected": 483,
+          "projectedOwners": [
+            "-1374,-213",
+            "-1374,-214",
+            "-1374,-215",
+            "-1375,-213",
+            "-1375,-214",
+            "-1375,-215",
+            "-1376,-214"
+          ],
+          "wallCells": 29,
+          "wallOwners": [
+            "-1374,-213",
+            "-1375,-213",
+            "-1375,-214",
+            "-1375,-215"
+          ],
+          "owners": [
+            "-1374,-213",
+            "-1374,-214",
+            "-1374,-215",
+            "-1375,-213",
+            "-1375,-214",
+            "-1375,-215",
+            "-1376,-214"
+          ],
+          "rayHits": 154,
+          "rays": "1911828703f755573c8d87ebc9bfd45cb258da1bd8b74115ead2ee58411f250e"
+        },
+        "interior": {
+          "arrivalUnion": [
+            "-1374,-213",
+            "-1374,-214",
+            "-1374,-215",
+            "-1374,-216",
+            "-1375,-213",
+            "-1375,-214",
+            "-1375,-215",
+            "-1375,-216",
+            "-1376,-213",
+            "-1376,-214",
+            "-1376,-215",
+            "-1376,-216",
+            "sky:-1374,-213,0",
+            "sky:-1374,-214,0",
+            "sky:-1374,-215,0",
+            "sky:-1375,-213,0",
+            "sky:-1375,-214,0",
+            "sky:-1375,-215,0",
+            "sky:-1375,-216,0",
+            "sky:-1376,-213,0",
+            "sky:-1376,-214,0",
+            "sky:-1376,-215,0",
+            "sky:-1376,-216,0"
+          ],
+          "supplements": [
+            {
+              "file": "cold-arrival-1.png",
+              "sha256": "26a86d197be96b9901577ffda3f9ab7bb0b3c8d4f784bfb794ef7e7a4bf22913"
+            },
+            {
+              "file": "cold-arrival-2.png",
+              "sha256": "6072ce428679f2e1cfcaa4ec0d5a97b9f60fc9be30b0f895f6ae983721346456"
+            },
+            {
+              "file": "cold-arrival-3.png",
+              "sha256": "5aa8bba3e21b256d5833ad8973736abc208877d2621257559e62ebefeaa53336"
+            }
+          ],
+          "first": 187,
+          "preFrame": 190,
+          "postFrame": 197,
+          "through": 11,
+          "arrival": {
+            "id": "arrival",
+            "min": [
+              4,
+              1,
+              31
+            ],
+            "max": [
+              25,
+              5,
+              48
+            ]
+          },
+          "cells": 559,
+          "rows": "ef289768422208955963d7238edeed0707985f12bc090493fde08fad834e7afa",
+          "roomCells": 1752,
+          "roomOwners": [
+            "-1375,-213",
+            "-1375,-214",
+            "-1375,-215",
+            "-1376,-213",
+            "-1376,-214",
+            "-1376,-215",
+            "sky:-1375,-213,0",
+            "sky:-1375,-214,0",
+            "sky:-1375,-215,0",
+            "sky:-1376,-213,0",
+            "sky:-1376,-214,0",
+            "sky:-1376,-215,0"
+          ],
+          "projected": 559,
+          "projectedOwners": [
+            "-1374,-213",
+            "-1374,-214",
+            "-1374,-215",
+            "-1375,-213",
+            "-1375,-214",
+            "-1375,-215",
+            "-1376,-214"
+          ],
+          "wallCells": 35,
+          "wallOwners": [
+            "-1374,-213",
+            "-1374,-214",
+            "-1374,-215",
+            "-1375,-213",
+            "-1375,-214",
+            "-1375,-215"
+          ],
+          "owners": [
+            "-1374,-213",
+            "-1374,-214",
+            "-1374,-215",
+            "-1375,-213",
+            "-1375,-214",
+            "-1375,-215",
+            "-1376,-214"
+          ],
+          "rayHits": 154,
+          "rays": "5c06569f62e12d3479b5aa3d4c949ee1d69ccaa0a2ca09c889ecaeb73ea0d83b"
+        }
+      }
+    }
+  ],
+  "pinmap": {
+    "GO.json": "604f8bf5faaba06201af2d0ee9e35749d421dbf8b6fb15f2a25eb10ed08d1cf4",
+    "sunglass-B/camera.json": "10349f229e4b6e47b6f2b3edf6253787a71a5126cf1527f49061f828075b619f",
+    "sunglass-B/columns.json": "a279e904c6daa080f619fb0b5c578570421a21f411eb1e8e8aec6ca209576b13",
+    "sunglass-B/contract.json": "9ec4c22002c5b7bb349439e318ed7808a773ad2b2e4a9c116a75b8801295e019",
+    "sunglass-B/geometry.json": "afc0dbfec6d5ac55626b0d0d4bf38fe61f9793077d8498e64aa5fa39ec028582",
+    "sunglass-B/native.json": "e520493924015be806201739c9fe8c64c9e05e3087a1bb48268c86fa52e681a2",
+    "sunglass-B/original-source.json": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+    "sunglass-B/pair.json": "785f6d2f40a76b7aa9845dfa7d5bda23ad47f231f11babe01087acc57b033ee1",
+    "sunglass-B/request.json": "4aafc311c7404c39414cd3e5563e528f0f172f9a7be31f208518a2f0bb4ee1af",
+    "sunglass-B/role.json": "e7521db4c90f617d954e4d74b024bb54367f1697d10045b5f837da26011923ef",
+    "sunglass-B/screen.json": "5f1d93a6146c72f2fe103c29a551ecf9b56c96a832ae2425ad4a9728604c7d26",
+    "sunglass-B/summary.json": "9c9a43e047fb88caebe16b8aeae765a903811cf31fc4d90e135f77c328ab6dcc",
+    "sunglass-B/supervisor-timing.json": "fc72872dc66934333363728d03013321a4b32410f4154efaa565d2340fb84c10",
+    "sunglass-B-service/report.json": "2a6974939f8716814691823d65452eb8230acadd05909e3a14570422161df0e7",
+    "sunglass-shell/seed-job-v2.mjs": "0a08a6ee08fa864439dd72b2bb462702c9eaff4231bbed74a8d41084f1b6d60b",
+    "interior/recovered.mjs": "3e0b6045d4187785f49c42378db6309e8d41c9504c8bb95d2c49ff801ed0bf49",
+    "typed/sunglass-B-custody.json": "4ad58ac83e3c176fd970b571afad1b4c33907ce6ac68b3763c5e6383ad42fecf",
+    "sunglass-B-service/cold-recovery.json": "6ccc9e891819819dface2acc14b6830398daa00d3923949cb688413e6b08df11",
+    "sunglass-B-service/failure.png": "95943f615e276e11ac7f7948aea0d87e48c2148a6566e66165954135765656c6",
+    "sunglass-B-service/counter.png": "523a32ff678283fdb459e1c7acb6cae9196972b5dcb6a206aafe6a7964924742",
+    "sunglass-B-service/confirmed.png": "560934a472e640c97e9f92b5e5331db33842dce1f4e00fa301ff93be1574a64b",
+    "sunglass-B-service/saved.png": "6f41b0793b4aab55dc06c367278073e9793778e66a34f2c73ef95ec2fe0d1b4a",
+    "sunglass-B-service/cold-counter.png": "793f94f9f3db27e128e4c5a1a5c485fdaa3c8662069888833fc182b4357b86cf",
+    "sunglass-B-service/cold-arrival-1.png": "b96f9fbc949be4079981d42c472ebcdf9df64c8c2cb21b9cf00421446ad6470b",
+    "sunglass-B-service/cold-arrival-2.png": "d627db646c18d3af77753aa1d0db14853eedde311797e4b79b81f42fab9fa9f8",
+    "sunglass-B-service/private-manifest.json": "81c018baf0af9b46bae2b6dc200692650bc77ec47c1af8ca77ae9abbc1043609",
+    "sunglass-B-service/ledger.json": "dd042d6b02dd3b8974666dc6b09174660eb0dfcfcbd17cab3de22b4a05fea6ac",
+    "sunglass-B-service/workday.json": "7cc58c512b0b6db10617ea6639ecbaa35c46233e054fa75fceae418c8435b3f8",
+    "sunglass-B-service/cold-ledger.json": "dd042d6b02dd3b8974666dc6b09174660eb0dfcfcbd17cab3de22b4a05fea6ac",
+    "sunglass-B-service/cold-workday.json": "7cc58c512b0b6db10617ea6639ecbaa35c46233e054fa75fceae418c8435b3f8",
+    "sunglass-B-service/cold-interior.json": "683e15c49c91db4c40df29321179efb68c932f8e3ff84474bc85a3ad0c87c99e",
+    "sunglass-B-service/role-before-save.json": "5aaa3b9021c840d62cdd952ae75764aa5b5e9ded45fa1777692bfb8efb9d5dcb",
+    "sunglass-B-service/saved-before-cold.json": "4e208feacc9354e27b70af937ec57efdc3889e1ee3d8f24ae3a982cf859cf528",
+    "sunglass-B-service/functional-cold-before-image.json": "571c3b9d72c170fac48e597cd843b03580234203757caa81a798b0f6db9176d5",
+    "sunglass-B-recovery/report.json": "50fa572789e6641c6f6d01843aa3fb6301f3f802b6733e58ed53914b6beb8796",
+    "sunglass-shell/recover-B.mjs": "6c5bf31f2266d2bc8abe31a7443ee370820a70331d63be2669a5b30b262fc0b8",
+    "typed/closed-workdays.json": "63bd57d2d3fe6d43efdfa9f0d0ca3e9c7382230a43cd1b6234d6784121d1a476",
+    "sunglass-B-recovery/closed-workday.json": "32b862149727b5526a9e14e0c15b58f264533dd5e0a80434bdedaf9b0301556c",
+    "sunglass-B-recovery/before.json": "e93c9aaec9dd890658f8b284d5284c95e81006a692d12e0a0fd9391f0c01e179",
+    "sunglass-B-recovery/cold-interior.json": "cb1948f9c808de16d410c963c934105210ac379b172732a9c6bba53e304ee917",
+    "sunglass-B-recovery/cold-counter.png": "4d47e3eebc42d74f34315cbeb627dac9f8215603851132dabf346d7bfef920a1",
+    "interior/fast.mjs": "113f2be9a19f3cf45bfbdc4165e87660644d0298e3662e0057438830d6442c85",
+    "sunglass-B-recovery/cold-arrival-1.png": "26a86d197be96b9901577ffda3f9ab7bb0b3c8d4f784bfb794ef7e7a4bf22913",
+    "sunglass-B-recovery/cold-arrival-2.png": "6072ce428679f2e1cfcaa4ec0d5a97b9f60fc9be30b0f895f6ae983721346456",
+    "sunglass-B-recovery/cold-arrival-3.png": "5aa8bba3e21b256d5833ad8973736abc208877d2621257559e62ebefeaa53336"
+  },
+  "duplicateSettingsMenu": {
+    "sites": [
+      "sunglass-A2",
+      "sunglass-B"
+    ],
+    "sha256": "6f41b0793b4aab55dc06c367278073e9793778e66a34f2c73ef95ec2fe0d1b4a",
+    "officialWriterHold": true,
+    "finding": "Byte-identical Settings menu retained. No independent image credit. Original custody refusals preserved."
+  },
+  "rejectedCases": 0,
+  "witnessPins": 45
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "lane08.q1463.sunglass.closed-wal.v1",
+  "sites": {
+    "sunglass-A2": {
+      "archiveSha256": "4623b68133a0a5f84df4ea9ab59e75c7b8906d8a351eb4d475b5969acaa20f7f",
+      "tarSha256": "a1386cfc8e7a73a237e45aaccc61b52fada6edac11f867cc8c99ae9466d4dc30",
+      "member": "p/Default/Local Storage/leveldb/000006.log",
+      "walSha256": "845dd71787014b03714db9176561dcdde4e77ddeee9accf64ec4f854938a19df",
+      "name": "_http://127.0.0.1:36315\u0000\u0001mythwrought-mountain-v8-isolated-v1:mythwrought-civ-civ:surface-v1:32232:-45:-37:desert-sunglass-workday-v1:32232",
+      "seq": 32,
+      "records": 2,
+      "lastSequence": 37,
+      "initialWait": 3.7999999999999963,
+      "closedWait": 3.7999999999999963,
+      "initialSha256": "d9f8525a3deefb29d8819251961a07ba309a2b69e4401fd7cb91653f5106908c",
+      "closedSha256": "d9f8525a3deefb29d8819251961a07ba309a2b69e4401fd7cb91653f5106908c",
+      "closedEnvelope": {
+        "payload": "{\"version\":1,\"id\":\"civ:surface-v1:32232:-45:-37:desert-sunglass:seed-sorter\",\"placement\":\"1b98d53832a0af0ae347d6c3250b39805dc4238dafbb832846d6ccaa95e28225\",\"movement\":{\"shift\":0,\"waypoint\":105,\"wait\":3.7999999999999963,\"position\":[-34444.49908575359,11,-27988.58740394037],\"completedCycles\":1},\"handoff\":{\"canonicalId\":\"r1:greenhouse:desert:large:003\",\"sourceVersion\":\"072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938\",\"point\":[-34446,11,-27989],\"cycle\":1}}",
+        "checksum": "5db2f3f9"
+      }
+    },
+    "sunglass-B": {
+      "archiveSha256": "d2f446b7ef386e458507446784e18ee346e9b585e2c3d5e61011b4162dcb45b5",
+      "tarSha256": "edb25e6f5d95ae5bd6c46ae3c4ce4e15869b9fbc02e29177ad11d67662c3812c",
+      "member": "p/Default/Local Storage/leveldb/000008.log",
+      "walSha256": "13291c65126a3e71f21d80cd321f9bc86114fd9cdc7ae5e86c83c4b8708ca51c",
+      "name": "_http://127.0.0.1:44311\u0000\u0001mythwrought-mountain-v8-isolated-v1:mythwrought-civ-civ:surface-v1:22403:-29:-5:desert-sunglass-workday-v1:22403",
+      "seq": 35,
+      "records": 3,
+      "lastSequence": 36,
+      "initialWait": 2.7,
+      "closedWait": 3.899999999999996,
+      "initialSha256": "7cc58c512b0b6db10617ea6639ecbaa35c46233e054fa75fceae418c8435b3f8",
+      "closedSha256": "32b862149727b5526a9e14e0c15b58f264533dd5e0a80434bdedaf9b0301556c",
+      "closedEnvelope": {
+        "payload": "{\"version\":1,\"id\":\"civ:surface-v1:22403:-29:-5:desert-sunglass:seed-sorter\",\"placement\":\"2fe8d8d938e8ead14061d639c41b6650a7cd0f135f726ece75bc8febf1ee9b9a\",\"movement\":{\"shift\":0,\"waypoint\":105,\"wait\":3.899999999999996,\"position\":[-21999.499085753592,11,-3413.5874039403734],\"completedCycles\":1},\"handoff\":{\"canonicalId\":\"r1:greenhouse:desert:large:003\",\"sourceVersion\":\"072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938\",\"point\":[-22001,11,-3414],\"cycle\":1}}",
+        "checksum": "f69686a1"
+      }
+    }
+  },
+  "negativeChecks": 6,
+  "writerApproval": false
+}

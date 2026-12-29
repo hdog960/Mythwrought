@@ -1,0 +1,345 @@
+{
+  "schema": "lane08.sunglass.corrective.closed.v1",
+  "leg": "A2",
+  "phase": "cold",
+  "reference": {
+    "key": "sunglass-A2",
+    "origin": "http://127.0.0.1:36315",
+    "archiveSha256": "4623b68133a0a5f84df4ea9ab59e75c7b8906d8a351eb4d475b5969acaa20f7f",
+    "tarSha256": "a1386cfc8e7a73a237e45aaccc61b52fada6edac11f867cc8c99ae9466d4dc30",
+    "reportSha256": "a9cfca6d155e687e9bc3f7a0b5890ce3aa96a73879c0efa14e8fdf9b27d1c224",
+    "custodySha256": "dc8c4a36625ce0a13ee3cbd97fdb0660787f6c44a5469890e24ba3aa6276202a",
+    "workdaysSha256": "63bd57d2d3fe6d43efdfa9f0d0ca3e9c7382230a43cd1b6234d6784121d1a476",
+    "initialSha256": "d9f8525a3deefb29d8819251961a07ba309a2b69e4401fd7cb91653f5106908c",
+    "initialWait": 3.7999999999999963,
+    "closedSha256": "d9f8525a3deefb29d8819251961a07ba309a2b69e4401fd7cb91653f5106908c",
+    "closedWait": 3.7999999999999963,
+    "originalLedgerSha256": "493c375d618de1ca64c72706a789ea63b4e5929b83ebe8ee40b4bf825963a297",
+    "name": "_http://127.0.0.1:36315\u0000\u0001mythwrought-mountain-v8-isolated-v1:mythwrought-civ-civ:surface-v1:32232:-45:-37:desert-sunglass-workday-v1:32232",
+    "originalClosedState": {
+      "version": 1,
+      "id": "civ:surface-v1:32232:-45:-37:desert-sunglass:seed-sorter",
+      "placement": "1b98d53832a0af0ae347d6c3250b39805dc4238dafbb832846d6ccaa95e28225",
+      "movement": {
+        "shift": 0,
+        "waypoint": 105,
+        "wait": 3.7999999999999963,
+        "position": [
+          -34444.49908575359,
+          11,
+          -27988.58740394037
+        ],
+        "completedCycles": 1
+      },
+      "handoff": {
+        "canonicalId": "r1:greenhouse:desert:large:003",
+        "sourceVersion": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+        "point": [
+          -34446,
+          11,
+          -27989
+        ],
+        "cycle": 1
+      }
+    }
+  },
+  "original": {
+    "history": {
+      "sha256": "fb5f819ff3e08f162100f38ad2827e0b6a19d3fc1fc939b209d718d40c2578fd",
+      "rows": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:36315/preboot",
+          "visitUs": 1798541636226572,
+          "core": 1
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:36315/?alpha-preview",
+          "visitUs": 1798541656170628,
+          "core": 1
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:36315/?alpha-preview",
+          "visitUs": 1798541865514129,
+          "core": 1
+        }
+      ]
+    },
+    "sessions": [
+      {
+        "name": "Session_13443015237664191",
+        "bytes": 16124,
+        "sha256": "c794002e23e55da7fb4b3a8e7bae65361cfe32644911d3c86ac0ac92f196d408",
+        "visits": [
+          "http://127.0.0.1:36315/preboot",
+          "http://127.0.0.1:36315/?alpha-preview"
+        ],
+        "modifiedMs": 1798541863000
+      },
+      {
+        "name": "Session_13443015467410277",
+        "bytes": 18186,
+        "sha256": "5bba25c9e79badf63b76daf08993cc2e34cef45c784c0cd990e10ba5856fc864",
+        "visits": [
+          "http://127.0.0.1:36315/?alpha-preview"
+        ],
+        "modifiedMs": 1798541883000
+      },
+      {
+        "name": "Tabs_13443015238021912",
+        "bytes": 9870,
+        "sha256": "eecea9d079ab9881fc3bfa7e1b60afcc9fa4f85713285114918fc72bb995415c",
+        "visits": [
+          "http://127.0.0.1:36315/preboot",
+          "http://127.0.0.1:36315/?alpha-preview"
+        ],
+        "modifiedMs": 1798541864000
+      },
+      {
+        "name": "Tabs_13443015467505999",
+        "bytes": 18822,
+        "sha256": "8e2f4b23d7fb697634b851e4856e1d3984f3f8e4592587bec449ed17476f34be",
+        "visits": [
+          "http://127.0.0.1:36315/preboot",
+          "http://127.0.0.1:36315/?alpha-preview"
+        ],
+        "modifiedMs": 1798541903000
+      }
+    ],
+    "role": {
+      "manifest": "MANIFEST-000001",
+      "tables": [
+        "000005.ldb",
+        "000007.ldb"
+      ],
+      "walName": "000006.log",
+      "lastSequence": 37,
+      "container": "000006.log",
+      "seq": 32,
+      "versions": [
+        {
+          "container": "000007.ldb",
+          "seq": 15,
+          "sha256": "d9d71b2fab6110fcaa8f01d788f70a47594a9c94d12a1bc53482d6f986e2a45e"
+        },
+        {
+          "container": "000006.log",
+          "seq": 32,
+          "sha256": "d9f8525a3deefb29d8819251961a07ba309a2b69e4401fd7cb91653f5106908c"
+        }
+      ],
+      "files": [
+        {
+          "name": "000005.ldb",
+          "bytes": 195450,
+          "sha256": "730a297074cfab361c24173f020cd00ad9ce8a7be79e3c03668ac56a1a0fa3c1"
+        },
+        {
+          "name": "000006.log",
+          "bytes": 1449,
+          "sha256": "845dd71787014b03714db9176561dcdde4e77ddeee9accf64ec4f854938a19df"
+        },
+        {
+          "name": "000007.ldb",
+          "bytes": 139581,
+          "sha256": "461258b0521fedd44fcaa1af9e6dd146e0c09a3ff4f8e95b923ba849d12f87b7"
+        },
+        {
+          "name": "CURRENT",
+          "bytes": 16,
+          "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+        },
+        {
+          "name": "MANIFEST-000001",
+          "bytes": 369,
+          "sha256": "b45fb930b3c9abdb7c4bd5ae314481136286c791ad7bfcb0ae7ddf7217bc7bf0"
+        }
+      ],
+      "sha256": "d9f8525a3deefb29d8819251961a07ba309a2b69e4401fd7cb91653f5106908c",
+      "wait": 3.7999999999999963,
+      "envelope": {
+        "payload": "{\"version\":1,\"id\":\"civ:surface-v1:32232:-45:-37:desert-sunglass:seed-sorter\",\"placement\":\"1b98d53832a0af0ae347d6c3250b39805dc4238dafbb832846d6ccaa95e28225\",\"movement\":{\"shift\":0,\"waypoint\":105,\"wait\":3.7999999999999963,\"position\":[-34444.49908575359,11,-27988.58740394037],\"completedCycles\":1},\"handoff\":{\"canonicalId\":\"r1:greenhouse:desert:large:003\",\"sourceVersion\":\"072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938\",\"point\":[-34446,11,-27989],\"cycle\":1}}",
+        "checksum": "5db2f3f9"
+      }
+    }
+  },
+  "closed": {
+    "history": {
+      "sha256": "febe5a607975c18f9f4a113f16b290fddc74e6e447aacc5c80524ccfc69c9d9b",
+      "rows": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:36315/preboot",
+          "visitUs": 1798541636226572,
+          "core": 1
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:36315/?alpha-preview",
+          "visitUs": 1798541656170628,
+          "core": 1
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:36315/?alpha-preview",
+          "visitUs": 1798541865514129,
+          "core": 1
+        },
+        {
+          "id": 4,
+          "url": "http://127.0.0.1:36315/?alpha-preview",
+          "visitUs": 1798545385559987,
+          "core": 1
+        },
+        {
+          "id": 5,
+          "url": "http://127.0.0.1:36315/?alpha-preview",
+          "visitUs": 1798545419451478,
+          "core": 1
+        }
+      ]
+    },
+    "sessions": [
+      {
+        "name": "Session_13443019021483631",
+        "bytes": 15211,
+        "sha256": "845f2593e0c9d332957ae28b7bbd7b9ca6b36f76421a1b6dfab585d9c713eb5f",
+        "visits": [
+          "http://127.0.0.1:36315/?alpha-preview"
+        ],
+        "modifiedMs": 1798545439314.2112
+      },
+      {
+        "name": "Tabs_13443019021788459",
+        "bytes": 8963,
+        "sha256": "455f4e9eab79a80c4c53e93970dca57eb584d3b2aaa0d9db9197f1eb0aa445b9",
+        "visits": [
+          "http://127.0.0.1:36315/?alpha-preview"
+        ],
+        "modifiedMs": 1798545439378.2104
+      }
+    ],
+    "role": {
+      "manifest": "MANIFEST-000001",
+      "tables": [
+        "000005.ldb",
+        "000007.ldb"
+      ],
+      "walName": "000006.log",
+      "lastSequence": 42,
+      "container": "000006.log",
+      "seq": 32,
+      "versions": [
+        {
+          "container": "000007.ldb",
+          "seq": 15,
+          "sha256": "d9d71b2fab6110fcaa8f01d788f70a47594a9c94d12a1bc53482d6f986e2a45e"
+        },
+        {
+          "container": "000006.log",
+          "seq": 32,
+          "sha256": "d9f8525a3deefb29d8819251961a07ba309a2b69e4401fd7cb91653f5106908c"
+        }
+      ],
+      "files": [
+        {
+          "name": "000005.ldb",
+          "bytes": 195450,
+          "sha256": "730a297074cfab361c24173f020cd00ad9ce8a7be79e3c03668ac56a1a0fa3c1"
+        },
+        {
+          "name": "000006.log",
+          "bytes": 3124,
+          "sha256": "34dde7ba7ab3533fe7b3d836d9dd313ccd1a2188f4c2fc3523cfe81c10824627"
+        },
+        {
+          "name": "000007.ldb",
+          "bytes": 139581,
+          "sha256": "461258b0521fedd44fcaa1af9e6dd146e0c09a3ff4f8e95b923ba849d12f87b7"
+        },
+        {
+          "name": "CURRENT",
+          "bytes": 16,
+          "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+        },
+        {
+          "name": "MANIFEST-000001",
+          "bytes": 369,
+          "sha256": "b45fb930b3c9abdb7c4bd5ae314481136286c791ad7bfcb0ae7ddf7217bc7bf0"
+        }
+      ],
+      "sha256": "d9f8525a3deefb29d8819251961a07ba309a2b69e4401fd7cb91653f5106908c",
+      "wait": 3.7999999999999963,
+      "envelope": {
+        "payload": "{\"version\":1,\"id\":\"civ:surface-v1:32232:-45:-37:desert-sunglass:seed-sorter\",\"placement\":\"1b98d53832a0af0ae347d6c3250b39805dc4238dafbb832846d6ccaa95e28225\",\"movement\":{\"shift\":0,\"waypoint\":105,\"wait\":3.7999999999999963,\"position\":[-34444.49908575359,11,-27988.58740394037],\"completedCycles\":1},\"handoff\":{\"canonicalId\":\"r1:greenhouse:desert:large:003\",\"sourceVersion\":\"072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938\",\"point\":[-34446,11,-27989],\"cycle\":1}}",
+        "checksum": "5db2f3f9"
+      }
+    },
+    "originalSessions": [
+      {
+        "name": "Session_13443015237664191",
+        "bytes": 16124,
+        "sha256": "c794002e23e55da7fb4b3a8e7bae65361cfe32644911d3c86ac0ac92f196d408",
+        "visits": [
+          "http://127.0.0.1:36315/preboot",
+          "http://127.0.0.1:36315/?alpha-preview"
+        ],
+        "modifiedMs": 1798541863000
+      },
+      {
+        "name": "Session_13443015467410277",
+        "bytes": 18186,
+        "sha256": "5bba25c9e79badf63b76daf08993cc2e34cef45c784c0cd990e10ba5856fc864",
+        "visits": [
+          "http://127.0.0.1:36315/?alpha-preview"
+        ],
+        "modifiedMs": 1798541883000
+      },
+      {
+        "name": "Tabs_13443015238021912",
+        "bytes": 9870,
+        "sha256": "eecea9d079ab9881fc3bfa7e1b60afcc9fa4f85713285114918fc72bb995415c",
+        "visits": [
+          "http://127.0.0.1:36315/preboot",
+          "http://127.0.0.1:36315/?alpha-preview"
+        ],
+        "modifiedMs": 1798541864000
+      },
+      {
+        "name": "Tabs_13443015467505999",
+        "bytes": 18822,
+        "sha256": "8e2f4b23d7fb697634b851e4856e1d3984f3f8e4592587bec449ed17476f34be",
+        "visits": [
+          "http://127.0.0.1:36315/preboot",
+          "http://127.0.0.1:36315/?alpha-preview"
+        ],
+        "modifiedMs": 1798541903000
+      }
+    ],
+    "saveSessions": [
+      {
+        "name": "Session_13443018987668918",
+        "bytes": 15211,
+        "sha256": "7628dec8ede696abdd7e9a7135b05b9ce2c2e1c6e4ad9e9c93fa13097da94800",
+        "visits": [
+          "http://127.0.0.1:36315/?alpha-preview"
+        ],
+        "modifiedMs": 1798545406000
+      },
+      {
+        "name": "Tabs_13443018987944633",
+        "bytes": 8963,
+        "sha256": "08af9030009297b03b437a998d90278d587291c59aadbb68a07ab36c3f3909c9",
+        "visits": [
+          "http://127.0.0.1:36315/?alpha-preview"
+        ],
+        "modifiedMs": 1798545406000
+      }
+    ]
+  },
+  "visitUs": 1798545419451478,
+  "unchangedAfterRead": true,
+  "writerApproval": false
+}

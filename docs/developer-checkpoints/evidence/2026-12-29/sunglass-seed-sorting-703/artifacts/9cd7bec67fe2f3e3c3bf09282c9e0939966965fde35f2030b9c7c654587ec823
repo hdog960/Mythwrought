@@ -1,0 +1,285 @@
+{
+  "schema": "lane08.q1463.fresh-seed-sorters.raw-check.v1",
+  "head": "50db024add3aa49f65a4ae6c3578d0b962979f4d",
+  "mode": "service",
+  "goTranscriptionSha256": "604f8bf5faaba06201af2d0ee9e35749d421dbf8b6fb15f2a25eb10ed08d1cf4",
+  "ownerReview": "Reported by Root. Current ownership files retained by Root. No local claim authentication.",
+  "authority": false,
+  "historicalRoleTransferred": false,
+  "independentImageApproval": false,
+  "writerInvoked": false,
+  "credit": false,
+  "sites": [
+    {
+      "key": "sunglass-A2",
+      "scope": {
+        "site": "civ:surface-v1:32232:-45:-37",
+        "seed": 32232,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:greenhouse:desert:large:003",
+        "sourceVersion": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+        "origin": [
+          -34457,
+          10,
+          -28030
+        ],
+        "turns": 0
+      },
+      "role": "seed-sorter",
+      "sourceCells": 8043,
+      "fixtureCount": 8,
+      "waypoints": 107,
+      "stations": 4,
+      "contractSha256": "896f254fb5c38eff2f4a39f9dcbdb8081045f47862ea418323bde20d8eb1c240",
+      "intakeSha256": "268417471c60424ab7c55531833a7de025723d2454cb274ce38e666075e576cc",
+      "packetSha256": "4407b7074c97df715e28ca78301db53be828e3568768a63f06e5b17f67723388",
+      "pairSha256": "a5561e91725a5ef31468ec38755f2d22e0608f4b02e5c36dcca1ee8cd4ae69bb",
+      "nativeSha256": "69753c40c5354f39a8e02c7db08fdb8c421a6db68970ec2fbf31bbf61b06d7ab",
+      "geometrySha256": "c45326a2271b61c266f090b1a49a100cea6029bd354d522e07f1a8d99cbc27a8",
+      "columns": 3540,
+      "exclusionColumns": 321,
+      "pavers": 2,
+      "cameraSha256": "8c0a0d0c4c454ce129eab63d23325ee5ce57073705c0236b355c5382572363e6",
+      "expectedOwners": 39,
+      "expectedViews": 4,
+      "service": {
+        "site": "civ:surface-v1:32232:-45:-37",
+        "reportSha256": "a9cfca6d155e687e9bc3f7a0b5890ce3aa96a73879c0efa14e8fdf9b27d1c224",
+        "closedProfileAuditSha256": "dc8c4a36625ce0a13ee3cbd97fdb0660787f6c44a5469890e24ba3aa6276202a",
+        "stockClosedCustodyPass": false,
+        "originalVerified": false,
+        "originalRefusal": "Error: Strict interior owner preload cutoff",
+        "recoveryWorkerSha256": "2f19d9048e982e14b2e14111e92c4e870f8b44e3108af07a80ff8672f30e4fbc",
+        "seal": "81c018baf0af9b46bae2b6dc200692650bc77ec47c1af8ca77ae9abbc1043609",
+        "workerId": "civ:surface-v1:32232:-45:-37:desert-sunglass:seed-sorter",
+        "stations": 4,
+        "cycle": 1,
+        "handoff": {
+          "canonicalId": "r1:greenhouse:desert:large:003",
+          "sourceVersion": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+          "point": [
+            -34446,
+            11,
+            -27989
+          ],
+          "cycle": 1
+        },
+        "healthSamples": 10,
+        "minimumHP": 100,
+        "trades": [],
+        "ledgerSha256": "493c375d618de1ca64c72706a789ea63b4e5929b83ebe8ee40b4bf825963a297",
+        "workdaySha256": "d9f8525a3deefb29d8819251961a07ba309a2b69e4401fd7cb91653f5106908c",
+        "coldOrigin": "ECONNREFUSED",
+        "coldWorkerMs": 16655.048538000032,
+        "images": {
+          "counter.png": "04671aa351240cad1f9764c06667c46900fcaa762e6403d79f8b201c1de3f245",
+          "confirmed.png": "28dceba8e466d2119405efe613215cca0c83feccbfbc07393614b38e8ed0e2f2",
+          "saved.png": "6f41b0793b4aab55dc06c367278073e9793778e66a34f2c73ef95ec2fe0d1b4a",
+          "cold-counter.png": "a47c508fc96e9bcfc961fa64cfd004c149ff67338e12f40c1636b655a70d26a9"
+        },
+        "recoveryReportSha256": "13fa392345dfc847aece95af1203c23bb6a5a52c8a8306448ffe392f855284f9",
+        "recoveryRunnerSha256": "963a3ad19a25b209f53422fceb41d8aa95372971b6af8b9e7a1b0de4a36ee0d0",
+        "copyObservationOnly": true,
+        "recoveryHealthSamples": 4,
+        "coldInteriorSha256": "734711c1d4c49b5592b18e7d8649b8b7d8d953a1057c1c7a0cf8a35a5a844979",
+        "closedWorkdaySha256": "d9f8525a3deefb29d8819251961a07ba309a2b69e4401fd7cb91653f5106908c",
+        "initialWait": 3.7999999999999963,
+        "closedWait": 3.7999999999999963,
+        "originalImages": {
+          "counter.png": "04671aa351240cad1f9764c06667c46900fcaa762e6403d79f8b201c1de3f245",
+          "confirmed.png": "28dceba8e466d2119405efe613215cca0c83feccbfbc07393614b38e8ed0e2f2",
+          "saved.png": "6f41b0793b4aab55dc06c367278073e9793778e66a34f2c73ef95ec2fe0d1b4a"
+        },
+        "interior": {
+          "viewports": [
+            {
+              "file": "cold-counter-viewport.png",
+              "sha256": "99ee3bc509f7a8b5096be4e992d8127d1e483a7e5b84b5a05d4b003957ea8088",
+              "width": 1008,
+              "height": 661,
+              "box": {
+                "x": 174,
+                "y": 33,
+                "width": 660,
+                "height": 600
+              },
+              "scene": "cold-counter.png",
+              "sceneSha256": "a47c508fc96e9bcfc961fa64cfd004c149ff67338e12f40c1636b655a70d26a9",
+              "rgbSha256": "de9f3a838769c5606a27d3b0cfd96ad71bf80769691c8819972c425759ee9cff",
+              "matchedPixels": 396000
+            },
+            {
+              "file": "cold-arrival-1-viewport.png",
+              "sha256": "ff2edb4e285e2f712a4f593ed939e803b9182efd62dd1b080acd1aff3610aeb9",
+              "width": 1008,
+              "height": 661,
+              "box": {
+                "x": 174,
+                "y": 33,
+                "width": 660,
+                "height": 600
+              },
+              "scene": "cold-arrival-1.png",
+              "sceneSha256": "dec100723b33ae5c7944984cd06cfd5a5a364bd6b9c549554f4286e09d8dfd75",
+              "rgbSha256": "00cadb1520245174ea94b9ef4a1549da74aef36c88f013c711c1c67726716858",
+              "matchedPixels": 396000
+            },
+            {
+              "file": "cold-arrival-2-viewport.png",
+              "sha256": "d600d233e8174015cb9b1199902fd71546f57dfcc595e483248ce745018985d9",
+              "width": 1008,
+              "height": 661,
+              "box": {
+                "x": 174,
+                "y": 33,
+                "width": 660,
+                "height": 600
+              },
+              "scene": "cold-arrival-2.png",
+              "sceneSha256": "39f37ef3aa43714a1080fbb58af3265cb20e52e5ba6acb1a185312587e0e77d2",
+              "rgbSha256": "d4b6fabf8d963110574e74039d703c028b630b7203948e58f471cc7579a0dadd",
+              "matchedPixels": 396000
+            }
+          ],
+          "arrivalUnion": [
+            "-2152,-1749",
+            "-2152,-1750",
+            "-2153,-1749",
+            "-2153,-1750",
+            "-2154,-1749",
+            "-2154,-1750",
+            "sky:-2152,-1749,0",
+            "sky:-2152,-1750,0",
+            "sky:-2153,-1749,0",
+            "sky:-2153,-1750,0",
+            "sky:-2154,-1749,0",
+            "sky:-2154,-1750,0"
+          ],
+          "supplements": [
+            {
+              "file": "cold-arrival-1.png",
+              "sha256": "dec100723b33ae5c7944984cd06cfd5a5a364bd6b9c549554f4286e09d8dfd75"
+            },
+            {
+              "file": "cold-arrival-2.png",
+              "sha256": "39f37ef3aa43714a1080fbb58af3265cb20e52e5ba6acb1a185312587e0e77d2"
+            }
+          ],
+          "first": 161,
+          "preFrame": 164,
+          "postFrame": 168,
+          "through": 8,
+          "arrival": {
+            "id": "arrival",
+            "min": [
+              4,
+              1,
+              31
+            ],
+            "max": [
+              25,
+              5,
+              48
+            ]
+          },
+          "cells": 502,
+          "rows": "7eb4a88ec3d3fde7baa2abbf5591995cff2667e8c3642b4305db89e290fa8e40",
+          "roomCells": 1752,
+          "roomOwners": [
+            "-2152,-1749",
+            "-2152,-1750",
+            "-2153,-1749",
+            "-2153,-1750",
+            "-2154,-1749",
+            "-2154,-1750",
+            "sky:-2152,-1749,0",
+            "sky:-2152,-1750,0",
+            "sky:-2153,-1749,0",
+            "sky:-2153,-1750,0",
+            "sky:-2154,-1749,0",
+            "sky:-2154,-1750,0"
+          ],
+          "projected": 502,
+          "projectedOwners": [
+            "-2152,-1749",
+            "-2152,-1750",
+            "-2153,-1749",
+            "-2153,-1750"
+          ],
+          "wallCells": 31,
+          "wallOwners": [
+            "-2152,-1749",
+            "-2152,-1750",
+            "-2153,-1749",
+            "-2153,-1750"
+          ],
+          "owners": [
+            "-2152,-1749",
+            "-2152,-1750",
+            "-2153,-1749",
+            "-2153,-1750"
+          ],
+          "rayHits": 154,
+          "rays": "4cb5a46d5b0366c60fd0b206382cd5222b2c0a61e99c2b88a2e56ed52fa98bb8"
+        }
+      }
+    }
+  ],
+  "pinmap": {
+    "GO.json": "604f8bf5faaba06201af2d0ee9e35749d421dbf8b6fb15f2a25eb10ed08d1cf4",
+    "sunglass-A2/camera.json": "8c0a0d0c4c454ce129eab63d23325ee5ce57073705c0236b355c5382572363e6",
+    "sunglass-A2/columns.json": "376a9b726cb70c12142a2e2447114fc3bd6fa667ebfe7658473bbe2fe9704292",
+    "sunglass-A2/contract.json": "9ec4c22002c5b7bb349439e318ed7808a773ad2b2e4a9c116a75b8801295e019",
+    "sunglass-A2/geometry.json": "0ba525573bc096e12727b9f8fe0ead37ec2f240e34d775dda1823c361a6da88e",
+    "sunglass-A2/native.json": "69753c40c5354f39a8e02c7db08fdb8c421a6db68970ec2fbf31bbf61b06d7ab",
+    "sunglass-A2/original-source.json": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+    "sunglass-A2/pair.json": "a5561e91725a5ef31468ec38755f2d22e0608f4b02e5c36dcca1ee8cd4ae69bb",
+    "sunglass-A2/request.json": "f8b580f3ce15826a2e20045ae09e24439ce969df6091489bb22a6d57662e14bd",
+    "sunglass-A2/role.json": "e7521db4c90f617d954e4d74b024bb54367f1697d10045b5f837da26011923ef",
+    "sunglass-A2/screen.json": "de08bd90bd3191e59de18290a7f1175474c5af3ff84747152865c192e26cce44",
+    "sunglass-A2/summary.json": "8023a85d7fc8f366726a694c46f6561270f4a06499bee6c03ad7ff008ff35e87",
+    "sunglass-A2/supervisor-timing.json": "d848cf51ba99c8142cf764a5f5257dba5e029e2fd55f55731381ba6d8f600757",
+    "sunglass-A2-service/report.json": "a9cfca6d155e687e9bc3f7a0b5890ce3aa96a73879c0efa14e8fdf9b27d1c224",
+    "sunglass-A2-service/cold-recovery.json": "2f19d9048e982e14b2e14111e92c4e870f8b44e3108af07a80ff8672f30e4fbc",
+    "sunglass-A2-service/cold-interior.json": "e7dba92de46765a5c837714d2e389d9ecbd6279a0711d65f8b70f710cbc2617c",
+    "sunglass-A2-service/failure.png": "5c1f5dcacb87915fd46a1d5e2a3482a99aa80ffefea7c7a203714f906b6d7293",
+    "sunglass-shell/seed-job.mjs": "00e75a6203a2f480b88c2d077b29f7ff2c39e46d7b0478feeae8326ae62918a8",
+    "interior/cold.mjs": "930fb6e0a9c48d8d511ad64ef92f03602db5b455d01cd599b95dc69b9ecd5388",
+    "sunglass-A2-service/role-before-save.json": "f94836ebed4260db71b9c4750a7bf8cf1a93404712b55fa73a0665f1b6de5069",
+    "sunglass-A2-service/saved-before-cold.json": "6606def3a382d3a3afdc80786a2b05b8b035baa0a4dd9cceeebc50e38d4696ab",
+    "typed/sunglass-A2-custody.json": "dc8c4a36625ce0a13ee3cbd97fdb0660787f6c44a5469890e24ba3aa6276202a",
+    "sunglass-A2-service/private-manifest.json": "81c018baf0af9b46bae2b6dc200692650bc77ec47c1af8ca77ae9abbc1043609",
+    "sunglass-A2-service/counter.png": "04671aa351240cad1f9764c06667c46900fcaa762e6403d79f8b201c1de3f245",
+    "sunglass-A2-service/confirmed.png": "28dceba8e466d2119405efe613215cca0c83feccbfbc07393614b38e8ed0e2f2",
+    "sunglass-A2-service/saved.png": "6f41b0793b4aab55dc06c367278073e9793778e66a34f2c73ef95ec2fe0d1b4a",
+    "sunglass-A2-service/ledger.json": "493c375d618de1ca64c72706a789ea63b4e5929b83ebe8ee40b4bf825963a297",
+    "sunglass-A2-service/workday.json": "d9f8525a3deefb29d8819251961a07ba309a2b69e4401fd7cb91653f5106908c",
+    "sunglass-A2-service/cold-ledger.json": "493c375d618de1ca64c72706a789ea63b4e5929b83ebe8ee40b4bf825963a297",
+    "sunglass-A2-service/cold-workday.json": "d9f8525a3deefb29d8819251961a07ba309a2b69e4401fd7cb91653f5106908c",
+    "sunglass-A2-recovery/report.json": "13fa392345dfc847aece95af1203c23bb6a5a52c8a8306448ffe392f855284f9",
+    "sunglass-shell/recover.mjs": "963a3ad19a25b209f53422fceb41d8aa95372971b6af8b9e7a1b0de4a36ee0d0",
+    "typed/closed-workdays.json": "63bd57d2d3fe6d43efdfa9f0d0ca3e9c7382230a43cd1b6234d6784121d1a476",
+    "sunglass-A2-recovery/before.json": "d1f4c6d585e231f3af99db5b85130568222073788b1506561d2455eaddcfd519",
+    "sunglass-A2-recovery/cold-interior.json": "734711c1d4c49b5592b18e7d8649b8b7d8d953a1057c1c7a0cf8a35a5a844979",
+    "sunglass-A2-recovery/cold-counter.png": "a47c508fc96e9bcfc961fa64cfd004c149ff67338e12f40c1636b655a70d26a9",
+    "interior/full.mjs": "d78b3a0a8ed2e341ed08b0e1ec5f1590c3aff7249d5dda8d8cf1f7fa365068f1",
+    "sunglass-A2-recovery/cold-arrival-1.png": "dec100723b33ae5c7944984cd06cfd5a5a364bd6b9c549554f4286e09d8dfd75",
+    "sunglass-A2-recovery/cold-arrival-2.png": "39f37ef3aa43714a1080fbb58af3265cb20e52e5ba6acb1a185312587e0e77d2",
+    "sunglass-A2-recovery/cold-counter-viewport.png": "99ee3bc509f7a8b5096be4e992d8127d1e483a7e5b84b5a05d4b003957ea8088",
+    "sunglass-A2-recovery/cold-arrival-1-viewport.png": "ff2edb4e285e2f712a4f593ed939e803b9182efd62dd1b080acd1aff3610aeb9",
+    "sunglass-A2-recovery/cold-arrival-2-viewport.png": "d600d233e8174015cb9b1199902fd71546f57dfcc595e483248ce745018985d9"
+  },
+  "duplicateSettingsMenu": {
+    "sites": [
+      "sunglass-A2",
+      "sunglass-B"
+    ],
+    "sha256": "6f41b0793b4aab55dc06c367278073e9793778e66a34f2c73ef95ec2fe0d1b4a",
+    "officialWriterHold": true,
+    "finding": "Byte-identical Settings menu retained. No independent image credit. Original custody refusals preserved."
+  },
+  "rejectedCases": 0,
+  "witnessPins": 42
+}

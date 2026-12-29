@@ -1,0 +1,63 @@
+{
+  "source": "r1:greenhouse:desert:large:003",
+  "reviewed": false,
+  "authority": false,
+  "originalArchives": [
+    {
+      "leg": "A2",
+      "unchangedRole": "d9f8525a3deefb29d8819251961a07ba309a2b69e4401fd7cb91653f5106908c",
+      "sequence": 32
+    },
+    {
+      "leg": "B",
+      "unchangedRole": "32b862149727b5526a9e14e0c15b58f264533dd5e0a80434bdedaf9b0301556c",
+      "sequence": 35
+    }
+  ],
+  "reconstructedDeltas": [
+    {
+      "sha256": "2eee1fa48acc79dd3629529343be4781936313819232e3237e58218afdeac3b6",
+      "retainedTransportPath": "../../A2-save/profile.delta.zst",
+      "repositoryExcluded": true
+    },
+    {
+      "sha256": "1d6985451c4ffb8dc4906a3f125a5dd47ca0e9047a6b07590dc4523dae5b5a3f",
+      "retainedTransportPath": "../../A2-cold/profile.delta.zst",
+      "repositoryExcluded": true
+    },
+    {
+      "sha256": "a1fdaeacd9d5c09d9117e3697261534210b6217028cbccbe59b42f7fea9c8e19",
+      "retainedTransportPath": "../../A2-view/profile.delta.zst",
+      "repositoryExcluded": true
+    },
+    {
+      "sha256": "13575d987c898b11ea52bef4c4b1d88d2845ee2aa5a3b35001a803e1dec74180",
+      "retainedTransportPath": "../../B-save/profile.delta.zst",
+      "repositoryExcluded": true
+    },
+    {
+      "sha256": "8ba525492aac5950a715d6314365b88f7a8bb6572d1e6fc88527082095329dc7",
+      "retainedTransportPath": "../../B-cold/profile.delta.zst",
+      "repositoryExcluded": true
+    },
+    {
+      "sha256": "5e675317f9b97657216fe221d17a3036f9d4e51c4ba8886982a7251604eeda4e",
+      "retainedTransportPath": "../../B-view/profile.delta.zst",
+      "repositoryExcluded": true
+    }
+  ],
+  "acceptedPhases": [
+    "A2-save",
+    "A2-cold",
+    "A2-view",
+    "B-save",
+    "B-cold",
+    "B-view"
+  ],
+  "refusedPhases": [
+    "A2-visual",
+    "B-visual"
+  ],
+  "physicalArchiveReadback": "All eight tar SHA pins exactly reconstructed; History records, original and new SNSS sessions, LevelDB workday bytes and sequences matched independent audits. Both refused branches retained and not used.",
+  "ownerArchiveSha256": "f371bb9a28921fe031b4e1ac743c79ddf84545f7128effa91d5220ffbca9a61e"
+}

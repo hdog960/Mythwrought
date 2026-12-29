@@ -1,0 +1,741 @@
+// Isolated q1463 Seed sorting exterior only. No prior player, worker action, commerce or Settings save.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,existsSync,statSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {resolve,join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {sourceVisualOccupancy,visualFrameHandoff} from './tests/helpers/civ-prestige-visual-handoff.mjs';
+import {sourceOwnerKeys} from './tests/helpers/civ-prestige-visual-views.mjs';
+import {visualProgressWindow} from './tests/helpers/civ-prestige-visual-progress.mjs';
+import {assertPrestigeQualificationLaunch,verifyPrestigeQualification} from './tests/helpers/civ-reviewed-offline-stage.mjs';
+import {verifyHugeShellActual,wholeShellWindowPolicy} from './tools/civilization/prestige-huge-shell-plan.mjs';
+import {shopWarmFrameReady} from './tools/civilization/shop-warm-exterior-plan.mjs';
+import {trackShopPlayer} from './tools/civilization/shop-survival.mjs';
+import {checkCustomer} from './tools/civilization/bakery-duty-watch.mjs';
+import {buildReviewedHearthOverlay} from './src/civilization/reviewed-hearth-overlay.mjs';
+import {resolveHearthCell} from './src/civilization/hearth-materializer.mjs';
+import {consecutiveVillageRoadStages,openVillagePlacementStage,villagePlacementStageScope} from './src/civilization/placement-stage.mjs';
+import {BLOCK} from './src/voxel.mjs';
+
+import {createServer} from 'node:http';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {extname} from 'node:path';
+import {connect} from 'node:net';
+import {armPrestigeQualification,recoverScopedSettlementFixture} from './tests/helpers/civ-reviewed-offline-stage.mjs';
+import {installPrestigeShell} from './tests/helpers/civ-prestige-install.mjs';
+import {readOrdinaryPlacementReceipts,readOrdinaryServiceLedger} from './tests/helpers/civ-ordinary-service-ledger.mjs';
+import {ordinaryTheaterBrowserDependency} from './tools/civilization/ordinary-theater-browser-dependency.mjs';
+import {assertSealedStageShell,buildStageCacheManifest} from './scripts/ci/build-stage-cache-manifest.mjs';
+import {V8_STORAGE_PREFIX} from './src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import {inspectSavedVillageStage} from './tools/civilization/village-plot-replay.mjs';
+import {recheckHugeShellPlan} from './tools/civilization/prestige-huge-shell-plan.mjs';
+import {originalSeedSorting} from './src/civilization/original-seed-sorting.mjs';
+import {recheckForegroundExteriorPlan} from './tools/civilization/prestige-foreground-clear-exterior.mjs';
+import {projectSourceEnvelopeBounds,fullSourceEnvelope,fullSourceComposition} from './tools/civilization/source-composition-screen.mjs';
+import {screenForegroundFacade,foregroundFacadeClear,foregroundStockAimTouchesSource} from './tools/civilization/prestige-foreground-clear-exterior.mjs';
+import {waterImmersion} from './src/physics.mjs';
+assertPrestigeQualificationLaunch();
+const site=process.argv[2];
+assert.equal(site,'sunglass-A2','Duneway recovered exterior only');
+assert.equal(createHash('sha256').update(readFileSync(new URL('./seed-visual.mjs',import.meta.url))).digest('hex'),
+ '4377f84cc86415657a4b0b6d93a95e829dffded13780d033d854cc08ab365380','Original exterior runner changed');
+const seals={
+ sunglass:'81c018baf0af9b46bae2b6dc200692650bc77ec47c1af8ca77ae9abbc1043609',
+ moonwillow:'bee12ea5b2cae2e13719ab0c769c2e819e0a4e58898fd038991681ce6af799ec'
+};
+const labels=['sunglass-A2','sunglass-B','moonwillow-A2','moonwillow-B'];
+assert(labels.includes(site),'Use exactly one q1463 reserved site label');
+const [family,leg]=site.split('-'),seal=seals[family];
+const eq=assert.deepEqual,sha=b=>createHash('sha256').update(typeof b==='string'||Buffer.isBuffer(b)?b:JSON.stringify(b)).digest('hex'),hash=x=>sha(JSON.stringify(x));
+const root=fileURLToPath(new URL('.',import.meta.url)),game=resolve(root,'../../ag700'),folder=resolve(root,'..',site),q=resolve(root,'..');
+eq(process.cwd(),resolve(root));eq(resolve(root),resolve('/workspace/q1463',family+'-shell'));
+const head='50db024add3aa49f65a4ae6c3578d0b962979f4d',cameraHead='3a11fce9b186964983bbaf782d312514bac9f9f1';
+const cameraSeal='1068e2e76ad55c17198d495c4301bc76bfc8c52950d921e2910bf11cdb0a14c6';
+const read=(p,h)=>{const raw=readFileSync(p);eq(sha(raw),h,p);return JSON.parse(raw)};
+const ownerPin='604f8bf5faaba06201af2d0ee9e35749d421dbf8b6fb15f2a25eb10ed08d1cf4';
+const go=read(join(q,'GO.json'),ownerPin);
+eq([go.schema,go.head,go.revision,go.officialCount,go.ownerReviewBy,go.localCurrentSnapshot,go.reservations.map(r=>r.key)],
+ ['lane08.root-go-transcription.v1',head,1463,700,'Root',false,labels]);
+const reservation=go.reservations.find(r=>r.key===site);
+eq([reservation.ownerReviewReportedByRoot,reservation.fresh,reservation.leg,reservation.recheckedAt],[{selfOnly:true,foreign:0},true,leg,cameraHead]);
+const ownerBasis={transcriptionSha256:ownerPin,recordSha256:hash(reservation),reviewedBy:'Root',reported:reservation.ownerReviewReportedByRoot,localSnapshotChecked:false};
+const {members}=reservation;
+for(const [file,digest] of Object.entries(members))eq(sha(readFileSync(join(folder,file))),digest,file);
+const native=k=>read(join(folder,k+'.json'),members[k+'.json']);
+const geometry=native('geometry'),columns=native('columns'),{access}=geometry;
+const key=g=>hash([JSON.stringify([g.owner,g.version,g.seed,g.origin]),g.site,g.dimensions,g.turns,g.road,g.placementSha256,g.pavingSha256]);
+eq([geometry.head,geometry.leg,geometry.scope,geometry.cameraSha256,geometry.roleSha256,geometry.contractSha256],
+ [cameraHead,leg,reservation.scope,reservation.cameraSha256,reservation.roleSha256,reservation.placementContractSha256]);
+eq([geometry.geometrySha256,key(geometry.geometry),key(geometry.signed),sha(JSON.stringify(access,null,2)+'\n'),geometry.extraPavers],
+ [reservation.geometrySha256,reservation.geometrySha256,reservation.signedGeometrySha256,reservation.accessSha256,0]);
+eq([columns.head,columns.scope,columns.plot,columns.pairSha256,columns.nativeSha256,columns.geometrySha256,columns.fullDistinctXZ],
+ [cameraHead,reservation.scope,reservation.plot,reservation.pairSha256,reservation.nativeSha256,reservation.geometrySha256,reservation.unionXZ]);
+const {origin:[ox,,oz],dimensions:[width,,depth],road}=geometry.geometry;
+const reserved=new Map();
+for(let x=ox;x<ox+width;x++)for(let z=oz;z<oz+depth;z++)reserved.set(x+','+z,[x,z]);
+for(const [x,,z] of road)reserved.set(x+','+z,[x,z]);
+eq([reserved.size,road.length],[reservation.unionXZ,reservation.exclusionListSize]);
+eq([...reserved.values()].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),columns.fullXZ);
+eq(reservation.seats,access.observer.exteriorSeats);
+assert(reservation.seats.every(([x,,z])=>reserved.has(x+','+z)));
+const manifest=read('nonblock-stage-assets.json',seal),{assets}=manifest;
+const reader=k=>readFileSync(k==='./'?'index.html':k);
+eq(await buildStageCacheManifest(process.cwd()),manifest);
+const semantic=assertSealedStageShell(manifest,reader);eq(semantic.assets,2164);
+for(const [k,h] of Object.entries(assets))eq(sha(reader(k)),h,k);
+const expectedCamera={[site]:reservation.cameraSha256};
+const runnerViewport={width:1308,height:601},pixels={width:960,height:540},aspect=16/9;
+function siteSpec(label){
+ eq(label,site);
+ eq(execFileSync('git',['-C',game,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),head);
+ const camera=read(join(folder,'camera.json'),expectedCamera[site]);
+ eq([camera.head,camera.manifestSha256,camera.scope,camera.summarySha256],[cameraHead,cameraSeal,reservation.scope,members['summary.json']]);
+ const ob=access.observer;
+ eq([camera.observer.ok,camera.observer.reason,ob.kind],[false,'no-grounded-resident-aside','grounded-stock-seed-handoff']);
+ assert(ob.hostedVisitPreflight&&ob.terminalProtected&&!ob.missing.length&&!ob.risks.length&&ob.rays.length&&ob.rays.every(x=>x.unobstructed));
+ assert(camera.cameraPass&&camera.rechecked&&camera.checks.every(v=>v.foreground.pass&&v.foreground.clear===20&&v.grounded&&v.dry&&v.centerRay.source));
+ const plan={...camera.plan,manifestSha256:seal},{plot,owners}=plan;
+ eq([camera.plan.manifestSha256,plan.pairSha256,plan.nativeSha256,plot], [cameraSeal,reservation.pairSha256,reservation.nativeSha256,reservation.plot]);
+ eq([plan.schema,plan.views.length,owners.length,plan.views.map(v=>v.seat)],[reservation.mode,reservation.views,reservation.predictedOwners,reservation.seats]);
+ eq(plan.views.map(v=>v.seat),camera.checks.map(v=>v.seat));
+ const bytes=readFileSync(join(folder,'pair.json'));
+ eq(sha(bytes),plan.pairSha256);
+ const {placement,paving}=JSON.parse(bytes),scope=villagePlacementStageScope(placement);
+ assert(consecutiveVillageRoadStages(placement,paving,scope));
+ const stage=openVillagePlacementStage(paving,scope).stage;
+ eq(stage.plots,[plot]);eq(scope.generator,'mythwrought-world-ascension-v120');
+ const raw=readFileSync(join(folder,'original-source.json')),bp=JSON.parse(raw);
+ eq([bp.id,sha(raw),hash(bp),plot.turns],[plot.canonicalId,plot.sourceVersion,plot.sourceVersion,0]);
+ const {staticPlacements}=buildReviewedHearthOverlay(bp,plot.sourceVersion,{});eq(staticPlacements,bp.placements);
+ const rows=staticPlacements.map(c=>{
+  const at=c.at.map((n,i)=>n+plot.origin[i]),{asset,role}=c;
+  if(asset==='live:dirt'||asset==='live:wood')return {at,role,asset,manual:false,id:asset==='live:dirt'?BLOCK.DIRT:BLOCK.WOOD};
+  if(asset==='live:stone')return {at,role,asset,manual:false,id:BLOCK.STONE};
+  assert(/^pack[234]:/.test(asset));
+  const {numericId:id,orientation,variant}=resolveHearthCell(c);
+  return {at,role,asset,manual:asset.startsWith('pack4:'),id,orientation,...(variant!=null?{variant}:{})};
+ });
+ eq(hash(rows),plan.rowsSha256);eq(owners,sourceOwnerKeys(rows));
+ eq([rows.length,owners.length,plan.aspect,plan.viewport,plan.ready,plan.uncovered,plan.views.length],[camera.occupancy.count,camera.owners.length,aspect,pixels,true,[],camera.selected.length]);
+ eq(wholeShellWindowPolicy(rows),camera.ownerWindowPolicy);
+ if(camera.ownerWindowPolicy.requiresSegments){
+  eq(camera.ownerWindowPolicy,plan.policy);assert(!plan.wholeShellCredit&&plan.views.every(v=>v.kind==='complementary-shell-segment'&&v.sight.ratio>=.78));
+ }else {
+  eq(plan.schema,'mythwrought.foreground-clear-exterior-plan.v1');
+  assert(plan.views.length>=2&&plan.views.slice(0,2).every(v=>!v.kind)&&plan.views.slice(2).every(v=>v.kind==='targeted-owner'&&v.targetOwners.length));
+ }
+ eq([...new Set(plan.views.flatMap(v=>v.countable))].sort(),owners);
+ const pack2=rows.filter(v=>v.asset.startsWith('pack2:'));eq(pack2.length,camera.occupancy.counts['pack2:013']??0);
+ const expected=[sha(placement),sha(paving)];
+ const expectedCells=JSON.parse(stage.staged.pack2[0]).cells;
+ const idsSha256=hash(rows.map(v=>v.id));eq(idsSha256,camera.occupancy.mountedIdsSha256);
+ return {site,rows,expectedRoof:camera.occupancy.roof,pack2,plan,owners,scope,plot,expected,idsSha256,expectedCells,road:stage.road};
+}
+function pack2Digest(list,pack2){
+ const map=new Map(list.map(r=>[r.slice(0,3).join(),r]));
+ eq(map.size,list.length);
+ return hash(pack2.map(r=>{
+  const cell=map.get(r.at.join());assert(cell,'Missing Pack2 '+r.at);
+  eq([cell[3],cell[4].id,cell[4].rotation],[r.id,r.id,r.orientation]);
+  return cell;
+ }));
+}
+async function occupancy(page,s){
+ const {ids,saved,manual,roof,road}=await page.evaluate(async({rows,seed,road})=>{
+  const t=window.__mythwroughtTest;
+  const {readVillagePlacementSave}=await import('/src/civilization/placement-save-repair.mjs');
+  const {mountainV8Storage}=await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+  const saved=readVillagePlacementSave(mountainV8Storage(localStorage),seed,{includePack3:true}).pack2[0];
+  return {ids:rows.map(o=>o.manual?t.manual14Block(...o.at)?.numericId:o.asset.startsWith('pack3:')?t.pack3Block(...o.at)?.id:t.block(...o.at)),saved,
+    manual:rows.filter(o=>o.manual).map(o=>{const p=t.manual14Block(...o.at);return [p?.asset,p?.orientation,p?.variant??null]}),
+    roof:rows.filter(o=>o.asset.startsWith('pack3:')).map(o=>{const p=t.pack3Block(...o.at);return [p?.asset,p?.id,p?.yaw]}),
+    road:road.map(o=>t.block(...o.at))};
+ },{rows:s.rows,seed:s.scope.seed,road:s.road});
+ const result=sourceVisualOccupancy(s.rows,ids);
+ assert(result.ok,JSON.stringify(result.failures.slice(0,5)));eq([result.count,result.roof],[s.rows.length,s.expectedRoof]);eq(hash(ids),s.idsSha256);
+ eq(manual,s.rows.filter(o=>o.manual).map(o=>[o.asset,o.orientation,o.variant??null]));
+ eq(roof,s.rows.filter(o=>o.asset.startsWith('pack3:')).map(o=>[o.asset,o.id,o.orientation]));
+ eq(road,s.road.map(o=>o.state.id));
+ const cells=JSON.parse(saved);eq(cells.seed,s.scope.seed);
+ const pack2Sha256=pack2Digest(cells.cells,s.pack2);eq(pack2Sha256,pack2Digest(s.expectedCells,s.pack2));
+ return {...result,mountedIdsSha256:hash(ids),manualSha256:hash(manual),pack3Sha256:hash(roof),pack2Count:s.pack2.length,pack2Sha256,savedPack2Sha256:sha(saved),road};
+}
+function judged(s,v,frame,priorFrame){
+ const witness=visualFrameHandoff(s.rows,frame,{target:v.target,priorFrame});
+ const p=frame.pose,seat=v.seat;
+ const centered=Math.hypot(p.x-seat[0]-.5,p.z-seat[2]-.5)<.025&&Math.abs(p.feet-seat[1])<.025;
+ const missingFromPlan=v.countable.filter(k=>!witness.expected.includes(k));
+ const envelope=v.kind?null:projectSourceEnvelopeBounds(s.rows,frame.camera);
+ const framed=!!v.kind||fullSourceEnvelope(envelope)&&fullSourceComposition(envelope);
+ const stable=framed&&p.seed===s.scope.seed&&shopWarmFrameReady(witness,'complete-union')&&centered&&frame.camera.aspect===aspect&&!witness.offscreen.length&&
+   !missingFromPlan.length&&!witness.notDrawn.length&&!witness.pending.length&&!witness.missing.length&&!frame.transparentDrawFaults?.length;
+ return {witness,stable,centered,missingFromPlan,envelope};
+}
+const snapshot=player=>player.evaluate(h=>{
+ const t=window.__mythwroughtTest,f=t.flightInfo(),c=document.getElementById('scene');
+ return {mob:t.mobStatus(),monitor:globalThis.seedVisualHealth.read(),clock:performance.now(),wallMs:Date.now(),health:h.read(),shopOnlyReadiness:h.readiness(),coldHealth:h.coldHealth(),pose:t.m5ObservedPose(),frame:Number(c.dataset.renderedFrames),
+  css:[c.clientWidth,c.clientHeight],raster:[c.width,c.height],preset:c.dataset.renderPreset,menuClosed:document.querySelector('#help').hidden,
+  visible:!document.hidden,online:navigator.onLine,lease:t.ordinarySettlementStatus().saveLease,activeFlight:f.active,bodyClear:f.bodyClear,
+  resident:f.resident,faults:t.gpuUploadFaults(),qualification:t.prestigeQualificationEcologyStatus()};
+});
+function safe(s,d,seat){
+ assert(Number.isFinite(d.mob.elapsed)&&d.mob.elapsed>=0&&d.mob.enabled&&d.mob.health===100&&d.mob.gpuSafe&&!d.mob.readonly&&!d.mob.damaged&&d.monitor.samples>0&&!d.monitor.fault&&d.mob.elapsed===d.health.elapsed);
+ const q=d.qualification;eq([q.active,q.naturalBirthAllowed,q.seed,q.site,q.generator,q.placementSha256,q.pavedStageSha256],[true,false,s.scope.seed,s.scope.site,s.scope.generator,...s.expected]);
+ eq([d.health.health,d.coldHealth,d.monitor.firstHealth,d.pose.seed,d.pose.creative,d.visible,d.activeFlight,d.lease,d.faults],[100,'ready',100,s.scope.seed,false,true,false,true,[]]);
+ assert(!d.health.incident&&!d.shopOnlyReadiness.incident&&d.monitor.minHealth===100&&d.monitor.maxHealth===100);
+ eq(d.css,[960,540]);eq(d.raster[0]/d.raster[1],aspect);
+ if(seat){assert(d.menuClosed&&d.bodyClear&&d.resident&&d.pose.onGround);assert(Math.hypot(d.pose.x-seat[0]-.5,d.pose.z-seat[2]-.5)<.025&&Math.abs(d.pose.feet-seat[1])<.025);}
+}
+async function menu(page,open){
+ const help=page.locator('#help');
+ if(await help.isVisible()!==open){
+  const button=page.locator(open?'#menu':'#closeHelp');
+  await button.waitFor({state:'visible',timeout:12000});
+  await button.press('Enter',{timeout:20000});
+ }
+ await help.waitFor({state:open?'visible':'hidden',timeout:12000});
+}
+import {terrainResident} from './tools/civilization/prestige-whole-source-terrain.mjs';
+// Observe only the real demand queue while paused. No preview grant, position
+// changes, streaming changes or image credit. The strict timer starts later.
+const nativeLimit=105000,stallLimit=32000;
+async function nativeReady(page,player,s,v,i,prior,data,save){
+ const {seat,target}=v;
+ const p={index:i,seat,target,prior,phase:'stock-only',nativeLimit,stallLimit,visualAccepted:false,steps:[]};
+ data.nativePrewarm.push(p);
+ const start=performance.now();let best=Infinity,progress=start,previous=prior;
+ const deadline=()=>Math.min(start+nativeLimit,progress+stallLimit);
+ while(performance.now()<deadline()){
+  let timeout;
+  const x=await Promise.race([player.evaluate((h,{previous,key})=>{
+   const t=window.__mythwroughtTest,frame=t.civVisualWitnessFrame();
+   if(document.hidden||document.getElementById('help').hidden)throw Error('Exterior prewarm must be visible and paused');
+   if(!frame||frame.frame<=previous)return null;
+   const {chunks,pending}=t.snapshot(),flight=t.flightInfo();
+   return {...h.read(),frame,chunks,pending,bodyResident:flight.resident,bodyClear:flight.bodyClear,
+    flight:flight.active,pose:t.m5ObservedPose(),mob:t.mobStatus(),faults:t.gpuUploadFaults(),
+    qualification:t.prestigeQualificationEcologyStatus(),status:t.wholeSourcePreviewStatus(),
+    monitor:globalThis.seedVisualHealth.read(),lease:t.ordinarySettlementStatus().saveLease,
+    menu:!document.getElementById('help').hidden,workday:localStorage.getItem(key)};
+  },{previous,key:savedKey}),new Promise((_,reject)=>{
+   timeout=setTimeout(()=>reject(Error('Paused exterior terrain sample stalled')),Math.max(1,deadline()-performance.now()));
+  })]).finally(()=>clearTimeout(timeout));
+  const now=performance.now();
+  if(now>=deadline())break;
+  if(x){
+   const f=x.frame,stock=[...f.wanted].sort();previous=f.frame;p.last=x;p.elapsedMs=now-start;
+   assert(stock.length&&new Set(stock).size===stock.length);
+   eq([x.bodyClear,x.flight,x.menu,x.workday],[true,false,true,null]);
+   eq([f.pose.seed,f.pose.onGround,f.pose.creative,f.graphics.shaderReady,f.graphics.lost,f.graphics.faults],[s.scope.seed,true,false,true,false,[]]);
+   assert(!f.transparentDrawFaults?.length&&!x.monitor.fault&&x.monitor.firstHealth===100&&x.monitor.minHealth===100&&x.monitor.maxHealth===100);
+   eq([x.pose.x,x.pose.z,x.pose.feet],[f.pose.x,f.pose.z,f.pose.feet]);
+   const c={scope:s.scope,seat,stock,receipt:{placementSha256:s.expected[0],pavedStageSha256:s.expected[1]}};
+   const settled=terrainResident(c,x,false);
+   const missing=stock.filter(k=>!x.chunks.includes(k)||x.pending.includes(k)||f.pending.includes(k)||!f.resident.includes(k));
+   const absent=v.countable.filter(k=>!stock.includes(k));
+   const complete=settled&&!missing.length&&!f.pending.length&&!absent.length&&x.bodyResident===true;
+   const remaining=missing.length+absent.length;
+   if(remaining<best||complete){
+    best=remaining;progress=now;
+    p.steps.push({frame:previous,elapsedMs:p.elapsedMs,wanted:f.wanted,missing,absent,health:x.health,lease:x.lease,complete});
+    console.log('native exterior',i,previous,(stock.length-missing.length)+'/'+stock.length,'absent',absent.length,'ms',Math.round(p.elapsedMs));
+   }
+   if(complete){
+    p.stock=stock;save();
+    return page.evaluate(()=>{
+     const t=window.__mythwroughtTest;
+     if(document.hidden||document.getElementById('help').hidden)throw Error('Paused observer changed');
+     t.stopCivVisualWitness();t.startCivVisualWitness();
+     return Number(document.getElementById('scene').dataset.renderedFrames);
+    });
+   }
+  }
+  await page.waitForTimeout(90);
+ }
+ p.cutoffMs=performance.now()-start;
+ throw Error('Bounded exterior stock terrain cutoff at view '+i);
+}
+async function witness(page,live){
+ return page.evaluate(live=>{
+  if(document.hidden||document.getElementById('help').hidden!==live)throw Error('Inactive or wrong menu state');
+  return window.__mythwroughtTest.civVisualWitnessFrame();
+ },live);
+}
+export async function capture({page,out,site}){
+ assertPrestigeQualificationLaunch();
+ const s=siteSpec(site),{scope,plot,plan,expected,owners}=s;
+ out=resolve(out);assert(statSync(out).isDirectory());
+ const file=name=>join(out,name),path=file('visual-only.json');assert(!existsSync(path));
+ const data={schema:'mythwrought.lane08.greenhouse-segment-capture.v1',head,site,scope,plot,owners,sourceSha256:plot.sourceVersion,
+  placementSha256:expected[0],pavingSha256:expected[1],pairSha256:plan.pairSha256,nativeSha256:plan.nativeSha256,
+  rowsSha256:plan.rowsSha256,planHash:hash(plan),cameraFileSha256:expectedCamera[site],manifestSha256:seal,preflightManifestSha256:cameraSeal,queueRevision:1463,ownerPin,ownerBasis,serviceSha256,recoveryReportSha256,serviceVerificationSha256,recoveryEvidence,
+  runnerSha256:sha(readFileSync(fileURLToPath(import.meta.url))),canvas:plan.viewport,browserViewport:runnerViewport,
+  coverageMode:'complete-union',visualOnly:true,installed:false,wholeShellCredit:false,verified:false,imageReviewPending:true,
+  priorRoleReplayed:false,saveInvoked:false,tradeInvoked:false,poolCredit:false,admitted:false,stockFramesAltered:false,
+  checks:[],nativePrewarm:[],loads:[],captured:[]};
+ const save=()=>writeFileSync(path,JSON.stringify(data,null,2)+'\n');
+ let player,stage='setup',last=null;
+ const guard=async(tag,seat)=>{
+  await checkCustomer(player,scope.seed,tag,seat);
+  const d=await snapshot(player);data.checks.push({tag,...d});safe(s,d,seat);return d;
+ };
+ try{
+  player=await page.evaluateHandle(trackShopPlayer);
+  await page.bringToFront();await page.setViewportSize(runnerViewport);
+  await page.waitForFunction(()=>{const c=document.getElementById('scene');return c.clientWidth===960&&c.clientHeight===540&&c.width/c.height===16/9;},null,{timeout:10000});
+  await menu(page,true);
+  data.qualification=await verifyPrestigeQualification(page,scope,expected);assert(data.qualification);
+  data.start=await guard('start');data.installed=true;
+  checkEvidencePins();stage='pre-occupancy';data.occupancy=await occupancy(page,s);save();
+  for(const [i,v] of plan.views.entries()){
+   const {seat,target,label,kind}=v;
+   stage='preload-'+i;last=null;console.log(stage,seat);
+   const nativePrior=await page.evaluate(({seat,target})=>{
+    const t=window.__mythwroughtTest,prior=Number(document.getElementById('scene').dataset.renderedFrames);
+    t.startCivVisualWitness();t.teleportCave(...seat);t.aimAt(...target.map(n=>n-.5));return prior;
+   },{seat,target});
+   stage='native-residency-'+i;
+   const loadPrior=await nativeReady(page,player,s,v,i,nativePrior,data,save);
+   assert(loadPrior>=data.nativePrewarm[i].last.frame.frame);
+   stage='preload-'+i;
+   const start=performance.now(),timer=visualProgressWindow(start);
+   let loadWitness=null,seen=loadPrior;
+   while(performance.now()<timer.deadline){
+    const f=await witness(page,false);
+    if(f&&f.frame>seen){
+     seen=f.frame;loadWitness=visualFrameHandoff(s.rows,f,{target,priorFrame:loadPrior});
+     last={frame:f,witness:loadWitness};timer.observe(loadWitness,performance.now());
+     if(loadWitness.fresh&&loadWitness.expected.length>=v.countable.length&&loadWitness.missing.length<=3)break;
+    }
+    await page.waitForTimeout(90);
+   }
+   await page.evaluate(()=>window.__mythwroughtTest.stopCivVisualWitness());
+   await menu(page,false);
+   const priorFrame=await page.evaluate(()=>{
+    if(!document.getElementById('help').hidden||document.hidden)throw Error('Inactive camera');
+    window.__mythwroughtTest.startCivVisualWitness();return Number(document.getElementById('scene').dataset.renderedFrames);
+   });
+   const load={index:i,loadPrior,priorFrame,nativePrewarmMs:data.nativePrewarm[i].elapsedMs,elapsedMs:performance.now()-start,loadWitness,credit:false};
+   data.loads.push(load);stage='active-'+i;
+   let previous=priorFrame;const sustained=[],samples=[];
+   while(performance.now()<timer.deadline){
+    const f=await witness(page,true);
+    if(f&&f.frame>previous){
+     previous=f.frame;const j=judged(s,v,f,priorFrame);timer.observe(j.witness,performance.now());
+     last={frame:f,...j};
+     if(j.stable){
+      const sample=await snapshot(player);safe(s,sample,seat);
+      sustained.push(f);samples.push(sample);
+      if(sustained.length===4)break;
+     }else{sustained.length=0;samples.length=0;}
+    }
+    await page.waitForTimeout(85);
+   }
+   load.throughFrameMs=performance.now()-start;load.budgetMs=timer.deadline-start;
+   assert(sustained.length===4&&load.throughFrameMs<=load.budgetMs,'No sustained stock segment '+i+' '+last?.witness?.reason);
+   stage='image-'+i;checkEvidencePins();
+   const before=await guard('before-image-'+i,seat),imageName='segment-'+i+'.png';
+   const preFrame=await witness(page,true),pre=judged(s,v,preFrame,priorFrame);
+   assert(pre.stable&&preFrame.frame>=sustained.at(-1).frame,'Unstable pre-image view '+i);
+   const raw=await page.locator('#scene').screenshot({timeout:12000,scale:'css'});
+   writeFileSync(file(imageName),raw,{flag:'wx'});
+   let postFrame=await witness(page,true);
+   const postDeadline=performance.now()+2500;
+   while((!postFrame||postFrame.frame<=preFrame.frame)&&performance.now()<postDeadline){await page.waitForTimeout(35);postFrame=await witness(page,true);}
+   const post=judged(s,v,postFrame,priorFrame);
+   const after=await guard('after-image-'+i,seat);
+   await page.evaluate(()=>window.__mythwroughtTest.stopCivVisualWitness());await menu(page,true);
+   const frame=sustained.at(-1),imageSha256=sha(raw);
+   assert(raw.length>1000&&raw.subarray(0,8).toString('hex')==='89504e470d0a1a0a'&&raw.subarray(12,16).toString()==='IHDR');
+   eq([raw.readUInt32BE(16),raw.readUInt32BE(20)],[960,540]);assert(!data.captured.some(x=>x.imageSha256===imageSha256));
+   assert(post.stable&&postFrame.frame>preFrame.frame,'Unstable post-image segment '+i);
+   checkEvidencePins();data.captured.push({label,kind,seat,target,priorFrame,frame,sustained,samples,witness:last.witness,preFrame,pre,postFrame,post,before,after,
+    width:960,height:540,imageName,imageSha256,faults:after.faults});save();
+  }
+  stage='post-occupancy';data.finalOccupancy=await occupancy(page,s);eq(data.finalOccupancy,data.occupancy);data.end=await guard('end');
+  const covered=[...new Set(data.captured.flatMap(v=>v.witness.expected))].sort();eq(covered,owners);
+  for(const k of [0,1,2,3,'preFrame','postFrame']){
+   const expected=data.captured.flatMap((v,i)=>judged(s,plan.views[i],typeof k==='number'?v.sustained[k]:v[k],v.priorFrame).witness.expected);
+   eq([...new Set(expected)].sort(),owners);
+  }
+  data.visualUnion={coverageMode:data.coverageMode,owners,covered,uncovered:[],reviewPending:true,wholeShellCredit:false};save();
+  return data;
+ }catch(e){
+  data.failure={stage,message:e.stack??String(e),last,snapshot:player?await snapshot(player).catch(()=>null):null};
+  await page.evaluate(()=>window.__mythwroughtTest.stopCivVisualWitness()).catch(()=>{});
+  await menu(page,true).catch(()=>{});save();throw e;
+ }finally{if(player)await player.dispose().catch(()=>{});}
+}
+// Independent invocation only after direct review of each exact raw screenshot.
+export function verifyReviewedSegments({site,out,acceptedImageDigests,plan}){
+ const s=siteSpec(site),report=JSON.parse(readFileSync(join(out,'visual-only.json')));
+ assert(!report.failure&&report.captured.length===s.plan.views.length);
+ const approved=new Set(acceptedImageDigests);eq(approved.size,s.plan.views.length);
+ const current=plan??s.plan;
+ eq({...current,manifestSha256:s.plan.manifestSha256},s.plan);
+ for(const [i,v] of report.captured.entries()){
+  const bound=current.views[i];eq([v.label,v.kind,v.seat,v.target],[bound.label,bound.kind,bound.seat,bound.target]);
+  eq(v.imageName,'segment-'+i+'.png');assert(approved.has(v.imageSha256));eq(v.sustained.length,4);
+  let previous=v.priorFrame;
+  for(const f of v.sustained){assert(f.frame>previous&&judged(s,bound,f,v.priorFrame).stable);previous=f.frame;}
+  eq(v.sustained[3],v.frame);eq(v.samples.length,4);
+  assert(v.preFrame.frame>=previous&&v.postFrame.frame>v.preFrame.frame);
+  for(const k of ['pre','post']){
+   const j=judged(s,bound,v[k+'Frame'],v.priorFrame);assert(j.stable);eq(j,v[k]);
+  }
+  eq(acceptedImageDigests[i],v.imageSha256);
+  for(const d of [...v.samples,v.before,v.after])safe(s,d,v.seat);
+ }
+ return verifyHugeShellActual(s.rows,current,report.captured.map(v=>({...v,review:{accepted:true}})),{readImage:v=>readFileSync(join(out,v.imageName))});
+}
+
+const spec=siteSpec(site),{scope,plot,plan,expected,rows}=spec;
+const {placement,paving}=read(join(folder,'pair.json'),plan.pairSha256);
+const final=openVillagePlacementStage(paving,scope).stage;
+const [placementSha256,pavingSha256]=expected;
+const nr=read(join(folder,'native.json'),plan.nativeSha256),n=nr.results[0];
+eq([n.state,n.accepted.stageSha256,n.accepted.pavedStageSha256,hash(final.road.map(r=>r.at))],['native-placement',...expected,hash(reservation.nativePavers.map(r=>r.at))]);
+eq([scope,plan.views.map(v=>v.seat)],[reservation.scope,geometry.access.observer.exteriorSeats]);
+eq(final.road,reservation.nativePavers);
+const name=reservation.settlement.name,role=originalSeedSorting.find(r=>r.canonicalId===plot.canonicalId);
+eq([role.sourceVersion,role.placementContractSha256],[plot.sourceVersion,reservation.placementContractSha256]);
+eq(JSON.parse(readFileSync(join(folder,'role.json'))),role);
+eq(hash(JSON.parse(readFileSync(join(folder,'contract.json')))),role.placementContractSha256);
+eq(hash(role),reservation.roleSha256);
+const fixtures=rows.filter(r=>r.role==='furnishing').map(({at,asset,id,manual})=>({at,asset,expected:id,live:!manual}));
+const savedKey=V8_STORAGE_PREFIX+'mythwrought-civ-'+scope.site+':'+role.key+'-workday-v1:'+scope.seed;
+const out=resolve(q,site+'-visual'),dir=f=>resolve(out,f);
+const raw=async(k,v)=>{const b=Buffer.isBuffer(v)||typeof v==='string'?v:JSON.stringify(v,null,2)+'\n';await writeFile(dir(k),b,{flag:'wx'});return sha(b)};
+const sourceCells=new Set(rows.map(r=>r.at.join()));
+const recheck=await inspectSavedVillageStage(paving,world=>{
+ const recheckExact=plan.policy?.requiresSegments?recheckHugeShellPlan:recheckForegroundExteriorPlan;
+ assert(recheckExact(world,rows,plan,plan));
+ for(const v of plan.views){
+  const [x,y,z]=v.seat;
+  assert(!waterImmersion(world,{x:x+.5,feet:y,z:z+.5}));
+  assert(foregroundFacadeClear(screenForegroundFacade(world,rows,v,plan.aspect)),v.label+' foreground');
+  assert(foregroundStockAimTouchesSource(world,sourceCells,v,plan.aspect),v.label+' central source ray');
+  assert(v.countable.length);
+ }
+ return true;
+},{allowCompactPack1:true});
+assert(recheck);
+const preflight=process.argv[3]==='--preflight',review=process.argv[3]==='--review';
+if(!review)eq(process.argv.length,preflight?4:3);
+// Single-site exception for an authentic completed workday with an interrupted
+// cold camera preload. Keep the original refusal visible and immutable.
+const originalPins={
+  "cold-interior.json": "e7dba92de46765a5c837714d2e389d9ecbd6279a0711d65f8b70f710cbc2617c",
+  "cold-ledger.json": "493c375d618de1ca64c72706a789ea63b4e5929b83ebe8ee40b4bf825963a297",
+  "cold-recovery.json": "2f19d9048e982e14b2e14111e92c4e870f8b44e3108af07a80ff8672f30e4fbc",
+  "cold-workday.json": "d9f8525a3deefb29d8819251961a07ba309a2b69e4401fd7cb91653f5106908c",
+  "confirmed.png": "28dceba8e466d2119405efe613215cca0c83feccbfbc07393614b38e8ed0e2f2",
+  "counter.png": "04671aa351240cad1f9764c06667c46900fcaa762e6403d79f8b201c1de3f245",
+  "failure.png": "5c1f5dcacb87915fd46a1d5e2a3482a99aa80ffefea7c7a203714f906b6d7293",
+  "ledger.json": "493c375d618de1ca64c72706a789ea63b4e5929b83ebe8ee40b4bf825963a297",
+  "private-manifest.json": "81c018baf0af9b46bae2b6dc200692650bc77ec47c1af8ca77ae9abbc1043609",
+  "report.json": "a9cfca6d155e687e9bc3f7a0b5890ce3aa96a73879c0efa14e8fdf9b27d1c224",
+  "role-before-save.json": "f94836ebed4260db71b9c4750a7bf8cf1a93404712b55fa73a0665f1b6de5069",
+  "saved-before-cold.json": "6606def3a382d3a3afdc80786a2b05b8b035baa0a4dd9cceeebc50e38d4696ab",
+  "saved.png": "6f41b0793b4aab55dc06c367278073e9793778e66a34f2c73ef95ec2fe0d1b4a",
+  "workday.json": "d9f8525a3deefb29d8819251961a07ba309a2b69e4401fd7cb91653f5106908c"
+};
+const archiveSha256='4623b68133a0a5f84df4ea9ab59e75c7b8906d8a351eb4d475b5969acaa20f7f';
+const originalHistorySha256='fb5f819ff3e08f162100f38ad2827e0b6a19d3fc1fc939b209d718d40c2578fd';
+const closedAuditSha256='dc8c4a36625ce0a13ee3cbd97fdb0660787f6c44a5469890e24ba3aa6276202a';
+const serviceVerificationSha256=process.env.MW_1463_A2_SERVICE_SHA256;
+assert.match(serviceVerificationSha256??'',/^[0-9a-f]{64}$/,'Supply Root’s independently pinned sunglass-A2 service verification SHA-256');
+const typedFile='typed/sunglass-A2-service.json';
+const custodyFile='typed/sunglass-A2-custody.json';
+const originalDir='sunglass-A2-service/',recoveryDir='sunglass-A2-recovery/';
+const rawOriginal=k=>readFileSync(join(q,originalDir,k)),originalJSON=k=>JSON.parse(rawOriginal(k+'.json'));
+const serviceBytes=rawOriginal('report.json'),serviceSha256=sha(serviceBytes),service=JSON.parse(serviceBytes);
+const serviceFile=join(q,originalDir,'report.json'),recoveryFile=join(q,recoveryDir,'report.json');
+const recoveryBytes=readFileSync(recoveryFile),recovery=JSON.parse(recoveryBytes),recoveryReportSha256=sha(recoveryBytes);
+const closed=read(join(q,custodyFile),closedAuditSha256);
+const typedBytes=readFileSync(join(q,typedFile));
+eq(sha(typedBytes),serviceVerificationSha256);
+const verifiedService=JSON.parse(typedBytes),typedPins=verifiedService.pinmap;
+function checkEvidencePins(){
+ eq(sha(readFileSync(join(q,typedFile))),serviceVerificationSha256);
+ eq(sha(readFileSync(join(q,custodyFile))),closedAuditSha256);
+ eq(sha(readFileSync(join(q,'sunglass-A2-closed.tar.zst'))),archiveSha256);
+ eq(sha(readFileSync(recoveryFile)),recoveryReportSha256);
+ for(const [file,pin] of Object.entries(originalPins))eq(sha(rawOriginal(file)),pin,'Original recovery evidence changed: '+file);
+ for(const [file,pin] of Object.entries(typedPins)){
+  const path=resolve(q,file);assert(path.startsWith(q+'/')&&!file.includes('..'));
+  eq(sha(readFileSync(path)),pin,'Independent service input changed: '+file);
+ }
+}
+checkEvidencePins();
+eq([verifiedService.head,verifiedService.mode,verifiedService.goTranscriptionSha256,verifiedService.authority,
+    verifiedService.historicalRoleTransferred,verifiedService.independentImageApproval,verifiedService.writerInvoked,
+    verifiedService.credit,verifiedService.sites.length],[head,'service',ownerPin,false,false,false,false,false,1]);
+const [checked]=verifiedService.sites;
+eq([checked.key,checked.scope,checked.plot,checked.pairSha256,checked.nativeSha256,checked.geometrySha256,checked.cameraSha256],
+ [site,scope,plot,plan.pairSha256,plan.nativeSha256,reservation.geometrySha256,reservation.cameraSha256]);
+const confirmed=checked.service;
+eq([confirmed.reportSha256,confirmed.recoveryReportSha256,confirmed.minimumHP,confirmed.coldOrigin,confirmed.ledgerSha256,confirmed.workdaySha256],
+ [serviceSha256,recoveryReportSha256,100,'ECONNREFUSED',service.ledgerSha256,service.workdaySha256]);
+eq([typedPins[originalDir+'report.json'],typedPins[recoveryDir+'report.json'],typedPins[custodyFile]],
+ [serviceSha256,recoveryReportSha256,closedAuditSha256]);
+// Recompute the independent result without a browser. No role or save invocation.
+const independent=execFileSync(process.execPath,['q1463/typed/verify.mjs',site,'service'],{
+ cwd:resolve(q,'..'),timeout:90000,maxBuffer:4<<20});
+eq(sha(independent),serviceVerificationSha256,'Typed service replay mismatch');
+eq(independent,typedBytes);
+const {checkClosed}=await import('../typed/audit-closed.mjs');
+checkClosed(service,closed);
+eq([closed.reportSha256,closed.archiveSha256,closed.history.sha256,closed.historyAfterSha256,closed.originalColdClosedMs,closed.stockClosedCustodyPass],
+ [serviceSha256,archiveSha256,originalHistorySha256,originalHistorySha256,null,false]);
+const roleBefore=originalJSON('role-before-save'),savedBefore=originalJSON('saved-before-cold'),initialCold=originalJSON('cold-recovery');
+eq([service.installed,service.verified,service.installedFunctional,service.failure],
+ [true,false,false,originalJSON('cold-interior').refusal]);
+assert(service.failure.startsWith('Error: Strict interior owner preload cutoff'));
+for(const k of ['scope','plot','pairSha256','seedWorkday','handoff','afterHandoff','confirmationMessage']){
+ eq(service[k],roleBefore[k]);eq(service[k],savedBefore[k]);
+}
+for(const k of ['saved','settingsSave','workdaySha256','ledgerSha256','savedMovement'])eq(service[k],savedBefore[k]);
+eq([service.seedWorkday.restored,service.seedWorkday.actor.grounded,service.handoff.cycle,service.seedWorkday.completedCycles],[false,true,1,1]);
+eq(rawOriginal('cold-ledger.json'),rawOriginal('ledger.json'));
+eq(rawOriginal('cold-workday.json'),rawOriginal('workday.json'));
+eq([service.ledgerBeforeSha256,service.ledgerSha256,service.workdaySha256],
+ [originalPins['ledger.json'],originalPins['ledger.json'],originalPins['workday.json']]);
+const savedPayload=JSON.parse(originalJSON('workday').payload);
+eq([savedPayload.id,savedPayload.placement,savedPayload.handoff,savedPayload.movement],[service.workerId,expected[0],service.handoff,service.savedMovement]);
+eq(originalJSON('ledger').receipts.map(x=>x.request.source),['civ:placement','civ:road']);
+eq([initialCold.origin,initialCold.worker.id,initialCold.worker.actor.grounded,initialCold.worker.restored,initialCold.worker.completedCycles,
+    initialCold.worker.actor.position,initialCold.stance,initialCold.workerMs,initialCold.readyMs],
+ ['ECONNREFUSED',service.workerId,true,true,1,service.savedMovement.position,service.coldStance,service.coldWorkerMs,service.coldReadyMs]);
+eq([recovery.schema,recovery.head,recovery.key,recovery.scope,recovery.plot,recovery.role,recovery.workerId,recovery.expected,
+    recovery.manifestSha256,recovery.pairSha256,recovery.rootGoTranscriptionSha256],
+ ['lane08.q1463.sunglass-A2.supplement.v1',head,site,scope,plot,role,service.workerId,expected,seal,plan.pairSha256,ownerPin]);
+eq([recovery.originalFileSha256,recovery.closedAuditSha256,recovery.archiveSha256,recovery.tarSha256,recovery.initialColdSha256,recovery.originalRefusal],
+ [serviceSha256,closedAuditSha256,archiveSha256,closed.tarSha256,originalPins['cold-recovery.json'],service.failure]);
+eq([recovery.recoveredVisual,recovery.visualOnly,recovery.verified,recovery.failure,recovery.workdayReplayed,recovery.saveInvoked,recovery.poolCredit,
+    recovery.workdayEvents,recovery.trades,recovery.errors],[true,true,true,undefined,false,false,false,[],[],[]]);
+eq([recovery.beforeOrigin,recovery.afterOrigin,recovery.origin,recovery.navigation],
+ ['ECONNREFUSED','ECONNREFUSED',closed.origin,[{url:closed.origin+'/?alpha-preview',method:'GET'}]]);
+eq([recovery.ledgerSha256,recovery.workdaySha256,recovery.cold.ledgerSha256,recovery.cold.workdaySha256],
+ [service.ledgerSha256,service.workdaySha256,service.ledgerSha256,service.workdaySha256]);
+for(const observed of [recovery.beforeOwners,recovery.afterOwners,recovery.cold.owners])eq(observed,service.warmOwners);
+for(const snap of [recovery.beforeSnapshot,recovery.afterSnapshot])eq([snap.duty.handoff,snap.acceptance.phase],[service.handoff,'reopened']);
+eq([recovery.cold.worker.id,recovery.cold.worker.actor.grounded,recovery.cold.worker.restored,recovery.cold.worker.completedCycles,
+    recovery.cold.worker.actor.position,recovery.cold.handoff],[service.workerId,true,true,1,initialCold.worker.actor.position,service.handoff]);
+assert(recovery.healthChecks.some(h=>h.tag==='cold-complete'));
+for(const h of [...service.healthChecks,...recovery.healthChecks]){
+ assert(h.health===100&&h.mob.health===100&&!h.incident&&h.qualified&&!h.online&&h.lease&&h.faults.length===0);
+ assert(h.coldHealth==='ready'&&h.mob.enabled&&!h.mob.damaged&&!h.mob.readonly&&h.mob.gpuSafe&&h.continuity.samples>0&&!h.continuity.fault);
+}
+const supplementImage=recovery.screenshots['cold-counter.png'];
+assert.match(supplementImage??'',/^[0-9a-f]{64}$/);
+eq(typedPins[recoveryDir+'cold-counter.png'],supplementImage);
+eq(typedPins[recoveryDir+'cold-interior.json'],confirmed.coldInteriorSha256);
+const recoveryEvidence={originalFailure:service.failure,originalColdRecoverySha256:originalPins['cold-recovery.json'],
+ archiveSha256,closedAuditSha256,originalHistorySha256,originalColdClosedMs:null,stockClosedCustodyPass:false,
+ supplementImage,independentReviewPending:true,serviceVerificationSha256,recoveryReportSha256,serviceSha256};
+if(service){
+ eq([service.schema,service.head,service.rootGoTranscriptionSha256,service.queue,service.key,service.scope,service.plot],
+ ['mythwrought.lane08.q1463.seed-sorting.v1',head,ownerPin,1463,site,scope,plot]);
+ eq([service.pairSha256,service.nativeReportSha256,service.sourceVersion,service.sourceContractSha256,service.manifestSha256,service.roleSha256,service.cameraSha256,service.geometryFileSha256,service.columnsFileSha256,service.columns],
+ [plan.pairSha256,plan.nativeSha256,plot.sourceVersion,role.placementContractSha256,seal,reservation.roleSha256,reservation.cameraSha256,reservation.geometryFileSha256,reservation.columnsFileSha256,reservation.unionXZ]);
+ eq([service.placementSha256,service.pavingSha256],expected);
+ eq(sha(readFileSync(join(q,site+'-service','private-manifest.json'))),seal);
+ if(!preflight){
+  eq([serviceSha256,recoveryReportSha256,closedAuditSha256],[confirmed.reportSha256,confirmed.recoveryReportSha256,confirmed.closedProfileAuditSha256]);
+  checkEvidencePins();
+  eq([service.qualificationEnv,service.settingsSave,service.originClosed,service.errors,service.trades],['1','World edits verified and saved','ECONNREFUSED',[],[]]);
+  assert(service.healthChecks.length&&service.healthChecks.every(h=>h.health===100&&h.mob.health===100&&!h.incident&&h.qualified&&!h.faults.length));
+ }
+}
+if(process.argv[3]==='--review'){
+ eq(process.argv.length,4+plan.views.length);const retained=JSON.parse(readFileSync(dir('retained.json')));
+ eq(retained.recoveryEvidence,recoveryEvidence);assert(retained.success&&retained.originClosed==='ECONNREFUSED');
+ eq([retained.ownerPin,retained.serviceSha256,retained.manifestPin,retained.boundPlanSha256,retained.visualSha256],[ownerPin,serviceSha256,seal,sha(readFileSync(dir('bound-plan.json'))),sha(readFileSync(dir('visual-only.json')))]);
+ eq(retained.errors,[]);eq(retained.workdayWrites,[]);eq(retained.before,retained.after);
+ eq(plan,JSON.parse(readFileSync(dir('bound-plan.json'))));
+ const proof=verifyReviewedSegments({site,out,acceptedImageDigests:process.argv.slice(4),plan});assert(proof.ok);
+ console.log(await raw('review.json',{proof,site,acceptedImageDigests:process.argv.slice(4)}));process.exit(0);
+}
+const {chromium,executablePath,identity}=ordinaryTheaterBrowserDependency();
+
+if(process.argv[3]==='--preflight'){console.log(JSON.stringify({scope,seats:plan.views.map(v=>v.seat),manifestPin:seal,ownerPin,identity,recheck,serviceSha256,recoveryReportSha256,serviceVerificationSha256,views:plan.views.length,owners:plan.owners.length,segmented:!!plan.policy?.requiresSegments,reservation:reservation.key}));process.exit(0);}
+eq(process.argv.length,3);
+checkEvidencePins();await mkdir(out);
+const report={schema:'mythwrought.greenhouse.q1463.fresh-exterior-only.v1',head,scope,plot,ownerPin,ownerBasis,serviceSha256,recoveryReportSha256,serviceVerificationSha256,recoveryEvidence,manifestPin:seal,queueRevision:1463,expected,pairSha256:plan.pairSha256,nativeSha256:plan.nativeSha256,
+ visualOnly:true,profileReuse:false,priorRoleReplayed:false,tradeInvoked:false,saveInvoked:false,offlineRecoveryVerified:false,admitted:false,poolCredit:false,installed:false,imageReviewPending:true,
+ semantic,qualificationEnv:process.env.MW_PRESTIGE_QUALIFICATION,browser:identity,errors:[],workdayWrites:[],success:false,runnerSha256:sha(readFileSync(new URL(import.meta.url))),boundPlanSha256:await raw('bound-plan.json',plan)};
+const note=async t=>{console.log(new Date().toISOString(),t);report.step=t;await writeFile(dir('progress.json'),JSON.stringify(report,null,2))};
+const mime = {
+  '.mjs': 'text/javascript',
+  '.js': 'text/javascript',
+  '.html': 'text/html',
+  '.json': 'application/json',
+  '.png': 'image/png',
+  '.css': 'text/css',
+  '.svg': 'image/svg+xml',
+  '.webmanifest': 'application/manifest+json',
+  '.gz': 'application/gzip',
+};
+const server = createServer(async (req, res) => {
+  try {
+    const p = new URL(req.url, 'http://localhost').pathname;
+    // Allow the browser request observer to run before this empty landing page commits.
+    if (p === '/preboot') await new Promise(resolve => setTimeout(resolve, 650));
+    if (p === '/preboot')
+      return res.writeHead(200, { 'content-type': 'text/html','cache-control':'no-store' }).end('<title>Private greenhouse visual</title>');
+    if(p==='/nonblock-stage-assets.json'){const b=reader('nonblock-stage-assets.json');eq(sha(b),seal);return res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'}).end(b);}
+    const k = '.' + p;
+    if (!Object.hasOwn(assets, k)) throw Error('unsealed');
+    const body = await readFile(p === '/' ? 'index.html' : k);
+    assert.equal(sha(body), assets[k]);
+    res
+      .writeHead(200, {
+        'content-type': mime[extname(p)] ?? (p === '/' ? 'text/html' : 'application/octet-stream'),
+        'cache-control': 'no-store',
+      })
+      .end(body);
+  } catch {
+    res.writeHead(404).end();
+  }
+});
+await new Promise((ok, no) => server.once('error', no).listen(0, '127.0.0.1', ok));
+const origin = 'http://127.0.0.1:' + server.address().port,
+  stop = () =>
+    new Promise((ok) => {
+      server.close(ok);
+      server.closeAllConnections();
+    });
+
+let context,page,profile,custody,player,last;
+async function launch(label,fresh){
+ assertPrestigeQualificationLaunch();
+ eq(label,'warm');({profile,custody}=fresh);
+ context=await chromium.launchPersistentContext(profile,{executablePath,headless:true,
+  args:process.env.CHROMIUM_ARGS?.split(' ')??['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-crash-reporter'],
+  viewport:{width:1308,height:601},isMobile:true,hasTouch:true});
+ page=context.pages()[0]??await context.newPage();
+ page.setDefaultTimeout(60000);
+ page.on('pageerror',e=>report.errors.push(e.message));
+ page.on('crash',()=>report.errors.push('renderer crashed'));
+ 
+ assert(await armPrestigeQualification(page,origin,scope,expected));
+ await custody.begin(page,label);
+ 
+ return page;
+}
+async function owners() {
+  const receipt = await readOrdinaryPlacementReceipts(page, scope);
+  assert.deepEqual(receipt, { placementSha256, pavedStageSha256: pavingSha256, plots: final.plots });
+  const x = await page.evaluate(
+    async ({ seed, road, fixtures }) => {
+      const { readVillagePlacementSave } = await import('/src/civilization/placement-save-repair.mjs');
+      const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+      const t = window.__mythwroughtTest;
+      return {
+        banks: readVillagePlacementSave(mountainV8Storage(localStorage), seed, { includePack3: true, includeConstructionFence: true }),
+        road: road.map((at) => t.block(...at)),
+        fixtures: fixtures.map((f) => ({
+          ...f,
+          id: f.live ? t.block(...f.at) : t.manual14Block(...f.at)?.numericId,
+        })),
+      };
+    },
+    { seed: scope.seed, road: final.road.map((r) => r.at), fixtures },
+  );
+  assert.deepEqual(
+    x.road,
+    final.road.map(() => 71),
+  );
+  const base = (b) => {
+    const v = JSON.parse(b);
+    return { ...v, edits: [...v.edits].sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]) };
+  };
+  assert.deepEqual(base(x.banks.base[0]), base(final.staged.base[0]));
+  const fenced=Object.hasOwn(final.staged,'constructionFence');
+  eq(Object.keys(final.staged).sort(),['base',...(fenced?['constructionFence']:[]),'manual14','pack2','pack3','pack5','profile']);
+  eq(x.banks.constructionFence,fenced?final.staged.constructionFence:[null]);
+  for (const k of Object.keys(final.staged).filter((x) => x !== 'base'))
+    assert.deepEqual(x.banks[k], final.staged[k], k);
+  for (const r of x.fixtures) assert.equal(r.id, r.expected, 'Fixture mismatch ' + JSON.stringify(r));
+  return {
+    receipt,
+    road: x.road,
+    fixtures: x.fixtures,
+    banks: {
+      base: sha(base(x.banks.base[0])),
+      ...Object.fromEntries(
+        Object.entries(x.banks)
+          .filter(([k]) => k !== 'base' && Object.hasOwn(final.staged,k))
+          .map(([k, v]) => [k, sha(v)]),
+      ),
+    },
+  };
+}
+
+async function mounted(label){
+ const ownersNow=await owners();
+ const ledger=await readOrdinaryServiceLedger(page,scope),workday=await page.evaluate(k=>localStorage.getItem(k),savedKey);
+ eq(JSON.parse(ledger).receipts.map(r=>r.request.source),['civ:placement','civ:road']);
+ eq(workday,null);
+ return {owners:ownersNow,ledger:await raw(label+'-ledger.json',ledger),workday};
+}
+try{
+ await note('Fresh placement only, no previous profile');
+ await installPrestigeShell({origin,server,assets,report,launch});
+ eq(await page.evaluate(async()=>[localStorage.length,(await indexedDB.databases()).length]),[0,0]);
+ assert(await recoverScopedSettlementFixture(page,{identity:scope,placement,paving,expected,name}));
+ await page.evaluate(async()=>{
+   const {RENDER_PREF}=await import('/src/render-budget.mjs');
+   const {mountainV8Storage}=await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+   mountainV8Storage(localStorage).setItem(RENDER_PREF,'economy');
+ });
+ await note('Installed, reserved native only');
+ custody.observeNavigation(origin+'/?alpha-preview');
+ const response=await page.goto(origin+'/?alpha-preview',{waitUntil:'domcontentloaded'});
+ assert(response.fromServiceWorker());eq(sha(await response.body()),assets['./']);
+ await page.waitForFunction(s=>{const t=window.__mythwroughtTest,p=t?.fourBiomeProfile();return p?.seed===s.seed&&p.generator===s.generator&&t.ordinarySettlementStatus().saveLease&&t.mobStatus()?.enabled},scope,{timeout:120000,polling:100});
+ player=await page.evaluateHandle(trackShopPlayer);
+ await page.evaluate(()=>{
+   // Read the actual live health channel throughout the isolated exterior visit.
+   let samples=0,fault,firstHealth,minHealth=Infinity,maxHealth=-Infinity;
+   const inspect=()=>{
+     const t=window.__mythwroughtTest,m=t.mobStatus();if(samples===0)firstHealth=m?.health;minHealth=Math.min(minHealth,m?.health);maxHealth=Math.max(maxHealth,m?.health);samples++;
+     if(!(m?.enabled===true&&m.readonly===false&&m.damaged===false&&m.health===100&&m.gpuSafe===true&&Number.isFinite(m.elapsed)&&m.elapsed>=0&&!t.gpuUploadFaults().length))
+       fault??={at:performance.now(),status:m,graphics:t.gpuUploadFaults()};
+   };
+   const tick=()=>{inspect();requestAnimationFrame(tick);};tick();
+   globalThis.seedVisualHealth={read(){inspect();return {samples,fault,firstHealth,minHealth,maxHealth};}};
+ });
+ await menu(page,true);
+ await page.waitForFunction(()=>{const c=document.getElementById('scene');return c.clientWidth===960&&c.clientHeight===540&&c.width/c.height===16/9},null,{timeout:12000});
+ eq(await page.locator('#renderPreset').inputValue(),'economy');
+ report.qualification=await verifyPrestigeQualification(page,scope,expected);
+
+ const cdp=await context.newCDPSession(page);await cdp.send('DOMStorage.enable');
+ for(const op of ['domStorageItemAdded','domStorageItemUpdated','domStorageItemRemoved','domStorageItemsCleared'])cdp.on('DOMStorage.'+op,e=>{if(e.key===savedKey||!e.key)report.workdayWrites.push({op,at:Date.now(),value:e.newValue&&sha(e.newValue)})});
+ report.before=await mounted('before');
+ eq(report.before.ledger,service.ledgerBeforeSha256);
+ for(const k of ['banks','receipt','road'])eq(report.before.owners[k],service.warmOwners[k]);
+ report.installed=true;
+ await note('Exact site mounted, no workday or trade');
+ const data=await capture({page,out,site});
+ checkEvidencePins();eq(sha(readFileSync(serviceFile)),serviceSha256);report.after=await mounted('after');eq(report.before,report.after);eq(report.workdayWrites,[]);eq(report.errors,[]);
+ report.visualSha256=sha(readFileSync(dir('visual-only.json')));report.images=data.captured.map(v=>[v.imageName,v.imageSha256]);report.success=true;
+}catch(e){
+ report.failure=String(e.stack||e).slice(0,1454);console.error(report.failure);process.exitCode=1;
+ if(last)await raw('last.json',last);
+ if(page&&!page.isClosed()){
+  try{
+   report.diagnostic=await page.evaluate(()=>{const t=window.__mythwroughtTest,c=document.getElementById('scene');return {help:document.getElementById('help')?.hidden,screen:c&&[c.clientWidth,c.clientHeight,c.width,c.height],pose:t?.m5ObservedPose(),status:t?.wholeSourcePreviewStatus(),mob:t?.mobStatus(),faults:t?.gpuUploadFaults()}});
+   await page.evaluate(()=>{const t=window.__mythwroughtTest;t?.endWholeSourcePreview();t?.stopCivVisualWitness();});
+   await page.screenshot({path:dir('diagnostic.png'),timeout:4000});
+  }catch(x){report.diagnosticError=x.message;}
+ }
+}finally{
+ try{if(context){await context.close();await custody.closed('warm');}}catch(e){report.closeError=e.message;report.success=false;process.exitCode=1;}
+ await stop();report.originClosed=await new Promise(ok=>{const addr=new URL(origin);const s=connect(+addr.port,addr.hostname);s.once('error',e=>ok(e.code));s.once('connect',()=>{s.destroy();ok('unexpected')});});
+ if(report.originClosed!=='ECONNREFUSED'||report.errors.length||report.workdayWrites.length){report.success=false;process.exitCode=1;}
+ console.log('Saved final raw',report.success,await raw('retained.json',report));
+}

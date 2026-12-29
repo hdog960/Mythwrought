@@ -1,0 +1,58 @@
+{
+  "schema": "lane08.q1463.sunglass-A2.closed-profile-observation.v1",
+  "archiveSha256": "4623b68133a0a5f84df4ea9ab59e75c7b8906d8a351eb4d475b5969acaa20f7f",
+  "tarSha256": "a1386cfc8e7a73a237e45aaccc61b52fada6edac11f867cc8c99ae9466d4dc30",
+  "reportSha256": "a9cfca6d155e687e9bc3f7a0b5890ce3aa96a73879c0efa14e8fdf9b27d1c224",
+  "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+  "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+  "origin": "http://127.0.0.1:36315",
+  "sessions": [
+    {
+      "name": "Session_13443015237664191",
+      "bytes": 16124,
+      "sha256": "c794002e23e55da7fb4b3a8e7bae65361cfe32644911d3c86ac0ac92f196d408",
+      "visits": [
+        "http://127.0.0.1:36315/preboot",
+        "http://127.0.0.1:36315/?alpha-preview"
+      ],
+      "archiveMtimeSecond": 1798541863
+    },
+    {
+      "name": "Session_13443015467410277",
+      "bytes": 18186,
+      "sha256": "5bba25c9e79badf63b76daf08993cc2e34cef45c784c0cd990e10ba5856fc864",
+      "visits": [
+        "http://127.0.0.1:36315/?alpha-preview"
+      ],
+      "archiveMtimeSecond": 1798541883
+    }
+  ],
+  "history": {
+    "sha256": "fb5f819ff3e08f162100f38ad2827e0b6a19d3fc1fc939b209d718d40c2578fd",
+    "rows": [
+      {
+        "id": 1,
+        "url": "http://127.0.0.1:36315/preboot",
+        "visitUs": 1798541636226572,
+        "core": 1
+      },
+      {
+        "id": 2,
+        "url": "http://127.0.0.1:36315/?alpha-preview",
+        "visitUs": 1798541656170628,
+        "core": 1
+      },
+      {
+        "id": 3,
+        "url": "http://127.0.0.1:36315/?alpha-preview",
+        "visitUs": 1798541865514129,
+        "core": 1
+      }
+    ]
+  },
+  "historyAfterSha256": "fb5f819ff3e08f162100f38ad2827e0b6a19d3fc1fc939b209d718d40c2578fd",
+  "historyMtimeSecond": 1798541903,
+  "stockClosedCustodyPass": false,
+  "originalColdClosedMs": null,
+  "observation": "Three History visits and two Session files read from the preserved closed archive. Archive modification times have one-second precision. Extraction birth times excluded. The original refusal preceded the launcher cold closure callback."
+}

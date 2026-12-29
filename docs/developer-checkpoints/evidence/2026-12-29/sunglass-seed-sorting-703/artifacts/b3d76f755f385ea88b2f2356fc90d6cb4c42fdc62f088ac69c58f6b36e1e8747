@@ -1,0 +1,459 @@
+{
+  "schema": "mythwrought.greenhouse.q1463.fresh-exterior-only.v1",
+  "head": "50db024add3aa49f65a4ae6c3578d0b962979f4d",
+  "scope": {
+    "site": "civ:surface-v1:22403:-29:-5",
+    "seed": 22403,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:desert:large:003",
+    "sourceVersion": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+    "origin": [
+      -22012,
+      10,
+      -3455
+    ],
+    "turns": 0
+  },
+  "ownerPin": "604f8bf5faaba06201af2d0ee9e35749d421dbf8b6fb15f2a25eb10ed08d1cf4",
+  "ownerBasis": {
+    "transcriptionSha256": "604f8bf5faaba06201af2d0ee9e35749d421dbf8b6fb15f2a25eb10ed08d1cf4",
+    "recordSha256": "82bc481901810eeadfbf8b92380b47805b0e5e2dad4f333d001ab631666d8fc4",
+    "reviewedBy": "Root",
+    "reported": {
+      "selfOnly": true,
+      "foreign": 0
+    },
+    "localSnapshotChecked": false
+  },
+  "serviceSha256": "2a6974939f8716814691823d65452eb8230acadd05909e3a14570422161df0e7",
+  "recoveryReportSha256": "50fa572789e6641c6f6d01843aa3fb6301f3f802b6733e58ed53914b6beb8796",
+  "serviceVerificationSha256": "ce2bff7b4de4767da647ba599b9bf1232b8435ae3c833a2c015f9edfaa15f843",
+  "recoveryEvidence": {
+    "walProof": {
+      "walAuditPin": "63bd57d2d3fe6d43efdfa9f0d0ca3e9c7382230a43cd1b6234d6784121d1a476",
+      "coldRunnerPin": "6c5bf31f2266d2bc8abe31a7443ee370820a70331d63be2669a5b30b262fc0b8",
+      "initialWorkdaySha256": "7cc58c512b0b6db10617ea6639ecbaa35c46233e054fa75fceae418c8435b3f8",
+      "closedWorkdaySha256": "32b862149727b5526a9e14e0c15b58f264533dd5e0a80434bdedaf9b0301556c",
+      "initialWait": 2.7,
+      "closedWait": 3.899999999999996,
+      "walSha256": "13291c65126a3e71f21d80cd321f9bc86114fd9cdc7ae5e86c83c4b8708ca51c",
+      "seq": 35
+    },
+    "originalFinalOnline": true,
+    "originalFunctionalColdSha256": "571c3b9d72c170fac48e597cd843b03580234203757caa81a798b0f6db9176d5",
+    "parentArchiveSha256": "4623b68133a0a5f84df4ea9ab59e75c7b8906d8a351eb4d475b5969acaa20f7f",
+    "originalFailure": "AssertionError [ERR_ASSERTION]: {\"health\":100,\"elapsed\":1.5316000000000052,\"coldHealth\":\"ready\",\"mob\":{\"enabled\":true,\"species\":40,\"counts\":{\"total\":1,\"awake\":1},\"health\":100,\"readonly\":false,\"damaged\":false,\"companions\":0,\"mounted\":false,\"creativeSpawned\":0,\"gpuSafe\":true,\"elapsed\":1.5316000000000052},\"continuity\":{\"samples\":231},\"pose\":{\"x\":-22000.5,\"z\":-3413.5,\"feet\":11.000996249999998,\"yaw\":-2.3561944901925598,\"seed\":22403,\"creative\":false,\"onGround\":true},\"online\":true,\"qualified\":true,\"lease\":true,\"faults\":[]}\n    at guard (file:///workspace/q1463/sunglass-shell/seed-job-v2.mjs:314:2)\n    at async guardPoint (file:///workspace/q1463/sunglass-shell/seed-job-v2.mjs:557:2)\n    at async file:///workspace/q1463/sunglass-shell/seed-job-v2.mjs:726:3",
+    "originalColdRecoverySha256": "6ccc9e891819819dface2acc14b6830398daa00d3923949cb688413e6b08df11",
+    "archiveSha256": "d2f446b7ef386e458507446784e18ee346e9b585e2c3d5e61011b4162dcb45b5",
+    "closedAuditSha256": "4ad58ac83e3c176fd970b571afad1b4c33907ce6ac68b3763c5e6383ad42fecf",
+    "originalHistorySha256": "39711359d4e22c3a50876c6cfa18e87a366be92966a1e6b5649eb13125dab025",
+    "originalColdClosedMs": null,
+    "stockClosedCustodyPass": false,
+    "supplementImage": "4d47e3eebc42d74f34315cbeb627dac9f8215603851132dabf346d7bfef920a1",
+    "independentReviewPending": true,
+    "serviceVerificationSha256": "ce2bff7b4de4767da647ba599b9bf1232b8435ae3c833a2c015f9edfaa15f843",
+    "recoveryReportSha256": "50fa572789e6641c6f6d01843aa3fb6301f3f802b6733e58ed53914b6beb8796",
+    "serviceSha256": "2a6974939f8716814691823d65452eb8230acadd05909e3a14570422161df0e7"
+  },
+  "manifestPin": "81c018baf0af9b46bae2b6dc200692650bc77ec47c1af8ca77ae9abbc1043609",
+  "queueRevision": 1463,
+  "expected": [
+    "2fe8d8d938e8ead14061d639c41b6650a7cd0f135f726ece75bc8febf1ee9b9a",
+    "8d38aec144163faa7c2cb3479568b9830bdd6453653a6eea1a6b36dbb506b63b"
+  ],
+  "pairSha256": "785f6d2f40a76b7aa9845dfa7d5bda23ad47f231f11babe01087acc57b033ee1",
+  "nativeSha256": "e520493924015be806201739c9fe8c64c9e05e3087a1bb48268c86fa52e681a2",
+  "visualOnly": true,
+  "profileReuse": false,
+  "priorRoleReplayed": false,
+  "tradeInvoked": false,
+  "saveInvoked": false,
+  "offlineRecoveryVerified": false,
+  "admitted": false,
+  "poolCredit": false,
+  "installed": true,
+  "imageReviewPending": true,
+  "semantic": {
+    "version": "20261224-v1562763",
+    "release": "20261229-alpha-armorer-desert4-temperate5-700",
+    "modulePins": 1203,
+    "assets": 2164
+  },
+  "qualificationEnv": "1",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "errors": [],
+  "workdayWrites": [],
+  "success": true,
+  "runnerSha256": "b3732598f24fbea1095e4e68be58c647a7c7f638a770b189fc7d195112b1273a",
+  "boundPlanSha256": "c4bc3cfc5ba63b8b2934aef5dde05a34eb7c0cdd0c84586ca9422f50907cd493",
+  "step": "Exact site mounted, no workday or trade",
+  "shellAttempts": [
+    {
+      "profileId": "mw-H7Hbjm",
+      "shellRequests": 2161,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261229-alpha-armorer-desert4-temperate5-700",
+      "verified": 2162,
+      "elapsedMs": 12628
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:37917",
+    "profileAbsentMs": 1798542858944,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798542860156,
+        "requests": [
+          {
+            "requestId": "B13E3AF93BFD3A8109D9C72EE5800AC6",
+            "method": "GET",
+            "url": "http://127.0.0.1:37917/preboot",
+            "ms": 1798542860222
+          },
+          {
+            "requestId": "6A85B8F2A54C4837E1BB6CF7010A7B8B",
+            "method": "GET",
+            "url": "http://127.0.0.1:37917/?alpha-preview",
+            "ms": 1798542891647
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "B13E3AF93BFD3A8109D9C72EE5800AC6",
+            "url": "http://127.0.0.1:37917/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798542860864
+          },
+          {
+            "requestId": "6A85B8F2A54C4837E1BB6CF7010A7B8B",
+            "url": "http://127.0.0.1:37917/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798542891654
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:37917/preboot",
+            "ms": 1798542860875
+          },
+          {
+            "url": "http://127.0.0.1:37917/?alpha-preview",
+            "ms": 1798542891663
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:37917/preboot",
+            "ms": 1798542860185
+          },
+          {
+            "url": "http://127.0.0.1:37917/?alpha-preview",
+            "ms": 1798542891638
+          }
+        ],
+        "closedMs": 1798542988731,
+        "sessions": [
+          {
+            "name": "Session_13443016462137124",
+            "bytes": 15896,
+            "sha256": "ff3e05226b1ecbc06ed11e235aa69704ab448df0e10eba898e3a6925c93d35b7",
+            "createdMs": 1798542862137.1213,
+            "modifiedMs": 1798542905729.5325,
+            "visits": [
+              "http://127.0.0.1:37917/preboot",
+              "http://127.0.0.1:37917/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "qualification": {
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:22403:-29:-5",
+    "seed": 22403,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "2fe8d8d938e8ead14061d639c41b6650a7cd0f135f726ece75bc8febf1ee9b9a",
+    "pavedStageSha256": "8d38aec144163faa7c2cb3479568b9830bdd6453653a6eea1a6b36dbb506b63b"
+  },
+  "before": {
+    "owners": {
+      "receipt": {
+        "placementSha256": "2fe8d8d938e8ead14061d639c41b6650a7cd0f135f726ece75bc8febf1ee9b9a",
+        "pavedStageSha256": "8d38aec144163faa7c2cb3479568b9830bdd6453653a6eea1a6b36dbb506b63b",
+        "plots": [
+          {
+            "canonicalId": "r1:greenhouse:desert:large:003",
+            "sourceVersion": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+            "origin": [
+              -22012,
+              10,
+              -3455
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "road": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            -22000,
+            11,
+            -3413
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            -21980,
+            11,
+            -3413
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            -21963,
+            11,
+            -3412
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            -22002,
+            11,
+            -3431
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -22002,
+            11,
+            -3447
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -21987,
+            11,
+            -3438
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            -21962,
+            11,
+            -3431
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            -21962,
+            11,
+            -3443
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        }
+      ],
+      "banks": {
+        "base": "1f5d876579a1d4a02356bb6e6deb074a9f0efdbd3a85a9683c55f7dbe00fa890",
+        "profile": "b7f50c5cff5edbee300f66bb9957609cec7a197c5e6e3896400837351dd4d04e",
+        "pack2": "6708740340dc8d67c35a7b60c8452585f18e7c87478bedf4af0f7d2784f07a63",
+        "manual14": "56628baea69bf1a5d3d30829aa1826cae196921f49593c3f74d95e082d26d32c",
+        "pack5": "1c551cdae15468efc477fe4e8e02fd79ad7d0e4a5e4340baf4bfda0165654cbf",
+        "pack3": "709b505f9c058292077a82ac1a9a1efd1948710f43ab246b73a5c62aabd2d3df"
+      }
+    },
+    "ledger": "dd042d6b02dd3b8974666dc6b09174660eb0dfcfcbd17cab3de22b4a05fea6ac",
+    "workday": null
+  },
+  "after": {
+    "owners": {
+      "receipt": {
+        "placementSha256": "2fe8d8d938e8ead14061d639c41b6650a7cd0f135f726ece75bc8febf1ee9b9a",
+        "pavedStageSha256": "8d38aec144163faa7c2cb3479568b9830bdd6453653a6eea1a6b36dbb506b63b",
+        "plots": [
+          {
+            "canonicalId": "r1:greenhouse:desert:large:003",
+            "sourceVersion": "072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938",
+            "origin": [
+              -22012,
+              10,
+              -3455
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "road": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            -22000,
+            11,
+            -3413
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            -21980,
+            11,
+            -3413
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            -21963,
+            11,
+            -3412
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            -22002,
+            11,
+            -3431
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -22002,
+            11,
+            -3447
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -21987,
+            11,
+            -3438
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            -21962,
+            11,
+            -3431
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            -21962,
+            11,
+            -3443
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        }
+      ],
+      "banks": {
+        "base": "1f5d876579a1d4a02356bb6e6deb074a9f0efdbd3a85a9683c55f7dbe00fa890",
+        "profile": "b7f50c5cff5edbee300f66bb9957609cec7a197c5e6e3896400837351dd4d04e",
+        "pack2": "6708740340dc8d67c35a7b60c8452585f18e7c87478bedf4af0f7d2784f07a63",
+        "manual14": "56628baea69bf1a5d3d30829aa1826cae196921f49593c3f74d95e082d26d32c",
+        "pack5": "1c551cdae15468efc477fe4e8e02fd79ad7d0e4a5e4340baf4bfda0165654cbf",
+        "pack3": "709b505f9c058292077a82ac1a9a1efd1948710f43ab246b73a5c62aabd2d3df"
+      }
+    },
+    "ledger": "dd042d6b02dd3b8974666dc6b09174660eb0dfcfcbd17cab3de22b4a05fea6ac",
+    "workday": null
+  },
+  "visualSha256": "dffc8194706a9745de4c71e89494fe2bce6e344f4907d78bc1b213b112c0427f",
+  "images": [
+    [
+      "segment-0.png",
+      "25f176a2588a4827a5933913e0ed6c9fd6023a66abeb1493df084f0072c3b55d"
+    ],
+    [
+      "segment-1.png",
+      "296ddf70287e639c5b511f95b8e6e91540003afb2dbcdba2fe9809999a9b1262"
+    ],
+    [
+      "segment-2.png",
+      "33f2093994e47598e07dfd4700f4349f5ca8efcb6cc2b90c12a91943c75e5d77"
+    ]
+  ],
+  "originClosed": "ECONNREFUSED"
+}
