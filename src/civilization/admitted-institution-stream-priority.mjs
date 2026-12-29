@@ -15,18 +15,19 @@ import {verifyOrdinarySettlementLocation} from './ordinary-settlement-index.mjs'
 import {settlementClassForSite} from './settlement-identity.mjs';
 const hash=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))),x=>x.toString(16).padStart(2,'0')).join('');
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),issued=new WeakMap(),key=c=>runtimeMeshKey(c.cx,c.cz,c.section);
-const policy=Object.freeze({id:'r4:arcane-academy:desert:small:01',version:'fd77cc595023a6f8b5a1e05dbbffe4cb40bdcc0945adb76b60c5678395ffa57a',contract:'1bd5b1bfac1ad22478ede40775ed1d6bf0899061fbe1e5ff0169dbf74bae711a',dimensions:[60,19,57],cells:9076,roof:2937,foundations:2439});
+const policies=Object.freeze([Object.freeze({id:'r4:arcane-academy:desert:small:01',version:'fd77cc595023a6f8b5a1e05dbbffe4cb40bdcc0945adb76b60c5678395ffa57a',contract:'1bd5b1bfac1ad22478ede40775ed1d6bf0899061fbe1e5ff0169dbf74bae711a',biome:'desert',dimensions:[60,19,57],cells:9076,roof:2937,foundations:2439}),Object.freeze({id:'r4:arcane-academy:snow:small:01',version:'26d764f2901172bf07087427c0436f15e2017e8e783c48b3bc1c3661cc1de1fb',contract:'e9515ffa1b869dd247682c06b1a0e74e3d86b83315b9b4143d5a32c77b330bf7',biome:'snow',dimensions:[64,19,63],cells:11074,roof:3516,foundations:3018})]);
+const policyFor=plot=>policies.find(p=>p.id===plot?.canonicalId&&p.version===plot?.sourceVersion);
 const pin=/^[a-f0-9]{64}$/;
 function locationValid(location,world){
  const s=location?.scope;return !!(s&&world&&s.seed===world.seed&&s.generator===world.base?.generationProfile?.generator&&settlementClassForSite(s.site)==='village'&&s.site.startsWith('civ:surface-v1:'+s.seed+':')&&pin.test(location.placementSha256)&&pin.test(location.pavedStageSha256));
 }
 /** Admission must be present in the actual production catalog, not an unadmitted ledger placeholder. */
 export async function compileAdmittedInstitutionStreamSource(catalog,plot,classification){
- if(plot?.canonicalId!==policy.id||plot.sourceVersion!==policy.version||plot.turns!==0||!plot.origin?.every(Number.isSafeInteger)||plot.origin.length!==3||classification!=='village')return null;
+ const policy=policyFor(plot);if(!policy||plot.turns!==0||!plot.origin?.every(Number.isSafeInteger)||plot.origin.length!==3||classification!=='village')return null;
  const entry=catalog?.get(plot.canonicalId);
- if(!entry||entry.canonicalId!==policy.id||entry.sourceVersion!==policy.version||entry.category!=='arcane-academy'||entry.biome!=='desert'||entry.size!=='small'||entry.variant!==1||!same(entry.dimensions,policy.dimensions)||!entry.settlements?.includes('village')||!entry.placement||!entry.placement.orientations?.includes(plot.turns)||await hash(entry.placement)!==policy.contract)return null;
+ if(!entry||entry.canonicalId!==policy.id||entry.sourceVersion!==policy.version||entry.category!=='arcane-academy'||entry.biome!==policy.biome||entry.size!=='small'||entry.variant!==1||!same(entry.dimensions,policy.dimensions)||!entry.settlements?.includes('village')||!entry.placement||!entry.placement.orientations?.includes(plot.turns)||await hash(entry.placement)!==policy.contract)return null;
  const b=await catalog.loadBlueprint(plot.canonicalId,{settlement:'village',version:policy.version});
- if(!b||await hash(b)!==policy.version||b.id!==policy.id||b.type!=='arcane-academy'||b.biome!=='desert'||b.size!=='small'||b.variant!==1||!same(b.bounds,policy.dimensions)||!same(b.features?.map(f=>[f.kind,f.dependency,f.active]),[['visitor-bench','pack4:058',false],['work-table','pack4:059',false]])||b.spaces?.length!==6||b.cells.some(c=>c.worker||c.staff||c.operational||c.workingMechanics||c.job))return null;
+ if(!b||await hash(b)!==policy.version||b.id!==policy.id||b.type!=='arcane-academy'||b.biome!==policy.biome||b.size!=='small'||b.variant!==1||!same(b.bounds,policy.dimensions)||!same(b.features?.map(f=>[f.kind,f.dependency,f.active]),[['visitor-bench','pack4:058',false],['work-table','pack4:059',false]])||b.spaces?.length!==6||b.cells.some(c=>c.worker||c.staff||c.operational||c.workingMechanics||c.job))return null;
  const rows=originalInstitutionPlacement(b,policy.version).overlay.staticPlacements;if(rows.length!==policy.cells||rows.filter(c=>c.role==='roof').length!==policy.roof||rows.filter(c=>c.role==='foundation').length!==policy.foundations||new Set(rows.map(c=>c.at.join())).size!==rows.length)return null;
  const owners=new Map(),physical=[];for(const r of rows){const at=r.at.map((n,i)=>n+plot.origin[i]),region=physicalRegionAt(...at);if(!region||region.kind==='depth')return null;let cell;
  if(r.asset==='live:stone'||r.asset==='live:wood')cell={at,id:r.asset==='live:stone'?BLOCK.STONE:BLOCK.WOOD};
@@ -40,13 +41,13 @@ export async function openAdmittedInstitutionStream({indexedDB,world,location,is
  try{if(typeof isCurrent!=='function'||!locationValid(location,world)||!isCurrent(location.scope))return null;const catalog=await readCatalog();if(!catalog||!await verifyOrdinarySettlementLocation(indexedDB,location,isCurrent,()=>catalog))return null;
  const r=await inspectCombinedVillagePlacement({indexedDB,identity:location.scope,isCurrent,includePaving:true});
  if(!r.paving||r.placementSha256!==location.placementSha256||r.pavedStageSha256!==location.pavedStageSha256||!isCurrent(location.scope))return null;
- const plots=readVillageCohortPlacements(r.receipt.request.evidence,r.receipt.outcome),matches=plots.filter(p=>p.canonicalId===policy.id&&p.sourceVersion===policy.version);if(matches.length!==1)return null;
+ const plots=readVillageCohortPlacements(r.receipt.request.evidence,r.receipt.outcome),matches=plots.filter(p=>policyFor(p));if(matches.length!==1)return null;
  const revision=createShelterSourceRevision(world),epoch=revision(),compiled=await compileAdmittedInstitutionStreamSource(catalog,matches[0],settlementClassForSite(location.scope.site));if(!compiled||!exactCells(world,compiled)||revision()!==epoch||!isCurrent(location.scope))return null;
  const grant=Object.freeze({});issued.set(grant,{world,location:structuredClone(location),isCurrent,revision,epoch,compiled});return grant;
  }catch{return null;}
 }
 export function revokeAdmittedInstitutionStream(grant){issued.delete(grant);}
-function inside(plot,player){return [player.x,player.feet,player.z].every((v,i)=>Number.isFinite(v)&&v>=plot.origin[i]&&v<plot.origin[i]+policy.dimensions[i]);}
+function inside(plot,player){const policy=policyFor(plot);return !!policy&&[player.x,player.feet,player.z].every((v,i)=>Number.isFinite(v)&&v>=plot.origin[i]&&v<plot.origin[i]+policy.dimensions[i]);}
 /** Capacity-preserving selection core. Keep every body/critical owner, preserve section quotas,
  * insert only visible exact source owners. Refuse rather than evict an equally important source.
  * Stock selection order and all untouched entries remain unchanged. */

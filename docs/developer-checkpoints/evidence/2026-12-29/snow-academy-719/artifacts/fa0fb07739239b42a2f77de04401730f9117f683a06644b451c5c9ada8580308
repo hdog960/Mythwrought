@@ -1,0 +1,81 @@
+{
+  "schema": "mythwrought.sa-overlay-visual-only.v1",
+  "source": "r4:arcane-academy:snow:small:01",
+  "version": "26d764f2901172bf07087427c0436f15e2017e8e783c48b3bc1c3661cc1de1fb",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:52:43",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:arcane-academy:snow:small:01",
+    "sourceVersion": "26d764f2901172bf07087427c0436f15e2017e8e783c48b3bc1c3661cc1de1fb",
+    "origin": [
+      40146,
+      7,
+      33401
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "8e94b7e88a5085d97a6a5ed10e8b5e114fa83ba38bb5690f4143b10726cb8230",
+    "fcc5d9e45326caff7ac2dec7a2a722784f73efac8801c3726925dd1f3e4e3a90"
+  ],
+  "manifest": "b7a02309510526d8200e6a1d291d21ab7379d7f1623775096b20df1a21bd4432",
+  "runner": "ba94f41d1a417325eb6c67f7b983d422777140b65b19cbb4e6de25470bb853ec",
+  "goPin": "ef9c7ebaad7349c9cfd9a99d2bb2e1432452a36f1d7624daac0a04acaf85e737",
+  "priorReport": "c4cb48d286dfaf0d1e92988848959c46d1ba35f36b01e2a2347034a98d5b5227",
+  "originalOpticalRefusal": "d235fc109030d6ee39a9abfd48d30d415a2856800041abef40eb0fff886818fd",
+  "profileCopyPin": "ccfd6e63f076570672b6973ee9570097800b0ea73bb35242c729f8f8ae02d1cb",
+  "authority": false,
+  "admitted": false,
+  "verified": false,
+  "healthChecks": [],
+  "launches": [
+    {
+      "label": "warm",
+      "startedMs": 1798559912911,
+      "requests": [
+        {
+          "requestId": "055D1152046370B691E049B7F92101E3",
+          "url": "http://127.0.0.1:61846/preboot",
+          "method": "GET",
+          "ms": 1798559912925
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "055D1152046370B691E049B7F92101E3",
+          "url": "http://127.0.0.1:61846/preboot",
+          "status": 200,
+          "serviceWorker": true,
+          "ms": 1798559912945
+        }
+      ],
+      "visits": [
+        {
+          "url": "http://127.0.0.1:61846/preboot",
+          "ms": 1798559912947
+        }
+      ]
+    }
+  ],
+  "views": [],
+  "errors": [],
+  "elapsed": {},
+  "expectedBanks": {
+    "base": "e05726a8c1cdc02ad95ed6c9e1294f66605af1f45265cfcb86b917bee6f28f93",
+    "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+    "pack2": "88806855581f2fed7a995c6f481a18796fc17607b020a59986dd11a223a0ac3c",
+    "manual14": "e1dad7b91bea5ef9d1f0d34a12a07f2247517cfa82f0c9c36ea1bdb7174bdfb3",
+    "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+    "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+  },
+  "browserDependency": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(cacheProof)\n\n    at updateShell (file:///D:/MW-Passive-SA-Overlay-Stage-Private/sa-A-visual-only.mjs:14:1353)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)\n    at async file:///D:/MW-Passive-SA-Overlay-Stage-Private/sa-A-visual-only.mjs:80:155"
+}

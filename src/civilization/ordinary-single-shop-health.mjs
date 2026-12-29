@@ -114,13 +114,41 @@ export function ordinaryPassiveTempleHealthCandidate({world,scope,plots,qualific
  if(owner!=null&&(owner.site!==scope.site||owner.clinic||owner.isCurrent?.()!==true||!Array.isArray(owner.citizens)||owner.citizens.length!==0))return null;
  return Object.freeze({scope:ordinarySingleShopHealthScope(scope.seed),site:scope.site,source:source.canonicalId,sourceVersion:source.sourceVersion,placementSha256:location.placementSha256,pavedStageSha256:location.pavedStageSha256,workerFree:true});
 }
+// Source-exact worker-free qualification health for the two reviewed passive B10
+// Village circuits, limited further to the four exact native placement receipts.
+// This only nominates the existing genuine health host; it never grants placement,
+// creates a citizen, changes health, enables fixtures, or admits a source.
+const passiveB10HealthSources=Object.freeze([
+ {id:'r4:arcane-academy:snow:small:01',version:'26d764f2901172bf07087427c0436f15e2017e8e783c48b3bc1c3661cc1de1fb',contract:'e9515ffa1b869dd247682c06b1a0e74e3d86b83315b9b4143d5a32c77b330bf7',biome:'snow',sites:[
+  ['civ:surface-v1:1417612859:52:43',[40146,7,33401],'8e94b7e88a5085d97a6a5ed10e8b5e114fa83ba38bb5690f4143b10726cb8230','fcc5d9e45326caff7ac2dec7a2a722784f73efac8801c3726925dd1f3e4e3a90'],
+  ['civ:surface-v1:27051:-13:6',[-9525,10,4966],'50bc3e06dd7b69518edcf5969eee65aa545a5143bb1b1d0f57fedc611729ac8b','839ade4796257090a8a56bba6f9f6a0c1983e4e4adb05dbe8c355b87399775df']]},
+ {id:'r4:magical-research-institute:desert:small:01',version:'1953e9bd78c0485785b60313afb580359a746fed51d68c13c99525188ab17f4d',contract:'c564aefca92fc5ccec30b9f6ca0605d1b8d613c505b94b3c3d964f985c98bb8c',biome:'desert',sites:[
+  ['civ:surface-v1:1417612859:69:-19',[53256,10,-14138],'0d02a610c5fdb8ca4e89e1d350e3f460e664ac4174fec12f0462b70d55006bd9','3ea181e5ffaae67c99f4ccc6254cf6119ba91e4acb81608402d4cc426c6f745d'],
+  ['civ:surface-v1:167826651:-72:-45',[-55219,11,-33953],'ce5e2daf4a155df35caf8c5bd23c417720635a21b76ac3b8bf80465145d970de','5dcff7140cec0cf44acf4f40e996518f5305b1904378255b438587bd09045155']]}
+].map(s=>Object.freeze({...s,sites:Object.freeze(s.sites.map(([site,origin,paving,road])=>Object.freeze([site,Object.freeze(origin),paving,road])))})));
+function passiveB10HealthSource(plot){
+ if(!plot||plot.turns!==0)return null;
+ return passiveB10HealthSources.find(x=>x.id===plot.canonicalId&&x.version===plot.sourceVersion&&(plot.placementContractSha256===undefined||plot.placementContractSha256===x.contract))??null;
+}
+export function ordinaryPassiveB10HealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost,verifiedPlacement}){
+ if(verifiedPlacement!==true||!ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,indexSites,competingHost}))return null;
+ const plot=plots[0],s=passiveB10HealthSource(plot);
+ if(!s||!Array.isArray(plot.origin)||plot.origin.length!==3||!plot.origin.every(Number.isSafeInteger)||typeof scope.site!=='string'||settlementClassForSite(scope.site)!=='village')return null;
+ const exact=s.sites.find(([site,origin,placement,paving])=>site===scope.site&&same(origin,plot.origin)&&placement===location.placementSha256&&paving===location.pavedStageSha256);
+ if(!exact)return null;
+ const [rx,rz]=scope.site.split(':').slice(3).map(Number);
+ if(![rx,rz].every(Number.isSafeInteger)||scope.site!==`civ:surface-v1:${scope.seed}:${rx}:${rz}`||
+ !settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==s.biome)return null;
+ if(owner!=null&&(owner.site!==scope.site||owner.clinic||owner.isCurrent?.()!==true||!Array.isArray(owner.citizens)||owner.citizens.length!==0))return null;
+ return Object.freeze({scope:ordinarySingleShopHealthScope(scope.seed),site:scope.site,source:s.id,sourceVersion:s.version,placementSha256:location.placementSha256,pavedStageSha256:location.pavedStageSha256,workerFree:true});
+}
 // Same pure selection as the runtime; metadata inspection is never an actual health sample or placement authority.
 export function ordinaryQualificationHealthSource(plot){
  if(!plot||plot.turns!==0)return null;
  const {source}=registeredStaffedHealthSource(plot);
  if(source)return Object.freeze({mode:'staffed',source:source.canonicalId,version:source.sourceVersion,occupation:source.worker?.occupation??source.occupation??'shopkeeper',workerKey:source.key,contractSha256:source.placementContractSha256??null});
- const lodge=passiveLodgeHealthSources.find(([id,version])=>plot.canonicalId===id&&plot.sourceVersion===version),temple=villageTempleForPlot(plot);
- if(lodge||temple)return Object.freeze({mode:'worker-free',source:plot.canonicalId,version:plot.sourceVersion,occupation:null,workerKey:null,contractSha256:lodge?.[3]??temple?.placementContractSha256??null});
+ const lodge=passiveLodgeHealthSources.find(([id,version])=>plot.canonicalId===id&&plot.sourceVersion===version),temple=villageTempleForPlot(plot),b10=passiveB10HealthSource(plot);
+ if(lodge||temple||b10)return Object.freeze({mode:'worker-free',source:plot.canonicalId,version:plot.sourceVersion,occupation:null,workerKey:null,contractSha256:lodge?.[3]??temple?.placementContractSha256??b10?.contract??null});
  return null;
 }
 export function resolveOrdinaryQualificationHealthCandidate(candidate){
@@ -128,7 +156,7 @@ export function resolveOrdinaryQualificationHealthCandidate(candidate){
  if(staffed)return ordinarySingleShopHealthCandidate(candidate);
  const owner=candidate?.owner;
  if(owner!=null&&(!Array.isArray(owner.citizens)||owner.citizens.length!==0))return null;
- return ordinaryPassiveLodgeHealthCandidate(candidate)??ordinaryPassiveTempleHealthCandidate(candidate);
+ return ordinaryPassiveLodgeHealthCandidate(candidate)??ordinaryPassiveTempleHealthCandidate(candidate)??ordinaryPassiveB10HealthCandidate(candidate);
 }
 const keyOf=s=>JSON.stringify([s.worldId,s.profileId,s.generation]);
 // A prior ward/relic/other health aggregate is not overwritten or guessed.
