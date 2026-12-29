@@ -317,6 +317,27 @@ function worldIdentity(worldId){
 // Stage for eventual integration: fully shaped read/target/fit/mesh and
 // separate bounded orientation persistence. Does NOT mutate the live game
 // or claim to replace VoxelWorld.set / schema-1 saves.
+// Exact saved source-owner roof registration. No new geometry cap or placement authority.
+const exactReviewedGroundRoofOwners=Object.freeze([Object.freeze({
+  sourceId:'r2:bank:snow:medium:02',sourceVersion:'a25b370549e598d3d83714cda2a91e67c2ed03c59911e800945b2ff7a5f8dff7',
+  site:'civ:surface-v1:27379:1:-2',seed:27379,generator:'mythwrought-world-ascension-v120',
+  origin:Object.freeze([1059,11,-1061]),owner:Object.freeze([67,-64,0]),roofY:18,asset:'pack3:025',yaw:0,deck:59,
+  runs:Object.freeze(Array.from({length:16},(_,i)=>Object.freeze([1072+i,-1024,i<4?9:5])))
+})]);
+export function matchesReviewedGroundRoofOwner(world,cx,cz,section,entries){
+  if(section!==0||!Array.isArray(entries))return false;
+  const row=exactReviewedGroundRoofOwners.find(r=>world.seed===r.seed&&world.base?.generationProfile?.generator===r.generator&&
+    r.owner[0]===cx&&r.owner[1]===cz&&r.owner[2]===section);
+  if(!row)return false;
+  const expected=new Set(row.runs.flatMap(([x,z,n])=>Array.from({length:n},(_,i)=>[x,row.roofY,z+i].join(','))));
+  if(entries.length!==expected.size)return false;
+  for(const e of entries){
+    if(e.asset!==row.asset||e.yaw!==row.yaw||e.authoredRoof===true||e.cleared!==undefined||!expected.delete(e.at.join(','))||
+       world.get(e.at[0],e.at[1]-1,e.at[2])!==row.deck)return false;
+  }
+  return expected.size===0;
+}
+
 export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCells=PACK3_RUNTIME_LIMIT,allowIndexed=false,allowRoofInstancing=false}={}){
   validWorld(world);worldIdentity(worldId);
   if(!Number.isSafeInteger(maxCells)||maxCells<1||maxCells>PACK3_RUNTIME_LIMIT)
@@ -513,6 +534,11 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     const {entries,indexed}=meshChoice(cx,cz,section);
     return indexed&&entries.length>0&&entries.every(e=>e.authoredRoof===true);
   }
+  function hasReviewedExactGroundRoofOwner(cx,cz,section=0){
+    if(!allowIndexed||!allowRoofInstancing||section!==0)return false;
+    const {entries,compact}=meshChoice(cx,cz,section);
+    return !!compact?.instances&&matchesReviewedGroundRoofOwner(world,cx,cz,section,entries);
+  }
   function compactChunkMesh(cx,cz,section=0,{requireRoofInstanceStaging}={}){
     if(!allowIndexed)return null;
     const {entries,compact}=meshChoice(cx,cz,section);
@@ -568,8 +594,9 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
   }
   return Object.freeze({
     format:PACK3_RUNTIME_FORMAT,liveGameRegistered:false,
-    placeMany,remove,get,entries,readShape,target,playerFits,chunkMesh,chunkNeedsIndex,hasOnlyAuthoredIndexedRoof,compactChunkMesh,
+    placeMany,remove,get,entries,readShape,target,playerFits,chunkMesh,chunkNeedsIndex,hasOnlyAuthoredIndexedRoof,hasReviewedExactGroundRoofOwner,compactChunkMesh,
     serialize,restore,size:()=>overlays.size,
     upperOccupied:key=>overlays.upperOccupied(key),get upperRevision(){return overlays.upperRevision;}
   });
 }
+

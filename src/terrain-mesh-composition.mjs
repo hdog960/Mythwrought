@@ -213,7 +213,7 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
   // may need wider transient CPU scratch. Non-owned/natural ground stays bounded;
   // only an authenticated ground styled roof can use the existing 1.5MiB
   // styled owner ceiling. Aggregate/index/actual device upload guards stay intact.
-  const authoredGround=section===0&&reuseSurfaceSource&&roof?.hasOnlyAuthoredIndexedRoof?.(cx,cz,section)===true;
+  const authoredGround=section===0&&reuseSurfaceSource&&(roof?.hasOnlyAuthoredIndexedRoof?.(cx,cz,section)===true||roof?.hasReviewedExactGroundRoofOwner?.(cx,cz,section)===true);
   // The stock indexed-fitting packet also owns exact placed cells on ground.
   // Allow only the existing transient CPU scratch, not a larger retained/upload budget.
   const authoredGroundFittings=section===0&&reuseSurfaceSource&&!!indexedFittings;
