@@ -1,0 +1,240 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {extname,resolve} from 'node:path';
+import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE??'playwright');
+
+import {readOrdinaryPlacementReceipts} from '../../b1457/tests/helpers/civ-ordinary-service-ledger.mjs';
+
+import {openVillagePlacementStage,villagePlacementStageScope,consecutiveVillageRoadStages} from '../../batch691/src/civilization/placement-stage.mjs';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+import {cp} from 'node:fs/promises';
+import {armPrestigeQualification,verifyPrestigeQualification,assertPrestigeQualificationLaunch} from '../../b1457/tests/helpers/civ-reviewed-offline-stage.mjs';
+import {projectSourceEnvelopeBounds,fullSourceComposition,fullSourceEnvelope} from '../../b1457/tools/civilization/source-composition-screen.mjs';
+assertPrestigeQualificationLaunch();
+// One specific retained A browser profile and its exact reviewed installed manifest.
+// Run from the private batch691 installation. No server, stage recovery, worker invocation or Save.
+import {fileURLToPath} from 'node:url';
+import {readdir,lstat} from 'node:fs/promises';
+const out=fileURLToPath(new URL('./',import.meta.url)),root=resolve(out,'../..');
+const bundle=resolve(root,'run1455/unpacked/Sandglass'),evidence=resolve(bundle,'A/proof');
+const file=resolve(evidence,'native-pair.json'),pin='99c2e32f9e41a5f13b7277b3259ef9ae5c1bed9641cc2139d607016a14b2bacd';
+const reviewRaw=await readFile(resolve(root,'roof1457/preflight-owner.json'));
+assert.equal(sha(reviewRaw),'5952859e26f60242738b524223b3f9ee9dca899a2e579125b2b449ebf03259a8');
+const review=JSON.parse(reviewRaw).results.find(s=>s.tag==='SandglassA');
+assert(review.selfOnly&&!review.foreign&&review.pairSha256===pin&&review.scope==='retained-A-only');
+const columnsRaw=await readFile(resolve(bundle,'columns.json'));
+assert.equal(sha(columnsRaw),review.routeProofSha256);
+const signedColumns=new Set(JSON.parse(columnsRaw).sites[0].orderedXzList);
+const archivedVisual=await readFile(resolve(bundle,'A/visual/visual.json'));
+assert.equal(sha(archivedVisual),'b4772f273d96267f3279b74f0405fca3ed8b57972436e495f4e90b11ab12ff7f');
+const gate={manifestSha256:'ac3952d665fe30b5ebe322f0bb1a5d64e4fa35e1c9d39657ba3ce39121221700'};
+const priorRaw=await readFile(resolve(evidence,'actual-job-report.json')),prior=JSON.parse(priorRaw);
+const receipt=JSON.parse(await readFile(resolve(evidence,'job-ready-receipt.json')));
+assert.equal(sha(priorRaw),receipt.reportSha256);
+assert.equal(sha(await readFile(resolve(evidence,'original-source.json'))),receipt.version);
+assert.equal(prior.manifest,receipt.manifestSha256);
+assert(prior.ok&&prior.coldBytesBeforeObserver&&prior.originClosed==='ECONNREFUSED'&&prior.pin===pin&&receipt.nativePairSha256===pin);
+const origin=prior.custody.origin;
+assert.match(origin,/^http:\/\/127\.0\.0\.1:[0-9]+$/);
+assert.equal(sha(priorRaw),'c6b25bb07b75bd0a4d6f64dbb58665e161f061353d02ef481044ae5654bd4ee2');
+const historyImage=await readFile(resolve(evidence,'view-4.png'));
+assert.equal(sha(historyImage),'7f66fcb914ec53c766506490af051e502111c11e3e3f671af36fc5388f1d7eb6');
+assert.equal(prior.views[3].imageSha256,sha(historyImage));
+await assert.rejects(fetch(origin,{signal:AbortSignal.timeout(3000)}),e=>e.cause?.code==='ECONNREFUSED');
+const start=performance.now(),raw=await readFile(file);
+assert.equal(sha(raw),pin);
+const setup=JSON.parse(await readFile('barracks-installed-setup.json'));
+const {placement,paving}=JSON.parse(raw),scope=villagePlacementStageScope(placement);
+const stage=openVillagePlacementStage(paving,scope).stage;
+const [plot]=stage.plots,placementSha256=sha(placement),pavingSha256=sha(paving);
+assert(consecutiveVillageRoadStages(placement,paving,scope));
+const row=setup.cases.find(r=>r.pair===pin);
+assert(row);assert.deepEqual([row.scope,row.plot,row.placementSha256,row.pavingSha256],[scope,plot,placementSha256,pavingSha256]);
+assert(row.door.id==="main-guard-door" && row.door.width===2);
+const manifest=await readFile('nonblock-stage-assets.json'),{assets,version}=JSON.parse(manifest);
+assert.deepEqual([sha(manifest),version,gate.manifestSha256],[setup.manifest,setup.version,setup.manifest]);assert.deepEqual(prior.plot,plot);
+const profile=resolve(out,'../profile'),report={scope,pin,version,manifest:sha(manifest),placementSha256,pavingSha256,plot,
+ errors:[],steps:[],officialBase:setup.base,officialStage:setup.officialStage,firstAssigned:null,
+ installedCandidateQA:true,naturallyDiscovered:false,approval:false};
+const previous=resolve(root,'current691/desert-medium-1-b');
+const companion=await readFile(resolve(previous,'supplement.json')),base=JSON.parse(companion);
+assert(base.ok&&base.originClosed==='ECONNREFUSED'&&base.savedDay===base.cold.day);
+assert.equal(sha(companion),'f66fb40d013b62fd7b279bb65a631ca3a1d39be7ea33a1b9564c320a6408f37e');
+assert.deepEqual([base.pin,base.manifest,base.plot,base.scope],[pin,report.manifest,plot,scope]);
+assert.equal(sha(base.savedDay),'25043dad0c38071bf5c18275bacf691aea3d708270e63e594bf8185c52fbad53');
+Object.assign(report,{schema:'mythwrought.sandglass.supplemental-roof.v1',sourceVersion:plot.sourceVersion,
+  historicalImageSha256:sha(historyImage),ownerReviewSha256:sha(reviewRaw),historicalReportSha256:sha(priorRaw),
+  runnerSha256:sha(await readFile(fileURLToPath(import.meta.url))),priorVisualSha256:sha(archivedVisual),
+  origin,originClosed:'ECONNREFUSED',head:'dcd20355ae03f8788b8acdeb9746cea20028cee4',profileCopy:true});
+const camRaw=await readFile(resolve(out,'cameras.json')),seats=JSON.parse(camRaw);
+report.planRoofSha256=sha(camRaw);
+for(const v of seats){
+ assert(signedColumns.has([v.seat[0],v.seat[2]].join()));
+ assert.deepEqual(v.drop,[v.seat[0],Math.ceil(v.seat[1]),v.seat[2]]);
+}
+const fingerprint=async dir=>{
+ const index=[];
+ for(const key of (await readdir(dir,{recursive:true})).sort()){
+   const f=resolve(dir,key),s=await lstat(f);if(s.isDirectory())continue;
+   assert(s.isFile()); index.push([key,s.size,sha(await readFile(f))]);
+ }
+ return sha(JSON.stringify(index));
+};
+report.owner=review;
+report.type='visual only, offline from a copy of the verified installed profile';
+report.saveInvoked=false;report.workdayReplayed=false;report.companion=sha(companion);
+const archived=resolve(previous,'profile');
+report.history=sha(await readFile(resolve(archived,'Default/History')));
+assert.equal(report.history,JSON.parse(archivedVisual).history);
+report.inputFingerprint=await fingerprint(archived);
+await cp(archived,profile,{recursive:true,force:false,errorOnExist:true});
+assert.equal(sha(await readFile(resolve(profile,'Default/History'))),report.history);
+report.copyFingerprint=await fingerprint(profile);assert.equal(report.inputFingerprint,report.copyFingerprint);
+const note=async phase=>{report.phase=phase;report.steps.push({phase,ms:Math.round(performance.now()-start)});await writeFile(resolve(out,'../progress.json'),JSON.stringify(report,null,2));console.log(phase,report.steps.at(-1).ms)};
+let context,page,custody;
+const executablePath=process.env.CHROMIUM_EXECUTABLE_PATH??'/usr/bin/chromium';
+const wait=(fn,arg,timeout=120000)=>page.waitForFunction(fn,arg,{timeout,polling:200}).then(h=>h.jsonValue());
+async function launch(which){
+ context=await chromium.launchPersistentContext(profile,{executablePath,headless:true,offline:which==='cold',viewport:process.env.PRESTIGE_NATIVE_GPU==='0'?{width:822,height:312}:{width:1168,height:656},isMobile:true,hasTouch:true,args:[...process.env.PRESTIGE_NATIVE_GPU==='0'?['--use-gl=angle','--use-angle=gl-egl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader','--ozone-platform=headless','--enable-gpu']:['--enable-gpu'],'--disable-crash-reporter']});
+ const existing=context.pages();
+ (report.startup??={})[which]=existing.map(p=>p.url());
+ assert(existing.every(p=>['about:blank','',origin+'/?alpha-preview'].includes(p.url())));
+ page=await context.newPage();
+ for(const tab of existing)await tab.close();
+ assert.equal(context.pages().length,1);
+ page.setDefaultTimeout(105000);page.on('pageerror',e=>report.errors.push(e.message));
+ assert.equal(page.url(),'about:blank');
+ await armPrestigeQualification(page,origin,scope,[placementSha256,pavingSha256]);
+ page.on('response',r=>{if(r.request().isNavigationRequest())(report.documents??=[]).push({which,url:r.url(),status:r.status(),fromServiceWorker:r.fromServiceWorker()})});
+}
+async function boot(){
+ await context.setOffline(true);
+ const resp=await page.goto(origin+'/?alpha-preview',{waitUntil:'domcontentloaded'});
+ assert(resp?.fromServiceWorker());assert.equal(sha(await resp.body()),assets['./']);
+ await note('browser received offline document'); await wait(s=>{if(document.querySelector('#status')?.textContent==='World not created')throw Error(document.querySelector('#notice')?.textContent);const t=window.__mythwroughtTest,p=t?.fourBiomeProfile();return p?.seed===s.seed&&p.generator===s.generator&&t.ordinarySettlementStatus().saveLease;},scope,240000);
+ await note('lease current'); if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
+}
+// The stage itself says whether this original needs the expanded construction fence.
+const fenced=Object.hasOwn(stage.staged,'constructionFence');
+const banks=()=>page.evaluate(async ({seed,fenced})=>{
+ const {readVillagePlacementSave}=await import('/src/civilization/placement-save-repair.mjs');
+ const {mountainV8Storage}=await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+ return readVillagePlacementSave(mountainV8Storage(localStorage),seed,{includePack3:true,includeConstructionFence:fenced});
+},{seed:scope.seed,fenced});
+const day=()=>page.evaluate(async ({site,seed})=>{
+ const {mountainV8Storage}=await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+ return mountainV8Storage(localStorage).getItem('mythwrought-civ-'+site+':barracks:guard-workday-v1:'+seed);
+},scope);
+async function held(){
+ const receipts=await readOrdinaryPlacementReceipts(page,scope);
+ assert.deepEqual(receipts,{placementSha256,pavedStageSha256:pavingSha256,plots:[plot]});
+ const road=await page.evaluate(cells=>cells.map(c=>window.__mythwroughtTest.block(...c)),row.roads);
+ assert.deepEqual(road,row.roads.map(()=>71));
+ const save=await banks();assert.deepEqual(Object.keys(save).sort(),Object.keys(stage.staged).sort());
+ for(const k of ['manual14','pack2','pack3','pack5','profile',...(fenced?['constructionFence']:[])])assert.deepEqual(save[k],stage.staged[k],k);
+ return {receipts,road,owners:Object.fromEntries(Object.entries(save).map(([k,v])=>[k,sha(JSON.stringify(v))]))};
+}
+import {visualFrameHandoff,sourceVisualOccupancy} from '../../b1457/tests/helpers/civ-prestige-visual-handoff.mjs';
+const planRaw=await readFile(resolve(evidence,'observer-plan.json')),{rows,planned,owners,plot:expectedPlot}=JSON.parse(planRaw);
+assert.deepEqual(plot,expectedPlot);assert(planned.length);
+report.planSha256=sha(planRaw);report.owners=owners;report.views=[];
+async function occupied(){
+ const ids=await page.evaluate(rows=>{
+  const t=window.__mythwroughtTest;
+  return rows.map(r=>{
+   if(r.pack5){
+    const p=t.pack5Block(...r.at);
+    return p?.symbolicId===r.pack5 && p?.variant===r.variant ? p.numericId??r.id : null;
+   }
+   return r.manual ? t.manual14Block(...r.at)?.numericId : t.block(...r.at);
+  });
+ },rows);
+ const result=sourceVisualOccupancy(rows,ids);
+ if(!result.ok)throw Error('Physical mismatch '+JSON.stringify(result.failures.slice(0,3)));
+ return {...result,actualIdsSha256:sha(JSON.stringify(ids)),changed:rows.filter(r=>r.before).length};
+}
+import {strictEmbassyFrameOwners,stableEmbassyCaptureOwners} from '../../b1457/tests/helpers/civ-embassy-strict-exterior.mjs';
+import {measureOwnedCanvas,verifyCapturedCanvasRaster,verifyCaptureWitness} from '../../b1457/tests/helpers/civ-owned-canvas-raster.mjs';
+const drawing={width:544,height:257};
+const health=async()=>{
+ await wait(()=>window.__mythwroughtTest.mobStatus()?.enabled===true,null,120000);
+ const q=await page.evaluate(()=>{const t=window.__mythwroughtTest,m=t.mobStatus();return {value:m.health,source:m.healthAuthority,enabled:m.enabled,damaged:m.damaged,readonly:m.readonly,pose:t.m5ObservedPose(),faults:t.gpuUploadFaults()}});
+ assert(q.value===100&&q.source==='canonical'&&q.enabled&&!q.damaged&&!q.readonly&&!q.faults.length);return q;
+};
+async function observe(v,i){
+ const {seat,target,countable,subject,drop}=v,label='roof-'+subject+'-'+(i+1),file=label+'.png';
+ assert(['north','west'].includes(subject));
+ const group=rows.filter(({at:[x,y,z]})=>y>=17&&(subject==='north'?(x>=-1109&&x<=-1108&&[1040,1041].includes(z)):((x===-1133&&z===1058)||(x>=-1133&&x<=-1123&&z>=1068&&z<=1071))));
+ assert.equal(group.length,subject==='north'?24:220);
+ assert(v.hotspot.every(k=>countable.includes(k)));
+ await page.evaluate(drop=>window.__mythwroughtTest.teleportCave(...drop),drop);
+ const grounded=await wait(seat=>{const t=window.__mythwroughtTest,p=t.m5ObservedPose();
+  return t.flightInfo().resident&&p.onGround&&!p.creative&&Math.abs(p.x-seat[0]-.5)<.025&&Math.abs(p.z-seat[2]-.5)<.025&&Math.abs(p.feet-seat[1])<.025&&p;
+ },seat,120000);
+ await page.evaluate(target=>window.__mythwroughtTest.aimAt(...target.map(k=>k-.5)),target);
+ const scene=page.locator('#scene');
+ await page.evaluate(()=>window.__mythwroughtTest.startCivVisualWitness());
+ try{
+  const priorFrame=await wait(()=>window.__mythwroughtTest.civVisualWitnessFrame()?.frame);
+
+  const judge=f=>{
+   const w=visualFrameHandoff(rows,f,{target,priorFrame});
+   if(!strictEmbassyFrameOwners(w,owners,countable)||!w.ready||w.ineligible.length||w.expected.length!==countable.length||!countable.every(k=>f.drawn.includes(k)&&f.resident.includes(k)&&!f.pending.includes(k))||f.camera.aspect!==v.aspect)return null;
+   const p=f.pose;if(Math.abs(p.x-seat[0]-.5)>.025||Math.abs(p.z-seat[2]-.5)>.025||Math.abs(p.feet-seat[1])>.025)return null;
+   const env=projectSourceEnvelopeBounds(group,f.camera);
+   return fullSourceEnvelope(env)&&fullSourceComposition(env)?w:null;
+  };
+  let samples=[],last=priorFrame,frame,witness;
+  const until=Date.now()+180000;
+  while(Date.now()<until&&samples.length<4){
+   const frames=await page.evaluate(async()=>{const arr=[];for(let i=0;i<5;i++){await new Promise(requestAnimationFrame);arr.push(window.__mythwroughtTest.civVisualWitnessFrame());}return arr});
+   for(frame of frames){
+    if(!frame||frame.frame<=last)continue;
+    if(frame.frame!==last+1)samples=[];
+    last=frame.frame;witness=judge(frame);
+    if(!witness){samples=[];continue;}
+    samples.push({frame,witness});if(samples.length===4)break;
+   }
+   if(!witness){
+    const check=visualFrameHandoff(rows,frame,{target,priorFrame});
+    await writeFile(resolve(out,'../'+label+'.progress'),JSON.stringify({seat,target,check,countable,remaining:until-Date.now()}));
+   }
+  }
+  assert.equal(samples.length,4,label+' strict owner sample timeout');
+  const beforeHealth=await health(),beforeLocator=await scene.boundingBox(),before=await page.evaluate(measureOwnedCanvas);
+  assert(judge(before.witness));
+  const png=await scene.screenshot({path:resolve(out,file),scale:'css',timeout:90000});
+  const after=await page.evaluate(measureOwnedCanvas),afterLocator=await scene.boundingBox(),afterHealth=await health();
+  const raster=verifyCapturedCanvasRaster(png,before,after,beforeLocator,afterLocator,drawing);
+  verifyCaptureWitness({before:before.witness,after:after.witness,last:frame,priorFrame,plannedDrawing:drawing,countable,seat,frameValid:judge});
+  const stable=stableEmbassyCaptureOwners({owners,planned:countable,witnesses:[...samples.map(x=>x.witness),judge(before.witness),judge(after.witness)]});
+  report.views.push({label,file,seat,drop,subject,grounded,target,priorFrame,countable,stable,samples,before,after,beforeLocator,afterLocator,raster,beforeHealth,afterHealth,frame,witness,imageSha256:sha(png)});
+  await note(label+' sustained '+stable.length+' selected owners with raster and capture bracket');
+ }finally{await page.evaluate(()=>window.__mythwroughtTest.stopCivVisualWitness());}
+}
+try{
+ await launch('cold');await boot();
+ report.ecology=await verifyPrestigeQualification(page,scope,[placementSha256,pavingSha256]);
+ report.day=await day();assert.equal(report.day,base.savedDay);
+ report.initial=await held();assert.deepEqual(report.initial,base.cold.known);
+ report.cells=await occupied();assert.deepEqual(report.cells,base.cold.cells);
+ report.startHealth=await health();await note('preserved guard bytes and full occupancy before visuals');
+ assert(seats.length>=1);
+ for(const [i,v] of seats.entries()){
+  await observe(v,i);
+  assert.equal(await day(),report.day);
+ }
+ report.final=await held();assert.deepEqual(report.final,report.initial);
+ report.afterDay=await day();assert.equal(report.afterDay,report.day);
+ report.afterCells=await occupied();assert.deepEqual(report.afterCells,report.cells);
+ assert.deepEqual(report.errors,[]);report.afterFingerprint=await fingerprint(archived);
+ assert.equal(report.afterFingerprint,report.inputFingerprint);
+ assert.equal(sha(await readFile(resolve(evidence,'view-4.png'))),report.historicalImageSha256);
+ assert.equal(sha(await readFile(resolve(previous,'supplement.json'))),report.companion);
+ await assert.rejects(fetch(origin,{signal:AbortSignal.timeout(3000)}),e=>e.cause?.code==='ECONNREFUSED');
+ report.endHealth=await health();report.ok=true;await note('no save or duty replay, all cells unchanged');
+}catch(e){report.failure=e.stack;throw e}
+finally{if(context)await context.close();await writeFile(resolve(out,'visual.json'),JSON.stringify(report,null,2));}
+

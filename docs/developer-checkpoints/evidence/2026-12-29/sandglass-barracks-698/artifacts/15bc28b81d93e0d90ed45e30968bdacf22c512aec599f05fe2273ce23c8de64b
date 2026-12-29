@@ -1,0 +1,64 @@
+{
+  "plan": {
+    "source": "r3:barracks:desert:medium:1",
+    "version": "4daeb001d32edc89e94e785525efb87956ec4b69e17181a3a2cfeaf990550301",
+    "mode": "staffed",
+    "occupation": "guard",
+    "scope": {
+      "site": "civ:surface-v1:9502:-2:3",
+      "seed": 9502,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r3:barracks:desert:medium:1",
+      "sourceVersion": "4daeb001d32edc89e94e785525efb87956ec4b69e17181a3a2cfeaf990550301",
+      "origin": [
+        -1086,
+        9,
+        2643
+      ],
+      "turns": 0
+    },
+    "placementContractSha256": "04cd758193bf1673ae9f7d4bd05a0a76ef2e3e8c31839479d4f49c27d4ffce92",
+    "pairPath": "/workspace/s692/packs/Sandglass/B/native-pair.json",
+    "pairSha256": "b963ffd5334d4edeef9d24806759257e30a8fcbef8da0ed134e30c31044a525d",
+    "nativePath": "/workspace/s692/packs/Sandglass/B/native-report.json",
+    "nativeSha256": "d270b8ca3816206996b4ce583bf8855f1512e5d56b63889dc20bca0fc9b51e90",
+    "manifestSha256": "8edfa13b809675a3601be124b41abca2f8d1608e6b81788584aee3c5ae66236e"
+  },
+  "proof": {
+    "ready": true,
+    "state": "canonical-health-wiring-and-native-scope-ready",
+    "registration": {
+      "mode": "staffed",
+      "source": "r3:barracks:desert:medium:1",
+      "version": "4daeb001d32edc89e94e785525efb87956ec4b69e17181a3a2cfeaf990550301",
+      "occupation": "guard",
+      "workerKey": "barracks",
+      "contractSha256": "04cd758193bf1673ae9f7d4bd05a0a76ef2e3e8c31839479d4f49c27d4ffce92"
+    },
+    "binding": {
+      "scope": {
+        "worldId": "world:9502",
+        "profileId": "mythwrought-world-ascension-v120",
+        "generation": "civ:ordinary-single-shop-player-health"
+      },
+      "site": "civ:surface-v1:9502:-2:3",
+      "source": "r3:barracks:desert:medium:1",
+      "sourceVersion": "4daeb001d32edc89e94e785525efb87956ec4b69e17181a3a2cfeaf990550301",
+      "placementSha256": "0730b76700d64172d98f7d12d15ce027d17192127e837fbecb18c07f9e29b54e",
+      "pavedStageSha256": "5a4802e1fa0d7701c7087937ddf33daa2c11c4265c31c063cbed59eb36593826",
+      "workerId": "civ:surface-v1:9502:-2:3:barracks:guard"
+    },
+    "authority": false,
+    "actualHealth": false,
+    "restore": "runtime-only-not-proven",
+    "source": "r3:barracks:desert:medium:1",
+    "version": "4daeb001d32edc89e94e785525efb87956ec4b69e17181a3a2cfeaf990550301",
+    "placementContractSha256": "04cd758193bf1673ae9f7d4bd05a0a76ef2e3e8c31839479d4f49c27d4ffce92",
+    "manifestSha256": "8edfa13b809675a3601be124b41abca2f8d1608e6b81788584aee3c5ae66236e",
+    "pairSha256": "b963ffd5334d4edeef9d24806759257e30a8fcbef8da0ed134e30c31044a525d",
+    "nativeSha256": "d270b8ca3816206996b4ce583bf8855f1512e5d56b63889dc20bca0fc9b51e90",
+    "classification": "village"
+  }
+}

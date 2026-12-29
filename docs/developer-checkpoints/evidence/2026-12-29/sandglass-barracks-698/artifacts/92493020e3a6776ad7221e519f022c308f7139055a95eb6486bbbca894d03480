@@ -1,0 +1,353 @@
+TAP version 13
+# Subtest: the fifteen registered sources keep the village-only hill contract and its authenticated south entrance
+    # Subtest: r3:barracks:enchanted-forest:medium:2
+    ok 1 - r3:barracks:enchanted-forest:medium:2
+      ---
+      duration_ms: 155.616116
+      type: 'test'
+      ...
+    # Subtest: r3:barracks:mountain:medium:2
+    ok 2 - r3:barracks:mountain:medium:2
+      ---
+      duration_ms: 146.086093
+      type: 'test'
+      ...
+    # Subtest: r3:barracks:enchanted-forest:medium:1
+    ok 3 - r3:barracks:enchanted-forest:medium:1
+      ---
+      duration_ms: 178.430451
+      type: 'test'
+      ...
+    # Subtest: r3:barracks:temperate:medium:1
+    ok 4 - r3:barracks:temperate:medium:1
+      ---
+      duration_ms: 38.653429
+      type: 'test'
+      ...
+    # Subtest: r3:barracks:desert:small:1
+    ok 5 - r3:barracks:desert:small:1
+      ---
+      duration_ms: 28.092645
+      type: 'test'
+      ...
+    # Subtest: r3:barracks:desert:small:2
+    ok 6 - r3:barracks:desert:small:2
+      ---
+      duration_ms: 37.131544
+      type: 'test'
+      ...
+    # Subtest: r3:barracks:enchanted-forest:small:1
+    ok 7 - r3:barracks:enchanted-forest:small:1
+      ---
+      duration_ms: 38.745969
+      type: 'test'
+      ...
+    # Subtest: r3:barracks:enchanted-forest:small:2
+    ok 8 - r3:barracks:enchanted-forest:small:2
+      ---
+      duration_ms: 32.218062
+      type: 'test'
+      ...
+    # Subtest: r3:barracks:mountain:small:1
+    ok 9 - r3:barracks:mountain:small:1
+      ---
+      duration_ms: 34.640591
+      type: 'test'
+      ...
+    # Subtest: r3:barracks:mountain:small:2
+    ok 10 - r3:barracks:mountain:small:2
+      ---
+      duration_ms: 39.985074
+      type: 'test'
+      ...
+    # Subtest: r3:barracks:temperate:small:2
+    ok 11 - r3:barracks:temperate:small:2
+      ---
+      duration_ms: 25.181338
+      type: 'test'
+      ...
+    # Subtest: r3:barracks:desert:medium:1
+    ok 12 - r3:barracks:desert:medium:1
+      ---
+      duration_ms: 50.289449
+      type: 'test'
+      ...
+    # Subtest: r3:barracks:snow:medium:1
+    ok 13 - r3:barracks:snow:medium:1
+      ---
+      duration_ms: 49.315309
+      type: 'test'
+      ...
+    # Subtest: r3:barracks:snow:medium:2
+    ok 14 - r3:barracks:snow:medium:2
+      ---
+      duration_ms: 85.138376
+      type: 'test'
+      ...
+    # Subtest: r3:barracks:temperate:medium:2
+    ok 15 - r3:barracks:temperate:medium:2
+      ---
+      duration_ms: 52.590947
+      type: 'test'
+      ...
+    1..15
+ok 1 - the fifteen registered sources keep the village-only hill contract and its authenticated south entrance
+  ---
+  duration_ms: 997.725431
+  type: 'test'
+  ...
+# Subtest: r3:barracks:desert:medium:1 isolates health to its exact signed guard and village
+ok 2 - r3:barracks:desert:medium:1 isolates health to its exact signed guard and village
+  ---
+  duration_ms: 14.382511
+  type: 'test'
+  ...
+# Subtest: r3:barracks:snow:medium:1 isolates health to its exact signed guard and village
+ok 3 - r3:barracks:snow:medium:1 isolates health to its exact signed guard and village
+  ---
+  duration_ms: 2.722849
+  type: 'test'
+  ...
+# Subtest: r3:barracks:snow:medium:2 isolates health to its exact signed guard and village
+ok 4 - r3:barracks:snow:medium:2 isolates health to its exact signed guard and village
+  ---
+  duration_ms: 3.025664
+  type: 'test'
+  ...
+# Subtest: r3:barracks:temperate:medium:2 isolates health to its exact signed guard and village
+ok 5 - r3:barracks:temperate:medium:2 isolates health to its exact signed guard and village
+  ---
+  duration_ms: 1.926441
+  type: 'test'
+  ...
+# Subtest: r3:barracks:enchanted-forest:medium:1 isolates health to its exact signed guard and village
+ok 6 - r3:barracks:enchanted-forest:medium:1 isolates health to its exact signed guard and village
+  ---
+  duration_ms: 3.412926
+  type: 'test'
+  ...
+# Subtest: construction registration alone does not authorize barracks health
+ok 7 - construction registration alone does not authorize barracks health
+  ---
+  duration_ms: 0.421095
+  type: 'test'
+  ...
+# Subtest: the right guard key cannot bypass village classification or source biome
+ok 8 - the right guard key cannot bypass village classification or source biome
+  ---
+  duration_ms: 4.457968
+  type: 'test'
+  ...
+# Subtest: desert-medium-1 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+ok 9 - desert-medium-1 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+  ---
+  duration_ms: 365.780807
+  type: 'test'
+  ...
+# Subtest: desert-medium-1 rejects mismatched pins, moved seats, changed openings and route drift
+ok 10 - desert-medium-1 rejects mismatched pins, moved seats, changed openings and route drift
+  ---
+  duration_ms: 138.474822
+  type: 'test'
+  ...
+# Subtest: snow-medium-1 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+ok 11 - snow-medium-1 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+  ---
+  duration_ms: 383.675852
+  type: 'test'
+  ...
+# Subtest: snow-medium-1 rejects mismatched pins, moved seats, changed openings and route drift
+ok 12 - snow-medium-1 rejects mismatched pins, moved seats, changed openings and route drift
+  ---
+  duration_ms: 214.980277
+  type: 'test'
+  ...
+# Subtest: snow-medium-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+ok 13 - snow-medium-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+  ---
+  duration_ms: 108.09544
+  type: 'test'
+  ...
+# Subtest: snow-medium-2 rejects mismatched pins, moved seats, changed openings and route drift
+ok 14 - snow-medium-2 rejects mismatched pins, moved seats, changed openings and route drift
+  ---
+  duration_ms: 94.808479
+  type: 'test'
+  ...
+# Subtest: temperate-medium-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+ok 15 - temperate-medium-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+  ---
+  duration_ms: 158.90311
+  type: 'test'
+  ...
+# Subtest: temperate-medium-2 rejects mismatched pins, moved seats, changed openings and route drift
+ok 16 - temperate-medium-2 rejects mismatched pins, moved seats, changed openings and route drift
+  ---
+  duration_ms: 128.358409
+  type: 'test'
+  ...
+# Subtest: enchanted-forest-medium-1 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+ok 17 - enchanted-forest-medium-1 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+  ---
+  duration_ms: 170.323483
+  type: 'test'
+  ...
+# Subtest: enchanted-forest-medium-1 rejects mismatched pins, moved seats, changed openings and route drift
+ok 18 - enchanted-forest-medium-1 rejects mismatched pins, moved seats, changed openings and route drift
+  ---
+  duration_ms: 140.941172
+  type: 'test'
+  ...
+# Subtest: enchanted-forest-medium-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+ok 19 - enchanted-forest-medium-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+  ---
+  duration_ms: 334.812653
+  type: 'test'
+  ...
+# Subtest: enchanted-forest-medium-2 rejects mismatched pins, moved seats, changed openings and route drift
+ok 20 - enchanted-forest-medium-2 rejects mismatched pins, moved seats, changed openings and route drift
+  ---
+  duration_ms: 356.319387
+  type: 'test'
+  ...
+# Subtest: mountain-medium-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+ok 21 - mountain-medium-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+  ---
+  duration_ms: 361.519639
+  type: 'test'
+  ...
+# Subtest: mountain-medium-2 rejects mismatched pins, moved seats, changed openings and route drift
+ok 22 - mountain-medium-2 rejects mismatched pins, moved seats, changed openings and route drift
+  ---
+  duration_ms: 229.83165
+  type: 'test'
+  ...
+# Subtest: desert-small-1 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+ok 23 - desert-small-1 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+  ---
+  duration_ms: 98.416463
+  type: 'test'
+  ...
+# Subtest: desert-small-1 rejects mismatched pins, moved seats, changed openings and route drift
+ok 24 - desert-small-1 rejects mismatched pins, moved seats, changed openings and route drift
+  ---
+  duration_ms: 65.257724
+  type: 'test'
+  ...
+# Subtest: desert-small-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+ok 25 - desert-small-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+  ---
+  duration_ms: 92.316078
+  type: 'test'
+  ...
+# Subtest: desert-small-2 rejects mismatched pins, moved seats, changed openings and route drift
+ok 26 - desert-small-2 rejects mismatched pins, moved seats, changed openings and route drift
+  ---
+  duration_ms: 134.123372
+  type: 'test'
+  ...
+# Subtest: enchanted-forest-small-1 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+ok 27 - enchanted-forest-small-1 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+  ---
+  duration_ms: 218.586032
+  type: 'test'
+  ...
+# Subtest: enchanted-forest-small-1 rejects mismatched pins, moved seats, changed openings and route drift
+ok 28 - enchanted-forest-small-1 rejects mismatched pins, moved seats, changed openings and route drift
+  ---
+  duration_ms: 100.958014
+  type: 'test'
+  ...
+# Subtest: enchanted-forest-small-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+ok 29 - enchanted-forest-small-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+  ---
+  duration_ms: 200.613457
+  type: 'test'
+  ...
+# Subtest: enchanted-forest-small-2 rejects mismatched pins, moved seats, changed openings and route drift
+ok 30 - enchanted-forest-small-2 rejects mismatched pins, moved seats, changed openings and route drift
+  ---
+  duration_ms: 197.813481
+  type: 'test'
+  ...
+# Subtest: mountain-small-1 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+ok 31 - mountain-small-1 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+  ---
+  duration_ms: 118.656774
+  type: 'test'
+  ...
+# Subtest: mountain-small-1 rejects mismatched pins, moved seats, changed openings and route drift
+ok 32 - mountain-small-1 rejects mismatched pins, moved seats, changed openings and route drift
+  ---
+  duration_ms: 97.142816
+  type: 'test'
+  ...
+# Subtest: mountain-small-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+ok 33 - mountain-small-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+  ---
+  duration_ms: 327.431936
+  type: 'test'
+  ...
+# Subtest: mountain-small-2 rejects mismatched pins, moved seats, changed openings and route drift
+ok 34 - mountain-small-2 rejects mismatched pins, moved seats, changed openings and route drift
+  ---
+  duration_ms: 99.701556
+  type: 'test'
+  ...
+# Subtest: temperate-small-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+ok 35 - temperate-small-2 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+  ---
+  duration_ms: 322.798601
+  type: 'test'
+  ...
+# Subtest: temperate-small-2 rejects mismatched pins, moved seats, changed openings and route drift
+ok 36 - temperate-small-2 rejects mismatched pins, moved seats, changed openings and route drift
+  ---
+  duration_ms: 86.809792
+  type: 'test'
+  ...
+# Subtest: temperate-medium-1 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+ok 37 - temperate-medium-1 preserves the exact Alpha shell, entrance, guard course and exposed tiles
+  ---
+  duration_ms: 150.44258
+  type: 'test'
+  ...
+# Subtest: temperate-medium-1 rejects mismatched pins, moved seats, changed openings and route drift
+ok 38 - temperate-medium-1 rejects mismatched pins, moved seats, changed openings and route drift
+  ---
+  duration_ms: 117.698725
+  type: 'test'
+  ...
+# Subtest: desert medium 1 binds only the authored equipment and loaded footings
+ok 39 - desert medium 1 binds only the authored equipment and loaded footings
+  ---
+  duration_ms: 372.479731
+  type: 'test'
+  ...
+# Subtest: desert medium 1 requires the registered guard grounded at the right post and every road cell
+ok 40 - desert medium 1 requires the registered guard grounded at the right post and every road cell
+  ---
+  duration_ms: 31.752407
+  type: 'test'
+  ...
+# Subtest: snow medium 1 binds only the authored equipment and loaded footings
+ok 41 - snow medium 1 binds only the authored equipment and loaded footings
+  ---
+  duration_ms: 410.699501
+  type: 'test'
+  ...
+# Subtest: snow medium 1 requires the registered guard grounded at the right post and every road cell
+ok 42 - snow medium 1 requires the registered guard grounded at the right post and every road cell
+  ---
+  duration_ms: 32.50263
+  type: 'test'
+  ...
+1..42
+# tests 57
+# suites 0
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13174.539226

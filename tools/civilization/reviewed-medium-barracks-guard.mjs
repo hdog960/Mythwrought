@@ -433,7 +433,120 @@ async function sustained(io,site,plan,report,reviews,retained=[]) {
   eq([union.ok,union.covered,union.uncovered],[true,owners,[]]);
 }
 
-async function supplement(io,site,{r:original,plan}) {
+const sandglass='r3:barracks:desert:medium:1';
+const oldRoof='A/proof/view-4.png';
+const oldRoofPin='7f66fcb914ec53c766506490af051e502111c11e3e3f671af36fc5388f1d7eb6';
+const roofSeal='878d536ba6361ef2ca7a03d5412d1c800c04e6e94244c9ff554abebfa01c4435';
+
+// The original q1455 file set and all three seals remain immutable. Only
+// Sandglass requires a second, independently sealed set of roof observations.
+function verifyArtifactSets(files,spec,message) {
+  const base={},roof={};
+  for(const [name,digest] of Object.entries(files))
+    (name.startsWith('roof/')?roof:base)[name]=digest;
+  eq(hash(sorted(base)),spec.seal,message);
+  if(spec.name==='Sandglass')eq(hash(sorted(roof)),roofSeal,'Missing or altered Sandglass A roof evidence');
+  else eq(roof,{});
+}
+
+// Pure gates also used by mutation tests. The authenticated inspector below
+// supplies the sealed source rows, saved A session, camera plan and PNG.
+export function verifySandglassRoofCapture(v,{rows,owners,spec,png}) {
+  eq(v.subject,spec.subject);
+  assert(['north','west'].includes(v.subject),'Unknown roof detail');
+  const north=v.subject==='north';
+  const [sx,sy,sz]=spec.seat;
+  eq([v.drop,sy,spec.drop,spec.target],[spec.drop,17.25,[sx,18,sz],north?[-1108,20,1041]:[-1132,19,1066]]);
+  assert(rows.some(c=>c.at.join()===[sx,17,sz].join()&&c.role==='roof'&&c.asset==='pack3:023'),
+    'Roof seat has no exact supporting surface');
+  for(const pose of [v.grounded,v.beforeHealth.pose,v.afterHealth.pose])
+    assert(pose.seed===9337112&&pose.onGround&&!pose.creative&&
+      Math.abs(pose.x-sx-.5)<.025&&Math.abs(pose.z-sz-.5)<.025&&Math.abs(pose.feet-sy)<.025,
+      'Observer not standing on this roof');
+  // Original detached silhouettes occupy the north spur columns. The
+  // second fragment spans the west eave pier and its adjacent roof mass.
+  const cluster=rows.filter(({at:[x,y,z]})=>y>=17&&(north
+    ? x>=-1109&&x<=-1108&&z>=1040&&z<=1041
+    : (x===-1133&&z===1058)||(x>=-1133&&x<=-1123&&z>=1068&&z<=1071)));
+  eq(cluster.length,north?24:220);
+  eq(cluster.filter(c=>c.at[1]===17&&c.role==='roof'&&c.asset==='pack2:013').length,north?4:45);
+  if(north)eq(cluster.filter(c=>c.role==='roof-watch-spur'&&c.asset==='pack2:022').length,20);
+  else {
+    eq(cluster.filter(c=>c.role==='regional-eave-pier'&&c.asset==='pack2:022').length,3);
+    eq(cluster.filter(c=>c.role==='source-bearing-roof-mass').length,172);
+    eq(spec.bases,[[-1133,18,1058],[-1129,21,1068]]);
+    assert(spec.bases.every(p=>cluster.some(c=>c.at.join()===p.join())),'Wrong west bearing rays');
+  }
+  const k=north?'-70,65':'-71,66',required=[k,'sky:'+k+',0'];
+  eq([sourceOwnerKeys(cluster),spec.hotspot],[required,required]);
+  assert(rows.some(c=>c.at.join()===spec.aimHit.join()),'Camera aim misses this roof');
+  assert(required.every(key=>spec.countable.includes(key)),'Upper spur or bearing owner omitted');
+  verifyMediumBarracksCapture(v,{rows,owners,spec,png,broad:false});
+  const {target,priorFrame}=v;
+  for(const f of [...v.samples.map(s=>s.frame),v.before.witness,v.after.witness]) {
+    eq(f.pose.seed,9337112);
+    const w=visualFrameHandoff(rows,f,{target,priorFrame});
+    assert(w.ready&&!w.ineligible.length,'Every visible source owner must be drawn');
+    eq(w.expected,spec.countable,'Visible owner set changed');
+    assert(w.expected.every(key=>f.drawn.includes(key)&&f.resident.includes(key)&&!f.pending.includes(key)),
+      'Missing source draw or pending upload');
+    const bounds=projectSourceEnvelopeBounds(cluster,f.camera);
+    assert(fullSourceEnvelope(bounds)&&fullSourceComposition(bounds),'Spur or supporting roof cropped');
+  }
+  eq(v.stable,spec.countable);
+  for(const h of [v.beforeHealth,v.afterHealth])eq(h.pose.seed,9337112);
+}
+
+export function verifySandglassRoofSession(r,{original,previous,saved,owner,cameras,runner,plan}) {
+  eq([r.schema,r.head,r.profileCopy,r.origin],['mythwrought.sandglass.supplemental-roof.v1',
+    'dcd20355ae03f8788b8acdeb9746cea20028cee4',true,original.custody.origin]);
+  eq([r.historicalReportSha256,r.priorVisualSha256],
+    ['c6b25bb07b75bd0a4d6f64dbb58665e161f061353d02ef481044ae5654bd4ee2',
+     'b4772f273d96267f3279b74f0405fca3ed8b57972436e495f4e90b11ab12ff7f']);
+  eq([r.ok,r.errors,r.approval,r.installedCandidateQA,r.workdayReplayed,r.saveInvoked,r.originClosed],
+    [true,[],false,true,false,false,'ECONNREFUSED']);
+  eq([r.plot.canonicalId,r.scope.site,r.sourceVersion,r.historicalImageSha256,r.ownerReviewSha256],
+    [sandglass,'civ:surface-v1:9337112:-2:1',original.plot.sourceVersion,oldRoofPin,reviewPin]);
+  eq([r.owner,r.runnerSha256,r.planRoofSha256],[owner,runner,plan]);
+  eq([r.manifest,r.companion,r.history,r.ecology],
+    [supplementManifest,previous.companion,previous.history,previous.ecology]);
+  eq(r.documents,[{which:'cold',url:original.custody.origin+'/?alpha-preview',status:200,fromServiceWorker:true}]);
+  for(const key of ['scope','plot','placementSha256','pavingSha256','pin','owners','planSha256'])
+    eq(r[key],original[key]);
+  for(const key of ['initial','final','cells','afterCells','version','officialBase'])eq(r[key],previous[key]);
+  eq([r.day,r.afterDay],[saved.savedDay,saved.savedDay],'Preserved workday changed');
+  assert(pin(r.inputFingerprint),'Missing profile fingerprint');
+  eq([r.copyFingerprint,r.afterFingerprint],[r.inputFingerprint,r.inputFingerprint]);
+  for(const h of [r.startHealth,r.endHealth]) {
+    checkHealth(h);
+    eq(h.pose.seed,r.scope.seed);
+  }
+  eq(r.views.length,cameras.length);
+  eq(cameras.map(c=>c.subject),['north','north','west']);
+  eq(new Set(cameras.map(c=>c.seat.join())).size,3);
+  eq(new Set(r.views.map(v=>v.file)).size,r.views.length);
+}
+
+async function sandglassRoof(io,site,original,previous,saved,owner,plan) {
+  const r=await io.json('roof/visual.json'),cameras=await io.json('roof/cameras.json');
+  const reviews=await io.json('roof/review.json');
+  verifySandglassRoofSession(r,{original,previous,saved,owner,cameras,
+    runner:await io.digest('roof/runner.mjs'),plan:await io.digest('roof/cameras.json')});
+  eq([r.historicalReportSha256,r.priorVisualSha256],[site.gameplay,site.sustained]);
+  eq(Object.keys(reviews).sort(),r.views.map(v=>v.file).sort());
+  const columns=new Set(site.root.terrainApproachColumns.map(xy));
+  for(const [i,v] of r.views.entries()) {
+    eq(v.file,'roof-'+v.subject+'-'+(i+1)+'.png');
+    assert(columns.has(xy(v.seat)),'Unreserved camera');
+    const path='roof/'+v.file;
+    reviewImage(reviews[v.file],v.imageSha256);
+    assert(v.imageSha256!==oldRoofPin,'Historical image cannot stand in for a live roof observation');
+    verifySandglassRoofCapture(v,{rows:plan.rows,owners:site.owners,spec:cameras[i],png:await io.bytes(path)});
+    site.images.push(await io.image(path,v.imageSha256));
+  }
+}
+
+async function supplement(io,site,{r:original,plan},owner) {
   const {json,digest,image,bytes}=io,dir='A/current/';
   const r=await json(dir+'supplement.json');
   site.persist=await digest(dir+'supplement.json');
@@ -468,11 +581,21 @@ async function supplement(io,site,{r:original,plan}) {
   const prior=await json('A/proof/visual-union-proof.json');
   const reviews=await json('A/proof/review.json');
   eq(prior.views,original.views.map(v=>({...v,review:reviews[v.file]})));
+  const active=[];
   for(const v of prior.views) {
+    const path='A/proof/'+v.file;
+    if(site.plot.canonicalId===sandglass&&path===oldRoof) {
+      // Hash the historical bytes. They count neither for current owner
+      // coverage nor as an image DOT must mark visually acceptable.
+      eq(v.imageSha256,oldRoofPin);
+      site.historicalImages=[await image(path,oldRoofPin)];
+      continue;
+    }
     reviewImage(v.review,v.imageSha256);
-    site.images.push(await image('A/proof/'+v.file,v.imageSha256));
+    site.images.push(await image(path,v.imageSha256));
+    active.push(v);
   }
-  const originalUnion=qualifyVisualViews(plan.rows,prior.views,{coverageMode:'complete-union'});
+  const originalUnion=qualifyVisualViews(plan.rows,active,{coverageMode:'complete-union'});
   eq([originalUnion.ok,originalUnion.covered],[true,site.owners]);
   const extra=await json('A/visual/visual.json');
   site.sustained=await digest('A/visual/visual.json');
@@ -491,7 +614,11 @@ async function supplement(io,site,{r:original,plan}) {
   } else eq(extra.day,r.savedDay);
   const normalize=raw=>({...readDay(raw,site),wait:0});
   for(const bytes of [r.savedDay,r.prebootDay,extra.day])eq(normalize(bytes),normalize(original.day));
-  await sustained(io,site,plan,extra,await json(dir+'review.json'),prior.views);
+  await sustained(io,site,plan,extra,await json(dir+'review.json'),active);
+  if(site.plot.canonicalId===sandglass) {
+    eq(prior.views.length-active.length,1);
+    await sandglassRoof(io,site,original,extra,r,owner,plan);
+  }
   return m;
 }
 
@@ -526,7 +653,7 @@ function describe(site) {
     placementSha256:root.placementSha256,pavingSha256:root.pavingSha256,baselineSha256,
     runtimeDependenciesSha256:dependencies};
   const pins={bearing:root.pairSha256,road:root.pairSha256,gameplay,settingsSave:persist,offlineRecovery:persist};
-  return {scope:scopePins,pins,images,roleImages};
+  return {scope:scopePins,pins,images,roleImages,...(site.historicalImages?{historicalImages:site.historicalImages}:{})};
 }
 
 /** Inspect the raw files from ONE independently extracted ZIP. readFile is
@@ -571,13 +698,14 @@ export async function inspectMediumBarracksProof({canonicalId,readFile}) {
     [sourceVersion,role,placementContractSha256,review.results.filter(x=>x.owner===canonicalId)]);
   eq([handback.A.worker.id,handback.A.owners,handback.B.worker.id,handback.B.owners,handback.B.worker.course],
     [A.guardId,A.owners.length,B.guardId,B.owners.length,B.routine.course]);
-  const aa=await job(io,A,model,verifyOwner(review,A));
-  const retained=await supplement(io,A,aa);
+  const ownerA=verifyOwner(review,A);
+  const aa=await job(io,A,model,ownerA);
+  const retained=await supplement(io,A,aa,ownerA);
   const bb=await job(io,B,model,verifyOwner(review,B));
   verifyDependencies(aa.manifest,retained,bb.manifest,sourceVersion);
   await sustained(io,B,bb.plan,bb.r,await io.json('live/review.json'));
   const files=sorted(io.artifacts);
-  eq(hash(files),spec.seal,'Changed or incomplete two-site artifact set');
+  verifyArtifactSets(files,spec,'Changed or incomplete two-site artifact set');
   return {
     basis:{schema:'mythwrought.medium-barracks.q1455.v1',canonicalId,sourceVersion,files},
     sites:[describe(A),describe(B)],source:{...frozen.get(spec.name)},
@@ -620,7 +748,7 @@ export async function verifyReviewedMediumBarracksGuard({entry,prefab,sites,read
   };
   const basis=JSON.parse(await read(assertion(prefab,'structure')));
   eq([basis.canonicalId,basis.sourceVersion],[canonicalId,sourceVersion]);
-  eq(hash(sorted(basis.files)),spec.seal,'Unreviewed artifact list');
+  verifyArtifactSets(basis.files,spec,'Unreviewed artifact list');
   const direct=JSON.parse(await read(assertion(prefab,'visual')));
   eq([direct.acceptedBy,direct.sourceVersion,direct.sites.length],['Dot root',sourceVersion,2]);
   assert(direct.sites.every(s=>[...s.images,...s.roleImages].every(im=>im.accepted===true)),'Image rejected');

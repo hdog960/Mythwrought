@@ -1,0 +1,557 @@
+{
+  "schema": "mythwrought.lane09-q1455-self-review.v1",
+  "head": "3cc8806012db03ef830022acf990c5e27b339970",
+  "revision": 1455,
+  "receiptSha256": "92e7103234fd157c7cc08377aaadf6ec3f6ceb9fca2bd3107af33af94f0b233b",
+  "queueRevision": 1455,
+  "snapshotSha256": "e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75",
+  "archiveSha256": "2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18",
+  "stockHashes": {
+    "tools/civilization/prestige-owner-claims.mjs": "8f152ed1384f8091c753069327f5c65725df31a33eebd9cd1277c396e77e354f",
+    "src/civilization/placement-stage.mjs": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde"
+  },
+  "distinctOwners": 814,
+  "reservations": 266,
+  "claims": 638,
+  "unknown": 455,
+  "ownerPairs": 804,
+  "results": [
+    {
+      "tag": "SandglassA",
+      "owner": "r3:barracks:desert:medium:1",
+      "version": "4daeb001d32edc89e94e785525efb87956ec4b69e17181a3a2cfeaf990550301",
+      "seed": 9337112,
+      "site": "civ:surface-v1:9337112:-2:1",
+      "origin": [
+        -1141,
+        10,
+        1037
+      ],
+      "dimensions": [
+        61,
+        20,
+        59
+      ],
+      "turns": 0,
+      "pairSha256": "99c2e32f9e41a5f13b7277b3259ef9ae5c1bed9641cc2139d607016a14b2bacd",
+      "nativeReportSha256": "ed2e587193fb383fa00e70262a2fab74a0416bb051ef62937e04038788c650e0",
+      "placementSha256": "e474d03cc668619e1bbcc962e5200921ad510399a36d597ee039afedc9670655",
+      "pavingSha256": "dadc906193fdeb67c2ba1d97ab14b6f8aebe411ea3a3071f33129ba0175966ef",
+      "placementContractSha256": "04cd758193bf1673ae9f7d4bd05a0a76ef2e3e8c31839479d4f49c27d4ffce92",
+      "routeProofSha256": "6b72bce5fa02c4fee12f294634c76de98d3d1797be0543b16f0ddb051c7b4e6c",
+      "cameraPlanSha256": "9dca115aba23d38de40ecda97456f32eec41ab0e73801654da8ebf0557d5c725",
+      "reservationSha256": "9bad8492a084cbcf07bad495ece282e1aa77dc7e0fbd857b034b1c5ec99c5f12",
+      "activeRowSha256": "7c34417e5b510bb07891431f012d35ecfef65743e571ecd1ca130505c4e62404",
+      "stock": {
+        "queueRevision": 1455,
+        "snapshotSha256": "e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75",
+        "archiveSha256": "2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18",
+        "geometrySha256": "953d22a3287271191a0790e993b93f0039bfb09d6cdbf81b419c7058e7b17c31",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3:barracks:desert:medium:1",
+            "version": "4daeb001d32edc89e94e785525efb87956ec4b69e17181a3a2cfeaf990550301",
+            "origin": [
+              -1141,
+              10,
+              1037
+            ],
+            "turns": 0,
+            "pairSha256": "99c2e32f9e41a5f13b7277b3259ef9ae5c1bed9641cc2139d607016a14b2bacd",
+            "reason": "plot-road",
+            "at": [
+              -1141,
+              6,
+              1037
+            ]
+          },
+          {
+            "owner": "r3:barracks:desert:medium:1",
+            "version": "4daeb001d32edc89e94e785525efb87956ec4b69e17181a3a2cfeaf990550301",
+            "origin": [
+              -1141,
+              10,
+              1037
+            ],
+            "turns": 0,
+            "pairSha256": "99c2e32f9e41a5f13b7277b3259ef9ae5c1bed9641cc2139d607016a14b2bacd",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "scope": "retained-A-only",
+      "columns": 4060,
+      "groups": {
+        "footprint": 3599,
+        "structure": 2962,
+        "road": 5,
+        "paved": 3,
+        "terrainPlacement": 3890,
+        "terrainAndEdits": 3893,
+        "terrainPaving": 3893,
+        "approach": 7,
+        "guard": 45,
+        "observer": 2,
+        "visual": 6
+      },
+      "orderedXzListSha256": "05d91e169239bb4e6557ccc65737d29521cb8fa3549de3bb3358829651378fab",
+      "otherSameSeedRows": 19,
+      "foreign": 0,
+      "selfOnly": true
+    },
+    {
+      "tag": "SandglassB",
+      "owner": "r3:barracks:desert:medium:1",
+      "version": "4daeb001d32edc89e94e785525efb87956ec4b69e17181a3a2cfeaf990550301",
+      "seed": 9502,
+      "site": "civ:surface-v1:9502:-2:3",
+      "origin": [
+        -1086,
+        9,
+        2643
+      ],
+      "dimensions": [
+        61,
+        20,
+        59
+      ],
+      "turns": 0,
+      "pairSha256": "b963ffd5334d4edeef9d24806759257e30a8fcbef8da0ed134e30c31044a525d",
+      "nativeReportSha256": "d270b8ca3816206996b4ce583bf8855f1512e5d56b63889dc20bca0fc9b51e90",
+      "placementSha256": "0730b76700d64172d98f7d12d15ce027d17192127e837fbecb18c07f9e29b54e",
+      "pavingSha256": "5a4802e1fa0d7701c7087937ddf33daa2c11c4265c31c063cbed59eb36593826",
+      "placementContractSha256": "04cd758193bf1673ae9f7d4bd05a0a76ef2e3e8c31839479d4f49c27d4ffce92",
+      "routeProofSha256": "6b72bce5fa02c4fee12f294634c76de98d3d1797be0543b16f0ddb051c7b4e6c",
+      "cameraPlanSha256": "0dd35f38f6c2e67b3740717b51efd533a9394fae9078a9e237a10d26f690eef5",
+      "reservationSha256": "63996a1b94c8134446be1b868384a67ddbbe7b699729f09f41ee9fd7d2cd7ba0",
+      "activeRowSha256": "939c765ffb608fefdf688f403d1e4c987fd048dc9d066a38b6a0a217bc5c598f",
+      "stock": {
+        "queueRevision": 1455,
+        "snapshotSha256": "e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75",
+        "archiveSha256": "2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18",
+        "geometrySha256": "e3132ac6a9ebc5c95cadab936054bc8dbad60568c41e32f117efda6206849ac0",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3:barracks:desert:medium:1",
+            "version": "4daeb001d32edc89e94e785525efb87956ec4b69e17181a3a2cfeaf990550301",
+            "origin": [
+              -1086,
+              9,
+              2643
+            ],
+            "turns": 0,
+            "pairSha256": "b963ffd5334d4edeef9d24806759257e30a8fcbef8da0ed134e30c31044a525d",
+            "reason": "plot-road",
+            "at": [
+              -1086,
+              8,
+              2656
+            ]
+          },
+          {
+            "owner": "r3:barracks:desert:medium:1",
+            "version": "4daeb001d32edc89e94e785525efb87956ec4b69e17181a3a2cfeaf990550301",
+            "origin": [
+              -1086,
+              9,
+              2643
+            ],
+            "turns": 0,
+            "pairSha256": "b963ffd5334d4edeef9d24806759257e30a8fcbef8da0ed134e30c31044a525d",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "scope": "fresh-B-only",
+      "columns": 3895,
+      "groups": {
+        "footprint": 3599,
+        "structure": 2962,
+        "road": 5,
+        "paved": 3,
+        "terrainPlacement": 3815,
+        "terrainAndEdits": 3818,
+        "terrainPaving": 3818,
+        "approach": 7,
+        "guard": 45,
+        "observer": 2,
+        "visual": 3
+      },
+      "orderedXzListSha256": "d322696aea704f2860ac77a6afd7290af3bfc9403158aafb92d8f203407a44d8",
+      "otherSameSeedRows": 12,
+      "foreign": 0,
+      "selfOnly": true
+    },
+    {
+      "tag": "WhitegaleA",
+      "owner": "r3:barracks:snow:medium:1",
+      "version": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+      "seed": 9337112,
+      "site": "civ:surface-v1:9337112:2:-3",
+      "origin": [
+        1874,
+        9,
+        -1986
+      ],
+      "dimensions": [
+        58,
+        20,
+        61
+      ],
+      "turns": 0,
+      "pairSha256": "afb11c391d1f0f33c0a05d4179a9725af34e6b31b1c839713df848e5fe61ef0b",
+      "nativeReportSha256": "2f8f462838c83b03bd7d543bbcc6304e1781a56c70705fe42dac877771e58664",
+      "placementSha256": "32ad9e6d577aab818db39bd61981125385b731bb68cd947e6bc10706f52166b7",
+      "pavingSha256": "28c044e928a061592c8281c9e37f34d9210696d9ba9c303dcd7780ab81eaf0d3",
+      "placementContractSha256": "358476081755557bdaff6625bd84ee6c186647646d321229f4a59429db21bcaf",
+      "routeProofSha256": "aab06a5c421a9e300812d8067bef96811e0d96e502fd5c4142b16ab6583bbc2b",
+      "cameraPlanSha256": "a9016c6a88a00b0a01047701ebc731257e5f9b0407582e37e3400574a352b572",
+      "reservationSha256": "63d85fc267c1c67a7de00af1aa89b9c048009cbac723d7a34b281f2c50140847",
+      "activeRowSha256": "bd10efecaf83e999d68d314149e33463196761c7fc48ceacea81d7db8f3bc562",
+      "stock": {
+        "queueRevision": 1455,
+        "snapshotSha256": "e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75",
+        "archiveSha256": "2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18",
+        "geometrySha256": "74c5140834f8b224fcec95f3a0ff8cf1c605ebc73c811c2c1d5f1487919ed1f5",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3:barracks:snow:medium:1",
+            "version": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+            "origin": [
+              1874,
+              9,
+              -1986
+            ],
+            "turns": 0,
+            "pairSha256": "afb11c391d1f0f33c0a05d4179a9725af34e6b31b1c839713df848e5fe61ef0b",
+            "reason": "plot-road",
+            "at": [
+              1874,
+              5,
+              -1969
+            ]
+          },
+          {
+            "owner": "r3:barracks:snow:medium:1",
+            "version": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+            "origin": [
+              1874,
+              9,
+              -1986
+            ],
+            "turns": 0,
+            "pairSha256": "afb11c391d1f0f33c0a05d4179a9725af34e6b31b1c839713df848e5fe61ef0b",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "scope": "retained-A-only",
+      "columns": 3850,
+      "groups": {
+        "footprint": 3538,
+        "structure": 2616,
+        "road": 5,
+        "paved": 3,
+        "terrainPlacement": 3575,
+        "terrainAndEdits": 3578,
+        "terrainPaving": 3578,
+        "approach": 7,
+        "guard": 54,
+        "observer": 2,
+        "visual": 5
+      },
+      "orderedXzListSha256": "9912a89a7c7cbb102c301b87db8b5eb81289571536a44806c34706ddb421cde3",
+      "otherSameSeedRows": 19,
+      "foreign": 0,
+      "selfOnly": true
+    },
+    {
+      "tag": "WhitegaleB",
+      "owner": "r3:barracks:snow:medium:1",
+      "version": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+      "seed": 1417612859,
+      "site": "civ:surface-v1:1417612859:-2:3",
+      "origin": [
+        -1050,
+        7,
+        2647
+      ],
+      "dimensions": [
+        58,
+        20,
+        61
+      ],
+      "turns": 0,
+      "pairSha256": "31621008fb342f02381a91da02dd075448300db7784bc86a30dcebd84ef84493",
+      "nativeReportSha256": "f68261241433d99e1285026c5cb64383174ee6db1e9fe2709da131aa0ac05e65",
+      "placementSha256": "8a58a72702eecbf6f693c7e3b11d2d9ce8d853ec8a81c7bee7324f531e74b94e",
+      "pavingSha256": "b37a4ad8621c871dfd04ca8c09334329b03ed7e338cd26c9f5671a0a0111f6a0",
+      "placementContractSha256": "358476081755557bdaff6625bd84ee6c186647646d321229f4a59429db21bcaf",
+      "routeProofSha256": "aab06a5c421a9e300812d8067bef96811e0d96e502fd5c4142b16ab6583bbc2b",
+      "cameraPlanSha256": "4a448a80ee00904d12f9099e4f6a2b0c66ff293252ba223a15e6dab3d39137ae",
+      "reservationSha256": "ebb2f1593d5c53c1167d6f74cf8f310bf469d282a5ed83066c44077f3d38005d",
+      "activeRowSha256": "78397320ab57a26db61c45e184614d5157e02ea58ac344023f5d80915f36136d",
+      "stock": {
+        "queueRevision": 1455,
+        "snapshotSha256": "e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75",
+        "archiveSha256": "2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18",
+        "geometrySha256": "77ba9fac1296eedd4f77e5dacca441d55857b8c78a9d24187e6f2288c610a9bc",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3:barracks:snow:medium:1",
+            "version": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+            "origin": [
+              -1050,
+              7,
+              2647
+            ],
+            "turns": 0,
+            "pairSha256": "31621008fb342f02381a91da02dd075448300db7784bc86a30dcebd84ef84493",
+            "reason": "plot-road",
+            "at": [
+              -1050,
+              5,
+              2680
+            ]
+          },
+          {
+            "owner": "r3:barracks:snow:medium:1",
+            "version": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+            "origin": [
+              -1050,
+              7,
+              2647
+            ],
+            "turns": 0,
+            "pairSha256": "31621008fb342f02381a91da02dd075448300db7784bc86a30dcebd84ef84493",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "scope": "fresh-B-only",
+      "columns": 3806,
+      "groups": {
+        "footprint": 3538,
+        "structure": 2616,
+        "road": 5,
+        "paved": 3,
+        "terrainPlacement": 3669,
+        "terrainAndEdits": 3672,
+        "terrainPaving": 3672,
+        "approach": 7,
+        "guard": 54,
+        "observer": 2,
+        "visual": 3
+      },
+      "orderedXzListSha256": "616703cf9521d24a8ca287532433c5784d8cfc0febe5202cadb20ebd6767ba17",
+      "otherSameSeedRows": 544,
+      "foreign": 0,
+      "selfOnly": true
+    },
+    {
+      "tag": "OakriverA",
+      "owner": "r3:barracks:temperate:medium:2",
+      "version": "afc3cfd1b6b48832f70e7672d09db71c916995d4ff07bb58ce469d42abd7afb6",
+      "seed": 9337112,
+      "site": "civ:surface-v1:9337112:-1:4",
+      "origin": [
+        -423,
+        8,
+        3543
+      ],
+      "dimensions": [
+        76,
+        20,
+        69
+      ],
+      "turns": 0,
+      "pairSha256": "e8496be69dc63718f13c61117c095df254faeeb7e274bdd64e200789e2eba428",
+      "nativeReportSha256": "462000408ff26fcbbcf8668d231b01754053f5d9f6d03c6f41a0cd0b844f6b4f",
+      "placementSha256": "79f584ce94c97cc2bcaa3efa9c43953b5dad3a97033f554000b641beffcebcb7",
+      "pavingSha256": "50f2cda0f690329c77d3db73a3414812dfe33b9fda9e5e61453e59b51ac4586c",
+      "placementContractSha256": "ca3580619a75fe0b8bf2cf2de8c70a998377d2d99b973990e31eaf6b5a90e176",
+      "routeProofSha256": "cf83bf0b91721d6dfb1a353d2dd8efd572cfdbe25591c3bb608cba088216ff07",
+      "cameraPlanSha256": "61db4fec629d539aaba1b7a71df775265712b1fda87576785bb60c7fcdc44645",
+      "reservationSha256": "6d808b7232768e3ee6737876e27d393af21c5b001de49d06adf5da3151414282",
+      "activeRowSha256": "19a27754efbfcff0443254df3d7fe41d3dd392716737fcb6e07fbc690c54567c",
+      "stock": {
+        "queueRevision": 1455,
+        "snapshotSha256": "e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75",
+        "archiveSha256": "2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18",
+        "geometrySha256": "0b8de66ad6c2070e49572c9ea70ad282f4f9d2c3c22e4b26e7baad700c923e4b",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3:barracks:temperate:medium:2",
+            "version": "afc3cfd1b6b48832f70e7672d09db71c916995d4ff07bb58ce469d42abd7afb6",
+            "origin": [
+              -423,
+              8,
+              3543
+            ],
+            "turns": 0,
+            "pairSha256": "e8496be69dc63718f13c61117c095df254faeeb7e274bdd64e200789e2eba428",
+            "reason": "plot-road",
+            "at": [
+              -423,
+              5,
+              3588
+            ]
+          },
+          {
+            "owner": "r3:barracks:temperate:medium:2",
+            "version": "afc3cfd1b6b48832f70e7672d09db71c916995d4ff07bb58ce469d42abd7afb6",
+            "origin": [
+              -423,
+              8,
+              3543
+            ],
+            "turns": 0,
+            "pairSha256": "e8496be69dc63718f13c61117c095df254faeeb7e274bdd64e200789e2eba428",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "scope": "retained-A-only",
+      "columns": 5683,
+      "groups": {
+        "footprint": 5244,
+        "structure": 3044,
+        "road": 5,
+        "paved": 3,
+        "terrainPlacement": 5107,
+        "terrainAndEdits": 5110,
+        "terrainPaving": 5110,
+        "approach": 7,
+        "guard": 56,
+        "observer": 2,
+        "visual": 5
+      },
+      "orderedXzListSha256": "6c090097f00fd496a912159a5599cfb45daec244b53871777f095acf0d65fffe",
+      "otherSameSeedRows": 19,
+      "foreign": 0,
+      "selfOnly": true
+    },
+    {
+      "tag": "OakriverB",
+      "owner": "r3:barracks:temperate:medium:2",
+      "version": "afc3cfd1b6b48832f70e7672d09db71c916995d4ff07bb58ce469d42abd7afb6",
+      "seed": 9502,
+      "site": "civ:surface-v1:9502:-4:-3",
+      "origin": [
+        -2746,
+        7,
+        -1982
+      ],
+      "dimensions": [
+        76,
+        20,
+        69
+      ],
+      "turns": 0,
+      "pairSha256": "bf117f83634a5b1b3eb14da7a77135ce70aa64a6cbe0b5559481f2aeb31b5560",
+      "nativeReportSha256": "4529cc729f1ffcc56042eb3d8c69c9efdb2fbe3fcc38755d480306672f91cf0f",
+      "placementSha256": "b26143fb8a119d856819b39d8bcb60cf07fd926879abc66c53fe991c2acc9d92",
+      "pavingSha256": "dfb1aa610558b2e5eb5a02baadc17ef9c5cea0c8bb32eb7d7e0e3a1c358f142a",
+      "placementContractSha256": "ca3580619a75fe0b8bf2cf2de8c70a998377d2d99b973990e31eaf6b5a90e176",
+      "routeProofSha256": "cf83bf0b91721d6dfb1a353d2dd8efd572cfdbe25591c3bb608cba088216ff07",
+      "cameraPlanSha256": "f1320d5a83381a004e993948e1dbceb1af0db090e4f7f6310a0af911df5d3ab0",
+      "reservationSha256": "e78669013b82d9d1b2d1face12e8fc0cec349126da57cf02826b6acf78477811",
+      "activeRowSha256": "12e838248220a88647e17f8c1019c10a8c1698c0547d3f8b9bb1e641ca6b1892",
+      "stock": {
+        "queueRevision": 1455,
+        "snapshotSha256": "e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75",
+        "archiveSha256": "2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18",
+        "geometrySha256": "8c4709a3da1c997338debd64751ddfcc39627caff131512d2f05490e1333315b",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3:barracks:temperate:medium:2",
+            "version": "afc3cfd1b6b48832f70e7672d09db71c916995d4ff07bb58ce469d42abd7afb6",
+            "origin": [
+              -2746,
+              7,
+              -1982
+            ],
+            "turns": 0,
+            "pairSha256": "bf117f83634a5b1b3eb14da7a77135ce70aa64a6cbe0b5559481f2aeb31b5560",
+            "reason": "plot-road",
+            "at": [
+              -2746,
+              7,
+              -1982
+            ]
+          },
+          {
+            "owner": "r3:barracks:temperate:medium:2",
+            "version": "afc3cfd1b6b48832f70e7672d09db71c916995d4ff07bb58ce469d42abd7afb6",
+            "origin": [
+              -2746,
+              7,
+              -1982
+            ],
+            "turns": 0,
+            "pairSha256": "bf117f83634a5b1b3eb14da7a77135ce70aa64a6cbe0b5559481f2aeb31b5560",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "scope": "fresh-B-only",
+      "columns": 5442,
+      "groups": {
+        "footprint": 5244,
+        "structure": 3044,
+        "road": 5,
+        "paved": 2,
+        "terrainPlacement": 4443,
+        "terrainAndEdits": 4445,
+        "terrainPaving": 4445,
+        "approach": 7,
+        "guard": 56,
+        "observer": 2,
+        "visual": 4
+      },
+      "orderedXzListSha256": "28a100307fb93d988d6f63524ff83477cfd675fce3e3f82c87ec420b8e3d8ee5",
+      "otherSameSeedRows": 12,
+      "foreign": 0,
+      "selfOnly": true
+    }
+  ],
+  "allSelfOnly": true,
+  "foreign": 0,
+  "grantsPlacementAuthority": false
+}

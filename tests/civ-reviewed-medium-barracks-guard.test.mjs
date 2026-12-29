@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {delimiter,join} from 'node:path';
 import {inspectMediumBarracksProof,verifyReviewedMediumBarracksGuard,
+  verifySandglassRoofSession,verifySandglassRoofCapture,
   verifyMediumBarracksShift,verifyMediumBarracksCapture,verifyMediumBarracksReopen} from '../tools/civilization/reviewed-medium-barracks-guard.mjs';
 
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -151,6 +152,111 @@ for(const dir of dirs) test('independent q1455 archive '+dir,async t=>{
     change(changed);
     assert.throws(()=>verifyMediumBarracksCapture(changed,capture));
   });
+  if(canonicalId===id) {
+    const held='A/proof/view-4.png',site=proof.sites[0];
+    assert.deepEqual(site.historicalImages,[{name:held,sha256:proof.basis.files[held]}]);
+    assert(!site.images.some(x=>x.name===held));
+    const historical=get('A/proof/actual-job-report.json'),aPlan=get('A/proof/observer-plan.json');
+    const r=get('roof/visual.json'),cameras=get('roof/cameras.json');
+    const identity={original:historical,previous:get('A/visual/visual.json'),saved:get('A/current/supplement.json'),
+      owner:get('q1455-review.json').results.find(o=>o.tag==='SandglassA'),cameras,
+      runner:proof.basis.files['roof/runner.mjs'],plan:proof.basis.files['roof/cameras.json']};
+    const north=cameras.findIndex(c=>c.subject==='north'),v=r.views[north];
+    const spec=cameras[north],options={rows:aPlan.rows,owners:aPlan.owners,spec,png:store.get(proof.basis.files['roof/'+v.file])};
+    assert.deepEqual(site.images.filter(im=>im.name.startsWith('roof/')),
+      r.views.map(x=>({name:'roof/'+x.file,sha256:x.imageSha256})));
+    verifySandglassRoofSession(r,identity);
+    verifySandglassRoofCapture(v,options);
+    for(const [name,mutate] of [
+      ['wrong native scope',x=>x.scope.seed++],
+      ['unrelated reserved plot',x=>x.plot.origin[0]++],
+      ['wrong source version',x=>x.sourceVersion=sha('substitute')],
+      ['other saved profile',x=>x.inputFingerprint=sha('foreign')],
+      ['wrong build',x=>x.manifest=sha('other')],
+      ['different survey',x=>x.planRoofSha256=sha('other')],
+      ['altered helper',x=>x.runnerSha256=sha('other')],
+      ['bad post-capture health',x=>x.endHealth.value=0],
+      ['changed archived profile',x=>x.afterFingerprint=sha('changed')],
+      ['unpreserved historic image',x=>x.historicalImageSha256=sha('changed')],
+      ['workday replay',x=>x.workdayReplayed=true],
+      ['Settings Save replay',x=>x.saveInvoked=true],
+      ['different saved bytes',x=>x.afterDay=x.day+' '],
+      ['online navigation',x=>x.documents[0].fromServiceWorker=false],
+      ['stale profile history',x=>x.history=sha('other')],
+      ['altered owner',x=>x.owner.site='another']
+    ])await t.test('roof custody refuses '+name,()=>{
+      const changed=structuredClone(r);mutate(changed);
+      assert.throws(()=>verifySandglassRoofSession(changed,identity));
+    });
+    for(const [name,mutate] of [
+      ['wrong roof cluster',x=>x.subject='west'],
+      ['missing shot bracket',x=>delete x.before.witness],
+      ['fewer than four samples',x=>x.samples.pop()],
+      ['discontinuous sequence',x=>x.samples[2].frame.frame++],
+      ['stale owner frames',x=>x.priorFrame=x.samples[0].frame.frame],
+      ['airborne observer',x=>x.samples[2].frame.pose.onGround=false],
+      ['wrong drop',x=>x.drop[1]++],
+      ['undrawn upper spur',x=>{const f=x.samples[1].frame;f.drawn=f.drawn.filter(k=>k!=='sky:-70,65,0');}],
+      ['undrawn supporting roof',x=>{const f=x.before.witness;f.drawn=f.drawn.filter(k=>k!=='-70,65');}],
+      ['pending supporting owner',x=>x.after.witness.pending.push('-70,65')],
+      ['changed PNG',(_,c)=>c.png[c.png.length-1]^=1]
+    ])await t.test('strict roof capture refuses '+name,()=>{
+      const changed=structuredClone(v),c={...options,png:Buffer.from(options.png)};
+      mutate(changed,c);
+      assert.throws(()=>verifySandglassRoofCapture(changed,c));
+    });
+    // A camera-selection gap can pass the original multi-view union.
+    // Recompute every affected witness so this rejection exercises the
+    // stricter all-visible rule, independent of receipt or PNG hashes.
+    await t.test('ineligible visible owner cannot hide behind a smaller matching plan',async()=>{
+      const {visualFrameHandoff}=await import('./helpers/civ-prestige-visual-handoff.mjs');
+      const x=structuredClone(v),trim=k=>k!==missing;
+      const missing=x.countable.find(k=>!spec.hotspot.includes(k));
+      assert(missing);
+      x.countable=x.countable.filter(trim);
+      x.stable=x.stable.filter(trim);
+      for(const f of [...x.samples.map(s=>s.frame),x.before.witness,x.after.witness])
+        for(const list of ['wanted','resident','pending','drawn'])f[list]=f[list].filter(trim);
+      for(const s of x.samples)s.witness=visualFrameHandoff(aPlan.rows,s.frame,x);
+      x.frame=x.samples.at(-1).frame;
+      x.witness=x.samples.at(-1).witness;
+      assert.deepEqual(x.witness.ineligible,[missing]);
+      const partial={...options,spec:{...spec,countable:x.countable}};
+      verifyMediumBarracksCapture(x,{...partial,broad:false});
+      assert.throws(()=>verifySandglassRoofCapture(x,partial),/Every visible source owner/);
+    });
+    await t.test('west roof also requires both owner layers',()=>{
+      const i=cameras.findIndex(c=>c.subject==='west'),west=r.views[i];
+      const c={...options,spec:cameras[i],png:store.get(proof.basis.files['roof/'+west.file])};
+      verifySandglassRoofCapture(west,c);
+      for(const key of ['-71,66','sky:-71,66,0']) {
+        const changed=structuredClone(west),bracket=changed.after.witness;
+        bracket.drawn=bracket.drawn.filter(k=>k!==key);
+        assert.throws(()=>verifySandglassRoofCapture(changed,c));
+      }
+    });
+    await t.test('a cropped seat cannot replace the supporting roof',()=>{
+      const replacement=historical.views.find(x=>x.file==='view-4.png');
+      assert.throws(()=>verifySandglassRoofCapture(replacement,{...options,png:store.get(proof.basis.files[held])}));
+    });
+    for(const [name,change] of [
+      ['original q1455 basis without roof',files=>{for(const p of Object.keys(files))if(p.startsWith('roof/'))delete files[p];}],
+      ['historical PNG in roof slot',files=>files['roof/'+v.file]=files[held]],
+      ['altered current witness',files=>files['roof/visual.json']=files['A/visual/visual.json']]
+    ])await t.test('sealed Sandglass list refuses '+name,async()=>{
+      const basis=structuredClone(proof.basis),changed=structuredClone(input);
+      change(basis.files);
+      changed.prefab.evidence.structure.artifactSha256=put(jsonBytes(basis));
+      await assert.rejects(verify(changed),/Missing or altered Sandglass A roof evidence/);
+    });
+    await t.test('direct review must include the new image independently',async()=>{
+      const changed=structuredClone(input),stale=structuredClone(fixture);
+      stale.sites[0].images=stale.sites[0].images.filter(im=>!im.name.startsWith('roof/'));
+      stale.sites[0].images.push({...site.historicalImages[0],accepted:true});
+      changed.prefab.evidence.visual.artifactSha256=put(jsonBytes(stale));
+      await assert.rejects(verify(changed));
+    });
+  }
   // Even a recomputed prefab reference cannot replace the byte-exact map.
   for(const [label,path,change] of [
     ['prior owner review','q1455-review.json',x=>x.queueRevision--],
