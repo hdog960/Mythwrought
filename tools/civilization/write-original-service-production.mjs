@@ -27,6 +27,7 @@ const forestFiberBarnId='r1:farm-barn:enchanted-forest:large:001';
 const fernharvestId='r1:farm-barn:enchanted-forest:large:003',approvedFernharvestRows=new WeakSet();
 const approvedForestFiberBarnRows=new WeakSet();
 const winterbrookHoarhollowId='r3a:mining-workshop:snow:small:2',approvedWinterbrookHoarhollowRows=new WeakSet();
+const reviewedTemperateCarpenterId='r3a:carpenter:temperate:small:1',approvedTemperateCarpenterRows=new WeakSet();
 const pinewickGlazesteadId='r3a:carpenter:snow:small:1',approvedPinewickGlazesteadRows=new WeakSet();
 const glimmerrootId='r1:farm-barn:enchanted-forest:large:002',approvedGlimmerrootRows=new WeakSet();
 const reviewedSeedSortingIds=new Set(['r1:greenhouse:enchanted-forest:large:003','r1:greenhouse:desert:large:003','r1:greenhouse:temperate:large:004','r1:greenhouse:mountain:large:003','r1:greenhouse:mountain:medium:002']);
@@ -165,6 +166,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedMosswhorlRows.has(entry),'Mosswhorl requires typed actual two-site seed sorting and exterior review');
   for(const entry of entries)if(entry.canonicalId===glimmerrootId&&!candidateOnly)
     assert.ok(approvedGlimmerrootRows.has(entry),'Glimmerroot requires typed actual two-site inventory inspection and exterior review');
+  for(const entry of entries)if(entry.canonicalId===reviewedTemperateCarpenterId&&entry.sourceVersion==='ae8186ffbac8ca4a0e4f80fd2420af93b81bd8d362f97eb37a4e1cde1234a296'&&!candidateOnly)
+    assert.ok(approvedTemperateCarpenterRows.has(entry),'Temperate carpenter needs exact two-site actual typed role and both warm/cold visual review');
   for(const entry of entries)if(entry.canonicalId===pinewickGlazesteadId&&!candidateOnly)
     assert.ok(approvedPinewickGlazesteadRows.has(entry),'Pinewick/Glazestead requires exact typed two-site carpenter paid role and retained exterior review');
   for(const entry of entries)if(entry.canonicalId===winterbrookHoarhollowId&&!candidateOnly)
@@ -663,6 +666,11 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
         const pins=await verifyReviewedWinterbrookHoarhollow({entry,prefab,sites,artifacts:review.reviewedWinterbrookHoarhollowArtifacts,readArtifact:review.readStaffedArtifact});
         recordRole(row,pins);approvedWinterbrookHoarhollowRows.add(row);
       }
+    if(entry.canonicalId===reviewedTemperateCarpenterId&&entry.sourceVersion==='ae8186ffbac8ca4a0e4f80fd2420af93b81bd8d362f97eb37a4e1cde1234a296'){
+      assert(!result.alphaSingleSitePolicySha256&&sites.length===2&&!materialCohortSites.length);
+      const {verifyReviewedTemperateCarpenter}=await import('./reviewed-temperate-carpenter-direct.mjs');
+      const pins=await verifyReviewedTemperateCarpenter({entry,sites,artifacts:review.reviewedTemperateCarpenterArtifacts,readArtifact:review.readStaffedArtifact});recordRole(row,pins);approvedTemperateCarpenterRows.add(row);row.functional='sha256:'+sites[0].evidence.gameplay.artifactSha256+'#'+entry.canonicalId;
+    }
     if(entry.role==='healer'&&entry.canonicalId!==gardenCourtId){
       const {verifyReviewedVillageHealer}=await import('./reviewed-village-healer-job.mjs');
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);

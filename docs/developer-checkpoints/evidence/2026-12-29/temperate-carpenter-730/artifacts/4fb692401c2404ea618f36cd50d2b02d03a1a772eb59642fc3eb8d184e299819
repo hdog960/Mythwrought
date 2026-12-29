@@ -1,0 +1,83 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:carpenter:temperate:small:1",
+  "version": "72d2b450c6c2d3950b9a6b5b281d4e006375991af72115470aeb4ae3c1cfcd7a",
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:17666723:-3:3:r3a-carpenter-temperate-small-1:carpenter",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m1-workshop-exemplars.mjs",
+    "blob": "e762e0f67478fee0827e6ac18a237326b4cc2656"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "6348f30db217d8e279523c6e516ca27c316be309334743b48ad973464d32072b",
+  "scope": {
+    "site": "civ:surface-v1:17666723:-3:3",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -1950,
+    11,
+    2597
+  ],
+  "settlement": "Cloverstead",
+  "fixtures": [
+    {
+      "at": [
+        4,
+        2,
+        5
+      ],
+      "asset": "pack2:015",
+      "orientation": 0,
+      "numericId": 61,
+      "pack2": true,
+      "point": [
+        -1946,
+        13,
+        2602
+      ]
+    },
+    {
+      "at": [
+        15,
+        2,
+        7
+      ],
+      "asset": "pack2:013",
+      "orientation": 0,
+      "numericId": 59,
+      "pack2": true,
+      "point": [
+        -1935,
+        13,
+        2604
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:carpenter:temperate:small:1",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1,
+      "recipeId": "artifice:recipe:splitwood-slat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "2948c9f4a6b76c1af5773a131d2fe7d71c06fb59e4debb6cb68e5ff15978d854",
+  "nativeSha256": "f75873b665284bf84ae7cbe6264f4f04d2b2cc46bae3272b72d0bcd454d07530",
+  "nativePairSha256": "cbbcd813b94ea56a376d408d44158fd359593a961236836cb7c620dae523f8c2",
+  "manifestSha256": "7d5d7c6313fb069820e2e94eb1e416ece80859dc615273b2cdbd17d7999fcc3f"
+}

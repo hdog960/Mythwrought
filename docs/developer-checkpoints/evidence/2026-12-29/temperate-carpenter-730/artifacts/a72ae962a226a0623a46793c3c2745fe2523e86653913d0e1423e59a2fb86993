@@ -1,0 +1,936 @@
+{
+  "schema": "mythwrought.material-workshop-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:27194:-20:-6",
+    "seed": 27194,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:carpenter:temperate:small:1",
+    "sourceVersion": "ae8186ffbac8ca4a0e4f80fd2420af93b81bd8d362f97eb37a4e1cde1234a296",
+    "origin": [
+      -15040,
+      8,
+      -4160
+    ],
+    "turns": 0
+  },
+  "name": "Willowfield",
+  "expected": [
+    "c6a9c888387793b365a0cbda55d509d7506df4e19ba73e89359d85ab81dcffff",
+    "28bcf4b89bd3ffaa64864e65e8281238716059792b0797e3efd8c32aa4f0f111"
+  ],
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:27194:-20:-6:r3a-carpenter-temperate-small-1:carpenter",
+  "displayName": "Carpenter",
+  "fixtures": [
+    {
+      "at": [
+        4,
+        2,
+        5
+      ],
+      "asset": "pack2:015",
+      "orientation": 0,
+      "numericId": 61,
+      "pack2": true,
+      "point": [
+        -15036,
+        10,
+        -4155
+      ]
+    },
+    {
+      "at": [
+        15,
+        2,
+        7
+      ],
+      "asset": "pack2:013",
+      "orientation": 0,
+      "numericId": 59,
+      "pack2": true,
+      "point": [
+        -15025,
+        10,
+        -4153
+      ]
+    }
+  ],
+  "supply": {
+    "canonicalId": "r3a:carpenter:temperate:small:1",
+    "itemId": "artifice:material:splitwood-slat",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:splitwood-slat",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:splitwood-slat",
+          "quantity": 1
+        }
+      ],
+      "durationTicks": 9,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "capacity": 8,
+    "foundingLots": 8
+  },
+  "pairSha256": "e9eb04f9995fd12a4bffea4e2c09c0df16eb7d365781c04604aa9251a333ad90",
+  "nativeSha256": "a5b5e3ea33903056e88f2c050460c1ed19e2971ff701e32d03d4e049268eaa11",
+  "manifestSha256": "3849e9b3af03b4d83b2316b1fb54f13129550fbe7804a2128b2fa6a36110888b",
+  "runnerSha256": "300e2d49ce8ba004fc380e76277d1648277e666d61fe97b0636ea0fb9c36b034",
+  "browser": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "node": "v26.15.0",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": true,
+  "steps": [
+    {
+      "message": "Installed exact workshop, road and owner banks with no prior deliveries or trades",
+      "seconds": 26.8
+    },
+    {
+      "message": "Captured full exact exterior in the original warm role session",
+      "seconds": 32.7
+    },
+    {
+      "message": "Captured the mounted workshop from natural ground",
+      "seconds": 33.9
+    },
+    {
+      "message": "Customer walked the last steps to the service cell",
+      "seconds": 35.1
+    },
+    {
+      "message": "The registered worker completed a material workday and staffed the counter",
+      "seconds": 56.3
+    },
+    {
+      "message": "Confirmed the stock purchase and sale",
+      "seconds": 59.1
+    },
+    {
+      "message": "Settings Save verified and origin stopped",
+      "seconds": 63.5
+    },
+    {
+      "message": "Offline browser restored the saved workday, stock, placement and paving",
+      "seconds": 75.8
+    },
+    {
+      "message": "A fresh offline browser recovered the same worker, workday, stock, paid ledger and owners",
+      "seconds": 84.5
+    }
+  ],
+  "errors": [],
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Splitwood Slat\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "0ef310fb-dc58-4eda-a801-90f9c760bf20",
+        "quoteId": "0ef310fb-dc58-4eda-a801-90f9c760bf20",
+        "merchantId": "r3a:carpenter:temperate:small:1",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:27194:-20:-6:r3a-carpenter-temperate-small-1:carpenter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-splitwood-slats",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -15025.500922607816,
+            10,
+            -4152.587434151825
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "merchantAccount": {
+        "wallet": 880,
+        "funds": 1120,
+        "stock": 0,
+        "revision": 2,
+        "lastSupplyCycle": 1
+      },
+      "stock": {
+        "artifice:material:splitwood-slat": 1
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nSell Splitwood Slat\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "03f0ba67-c5c7-4273-a804-8caad4e1beaf",
+        "quoteId": "03f0ba67-c5c7-4273-a804-8caad4e1beaf",
+        "merchantId": "r3a:carpenter:temperate:small:1",
+        "itemId": "artifice:material:splitwood-slat",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:27194:-20:-6:r3a-carpenter-temperate-small-1:carpenter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-splitwood-slats",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -15025.500922607816,
+            10,
+            -4152.587434151825
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "merchantAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "stock": {}
+    }
+  ],
+  "shellAttempts": [
+    {
+      "profileId": "mw-pqaIH6",
+      "shellRequests": 2194,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261229-alpha-sandglass-envelope-729",
+      "verified": 2195,
+      "elapsedMs": 5800
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:65440",
+    "profileAbsentMs": 1798587046720,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798587047212,
+        "requests": [
+          {
+            "requestId": "FA23272B95EFC8B8C360BD73E199912B",
+            "method": "GET",
+            "url": "http://127.0.0.1:65440/preboot",
+            "ms": 1798587047222
+          },
+          {
+            "requestId": "C39B6C73A9F6B7AF3D8555AEC5575EE6",
+            "method": "GET",
+            "url": "http://127.0.0.1:65440/?alpha-preview",
+            "ms": 1798587061301
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "FA23272B95EFC8B8C360BD73E199912B",
+            "url": "http://127.0.0.1:65440/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798587047288
+          },
+          {
+            "requestId": "C39B6C73A9F6B7AF3D8555AEC5575EE6",
+            "url": "http://127.0.0.1:65440/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798587061304
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:65440/preboot",
+            "ms": 1798587047291
+          },
+          {
+            "url": "http://127.0.0.1:65440/?alpha-preview",
+            "ms": 1798587061308
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:65440/preboot",
+            "ms": 1798587047215
+          },
+          {
+            "url": "http://127.0.0.1:65440/?alpha-preview",
+            "ms": 1798587061294
+          }
+        ],
+        "closedMs": 1798587110223,
+        "sessions": [
+          {
+            "name": "Session_13443060649530641",
+            "bytes": 16061,
+            "sha256": "6eac1bcc9a9ae2a2638c9963c280720dcca461066476f23c0a3d4087e19691b8",
+            "createdMs": 1798587049530.238,
+            "modifiedMs": 1798587107902.1528,
+            "visits": [
+              "http://127.0.0.1:65440/preboot",
+              "http://127.0.0.1:65440/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798587110657,
+        "requests": [
+          {
+            "requestId": "1C47DA50734392F05A79EF897080E8E6",
+            "method": "GET",
+            "url": "http://127.0.0.1:65440/?alpha-preview",
+            "ms": 1798587110669
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "1C47DA50734392F05A79EF897080E8E6",
+            "url": "http://127.0.0.1:65440/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798587110695
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:65440/?alpha-preview",
+            "ms": 1798587110698
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:65440/?alpha-preview",
+            "ms": 1798587110662
+          }
+        ],
+        "closedMs": 1798587131166,
+        "sessions": [
+          {
+            "name": "Session_13443060649530641",
+            "bytes": 16061,
+            "sha256": "6eac1bcc9a9ae2a2638c9963c280720dcca461066476f23c0a3d4087e19691b8",
+            "createdMs": 1798587049530.238,
+            "modifiedMs": 1798587107902.1528,
+            "visits": [
+              "http://127.0.0.1:65440/preboot",
+              "http://127.0.0.1:65440/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13443060712996284",
+            "bytes": 15211,
+            "sha256": "94b72fd6b12dda0bb3ec5b679761772044005b17d33ff96c9219057ee70cb00e",
+            "createdMs": 1798587112995.8875,
+            "modifiedMs": 1798587129017.1616,
+            "visits": [
+              "http://127.0.0.1:65440/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "7a83b450fdeb6bd2ee678e383eacb923b6a0aa376c9b29082004b6e6bdc537a2"
+      }
+    ]
+  },
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27194:-20:-6",
+      "seed": 27194,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "c6a9c888387793b365a0cbda55d509d7506df4e19ba73e89359d85ab81dcffff",
+      "pavedStageSha256": "28bcf4b89bd3ffaa64864e65e8281238716059792b0797e3efd8c32aa4f0f111"
+    },
+    {
+      "phase": "cold",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27194:-20:-6",
+      "seed": 27194,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "c6a9c888387793b365a0cbda55d509d7506df4e19ba73e89359d85ab81dcffff",
+      "pavedStageSha256": "28bcf4b89bd3ffaa64864e65e8281238716059792b0797e3efd8c32aa4f0f111"
+    }
+  ],
+  "preset": "economy",
+  "healthChecks": [
+    {
+      "phase": "warm-before-visual",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 9,
+        "yaw": 3.141592653589793,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "warm-after-visual",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 3.13970000000001,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -15051.5,
+        "z": -4143.5,
+        "feet": 6.00099625,
+        "yaw": 1.8429422173260839,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "warm-after-save",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 20.262900000000013,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -15025.5,
+        "z": -4151.46506096654,
+        "feet": 9.999990052316285,
+        "yaw": 3.141592653589793,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "cold-before-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.016600000000000364,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 9,
+        "yaw": 3.141592653589793,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "cold-before-visual",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.9901000000000009,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -15025.5,
+        "z": -4151.5,
+        "feet": 10.001535642,
+        "yaw": -3.1407442274175317,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "cold-after-visual",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 3.3313999999999933,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -15051.5,
+        "z": -4143.5,
+        "feet": 6.00099625,
+        "yaw": 1.8429422173260839,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    }
+  ],
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "c6a9c888387793b365a0cbda55d509d7506df4e19ba73e89359d85ab81dcffff",
+      "pavedStageSha256": "28bcf4b89bd3ffaa64864e65e8281238716059792b0797e3efd8c32aa4f0f111",
+      "plots": [
+        {
+          "canonicalId": "r3a:carpenter:temperate:small:1",
+          "sourceVersion": "ae8186ffbac8ca4a0e4f80fd2420af93b81bd8d362f97eb37a4e1cde1234a296",
+          "origin": [
+            -15040,
+            8,
+            -4160
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "e221d03c4d49f9a57573ac1038b4423014e6dbad4738da7c752d253e7b0327d7",
+      "profile": "094c5bd49f2c70e93f0d26f649cb840d294f4d6f4c1bf02ae2856d90d9009deb",
+      "pack2": "3edfc83fcb71f35c3a4dcf1d572b09ad0364208b5cacfae0eead2a8a95621121",
+      "manual14": "560251e27c390bbc4368a8514104260777f9418433e42f65f05ea79db48005f0",
+      "pack5": "195f66e37cc6e64fc2520984086bda4208958c9a4f05eec17fab7c5fa59cc159",
+      "pack3": "42381d29a5d8dfaffbedd403982467bcc79f5aa29a3cc1b89a761a7605e820a4"
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ]
+  },
+  "sourceVisualReportSha256": "127f6677401663206b0ab8f5e57ab17a93d52b74047d39e371802d02ca354507",
+  "frontage": {
+    "point": [
+      -15031,
+      7,
+      -4127
+    ],
+    "target": [
+      -15030,
+      12.5,
+      -4139.5
+    ],
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-939,-259",
+        "-939,-260",
+        "-940,-259",
+        "-940,-260"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 173
+    },
+    "consecutive": 4,
+    "sha256": "039702a8c5111bebc94cd6cc0b4e0365821166fd1a0ad7d7cd0f7e94fde0c51c"
+  },
+  "customerWalk": {
+    "initialization": "separate grounded start beside public station",
+    "completed": [
+      {
+        "point": [
+          -15025.5,
+          10,
+          -4149.5
+        ],
+        "reached": {
+          "x": -15025.5,
+          "z": -4149.5,
+          "feet": 9.999990052316285,
+          "yaw": 2.9516043656710775,
+          "seed": 27194,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -15025.5,
+          10,
+          -4150.5
+        ],
+        "reached": {
+          "x": -15025.5,
+          "z": -4150.378249127137,
+          "feet": 9.999990052316285,
+          "yaw": 3.141592653589793,
+          "seed": 27194,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -15025.5,
+          10,
+          -4151.5
+        ],
+        "reached": {
+          "x": -15025.5,
+          "z": -4151.460148443119,
+          "feet": 9.999990052316285,
+          "yaw": 3.141592653589793,
+          "seed": 27194,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "walkedIn": 3,
+  "warm": {
+    "serving": {
+      "p": {
+        "x": -15025.5,
+        "z": -4151.46506096654,
+        "feet": 9.999990052316285,
+        "yaw": 3.141592653589793,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27194:-20:-6:r3a-carpenter-temperate-small-1:carpenter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-splitwood-slats",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            -15025.500922607816,
+            10,
+            -4152.587434151825
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "history": [
+        {
+          "w": {
+            "id": "civ:surface-v1:27194:-20:-6:r3a-carpenter-temperate-small-1:carpenter",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "prepare-splitwood-slats",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-kze-1",
+              "position": [
+                -15025.500764063969,
+                10,
+                -4152.586891728562
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 20517.599999964237
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27194:-20:-6:r3a-carpenter-temperate-small-1:carpenter",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-material-stock",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-kze-1",
+              "position": [
+                -15025.500610097866,
+                10,
+                -4152.770891664144
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 24232.299999952316
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27194:-20:-6:r3a-carpenter-temperate-small-1:carpenter",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "collect-material",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-kze-1",
+              "position": [
+                -15034.403869899028,
+                10,
+                -4154.499999999947
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 30207.099999964237
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27194:-20:-6:r3a-carpenter-temperate-small-1:carpenter",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "carry-material-to-bench",
+            "restored": false,
+            "completedCycles": 1,
+            "actor": {
+              "id": "mob-kze-1",
+              "position": [
+                -15034.342536565695,
+                10,
+                -4154.499999999951
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 35126.59999996424
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27194:-20:-6:r3a-carpenter-temperate-small-1:carpenter",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "prepare-splitwood-slats",
+            "restored": false,
+            "completedCycles": 1,
+            "actor": {
+              "id": "mob-kze-1",
+              "position": [
+                -15025.500922607816,
+                10,
+                -4152.587434151825
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": true,
+          "ms": 41030.09999996424
+        }
+      ]
+    },
+    "startedMs": 1798587047212,
+    "closedMs": 1798587110223
+  },
+  "workerSha256": "f1df8539ad79065533f0feaf656b5394aaf2947d003a994434f2085142ba9b31",
+  "quoteSha256": "0a2c18de06f812f1447e9d7a14b314c6570a9744d8c7e18a6672188af8bfb16a",
+  "tradeSha256": "34dc52209a2694eadd05540ea6ca8e26eee60eb5ea41ee3c51d161ca8bd71b15",
+  "settingsSave": "World edits verified and saved",
+  "saveSha256": "d35f29b6397aca1b59a2a4a3ef7ab47e516d5b3d7d1cfe5f39b90c53638a550d",
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:carpenter:temperate:small:1",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1,
+      "recipeId": "artifice:recipe:splitwood-slat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 1,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "inventory": {},
+  "saved": {
+    "ledgerSha256": "67173796c02f09ea9a91ec53dc7eeee0f2b723a1bbf45da44c9b5b945217b853",
+    "workdaySha256": "8dc5b8a3288b6e423372b76b1ecdb71026c1fb3aa3f8c715aa4a4541f04bd53a",
+    "cycle": 1,
+    "ownership": [
+      "c6a9c888387793b365a0cbda55d509d7506df4e19ba73e89359d85ab81dcffff",
+      "28bcf4b89bd3ffaa64864e65e8281238716059792b0797e3efd8c32aa4f0f111"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldOwners": {
+    "receipt": {
+      "placementSha256": "c6a9c888387793b365a0cbda55d509d7506df4e19ba73e89359d85ab81dcffff",
+      "pavedStageSha256": "28bcf4b89bd3ffaa64864e65e8281238716059792b0797e3efd8c32aa4f0f111",
+      "plots": [
+        {
+          "canonicalId": "r3a:carpenter:temperate:small:1",
+          "sourceVersion": "ae8186ffbac8ca4a0e4f80fd2420af93b81bd8d362f97eb37a4e1cde1234a296",
+          "origin": [
+            -15040,
+            8,
+            -4160
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "e221d03c4d49f9a57573ac1038b4423014e6dbad4738da7c752d253e7b0327d7",
+      "profile": "094c5bd49f2c70e93f0d26f649cb840d294f4d6f4c1bf02ae2856d90d9009deb",
+      "pack2": "3edfc83fcb71f35c3a4dcf1d572b09ad0364208b5cacfae0eead2a8a95621121",
+      "manual14": "560251e27c390bbc4368a8514104260777f9418433e42f65f05ea79db48005f0",
+      "pack5": "195f66e37cc6e64fc2520984086bda4208958c9a4f05eec17fab7c5fa59cc159",
+      "pack3": "42381d29a5d8dfaffbedd403982467bcc79f5aa29a3cc1b89a761a7605e820a4"
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ]
+  },
+  "coldWorkerSha256": "6e37347fdd85e16aa0340835360eafc2ab81df39421d2f18f6d490cd5fd3d468",
+  "cold": {
+    "restored": {
+      "id": "civ:surface-v1:27194:-20:-6:r3a-carpenter-temperate-small-1:carpenter",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "prepare-splitwood-slats",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-kze-2",
+        "position": [
+          -15025.500922607816,
+          10,
+          -4152.587434151825
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": -15025.5,
+      "z": -4151.5,
+      "feet": 10.001535642,
+      "yaw": 3.141592653589793,
+      "seed": 27194,
+      "creative": false,
+      "onGround": true
+    },
+    "observation": {
+      "w": {
+        "id": "civ:surface-v1:27194:-20:-6:r3a-carpenter-temperate-small-1:carpenter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-splitwood-slats",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-kze-2",
+          "position": [
+            -15025.500922607816,
+            10,
+            -4152.587434151825
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "p": {
+        "x": -15025.5,
+        "z": -4151.5,
+        "feet": 10.001535642,
+        "yaw": 3.141592653589793,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "phase": "reopened",
+      "tradeAvailable": true
+    },
+    "fromServiceWorker": true,
+    "exactLedger": true,
+    "exactWorkday": true,
+    "glError": 0,
+    "contextLost": false,
+    "startedMs": 1798587110657
+  },
+  "coldSourceVisualReportSha256": "cc3711746f30118b8c70525b18e604cf5def918ba8287cf0b62dece7e629f1f5",
+  "jobReady": true,
+  "wallSeconds": 84.46
+}

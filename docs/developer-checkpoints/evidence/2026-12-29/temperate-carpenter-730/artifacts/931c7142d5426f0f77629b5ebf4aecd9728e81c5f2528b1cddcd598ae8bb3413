@@ -1,0 +1,70 @@
+{
+  "schema": "mythwrought.carpenter-exact-closed-workday.v1",
+  "authority": false,
+  "roleReportSha256": "6a8b245acdf147247cc80e945776ae82adcb2f6f7a10c74180e39d33179481fb",
+  "saved": {
+    "raw": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:27379:20:27:r3a-carpenter-temperate-small-1:carpenter\\\",\\\"placement\\\":\\\"85af51cbf0d1f09d000898dd130f521de4393a8dbfa7b7b230e5f5b351beadf5\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":10,\\\"wait\\\":3.8333333333333295,\\\"position\\\":[15730.499077392184,12,21109.41256584817],\\\"completedCycles\\\":1}}\",\"checksum\":\"f967d4d8\"}",
+    "sha256": "9ab405dde34475b263da78f553f26398db1c46c0de72e5e01813725370c59527",
+    "wait": 3.8333333333333295
+  },
+  "closure": {
+    "original": {
+      "raw": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:27379:20:27:r3a-carpenter-temperate-small-1:carpenter\\\",\\\"placement\\\":\\\"85af51cbf0d1f09d000898dd130f521de4393a8dbfa7b7b230e5f5b351beadf5\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":9,\\\"wait\\\":0,\\\"position\\\":[15723.409040213628,12,21107.500000004642],\\\"completedCycles\\\":1}}\",\"checksum\":\"ece836d2\"}",
+      "sha256": "6a115fe5b1d78f25719e23537b3ebd093f33789080bf3f588d9a4cc5c359694a",
+      "wait": 0,
+      "delta": -3.8333333333333295,
+      "version": 35,
+      "files": [
+        {
+          "n": "000005.ldb",
+          "sha": "77579d2d7a8639744b68b90c6728a79231922782e93381a6516277f18fc33e7f"
+        },
+        {
+          "n": "000007.ldb",
+          "sha": "54188434dee606912be9cdb147b6f745f5237264d7bcc456c621fdbfa24c6c54"
+        },
+        {
+          "n": "000008.log",
+          "sha": "c233addf440602fdbaf0ab8ddbb79ec5acc0aa885f70eca975f55c18effd0526"
+        },
+        {
+          "n": "CURRENT",
+          "sha": "4166bf17b2da789b0d0cc5c74203041d98005f5d4ef88c27e8281e00148cd611"
+        },
+        {
+          "n": "MANIFEST-000006",
+          "sha": "6b7987af1c4e8d3ea07310d0a324cc0c7fb38ff9250c40a1593ea33dccf4f7a9"
+        }
+      ]
+    },
+    "clone": {
+      "raw": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:27379:20:27:r3a-carpenter-temperate-small-1:carpenter\\\",\\\"placement\\\":\\\"85af51cbf0d1f09d000898dd130f521de4393a8dbfa7b7b230e5f5b351beadf5\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":9,\\\"wait\\\":0,\\\"position\\\":[15723.409040213628,12,21107.500000004642],\\\"completedCycles\\\":1}}\",\"checksum\":\"ece836d2\"}",
+      "sha256": "6a115fe5b1d78f25719e23537b3ebd093f33789080bf3f588d9a4cc5c359694a",
+      "wait": 0,
+      "delta": -3.8333333333333295,
+      "version": 35,
+      "files": [
+        {
+          "n": "000005.ldb",
+          "sha": "77579d2d7a8639744b68b90c6728a79231922782e93381a6516277f18fc33e7f"
+        },
+        {
+          "n": "000007.ldb",
+          "sha": "54188434dee606912be9cdb147b6f745f5237264d7bcc456c621fdbfa24c6c54"
+        },
+        {
+          "n": "000008.log",
+          "sha": "c233addf440602fdbaf0ab8ddbb79ec5acc0aa885f70eca975f55c18effd0526"
+        },
+        {
+          "n": "CURRENT",
+          "sha": "4166bf17b2da789b0d0cc5c74203041d98005f5d4ef88c27e8281e00148cd611"
+        },
+        {
+          "n": "MANIFEST-000006",
+          "sha": "6b7987af1c4e8d3ea07310d0a324cc0c7fb38ff9250c40a1593ea33dccf4f7a9"
+        }
+      ]
+    }
+  }
+}

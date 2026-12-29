@@ -1,0 +1,82 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:carpenter:temperate:small:1",
+  "version": "ae8186ffbac8ca4a0e4f80fd2420af93b81bd8d362f97eb37a4e1cde1234a296",
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:27194:-20:-6:r3a-carpenter-temperate-small-1:carpenter",
+  "source": {
+    "path": "docs/developer-checkpoints/evidence/2026-12-29/scout-workshops-320/r3a-carpenter-temperate-small-1/repaired-source.json"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "cde6ca6104c2a05a1f79fd368979c55b0a483ea97c09d9655a79fb38dcac9396",
+  "scope": {
+    "site": "civ:surface-v1:27194:-20:-6",
+    "seed": 27194,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -15040,
+    8,
+    -4160
+  ],
+  "settlement": "Willowfield",
+  "fixtures": [
+    {
+      "at": [
+        4,
+        2,
+        5
+      ],
+      "asset": "pack2:015",
+      "orientation": 0,
+      "numericId": 61,
+      "pack2": true,
+      "point": [
+        -15036,
+        10,
+        -4155
+      ]
+    },
+    {
+      "at": [
+        15,
+        2,
+        7
+      ],
+      "asset": "pack2:013",
+      "orientation": 0,
+      "numericId": 59,
+      "pack2": true,
+      "point": [
+        -15025,
+        10,
+        -4153
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:carpenter:temperate:small:1",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1,
+      "recipeId": "artifice:recipe:splitwood-slat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "a72ae962a226a0623a46793c3c2745fe2523e86653913d0e1423e59a2fb86993",
+  "nativeSha256": "a5b5e3ea33903056e88f2c050460c1ed19e2971ff701e32d03d4e049268eaa11",
+  "nativePairSha256": "e9eb04f9995fd12a4bffea4e2c09c0df16eb7d365781c04604aa9251a333ad90",
+  "manifestSha256": "3849e9b3af03b4d83b2316b1fb54f13129550fbe7804a2128b2fa6a36110888b"
+}
