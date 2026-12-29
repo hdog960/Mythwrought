@@ -1,3 +1,4 @@
+import {reviewedSunfenColdImage} from './sunfen-cold-supplement.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {seedSortingFor} from '../../src/civilization/original-seed-sorting.mjs';
@@ -343,6 +344,13 @@ export async function inspectSeedSortingEvidence({entry,site,artifacts,readArtif
   const context=await checkSite(entry,role,site.scope,reservation,site,read);
   const visual=await checkExterior(bp,site,context,read,reservation.head,entry);
   const functional=Object.entries(context.r.screenshots).map(([file,sha256])=>({site:site.label,file,sha256}));
+  // Keep the rejected cold PNG in the original evidence. Only the image
+  // presented for signed direct review changes, after both bindings verify.
+  if(entry.canonicalId==='r1:greenhouse:temperate:large:004'){
+    const i=functional.findIndex(v=>v.file==='cold-counter.png');
+    assert(i>=0&&functional[i].sha256===site.coldCounter);
+    functional[i]=await reviewedSunfenColdImage({site,reader:read,bp,rows:mountedRows(bp,context.plot)});
+  }else assert(!Object.hasOwn(site,'coldInterior'));
   return {visual,functional,pins:[...read.pins]};
 }
 

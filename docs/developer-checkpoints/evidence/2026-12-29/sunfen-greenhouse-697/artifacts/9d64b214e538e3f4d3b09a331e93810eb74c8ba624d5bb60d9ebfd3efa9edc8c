@@ -1,0 +1,242 @@
+// Single offline supplemental observation of disposable verified clone. Never starts a server.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync as read,writeFileSync as write,existsSync,statSync} from 'node:fs';
+import {join} from 'node:path';
+import {DatabaseSync} from 'node:sqlite';
+import {authenticate,tree,profiles} from '../s1456auth/closed.mjs';
+import {verifyClosed} from './repo/tools/civilization/sunfen-closed.mjs';
+import {sunfenInterior,witness} from './repo/tools/civilization/sunfen-interior.mjs';
+import {checkKnownColdCustody} from './repo/tests/helpers/civ-prestige-known-cold-custody.mjs';
+import {saveFingerprint} from './repo/src/persistence.mjs';
+import {ordinaryTheaterBrowserDependency} from './repo/tools/civilization/ordinary-theater-browser-dependency.mjs';
+import {assertPrestigeQualificationLaunch,armPrestigeQualification,verifyPrestigeQualification} from './repo/tests/helpers/civ-reviewed-offline-stage.mjs';
+import {visualProgressWindow} from './repo/tests/helpers/civ-prestige-visual-progress.mjs';
+import {measureOwnedCanvas,verifyCapturedCanvasRaster} from './repo/tests/helpers/civ-owned-canvas-raster.mjs';
+import {readOrdinaryPlacementReceipts,readOrdinaryServiceLedger} from './repo/tests/helpers/civ-ordinary-service-ledger.mjs';
+import {retireSavedTab} from './repo/tests/helpers/civ-prestige-cold-custody.mjs';
+import {openVillagePlacementStage,villagePlacementSiteWorldId} from './repo/src/civilization/placement-stage.mjs';
+import {V8_STORAGE_PREFIX} from './repo/src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import {buildReviewedHearthOverlay} from './repo/src/civilization/reviewed-hearth-overlay.mjs';
+import {resolveHearthCell} from './repo/src/civilization/hearth-materializer.mjs';
+import {BLOCK} from './repo/src/voxel.mjs';
+import {trackShopPlayer} from './repo/tools/civilization/shop-survival.mjs';
+import {checkSeedSortingWorkday} from './repo/tools/civilization/reviewed-seed-sorting-two-site.mjs';
+const [label,profile,out]=process.argv.slice(2),eq=assert.deepStrictEqual;
+const sha=b=>createHash('sha256').update(b).digest('hex'),hash=o=>sha(JSON.stringify(o)),json=f=>JSON.parse(read(f));
+const add=o=>p=>p.map((x,i)=>x+o[i]);
+function mountedRows(bp,plot){
+  const {staticPlacements}=buildReviewedHearthOverlay(bp,plot.sourceVersion,{});
+  eq(staticPlacements,bp.placements);
+  const world=add(plot.origin),blocks={'live:dirt':BLOCK.DIRT,'live:stone':BLOCK.STONE,'live:wood':BLOCK.WOOD};
+  return staticPlacements.map(c=>{
+    const {asset,role}=c,at=world(c.at);
+    if(Object.hasOwn(blocks,asset))return {at,role,asset,manual:false,id:blocks[asset]};
+    assert(/^pack[234]:/.test(asset));
+    const {numericId:id,orientation,variant}=resolveHearthCell(c);
+    return {at,role,asset,manual:asset.startsWith('pack4:'),id,orientation,...(variant!=null?{variant}:{})};
+  });
+}
+assertPrestigeQualificationLaunch();
+const folder='a1454/sunfen-'+label, dir=folder+(label==='A'?'-archive':'-service'),reportBytes=read((label==='A'?folder:dir)+'/report.json'),r=JSON.parse(reportBytes);
+const auth=await authenticate(label),closedBytes=read('s1456auth/'+label+'-closure.json');
+verifyClosed(label,auth,reportBytes,closedBytes,{saveFingerprint,checkKnownColdCustody});
+const {origin}=auth,{scope,plot}=r,expected=[r.placementSha256,r.pavingSha256],pair=json(folder+'/pair.json'),stage=openVillagePlacementStage(pair.paving,scope).stage;
+const manifest=json(dir+'/private-manifest.json'),assets=manifest.assets,shell=label==='A'?'seed1127-stage-c':'a1454/sunfen-shell';
+checkSeedSortingWorkday({report:r,pair,ledger:json(dir+'/ledger.json'),workday:json(dir+'/workday.json'),visitAudit:auth.audit,manifest});
+eq(sha(read(shell+'/nonblock-stage-assets.json')),r.manifestSha256);
+for(const [p,d] of Object.entries(assets))eq(sha(read(join(shell,p==='./'?'index.html':p))),d,p);
+const {chromium,executablePath,identity}=ordinaryTheaterBrowserDependency();eq(identity,r.browserDependency);
+const bp=json(folder+'/original-source.json'),rows=mountedRows(bp,plot),point=r.handoff.point,target=r.savedMovement.position.map((n,i)=>i===1?n+1.2:n);
+const key=V8_STORAGE_PREFIX+'mythwrought-civ-'+scope.site+':'+r.role.key+'-workday-v1:'+scope.seed;
+const assetKeys=['./','./src/main.mjs','./src/civilization/original-seed-sorting.mjs','./src/civilization/desert-village-workplaces.mjs','./src/civilization/workplace-citizen.mjs','./src/civilization/prestige-qualification-ecology.mjs','./assets/civilization/ordinary-desert-production/services/'+plot.sourceVersion+'.json.gz'];
+for(const k of assetKeys)assert(assets[k],k);
+const stopped=async()=>{await assert.rejects(fetch(origin,{signal:AbortSignal.timeout(2200)}),e=>e.cause?.code==='ECONNREFUSED');return 'ECONNREFUSED'};
+const info={schema:'mythwrought.sunfen.cold-interior.v1',label,scope,plot,origin,expected,profileBefore:auth.profile.sha256,
+  report:sha(reportBytes),manifest:r.manifestSha256,pair:r.pairSha256,visitAudit:r.visitAuditSha256,originalImage:r.screenshots['cold-counter.png'],
+  workday:r.workdaySha256,ledger:r.ledgerSha256,closure:sha(closedBytes),point,target,identity,runner:sha(read(new URL(import.meta.url))),
+  visualOnly:true,workdayReplayed:false,settingsSave:false,trade:false,handoffInvoked:false,environment:process.env.MW_PRESTIGE_QUALIFICATION,
+  offlineBefore:await stopped(),assetsChecked:Object.keys(assets).length,navigation:[],errors:[],storageEvents:[]};
+console.log('Custody checked',label,point,info.assetsChecked,info.profileBefore);
+if(!profile)process.exit(0);
+assert(/^\/tmp\/mw-[\w-]+\/p$/.test(profile)&&!existsSync(out+'/observation.json'));
+eq(tree(profile),auth.profile);info.copy=tree(profile).sha256;
+const save=()=>write(out+'/observation.json',JSON.stringify(info,null,2)+'\n');
+let context,page,player;
+const wait=(fn,a,timeout=30000)=>page.waitForFunction(fn,a,{timeout,polling:'raf'}).then(x=>x.jsonValue());
+async function owner(){
+ const receipt=await readOrdinaryPlacementReceipts(page,scope);eq(receipt,r.warmOwners.receipt);
+ const ledger=await readOrdinaryServiceLedger(page,scope);eq(sha(ledger),info.ledger);
+ const o=await page.evaluate(async({scope,key,rows,road,gen,worldId})=>{
+  const t=window.__mythwroughtTest;
+  const {readVillagePlacementSave}=await import('/src/civilization/placement-save-repair.mjs');
+  const {mountainV8Storage,V8_STORAGE_PREFIX}=await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+  const {GAMEPLAY_DB,GAMEPLAY_STORE}=await import('/src/age-of-integration/gameplay-transactions.mjs');
+  const banks=readVillagePlacementSave(mountainV8Storage(localStorage),scope.seed,{includePack3:true});
+  const registration=await new Promise((yes,no)=>{
+   const o=indexedDB.open(V8_STORAGE_PREFIX+GAMEPLAY_DB);
+   o.onerror=()=>no(o.error);o.onupgradeneeded=()=>o.transaction.abort();
+   o.onsuccess=()=>{const d=o.result,x=d.transaction(GAMEPLAY_STORE,'readonly'),q=x.objectStore(GAMEPLAY_STORE).get(JSON.stringify([worldId,scope.generator,gen]));
+    x.oncomplete=()=>{d.close();yes(q.result)};x.onabort=()=>no(x.error)};
+  });
+  return {banks,registration,raw:localStorage.getItem(key),
+   ids:rows.map(o=>o.manual?t.manual14Block(...o.at)?.numericId:o.asset.startsWith('pack3:')?t.pack3Block(...o.at)?.id:t.block(...o.at)),
+   manual:rows.filter(o=>o.manual).map(o=>{const p=t.manual14Block(...o.at);return [p?.asset,p?.orientation,p?.variant??null]}),
+   roof:rows.filter(o=>o.asset.startsWith('pack3:')).map(o=>{const p=t.pack3Block(...o.at);return [p?.asset,p?.id,p?.yaw]}),
+   road:road.map(o=>t.block(...o.at)),acceptance:t.ordinaryVillageAcceptance(scope.site),duty:t.ordinarySeedSorting(scope.site)};
+ },{scope,key,rows,road:stage.road,gen:r.role.registryGeneration,worldId:villagePlacementSiteWorldId(scope)});
+ const banks=Object.fromEntries(Object.entries(o.banks).map(([k,v])=>{
+  if(k!=='base')return [k,hash(v)];
+  const b=JSON.parse(v[0]);b.edits.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3]);return [k,hash(b)];
+ }));
+ eq(banks,r.warmOwners.banks);eq(o.road,r.warmOwners.road);
+ eq(hash(o.ids),hash(rows.map(o=>o.id)));eq(o.manual,rows.filter(x=>x.manual).map(x=>[x.asset,x.orientation,x.variant??null]));
+ eq(hash(o.roof),hash(rows.filter(x=>x.asset.startsWith('pack3:')).map(x=>[x.asset,x.id,x.orientation])));
+ assert(o.registration);const reg=JSON.parse(o.registration);eq(JSON.parse(reg.state).id,r.cold.worker.id);eq(reg.revision,1);
+ return {receipt,banks,rawBanks:hash(o.banks),road:o.road,ledger:sha(ledger),registration:o.registration,raw:o.raw,
+  acceptance:o.acceptance,duty:o.duty,ids:hash(o.ids),manual:hash(o.manual),roof:hash(o.roof)};
+}
+async function menu(open){
+ const h=page.locator('#help');
+ if(await h.isVisible()!==open)await page.locator(open?'#menu':'#closeHelp').press('Enter',{timeout:8000});
+ await h.waitFor({state:open?'visible':'hidden',timeout:6000});
+}
+async function cache(){
+ return page.evaluate(async keys=>{
+ const entries={};for(const key of keys){const v=await caches.match(new URL(key,location.origin+'/').href);if(!v?.ok)throw Error('Missing '+key);entries[key]=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await v.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');}
+ return {entries,controller:navigator.serviceWorker.controller.scriptURL,online:navigator.onLine};
+ },assetKeys);
+}
+async function raster(){
+ const box=await page.locator('#scene').boundingBox();
+ const measure=await page.evaluate(measureOwnedCanvas);
+ return {box,measure};
+}
+function startMonitor({site,key}){
+ const measure=function measureOwnedCanvas(){const canvases=document.querySelectorAll('#scene');if(canvases.length!==1||!(canvases[0] instanceof HTMLCanvasElement))throw Error('exact owned scene canvas required');const c=canvases[0],r=c.getBoundingClientRect(),cs=getComputedStyle(c),vv=visualViewport;return{identity:{id:c.id,tag:c.tagName,connected:c.isConnected},rect:{x:r.x,y:r.y,width:r.width,height:r.height},client:{width:c.clientWidth,height:c.clientHeight},drawing:{width:c.width,height:c.height},dpr:devicePixelRatio,renderPreset:c.dataset.renderPreset,renderScale:Number(c.dataset.renderScale),scroll:{x:scrollX,y:scrollY},viewport:{width:innerWidth,height:innerHeight,visualScale:vv.scale,visualOffsetX:vv.offsetLeft,visualOffsetY:vv.offsetTop},border:[cs.borderLeftWidth,cs.borderTopWidth,cs.borderRightWidth,cs.borderBottomWidth],padding:[cs.paddingLeft,cs.paddingTop,cs.paddingRight,cs.paddingBottom],transform:cs.transform,renderedFrame:Number(c.dataset.renderedFrames),witness:window.__mythwroughtTest.civVisualWitnessFrame()};};
+ const t=window.__mythwroughtTest,c=document.getElementById('scene');
+ let first,min,max,count=0,fault=null,samples=[],active=false,done=false;
+ let onReady,threshold;const event=new Promise(resolve=>onReady=resolve);
+ function tick(ms){
+  if(done)return;
+  const m=t.mobStatus(),f=t.civVisualWitnessFrame();
+  if(m){
+   if(!count)first=m.health;
+   count++;min=Math.min(min??100,m.health);max=Math.max(max??100,m.health);
+   if(m.health!==100||m.damaged!==false||!m.enabled||!m.gpuSafe||m.readonly!==false||!(m.elapsed>=0))fault??={ms,m};
+  }else if(count)fault??={ms,missing:true};
+  if(t.gpuUploadFaults().length)fault??={ms,upload:true};
+  if(active&&f&&document.getElementById('help').hidden&&f.frame!==samples.at(-1)?.frame.frame){
+   const w=t.ordinaryVillageWorkday('seed-sorter',site),a=w?.actor;
+   const {tracked,visible,drawn,drawCalls,gpuBytes,glError,contextLost,renderedFrames}=t.mobAcceptanceSnapshot(a?.id);
+   const {resident,bodyClear,active:flight}=t.flightInfo();
+   samples.push({ms,frame:f,actual:Number(c.dataset.renderedFrames),pose:t.m5ObservedPose(),ground:t.block(Math.floor(f.pose.x),Math.floor(f.pose.feet)-1,Math.floor(f.pose.z)),
+    resident,bodyClear,flight,offline:!navigator.onLine,live:!document.hidden&&!document.querySelector('dialog[open]'),worker:w,acceptance:t.ordinaryVillageAcceptance(site),duty:t.ordinarySeedSorting(site),mob:m,
+    graphics:{tracked:tracked&&{id:tracked.id,species:tracked.species.id,position:tracked.position,grounded:tracked.grounded},visible,drawn,drawCalls,gpuBytes,glError,contextLost,renderedFrames},
+    lease:t.ordinarySettlementStatus().saveLease,q:t.prestigeQualificationEcologyStatus(),faults:t.gpuUploadFaults(),raw:localStorage.getItem(key)});
+   if(onReady&&samples.length>=4&&samples.slice(-4).every(s=>s.frame.frame>threshold&&s.worker?.actor?.grounded&&s.pose.onGround&&s.bodyClear&&s.resident)){
+    onReady({measure:measure(),at:Date.now(),worker:w});onReady=null;
+   }
+   if(samples.length>220){fault??={ms,overrun:true};done=true}
+  }
+  if(!done)requestAnimationFrame(tick);
+ }
+ requestAnimationFrame(tick);
+ return {initial(){return {first,min,max,count,fault}},activate(){
+   threshold=Number(c.dataset.renderedFrames);active=true;return threshold;
+  },event(){return event},
+ ready(prior){return samples.length>=4&&samples.slice(-4).every(x=>x.frame.frame>prior+8&&x.worker?.actor?.grounded&&x.resident&&x.bodyClear&&x.pose.onGround)},
+ finish(){done=true;return {samples,health:{first,min,max,count,fault}}}};
+}
+try{
+ assertPrestigeQualificationLaunch();info.started=Date.now();
+ context=await chromium.launchPersistentContext(profile,{executablePath,headless:true,offline:true,
+  viewport:{width:320,height:180},isMobile:true,hasTouch:true,
+  args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-crash-reporter']});
+ info.opened=context.pages().map(x=>x.url());assert(info.opened.length&&info.opened.every(x=>x==='about:blank'));for(const blank of context.pages().slice(1))await blank.close();eq(context.pages().map(x=>x.url()),['about:blank']);
+ page=context.pages()[0];page.setDefaultTimeout(18000);
+ info.version=context.browser().version();eq(info.version,r.browserVersion??read(join(profiles[label],'Last Version'),'utf8').trim());
+ page.on('pageerror',e=>info.errors.push(e.message));page.on('crash',()=>info.errors.push('renderer crash'));
+ page.on('request',v=>{if(v.isNavigationRequest())info.navigation.push({url:v.url(),method:v.method()})});
+ await context.setOffline(true);assert(await armPrestigeQualification(page,origin,scope,expected));
+ const cdp=await context.newCDPSession(page);await cdp.send('Network.enable');await cdp.send('DOMStorage.enable');
+ for(const n of ['domStorageItemUpdated','domStorageItemAdded','domStorageItemRemoved','domStorageItemsCleared'])cdp.on('DOMStorage.'+n,e=>{
+   if(e.key===key||!e.key)info.storageEvents.push({at:Date.now(),type:n,old:e.oldValue,value:e.newValue});
+ });
+ const offline={offline:true,latency:0,downloadThroughput:-1,uploadThroughput:-1};
+ await cdp.send('Network.emulateNetworkConditions',offline);
+ await page.addInitScript(key=>{globalThis.sunfenColdEntry=localStorage.getItem(key)},key);
+ const start=performance.now(),timeout=()=>Math.max(1,30000-(performance.now()-start));
+ const res=await page.goto(origin+'/?alpha-preview',{waitUntil:'domcontentloaded',timeout:timeout()});
+ info.boot={fromServiceWorker:res.fromServiceWorker(),status:res.status(),url:res.url(),html:sha(await res.body())};
+ assert(info.boot.fromServiceWorker&&info.boot.html===assets['./']);
+ await cdp.send('Network.emulateNetworkConditions',offline);await cdp.send('Network.overrideNetworkState',offline);
+ const first=await page.evaluate(()=>window.sunfenColdEntry);eq(first,closedBytes.toString());info.entry=sha(first);save();
+ await wait(seed=>{const t=window.__mythwroughtTest;return !navigator.onLine&&t?.fourBiomeProfile()?.seed===seed&&t.ordinarySettlementStatus().saveLease},scope.seed,timeout());
+ info.readyMs=performance.now()-start;info.qualification=await verifyPrestigeQualification(page,scope,expected);
+ player=await page.evaluateHandle(trackShopPlayer);
+ const monitor=await page.evaluateHandle(startMonitor,{site:scope.site,key});
+ await menu(true);
+ await wait(()=>window.__mythwroughtTest.mobStatus()?.health===100,null,timeout());
+ info.startPlayer=await player.evaluate(p=>p.read());
+ info.priorLoad=await page.evaluate(({point,target})=>{
+  const t=window.__mythwroughtTest;t.startCivVisualWitness();t.teleportCave(...point);t.aimAtStagedPoint(...target);
+  return Number(document.querySelector('#scene').dataset.renderedFrames);
+ },{point,target});
+ console.log('cold boot',info.readyMs,info.startPlayer);
+ const setup=Promise.all([cache(),owner()]);
+ let domain,pre;const timer=visualProgressWindow(performance.now());
+ do{
+  const f=await page.evaluate(()=>window.__mythwroughtTest.civVisualWitnessFrame());
+  if(f?.frame>info.priorLoad+2){
+   domain??=sunfenInterior(rows,bp,plot,{...f.camera,aspect:1.1});
+   const h=witness(domain,f,target,info.priorLoad);
+   timer.observe(h,performance.now());
+   if(!pre||pre.h.absent.length!==h.absent.length)console.log('preloading',f.frame,h.reason,h.absent);
+   pre={f,h,summary:domain.summary};if(!h.absent.length)break;
+  }
+  await page.waitForTimeout(85);
+ }while(performance.now()<timer.deadline&&timeout()>1800);
+ info.smallPreload=pre;save();assert(!pre?.h.absent.length,'interior not resident in budget');
+ await page.setViewportSize({width:1008,height:661});
+ const f=await wait(()=>{const x=window.__mythwroughtTest.civVisualWitnessFrame();return x?.camera.aspect===1.1&&x},null,timeout());
+ domain=sunfenInterior(rows,bp,plot,f.camera);
+ info.preload={f,h:witness(domain,f,target,info.priorLoad),summary:domain.summary};
+ assert(info.preload.h.strict,'resized observer not ready');
+ [info.cache,info.before]=await setup;for(const k of assetKeys)eq(info.cache.entries[k],assets[k]);
+ eq(info.before.raw,first);
+ info.preHealth=await monitor.evaluate(m=>m.initial());save();
+ // New uncredited render warmup at the exact final viewport. Score only
+ // fresh, consecutive, active frames after Help is closed.
+ const canvas=page.locator('#scene');
+ info.prior=await page.evaluate(()=>{const t=window.__mythwroughtTest;t.stopCivVisualWitness();t.startCivVisualWitness();return Number(document.querySelector('#scene').dataset.renderedFrames)});
+ const box=await canvas.boundingBox();assert(box.width===660&&box.height===600&&Number.isInteger(box.x)&&Number.isInteger(box.y));
+ await wait(n=>window.__mythwroughtTest.civVisualWitnessFrame()?.frame>n+8,info.prior,9500);
+ info.threshold=await monitor.evaluate(m=>m.activate());
+ await page.locator('#closeHelp').press('Enter',{timeout:5000});
+ const ready=await Promise.race([monitor.evaluate(m=>m.event()),new Promise((_,reject)=>setTimeout(()=>reject(Error('active worker cutoff')),timeout()).unref())]);
+ info.worker=ready.worker;info.workerMs=performance.now()-start;assert(info.workerMs<30000);
+ info.pre={box,measure:ready.measure};info.shotStart=Date.now();
+ const captured=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,clip:{...box,scale:1},captureBeyondViewport:false});
+ info.shotEnd=Date.now();
+ const image=Buffer.from(captured.data,'base64');write(out+'/cold-interior.png',image);
+ info.image=sha(image);info.post={measure:await page.evaluate(measureOwnedCanvas),box:await canvas.boundingBox()};
+ const result=await monitor.evaluate(async m=>{await new Promise(resolve=>requestAnimationFrame(resolve));return m.finish()});
+ Object.assign(info,result);info.endPlayer=await player.evaluate(p=>({health:p.read(),cold:p.coldHealth()}));
+ info.eventsAtFrameEnd=info.storageEvents.length;
+ save();await page.locator('#menu').press('Enter',{timeout:6000});console.log('shot',info.image,info.health,info.workerMs,info.pre.measure.renderedFrame,info.post.measure.renderedFrame);
+ info.after=await owner();info.qualificationAfter=await verifyPrestigeQualification(page,scope,expected);
+ info.offlineAfter=await stopped();info.eventsBeforeClose=info.storageEvents.length;save();
+ info.raster=verifyCapturedCanvasRaster(image,info.pre.measure,info.post.measure,info.pre.box,info.post.box,info.pre.measure.drawing);
+ await retireSavedTab(page,origin);await context.close();context=null;
+ const db=new DatabaseSync(join(profile,'Default/History'),{readOnly:true});
+ info.copyHistory=db.prepare('SELECT v.id, u.url, v.visit_time-11644473600000000 AS visitUs,(v.transition & 255) AS core FROM visits v LEFT JOIN urls u ON u.id=v.url ORDER BY v.id').all();db.close();
+ info.closed=Date.now();info.captureComplete=true;
+}catch(e){
+ info.error=e.stack.slice(0,700);console.error(info.error);process.exitCode=1;
+ if(page&&!page.isClosed())info.diagnostic=await page.evaluate(site=>{const t=window.__mythwroughtTest;return {pose:t?.m5ObservedPose(),m:t?.mobStatus(),w:t?.ordinaryVillageWorkday('seed-sorter',site),menu:document.getElementById('help')?.hidden,frame:t?.civVisualWitnessFrame()};},scope.site).catch(()=>null);
+}finally{
+ if(context)await context.close();
+ info.originalAfter=tree(profiles[label]).sha256;eq(info.originalAfter,auth.profile.sha256);
+ save();
+}

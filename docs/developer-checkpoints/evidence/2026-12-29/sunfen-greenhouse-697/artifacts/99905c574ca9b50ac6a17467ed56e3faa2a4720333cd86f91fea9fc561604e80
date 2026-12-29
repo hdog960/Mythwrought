@@ -1,0 +1,721 @@
+{
+  "schema": "mythwrought.lane08.q1454-reserved-self-recheck.v1",
+  "head": "3cc8806012db03ef830022acf990c5e27b339970",
+  "official": 693,
+  "label": "sunfen-B",
+  "name": "Willowford",
+  "leg": "B",
+  "visualOnly": false,
+  "archivedA": null,
+  "hostedVisit": false,
+  "observer": {
+    "counter": [
+      -12751,
+      9,
+      8049
+    ],
+    "serviceProtected": true,
+    "sweptOwners": [
+      {
+        "key": "-796,503",
+        "cell": [
+          -12734,
+          8,
+          8049
+        ]
+      },
+      {
+        "key": "-797,503",
+        "cell": [
+          -12737,
+          8,
+          8054
+        ]
+      }
+    ],
+    "optionalRankedPaths": [
+      [
+        [
+          -12750,
+          9,
+          8049
+        ],
+        [
+          -12749,
+          9,
+          8049
+        ]
+      ],
+      [
+        [
+          -12751,
+          9,
+          8048
+        ],
+        [
+          -12750,
+          9,
+          8048
+        ]
+      ],
+      [
+        [
+          -12751,
+          9,
+          8050
+        ],
+        [
+          -12750,
+          9,
+          8050
+        ]
+      ],
+      [
+        [
+          -12750,
+          9,
+          8049
+        ],
+        [
+          -12750,
+          9,
+          8050
+        ]
+      ],
+      [
+        [
+          -12750,
+          9,
+          8049
+        ],
+        [
+          -12750,
+          9,
+          8048
+        ]
+      ]
+    ],
+    "preferred": [
+      [
+        -12750,
+        9,
+        8049
+      ],
+      [
+        -12749,
+        9,
+        8049
+      ]
+    ],
+    "exteriorSeats": [
+      [
+        -12784,
+        8,
+        8100
+      ],
+      [
+        -12689,
+        7,
+        8049
+      ],
+      [
+        -12740,
+        7,
+        8026
+      ]
+    ],
+    "retreatPaths": [
+      {
+        "course": [
+          {
+            "x": -12751,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12750,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12749,
+            "feet": 9,
+            "z": 8049
+          }
+        ],
+        "forward": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        },
+        "trace": {
+          "forward": [
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8049
+              ],
+              "points": 15,
+              "grounded": 15
+            },
+            {
+              "column": [
+                -12749,
+                9,
+                8049
+              ],
+              "points": 6,
+              "grounded": 6
+            }
+          ],
+          "reverse": [
+            {
+              "column": [
+                -12749,
+                9,
+                8049
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8049
+              ],
+              "points": 15,
+              "grounded": 15
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 6,
+              "grounded": 6
+            }
+          ]
+        }
+      },
+      {
+        "course": [
+          {
+            "x": -12751,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12751,
+            "feet": 9,
+            "z": 8048
+          },
+          {
+            "x": -12750,
+            "feet": 9,
+            "z": 8048
+          }
+        ],
+        "forward": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "trace": {
+          "forward": [
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8048
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8048
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ],
+          "reverse": [
+            {
+              "column": [
+                -12750,
+                9,
+                8048
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8048
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ]
+        }
+      },
+      {
+        "course": [
+          {
+            "x": -12751,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12751,
+            "feet": 9,
+            "z": 8050
+          },
+          {
+            "x": -12750,
+            "feet": 9,
+            "z": 8050
+          }
+        ],
+        "forward": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "trace": {
+          "forward": [
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8050
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8050
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ],
+          "reverse": [
+            {
+              "column": [
+                -12750,
+                9,
+                8050
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8050
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ]
+        }
+      },
+      {
+        "course": [
+          {
+            "x": -12751,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12750,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12750,
+            "feet": 9,
+            "z": 8050
+          }
+        ],
+        "forward": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "trace": {
+          "forward": [
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8049
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8050
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ],
+          "reverse": [
+            {
+              "column": [
+                -12750,
+                9,
+                8050
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8049
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ]
+        }
+      },
+      {
+        "course": [
+          {
+            "x": -12751,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12750,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12750,
+            "feet": 9,
+            "z": 8048
+          }
+        ],
+        "forward": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "trace": {
+          "forward": [
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8049
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8048
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ],
+          "reverse": [
+            {
+              "column": [
+                -12750,
+                9,
+                8048
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8049
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-17:10",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:temperate:large:004",
+    "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+    "origin": [
+      -12778,
+      8,
+      8038
+    ],
+    "turns": 0
+  },
+  "queueRevision": 1454,
+  "snapshotSha256": "31a06dbac87f582a34fb16e3ef0b13e54826d9a1f1f699be25626fb3fe0d9a46",
+  "archiveSha256": "583c7d2b5be1ed757f69b50b4176981c2e772bb4ac5f1bea15dacaeed7b7b73c",
+  "rootReceiptSha256": "017824f14f1dc756b901bb504257a22179d6613a95ac6b192a27228a69f31026",
+  "reservationSha256": "ddc053e77d32f5cb2c5f251988096bf88ffe83159ae45cf74d63973cf8ded19e",
+  "reservationRevision": 1454,
+  "rootDraftSha256": "0c89a5625ec2ddc198cf924123ea27bf12364b1480065d8bbef89cfcb71e3b66",
+  "rootReviewedGeometrySha256": "15572820ef1e0efc8fa16188989c577a27b91606c9390314fa98d877df961b8f",
+  "rootReview": {
+    "label": "SunfenB",
+    "owner": "r1:greenhouse:temperate:large:004",
+    "site": "civ:surface-v1:1775983142:-17:10",
+    "columns": 443,
+    "foreign": 0,
+    "physical": "all structural cells foundation connected",
+    "geometrySha256": "15572820ef1e0efc8fa16188989c577a27b91606c9390314fa98d877df961b8f"
+  },
+  "geometrySha256": "15572820ef1e0efc8fa16188989c577a27b91606c9390314fa98d877df961b8f",
+  "fullColumns": 443,
+  "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+  "placementContractSha256": "e91466aef926083d3a83063ada826587de0401737f80f56577532605d520fe4e",
+  "roleSha256": "c8f8d5fe0ed388f03d49753bd951e12286c8167fee82140ca481530692fa0736",
+  "pairSha256": "3b38eb15a677ebd281156f4bf936538ba6879e968da3f4164f92126cf5e914d8",
+  "nativeSha256": "576350f4e4934a324999d8bbe708c999599323b9fe219d47eb7dbacbc0c8d211",
+  "cameraPlanSha256": "27b508267cddbd4ad34216542112ac4aee3fcfc3266b44b117d55a36607d568f",
+  "routeProofSha256": "4713871250ca54103620f71b1fea3dde7bf7033bad83829083dba3375d115d8f",
+  "geometryFileSha256": "c16fc5b845daaac2286a410175f350cbabcfab3c54e5fc9f96722c3a1d62f38e",
+  "priorReviewSha256": "f12105c6709c496912fae2280719971bf9377d53289a295b508a1bfc37ba0d38",
+  "placementSha256": "de5225be96c707aca94a85e0cf6dc6239018b822b9459bf554ccf9bbc4263da4",
+  "pavingSha256": "c099eb144155627b69758d5b960722c93e583b3056409b037857aba3538894ef",
+  "nativeRoad": [
+    [
+      -12749,
+      6,
+      8034
+    ],
+    [
+      -12750,
+      6,
+      8034
+    ],
+    [
+      -12751,
+      6,
+      8034
+    ]
+  ],
+  "extraPaving": 0,
+  "rawReview": {
+    "queueRevision": 1454,
+    "snapshotSha256": "31a06dbac87f582a34fb16e3ef0b13e54826d9a1f1f699be25626fb3fe0d9a46",
+    "archiveSha256": "583c7d2b5be1ed757f69b50b4176981c2e772bb4ac5f1bea15dacaeed7b7b73c",
+    "geometrySha256": "15572820ef1e0efc8fa16188989c577a27b91606c9390314fa98d877df961b8f",
+    "state": "owner-overlap",
+    "advanced": false,
+    "conflicts": [
+      {
+        "owner": "r1:greenhouse:temperate:large:004",
+        "version": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+        "origin": [
+          -12778,
+          8,
+          8038
+        ],
+        "turns": 0,
+        "pairSha256": "3b38eb15a677ebd281156f4bf936538ba6879e968da3f4164f92126cf5e914d8",
+        "reason": "plot-road",
+        "at": [
+          -12748,
+          8,
+          8038
+        ]
+      },
+      {
+        "owner": "r1:greenhouse:temperate:large:004",
+        "version": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+        "origin": [
+          -12778,
+          8,
+          8038
+        ],
+        "turns": 0,
+        "pairSha256": "3b38eb15a677ebd281156f4bf936538ba6879e968da3f4164f92126cf5e914d8",
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "fullReview": {
+    "queueRevision": 1454,
+    "snapshotSha256": "31a06dbac87f582a34fb16e3ef0b13e54826d9a1f1f699be25626fb3fe0d9a46",
+    "archiveSha256": "583c7d2b5be1ed757f69b50b4176981c2e772bb4ac5f1bea15dacaeed7b7b73c",
+    "geometrySha256": "15572820ef1e0efc8fa16188989c577a27b91606c9390314fa98d877df961b8f",
+    "state": "pending-root-reservation",
+    "advanced": true,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [
+      {
+        "owner": "r1:greenhouse:temperate:large:004",
+        "version": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+        "origin": [
+          -12778,
+          8,
+          8038
+        ],
+        "turns": 0,
+        "pairSha256": "3b38eb15a677ebd281156f4bf936538ba6879e968da3f4164f92126cf5e914d8"
+      }
+    ],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "exactSelfOnly": true,
+  "foreign": 0,
+  "liveQueueRead": false,
+  "installed": false,
+  "grantsPlacementAuthority": false
+}

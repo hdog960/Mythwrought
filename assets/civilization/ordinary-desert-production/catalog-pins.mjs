@@ -1,9 +1,9 @@
 export const pins = {
   "expectedBuilderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
-  "expectedIndexBytes": 1593371,
-  "expectedIndexSha256": "fb31b9a55b515126dfbce989e5672bf2bdd4e437e36f3982a5652049bbd7408a",
-  "expectedApprovalBytes": 5767205,
-  "expectedApprovalSha256": "d9f5988c8ca51afa411fb9cb2c6586f35e3ed86f8565615e8dc76dc16817bbc0",
+  "expectedIndexBytes": 1594291,
+  "expectedIndexSha256": "743acc54132ae49498236c87e745c255a6016512765d0e7bf880ef119987071f",
+  "expectedApprovalBytes": 5790024,
+  "expectedApprovalSha256": "b73af307e2aa6e4f98029ede2c668f969eb51b08cfa6a73266c84327c8f2f252",
   "geometry": {
     "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78": "seed27051-desert-village",
     "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33": "seed27051-desert-village",
@@ -700,6 +700,7 @@ export const pins = {
     "f3b794be2107eaddbef039dea7cb0a10cbbc253b4d121bba38ca4b97e468e9a7": "ordinary-desert-production/services",
     "105099ebe8487756053854e557250d7d9d0604e5178c4692c97c1e8b550325fe": "ordinary-desert-production/services",
     "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d": "ordinary-desert-production/services",
-    "afc3cfd1b6b48832f70e7672d09db71c916995d4ff07bb58ce469d42abd7afb6": "ordinary-desert-production/services"
+    "afc3cfd1b6b48832f70e7672d09db71c916995d4ff07bb58ce469d42abd7afb6": "ordinary-desert-production/services",
+    "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d": "ordinary-desert-production/services"
   }
 };

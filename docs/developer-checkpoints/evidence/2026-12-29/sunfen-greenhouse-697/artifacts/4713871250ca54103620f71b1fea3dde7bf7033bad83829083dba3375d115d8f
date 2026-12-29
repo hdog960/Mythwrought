@@ -1,0 +1,779 @@
+{
+  "schema": "mythwrought.lane08.offline-greenhouse-route.v1",
+  "head": "fb7aa0f8128f279a00f2a354fca9909c6ce878dd",
+  "archivedHead": "4b152e108835c725f03de9546c6e6117b9655e97",
+  "leg": "B",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-17:10",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:temperate:large:004",
+    "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+    "origin": [
+      -12778,
+      8,
+      8038
+    ],
+    "turns": 0
+  },
+  "identity": {
+    "id": "civ:surface-v1:1775983142:-17:10",
+    "biome": "temperate",
+    "classification": "town",
+    "name": "Willowford"
+  },
+  "queueRevision": 1452,
+  "geometrySha256": "15572820ef1e0efc8fa16188989c577a27b91606c9390314fa98d877df961b8f",
+  "archivedAccessSha256": "d9042cc284dab8f528320089c65cbe6f39223f9e36649a28eaa78ecd8525f658",
+  "currentAccessSha256": "57d47e1334edddebfc7118c8b2cbcddaf97f445fc0b9e7fef1226864fd42b665",
+  "roleSha256": "c8f8d5fe0ed388f03d49753bd951e12286c8167fee82140ca481530692fa0736",
+  "role": "seed-sorter",
+  "settlement": "town",
+  "landmarks": {
+    "settlement": {
+      "id": "civ:surface-v1:1775983142:-17:10",
+      "biome": "temperate",
+      "classification": "town",
+      "name": "Willowford"
+    },
+    "service": {
+      "id": "civ_-h_a_temperate-sunfen",
+      "kind": "institution",
+      "x": -12750.5,
+      "y": 9,
+      "z": 8049.5,
+      "label": "Sunfen Trident Glass Conservatory"
+    },
+    "nativeOnly": true,
+    "observedInGame": false,
+    "footprintAndAccessColumns": 4395,
+    "protectedColumns": [],
+    "protectedCells": []
+  },
+  "columns": {
+    "distinct": 443,
+    "paved": 3,
+    "nativeWithEndpoints": 5,
+    "extra": 438
+  },
+  "pavers": [
+    {
+      "at": [
+        -12749,
+        6,
+        8034
+      ],
+      "prior": 1,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    },
+    {
+      "at": [
+        -12750,
+        6,
+        8034
+      ],
+      "prior": 1,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    },
+    {
+      "at": [
+        -12751,
+        6,
+        8034
+      ],
+      "prior": 1,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    }
+  ],
+  "extraPavers": 0,
+  "road": {
+    "forward": {
+      "ok": true,
+      "frames": 67,
+      "reached": 5,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 67,
+      "reached": 5,
+      "reason": null
+    }
+  },
+  "approach": {
+    "forward": {
+      "ok": true,
+      "frames": 88,
+      "reached": 8,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 123,
+      "reached": 8,
+      "reason": null
+    }
+  },
+  "customer": {
+    "forward": {
+      "ok": true,
+      "frames": 328,
+      "reached": 24,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 362,
+      "reached": 24,
+      "reason": null
+    },
+    "point": [
+      -12751,
+      9,
+      8049
+    ],
+    "disjoint": true
+  },
+  "worker": {
+    "id": "civ:surface-v1:1775983142:-17:10:temperate-sunfen:seed-sorter",
+    "station": [
+      -12751.5,
+      9,
+      8049.5
+    ],
+    "routeSha256": "ec5d32da8d6b29828f329c3ff6b53c4e42c715292f8accef2e980128fe029cd1",
+    "waypoints": 43,
+    "outward": {
+      "ok": true,
+      "reached": 43,
+      "ticks": 1372,
+      "position": [
+        -12751.499899919634,
+        9,
+        8049.616141424589
+      ],
+      "grounded": true
+    },
+    "returning": {
+      "ok": true,
+      "reached": 43,
+      "ticks": 1372,
+      "position": [
+        -12733.500000449012,
+        9,
+        8049.583629964216
+      ],
+      "grounded": true
+    },
+    "stations": [
+      {
+        "fixture": 1,
+        "waypoint": 0,
+        "room": "store",
+        "label": "seed-store"
+      },
+      {
+        "fixture": 3,
+        "waypoint": 26,
+        "room": "propagation",
+        "label": "propagation-table"
+      },
+      {
+        "fixture": 0,
+        "waypoint": 42,
+        "room": "arrival",
+        "label": "arrival-bench"
+      }
+    ]
+  },
+  "commerce": false,
+  "policy": "Non-trading seed sorting and visitor handoff",
+  "observer": {
+    "counter": [
+      -12751,
+      9,
+      8049
+    ],
+    "serviceProtected": true,
+    "sweptOwners": [
+      {
+        "key": "-796,503",
+        "cell": [
+          -12734,
+          8,
+          8049
+        ]
+      },
+      {
+        "key": "-797,503",
+        "cell": [
+          -12737,
+          8,
+          8054
+        ]
+      }
+    ],
+    "optionalRankedPaths": [
+      [
+        [
+          -12750,
+          9,
+          8049
+        ],
+        [
+          -12749,
+          9,
+          8049
+        ]
+      ],
+      [
+        [
+          -12751,
+          9,
+          8048
+        ],
+        [
+          -12750,
+          9,
+          8048
+        ]
+      ],
+      [
+        [
+          -12751,
+          9,
+          8050
+        ],
+        [
+          -12750,
+          9,
+          8050
+        ]
+      ],
+      [
+        [
+          -12750,
+          9,
+          8049
+        ],
+        [
+          -12750,
+          9,
+          8050
+        ]
+      ],
+      [
+        [
+          -12750,
+          9,
+          8049
+        ],
+        [
+          -12750,
+          9,
+          8048
+        ]
+      ]
+    ],
+    "preferred": [
+      [
+        -12750,
+        9,
+        8049
+      ],
+      [
+        -12749,
+        9,
+        8049
+      ]
+    ],
+    "exteriorSeats": [
+      [
+        -12784,
+        8,
+        8100
+      ],
+      [
+        -12689,
+        7,
+        8049
+      ],
+      [
+        -12740,
+        7,
+        8026
+      ]
+    ],
+    "retreatPaths": [
+      {
+        "course": [
+          {
+            "x": -12751,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12750,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12749,
+            "feet": 9,
+            "z": 8049
+          }
+        ],
+        "forward": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        },
+        "trace": {
+          "forward": [
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8049
+              ],
+              "points": 15,
+              "grounded": 15
+            },
+            {
+              "column": [
+                -12749,
+                9,
+                8049
+              ],
+              "points": 6,
+              "grounded": 6
+            }
+          ],
+          "reverse": [
+            {
+              "column": [
+                -12749,
+                9,
+                8049
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8049
+              ],
+              "points": 15,
+              "grounded": 15
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 6,
+              "grounded": 6
+            }
+          ]
+        }
+      },
+      {
+        "course": [
+          {
+            "x": -12751,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12751,
+            "feet": 9,
+            "z": 8048
+          },
+          {
+            "x": -12750,
+            "feet": 9,
+            "z": 8048
+          }
+        ],
+        "forward": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "trace": {
+          "forward": [
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8048
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8048
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ],
+          "reverse": [
+            {
+              "column": [
+                -12750,
+                9,
+                8048
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8048
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ]
+        }
+      },
+      {
+        "course": [
+          {
+            "x": -12751,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12751,
+            "feet": 9,
+            "z": 8050
+          },
+          {
+            "x": -12750,
+            "feet": 9,
+            "z": 8050
+          }
+        ],
+        "forward": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "trace": {
+          "forward": [
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8050
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8050
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ],
+          "reverse": [
+            {
+              "column": [
+                -12750,
+                9,
+                8050
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8050
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ]
+        }
+      },
+      {
+        "course": [
+          {
+            "x": -12751,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12750,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12750,
+            "feet": 9,
+            "z": 8050
+          }
+        ],
+        "forward": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "trace": {
+          "forward": [
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8049
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8050
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ],
+          "reverse": [
+            {
+              "column": [
+                -12750,
+                9,
+                8050
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8049
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ]
+        }
+      },
+      {
+        "course": [
+          {
+            "x": -12751,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12750,
+            "feet": 9,
+            "z": 8049
+          },
+          {
+            "x": -12750,
+            "feet": 9,
+            "z": 8048
+          }
+        ],
+        "forward": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 32,
+          "reached": 3,
+          "reason": null
+        },
+        "trace": {
+          "forward": [
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8049
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8048
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ],
+          "reverse": [
+            {
+              "column": [
+                -12750,
+                9,
+                8048
+              ],
+              "points": 10,
+              "grounded": 10
+            },
+            {
+              "column": [
+                -12750,
+                9,
+                8049
+              ],
+              "points": 16,
+              "grounded": 16
+            },
+            {
+              "column": [
+                -12751,
+                9,
+                8049
+              ],
+              "points": 7,
+              "grounded": 7
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "unchangedFullGeometry": true,
+  "actual": false,
+  "authorized": false
+}

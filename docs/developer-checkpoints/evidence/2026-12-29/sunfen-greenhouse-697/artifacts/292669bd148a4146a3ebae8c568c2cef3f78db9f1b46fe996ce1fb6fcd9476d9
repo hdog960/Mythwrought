@@ -1,0 +1,529 @@
+{
+  "schema": "mythwrought.greenhouse.q1454.fresh-exterior-only.v1",
+  "head": "3cc8806012db03ef830022acf990c5e27b339970",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-156:118",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:temperate:large:004",
+    "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+    "origin": [
+      -119464,
+      7,
+      91049
+    ],
+    "turns": 0
+  },
+  "ownerPin": "c960a6b57266a18714c0aa10181a63530f7ef0d04732cb7f6c15c413aef628ad",
+  "manifestPin": "38fbba801d2c94e6d52d94d86252922110b0fb74ac36d4c218b768b83da3c4f2",
+  "queueRevision": 1454,
+  "expected": [
+    "9ae32b70cccb49a325e36ed519649004e0e05b73af89ea13122bddb8c944a239",
+    "97ca072a62b5b4db30eae8f83e75a45b561d93a268ee881bebca70f24e59836e"
+  ],
+  "pairSha256": "7bcd8505fc76d5bf2c008b3884863502eb671fafe781742a4901d8deb6bc231d",
+  "nativeSha256": "a9736fe34a1cec55f4a8a565ead25e4bb604c634f6fac877c00d75367c2e4011",
+  "visualOnly": true,
+  "profileReuse": false,
+  "priorRoleReplayed": false,
+  "tradeInvoked": false,
+  "saveInvoked": false,
+  "offlineRecoveryVerified": false,
+  "admitted": false,
+  "poolCredit": false,
+  "installed": true,
+  "imageReviewPending": true,
+  "semantic": {
+    "version": "20261224-v1562758",
+    "release": "20261229-alpha-armorer-temperate-medium1-693",
+    "modulePins": 1203,
+    "assets": 2157
+  },
+  "qualificationEnv": "1",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "errors": [],
+  "workdayWrites": [],
+  "success": true,
+  "runnerSha256": "74cb291d1eeda7c0843cc70d49e346f6a395211cd39f4ce482fd7670f0dd19c2",
+  "boundPlanSha256": "71d23caa195e46dee4b8f560a55a011cfa11c0182cd4d55a998cd176e03d35db",
+  "step": "Exact site mounted, no workday or trade",
+  "shellAttempts": [
+    {
+      "profileId": "mw-7u3GvY",
+      "shellRequests": 2154,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261229-alpha-armorer-temperate-medium1-693",
+      "verified": 2155,
+      "elapsedMs": 6168
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:40419",
+    "profileAbsentMs": 1798536830925,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798536831855,
+        "requests": [
+          {
+            "requestId": "8FA376C45BF985D3A49EF6EBB5A61986",
+            "method": "GET",
+            "url": "http://127.0.0.1:40419/preboot",
+            "ms": 1798536831875
+          },
+          {
+            "requestId": "850988F8D4DA4E8D90A56690F6964756",
+            "method": "GET",
+            "url": "http://127.0.0.1:40419/?alpha-preview",
+            "ms": 1798536848319
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "8FA376C45BF985D3A49EF6EBB5A61986",
+            "url": "http://127.0.0.1:40419/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798536832530
+          },
+          {
+            "requestId": "850988F8D4DA4E8D90A56690F6964756",
+            "url": "http://127.0.0.1:40419/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798536848331
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:40419/preboot",
+            "ms": 1798536832542
+          },
+          {
+            "url": "http://127.0.0.1:40419/?alpha-preview",
+            "ms": 1798536848347
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:40419/preboot",
+            "ms": 1798536831861
+          },
+          {
+            "url": "http://127.0.0.1:40419/?alpha-preview",
+            "ms": 1798536848311
+          }
+        ],
+        "closedMs": 1798536891831,
+        "sessions": [
+          {
+            "name": "Session_13443010434026877",
+            "bytes": 15069,
+            "sha256": "4a9e4a5521762fae8c2c1e3825f90c900c179514dde9b6046abd7608eb644893",
+            "createdMs": 1798536834024.5452,
+            "modifiedMs": 1798536863221.9275,
+            "visits": [
+              "http://127.0.0.1:40419/preboot",
+              "http://127.0.0.1:40419/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "qualification": {
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:1417612859:-156:118",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "9ae32b70cccb49a325e36ed519649004e0e05b73af89ea13122bddb8c944a239",
+    "pavedStageSha256": "97ca072a62b5b4db30eae8f83e75a45b561d93a268ee881bebca70f24e59836e"
+  },
+  "before": {
+    "owners": {
+      "receipt": {
+        "placementSha256": "9ae32b70cccb49a325e36ed519649004e0e05b73af89ea13122bddb8c944a239",
+        "pavedStageSha256": "97ca072a62b5b4db30eae8f83e75a45b561d93a268ee881bebca70f24e59836e",
+        "plots": [
+          {
+            "canonicalId": "r1:greenhouse:temperate:large:004",
+            "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+            "origin": [
+              -119464,
+              7,
+              91049
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "road": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            -119438,
+            8,
+            91059
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            -119419,
+            8,
+            91060
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -119451,
+            8,
+            91070
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -119434,
+            8,
+            91073
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            -119406,
+            8,
+            91072
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            -119453,
+            8,
+            91086
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119453,
+            8,
+            91091
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119453,
+            8,
+            91096
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119435,
+            8,
+            91088
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119424,
+            8,
+            91086
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119404,
+            8,
+            91085
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119404,
+            8,
+            91090
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119404,
+            8,
+            91095
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        }
+      ],
+      "banks": {
+        "base": "f815a54a6949af2389778d5bef307d97db4f1b6c94aa6573f0230df272d51446",
+        "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+        "pack2": "a6c2f671498fcd71b4e9144a49c933576be947bb2104e250db138cf569598ab3",
+        "manual14": "f1ae1ed418b29234f5eab1190eb53991b055664a76daca15ba1568b589cb193d",
+        "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+        "pack3": "ae24e1214827dbcae3bcb1c348cd5dd75e9cdeba51a09bf3d10657de97cb0080"
+      }
+    },
+    "ledger": "aa2a2b050cdd97371af6634db49f9b27a9a76ebb24399c496205612fb64926b1",
+    "workday": null
+  },
+  "after": {
+    "owners": {
+      "receipt": {
+        "placementSha256": "9ae32b70cccb49a325e36ed519649004e0e05b73af89ea13122bddb8c944a239",
+        "pavedStageSha256": "97ca072a62b5b4db30eae8f83e75a45b561d93a268ee881bebca70f24e59836e",
+        "plots": [
+          {
+            "canonicalId": "r1:greenhouse:temperate:large:004",
+            "sourceVersion": "78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d",
+            "origin": [
+              -119464,
+              7,
+              91049
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "road": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            -119438,
+            8,
+            91059
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            -119419,
+            8,
+            91060
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -119451,
+            8,
+            91070
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -119434,
+            8,
+            91073
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            -119406,
+            8,
+            91072
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            -119453,
+            8,
+            91086
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119453,
+            8,
+            91091
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119453,
+            8,
+            91096
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119435,
+            8,
+            91088
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119424,
+            8,
+            91086
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119404,
+            8,
+            91085
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119404,
+            8,
+            91090
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        },
+        {
+          "at": [
+            -119404,
+            8,
+            91095
+          ],
+          "asset": "live:dirt",
+          "expected": 2,
+          "live": true,
+          "id": 2
+        }
+      ],
+      "banks": {
+        "base": "f815a54a6949af2389778d5bef307d97db4f1b6c94aa6573f0230df272d51446",
+        "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+        "pack2": "a6c2f671498fcd71b4e9144a49c933576be947bb2104e250db138cf569598ab3",
+        "manual14": "f1ae1ed418b29234f5eab1190eb53991b055664a76daca15ba1568b589cb193d",
+        "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+        "pack3": "ae24e1214827dbcae3bcb1c348cd5dd75e9cdeba51a09bf3d10657de97cb0080"
+      }
+    },
+    "ledger": "aa2a2b050cdd97371af6634db49f9b27a9a76ebb24399c496205612fb64926b1",
+    "workday": null
+  },
+  "visualSha256": "7fcfeb6b74b4e93794dcf9b754fdd1522c15e33a409c1c6cee7ffd4b0633e575",
+  "images": [
+    [
+      "segment-0.png",
+      "161469a6e0b0f3f14fd8201aa499ad7d192329b1f921a9c1935090375ac397bd"
+    ],
+    [
+      "segment-1.png",
+      "a509d4b283639c7d91aa1c997c0e1a1fab550c1d8c770e73e6ac14949737b9f6"
+    ],
+    [
+      "segment-2.png",
+      "0f36a4bd683092ab01e13b413cc2bed7b6d8c0e9c353fb5d3c994ff1d18ef4db"
+    ]
+  ],
+  "originClosed": "ECONNREFUSED"
+}
