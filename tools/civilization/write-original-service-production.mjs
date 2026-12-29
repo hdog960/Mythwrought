@@ -311,7 +311,7 @@ const registeredMountainForgeIds=new Set(['r3:blacksmith:mountain:small:1','r3:b
 const snowLibraryId='r4:library:snow:medium:01';
 const approvedSnowCivicHallRows=new WeakSet();
 const approvedBarracksRows=new WeakSet();
-const reviewedMediumBarracksIds=new Set(['r3:barracks:snow:medium:2','r3:barracks:desert:medium:1','r3:barracks:snow:medium:1','r3:barracks:temperate:medium:2']);
+const reviewedMediumBarracksIds=new Set(['r3:barracks:snow:medium:2','r3:barracks:desert:medium:1','r3:barracks:snow:medium:1','r3:barracks:temperate:medium:2','r3:barracks:enchanted-forest:medium:2']);
 const approvedMediumBarracksRows=new WeakSet();
 const barracksId='r3:barracks:temperate:small:1';
 const suncutId='r3:barracks:desert:small:2',approvedSuncutRows=new WeakSet();
@@ -548,7 +548,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     if(reviewedMediumBarracksIds.has(entry.canonicalId)){
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const {verifyReviewedMediumBarracksGuard}=await import('./reviewed-medium-barracks-guard.mjs');
-      const pins=await verifyReviewedMediumBarracksGuard({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      const pins=entry.canonicalId==='r3:barracks:enchanted-forest:medium:2' ? await (await import('./reviewed-fernwatch-guard.mjs')).verifyReviewedFernwatchGuard({entry,prefab,sites,readArtifact:review.readStaffedArtifact}) : await verifyReviewedMediumBarracksGuard({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       recordRole(row,pins);approvedMediumBarracksRows.add(row);row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
     }
     if(entry.canonicalId===barracksId){
@@ -815,5 +815,6 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
   timings.liveCatalogReadbackAndExportMs=elapsed(exportStarted);
   return withReport(written);
 }
+
 
 
