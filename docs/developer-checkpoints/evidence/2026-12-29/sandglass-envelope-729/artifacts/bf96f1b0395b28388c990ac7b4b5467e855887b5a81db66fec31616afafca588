@@ -1,0 +1,722 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1533,
+    "snapshotSha256": "17edaadedd27df525c849878cdea260f73b4504b7bc8946cdb51829866426201",
+    "archiveSha256": "4fd1e2b875ad8b2783d736a3d1577d25f8f04e9fe95853184c17f7176c512a60"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27194,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27194:14:12",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      11115,
+      8,
+      9582
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 9,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 34,
+  "terrainCenter": [
+    11115,
+    9582
+  ],
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:jeweler:desert:medium:01",
+      "sourceVersion": "fae6ca6644d59d0a7cca510470f029b4bedafafd8da5d705b93e650dbbe0efbf",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          11089,
+          9,
+          9579
+        ],
+        "turns": 0,
+        "foundations": 549,
+        "stageSha256": "53e98d7248803f94dc4c3ce4255743a2368574aabf0f5c1eec2fc299e8f9420a",
+        "mountedEntrances": [
+          {
+            "at": [
+              11100,
+              11,
+              9579
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "jeweler",
+          "nativeWorkday": {
+            "route": [
+              [
+                11095.5,
+                11,
+                9593.5
+              ],
+              [
+                11096.5,
+                11,
+                9593.5
+              ],
+              [
+                11096.5,
+                11,
+                9592.5
+              ],
+              [
+                11096.5,
+                11,
+                9591.5
+              ],
+              [
+                11096.5,
+                11,
+                9590.5
+              ],
+              [
+                11096.5,
+                11,
+                9589.5
+              ],
+              [
+                11096.5,
+                11,
+                9588.5
+              ],
+              [
+                11097.5,
+                11,
+                9588.5
+              ],
+              [
+                11098.5,
+                11,
+                9588.5
+              ],
+              [
+                11099.5,
+                11,
+                9588.5
+              ],
+              [
+                11100.5,
+                11,
+                9588.5
+              ],
+              [
+                11101.5,
+                11,
+                9588.5
+              ],
+              [
+                11102.5,
+                11,
+                9588.5
+              ],
+              [
+                11103.5,
+                11,
+                9588.5
+              ],
+              [
+                11103.5,
+                11,
+                9587.5
+              ],
+              [
+                11103.5,
+                11,
+                9586.5
+              ],
+              [
+                11103.5,
+                11,
+                9585.5
+              ],
+              [
+                11103.5,
+                11,
+                9584.5
+              ]
+            ],
+            "publicCell": [
+              11101,
+              11,
+              9584
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  3,
+                  2,
+                  4
+                ],
+                "asset": "pack5:087",
+                "orientation": 3,
+                "variant": "stepped-market-tray",
+                "authoredUse": "gem-display"
+              },
+              {
+                "at": [
+                  5,
+                  2,
+                  4
+                ],
+                "asset": "pack5:087",
+                "orientation": 3,
+                "variant": "stepped-market-tray",
+                "authoredUse": "gem-display"
+              },
+              {
+                "at": [
+                  17,
+                  2,
+                  4
+                ],
+                "asset": "pack5:087",
+                "orientation": 1,
+                "variant": "stepped-market-tray",
+                "authoredUse": "gem-display"
+              },
+              {
+                "at": [
+                  19,
+                  2,
+                  4
+                ],
+                "asset": "pack5:087",
+                "orientation": 1,
+                "variant": "stepped-market-tray",
+                "authoredUse": "gem-display"
+              },
+              {
+                "at": [
+                  13,
+                  2,
+                  5
+                ],
+                "asset": "pack5:086",
+                "orientation": 1,
+                "variant": "ledger-service",
+                "authoredUse": "sales-counter"
+              },
+              {
+                "at": [
+                  3,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "orientation": 0,
+                "variant": "stepped-market-tray",
+                "authoredUse": "gem-display"
+              },
+              {
+                "at": [
+                  5,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "orientation": 0,
+                "variant": "stepped-market-tray",
+                "authoredUse": "gem-display"
+              },
+              {
+                "at": [
+                  17,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "orientation": 0,
+                "variant": "stepped-market-tray",
+                "authoredUse": "gem-display"
+              },
+              {
+                "at": [
+                  19,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "orientation": 0,
+                "variant": "stepped-market-tray",
+                "authoredUse": "gem-display"
+              },
+              {
+                "at": [
+                  20,
+                  6,
+                  3
+                ],
+                "asset": "pack4:061",
+                "numericId": 174,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  3,
+                  2,
+                  14
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  5,
+                  2,
+                  14
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  3,
+                  2,
+                  16
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  5,
+                  2,
+                  16
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  2,
+                  2,
+                  20
+                ],
+                "asset": "pack4:035",
+                "numericId": 165,
+                "orientation": 0
+              }
+            ],
+            "sourceOwnedUpper": [],
+            "lanternMoves": [
+              {
+                "from": [
+                  20,
+                  2,
+                  3
+                ],
+                "to": [
+                  20,
+                  6,
+                  3
+                ],
+                "asset": "pack4:061",
+                "reason": "hang-original-banner-under-authored-roof"
+              }
+            ],
+            "lanternSupports": []
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 74,
+              "reached": 6,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 75,
+              "reached": 6,
+              "reason": null
+            }
+          }
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:27194:14:12",
+            "seed": 27194,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r2:jeweler:desert:medium:01",
+            "sourceVersion": "fae6ca6644d59d0a7cca510470f029b4bedafafd8da5d705b93e650dbbe0efbf",
+            "origin": [
+              11089,
+              9,
+              9579
+            ],
+            "turns": 0
+          },
+          "contractSha256": "2e0e8047e9f87ee6baa49dec5484179fa1d248a3c3fa85d73d155b91e038fd4f",
+          "placementSha256": "53e98d7248803f94dc4c3ce4255743a2368574aabf0f5c1eec2fc299e8f9420a",
+          "mountedImageSha256": "4b078035b77dfdc553578b934d82fa494d487b3d97fa2577e1190255d38c5116",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                11100,
+                11,
+                9579
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 11100,
+              "feet": 8,
+              "z": 9574
+            },
+            "approachRoadEnd": {
+              "x": 11100,
+              "feet": 8,
+              "z": 9574
+            },
+            "course": [
+              {
+                "x": 11100,
+                "feet": 8,
+                "z": 9574
+              },
+              {
+                "x": 11100.1,
+                "feet": 8,
+                "z": 9574
+              },
+              {
+                "x": 11100.1,
+                "feet": 7,
+                "z": 9575
+              },
+              {
+                "x": 11100.1,
+                "feet": 8,
+                "z": 9576
+              },
+              {
+                "x": 11100.1,
+                "feet": 9,
+                "z": 9577
+              },
+              {
+                "x": 11100.1,
+                "feet": 10,
+                "z": 9578
+              },
+              {
+                "x": 11100.1,
+                "feet": 11,
+                "z": 9579
+              },
+              {
+                "x": 11100,
+                "feet": 11,
+                "z": 9580
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 107,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 167,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "cc08de96209099df1c8ad956ef1347168209bfee017f4618fc1af833533509f5"
+        },
+        "shiftPlan": {
+          "job": "sandglass:jeweler",
+          "intents": {
+            "travel": [
+              "walk-to-sales-counter",
+              "return-to-stockroom"
+            ],
+            "rest": [
+              "staff-jewelry-counter",
+              "inspect-finished-jewelry"
+            ]
+          },
+          "appearance": "aw:seed-trader",
+          "course": [
+            [
+              11095.5,
+              11,
+              9593.5
+            ],
+            [
+              11096.5,
+              11,
+              9593.5
+            ],
+            [
+              11096.5,
+              11,
+              9592.5
+            ],
+            [
+              11096.5,
+              11,
+              9591.5
+            ],
+            [
+              11096.5,
+              11,
+              9590.5
+            ],
+            [
+              11096.5,
+              11,
+              9589.5
+            ],
+            [
+              11096.5,
+              11,
+              9588.5
+            ],
+            [
+              11097.5,
+              11,
+              9588.5
+            ],
+            [
+              11098.5,
+              11,
+              9588.5
+            ],
+            [
+              11099.5,
+              11,
+              9588.5
+            ],
+            [
+              11100.5,
+              11,
+              9588.5
+            ],
+            [
+              11101.5,
+              11,
+              9588.5
+            ],
+            [
+              11102.5,
+              11,
+              9588.5
+            ],
+            [
+              11103.5,
+              11,
+              9588.5
+            ],
+            [
+              11103.5,
+              11,
+              9587.5
+            ],
+            [
+              11103.5,
+              11,
+              9586.5
+            ],
+            [
+              11103.5,
+              11,
+              9585.5
+            ],
+            [
+              11103.5,
+              11,
+              9584.5
+            ]
+          ],
+          "owners": [
+            {
+              "key": "693,599",
+              "cell": [
+                11095,
+                10,
+                9593
+              ]
+            }
+          ],
+          "counter": [
+            11101,
+            11,
+            9584
+          ],
+          "aside": [
+            [
+              11100,
+              11,
+              9584
+            ],
+            [
+              11099,
+              11,
+              9584
+            ]
+          ],
+          "point": [
+            11099.5,
+            11,
+            9584.5
+          ],
+          "protectedKeys": [
+            "693,599"
+          ],
+          "ranked": [
+            [
+              [
+                11100,
+                11,
+                9584
+              ],
+              [
+                11099,
+                11,
+                9584
+              ]
+            ],
+            [
+              [
+                11101,
+                11,
+                9585
+              ],
+              [
+                11100,
+                11,
+                9585
+              ]
+            ],
+            [
+              [
+                11101,
+                11,
+                9585
+              ],
+              [
+                11102,
+                11,
+                9585
+              ]
+            ],
+            [
+              [
+                11100,
+                11,
+                9584
+              ],
+              [
+                11100,
+                11,
+                9585
+              ]
+            ],
+            [
+              [
+                11101,
+                11,
+                9583
+              ],
+              [
+                11100,
+                11,
+                9583
+              ]
+            ],
+            [
+              [
+                11101,
+                11,
+                9583
+              ],
+              [
+                11102,
+                11,
+                9583
+              ]
+            ],
+            [
+              [
+                11100,
+                11,
+                9584
+              ],
+              [
+                11100,
+                11,
+                9583
+              ]
+            ]
+          ],
+          "rejected": {
+            "blocked": 3
+          }
+        },
+        "ownerReview": {
+          "queueRevision": 1533,
+          "snapshotSha256": "17edaadedd27df525c849878cdea260f73b4504b7bc8946cdb51829866426201",
+          "archiveSha256": "4fd1e2b875ad8b2783d736a3d1577d25f8f04e9fe95853184c17f7176c512a60",
+          "geometrySha256": "7c651d31e857a311d1bd8d9aa8a56e6090e488fafaef7701af8be69243b1b090",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "pavedStageSha256": "cc08de96209099df1c8ad956ef1347168209bfee017f4618fc1af833533509f5"
+      }
+    }
+  ],
+  "worldMilliseconds": 7199,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 10107
+}

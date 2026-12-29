@@ -1,0 +1,503 @@
+{
+  "physicalSha256": "a5941e87be5a19119952c1a9ca3e84f77041a9c206f7a6dad1a0e3ebe9dcd99e",
+  "legacyReadbackSha256": "7d58f71e4966f19aade8a08cb6e865851c1fd8adec5fd488ffeb2d1d3ee179b0",
+  "physicalCount": 583,
+  "roofCells": 523,
+  "schema": "mythwrought.sandglass-envelope-independent-closed-q1534.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "source": "r2:jeweler:desert:medium:01",
+  "version": "fae6ca6644d59d0a7cca510470f029b4bedafafd8da5d705b93e650dbbe0efbf",
+  "scope": {
+    "site": "civ:surface-v1:27379:-8:-1",
+    "seed": 27379,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "reportSha256": "bb6325d9a3a1cc8c238b1c7ff95113a9bc977e898c9adae61190130eebdc82fc",
+  "rolePins": [
+    "bb6325d9a3a1cc8c238b1c7ff95113a9bc977e898c9adae61190130eebdc82fc",
+    "58f3c66cd9ca2906e29c689ff4b140884c4c268d7aa9cbfce2fd621d5cd82349",
+    "7ff736dcf3c4a82466e9195ea50970f5c762f5ae6fe5d2b74ba75299a4943916",
+    "3e7ffd9bd2eb734f3cca3e7da2a864fa983a575d43b5658e22cacf996a869136"
+  ],
+  "raw": {
+    "history": {
+      "sha256": "d7ed6b6b6e797615bc0c3cbebf9593d66ef1d7a0b4f65706dcb1c8ca5cf03fba",
+      "rows": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:62900/preboot",
+          "visitUs": 1798586277699195,
+          "core": 1
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:62900/?alpha-preview",
+          "visitUs": 1798586288689632,
+          "core": 1
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:62900/?alpha-preview",
+          "visitUs": 1798586370229365,
+          "core": 1
+        }
+      ]
+    },
+    "sessions": [
+      {
+        "name": "Session_13443059880000637",
+        "bytes": 12277,
+        "sha256": "9d9fef90d687e83556e8c84824c1d3c352627fdc9d43fc8d920b5332424cd028",
+        "visits": [
+          "http://127.0.0.1:62900/preboot",
+          "http://127.0.0.1:62900/?alpha-preview"
+        ],
+        "modifiedMs": 1798586369502.2432
+      },
+      {
+        "name": "Session_13443059972520865",
+        "bytes": 14384,
+        "sha256": "01366a5a52c16e10c7e400f9a18216266d02d940a3112228d5405fa62f3a5963",
+        "visits": [
+          "http://127.0.0.1:62900/?alpha-preview"
+        ],
+        "modifiedMs": 1798586382644.8916
+      },
+      {
+        "name": "Tabs_13443059880166396",
+        "bytes": 9822,
+        "sha256": "810dda2d2bd91e599e362a7a5d7ab09267e890292bf27f9c9aea42c5e1616c38",
+        "visits": [
+          "http://127.0.0.1:62900/preboot",
+          "http://127.0.0.1:62900/?alpha-preview"
+        ],
+        "modifiedMs": 1798586369522.358
+      },
+      {
+        "name": "Tabs_13443059972637043",
+        "bytes": 18774,
+        "sha256": "99bd91b55b3260fb83c5c8661549784b8b9de0a90db417999bc34a70408a2539",
+        "visits": [
+          "http://127.0.0.1:62900/preboot",
+          "http://127.0.0.1:62900/?alpha-preview"
+        ],
+        "modifiedMs": 1798586382662.5095
+      }
+    ],
+    "ledger": {
+      "scope": "[\"world:27379:civ:surface-v1:27379:-8:-1\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]",
+      "sha256": "58f3c66cd9ca2906e29c689ff4b140884c4c268d7aa9cbfce2fd621d5cd82349",
+      "bytes": 16897,
+      "recordVersion": "16",
+      "versionEncoding": "10",
+      "sequence": 213,
+      "indexSequence": 217,
+      "encodedKeySha256": "607d95c75a731faf5aef6582893f4fe47c9a938c523b02570e8693cd62676b0c",
+      "recordSha256": "a72821139b930ac35ca59db9b97b0a1a95bb83b5a79fe5709c1e245b6b3cede7",
+      "manifest": "MANIFEST-000007",
+      "manifestSha256": "30aa233392936c3c0d73a802d8028e60ec3bef5c0c70f0c6c5e541149aecd5c3",
+      "walName": "000009.log",
+      "walSha256": "bd68ee5812bc344fc1357e0f02c270501007813918ca0afa9100229f1e7d72e5",
+      "liveTables": [
+        {
+          "name": "000005.ldb",
+          "sha256": "3115261d7701fdc6171822c011aaf6557293fa5b41249bae78566074005424e3",
+          "bytes": 3719
+        },
+        {
+          "name": "000008.ldb",
+          "sha256": "aa87e697b2c57ecf4b23c660764c62cb9af68f65ef8609fd918303864f3aa8d5",
+          "bytes": 36090
+        }
+      ],
+      "recordContainer": "000008.ldb",
+      "indexContainer": "000008.ldb",
+      "lastSequence": 223,
+      "recordVersions": [
+        {
+          "container": "000005.ldb",
+          "seq": 45,
+          "sha256": "3234a879d7d3288a3ebd2113a50d67e0ac56fc41126c0d12e2d6b0cdf319416d",
+          "latin1Digest": null
+        },
+        {
+          "container": "000005.ldb",
+          "seq": 57,
+          "sha256": "e293bbc97cacb85d1a40fa2af1a0422a0abe623b3879aeedf8c81d4adcf03aed",
+          "latin1Digest": null
+        },
+        {
+          "container": "000005.ldb",
+          "seq": 69,
+          "sha256": "ef3d7a98ca7740f3df4346c850106d50299ad42cdcb9f5524d23fec1e629a745",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 153,
+          "sha256": "08d2c4161eb6a332d1b6b691b9e24bc198019ce51d95538a7fb76b8493b28635",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 165,
+          "sha256": "6b838eb3608e0524186de9fd1880dc36f9b02b87f649aba1c097b7ac4ede47ba",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 177,
+          "sha256": "a657dbf6ff949ec5c662bd1d361dfcafdde40b06a6559500ade2adcfb85fe4c1",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 189,
+          "sha256": "c0ece22bd57ebd705042db86b8c27d3280397ea085befe70f5dd27b335c71788",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 201,
+          "sha256": "711c7b09277fccb3c4a302de47f338a1f355bc9369db3a2630df1bd918b01aba",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 213,
+          "sha256": "a72821139b930ac35ca59db9b97b0a1a95bb83b5a79fe5709c1e245b6b3cede7",
+          "latin1Digest": null
+        }
+      ],
+      "indexVersions": [
+        {
+          "container": "000005.ldb",
+          "seq": 49,
+          "sha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+          "latin1Digest": null
+        },
+        {
+          "container": "000005.ldb",
+          "seq": 61,
+          "sha256": "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5",
+          "latin1Digest": null
+        },
+        {
+          "container": "000005.ldb",
+          "seq": 73,
+          "sha256": "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 157,
+          "sha256": "e7cf46a078fed4fafd0b5e3aff144802b853f8ae459a4f0c14add3314b7cc3a6",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 169,
+          "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 181,
+          "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 193,
+          "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 205,
+          "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 217,
+          "sha256": "c555eab45d08845ae9f10d452a99bfcb06f74a50b988fe7e48dd323789b88ee3",
+          "latin1Digest": null
+        }
+      ],
+      "files": [
+        {
+          "name": "000005.ldb",
+          "bytes": 3719,
+          "sha256": "3115261d7701fdc6171822c011aaf6557293fa5b41249bae78566074005424e3"
+        },
+        {
+          "name": "000008.ldb",
+          "bytes": 36090,
+          "sha256": "aa87e697b2c57ecf4b23c660764c62cb9af68f65ef8609fd918303864f3aa8d5"
+        },
+        {
+          "name": "000009.log",
+          "bytes": 19,
+          "sha256": "bd68ee5812bc344fc1357e0f02c270501007813918ca0afa9100229f1e7d72e5"
+        },
+        {
+          "name": "CURRENT",
+          "bytes": 16,
+          "sha256": "8af72f43857550b01eab1019335772b367a17a9884a7a759fdf4fe6f272b90aa"
+        },
+        {
+          "name": "MANIFEST-000007",
+          "bytes": 526,
+          "sha256": "30aa233392936c3c0d73a802d8028e60ec3bef5c0c70f0c6c5e541149aecd5c3"
+        }
+      ]
+    },
+    "role": {
+      "manifest": "MANIFEST-000006",
+      "tables": [
+        "000005.ldb",
+        "000007.ldb"
+      ],
+      "walName": "000008.log",
+      "lastSequence": 41,
+      "container": "000008.log",
+      "seq": 35,
+      "versions": [
+        {
+          "container": "000007.ldb",
+          "seq": 17,
+          "sha256": "3e4ce3904e678212f442d3aeeb0e7abda7d0003d09d50aef11aa4a722f90113b"
+        },
+        {
+          "container": "000008.log",
+          "seq": 35,
+          "sha256": "1856bfa53e8cc550380194c0c432d81319a320caeb2a51ca6fdc96d8c65a04d2"
+        }
+      ],
+      "files": [
+        {
+          "name": "000005.ldb",
+          "bytes": 91398,
+          "sha256": "74b03c82481be73b1b27eec761ffa07558fa409fa31981e1a02341a62d340e29"
+        },
+        {
+          "name": "000007.ldb",
+          "bytes": 34589,
+          "sha256": "60bafae40a1c133a339b05c158e9ce90f37cf4308e33cd1510b60a0cc8f108ac"
+        },
+        {
+          "name": "000008.log",
+          "bytes": 4686,
+          "sha256": "bb0d6820dc815e2c69aa1858e0ec7b9b337ed9ec85c1e768cf009e4c262092ba"
+        },
+        {
+          "name": "CURRENT",
+          "bytes": 16,
+          "sha256": "4166bf17b2da789b0d0cc5c74203041d98005f5d4ef88c27e8281e00148cd611"
+        },
+        {
+          "name": "MANIFEST-000006",
+          "bytes": 348,
+          "sha256": "820407e2251559b7df34ef25f969c8ef8fbb5724accd4ebc2b30153dddda529a"
+        }
+      ],
+      "sha256": "1856bfa53e8cc550380194c0c432d81319a320caeb2a51ca6fdc96d8c65a04d2",
+      "wait": 2.833333333333333,
+      "envelope": {
+        "payload": "{\"version\":1,\"id\":\"civ:surface-v1:27379:-8:-1:sandglass:jeweler\",\"placement\":\"18f23222939f164fa60ac4a4bfe4d3d283ee6cb3c0c79862db37c2fefff7ae12\",\"movement\":{\"shift\":0,\"waypoint\":16,\"wait\":2.833333333333333,\"position\":[-5766.5000066165285,13,-475.4059471743144],\"completedCycles\":2}}",
+        "checksum": "e9a3dbdb"
+      }
+    }
+  },
+  "workdayRaw": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:27379:-8:-1:sandglass:jeweler\\\",\\\"placement\\\":\\\"18f23222939f164fa60ac4a4bfe4d3d283ee6cb3c0c79862db37c2fefff7ae12\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":16,\\\"wait\\\":0.7666666666666666,\\\"position\\\":[-5766.5000066165285,13,-475.4059471743144],\\\"completedCycles\\\":2}}\",\"checksum\":\"679c73f2\"}",
+  "actualLedger": "58f3c66cd9ca2906e29c689ff4b140884c4c268d7aa9cbfce2fd621d5cd82349",
+  "visualReportSha256": "fe272eb6694056202d4471790627b255c4ae4134465d104f6ee49c3556cd5aad",
+  "sourceCells": 2218,
+  "exteriorOwners": 9,
+  "visuals": [
+    {
+      "name": "source-exterior-0.png",
+      "sha256": "604eaf87064128b72775a1cacc5c2dcf7e8e5c24303fcee00c504308aea80cf1"
+    },
+    {
+      "name": "source-exterior-1.png",
+      "sha256": "61f968a667b28109a3f5c228dd4395fa97cf8e6f57163725dfdf74269b970176"
+    }
+  ],
+  "oldRoleHistoricalOnly": true,
+  "siteFresh": true,
+  "currentOwner": {
+    "schema": "mythwrought.receiver-current-footprint-discriminator.v1",
+    "authority": false,
+    "mode": "retained-first-site",
+    "currentSiteClear": true,
+    "historicalRolePreserved": false,
+    "newEligibility": false,
+    "readyForExistingTypedSecondSiteGate": false,
+    "needsReplacement": false,
+    "historicalConflictOnly": false,
+    "reason": "geometry-clear",
+    "foreignColumns": [],
+    "unresolvedColumns": [],
+    "review": {
+      "queueRevision": 1534,
+      "snapshotSha256": "06ddcf820bd07536de9c29a5f5d4572be80c9d4a56b44d552463777848d23801",
+      "archiveSha256": "b0849360e76ded9f6f92db5c89b418c070db6a866d65311f4470df99cded21d4",
+      "geometrySha256": "906f17210ecd2b6be3a73873449a77978fa7b061350d44037b4a3faf47cba563",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "exactSelfExcluded": true,
+    "coverageComplete": true,
+    "uncoveredOwnColumns": [],
+    "scopeSha256": "ebea431dfd3597db7bdf7e4126c2036943662b2dec98f212d6771f328a9dbe04",
+    "source": "r2:jeweler:desert:medium:01",
+    "version": "fae6ca6644d59d0a7cca510470f029b4bedafafd8da5d705b93e650dbbe0efbf"
+  },
+  "steps": [
+    {
+      "message": "exact sealed store, paved street and saved owners opened by the installed game",
+      "seconds": 21.658
+    },
+    {
+      "message": "the whole shop front drew from a standing place outside",
+      "seconds": 26.39
+    },
+    {
+      "message": "actual complete source exterior captured in same warm session; independent review pending",
+      "seconds": 28.485
+    },
+    {
+      "message": "the customer walked from the paved road through the door to the counter",
+      "seconds": 31.797
+    },
+    {
+      "message": "the clerk finished a real shift and traded Desert Bead Strand: buy 120, sell 80, buy 120",
+      "seconds": 64.731
+    },
+    {
+      "message": "the next finished workday restocked 1, leaving 1 on the shelf",
+      "seconds": 91.766
+    },
+    {
+      "message": "the normal Settings Save kept the paid and restocked records",
+      "seconds": 92.542
+    },
+    {
+      "message": "a separate offline start recovered the same clerk, workday, ledger, fixtures and road",
+      "seconds": 105.637
+    }
+  ],
+  "restockMovement": {
+    "walk": {
+      "completed": [
+        {
+          "point": [
+            -5769.5,
+            13,
+            -475.5
+          ],
+          "reached": {
+            "x": -5769.364469470616,
+            "z": -475.4958696415314,
+            "feet": 13.000949992702186,
+            "yaw": -1.6012623812128746,
+            "seed": 27379,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -5770.5,
+            13,
+            -475.5
+          ],
+          "reached": {
+            "x": -5770.423923207159,
+            "z": -475.5007665489086,
+            "feet": 13.000949992702186,
+            "yaw": -1.5631852351018267,
+            "seed": 27379,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    "off": {
+      "p": {
+        "x": -5770.429120038426,
+        "z": -475.500739595151,
+        "feet": 13.000949992702186,
+        "yaw": -1.5631852351018267,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27379:-8:-1:sandglass:jeweler",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-l4j-1",
+          "position": [
+            -5774.277274196002,
+            13,
+            -466.507231171439
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    },
+    "back": {
+      "completed": [
+        {
+          "point": [
+            -5769.5,
+            13,
+            -475.5
+          ],
+          "reached": {
+            "x": -5769.578586227523,
+            "z": -475.5000625559566,
+            "feet": 13.000949992702186,
+            "yaw": 1.5700003101724591,
+            "seed": 27379,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -5768.5,
+            13,
+            -475.5
+          ],
+          "reached": {
+            "x": -5768.590071571136,
+            "z": -475.5000012850805,
+            "feet": 13.000949992702186,
+            "yaw": 1.5707820576692406,
+            "seed": 27379,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    }
+  },
+  "rootDirectReviewRequired": true
+}
