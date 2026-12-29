@@ -1,0 +1,109 @@
+{
+  "schema": "mythwrought.business-defense-job-ready.v1",
+  "id": "r3:barracks:temperate:medium:2",
+  "version": "afc3cfd1b6b48832f70e7672d09db71c916995d4ff07bb58ce469d42abd7afb6",
+  "title": "Oakriver Staggered Six-Wing Garrison",
+  "role": "barracks-guard",
+  "scope": {
+    "site": "civ:surface-v1:9337112:-1:4",
+    "seed": 9337112,
+    "generator": "mythwrought-world-ascension-v120",
+    "region": [
+      -1,
+      4
+    ],
+    "biome": "temperate",
+    "classification": "village",
+    "name": "Brookstead",
+    "origin": [
+      -423,
+      8,
+      3543
+    ],
+    "turns": 0
+  },
+  "worker": {
+    "id": "civ:surface-v1:9337112:-1:4:barracks:guard",
+    "muster": "main-muster",
+    "room": "watch-captain-office",
+    "courseCells": 56,
+    "duties": [
+      "report-to-post",
+      "on-duty"
+    ],
+    "workdaySha256": "67564f3ae08ce7974b4be55744324cc528e3f97fbe0ad15744d552bc8e655a13"
+  },
+  "fixture": {
+    "id": "main-guard-door",
+    "facing": "south",
+    "x": 34,
+    "y": 2,
+    "z": 68,
+    "width": 2,
+    "height": 3,
+    "entrances": [
+      {
+        "at": [
+          -389,
+          10,
+          3611
+        ],
+        "facing": "south",
+        "road": true
+      }
+    ],
+    "pavers": 3,
+    "doorSteps": 67,
+    "pairedStoneSlabs": 821,
+    "pack5Finish": [
+      "pack5:079 chalk-lime-oak-backed east"
+    ]
+  },
+  "job": "A stock guard walked from muster to the authored duty room. Settings Save retained the post and the workday. The same guard returned on duty after cold launch with the origin stopped.",
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "cataloged": false,
+  "agent": "Business Defense & Public Institutions",
+  "liveOwnerReview": "pending-root",
+  "reservation": false,
+  "exteriorReviewPending": false,
+  "visualUnionProofSha256": "e662798be6a5a5c3398e9ff69b9fb1667005636d0ae6ec3a5cd3d5febcfa53da",
+  "ownershipSha256": "274ade1144f5b9a665ea6fd0ff13e8f3c0cba44c44ae8348b5f00bef3c747db0",
+  "sourceHead": "c8032ca6add73046f377030b515ffb90ceac3133",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "reportSha256": "712b9178e0b02afac2d46e88ceaf53e80dcfb86e2034d2645374a1e29e4333d0",
+  "nativePairSha256": "e8496be69dc63718f13c61117c095df254faeeb7e274bdd64e200789e2eba428",
+  "manifestSha256": "cd530bc8428adca2d6d0a549bc83cbfbc3399e64a6643d6537327a79e2a8df92",
+  "nativeReportSha256": "462000408ff26fcbbcf8668d231b01754053f5d9f6d03c6f41a0cd0b844f6b4f",
+  "nativeGeometrySha256": "bac7dc8089b6c629e19ec385502327dc165686a563832908bb8750d5806dba74",
+  "contractSha256": "ca3580619a75fe0b8bf2cf2de8c70a998377d2d99b973990e31eaf6b5a90e176",
+  "guardTraceSha256": "da2b00647806f6f9dd6e83d962adb49f5adc7ee7ddb642a53c29b53a634479d4",
+  "coldAuditSha256": "4ee13678de3554f604bbbf718c7247c3b7a7a866463f158fee5eaa90712673aa",
+  "coldBytesBeforeObserver": true,
+  "runnerSha256": "2fdba36aadd73ee180d2485908af068cebb94ee8a72a0cbdad0e0f80ed22b03f",
+  "warmup": {
+    "sourceSha256": "1c547ebff7b0095aab48d83780d6f91f4978134b148c7fba44709bdb7236cb76",
+    "method": "Installed offline native fixed steps, then createLiveMobSession.saveCitizen",
+    "steps": 895,
+    "dt": 0.03333333333333333,
+    "workdaySha256": "4cae630654597e4c1f80b9d8a4e7e267259f0e4abc04446ae345bf7ce90f41bd",
+    "traceVerified": true
+  },
+  "placementSha256": "79f584ce94c97cc2bcaa3efa9c43953b5dad3a97033f554000b641beffcebcb7",
+  "pavingSha256": "50f2cda0f690329c77d3db73a3414812dfe33b9fda9e5e61453e59b51ac4586c",
+  "stage": "20261226-v36484567067169",
+  "screenshots": {
+    "approach.png": "8db68e931f2913a22be9a7890ef60adb9ff9e7aa2692a04bc1c128a140c53a08",
+    "staffed.png": "f3fc8334c12a0c128e9ee5bfd476c806e140be34cfe4854f9d84f64a4fb66489",
+    "settings.png": "388a3c3afbc362245a3f84083210f7423cce5da56e314859e4b8f2395607d7ec",
+    "offline-duty.png": "2e598b53fc244beb257a3cbd681461ea2570f0136a2d5b38c5d19ea86f457840",
+    "open-door.png": "3409f2c4b45606b8e9004db5bc58f29f242f9fc14a746f46459fdac8fee71420",
+    "barracks-exterior.png": "a609686ae26d7f42c789182285dde6a5adfbaf0be5284313e04987aae08db3a7",
+    "view-2.png": "0f54707eecccd7a3e9524aef524f4f9b38e4e1b23daf47db7b0f6ac61e12ae4c",
+    "view-3.png": "c33c3388e722b18b19c654e5338bec18b4ec0b2ec4506b4c7952abeba7f64962"
+  }
+}

@@ -1,0 +1,581 @@
+{
+  "head": "fb7aa0f8128f279a00f2a354fca9909c6ce878dd",
+  "queueRevision": 1452,
+  "snapshotSha256": "5de19b144dbb4189bcd382078edfcd25ce1fb4adc1818d148b7f27404749b32b",
+  "archiveSha256": "e3be455065768905198182a1fffd30660f40b7ed0609513a53f44de0870df231",
+  "id": "r3:barracks:snow:medium:1",
+  "version": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+  "contractSha256": "358476081755557bdaff6625bd84ee6c186647646d321229f4a59429db21bcaf",
+  "ownerReferences": 0,
+  "liveAuthorized": false,
+  "reserved": false,
+  "admitted": false,
+  "title": "Whitegale Six-Bay Winter Barracks",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "role": "barracks-guard",
+  "workerA": {
+    "id": "civ:surface-v1:9337112:2:-3:barracks:guard",
+    "muster": "main-muster",
+    "room": "windward-command-platform",
+    "courseCells": 54,
+    "duties": [
+      "report-to-post",
+      "on-duty"
+    ],
+    "workdaySha256": "f84301c23715e655ac4a0b1d2dda91d96e683f39c84cce9e805a5dcb93aa7d52"
+  },
+  "door": {
+    "id": "main-guard-door",
+    "facing": "south",
+    "x": 27,
+    "y": 2,
+    "z": 60,
+    "width": 2,
+    "height": 3,
+    "entrances": [
+      {
+        "at": [
+          1901,
+          11,
+          -1926
+        ],
+        "facing": "south",
+        "road": true
+      }
+    ],
+    "pavers": 3,
+    "doorSteps": 59,
+    "pairedStoneSlabs": 672,
+    "pack5Finish": [
+      "pack5:079 chalk-lime-oak-backed east"
+    ]
+  },
+  "sites": [
+    {
+      "label": "A",
+      "seed": 9337112,
+      "site": "civ:surface-v1:9337112:2:-3",
+      "region": [
+        2,
+        -3
+      ],
+      "plot": {
+        "canonicalId": "r3:barracks:snow:medium:1",
+        "sourceVersion": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+        "origin": [
+          1874,
+          9,
+          -1986
+        ],
+        "turns": 0
+      },
+      "pairSha256": "afb11c391d1f0f33c0a05d4179a9725af34e6b31b1c839713df848e5fe61ef0b",
+      "nativeSha256": "2f8f462838c83b03bd7d543bbcc6304e1781a56c70705fe42dac877771e58664",
+      "contractSha256": "358476081755557bdaff6625bd84ee6c186647646d321229f4a59429db21bcaf",
+      "placementSha256": "32ad9e6d577aab818db39bd61981125385b731bb68cd947e6bc10706f52166b7",
+      "pavingSha256": "28c044e928a061592c8281c9e37f34d9210696d9ba9c303dcd7780ab81eaf0d3",
+      "road": [
+        [
+          1901,
+          10,
+          -1921
+        ],
+        [
+          1900,
+          10,
+          -1921
+        ],
+        [
+          1899,
+          10,
+          -1921
+        ],
+        [
+          1898,
+          9,
+          -1921
+        ],
+        [
+          1897,
+          9,
+          -1921
+        ]
+      ],
+      "publicApproach": [
+        {
+          "x": 1901,
+          "feet": 10,
+          "z": -1921
+        },
+        {
+          "x": 1901.1,
+          "feet": 10,
+          "z": -1921
+        },
+        {
+          "x": 1901.1,
+          "feet": 10,
+          "z": -1922
+        },
+        {
+          "x": 1901.1,
+          "feet": 10,
+          "z": -1923
+        },
+        {
+          "x": 1901.1,
+          "feet": 10,
+          "z": -1924
+        },
+        {
+          "x": 1901.1,
+          "feet": 10,
+          "z": -1925
+        },
+        {
+          "x": 1901.1,
+          "feet": 10.5,
+          "z": -1926
+        },
+        {
+          "x": 1901,
+          "feet": 10.5,
+          "z": -1927
+        }
+      ],
+      "visual": [
+        {
+          "seat": [
+            1856,
+            12,
+            -1961
+          ],
+          "target": [
+            1903.747596362837,
+            15.149999999999999,
+            -1959.20979151513
+          ],
+          "label": "broad-1",
+          "countable": [
+            "117,-121",
+            "117,-122",
+            "117,-123",
+            "117,-124",
+            "118,-121",
+            "118,-122",
+            "118,-123",
+            "118,-124",
+            "118,-125",
+            "sky:117,-122,0",
+            "sky:117,-123,0",
+            "sky:117,-124,0",
+            "sky:118,-122,0",
+            "sky:118,-123,0",
+            "sky:118,-124,0"
+          ]
+        },
+        {
+          "seat": [
+            1913,
+            8,
+            -1906
+          ],
+          "target": [
+            1904.7258119112594,
+            14.25,
+            -1955.7296090307639
+          ],
+          "label": "broad-2",
+          "countable": [
+            "117,-121",
+            "117,-122",
+            "118,-121",
+            "118,-122",
+            "119,-121",
+            "119,-122",
+            "120,-121",
+            "120,-122",
+            "sky:117,-122,0",
+            "sky:118,-122,0",
+            "sky:119,-121,0"
+          ]
+        },
+        {
+          "seat": [
+            1919,
+            9,
+            -1921
+          ],
+          "target": [
+            1903,
+            17.2,
+            -1955.5
+          ],
+          "label": "view-1",
+          "countable": [
+            "117,-121",
+            "117,-122",
+            "117,-123",
+            "118,-121",
+            "118,-122",
+            "118,-123",
+            "119,-121",
+            "119,-122",
+            "119,-123",
+            "120,-121",
+            "120,-122",
+            "120,-123",
+            "sky:117,-122,0",
+            "sky:117,-123,0",
+            "sky:118,-122,0",
+            "sky:118,-123,0",
+            "sky:119,-121,0",
+            "sky:119,-123,0",
+            "sky:120,-123,0"
+          ]
+        },
+        {
+          "seat": [
+            1913,
+            15,
+            -1991
+          ],
+          "target": [
+            1903,
+            17.2,
+            -1955.5
+          ],
+          "label": "view-2",
+          "countable": [
+            "117,-123",
+            "117,-124",
+            "118,-123",
+            "118,-124",
+            "118,-125",
+            "119,-123",
+            "119,-124",
+            "119,-125",
+            "120,-123",
+            "120,-124",
+            "sky:117,-123,0",
+            "sky:117,-124,0",
+            "sky:118,-123,0",
+            "sky:118,-124,0",
+            "sky:119,-123,0",
+            "sky:119,-124,0",
+            "sky:120,-123,0",
+            "sky:120,-124,0"
+          ]
+        },
+        {
+          "seat": [
+            1928,
+            20,
+            -1927
+          ],
+          "target": [
+            1903,
+            17,
+            -1955.5
+          ],
+          "label": "view-3",
+          "countable": [
+            "119,-121",
+            "119,-122",
+            "120,-121",
+            "120,-122",
+            "sky:119,-121,0"
+          ]
+        }
+      ],
+      "coverage": {
+        "columns": {
+          "footprint": 3538,
+          "structure": 2616,
+          "road": 5,
+          "paved": 3,
+          "terrainPlacement": 3575,
+          "terrainAndEdits": 3578,
+          "terrainPaving": 3578,
+          "approach": 7,
+          "guard": 54,
+          "observer": 2,
+          "visual": 5
+        },
+        "total": 3850,
+        "orderedXzListSha256": "9912a89a7c7cbb102c301b87db8b5eb81289571536a44806c34706ddb421cde3",
+        "occupied": 0
+      },
+      "ownerCount": 29,
+      "uncovered": [],
+      "installed": true,
+      "visualPredictionOnly": false,
+      "physicalContactSha256": "656f0a7dc45656e9fafbb306acb94836bd1c26208f736bda4f7d22868ded23d6",
+      "review": {
+        "queueRevision": 1452,
+        "snapshotSha256": "5de19b144dbb4189bcd382078edfcd25ce1fb4adc1818d148b7f27404749b32b",
+        "archiveSha256": "e3be455065768905198182a1fffd30660f40b7ed0609513a53f44de0870df231",
+        "geometrySha256": "d0083b7333aa84905c71746c0e002c3fd24029756362ba37f6158d6c36c197e6",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "placedCells": 14272,
+      "pavedCells": 14272,
+      "roofCells": 5624,
+      "unsupportedRoofCells": 0,
+      "detachedCollisionBoxes": 0,
+      "detachedVisibleBoxes": 0,
+      "fixturesWithContacts": 12,
+      "verifiedBaseContacts": 2616,
+      "pairPath": "A/proof/native-pair.json",
+      "nativePath": "A/proof/native-report.json"
+    },
+    {
+      "label": "B",
+      "seed": 1417612859,
+      "site": "civ:surface-v1:1417612859:-2:3",
+      "region": [
+        -2,
+        3
+      ],
+      "plot": {
+        "canonicalId": "r3:barracks:snow:medium:1",
+        "sourceVersion": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+        "origin": [
+          -1050,
+          7,
+          2647
+        ],
+        "turns": 0
+      },
+      "pairSha256": "31621008fb342f02381a91da02dd075448300db7784bc86a30dcebd84ef84493",
+      "nativeSha256": "f68261241433d99e1285026c5cb64383174ee6db1e9fe2709da131aa0ac05e65",
+      "contractSha256": "358476081755557bdaff6625bd84ee6c186647646d321229f4a59429db21bcaf",
+      "placementSha256": "8a58a72702eecbf6f693c7e3b11d2d9ce8d853ec8a81c7bee7324f531e74b94e",
+      "pavingSha256": "b37a4ad8621c871dfd04ca8c09334329b03ed7e338cd26c9f5671a0a0111f6a0",
+      "road": [
+        [
+          -1023,
+          8,
+          2712
+        ],
+        [
+          -1024,
+          8,
+          2712
+        ],
+        [
+          -1025,
+          8,
+          2712
+        ],
+        [
+          -1026,
+          8,
+          2712
+        ],
+        [
+          -1027,
+          8,
+          2712
+        ]
+      ],
+      "publicApproach": [
+        {
+          "x": -1023,
+          "feet": 8,
+          "z": 2712
+        },
+        {
+          "x": -1022.9,
+          "feet": 8,
+          "z": 2712
+        },
+        {
+          "x": -1022.9,
+          "feet": 7,
+          "z": 2711
+        },
+        {
+          "x": -1022.9,
+          "feet": 7,
+          "z": 2710
+        },
+        {
+          "x": -1022.9,
+          "feet": 7,
+          "z": 2709
+        },
+        {
+          "x": -1022.9,
+          "feet": 8,
+          "z": 2708
+        },
+        {
+          "x": -1022.9,
+          "feet": 8.5,
+          "z": 2707
+        },
+        {
+          "x": -1023,
+          "feet": 8.5,
+          "z": 2706
+        }
+      ],
+      "visual": [
+        {
+          "seat": [
+            -1012,
+            12,
+            2727
+          ],
+          "target": [
+            -1021,
+            17,
+            2677.5
+          ],
+          "countable": [
+            "-63,168",
+            "-63,169",
+            "-64,168",
+            "-64,169",
+            "-65,168",
+            "-65,169",
+            "-66,168",
+            "-66,169",
+            "sky:-64,168,0"
+          ],
+          "label": "proposed-1"
+        },
+        {
+          "seat": [
+            -1064,
+            9,
+            2705
+          ],
+          "target": [
+            -1021,
+            15,
+            2677.5
+          ],
+          "countable": [
+            "-65,167",
+            "-65,168",
+            "-65,169",
+            "-66,167",
+            "-66,168",
+            "-66,169"
+          ],
+          "label": "proposed-2"
+        },
+        {
+          "seat": [
+            -1014,
+            12,
+            2641
+          ],
+          "target": [
+            -1021,
+            15,
+            2677.5
+          ],
+          "countable": [
+            "-63,165",
+            "-63,166",
+            "-63,167",
+            "-64,165",
+            "-64,166",
+            "-64,167",
+            "-65,165",
+            "-65,166",
+            "-65,167",
+            "-66,165",
+            "-66,166",
+            "-66,167"
+          ],
+          "label": "proposed-3"
+        }
+      ],
+      "coverage": {
+        "columns": {
+          "footprint": 3538,
+          "structure": 2616,
+          "road": 5,
+          "paved": 3,
+          "terrainPlacement": 3669,
+          "terrainAndEdits": 3672,
+          "terrainPaving": 3672,
+          "approach": 7,
+          "guard": 54,
+          "observer": 2,
+          "visual": 3
+        },
+        "total": 3806,
+        "orderedXzListSha256": "616703cf9521d24a8ca287532433c5784d8cfc0febe5202cadb20ebd6767ba17",
+        "occupied": 0
+      },
+      "ownerCount": 21,
+      "uncovered": [],
+      "installed": false,
+      "visualPredictionOnly": true,
+      "physicalContactSha256": "73173e6731227a7ae31d4cbcf9eb75643d4ed70849d815e08237a5c84bf491a6",
+      "review": {
+        "queueRevision": 1452,
+        "snapshotSha256": "5de19b144dbb4189bcd382078edfcd25ce1fb4adc1818d148b7f27404749b32b",
+        "archiveSha256": "e3be455065768905198182a1fffd30660f40b7ed0609513a53f44de0870df231",
+        "geometrySha256": "2571b9351f6366ac3d7f0b179f21f32833e3f8f8c3f45af2a47145f4ea45d915",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "placedCells": 14272,
+      "pavedCells": 14272,
+      "roofCells": 5624,
+      "unsupportedRoofCells": 0,
+      "detachedCollisionBoxes": 0,
+      "detachedVisibleBoxes": 0,
+      "fixturesWithContacts": 12,
+      "verifiedBaseContacts": 2616,
+      "pairPath": "B/native-pair.json",
+      "nativePath": "B/native-report.json"
+    }
+  ],
+  "columnFile": "columns.json",
+  "columnFileSha256": "aab06a5c421a9e300812d8067bef96811e0d96e502fd5c4142b16ab6583bbc2b",
+  "patchSha256": "ad67846370865c3f60401cc7782194c1eaf99a2b7de96cc436d67951decab7c9",
+  "retainedA": {
+    "receiptSha256": "18a1f7f8e4fd36475a0701887819b3e1cadf1f2b4711cd18879d7ead8ba2222a",
+    "reportSha256": "1a0fd2e7a1c53ebc12c2ee95bcebd4cf5469bae41e21a24eb3ba2cf8d5fde073",
+    "manifestSha256": "a341396973c54b2337ad9c2216d38573eb58536dce726e023478a67fb901cc5a",
+    "workdaySha256": "f84301c23715e655ac4a0b1d2dda91d96e683f39c84cce9e805a5dcb93aa7d52",
+    "visualUnionProofSha256": "8da88a27b57b881dee30dcec9a1b0306e890f3d1b9608171e0f303856ce4fbba",
+    "supplement": "ffad209e21a8d57c13bd19cc6a70c8c699644f33832385c5788a88e68a953950",
+    "supplementManifest": "ac3952d665fe30b5ebe322f0bb1a5d64e4fa35e1c9d39657ba3ce39121221700",
+    "visual": "819d50ef032e164718dbc23803d1099fe898c113d2c0e983f838a3f1c20b87b8"
+  },
+  "candidateB": {
+    "state": "native-placement",
+    "nativeMs": 62417,
+    "physicalMs": 76384,
+    "cameraMs": 57163,
+    "broadViews": 2,
+    "projectedViews": 3,
+    "cameraPlanSha256": "4a448a80ee00904d12f9099e4f6a2b0c66ff293252ba223a15e6dab3d39137ae",
+    "live": false,
+    "workday": false,
+    "settingsSave": false,
+    "coldReopen": false,
+    "signedGO": false
+  }
+}

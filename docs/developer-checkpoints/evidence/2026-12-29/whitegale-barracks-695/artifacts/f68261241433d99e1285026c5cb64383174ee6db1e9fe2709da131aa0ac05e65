@@ -1,0 +1,553 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1452,
+    "snapshotSha256": "5de19b144dbb4189bcd382078edfcd25ce1fb4adc1818d148b7f27404749b32b",
+    "archiveSha256": "e3be455065768905198182a1fffd30660f40b7ed0609513a53f44de0870df231"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:-2:3",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      -1032,
+      7,
+      2688
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 7,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      272,
+      276,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 46,
+  "terrainCenter": [
+    -1006,
+    2682
+  ],
+  "villageModuleProbe": true,
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:barracks:snow:medium:1",
+      "sourceVersion": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+      "role": "barracks-guard",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              -1035,
+              7,
+              2652
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -989,
+            5,
+            2707
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              -1041,
+              7,
+              2646
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -989,
+            5,
+            2707
+          ],
+          "reused": true
+        },
+        {
+          "pose": {
+            "origin": [
+              -1037,
+              7,
+              2646
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -989,
+            5,
+            2707
+          ],
+          "reused": true
+        },
+        {
+          "pose": {
+            "origin": [
+              -1043,
+              7,
+              2652
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -989,
+            5,
+            2707
+          ],
+          "reused": true
+        },
+        {
+          "pose": {
+            "origin": [
+              -1045,
+              7,
+              2646
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -989,
+            5,
+            2707
+          ],
+          "reused": true
+        },
+        {
+          "pose": {
+            "origin": [
+              -1031,
+              7,
+              2653
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -989,
+            5,
+            2707
+          ],
+          "reused": true
+        },
+        {
+          "pose": {
+            "origin": [
+              -1033,
+              7,
+              2647
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -989,
+            5,
+            2707
+          ],
+          "reused": true
+        },
+        {
+          "pose": {
+            "origin": [
+              -1023,
+              7,
+              2652
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -989,
+            5,
+            2707
+          ],
+          "reused": true
+        },
+        {
+          "pose": {
+            "origin": [
+              -1049,
+              7,
+              2653
+            ],
+            "turns": 0
+          },
+          "reason": "no-projected-native-fit",
+          "refusals": {
+            "pack3-section-budget": 1,
+            "different-hill-pose": 8
+          }
+        },
+        {
+          "pose": {
+            "origin": [
+              -1045,
+              7,
+              2656
+            ],
+            "turns": 0
+          },
+          "reason": "unattributed-snow-needle",
+          "at": [
+            -989,
+            5,
+            2707
+          ],
+          "reused": true
+        }
+      ],
+      "accepted": {
+        "origin": [
+          -1050,
+          7,
+          2647
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "8a58a72702eecbf6f693c7e3b11d2d9ce8d853ec8a81c7bee7324f531e74b94e",
+        "mountedEntrances": [
+          {
+            "at": [
+              -1023,
+              9,
+              2707
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "main-muster",
+              "accessNode": "muster-lane"
+            },
+            {
+              "id": "glacier-west-bunk-house",
+              "accessNode": "room-0"
+            },
+            {
+              "id": "frostwatch-mess-court",
+              "accessNode": "room-1"
+            },
+            {
+              "id": "winter-seal-armor-gallery",
+              "accessNode": "room-2"
+            },
+            {
+              "id": "windward-command-platform",
+              "accessNode": "room-3"
+            },
+            {
+              "id": "snow-lantern-healers-room",
+              "accessNode": "room-4"
+            },
+            {
+              "id": "sled-drill-and-rope-hall",
+              "accessNode": "room-5"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "muster-lane",
+              "positions": 60,
+              "movementTicks": [
+                835,
+                835
+              ]
+            },
+            {
+              "from": "muster-lane",
+              "to": "junction-0",
+              "positions": 10,
+              "movementTicks": [
+                129,
+                129
+              ]
+            },
+            {
+              "from": "junction-0",
+              "to": "room-0",
+              "positions": 11,
+              "movementTicks": [
+                143,
+                143
+              ]
+            },
+            {
+              "from": "muster-lane",
+              "to": "junction-1",
+              "positions": 18,
+              "movementTicks": [
+                242,
+                242
+              ]
+            },
+            {
+              "from": "junction-1",
+              "to": "room-1",
+              "positions": 11,
+              "movementTicks": [
+                143,
+                143
+              ]
+            },
+            {
+              "from": "muster-lane",
+              "to": "junction-2",
+              "positions": 36,
+              "movementTicks": [
+                496,
+                496
+              ]
+            },
+            {
+              "from": "junction-2",
+              "to": "room-2",
+              "positions": 10,
+              "movementTicks": [
+                129,
+                129
+              ]
+            },
+            {
+              "from": "muster-lane",
+              "to": "junction-3",
+              "positions": 45,
+              "movementTicks": [
+                623,
+                623
+              ]
+            },
+            {
+              "from": "junction-3",
+              "to": "room-3",
+              "positions": 10,
+              "movementTicks": [
+                129,
+                129
+              ]
+            },
+            {
+              "from": "muster-lane",
+              "to": "junction-4",
+              "positions": 53,
+              "movementTicks": [
+                736,
+                736
+              ]
+            },
+            {
+              "from": "junction-4",
+              "to": "room-4",
+              "positions": 11,
+              "movementTicks": [
+                143,
+                143
+              ]
+            },
+            {
+              "from": "muster-lane",
+              "to": "junction-5",
+              "positions": 31,
+              "movementTicks": [
+                425,
+                425
+              ]
+            },
+            {
+              "from": "junction-5",
+              "to": "room-5",
+              "positions": 13,
+              "movementTicks": [
+                171,
+                171
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:1417612859:-2:3",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r3:barracks:snow:medium:1",
+            "sourceVersion": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+            "origin": [
+              -1050,
+              7,
+              2647
+            ],
+            "turns": 0
+          },
+          "contractSha256": "358476081755557bdaff6625bd84ee6c186647646d321229f4a59429db21bcaf",
+          "placementSha256": "8a58a72702eecbf6f693c7e3b11d2d9ce8d853ec8a81c7bee7324f531e74b94e",
+          "mountedImageSha256": "f34c3456e7f380e09c503d92e0edf9dd85200e70b398516b10291fc04373aa24",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -1023,
+                9,
+                2707
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -1023,
+              "feet": 8,
+              "z": 2712
+            },
+            "approachRoadEnd": {
+              "x": -1023,
+              "feet": 8,
+              "z": 2712
+            },
+            "course": [
+              {
+                "x": -1023,
+                "feet": 8,
+                "z": 2712
+              },
+              {
+                "x": -1022.9,
+                "feet": 8,
+                "z": 2712
+              },
+              {
+                "x": -1022.9,
+                "feet": 7,
+                "z": 2711
+              },
+              {
+                "x": -1022.9,
+                "feet": 7,
+                "z": 2710
+              },
+              {
+                "x": -1022.9,
+                "feet": 7,
+                "z": 2709
+              },
+              {
+                "x": -1022.9,
+                "feet": 8,
+                "z": 2708
+              },
+              {
+                "x": -1022.9,
+                "feet": 8.5,
+                "z": 2707
+              },
+              {
+                "x": -1023,
+                "feet": 8.5,
+                "z": 2706
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 107,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 120,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "b37a4ad8621c871dfd04ca8c09334329b03ed7e338cd26c9f5671a0a0111f6a0"
+        },
+        "ownerReview": {
+          "queueRevision": 1452,
+          "snapshotSha256": "5de19b144dbb4189bcd382078edfcd25ce1fb4adc1818d148b7f27404749b32b",
+          "archiveSha256": "e3be455065768905198182a1fffd30660f40b7ed0609513a53f44de0870df231",
+          "geometrySha256": "2571b9351f6366ac3d7f0b179f21f32833e3f8f8c3f45af2a47145f4ea45d915",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "institutionRoad": {
+          "end": [
+            -1027,
+            8,
+            2712
+          ],
+          "counts": {},
+          "course": [
+            [
+              -1023,
+              8,
+              2712
+            ],
+            [
+              -1024,
+              8,
+              2712
+            ],
+            [
+              -1025,
+              8,
+              2712
+            ],
+            [
+              -1026,
+              8,
+              2712
+            ],
+            [
+              -1027,
+              8,
+              2712
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "b37a4ad8621c871dfd04ca8c09334329b03ed7e338cd26c9f5671a0a0111f6a0"
+      }
+    }
+  ],
+  "worldMilliseconds": 9875,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 62417
+}

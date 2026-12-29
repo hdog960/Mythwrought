@@ -26,6 +26,14 @@ const smallBarracks = [
     fingerprint:'69503d83', finish:'pack5:080', roles:{"equipment-store": 4}},
   {canonicalId:'r3:barracks:temperate:small:2', sourceVersion:'7ebcb54efc3fdfadb5aae886d103b7309f37462c358920ea9609b7bbcc65f9fe',
     fingerprint:'5c1e595d', finish:'pack5:079', roles:{"equipment-store": 4}},
+  {canonicalId:'r3:barracks:desert:medium:1', sourceVersion:'4daeb001d32edc89e94e785525efb87956ec4b69e17181a3a2cfeaf990550301',
+    fingerprint:'00c66df2', finish:'pack5:079', roles:{"equipment-store":6}},
+  {canonicalId:'r3:barracks:snow:medium:1', sourceVersion:'81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d',
+    fingerprint:'e25f9980', finish:'pack5:079', roles:{"equipment-store":6}},
+  {canonicalId:'r3:barracks:snow:medium:2', sourceVersion:'863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb',
+    fingerprint:'11bf6ab6', finish:'pack5:079', roles:{"equipment-store":6}},
+  {canonicalId:'r3:barracks:temperate:medium:2', sourceVersion:'afc3cfd1b6b48832f70e7672d09db71c916995d4ff07bb58ce469d42abd7afb6',
+    fingerprint:'eaf93202', finish:'pack5:079', roles:{"equipment-store":6}},
 ];
 
 export const smallBarracksIds = Object.freeze(smallBarracks.map(s=>s.canonicalId));

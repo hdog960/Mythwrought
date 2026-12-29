@@ -1,0 +1,611 @@
+{
+  "type": "q1455 #693 private B static contact",
+  "canonicalId": "r3:barracks:snow:medium:1",
+  "sourceVersion": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-2:3",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:barracks:snow:medium:1",
+    "sourceVersion": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+    "origin": [
+      -1050,
+      7,
+      2647
+    ],
+    "turns": 0
+  },
+  "contractSha256": "358476081755557bdaff6625bd84ee6c186647646d321229f4a59429db21bcaf",
+  "nativePairSha256": "31621008fb342f02381a91da02dd075448300db7784bc86a30dcebd84ef84493",
+  "nativeReportSha256": "f68261241433d99e1285026c5cb64383174ee6db1e9fe2709da131aa0ac05e65",
+  "placementSha256": "8a58a72702eecbf6f693c7e3b11d2d9ce8d853ec8a81c7bee7324f531e74b94e",
+  "pavingSha256": "b37a4ad8621c871dfd04ca8c09334329b03ed7e338cd26c9f5671a0a0111f6a0",
+  "placedCells": 14272,
+  "pavedCells": 14272,
+  "uneditedFoundationCells": 0,
+  "structuralWithoutEquipment": 14260,
+  "stockProjectedRoof": {
+    "schema": "mythwrought.authored-roof-contact.v1",
+    "canonicalId": "r3:barracks:snow:medium:1",
+    "payloadSha256": "67c3f56102cc5dd1de8ea05a9db4a1005c07eb1fb851dbea045137d7b48331ed",
+    "grantsPlacementAuthority": false,
+    "state": "verified",
+    "roofCells": 5624,
+    "rootedRoofCells": 5624,
+    "unsupportedRoofCells": 0,
+    "foundationCells": 2616,
+    "unresolvedStructuralCells": 0,
+    "unresolved": [],
+    "unsupported": []
+  },
+  "stockAllStructuralContact": {
+    "diagnostic": "All non-foundation cells queried as contact targets, equipment excluded",
+    "targetMaskSha256": "0557d55fd0a62f66b0413cdfddec0ab72c7323ebea25388d4e762cb9d2fc4806",
+    "rootedNonFoundation": 11644,
+    "foundations": 2616,
+    "rootedStructural": 14260,
+    "totalStructural": 14260,
+    "unresolved": 0,
+    "unsupported": 0
+  },
+  "groups": {
+    "collision": {
+      "structuralCells": 14260,
+      "structuralBoxes": 35196,
+      "detachedBoxes": 0,
+      "detachedStructuralCells": 0,
+      "detachedStructuralComponents": 0,
+      "contactsXYZ": [
+        12576,
+        9694,
+        11574
+      ],
+      "byRole": {
+        "foundation": {
+          "cells": 2616,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 2616,
+          "withLowerContact": 0,
+          "detachedComponents": 0
+        },
+        "floor": {
+          "cells": 2616,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 2616,
+          "withLowerContact": 2616,
+          "detachedComponents": 0
+        },
+        "wall": {
+          "cells": 1932,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 1932,
+          "withLowerContact": 1926,
+          "detachedComponents": 0
+        },
+        "room-bulkhead": {
+          "cells": 1452,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 1452,
+          "withLowerContact": 1434,
+          "detachedComponents": 0
+        },
+        "roof": {
+          "cells": 2616,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 2616,
+          "withLowerContact": 690,
+          "detachedComponents": 0
+        },
+        "source-bearing-roof-mass": {
+          "cells": 2964,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 2964,
+          "withLowerContact": 2964,
+          "detachedComponents": 0
+        },
+        "regional-eave-pier": {
+          "cells": 20,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 0,
+          "withLowerContact": 20,
+          "detachedComponents": 0
+        },
+        "roof-watch-spur": {
+          "cells": 44,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 0,
+          "withLowerContact": 44,
+          "detachedComponents": 0
+        }
+      },
+      "equipmentIncludingAttachments": {
+        "cells": 12,
+        "noPathToFoundation": 0,
+        "partiallyDetached": 0,
+        "withSideContact": 6,
+        "withLowerContact": 6,
+        "detachedComponents": 0
+      }
+    },
+    "visible": {
+      "structuralCells": 14260,
+      "structuralBoxes": 35196,
+      "detachedBoxes": 0,
+      "detachedStructuralCells": 0,
+      "detachedStructuralComponents": 0,
+      "contactsXYZ": [
+        12576,
+        9694,
+        11574
+      ],
+      "byRole": {
+        "foundation": {
+          "cells": 2616,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 2616,
+          "withLowerContact": 0,
+          "detachedComponents": 0
+        },
+        "floor": {
+          "cells": 2616,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 2616,
+          "withLowerContact": 2616,
+          "detachedComponents": 0
+        },
+        "wall": {
+          "cells": 1932,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 1932,
+          "withLowerContact": 1926,
+          "detachedComponents": 0
+        },
+        "room-bulkhead": {
+          "cells": 1452,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 1452,
+          "withLowerContact": 1434,
+          "detachedComponents": 0
+        },
+        "roof": {
+          "cells": 2616,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 2616,
+          "withLowerContact": 690,
+          "detachedComponents": 0
+        },
+        "source-bearing-roof-mass": {
+          "cells": 2964,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 2964,
+          "withLowerContact": 2964,
+          "detachedComponents": 0
+        },
+        "regional-eave-pier": {
+          "cells": 20,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 0,
+          "withLowerContact": 20,
+          "detachedComponents": 0
+        },
+        "roof-watch-spur": {
+          "cells": 44,
+          "noPathToFoundation": 0,
+          "partiallyDetached": 0,
+          "withSideContact": 0,
+          "withLowerContact": 44,
+          "detachedComponents": 0
+        }
+      },
+      "equipmentIncludingAttachments": {
+        "cells": 12,
+        "noPathToFoundation": 0,
+        "partiallyDetached": 0,
+        "withSideContact": 6,
+        "withLowerContact": 6,
+        "detachedComponents": 0
+      }
+    }
+  },
+  "equipment": [
+    {
+      "at": [
+        3,
+        2,
+        4
+      ],
+      "asset": "pack4:057",
+      "connections": [
+        {
+          "at": [
+            3,
+            1,
+            4
+          ],
+          "role": "floor",
+          "asset": "pack1:007"
+        }
+      ]
+    },
+    {
+      "at": [
+        3,
+        3,
+        4
+      ],
+      "asset": "pack5:079",
+      "connections": [
+        {
+          "at": [
+            4,
+            3,
+            4
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            2,
+            3,
+            4
+          ],
+          "role": "wall",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            3,
+            4,
+            4
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            3,
+            3,
+            5
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        }
+      ]
+    },
+    {
+      "at": [
+        36,
+        2,
+        10
+      ],
+      "asset": "pack4:057",
+      "connections": [
+        {
+          "at": [
+            36,
+            1,
+            10
+          ],
+          "role": "floor",
+          "asset": "pack1:007"
+        }
+      ]
+    },
+    {
+      "at": [
+        36,
+        3,
+        10
+      ],
+      "asset": "pack5:079",
+      "connections": [
+        {
+          "at": [
+            37,
+            3,
+            10
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            36,
+            4,
+            10
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            36,
+            3,
+            11
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        }
+      ]
+    },
+    {
+      "at": [
+        4,
+        2,
+        32
+      ],
+      "asset": "pack4:057",
+      "connections": [
+        {
+          "at": [
+            4,
+            1,
+            32
+          ],
+          "role": "floor",
+          "asset": "pack1:007"
+        }
+      ]
+    },
+    {
+      "at": [
+        4,
+        3,
+        32
+      ],
+      "asset": "pack5:079",
+      "connections": [
+        {
+          "at": [
+            5,
+            3,
+            32
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            3,
+            3,
+            32
+          ],
+          "role": "wall",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            4,
+            4,
+            32
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            4,
+            3,
+            33
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        }
+      ]
+    },
+    {
+      "at": [
+        35,
+        2,
+        42
+      ],
+      "asset": "pack4:057",
+      "connections": [
+        {
+          "at": [
+            35,
+            1,
+            42
+          ],
+          "role": "floor",
+          "asset": "pack1:007"
+        }
+      ]
+    },
+    {
+      "at": [
+        35,
+        3,
+        42
+      ],
+      "asset": "pack5:079",
+      "connections": [
+        {
+          "at": [
+            36,
+            3,
+            42
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            35,
+            4,
+            42
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            35,
+            3,
+            43
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        }
+      ]
+    },
+    {
+      "at": [
+        9,
+        2,
+        51
+      ],
+      "asset": "pack4:057",
+      "connections": [
+        {
+          "at": [
+            9,
+            1,
+            51
+          ],
+          "role": "floor",
+          "asset": "pack1:007"
+        }
+      ]
+    },
+    {
+      "at": [
+        9,
+        3,
+        51
+      ],
+      "asset": "pack5:079",
+      "connections": [
+        {
+          "at": [
+            10,
+            3,
+            51
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            8,
+            3,
+            51
+          ],
+          "role": "wall",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            9,
+            4,
+            51
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            9,
+            3,
+            52
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        }
+      ]
+    },
+    {
+      "at": [
+        38,
+        2,
+        28
+      ],
+      "asset": "pack4:057",
+      "connections": [
+        {
+          "at": [
+            38,
+            1,
+            28
+          ],
+          "role": "floor",
+          "asset": "pack1:007"
+        }
+      ]
+    },
+    {
+      "at": [
+        38,
+        3,
+        28
+      ],
+      "asset": "pack5:079",
+      "connections": [
+        {
+          "at": [
+            39,
+            3,
+            28
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            38,
+            4,
+            28
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            38,
+            3,
+            27
+          ],
+          "role": "wall",
+          "asset": "pack1:002"
+        },
+        {
+          "at": [
+            38,
+            3,
+            29
+          ],
+          "role": "room-bulkhead",
+          "asset": "pack1:002"
+        }
+      ]
+    }
+  ],
+  "gateMs": 3044,
+  "terrainChecked": false,
+  "live": false,
+  "admitted": false,
+  "reservationRevision": 1455,
+  "installedSourceSha256": "a7d0cbea68748646a3ca853517e061e72e394092aa4e7d3ff2e2a1f5f2805f90",
+  "manifestSha256": "8edfa13b809675a3601be124b41abca2f8d1608e6b81788584aee3c5ae66236e",
+  "referenceSha256": "73173e6731227a7ae31d4cbcf9eb75643d4ed70849d815e08237a5c84bf491a6",
+  "referencePhysicalAgreement": true,
+  "elapsedMs": 3057
+}

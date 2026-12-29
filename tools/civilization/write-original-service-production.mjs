@@ -187,6 +187,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedFamilyForgeRows.has(entry),'Family Forge requires genuine typed two-site workday and stock owner review');
   for(const entry of entries)if(entry.canonicalId===temperateSmallForgeId&&!candidateOnly)
     assert.ok(approvedTemperateSmallForgeRows.has(entry),'Temperate Small Forge requires genuine typed two-site workday and stock owner review');
+  for(const entry of entries)if(reviewedMediumBarracksIds.has(entry.canonicalId)&&!candidateOnly)
+    assert.ok(approvedMediumBarracksRows.has(entry),'Medium barracks requires the typed exact two-site guard owner writer');
   for(const entry of entries)if(entry.canonicalId===barracksId&&!candidateOnly)
     assert.ok(approvedBarracksRows.has(entry),'Barracks requires the typed exact two-site guard owner writer');
   for(const entry of entries)if(entry.canonicalId===suncutId&&!candidateOnly)
@@ -303,6 +305,8 @@ const registeredMountainForgeIds=new Set(['r3:blacksmith:mountain:small:1','r3:b
 const snowLibraryId='r4:library:snow:medium:01';
 const approvedSnowCivicHallRows=new WeakSet();
 const approvedBarracksRows=new WeakSet();
+const reviewedMediumBarracksIds=new Set(['r3:barracks:desert:medium:1','r3:barracks:snow:medium:1','r3:barracks:temperate:medium:2']);
+const approvedMediumBarracksRows=new WeakSet();
 const barracksId='r3:barracks:temperate:small:1';
 const suncutId='r3:barracks:desert:small:2',approvedSuncutRows=new WeakSet();
 const snowCivicHallId='r4:civic-hall:snow:medium:01';
@@ -534,6 +538,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const pins=verifyReviewedTemperateSmallForge({entry,sites,artifacts:review.temperateForgeArtifacts,readArtifact:review.readStaffedArtifact,closureSha256:review.temperateForgeClosureSha256});
       recordRole(row,pins);row.functional='sha256:'+review.temperateForgeArtifacts[0].report+'#'+entry.canonicalId;
       approvedTemperateSmallForgeRows.add(row);
+    }
+    if(reviewedMediumBarracksIds.has(entry.canonicalId)){
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const {verifyReviewedMediumBarracksGuard}=await import('./reviewed-medium-barracks-guard.mjs');
+      const pins=await verifyReviewedMediumBarracksGuard({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      recordRole(row,pins);approvedMediumBarracksRows.add(row);row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
     }
     if(entry.canonicalId===barracksId){
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);

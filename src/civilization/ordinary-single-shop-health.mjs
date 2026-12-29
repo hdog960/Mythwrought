@@ -15,12 +15,25 @@ import {ledgerSource} from './ordinary-ledger-clerk.mjs';
 import {settlementBiomeAt,settlementRegionContains} from './site-discovery.mjs';
 import {registeredSchoolSource,isRegisteredSchoolId} from './ordinary-registered-school.mjs';
 import {villageTempleForPlot} from './settlement-temple.mjs';
+import {smallBarracksSource} from './small-barracks-sources.mjs';
+// Health registration is narrower than the construction receiver. Only these
+// signed village contracts may nominate the existing placed barracks guard.
+const barracksHealthSources=Object.freeze([
+  ['r3:barracks:desert:medium:1','4daeb001d32edc89e94e785525efb87956ec4b69e17181a3a2cfeaf990550301','04cd758193bf1673ae9f7d4bd05a0a76ef2e3e8c31839479d4f49c27d4ffce92'],
+  ['r3:barracks:snow:medium:1','81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d','358476081755557bdaff6625bd84ee6c186647646d321229f4a59429db21bcaf'],
+  ['r3:barracks:snow:medium:2','863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb','cfe47f9b11804b1b8bc47d49f02d5484682c4971ec1f5b758a16d3874ec7461d'],
+  ['r3:barracks:temperate:medium:2','afc3cfd1b6b48832f70e7672d09db71c916995d4ff07bb58ce469d42abd7afb6','ca3580619a75fe0b8bf2cf2de8c70a998377d2d99b973990e31eaf6b5a90e176'],
+  ['r3:barracks:enchanted-forest:medium:1','d91bf9f271baeb37dbbeaf180b3eb59b02f025a0188cc1076e294e7b17665b03','f173d1f53f80f689103d8fe2b9391e07e98b19a50fcc2d6582c3b152847a572f'],
+].map(([canonicalId,sourceVersion,placementContractSha256])=>Object.freeze({
+  canonicalId,sourceVersion,placementContractSha256,biome:canonicalId.split(':')[2],
+  key:'barracks',occupation:'guard',classification:'village'
+})).filter(s=>smallBarracksSource(s.canonicalId,s.sourceVersion,s.biome)));
 const materialSources=Object.freeze([...materialWorkshops,...stonemasons,...armorers]);
 const publicanSources=originalVillagePublicans;
 const bakerySources=Object.freeze(villageBakeries.filter(s=>s.occupation==='baker'&&s.turns===0));
 const townInnSources=originalRegionalInns.filter(s=>s.settlement==='town'&&s.occupation==='innkeeper'&&s.turns===0);
 const saffronHealthSources=Object.freeze(originalTownGrainBarns.filter(s=>s.canonicalId==='r1:farm-barn:desert:large:004'&&s.sourceVersion==='15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6'&&s.placementContractSha256==='8a9459e5865a883c22bfb62d0511cdce55abaa9fddb06484ecc3014eb0b7a1ce'&&s.settlement==='town'&&s.occupation==='barn-worker'&&s.turns===0));
-const signedShopSources=Object.freeze([...saffronHealthSources,...generalStoreSources,...materialSources,...publicanSources,...townInnSources,...bakerySources]);
+const signedShopSources=Object.freeze([...barracksHealthSources,...saffronHealthSources,...generalStoreSources,...materialSources,...publicanSources,...townInnSources,...bakerySources]);
 import {GAMEPLAY_DB,GAMEPLAY_STORE,openGameplayTransactions} from '../age-of-integration/gameplay-transactions.mjs';
 import {createWorldHealthHost,validWorldHealth} from '../age-of-integration/world-health-owner.mjs';
 import {WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as generator} from '../environment-ground.mjs';
@@ -44,6 +57,7 @@ function ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,in
 }
 function registeredStaffedHealthSource(plot){
   const bakery=villageBakeryForPlot(plot),school=registeredSchoolSource(plot),ledger=ledgerSource(plot),bank=['bank','embassy'].includes(ledger?.category)?ledger:null,source=signedShopSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion&&(!bakerySources.includes(s)||s===bakery))??(school?{canonicalId:plot.canonicalId,sourceVersion:plot.sourceVersion,key:plot.canonicalId.replaceAll(':','-'),occupation:'teacher',classification:school.settlement}:null)??(bank?{canonicalId:bank.canonicalId,sourceVersion:bank.sourceVersion,key:bank.category,occupation:'clerk',classification:bank.settlement,biome:bank.biome}:null);
+ if(barracksHealthSources.includes(source)&&plot.placementContractSha256!==undefined&&plot.placementContractSha256!==source.placementContractSha256)return {};
  return {bakery,school,bank,source};
 }
 export function ordinarySingleShopHealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost}){
@@ -53,6 +67,13 @@ export function ordinarySingleShopHealthCandidate({world,scope,plots,qualificati
  // Material roles must agree with the stock class derived from the signed site;
  // an exact source version and live source-bound citizen remain mandatory.
  if((materialSources.includes(source)||school||bank)&&(!scope.site.startsWith(`civ:surface-v1:${scope.seed}:`)||settlementClassForSite(scope.site)!==source.classification))return null;
+ if(barracksHealthSources.includes(source)){
+  if(typeof scope.site!=='string')return null;
+  const [rx,rz]=scope.site.split(':').slice(3).map(Number);
+  if(![rx,rz].every(Number.isSafeInteger)||scope.site!==`civ:surface-v1:${scope.seed}:${rx}:${rz}`||
+     settlementClassForSite(scope.site)!==source.classification||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||
+     settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==source.biome)return null;
+ }
  if(armorers.includes(source)){const [,,rx,rz]=scope.site.split(':' ).slice(1).map(Number);if(![rx,rz].every(Number.isSafeInteger)||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==source.biome)return null;}
  if(bank){const [, ,rx,rz]=scope.site.split(':').slice(1).map(Number);if(![rx,rz].every(Number.isSafeInteger)||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==bank.biome)return null;}
  if(townInnSources.includes(source)){const [,,rx,rz]=scope.site.split(':').slice(1).map(Number);const biome=source.canonicalId.split(':')[2];if(![rx,rz].every(Number.isSafeInteger)||settlementClassForSite(scope.site)!==source.settlement||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==biome)return null;} 

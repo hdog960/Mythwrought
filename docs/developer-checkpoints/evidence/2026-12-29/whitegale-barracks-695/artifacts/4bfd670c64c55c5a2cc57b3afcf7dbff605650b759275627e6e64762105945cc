@@ -1,0 +1,916 @@
+{
+  "schema": "mythwrought.lane09.medium-barracks-evidence.q1455.v1",
+  "id": "r3:barracks:snow:medium:1",
+  "version": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+  "title": "Whitegale Six-Bay Winter Barracks",
+  "role": "barracks-guard",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "alphaScopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+  "placementContractSha256": "358476081755557bdaff6625bd84ee6c186647646d321229f4a59429db21bcaf",
+  "head": "3cc8806012db03ef830022acf990c5e27b339970",
+  "officialCount": 693,
+  "revision": 1455,
+  "selfOnly": true,
+  "foreign": 0,
+  "admitted": false,
+  "published": false,
+  "ordinarySitesVerified": 2,
+  "newWorkdays": 1,
+  "signedScope": "B only",
+  "assets": {
+    "Root-Reservation-Receipt-q1455.json": "92e7103234fd157c7cc08377aaadf6ec3f6ceb9fca2bd3107af33af94f0b233b",
+    "q1455-review.json": "5952859e26f60242738b524223b3f9ee9dca899a2e579125b2b449ebf03259a8",
+    "q1455-verify.mjs": "f0a0466b460d4e448ec405d466924c787051fbb849e4c42a2314f39003587ee8",
+    "columns.json": "aab06a5c421a9e300812d8067bef96811e0d96e502fd5c4142b16ab6583bbc2b",
+    "q1452-receipt.json": "43c08e00d640c9a277ef97ee121b83a0369b4708e8c02b5c15a3766efb50fbbb",
+    "barracks.patch": "ad67846370865c3f60401cc7782194c1eaf99a2b7de96cc436d67951decab7c9",
+    "compatibility.json": "bd56d1ca5435dcb8d3b2d74b57f53d44a3b8202d91554c472c00b11403c166c8"
+  },
+  "reservations": [
+    {
+      "tag": "WhitegaleA",
+      "owner": "r3:barracks:snow:medium:1",
+      "version": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+      "seed": 9337112,
+      "site": "civ:surface-v1:9337112:2:-3",
+      "origin": [
+        1874,
+        9,
+        -1986
+      ],
+      "dimensions": [
+        58,
+        20,
+        61
+      ],
+      "turns": 0,
+      "pairSha256": "afb11c391d1f0f33c0a05d4179a9725af34e6b31b1c839713df848e5fe61ef0b",
+      "nativeReportSha256": "2f8f462838c83b03bd7d543bbcc6304e1781a56c70705fe42dac877771e58664",
+      "placementSha256": "32ad9e6d577aab818db39bd61981125385b731bb68cd947e6bc10706f52166b7",
+      "pavingSha256": "28c044e928a061592c8281c9e37f34d9210696d9ba9c303dcd7780ab81eaf0d3",
+      "placementContractSha256": "358476081755557bdaff6625bd84ee6c186647646d321229f4a59429db21bcaf",
+      "routeProofSha256": "aab06a5c421a9e300812d8067bef96811e0d96e502fd5c4142b16ab6583bbc2b",
+      "cameraPlanSha256": "a9016c6a88a00b0a01047701ebc731257e5f9b0407582e37e3400574a352b572",
+      "reservationSha256": "63d85fc267c1c67a7de00af1aa89b9c048009cbac723d7a34b281f2c50140847",
+      "activeRowSha256": "bd10efecaf83e999d68d314149e33463196761c7fc48ceacea81d7db8f3bc562",
+      "stock": {
+        "queueRevision": 1455,
+        "snapshotSha256": "e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75",
+        "archiveSha256": "2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18",
+        "geometrySha256": "74c5140834f8b224fcec95f3a0ff8cf1c605ebc73c811c2c1d5f1487919ed1f5",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3:barracks:snow:medium:1",
+            "version": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+            "origin": [
+              1874,
+              9,
+              -1986
+            ],
+            "turns": 0,
+            "pairSha256": "afb11c391d1f0f33c0a05d4179a9725af34e6b31b1c839713df848e5fe61ef0b",
+            "reason": "plot-road",
+            "at": [
+              1874,
+              5,
+              -1969
+            ]
+          },
+          {
+            "owner": "r3:barracks:snow:medium:1",
+            "version": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+            "origin": [
+              1874,
+              9,
+              -1986
+            ],
+            "turns": 0,
+            "pairSha256": "afb11c391d1f0f33c0a05d4179a9725af34e6b31b1c839713df848e5fe61ef0b",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "scope": "retained-A-only",
+      "columns": 3850,
+      "groups": {
+        "footprint": 3538,
+        "structure": 2616,
+        "road": 5,
+        "paved": 3,
+        "terrainPlacement": 3575,
+        "terrainAndEdits": 3578,
+        "terrainPaving": 3578,
+        "approach": 7,
+        "guard": 54,
+        "observer": 2,
+        "visual": 5
+      },
+      "orderedXzListSha256": "9912a89a7c7cbb102c301b87db8b5eb81289571536a44806c34706ddb421cde3",
+      "otherSameSeedRows": 19,
+      "foreign": 0,
+      "selfOnly": true
+    },
+    {
+      "tag": "WhitegaleB",
+      "owner": "r3:barracks:snow:medium:1",
+      "version": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+      "seed": 1417612859,
+      "site": "civ:surface-v1:1417612859:-2:3",
+      "origin": [
+        -1050,
+        7,
+        2647
+      ],
+      "dimensions": [
+        58,
+        20,
+        61
+      ],
+      "turns": 0,
+      "pairSha256": "31621008fb342f02381a91da02dd075448300db7784bc86a30dcebd84ef84493",
+      "nativeReportSha256": "f68261241433d99e1285026c5cb64383174ee6db1e9fe2709da131aa0ac05e65",
+      "placementSha256": "8a58a72702eecbf6f693c7e3b11d2d9ce8d853ec8a81c7bee7324f531e74b94e",
+      "pavingSha256": "b37a4ad8621c871dfd04ca8c09334329b03ed7e338cd26c9f5671a0a0111f6a0",
+      "placementContractSha256": "358476081755557bdaff6625bd84ee6c186647646d321229f4a59429db21bcaf",
+      "routeProofSha256": "aab06a5c421a9e300812d8067bef96811e0d96e502fd5c4142b16ab6583bbc2b",
+      "cameraPlanSha256": "4a448a80ee00904d12f9099e4f6a2b0c66ff293252ba223a15e6dab3d39137ae",
+      "reservationSha256": "ebb2f1593d5c53c1167d6f74cf8f310bf469d282a5ed83066c44077f3d38005d",
+      "activeRowSha256": "78397320ab57a26db61c45e184614d5157e02ea58ac344023f5d80915f36136d",
+      "stock": {
+        "queueRevision": 1455,
+        "snapshotSha256": "e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75",
+        "archiveSha256": "2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18",
+        "geometrySha256": "77ba9fac1296eedd4f77e5dacca441d55857b8c78a9d24187e6f2288c610a9bc",
+        "state": "owner-overlap",
+        "advanced": false,
+        "conflicts": [
+          {
+            "owner": "r3:barracks:snow:medium:1",
+            "version": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+            "origin": [
+              -1050,
+              7,
+              2647
+            ],
+            "turns": 0,
+            "pairSha256": "31621008fb342f02381a91da02dd075448300db7784bc86a30dcebd84ef84493",
+            "reason": "plot-road",
+            "at": [
+              -1050,
+              5,
+              2680
+            ]
+          },
+          {
+            "owner": "r3:barracks:snow:medium:1",
+            "version": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+            "origin": [
+              -1050,
+              7,
+              2647
+            ],
+            "turns": 0,
+            "pairSha256": "31621008fb342f02381a91da02dd075448300db7784bc86a30dcebd84ef84493",
+            "reason": "plot-plot"
+          }
+        ],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "scope": "fresh-B-only",
+      "columns": 3806,
+      "groups": {
+        "footprint": 3538,
+        "structure": 2616,
+        "road": 5,
+        "paved": 3,
+        "terrainPlacement": 3669,
+        "terrainAndEdits": 3672,
+        "terrainPaving": 3672,
+        "approach": 7,
+        "guard": 54,
+        "observer": 2,
+        "visual": 3
+      },
+      "orderedXzListSha256": "616703cf9521d24a8ca287532433c5784d8cfc0febe5202cadb20ebd6767ba17",
+      "otherSameSeedRows": 544,
+      "foreign": 0,
+      "selfOnly": true
+    }
+  ],
+  "ownerFiles": {
+    "receiptSha256": "92e7103234fd157c7cc08377aaadf6ec3f6ceb9fca2bd3107af33af94f0b233b",
+    "snapshotSha256": "e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75",
+    "archiveSha256": "2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18"
+  },
+  "A": {
+    "retained": true,
+    "replayed": false,
+    "archive": "Whitegale-AB-q1452.zip",
+    "archiveSha256": "85fec117a06d32b8b62814a9e0a98f7f9e7a30fca7d01fc971159d5c724bdd17",
+    "worker": {
+      "id": "civ:surface-v1:9337112:2:-3:barracks:guard",
+      "muster": "main-muster",
+      "room": "windward-command-platform",
+      "courseCells": 54,
+      "duties": [
+        "report-to-post",
+        "on-duty"
+      ],
+      "workdaySha256": "f84301c23715e655ac4a0b1d2dda91d96e683f39c84cce9e805a5dcb93aa7d52"
+    },
+    "fixture": {
+      "id": "main-guard-door",
+      "facing": "south",
+      "x": 27,
+      "y": 2,
+      "z": 60,
+      "width": 2,
+      "height": 3,
+      "entrances": [
+        {
+          "at": [
+            1901,
+            11,
+            -1926
+          ],
+          "facing": "south",
+          "road": true
+        }
+      ],
+      "pavers": 3,
+      "doorSteps": 59,
+      "pairedStoneSlabs": 672,
+      "pack5Finish": [
+        "pack5:079 chalk-lime-oak-backed east"
+      ]
+    },
+    "proof": {
+      "A/receipt.json": "b1566bbe48700ca145f4f91b3c5491b81b504cd0910b5d77b81551565b8aa67f",
+      "A/contact.json": "656f0a7dc45656e9fafbb306acb94836bd1c26208f736bda4f7d22868ded23d6",
+      "A/proof/actual-job-report.json": "1a0fd2e7a1c53ebc12c2ee95bcebd4cf5469bae41e21a24eb3ba2cf8d5fde073",
+      "A/proof/guard-trace.json": "22a30c635494ec6bfdc71623679330c263076f5c4d274e164a54d42d0e13be4d",
+      "A/proof/workday.bin": "f84301c23715e655ac4a0b1d2dda91d96e683f39c84cce9e805a5dcb93aa7d52",
+      "A/proof/approach.bin": "a5b14899ca057087f4c8e7e1a3237c260ce687176478ade64c63dd37dab4f4eb",
+      "A/proof/private-manifest.json": "a341396973c54b2337ad9c2216d38573eb58536dce726e023478a67fb901cc5a",
+      "A/proof/visual-union-proof.json": "8da88a27b57b881dee30dcec9a1b0306e890f3d1b9608171e0f303856ce4fbba",
+      "A/proof/review.json": "094f203dcc0b618560dda16d55fdc52835f9cca13c40491ec97cfe35ea99ae47",
+      "A/proof/cold-audit.json": "7643299e70278e2f9e1537c02ed8af489c1cbd26f6a491f21a13db7384cb585b",
+      "A/current/supplement.json": "ffad209e21a8d57c13bd19cc6a70c8c699644f33832385c5788a88e68a953950",
+      "A/current/nonblock-stage-assets.json": "ac3952d665fe30b5ebe322f0bb1a5d64e4fa35e1c9d39657ba3ce39121221700",
+      "A/current/workday.bin": "44c52169a4a6777f3991a95f8e7757d9d44475617b46bf3a87b7fa29b8c17193",
+      "A/current/cold-workday.bin": "44c52169a4a6777f3991a95f8e7757d9d44475617b46bf3a87b7fa29b8c17193",
+      "A/current/review.json": "25c03a6b7eaebaaf0b9e4b272f40758de61703a6657d561076f17f771a333670",
+      "A/current/combined-review.json": "4ba3a2b59b859bd9cfca62650551ea39a5dcfa902ebe8cc35466c4c88bb729fb",
+      "A/visual/visual.json": "819d50ef032e164718dbc23803d1099fe898c113d2c0e983f838a3f1c20b87b8",
+      "A/proof/native-pair.json": "afb11c391d1f0f33c0a05d4179a9725af34e6b31b1c839713df848e5fe61ef0b",
+      "A/proof/native-report.json": "2f8f462838c83b03bd7d543bbcc6304e1781a56c70705fe42dac877771e58664",
+      "A/proof/contract.json": "358476081755557bdaff6625bd84ee6c186647646d321229f4a59429db21bcaf",
+      "A/proof/original-source.json": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d"
+    },
+    "health": [
+      100,
+      100
+    ],
+    "originClosed": "ECONNREFUSED",
+    "owners": 29,
+    "uncovered": [],
+    "sustainedBroadViews": 2,
+    "images": {
+      "A/current/cold-guard.png": "58625ec000c411108622cf93c989cb2c9b157bfe4ea643a9d42888654d7ac96a",
+      "A/current/settings.png": "ed05296e75df64ce26151e41a285f527aba5c555d6589db4b698d23553bede2f",
+      "A/current/supplement-1.png": "09f998608482ac3c6853c1ebe58faf996d741ffa651118778e7b431feaf7f313",
+      "A/current/supplement-2.png": "dde6c50f572c938b0ae105a0f164e904c230774e3d17cfb9b1f644319ca53636",
+      "A/current/warm-guard.png": "9ffa42d9ec5277c6d0cd2f482e3a5d6aca27d68c6f742a8abfbad925f1b80cb5",
+      "A/proof/approach.png": "aa6dbd62efca439d7d6bf35ff0822b2100097bc780131bb2c6c754d2577f3c43",
+      "A/proof/barracks-exterior.png": "ebde9e24ebb09e3f37ad5e14ba488b0193d5dbdc29c052532573f0e4ce8e19d3",
+      "A/proof/closer/view-1.png": "386c58c54af47693d32adb3b80657dcdb7ae72efdd0c2685404f1c8608772967",
+      "A/proof/closer/view-2.png": "20b84e7ab0d8be5f5b9d99620e19eb81a03107392556d49164ad19aea4bad86d",
+      "A/proof/offline-duty.png": "c8376bdccee7557c33a4e876d550907814155dbe8c4daf1ee7dab804cffba336",
+      "A/proof/open-door.png": "49a651eba377b5f7a300d8eab644228d30272bb1de2ca3ec6ad2d61652d9f1fa",
+      "A/proof/settings.png": "0da0535e8d36690792bf0b3643b163c29ce520690e115a07668fe277cc7fe89d",
+      "A/proof/staffed.png": "9b650587f7209baf8fcbdc9fb8d547ba462740dd2dd7b07a5be9bb619151bc81",
+      "A/proof/view-2.png": "991600e4afed88fbcbe565a8050b32213a8d93832ec8d72aa3a89ed096d99ef7",
+      "A/proof/view-3.png": "89ac2ab3e9a46e325eb12fa3159f9bb4aff2328e51a8aa6ae862f29f93e488e1",
+      "A/visual/broad-1.png": "3eda842671f64677a604893bfded97eb771269685085a9b1e2029303026f6dd2",
+      "A/visual/broad-2.png": "3454600b087760a9948224494327fa42a9ce665d819f28a95ad2bdbb54e3f49f"
+    }
+  },
+  "B": {
+    "replayed": false,
+    "build": "20261229-alpha-private-defense-38216a135b83",
+    "manifestSha256": "8edfa13b809675a3601be124b41abca2f8d1608e6b81788584aee3c5ae66236e",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:-2:3",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r3:barracks:snow:medium:1",
+      "sourceVersion": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+      "origin": [
+        -1050,
+        7,
+        2647
+      ],
+      "turns": 0
+    },
+    "nativeRoad": [
+      [
+        -1024,
+        7,
+        2712
+      ],
+      [
+        -1025,
+        7,
+        2712
+      ],
+      [
+        -1026,
+        7,
+        2712
+      ]
+    ],
+    "worker": {
+      "id": "civ:surface-v1:1417612859:-2:3:barracks:guard",
+      "muster": "main-muster",
+      "room": "windward-command-platform",
+      "course": [
+        [
+          -1022.5,
+          8.5,
+          2648.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2649.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2650.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2651.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2652.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2653.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2654.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2655.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2656.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2657.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2658.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2659.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2660.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2661.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2662.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2663.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2664.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2665.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2666.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2667.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2668.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2669.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2670.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2671.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2672.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2673.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2674.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2675.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2676.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2677.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2678.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2679.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2680.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2681.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2682.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2683.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2684.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2685.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2686.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2687.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2688.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2689.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2690.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2691.5
+        ],
+        [
+          -1022.5,
+          8.5,
+          2692.5
+        ],
+        [
+          -1021.5,
+          8.5,
+          2692.5
+        ],
+        [
+          -1020.5,
+          8.5,
+          2692.5
+        ],
+        [
+          -1019.5,
+          8.5,
+          2692.5
+        ],
+        [
+          -1018.5,
+          8.5,
+          2692.5
+        ],
+        [
+          -1017.5,
+          8.5,
+          2692.5
+        ],
+        [
+          -1016.5,
+          8.5,
+          2692.5
+        ],
+        [
+          -1015.5,
+          8.5,
+          2692.5
+        ],
+        [
+          -1014.5,
+          8.5,
+          2692.5
+        ],
+        [
+          -1013.5,
+          8.5,
+          2692.5
+        ]
+      ],
+      "steps": 859,
+      "stepSeconds": 0.03333333333333333,
+      "actorId": "mob-ng0d2z-1",
+      "intent": "on-duty",
+      "cold": {
+        "id": "civ:surface-v1:1417612859:-2:3:barracks:guard",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "on-duty",
+        "restored": true,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            -1013.5961189673533,
+            8.5,
+            2692.499999999958
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    "fixture": {
+      "id": "main-guard-door",
+      "facing": "south",
+      "x": 27,
+      "y": 2,
+      "z": 60,
+      "width": 2,
+      "height": 3
+    },
+    "entry": {
+      "x": -1022.5,
+      "z": 2706.5,
+      "feet": 8.50000101675987,
+      "yaw": -2.0344439357957027,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "sourceCells": {
+      "count": 14272,
+      "roof": 2616,
+      "failures": [],
+      "ok": true,
+      "actualIdsSha256": "b89c42dfeb0f9f9180d46369478a28430ee1551a8bed69eb813692e747fd92bf",
+      "changed": 3043
+    },
+    "structuralCells": 14260,
+    "equipment": 12,
+    "originClosed": "ECONNREFUSED",
+    "health": {
+      "warm": 100,
+      "saved": 100,
+      "cold": 100,
+      "final": 100
+    },
+    "healthAuthority": "canonical player",
+    "observedActorHealth": {
+      "warm": null,
+      "saved": null,
+      "cold": null,
+      "final": null
+    },
+    "coldBytesBeforeObserver": true,
+    "proof": {
+      "B/camera.json": "4a448a80ee00904d12f9099e4f6a2b0c66ff293252ba223a15e6dab3d39137ae",
+      "B/contact.json": "73173e6731227a7ae31d4cbcf9eb75643d4ed70849d815e08237a5c84bf491a6",
+      "live/preflight.json": "2e0970fb7d13c0335d99ae4f15222b69a56f723290982b329e6c91cb7eccb33e",
+      "live/contact.json": "cb5fada89524dc09ff5fb2308bbd9652361b75c1f0f932a3211e756ebf7ed658",
+      "live/private-manifest.json": "8edfa13b809675a3601be124b41abca2f8d1608e6b81788584aee3c5ae66236e",
+      "live/barracks-installed-setup.json": "ec730a2d2f0942af4452cb3b8372483c42e47ebaa988bc35d90c6967f9d74033",
+      "live/observer-plan.json": "24c88cd8881df4c741da1efb1dab0162cb0b2ede0eb271f29bd8ee91939ee8a9",
+      "live/actual-runner.mjs": "be8b916c8384655db9d971ad3bbd222dfdfed82ff8dda6c7559a654ee8951e4c",
+      "live/warmup.mjs": "1c547ebff7b0095aab48d83780d6f91f4978134b148c7fba44709bdb7236cb76",
+      "live/actual-job-report.json": "eb39e4f3eb2f4b3abec11f6d7cae894715de75ef4015e0168ab63ef83f2a2c8d",
+      "live/guard-trace.json": "afdbc775a46400dfd6e333e059ad780f7c62c9bb8942c91f609f210fd9c709ec",
+      "live/approach.bin": "ec210994ff8ab3ece14ee2ff55573706f825cc55ed1188a4d454e1b1f317f259",
+      "live/workday.bin": "7420c001445123450dbb99067b4af6d2602f8fa30c7bc8be16bbff28bad70292",
+      "live/cold-workday.bin": "7420c001445123450dbb99067b4af6d2602f8fa30c7bc8be16bbff28bad70292",
+      "live/cold-audit.json": "63c1d617bdf49a7ed9606f52023aa5532a27e4852546d1ce580f89dcedd0db02",
+      "live/review.json": "bd1eff1800350d963ae4f4c2ae5a5105fc6137e15eb002c26880a186b6fe71ea",
+      "live/independent-check.json": "f044f9f709318b4c9c5cd8d9b749e70a1dab941f5193ce6d86d32ca21d6d99c7",
+      "live/QA/receiver.tap": "92493020e3a6776ad7221e519f022c308f7139055a95eb6486bbbca894d03480",
+      "live/QA/audit.mjs": "4da3eab7da580d54caa44629711b087502cdb80c93315235e9a3e32e40ec9ca1",
+      "B/native-pair.json": "31621008fb342f02381a91da02dd075448300db7784bc86a30dcebd84ef84493",
+      "B/native-report.json": "f68261241433d99e1285026c5cb64383174ee6db1e9fe2709da131aa0ac05e65",
+      "B/contract.json": "358476081755557bdaff6625bd84ee6c186647646d321229f4a59429db21bcaf",
+      "B/original-source.json": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d"
+    },
+    "owners": 21,
+    "uncovered": [],
+    "broadViews": 2,
+    "sustainedViews": [
+      {
+        "file": "broad-1.png",
+        "seat": [
+          -1012,
+          12,
+          2727
+        ],
+        "target": [
+          -1021,
+          17,
+          2677.5
+        ],
+        "frames": [
+          88,
+          89,
+          90,
+          91
+        ],
+        "bracket": [
+          93,
+          103
+        ],
+        "stable": [
+          "-63,168",
+          "-63,169",
+          "-64,168",
+          "-64,169",
+          "-65,168",
+          "-65,169",
+          "-66,168",
+          "-66,169",
+          "sky:-64,168,0"
+        ],
+        "imageSha256": "456d4d98e041cc6b3fbf1a49c53eba6bb351e7cf0fdf72a3cd6c3129e5b35991",
+        "wholeSourceEnvelope": true
+      },
+      {
+        "file": "broad-2.png",
+        "seat": [
+          -1064,
+          9,
+          2705
+        ],
+        "target": [
+          -1021,
+          15,
+          2677.5
+        ],
+        "frames": [
+          152,
+          153,
+          154,
+          155
+        ],
+        "bracket": [
+          156,
+          165
+        ],
+        "stable": [
+          "-65,167",
+          "-65,168",
+          "-65,169",
+          "-66,167",
+          "-66,168",
+          "-66,169"
+        ],
+        "imageSha256": "452d4602e1d40a4fe5a26f1af0501fcf4346b69b85000e96c4601670b762f9b2",
+        "wholeSourceEnvelope": true
+      },
+      {
+        "file": "detail-3.png",
+        "seat": [
+          -1014,
+          12,
+          2641
+        ],
+        "target": [
+          -1021,
+          15,
+          2677.5
+        ],
+        "frames": [
+          225,
+          226,
+          227,
+          228
+        ],
+        "bracket": [
+          228,
+          240
+        ],
+        "stable": [
+          "-63,165",
+          "-63,166",
+          "-63,167",
+          "-64,165",
+          "-64,166",
+          "-64,167",
+          "-65,165",
+          "-65,166",
+          "-65,167",
+          "-66,165",
+          "-66,166",
+          "-66,167"
+        ],
+        "imageSha256": "b6b9b3bb0c2ff30f9acde6c0dea8b7c4c57b64a1b133719a8037b012475fa82e",
+        "wholeSourceEnvelope": false
+      }
+    ],
+    "images": {
+      "live/approach.png": "a41058c31d1d637ab02544241a91df07b8b680540bde7386707ece11210de13f",
+      "live/broad-1.png": "456d4d98e041cc6b3fbf1a49c53eba6bb351e7cf0fdf72a3cd6c3129e5b35991",
+      "live/broad-2.png": "452d4602e1d40a4fe5a26f1af0501fcf4346b69b85000e96c4601670b762f9b2",
+      "live/detail-3.png": "b6b9b3bb0c2ff30f9acde6c0dea8b7c4c57b64a1b133719a8037b012475fa82e",
+      "live/offline-duty.png": "6380195925de8c95c0ee1dbe6d497695386adb7c982ae34e1d18bcf3a3c6668e",
+      "live/open-door.png": "a87af331d9b8b2cc25f7dd318115e9af01c669a2ccfadacecd1c94e4c1ea4289",
+      "live/settings.png": "46709adbffadab1ee8281b1aa4782adc759cb4ae13b63a429fb2902636e56daa",
+      "live/staffed.png": "17c0803803cb1469942c7084dbe38b5f1757ed7e3b024454b7d46ee85ac824d3"
+    },
+    "timing": [
+      {
+        "phase": "same trial shell active",
+        "ms": 32617,
+        "deltaMs": 32617
+      },
+      {
+        "phase": "live citizen followed the mounted route and saved the last approach to its room",
+        "ms": 113573,
+        "deltaMs": 80956
+      },
+      {
+        "phase": "offline navigation",
+        "ms": 113587,
+        "deltaMs": 14
+      },
+      {
+        "phase": "exact placed and paved saved banks",
+        "ms": 218508,
+        "deltaMs": 104921
+      },
+      {
+        "phase": "registered guard completing the last approach",
+        "ms": 244546,
+        "deltaMs": 26038
+      },
+      {
+        "phase": "same grounded guard on duty in original room",
+        "ms": 273785,
+        "deltaMs": 29239
+      },
+      {
+        "phase": "normal Settings Save verified",
+        "ms": 304138,
+        "deltaMs": 30353
+      },
+      {
+        "phase": "warm profile closed and origin stopped",
+        "ms": 318235,
+        "deltaMs": 14097
+      },
+      {
+        "phase": "offline navigation",
+        "ms": 328184,
+        "deltaMs": 9949
+      },
+      {
+        "phase": "cold reopened exact barracks and native workday bytes",
+        "ms": 414346,
+        "deltaMs": 86162
+      },
+      {
+        "phase": "same guard restored offline",
+        "ms": 436286,
+        "deltaMs": 21940
+      },
+      {
+        "phase": "broad-1 sustained 9 selected owners with raster and capture bracket",
+        "ms": 531482,
+        "deltaMs": 95196
+      },
+      {
+        "phase": "broad-2 sustained 6 selected owners with raster and capture bracket",
+        "ms": 596589,
+        "deltaMs": 65107
+      },
+      {
+        "phase": "detail-3 sustained 12 selected owners with raster and capture bracket",
+        "ms": 679191,
+        "deltaMs": 82602
+      },
+      {
+        "phase": "captured stock exterior frames for union review",
+        "ms": 690668,
+        "deltaMs": 11477
+      },
+      {
+        "phase": "independent cold barracks and guard complete",
+        "ms": 693704,
+        "deltaMs": 3036
+      }
+    ]
+  }
+}

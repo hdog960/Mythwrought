@@ -1,0 +1,107 @@
+// Offline, read-only. node verify.mjs [#693-checkout packs-directory receipt claims owner-pairs]
+// No placement authority. The user separately authorized only these three B proofs.
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+const eq=assert.deepStrictEqual,sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.stringify(v));
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),args=process.argv.slice(2);
+assert(args.length===0||args.length===5,'Expected checkout, packs, receipt, claims and owner pairs');
+const head='3cc8806012db03ef830022acf990c5e27b339970',revision=1455;
+const pins=['92e7103234fd157c7cc08377aaadf6ec3f6ceb9fca2bd3107af33af94f0b233b','e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75','2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18'];
+const one=(rows,label)=>{eq(rows.length,1,'Missing or ambiguous '+label);return rows[0]};
+const attached=f=>one(readdirSync(resolve(root,'attachments')).map(id=>resolve(root,'attachments',id,f)).filter(p=>{try{return sha(readFileSync(p)).length>0}catch{return false}}),f);
+const [game,packs,...files]=(args.length?args:[resolve(root,'b693'),resolve(root,'s692/packs'),...['Root-Reservation-Receipt-q1455.json','mythwrought-claims-rev1455.json','owner-pairs-rev1455.json'].map(attached)]).map(s=>resolve(s));
+const raw=files.map(f=>readFileSync(f));eq(raw.map(sha),pins,'Root attachment digest mismatch');
+const [receipt,claims,owners]=raw.map(b=>JSON.parse(b));
+eq([receipt.schema,receipt.head,receipt.revision,receipt.claimsSha256,receipt.ownersSha256,receipt.officialCount,receipt.reservations.length],['mythwrought.root-reservation-receipt.v1',head,revision,...pins.slice(1),693,6]);
+eq([claims.queueRevision,claims.registry.commit,claims.registry.approvedCount,claims.createdUtc,owners.schema,owners.commit,owners.snapshotSha256,owners.queueRevision],[revision,head,693,receipt.issuedUtc,'mythwrought.owner-pairs.v1',head,pins[1],revision]);
+eq(execFileSync('git',['-C',game,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),head);
+const tool='tools/civilization/prestige-owner-claims.mjs',stage='src/civilization/placement-stage.mjs';
+const stockHashes={[tool]:'8f152ed1384f8091c753069327f5c65725df31a33eebd9cd1277c396e77e354f',[stage]:'aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde'};
+const checked=(path,expected)=>{const b=readFileSync(path);eq(sha(b),expected,path);return b};
+for(const [f,pin] of Object.entries(stockHashes)) checked(resolve(game,f),pin);
+const use=f=>import(pathToFileURL(resolve(game,f)));
+const {createPrestigeOwnerIndex,nativeOwnerGeometry,positiveOwnerClaim}=await use(tool);
+const {openVillagePlacementStage,villagePlacementStageScope}=await use(stage);
+const index=createPrestigeOwnerIndex({ownerSnapshot:claims,ownerPairs:owners.rows,queueRevision:revision,snapshotSha256:pins[1],archiveSha256:pins[2]});
+eq(index.size,814);
+const all=[...claims.claims,...claims.unknown,...claims.reservations,...owners.rows];
+const key=([x,,z])=>x+','+z,results=[];
+const packPin={Sandglass:'0b6a12e90db4a5e7d48dafff35dfdc1ebae3f0fb23589d936cc60ab00e344b7e',Whitegale:'43c08e00d640c9a277ef97ee121b83a0369b4708e8c02b5c15a3766efb50fbbb',Oakriver:'86805321bb724be2a539937e4649228bdb0a0ee32896f30adda4df9c1f049fb6'};
+for(const [name,pin] of Object.entries(packPin)){
+ const load=(f,p)=>JSON.parse(checked(resolve(packs,name,f),p));
+ const pack=load('q1452-receipt.json',pin),columns=load('columns.json',pack.columnFileSha256);
+ const {id:owner,version}=pack;
+ const sameSource=r=>r.owner===owner||r.candidate===owner||r.version===version;
+ eq(all.filter(sameSource).length,4,'Unexpected additional source reference');
+ eq([columns.id,columns.version,columns.sites.length,pack.role],[owner,version,2,'barracks-guard']);
+ const pairResults=[];
+ for(const label of ['A','B']){
+  const first=label==='A',dir=first?'A/proof/':'B/',tag=name+label;
+  const r=one(receipt.reservations.filter(x=>x.rootReview.label===tag),tag);
+  const site=one(columns.sites.filter(x=>x.label===label),tag+' columns');
+  const {seed,origin,turns,dimensions,pairSha256,nativeReportSha256,placementSha256,pavingSha256,placementContractSha256}=r;
+  eq([r.owner,r.candidate,r.version,r.stage,r.reservationRevision,r.visualOnly,r.routeProofSha256,r.rootReview.foreign,r.rootReview.site,r.rootReview.owner],[owner,owner,version,'reserved',revision,first,pack.columnFileSha256,0,r.site,owner]);
+  eq([site.seed,site.site,site.region,site.pairSha256,site.nativeSha256,site.contractSha256,site.placementSha256,site.pavingSha256],[seed,r.site,r.region,pairSha256,nativeReportSha256,placementContractSha256,placementSha256,pavingSha256]);
+  const match=x=>x.pairSha256===pairSha256||x.placementSha256===placementSha256||x.pavingSha256===pavingSha256||(sameSource(x)&&x.seed===seed);
+  const self=one(claims.reservations.filter(match),tag+' reservation');
+  const active=one(owners.rows.filter(match),tag+' active pair');
+  eq(self,r);eq(active,{...r,kind:'active'});assert(positiveOwnerClaim(self));
+  eq(all.filter(match).length,2,tag+' additional pair references');
+  const pair=load(dir+'native-pair.json',pairSha256),native=load(dir+'native-report.json',nativeReportSha256);
+  const contract=load(dir+'contract.json',placementContractSha256);load(dir+'original-source.json',version);
+  const camera=load(first?'A/current/seats.json':'B/camera.json',r.cameraPlanSha256);
+  const scope=villagePlacementStageScope(pair.placement);
+  const row=one(native.results.filter(x=>x.canonicalId===owner&&x.sourceVersion===version),tag+' native');
+  const a=row.accepted,course=a.institutionRoad.course,ap=a.publicApproachCourse;
+  eq([native.site.id,native.site.classification,native.seed,native.saveUnchanged,row.state,row.role,a.origin,a.turns,a.stageSha256,a.pavedStageSha256,ap.contractSha256,ap.winner.forward.ok,ap.winner.reverse.ok,ap.winner.course,course],[r.site,'village',seed,true,'native-placement','barracks-guard',origin,turns,placementSha256,pavingSha256,placementContractSha256,true,true,site.publicApproach,site.road]);
+  const geometry=nativeOwnerGeometry(pair,contract,course);
+  eq(geometry,site.nativeOwnerGeometry);
+  eq({...geometry,road:r.road},{owner,version,seed,site:r.site,origin,turns,dimensions,road:r.road,placementSha256,pavingSha256});
+  eq([r.nativeRoad,r.terrainApproachColumns],[site.pavers,r.road]);
+  const groups=site.columnsByGroup;
+  const ordered=[...new Set(Object.values(groups).flat().map(([x,z])=>x+','+z))].sort();
+  eq(ordered,site.orderedXzList);eq(ordered,r.road.map(key).sort());
+  eq([ordered.length,hash(ordered),r.rootReview.columns],[site.coverage.total,site.coverage.orderedXzListSha256,ordered.length]);
+  const columnsSet=new Set(ordered);
+  const check=at=>assert(columnsSet.has(key(at.map(Math.floor))),tag+' out-of-reservation '+key(at));
+  eq(turns,0);
+  for(let x=origin[0];x<origin[0]+dimensions[0];x++)for(let z=origin[2];z<origin[2]+dimensions[2];z++)check([x,0,z]);
+  for(const text of [pair.placement,pair.paving]){
+   const stage=openVillagePlacementStage(text,scope).stage;
+   if(text===pair.paving)eq(stage.road.map(e=>e.at),r.nativeRoad);
+   const bank=k=>JSON.parse(stage.staged[k][0]),manual=bank('manual14');
+   for(const bucket of [bank('base').edits,bank('pack2').cells,bank('pack3').entries,bank('pack5').entries,manual.state?manual.state.pages.flatMap(p=>p.changes):manual.entries])
+    for(const line of bucket)check(Array.isArray(line.at)?line.at:line);
+  }
+  for(const p of [...geometry.road,...site.guardCourse,...site.visual.map(v=>v.seat)])check(p);
+  for(const {x,z} of ap.winner.course)for(const rnd of [Math.round,Math.floor])check([rnd(x),0,rnd(z)]);
+  if(!first)for(const v of camera.views)check(v.seat);
+  // Preserve every stock row. Full expanded road includes every protected x,z,
+  // so stock must report exactly the two expected collisions against self.
+  const mask=index.forSeed(seed),review=mask.review(r);
+  eq([review.geometrySha256,review.geometrySha256,review.state,review.conflicts.map(c=>c.reason),review.unresolved,review.existing,review.hints,review.grantsPlacementAuthority],[r.reviewedGeometrySha256,r.rootReview.geometrySha256,'owner-overlap',['plot-road','plot-plot'],[],[],[],false]);
+  for(const c of review.conflicts)eq([c.owner,c.version,c.origin,c.turns,c.pairSha256],[owner,version,origin,turns,pairSha256]);
+  for(const [x,,z] of r.road)assert(mask.occupied(x,z));
+  // Also test raw, uncoalesced rows. Skip only the exact two objects checked
+  // above, never other sites by the same owner or other batch reservations.
+  const others=all.filter(x=>x!==self&&x!==active&&x.seed===seed);
+  for(const other of others){
+   assert(other.site!==r.site&&JSON.stringify(other.region)!==JSON.stringify(r.region),tag+' non-self site reference');
+   for(const path of [other.road,other.nativeRoad,other.terrainApproachColumns])for(const p of path??[])assert(!columnsSet.has(key(p)),tag+' foreign road '+other.owner);
+   if(other.origin&&other.dimensions){
+    const [x,,z]=other.origin,[w,,d]=other.dimensions;
+    for(const t of other.turns==null?[0,1]:[other.turns])for(const [u,,v] of r.road)
+     assert(!(u>=x&&u<x+(t%2?d:w)&&v>=z&&v<z+(t%2?w:d)),tag+' foreign plot '+other.owner);
+   }
+  }
+  pairResults.push({tag,owner,version,seed,site:r.site,origin,dimensions,turns,pairSha256,nativeReportSha256,placementSha256,pavingSha256,placementContractSha256,routeProofSha256:r.routeProofSha256,cameraPlanSha256:r.cameraPlanSha256,reservationSha256:hash(self),activeRowSha256:hash(active),stock:review,scope:first?'retained-A-only':'fresh-B-only',columns:ordered.length,groups:site.coverage.columns,orderedXzListSha256:hash(ordered),otherSameSeedRows:others.length,foreign:0,selfOnly:true});
+ }
+ for(const k of ['seed','site','pairSha256'])assert.notEqual(pairResults[0][k],pairResults[1][k]);
+ results.push(...pairResults);
+}
+eq(files.map(f=>sha(readFileSync(f))),pins,'Attachment changed during check');
+console.log(JSON.stringify({schema:'mythwrought.lane09-q1455-self-review.v1',head,revision,receiptSha256:pins[0],...index.stamp,stockHashes,distinctOwners:index.size,reservations:claims.reservations.length,claims:claims.claims.length,unknown:claims.unknown.length,ownerPairs:owners.rows.length,results,allSelfOnly:true,foreign:0,grantsPlacementAuthority:false},null,2));

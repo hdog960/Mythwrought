@@ -10,6 +10,10 @@ import {requireNewAlphaBuilding} from '../src/civilization/alpha-building-scope.
 import {resolveHearthCell} from '../src/civilization/hearth-materializer.mjs';
 
 const repairs = {
+  'desert-medium-1':[3613,0,80],
+  'snow-medium-1':[2979,0,64],
+  'snow-medium-2':[3317,0,59],
+  'temperate-medium-2':[4253,0,67],
   'enchanted-forest-medium-1':[4476,0,69],
   'enchanted-forest-medium-2':[5338,3178,0], 'mountain-medium-2':[4145,0,76],
   'desert-small-1':[936,0,0], 'desert-small-2':[1924,0,0],
