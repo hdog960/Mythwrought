@@ -2,53 +2,54 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 721,
+  "priorProductionVersions": 722,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:magic-shop:enchanted-forest:medium:02",
-      "sourceVersion": "2dbbf010d52bfd646757fbca30ba9200a1db1922f7d7272283510c2370927602",
-      "biome": "enchanted-forest",
+      "canonicalId": "r2:potion-shop:temperate:small:04",
+      "sourceVersion": "4fbc3f4959dc619cc28e511930f0969e9843c029bc0ef38fe58818e5806385d4",
+      "biome": "temperate",
       "source": {
-        "path": "src/building-pool/builder-4/session04-commerce.mjs",
-        "blob": "e734576787dd033c06ef4f8f35f10f48c1bde65e"
+        "path": "src/building-pool/builder-d-enlightenment/en27-buildings.mjs",
+        "blob": "98dd6e67a2d272991d0a11e392df42b0f86886ec"
       },
       "role": "shopkeeper",
       "classes": [
         "village"
       ],
       "turns": 0,
-      "placementContractSha256": "3d902aa2b01c1169844d8f7f166c9af8016d8515c579573fb1b7cda7aa4e8a5c",
-      "prefabDependenciesSha256": "ad06b92218236829ce78fb150a019d3a0890bac0e56a25f091b41214150058c7",
-      "native": "sha256:2e81a7ed8cd5f4501a43e81bc8aaf035f9b8892471f4c4864eebe68ee031d11e#r2:magic-shop:enchanted-forest:medium:02",
-      "originalVisual": "sha256:2e81a7ed8cd5f4501a43e81bc8aaf035f9b8892471f4c4864eebe68ee031d11e#r2:magic-shop:enchanted-forest:medium:02",
-      "functional": "sha256:3fba9679d903abd9eda66109a5fca73d434702f1b0a81e887216511349369ccb#r2:magic-shop:enchanted-forest:medium:02",
-      "placementReceipt": "sha256:835e43d9818c00d6c0f3c1918e4bbcd13336f508fd72582364f48c017a06bf96#r2:magic-shop:enchanted-forest:medium:02",
-      "prefabQualificationReceiptSha256": "3e693694d4a681023c26ff58c27ed0244ad5aec172a23b23b221ee0c7cf20ac7",
+      "placementContractSha256": "45e68da69d660db25f2c6679b1ba25b80935e0f0ed8ca7425f58a131a5fcfae0",
+      "prefabDependenciesSha256": "015b7d5c627cb5bcde22906d3aa5f5c7c6a5532c3d011be9b434c037018958c3",
+      "native": "sha256:718c1b66559eecec1a570c9f5c72210dac4bac2b41ddd5cef4e1fbab576937b9#r2:potion-shop:temperate:small:04",
+      "originalVisual": "sha256:718c1b66559eecec1a570c9f5c72210dac4bac2b41ddd5cef4e1fbab576937b9#r2:potion-shop:temperate:small:04",
+      "functional": "sha256:88a1dedca35d6a83504d8fac8adfffaf143b76202bc02ac9fb63421cfe660f21#r2:potion-shop:temperate:small:04",
+      "placementReceipt": "sha256:90c8ad94f8e40b46dfe4a0dd8c0c9a88d72014ae97edb4d485b0aff88c5d28ce#r2:potion-shop:temperate:small:04",
+      "prefabQualificationReceiptSha256": "c05275818fa4d87608c3b9b5acef0b73d3b6b04e30e4e07024a77d34cd5d6eb9",
       "siteQualificationReceiptsSha256": [
-        "835e43d9818c00d6c0f3c1918e4bbcd13336f508fd72582364f48c017a06bf96",
-        "6438c6414b4f8f55ca185751b0f5f13a60a6d5528feb06e36ffa291ea63f4c4d"
+        "90c8ad94f8e40b46dfe4a0dd8c0c9a88d72014ae97edb4d485b0aff88c5d28ce",
+        "f4247aa8865f7647f5a10f2a301288b0beee272e5a990cc23b54ed1a41235cbd"
       ],
       "staffedJobEvidenceSha256": [
-        "3fba9679d903abd9eda66109a5fca73d434702f1b0a81e887216511349369ccb",
-        "2ee477c91a0bc67f06545cab397d07b1170261317376febf6c64f574ad910e25",
-        "9eb51338f370fb34892439adaed8f9b4c309e3f8d298587652c6d1cbc3243d09",
-        "0fe38385d18775b2897964a14d1cb4a79b7580a6bf50f2a7c4e9d973036431ff",
-        "d7b92cc90299f9a5a201169c1c854e3b82aa047b88796f31f084c07d55f11985",
-        "025cc69c142ec11ea1bfdcabe2ac7df0bf625316965a4f6eea4deff30bba8e47",
-        "4b18b160a94d2415847fb5bc994f21bb4b3464f9619f32bdbf222fd2693dd606",
-        "42850b5cb3644b2d2e03f884c6d6b9a88da9cbbc2a6823308351e53078474da8",
-        "50fb53a8fe607699fb630af4a78e92689ec480ede3fc8a7b22cb204b02fc5c9f",
-        "4a24021c474cdce28dd8d0dad7743b2d83ecf8bec94d430fe6a61988f8e7cd15",
-        "d700143bfa1bfb6e2090395087099b3e8ae4807f4808e70cd2c5fd7bbb80ee51",
-        "53f9912312920382e9d58e20083dcadbad960258f3bd246215f38f101200277a",
-        "3b0ae609db360e0ee6254187538e3fff03411b11ba153d4bb13b57ea2afc270c",
-        "aa397cb45f4885133ed19b1dff202645e7cffacabb8a30a82a6e919c8e5e2adb",
-        "fc6437861d6dfac1c014056c4887efe49796963f8c045b68dd2de45c6cf4dbc7",
-        "4a878823cf01b0c442545b3f473b3bf2e33a875f0ca2a0f85290437d2d95bb20",
-        "a2114d0e1e7d73098a00ce4df9a9283e0341418bfc53b20c509aa7ede68c9806",
-        "b1c971d2b419d24b6c9c13114d4707c7cb4676c7f8ba91178887fd654ea9030c",
-        "26ae6f6419b57322c763034a50cd504dab492d73131a9ecc2822b4da0dfb02f5"
+        "88a1dedca35d6a83504d8fac8adfffaf143b76202bc02ac9fb63421cfe660f21",
+        "81c4478dd5ff65e875e9cc4236d4aed124198392c83cb9790f25170e16e2b1bf",
+        "e23b5144d4936b6ecf74b61a1f3195c2387fa475b6086adf7aa9c7dad2f999fe",
+        "f0306aae83f8ae9cd84e4c08787fbdbdfa4869700e78fb8dad694047e2896d29",
+        "3f29d74d17eb116bf64580232efebf8801a4870ec2f842166a45f1b4a12ac1f0",
+        "19cb7cd596e8d45ea78148b8b25c747c8b885a84ef3c69a1aee9d7b2b249b94e",
+        "2bc2872bb2e2962c14f3c2685bdfb8d9511a4a6519dc8f462d87635f226f9b37",
+        "28ee6347c73f849bf76dc20b91e4fb2bc99d42c4839f22a0dc053d07204af351",
+        "34e303b180a351f3e4d92d536207eea7f9fe78d39287b0b900af2a2a5a0447c7",
+        "266d21a5967128bf71badf6326c119c41272592115aee4a9cfccca37882f79fd",
+        "799de0dfcfa729173c40cfb177b85946b916c91e8fcbd6ec43f38b6b59873eb7",
+        "4d0cc8cf3cffdca6965a1d69c875be2019ce7ad03b7bb4c04a4df58eb11fa352",
+        "3f766a1e7e08115948de5a7009d5ff65fb8dbc974e8afd2b7eb3600528a2c1b7",
+        "3e066566ba12f453d7c1f80b15c7097af208d732026d759c5653d3916362ad6f",
+        "d3635c7518b26fcad1ee8ac9f87effda4a2670cda8245d1ac281057dc0c4f88f",
+        "933831922211409d5668a2f801d7ab27c9ba477b4bb12e803bea80433cc04537",
+        "6dec2d87ed0464e2bad84c0ed119662b2cba334ab125ef8d5ecbf3c248b189ec",
+        "149b94f16db6ee3f957c764ecb8ed3ab5e8d15772f1cb5748cc55133065a8ed7",
+        "3a484ea62a03834631b1859b495d62eb2275c26100d37cbad5c488296e390392",
+        "6999024c197f5f618354f4499ee47872c4bb42dddcba08ee2ca7704baf13fd82"
       ]
     }
   ]

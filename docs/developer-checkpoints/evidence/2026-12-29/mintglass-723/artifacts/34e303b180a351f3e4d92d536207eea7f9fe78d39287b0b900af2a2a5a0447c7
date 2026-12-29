@@ -1,0 +1,510 @@
+{
+  "schema": "mythwrought.mintglass-independent-closed-q1510.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "source": "r2:potion-shop:temperate:small:04",
+  "version": "4fbc3f4959dc619cc28e511930f0969e9843c029bc0ef38fe58818e5806385d4",
+  "scope": {
+    "site": "civ:surface-v1:290148404:914:-1043",
+    "seed": 290148404,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "reportSha256": "88a1dedca35d6a83504d8fac8adfffaf143b76202bc02ac9fb63421cfe660f21",
+  "rolePins": [
+    "88a1dedca35d6a83504d8fac8adfffaf143b76202bc02ac9fb63421cfe660f21",
+    "81c4478dd5ff65e875e9cc4236d4aed124198392c83cb9790f25170e16e2b1bf",
+    "e23b5144d4936b6ecf74b61a1f3195c2387fa475b6086adf7aa9c7dad2f999fe",
+    "f0306aae83f8ae9cd84e4c08787fbdbdfa4869700e78fb8dad694047e2896d29"
+  ],
+  "raw": {
+    "history": {
+      "sha256": "6d3c8b3dda8421031867d729938f9ec1ddd695ce1dde559110a7fe98760ae6c1",
+      "rows": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:50248/preboot",
+          "visitUs": 1798570052261580,
+          "core": 1
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:50248/?alpha-preview",
+          "visitUs": 1798570062754124,
+          "core": 1
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:50248/?alpha-preview",
+          "visitUs": 1798570250532073,
+          "core": 1
+        }
+      ]
+    },
+    "sessions": [
+      {
+        "name": "Session_13443043654576955",
+        "bytes": 18786,
+        "sha256": "1ec6de2a4c0100f99448f188420371d9eeba47805c478739bf65da89c351f861",
+        "visits": [
+          "http://127.0.0.1:50248/preboot",
+          "http://127.0.0.1:50248/?alpha-preview"
+        ],
+        "modifiedMs": 1798570249843.3047
+      },
+      {
+        "name": "Session_13443043852856622",
+        "bytes": 14384,
+        "sha256": "1b1b81a0f422bc3594644e54c60840e72cf4d623f6dab8496971d1806fccec53",
+        "visits": [
+          "http://127.0.0.1:50248/?alpha-preview"
+        ],
+        "modifiedMs": 1798570262401.5398
+      },
+      {
+        "name": "Tabs_13443043654728028",
+        "bytes": 9822,
+        "sha256": "0d1479846b1e681ae6312896ecf12466d234950aa9daf9ba4e823b3ad39b9ccb",
+        "visits": [
+          "http://127.0.0.1:50248/preboot",
+          "http://127.0.0.1:50248/?alpha-preview"
+        ],
+        "modifiedMs": 1798570249866.1196
+      },
+      {
+        "name": "Tabs_13443043852939983",
+        "bytes": 18774,
+        "sha256": "d48f022fe7c5308a3ba6360902bae8f21488db61bb678ffa5c3ecfc8c0d943b6",
+        "visits": [
+          "http://127.0.0.1:50248/preboot",
+          "http://127.0.0.1:50248/?alpha-preview"
+        ],
+        "modifiedMs": 1798570262420.3713
+      }
+    ],
+    "ledger": {
+      "scope": "[\"world:290148404:civ:surface-v1:290148404:914:-1043\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]",
+      "sha256": "81c4478dd5ff65e875e9cc4236d4aed124198392c83cb9790f25170e16e2b1bf",
+      "bytes": 17324,
+      "recordVersion": "16",
+      "versionEncoding": "10",
+      "sequence": 213,
+      "indexSequence": 217,
+      "encodedKeySha256": "0a74bbb975fe14994b250222ed70a47d62715f3ea32ca1ed4c48d6dd6a1b93ed",
+      "recordSha256": "3a897163f4f0c47592670ea8d8d3493bfe1e88b416d58e057d73259bd8ee30b2",
+      "manifest": "MANIFEST-000007",
+      "manifestSha256": "63a408244c2895b2cc83e36bad007895047ce7fe5f632c6779938a39dee7f512",
+      "walName": "000009.log",
+      "walSha256": "bd68ee5812bc344fc1357e0f02c270501007813918ca0afa9100229f1e7d72e5",
+      "liveTables": [
+        {
+          "name": "000005.ldb",
+          "sha256": "70230ac98d6d3073bbf2ecc456b08e54e526062c8906c25cdead0d97f29fe6ff",
+          "bytes": 3966
+        },
+        {
+          "name": "000008.ldb",
+          "sha256": "37660427ac207104be2076671815599c7e66c4a5fec1033545475c55be8ed561",
+          "bytes": 36714
+        }
+      ],
+      "recordContainer": "000008.ldb",
+      "indexContainer": "000008.ldb",
+      "lastSequence": 223,
+      "recordVersions": [
+        {
+          "container": "000005.ldb",
+          "seq": 45,
+          "sha256": "a17e5079b4aa5a664f9942b34991caf0cb9f8fc7353ebd60b2dfd55572ce5c74",
+          "latin1Digest": null
+        },
+        {
+          "container": "000005.ldb",
+          "seq": 57,
+          "sha256": "f45b604bc2796d832527382369c5e0a2107a9d1cd4bfda0d0f83ca83addf2e4f",
+          "latin1Digest": null
+        },
+        {
+          "container": "000005.ldb",
+          "seq": 69,
+          "sha256": "18419be27628130175671c63775c5297d57222cb8083097c6912e4f6ee8a1a72",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 153,
+          "sha256": "52efa5ad805d169a9510cd1559053ef1fd27322edb5f2128c4612d938f85a111",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 165,
+          "sha256": "6a27e31e8e7f670b9fedc43471ef2ab2fb95b9243dd5fb8602dcb8256b2d4b62",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 177,
+          "sha256": "1a28f437a47eee957372d03b17afba52038ed196861f98511aac732309eddfa9",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 189,
+          "sha256": "e1112f2ca1b9ec05cf2e3ac386895f930ecd6484dc04689fdeed8aa4cb9045d2",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 201,
+          "sha256": "fe87fd6a4219134f7fe0d2dc74aca15a05f945b3f34fb583af5cc562a7b7fb05",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 213,
+          "sha256": "3a897163f4f0c47592670ea8d8d3493bfe1e88b416d58e057d73259bd8ee30b2",
+          "latin1Digest": null
+        }
+      ],
+      "indexVersions": [
+        {
+          "container": "000005.ldb",
+          "seq": 49,
+          "sha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+          "latin1Digest": null
+        },
+        {
+          "container": "000005.ldb",
+          "seq": 61,
+          "sha256": "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5",
+          "latin1Digest": null
+        },
+        {
+          "container": "000005.ldb",
+          "seq": 73,
+          "sha256": "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 157,
+          "sha256": "e7cf46a078fed4fafd0b5e3aff144802b853f8ae459a4f0c14add3314b7cc3a6",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 169,
+          "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 181,
+          "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 193,
+          "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 205,
+          "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8",
+          "latin1Digest": null
+        },
+        {
+          "container": "000008.ldb",
+          "seq": 217,
+          "sha256": "c555eab45d08845ae9f10d452a99bfcb06f74a50b988fe7e48dd323789b88ee3",
+          "latin1Digest": null
+        }
+      ],
+      "files": [
+        {
+          "name": "000005.ldb",
+          "bytes": 3966,
+          "sha256": "70230ac98d6d3073bbf2ecc456b08e54e526062c8906c25cdead0d97f29fe6ff"
+        },
+        {
+          "name": "000008.ldb",
+          "bytes": 36714,
+          "sha256": "37660427ac207104be2076671815599c7e66c4a5fec1033545475c55be8ed561"
+        },
+        {
+          "name": "000009.log",
+          "bytes": 19,
+          "sha256": "bd68ee5812bc344fc1357e0f02c270501007813918ca0afa9100229f1e7d72e5"
+        },
+        {
+          "name": "CURRENT",
+          "bytes": 16,
+          "sha256": "8af72f43857550b01eab1019335772b367a17a9884a7a759fdf4fe6f272b90aa"
+        },
+        {
+          "name": "MANIFEST-000007",
+          "bytes": 574,
+          "sha256": "63a408244c2895b2cc83e36bad007895047ce7fe5f632c6779938a39dee7f512"
+        }
+      ]
+    },
+    "role": {
+      "manifest": "MANIFEST-000008",
+      "tables": [
+        "000007.ldb",
+        "000005.ldb",
+        "000009.ldb"
+      ],
+      "walName": "000010.log",
+      "lastSequence": 43,
+      "container": "000010.log",
+      "seq": 37,
+      "versions": [
+        {
+          "container": "000007.ldb",
+          "seq": 17,
+          "sha256": "a9cbb3f2362bbc25483532870f9de74ddc11df45c6869b964077e6bf98b92cef"
+        },
+        {
+          "container": "000009.ldb",
+          "seq": 35,
+          "sha256": "d59f57d35da0e53c426f87f8ca6e4f4090bceb2a57d0f7ba9a6910b4fee4004b"
+        },
+        {
+          "container": "000010.log",
+          "seq": 37,
+          "sha256": "ef9780b854c844de162fc8d509fe7dd6b8440cf82fa641603d8f3fd8618d3b1e"
+        }
+      ],
+      "files": [
+        {
+          "name": "000005.ldb",
+          "bytes": 146498,
+          "sha256": "cc8a589e033b261af89a3fc4c726d55f7913e6798392a8574955f9bf7a63cdeb"
+        },
+        {
+          "name": "000007.ldb",
+          "bytes": 66524,
+          "sha256": "7d3f77c920ea4fa424eaeb857c11cd320ac64372ecca3312e00a63813857f3a7"
+        },
+        {
+          "name": "000009.ldb",
+          "bytes": 548,
+          "sha256": "9b67b748e6c4b7b2e1a2b43b34df493c7d6f6b0e0dd5a8325721a22e7da4b34d"
+        },
+        {
+          "name": "000010.log",
+          "bytes": 5667,
+          "sha256": "ba55666d95f133724a8baf487729b50d365555cbd2cacd1641db93a5abed025f"
+        },
+        {
+          "name": "CURRENT",
+          "bytes": 16,
+          "sha256": "26d067dbb5e448b16f93a1bb22a2541beb7134b1b3e39903346d10b96022b6b8"
+        },
+        {
+          "name": "MANIFEST-000008",
+          "bytes": 569,
+          "sha256": "e4b1463adc8aacbf7915b5efb1bc1096ce2f2d934b618516a32129da26fc5812"
+        }
+      ],
+      "sha256": "ef9780b854c844de162fc8d509fe7dd6b8440cf82fa641603d8f3fd8618d3b1e",
+      "wait": 2.5666666666666673,
+      "envelope": {
+        "payload": "{\"version\":1,\"id\":\"civ:surface-v1:290148404:914:-1043:mintglass:shopkeeper\",\"placement\":\"cd11d1f5ee7ed5ea8ec0cc324d76d92651b15149cb11b1a7c30c7e9b663097ee\",\"movement\":{\"shift\":0,\"waypoint\":55,\"wait\":2.5666666666666673,\"position\":[702433.5846622435,10,-800749.4999999999],\"completedCycles\":2}}",
+        "checksum": "aed73622"
+      }
+    }
+  },
+  "workdayRaw": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:290148404:914:-1043:mintglass:shopkeeper\\\",\\\"placement\\\":\\\"cd11d1f5ee7ed5ea8ec0cc324d76d92651b15149cb11b1a7c30c7e9b663097ee\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":55,\\\"wait\\\":0.7333333333333333,\\\"position\\\":[702433.5846622435,10,-800749.4999999999],\\\"completedCycles\\\":2}}\",\"checksum\":\"c1caaeff\"}",
+  "actualLedger": "81c4478dd5ff65e875e9cc4236d4aed124198392c83cb9790f25170e16e2b1bf",
+  "visualReportSha256": "799de0dfcfa729173c40cfb177b85946b916c91e8fcbd6ec43f38b6b59873eb7",
+  "sourceCells": 2832,
+  "exteriorOwners": 10,
+  "visuals": [
+    {
+      "name": "source-exterior-0.png",
+      "sha256": "3f766a1e7e08115948de5a7009d5ff65fb8dbc974e8afd2b7eb3600528a2c1b7"
+    },
+    {
+      "name": "source-exterior-1.png",
+      "sha256": "3e066566ba12f453d7c1f80b15c7097af208d732026d759c5653d3916362ad6f"
+    }
+  ],
+  "oldRoleHistoricalOnly": true,
+  "siteFresh": true,
+  "currentOwner": {
+    "schema": "mythwrought.receiver-current-footprint-discriminator.v1",
+    "authority": false,
+    "mode": "retained-first-site",
+    "currentSiteClear": true,
+    "historicalRolePreserved": false,
+    "newEligibility": false,
+    "readyForExistingTypedSecondSiteGate": false,
+    "needsReplacement": false,
+    "historicalConflictOnly": false,
+    "reason": "geometry-clear",
+    "foreignColumns": [],
+    "unresolvedColumns": [],
+    "review": {
+      "queueRevision": 1510,
+      "snapshotSha256": "1abd85314b1ae92b80b2edf3dcc3486ccd36aa014f9795214d6911ab5fd59e3c",
+      "archiveSha256": "516b2d54e3b2e6895fbb6b0f803543ad48714010ef59557d51e035ac994e00c1",
+      "geometrySha256": "44e3c3c271a139036add1e99c7cb47a2d74f881270aa21c90b1d70d0c8b68bc1",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "exactSelfExcluded": true,
+    "coverageComplete": true,
+    "uncoveredOwnColumns": [],
+    "scopeSha256": "685ab510fd74144ac0d05dd28c7bf5498e689396f30ea22829e4fda1f857e437",
+    "source": "r2:potion-shop:temperate:small:04",
+    "version": "4fbc3f4959dc619cc28e511930f0969e9843c029bc0ef38fe58818e5806385d4"
+  },
+  "steps": [
+    {
+      "message": "exact sealed store, paved street and saved owners opened by the installed game",
+      "seconds": 20.751
+    },
+    {
+      "message": "the whole shop front drew from a standing place outside",
+      "seconds": 24.127
+    },
+    {
+      "message": "actual complete source exterior captured in same warm session; independent review pending",
+      "seconds": 26.871
+    },
+    {
+      "message": "the customer walked from the paved road through the door to the counter",
+      "seconds": 31.95
+    },
+    {
+      "message": "the clerk finished a real shift and traded Meadow Dawn Dew: buy 120, sell 80, buy 120",
+      "seconds": 128.178
+    },
+    {
+      "message": "the next finished workday restocked 1, leaving 8 on the shelf",
+      "seconds": 197.499
+    },
+    {
+      "message": "the normal Settings Save kept the paid and restocked records",
+      "seconds": 198.338
+    },
+    {
+      "message": "a separate offline start recovered the same clerk, workday, ledger, fixtures and road",
+      "seconds": 210.847
+    }
+  ],
+  "restockMovement": {
+    "walk": {
+      "completed": [
+        {
+          "point": [
+            702434.5,
+            10,
+            -800751.5
+          ],
+          "reached": {
+            "x": 702434.376058756,
+            "z": -800751.5038348912,
+            "feet": 10.000851780125,
+            "yaw": 1.5398649919286922,
+            "seed": 290148404,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            702435.5,
+            10,
+            -800751.5
+          ],
+          "reached": {
+            "x": 702435.3645459869,
+            "z": -800751.4988342522,
+            "feet": 10.000851780125,
+            "yaw": 1.5780841394910476,
+            "seed": 290148404,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    "off": {
+      "p": {
+        "x": 702435.3693299175,
+        "z": -800751.4988579254,
+        "feet": 10.000851780125,
+        "yaw": 1.5780841394910476,
+        "seed": 290148404,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:290148404:914:-1043:mintglass:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-4sqvxw-1",
+          "position": [
+            702462.9837740796,
+            10,
+            -800723.5004049762
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    },
+    "back": {
+      "completed": [
+        {
+          "point": [
+            702434.5,
+            10,
+            -800751.5
+          ],
+          "reached": {
+            "x": 702434.5889932333,
+            "z": -800751.499883086,
+            "feet": 10.000851780125,
+            "yaw": -1.5721100672012724,
+            "seed": 290148404,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            702433.5,
+            10,
+            -800751.5
+          ],
+          "reached": {
+            "x": 702433.6004014534,
+            "z": -800751.5000018736,
+            "feet": 10.000851780125,
+            "yaw": -1.5707776635668802,
+            "seed": 290148404,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    }
+  },
+  "rootDirectReviewRequired": true
+}
