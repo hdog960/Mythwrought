@@ -1,3 +1,5 @@
+import {guildFascia} from '../../src/civilization/guild-fascia-lineage.mjs';
+import {deriveGuildFascia} from './guild-fascia.mjs';
 import {poolEnvelopeLineage,derivePoolEnvelope} from './pool-envelope-successor.mjs';
 import {palecreekLineage,derivePalecreek} from './palecreek-successor.mjs';
 import {desertShopLineage} from '../../src/civilization/desert-shop-lineage.mjs';
@@ -108,7 +110,8 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     const shopRepair=desertShopLineage(canonicalId),rimRepair=arcaneRimLineage(canonicalId);
     const palecreekRepair=palecreekLineage(canonicalId);
     const envelopeRepair=poolEnvelopeLineage(canonicalId);
-    const sourceVersion=envelopeRepair?.sourceVersion??palecreekRepair?.sourceVersion??shopRepair?.sourceVersion??rimRepair?.sourceVersion??arcaneRepair?.sourceVersion??armorerRepair?.sourceVersion??repaired?.sourceVersion??(mossglen?mossglen.mossglenSuccessor.sourceVersion:bakeryRepair?bakeryRepair.sourceVersion:original.version), subject={canonicalId,sourceVersion};
+    const fascia=guildFascia(canonicalId);if(fascia)check(original.version===fascia.previous&&original.versionBasis!=='compiled-cells-and-source','wrong-guildhall-predecessor');
+    const sourceVersion=fascia?.version??envelopeRepair?.sourceVersion??palecreekRepair?.sourceVersion??shopRepair?.sourceVersion??rimRepair?.sourceVersion??arcaneRepair?.sourceVersion??armorerRepair?.sourceVersion??repaired?.sourceVersion??(mossglen?mossglen.mossglenSuccessor.sourceVersion:bakeryRepair?bakeryRepair.sourceVersion:original.version), subject={canonicalId,sourceVersion};
     requireNewAlphaBuilding(subject);
     check(!registered.sourceVersion && !registered.placement && registered.settlements.length===0,'occupied-production-row');
     check(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath)===original.sourceBlob,'changed-producer');
@@ -126,8 +129,8 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     inspected??=await frozen.inherited.inspectPlacementSource(canonicalId,original.version);
     const {entry}=inspected,fixture=(repaired||arcaneRepair||palecreekRepair||envelopeRepair)?null:inspected.fixture;
     const originalBlueprint=inspected.blueprint, predecessorPayload=authenticatePinnedBlueprint(originalBlueprint,original);
-    const blueprint=envelopeRepair?derivePoolEnvelope(original,originalBlueprint):palecreekRepair?derivePalecreek(original,originalBlueprint):shopRepair?deriveDesertShop(original,originalBlueprint):rimRepair?deriveArcaneRim(original,originalBlueprint):arcaneRepair?(canonicalId===approvedHighrockRoofSuccessor.canonicalId?deriveApprovedHighrockRoofSuccessor(originalBlueprint):deriveApprovedArcaneRoofSuccessor(originalBlueprint)):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,originalBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(originalBlueprint):mossglen?mossglen.deriveMossglenSuccessor(originalBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(originalBlueprint):originalBlueprint;
-    const transferOriginal=envelopeRepair||palecreekRepair||shopRepair||rimRepair||arcaneRepair||armorerRepair||repaired||mossglen||bakeryRepair?{...original,version:sourceVersion}:original;
+    const blueprint=fascia?deriveGuildFascia(original,originalBlueprint):envelopeRepair?derivePoolEnvelope(original,originalBlueprint):palecreekRepair?derivePalecreek(original,originalBlueprint):shopRepair?deriveDesertShop(original,originalBlueprint):rimRepair?deriveArcaneRim(original,originalBlueprint):arcaneRepair?(canonicalId===approvedHighrockRoofSuccessor.canonicalId?deriveApprovedHighrockRoofSuccessor(originalBlueprint):deriveApprovedArcaneRoofSuccessor(originalBlueprint)):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,originalBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(originalBlueprint):mossglen?mossglen.deriveMossglenSuccessor(originalBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(originalBlueprint):originalBlueprint;
+    const transferOriginal=fascia?{...original,version:sourceVersion,placements:blueprint.cells.length}:envelopeRepair||palecreekRepair||shopRepair||rimRepair||arcaneRepair||armorerRepair||repaired||mossglen||bakeryRepair?{...original,version:sourceVersion}:original;
     const payloadSha256=authenticatePinnedBlueprint(blueprint,transferOriginal);check(original.versionBasis==='compiled-cells-and-source'||payloadSha256===sourceVersion,'requires-separate-payload-version');
     const readTransfer=()=>({original:structuredClone(transferOriginal),payload:Buffer.from(JSON.stringify(blueprint)),payloadSha256});
     const {category,biome,size}=entry;
@@ -455,7 +458,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
       const { contract, overlay } = prepareOriginalInstitution(blueprint, sourceVersion, createPlacementContract);
       const placement = createPlacementContract({ ...contract, orientations: [0] });
       check(hash(placement) === source.placementSha256 && placement.entrances.length === 1 &&
-        overlay.staticPlacements.length === original.placements, 'incompatible-ledger-contract');
+        overlay.staticPlacements.length === original.placements+(fascia?.at.length??0) && (!fascia||hash(placement)===fascia.contract), 'incompatible-ledger-contract');
       return { placement, readTransfer, report: { ...subject, category, biome, size, eligibleClasses, ordinaryClasses,
         sourcePath: original.sourcePath, sourceBlob: original.sourceBlob, contractSha256: hash(placement),
         dimensions: placement.dimensions, contacts: placement.foundations.length, turns: 0,
