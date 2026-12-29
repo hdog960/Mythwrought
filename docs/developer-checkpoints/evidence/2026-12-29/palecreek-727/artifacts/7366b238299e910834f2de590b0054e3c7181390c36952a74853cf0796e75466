@@ -1,0 +1,150 @@
+{
+  "schema": "mythwrought.root-palecreek-direct-review.v1",
+  "reviewer": "Root",
+  "decision": "ACCEPT",
+  "source": "r2:butcher:snow:medium:04",
+  "version": "9c7e40cd7dce70248cff9e13297ec39fede09a78612ce2d88f8dc9ed2d0b442f",
+  "contract": "44452fd53f4931fd704b6e181aae3b8fee2e4b8c91c2a90f094de5bdca0bddfa",
+  "manifest": "2c335beb1866f5d77268e4d0f03bda3591c981345c025ac27ea720c1d229cc4c",
+  "head": "b22e3d68c637d9a33777b78fc310db3f633a8893",
+  "revision": 1528,
+  "sites": [
+    {
+      "leg": "A",
+      "scope": {
+        "site": "civ:surface-v1:27194:-12:-2",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "reportSha256": "00548b1f6c4b992c292194b6b9fffbc154686858c1a1454ac6525163dedd87e7",
+      "visualReportSha256": "93270b0d28f1dca4fbd49b1ac7bb636be06c27db5738a492545590a03e378bd2",
+      "rootGoSha256": "3bc66f6586ce149ec03525846ec1c04a6041bcc7d3b2a54fa134ecaa3c309789",
+      "owners": [
+        "-560,-75",
+        "-560,-76",
+        "-560,-77",
+        "-561,-75",
+        "-561,-76",
+        "-561,-77",
+        "-561,-78",
+        "-562,-75",
+        "-562,-76",
+        "-562,-77",
+        "-562,-78",
+        "sky:-560,-75,0",
+        "sky:-560,-76,0",
+        "sky:-561,-75,0",
+        "sky:-561,-76,0",
+        "sky:-561,-77,0",
+        "sky:-561,-78,0",
+        "sky:-562,-75,0",
+        "sky:-562,-76,0",
+        "sky:-562,-77,0",
+        "sky:-562,-78,0"
+      ],
+      "roofReadbackSha256": "dca60b484f8bdbe8b9203d250b8e3782b225778425aa7b8ea542205e39ed9f22",
+      "coldSupplementSha256": "7f8d91f07e1cd5a11b5e4aebc78470b31f2ac3813a0133be73472c40da7fb32d",
+      "coldIndependentSha256": "e20e7257f7ae38f3b7f9e88162c2efe1c8eee62b254fe0231ee2c8a149eca807",
+      "coldImageSha256": "6d742188d9296b7c1d8c04572639dbedce60380d3f8d92af1dbc67b23c95583f",
+      "originalColdRejectedSha256": "eb4505c2cab0faed848fc19e6e04cd35ba0604cc56829fef664a25650f51d28d",
+      "originalColdCredited": false,
+      "images": [
+        {
+          "name": "front.png",
+          "sha256": "6e280e094a4c735ee783fc82af60959530e2f095de2b6452aef87057d42d87ab",
+          "accepted": true
+        },
+        {
+          "name": "A-source-exterior-0.png",
+          "sha256": "a0a00adeb78ede6606735a99aaa42dfff45dff56e1acba87b8c0405dca2fb7fe",
+          "accepted": true
+        },
+        {
+          "name": "A-source-exterior-1.png",
+          "sha256": "e36f041b022dd0fac84d7d9b2e07a5e673084bdf40ae33997794df23fad42564",
+          "accepted": true
+        },
+        {
+          "name": "counter.png",
+          "sha256": "bba273956d61cb5a2dc82517abfa633cb15aef4ee77a31cf75a09de9921a65c6",
+          "accepted": true
+        },
+        {
+          "name": "cold-counter-local-upper.png",
+          "sha256": "6d742188d9296b7c1d8c04572639dbedce60380d3f8d92af1dbc67b23c95583f",
+          "accepted": true
+        }
+      ],
+      "wholeWarmExteriorAccepted": true,
+      "visibleWarmColdRoleAndRoofAccepted": true
+    },
+    {
+      "leg": "B",
+      "scope": {
+        "site": "civ:surface-v1:27379:-32:-30",
+        "seed": 27379,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "reportSha256": "0418ce27cdd19897a1fb759b7d88a1bf6074c9d40d30b313400ce689800a8652",
+      "visualReportSha256": "fb9c088c23a609eb9875e53d1e07bdb882becf956a99e15b9a06446785deded6",
+      "rootGoSha256": "1a12a92580dddfc73432959bd4f1ed2ca96af02720f247aa1ec9f9573dd6b276",
+      "owners": [
+        "-1511,-1414",
+        "-1511,-1415",
+        "-1511,-1416",
+        "-1512,-1414",
+        "-1512,-1415",
+        "-1512,-1416",
+        "-1513,-1414",
+        "-1513,-1415",
+        "-1513,-1416",
+        "sky:-1511,-1414,0",
+        "sky:-1511,-1415,0",
+        "sky:-1512,-1414,0",
+        "sky:-1512,-1415,0",
+        "sky:-1512,-1416,0",
+        "sky:-1513,-1414,0",
+        "sky:-1513,-1415,0",
+        "sky:-1513,-1416,0"
+      ],
+      "roofReadbackSha256": "23d0a8b1822408111643b9bc673e656cd0ac5181de612a463898ee334a25bb10",
+      "coldSupplementSha256": "ff57a61134529b09d1d1b43081b02bec2f965d52a4b5968d4934d90c31e18916",
+      "coldIndependentSha256": "23e27abb71f383877d0d8021153d1ea08f0729d2a66823f81d295a4b545a4bf7",
+      "coldImageSha256": "20c5713fe6869cc2af0a74c8dd7789e3e3ec6317d858488a73608da3a59f1b49",
+      "originalColdRejectedSha256": "283f94f6bd5973fb14b73c7a035dad597f19749faba9b373437e2899eeadfab6",
+      "originalColdCredited": false,
+      "images": [
+        {
+          "name": "front.png",
+          "sha256": "4d26387c84ecd6c4c286ea8fc0471f1d53f06fd0679667108879f00b31252ad6",
+          "accepted": true
+        },
+        {
+          "name": "B-source-exterior-0.png",
+          "sha256": "6458ff3877fdb3572006c5edf1b939879753ca67abb190e24733bfa4d5902c0e",
+          "accepted": true
+        },
+        {
+          "name": "B-source-exterior-1.png",
+          "sha256": "a2866747fbeb30b7148ba4c1d54d6ca057430a989f774503ae5fc307bc7d64d2",
+          "accepted": true
+        },
+        {
+          "name": "counter.png",
+          "sha256": "18703adef947e4b984d5f674dddb33f75249ac1f3851542061af22924be0de1e",
+          "accepted": true
+        },
+        {
+          "name": "cold-upper-counter.png",
+          "sha256": "20c5713fe6869cc2af0a74c8dd7789e3e3ec6317d858488a73608da3a59f1b49",
+          "accepted": true
+        }
+      ],
+      "wholeWarmExteriorAccepted": true,
+      "visibleWarmColdRoleAndRoofAccepted": true
+    }
+  ],
+  "reviewedUTC": "2026-12-29T22:40:47.6814839Z",
+  "reviewNotes": "Directly reviewed both real exterior viewpoints and front/counter of A and B, exact selected owner full warm exterior; genuine sealed timber walls and stepped roof edges with authored apertures preserved. A actual cold-only v2 recovered upper roof and wall matches warm; prior failed cold image explicitly rejected. B actual cold local upper and normal warm/cold counter complete, no unintended sky through ceiling. Both real role and restored offline HP100 evidence accepted. This signature permits private stock writer only, no automatic publication.",
+  "publicationAuthorized": false
+}

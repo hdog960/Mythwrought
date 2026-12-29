@@ -1,0 +1,74 @@
+{
+  "schema": "mythwrought.palecreek-root-retained-cold-go.v1",
+  "signer": "Root",
+  "decision": "GO",
+  "expiresUtc": "2026-12-29T22:41:40.4596480Z",
+  "publicationAuthorized": false,
+  "source": "r2:butcher:snow:medium:04",
+  "version": "9c7e40cd7dce70248cff9e13297ec39fede09a78612ce2d88f8dc9ed2d0b442f",
+  "site": "civ:surface-v1:27194:-12:-2",
+  "leg": "A",
+  "authorityPins": {
+    "head": "b22e3d68c637d9a33777b78fc310db3f633a8893",
+    "revision": 1528,
+    "queue": "e0a25d0572306b5ae99ec0c7ebf56cac9d59ebecee39342978c5dd8b1e9d8f0d",
+    "pool": "7f00ff4400d2aceb37f6889b6cbb9426107a7717ce02934f3f084a914f51df73",
+    "claims": "ed9c2100641e1e7d16ac4f927cc66d1c32735cecbab7509be56a02044c8a37c1",
+    "owners": "2d4393f3a8b83936412e280320325dec65ce8b39498efcddd3db07f1ba443113"
+  },
+  "originalRoleSha256": "00548b1f6c4b992c292194b6b9fffbc154686858c1a1454ac6525163dedd87e7",
+  "originalRejectedColdSha256": "eb4505c2cab0faed848fc19e6e04cd35ba0604cc56829fef664a25650f51d28d",
+  "oldGoSha256": "3bc66f6586ce149ec03525846ec1c04a6041bcc7d3b2a54fa134ecaa3c309789",
+  "retainedProfileIndexSha256": "6bc51af20824b499f56e84a997f85ca2478725a26c65e4969ca617836bc7fd69",
+  "handoffSha256": "0d143c41f75c0f2f067861222d7afe48d0e93d20385e5659003eae021118b470",
+  "ownerGeometrySha256": "77f34ab23edf2b6dd1bf6801022b7d3533bc7b71a3cec735d31f6d562e344d82",
+  "preflight": {
+    "ok": true,
+    "scope": {
+      "site": "civ:surface-v1:27194:-12:-2",
+      "seed": 27194,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "source": "9c7e40cd7dce70248cff9e13297ec39fede09a78612ce2d88f8dc9ed2d0b442f",
+    "roleReport": "00548b1f6c4b992c292194b6b9fffbc154686858c1a1454ac6525163dedd87e7",
+    "originalRejected": "eb4505c2cab0faed848fc19e6e04cd35ba0604cc56829fef664a25650f51d28d",
+    "upper": 1682,
+    "roof": 1286,
+    "repair": 2530,
+    "roofOwners": [
+      "-560,-75",
+      "-560,-76",
+      "-560,-77",
+      "-561,-76",
+      "-561,-77",
+      "sky:-560,-75,0",
+      "sky:-560,-76,0",
+      "sky:-561,-75,0",
+      "sky:-561,-76,0",
+      "sky:-561,-77,0",
+      "sky:-561,-78,0",
+      "sky:-562,-75,0",
+      "sky:-562,-76,0",
+      "sky:-562,-77,0",
+      "sky:-562,-78,0"
+    ],
+    "seat": [
+      -8987,
+      10,
+      -1225
+    ],
+    "target": [
+      -8986.380042718572,
+      11.8,
+      -1222.4999999995407
+    ],
+    "profile": "ce44aba28c31c9177d391db618b170564759aaf845e807a863b7ea12f1cf3741",
+    "files": 2443
+  },
+  "configSha256": "4c01639951d7717762053aefb748bf96a787878cc53de4568dd0ece47d0496cb",
+  "argsSha256": "3b53f6d68b322f48e8b5f2c454801ddd531f8b65648079fee7330f11ea9ef271",
+  "closureSha256": "cb5ce110d250bd99c0b53f8b7ccfe72d1ba89467572fc46fe56bdc53ab051f4a",
+  "runnerSha256": "2bd1758780d40fbd672d32c9dfb6c098b09c3cdac676b1c65c8df7de12e6f3a6",
+  "helperSha256": "c05486397813c459e5eb49492cf010bdc70a2da4cfaa51f4c9dd87837af2e827",
+  "wrapperSha256": "4f740deab8c2a0234e8d66f5cae86a4b65146db798c1c735f6940ca3c268c29e"
+}

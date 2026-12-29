@@ -1,0 +1,72 @@
+{
+  "schema": "mythwrought.retained-palecreek-local-upper-cold.v1",
+  "authority": false,
+  "admitted": false,
+  "ready": false,
+  "noTrade": true,
+  "noSave": true,
+  "noRoleReplay": true,
+  "scope": {
+    "site": "civ:surface-v1:27194:-12:-2",
+    "seed": 27194,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "source": "9c7e40cd7dce70248cff9e13297ec39fede09a78612ce2d88f8dc9ed2d0b442f",
+  "originalRoleReport": "00548b1f6c4b992c292194b6b9fffbc154686858c1a1454ac6525163dedd87e7",
+  "originalWarmPng": "bba273956d61cb5a2dc82517abfa633cb15aef4ee77a31cf75a09de9921a65c6",
+  "rejectedOriginalColdPng": "eb4505c2cab0faed848fc19e6e04cd35ba0604cc56829fef664a25650f51d28d",
+  "profileClone": "ce44aba28c31c9177d391db618b170564759aaf845e807a863b7ea12f1cf3741",
+  "profileCloneReceiptSha256": "903a6e33b1cbaa8473608d3ee075b5043c90cc1e24db48436c2a486eb2225d5b",
+  "pairSha256": "393ee4243a3b1e8d854f8718cf3bd2c1020489001bc47695cf08e6d45f0c8647",
+  "manifestSha256": "2c335beb1866f5d77268e4d0f03bda3591c981345c025ac27ea720c1d229cc4c",
+  "sourceRows": 6598,
+  "upperRows": 1682,
+  "roofOwners": [
+    "-560,-75",
+    "-560,-76",
+    "-560,-77",
+    "-561,-76",
+    "-561,-77",
+    "sky:-560,-75,0",
+    "sky:-560,-76,0",
+    "sky:-561,-75,0",
+    "sky:-561,-76,0",
+    "sky:-561,-77,0",
+    "sky:-561,-78,0",
+    "sky:-562,-75,0",
+    "sky:-562,-76,0",
+    "sky:-562,-77,0",
+    "sky:-562,-78,0"
+  ],
+  "roofCount": 1286,
+  "repairCount": 2530,
+  "seat": [
+    -8987,
+    10,
+    -1225
+  ],
+  "target": [
+    -8986.380042718572,
+    11.8,
+    -1222.4999999995407
+  ],
+  "qualification": {
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:27194:-12:-2",
+    "seed": 27194,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "b5dc4ad7385f5b9c516a6a3a2e5b62230fd4683b867927cd72c2f9731fc21047",
+    "pavedStageSha256": "66d8c56bb68ca38a291571440a7d8a6510a9037ca28b0cf904c1260de55ff897"
+  },
+  "beforeHealth": {
+    "measured": true,
+    "health": 100,
+    "elapsed": 0.01669999999999891,
+    "authority": "canonical",
+    "reads": 17,
+    "ms": 1350
+  },
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(now.movement.wait>=old.movement.wait&&now.movement.wait-old.movement.wait<=1)\n\n    at stableWorkday (file:///D:/MW-CIV-Roof-Independent-q1520/scout-rims-review/native-nominations/palecreek-installed-stage-q1526/tests/civ-palecreek-retained-cold-local-upper.mjs:3:1936)\n    at file:///D:/MW-CIV-Roof-Independent-q1520/scout-rims-review/native-nominations/palecreek-installed-stage-q1526/tests/civ-palecreek-retained-cold-local-upper.mjs:5:2122",
+  "closed": true
+}
