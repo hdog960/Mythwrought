@@ -15,6 +15,11 @@ export function frozenAlphaBuildingDisposition(canonicalId, sourceVersion) {
 }
 
 export function alphaBuildingDisposition(canonicalId, sourceVersion) {
+  if(canonicalId==='r2:potion-shop:mountain:small:01')return sourceVersion==='5842c87a147ba99a3da0f7440ca16af98fc44e2ca06832150dcc3890945f08e4'&&frozenAlphaBuildingDisposition(canonicalId,'1c005d13d257659e371ed2cac4168cf5c6d73c289e7f9712b3ae6343f5ecb530')==='alpha'?'alpha':undefined;
+  if(canonicalId==='r2:potion-shop:mountain:medium:02')return sourceVersion==='9a9edf59b834be4d28ab0854a09709e847f46256ccf59395a536c89d745a278a'&&frozenAlphaBuildingDisposition(canonicalId,'01b91c104b1c23bc58760228cf1e5d5a8e6f52c5153a78c861695273662a6922')==='alpha'?'alpha':undefined;
+  if(canonicalId==='r2:magic-shop:mountain:medium:01')return sourceVersion==='79724d2fec16a075f7ad87bd340ef67fd95707ba8e0a37dddd554769c6b0160f'&&frozenAlphaBuildingDisposition(canonicalId,'4ec5520556c277e697a7009618f8da421d821445e676c78c35f93dd61c00b994')==='alpha'?'alpha':undefined;
+  if(canonicalId==='r2:potion-shop:temperate:medium:01')return sourceVersion==='66f7f2bf2c6fc80b76ba5c740fe7d629af3928a61288c9c7d04064ba2b3be723'&&frozenAlphaBuildingDisposition(canonicalId,'eaab48f76c226c53895b221464b3cdea7b39c87609f16e2cab4181a2c0db3716')==='alpha'?'alpha':undefined;
+  if(canonicalId==='r2:potion-shop:snow:large:02')return sourceVersion==='4a2007590a6582e97b395e3c32b70692dd02d78e7c42794f175039f1da1e3227'&&frozenAlphaBuildingDisposition(canonicalId,'b9b03ee9ed704327063843915f30ae9cb6699101958b8f606fab2e50c0e50b92')==='alpha'?'alpha':undefined;
   if(canonicalId==='r2:potion-shop:snow:medium:01')return sourceVersion==='d75bf103145a8029c54834975174c25193c36099257a4f0c6e56ffbb5850bed2'&&frozenAlphaBuildingDisposition(canonicalId,'6529898bea86f78e628fb5952c4726056e8ed86d3589136f6638bf968ed7d2b6')==='alpha'?'alpha':undefined;
   const armorer=approvedArmorerRoofSuccessor(canonicalId);if(armorer)return sourceVersion===armorer.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,armorer.predecessor)==='alpha'?'alpha':undefined;
   if(canonicalId==='r1:lighthouse:desert:small:001') return sourceVersion==='e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc'&&frozenAlphaBuildingDisposition(canonicalId,'90e69c6c66a89d52262d7f77909ccfbfe50246f24e358d8bfff8a8c865359d99')==='alpha'?'alpha':undefined;
