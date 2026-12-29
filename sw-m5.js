@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261229-alpha-sunglass-seed-sorting-703';
-const ASSET_RELEASE='20261229-alpha-sunglass-seed-sorting-703';
+const CACHE_NAME=CACHE_PREFIX+'20261229-alpha-lunawood-inn-704';
+const ASSET_RELEASE='20261229-alpha-lunawood-inn-704';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b.json.gz",
@@ -1118,6 +1118,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/alpha-building-scope.mjs",
   "./assets/civilization/alpha-1515-scope.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/18aa681988217ab4402eb9789db0b142a9463562041855618eadf53931a1105f.json.gz",
   "./assets/civilization/ordinary-desert-production/services/072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938.json.gz",
   "./assets/civilization/ordinary-desert-production/services/391854791d0bedd531979153ebff2cae4f44e2a3687a7eed650586b19674559a.json.gz",
   "./assets/civilization/ordinary-desert-production/services/863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb.json.gz",
