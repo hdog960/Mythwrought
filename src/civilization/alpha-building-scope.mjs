@@ -17,6 +17,10 @@ export function frozenAlphaBuildingDisposition(canonicalId, sourceVersion) {
 }
 
 export function alphaBuildingDisposition(canonicalId, sourceVersion) {
+  if(canonicalId==='r2:jeweler:desert:medium:01')return sourceVersion==='fae6ca6644d59d0a7cca510470f029b4bedafafd8da5d705b93e650dbbe0efbf'&&frozenAlphaBuildingDisposition(canonicalId,'0fb0a569ae425dda938dc53ea528a87169e251fd83ea5d442b5831c548d84d96')==='alpha'?'alpha':undefined;
+  if(canonicalId==='r2:butcher:snow:small:04')return sourceVersion==='255d1d461af97fdd20286e4177c4082c5695992f6a1bb5185d068f22914c751f'&&frozenAlphaBuildingDisposition(canonicalId,'829f00ad6361a4aa48df408a55c4b4add92aedd4432e3688be32204450ed8bfb')==='alpha'?'alpha':undefined;
+  if(canonicalId==='r2:jeweler:desert:small:04')return sourceVersion==='04e84f315eb4e41725976ea701e5d233334b0f013791aa0007b46060ab503e60'&&frozenAlphaBuildingDisposition(canonicalId,'96223152e4f27ab60da5a08fbc44dcf19da6c6b4b1ec2db50636d60e84bfb21e')==='alpha'?'alpha':undefined;
+  if(canonicalId==='r2:bookshop:desert:large:04')return sourceVersion==='866d24ad1c204818d1e3af7133c82bdb6d172e4cdf435a2375cfdf6b25ef4332'&&frozenAlphaBuildingDisposition(canonicalId,'d818ea7bb33a4cd45be76000d73ae404c8b595a1818ab976073b366093749b93')==='alpha'?'alpha':undefined;
   if(canonicalId==='r2:butcher:snow:medium:04')return sourceVersion==='9c7e40cd7dce70248cff9e13297ec39fede09a78612ce2d88f8dc9ed2d0b442f'&&frozenAlphaBuildingDisposition(canonicalId,'f2ee475892173ba610baa3142d57e2d9e1fb4628b6ee0692405c8a76a1385898')==='alpha'?'alpha':undefined;
   const shop=desertShopLineage(canonicalId);if(shop)return sourceVersion===shop.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,shop.predecessor)==='alpha'?'alpha':undefined;
   const rim=arcaneRimLineage(canonicalId);if(rim)return sourceVersion===rim.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,rim.predecessor)==='alpha'?'alpha':undefined;
