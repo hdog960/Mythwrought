@@ -25,6 +25,8 @@ const approvedForestFiberBarnRows=new WeakSet();
 const winterbrookHoarhollowId='r3a:mining-workshop:snow:small:2',approvedWinterbrookHoarhollowRows=new WeakSet();
 const pinewickGlazesteadId='r3a:carpenter:snow:small:1',approvedPinewickGlazesteadRows=new WeakSet();
 const glimmerrootId='r1:farm-barn:enchanted-forest:large:002',approvedGlimmerrootRows=new WeakSet();
+const reviewedSeedSortingIds=new Set(['r1:greenhouse:temperate:large:004','r1:greenhouse:mountain:large:003']);
+const approvedSeedSortingRows=new WeakSet();
 const mosswhorlId='r1:farm-barn:enchanted-forest:medium:002',approvedMosswhorlRows=new WeakSet();
 const forestLumberyardId='r3:lumberyard:enchanted-forest:small:1';
 const approvedForestLumberyardRows=new WeakSet();
@@ -147,6 +149,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedSwitchbackMarketRows.has(entry),'Switchback requires the typed exact two-site Mountain Town four-vendor owner writer');
   for(const entry of entries)if(entry.canonicalId===forestTownBathId&&!candidateOnly)
     assert.ok(approvedForestTownBathRows.has(entry),'Elderwillow requires typed exact two-site Forest Town bath owner writer');
+  for(const entry of entries)if(reviewedSeedSortingIds.has(entry.canonicalId)&&!candidateOnly)
+    assert.ok(approvedSeedSortingRows.has(entry),'Registered seed sorter requires two actual workdays and complete exterior review');
   for(const entry of entries)if(entry.canonicalId===mosswhorlId&&!candidateOnly)
     assert.ok(approvedMosswhorlRows.has(entry),'Mosswhorl requires typed actual two-site seed sorting and exterior review');
   for(const entry of entries)if(entry.canonicalId===glimmerrootId&&!candidateOnly)
@@ -596,6 +600,17 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const grainPrimary=review.reviewedRegisteredTownGrainArtifacts?.sites?.find(a=>a.site===sites[0].scope.site)?.report;
       if(review.reviewedRegisteredTownGrainArtifacts!==undefined)assert(grainPrimary&&jobPins.includes(grainPrimary)&&grainPrimary===sites[0].evidence.gameplay.artifactSha256,'Registered grain functional receipt must bind first actual gameplay report');
       row.functional='sha256:'+(grainPrimary??jobPins[0])+'#'+entry.canonicalId;
+    }
+    if(reviewedSeedSortingIds.has(entry.canonicalId)){
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const {verifyReviewedSeedSorting}=await import('./reviewed-seed-sorting-two-site.mjs');
+      const artifacts=structuredClone(review.reviewedSeedSortingArtifacts);
+      const pins=await verifyReviewedSeedSorting({entry,prefab,sites,artifacts,readArtifact:review.readStaffedArtifact});
+      const primary=sites[0].evidence.gameplay.artifactSha256;
+      assert(primary===artifacts.sites[0].report&&pins.includes(primary),'Seed sorter must bind first actual gameplay report');
+      recordRole(row,pins);
+      row.functional='sha256:'+primary+'#'+entry.canonicalId;
+      approvedSeedSortingRows.add(row);
     }
       if(entry.canonicalId===mosswhorlId){
         const {verifyReviewedMosswhorl}=await import('./reviewed-mosswhorl-two-site.mjs');

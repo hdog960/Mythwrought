@@ -1,0 +1,1347 @@
+{
+  "schema": "mythwrought.greenhouse.q1454.fresh-exterior-only.v1",
+  "head": "3cc8806012db03ef830022acf990c5e27b339970",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:393:-50",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:mountain:large:003",
+    "sourceVersion": "105099ebe8487756053854e557250d7d9d0604e5178c4692c97c1e8b550325fe",
+    "origin": [
+      302058,
+      13,
+      -38210
+    ],
+    "turns": 0
+  },
+  "ownerPin": "5a96ecaeaef41433de8c52fcfb3ca01c1fb4091cd21022523e49a27045c3da90",
+  "manifestPin": "27f2b705eb3ec2ef10c84f4b0d4899328fbb6542d69027ef3d2dccbd4c4381e0",
+  "queueRevision": 1454,
+  "expected": [
+    "f02a13fc1cffbf4a31d7f144c89663b51caad660c07da9f481bd31057e5320d7",
+    "00de9132619a73ac80633323014fd1a503e94139a5da586dd341627fe0a55e93"
+  ],
+  "pairSha256": "027fd56b29f517d23af085da7ef50ff191c8bd5fca7070aa41ce9ec00999b1a5",
+  "nativeSha256": "4d023a653fd3b20c7e29ea1a67938a460f32716093543f8322abab82293dd747",
+  "visualOnly": true,
+  "profileReuse": false,
+  "priorRoleReplayed": false,
+  "tradeInvoked": false,
+  "saveInvoked": false,
+  "offlineRecoveryVerified": false,
+  "admitted": false,
+  "poolCredit": false,
+  "installed": true,
+  "imageReviewPending": true,
+  "semantic": {
+    "version": "20261224-v1562758",
+    "release": "20261229-alpha-armorer-temperate-medium1-693",
+    "modulePins": 1203,
+    "assets": 2157
+  },
+  "qualificationEnv": "1",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "errors": [],
+  "workdayWrites": [],
+  "success": true,
+  "runnerSha256": "ea197e84beefd9cd8dea694fd6d7d2295d9e38c9bbb99462b712a8e08684ac97",
+  "boundPlanSha256": "e44532bda5e244b0820eef941e80c38f74680c3f7fae313c0d031376c1a1dd6a",
+  "step": "Exact site mounted, no workday or trade",
+  "shellAttempts": [
+    {
+      "profileId": "mw-fK6vfd",
+      "shellRequests": 2154,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261229-alpha-armorer-temperate-medium1-693",
+      "verified": 2155,
+      "elapsedMs": 5316
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:41095",
+    "profileAbsentMs": 1798537127101,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798537127829,
+        "requests": [
+          {
+            "requestId": "C4FD1C6063CB2A756FAB7A01B8D30B59",
+            "method": "GET",
+            "url": "http://127.0.0.1:41095/preboot",
+            "ms": 1798537127845
+          },
+          {
+            "requestId": "73E7AE28F7B66EF61CC10F6BF25D853C",
+            "method": "GET",
+            "url": "http://127.0.0.1:41095/?alpha-preview",
+            "ms": 1798537146424
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "C4FD1C6063CB2A756FAB7A01B8D30B59",
+            "url": "http://127.0.0.1:41095/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798537128509
+          },
+          {
+            "requestId": "73E7AE28F7B66EF61CC10F6BF25D853C",
+            "url": "http://127.0.0.1:41095/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798537146431
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:41095/preboot",
+            "ms": 1798537128521
+          },
+          {
+            "url": "http://127.0.0.1:41095/?alpha-preview",
+            "ms": 1798537146440
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:41095/preboot",
+            "ms": 1798537127839
+          },
+          {
+            "url": "http://127.0.0.1:41095/?alpha-preview",
+            "ms": 1798537146418
+          }
+        ],
+        "closedMs": 1798537199107,
+        "sessions": [
+          {
+            "name": "Session_13443010730125562",
+            "bytes": 15069,
+            "sha256": "558cd1e2918e487cdc7cea1fd5a4027479880660e17cab5aa369a229df64f1da",
+            "createdMs": 1798537130125.5671,
+            "modifiedMs": 1798537158491.1626,
+            "visits": [
+              "http://127.0.0.1:41095/preboot",
+              "http://127.0.0.1:41095/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "qualification": {
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:1417612859:393:-50",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "f02a13fc1cffbf4a31d7f144c89663b51caad660c07da9f481bd31057e5320d7",
+    "pavedStageSha256": "00de9132619a73ac80633323014fd1a503e94139a5da586dd341627fe0a55e93"
+  },
+  "before": {
+    "owners": {
+      "receipt": {
+        "placementSha256": "f02a13fc1cffbf4a31d7f144c89663b51caad660c07da9f481bd31057e5320d7",
+        "pavedStageSha256": "00de9132619a73ac80633323014fd1a503e94139a5da586dd341627fe0a55e93",
+        "plots": [
+          {
+            "canonicalId": "r1:greenhouse:mountain:large:003",
+            "sourceVersion": "105099ebe8487756053854e557250d7d9d0604e5178c4692c97c1e8b550325fe",
+            "origin": [
+              302058,
+              13,
+              -38210
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "road": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            302070,
+            14,
+            -38183
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            302084,
+            14,
+            -38203
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            302066,
+            14,
+            -38166
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            302134,
+            14,
+            -38178
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            302121,
+            14,
+            -38197
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            302112,
+            14,
+            -38136
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            302134,
+            14,
+            -38149
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            302073,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302074,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302075,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302076,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302077,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302078,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302079,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302080,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302072,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302073,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302074,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302075,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302076,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302077,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302078,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302079,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302110,
+            14,
+            -38190
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302111,
+            14,
+            -38190
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302112,
+            14,
+            -38190
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302113,
+            14,
+            -38190
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302114,
+            14,
+            -38190
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302115,
+            14,
+            -38190
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302100,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302101,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302102,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302103,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302104,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302105,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302106,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302107,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302100,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302101,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302102,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302103,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302104,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302105,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302106,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302107,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302126,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302127,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302128,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302129,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302130,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        }
+      ],
+      "banks": {
+        "base": "e2bfe00105ced02a19c5223afc34dde967eba080049990f257823e3a3c29d092",
+        "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+        "pack2": "bb8a22258793decf1e5d6bad7243b6041d32b619fbfe591335e837f132406454",
+        "manual14": "a8078aa3e1d4d67de4656c3c711b75f783e3838d85855a4671565495b50b2244",
+        "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+        "pack3": "cb6b64e89cb31858d21b1d450101a8fbbf8ac7efc7fe17510bffb02b6af8ef7f"
+      }
+    },
+    "ledger": "fa2cbb9a92ff62d68ad82de2b8dd67f0a3275a620f6a811ee806870772b3d802",
+    "workday": null
+  },
+  "after": {
+    "owners": {
+      "receipt": {
+        "placementSha256": "f02a13fc1cffbf4a31d7f144c89663b51caad660c07da9f481bd31057e5320d7",
+        "pavedStageSha256": "00de9132619a73ac80633323014fd1a503e94139a5da586dd341627fe0a55e93",
+        "plots": [
+          {
+            "canonicalId": "r1:greenhouse:mountain:large:003",
+            "sourceVersion": "105099ebe8487756053854e557250d7d9d0604e5178c4692c97c1e8b550325fe",
+            "origin": [
+              302058,
+              13,
+              -38210
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "road": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            302070,
+            14,
+            -38183
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            302084,
+            14,
+            -38203
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            302066,
+            14,
+            -38166
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            302134,
+            14,
+            -38178
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            302121,
+            14,
+            -38197
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            302112,
+            14,
+            -38136
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            302134,
+            14,
+            -38149
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            302073,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302074,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302075,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302076,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302077,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302078,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302079,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302080,
+            14,
+            -38198
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302072,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302073,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302074,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302075,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302076,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302077,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302078,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302079,
+            14,
+            -38191
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302110,
+            14,
+            -38190
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302111,
+            14,
+            -38190
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302112,
+            14,
+            -38190
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302113,
+            14,
+            -38190
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302114,
+            14,
+            -38190
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302115,
+            14,
+            -38190
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302100,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302101,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302102,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302103,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302104,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302105,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302106,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302107,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302100,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302101,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302102,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302103,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302104,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302105,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302106,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302107,
+            14,
+            -38146
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302126,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302127,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302128,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302129,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        },
+        {
+          "at": [
+            302130,
+            14,
+            -38155
+          ],
+          "asset": "live:stone",
+          "expected": 3,
+          "live": true,
+          "id": 3
+        }
+      ],
+      "banks": {
+        "base": "e2bfe00105ced02a19c5223afc34dde967eba080049990f257823e3a3c29d092",
+        "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+        "pack2": "bb8a22258793decf1e5d6bad7243b6041d32b619fbfe591335e837f132406454",
+        "manual14": "a8078aa3e1d4d67de4656c3c711b75f783e3838d85855a4671565495b50b2244",
+        "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+        "pack3": "cb6b64e89cb31858d21b1d450101a8fbbf8ac7efc7fe17510bffb02b6af8ef7f"
+      }
+    },
+    "ledger": "fa2cbb9a92ff62d68ad82de2b8dd67f0a3275a620f6a811ee806870772b3d802",
+    "workday": null
+  },
+  "visualSha256": "cf3707f2979688692c4e91b9dce2d95df7989a4d13c4249140dae60046b3681c",
+  "images": [
+    [
+      "segment-0.png",
+      "a12136ca758acd99adc449443f708ebf5d03971a952af21ff782f450dced4383"
+    ],
+    [
+      "segment-1.png",
+      "4bb25880181eb5392afb26a857ced5e64e5e6a51b5239b4154f39fc894dc14d5"
+    ],
+    [
+      "segment-2.png",
+      "8c34374c7b0f2398cc8e29c3dac0d2c7f8a80d24a52cc7dd40ba9a150b7edb63"
+    ],
+    [
+      "segment-3.png",
+      "12b5e3e8a28907521e9e2c9cc6e9aa0988990abe3803cfbe2a0671f96e1e09e9"
+    ]
+  ],
+  "originClosed": "ECONNREFUSED"
+}

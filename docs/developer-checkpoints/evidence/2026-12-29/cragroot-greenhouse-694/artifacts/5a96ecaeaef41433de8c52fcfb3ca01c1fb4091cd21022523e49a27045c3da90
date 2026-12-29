@@ -1,0 +1,342 @@
+{
+  "schema": "mythwrought.lane08.q1454-reserved-self-recheck.v1",
+  "head": "3cc8806012db03ef830022acf990c5e27b339970",
+  "official": 693,
+  "label": "cragroot-A",
+  "name": "Screebridge",
+  "leg": "A",
+  "visualOnly": true,
+  "archivedA": {
+    "pair": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-27/business-seed-sorting-1127/cragroot/pair.json",
+      "blob": "cec589609747fd4cb65336b9fae4156ff0d8bdf8",
+      "sha256": "027fd56b29f517d23af085da7ef50ff191c8bd5fca7070aa41ce9ec00999b1a5"
+    },
+    "native": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-27/business-seed-sorting-1127/cragroot/native-report.json",
+      "blob": "06519621311bf6c4027300ff90e5056d7525ff14",
+      "sha256": "4d023a653fd3b20c7e29ea1a67938a460f32716093543f8322abab82293dd747"
+    },
+    "report": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-27/business-seed-sorting-1127/cragroot/report.json",
+      "blob": "a4e74034fafe50230b629769a190473cf2faf18d",
+      "sha256": "c2476a8e87bdc313e4234d4848108811548c679a8cc8a736edee9f3e3e76f891"
+    },
+    "job-ready-receipt": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-27/business-seed-sorting-1127/cragroot/job-ready-receipt.json",
+      "blob": "d0d1ddfd6b8f321ca4e5386fbf8f2699ef150fd2",
+      "sha256": "57095de997eefedcef322a702365acd1397a9dd922463a9f9ce1d4fbb612c67b"
+    },
+    "contract": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-27/business-seed-sorting-1127/cragroot/contract.json",
+      "blob": "b7440ecab5350bf1adb93947515ff15235f46635",
+      "sha256": "afbcbe4ca69916c8571ec583c0579501a389a52bcb9fe29617b64efe0c721ffc"
+    }
+  },
+  "hostedVisit": true,
+  "observer": {
+    "kind": "grounded-stock-seed-handoff",
+    "counter": [
+      302083,
+      14,
+      -38202
+    ],
+    "point": [
+      302083.5,
+      14,
+      -38201.5
+    ],
+    "station": [
+      302084.5,
+      14,
+      -38201.5
+    ],
+    "sweptOwners": [
+      {
+        "key": "18879,-2387",
+        "cell": [
+          302071,
+          13,
+          -38183
+        ]
+      },
+      {
+        "key": "18879,-2386",
+        "cell": [
+          302066,
+          13,
+          -38176
+        ]
+      },
+      {
+        "key": "18880,-2387",
+        "cell": [
+          302080,
+          13,
+          -38181
+        ]
+      },
+      {
+        "key": "18880,-2388",
+        "cell": [
+          302084,
+          13,
+          -38193
+        ]
+      }
+    ],
+    "serviceProtected": false,
+    "paidShopDiagnostic": {
+      "job": "mountain-cragroot:seed-sorter",
+      "counter": [
+        302083,
+        14,
+        -38202
+      ],
+      "owners": [
+        "18879,-2387",
+        "18879,-2386",
+        "18880,-2387",
+        "18880,-2388"
+      ],
+      "rejected": {
+        "unprotected:18879,-2386": 10
+      }
+    },
+    "seedStations": [
+      {
+        "fixture": 0,
+        "waypoint": 0,
+        "room": "north-seed",
+        "label": "seed-cabinet"
+      },
+      {
+        "fixture": 2,
+        "waypoint": 31,
+        "room": "west-gallery",
+        "label": "west-bench"
+      },
+      {
+        "fixture": 1,
+        "waypoint": 84,
+        "room": "north-seed",
+        "label": "seed-table"
+      }
+    ],
+    "terminalProtected": true,
+    "radius": 2,
+    "maxDelta": 2,
+    "stockResidentKeys": [
+      "18879,-2387",
+      "18879,-2386",
+      "18880,-2387",
+      "18880,-2388"
+    ],
+    "missing": [],
+    "risks": [],
+    "continueUnloaded": false,
+    "rays": [
+      {
+        "eye": [
+          302083.5,
+          15.55,
+          -38201.5
+        ],
+        "target": [
+          302084.5,
+          14.7,
+          -38201.5
+        ],
+        "unobstructed": true
+      },
+      {
+        "eye": [
+          302083.5,
+          15.55,
+          -38201.5
+        ],
+        "target": [
+          302084.5,
+          15.15,
+          -38201.5
+        ],
+        "unobstructed": true
+      },
+      {
+        "eye": [
+          302083.5,
+          15.55,
+          -38201.5
+        ],
+        "target": [
+          302084.5,
+          15.55,
+          -38201.5
+        ],
+        "unobstructed": true
+      }
+    ],
+    "optionalRankedPaths": [],
+    "exteriorSeats": [
+      [
+        302140,
+        13,
+        -38204
+      ],
+      [
+        302085,
+        15,
+        -38119
+      ],
+      [
+        302058,
+        13,
+        -38204
+      ],
+      [
+        302145,
+        13,
+        -38146
+      ]
+    ],
+    "hostedVisitPreflight": true,
+    "actual": false,
+    "retreatPaths": []
+  },
+  "scope": {
+    "site": "civ:surface-v1:1417612859:393:-50",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:mountain:large:003",
+    "sourceVersion": "105099ebe8487756053854e557250d7d9d0604e5178c4692c97c1e8b550325fe",
+    "origin": [
+      302058,
+      13,
+      -38210
+    ],
+    "turns": 0
+  },
+  "queueRevision": 1454,
+  "snapshotSha256": "31a06dbac87f582a34fb16e3ef0b13e54826d9a1f1f699be25626fb3fe0d9a46",
+  "archiveSha256": "583c7d2b5be1ed757f69b50b4176981c2e772bb4ac5f1bea15dacaeed7b7b73c",
+  "rootReceiptSha256": "017824f14f1dc756b901bb504257a22179d6613a95ac6b192a27228a69f31026",
+  "reservationSha256": "110b2a5ce58de158e1534bb2e3576bcea382e36d2a40878ac0594f775eb42e7b",
+  "reservationRevision": 1454,
+  "rootDraftSha256": "0c89a5625ec2ddc198cf924123ea27bf12364b1480065d8bbef89cfcb71e3b66",
+  "rootReviewedGeometrySha256": "621c965894d3e8cb5ea286a4d5d9adcccc916216debb8bcf965bda9e6d9e0d60",
+  "rootReview": {
+    "label": "CragrootA",
+    "owner": "r1:greenhouse:mountain:large:003",
+    "site": "civ:surface-v1:1417612859:393:-50",
+    "columns": 618,
+    "foreign": 0,
+    "physical": "all structural cells foundation connected",
+    "geometrySha256": "621c965894d3e8cb5ea286a4d5d9adcccc916216debb8bcf965bda9e6d9e0d60"
+  },
+  "geometrySha256": "621c965894d3e8cb5ea286a4d5d9adcccc916216debb8bcf965bda9e6d9e0d60",
+  "fullColumns": 618,
+  "sourceVersion": "105099ebe8487756053854e557250d7d9d0604e5178c4692c97c1e8b550325fe",
+  "placementContractSha256": "5d6d3eb7a7983e653d4bba5dd179cc52e3ea504f69f42c063fc3d5d3a21e37b5",
+  "roleSha256": "caae4d2edca0fa16764749478281e7bd025aa58d1f4865f6685771d690d399eb",
+  "pairSha256": "027fd56b29f517d23af085da7ef50ff191c8bd5fca7070aa41ce9ec00999b1a5",
+  "nativeSha256": "4d023a653fd3b20c7e29ea1a67938a460f32716093543f8322abab82293dd747",
+  "cameraPlanSha256": "e6d83fed82e57d82ea91d017169d885f3c825b4aa2431f1e641562189f68f8fe",
+  "routeProofSha256": "8af41fea9673bcfce9daeaeb51b373c6c58cc074896e9cf96d2d2dc8513ca343",
+  "geometryFileSha256": "502f841170cbd0e2825377f88b72e1fc0e8fd3ef9a22ccfe2aebec1ce0f7dd69",
+  "priorReviewSha256": "7d247f8934e3aaf380d1312bf97151535ba4dff57f0a9261ed7bffc44cc78aff",
+  "placementSha256": "f02a13fc1cffbf4a31d7f144c89663b51caad660c07da9f481bd31057e5320d7",
+  "pavingSha256": "00de9132619a73ac80633323014fd1a503e94139a5da586dd341627fe0a55e93",
+  "nativeRoad": [
+    [
+      302075,
+      14,
+      -38214
+    ],
+    [
+      302074,
+      14,
+      -38214
+    ],
+    [
+      302073,
+      14,
+      -38214
+    ]
+  ],
+  "extraPaving": 0,
+  "rawReview": {
+    "queueRevision": 1454,
+    "snapshotSha256": "31a06dbac87f582a34fb16e3ef0b13e54826d9a1f1f699be25626fb3fe0d9a46",
+    "archiveSha256": "583c7d2b5be1ed757f69b50b4176981c2e772bb4ac5f1bea15dacaeed7b7b73c",
+    "geometrySha256": "621c965894d3e8cb5ea286a4d5d9adcccc916216debb8bcf965bda9e6d9e0d60",
+    "state": "owner-overlap",
+    "advanced": false,
+    "conflicts": [
+      {
+        "owner": "r1:greenhouse:mountain:large:003",
+        "version": "105099ebe8487756053854e557250d7d9d0604e5178c4692c97c1e8b550325fe",
+        "origin": [
+          302058,
+          13,
+          -38210
+        ],
+        "turns": 0,
+        "pairSha256": "027fd56b29f517d23af085da7ef50ff191c8bd5fca7070aa41ce9ec00999b1a5",
+        "reason": "plot-road",
+        "at": [
+          302076,
+          13,
+          -38210
+        ]
+      },
+      {
+        "owner": "r1:greenhouse:mountain:large:003",
+        "version": "105099ebe8487756053854e557250d7d9d0604e5178c4692c97c1e8b550325fe",
+        "origin": [
+          302058,
+          13,
+          -38210
+        ],
+        "turns": 0,
+        "pairSha256": "027fd56b29f517d23af085da7ef50ff191c8bd5fca7070aa41ce9ec00999b1a5",
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "fullReview": {
+    "queueRevision": 1454,
+    "snapshotSha256": "31a06dbac87f582a34fb16e3ef0b13e54826d9a1f1f699be25626fb3fe0d9a46",
+    "archiveSha256": "583c7d2b5be1ed757f69b50b4176981c2e772bb4ac5f1bea15dacaeed7b7b73c",
+    "geometrySha256": "621c965894d3e8cb5ea286a4d5d9adcccc916216debb8bcf965bda9e6d9e0d60",
+    "state": "pending-root-reservation",
+    "advanced": true,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [
+      {
+        "owner": "r1:greenhouse:mountain:large:003",
+        "version": "105099ebe8487756053854e557250d7d9d0604e5178c4692c97c1e8b550325fe",
+        "origin": [
+          302058,
+          13,
+          -38210
+        ],
+        "turns": 0,
+        "pairSha256": "027fd56b29f517d23af085da7ef50ff191c8bd5fca7070aa41ce9ec00999b1a5"
+      }
+    ],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "exactSelfOnly": true,
+  "foreign": 0,
+  "liveQueueRead": false,
+  "installed": false,
+  "grantsPlacementAuthority": false
+}

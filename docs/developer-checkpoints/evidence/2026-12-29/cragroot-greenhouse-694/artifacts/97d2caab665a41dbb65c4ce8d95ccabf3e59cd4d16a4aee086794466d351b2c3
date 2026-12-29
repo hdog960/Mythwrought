@@ -1,0 +1,357 @@
+{
+  "schema": "mythwrought.lane08.offline-greenhouse-route.v1",
+  "head": "fb7aa0f8128f279a00f2a354fca9909c6ce878dd",
+  "archivedHead": "4b152e108835c725f03de9546c6e6117b9655e97",
+  "leg": "B",
+  "scope": {
+    "site": "civ:surface-v1:32232:491:-65",
+    "seed": 32232,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:mountain:large:003",
+    "sourceVersion": "105099ebe8487756053854e557250d7d9d0604e5178c4692c97c1e8b550325fe",
+    "origin": [
+      377563,
+      13,
+      -49720
+    ],
+    "turns": 0
+  },
+  "identity": {
+    "id": "civ:surface-v1:32232:491:-65",
+    "biome": "mountain",
+    "classification": "town",
+    "name": "Flintmarket"
+  },
+  "queueRevision": 1452,
+  "geometrySha256": "bd5ffd24e40f18823331a75fb02d6ee5a48662cf275084bad544a7375184e128",
+  "archivedAccessSha256": "39c9db128e4738e3eff5dde2e1ba0001ebadf16331b236048911f685ded0ea4d",
+  "currentAccessSha256": "eaf7c764667a2476b1b4a5fc199a776e2d0b2031ba52460ba0ab4bff0a0a53e6",
+  "roleSha256": "caae4d2edca0fa16764749478281e7bd025aa58d1f4865f6685771d690d399eb",
+  "role": "seed-sorter",
+  "settlement": "town",
+  "landmarks": {
+    "settlement": {
+      "id": "civ:surface-v1:32232:491:-65",
+      "biome": "mountain",
+      "classification": "town",
+      "name": "Flintmarket"
+    },
+    "service": {
+      "id": "civ_dn_-1t_mountain-cragroot",
+      "kind": "institution",
+      "x": 377588.5,
+      "y": 14,
+      "z": -49711.5,
+      "label": "Cragroot Four-Terrace Seed Conservatory"
+    },
+    "nativeOnly": true,
+    "observedInGame": false,
+    "footprintAndAccessColumns": 7938,
+    "protectedColumns": [],
+    "protectedCells": []
+  },
+  "columns": {
+    "distinct": 648,
+    "paved": 2,
+    "nativeWithEndpoints": 5,
+    "extra": 643
+  },
+  "pavers": [
+    {
+      "at": [
+        377581,
+        14,
+        -49725
+      ],
+      "prior": 402,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    },
+    {
+      "at": [
+        377580,
+        14,
+        -49725
+      ],
+      "prior": 402,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    }
+  ],
+  "extraPavers": 0,
+  "road": {
+    "forward": {
+      "ok": true,
+      "frames": 63,
+      "reached": 5,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 102,
+      "reached": 5,
+      "reason": null
+    }
+  },
+  "approach": {
+    "forward": {
+      "ok": true,
+      "frames": 162,
+      "reached": 12,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 162,
+      "reached": 12,
+      "reason": null
+    }
+  },
+  "customer": {
+    "forward": {
+      "ok": true,
+      "frames": 394,
+      "reached": 25,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 350,
+      "reached": 25,
+      "reason": null
+    },
+    "point": [
+      377588,
+      14,
+      -49712
+    ],
+    "disjoint": true
+  },
+  "worker": {
+    "id": "civ:surface-v1:32232:491:-65:mountain-cragroot:seed-sorter",
+    "station": [
+      377589.5,
+      14,
+      -49711.5
+    ],
+    "routeSha256": "b2e74e82614dd4356f3076449eb915fd9eaf82926d2878b4ab6c458ae341a31f",
+    "waypoints": 85,
+    "outward": {
+      "ok": true,
+      "reached": 85,
+      "ticks": 2764,
+      "position": [
+        377589.49999999994,
+        14,
+        -49711.38584964131
+      ],
+      "grounded": true
+    },
+    "returning": {
+      "ok": true,
+      "reached": 85,
+      "ticks": 2764,
+      "position": [
+        377576.58367304836,
+        14,
+        -49692.499999488115
+      ],
+      "grounded": true
+    },
+    "stations": [
+      {
+        "fixture": 0,
+        "waypoint": 0,
+        "room": "north-seed",
+        "label": "seed-cabinet"
+      },
+      {
+        "fixture": 2,
+        "waypoint": 31,
+        "room": "west-gallery",
+        "label": "west-bench"
+      },
+      {
+        "fixture": 1,
+        "waypoint": 84,
+        "room": "north-seed",
+        "label": "seed-table"
+      }
+    ]
+  },
+  "commerce": false,
+  "policy": "Non-trading seed sorting and visitor handoff",
+  "observer": {
+    "kind": "grounded-stock-seed-handoff",
+    "counter": [
+      377588,
+      14,
+      -49712
+    ],
+    "point": [
+      377588.5,
+      14,
+      -49711.5
+    ],
+    "station": [
+      377589.5,
+      14,
+      -49711.5
+    ],
+    "sweptOwners": [
+      {
+        "key": "23598,-3106",
+        "cell": [
+          377576,
+          13,
+          -49693
+        ]
+      },
+      {
+        "key": "23598,-3105",
+        "cell": [
+          377571,
+          13,
+          -49680
+        ]
+      },
+      {
+        "key": "23599,-3106",
+        "cell": [
+          377584,
+          13,
+          -49691
+        ]
+      },
+      {
+        "key": "23599,-3107",
+        "cell": [
+          377588,
+          13,
+          -49697
+        ]
+      }
+    ],
+    "serviceProtected": false,
+    "paidShopDiagnostic": {
+      "job": "mountain-cragroot:seed-sorter",
+      "counter": [
+        377588,
+        14,
+        -49712
+      ],
+      "owners": [
+        "23598,-3106",
+        "23598,-3105",
+        "23599,-3106",
+        "23599,-3107"
+      ],
+      "rejected": {
+        "unprotected:23598,-3105": 10
+      }
+    },
+    "seedStations": [
+      {
+        "fixture": 0,
+        "waypoint": 0,
+        "room": "north-seed",
+        "label": "seed-cabinet"
+      },
+      {
+        "fixture": 2,
+        "waypoint": 31,
+        "room": "west-gallery",
+        "label": "west-bench"
+      },
+      {
+        "fixture": 1,
+        "waypoint": 84,
+        "room": "north-seed",
+        "label": "seed-table"
+      }
+    ],
+    "terminalProtected": true,
+    "radius": 2,
+    "maxDelta": 2,
+    "stockResidentKeys": [
+      "23598,-3106",
+      "23598,-3105",
+      "23599,-3106",
+      "23599,-3107"
+    ],
+    "missing": [],
+    "risks": [],
+    "continueUnloaded": false,
+    "rays": [
+      {
+        "eye": [
+          377588.5,
+          15.55,
+          -49711.5
+        ],
+        "target": [
+          377589.5,
+          14.7,
+          -49711.5
+        ],
+        "unobstructed": true
+      },
+      {
+        "eye": [
+          377588.5,
+          15.55,
+          -49711.5
+        ],
+        "target": [
+          377589.5,
+          15.15,
+          -49711.5
+        ],
+        "unobstructed": true
+      },
+      {
+        "eye": [
+          377588.5,
+          15.55,
+          -49711.5
+        ],
+        "target": [
+          377589.5,
+          15.55,
+          -49711.5
+        ],
+        "unobstructed": true
+      }
+    ],
+    "optionalRankedPaths": [],
+    "exteriorSeats": [
+      [
+        377627,
+        12,
+        -49635
+      ],
+      [
+        377605,
+        14,
+        -49724
+      ],
+      [
+        377592,
+        13,
+        -49640
+      ]
+    ],
+    "hostedVisitPreflight": true,
+    "actual": false,
+    "retreatPaths": []
+  },
+  "unchangedFullGeometry": true,
+  "actual": false,
+  "authorized": false
+}
