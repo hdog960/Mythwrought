@@ -20,3 +20,6 @@ export async function checkRetainedFirstSiteDispatch({queueBytes,claimsBytes,own
  const blocked=foreign.length>0||review.unresolved.length>0||review.hints.length>0||(!exactOwner&&!exactReservation)||uncovered.length>0;return{schema:'mythwrought.retained-first-site-dispatch-gate.v1',historicalRoleVerified:true,currentLawfulSite:!blocked,readyForIndependentSecondSite:!blocked,reason:foreign.length?'foreign-overlap':review.unresolved.length?'unresolved-owner-turn':review.hints.length?'unresolved-owner-hint':!exactOwner&&!exactReservation?'missing-current-exact-positive-owner':uncovered.length?'missing-exact-reserved-columns':'verified-current-positive-first-site',geometry:g,review,foreign,exactOwner,exactReservation,uncovered,expected,grantsPlacementAuthority:false,admitted:false};
 }
 
+
+// Shared full-XZ receiver preflight; existing typed role gate remains unchanged.
+export {prepareReceiverNativeHandoff,checkReceiverNativeProposal} from './receiver-pre-native-handoff.mjs';

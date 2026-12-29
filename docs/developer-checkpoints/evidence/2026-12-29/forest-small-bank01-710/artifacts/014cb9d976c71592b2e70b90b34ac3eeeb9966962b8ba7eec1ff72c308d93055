@@ -1,0 +1,20 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:27379:1:0",
+    "seed": 27379,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:bank:enchanted-forest:small:01",
+    "sourceVersion": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+    "origin": [
+      1222,
+      7,
+      436
+    ],
+    "turns": 0
+  },
+  "reason": "AssertionError [ERR_ASSERTION]: Unexpected warm preview network requests\n+ actual - expected\n\n  [\n    1,\n+   [\n+     {\n+       method: 'GET',\n+       url: '/sw-m5.js'\n+     }\n+   ]\n-   []\n  ]\n\n    at withPreviewManifest (file:///D:/Bank-Small-Pool-q1478-DOT/stage-709/tests/helpers/civ-preview-manifest-boundary.mjs:19:97)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)\n    at async captureBankExterior (file:///D:/Bank-Small-Pool-q1478-DOT/stage-709/tests/helpers/civ-bank-strict-exterior.mjs:26:312)\n    at async file:///D:/Bank-Small-Pool-q1478-DOT/stage-709/tests/civ-bank-strict-four-site-DOT.mjs:528:25",
+  "rolePending": true,
+  "noRoleReplayRequired": true
+}

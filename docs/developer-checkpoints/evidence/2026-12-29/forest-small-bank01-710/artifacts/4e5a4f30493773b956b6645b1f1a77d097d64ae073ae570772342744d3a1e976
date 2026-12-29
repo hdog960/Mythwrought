@@ -1,0 +1,4891 @@
+{
+  "schema": "mythwrought.finance-clerk-installed.v1",
+  "scope": {
+    "site": "civ:surface-v1:27379:1:0",
+    "seed": 27379,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "site": {
+    "id": "civ:surface-v1:27379:1:0",
+    "biome": "enchanted-forest",
+    "classification": "village",
+    "name": "Eldergrove"
+  },
+  "plot": {
+    "canonicalId": "r2:bank:enchanted-forest:small:01",
+    "sourceVersion": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+    "origin": [
+      1222,
+      7,
+      436
+    ],
+    "turns": 0
+  },
+  "canonicalId": "r2:bank:enchanted-forest:small:01",
+  "sourceVersion": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+  "category": "bank",
+  "pairSha256": "62d327bdb939491df563fc9086bb5f028e771db6aea45d9cf133ad7078943b87",
+  "nativeReportSha256": "90b0800dbcc63c78c750425a72b742ad015ac1ed4cae4e90bec9c372a3cbffd6",
+  "manifestSha256": "fd9f652a4248e5c8f329823190611fa5cedcc346879a8b50ce86fa69152aeb6f",
+  "runnerSha256": "fc92cabd18fa90ec9c044eb87453f2371011d70054c66a22148412f00c2ea940",
+  "version": "20261224-v1562773",
+  "placementContractSha256": "ab99bba9f8ac4e8fe830372455a4d1795014f99e50e41efb9726e43842f8eb30",
+  "placementSha256": "6f4e15a9d1e29cecaf54ec21254a709993c3c4e1a39a2885ef1061ca604fd850",
+  "pavingSha256": "6b3b208151576c5ec389d0ee59c64aa41d9ca83c63da128c1ba190405e69f527",
+  "workerId": "civ:surface-v1:27379:1:0:bank:clerk",
+  "service": {
+    "name": "Check the bank ledger",
+    "title": "Bank ledger",
+    "arrival": "bank-counter",
+    "destination": "bank-ledger",
+    "arrivalLabel": "Bank Counter",
+    "destinationLabel": "Bank Ledger",
+    "instruction": "Check the records with the clerk in the office, then return to the counter.",
+    "recordedMessage": "Ledger visit registered in the Adventure Journal",
+    "intents": {
+      "travel": [
+        "walk-to-ledger",
+        "return-to-counter"
+      ],
+      "rest": [
+        "staff-ledger",
+        "staff-counter"
+      ]
+    }
+  },
+  "route": [
+    [
+      1236.5,
+      9,
+      442.5
+    ],
+    [
+      1237.5,
+      9,
+      442.5
+    ],
+    [
+      1237.5,
+      9,
+      443.5
+    ],
+    [
+      1237.5,
+      9,
+      444.5
+    ],
+    [
+      1237.5,
+      9,
+      445.5
+    ],
+    [
+      1237.5,
+      9,
+      446.5
+    ],
+    [
+      1237.5,
+      9,
+      447.5
+    ],
+    [
+      1237.5,
+      9,
+      448.5
+    ],
+    [
+      1237.5,
+      9,
+      449.5
+    ],
+    [
+      1237.5,
+      9,
+      450.5
+    ],
+    [
+      1237.5,
+      9,
+      451.5
+    ],
+    [
+      1237.5,
+      9,
+      452.5
+    ],
+    [
+      1236.5,
+      9,
+      452.5
+    ],
+    [
+      1235.5,
+      9,
+      452.5
+    ],
+    [
+      1234.5,
+      9,
+      452.5
+    ],
+    [
+      1233.5,
+      9,
+      452.5
+    ],
+    [
+      1232.5,
+      9,
+      452.5
+    ],
+    [
+      1231.5,
+      9,
+      452.5
+    ],
+    [
+      1230.5,
+      9,
+      452.5
+    ],
+    [
+      1229.5,
+      9,
+      452.5
+    ]
+  ],
+  "records": [
+    1236,
+    9,
+    444
+  ],
+  "council": [
+    1229,
+    9,
+    454
+  ],
+  "fixtures": [
+    {
+      "at": [
+        1236,
+        9,
+        443
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        1249,
+        9,
+        443
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        1241,
+        9,
+        447
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1229,
+        9,
+        453
+      ],
+      "numericId": 221,
+      "orientation": 0,
+      "variant": "cartographers-oak-desk",
+      "pack5": "pack5:091"
+    },
+    {
+      "at": [
+        1246,
+        9,
+        453
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1252,
+        9,
+        455
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1256,
+        9,
+        459
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1232,
+        9,
+        460
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1235,
+        9,
+        463
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1240,
+        9,
+        472
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1248,
+        9,
+        473
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1239,
+        10,
+        441
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1249,
+        10,
+        441
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1234,
+        10,
+        443
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1251,
+        10,
+        443
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1234,
+        10,
+        448
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1251,
+        10,
+        448
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1229,
+        10,
+        451
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1254,
+        10,
+        451
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1227,
+        10,
+        453
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1241,
+        10,
+        453
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1244,
+        10,
+        453
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1258,
+        10,
+        453
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1227,
+        10,
+        458
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1241,
+        10,
+        458
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1244,
+        10,
+        458
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1258,
+        10,
+        458
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1249,
+        10,
+        461
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1254,
+        10,
+        461
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1227,
+        10,
+        463
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1241,
+        10,
+        463
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1229,
+        10,
+        465
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1234,
+        10,
+        465
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1244,
+        10,
+        465
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1249,
+        10,
+        465
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1238,
+        10,
+        468
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1250,
+        10,
+        468
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1238,
+        10,
+        473
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1250,
+        10,
+        473
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1239,
+        10,
+        475
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1244,
+        10,
+        475
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1249,
+        10,
+        475
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1242,
+        9,
+        441
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1242,
+        10,
+        441
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1243,
+        9,
+        441
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1243,
+        10,
+        441
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "screenshots": {},
+  "elapsedMs": {
+    "mounted": 16807,
+    "warm": 29929
+  },
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "verified": false,
+  "jobReady": false,
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "shellAttempts": [
+    {
+      "profileId": "mw-iqROWo",
+      "shellRequests": 2170,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261229-alpha-mountain-armorer-709",
+      "verified": 2171,
+      "elapsedMs": 5096
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:60438",
+    "profileAbsentMs": 1798551794388,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798551794810,
+        "requests": [
+          {
+            "requestId": "8302DA080719F846E28BEB04D218416E",
+            "method": "GET",
+            "url": "http://127.0.0.1:60438/preboot",
+            "ms": 1798551794822
+          },
+          {
+            "requestId": "FF76968814919F19754A09CC975F08D6",
+            "method": "GET",
+            "url": "http://127.0.0.1:60438/?alpha-preview",
+            "ms": 1798551811243
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "8302DA080719F846E28BEB04D218416E",
+            "url": "http://127.0.0.1:60438/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798551794893
+          },
+          {
+            "requestId": "FF76968814919F19754A09CC975F08D6",
+            "url": "http://127.0.0.1:60438/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798551811245
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:60438/preboot",
+            "ms": 1798551794895
+          },
+          {
+            "url": "http://127.0.0.1:60438/?alpha-preview",
+            "ms": 1798551811252
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:60438/preboot",
+            "ms": 1798551794816
+          },
+          {
+            "url": "http://127.0.0.1:60438/?alpha-preview",
+            "ms": 1798551811235
+          }
+        ],
+        "closedMs": 1798551831376,
+        "sessions": [
+          {
+            "name": "Session_13443025397180200",
+            "bytes": 12285,
+            "sha256": "21119b3b582e391b60885f53134535b0e65e944efa42141b0777b395bce78a07",
+            "createdMs": 1798551797179.6558,
+            "modifiedMs": 1798551831184.1443,
+            "visits": [
+              "http://127.0.0.1:60438/preboot",
+              "http://127.0.0.1:60438/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "renderPreset": "economy",
+  "network": [
+    {
+      "online": true,
+      "blocked": true
+    }
+  ],
+  "observedPresets": [
+    "economy"
+  ],
+  "qualification": [
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27379:1:0",
+      "seed": 27379,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "6f4e15a9d1e29cecaf54ec21254a709993c3c4e1a39a2885ef1061ca604fd850",
+      "pavedStageSha256": "6b3b208151576c5ec389d0ee59c64aa41d9ca83c63da128c1ba190405e69f527"
+    }
+  ],
+  "healthChecks": [
+    {
+      "phase": "boot",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.10160000000000037,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 6,
+        "yaw": 3.141592653589793,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "A-visual-only-end",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 3.866700000000012,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 1221.5,
+        "z": 444.5,
+        "feet": 7.001601743,
+        "yaw": 0.9936041129214357,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    }
+  ],
+  "before": {
+    "receipt": {
+      "placementSha256": "6f4e15a9d1e29cecaf54ec21254a709993c3c4e1a39a2885ef1061ca604fd850",
+      "pavedStageSha256": "6b3b208151576c5ec389d0ee59c64aa41d9ca83c63da128c1ba190405e69f527",
+      "plots": [
+        {
+          "canonicalId": "r2:bank:enchanted-forest:small:01",
+          "sourceVersion": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+          "origin": [
+            1222,
+            7,
+            436
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          1236,
+          9,
+          443
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1249,
+          9,
+          443
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1241,
+          9,
+          447
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1229,
+          9,
+          453
+        ],
+        "asset": "pack5:091",
+        "variant": "cartographers-oak-desk",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1246,
+          9,
+          453
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1252,
+          9,
+          455
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1256,
+          9,
+          459
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1232,
+          9,
+          460
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1235,
+          9,
+          463
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1240,
+          9,
+          472
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1248,
+          9,
+          473
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1239,
+          10,
+          441
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1249,
+          10,
+          441
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1234,
+          10,
+          443
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1251,
+          10,
+          443
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1234,
+          10,
+          448
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1251,
+          10,
+          448
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1229,
+          10,
+          451
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1254,
+          10,
+          451
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1227,
+          10,
+          453
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1241,
+          10,
+          453
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1244,
+          10,
+          453
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1258,
+          10,
+          453
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1227,
+          10,
+          458
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1241,
+          10,
+          458
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1244,
+          10,
+          458
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1258,
+          10,
+          458
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1249,
+          10,
+          461
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1254,
+          10,
+          461
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1227,
+          10,
+          463
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1241,
+          10,
+          463
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1229,
+          10,
+          465
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1234,
+          10,
+          465
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1244,
+          10,
+          465
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1249,
+          10,
+          465
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1238,
+          10,
+          468
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1250,
+          10,
+          468
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1238,
+          10,
+          473
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1250,
+          10,
+          473
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1239,
+          10,
+          475
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1244,
+          10,
+          475
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1249,
+          10,
+          475
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1242,
+          9,
+          441
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1242,
+          10,
+          441
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1243,
+          9,
+          441
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1243,
+          10,
+          441
+        ],
+        "numericId": 67,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "f66d58a274bb2ade966e9580c3d7fa12c6f1bf8c15b2c6f06bf7c525e0f4bfc5",
+      "profile": "b22f1fb88100fdb4f341b104c948e1da9d4ac1937721091d9664c8420dc87ff0",
+      "pack2": "4e91f8d3eb3846379cc34c9f9b1dced498786e218d0bf3686ca671762922fdda",
+      "manual14": "2fd056b633c60313152989c69f0cb46c1c3ba0e631bdf29173887e0f5b0ec7e8",
+      "pack5": "6385583ca11860dbd75d93e09c06a4619a5887b075ce5a2413d3add17a8d234d",
+      "pack3": "522337ab692d33921b20a901927ca4a2dd8c042b69585b7b6ab922b464aab59a"
+    }
+  },
+  "strictWarm": {
+    "schema": "mythwrought.bank-strict-exterior-supplement.v1",
+    "phase": "A-visual-only",
+    "planSha256": "78f7b56c1ccce0f1601b77ded3cedf1b8c65b260e3550650a6e6754fd60b6748",
+    "owners": [
+      "76,28",
+      "76,29",
+      "77,27",
+      "77,28",
+      "77,29",
+      "78,27",
+      "78,28",
+      "78,29"
+    ],
+    "covered": [
+      "76,28",
+      "76,29",
+      "77,27",
+      "77,28",
+      "77,29",
+      "78,27",
+      "78,28",
+      "78,29"
+    ],
+    "uncovered": [],
+    "captured": [
+      {
+        "label": "foreground-clear@1232,7,482/0.58",
+        "seat": [
+          1232,
+          7,
+          482
+        ],
+        "target": [
+          1243,
+          11.64,
+          458.5
+        ],
+        "angle": 5.854786308962796,
+        "gap": 7,
+        "visible": [
+          "76,28",
+          "76,29",
+          "77,27",
+          "77,28",
+          "77,29",
+          "78,27",
+          "78,28",
+          "78,29"
+        ],
+        "ineligible": [
+          "77,27",
+          "78,27"
+        ],
+        "countable": [
+          "76,28",
+          "76,29",
+          "77,28",
+          "77,29",
+          "78,28",
+          "78,29"
+        ],
+        "foreground": {
+          "face": "south",
+          "rays": [
+            {
+              "f": 0.15,
+              "h": 0.18,
+              "point": [
+                1231.8,
+                8.44,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.43,
+              "point": [
+                1231.8,
+                10.44,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.7,
+              "point": [
+                1231.8,
+                12.6,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.9,
+              "point": [
+                1231.8,
+                14.2,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.18,
+              "point": [
+                1238.2,
+                8.44,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.43,
+              "point": [
+                1238.2,
+                10.44,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.7,
+              "point": [
+                1238.2,
+                12.6,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.9,
+              "point": [
+                1238.2,
+                14.2,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.18,
+              "point": [
+                1244.6,
+                8.44,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.43,
+              "point": [
+                1244.6,
+                10.44,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.7,
+              "point": [
+                1244.6,
+                12.6,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.9,
+              "point": [
+                1244.6,
+                14.2,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.18,
+              "point": [
+                1251,
+                8.44,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.43,
+              "point": [
+                1251,
+                10.44,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.7,
+              "point": [
+                1251,
+                12.6,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.9,
+              "point": [
+                1251,
+                14.2,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.18,
+              "point": [
+                1255.8,
+                8.44,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.43,
+              "point": [
+                1255.8,
+                10.44,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.7,
+              "point": [
+                1255.8,
+                12.6,
+                475.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.9,
+              "point": [
+                1255.8,
+                14.2,
+                475.7
+              ],
+              "blocker": null
+            }
+          ],
+          "clear": 20,
+          "blocked": 0,
+          "total": 20
+        },
+        "sight": {
+          "hits": 35,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 35,
+          "ratio": 1,
+          "occupancy": 0.37758756268533317,
+          "bounds": [
+            -0.6606238541835512,
+            0.790048134255863,
+            -0.3319706887751548,
+            0.7091676683293471
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.7136312715945047,
+            0.8479348731771603,
+            -0.43474566091245587,
+            0.8459941088592513
+          ],
+          "behind": 0,
+          "corners": 28728
+        },
+        "priorFrame": 91,
+        "sustained": [
+          {
+            "frame": 153,
+            "camera": {
+              "eye": [
+                1232.5,
+                8.551535642,
+                482.5
+              ],
+              "forward": [
+                0.3980768629640043,
+                0.11676921313610797,
+                -0.9098899724891529
+              ],
+              "right": [
+                0.9161573349021892,
+                0,
+                0.40081883401970764
+              ],
+              "up": [
+                -0.04680329985861353,
+                0.9931590763133438,
+                0.10697897110540237
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1232.5,
+              "z": 482.5,
+              "feet": 7.0015356419999994,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": 2.729182211992406,
+            "pitch": 0.11703621364989812,
+            "wanted": [
+              "77,30",
+              "77,29",
+              "76,30",
+              "78,30",
+              "77,31",
+              "76,29",
+              "78,29",
+              "76,31",
+              "78,31",
+              "sky:77,31,0",
+              "77,28",
+              "75,30",
+              "79,30",
+              "77,32",
+              "76,28",
+              "78,28",
+              "75,29",
+              "79,29",
+              "75,31",
+              "79,31",
+              "76,32",
+              "78,32",
+              "75,28",
+              "79,28",
+              "75,32",
+              "77,27",
+              "78,27"
+            ],
+            "resident": [
+              "77,30",
+              "77,29",
+              "76,30",
+              "78,30",
+              "77,31",
+              "76,29",
+              "78,29",
+              "76,31",
+              "78,31",
+              "77,28",
+              "75,30",
+              "79,30",
+              "77,32",
+              "76,28",
+              "78,28",
+              "75,29",
+              "79,29",
+              "75,31",
+              "79,31",
+              "76,32",
+              "78,32",
+              "75,28",
+              "79,28",
+              "75,32",
+              "77,27",
+              "78,27"
+            ],
+            "pending": [
+              "sky:77,31,0"
+            ],
+            "drawn": [
+              "77,30",
+              "77,29",
+              "76,30",
+              "78,30",
+              "76,29",
+              "78,29",
+              "77,28",
+              "76,28",
+              "78,28",
+              "79,29",
+              "75,28",
+              "79,28",
+              "77,27",
+              "78,27"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1229,9,453/pack5:091/0/cartographers-oak-desk",
+              "1236,9,443/pack5:086/0/ledger-service",
+              "1249,9,443/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 154,
+            "camera": {
+              "eye": [
+                1232.5,
+                8.551535642,
+                482.5
+              ],
+              "forward": [
+                0.3980768629640043,
+                0.11676921313610797,
+                -0.9098899724891529
+              ],
+              "right": [
+                0.9161573349021892,
+                0,
+                0.40081883401970764
+              ],
+              "up": [
+                -0.04680329985861353,
+                0.9931590763133438,
+                0.10697897110540237
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1232.5,
+              "z": 482.5,
+              "feet": 7.0015356419999994,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": 2.729182211992406,
+            "pitch": 0.11703621364989812,
+            "wanted": [
+              "77,30",
+              "77,29",
+              "76,30",
+              "78,30",
+              "77,31",
+              "76,29",
+              "78,29",
+              "76,31",
+              "78,31",
+              "sky:77,31,0",
+              "77,28",
+              "75,30",
+              "79,30",
+              "77,32",
+              "76,28",
+              "78,28",
+              "75,29",
+              "79,29",
+              "75,31",
+              "79,31",
+              "76,32",
+              "78,32",
+              "75,28",
+              "79,28",
+              "75,32",
+              "77,27",
+              "78,27"
+            ],
+            "resident": [
+              "77,30",
+              "77,29",
+              "76,30",
+              "78,30",
+              "77,31",
+              "76,29",
+              "78,29",
+              "76,31",
+              "78,31",
+              "77,28",
+              "75,30",
+              "79,30",
+              "77,32",
+              "76,28",
+              "78,28",
+              "75,29",
+              "79,29",
+              "75,31",
+              "79,31",
+              "76,32",
+              "78,32",
+              "75,28",
+              "79,28",
+              "75,32",
+              "77,27",
+              "78,27"
+            ],
+            "pending": [
+              "sky:77,31,0"
+            ],
+            "drawn": [
+              "77,30",
+              "77,29",
+              "76,30",
+              "78,30",
+              "76,29",
+              "78,29",
+              "77,28",
+              "76,28",
+              "78,28",
+              "79,29",
+              "75,28",
+              "79,28",
+              "77,27",
+              "78,27"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1229,9,453/pack5:091/0/cartographers-oak-desk",
+              "1236,9,443/pack5:086/0/ledger-service",
+              "1249,9,443/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 155,
+            "camera": {
+              "eye": [
+                1232.5,
+                8.551535642,
+                482.5
+              ],
+              "forward": [
+                0.3980768629640043,
+                0.11676921313610797,
+                -0.9098899724891529
+              ],
+              "right": [
+                0.9161573349021892,
+                0,
+                0.40081883401970764
+              ],
+              "up": [
+                -0.04680329985861353,
+                0.9931590763133438,
+                0.10697897110540237
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1232.5,
+              "z": 482.5,
+              "feet": 7.0015356419999994,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": 2.729182211992406,
+            "pitch": 0.11703621364989812,
+            "wanted": [
+              "77,30",
+              "77,29",
+              "76,30",
+              "78,30",
+              "77,31",
+              "76,29",
+              "78,29",
+              "76,31",
+              "78,31",
+              "sky:77,31,0",
+              "77,28",
+              "75,30",
+              "79,30",
+              "77,32",
+              "76,28",
+              "78,28",
+              "75,29",
+              "79,29",
+              "75,31",
+              "79,31",
+              "76,32",
+              "78,32",
+              "75,28",
+              "79,28",
+              "75,32",
+              "77,27",
+              "78,27"
+            ],
+            "resident": [
+              "77,30",
+              "77,29",
+              "76,30",
+              "78,30",
+              "77,31",
+              "76,29",
+              "78,29",
+              "76,31",
+              "78,31",
+              "77,28",
+              "75,30",
+              "79,30",
+              "77,32",
+              "76,28",
+              "78,28",
+              "75,29",
+              "79,29",
+              "75,31",
+              "79,31",
+              "76,32",
+              "78,32",
+              "75,28",
+              "79,28",
+              "75,32",
+              "77,27",
+              "78,27"
+            ],
+            "pending": [
+              "sky:77,31,0"
+            ],
+            "drawn": [
+              "77,30",
+              "77,29",
+              "76,30",
+              "78,30",
+              "76,29",
+              "78,29",
+              "77,28",
+              "76,28",
+              "78,28",
+              "79,29",
+              "75,28",
+              "79,28",
+              "77,27",
+              "78,27"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1229,9,453/pack5:091/0/cartographers-oak-desk",
+              "1236,9,443/pack5:086/0/ledger-service",
+              "1249,9,443/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 156,
+            "camera": {
+              "eye": [
+                1232.5,
+                8.551535642,
+                482.5
+              ],
+              "forward": [
+                0.3980768629640043,
+                0.11676921313610797,
+                -0.9098899724891529
+              ],
+              "right": [
+                0.9161573349021892,
+                0,
+                0.40081883401970764
+              ],
+              "up": [
+                -0.04680329985861353,
+                0.9931590763133438,
+                0.10697897110540237
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1232.5,
+              "z": 482.5,
+              "feet": 7.0015356419999994,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": 2.729182211992406,
+            "pitch": 0.11703621364989812,
+            "wanted": [
+              "77,30",
+              "77,29",
+              "76,30",
+              "78,30",
+              "77,31",
+              "76,29",
+              "78,29",
+              "76,31",
+              "78,31",
+              "sky:77,31,0",
+              "77,28",
+              "75,30",
+              "79,30",
+              "77,32",
+              "76,28",
+              "78,28",
+              "75,29",
+              "79,29",
+              "75,31",
+              "79,31",
+              "76,32",
+              "78,32",
+              "75,28",
+              "79,28",
+              "75,32",
+              "77,27",
+              "78,27"
+            ],
+            "resident": [
+              "77,30",
+              "77,29",
+              "76,30",
+              "78,30",
+              "77,31",
+              "76,29",
+              "78,29",
+              "76,31",
+              "78,31",
+              "77,28",
+              "75,30",
+              "79,30",
+              "77,32",
+              "76,28",
+              "78,28",
+              "75,29",
+              "79,29",
+              "75,31",
+              "79,31",
+              "76,32",
+              "78,32",
+              "75,28",
+              "79,28",
+              "75,32",
+              "77,27",
+              "78,27",
+              "sky:77,31,0"
+            ],
+            "pending": [],
+            "drawn": [
+              "77,30",
+              "77,29",
+              "76,30",
+              "78,30",
+              "76,29",
+              "78,29",
+              "77,28",
+              "76,28",
+              "78,28",
+              "79,29",
+              "75,28",
+              "79,28",
+              "77,27",
+              "78,27"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1229,9,453/pack5:091/0/cartographers-oak-desk",
+              "1236,9,443/pack5:086/0/ledger-service",
+              "1249,9,443/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "frame": {
+          "frame": 156,
+          "camera": {
+            "eye": [
+              1232.5,
+              8.551535642,
+              482.5
+            ],
+            "forward": [
+              0.3980768629640043,
+              0.11676921313610797,
+              -0.9098899724891529
+            ],
+            "right": [
+              0.9161573349021892,
+              0,
+              0.40081883401970764
+            ],
+            "up": [
+              -0.04680329985861353,
+              0.9931590763133438,
+              0.10697897110540237
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 1232.5,
+            "z": 482.5,
+            "feet": 7.0015356419999994,
+            "onGround": true,
+            "creative": false,
+            "seed": 27379
+          },
+          "yaw": 2.729182211992406,
+          "pitch": 0.11703621364989812,
+          "wanted": [
+            "77,30",
+            "77,29",
+            "76,30",
+            "78,30",
+            "77,31",
+            "76,29",
+            "78,29",
+            "76,31",
+            "78,31",
+            "sky:77,31,0",
+            "77,28",
+            "75,30",
+            "79,30",
+            "77,32",
+            "76,28",
+            "78,28",
+            "75,29",
+            "79,29",
+            "75,31",
+            "79,31",
+            "76,32",
+            "78,32",
+            "75,28",
+            "79,28",
+            "75,32",
+            "77,27",
+            "78,27"
+          ],
+          "resident": [
+            "77,30",
+            "77,29",
+            "76,30",
+            "78,30",
+            "77,31",
+            "76,29",
+            "78,29",
+            "76,31",
+            "78,31",
+            "77,28",
+            "75,30",
+            "79,30",
+            "77,32",
+            "76,28",
+            "78,28",
+            "75,29",
+            "79,29",
+            "75,31",
+            "79,31",
+            "76,32",
+            "78,32",
+            "75,28",
+            "79,28",
+            "75,32",
+            "77,27",
+            "78,27",
+            "sky:77,31,0"
+          ],
+          "pending": [],
+          "drawn": [
+            "77,30",
+            "77,29",
+            "76,30",
+            "78,30",
+            "76,29",
+            "78,29",
+            "77,28",
+            "76,28",
+            "78,28",
+            "79,29",
+            "75,28",
+            "79,28",
+            "77,27",
+            "78,27"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [
+            "1229,9,453/pack5:091/0/cartographers-oak-desk",
+            "1236,9,443/pack5:086/0/ledger-service",
+            "1249,9,443/pack5:086/0/ledger-service"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "76,28",
+            "76,29",
+            "77,27",
+            "77,28",
+            "77,29",
+            "78,27",
+            "78,28",
+            "78,29"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.0003186942212098088
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 156
+        },
+        "postFrame": {
+          "frame": 172,
+          "camera": {
+            "eye": [
+              1232.5,
+              8.551535642,
+              482.5
+            ],
+            "forward": [
+              0.3980768629640043,
+              0.11676921313610797,
+              -0.9098899724891529
+            ],
+            "right": [
+              0.9161573349021892,
+              0,
+              0.40081883401970764
+            ],
+            "up": [
+              -0.04680329985861353,
+              0.9931590763133438,
+              0.10697897110540237
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 1232.5,
+            "z": 482.5,
+            "feet": 7.0015356419999994,
+            "onGround": true,
+            "creative": false,
+            "seed": 27379
+          },
+          "yaw": 2.729182211992406,
+          "pitch": 0.11703621364989812,
+          "wanted": [
+            "77,30",
+            "77,29",
+            "76,30",
+            "78,30",
+            "77,31",
+            "76,29",
+            "78,29",
+            "76,31",
+            "78,31",
+            "sky:77,31,0",
+            "77,28",
+            "75,30",
+            "79,30",
+            "77,32",
+            "76,28",
+            "78,28",
+            "75,29",
+            "79,29",
+            "75,31",
+            "79,31",
+            "76,32",
+            "78,32",
+            "75,28",
+            "79,28",
+            "75,32",
+            "77,27",
+            "78,27"
+          ],
+          "resident": [
+            "77,30",
+            "77,29",
+            "76,30",
+            "78,30",
+            "77,31",
+            "76,29",
+            "78,29",
+            "76,31",
+            "78,31",
+            "77,28",
+            "75,30",
+            "79,30",
+            "77,32",
+            "76,28",
+            "78,28",
+            "75,29",
+            "79,29",
+            "75,31",
+            "79,31",
+            "76,32",
+            "78,32",
+            "75,28",
+            "79,28",
+            "75,32",
+            "77,27",
+            "78,27",
+            "sky:77,31,0"
+          ],
+          "pending": [],
+          "drawn": [
+            "77,30",
+            "77,29",
+            "76,30",
+            "78,30",
+            "76,29",
+            "78,29",
+            "77,28",
+            "76,28",
+            "78,28",
+            "79,29",
+            "75,28",
+            "79,28",
+            "77,27",
+            "78,27"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [
+            "1229,9,453/pack5:091/0/cartographers-oak-desk",
+            "1236,9,443/pack5:086/0/ledger-service",
+            "1249,9,443/pack5:086/0/ledger-service"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "before": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 2.143800000000007,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": 1232.5,
+            "z": 482.5,
+            "feet": 7.0015356419999994,
+            "yaw": 2.729182211992406,
+            "seed": 27379,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "after": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 2.293800000000007,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": 1232.5,
+            "z": 482.5,
+            "feet": 7.0015356419999994,
+            "yaw": 2.729182211992406,
+            "seed": 27379,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "imageName": "A-visual-only-source-exterior-0.png",
+        "imageSha256": "9a6c90b5aa321e793940f7423dc84f492a75756cdde45313f8517b3cc30fef49",
+        "preview": {
+          "verifiedWholeSource": true,
+          "budget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:27379:1:0",
+              "seed": 27379,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:enchanted-forest:small:01",
+              "sourceVersion": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+              "origin": [
+                1222,
+                7,
+                436
+              ],
+              "turns": 0
+            },
+            "pairSha256": "62d327bdb939491df563fc9086bb5f028e771db6aea45d9cf133ad7078943b87",
+            "manifestSha256": "fd9f652a4248e5c8f329823190611fa5cedcc346879a8b50ce86fa69152aeb6f",
+            "sourceOwners": [
+              "76,28",
+              "76,29",
+              "77,27",
+              "77,28",
+              "77,29",
+              "78,27",
+              "78,28",
+              "78,29"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "75,28",
+              "75,29",
+              "75,30",
+              "75,31",
+              "75,32",
+              "76,28",
+              "76,29",
+              "76,30",
+              "76,31",
+              "76,32",
+              "77,27",
+              "77,28",
+              "77,29",
+              "77,30",
+              "77,31",
+              "77,32",
+              "78,27",
+              "78,28",
+              "78,29",
+              "78,30",
+              "78,31",
+              "78,32",
+              "79,28",
+              "79,29",
+              "79,30",
+              "79,31",
+              "sky:77,31,0"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 20278524,
+            "budgetVerified": true,
+            "residentBytes": 20278524,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+            "residentOwners": 27
+          },
+          "afterBudget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:27379:1:0",
+              "seed": 27379,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:enchanted-forest:small:01",
+              "sourceVersion": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+              "origin": [
+                1222,
+                7,
+                436
+              ],
+              "turns": 0
+            },
+            "pairSha256": "62d327bdb939491df563fc9086bb5f028e771db6aea45d9cf133ad7078943b87",
+            "manifestSha256": "fd9f652a4248e5c8f329823190611fa5cedcc346879a8b50ce86fa69152aeb6f",
+            "sourceOwners": [
+              "76,28",
+              "76,29",
+              "77,27",
+              "77,28",
+              "77,29",
+              "78,27",
+              "78,28",
+              "78,29"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "75,28",
+              "75,29",
+              "75,30",
+              "75,31",
+              "75,32",
+              "76,28",
+              "76,29",
+              "76,30",
+              "76,31",
+              "76,32",
+              "77,27",
+              "77,28",
+              "77,29",
+              "77,30",
+              "77,31",
+              "77,32",
+              "78,27",
+              "78,28",
+              "78,29",
+              "78,30",
+              "78,31",
+              "78,32",
+              "79,28",
+              "79,29",
+              "79,30",
+              "79,31",
+              "sky:77,31,0"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 20278524,
+            "budgetVerified": true,
+            "residentBytes": 20278524,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+            "residentOwners": 27
+          },
+          "manifestRead": {
+            "reads": 1,
+            "serviceWorkerChecks": [],
+            "rejected": [],
+            "manifestSha256": "fd9f652a4248e5c8f329823190611fa5cedcc346879a8b50ce86fa69152aeb6f"
+          },
+          "offlineBeforeImage": true
+        }
+      },
+      {
+        "label": "foreground-clear@1221,7,444/0.58",
+        "seat": [
+          1221,
+          7,
+          444
+        ],
+        "target": [
+          1243,
+          11.64,
+          458.5
+        ],
+        "angle": 4.141190316095637,
+        "gap": 7,
+        "visible": [
+          "76,28",
+          "76,29",
+          "77,27",
+          "77,28",
+          "77,29",
+          "78,27",
+          "78,28",
+          "78,29"
+        ],
+        "ineligible": [
+          "77,29",
+          "78,29"
+        ],
+        "countable": [
+          "76,28",
+          "76,29",
+          "77,27",
+          "77,28",
+          "78,27",
+          "78,28"
+        ],
+        "foreground": {
+          "face": "west",
+          "rays": [
+            {
+              "f": 0.15,
+              "h": 0.18,
+              "point": [
+                1227.3,
+                8.44,
+                446.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.43,
+              "point": [
+                1227.3,
+                10.44,
+                446.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.7,
+              "point": [
+                1227.3,
+                12.6,
+                446.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.9,
+              "point": [
+                1227.3,
+                14.2,
+                446.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.18,
+              "point": [
+                1227.3,
+                8.44,
+                453.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.43,
+              "point": [
+                1227.3,
+                10.44,
+                453.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.7,
+              "point": [
+                1227.3,
+                12.6,
+                453.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.9,
+              "point": [
+                1227.3,
+                14.2,
+                453.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.18,
+              "point": [
+                1227.3,
+                8.44,
+                460.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.43,
+              "point": [
+                1227.3,
+                10.44,
+                460.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.7,
+              "point": [
+                1227.3,
+                12.6,
+                460.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.9,
+              "point": [
+                1227.3,
+                14.2,
+                460.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.18,
+              "point": [
+                1227.3,
+                8.44,
+                467.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.43,
+              "point": [
+                1227.3,
+                10.44,
+                467.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.7,
+              "point": [
+                1227.3,
+                12.6,
+                467.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.9,
+              "point": [
+                1227.3,
+                14.2,
+                467.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.18,
+              "point": [
+                1227.3,
+                8.44,
+                472.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.43,
+              "point": [
+                1227.3,
+                10.44,
+                472.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.7,
+              "point": [
+                1227.3,
+                12.6,
+                472.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.9,
+              "point": [
+                1227.3,
+                14.2,
+                472.5
+              ],
+              "blocker": null
+            }
+          ],
+          "clear": 20,
+          "blocked": 0,
+          "total": 20
+        },
+        "sight": {
+          "hits": 38,
+          "blocked": 0,
+          "misses": 1,
+          "bins": 39,
+          "ratio": 0.9743589743589743,
+          "occupancy": 0.3898029661570678,
+          "bounds": [
+            -0.8206034559852153,
+            0.6827324254604821,
+            -0.33494699105250464,
+            0.7022210057153501
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.9078517034649958,
+            0.7248432703482268,
+            -0.43856766743611236,
+            0.8417863816680179
+          ],
+          "behind": 0,
+          "corners": 28728
+        },
+        "priorFrame": 190,
+        "sustained": [
+          {
+            "frame": 220,
+            "camera": {
+              "eye": [
+                1221.5,
+                8.551601743,
+                444.5
+              ],
+              "forward": [
+                0.8320241540220519,
+                0.11919229741339163,
+                0.541783170060871
+              ],
+              "right": [
+                -0.5456731714374325,
+                0,
+                0.8379980847074857
+              ],
+              "up": [
+                -0.09988291694430719,
+                0.9928711881393868,
+                -0.06504003894047909
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1221.5,
+              "z": 444.5,
+              "feet": 7.001601743,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": 0.9936041129214357,
+            "pitch": 0.11947634068960683,
+            "wanted": [
+              "76,27",
+              "76,26",
+              "75,27",
+              "77,27",
+              "76,28",
+              "75,26",
+              "77,26",
+              "75,28",
+              "77,28",
+              "sky:76,27,0",
+              "sky:75,28,0",
+              "sky:77,28,0",
+              "sky:76,26,0",
+              "sky:75,26,0",
+              "76,25",
+              "74,27",
+              "78,27",
+              "76,29",
+              "75,25",
+              "77,25",
+              "74,26",
+              "78,26",
+              "74,28",
+              "78,28",
+              "75,29",
+              "77,29",
+              "78,29"
+            ],
+            "resident": [
+              "76,29",
+              "77,28",
+              "76,28",
+              "78,28",
+              "75,29",
+              "75,28",
+              "76,27",
+              "76,26",
+              "75,27",
+              "77,27",
+              "75,26",
+              "77,26",
+              "76,25",
+              "74,27",
+              "78,27",
+              "75,25",
+              "77,25",
+              "74,26",
+              "78,26",
+              "74,28",
+              "77,29",
+              "78,29"
+            ],
+            "pending": [
+              "sky:76,27,0",
+              "sky:75,28,0",
+              "sky:77,28,0",
+              "sky:76,26,0",
+              "sky:75,26,0"
+            ],
+            "drawn": [
+              "76,29",
+              "77,28",
+              "76,28",
+              "78,28",
+              "76,27",
+              "77,27",
+              "77,26",
+              "78,27",
+              "78,26",
+              "77,29",
+              "78,29"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1229,9,453/pack5:091/0/cartographers-oak-desk",
+              "1236,9,443/pack5:086/0/ledger-service",
+              "1249,9,443/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 221,
+            "camera": {
+              "eye": [
+                1221.5,
+                8.551601743,
+                444.5
+              ],
+              "forward": [
+                0.8320241540220519,
+                0.11919229741339163,
+                0.541783170060871
+              ],
+              "right": [
+                -0.5456731714374325,
+                0,
+                0.8379980847074857
+              ],
+              "up": [
+                -0.09988291694430719,
+                0.9928711881393868,
+                -0.06504003894047909
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1221.5,
+              "z": 444.5,
+              "feet": 7.001601743,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": 0.9936041129214357,
+            "pitch": 0.11947634068960683,
+            "wanted": [
+              "76,27",
+              "76,26",
+              "75,27",
+              "77,27",
+              "76,28",
+              "75,26",
+              "77,26",
+              "75,28",
+              "77,28",
+              "sky:76,27,0",
+              "sky:75,28,0",
+              "sky:77,28,0",
+              "sky:76,26,0",
+              "sky:75,26,0",
+              "76,25",
+              "74,27",
+              "78,27",
+              "76,29",
+              "75,25",
+              "77,25",
+              "74,26",
+              "78,26",
+              "74,28",
+              "78,28",
+              "75,29",
+              "77,29",
+              "78,29"
+            ],
+            "resident": [
+              "76,29",
+              "77,28",
+              "76,28",
+              "78,28",
+              "75,29",
+              "75,28",
+              "76,27",
+              "76,26",
+              "75,27",
+              "77,27",
+              "75,26",
+              "77,26",
+              "76,25",
+              "74,27",
+              "78,27",
+              "75,25",
+              "77,25",
+              "74,26",
+              "78,26",
+              "74,28",
+              "77,29",
+              "78,29"
+            ],
+            "pending": [
+              "sky:76,27,0",
+              "sky:75,28,0",
+              "sky:77,28,0",
+              "sky:76,26,0",
+              "sky:75,26,0"
+            ],
+            "drawn": [
+              "76,29",
+              "77,28",
+              "76,28",
+              "78,28",
+              "76,27",
+              "77,27",
+              "77,26",
+              "78,27",
+              "78,26",
+              "77,29",
+              "78,29"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1229,9,453/pack5:091/0/cartographers-oak-desk",
+              "1236,9,443/pack5:086/0/ledger-service",
+              "1249,9,443/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 222,
+            "camera": {
+              "eye": [
+                1221.5,
+                8.551601743,
+                444.5
+              ],
+              "forward": [
+                0.8320241540220519,
+                0.11919229741339163,
+                0.541783170060871
+              ],
+              "right": [
+                -0.5456731714374325,
+                0,
+                0.8379980847074857
+              ],
+              "up": [
+                -0.09988291694430719,
+                0.9928711881393868,
+                -0.06504003894047909
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1221.5,
+              "z": 444.5,
+              "feet": 7.001601743,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": 0.9936041129214357,
+            "pitch": 0.11947634068960683,
+            "wanted": [
+              "76,27",
+              "76,26",
+              "75,27",
+              "77,27",
+              "76,28",
+              "75,26",
+              "77,26",
+              "75,28",
+              "77,28",
+              "sky:76,27,0",
+              "sky:75,28,0",
+              "sky:77,28,0",
+              "sky:76,26,0",
+              "sky:75,26,0",
+              "76,25",
+              "74,27",
+              "78,27",
+              "76,29",
+              "75,25",
+              "77,25",
+              "74,26",
+              "78,26",
+              "74,28",
+              "78,28",
+              "75,29",
+              "77,29",
+              "78,29"
+            ],
+            "resident": [
+              "76,29",
+              "77,28",
+              "76,28",
+              "78,28",
+              "75,29",
+              "75,28",
+              "76,27",
+              "76,26",
+              "75,27",
+              "77,27",
+              "75,26",
+              "77,26",
+              "76,25",
+              "74,27",
+              "78,27",
+              "75,25",
+              "77,25",
+              "74,26",
+              "78,26",
+              "74,28",
+              "77,29",
+              "78,29",
+              "sky:76,27,0"
+            ],
+            "pending": [
+              "sky:75,28,0",
+              "sky:77,28,0",
+              "sky:76,26,0",
+              "sky:75,26,0"
+            ],
+            "drawn": [
+              "76,29",
+              "77,28",
+              "76,28",
+              "78,28",
+              "76,27",
+              "77,27",
+              "77,26",
+              "78,27",
+              "78,26",
+              "77,29",
+              "78,29"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1229,9,453/pack5:091/0/cartographers-oak-desk",
+              "1236,9,443/pack5:086/0/ledger-service",
+              "1249,9,443/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 223,
+            "camera": {
+              "eye": [
+                1221.5,
+                8.551601743,
+                444.5
+              ],
+              "forward": [
+                0.8320241540220519,
+                0.11919229741339163,
+                0.541783170060871
+              ],
+              "right": [
+                -0.5456731714374325,
+                0,
+                0.8379980847074857
+              ],
+              "up": [
+                -0.09988291694430719,
+                0.9928711881393868,
+                -0.06504003894047909
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1221.5,
+              "z": 444.5,
+              "feet": 7.001601743,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": 0.9936041129214357,
+            "pitch": 0.11947634068960683,
+            "wanted": [
+              "76,27",
+              "76,26",
+              "75,27",
+              "77,27",
+              "76,28",
+              "75,26",
+              "77,26",
+              "75,28",
+              "77,28",
+              "sky:76,27,0",
+              "sky:75,28,0",
+              "sky:77,28,0",
+              "sky:76,26,0",
+              "sky:75,26,0",
+              "76,25",
+              "74,27",
+              "78,27",
+              "76,29",
+              "75,25",
+              "77,25",
+              "74,26",
+              "78,26",
+              "74,28",
+              "78,28",
+              "75,29",
+              "77,29",
+              "78,29"
+            ],
+            "resident": [
+              "76,29",
+              "77,28",
+              "76,28",
+              "78,28",
+              "75,29",
+              "75,28",
+              "76,27",
+              "76,26",
+              "75,27",
+              "77,27",
+              "75,26",
+              "77,26",
+              "76,25",
+              "74,27",
+              "78,27",
+              "75,25",
+              "77,25",
+              "74,26",
+              "78,26",
+              "74,28",
+              "77,29",
+              "78,29",
+              "sky:76,27,0"
+            ],
+            "pending": [
+              "sky:75,28,0",
+              "sky:77,28,0",
+              "sky:76,26,0",
+              "sky:75,26,0"
+            ],
+            "drawn": [
+              "76,29",
+              "77,28",
+              "76,28",
+              "78,28",
+              "76,27",
+              "77,27",
+              "77,26",
+              "78,27",
+              "78,26",
+              "77,29",
+              "78,29"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1229,9,453/pack5:091/0/cartographers-oak-desk",
+              "1236,9,443/pack5:086/0/ledger-service",
+              "1249,9,443/pack5:086/0/ledger-service"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "frame": {
+          "frame": 223,
+          "camera": {
+            "eye": [
+              1221.5,
+              8.551601743,
+              444.5
+            ],
+            "forward": [
+              0.8320241540220519,
+              0.11919229741339163,
+              0.541783170060871
+            ],
+            "right": [
+              -0.5456731714374325,
+              0,
+              0.8379980847074857
+            ],
+            "up": [
+              -0.09988291694430719,
+              0.9928711881393868,
+              -0.06504003894047909
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 1221.5,
+            "z": 444.5,
+            "feet": 7.001601743,
+            "onGround": true,
+            "creative": false,
+            "seed": 27379
+          },
+          "yaw": 0.9936041129214357,
+          "pitch": 0.11947634068960683,
+          "wanted": [
+            "76,27",
+            "76,26",
+            "75,27",
+            "77,27",
+            "76,28",
+            "75,26",
+            "77,26",
+            "75,28",
+            "77,28",
+            "sky:76,27,0",
+            "sky:75,28,0",
+            "sky:77,28,0",
+            "sky:76,26,0",
+            "sky:75,26,0",
+            "76,25",
+            "74,27",
+            "78,27",
+            "76,29",
+            "75,25",
+            "77,25",
+            "74,26",
+            "78,26",
+            "74,28",
+            "78,28",
+            "75,29",
+            "77,29",
+            "78,29"
+          ],
+          "resident": [
+            "76,29",
+            "77,28",
+            "76,28",
+            "78,28",
+            "75,29",
+            "75,28",
+            "76,27",
+            "76,26",
+            "75,27",
+            "77,27",
+            "75,26",
+            "77,26",
+            "76,25",
+            "74,27",
+            "78,27",
+            "75,25",
+            "77,25",
+            "74,26",
+            "78,26",
+            "74,28",
+            "77,29",
+            "78,29",
+            "sky:76,27,0"
+          ],
+          "pending": [
+            "sky:75,28,0",
+            "sky:77,28,0",
+            "sky:76,26,0",
+            "sky:75,26,0"
+          ],
+          "drawn": [
+            "76,29",
+            "77,28",
+            "76,28",
+            "78,28",
+            "76,27",
+            "77,27",
+            "77,26",
+            "78,27",
+            "78,26",
+            "77,29",
+            "78,29"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [
+            "1229,9,453/pack5:091/0/cartographers-oak-desk",
+            "1236,9,443/pack5:086/0/ledger-service",
+            "1249,9,443/pack5:086/0/ledger-service"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "76,28",
+            "76,29",
+            "77,27",
+            "77,28",
+            "77,29",
+            "78,27",
+            "78,28",
+            "78,29"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 1.1102230246251565e-16,
+            "pitch": 0.0003226730578714671
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 223
+        },
+        "postFrame": {
+          "frame": 242,
+          "camera": {
+            "eye": [
+              1221.5,
+              8.551601743,
+              444.5
+            ],
+            "forward": [
+              0.8320241540220519,
+              0.11919229741339163,
+              0.541783170060871
+            ],
+            "right": [
+              -0.5456731714374325,
+              0,
+              0.8379980847074857
+            ],
+            "up": [
+              -0.09988291694430719,
+              0.9928711881393868,
+              -0.06504003894047909
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 1221.5,
+            "z": 444.5,
+            "feet": 7.001601743,
+            "onGround": true,
+            "creative": false,
+            "seed": 27379
+          },
+          "yaw": 0.9936041129214357,
+          "pitch": 0.11947634068960683,
+          "wanted": [
+            "76,27",
+            "76,26",
+            "75,27",
+            "77,27",
+            "76,28",
+            "75,26",
+            "77,26",
+            "75,28",
+            "77,28",
+            "sky:76,27,0",
+            "sky:75,28,0",
+            "sky:77,28,0",
+            "sky:76,26,0",
+            "sky:75,26,0",
+            "76,25",
+            "74,27",
+            "78,27",
+            "76,29",
+            "75,25",
+            "77,25",
+            "74,26",
+            "78,26",
+            "74,28",
+            "78,28",
+            "75,29",
+            "77,29",
+            "78,29"
+          ],
+          "resident": [
+            "76,29",
+            "77,28",
+            "76,28",
+            "78,28",
+            "75,29",
+            "75,28",
+            "76,27",
+            "76,26",
+            "75,27",
+            "77,27",
+            "75,26",
+            "77,26",
+            "76,25",
+            "74,27",
+            "78,27",
+            "75,25",
+            "77,25",
+            "74,26",
+            "78,26",
+            "74,28",
+            "77,29",
+            "78,29",
+            "sky:76,27,0",
+            "sky:76,26,0",
+            "sky:75,26,0",
+            "sky:75,28,0",
+            "sky:77,28,0"
+          ],
+          "pending": [],
+          "drawn": [
+            "76,29",
+            "77,28",
+            "76,28",
+            "78,28",
+            "76,27",
+            "77,27",
+            "77,26",
+            "78,27",
+            "78,26",
+            "77,29",
+            "78,29"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [
+            "1229,9,453/pack5:091/0/cartographers-oak-desk",
+            "1236,9,443/pack5:086/0/ledger-service",
+            "1249,9,443/pack5:086/0/ledger-service"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "before": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 3.6333000000000104,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": 1221.5,
+            "z": 444.5,
+            "feet": 7.001601743,
+            "yaw": 0.9936041129214357,
+            "seed": 27379,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "after": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 3.816600000000013,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": 1221.5,
+            "z": 444.5,
+            "feet": 7.001601743,
+            "yaw": 0.9936041129214357,
+            "seed": 27379,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "imageName": "A-visual-only-source-exterior-1.png",
+        "imageSha256": "11b6302b20ce6d8a2c5072538b24e8c0927a832a75f1852eed9ad2ea1593035e",
+        "preview": {
+          "verifiedWholeSource": true,
+          "budget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:27379:1:0",
+              "seed": 27379,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:enchanted-forest:small:01",
+              "sourceVersion": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+              "origin": [
+                1222,
+                7,
+                436
+              ],
+              "turns": 0
+            },
+            "pairSha256": "62d327bdb939491df563fc9086bb5f028e771db6aea45d9cf133ad7078943b87",
+            "manifestSha256": "fd9f652a4248e5c8f329823190611fa5cedcc346879a8b50ce86fa69152aeb6f",
+            "sourceOwners": [
+              "76,28",
+              "76,29",
+              "77,27",
+              "77,28",
+              "77,29",
+              "78,27",
+              "78,28",
+              "78,29"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "74,26",
+              "74,27",
+              "74,28",
+              "75,25",
+              "75,26",
+              "75,27",
+              "75,28",
+              "75,29",
+              "76,25",
+              "76,26",
+              "76,27",
+              "76,28",
+              "76,29",
+              "77,25",
+              "77,26",
+              "77,27",
+              "77,28",
+              "77,29",
+              "78,26",
+              "78,27",
+              "78,28",
+              "78,29",
+              "sky:75,26,0",
+              "sky:75,28,0",
+              "sky:76,26,0",
+              "sky:76,27,0",
+              "sky:77,28,0"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 19815420,
+            "budgetVerified": true,
+            "residentBytes": 19815420,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+            "residentOwners": 27
+          },
+          "afterBudget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:27379:1:0",
+              "seed": 27379,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:enchanted-forest:small:01",
+              "sourceVersion": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+              "origin": [
+                1222,
+                7,
+                436
+              ],
+              "turns": 0
+            },
+            "pairSha256": "62d327bdb939491df563fc9086bb5f028e771db6aea45d9cf133ad7078943b87",
+            "manifestSha256": "fd9f652a4248e5c8f329823190611fa5cedcc346879a8b50ce86fa69152aeb6f",
+            "sourceOwners": [
+              "76,28",
+              "76,29",
+              "77,27",
+              "77,28",
+              "77,29",
+              "78,27",
+              "78,28",
+              "78,29"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "74,26",
+              "74,27",
+              "74,28",
+              "75,25",
+              "75,26",
+              "75,27",
+              "75,28",
+              "75,29",
+              "76,25",
+              "76,26",
+              "76,27",
+              "76,28",
+              "76,29",
+              "77,25",
+              "77,26",
+              "77,27",
+              "77,28",
+              "77,29",
+              "78,26",
+              "78,27",
+              "78,28",
+              "78,29",
+              "sky:75,26,0",
+              "sky:75,28,0",
+              "sky:76,26,0",
+              "sky:76,27,0",
+              "sky:77,28,0"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 19815420,
+            "budgetVerified": true,
+            "residentBytes": 19815420,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+            "residentOwners": 27
+          },
+          "manifestRead": {
+            "reads": 1,
+            "serviceWorkerChecks": [],
+            "rejected": [],
+            "manifestSha256": "fd9f652a4248e5c8f329823190611fa5cedcc346879a8b50ce86fa69152aeb6f"
+          },
+          "offlineBeforeImage": true
+        }
+      }
+    ],
+    "optionalTargetedSkipped": 0,
+    "healths": [
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 0.18489999999999965,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 0.5,
+          "z": 0.5,
+          "feet": 6,
+          "yaw": 3.141592653589793,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 0.2716000000000004,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1232.5,
+          "z": 482.5,
+          "feet": 7.0015356419999994,
+          "yaw": 2.729182211992406,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 2.143800000000007,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1232.5,
+          "z": 482.5,
+          "feet": 7.0015356419999994,
+          "yaw": 2.729182211992406,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 2.293800000000007,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1232.5,
+          "z": 482.5,
+          "feet": 7.0015356419999994,
+          "yaw": 2.729182211992406,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 2.31060000000001,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1232.5,
+          "z": 482.5,
+          "feet": 7.0015356419999994,
+          "yaw": 2.729182211992406,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 2.397200000000009,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1221.5,
+          "z": 444.5,
+          "feet": 7.001601743,
+          "yaw": 0.9936041129214357,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 3.6333000000000104,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1221.5,
+          "z": 444.5,
+          "feet": 7.001601743,
+          "yaw": 0.9936041129214357,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 3.816600000000013,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1221.5,
+          "z": 444.5,
+          "feet": 7.001601743,
+          "yaw": 0.9936041129214357,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      }
+    ],
+    "imageReviewPending": true,
+    "verified": false,
+    "admitted": false
+  },
+  "visualOnly": true,
+  "priorRoleReplayed": false,
+  "priorSaveReplayed": false,
+  "saveInvoked": false,
+  "imageReviewPending": true,
+  "geometryBefore": {
+    "receipt": {
+      "placementSha256": "6f4e15a9d1e29cecaf54ec21254a709993c3c4e1a39a2885ef1061ca604fd850",
+      "pavedStageSha256": "6b3b208151576c5ec389d0ee59c64aa41d9ca83c63da128c1ba190405e69f527",
+      "plots": [
+        {
+          "canonicalId": "r2:bank:enchanted-forest:small:01",
+          "sourceVersion": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+          "origin": [
+            1222,
+            7,
+            436
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          1236,
+          9,
+          443
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1249,
+          9,
+          443
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1241,
+          9,
+          447
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1229,
+          9,
+          453
+        ],
+        "asset": "pack5:091",
+        "variant": "cartographers-oak-desk",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1246,
+          9,
+          453
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1252,
+          9,
+          455
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1256,
+          9,
+          459
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1232,
+          9,
+          460
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1235,
+          9,
+          463
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1240,
+          9,
+          472
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1248,
+          9,
+          473
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1239,
+          10,
+          441
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1249,
+          10,
+          441
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1234,
+          10,
+          443
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1251,
+          10,
+          443
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1234,
+          10,
+          448
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1251,
+          10,
+          448
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1229,
+          10,
+          451
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1254,
+          10,
+          451
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1227,
+          10,
+          453
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1241,
+          10,
+          453
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1244,
+          10,
+          453
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1258,
+          10,
+          453
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1227,
+          10,
+          458
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1241,
+          10,
+          458
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1244,
+          10,
+          458
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1258,
+          10,
+          458
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1249,
+          10,
+          461
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1254,
+          10,
+          461
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1227,
+          10,
+          463
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1241,
+          10,
+          463
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1229,
+          10,
+          465
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1234,
+          10,
+          465
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1244,
+          10,
+          465
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1249,
+          10,
+          465
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1238,
+          10,
+          468
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1250,
+          10,
+          468
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1238,
+          10,
+          473
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1250,
+          10,
+          473
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1239,
+          10,
+          475
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1244,
+          10,
+          475
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1249,
+          10,
+          475
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1242,
+          9,
+          441
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1242,
+          10,
+          441
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1243,
+          9,
+          441
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1243,
+          10,
+          441
+        ],
+        "numericId": 67,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "f66d58a274bb2ade966e9580c3d7fa12c6f1bf8c15b2c6f06bf7c525e0f4bfc5",
+      "profile": "b22f1fb88100fdb4f341b104c948e1da9d4ac1937721091d9664c8420dc87ff0",
+      "pack2": "4e91f8d3eb3846379cc34c9f9b1dced498786e218d0bf3686ca671762922fdda",
+      "manual14": "2fd056b633c60313152989c69f0cb46c1c3ba0e631bdf29173887e0f5b0ec7e8",
+      "pack5": "6385583ca11860dbd75d93e09c06a4619a5887b075ce5a2413d3add17a8d234d",
+      "pack3": "522337ab692d33921b20a901927ca4a2dd8c042b69585b7b6ab922b464aab59a"
+    }
+  },
+  "geometryAfter": {
+    "receipt": {
+      "placementSha256": "6f4e15a9d1e29cecaf54ec21254a709993c3c4e1a39a2885ef1061ca604fd850",
+      "pavedStageSha256": "6b3b208151576c5ec389d0ee59c64aa41d9ca83c63da128c1ba190405e69f527",
+      "plots": [
+        {
+          "canonicalId": "r2:bank:enchanted-forest:small:01",
+          "sourceVersion": "46a0fae4562d7563b24ad505c4fed8578e9cf3f09adbb2f51d8c60b33d94471c",
+          "origin": [
+            1222,
+            7,
+            436
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          1236,
+          9,
+          443
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1249,
+          9,
+          443
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1241,
+          9,
+          447
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1229,
+          9,
+          453
+        ],
+        "asset": "pack5:091",
+        "variant": "cartographers-oak-desk",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1246,
+          9,
+          453
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1252,
+          9,
+          455
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1256,
+          9,
+          459
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1232,
+          9,
+          460
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1235,
+          9,
+          463
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1240,
+          9,
+          472
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1248,
+          9,
+          473
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1239,
+          10,
+          441
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1249,
+          10,
+          441
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1234,
+          10,
+          443
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1251,
+          10,
+          443
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1234,
+          10,
+          448
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1251,
+          10,
+          448
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1229,
+          10,
+          451
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1254,
+          10,
+          451
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1227,
+          10,
+          453
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1241,
+          10,
+          453
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1244,
+          10,
+          453
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1258,
+          10,
+          453
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1227,
+          10,
+          458
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1241,
+          10,
+          458
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1244,
+          10,
+          458
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1258,
+          10,
+          458
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1249,
+          10,
+          461
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1254,
+          10,
+          461
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1227,
+          10,
+          463
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1241,
+          10,
+          463
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1229,
+          10,
+          465
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1234,
+          10,
+          465
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1244,
+          10,
+          465
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1249,
+          10,
+          465
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1238,
+          10,
+          468
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1250,
+          10,
+          468
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1238,
+          10,
+          473
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1250,
+          10,
+          473
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1239,
+          10,
+          475
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1244,
+          10,
+          475
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1249,
+          10,
+          475
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1242,
+          9,
+          441
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1242,
+          10,
+          441
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1243,
+          9,
+          441
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1243,
+          10,
+          441
+        ],
+        "numericId": 67,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "f66d58a274bb2ade966e9580c3d7fa12c6f1bf8c15b2c6f06bf7c525e0f4bfc5",
+      "profile": "b22f1fb88100fdb4f341b104c948e1da9d4ac1937721091d9664c8420dc87ff0",
+      "pack2": "4e91f8d3eb3846379cc34c9f9b1dced498786e218d0bf3686ca671762922fdda",
+      "manual14": "2fd056b633c60313152989c69f0cb46c1c3ba0e631bdf29173887e0f5b0ec7e8",
+      "pack5": "6385583ca11860dbd75d93e09c06a4619a5887b075ce5a2413d3add17a8d234d",
+      "pack3": "522337ab692d33921b20a901927ca4a2dd8c042b69585b7b6ab922b464aab59a"
+    }
+  },
+  "originClosed": "ECONNREFUSED"
+}
