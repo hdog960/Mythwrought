@@ -1,0 +1,6011 @@
+{
+  "schema": "mythwrought.finance-clerk-installed.v1",
+  "scope": {
+    "site": "civ:surface-v1:27379:-3:-6",
+    "seed": 27379,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "site": {
+    "id": "civ:surface-v1:27379:-3:-6",
+    "biome": "mountain",
+    "classification": "village",
+    "name": "Craggrove"
+  },
+  "plot": {
+    "canonicalId": "r4:guildhall:mountain:small:01",
+    "sourceVersion": "1601703cdffc514da44572bfd8bcc325c6009642eaad47aeb6825010a6878e41",
+    "origin": [
+      -1947,
+      18,
+      -4310
+    ],
+    "turns": 0
+  },
+  "canonicalId": "r4:guildhall:mountain:small:01",
+  "sourceVersion": "1601703cdffc514da44572bfd8bcc325c6009642eaad47aeb6825010a6878e41",
+  "category": "guildhall",
+  "pairSha256": "72bf56f465ed36294ee74fbafde15ff9f34f20146521e47b99d831eff3b784d3",
+  "nativeReportSha256": "a5458debae1f949caaa7ff98a30839ff10d5aa8bcbbed5adc950cab1a56bac10",
+  "manifestSha256": "f0d4a7685a571a695b57087b0314ea8cd3fa6927301f1c07247b5dd9199a60fc",
+  "runnerSha256": "1f0ec3ffd620d50a582292cd9733fdc63f08c8a3339b41562a22c1d5eb2d7543",
+  "version": "20261224-v1562981",
+  "placementContractSha256": "705bd602a2430855eecff4b02d5b470f9969b60187fb815007b8e3ee5223fd0f",
+  "placementSha256": "73808240c898dbf760122855bc5a63fbf8e4bf98a0acf43eb6ad4ef0bdbb3767",
+  "pavingSha256": "50073a1cec7a6a3e511b504a830ec0d4849b0e5ef8fb83dbf1b456c921801426",
+  "workerId": "civ:surface-v1:27379:-3:-6:guildhall:clerk",
+  "service": {
+    "name": "Sign the guild ledger",
+    "title": "Guild ledger",
+    "arrival": "guild-assembly",
+    "destination": "guild-ledger",
+    "arrivalLabel": "Guild Assembly",
+    "destinationLabel": "Guild Ledger",
+    "instruction": "Visit the ledger with the clerk, then return to the assembly to register your visit.",
+    "recordedMessage": "Guild visit registered in the Adventure Journal",
+    "intents": {
+      "travel": [
+        "walk-to-ledger",
+        "return-to-assembly"
+      ],
+      "rest": [
+        "staff-ledger",
+        "attend-assembly"
+      ]
+    }
+  },
+  "route": [
+    [
+      -1933.5,
+      19,
+      -4299.5
+    ],
+    [
+      -1932.5,
+      19,
+      -4299.5
+    ],
+    [
+      -1931.5,
+      19,
+      -4299.5
+    ],
+    [
+      -1931.5,
+      19,
+      -4298.5
+    ],
+    [
+      -1931.5,
+      19,
+      -4297.5
+    ],
+    [
+      -1931.5,
+      19,
+      -4296.5
+    ],
+    [
+      -1931.5,
+      19,
+      -4295.5
+    ],
+    [
+      -1931.5,
+      19,
+      -4294.5
+    ],
+    [
+      -1931.5,
+      19,
+      -4293.5
+    ],
+    [
+      -1931.5,
+      19,
+      -4292.5
+    ],
+    [
+      -1931.5,
+      19,
+      -4291.5
+    ],
+    [
+      -1931.5,
+      19,
+      -4290.5
+    ],
+    [
+      -1931.5,
+      19,
+      -4289.5
+    ],
+    [
+      -1931.5,
+      19,
+      -4288.5
+    ],
+    [
+      -1931.5,
+      19,
+      -4287.5
+    ]
+  ],
+  "records": [
+    -1934,
+    19,
+    -4300
+  ],
+  "council": 2,
+  "fixtures": [
+    {
+      "at": [
+        -1934,
+        20,
+        -4307
+      ],
+      "numericId": 159,
+      "orientation": 2,
+      "pack2": false
+    },
+    {
+      "at": [
+        -1930,
+        20,
+        -4307
+      ],
+      "numericId": 159,
+      "orientation": 2,
+      "pack2": false
+    },
+    {
+      "at": [
+        -1944,
+        20,
+        -4296
+      ],
+      "numericId": 159,
+      "orientation": 3,
+      "pack2": false
+    },
+    {
+      "at": [
+        -1920,
+        20,
+        -4296
+      ],
+      "numericId": 159,
+      "orientation": 1,
+      "pack2": false
+    },
+    {
+      "at": [
+        -1933,
+        20,
+        -4285
+      ],
+      "numericId": 159,
+      "orientation": 0,
+      "pack2": false
+    },
+    {
+      "at": [
+        -1941,
+        19,
+        -4294
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        -1933,
+        19,
+        -4298
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        -1924,
+        19,
+        -4297
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        -1924,
+        19,
+        -4293
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    }
+  ],
+  "screenshots": {
+    "front": "e48a8ad7b740f270a4b4aaeb5f19953a4331610cccbd81832bb5c74e99b139b0",
+    "interior": "56285297cefc55025cbf3b1c4c284c1b4c9f571ffcf8c8c285ecad7b7ecfd117",
+    "journal": "f2f49ffa10271f7d4176e48ebfece988a2406f42eacd8fc00be1b169d18e82d0",
+    "settings-save": "5254b3c1377456b6ea12ec28681a819699a85787c0b252b40df9258abd59f22f",
+    "cold-front": "7b98175d35476106d357f64386850eb67219295fe3b15989c84586a4383dddc6",
+    "cold-clerk": "bcd26f7da468d6fc5ac72ed90c230b09b26d2c573f692828911a9badc4a38d4d"
+  },
+  "elapsedMs": {
+    "mounted": 18121,
+    "warm": 31622,
+    "front": 35847,
+    "accepted": 56457,
+    "recorded": 69090,
+    "completed": 81468,
+    "saved": 83567,
+    "cold-front": 97752,
+    "cold": 101040
+  },
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "verified": true,
+  "jobReady": true,
+  "browser": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "shellAttempts": [
+    {
+      "profileId": "mw-hHFyCW",
+      "shellRequests": 2191,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261229-alpha-scout-guildhall-276-source-fixes",
+      "verified": 2192,
+      "elapsedMs": 5258
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:53879",
+    "profileAbsentMs": 1798585280039,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798585280478,
+        "requests": [
+          {
+            "requestId": "F9AE8F22C59FFF201D0204AF98019EDB",
+            "method": "GET",
+            "url": "http://127.0.0.1:53879/preboot",
+            "ms": 1798585280489
+          },
+          {
+            "requestId": "1E5C493BADBEF407F5A13B1FB9C05EB7",
+            "method": "GET",
+            "url": "http://127.0.0.1:53879/?alpha-preview",
+            "ms": 1798585298162
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "F9AE8F22C59FFF201D0204AF98019EDB",
+            "url": "http://127.0.0.1:53879/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798585280551
+          },
+          {
+            "requestId": "1E5C493BADBEF407F5A13B1FB9C05EB7",
+            "url": "http://127.0.0.1:53879/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798585298167
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:53879/preboot",
+            "ms": 1798585280554
+          },
+          {
+            "url": "http://127.0.0.1:53879/?alpha-preview",
+            "ms": 1798585298170
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:53879/preboot",
+            "ms": 1798585280483
+          },
+          {
+            "url": "http://127.0.0.1:53879/?alpha-preview",
+            "ms": 1798585298157
+          }
+        ],
+        "closedMs": 1798585363598,
+        "sessions": [
+          {
+            "name": "Session_13443058882817694",
+            "bytes": 12285,
+            "sha256": "1351c29a25029dff82cddc4099b474a44b00862fcbca3ce9a418c865bcd605ee",
+            "createdMs": 1798585282816.9612,
+            "modifiedMs": 1798585363405.0486,
+            "visits": [
+              "http://127.0.0.1:53879/preboot",
+              "http://127.0.0.1:53879/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798585364009,
+        "requests": [
+          {
+            "requestId": "7454D31C9F8B9DAF3916178333BFE3A1",
+            "method": "GET",
+            "url": "http://127.0.0.1:53879/?alpha-preview",
+            "ms": 1798585364020
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "7454D31C9F8B9DAF3916178333BFE3A1",
+            "url": "http://127.0.0.1:53879/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798585364036
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:53879/?alpha-preview",
+            "ms": 1798585364039
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:53879/?alpha-preview",
+            "ms": 1798585364015
+          }
+        ],
+        "closedMs": 1798585381064,
+        "sessions": [
+          {
+            "name": "Session_13443058882817694",
+            "bytes": 12285,
+            "sha256": "1351c29a25029dff82cddc4099b474a44b00862fcbca3ce9a418c865bcd605ee",
+            "createdMs": 1798585282816.9612,
+            "modifiedMs": 1798585363405.0486,
+            "visits": [
+              "http://127.0.0.1:53879/preboot",
+              "http://127.0.0.1:53879/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13443058966374826",
+            "bytes": 13395,
+            "sha256": "535ad36f9eda3b3606acb198e897fe6d4a1ec346b8098fc3f4d9f26f4bcee93f",
+            "createdMs": 1798585366374.2317,
+            "modifiedMs": 1798585377109.3738,
+            "visits": [
+              "http://127.0.0.1:53879/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "66a7ee23f3fbfd604b8e7c73f200a2c5fb3a295cfc0f5dbd0c6d434ff124468c"
+      }
+    ]
+  },
+  "renderPreset": "balanced",
+  "network": [
+    {
+      "online": true,
+      "blocked": true
+    },
+    {
+      "online": true,
+      "blocked": true
+    }
+  ],
+  "observedPresets": [
+    "balanced",
+    "balanced"
+  ],
+  "qualification": [
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27379:-3:-6",
+      "seed": 27379,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "73808240c898dbf760122855bc5a63fbf8e4bf98a0acf43eb6ad4ef0bdbb3767",
+      "pavedStageSha256": "50073a1cec7a6a3e511b504a830ec0d4849b0e5ef8fb83dbf1b456c921801426"
+    },
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27379:-3:-6",
+      "seed": 27379,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "73808240c898dbf760122855bc5a63fbf8e4bf98a0acf43eb6ad4ef0bdbb3767",
+      "pavedStageSha256": "50073a1cec7a6a3e511b504a830ec0d4849b0e5ef8fb83dbf1b456c921801426"
+    }
+  ],
+  "healthChecks": [
+    {
+      "phase": "boot",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.10170000000000073,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 6,
+        "yaw": 3.141592653589793,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "before-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.135,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 6,
+        "yaw": 3.141592653589793,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "warm-before-visual",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 1.5564000000000082,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1931.5,
+        "z": -4324.5,
+        "feet": 18.001601743000002,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "warm-after-visual",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 3.890400000000012,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1926.5,
+        "z": -4277.5,
+        "feet": 17.001601743000002,
+        "yaw": -2.8842689386187046,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "warm-before-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 3.890400000000012,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1926.5,
+        "z": -4277.5,
+        "feet": 17.001601743000002,
+        "yaw": -2.8842689386187046,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "warm-after-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 45.343600000000094,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1933.5,
+        "z": -4299.5,
+        "feet": 18.999990005400825,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "warm-after-save",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 45.4270000000001,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1933.5,
+        "z": -4299.5,
+        "feet": 18.999990005400825,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "before-cold-close",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 45.4270000000001,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1933.5,
+        "z": -4299.5,
+        "feet": 18.999990005400825,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "boot",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.13489999999999963,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 6,
+        "yaw": 3.141592653589793,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "cold-before-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 1.6911999999999996,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1931.5,
+        "z": -4324.5,
+        "feet": 18.001535642,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "cold-after-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 2.381099999999999,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1931.5,
+        "z": -4296.5,
+        "feet": 19.001535642,
+        "yaw": -2.5535900500422257,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "cold-before-visual",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 2.381099999999999,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1931.5,
+        "z": -4296.5,
+        "feet": 19.001535642,
+        "yaw": -2.5535900500422257,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "cold-after-visual",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 4.0433,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -1926.5,
+        "z": -4277.5,
+        "feet": 17.001601743000002,
+        "yaw": -2.8842689386187046,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    }
+  ],
+  "canvasCalibration": [
+    {
+      "activePreset": "balanced",
+      "width": 960,
+      "height": 540,
+      "cssWidth": 960,
+      "cssHeight": 540,
+      "dpr": 1,
+      "predicted": {
+        "width": 960,
+        "height": 540,
+        "scale": 1
+      }
+    },
+    {
+      "activePreset": "balanced",
+      "width": 960,
+      "height": 540,
+      "cssWidth": 960,
+      "cssHeight": 540,
+      "dpr": 1,
+      "predicted": {
+        "width": 960,
+        "height": 540,
+        "scale": 1
+      }
+    }
+  ],
+  "before": {
+    "receipt": {
+      "placementSha256": "73808240c898dbf760122855bc5a63fbf8e4bf98a0acf43eb6ad4ef0bdbb3767",
+      "pavedStageSha256": "50073a1cec7a6a3e511b504a830ec0d4849b0e5ef8fb83dbf1b456c921801426",
+      "plots": [
+        {
+          "canonicalId": "r4:guildhall:mountain:small:01",
+          "sourceVersion": "1601703cdffc514da44572bfd8bcc325c6009642eaad47aeb6825010a6878e41",
+          "origin": [
+            -1947,
+            18,
+            -4310
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -1934,
+          20,
+          -4307
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1930,
+          20,
+          -4307
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1944,
+          20,
+          -4296
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1920,
+          20,
+          -4296
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1933,
+          20,
+          -4285
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1941,
+          19,
+          -4294
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1933,
+          19,
+          -4298
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1924,
+          19,
+          -4297
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1924,
+          19,
+          -4293
+        ],
+        "numericId": 61,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "4189eb1629e9643427ad0ff070d793760f8f6e81ec37439f9780a7debadc1b45",
+      "profile": "b22f1fb88100fdb4f341b104c948e1da9d4ac1937721091d9664c8420dc87ff0",
+      "pack2": "9915959d8dc9609d60a0e4ed9e38ffe443cbcc804539379df48303e14fa59738",
+      "manual14": "bed0eba5c043aeb47733cab76af554b54500716567f724daee44ddf4c36b3b4e",
+      "pack5": "d846823345f74d5a3f925087822f232b50a5aac7b3853fa2841a612c4bf93e51",
+      "pack3": "1abc68b07d2d24598807f81e7f69160a52bf9c47a23e9defd3da546ff626a2f5"
+    }
+  },
+  "exterior": {
+    "target": [
+      -1932,
+      21.87,
+      -4307
+    ],
+    "witness": {
+      "frame": 132,
+      "consecutive": 4,
+      "pose": {
+        "x": -1931.5,
+        "z": -4324.5,
+        "feet": 18.001601743000002,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "-121,-270",
+        "sky:-121,-270,0",
+        "-121,-269",
+        "sky:-121,-269,0",
+        "-122,-269",
+        "sky:-122,-269,0",
+        "-120,-269",
+        "sky:-120,-269,0"
+      ],
+      "drawn": [
+        "-121,-271",
+        "-122,-271",
+        "-120,-271",
+        "-121,-270",
+        "-122,-270",
+        "-120,-270",
+        "-121,-269",
+        "-122,-269",
+        "-120,-269",
+        "sky:-121,-270,0",
+        "sky:-121,-269,0",
+        "sky:-122,-269,0",
+        "sky:-120,-269,0"
+      ],
+      "faults": []
+    },
+    "sha256": "e48a8ad7b740f270a4b4aaeb5f19953a4331610cccbd81832bb5c74e99b139b0"
+  },
+  "strictWarm": {
+    "receipt": {
+      "schema": "mythwrought.shop-warm-exterior-candidate.v1",
+      "scope": {
+        "site": "civ:surface-v1:27379:-3:-6",
+        "seed": 27379,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r4:guildhall:mountain:small:01",
+        "sourceVersion": "1601703cdffc514da44572bfd8bcc325c6009642eaad47aeb6825010a6878e41",
+        "origin": [
+          -1947,
+          18,
+          -4310
+        ],
+        "turns": 0
+      },
+      "manifestSha256": "f0d4a7685a571a695b57087b0314ea8cd3fa6927301f1c07247b5dd9199a60fc",
+      "installed": true,
+      "verified": false,
+      "jobReady": false,
+      "admitted": false,
+      "candidateOnly": true,
+      "visualOnly": true,
+      "engine": {
+        "seed": 27379,
+        "generator": "mythwrought-world-ascension-v120",
+        "saveLease": true,
+        "online": true
+      },
+      "offlineRecoveryVerified": false,
+      "workdayReplayed": false,
+      "saveInvoked": false,
+      "tradeInvoked": false,
+      "visualUnion": {
+        "ok": true,
+        "reason": "all-source-owners-reviewed",
+        "owners": [
+          "-120,-269",
+          "-121,-268",
+          "-121,-269",
+          "-121,-270",
+          "-122,-269",
+          "sky:-120,-269,0",
+          "sky:-121,-268,0",
+          "sky:-121,-269,0",
+          "sky:-121,-270,0",
+          "sky:-122,-269,0"
+        ],
+        "covered": [
+          "-120,-269",
+          "-121,-268",
+          "-121,-269",
+          "-121,-270",
+          "-122,-269",
+          "sky:-120,-269,0",
+          "sky:-121,-268,0",
+          "sky:-121,-269,0",
+          "sky:-121,-270,0",
+          "sky:-122,-269,0"
+        ],
+        "uncovered": [],
+        "views": [
+          {
+            "label": "foreground-clear@-1951,17,-4302/0.58",
+            "seat": [
+              -1951,
+              17,
+              -4302
+            ],
+            "target": [
+              -1931.5,
+              22.06,
+              -4296.5
+            ],
+            "reason": "view-ready",
+            "expected": [
+              "-120,-269",
+              "-121,-268",
+              "-121,-269",
+              "-121,-270",
+              "-122,-269",
+              "sky:-120,-269,0",
+              "sky:-121,-268,0",
+              "sky:-121,-269,0",
+              "sky:-121,-270,0",
+              "sky:-122,-269,0"
+            ],
+            "ineligible": [],
+            "offscreen": [],
+            "frame": 207
+          },
+          {
+            "label": "foreground-clear@-1927,17,-4278/0.41",
+            "seat": [
+              -1927,
+              17,
+              -4278
+            ],
+            "target": [
+              -1931.5,
+              20.87,
+              -4296.5
+            ],
+            "reason": "view-ready",
+            "expected": [
+              "-120,-269",
+              "-121,-268",
+              "-121,-269",
+              "-121,-270",
+              "-122,-269",
+              "sky:-120,-269,0",
+              "sky:-121,-268,0",
+              "sky:-121,-269,0",
+              "sky:-121,-270,0",
+              "sky:-122,-269,0"
+            ],
+            "ineligible": [],
+            "offscreen": [],
+            "frame": 254
+          }
+        ],
+        "captured": [
+          {
+            "label": "foreground-clear@-1951,17,-4302/0.58",
+            "seat": [
+              -1951,
+              17,
+              -4302
+            ],
+            "target": [
+              -1931.5,
+              22.06,
+              -4296.5
+            ],
+            "priorFrame": 0,
+            "frame": {
+              "frame": 207,
+              "camera": {
+                "eye": [
+                  -1950.5,
+                  18.551535642000005,
+                  -4301.5
+                ],
+                "forward": [
+                  0.9520849688035832,
+                  0.17538407320065993,
+                  0.25054867600094294
+                ],
+                "right": [
+                  -0.25449329927964376,
+                  0,
+                  0.9670745372626464
+                ],
+                "up": [
+                  -0.1696094714337663,
+                  0.9845000898260728,
+                  -0.0446340714299385
+                ],
+                "aspect": 1.7777777777777777,
+                "tan": 0.7265425280053609
+              },
+              "pose": {
+                "x": -1950.5,
+                "z": -4301.5,
+                "feet": 17.001535642000004,
+                "onGround": true,
+                "creative": false,
+                "seed": 27379
+              },
+              "yaw": 1.313472611823808,
+              "pitch": 0.17629587464428165,
+              "wanted": [
+                "-122,-269",
+                "-122,-270",
+                "-123,-269",
+                "-121,-269",
+                "-122,-268",
+                "-123,-270",
+                "-121,-270",
+                "-123,-268",
+                "-121,-268",
+                "sky:-122,-269,0",
+                "sky:-123,-269,0",
+                "sky:-122,-270,0",
+                "sky:-123,-270,0",
+                "sky:-122,-268,0",
+                "sky:-123,-268,0",
+                "sky:-121,-269,0",
+                "sky:-121,-270,0",
+                "sky:-121,-268,0",
+                "sky:-120,-269,0",
+                "-122,-271",
+                "-124,-269",
+                "-120,-269",
+                "-122,-267",
+                "-123,-271",
+                "-121,-271"
+              ],
+              "resident": [
+                "-121,-271",
+                "-122,-271",
+                "-121,-270",
+                "-122,-270",
+                "-121,-269",
+                "-122,-269",
+                "-120,-269",
+                "sky:-121,-270,0",
+                "sky:-122,-270,0",
+                "sky:-121,-269,0",
+                "sky:-122,-269,0",
+                "sky:-120,-269,0",
+                "-123,-269",
+                "-122,-268",
+                "-123,-270",
+                "-123,-268",
+                "-121,-268",
+                "-124,-269",
+                "-122,-267",
+                "-123,-271",
+                "sky:-123,-269,0",
+                "sky:-122,-268,0",
+                "sky:-123,-270,0",
+                "sky:-123,-268,0",
+                "sky:-121,-268,0"
+              ],
+              "pending": [],
+              "drawn": [
+                "-121,-271",
+                "-122,-271",
+                "-121,-270",
+                "-122,-270",
+                "-121,-269",
+                "-122,-269",
+                "-120,-269",
+                "sky:-121,-270,0",
+                "sky:-121,-269,0",
+                "sky:-122,-269,0",
+                "sky:-120,-269,0",
+                "-123,-269",
+                "-122,-268",
+                "-123,-270",
+                "-123,-268",
+                "-121,-268",
+                "-122,-267",
+                "sky:-121,-268,0"
+              ],
+              "admittedInstitutionOverlay": {
+                "upperBytes": 0,
+                "hosts": [],
+                "owners": [],
+                "bytes": 0,
+                "reason": "inactive",
+                "opaqueDrawn": [],
+                "drawFaults": []
+              },
+              "transparentDrawn": [],
+              "transparentDrawFaults": [],
+              "normalStockHeightSelection": {
+                "policy": "stock-height-surface-pairs-v1",
+                "baseOwners": [
+                  "-122,-269",
+                  "-122,-270",
+                  "-123,-269",
+                  "-121,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-121,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "sky:-122,-269,0",
+                  "sky:-123,-269,0",
+                  "sky:-122,-270,0",
+                  "sky:-123,-270,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-121,-270,0",
+                  "sky:-121,-268,0",
+                  "sky:-120,-269,0",
+                  "-122,-271",
+                  "-124,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "-121,-271"
+                ],
+                "pairedExtras": [],
+                "selected": [
+                  "-122,-269",
+                  "-122,-270",
+                  "-123,-269",
+                  "-121,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-121,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "sky:-122,-269,0",
+                  "sky:-123,-269,0",
+                  "sky:-122,-270,0",
+                  "sky:-123,-270,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-121,-270,0",
+                  "sky:-121,-268,0",
+                  "sky:-120,-269,0",
+                  "-122,-271",
+                  "-124,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "-121,-271"
+                ]
+              },
+              "pack5Drawn": [],
+              "pack5Renderer": {
+                "brickInstancedAnchors": 0,
+                "brickInstancedDrawn": false,
+                "brickInstancedBytes": 0
+              },
+              "graphics": {
+                "lost": false,
+                "shaderReady": true,
+                "faults": []
+              }
+            },
+            "witness": {
+              "ready": true,
+              "reason": "capture-for-review",
+              "expected": [
+                "-120,-269",
+                "-121,-268",
+                "-121,-269",
+                "-121,-270",
+                "-122,-269",
+                "sky:-120,-269,0",
+                "sky:-121,-268,0",
+                "sky:-121,-269,0",
+                "sky:-121,-270,0",
+                "sky:-122,-269,0"
+              ],
+              "offscreen": [],
+              "ineligible": [],
+              "missing": [],
+              "pending": [],
+              "notDrawn": [],
+              "aimError": {
+                "yaw": 0,
+                "pitch": 0.0004175414170987657
+              },
+              "legal": true,
+              "aimed": true,
+              "fresh": true,
+              "healthy": true,
+              "frame": 207
+            },
+            "broadFrames": [
+              {
+                "frame": 177,
+                "camera": {
+                  "eye": [
+                    -1950.5,
+                    18.551535642000005,
+                    -4301.5
+                  ],
+                  "forward": [
+                    0.9520849688035832,
+                    0.17538407320065993,
+                    0.25054867600094294
+                  ],
+                  "right": [
+                    -0.25449329927964376,
+                    0,
+                    0.9670745372626464
+                  ],
+                  "up": [
+                    -0.1696094714337663,
+                    0.9845000898260728,
+                    -0.0446340714299385
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1950.5,
+                  "z": -4301.5,
+                  "feet": 17.001535642000004,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": 1.313472611823808,
+                "pitch": 0.17629587464428165,
+                "wanted": [
+                  "-122,-269",
+                  "-122,-270",
+                  "-123,-269",
+                  "-121,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-121,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "sky:-122,-269,0",
+                  "sky:-123,-269,0",
+                  "sky:-122,-270,0",
+                  "sky:-123,-270,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-121,-270,0",
+                  "sky:-121,-268,0",
+                  "sky:-120,-269,0",
+                  "-122,-271",
+                  "-124,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "-121,-271"
+                ],
+                "resident": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-122,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-123,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "-124,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "sky:-123,-269,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-270,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-268,0"
+                ],
+                "pending": [],
+                "drawn": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-123,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "-122,-267",
+                  "sky:-121,-268,0"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              },
+              {
+                "frame": 188,
+                "camera": {
+                  "eye": [
+                    -1950.5,
+                    18.551535642000005,
+                    -4301.5
+                  ],
+                  "forward": [
+                    0.9520849688035832,
+                    0.17538407320065993,
+                    0.25054867600094294
+                  ],
+                  "right": [
+                    -0.25449329927964376,
+                    0,
+                    0.9670745372626464
+                  ],
+                  "up": [
+                    -0.1696094714337663,
+                    0.9845000898260728,
+                    -0.0446340714299385
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1950.5,
+                  "z": -4301.5,
+                  "feet": 17.001535642000004,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": 1.313472611823808,
+                "pitch": 0.17629587464428165,
+                "wanted": [
+                  "-122,-269",
+                  "-122,-270",
+                  "-123,-269",
+                  "-121,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-121,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "sky:-122,-269,0",
+                  "sky:-123,-269,0",
+                  "sky:-122,-270,0",
+                  "sky:-123,-270,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-121,-270,0",
+                  "sky:-121,-268,0",
+                  "sky:-120,-269,0",
+                  "-122,-271",
+                  "-124,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "-121,-271"
+                ],
+                "resident": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-122,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-123,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "-124,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "sky:-123,-269,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-270,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-268,0"
+                ],
+                "pending": [],
+                "drawn": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-123,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "-122,-267",
+                  "sky:-121,-268,0"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              },
+              {
+                "frame": 198,
+                "camera": {
+                  "eye": [
+                    -1950.5,
+                    18.551535642000005,
+                    -4301.5
+                  ],
+                  "forward": [
+                    0.9520849688035832,
+                    0.17538407320065993,
+                    0.25054867600094294
+                  ],
+                  "right": [
+                    -0.25449329927964376,
+                    0,
+                    0.9670745372626464
+                  ],
+                  "up": [
+                    -0.1696094714337663,
+                    0.9845000898260728,
+                    -0.0446340714299385
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1950.5,
+                  "z": -4301.5,
+                  "feet": 17.001535642000004,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": 1.313472611823808,
+                "pitch": 0.17629587464428165,
+                "wanted": [
+                  "-122,-269",
+                  "-122,-270",
+                  "-123,-269",
+                  "-121,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-121,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "sky:-122,-269,0",
+                  "sky:-123,-269,0",
+                  "sky:-122,-270,0",
+                  "sky:-123,-270,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-121,-270,0",
+                  "sky:-121,-268,0",
+                  "sky:-120,-269,0",
+                  "-122,-271",
+                  "-124,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "-121,-271"
+                ],
+                "resident": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-122,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-123,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "-124,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "sky:-123,-269,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-270,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-268,0"
+                ],
+                "pending": [],
+                "drawn": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-123,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "-122,-267",
+                  "sky:-121,-268,0"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              },
+              {
+                "frame": 207,
+                "camera": {
+                  "eye": [
+                    -1950.5,
+                    18.551535642000005,
+                    -4301.5
+                  ],
+                  "forward": [
+                    0.9520849688035832,
+                    0.17538407320065993,
+                    0.25054867600094294
+                  ],
+                  "right": [
+                    -0.25449329927964376,
+                    0,
+                    0.9670745372626464
+                  ],
+                  "up": [
+                    -0.1696094714337663,
+                    0.9845000898260728,
+                    -0.0446340714299385
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1950.5,
+                  "z": -4301.5,
+                  "feet": 17.001535642000004,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": 1.313472611823808,
+                "pitch": 0.17629587464428165,
+                "wanted": [
+                  "-122,-269",
+                  "-122,-270",
+                  "-123,-269",
+                  "-121,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-121,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "sky:-122,-269,0",
+                  "sky:-123,-269,0",
+                  "sky:-122,-270,0",
+                  "sky:-123,-270,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-121,-270,0",
+                  "sky:-121,-268,0",
+                  "sky:-120,-269,0",
+                  "-122,-271",
+                  "-124,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "-121,-271"
+                ],
+                "resident": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-122,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-123,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "-124,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "sky:-123,-269,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-270,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-268,0"
+                ],
+                "pending": [],
+                "drawn": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-123,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "-122,-267",
+                  "sky:-121,-268,0"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              }
+            ],
+            "canvas": {
+              "width": 960,
+              "height": 540
+            },
+            "actualCompositionEnvelopes": [
+              {
+                "bounds": [
+                  -0.6456056732992365,
+                  0.8758252442869388,
+                  -0.35997018448315354,
+                  0.7350802387362698
+                ],
+                "behind": 0,
+                "corners": 10104
+              },
+              {
+                "bounds": [
+                  -0.6456056732992365,
+                  0.8758252442869388,
+                  -0.35997018448315354,
+                  0.7350802387362698
+                ],
+                "behind": 0,
+                "corners": 10104
+              },
+              {
+                "bounds": [
+                  -0.6456056732992365,
+                  0.8758252442869388,
+                  -0.35997018448315354,
+                  0.7350802387362698
+                ],
+                "behind": 0,
+                "corners": 10104
+              },
+              {
+                "bounds": [
+                  -0.6456056732992365,
+                  0.8758252442869388,
+                  -0.35997018448315354,
+                  0.7350802387362698
+                ],
+                "behind": 0,
+                "corners": 10104
+              }
+            ],
+            "faults": [],
+            "imageName": "source-exterior-0.png",
+            "imageSha256": "a5b157d7d84967ab6f3609e9cd901f67146b1e36da1548d9e6bf52fa027ba504",
+            "ready": true
+          },
+          {
+            "label": "foreground-clear@-1927,17,-4278/0.41",
+            "seat": [
+              -1927,
+              17,
+              -4278
+            ],
+            "target": [
+              -1931.5,
+              20.87,
+              -4296.5
+            ],
+            "priorFrame": 0,
+            "frame": {
+              "frame": 254,
+              "camera": {
+                "eye": [
+                  -1926.5,
+                  18.551601743000003,
+                  -4277.5
+                ],
+                "forward": [
+                  -0.25275226028886677,
+                  0.1167715442534564,
+                  -0.9604585890976935
+                ],
+                "right": [
+                  0.9670745372626464,
+                  0,
+                  -0.2544932992796438
+                ],
+                "up": [
+                  0.029717575559041053,
+                  0.9931588022328872,
+                  0.11292678712435598
+                ],
+                "aspect": 1.7777777777777777,
+                "tan": 0.7265425280053609
+              },
+              "pose": {
+                "x": -1926.5,
+                "z": -4277.5,
+                "feet": 17.001601743000002,
+                "onGround": true,
+                "creative": false,
+                "seed": 27379
+              },
+              "yaw": -2.8842689386187046,
+              "pitch": 0.11703856082440993,
+              "wanted": [
+                "-121,-268",
+                "-121,-269",
+                "-122,-268",
+                "-120,-268",
+                "-121,-267",
+                "-122,-269",
+                "-120,-269",
+                "-122,-267",
+                "-120,-267",
+                "sky:-121,-268,0",
+                "sky:-121,-267,0",
+                "sky:-120,-268,0",
+                "sky:-120,-267,0",
+                "sky:-122,-268,0",
+                "sky:-121,-269,0",
+                "sky:-122,-267,0",
+                "sky:-120,-269,0",
+                "sky:-122,-269,0",
+                "sky:-121,-270,0",
+                "-121,-270",
+                "-123,-268",
+                "-119,-268",
+                "-121,-266",
+                "-122,-270",
+                "-120,-270"
+              ],
+              "resident": [
+                "-121,-270",
+                "-122,-270",
+                "-121,-269",
+                "-122,-269",
+                "-120,-269",
+                "sky:-121,-270,0",
+                "sky:-121,-269,0",
+                "sky:-122,-269,0",
+                "sky:-120,-269,0",
+                "-122,-268",
+                "-123,-268",
+                "-121,-268",
+                "-122,-267",
+                "sky:-122,-268,0",
+                "sky:-121,-268,0",
+                "-120,-268",
+                "-121,-267",
+                "-120,-267",
+                "-119,-268",
+                "-121,-266",
+                "-120,-270",
+                "sky:-120,-268,0",
+                "sky:-121,-267,0",
+                "sky:-122,-267,0",
+                "sky:-120,-267,0"
+              ],
+              "pending": [],
+              "drawn": [
+                "-121,-270",
+                "-122,-270",
+                "-121,-269",
+                "-122,-269",
+                "-120,-269",
+                "sky:-121,-270,0",
+                "sky:-121,-269,0",
+                "sky:-122,-269,0",
+                "sky:-120,-269,0",
+                "-122,-268",
+                "-123,-268",
+                "-121,-268",
+                "-122,-267",
+                "sky:-121,-268,0",
+                "-120,-268",
+                "-121,-267",
+                "-120,-267",
+                "-120,-270",
+                "sky:-121,-267,0"
+              ],
+              "admittedInstitutionOverlay": {
+                "upperBytes": 0,
+                "hosts": [],
+                "owners": [],
+                "bytes": 0,
+                "reason": "inactive",
+                "opaqueDrawn": [],
+                "drawFaults": []
+              },
+              "transparentDrawn": [],
+              "transparentDrawFaults": [],
+              "normalStockHeightSelection": {
+                "policy": "stock-height-surface-pairs-v1",
+                "baseOwners": [
+                  "-121,-268",
+                  "-121,-269",
+                  "-122,-268",
+                  "-120,-268",
+                  "-121,-267",
+                  "-122,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-120,-267",
+                  "sky:-121,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-267,0",
+                  "sky:-120,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-121,-270,0",
+                  "-121,-270",
+                  "-123,-268",
+                  "-119,-268",
+                  "-121,-266",
+                  "-122,-270",
+                  "-120,-270"
+                ],
+                "pairedExtras": [],
+                "selected": [
+                  "-121,-268",
+                  "-121,-269",
+                  "-122,-268",
+                  "-120,-268",
+                  "-121,-267",
+                  "-122,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-120,-267",
+                  "sky:-121,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-267,0",
+                  "sky:-120,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-121,-270,0",
+                  "-121,-270",
+                  "-123,-268",
+                  "-119,-268",
+                  "-121,-266",
+                  "-122,-270",
+                  "-120,-270"
+                ]
+              },
+              "pack5Drawn": [],
+              "pack5Renderer": {
+                "brickInstancedAnchors": 0,
+                "brickInstancedDrawn": false,
+                "brickInstancedBytes": 0
+              },
+              "graphics": {
+                "lost": false,
+                "shaderReady": true,
+                "faults": []
+              }
+            },
+            "witness": {
+              "ready": true,
+              "reason": "capture-for-review",
+              "expected": [
+                "-120,-269",
+                "-121,-268",
+                "-121,-269",
+                "-121,-270",
+                "-122,-269",
+                "sky:-120,-269,0",
+                "sky:-121,-268,0",
+                "sky:-121,-269,0",
+                "sky:-121,-270,0",
+                "sky:-122,-269,0"
+              ],
+              "offscreen": [],
+              "ineligible": [],
+              "missing": [],
+              "pending": [],
+              "notDrawn": [],
+              "aimError": {
+                "yaw": 0,
+                "pitch": 0.0004216104294813005
+              },
+              "legal": true,
+              "aimed": true,
+              "fresh": true,
+              "healthy": true,
+              "frame": 254
+            },
+            "broadFrames": [
+              {
+                "frame": 225,
+                "camera": {
+                  "eye": [
+                    -1926.5,
+                    18.551601743000003,
+                    -4277.5
+                  ],
+                  "forward": [
+                    -0.25275226028886677,
+                    0.1167715442534564,
+                    -0.9604585890976935
+                  ],
+                  "right": [
+                    0.9670745372626464,
+                    0,
+                    -0.2544932992796438
+                  ],
+                  "up": [
+                    0.029717575559041053,
+                    0.9931588022328872,
+                    0.11292678712435598
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1926.5,
+                  "z": -4277.5,
+                  "feet": 17.001601743000002,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": -2.8842689386187046,
+                "pitch": 0.11703856082440993,
+                "wanted": [
+                  "-121,-268",
+                  "-121,-269",
+                  "-122,-268",
+                  "-120,-268",
+                  "-121,-267",
+                  "-122,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-120,-267",
+                  "sky:-121,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-267,0",
+                  "sky:-120,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-121,-270,0",
+                  "-121,-270",
+                  "-123,-268",
+                  "-119,-268",
+                  "-121,-266",
+                  "-122,-270",
+                  "-120,-270"
+                ],
+                "resident": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-122,-268",
+                  "-123,-268",
+                  "-121,-268",
+                  "-122,-267",
+                  "sky:-122,-268,0",
+                  "sky:-121,-268,0",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267"
+                ],
+                "pending": [
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-267,0",
+                  "-119,-268",
+                  "-121,-266",
+                  "-120,-270"
+                ],
+                "drawn": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-122,-268",
+                  "-123,-268",
+                  "-121,-268",
+                  "-122,-267",
+                  "sky:-121,-268,0",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              },
+              {
+                "frame": 234,
+                "camera": {
+                  "eye": [
+                    -1926.5,
+                    18.551601743000003,
+                    -4277.5
+                  ],
+                  "forward": [
+                    -0.25275226028886677,
+                    0.1167715442534564,
+                    -0.9604585890976935
+                  ],
+                  "right": [
+                    0.9670745372626464,
+                    0,
+                    -0.2544932992796438
+                  ],
+                  "up": [
+                    0.029717575559041053,
+                    0.9931588022328872,
+                    0.11292678712435598
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1926.5,
+                  "z": -4277.5,
+                  "feet": 17.001601743000002,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": -2.8842689386187046,
+                "pitch": 0.11703856082440993,
+                "wanted": [
+                  "-121,-268",
+                  "-121,-269",
+                  "-122,-268",
+                  "-120,-268",
+                  "-121,-267",
+                  "-122,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-120,-267",
+                  "sky:-121,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-267,0",
+                  "sky:-120,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-121,-270,0",
+                  "-121,-270",
+                  "-123,-268",
+                  "-119,-268",
+                  "-121,-266",
+                  "-122,-270",
+                  "-120,-270"
+                ],
+                "resident": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-122,-268",
+                  "-123,-268",
+                  "-121,-268",
+                  "-122,-267",
+                  "sky:-122,-268,0",
+                  "sky:-121,-268,0",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267",
+                  "-119,-268",
+                  "-121,-266",
+                  "-120,-270"
+                ],
+                "pending": [
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-267,0"
+                ],
+                "drawn": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-122,-268",
+                  "-123,-268",
+                  "-121,-268",
+                  "-122,-267",
+                  "sky:-121,-268,0",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267",
+                  "-120,-270"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              },
+              {
+                "frame": 244,
+                "camera": {
+                  "eye": [
+                    -1926.5,
+                    18.551601743000003,
+                    -4277.5
+                  ],
+                  "forward": [
+                    -0.25275226028886677,
+                    0.1167715442534564,
+                    -0.9604585890976935
+                  ],
+                  "right": [
+                    0.9670745372626464,
+                    0,
+                    -0.2544932992796438
+                  ],
+                  "up": [
+                    0.029717575559041053,
+                    0.9931588022328872,
+                    0.11292678712435598
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1926.5,
+                  "z": -4277.5,
+                  "feet": 17.001601743000002,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": -2.8842689386187046,
+                "pitch": 0.11703856082440993,
+                "wanted": [
+                  "-121,-268",
+                  "-121,-269",
+                  "-122,-268",
+                  "-120,-268",
+                  "-121,-267",
+                  "-122,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-120,-267",
+                  "sky:-121,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-267,0",
+                  "sky:-120,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-121,-270,0",
+                  "-121,-270",
+                  "-123,-268",
+                  "-119,-268",
+                  "-121,-266",
+                  "-122,-270",
+                  "-120,-270"
+                ],
+                "resident": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-122,-268",
+                  "-123,-268",
+                  "-121,-268",
+                  "-122,-267",
+                  "sky:-122,-268,0",
+                  "sky:-121,-268,0",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267",
+                  "-119,-268",
+                  "-121,-266",
+                  "-120,-270",
+                  "sky:-120,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-122,-267,0",
+                  "sky:-120,-267,0"
+                ],
+                "pending": [],
+                "drawn": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-122,-268",
+                  "-123,-268",
+                  "-121,-268",
+                  "-122,-267",
+                  "sky:-121,-268,0",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267",
+                  "-120,-270",
+                  "sky:-121,-267,0"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              },
+              {
+                "frame": 254,
+                "camera": {
+                  "eye": [
+                    -1926.5,
+                    18.551601743000003,
+                    -4277.5
+                  ],
+                  "forward": [
+                    -0.25275226028886677,
+                    0.1167715442534564,
+                    -0.9604585890976935
+                  ],
+                  "right": [
+                    0.9670745372626464,
+                    0,
+                    -0.2544932992796438
+                  ],
+                  "up": [
+                    0.029717575559041053,
+                    0.9931588022328872,
+                    0.11292678712435598
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1926.5,
+                  "z": -4277.5,
+                  "feet": 17.001601743000002,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": -2.8842689386187046,
+                "pitch": 0.11703856082440993,
+                "wanted": [
+                  "-121,-268",
+                  "-121,-269",
+                  "-122,-268",
+                  "-120,-268",
+                  "-121,-267",
+                  "-122,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-120,-267",
+                  "sky:-121,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-267,0",
+                  "sky:-120,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-121,-270,0",
+                  "-121,-270",
+                  "-123,-268",
+                  "-119,-268",
+                  "-121,-266",
+                  "-122,-270",
+                  "-120,-270"
+                ],
+                "resident": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-122,-268",
+                  "-123,-268",
+                  "-121,-268",
+                  "-122,-267",
+                  "sky:-122,-268,0",
+                  "sky:-121,-268,0",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267",
+                  "-119,-268",
+                  "-121,-266",
+                  "-120,-270",
+                  "sky:-120,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-122,-267,0",
+                  "sky:-120,-267,0"
+                ],
+                "pending": [],
+                "drawn": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-122,-268",
+                  "-123,-268",
+                  "-121,-268",
+                  "-122,-267",
+                  "sky:-121,-268,0",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267",
+                  "-120,-270",
+                  "sky:-121,-267,0"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              }
+            ],
+            "canvas": {
+              "width": 960,
+              "height": 540
+            },
+            "actualCompositionEnvelopes": [
+              {
+                "bounds": [
+                  -0.7035034928439741,
+                  0.804159870850986,
+                  -0.2740751434200825,
+                  0.8489763718383031
+                ],
+                "behind": 0,
+                "corners": 10104
+              },
+              {
+                "bounds": [
+                  -0.7035034928439741,
+                  0.804159870850986,
+                  -0.2740751434200825,
+                  0.8489763718383031
+                ],
+                "behind": 0,
+                "corners": 10104
+              },
+              {
+                "bounds": [
+                  -0.7035034928439741,
+                  0.804159870850986,
+                  -0.2740751434200825,
+                  0.8489763718383031
+                ],
+                "behind": 0,
+                "corners": 10104
+              },
+              {
+                "bounds": [
+                  -0.7035034928439741,
+                  0.804159870850986,
+                  -0.2740751434200825,
+                  0.8489763718383031
+                ],
+                "behind": 0,
+                "corners": 10104
+              }
+            ],
+            "faults": [],
+            "imageName": "source-exterior-1.png",
+            "imageSha256": "da1ae88d1d41ba2791ea228007cf57f623e1438db0ac914d5c67831dd9af038d",
+            "ready": true
+          }
+        ]
+      },
+      "imageReviewPending": true,
+      "wallSeconds": 2.971
+    },
+    "sha256": "3ebbf6fa20e474d9ff99658b6de9add610288232aaecd674ff680b58b8e810e4"
+  },
+  "recordsVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:27379:-3:-6:guildhall:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-assembly",
+      "restored": false,
+      "actor": {
+        "id": "mob-l4j-1",
+        "position": [
+          -1933.4125665390272,
+          19,
+          -4299.4990775828755
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-3_-6_guild-assembly",
+      "label": "Guild Assembly",
+      "sourceRevision": 0,
+      "point": [
+        -1934,
+        19,
+        -4300
+      ]
+    },
+    "pose": {
+      "x": -1933.5,
+      "z": -4299.5,
+      "feet": 19.001601743,
+      "yaw": 0,
+      "seed": 27379,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "started": 1,
+  "shortWalk": {
+    "completed": [
+      {
+        "point": [
+          -1931.5,
+          19,
+          -4287.5
+        ],
+        "reached": {
+          "x": -1931.5,
+          "z": -4287.512762836864,
+          "feet": 19.001800634000002,
+          "yaw": 0,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "councilVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:27379:-3:-6:guildhall:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-ledger",
+      "restored": false,
+      "actor": {
+        "id": "mob-l4j-1",
+        "position": [
+          -1931.5000000000002,
+          19,
+          -4287.593339467371
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-3_-6_guild-ledger",
+      "label": "Guild Ledger",
+      "sourceRevision": 0,
+      "point": [
+        -1932,
+        19,
+        -4288
+      ]
+    },
+    "pose": {
+      "x": -1931.5,
+      "z": -4287.507594805299,
+      "feet": 19.001800634000002,
+      "yaw": 0,
+      "seed": 27379,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "interior": {
+    "target": [
+      -1924,
+      19,
+      -4293
+    ],
+    "witness": {
+      "frame": 1994,
+      "consecutive": 4,
+      "pose": {
+        "x": -1931.5,
+        "z": -4290.5,
+        "feet": 19.001667550000004,
+        "yaw": 1.8157749899217608,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "-121,-270",
+        "sky:-121,-270,0",
+        "-121,-269",
+        "sky:-121,-269,0",
+        "-122,-269",
+        "sky:-122,-269,0",
+        "-120,-269",
+        "sky:-120,-269,0",
+        "-121,-268",
+        "sky:-121,-268,0"
+      ],
+      "drawn": [
+        "-121,-270",
+        "-122,-270",
+        "-121,-269",
+        "-122,-269",
+        "-120,-269",
+        "sky:-121,-270,0",
+        "sky:-121,-269,0",
+        "sky:-122,-269,0",
+        "sky:-120,-269,0",
+        "-121,-268",
+        "sky:-121,-268,0",
+        "-120,-268",
+        "-121,-267",
+        "-120,-270",
+        "-121,-271",
+        "-119,-269"
+      ],
+      "faults": []
+    },
+    "sha256": "56285297cefc55025cbf3b1c4c284c1b4c9f571ffcf8c8c285ecad7b7ecfd117"
+  },
+  "returnVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:27379:-3:-6:guildhall:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-assembly",
+      "restored": false,
+      "actor": {
+        "id": "mob-l4j-1",
+        "position": [
+          -1933.4125665390998,
+          19,
+          -4299.4990775828965
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-3_-6_guild-assembly",
+      "label": "Guild Assembly",
+      "sourceRevision": 0,
+      "point": [
+        -1934,
+        19,
+        -4300
+      ]
+    },
+    "pose": {
+      "x": -1933.5,
+      "z": -4299.5,
+      "feet": 18.999990005400825,
+      "yaw": 0,
+      "seed": 27379,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "journalSha256": "ea1155da37af46e602ad9e2d87a1a4c599fafab7040feb56ed2ff8d3db83917f",
+  "journalReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:accept",
+        "attemptId": "discovery:quest:guild-ledger-27379--3--6",
+        "expectedRevision": 0,
+        "sourceRevision": "0",
+        "evidence": "{\"id\":\"civ_-3_-6_guild-assembly\",\"label\":\"Guild Assembly\",\"sourceRevision\":0,\"point\":[-1934,19,-4300]}"
+      },
+      "claim": "discovery:quest:guild-ledger-27379--3--6",
+      "outcome": "{\"lesson\":\"discovery:quest:guild-ledger-27379--3--6\",\"visit\":{\"id\":\"civ_-3_-6_guild-assembly\",\"label\":\"Guild Assembly\",\"sourceRevision\":0,\"point\":[-1934,19,-4300]},\"source\":\"adventure:quest:accept\"}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:civic:register",
+        "attemptId": "civ_-3_-6_guild-ledger",
+        "expectedRevision": 1,
+        "sourceRevision": "1",
+        "evidence": "{\"id\":\"civ_-3_-6_guild-ledger\",\"label\":\"Guild Ledger\",\"sourceRevision\":1,\"point\":[-1932,19,-4288]}"
+      },
+      "claim": "civ_-3_-6_guild-ledger",
+      "outcome": "{\"lesson\":\"discovery:quest:guild-ledger-27379--3--6\",\"visit\":{\"id\":\"civ_-3_-6_guild-ledger\",\"label\":\"Guild Ledger\",\"sourceRevision\":1,\"point\":[-1932,19,-4288]},\"source\":\"adventure:civic:register\"}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:complete",
+        "attemptId": "discovery:quest:guild-ledger-27379--3--6:complete",
+        "expectedRevision": 2,
+        "sourceRevision": "2",
+        "evidence": "{\"id\":\"civ_-3_-6_guild-assembly\",\"label\":\"Guild Assembly\",\"sourceRevision\":2,\"point\":[-1934,19,-4300]}"
+      },
+      "claim": "discovery:quest:guild-ledger-27379--3--6:complete",
+      "outcome": "{\"lesson\":\"discovery:quest:guild-ledger-27379--3--6\",\"visit\":{\"id\":\"civ_-3_-6_guild-assembly\",\"label\":\"Guild Assembly\",\"sourceRevision\":2,\"point\":[-1934,19,-4300]},\"source\":\"adventure:quest:complete\"}"
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "receipt": {
+      "placementSha256": "73808240c898dbf760122855bc5a63fbf8e4bf98a0acf43eb6ad4ef0bdbb3767",
+      "pavedStageSha256": "50073a1cec7a6a3e511b504a830ec0d4849b0e5ef8fb83dbf1b456c921801426",
+      "plots": [
+        {
+          "canonicalId": "r4:guildhall:mountain:small:01",
+          "sourceVersion": "1601703cdffc514da44572bfd8bcc325c6009642eaad47aeb6825010a6878e41",
+          "origin": [
+            -1947,
+            18,
+            -4310
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -1934,
+          20,
+          -4307
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1930,
+          20,
+          -4307
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1944,
+          20,
+          -4296
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1920,
+          20,
+          -4296
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1933,
+          20,
+          -4285
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1941,
+          19,
+          -4294
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1933,
+          19,
+          -4298
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1924,
+          19,
+          -4297
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1924,
+          19,
+          -4293
+        ],
+        "numericId": 61,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "4189eb1629e9643427ad0ff070d793760f8f6e81ec37439f9780a7debadc1b45",
+      "profile": "b22f1fb88100fdb4f341b104c948e1da9d4ac1937721091d9664c8420dc87ff0",
+      "pack2": "9915959d8dc9609d60a0e4ed9e38ffe443cbcc804539379df48303e14fa59738",
+      "manual14": "bed0eba5c043aeb47733cab76af554b54500716567f724daee44ddf4c36b3b4e",
+      "pack5": "d846823345f74d5a3f925087822f232b50a5aac7b3853fa2841a612c4bf93e51",
+      "pack3": "1abc68b07d2d24598807f81e7f69160a52bf9c47a23e9defd3da546ff626a2f5"
+    }
+  },
+  "workdaySha256": "d4450ed500477f81d9ecc9b40c379b3de7a690f124a396a24bb2d0bb89124b3c",
+  "movement": {
+    "shift": 1,
+    "waypoint": 13,
+    "wait": 0.19999999999999998,
+    "position": [
+      -1933.4125665390998,
+      19,
+      -4299.4990775828965
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldWorkdaySha256": "d4450ed500477f81d9ecc9b40c379b3de7a690f124a396a24bb2d0bb89124b3c",
+  "cold": {
+    "receipt": {
+      "placementSha256": "73808240c898dbf760122855bc5a63fbf8e4bf98a0acf43eb6ad4ef0bdbb3767",
+      "pavedStageSha256": "50073a1cec7a6a3e511b504a830ec0d4849b0e5ef8fb83dbf1b456c921801426",
+      "plots": [
+        {
+          "canonicalId": "r4:guildhall:mountain:small:01",
+          "sourceVersion": "1601703cdffc514da44572bfd8bcc325c6009642eaad47aeb6825010a6878e41",
+          "origin": [
+            -1947,
+            18,
+            -4310
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -1934,
+          20,
+          -4307
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1930,
+          20,
+          -4307
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          -1944,
+          20,
+          -4296
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          -1920,
+          20,
+          -4296
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          -1933,
+          20,
+          -4285
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1941,
+          19,
+          -4294
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1933,
+          19,
+          -4298
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1924,
+          19,
+          -4297
+        ],
+        "numericId": 61,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1924,
+          19,
+          -4293
+        ],
+        "numericId": 61,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "4189eb1629e9643427ad0ff070d793760f8f6e81ec37439f9780a7debadc1b45",
+      "profile": "b22f1fb88100fdb4f341b104c948e1da9d4ac1937721091d9664c8420dc87ff0",
+      "pack2": "9915959d8dc9609d60a0e4ed9e38ffe443cbcc804539379df48303e14fa59738",
+      "manual14": "bed0eba5c043aeb47733cab76af554b54500716567f724daee44ddf4c36b3b4e",
+      "pack5": "d846823345f74d5a3f925087822f232b50a5aac7b3853fa2841a612c4bf93e51",
+      "pack3": "1abc68b07d2d24598807f81e7f69160a52bf9c47a23e9defd3da546ff626a2f5"
+    }
+  },
+  "coldJournalSha256": "ea1155da37af46e602ad9e2d87a1a4c599fafab7040feb56ed2ff8d3db83917f",
+  "coldExterior": {
+    "target": [
+      -1932,
+      21.87,
+      -4307
+    ],
+    "witness": {
+      "frame": 130,
+      "consecutive": 4,
+      "pose": {
+        "x": -1931.5,
+        "z": -4324.5,
+        "feet": 18.001535642,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "-121,-270",
+        "sky:-121,-270,0",
+        "-121,-269",
+        "sky:-121,-269,0",
+        "-122,-269",
+        "sky:-122,-269,0",
+        "-120,-269",
+        "sky:-120,-269,0"
+      ],
+      "drawn": [
+        "-121,-271",
+        "-122,-271",
+        "-120,-271",
+        "-121,-270",
+        "-122,-270",
+        "-120,-270",
+        "-121,-269",
+        "-122,-269",
+        "-120,-269",
+        "sky:-121,-270,0",
+        "sky:-121,-269,0",
+        "sky:-122,-269,0",
+        "sky:-120,-269,0"
+      ],
+      "faults": []
+    },
+    "sha256": "7b98175d35476106d357f64386850eb67219295fe3b15989c84586a4383dddc6"
+  },
+  "coldClerk": {
+    "clerk": {
+      "id": "civ:surface-v1:27379:-3:-6:guildhall:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-assembly",
+      "restored": true,
+      "actor": {
+        "id": "mob-l4j-2",
+        "position": [
+          -1933.4125665390998,
+          19,
+          -4299.4990775828965
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_-3_-6_guild-assembly",
+      "label": "Guild Assembly",
+      "sourceRevision": 0,
+      "point": [
+        -1934,
+        19,
+        -4300
+      ]
+    },
+    "pose": {
+      "x": -1933.5,
+      "z": -4299.5,
+      "feet": 19.001535642,
+      "yaw": 0,
+      "seed": 27379,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "clerkView": {
+    "target": [
+      -1934,
+      19,
+      -4300
+    ],
+    "witness": {
+      "frame": 162,
+      "consecutive": 4,
+      "pose": {
+        "x": -1931.5,
+        "z": -4296.5,
+        "feet": 19.001535642,
+        "yaw": -2.5535900500422257,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "-121,-270",
+        "sky:-121,-270,0",
+        "-121,-269",
+        "sky:-121,-269,0",
+        "-122,-269",
+        "sky:-122,-269,0",
+        "-120,-269",
+        "sky:-120,-269,0",
+        "-121,-268",
+        "sky:-121,-268,0"
+      ],
+      "drawn": [
+        "-121,-271",
+        "-122,-271",
+        "-120,-271",
+        "-121,-270",
+        "-122,-270",
+        "-120,-270",
+        "-121,-269",
+        "-122,-269",
+        "-120,-269",
+        "sky:-121,-270,0",
+        "sky:-121,-269,0",
+        "sky:-122,-269,0",
+        "sky:-120,-269,0",
+        "-121,-268",
+        "-122,-268",
+        "-123,-269",
+        "-123,-270",
+        "sky:-121,-268,0"
+      ],
+      "faults": []
+    },
+    "sha256": "bcd26f7da468d6fc5ac72ed90c230b09b26d2c573f692828911a9badc4a38d4d"
+  },
+  "graphics": {
+    "glError": 0,
+    "contextLost": false
+  },
+  "strictCold": {
+    "receipt": {
+      "schema": "mythwrought.shop-warm-exterior-candidate.v1",
+      "scope": {
+        "site": "civ:surface-v1:27379:-3:-6",
+        "seed": 27379,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r4:guildhall:mountain:small:01",
+        "sourceVersion": "1601703cdffc514da44572bfd8bcc325c6009642eaad47aeb6825010a6878e41",
+        "origin": [
+          -1947,
+          18,
+          -4310
+        ],
+        "turns": 0
+      },
+      "manifestSha256": "f0d4a7685a571a695b57087b0314ea8cd3fa6927301f1c07247b5dd9199a60fc",
+      "installed": true,
+      "verified": false,
+      "jobReady": false,
+      "admitted": false,
+      "candidateOnly": true,
+      "visualOnly": true,
+      "engine": {
+        "seed": 27379,
+        "generator": "mythwrought-world-ascension-v120",
+        "saveLease": true,
+        "online": true
+      },
+      "offlineRecoveryVerified": false,
+      "workdayReplayed": false,
+      "saveInvoked": false,
+      "tradeInvoked": false,
+      "visualUnion": {
+        "ok": true,
+        "reason": "all-source-owners-reviewed",
+        "owners": [
+          "-120,-269",
+          "-121,-268",
+          "-121,-269",
+          "-121,-270",
+          "-122,-269",
+          "sky:-120,-269,0",
+          "sky:-121,-268,0",
+          "sky:-121,-269,0",
+          "sky:-121,-270,0",
+          "sky:-122,-269,0"
+        ],
+        "covered": [
+          "-120,-269",
+          "-121,-268",
+          "-121,-269",
+          "-121,-270",
+          "-122,-269",
+          "sky:-120,-269,0",
+          "sky:-121,-268,0",
+          "sky:-121,-269,0",
+          "sky:-121,-270,0",
+          "sky:-122,-269,0"
+        ],
+        "uncovered": [],
+        "views": [
+          {
+            "label": "foreground-clear@-1951,17,-4302/0.58",
+            "seat": [
+              -1951,
+              17,
+              -4302
+            ],
+            "target": [
+              -1931.5,
+              22.06,
+              -4296.5
+            ],
+            "reason": "view-ready",
+            "expected": [
+              "-120,-269",
+              "-121,-268",
+              "-121,-269",
+              "-121,-270",
+              "-122,-269",
+              "sky:-120,-269,0",
+              "sky:-121,-268,0",
+              "sky:-121,-269,0",
+              "sky:-121,-270,0",
+              "sky:-122,-269,0"
+            ],
+            "ineligible": [],
+            "offscreen": [],
+            "frame": 209
+          },
+          {
+            "label": "foreground-clear@-1927,17,-4278/0.41",
+            "seat": [
+              -1927,
+              17,
+              -4278
+            ],
+            "target": [
+              -1931.5,
+              20.87,
+              -4296.5
+            ],
+            "reason": "view-ready",
+            "expected": [
+              "-120,-269",
+              "-121,-268",
+              "-121,-269",
+              "-121,-270",
+              "-122,-269",
+              "sky:-120,-269,0",
+              "sky:-121,-268,0",
+              "sky:-121,-269,0",
+              "sky:-121,-270,0",
+              "sky:-122,-269,0"
+            ],
+            "ineligible": [],
+            "offscreen": [],
+            "frame": 251
+          }
+        ],
+        "captured": [
+          {
+            "label": "foreground-clear@-1951,17,-4302/0.58",
+            "seat": [
+              -1951,
+              17,
+              -4302
+            ],
+            "target": [
+              -1931.5,
+              22.06,
+              -4296.5
+            ],
+            "priorFrame": 0,
+            "frame": {
+              "frame": 209,
+              "camera": {
+                "eye": [
+                  -1950.5,
+                  18.551535642,
+                  -4301.5
+                ],
+                "forward": [
+                  0.9520849688035832,
+                  0.17538407320065993,
+                  0.25054867600094294
+                ],
+                "right": [
+                  -0.25449329927964376,
+                  0,
+                  0.9670745372626464
+                ],
+                "up": [
+                  -0.1696094714337663,
+                  0.9845000898260728,
+                  -0.0446340714299385
+                ],
+                "aspect": 1.7777777777777777,
+                "tan": 0.7265425280053609
+              },
+              "pose": {
+                "x": -1950.5,
+                "z": -4301.5,
+                "feet": 17.001535642,
+                "onGround": true,
+                "creative": false,
+                "seed": 27379
+              },
+              "yaw": 1.313472611823808,
+              "pitch": 0.17629587464428165,
+              "wanted": [
+                "-122,-269",
+                "-122,-270",
+                "-123,-269",
+                "-121,-269",
+                "-122,-268",
+                "-123,-270",
+                "-121,-270",
+                "-123,-268",
+                "-121,-268",
+                "sky:-122,-269,0",
+                "sky:-123,-269,0",
+                "sky:-122,-270,0",
+                "sky:-123,-270,0",
+                "sky:-122,-268,0",
+                "sky:-123,-268,0",
+                "sky:-121,-269,0",
+                "sky:-121,-270,0",
+                "sky:-121,-268,0",
+                "sky:-120,-269,0",
+                "-122,-271",
+                "-124,-269",
+                "-120,-269",
+                "-122,-267",
+                "-123,-271",
+                "-121,-271"
+              ],
+              "resident": [
+                "-121,-271",
+                "-122,-271",
+                "-121,-270",
+                "-122,-270",
+                "-121,-269",
+                "-122,-269",
+                "-120,-269",
+                "sky:-121,-270,0",
+                "sky:-122,-270,0",
+                "sky:-121,-269,0",
+                "sky:-122,-269,0",
+                "sky:-120,-269,0",
+                "-121,-268",
+                "-122,-268",
+                "-123,-269",
+                "-123,-270",
+                "sky:-121,-268,0",
+                "sky:-122,-268,0",
+                "-123,-268",
+                "-124,-269",
+                "-122,-267",
+                "-123,-271",
+                "sky:-123,-269,0",
+                "sky:-123,-270,0",
+                "sky:-123,-268,0"
+              ],
+              "pending": [],
+              "drawn": [
+                "-121,-271",
+                "-122,-271",
+                "-121,-270",
+                "-122,-270",
+                "-121,-269",
+                "-122,-269",
+                "-120,-269",
+                "sky:-121,-270,0",
+                "sky:-121,-269,0",
+                "sky:-122,-269,0",
+                "sky:-120,-269,0",
+                "-121,-268",
+                "-122,-268",
+                "-123,-269",
+                "-123,-270",
+                "sky:-121,-268,0",
+                "-123,-268",
+                "-122,-267"
+              ],
+              "admittedInstitutionOverlay": {
+                "upperBytes": 0,
+                "hosts": [],
+                "owners": [],
+                "bytes": 0,
+                "reason": "inactive",
+                "opaqueDrawn": [],
+                "drawFaults": []
+              },
+              "transparentDrawn": [],
+              "transparentDrawFaults": [],
+              "normalStockHeightSelection": {
+                "policy": "stock-height-surface-pairs-v1",
+                "baseOwners": [
+                  "-122,-269",
+                  "-122,-270",
+                  "-123,-269",
+                  "-121,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-121,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "sky:-122,-269,0",
+                  "sky:-123,-269,0",
+                  "sky:-122,-270,0",
+                  "sky:-123,-270,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-121,-270,0",
+                  "sky:-121,-268,0",
+                  "sky:-120,-269,0",
+                  "-122,-271",
+                  "-124,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "-121,-271"
+                ],
+                "pairedExtras": [],
+                "selected": [
+                  "-122,-269",
+                  "-122,-270",
+                  "-123,-269",
+                  "-121,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-121,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "sky:-122,-269,0",
+                  "sky:-123,-269,0",
+                  "sky:-122,-270,0",
+                  "sky:-123,-270,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-121,-270,0",
+                  "sky:-121,-268,0",
+                  "sky:-120,-269,0",
+                  "-122,-271",
+                  "-124,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "-121,-271"
+                ]
+              },
+              "pack5Drawn": [],
+              "pack5Renderer": {
+                "brickInstancedAnchors": 0,
+                "brickInstancedDrawn": false,
+                "brickInstancedBytes": 0
+              },
+              "graphics": {
+                "lost": false,
+                "shaderReady": true,
+                "faults": []
+              }
+            },
+            "witness": {
+              "ready": true,
+              "reason": "capture-for-review",
+              "expected": [
+                "-120,-269",
+                "-121,-268",
+                "-121,-269",
+                "-121,-270",
+                "-122,-269",
+                "sky:-120,-269,0",
+                "sky:-121,-268,0",
+                "sky:-121,-269,0",
+                "sky:-121,-270,0",
+                "sky:-122,-269,0"
+              ],
+              "offscreen": [],
+              "ineligible": [],
+              "missing": [],
+              "pending": [],
+              "notDrawn": [],
+              "aimError": {
+                "yaw": 0,
+                "pitch": 0.0004175414170989322
+              },
+              "legal": true,
+              "aimed": true,
+              "fresh": true,
+              "healthy": true,
+              "frame": 209
+            },
+            "broadFrames": [
+              {
+                "frame": 180,
+                "camera": {
+                  "eye": [
+                    -1950.5,
+                    18.551535642,
+                    -4301.5
+                  ],
+                  "forward": [
+                    0.9520849688035832,
+                    0.17538407320065993,
+                    0.25054867600094294
+                  ],
+                  "right": [
+                    -0.25449329927964376,
+                    0,
+                    0.9670745372626464
+                  ],
+                  "up": [
+                    -0.1696094714337663,
+                    0.9845000898260728,
+                    -0.0446340714299385
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1950.5,
+                  "z": -4301.5,
+                  "feet": 17.001535642,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": 1.313472611823808,
+                "pitch": 0.17629587464428165,
+                "wanted": [
+                  "-122,-269",
+                  "-122,-270",
+                  "-123,-269",
+                  "-121,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-121,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "sky:-122,-269,0",
+                  "sky:-123,-269,0",
+                  "sky:-122,-270,0",
+                  "sky:-123,-270,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-121,-270,0",
+                  "sky:-121,-268,0",
+                  "sky:-120,-269,0",
+                  "-122,-271",
+                  "-124,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "-121,-271"
+                ],
+                "resident": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-122,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "-123,-269",
+                  "-123,-270",
+                  "sky:-121,-268,0",
+                  "sky:-122,-268,0",
+                  "-123,-268",
+                  "-124,-269",
+                  "-122,-267"
+                ],
+                "pending": [
+                  "sky:-123,-269,0",
+                  "sky:-123,-270,0",
+                  "sky:-123,-268,0",
+                  "-123,-271"
+                ],
+                "drawn": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "-123,-269",
+                  "-123,-270",
+                  "sky:-121,-268,0",
+                  "-123,-268",
+                  "-122,-267"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              },
+              {
+                "frame": 188,
+                "camera": {
+                  "eye": [
+                    -1950.5,
+                    18.551535642,
+                    -4301.5
+                  ],
+                  "forward": [
+                    0.9520849688035832,
+                    0.17538407320065993,
+                    0.25054867600094294
+                  ],
+                  "right": [
+                    -0.25449329927964376,
+                    0,
+                    0.9670745372626464
+                  ],
+                  "up": [
+                    -0.1696094714337663,
+                    0.9845000898260728,
+                    -0.0446340714299385
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1950.5,
+                  "z": -4301.5,
+                  "feet": 17.001535642,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": 1.313472611823808,
+                "pitch": 0.17629587464428165,
+                "wanted": [
+                  "-122,-269",
+                  "-122,-270",
+                  "-123,-269",
+                  "-121,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-121,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "sky:-122,-269,0",
+                  "sky:-123,-269,0",
+                  "sky:-122,-270,0",
+                  "sky:-123,-270,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-121,-270,0",
+                  "sky:-121,-268,0",
+                  "sky:-120,-269,0",
+                  "-122,-271",
+                  "-124,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "-121,-271"
+                ],
+                "resident": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-122,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "-123,-269",
+                  "-123,-270",
+                  "sky:-121,-268,0",
+                  "sky:-122,-268,0",
+                  "-123,-268",
+                  "-124,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "sky:-123,-269,0",
+                  "sky:-123,-270,0",
+                  "sky:-123,-268,0"
+                ],
+                "pending": [],
+                "drawn": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "-123,-269",
+                  "-123,-270",
+                  "sky:-121,-268,0",
+                  "-123,-268",
+                  "-122,-267"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              },
+              {
+                "frame": 198,
+                "camera": {
+                  "eye": [
+                    -1950.5,
+                    18.551535642,
+                    -4301.5
+                  ],
+                  "forward": [
+                    0.9520849688035832,
+                    0.17538407320065993,
+                    0.25054867600094294
+                  ],
+                  "right": [
+                    -0.25449329927964376,
+                    0,
+                    0.9670745372626464
+                  ],
+                  "up": [
+                    -0.1696094714337663,
+                    0.9845000898260728,
+                    -0.0446340714299385
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1950.5,
+                  "z": -4301.5,
+                  "feet": 17.001535642,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": 1.313472611823808,
+                "pitch": 0.17629587464428165,
+                "wanted": [
+                  "-122,-269",
+                  "-122,-270",
+                  "-123,-269",
+                  "-121,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-121,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "sky:-122,-269,0",
+                  "sky:-123,-269,0",
+                  "sky:-122,-270,0",
+                  "sky:-123,-270,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-121,-270,0",
+                  "sky:-121,-268,0",
+                  "sky:-120,-269,0",
+                  "-122,-271",
+                  "-124,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "-121,-271"
+                ],
+                "resident": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-122,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "-123,-269",
+                  "-123,-270",
+                  "sky:-121,-268,0",
+                  "sky:-122,-268,0",
+                  "-123,-268",
+                  "-124,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "sky:-123,-269,0",
+                  "sky:-123,-270,0",
+                  "sky:-123,-268,0"
+                ],
+                "pending": [],
+                "drawn": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "-123,-269",
+                  "-123,-270",
+                  "sky:-121,-268,0",
+                  "-123,-268",
+                  "-122,-267"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              },
+              {
+                "frame": 209,
+                "camera": {
+                  "eye": [
+                    -1950.5,
+                    18.551535642,
+                    -4301.5
+                  ],
+                  "forward": [
+                    0.9520849688035832,
+                    0.17538407320065993,
+                    0.25054867600094294
+                  ],
+                  "right": [
+                    -0.25449329927964376,
+                    0,
+                    0.9670745372626464
+                  ],
+                  "up": [
+                    -0.1696094714337663,
+                    0.9845000898260728,
+                    -0.0446340714299385
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1950.5,
+                  "z": -4301.5,
+                  "feet": 17.001535642,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": 1.313472611823808,
+                "pitch": 0.17629587464428165,
+                "wanted": [
+                  "-122,-269",
+                  "-122,-270",
+                  "-123,-269",
+                  "-121,-269",
+                  "-122,-268",
+                  "-123,-270",
+                  "-121,-270",
+                  "-123,-268",
+                  "-121,-268",
+                  "sky:-122,-269,0",
+                  "sky:-123,-269,0",
+                  "sky:-122,-270,0",
+                  "sky:-123,-270,0",
+                  "sky:-122,-268,0",
+                  "sky:-123,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-121,-270,0",
+                  "sky:-121,-268,0",
+                  "sky:-120,-269,0",
+                  "-122,-271",
+                  "-124,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "-121,-271"
+                ],
+                "resident": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-122,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "-123,-269",
+                  "-123,-270",
+                  "sky:-121,-268,0",
+                  "sky:-122,-268,0",
+                  "-123,-268",
+                  "-124,-269",
+                  "-122,-267",
+                  "-123,-271",
+                  "sky:-123,-269,0",
+                  "sky:-123,-270,0",
+                  "sky:-123,-268,0"
+                ],
+                "pending": [],
+                "drawn": [
+                  "-121,-271",
+                  "-122,-271",
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "-123,-269",
+                  "-123,-270",
+                  "sky:-121,-268,0",
+                  "-123,-268",
+                  "-122,-267"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-122,-269",
+                    "-122,-270",
+                    "-123,-269",
+                    "-121,-269",
+                    "-122,-268",
+                    "-123,-270",
+                    "-121,-270",
+                    "-123,-268",
+                    "-121,-268",
+                    "sky:-122,-269,0",
+                    "sky:-123,-269,0",
+                    "sky:-122,-270,0",
+                    "sky:-123,-270,0",
+                    "sky:-122,-268,0",
+                    "sky:-123,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-121,-270,0",
+                    "sky:-121,-268,0",
+                    "sky:-120,-269,0",
+                    "-122,-271",
+                    "-124,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-123,-271",
+                    "-121,-271"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              }
+            ],
+            "canvas": {
+              "width": 960,
+              "height": 540
+            },
+            "actualCompositionEnvelopes": [
+              {
+                "bounds": [
+                  -0.6456056732992363,
+                  0.8758252442869386,
+                  -0.35997018448315277,
+                  0.7350802387362703
+                ],
+                "behind": 0,
+                "corners": 10104
+              },
+              {
+                "bounds": [
+                  -0.6456056732992363,
+                  0.8758252442869386,
+                  -0.35997018448315277,
+                  0.7350802387362703
+                ],
+                "behind": 0,
+                "corners": 10104
+              },
+              {
+                "bounds": [
+                  -0.6456056732992363,
+                  0.8758252442869386,
+                  -0.35997018448315277,
+                  0.7350802387362703
+                ],
+                "behind": 0,
+                "corners": 10104
+              },
+              {
+                "bounds": [
+                  -0.6456056732992363,
+                  0.8758252442869386,
+                  -0.35997018448315277,
+                  0.7350802387362703
+                ],
+                "behind": 0,
+                "corners": 10104
+              }
+            ],
+            "faults": [],
+            "imageName": "source-exterior-0.png",
+            "imageSha256": "2ceaa733f5ff1d268424b065868c65628908952437eec3879777263366a11cde",
+            "ready": true
+          },
+          {
+            "label": "foreground-clear@-1927,17,-4278/0.41",
+            "seat": [
+              -1927,
+              17,
+              -4278
+            ],
+            "target": [
+              -1931.5,
+              20.87,
+              -4296.5
+            ],
+            "priorFrame": 0,
+            "frame": {
+              "frame": 251,
+              "camera": {
+                "eye": [
+                  -1926.5,
+                  18.551601743000003,
+                  -4277.5
+                ],
+                "forward": [
+                  -0.25275226028886677,
+                  0.1167715442534564,
+                  -0.9604585890976935
+                ],
+                "right": [
+                  0.9670745372626464,
+                  0,
+                  -0.2544932992796438
+                ],
+                "up": [
+                  0.029717575559041053,
+                  0.9931588022328872,
+                  0.11292678712435598
+                ],
+                "aspect": 1.7777777777777777,
+                "tan": 0.7265425280053609
+              },
+              "pose": {
+                "x": -1926.5,
+                "z": -4277.5,
+                "feet": 17.001601743000002,
+                "onGround": true,
+                "creative": false,
+                "seed": 27379
+              },
+              "yaw": -2.8842689386187046,
+              "pitch": 0.11703856082440993,
+              "wanted": [
+                "-121,-268",
+                "-121,-269",
+                "-122,-268",
+                "-120,-268",
+                "-121,-267",
+                "-122,-269",
+                "-120,-269",
+                "-122,-267",
+                "-120,-267",
+                "sky:-121,-268,0",
+                "sky:-121,-267,0",
+                "sky:-120,-268,0",
+                "sky:-120,-267,0",
+                "sky:-122,-268,0",
+                "sky:-121,-269,0",
+                "sky:-122,-267,0",
+                "sky:-120,-269,0",
+                "sky:-122,-269,0",
+                "sky:-121,-270,0",
+                "-121,-270",
+                "-123,-268",
+                "-119,-268",
+                "-121,-266",
+                "-122,-270",
+                "-120,-270"
+              ],
+              "resident": [
+                "-121,-270",
+                "-122,-270",
+                "-121,-269",
+                "-122,-269",
+                "-120,-269",
+                "sky:-121,-270,0",
+                "sky:-121,-269,0",
+                "sky:-122,-269,0",
+                "sky:-120,-269,0",
+                "-121,-268",
+                "-122,-268",
+                "sky:-121,-268,0",
+                "sky:-122,-268,0",
+                "-123,-268",
+                "-122,-267",
+                "-120,-268",
+                "-121,-267",
+                "-120,-267",
+                "-119,-268",
+                "-121,-266",
+                "-120,-270",
+                "sky:-120,-268,0",
+                "sky:-121,-267,0",
+                "sky:-122,-267,0",
+                "sky:-120,-267,0"
+              ],
+              "pending": [],
+              "drawn": [
+                "-121,-270",
+                "-122,-270",
+                "-121,-269",
+                "-122,-269",
+                "-120,-269",
+                "sky:-121,-270,0",
+                "sky:-121,-269,0",
+                "sky:-122,-269,0",
+                "sky:-120,-269,0",
+                "-121,-268",
+                "-122,-268",
+                "sky:-121,-268,0",
+                "-123,-268",
+                "-122,-267",
+                "-120,-268",
+                "-121,-267",
+                "-120,-267",
+                "-120,-270",
+                "sky:-121,-267,0"
+              ],
+              "admittedInstitutionOverlay": {
+                "upperBytes": 0,
+                "hosts": [],
+                "owners": [],
+                "bytes": 0,
+                "reason": "inactive",
+                "opaqueDrawn": [],
+                "drawFaults": []
+              },
+              "transparentDrawn": [],
+              "transparentDrawFaults": [],
+              "normalStockHeightSelection": {
+                "policy": "stock-height-surface-pairs-v1",
+                "baseOwners": [
+                  "-121,-268",
+                  "-121,-269",
+                  "-122,-268",
+                  "-120,-268",
+                  "-121,-267",
+                  "-122,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-120,-267",
+                  "sky:-121,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-267,0",
+                  "sky:-120,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-121,-270,0",
+                  "-121,-270",
+                  "-123,-268",
+                  "-119,-268",
+                  "-121,-266",
+                  "-122,-270",
+                  "-120,-270"
+                ],
+                "pairedExtras": [],
+                "selected": [
+                  "-121,-268",
+                  "-121,-269",
+                  "-122,-268",
+                  "-120,-268",
+                  "-121,-267",
+                  "-122,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-120,-267",
+                  "sky:-121,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-267,0",
+                  "sky:-120,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-121,-270,0",
+                  "-121,-270",
+                  "-123,-268",
+                  "-119,-268",
+                  "-121,-266",
+                  "-122,-270",
+                  "-120,-270"
+                ]
+              },
+              "pack5Drawn": [],
+              "pack5Renderer": {
+                "brickInstancedAnchors": 0,
+                "brickInstancedDrawn": false,
+                "brickInstancedBytes": 0
+              },
+              "graphics": {
+                "lost": false,
+                "shaderReady": true,
+                "faults": []
+              }
+            },
+            "witness": {
+              "ready": true,
+              "reason": "capture-for-review",
+              "expected": [
+                "-120,-269",
+                "-121,-268",
+                "-121,-269",
+                "-121,-270",
+                "-122,-269",
+                "sky:-120,-269,0",
+                "sky:-121,-268,0",
+                "sky:-121,-269,0",
+                "sky:-121,-270,0",
+                "sky:-122,-269,0"
+              ],
+              "offscreen": [],
+              "ineligible": [],
+              "missing": [],
+              "pending": [],
+              "notDrawn": [],
+              "aimError": {
+                "yaw": 0,
+                "pitch": 0.0004216104294813005
+              },
+              "legal": true,
+              "aimed": true,
+              "fresh": true,
+              "healthy": true,
+              "frame": 251
+            },
+            "broadFrames": [
+              {
+                "frame": 225,
+                "camera": {
+                  "eye": [
+                    -1926.5,
+                    18.551601743000003,
+                    -4277.5
+                  ],
+                  "forward": [
+                    -0.25275226028886677,
+                    0.1167715442534564,
+                    -0.9604585890976935
+                  ],
+                  "right": [
+                    0.9670745372626464,
+                    0,
+                    -0.2544932992796438
+                  ],
+                  "up": [
+                    0.029717575559041053,
+                    0.9931588022328872,
+                    0.11292678712435598
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1926.5,
+                  "z": -4277.5,
+                  "feet": 17.001601743000002,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": -2.8842689386187046,
+                "pitch": 0.11703856082440993,
+                "wanted": [
+                  "-121,-268",
+                  "-121,-269",
+                  "-122,-268",
+                  "-120,-268",
+                  "-121,-267",
+                  "-122,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-120,-267",
+                  "sky:-121,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-267,0",
+                  "sky:-120,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-121,-270,0",
+                  "-121,-270",
+                  "-123,-268",
+                  "-119,-268",
+                  "-121,-266",
+                  "-122,-270",
+                  "-120,-270"
+                ],
+                "resident": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "sky:-121,-268,0",
+                  "sky:-122,-268,0",
+                  "-123,-268",
+                  "-122,-267",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267"
+                ],
+                "pending": [
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-267,0",
+                  "-119,-268",
+                  "-121,-266",
+                  "-120,-270"
+                ],
+                "drawn": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "sky:-121,-268,0",
+                  "-123,-268",
+                  "-122,-267",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              },
+              {
+                "frame": 233,
+                "camera": {
+                  "eye": [
+                    -1926.5,
+                    18.551601743000003,
+                    -4277.5
+                  ],
+                  "forward": [
+                    -0.25275226028886677,
+                    0.1167715442534564,
+                    -0.9604585890976935
+                  ],
+                  "right": [
+                    0.9670745372626464,
+                    0,
+                    -0.2544932992796438
+                  ],
+                  "up": [
+                    0.029717575559041053,
+                    0.9931588022328872,
+                    0.11292678712435598
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1926.5,
+                  "z": -4277.5,
+                  "feet": 17.001601743000002,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": -2.8842689386187046,
+                "pitch": 0.11703856082440993,
+                "wanted": [
+                  "-121,-268",
+                  "-121,-269",
+                  "-122,-268",
+                  "-120,-268",
+                  "-121,-267",
+                  "-122,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-120,-267",
+                  "sky:-121,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-267,0",
+                  "sky:-120,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-121,-270,0",
+                  "-121,-270",
+                  "-123,-268",
+                  "-119,-268",
+                  "-121,-266",
+                  "-122,-270",
+                  "-120,-270"
+                ],
+                "resident": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "sky:-121,-268,0",
+                  "sky:-122,-268,0",
+                  "-123,-268",
+                  "-122,-267",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267",
+                  "-119,-268",
+                  "-121,-266"
+                ],
+                "pending": [
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-267,0",
+                  "-120,-270"
+                ],
+                "drawn": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "sky:-121,-268,0",
+                  "-123,-268",
+                  "-122,-267",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              },
+              {
+                "frame": 241,
+                "camera": {
+                  "eye": [
+                    -1926.5,
+                    18.551601743000003,
+                    -4277.5
+                  ],
+                  "forward": [
+                    -0.25275226028886677,
+                    0.1167715442534564,
+                    -0.9604585890976935
+                  ],
+                  "right": [
+                    0.9670745372626464,
+                    0,
+                    -0.2544932992796438
+                  ],
+                  "up": [
+                    0.029717575559041053,
+                    0.9931588022328872,
+                    0.11292678712435598
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1926.5,
+                  "z": -4277.5,
+                  "feet": 17.001601743000002,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": -2.8842689386187046,
+                "pitch": 0.11703856082440993,
+                "wanted": [
+                  "-121,-268",
+                  "-121,-269",
+                  "-122,-268",
+                  "-120,-268",
+                  "-121,-267",
+                  "-122,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-120,-267",
+                  "sky:-121,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-267,0",
+                  "sky:-120,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-121,-270,0",
+                  "-121,-270",
+                  "-123,-268",
+                  "-119,-268",
+                  "-121,-266",
+                  "-122,-270",
+                  "-120,-270"
+                ],
+                "resident": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "sky:-121,-268,0",
+                  "sky:-122,-268,0",
+                  "-123,-268",
+                  "-122,-267",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267",
+                  "-119,-268",
+                  "-121,-266",
+                  "-120,-270",
+                  "sky:-120,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-122,-267,0"
+                ],
+                "pending": [
+                  "sky:-120,-267,0"
+                ],
+                "drawn": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "sky:-121,-268,0",
+                  "-123,-268",
+                  "-122,-267",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267",
+                  "-120,-270",
+                  "sky:-121,-267,0"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              },
+              {
+                "frame": 251,
+                "camera": {
+                  "eye": [
+                    -1926.5,
+                    18.551601743000003,
+                    -4277.5
+                  ],
+                  "forward": [
+                    -0.25275226028886677,
+                    0.1167715442534564,
+                    -0.9604585890976935
+                  ],
+                  "right": [
+                    0.9670745372626464,
+                    0,
+                    -0.2544932992796438
+                  ],
+                  "up": [
+                    0.029717575559041053,
+                    0.9931588022328872,
+                    0.11292678712435598
+                  ],
+                  "aspect": 1.7777777777777777,
+                  "tan": 0.7265425280053609
+                },
+                "pose": {
+                  "x": -1926.5,
+                  "z": -4277.5,
+                  "feet": 17.001601743000002,
+                  "onGround": true,
+                  "creative": false,
+                  "seed": 27379
+                },
+                "yaw": -2.8842689386187046,
+                "pitch": 0.11703856082440993,
+                "wanted": [
+                  "-121,-268",
+                  "-121,-269",
+                  "-122,-268",
+                  "-120,-268",
+                  "-121,-267",
+                  "-122,-269",
+                  "-120,-269",
+                  "-122,-267",
+                  "-120,-267",
+                  "sky:-121,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-120,-268,0",
+                  "sky:-120,-267,0",
+                  "sky:-122,-268,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-267,0",
+                  "sky:-120,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-121,-270,0",
+                  "-121,-270",
+                  "-123,-268",
+                  "-119,-268",
+                  "-121,-266",
+                  "-122,-270",
+                  "-120,-270"
+                ],
+                "resident": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "sky:-121,-268,0",
+                  "sky:-122,-268,0",
+                  "-123,-268",
+                  "-122,-267",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267",
+                  "-119,-268",
+                  "-121,-266",
+                  "-120,-270",
+                  "sky:-120,-268,0",
+                  "sky:-121,-267,0",
+                  "sky:-122,-267,0",
+                  "sky:-120,-267,0"
+                ],
+                "pending": [],
+                "drawn": [
+                  "-121,-270",
+                  "-122,-270",
+                  "-121,-269",
+                  "-122,-269",
+                  "-120,-269",
+                  "sky:-121,-270,0",
+                  "sky:-121,-269,0",
+                  "sky:-122,-269,0",
+                  "sky:-120,-269,0",
+                  "-121,-268",
+                  "-122,-268",
+                  "sky:-121,-268,0",
+                  "-123,-268",
+                  "-122,-267",
+                  "-120,-268",
+                  "-121,-267",
+                  "-120,-267",
+                  "-120,-270",
+                  "sky:-121,-267,0"
+                ],
+                "admittedInstitutionOverlay": {
+                  "upperBytes": 0,
+                  "hosts": [],
+                  "owners": [],
+                  "bytes": 0,
+                  "reason": "inactive",
+                  "opaqueDrawn": [],
+                  "drawFaults": []
+                },
+                "transparentDrawn": [],
+                "transparentDrawFaults": [],
+                "normalStockHeightSelection": {
+                  "policy": "stock-height-surface-pairs-v1",
+                  "baseOwners": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ],
+                  "pairedExtras": [],
+                  "selected": [
+                    "-121,-268",
+                    "-121,-269",
+                    "-122,-268",
+                    "-120,-268",
+                    "-121,-267",
+                    "-122,-269",
+                    "-120,-269",
+                    "-122,-267",
+                    "-120,-267",
+                    "sky:-121,-268,0",
+                    "sky:-121,-267,0",
+                    "sky:-120,-268,0",
+                    "sky:-120,-267,0",
+                    "sky:-122,-268,0",
+                    "sky:-121,-269,0",
+                    "sky:-122,-267,0",
+                    "sky:-120,-269,0",
+                    "sky:-122,-269,0",
+                    "sky:-121,-270,0",
+                    "-121,-270",
+                    "-123,-268",
+                    "-119,-268",
+                    "-121,-266",
+                    "-122,-270",
+                    "-120,-270"
+                  ]
+                },
+                "pack5Drawn": [],
+                "pack5Renderer": {
+                  "brickInstancedAnchors": 0,
+                  "brickInstancedDrawn": false,
+                  "brickInstancedBytes": 0
+                },
+                "graphics": {
+                  "lost": false,
+                  "shaderReady": true,
+                  "faults": []
+                }
+              }
+            ],
+            "canvas": {
+              "width": 960,
+              "height": 540
+            },
+            "actualCompositionEnvelopes": [
+              {
+                "bounds": [
+                  -0.7035034928439741,
+                  0.804159870850986,
+                  -0.2740751434200825,
+                  0.8489763718383031
+                ],
+                "behind": 0,
+                "corners": 10104
+              },
+              {
+                "bounds": [
+                  -0.7035034928439741,
+                  0.804159870850986,
+                  -0.2740751434200825,
+                  0.8489763718383031
+                ],
+                "behind": 0,
+                "corners": 10104
+              },
+              {
+                "bounds": [
+                  -0.7035034928439741,
+                  0.804159870850986,
+                  -0.2740751434200825,
+                  0.8489763718383031
+                ],
+                "behind": 0,
+                "corners": 10104
+              },
+              {
+                "bounds": [
+                  -0.7035034928439741,
+                  0.804159870850986,
+                  -0.2740751434200825,
+                  0.8489763718383031
+                ],
+                "behind": 0,
+                "corners": 10104
+              }
+            ],
+            "faults": [],
+            "imageName": "source-exterior-1.png",
+            "imageSha256": "6ae8da838dd66a8c5d14afc9553b716355a33817596095db18af14caf860ecff",
+            "ready": true
+          }
+        ]
+      },
+      "imageReviewPending": true,
+      "wallSeconds": 2.083
+    },
+    "sha256": "423f704ccef7cad20d4fd68d58da5a05b9a21df39d78c576e052d42ee52bc1d3"
+  },
+  "coldAuditSha256": "84f82651aaf9cb49a2b6b75d0619433b4bbce16e1b5f927d2f58f454c80029cd",
+  "fullExteriorVerified": true,
+  "imageReviewPending": true
+}
