@@ -14,6 +14,7 @@ import { requirePrestigeHandback } from './prestige-site-handback.mjs';
 
 const handbackGuards = new WeakMap();
 const freshSnowInnId='r1:inn:snow:large:001',approvedFreshSnowInnRows=new WeakSet();
+const freshLunawoodInnId='r1:inn:enchanted-forest:large:001',approvedFreshLunawoodInnRows=new WeakSet();
 const freshForestInnId='r1:inn:enchanted-forest:large:002',approvedFreshForestInnRows=new WeakSet();
 const glimmerhookId='r1:fishing-lodge:enchanted-forest:medium:001',approvedGlimmerhookRows=new WeakSet();
 const highcragId='r1:fishing-lodge:mountain:medium:001',approvedHighcragRows=new WeakSet();
@@ -94,6 +95,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   candidateReceiving, candidateOnly = false }) {
   if(!candidateOnly)for(const entry of entries)if(entry.canonicalId==='r1:lighthouse:desert:small:001'&&entry.sourceVersion==='e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc')assert(approvedDunespireRows.has(entry),'Dunespire requires exact two independent genuine installed and settled cold wall proof');
   if(!candidateOnly)for(const entry of entries)if(entry.canonicalId===freshSnowInnId)assert(approvedFreshSnowInnRows.has(entry),'Snow Inn requires two fresh installed role sites and exact complete-union visual qualification');
+  if(!candidateOnly)for(const entry of entries)if(entry.canonicalId===freshLunawoodInnId)assert(approvedFreshLunawoodInnRows.has(entry),'Lunawood requires two fresh installed role sites and exact complete-union visual qualification');
   if(!candidateOnly)for(const entry of entries)if(entry.canonicalId===freshForestInnId)assert(approvedFreshForestInnRows.has(entry),'Forest Inn requires two fresh installed role sites and exact complete-union visual qualification');
   if(!candidateOnly)for(const entry of entries)if(entry.canonicalId===glimmerhookId)assert(approvedGlimmerhookRows.has(entry),'Glimmerhook requires exact approved successor and two genuine installed visitor lodge sites');
   if(!candidateOnly)for(const entry of entries)if(entry.canonicalId===highcragId)assert(approvedHighcragRows.has(entry),'Highcrag requires exact approved successor and two genuine installed visitor lodge sites');
@@ -594,6 +596,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(!result.alphaSingleSitePolicySha256&&sites.length===2);
       const jobPins=await verifyReviewedRegisteredInn({entry,prefab,sites,readArtifact:review.readStaffedArtifact,expectedPayloadSha256:pending?.payloadPins?.[index]??entry.sourceVersion});
       if(entry.canonicalId===freshSnowInnId)approvedFreshSnowInnRows.add(row);
+      if(entry.canonicalId===freshLunawoodInnId)approvedFreshLunawoodInnRows.add(row);
       if(entry.canonicalId===freshForestInnId)approvedFreshForestInnRows.add(row);
       recordRole(row,jobPins);row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }

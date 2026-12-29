@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';import test from 'node:test';
+import{requiresReviewedInnSegmentedVisual}from'../tools/civilization/reviewed-inn-segmented-visual.mjs';
+import{verifyReviewedLunawoodInnFreshVisual}from'../tools/civilization/reviewed-lunawood-inn-fresh-visual.mjs';
+const id='r1:inn:enchanted-forest:large:001',version='55a972eccd1110caabe686339fc44ae94e11dde64984085e781b9086fe4140b8';
+test('exact source-only visual gate; sibling and mutant version do not get Lunawood policy',()=>{assert(requiresReviewedInnSegmentedVisual({canonicalId:id,sourceVersion:version}));assert(!requiresReviewedInnSegmentedVisual({canonicalId:id,sourceVersion:'0'.repeat(64)}));assert(!requiresReviewedInnSegmentedVisual({canonicalId:'r1:inn:enchanted-forest:large:003',sourceVersion:version}));assert(requiresReviewedInnSegmentedVisual({canonicalId:'r1:inn:enchanted-forest:large:002',sourceVersion:'18aa681988217ab4402eb9789db0b142a9463562041855618eadf53931a1105f'}));});
+test('untrusted review cannot substitute for exact raw source and evidence',async()=>{await assert.rejects(verifyReviewedLunawoodInnFreshVisual({entry:{canonicalId:id,sourceVersion:version,placement:{}},blueprint:{},sites:[],basis:{},readArtifact:()=>Buffer.from('{}')}));});

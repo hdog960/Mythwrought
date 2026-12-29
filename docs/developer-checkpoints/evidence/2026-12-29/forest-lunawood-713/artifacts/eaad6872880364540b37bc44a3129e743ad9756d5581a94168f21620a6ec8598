@@ -1,0 +1,557 @@
+{
+ "binding": {
+  "head": "6b68d71ace6c0dcb4a8ed4e52951a677a1a7afde",
+  "scope": {
+   "site": "civ:surface-v1:27051:-2:1",
+   "seed": 27051,
+   "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+   "canonicalId": "r1:inn:enchanted-forest:large:001",
+   "sourceVersion": "55a972eccd1110caabe686339fc44ae94e11dde64984085e781b9086fe4140b8",
+   "origin": [
+    -1182,
+    9,
+    1076
+   ],
+   "turns": 0
+  },
+  "label": "A2",
+  "operation": "full-inn-role",
+  "manifestSha256": "fe9837593a3b83a0620b8d13263a7291c6ab808401f61cec2e30636f45414f73",
+  "pairSha256": "e3f28e5bfea3fefff9595ed200adbd459f522483a656427c714372bd5d70c654",
+  "nativeSha256": "9de87b93be883bf3797f6f812a9bd02c968d042ba270da686a7dacb39057940e",
+  "cameraPlanSha256": "3cd9c0ba1edbb76d341cd55218c0d23fbd2edc7f1138aba7eb1f862cee319b9e",
+  "dispatchSha256": "1bb6364dff241f5c861d6f92c1943b95c7d496eaa7ce380924a8301070c1fca4",
+  "sealPin": "9c03db63a8545f9a1e8d61688fadd30fbdb749fd3df3b72edeb92541f0682311",
+  "geometrySha256": "f7607a8aef7d73700f69cd5cec2c1746a44ccce474f08470c8237dea324aa931",
+  "fullXzSha256": "269d46ceaa8c09eae900af7ac448e54e63965275c4e66ae4aee7201c3a834e10",
+  "front": [
+   -1152,
+   6,
+   1066
+  ],
+  "runnerSha256": "30b4836829d7ba05f37ceb12d6a3808f0a3a913b1e3c8518542e40bbb1472efa",
+  "closureSha256": "87e4fd1cc25b02533f024a321f610793d1c4b2f59ce1b17f71dbdf4e21adbdf0",
+  "queueRevision": 1489,
+  "claimsSha256": "5a880f841d8ddd98bce1469faf98775ae38b99ea13a400389f859bb79155c611",
+  "ownerPairsSha256": "6151e2b82c02a92fa38512cd9081f217a12b792bd1840e6e74e91c0ddf82b67e",
+  "queueSha256": "97c7795069798a31fb569e889e031e88bdbdb745d6220c129cfce0fa57122e4a"
+ },
+ "rootGoSha256": "a4657215b3bf06887485c05153c3f67f970cbb01b30e7cc463dbd3e3f2b0371d",
+ "visualOnly": false,
+ "priorRoleReplayed": false,
+ "priorSaveReplayed": false,
+ "scope": {
+  "site": "civ:surface-v1:27051:-2:1",
+  "seed": 27051,
+  "generator": "mythwrought-world-ascension-v120"
+ },
+ "plot": {
+  "canonicalId": "r1:inn:enchanted-forest:large:001",
+  "sourceVersion": "55a972eccd1110caabe686339fc44ae94e11dde64984085e781b9086fe4140b8",
+  "origin": [
+   -1182,
+   9,
+   1076
+  ],
+  "turns": 0
+ },
+ "source": "r1:inn:enchanted-forest:large:001",
+ "sourceVersion": "55a972eccd1110caabe686339fc44ae94e11dde64984085e781b9086fe4140b8",
+ "pairSha256": "e3f28e5bfea3fefff9595ed200adbd459f522483a656427c714372bd5d70c654",
+ "manifestSha256": "fe9837593a3b83a0620b8d13263a7291c6ab808401f61cec2e30636f45414f73",
+ "nativeSha256": "9de87b93be883bf3797f6f812a9bd02c968d042ba270da686a7dacb39057940e",
+ "native": {
+  "workers": [
+   {
+    "contract": {
+     "key": "lunawood",
+     "canonicalId": "r1:inn:enchanted-forest:large:001",
+     "sourceVersion": "55a972eccd1110caabe686339fc44ae94e11dde64984085e781b9086fe4140b8",
+     "turns": 0,
+     "settlement": "town",
+     "placementContractSha256": "3b61c61e0487d27760eacb62b16595233fda002b70fd34179b4dcfc220fa64ea",
+     "extents": {
+      "x": 56,
+      "z": 49
+     },
+     "label": "Lunawood Starlight Inn",
+     "building": "Lunawood Starlight Inn",
+     "displayName": "Lunawood Innkeeper",
+     "occupation": "innkeeper",
+     "floor": 3,
+     "publicCell": [
+      30,
+      1,
+      4
+     ],
+     "route": [
+      [
+       31,
+       1,
+       3
+      ],
+      [
+       30,
+       1,
+       3
+      ]
+     ],
+     "publicShift": 0,
+     "fixture": {
+      "at": [
+       30,
+       3,
+       2
+      ],
+      "asset": "pack4:064",
+      "orientation": 2,
+      "numericId": 177
+     },
+     "rooms": [
+      {
+       "id": "western-guest-room",
+       "label": "Western guest room",
+       "bed": [
+        7,
+        1,
+        5
+       ],
+       "stance": [
+        6.5,
+        1,
+        5.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      },
+      {
+       "id": "eastern-guest-room",
+       "label": "Eastern guest room",
+       "bed": [
+        49,
+        1,
+        5
+       ],
+       "stance": [
+        48.5,
+        1,
+        5.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      },
+      {
+       "id": "rear-guest-suite",
+       "label": "Rear guest suite",
+       "bed": [
+        28,
+        1,
+        40
+       ],
+       "stance": [
+        27.5,
+        1,
+        40.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      }
+     ],
+     "intents": {
+      "travel": [
+       "walk-to-guest-reception",
+       "walk-to-arrival-hall"
+      ],
+      "rest": [
+       "staff-guest-reception",
+       "attend-arrival-hall"
+      ]
+     }
+    },
+    "route": [
+     [
+      -1150.5,
+      10,
+      1079.5
+     ],
+     [
+      -1151.5,
+      10,
+      1079.5
+     ]
+    ],
+    "publicCell": [
+     -1152,
+     10,
+     1080
+    ]
+   }
+  ],
+  "rooms": {
+   "policy": {
+    "currencyRef": "adventure:coin",
+    "revision": "civ:lodging:v1",
+    "tariff": 120,
+    "bedAsset": "pack5:082",
+    "key": "lunawood",
+    "canonicalId": "r1:inn:enchanted-forest:large:001",
+    "sourceVersion": "55a972eccd1110caabe686339fc44ae94e11dde64984085e781b9086fe4140b8",
+    "turns": 0,
+    "settlement": "town",
+    "placementContractSha256": "3b61c61e0487d27760eacb62b16595233fda002b70fd34179b4dcfc220fa64ea",
+    "extents": {
+     "x": 56,
+     "z": 49
+    },
+    "label": "Lunawood Starlight Inn",
+    "building": "Lunawood Starlight Inn",
+    "displayName": "Lunawood Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 3,
+    "publicCell": [
+     30,
+     1,
+     4
+    ],
+    "route": [
+     [
+      31,
+      1,
+      3
+     ],
+     [
+      30,
+      1,
+      3
+     ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+     "at": [
+      30,
+      3,
+      2
+     ],
+     "asset": "pack4:064",
+     "orientation": 2,
+     "numericId": 177
+    },
+    "rooms": [
+     {
+      "id": "western-guest-room",
+      "label": "Western guest room",
+      "bed": [
+       7,
+       1,
+       5
+      ],
+      "stance": [
+       6.5,
+       1,
+       5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     },
+     {
+      "id": "eastern-guest-room",
+      "label": "Eastern guest room",
+      "bed": [
+       49,
+       1,
+       5
+      ],
+      "stance": [
+       48.5,
+       1,
+       5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     },
+     {
+      "id": "rear-guest-suite",
+      "label": "Rear guest suite",
+      "bed": [
+       28,
+       1,
+       40
+      ],
+      "stance": [
+       27.5,
+       1,
+       40.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     }
+    ],
+    "intents": {
+     "travel": [
+      "walk-to-guest-reception",
+      "walk-to-arrival-hall"
+     ],
+     "rest": [
+      "staff-guest-reception",
+      "attend-arrival-hall"
+     ]
+    }
+   },
+   "rooms": [
+    {
+     "id": "western-guest-room",
+     "label": "Western guest room",
+     "bed": [
+      -1175,
+      10,
+      1081
+     ],
+     "stance": [
+      -1175.5,
+      10,
+      1081.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    },
+    {
+     "id": "eastern-guest-room",
+     "label": "Eastern guest room",
+     "bed": [
+      -1133,
+      10,
+      1081
+     ],
+     "stance": [
+      -1133.5,
+      10,
+      1081.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    },
+    {
+     "id": "rear-guest-suite",
+     "label": "Rear guest suite",
+     "bed": [
+      -1154,
+      10,
+      1116
+     ],
+     "stance": [
+      -1154.5,
+      10,
+      1116.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    }
+   ]
+  }
+ },
+ "role": {
+  "key": "lunawood",
+  "canonicalId": "r1:inn:enchanted-forest:large:001",
+  "sourceVersion": "55a972eccd1110caabe686339fc44ae94e11dde64984085e781b9086fe4140b8",
+  "turns": 0,
+  "settlement": "town",
+  "placementContractSha256": "3b61c61e0487d27760eacb62b16595233fda002b70fd34179b4dcfc220fa64ea",
+  "extents": {
+   "x": 56,
+   "z": 49
+  },
+  "label": "Lunawood Starlight Inn",
+  "building": "Lunawood Starlight Inn",
+  "displayName": "Lunawood Innkeeper",
+  "occupation": "innkeeper",
+  "floor": 3,
+  "publicCell": [
+   30,
+   1,
+   4
+  ],
+  "route": [
+   [
+    31,
+    1,
+    3
+   ],
+   [
+    30,
+    1,
+    3
+   ]
+  ],
+  "publicShift": 0,
+  "fixture": {
+   "at": [
+    30,
+    3,
+    2
+   ],
+   "asset": "pack4:064",
+   "orientation": 2,
+   "numericId": 177
+  },
+  "rooms": [
+   {
+    "id": "western-guest-room",
+    "label": "Western guest room",
+    "bed": [
+     7,
+     1,
+     5
+    ],
+    "stance": [
+     6.5,
+     1,
+     5.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   },
+   {
+    "id": "eastern-guest-room",
+    "label": "Eastern guest room",
+    "bed": [
+     49,
+     1,
+     5
+    ],
+    "stance": [
+     48.5,
+     1,
+     5.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   },
+   {
+    "id": "rear-guest-suite",
+    "label": "Rear guest suite",
+    "bed": [
+     28,
+     1,
+     40
+    ],
+    "stance": [
+     27.5,
+     1,
+     40.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   }
+  ],
+  "intents": {
+   "travel": [
+    "walk-to-guest-reception",
+    "walk-to-arrival-hall"
+   ],
+   "rest": [
+    "staff-guest-reception",
+    "attend-arrival-hall"
+   ]
+  }
+ },
+ "runnerSha256": "30b4836829d7ba05f37ceb12d6a3808f0a3a913b1e3c8518542e40bbb1472efa",
+ "visualDispatchSha256": "1bb6364dff241f5c861d6f92c1943b95c7d496eaa7ce380924a8301070c1fca4",
+ "cameraPlanSha256": "3cd9c0ba1edbb76d341cd55218c0d23fbd2edc7f1138aba7eb1f862cee319b9e",
+ "browserDependency": {
+  "version": "1.64.1",
+  "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+  "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+  "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+ },
+ "navigations": [
+  {
+   "phase": "warm",
+   "status": 200,
+   "url": "http://127.0.0.1:60045/?alpha-preview",
+   "serviceWorker": true,
+   "online": true,
+   "responseSha256": "21998e2dafafd3fdae5a219f8b3ccdd386b2c85a6bbb1943a0b7a541ce2c6ca3"
+  }
+ ],
+ "steps": [],
+ "errors": [],
+ "pictures": {},
+ "candidateOnly": true,
+ "installed": false,
+ "admitted": false,
+ "shell": {
+  "state": "activated",
+  "cache": "mythwrought-m5-shell-20261229-alpha-fernwatch-barracks-712",
+  "verified": 2174
+ },
+ "failure": "AssertionError [ERR_ASSERTION]: Expected exact offline service-worker shell\n+ actual - expected\n\n  [\n    200,\n    'http://127.0.0.1:60045/?alpha-preview',\n    true,\n+   true,\n-   false,\n    '21998e2dafafd3fdae5a219f8b3ccdd386b2c85a6bbb1943a0b7a541ce2c6ca3'\n  ]\n\n    at enterWorld (file:///D:/LW712-DOT/stage/tests/civ-lunawood-inn-DOT.mjs:253:10)\n    at async file:///D:/LW712-DOT/stage/tests/civ-lunawood-inn-DOT.mjs:373:3",
+ "failureState": {
+  "status": "Preparing world…"
+ },
+ "custody": {
+  "schema": "mythwrought.prestige-cold-custody.v1",
+  "origin": "http://127.0.0.1:60045",
+  "profileAbsentMs": 1798553984384,
+  "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+  "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+  "launches": [
+   {
+    "label": "warm",
+    "startedMs": 1798553984857,
+    "requests": [
+     {
+      "requestId": "D105C7E7FEAC13EE6C6F76BB21FCAAB8",
+      "method": "GET",
+      "url": "http://127.0.0.1:60045/preboot",
+      "ms": 1798553984872
+     },
+     {
+      "requestId": "EDE4EAC90065C7695AD0E7B2E97963E0",
+      "method": "GET",
+      "url": "http://127.0.0.1:60045/?alpha-preview",
+      "ms": 1798553998918
+     }
+    ],
+    "responses": [
+     {
+      "requestId": "D105C7E7FEAC13EE6C6F76BB21FCAAB8",
+      "url": "http://127.0.0.1:60045/preboot",
+      "status": 200,
+      "serviceWorker": false,
+      "ms": 1798553984877
+     },
+     {
+      "requestId": "EDE4EAC90065C7695AD0E7B2E97963E0",
+      "url": "http://127.0.0.1:60045/?alpha-preview",
+      "status": 200,
+      "serviceWorker": true,
+      "ms": 1798553998920
+     }
+    ],
+    "visits": [
+     {
+      "url": "http://127.0.0.1:60045/preboot",
+      "ms": 1798553984880
+     },
+     {
+      "url": "http://127.0.0.1:60045/?alpha-preview",
+      "ms": 1798553998923
+     }
+    ],
+    "navigationStarts": [
+     {
+      "url": "http://127.0.0.1:60045/preboot",
+      "ms": 1798553984865
+     },
+     {
+      "url": "http://127.0.0.1:60045/?alpha-preview",
+      "ms": 1798553998912
+     }
+    ]
+   }
+  ]
+ },
+ "wallSeconds": 24.399
+}

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+// Match stock initial-road boot: service-worker response and exact shell bytes.
+// navigator.onLine is a browser connectivity hint, not evidence of network IO.
+// Cold additionally requires the actual stopped-origin refusal before navigation.
+export function assertLunawoodCachedShell(seen,{origin,expectedSha256,originState}){
+ assert(['warm','cold'].includes(seen.phase));
+ assert.deepEqual([seen.status,seen.url,seen.serviceWorker,seen.responseSha256],[200,origin+'/?alpha-preview',true,expectedSha256]);
+ assert.equal(typeof seen.online,'boolean');
+ if(seen.phase==='cold')assert.equal(originState,'ECONNREFUSED');
+ else assert.equal(originState,null);
+ return true;
+}
