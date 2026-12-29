@@ -1,0 +1,523 @@
+{
+  "schema": "mythwrought.dot-verified-job-ready.v1",
+  "source": "r2:magic-shop:enchanted-forest:medium:02",
+  "version": "2dbbf010d52bfd646757fbca30ba9200a1db1922f7d7272283510c2370927602",
+  "contract": "3d902aa2b01c1169844d8f7f166c9af8016d8515c579573fb1b7cda7aa4e8a5c",
+  "role": "shopkeeper",
+  "ware": "artifice:material:frontier-cliff-light-dust",
+  "scope": {
+    "site": "civ:surface-v1:937901:1120:-1888",
+    "seed": 937901,
+    "generator": "mythwrought-world-ascension-v120",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "origin": [
+      860497,
+      8,
+      -1449677
+    ],
+    "turns": 0,
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "placementSha256": "f69619195320d5d500cbf0f4f28eedc07f565f6869adea04d3fafd80348d7ee3",
+    "pavingSha256": "769d09119bf2593edd50cec97443570965fb4af526aa8af8e9e6fd84a0133a91",
+    "runtimeDependenciesSha256": "3b522b015c868318d21f4e2628e430b366fad17e8213a928573777633aa49628"
+  },
+  "pins": {
+    "pair": "56a823026910f19e28a9729e217fd13c8d169ea8bfdbaba9e6eb0ddd68b1b86b",
+    "native": "77a7da05d887902d329e2ec9e8d6198596948482a6f81ffd413b11456af9e91f",
+    "manifest": "3b522b015c868318d21f4e2628e430b366fad17e8213a928573777633aa49628",
+    "report": "3fba9679d903abd9eda66109a5fca73d434702f1b0a81e887216511349369ccb",
+    "ledger": "2ee477c91a0bc67f06545cab397d07b1170261317376febf6c64f574ad910e25",
+    "workdays": "9eb51338f370fb34892439adaed8f9b4c309e3f8d298587652c6d1cbc3243d09",
+    "coldAudit": "0fe38385d18775b2897964a14d1cb4a79b7580a6bf50f2a7c4e9d973036431ff",
+    "front": "d3c3f954cd4af5b55a46d812d3c559e50289371de688dfc86046155d4cd1adf6",
+    "counter": "a7e51084da58c3011125ea2b700636c1fc42ac2d4e1ca04bf1df8b730c38de3f",
+    "coldCounter": "448d517e2ef2231e39b504b1b870b325f51f97d0267af3e10e4fb4fb79102b0b"
+  },
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "key": "moonspindle",
+  "canonicalId": "r2:magic-shop:enchanted-forest:medium:02",
+  "id": "r2:magic-shop:enchanted-forest:medium:02",
+  "sourceVersion": "2dbbf010d52bfd646757fbca30ba9200a1db1922f7d7272283510c2370927602",
+  "building": "Moonspindle Lantern Relic House",
+  "directory": "jobs/moonspindle",
+  "runner": "run/current.mjs",
+  "runnerSha256": "422144ffaddc97acd68b5f098392d4ff28bedcccf94b778a9a3e6645b85dd4cc",
+  "proofBase": "d873764cf5bc36dbe2d9c185adabfa8524ed6806",
+  "classAtSite": "village",
+  "fixtureCount": 25,
+  "worker": "civ:surface-v1:937901:1120:-1888:moonspindle:shopkeeper",
+  "settlement": "Eldergrove",
+  "site": "civ:surface-v1:937901:1120:-1888",
+  "region": [
+    1120,
+    -1888
+  ],
+  "seed": 937901,
+  "origin": [
+    860497,
+    8,
+    -1449677
+  ],
+  "turns": 0,
+  "placementContractSha256": "3d902aa2b01c1169844d8f7f166c9af8016d8515c579573fb1b7cda7aa4e8a5c",
+  "reportSha256": "3fba9679d903abd9eda66109a5fca73d434702f1b0a81e887216511349369ccb",
+  "nativePairSha256": "56a823026910f19e28a9729e217fd13c8d169ea8bfdbaba9e6eb0ddd68b1b86b",
+  "manifestSha256": "3b522b015c868318d21f4e2628e430b366fad17e8213a928573777633aa49628",
+  "ledgerSha256": "2ee477c91a0bc67f06545cab397d07b1170261317376febf6c64f574ad910e25",
+  "nativeSha256": "77a7da05d887902d329e2ec9e8d6198596948482a6f81ffd413b11456af9e91f",
+  "nativeReportSha256": "77a7da05d887902d329e2ec9e8d6198596948482a6f81ffd413b11456af9e91f",
+  "workdaysSha256": "9eb51338f370fb34892439adaed8f9b4c309e3f8d298587652c6d1cbc3243d09",
+  "coldAuditSha256": "0fe38385d18775b2897964a14d1cb4a79b7580a6bf50f2a7c4e9d973036431ff",
+  "stockAfter": 8,
+  "wallet": 840,
+  "publicCell": [
+    11,
+    2,
+    26
+  ],
+  "workerStops": 30,
+  "jobFixtures": [
+    {
+      "at": [
+        30,
+        2,
+        13
+      ],
+      "asset": "pack5:087",
+      "variant": "stepped-market-tray",
+      "orientation": 0,
+      "authoredUse": "sales-floor"
+    },
+    {
+      "at": [
+        11,
+        2,
+        25
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 0,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        34,
+        2,
+        34
+      ],
+      "asset": "pack4:058",
+      "numericId": 171,
+      "orientation": 0
+    },
+    {
+      "at": [
+        44,
+        2,
+        50
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        36,
+        2,
+        13
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        29,
+        2,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        29,
+        3,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        30,
+        2,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        30,
+        3,
+        5
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        18,
+        2,
+        18
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        18,
+        3,
+        18
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        18,
+        2,
+        19
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        18,
+        3,
+        19
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 3,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        30,
+        2,
+        23
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        30,
+        3,
+        23
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        31,
+        2,
+        23
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        31,
+        3,
+        23
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        18,
+        2,
+        29
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        18,
+        3,
+        29
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        18,
+        2,
+        30
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        18,
+        3,
+        30
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 1,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        38,
+        2,
+        45
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        38,
+        3,
+        45
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        39,
+        2,
+        45
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        39,
+        3,
+        45
+      ],
+      "asset": "pack2:020",
+      "numericId": 67,
+      "orientation": 2,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "sourcePath": "src/building-pool/builder-4/session04-commerce.mjs",
+  "sourceBlob": "e734576787dd033c06ef4f8f35f10f48c1bde65e",
+  "stockCycles": [
+    1,
+    2
+  ],
+  "elapsedBrowserSeconds": 250.936,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "workerFree": false,
+  "readyCreditClaimed": false,
+  "catalogCreditClaimed": false,
+  "queueRevision": 1247,
+  "reservationRevision": 1247,
+  "ownerReservationSha256": "7ae7b997b85dfcc569ab76cd4fc7df9b7cef1c758c48a3c6fbf2c58ef0a07ea7",
+  "ownerReservationBatchSha256": "777f2a76f38f30d0bb0cc93f37e4862ec4313d0cc18de16135d66207b16cd24c",
+  "ownerReviewSha256": "57820b1bb8d48debbeb9d4cda99da2d443d4fa0270ceed51bab88e84c02fad81",
+  "ownerGeometrySha256": "749621d8c5d792969e17f232bf291e5e0b79a5533c952b6d052ce1fb4ef2c027",
+  "selfReviewSha256": "ba27239b28dcbb3c8a55a04c25376acecb6abc44e61ee5ca0700265a37654123",
+  "rootGoRecordSha256": "447dbdd99f4faceda3fa79d41dd9f6c9625c529c5719f014c379aca51dbe4f76",
+  "exclusiveColumns": 638,
+  "signedPavingColumns": 5,
+  "nativeElapsedMs": 45379,
+  "exactIdentitySha256": "68efa5a09b8eeb93f30cf4cb8277abeb39ab15ac7b2ddd79d80d1a08b0dc9538",
+  "preflightSha256": "447ff4e63c0fd150ca1b0424442fc7b994adb4483f83a35100893951af62448e",
+  "dependencyProbeSha256": "2b05274734620f1e7775446b5503482573625ee92a0b98b2aa85fbdd847580ee",
+  "sourceVisualReportSha256": "50fb53a8fe607699fb630af4a78e92689ec480ede3fc8a7b22cb204b02fc5c9f",
+  "sourceExteriorOwners": 13,
+  "sourceExteriorReviewPending": true,
+  "priorLedgerSha256": "f721b74db65613709b8726679ad89f88e436124db11e0fc79a8a9d93a1b85011",
+  "priorWorkdaySha256": "068ac65b87bd8382bcb04328b0b892a7acb759341ab4f63432205aa049a251b4",
+  "tradeSha256": "30c8ac1be99936bff1123e6f76a60444ec17423d418106cf3bf0e983f999e593",
+  "offerSha256": "44dd36b1a9fe536c18d87535a3200e76d52171d4f9bde3f70253ba53ab017a26",
+  "nativeRunSha256": "09a093b91d0da3b5baf7fb6bf32f831a2a15b1b7a1024d42f5173bec4cba0c9c",
+  "browserReceiptSha256": "a4704bd62ee254c99ce393bf8718c73bc1cca5473a866620248cf243ee2cf251",
+  "historicalOwnerCheckSha256": "692300fdaec5c6860884c098019ac3540dedc40bd03f04f6b35ba15fe8a1710a",
+  "secondSiteRequired": true,
+  "exteriorReviewPending": false,
+  "visualReviewScope": "first independent site only; stock complete union, second site required",
+  "independentPixelCredit": false,
+  "independentGizmoCredit": false,
+  "currentOwnerReviewRevision": 1251,
+  "originalReceiptSha256": "8528f0982e8a0b0c06de80a4ad68e16064d59550ebfef33af99bd54a23f13adf",
+  "rootDirectRoleReview": true,
+  "failedFirstAttemptCredit": false,
+  "artifacts": {
+    "access.json": "fdb5bb9c9938c6499146813c19819c73e88896c6601e055278c519c27e7c32ed",
+    "actual-job-report.json": "3fba9679d903abd9eda66109a5fca73d434702f1b0a81e887216511349369ccb",
+    "bank.json": "b81bff08fd471e401c81fed839bd1e08145ff1557f93012d60206426b2af62e8",
+    "browser-receipt.json": "a4704bd62ee254c99ce393bf8718c73bc1cca5473a866620248cf243ee2cf251",
+    "cold-audit.json": "0fe38385d18775b2897964a14d1cb4a79b7580a6bf50f2a7c4e9d973036431ff",
+    "cold-counter.png": "448d517e2ef2231e39b504b1b870b325f51f97d0267af3e10e4fb4fb79102b0b",
+    "cold-worker.png": "91caa96509ccf33a73bdc998d10337890635446464ddaedae38673ec48b3fba1",
+    "confirmed-trade.png": "30c8ac1be99936bff1123e6f76a60444ec17423d418106cf3bf0e983f999e593",
+    "contract.json": "3d902aa2b01c1169844d8f7f166c9af8016d8515c579573fb1b7cda7aa4e8a5c",
+    "counter.png": "a7e51084da58c3011125ea2b700636c1fc42ac2d4e1ca04bf1df8b730c38de3f",
+    "entry.png": "7c995c0424be3568c6f367fbd2079fc69eb54384d457c02750fb52704d2ed0e7",
+    "front.png": "d3c3f954cd4af5b55a46d812d3c559e50289371de688dfc86046155d4cd1adf6",
+    "installed-service.json.gz": "4b1b63ba26630b1fbe027971c4ee00cb9f4811874788341a6d640d5a8329f90e",
+    "original-job-ready-receipt.json": "8528f0982e8a0b0c06de80a4ad68e16064d59550ebfef33af99bd54a23f13adf",
+    "ledger.json": "2ee477c91a0bc67f06545cab397d07b1170261317376febf6c64f574ad910e25",
+    "native-pair.json": "56a823026910f19e28a9729e217fd13c8d169ea8bfdbaba9e6eb0ddd68b1b86b",
+    "native-report.json": "77a7da05d887902d329e2ec9e8d6198596948482a6f81ffd413b11456af9e91f",
+    "native-run.json": "09a093b91d0da3b5baf7fb6bf32f831a2a15b1b7a1024d42f5173bec4cba0c9c",
+    "offer.png": "44dd36b1a9fe536c18d87535a3200e76d52171d4f9bde3f70253ba53ab017a26",
+    "original-source.json": "2dbbf010d52bfd646757fbca30ba9200a1db1922f7d7272283510c2370927602",
+    "owner-check.json": "692300fdaec5c6860884c098019ac3540dedc40bd03f04f6b35ba15fe8a1710a",
+    "prior-ledger.json": "f721b74db65613709b8726679ad89f88e436124db11e0fc79a8a9d93a1b85011",
+    "prior-workday.json": "068ac65b87bd8382bcb04328b0b892a7acb759341ab4f63432205aa049a251b4",
+    "private-manifest.json": "3b522b015c868318d21f4e2628e430b366fad17e8213a928573777633aa49628",
+    "reservation.json": "967031bd546b53ce1fdea3f9c2e046e71e136e8622d6d899fccd7ddb74ac736b",
+    "role.json": "152c2b3898944d5d91b497a98b33c28ce27105569e3cfdb0410403f9bca36f81",
+    "source-exterior-0.png": "d700143bfa1bfb6e2090395087099b3e8ae4807f4808e70cd2c5fd7bbb80ee51",
+    "source-exterior-1.png": "53f9912312920382e9d58e20083dcadbad960258f3bd246215f38f101200277a",
+    "source-exterior-2.png": "3b0ae609db360e0ee6254187538e3fff03411b11ba153d4bb13b57ea2afc270c",
+    "source-visual-report.json": "50fb53a8fe607699fb630af4a78e92689ec480ede3fc8a7b22cb204b02fc5c9f",
+    "warm-refill.png": "d54b3883bc33c0065109898a084c46038638f7f9ddf305199948654c27022ed4",
+    "warm-worker.png": "02740f572f9a0ced6f19fd43c3d3c482b415d0e196807b5a13d76dcccf105c75",
+    "workdays.json": "9eb51338f370fb34892439adaed8f9b4c309e3f8d298587652c6d1cbc3243d09",
+    "historical-index.json": "e9640cbc43d3e4fb0080989501debddcc332d0240daaf595b0850622f7932085",
+    "historical-pins.tsv": "b65241a86eb01a1441ab8a6aae129c905a86309944b7c37f07aa9a7f3223df31",
+    "historical-README.md": "f814892ed609e3d1c1d7ec75de06a7581b8a0762448cc71c818a0f774b564e74",
+    "historical-SHA256SUMS": "d8351a34d95c95cf39cf307df0540da19310598f5359e3ef1990071cf358b570",
+    "historical-verification.log": "ec5c3a7839a8e0118f1e8f8d0f43b4ccdc4c77af82d03afbf53f3820e14ca0a2",
+    "historical-owner-full-proposal.json": "b441f07c865ebf328319e93dbf0c4da512595ef87a748ed607d693669bd140f9",
+    "historical-owner-moonspindle-root-owner-1246.json": "57820b1bb8d48debbeb9d4cda99da2d443d4fa0270ceed51bab88e84c02fad81",
+    "historical-owner-Moonspindle-root-reservation-1247.zip": "45d89adf6ca51cd4b0216fd50df170c8eec1a8fd7c0871cf9a0fd8259451d98c",
+    "historical-owner-moonspindle-root-self-1247.json": "ba27239b28dcbb3c8a55a04c25376acecb6abc44e61ee5ca0700265a37654123",
+    "historical-owner-root-check.json": "447dbdd99f4faceda3fa79d41dd9f6c9625c529c5719f014c379aca51dbe4f76",
+    "historical-owner-root-reservations-1247.json": "777f2a76f38f30d0bb0cc93f37e4862ec4313d0cc18de16135d66207b16cd24c",
+    "historical-owner-terrain-owner-check.json": "00343b027447f4bf040eab7a2243b4217c4bb2b8cdbb54677dd5cbcfe1207289",
+    "historical-run-actual.sh.txt": "126ef4b91b1b18a78f72ea8a2c2a64cfdde14cfaac02be094c9bcc8ce03b031c",
+    "historical-run-base.log": "534e4fc915f6b92086150dab0cafd38c63a2d73e1a2ea54b858c53914f2622ad",
+    "historical-run-base.sh.txt": "faa222f4ccb7b11f89743c45a02edf562ac15181f5a7e9ccf4c9839495241dd2",
+    "historical-run-candidate.log": "af7eb8e5c3f59381c7af8a9a1bbcc81e7311d677b6a79b0048d2ae6c17c88d74",
+    "historical-run-check.py.txt": "da0bebf7a35bb3d7f68185d2d5041a8ed2795c9b14ecd18939848f1933d5e2a6",
+    "historical-run-config.py.txt": "127650e6b8ea38fedf3ce90f4c15385de610e3ea5a013577d1f5183b0e76a6bc",
+    "historical-run-current.mjs.txt": "422144ffaddc97acd68b5f098392d4ff28bedcccf94b778a9a3e6645b85dd4cc",
+    "historical-run-decision.json": "e403982f5a9d36da82b5d2843e449573819632619d469508e1a4eada31035369",
+    "historical-run-deps.json": "2b05274734620f1e7775446b5503482573625ee92a0b98b2aa85fbdd847580ee",
+    "historical-run-dispatch.json": "4e03d89b57ac595719fa1ef74422f37efd0e462bc98610c08cc3144fe95493d5",
+    "historical-run-exact-identity.json": "68efa5a09b8eeb93f30cf4cb8277abeb39ab15ac7b2ddd79d80d1a08b0dc9538",
+    "historical-run-exterior-plan.json": "f1845420e182a044ab7601c12a0e492413bee1c48ff4360c129f82cd28d64f8d",
+    "historical-run-focused.log": "1f85b369ccb24de07eaeaac0d11ac4d330e3531eb45125ceedce384a7e924b5b",
+    "historical-run-foreground.log": "49cea17f630c5310e4d000e1cf877cfbfac9fdbed0b583215e0e11fda7d842cf",
+    "historical-run-foreground.mjs.txt": "75dc06935e6b2e61aaffafb06c9e1db8c93e81bf174fe1e44b5c48ba05c2071f",
+    "historical-run-gate.py.txt": "d52ac6ff1d2f13c8e750ae4a0f32e2cbced8214de42cddfaae0ee3a1ca90e002",
+    "historical-run-go.sh.txt": "bbdabcd4d973bd92b16ed9a248ee53aee026ca2cdcd6b9c9195ae779fc28caf4",
+    "historical-run-health-summary.json": "cb28bd2dd571bca2ab201073bf558578ab2eb0b19a09d8b8b4b213fe1498433b",
+    "historical-run-health-tests.log": "0574d40b999b0ad97ff4ec470d78fc801a90c332caaf96b0c5d75c4caff05630",
+    "historical-run-health.jsonl": "2dc88a3a741c39049123ec9f8c1ce6a93e262476722daa31535100b24829a498",
+    "historical-run-indoor-drawn-cold.json": "808c66fbdc0483b3ada6815d50f3b109ed796ab532d87d7c6ee1bf52631711b1",
+    "historical-run-indoor-drawn-warm.json": "4918079475646a6a8eecf933f00dfd6d609ab561fc5e2cae067cb6ddf91c98dd",
+    "historical-run-initial-supplemental-check.log": "56404a89b391d9b16e7d7a050b56feac886b1cb726c3dab8dcf22ee1ad07206e",
+    "historical-run-observe.mjs.txt": "261becc16ab600fb79ba3c85dc308994b26c380e5c5db47109cc6975873dae85",
+    "historical-run-observed.jsonl": "5c14d645faa455a18956bbaf888a927d2b736e4b0108ae1516a0d5932bd70090",
+    "historical-run-preflight.log": "447ff4e63c0fd150ca1b0424442fc7b994adb4483f83a35100893951af62448e",
+    "historical-run-selected.log": "a0b6482d6732aed890c0b6f84c5fb9281456099f33dd71170add469b8bf807c8",
+    "historical-run-session.log": "2f95a16bc426d6b745ef3dc8a508966aab57fc5f83556b28ea28576e374e928c",
+    "historical-run-sight.mjs.txt": "494e0a16472fb9ebaccdde23054f9c91941c5987d2a2f3a45e102ac50607fa60",
+    "historical-run-tests.sh.txt": "c8ee4df8acfa07f6a8ea3a3ca6aef362e53461357b7449478ddb1c45abdbd137",
+    "historical-run-verified-preflight.json": "94c4e843df0be485a952f9bdcfba5dfc5ba90f2563d72014914eee83073eb812",
+    "historical-run-witness.log": "43c194cad87142a136c4a2691bb42b32677dfde11d24e2bd0cdb77305bd18daa",
+    "historical-first-attempt-entry.png": "5c5a664c91c35138ca9770b1b4c3337b9ac72a007f978b494dc220e3a86a8db2",
+    "historical-first-attempt-file-pins.json": "94a68d726d7379daf704072a4dfad8fa5403d87f00c0b6982b98a9ba63f052ee",
+    "historical-first-attempt-front.png": "19270d48972c10093bea0ad9d35580e2b8667a85080be2b301d8b5d7133fda6d",
+    "historical-first-attempt-health.jsonl": "c1a5849597abce0fa04b4b981a7716840f48ccc773b43e67008c8df99be03668",
+    "historical-first-attempt-memory.events": "00a385e98f463a633cc2c0eaeeee1e9ad9b35e64dffdab6ba9bcc1b0c2280d02",
+    "historical-first-attempt-observed.jsonl": "a6e21ab6abef8024dcc0f6e786251c5049f134906b1379c419516f1e71455b88",
+    "historical-first-attempt-preflight.log": "721bb2368e7d0d5a10507c1db8fbc1c49216852137ded3664f9da1025e0dcf5a",
+    "historical-first-attempt-report.json": "5febde850d2b833ed2cf5bdf575e990dcbe011f996408760a929a8808bbe754c",
+    "historical-first-attempt-session.log": "079827dd8a070a88838dca9f976f8bb810a46b93599b91042f957b033a6dae93",
+    "historical-first-attempt-source-exterior-0.png": "1bb1ce559f587bb715cf5acd37f25323e20989763a1a91cb027feb4a68c0c9a8",
+    "historical-first-attempt-source-exterior-1.png": "52081974e1587d3e60cfa7e00eb978cead128489af90d080e437b14f2ca4e801",
+    "historical-first-attempt-source-exterior-2.png": "4cf6066cb4c3b91a210f1f7819d958d50049c0cbb3e311c6e349c66925de29c3",
+    "historical-first-attempt-source-visual-report.json": "c87c5df636e9d1579a788c228a29713246d15018c5e6d2d8a0cf1721496bb3e4",
+    "historical-first-attempt-verified-preflight.json": "94c4e843df0be485a952f9bdcfba5dfc5ba90f2563d72014914eee83073eb812",
+    "historical-first-attempt-witness.log": "052fee15f57d89a1b1d1e2cc4f2515675bad6a80473b76a781f6c3b06697406e",
+    "actual-original.zip": "49f323e3d577567dbcc9bdcdab42cd30636da643d4530df18e0819ac8efc60c1",
+    "trusted-current-stock-verifier.mjs": "ba48dbbf5b72875ec385f84672236aec109ffdc01437ce0864df11bc9b400481",
+    "trusted-current-visual-verifier.mjs": "8b8e90c7ec66f4ae7b33c9528bdeaa167c432840897ebc25fe0152ec917e0ab0",
+    "current-owner-role-review.json": "2f236f4f5654effc35c3d573e763cef416e26446366435f902ba36e3fa189a7a",
+    "independent-visual-review.json": "b7886b838e9867b37cc80b299fa25a659df8cd37285f6be80cf2f7fabd106169",
+    "root-direct-visual-review.json": "4a24021c474cdce28dd8d0dad7743b2d83ecf8bec94d430fe6a61988f8e7cd15"
+  }
+}
