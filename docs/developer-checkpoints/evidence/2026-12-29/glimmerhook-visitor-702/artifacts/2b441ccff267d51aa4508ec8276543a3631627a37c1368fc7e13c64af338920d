@@ -1,0 +1,686 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 1,
+    "columns": 1708,
+    "bearingRequests": 268588,
+    "supported": 1,
+    "scored": 1,
+    "checks": 1,
+    "waterColumns": 4583,
+    "refusals": {},
+    "forestTreeSurvey": {
+      "nativeProofs": 54,
+      "proofReuses": 66
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 3223,
+    "coarseParcelSurvivors": 6186,
+    "treeRefusalReasons": {
+      "unknown-tree-provenance": 7,
+      "no-ordinary-tree-bearing": 9
+    },
+    "treeRefusalSamples": [
+      {
+        "column": [
+          136239,
+          109362
+        ],
+        "reason": "unknown-tree-provenance",
+        "at": [
+          136239,
+          18,
+          109362
+        ],
+        "probe": [
+          136239,
+          18,
+          109362
+        ]
+      },
+      {
+        "column": [
+          136239,
+          109359
+        ],
+        "reason": "unknown-tree-provenance",
+        "at": [
+          136239,
+          19,
+          109359
+        ],
+        "probe": [
+          136239,
+          19,
+          109359
+        ]
+      },
+      {
+        "column": [
+          136239,
+          109356
+        ],
+        "reason": "unknown-tree-provenance",
+        "at": [
+          136239,
+          18,
+          109356
+        ],
+        "probe": [
+          136239,
+          18,
+          109356
+        ]
+      },
+      {
+        "column": [
+          136236,
+          109362
+        ],
+        "reason": "unknown-tree-provenance",
+        "at": [
+          136236,
+          18,
+          109362
+        ],
+        "probe": [
+          136236,
+          18,
+          109362
+        ]
+      },
+      {
+        "column": [
+          136236,
+          109359
+        ],
+        "reason": "unknown-tree-provenance",
+        "at": [
+          136236,
+          19,
+          109359
+        ],
+        "probe": [
+          136236,
+          19,
+          109359
+        ]
+      },
+      {
+        "column": [
+          136236,
+          109356
+        ],
+        "reason": "unknown-tree-provenance",
+        "at": [
+          136236,
+          18,
+          109356
+        ],
+        "probe": [
+          136236,
+          18,
+          109356
+        ]
+      },
+      {
+        "column": [
+          136233,
+          109359
+        ],
+        "reason": "unknown-tree-provenance",
+        "at": [
+          136233,
+          18,
+          109359
+        ],
+        "probe": [
+          136233,
+          18,
+          109359
+        ]
+      }
+    ],
+    "sampleRefusals": [
+      {
+        "at": [
+          136239,
+          109362
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 18,
+          "id": 409,
+          "below": 400,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          136239,
+          109359
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 20,
+          "id": 409,
+          "below": 409,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          136239,
+          109356
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 18,
+          "id": 409,
+          "below": 400,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          136236,
+          109362
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 18,
+          "id": 409,
+          "below": 400,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          136236,
+          109359
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 21,
+          "id": 409,
+          "below": 409,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          136236,
+          109356
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 18,
+          "id": 409,
+          "below": 400,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          136326,
+          109398
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 7,
+          "id": 403,
+          "below": 404,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          136326,
+          109401
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 7,
+          "id": 403,
+          "below": 404,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          136242,
+          109335
+        ],
+        "reason": "no-bearing"
+      },
+      {
+        "at": [
+          136314,
+          109335
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 155,
+          "id": 3,
+          "below": 8,
+          "protected": false
+        }
+      },
+      {
+        "at": [
+          136233,
+          109359
+        ],
+        "reason": "no-bearing",
+        "top": {
+          "y": 18,
+          "id": 409,
+          "below": 400,
+          "protected": false
+        }
+      }
+    ],
+    "sampledColumns": 1223,
+    "sampleSurvivors": 4192,
+    "sparseRankedPoses": 4811,
+    "sparseUnvisitedPoses": 1375,
+    "supportSamples": [
+      {
+        "x": 136252,
+        "z": 109374,
+        "min": 8,
+        "max": 12,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      }
+    ],
+    "rankMs": 8850,
+    "caveRepairColumns": 5,
+    "brushHintColumns": 1,
+    "rankTranches": 1,
+    "receiverMs": 9887
+  },
+  "planSha256": "ceaa505d9e9c5f5832c5993e19119c674fe68295fad801546dcb52a003e35de6",
+  "source": {
+    "canonicalId": "r1:fishing-lodge:enchanted-forest:medium:001",
+    "sourceVersion": "391854791d0bedd531979153ebff2cae4f44e2a3687a7eed650586b19674559a",
+    "placementContractSha256": "f641091981338cc2d3ae9a9790a1fa4648180dd2fcca7512c077f4afd98278b3",
+    "turns": 0
+  },
+  "scope": {
+    "site": "civ:surface-v1:1417612859:177:142",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "site": {
+    "id": "civ:surface-v1:1417612859:177:142",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      136280,
+      11,
+      109383
+    ],
+    "radius": 16,
+    "minY": 4,
+    "maxY": 10,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      3,
+      403,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "siteSha256": "9c8554278e39c56a592291668685a105ad3736ed403f33f24c93b46cbda15e8d",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:177:142",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "original": {
+      "canonicalId": "r1:fishing-lodge:enchanted-forest:medium:001",
+      "sourceVersion": "391854791d0bedd531979153ebff2cae4f44e2a3687a7eed650586b19674559a"
+    },
+    "pose": {
+      "origin": [
+        136252,
+        9,
+        109374
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          136265,
+          8,
+          109371
+        ],
+        [
+          136265,
+          8,
+          109370
+        ],
+        [
+          136265,
+          8,
+          109369
+        ],
+        [
+          136265,
+          8,
+          109368
+        ],
+        [
+          136265,
+          8,
+          109367
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            136265,
+            7,
+            109370
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            136265,
+            7,
+            109369
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            136265,
+            7,
+            109368
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        136265,
+        9,
+        109373
+      ],
+      [
+        136265,
+        9,
+        109372
+      ],
+      [
+        136265,
+        8,
+        109371
+      ]
+    ],
+    "forestTreeContacts": [
+      [
+        136262,
+        17,
+        109389
+      ],
+      [
+        136262,
+        17,
+        109395
+      ],
+      [
+        136263,
+        16,
+        109389
+      ],
+      [
+        136266,
+        15,
+        109396
+      ],
+      [
+        136267,
+        16,
+        109396
+      ],
+      [
+        136268,
+        18,
+        109389
+      ],
+      [
+        136268,
+        15,
+        109394
+      ],
+      [
+        136268,
+        16,
+        109395
+      ],
+      [
+        136268,
+        16,
+        109396
+      ],
+      [
+        136268,
+        16,
+        109397
+      ],
+      [
+        136268,
+        15,
+        109398
+      ],
+      [
+        136269,
+        19,
+        109389
+      ],
+      [
+        136269,
+        16,
+        109396
+      ],
+      [
+        136270,
+        18,
+        109387
+      ],
+      [
+        136270,
+        19,
+        109388
+      ],
+      [
+        136270,
+        19,
+        109389
+      ],
+      [
+        136270,
+        19,
+        109390
+      ],
+      [
+        136270,
+        18,
+        109391
+      ],
+      [
+        136270,
+        15,
+        109396
+      ],
+      [
+        136271,
+        19,
+        109389
+      ],
+      [
+        136271,
+        16,
+        109405
+      ],
+      [
+        136272,
+        17,
+        109405
+      ],
+      [
+        136273,
+        17,
+        109379
+      ],
+      [
+        136273,
+        16,
+        109403
+      ],
+      [
+        136273,
+        17,
+        109404
+      ],
+      [
+        136273,
+        17,
+        109405
+      ],
+      [
+        136273,
+        17,
+        109406
+      ],
+      [
+        136273,
+        16,
+        109407
+      ],
+      [
+        136274,
+        17,
+        109379
+      ],
+      [
+        136274,
+        17,
+        109405
+      ],
+      [
+        136275,
+        19,
+        109379
+      ],
+      [
+        136275,
+        16,
+        109405
+      ],
+      [
+        136276,
+        17,
+        109379
+      ],
+      [
+        136277,
+        17,
+        109379
+      ]
+    ]
+  },
+  "requestSha256": "230bf5c92e004b9527f490304f4f4d4a3a45fb53ab10554c3ec2949e2a845f69",
+  "pairSha256": "728721bb4cdd5b4cfac71ab5e10fd2f86bae2e377220641d71a0ca521cc21d86",
+  "parent": "docs/developer-checkpoints/evidence/2026-12-20/alderglass-catalog/site-2/request.json",
+  "parentSha256": "f11590346abc770ef054ef6215a70d9fd9cdf956a56eeeb386e9b76e31121b15",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "plot": {
+    "canonicalId": "r1:fishing-lodge:enchanted-forest:medium:001",
+    "sourceVersion": "391854791d0bedd531979153ebff2cae4f44e2a3687a7eed650586b19674559a",
+    "origin": [
+      136252,
+      9,
+      109374
+    ],
+    "turns": 0
+  },
+  "road": [
+    {
+      "at": [
+        136265,
+        7,
+        109370
+      ],
+      "prior": 405,
+      "state": {
+        "id": 71,
+        "rotation": 0
+      }
+    },
+    {
+      "at": [
+        136265,
+        7,
+        109369
+      ],
+      "prior": 405,
+      "state": {
+        "id": 71,
+        "rotation": 0
+      }
+    },
+    {
+      "at": [
+        136265,
+        7,
+        109368
+      ],
+      "prior": 405,
+      "state": {
+        "id": 71,
+        "rotation": 0
+      }
+    }
+  ],
+  "placementSha256": "790aa4eafc06ad14525129818ddf303ae7a392e44da0287f0f10a463bf8d35e4",
+  "pavingSha256": "68e7c313bb93a83e8d8d48f7f090684de33036fa3f94ae7c79b8d0bf905cff00",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "head": "47db9bd39ad69f3a2f1d8244ee0362dc555ad1f2",
+  "sourceUnchanged": true,
+  "saveUnchanged": true,
+  "authority": "detached-only",
+  "attempts": [],
+  "elapsedMs": 34115,
+  "installed": false,
+  "admitted": false,
+  "ownerChecked": false,
+  "reserved": false
+}

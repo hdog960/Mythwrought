@@ -13,6 +13,7 @@ import { assessOriginalProductionIntake } from './production-qualification-recei
 import { requirePrestigeHandback } from './prestige-site-handback.mjs';
 
 const handbackGuards = new WeakMap();
+const glimmerhookId='r1:fishing-lodge:enchanted-forest:medium:001',approvedGlimmerhookRows=new WeakSet();
 const highcragId='r1:fishing-lodge:mountain:medium:001',approvedHighcragRows=new WeakSet();
 const passiveReceivingPlans=new WeakMap();
 const approvedDunespireRows=new WeakSet();
@@ -90,6 +91,7 @@ export async function openOriginalServiceProduction(directory, { builderHead, bu
 export async function writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads,
   candidateReceiving, candidateOnly = false }) {
   if(!candidateOnly)for(const entry of entries)if(entry.canonicalId==='r1:lighthouse:desert:small:001'&&entry.sourceVersion==='e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc')assert(approvedDunespireRows.has(entry),'Dunespire requires exact two independent genuine installed and settled cold wall proof');
+  if(!candidateOnly)for(const entry of entries)if(entry.canonicalId===glimmerhookId)assert(approvedGlimmerhookRows.has(entry),'Glimmerhook requires exact approved successor and two genuine installed visitor lodge sites');
   if(!candidateOnly)for(const entry of entries)if(entry.canonicalId===highcragId)assert(approvedHighcragRows.has(entry),'Highcrag requires exact approved successor and two genuine installed visitor lodge sites');
   if(!candidateOnly){
     const {villageBakeries}=await import('../../src/civilization/original-village-bakeries.mjs');
@@ -325,7 +327,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
   assert.equal(current.size, ports.packet.admissions.length, 'Existing catalog contains duplicate identities');
   const entries = [];
   const seen = new Set();
-  let pending,highcragTransfer;
+  let pending,highcragTransfer,glimmerhookTransfer;
   if (ports.pendingBuilder !== undefined) {
     const { bindPendingWriterSources } = await import('./prestige-qualification-flow.mjs');
     const bindStarted=performance.now();
@@ -778,6 +780,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       row.residentCapacity=await reviewedResidentialCapacity({entry,prefab,sites,readArtifact:review.readResidentialArtifact});
       approvedResidenceRows.set(row,row.residentCapacity);
     }
+    if(entry.canonicalId===glimmerhookId){
+      assert(!pending&&!result.alphaSingleSitePolicySha256&&sites.length===2&&reviewedEntries.length===1);
+      const {verifyReviewedGlimmerhook,glimmerhookTransport}=await import('./reviewed-glimmerhook-visitor.mjs');
+      const verified=await verifyReviewedGlimmerhook({entry,prefab,sites,proof:review.glimmerhookProof,readArtifact:review.readStaffedArtifact,builder:review.glimmerhookBuilder});
+      glimmerhookTransfer=glimmerhookTransport({...verified,ports});approvedGlimmerhookRows.add(row);recordRole(row,verified.pins);
+      passiveReceivingPlans.set(row,{entry:row,sites,mounted:verified.mounted});
+    }
     if(entry.role==='passive-public-access'&&pending?.receivingMounts[index])passiveReceivingPlans.set(row,{entry:row,sites,mounted:pending.receivingMounts[index]});
     if(review.expectedRoleEvidencePins!==undefined){
       const proved=roleEvidence.find(r=>r.canonicalId===row.canonicalId&&r.sourceVersion===row.sourceVersion&&r.role===row.role);
@@ -790,7 +799,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
   const withReport=result=>reportVerification?{...result,verification:{roleEvidence,counts,timings:{...timings,totalMs:elapsed(started)}}}:result;
   if (entries.length === 0) return withReport({ newlyAdmitted: 0, qualifiedVersions: current.size, geometryReads: 0 });
   const exportStarted=performance.now();
-  const { catalog, geometry, payloads } = highcragTransfer??(pending ? pending.prepareTransfer(ports) : ports);
+  const { catalog, geometry, payloads } = glimmerhookTransfer??highcragTransfer??(pending ? pending.prepareTransfer(ports) : ports);
   const packet = structuredClone(ports.packet);
   assert.equal(sha(JSON.stringify(packet)), expectedApprovalSha256, 'Production baseline changed during owner intake');
   const written=await writeOriginalServiceProduction({

@@ -1,0 +1,320 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 4,
+    "columns": 1717,
+    "bearingRequests": 184646,
+    "supported": 2,
+    "scored": 4,
+    "checks": 1,
+    "waterColumns": 4430,
+    "refusals": {
+      "no-dry-door-landing": 1,
+      "no-straight-outlet": 1
+    },
+    "forestTreeSurvey": {
+      "nativeProofs": 38,
+      "proofReuses": 51
+    },
+    "detour": {
+      "natural": 2,
+      "scored": 4,
+      "checks": 1
+    },
+    "coarseParcelRefusals": 6317,
+    "coarseParcelSurvivors": 3092,
+    "treeRefusalReasons": {
+      "no-ordinary-tree-bearing": 1
+    },
+    "treeRefusalSamples": [],
+    "sampledColumns": 1167,
+    "sampleSurvivors": 3092,
+    "sparseRankedPoses": 3092,
+    "sparseUnvisitedPoses": 0,
+    "supportSamples": [
+      {
+        "x": 163994,
+        "z": 46375,
+        "min": 7,
+        "max": 11,
+        "front": 11,
+        "landing": 11,
+        "lowest": 10,
+        "highest": 11
+      },
+      {
+        "x": 163994,
+        "z": 46376,
+        "min": 7,
+        "max": 11,
+        "front": 11,
+        "landing": 11,
+        "lowest": 10,
+        "highest": 11
+      }
+    ],
+    "rankMs": 6458,
+    "caveRepairColumns": 1,
+    "brushHintColumns": 0,
+    "rankTranches": 1,
+    "exactCutRepairs": 2,
+    "receiverMs": 5752
+  },
+  "planSha256": "574b6d1ed709da48b741304090cd324dbba64c6cc93ee0acd848e59292661cf2",
+  "source": {
+    "canonicalId": "r1:fishing-lodge:enchanted-forest:medium:001",
+    "sourceVersion": "391854791d0bedd531979153ebff2cae4f44e2a3687a7eed650586b19674559a",
+    "placementContractSha256": "f641091981338cc2d3ae9a9790a1fa4648180dd2fcca7512c077f4afd98278b3",
+    "turns": 0
+  },
+  "scope": {
+    "site": "civ:surface-v1:1518278573:213:60",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "site": {
+    "id": "civ:surface-v1:1518278573:213:60",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      164010,
+      9,
+      46389
+    ],
+    "radius": 16,
+    "minY": 7,
+    "maxY": 10,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      405
+    ],
+    "waterSamples": 0
+  },
+  "siteSha256": "4aeaf50333fd2317c6f7ec4fef99c7c31ec657377614c31e4d66199f7a45fb0c",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1518278573:213:60",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+    "original": {
+      "canonicalId": "r1:fishing-lodge:enchanted-forest:medium:001",
+      "sourceVersion": "391854791d0bedd531979153ebff2cae4f44e2a3687a7eed650586b19674559a"
+    },
+    "pose": {
+      "origin": [
+        163994,
+        10,
+        46376
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          164007,
+          11,
+          46373
+        ],
+        [
+          164007,
+          11,
+          46372
+        ],
+        [
+          164008,
+          11,
+          46372
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            164007,
+            10,
+            46372
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        164007,
+        11,
+        46375
+      ],
+      [
+        164007,
+        11,
+        46374
+      ],
+      [
+        164007,
+        11,
+        46373
+      ]
+    ],
+    "forestTreeContacts": [
+      [
+        163995,
+        17,
+        46379
+      ],
+      [
+        163995,
+        17,
+        46386
+      ],
+      [
+        163996,
+        17,
+        46379
+      ],
+      [
+        163996,
+        18,
+        46386
+      ],
+      [
+        163997,
+        19,
+        46379
+      ],
+      [
+        163997,
+        17,
+        46384
+      ],
+      [
+        163997,
+        18,
+        46385
+      ],
+      [
+        163997,
+        18,
+        46386
+      ],
+      [
+        163998,
+        17,
+        46379
+      ],
+      [
+        163998,
+        18,
+        46386
+      ],
+      [
+        163999,
+        17,
+        46379
+      ],
+      [
+        163999,
+        17,
+        46386
+      ],
+      [
+        164002,
+        17,
+        46378
+      ],
+      [
+        164003,
+        18,
+        46378
+      ],
+      [
+        164004,
+        18,
+        46377
+      ],
+      [
+        164004,
+        18,
+        46378
+      ],
+      [
+        164004,
+        18,
+        46379
+      ],
+      [
+        164004,
+        17,
+        46380
+      ],
+      [
+        164005,
+        18,
+        46378
+      ],
+      [
+        164006,
+        17,
+        46378
+      ],
+      [
+        164020,
+        10,
+        46409
+      ],
+      [
+        164020,
+        14,
+        46386
+      ]
+    ]
+  },
+  "requestSha256": "3ca83f916fbf86428b3796fa22793eef7ba0837443ff9d0fff9c53c25b7d700a",
+  "pairSha256": "a082565941c68f4ff6d08a061bf79a79a0dbda1b7c92fd3f08e075c6150747af",
+  "parent": "docs/developer-checkpoints/evidence/2026-12-20/alderglass-catalog/site-1/request.json",
+  "parentSha256": "d477a8794b9ddb2fa6fabbe4c6a3ea570df9d59668909d11b437a92fe65d16b4",
+  "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+  "plot": {
+    "canonicalId": "r1:fishing-lodge:enchanted-forest:medium:001",
+    "sourceVersion": "391854791d0bedd531979153ebff2cae4f44e2a3687a7eed650586b19674559a",
+    "origin": [
+      163994,
+      10,
+      46376
+    ],
+    "turns": 0
+  },
+  "road": [
+    {
+      "at": [
+        164007,
+        10,
+        46372
+      ],
+      "prior": 405,
+      "state": {
+        "id": 71,
+        "rotation": 1
+      }
+    }
+  ],
+  "placementSha256": "83c468b36f759d0c06a34c2c2f4c269f65460c121ced36d6022733bb4e59ab74",
+  "pavingSha256": "eca03320f6b0b1041f7f915a48b5db9a67356cc71ae5479a4d3959eaaa92d55f",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "head": "bf34058f77e341caae6eba292ca61b0e2afd20e8",
+  "sourceUnchanged": true,
+  "saveUnchanged": true,
+  "authority": "detached-only",
+  "attempts": [],
+  "elapsedMs": 55076,
+  "installed": false,
+  "admitted": false,
+  "ownerChecked": false,
+  "reserved": false
+}
