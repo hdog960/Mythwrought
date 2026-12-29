@@ -1,0 +1,238 @@
+{
+  "originalSha256": "da27e318c77179cc6e637732e7a67915faf649f261545dc9ab57b8403d95e568",
+  "originalSequence": 17,
+  "closedSha256": "a1097e442471f57abf2b6917d619093d43b235764b05108ab6b87d1ea2997a12",
+  "closedSequence": 45,
+  "unchangedHandoff": true,
+  "exactRecordedRole": true,
+  "routeBound": true,
+  "monotonic": true,
+  "exactFinalObserved": true,
+  "rawHistory": [
+    {
+      "container": "000007.ldb",
+      "seq": 17,
+      "sha256": "da27e318c77179cc6e637732e7a67915faf649f261545dc9ab57b8403d95e568",
+      "envelope": {
+        "payload": "{\"version\":1,\"id\":\"civ:surface-v1:32232:173:-27:mountain-cairnleaf:seed-sorter\",\"placement\":\"28703876e8787836745fbd2397cff23ef15e79ab0b14e7519c56a9809c3277a9\",\"movement\":{\"shift\":0,\"waypoint\":52,\"wait\":1.2333333333333338,\"position\":[133314.50000000003,14,-20384.40666208634],\"completedCycles\":1},\"handoff\":{\"canonicalId\":\"r1:greenhouse:mountain:medium:002\",\"sourceVersion\":\"d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c\",\"point\":[133315,14,-20385],\"cycle\":1}}",
+        "checksum": "c88ddfb0"
+      }
+    },
+    {
+      "container": "000008.log",
+      "seq": 45,
+      "sha256": "a1097e442471f57abf2b6917d619093d43b235764b05108ab6b87d1ea2997a12",
+      "envelope": {
+        "payload": "{\"version\":1,\"id\":\"civ:surface-v1:32232:173:-27:mountain-cairnleaf:seed-sorter\",\"placement\":\"28703876e8787836745fbd2397cff23ef15e79ab0b14e7519c56a9809c3277a9\",\"movement\":{\"shift\":0,\"waypoint\":0,\"wait\":0,\"position\":[133328.50000000445,14,-20379.406993263645],\"completedCycles\":2},\"handoff\":{\"canonicalId\":\"r1:greenhouse:mountain:medium:002\",\"sourceVersion\":\"d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c\",\"point\":[133315,14,-20385],\"cycle\":1}}",
+        "checksum": "575cafce"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "tag": "cold-restored-before-gameplay",
+      "atMs": 1798558235575,
+      "sha256": "da27e318c77179cc6e637732e7a67915faf649f261545dc9ab57b8403d95e568",
+      "movement": {
+        "shift": 0,
+        "waypoint": 52,
+        "wait": 1.2333333333333338,
+        "position": [
+          133314.50000000003,
+          14,
+          -20384.40666208634
+        ],
+        "completedCycles": 1
+      },
+      "worker": {
+        "id": "civ:surface-v1:32232:173:-27:mountain-cairnleaf:seed-sorter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "offer-sorted-seed-handoff",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ovc-2",
+          "position": [
+            133314.50000000003,
+            14,
+            -20384.40666208634
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "tag": "before-stationary",
+      "atMs": 1798558235579,
+      "sha256": "da27e318c77179cc6e637732e7a67915faf649f261545dc9ab57b8403d95e568",
+      "movement": {
+        "shift": 0,
+        "waypoint": 52,
+        "wait": 1.2333333333333338,
+        "position": [
+          133314.50000000003,
+          14,
+          -20384.40666208634
+        ],
+        "completedCycles": 1
+      },
+      "worker": {
+        "id": "civ:surface-v1:32232:173:-27:mountain-cairnleaf:seed-sorter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "offer-sorted-seed-handoff",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ovc-2",
+          "position": [
+            133314.50000000003,
+            14,
+            -20384.40666208634
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "tag": "after-stationary",
+      "atMs": 1798558271154,
+      "sha256": "da27e318c77179cc6e637732e7a67915faf649f261545dc9ab57b8403d95e568",
+      "movement": {
+        "shift": 0,
+        "waypoint": 52,
+        "wait": 1.2333333333333338,
+        "position": [
+          133314.50000000003,
+          14,
+          -20384.40666208634
+        ],
+        "completedCycles": 1
+      },
+      "worker": {
+        "id": "civ:surface-v1:32232:173:-27:mountain-cairnleaf:seed-sorter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-seeds",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ovc-2",
+          "position": [
+            133328.50000000445,
+            14,
+            -20379.406993263645
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "tag": "after-exterior",
+      "atMs": 1798558280596,
+      "sha256": "a1097e442471f57abf2b6917d619093d43b235764b05108ab6b87d1ea2997a12",
+      "movement": {
+        "shift": 0,
+        "waypoint": 0,
+        "wait": 0,
+        "position": [
+          133328.50000000445,
+          14,
+          -20379.406993263645
+        ],
+        "completedCycles": 2
+      },
+      "worker": {
+        "id": "civ:surface-v1:32232:173:-27:mountain-cairnleaf:seed-sorter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "carry-sorted-seeds",
+        "restored": true,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-ovc-2",
+          "position": [
+            133328.50000000146,
+            14,
+            -20378.793659930296
+          ],
+          "state": "dormant",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "tag": "departed",
+      "atMs": 1798558280764,
+      "sha256": "a1097e442471f57abf2b6917d619093d43b235764b05108ab6b87d1ea2997a12",
+      "movement": {
+        "shift": 0,
+        "waypoint": 0,
+        "wait": 0,
+        "position": [
+          133328.50000000445,
+          14,
+          -20379.406993263645
+        ],
+        "completedCycles": 2
+      },
+      "worker": {
+        "id": "civ:surface-v1:32232:173:-27:mountain-cairnleaf:seed-sorter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "carry-sorted-seeds",
+        "restored": true,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-ovc-2",
+          "position": [
+            133328.50000000146,
+            14,
+            -20378.793659930296
+          ],
+          "state": "dormant",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "tag": "pre-close",
+      "atMs": 1798558280956,
+      "sha256": "a1097e442471f57abf2b6917d619093d43b235764b05108ab6b87d1ea2997a12",
+      "movement": {
+        "shift": 0,
+        "waypoint": 0,
+        "wait": 0,
+        "position": [
+          133328.50000000445,
+          14,
+          -20379.406993263645
+        ],
+        "completedCycles": 2
+      },
+      "worker": {
+        "id": "civ:surface-v1:32232:173:-27:mountain-cairnleaf:seed-sorter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "carry-sorted-seeds",
+        "restored": true,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-ovc-2",
+          "position": [
+            133328.50000000146,
+            14,
+            -20378.793659930296
+          ],
+          "state": "dormant",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "ledgerSha256": "7ff55be1be2ec4bf5badd0b2c39b98ae0eeee751c2651a9ba21ca5e5fa654b60"
+}

@@ -1,0 +1,59 @@
+import assert from'node:assert/strict';import{createHash}from'node:crypto';import{mountExact,stationaryAccept,domain,physicalProof}from'./cairnleaf-actual-replay.mjs';import{verifyCapturedCanvasRaster,verifyCaptureWitness}from'../../tests/helpers/civ-owned-canvas-raster.mjs';import{sourceOwnerKeys}from'../../tests/helpers/civ-prestige-visual-views.mjs';import{visualFrameHandoff}from'../../tests/helpers/civ-prestige-visual-handoff.mjs';import{verifyRecordedCursor}from'./cairnleaf-cursor-replay.mjs';import{checkSeedSortingWorkday}from'./reviewed-seed-sorting-two-site.mjs';
+const eq=assert.deepStrictEqual,sha=x=>createHash('sha256').update(x).digest('hex'),j=x=>JSON.parse(x),id='r1:greenhouse:mountain:medium:002',version='d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c',exact=Object.freeze([
+  {
+    "label": "A4",
+    "report": "a777f433bfded8d04f25686dbe7b2e68501016213a6ef3f3a59e79f3c497d2d7",
+    "pair": "a2eb9dab744393f222fd71cf2926b18c0c33da80caaf0aa54d94b9b1ca55b766",
+    "direct": "dc1daaf337a45690bcf65936f052e059ed09dc3992ba950423ae48a586ec1d20",
+    "independent": "5bd2390256c732150f6916eb701f81bced8e901d8351d56bbb8a48f3ceed10d4",
+    "nativeFiles": {
+      "original-source.json": "d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c",
+      "role.json": "fdca9be626958e2cae93d2cd36502d349a2318a8ef2302e6e17d0e04b3a29bb6",
+      "pair.json": "a2eb9dab744393f222fd71cf2926b18c0c33da80caaf0aa54d94b9b1ca55b766",
+      "contract.json": "617d090e71047198c3f4af6ef61e7a85d66fd58bfb9f66180d12cb3e2a9c9df7",
+      "native.json": "c5780f0e6727619611a23959c4b64933e430265a963bc9bc1bb565d832d79792",
+      "summary.json": "6e086c701bf2345f1e10871fae39a616fe41999f984c70ce34281c31ccdaa257",
+      "geometry.json": "937e157dc841b7f5359fd002e97a0cdcf5d0247f6643f286b559c077fd79fd29",
+      "owner.json": "716e64f7c2f5f86987f3fb5ae7f1d95b4300332683172aaa6d95e8618a3fd670"
+    },
+    "history": [
+      "b8d9666777eebd4a4c559f06a983559a92ba79b5702626c8ed107b98beb591fe",
+      "348da0f9e489d2ee438e98b4272bc40006450dc260a1b3bcc5ce45803320ab7d"
+    ]
+  },
+  {
+    "label": "B4",
+    "report": "741f665b0d5405193f47aee9bff7e00923258108b305bb0fef49a839fa08f340",
+    "pair": "93815785c7694a4f371b37d5bcaff455c937c3584591530079277510e9510be3",
+    "direct": "43a92ae34d6cbb1b630dad6e4a33d8c48402c87e04f5569d92e9f3722ba45d15",
+    "independent": "14d09dd998ee707f3b1760bb6f4161347c518bb325149d0e42709a01b12aba6b",
+    "nativeFiles": {
+      "original-source.json": "d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c",
+      "role.json": "fdca9be626958e2cae93d2cd36502d349a2318a8ef2302e6e17d0e04b3a29bb6",
+      "pair.json": "93815785c7694a4f371b37d5bcaff455c937c3584591530079277510e9510be3",
+      "contract.json": "617d090e71047198c3f4af6ef61e7a85d66fd58bfb9f66180d12cb3e2a9c9df7",
+      "native.json": "d05074d5f5fbb131c727318c5a1dfda54e740055626598a6df47e5e3f2b0db5e",
+      "summary.json": "79dacc8b8c17b5cbf1ede45ecfc845595b1459bfb11eeda2d0e5235c9e3562d7",
+      "geometry.json": "774bc8cfed0ab0e264a2ff3f6d841cd7c09ac20288d03e54b208e43cfb6428a0",
+      "owner.json": "9dbf601f3b663e3a10329e041fe91b898c390d906430fea49d687bec3ddd5c35"
+    },
+    "history": [
+      "6ed92b2106567e27629124167edb3dc5181de19d64fd143cc05094602a3cd5f0",
+      "348da0f9e489d2ee438e98b4272bc40006450dc260a1b3bcc5ce45803320ab7d"
+    ]
+  }
+]),basisPin="2602cad368031c471b5e8aea1d52e07b1f73b828043d6d5c7e778f5431f3505e";
+export async function verifyReviewedCairnleafFinal({entry,prefab,sites,artifacts,readArtifact}){
+eq([entry.canonicalId,entry.sourceVersion,entry.classes,entry.role,entry.turns],[id,version,['town'],'seed-sorter',0]);eq(exact.length,2);eq(artifacts.sites,exact);eq(artifacts.basis,basisPin);const seen=new Set(),read=async p=>{assert.match(p,/^[a-f0-9]{64}$/);const b=Buffer.from(await readArtifact(p));eq(sha(b),p);seen.add(p);return b},get=async p=>j(await read(p));for(const [i,x]of exact.entries()){
+const indep=await get(x.independent),direct=await get(x.direct);eq([indep.verified,indep.rawProfileVerified,indep.leg,indep.report,indep.site],[true,true,x.label,x.report,sites[i].scope.site]);eq([direct.accepted,direct.reviewer,direct.independent,direct.report,direct.site],[true,'Root',x.independent,x.report,indep.site]);assert(Number.isFinite(Date.parse(direct.reviewedUTC)));eq(direct.images.map(v=>({...v,accepted:false})),indep.images);assert(direct.images.every(v=>v.accepted));for(const v of direct.images)await read(v.sha256);
+const f=indep.files,doc=async k=>get(f[k].sha256),raw=async k=>read(f[k].sha256),r=await doc('report'),pair=await doc('pair'),manifest=await doc('manifest'),ledger=await doc('ledger'),workday=await doc('workday'),visit=await doc('visit'),warm=await doc('closedWarm'),cold=await doc('closedCold'),go=await doc('go');
+eq([f.report.sha256,f.pair.sha256,r.source,r.sourceVersion,r.queue,r.head,r.verified,r.installedFunctional,r.admitted,r.poolCredit],[x.report,x.pair,id,version,1499,'245fc6a92a42c98f899d94d42e6b46c084fa7c6c',true,true,false,false]);eq([go.signer,go.decision,go.leg,go.stageManifestSha256,go.publicationAuthorized],['Root','GO',x.label,r.manifestSha256,false]);eq([r.rootGoTranscriptionSha256,r.manifestSha256,r.workdaySha256,r.ledgerSha256],[f.go.sha256,f.manifest.sha256,f.workday.sha256,f.ledger.sha256]);eq(await raw('coldLedger'),await raw('ledger'));eq(await raw('coldWorkday'),await raw('workday'));eq([warm.role.sha256,warm.ledger.sha256,cold.ledger.sha256],[f.workday.sha256,f.ledger.sha256,f.ledger.sha256]);assert(cold.role.seq>=warm.role.seq);eq([warm.ledger.sequence,warm.ledger.indexSequence],[cold.ledger.sequence,cold.ledger.indexSequence]);eq([r.rawClosed.warm,r.rawClosed.cold,r.rawClosed.exactRole,r.rawClosed.exactLedger],[f.closedWarm.sha256,f.closedCold.sha256,true,true]);assert(Date.parse(direct.reviewedUTC)>=r.custody.launches[1].closedMs);
+checkSeedSortingWorkday({report:r,pair,ledger,workday,visitAudit:visit,manifest});assert(r.healthChecks.length&&r.healthChecks.every(h=>h.health===100&&h.mob.health===100&&!h.mob.damaged&&h.mob.gpuSafe&&!h.mob.readonly&&!h.incident&&!h.continuity.fault&&h.qualified&&h.lease&&!h.online&&!h.faults.length));assert(r.trades.length===0);
+const nativeFiles=Object.fromEntries(await Promise.all(Object.entries(x.nativeFiles).map(async([k,p])=>[k,await read(p)]))),m=mountExact(k=>nativeFiles[k]);eq(m.scope,r.scope);eq(m.plot,r.plot);const cursor=await doc('cursorAudit'),observations=await doc('cursorObservations');eq([r.rawClosed.exactInitialRole,r.rawClosed.naturalCursorProgression,r.rawClosed.cursorAuditSha256],[true,true,f.cursorAudit.sha256]);verifyRecordedCursor({warm:await raw('workday'),warmSnapshot:warm,coldSnapshot:cold,observations,m,audit:cursor});if(x.label==='A4'){const old=await doc('originalReport'),refusal=await doc('priorColdRefusal'),oldRaw=await doc('originalWarmIndependent');eq([go.continuation,r.continuation],['cold-only-first-rest-v3','cold-only-first-rest-v3']);eq([go.warmReportSha256,go.priorColdRefusalSha256],[f.originalReport.sha256,f.priorColdRefusal.sha256]);assert(!old.verified&&!refusal.verified&&old.failure.includes('ledgerSnapshot')&&refusal.failure);eq(r.originalRefusal,old.failure);eq(r.custody.launches[0],old.custody.launches[0]);eq([oldRaw.verified,oldRaw.originalReport,oldRaw.roleSha,oldRaw.ledgerSha],[true,f.originalReport.sha256,f.workday.sha256,f.ledger.sha256]);for(const k of ['scope','plot','role','warmOwners','warmTrace','handoff','seedWorkday','savedMovement','beforeHandoff','afterHandoff'])eq(r[k],old[k]);}else eq(go.continuation,'fresh-B4-first-rest-v3');const interior=await doc('interior'),exterior=await doc('exterior'),camera=await doc('camera'),stationPlan=await doc('stationPlan');eq(f.camera.sha256,r.cameraSha256);eq(f.stationPlan.sha256,go.stationaryPlanSha256);eq(stationPlan[0],interior.plan);eq(interior.summary,stationaryAccept(m,{frames:interior.frames,prior:interior.prior,firstRest:interior.firstRest,site:r.scope.site,workerId:r.workerId,cycle:r.handoff.cycle,point:interior.plan.seat,target:interior.plan.target}));eq(interior.physical,physicalProof(m,interior.physicalBefore));eq(interior.physicalBefore,interior.physicalAfter);eq(interior.physical.count,8401);eq([interior.workdaySha256,interior.ledgerSha256],[f.workday.sha256,f.ledger.sha256]);const image=await raw('coldInteriorImage'),vp=await raw('coldInteriorViewport');eq([sha(image),sha(vp)],[interior.imageSha256,interior.viewportSha256]);eq(verifyCapturedCanvasRaster(image,interior.pre.measure,interior.post.measure,interior.pre.box,interior.post.box,{width:660,height:600}),interior.raster);const valid=t=>visualFrameHandoff(domain(m,t.camera).rows,t,{target:interior.plan.target,priorFrame:interior.prior});verifyCaptureWitness({before:interior.pre.measure.witness,after:interior.post.measure.witness,last:interior.frames[3].frame,priorFrame:interior.prior,plannedDrawing:{width:660,height:600},countable:valid(interior.pre.measure.witness).expected,seat:interior.plan.seat,frameValid:valid});
+eq(exterior.owners,sourceOwnerKeys(m.rows));eq(exterior.proof,physicalProof(m,exterior.beforePhysical));eq(exterior.beforePhysical,exterior.afterPhysical);eq(exterior.proof.count,8401);assert(exterior.unionComplete&&r.actorFramesTracked&&r.views.some(y=>y.phase==='warm'&&y.tracked));function extValid(t,v,p){const h=visualFrameHandoff(m.rows,t,{target:v.target,priorFrame:p});assert(h.ready||(camera.coverageMode==='complete-union'&&h.reason==='camera-selection'&&h.legal&&h.aimed&&h.fresh&&h.healthy&&h.expected.length&&!h.missing.length&&!h.pending.length&&!h.notDrawn.length));eq(h.expected,v.countable);assert(t.pose.onGround&&!t.pose.creative&&Math.hypot(t.pose.x-v.seat[0]-.5,t.pose.z-v.seat[2]-.5)<.12&&Math.abs(t.pose.feet-v.seat[1])<.08);return h.expected}
+eq(exterior.captured.length,camera.plan.views.length);for(const[k,y]of exterior.captured.entries()){const v=camera.plan.views[k];eq([y.label,y.seat,y.target],[v.label,v.seat,v.target]);eq(y.frames.length,4);assert(y.frames.every((t,l)=>t.frame>(l?y.frames[l-1].frame:y.loadedFrame.frame)));for(const t of [y.loadedFrame,...y.frames,y.pre.measure.witness,y.post.measure.witness])extValid(t,v,y.prior);eq([y.pre.measure.witness.camera,y.pre.measure.witness.pose],[y.post.measure.witness.camera,y.post.measure.witness.pose]);const im=await raw('exterior'+k);eq(y.imageSha256,sha(im));eq(y.raster,verifyCapturedCanvasRaster(im,y.pre.measure,y.post.measure,y.pre.box,y.post.box,{width:960,height:540}));}for(const k of [0,1,2,3,'pre','post'])eq([...new Set(exterior.captured.flatMap((y,l)=>extValid(typeof k==='number'?y.frames[k]:y[k].measure.witness,camera.plan.views[l],y.prior)))].sort(),exterior.owners);
+for(const v of Object.values(f))await read(v.sha256);for(const p of x.history)await read(p);
+}
+const basis=await get(basisPin);eq(basis.sites,exact);const owner=await get(basis.ownerSummary),receipt=await get(basis.receipt);eq(owner.ownerPins,receipt);eq([receipt.head,receipt.revision,receipt.queue,receipt.claims,receipt.owners],['245fc6a92a42c98f899d94d42e6b46c084fa7c6c',1499,'a20596ef3eaf6f328c1b16a86007187b638b8d9c3072d4199fa80151ee95655b','7945a19d63d14bf805d979c2f831d94c93ff533c0c937eaaae8fbe0f80126735','232faa8cd3fb6beffcc90bfc4c7cd81c6cd87f12b5216dbd50dedae2ed321f7b']);eq(owner.authority,false);eq(owner.sites.length,2);for(const [i,x]of exact.entries()){const o=owner.sites[i],indep=await get(x.independent),go=await get(indep.files.go.sha256);eq([o.site,o.columnSha256,o.reservation,o.foreign],[sites[i].scope.site,go.columnSha256,go.reservationSha256,0]);assert(Number.isSafeInteger(o.columns)&&o.columns>0);}
+for(const receipt of [prefab,...sites])for(const ref of Object.values(receipt.evidence))assert(seen.has(ref.artifactSha256),'Unverified evidence pointer '+ref.assertion);return [...seen];
+}

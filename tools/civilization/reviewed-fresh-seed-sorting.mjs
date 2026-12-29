@@ -9,6 +9,7 @@ import {openVillagePlacementStage,consecutiveVillageRoadStages} from '../../src/
 const eq=assert.deepStrictEqual,sha=b=>createHash('sha256').update(b).digest('hex'),hash=x=>sha(JSON.stringify(x));
 const digest=/^[0-9a-f]{64}$/;
 const fresh=new Map([
+  ['r1:greenhouse:mountain:medium:002',{version:'d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c', verify:async ports=>(await import('./reviewed-cairnleaf-final.mjs')).verifyReviewedCairnleafFinal(ports), labels:['A4','B4'], jobs:[["a777f433bfded8d04f25686dbe7b2e68501016213a6ef3f3a59e79f3c497d2d7","a2eb9dab744393f222fd71cf2926b18c0c33da80caaf0aa54d94b9b1ca55b766"],["741f665b0d5405193f47aee9bff7e00923258108b305bb0fef49a839fa08f340","93815785c7694a4f371b37d5bcaff455c937c3584591530079277510e9510be3"]]}],
   ['r1:greenhouse:desert:large:003',{
     version:'072ac3d8d49409484e8e2f9cfe833d0039b5bb29e418847abb03579418115938',
     verify:async ports=>(await import('./reviewed-sunglass-seed-sorting.mjs')).verifyReviewedSunglassSeedSorting(ports),
@@ -44,7 +45,7 @@ export async function verifyFreshSeedSorting(ports){
   const subject={canonicalId:entry.canonicalId,sourceVersion:entry.sourceVersion,role:role.occupation,
     placementContractSha256:role.placementContractSha256,prefabDependenciesSha256:entry.prefabDependenciesSha256};
   eq(prefab?.subject,subject);
-  eq(artifacts.sites.map(x=>x.label),['A2','B']);
+  eq(artifacts.sites.map(x=>x.label),cfg.labels??['A2','B']);
   for(const k of ['seed','site'])eq(new Set(sites.map(s=>s.scope[k])).size,2,'Two distinct ordinary worlds required');
   for(const [i,site] of sites.entries()){
     const {scope:s,evidence}=site,[report,pair]=cfg.jobs[i];

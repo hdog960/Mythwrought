@@ -1,0 +1,348 @@
+{
+  "schema": "lane08.cairnleaf.historical-handback.v1",
+  "head": "6f28d8cfba7ad28f965839da0554e813d2066982",
+  "source": "r1:greenhouse:mountain:medium:002",
+  "version": "d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:310:111",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:mountain:medium:002",
+    "sourceVersion": "d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c",
+    "origin": [
+      238399,
+      13,
+      85685
+    ],
+    "turns": 0
+  },
+  "settlement": "Graniteway",
+  "purpose": "Optional retained first-site evidence only. No current ownership or placement authority.",
+  "authority": false,
+  "roleReplayed": false,
+  "newLot": false,
+  "cameraChecked": false,
+  "currentOwnerChecked": false,
+  "readyForDispatch": false,
+  "admitted": false,
+  "poolCredit": false,
+  "historyTreeSha256": "70334802be053e64ab1f78a994db89166bea26a4aadc071ab0081816a4fe0dd3",
+  "treeEntries": 26,
+  "rolePaths": {
+    "receipt": "docs/developer-checkpoints/evidence/2026-12-27/business-seed-sorting-1127/cairnleaf/job-ready-receipt.json",
+    "report": "docs/developer-checkpoints/evidence/2026-12-27/business-seed-sorting-1127/cairnleaf/report.json",
+    "pair": "docs/developer-checkpoints/evidence/2026-12-27/business-seed-sorting-1127/cairnleaf/pair.json",
+    "native": "docs/developer-checkpoints/evidence/2026-12-27/business-seed-sorting-1127/cairnleaf/native-report.json"
+  },
+  "expected": {
+    "head": "6f28d8cfba7ad28f965839da0554e813d2066982",
+    "id": "r1:greenhouse:mountain:medium:002",
+    "version": "d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c",
+    "site": "civ:surface-v1:1417612859:310:111",
+    "seed": 1417612859,
+    "origin": [
+      238399,
+      13,
+      85685
+    ],
+    "turns": 0,
+    "contractSha256": "aa807e2d1de6903d00f10aea846b4cf69d98b07227a240e549c68cacb3216336",
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-27/business-seed-sorting-1127/cairnleaf/job-ready-receipt.json",
+    "reportPath": "docs/developer-checkpoints/evidence/2026-12-27/business-seed-sorting-1127/cairnleaf/report.json",
+    "pairPath": "docs/developer-checkpoints/evidence/2026-12-27/business-seed-sorting-1127/cairnleaf/pair.json",
+    "receiptSha256": "a8ef97fca685635c5d0239d63e0dd0eb0a8aa43049a13c8b807d9a7c143d0c0e",
+    "reportSha256": "45693486d412de723c967594384f06de6fb46e32c3b6ff5343dc68ccd2cff7f0",
+    "pairSha256": "ac86d70880f0a91737be1e581b7b16151365d46d082f87de0a1738c706d72434"
+  },
+  "verified": {
+    "verifiedFunctional": true,
+    "admitted": false,
+    "id": "r1:greenhouse:mountain:medium:002",
+    "version": "d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c",
+    "site": "civ:surface-v1:1417612859:310:111",
+    "seed": 1417612859,
+    "origin": [
+      238399,
+      13,
+      85685
+    ],
+    "reportSha256": "45693486d412de723c967594384f06de6fb46e32c3b6ff5343dc68ccd2cff7f0",
+    "pairSha256": "ac86d70880f0a91737be1e581b7b16151365d46d082f87de0a1738c706d72434"
+  },
+  "negativeCases": 6,
+  "gate": {
+    "module": "tools/civilization/retained-first-site-dispatch-gate.mjs",
+    "preflight": "prepareReceiverNativeHandoff",
+    "dispatch": "checkRetainedFirstSiteDispatch",
+    "required": "Root must add current queue, claims and owner pins, verify historical source and exact ownership, then include the mounted access, visitor and approved exterior seat exclusions before dispatch."
+  },
+  "historical": {
+    "sourceTitle": "Cairnleaf Switchback Glasshouse",
+    "sourceCells": 8401,
+    "role": "seed-sorter",
+    "worker": "civ:surface-v1:1417612859:310:111:mountain-cairnleaf:seed-sorter",
+    "routePoints": 54,
+    "workerFixtures": 30,
+    "stations": [
+      {
+        "label": "seed-store",
+        "room": "potting",
+        "at": [
+          23,
+          1,
+          11
+        ],
+        "numericId": 170,
+        "waypoint": 0
+      },
+      {
+        "label": "transfer-seat",
+        "room": "transfer",
+        "at": [
+          31,
+          1,
+          22
+        ],
+        "numericId": 171,
+        "waypoint": 17
+      },
+      {
+        "label": "potting-table",
+        "room": "potting",
+        "at": [
+          10,
+          1,
+          5
+        ],
+        "numericId": 172,
+        "waypoint": 53
+      }
+    ],
+    "handoff": {
+      "canonicalId": "r1:greenhouse:mountain:medium:002",
+      "sourceVersion": "d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c",
+      "point": [
+        238410,
+        14,
+        85691
+      ],
+      "cycle": 1
+    },
+    "phases": [
+      [
+        "carry-sorted-seeds",
+        0
+      ],
+      [
+        "offer-sorted-seed-handoff",
+        0
+      ],
+      [
+        "return-to-seed-store",
+        0
+      ],
+      [
+        "sort-seeds",
+        0
+      ],
+      [
+        "carry-sorted-seeds",
+        1
+      ],
+      [
+        "offer-sorted-seed-handoff",
+        1
+      ]
+    ],
+    "trade": false,
+    "save": "World edits verified and saved",
+    "originState": "ECONNREFUSED",
+    "custody": "Two historical launches, byte-identical ledger and workday on cold restore",
+    "health100Measured": false,
+    "privateManifest": "20261224-v1562623",
+    "roadCells": 3,
+    "supervisedMs": 81373
+  },
+  "native": {
+    "nativeSha256": "c8954b6b4ba61012ff5ae468a3ca1a94e674981795c126a60c81cf165863e078",
+    "roleSha256": "aeaa8e3d5e2e83edc27f7b9e6e4f15ba4234e7448a5fcdda1fba328820a6cb9d",
+    "columnSha256": "e836c57cdecd8e4f1b793a8ca71179218a75743e96eff6588698eab83ed59d83",
+    "columns": 4905,
+    "categories": {
+      "footprint": 4526,
+      "pavement": 3,
+      "approach": 9,
+      "changedEdits": 4814
+    },
+    "plot": [
+      238399,
+      13,
+      85685
+    ],
+    "dimensions": [
+      73,
+      12,
+      62
+    ],
+    "placementSha256": "3d6c0ed2aaff659910fe9767632d71cbcd6a1d3c67949400de2e625d9fb36894",
+    "pavingSha256": "c54a23b69b0a68ef798efa799072e4e21638b9e74137e2709b37df0559ddd6c9",
+    "pavers": [
+      [
+        238413,
+        14,
+        85681
+      ],
+      [
+        238412,
+        15,
+        85681
+      ],
+      [
+        238411,
+        15,
+        85681
+      ]
+    ],
+    "roadCourse": [
+      [
+        238414,
+        15,
+        85681
+      ],
+      [
+        238413,
+        15,
+        85681
+      ],
+      [
+        238412,
+        16,
+        85681
+      ],
+      [
+        238411,
+        16,
+        85681
+      ],
+      [
+        238410,
+        16,
+        85681
+      ]
+    ],
+    "endpoint": [
+      238410,
+      16,
+      85681
+    ],
+    "publicAccess": [
+      [
+        238413,
+        14,
+        85681
+      ],
+      [
+        238412,
+        15,
+        85681
+      ],
+      [
+        238411,
+        15,
+        85681
+      ],
+      [
+        238414,
+        15,
+        85681
+      ],
+      [
+        238410,
+        16,
+        85681
+      ],
+      [
+        238414,
+        15,
+        85682
+      ],
+      [
+        238414,
+        14,
+        85683
+      ],
+      [
+        238414,
+        13,
+        85684
+      ],
+      [
+        238414,
+        13,
+        85685
+      ],
+      [
+        238414,
+        13,
+        85686
+      ],
+      [
+        238414,
+        13,
+        85687
+      ],
+      [
+        238414,
+        14,
+        85688
+      ],
+      [
+        238414,
+        14,
+        85689
+      ]
+    ],
+    "externalSupplement": [
+      [
+        238410,
+        16,
+        85681
+      ]
+    ],
+    "publicColumns": 4906,
+    "publicColumnSha256": "e4594a319d92a121f11180eb099e80e47e8e272ccb03ca49c38fe4ea3caf134c",
+    "file": "public-columns.json.gz",
+    "compressedSha256": "1089e1dbf89ec43567a762d18086ad800fb6a65b455ce864b996ddd55da008ef",
+    "completeCameraScope": false
+  },
+  "pins": {
+    "candidate-decision.json": "6666a3a879bb08dbfb1e8569cb479b2876bfaee8f417ec5006b6dcccadf1c369",
+    "cold-counter.png": "40d7b3518da5bd18d7ebde0399de4baefa73d87e0b5dce0b334906d072785c83",
+    "cold-ledger.json": "a0962fa14ce35070fee5faa9459e0da9a75007625e1ce6c4639ffdf453e8053f",
+    "cold-workday.json": "d0dfdf2d049a33c8101a74bcb4e385ea676e3db44666aec5b3dcbcb5353024b2",
+    "confirmed.png": "d185daa19e97444e6ae07c08f8d8f2d3203d5a518a1b853ec3692c5ae3ed4511",
+    "contract.json": "617d090e71047198c3f4af6ef61e7a85d66fd58bfb9f66180d12cb3e2a9c9df7",
+    "counter.png": "3c27ecdd6eb4f9cd8f551d230a38239b73dabc42d79b1cac6aae1ead058342e1",
+    "current-stock-verification-DOT.json": "9be0063dcf2765d77e9d4e227b34b01843526f115cef5bbe2f9afef2ab41b4cb",
+    "historical-geometry.json": "3a263d20097d4740693ececed7f5e3c0a008dcacbdad1d58d8cc8ae8eff475ab",
+    "intrinsic.json": "7fc518a43fae668a31aa92b36402f3c54933008f938a23a27279304fcfb110b1",
+    "intrinsic.json.geometry/d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c.json.gz": "0e8a7dd634639ab009c5328680afe33bc0af5656a249b825bacbf864cc62c868",
+    "job-ready-receipt.json": "a8ef97fca685635c5d0239d63e0dd0eb0a8aa43049a13c8b807d9a7c143d0c0e",
+    "ledger.json": "a0962fa14ce35070fee5faa9459e0da9a75007625e1ce6c4639ffdf453e8053f",
+    "local-verification.json": "1c4f2f7b5f1a41ad7354fbb45f032020c5668ec7a106994dafe10021d372e77d",
+    "native-report.json": "c8954b6b4ba61012ff5ae468a3ca1a94e674981795c126a60c81cf165863e078",
+    "pair.json": "ac86d70880f0a91737be1e581b7b16151365d46d082f87de0a1738c706d72434",
+    "private-manifest.json": "5577c75524f0364166093eaf9f299f82b0710c7e027e80593c3d7e5e06fe413e",
+    "rank.json": "784df6f4b5224022b9a09aa6ab8d920592a5d57eda7d3599d8a0c075d33d0670",
+    "report.json": "45693486d412de723c967594384f06de6fb46e32c3b6ff5343dc68ccd2cff7f0",
+    "request.json": "c47f0a39e78097136d425300a3a09e1a29320727265e76e364ce9bde84370c70",
+    "role-source.json": "0f13c1707ff554764eb93294e1cef351ad97db31a84b031c1038092ccbff4145",
+    "saved.png": "17db3b8e8f780c9d0575129c45aa7720969638db37f7a028788b7af16b5d005c",
+    "summary.json": "496110846a681d196faae94bed5d962383cb5ef7a385be4514873c06639ecde9",
+    "supervisor-timing.json": "ad549148f2b96a88198f4eb7f0749a0f55ad8d965d90cf36fe17230206061356",
+    "visit-audit.json": "3e7e641b16e750ad3b74e0a20db9e8d119aa3b5fefa82079388b89a1e487141d",
+    "workday.json": "d0dfdf2d049a33c8101a74bcb4e385ea676e3db44666aec5b3dcbcb5353024b2"
+  }
+}

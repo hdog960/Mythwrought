@@ -30,7 +30,7 @@ const screenshots={counter:'counter.png',confirmed:'confirmed.png',saved:'saved.
 const add=origin=>at=>at.map((n,i)=>n+origin[i]);
 const nearby=(p,q)=>Math.hypot(p[0]-q[0],p[2]-q[2])<=.18&&Math.abs(p[1]-q[1])<=.025;
 export function reviewedSeedSortingFor(entry){
-  if(['r1:greenhouse:desert:large:003','r1:greenhouse:enchanted-forest:large:003'].includes(entry?.canonicalId))return freshSeedSortingFor(entry);
+  if(['r1:greenhouse:desert:large:003','r1:greenhouse:enchanted-forest:large:003','r1:greenhouse:mountain:medium:002'].includes(entry?.canonicalId))return freshSeedSortingFor(entry);
   if(!prior.has(entry?.canonicalId)||entry.role!=='seed-sorter'||entry.classes?.length!==1||
     entry.classes[0]!=='town'||entry.biome!==entry.canonicalId.split(':')[2]||!entry.placement)return;
   const role=seedSortingFor(entry);
@@ -57,7 +57,7 @@ function reader(readArtifact){
 export function checkSeedSortingWorkday({report:r,pair,ledger,workday,visitAudit,manifest}){
   const {scope,plot,warmOwners:w,cold:c,handoff,seedWorkday}=r;
   const role=seedSortingFor(plot);
-  assert(role&&prior.has(plot.canonicalId));
+  assert(role&&(prior.has(plot.canonicalId)||(plot.canonicalId==='r1:greenhouse:mountain:medium:002'&&plot.sourceVersion==='d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c')));
   const {canonicalId,sourceVersion,origin}=plot, world=add(origin);
   const id=scope.site+':'+role.key+':seed-sorter',route=role.routeOffset.map(world),point=world(role.publicCell);
   const p=sha(pair.placement),q=sha(pair.paving);
@@ -357,7 +357,7 @@ export async function inspectSeedSortingEvidence({entry,site,artifacts,readArtif
 }
 
 export async function verifyReviewedSeedSorting({entry,prefab,sites,artifacts,readArtifact}){
-  if(['r1:greenhouse:desert:large:003','r1:greenhouse:enchanted-forest:large:003'].includes(entry?.canonicalId))return verifyFreshSeedSorting({entry,prefab,sites,artifacts,readArtifact});
+  if(['r1:greenhouse:desert:large:003','r1:greenhouse:enchanted-forest:large:003','r1:greenhouse:mountain:medium:002'].includes(entry?.canonicalId))return verifyFreshSeedSorting({entry,prefab,sites,artifacts,readArtifact});
   const role=reviewedSeedSortingFor(entry);
   assert(role&&artifacts?.sites?.length===2&&sites?.length===2,'Two exact seed-sorter sites required');
   eq(artifacts.sites.map(x=>x.label),['A','B']);

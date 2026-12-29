@@ -1,0 +1,207 @@
+{
+  "history": {
+    "sha256": "5d76d1cf674f341ebed1faec42f19d84e79a997f2f0780221f848e73624df308",
+    "rows": [
+      {
+        "id": 1,
+        "url": "http://127.0.0.1:54251/preboot",
+        "visitUs": 1798558079909814,
+        "core": 1
+      },
+      {
+        "id": 2,
+        "url": "http://127.0.0.1:54251/?alpha-preview",
+        "visitUs": 1798558098940754,
+        "core": 1
+      },
+      {
+        "id": 3,
+        "url": "http://127.0.0.1:54251/?alpha-preview",
+        "visitUs": 1798558216592807,
+        "core": 1
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "name": "Session_13443031681566863",
+      "bytes": 12379,
+      "sha256": "60655d2141d56e453d0bcfbc4df59d14862c6970330ec35c7657a1cd01d2e504",
+      "visits": [
+        "http://127.0.0.1:54251/preboot",
+        "http://127.0.0.1:54251/?alpha-preview"
+      ],
+      "modifiedMs": 1798558215750.6113
+    },
+    {
+      "name": "Session_13443031818880408",
+      "bytes": 21085,
+      "sha256": "9f2a5555262918b52f23539f9312074f553c0a20ecf809d8de71e24900d49b01",
+      "visits": [
+        "http://127.0.0.1:54251/?alpha-preview"
+      ],
+      "modifiedMs": 1798558281041.6665
+    },
+    {
+      "name": "Tabs_13443031681719556",
+      "bytes": 9870,
+      "sha256": "b913137f2dc775d04484fafa55366a80a0573282b31bce054781bf11a4c43929",
+      "visits": [
+        "http://127.0.0.1:54251/preboot",
+        "http://127.0.0.1:54251/?alpha-preview"
+      ],
+      "modifiedMs": 1798558215771.8271
+    },
+    {
+      "name": "Tabs_13443031818981141",
+      "bytes": 18822,
+      "sha256": "df296b23717c42847f7b44101fc0183c99ce87c2537f6ca82e616431ee42a421",
+      "visits": [
+        "http://127.0.0.1:54251/preboot",
+        "http://127.0.0.1:54251/?alpha-preview"
+      ],
+      "modifiedMs": 1798558281063.6655
+    }
+  ],
+  "ledger": {
+    "scope": "[\"world:32232:civ:surface-v1:32232:173:-27\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]",
+    "sha256": "7ff55be1be2ec4bf5badd0b2c39b98ae0eeee751c2651a9ba21ca5e5fa654b60",
+    "bytes": 1724,
+    "sequence": 69,
+    "indexSequence": 73,
+    "encodedKeySha256": "18775ad466d2b1573b6a5f51399b499af5129b2400c9e5aed9a61c171224a0b1",
+    "recordSha256": "5866d30d9e5c235540144d4cc77f4d71c909d600e3896b3df87e088af51d43c4",
+    "manifest": "MANIFEST-000004",
+    "manifestSha256": "718b6c30f20f5a3323e9d22a0b94d966e593085c14f623fba8a730333f1e9940",
+    "walName": "000006.log",
+    "walSha256": "45d7fd17f15cc25667630ce4f43d1bc1cc7f78350475afaccb10b104be2e35be",
+    "liveTables": [
+      {
+        "name": "000005.ldb",
+        "sha256": "dd5b256ff5fe5cdada26f91a7d1dee7ea72b4f83843657ac16a408861d286b9f",
+        "bytes": 6422
+      }
+    ],
+    "recordContainer": "000005.ldb",
+    "indexContainer": "000005.ldb",
+    "lastSequence": 139,
+    "recordVersions": [
+      {
+        "container": "000005.ldb",
+        "seq": 45,
+        "sha256": "3d9992f1cbf9cdd44466054a800275f185269357c84a2dd652aa7aaae18bee0a",
+        "latin1Digest": null
+      },
+      {
+        "container": "000005.ldb",
+        "seq": 57,
+        "sha256": "3a48aea0793d6413ba021337b662ad219c334a24e29663298b98d1a5660f1bdf",
+        "latin1Digest": null
+      },
+      {
+        "container": "000005.ldb",
+        "seq": 69,
+        "sha256": "5866d30d9e5c235540144d4cc77f4d71c909d600e3896b3df87e088af51d43c4",
+        "latin1Digest": null
+      }
+    ],
+    "indexVersions": [
+      {
+        "container": "000005.ldb",
+        "seq": 49,
+        "sha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+        "latin1Digest": null
+      },
+      {
+        "container": "000005.ldb",
+        "seq": 61,
+        "sha256": "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5",
+        "latin1Digest": null
+      },
+      {
+        "container": "000005.ldb",
+        "seq": 73,
+        "sha256": "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71",
+        "latin1Digest": null
+      }
+    ],
+    "files": [
+      {
+        "name": "000005.ldb",
+        "bytes": 6422,
+        "sha256": "dd5b256ff5fe5cdada26f91a7d1dee7ea72b4f83843657ac16a408861d286b9f"
+      },
+      {
+        "name": "000006.log",
+        "bytes": 19,
+        "sha256": "45d7fd17f15cc25667630ce4f43d1bc1cc7f78350475afaccb10b104be2e35be"
+      },
+      {
+        "name": "CURRENT",
+        "bytes": 16,
+        "sha256": "0861415cada612ea5834d56e2cf1055d3e63979b69eb71d32ae9ae394d8306cd"
+      },
+      {
+        "name": "MANIFEST-000004",
+        "bytes": 282,
+        "sha256": "718b6c30f20f5a3323e9d22a0b94d966e593085c14f623fba8a730333f1e9940"
+      }
+    ]
+  },
+  "role": {
+    "manifest": "MANIFEST-000006",
+    "tables": [
+      "000005.ldb",
+      "000007.ldb"
+    ],
+    "walName": "000008.log",
+    "lastSequence": 48,
+    "container": "000008.log",
+    "seq": 45,
+    "versions": [
+      {
+        "container": "000007.ldb",
+        "seq": 17,
+        "sha256": "da27e318c77179cc6e637732e7a67915faf649f261545dc9ab57b8403d95e568"
+      },
+      {
+        "container": "000008.log",
+        "seq": 45,
+        "sha256": "a1097e442471f57abf2b6917d619093d43b235764b05108ab6b87d1ea2997a12"
+      }
+    ],
+    "files": [
+      {
+        "name": "000005.ldb",
+        "bytes": 402683,
+        "sha256": "807bbd13eebb804b5de2039a4105b533ef55a8713fc86d4cc4fefb6c642dd879"
+      },
+      {
+        "name": "000007.ldb",
+        "bytes": 234741,
+        "sha256": "148fd7f136740f1926655788fa76b527d07c18c2adc6296b36e6f899f7c72d80"
+      },
+      {
+        "name": "000008.log",
+        "bytes": 7538,
+        "sha256": "424b865775594759e18b803baf7031d84a96775660c4f775b1c5e856e54e4713"
+      },
+      {
+        "name": "CURRENT",
+        "bytes": 16,
+        "sha256": "4166bf17b2da789b0d0cc5c74203041d98005f5d4ef88c27e8281e00148cd611"
+      },
+      {
+        "name": "MANIFEST-000006",
+        "bytes": 348,
+        "sha256": "021b869ce61702c285fa19e61fdd8941f0a4e70b8b9159b63453fb99e2035a42"
+      }
+    ],
+    "sha256": "a1097e442471f57abf2b6917d619093d43b235764b05108ab6b87d1ea2997a12",
+    "wait": 0,
+    "envelope": {
+      "payload": "{\"version\":1,\"id\":\"civ:surface-v1:32232:173:-27:mountain-cairnleaf:seed-sorter\",\"placement\":\"28703876e8787836745fbd2397cff23ef15e79ab0b14e7519c56a9809c3277a9\",\"movement\":{\"shift\":0,\"waypoint\":0,\"wait\":0,\"position\":[133328.50000000445,14,-20379.406993263645],\"completedCycles\":2},\"handoff\":{\"canonicalId\":\"r1:greenhouse:mountain:medium:002\",\"sourceVersion\":\"d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c\",\"point\":[133315,14,-20385],\"cycle\":1}}",
+      "checksum": "575cafce"
+    }
+  }
+}
