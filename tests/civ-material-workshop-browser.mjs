@@ -27,6 +27,7 @@ import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
 import { installPrestigeShell } from './helpers/civ-prestige-install.mjs';
 import { readDocumentHistory, retireSavedTab } from './helpers/civ-prestige-cold-custody-observed.mjs';
+import { deriveMaterialInteriorScope,deriveMaterialInteriorRayProof,captureStrictMaterialInterior } from './helpers/civ-material-strict-interior-visual.mjs';
 import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
 import { assertPrestigeQualificationLaunch,recoverScopedSettlementFixture,armPrestigeQualification,verifyPrestigeQualification } from './helpers/civ-reviewed-offline-stage.mjs';
 
@@ -57,6 +58,7 @@ assert.equal(sha(entry.placement), row.placementContractSha256);
 const blueprint = await catalog.loadBlueprint(canonicalId, { settlement: classification, version: sourceVersion });
 assert.equal(blueprint.id, row.producerId ?? canonicalId);
 assert.equal(sha(blueprint), sourceVersion);
+const interiorScope=deriveMaterialInteriorScope({blueprint,plot,stage});
 assert.ok(accepted.interiors.courses.length === blueprint.navigation.edges.length &&
   accepted.interiors.courses.every(c => c.movementTicks.length === 2 && c.movementTicks.every(n => n > 0)));
 const supply = deliveryStockForPolicy(stockPolicyRevision), recipe = supply.crafting;
@@ -260,10 +262,19 @@ async function serving(cycles) {
   assert.equal(observed.p.seed, scope.seed);
   return observed;
 }
-async function workerPicture(file) {
-  await aim([station[0], station[1] + 1.3, station[2]]);
-  await page.waitForTimeout(450);
-  return picture(file);
+async function workerPicture(file,target=[station[0],station[1]+1.3,station[2]]) {
+  // Use the actual unchanged stock economy drawing aspect. The original public
+  // customer cell and original actor aim remain, not a synthetic camera seat.
+  const drawing=await page.locator('#scene').evaluate(c=>({width:c.width,height:c.height}));
+  assert(Number.isSafeInteger(drawing.width)&&Number.isSafeInteger(drawing.height)&&drawing.width>0&&drawing.height>0);
+  const seat=publicCell,aspect=drawing.width/drawing.height;
+  const rayProof=await inspectSavedVillageStage(paving,world=>deriveMaterialInteriorRayProof(world,interiorScope,{seat,target,aspect}),{allowCompactPack1:true,resolveManual14Source:source=>resolveOriginalManual14Construction(catalog,source)});
+  const proof=await captureStrictMaterialInterior(page,{scope:interiorScope,rayProof,target,seat,output:out(file),deadlineMs:30000});
+  const witnessFile=file.replace(/\.png$/,'-strict-interior.json'),raw=JSON.stringify({rayProof,capture:proof},null,2)+'\n';
+  await writeFile(out(witnessFile),raw,{flag:'wx'});
+  report.strictInterior??={};report.strictInterior[file]={witnessFile,witnessSha256:sha(raw),imageSha256:proof.imageSha256,ready:proof.ready,rootDirectReviewPending:true};
+  assert(proof.ready,proof.holdReason??'Strict original counter visual held');
+  return proof.imageSha256;
 }
 // The saved shift is at the counter. When the customer returns, a worker
 // can still be serving or already walking back. Observe live motion in
@@ -402,9 +413,7 @@ try {
   assert.equal(again.w.restored, true);
   assert.equal(again.w.registrationRevision, report.warm.serving.w.registrationRevision);
   const [x, y, z] = again.w.actor.position;
-  await aim([x, y + 1.3, z]);
-  await page.waitForTimeout(450);
-  report.coldWorkerSha256 = await picture('cold-worker.png');
+  report.coldWorkerSha256 = await workerPicture('cold-worker.png',[x,y+1.3,z]);
   assert.equal(await ledger(), savedLedger);
   const { glError, contextLost } = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
   assert.deepEqual([glError, contextLost, report.errors], [0, false, []]);
