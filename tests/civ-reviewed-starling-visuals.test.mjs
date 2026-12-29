@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{verifyStarlingVisuals}from'../tools/civilization/reviewed-starling-visuals.mjs';
+const entry={canonicalId:'r2:magic-shop:temperate:small:04',sourceVersion:'9414af072cd4504df40ca4c88b7ef5bd6fd2a5bf2779ae08b93efcc18486f088',placementContractSha256:'4ad9d6c7e5f44b1d3fbd13331fb6d7b307ade2c5235352f682da1c2c3c85070c'};
+test('Source-exact Starling requires two fresh independent complete proof sites',async()=>{await assert.rejects(verifyStarlingVisuals({entry,sites:[],artifacts:[],readArtifact:()=>Buffer.from('{}')}));await assert.rejects(verifyStarlingVisuals({entry,sites:[{scope:{seed:1}},{scope:{seed:1}}],artifacts:[],readArtifact:()=>Buffer.from('{}')}));});
