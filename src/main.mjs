@@ -559,11 +559,13 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
           generator,isCurrent:()=>lease.isCurrent()&&verifyCurrent()}))
           throw Error('World requires its saved authored terrain reference');
       }
-      if((seed===27193||seed===32232||seed===937901||seed===27501)&&generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR){
-        const {readBarracksBrickBinding}=await import('./civilization/barracks-brick-binding.mjs');
-        const barracksBrickBinding=await readBarracksBrickBinding({indexedDB:globalThis.indexedDB,seed,generator,
-          isCurrent:()=>lease.isCurrent(),verifySelection:verifyCurrent});
-        if(barracksBrickBinding)return Object.freeze({...active,barracksBrickBinding});
+      if(generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR){
+        const {hasBarracksBrickBindingSeed,readBarracksBrickBinding}=await import('./civilization/barracks-brick-binding.mjs');
+        if(hasBarracksBrickBindingSeed(seed,generator)){
+          const barracksBrickBinding=await readBarracksBrickBinding({indexedDB:globalThis.indexedDB,seed,generator,
+            isCurrent:()=>lease.isCurrent(),verifySelection:verifyCurrent});
+          if(barracksBrickBinding)return Object.freeze({...active,barracksBrickBinding});
+        }
       }
       if(seed===2131249359&&generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR){
         const {readMiragePartitionBinding}=await import('./civilization/sunford-mirage-partitions.mjs');
@@ -7276,7 +7278,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         canvas.dataset.pack5MeshVertices=String(
           pack5Gpu.draw({atPos,atColor,atUv,atMat,captureWitness:Boolean(civDrawKeys)},terrainPass,setTerrainUniforms));
         const pack5Stats=pack5Gpu.stats();
-        if(civVisualWitnessFrame&&civDrawKeys)civVisualWitnessFrame.pack5Drawn=pack5Gpu.drawWitness?.()??null;
+        if(civVisualWitnessFrame&&civDrawKeys){civVisualWitnessFrame.pack5Drawn=pack5Gpu.drawWitness?.()??null;civVisualWitnessFrame.pack5Renderer={brickInstancedAnchors:pack5Stats.brickInstancedAnchors??0,brickInstancedDrawn:pack5Stats.brickInstancedDrawn===true,brickInstancedBytes:pack5Stats.brickInstancedBytes??0};}
         canvas.dataset.pack5VisibleInstances=String(pack5Stats.instances);
         canvas.dataset.pack5GpuBytes=String(pack5Stats.bytes);
         canvas.dataset.pack5DrawCalls=String(pack5Stats.drawCalls);

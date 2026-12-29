@@ -199,6 +199,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedMediumBarracksRows.has(entry),'Medium barracks requires the typed exact two-site guard owner writer');
   for(const entry of entries)if(entry.canonicalId===barracksId&&!candidateOnly)
     assert.ok(approvedBarracksRows.has(entry),'Barracks requires the typed exact two-site guard owner writer');
+  for(const entry of entries)if(entry.canonicalId===redDuneId&&!candidateOnly) assert(approvedRedDuneRows.has(entry),'Red Dune requires exact typed two-site guard and restored brick proof');
   for(const entry of entries)if(entry.canonicalId===suncutId&&!candidateOnly)
     assert(approvedSuncutRows.has(entry),'Suncut requires typed exact two-site guard and brick facade proof');
   for(const entry of entries)if(entry.role==='gatehouse-guard'&&!candidateOnly)
@@ -316,6 +317,7 @@ const approvedBarracksRows=new WeakSet();
 const reviewedMediumBarracksIds=new Set(['r3:barracks:snow:medium:2','r3:barracks:desert:medium:1','r3:barracks:snow:medium:1','r3:barracks:temperate:medium:2','r3:barracks:enchanted-forest:medium:2']);
 const approvedMediumBarracksRows=new WeakSet();
 const barracksId='r3:barracks:temperate:small:1';
+const redDuneId='r3:barracks:desert:small:1',approvedRedDuneRows=new WeakSet();
 const suncutId='r3:barracks:desert:small:2',approvedSuncutRows=new WeakSet();
 const snowCivicHallId='r4:civic-hall:snow:medium:01';
 const sandhemId='r2:tailor:desert:large:03';
@@ -559,6 +561,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       recordRole(row,assertReviewedBarracksTypedSites({entry,sites,readArtifact:review.readBarracksArtifact}));
       approvedBarracksRows.add(row);
     }
+    if(entry.canonicalId===redDuneId){assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);const {verifyReviewedRedDuneGuard}=await import('./reviewed-red-dune-guard.mjs');const pins=await verifyReviewedRedDuneGuard({entry,prefab,sites,readArtifact:review.readStaffedArtifact});recordRole(row,pins);approvedRedDuneRows.add(row);row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;}
     if(entry.canonicalId===suncutId){
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const {verifyReviewedSuncut}=await import('./reviewed-suncut-guard.mjs');

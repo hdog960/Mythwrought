@@ -63,6 +63,7 @@ export function createBarracksBrickStream(gl, layer, select, shader) {
       pages:r.pages + Number(!!page), pendingPages:r.pendingPages + Number(waiting),
       visibleCandidates:r.visibleCandidates + reserved.size, drawCalls:r.drawCalls + Number(drawn),
       maxResidentBytes:PACK5_GPU_RESIDENT_BYTES, maxPages:PACK5_GPU_MAX_PAGES,
+      brickInstancedAnchors:reserved.size,brickInstancedDrawn:drawn,brickInstancedBytes:page?.bytes??0,
       uploads:r.uploads + uploads, totalUploadedBytes:r.totalUploadedBytes + total,
       uploadFailures:r.uploadFailures + failures, maxUploadedPageBytes:Math.max(peak,r.maxUploadedPageBytes)};
   }

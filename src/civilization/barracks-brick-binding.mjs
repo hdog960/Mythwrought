@@ -111,16 +111,20 @@ const originals = [
 ];
 const suncut = {...originals[1],origin:[372,10,2678],pairs:[['8855f1e28da5bb728010caffd51e35d79080104e1144c359cb072d6e6eddc45a','1cc0b49fccf9c093b75e6bc8d1bf3cc541ae169008d9aebc98add75484bdd90f']]};
 const suncutB={...originals[1],origin:[-1152,11,1081],pairs:[['654f666edfec6d7bccc5279504f1bb0b87fa5ed61d4ce87f36067da389ac19c2','4eb8f718967fa25c8c9c1694050703986eef2475f63f4d2a95da3684ddf176f6']]};
+const redDuneFresh = [{"scope":{"site":"civ:surface-v1:9011662:-10:-9","seed":9011662,"generator":"mythwrought-world-ascension-v120"},"origin":[-7299,13,-6652],"pairs":[["4b696d46e2e2e14458257ffa30504855bd7ff570cde051b6ba702f51f152e480","40f98a09e4e4873ae14b8376ce0b7506e1834af8e9baedce3c8e469d162622c0"]]},{"scope":{"site":"civ:surface-v1:9337112:-11:-5","seed":9337112,"generator":"mythwrought-world-ascension-v120"},"origin":[-8118,9,-3473],"pairs":[["cc378d8619bb7afe68289052b6b5cdb8a54dc52dd9143c3c4aa0d0d8378eafb3","9e619d0b9d1ff73cd7da7338f218def0789705e11664bb5203e8f4248a3cbef7"]]}].map(v=>({scope:v.scope,sources:[{...originals[0],origin:v.origin,pairs:v.pairs}]}));
 const isBrick = row => row?.symbolicId==='pack5:080' && row.rotation===0 && row.variant==='hearth-running-bond';
 const at = (row,[x,y,z]) => isBrick(row) && row.anchor?.length===3 &&
   row.anchor[0]===x && row.anchor[1]===y && row.anchor[2]===z;
 
+function barracksBrickCandidates(seed,generator){
+  return [{scope:legacyScope,sources:originals},{scope:suncutScope,sources:[suncut]},{scope:suncutBScope,sources:[suncutB]},...redDuneFresh,...copperDuneBrickBindings.map(v=>({scope:v.scope,sources:[v]}))].filter(v=>v.scope.seed===seed&&v.scope.generator===generator);
+}
+export function hasBarracksBrickBindingSeed(seed,generator){return barracksBrickCandidates(seed,generator).length>0;}
 export async function readBarracksBrickBinding(options) {
-  const {seed}=options;
-  const candidates=[{scope:legacyScope,sources:originals},{scope:suncutScope,sources:[suncut]},{scope:suncutBScope,sources:[suncutB]},...copperDuneBrickBindings.map(v=>({scope:v.scope,sources:[v]}))].filter(v=>v.scope.seed===seed);
-  for(const {scope,sources} of candidates){const binding=await readExactBrickScope(options,scope,sources);if(binding)return binding;}
+  for(const {scope,sources} of barracksBrickCandidates(options.seed,options.generator)){const binding=await readExactBrickScope(options,scope,sources);if(binding)return binding;}
   return null;
 }
+
 async function readExactBrickScope({indexedDB,seed,generator,isCurrent,verifySelection},scope,sources) {
   const sameWorld=w=>w?.seed===scope.seed&&w.generator===scope.generator;
   const current = identity => sameWorld(identity) && identity.site===scope.site &&

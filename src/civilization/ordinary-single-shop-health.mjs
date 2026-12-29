@@ -19,6 +19,7 @@ import {smallBarracksSource} from './small-barracks-sources.mjs';
 // Health registration is narrower than the construction receiver. Only these
 // signed village contracts may nominate the existing placed barracks guard.
 const barracksHealthSources=Object.freeze([
+  ['r3:barracks:desert:small:1','9a76bb72030012fba63166d1f085cec3c69510596168e912c263830924721da1','5538a590ed01b444cef44649983bfa400684b8643df403758e28b9f750cba98d'],
   ['r3:barracks:desert:medium:1','4daeb001d32edc89e94e785525efb87956ec4b69e17181a3a2cfeaf990550301','04cd758193bf1673ae9f7d4bd05a0a76ef2e3e8c31839479d4f49c27d4ffce92'],
   ['r3:barracks:snow:medium:1','81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d','358476081755557bdaff6625bd84ee6c186647646d321229f4a59429db21bcaf'],
   ['r3:barracks:snow:medium:2','863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb','cfe47f9b11804b1b8bc47d49f02d5484682c4971ec1f5b758a16d3874ec7461d'],
