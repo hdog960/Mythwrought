@@ -8,12 +8,12 @@ const legacyInstitutionTypes = new Set(['civic-hall', 'embassy', 'castle-palace'
 // These original single-storey archives have a public consultation room.
 // Their timber fittings and forecourt belong to the legacy source.
 const publicArchives = new Map([
-  ['r4:grand-archive:desert:medium:01', 'c29a731dece5724de3ae8794c0f0078d1a5c8676c473fe065005b689afd332b6'],
+  ['r4:grand-archive:desert:medium:01', 'f2b14818cdadacb4eee1793f0987cd3ad5e75c232c7ffb2ec7c67c3a43b583c7'],
   ['r4:grand-archive:desert:small:01', '3717473f0775fe5665c5fcaecb3731630893832efe3eb6f8b0c04223d974d84e'],
-  ['r4:grand-archive:desert:small:02', '4e916fc9094879044fb7aa280481e4058266b9b70edca5176579bedb468d3ef9'],
-  ['r4:grand-archive:desert:medium:02', '007314394f67a13d2d156ed8057600fe4d1d47526adb5d0e6730317f2851d228'],
-  ['r4:grand-archive:mountain:small:03', '8e78f8341be32835f77e27676555efaac055b18ee5d2a1955949d8d8b025ab6b'],
-  ['r4:grand-archive:snow:small:01', '928901ab37843ecc77f7c192b47dc85d7b87d040f7e9fe1beec19c7e772b356c'],
+  ['r4:grand-archive:desert:small:02', '37f33aaa83768b6c98ec74e8dc90bd2b490315a5683ce9156fe96ba1abd6cb9f'],
+  ['r4:grand-archive:desert:medium:02', '2de54b494255defb44273776739737ebbecf5d4ee1169c948a5f7cf56df318da'],
+  ['r4:grand-archive:mountain:small:03', 'cd9ecfbf962fc0d563481e3b4cd621bbe690f0dde8d95ba960f5058ca3ee9d46'],
+  ['r4:grand-archive:snow:small:01', 'd436246fb3c6839d49cab6c3b840f71fcc08aadc79242005e471e1e826f3b1bc'],
 ]);
 const legacyBaseMaterials = { 'base:stone': 'live:stone', 'base:wood': 'live:wood', 'base:deepstone': 'live:deepstone' };
 

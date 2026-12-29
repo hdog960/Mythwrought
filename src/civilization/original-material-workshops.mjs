@@ -36,8 +36,8 @@ const originals = [
   },
   {
     canonicalId: 'r3a:carpenter:temperate:small:1', building: 'Joinery',
-    sourceVersion: '72d2b450c6c2d3950b9a6b5b281d4e006375991af72115470aeb4ae3c1cfcd7a',
-    placementContractSha256: '6348f30db217d8e279523c6e516ca27c316be309334743b48ad973464d32072b',
+    sourceVersion: 'ae8186ffbac8ca4a0e4f80fd2420af93b81bd8d362f97eb37a4e1cde1234a296',
+    placementContractSha256: 'cde6ca6104c2a05a1f79fd368979c55b0a483ea97c09d9655a79fb38dcac9396',
     dimensions: [20, 21], entrance: [9, 20], counter: [14, 8],
     stations: [[4, 5, 'pack2:015'], [15, 7, 'pack2:013']],
     corners: [[5, 5], [14, 5], [14, 7]],

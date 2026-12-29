@@ -1,0 +1,12 @@
+import {exactWorkshop} from '../../src/civilization/exact-workshop-lineage.mjs';
+import {createHash} from 'node:crypto';
+const hash=b=>createHash('sha256').update(JSON.stringify(b)).digest('hex');
+export function deriveWorkshop(id,b){
+ const w=exactWorkshop(id);
+ if(!w||b.id!==id||hash(b)!==w.old)throw Error('Wrong workshop source');
+ const n=structuredClone(b);
+ for(const [name,i,asset] of w.replace)n.modules.find(m=>m.id===name).cells[i][3]=asset;
+ n.modules.find(m=>m.id==='wall-01').cells.push(...w.add.map(at=>[...at,w.material]));
+ if(hash(n)!==w.next)throw Error('Unexpected workshop geometry');
+ return n;
+}

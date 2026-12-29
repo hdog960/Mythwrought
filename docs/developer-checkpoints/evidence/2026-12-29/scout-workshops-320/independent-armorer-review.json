@@ -1,0 +1,91 @@
+{
+  "schema": "mythwrought.scout-two-exact-workshop-receiver-review.v1",
+  "head": "b22e3d68c637d9a33777b78fc310db3f633a8893",
+  "queueRevision": 1528,
+  "packageSha": "de2bf9b172e719de4e98cc519256d2aab2a86ef8a5add04fc207ea9157cd36ca",
+  "rows": [
+    {
+      "id": "r3a:carpenter:temperate:small:1",
+      "predecessor": "72d2b450c6c2d3950b9a6b5b281d4e006375991af72115470aeb4ae3c1cfcd7a",
+      "version": "ae8186ffbac8ca4a0e4f80fd2420af93b81bd8d362f97eb37a4e1cde1234a296",
+      "contract": "cde6ca6104c2a05a1f79fd368979c55b0a483ea97c09d9655a79fb38dcac9396",
+      "sourcePath": "D:\\MW-CIV-B05-716-Armorer-Holds-Review/scout-workshops-320-review/successors/320.json",
+      "sourceRawSha": "ae8186ffbac8ca4a0e4f80fd2420af93b81bd8d362f97eb37a4e1cde1234a296",
+      "contractPath": "D:\\MW-CIV-B05-716-Armorer-Holds-Review/scout-workshops-320-review/320-contract.json",
+      "contractRawSha": "cde6ca6104c2a05a1f79fd368979c55b0a483ea97c09d9655a79fb38dcac9396",
+      "sourceOnly": true,
+      "additions": 104,
+      "substitutions": 10,
+      "roof": 420,
+      "roleStops": 12,
+      "fixtures": 2,
+      "oldReceipt": "docs/developer-checkpoints/evidence/2026-12-26/business-pool-06-workshops-verified/proofs/r3a-carpenter-temperate-small-1/job-ready-receipt.json",
+      "oldReceiptSha": "4fb692401c2404ea618f36cd50d2b02d03a1a772eb59642fc3eb8d184e299819",
+      "oldPairSha": "cbbcd813b94ea56a376d408d44158fd359593a961236836cb7c620dae523f8c2",
+      "officialCredit": 0
+    },
+    {
+      "id": "r3a:stonemason:snow:small:1",
+      "predecessor": "2f3c8564ca93a36b8db1370fe94a955925da8bed6d8960fb324c646f2c5d7177",
+      "version": "86cab3de4becfb1fedab41d0fcb37c8603ddfe82ad19f8df205f664135420fe6",
+      "contract": "395cc5f603e50b0218eebd83045071c27af2f142e7eb33d111b8fe4c697966f2",
+      "sourcePath": "D:\\MW-CIV-B05-716-Armorer-Holds-Review/scout-workshops-320-review/successors/240.json",
+      "sourceRawSha": "86cab3de4becfb1fedab41d0fcb37c8603ddfe82ad19f8df205f664135420fe6",
+      "contractPath": "D:\\MW-CIV-B05-716-Armorer-Holds-Review/scout-workshops-320-review/240-contract.json",
+      "contractRawSha": "395cc5f603e50b0218eebd83045071c27af2f142e7eb33d111b8fe4c697966f2",
+      "sourceOnly": true,
+      "additions": 177,
+      "substitutions": 29,
+      "roof": 643,
+      "roleStops": 23,
+      "fixtures": 2,
+      "oldReceipt": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3a-stonemason-snow-small-1/job-ready-receipt.json",
+      "oldReceiptSha": "3282e802df245c58b2ffa4247bf466aa317bde84452305ad41129bdb8d103ceb",
+      "oldPairSha": "eb13f8a7cf5eb6caa2c6b361689f68c5c2707080035b0531c6c6e8a87bf91477",
+      "officialCredit": 0
+    }
+  ],
+  "filePins": [
+    {
+      "rel": "src/civilization/exact-workshop-lineage.mjs",
+      "path": "D:\\MW-CIV-B05-716-Armorer-Holds-Review/scout-workshops-320-review/stock/src/civilization/exact-workshop-lineage.mjs",
+      "sha": "f1f7af2bfb9ea07d4670f09629d5d4eed378874ecaab47901b62d08c7ea2794d",
+      "mode": "new"
+    },
+    {
+      "rel": "tools/civilization/exact-workshop.mjs",
+      "path": "D:\\MW-CIV-B05-716-Armorer-Holds-Review/scout-workshops-320-review/stock/tools/civilization/exact-workshop.mjs",
+      "sha": "9e20e786effe62bf4a5a03de9cd33f09ed5faa0c4ff8ec255e522561fa17f309",
+      "mode": "new"
+    },
+    {
+      "rel": "src/civilization/original-material-workshops.mjs",
+      "path": "D:\\MW-CIV-B05-716-Armorer-Holds-Review/scout-workshops-320-review/stock/src/civilization/original-material-workshops.mjs",
+      "sha": "683d18c4351ce192425bae50f04673f74a24fddb502b872cc8fc89477fbe4efe",
+      "mode": "exact-role-pin-only"
+    },
+    {
+      "rel": "src/civilization/original-stonemasons.mjs",
+      "path": "D:\\MW-CIV-B05-716-Armorer-Holds-Review/scout-workshops-320-review/stock/src/civilization/original-stonemasons.mjs",
+      "sha": "29c83105f983d82dd8d2236428b338a6b2453a35aaa2a39a6a4e5c62eb2e2589",
+      "mode": "exact-role-pin-only"
+    },
+    {
+      "rel": "src/civilization/alpha-building-scope.mjs",
+      "path": "D:\\MW-CIV-B05-716-Armorer-Holds-Review/scout-workshops-320-review/stock/src/civilization/alpha-building-scope.mjs",
+      "sha": "f3fc28589f3108fd82302ab54f8f1abb5095cbdfc82794e401781447642b64c8",
+      "mode": "merge-exact-workshop-branch-only"
+    },
+    {
+      "rel": "tools/civilization/pending-prestige-source.mjs",
+      "path": "D:\\MW-CIV-B05-716-Armorer-Holds-Review/scout-workshops-320-review/stock/tools/civilization/pending-prestige-source.mjs",
+      "sha": "f7f4aeb7f2ae65a4f2b5541afd638a5f1be85877f0646cc85166d272e66943da",
+      "mode": "merge-exact-workshop-branch-only"
+    }
+  ],
+  "patchPath": "D:\\MW-CIV-B05-716-Armorer-Holds-Review/scout-workshops-320-review/integration.patch",
+  "patchSha": "df61e7dbee936244f1463d7de80d737988eebfe41ff990075d26654db05e9807",
+  "sourceOnly": true,
+  "authority": false,
+  "poolCredit": 0
+}

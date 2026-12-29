@@ -1,3 +1,4 @@
+import {exactWorkshop} from './exact-workshop-lineage.mjs';
 import {guildFascia} from './guild-fascia-lineage.mjs';
 import {desertShopLineage} from './desert-shop-lineage.mjs';
 import {arcaneRimLineage} from './arcane-rim-lineage.mjs';
@@ -18,6 +19,7 @@ export function frozenAlphaBuildingDisposition(canonicalId, sourceVersion) {
 }
 
 export function alphaBuildingDisposition(canonicalId, sourceVersion) {
+  const w=exactWorkshop(canonicalId);if(w)return sourceVersion===w.next&&frozenAlphaBuildingDisposition(canonicalId,w.old)==='alpha'?'alpha':undefined;
   const fascia=guildFascia(canonicalId);if(fascia)return sourceVersion===fascia.version&&frozenAlphaBuildingDisposition(canonicalId,fascia.previous)==='alpha'?'alpha':undefined;
   if(canonicalId==='r2:jeweler:desert:medium:01')return sourceVersion==='fae6ca6644d59d0a7cca510470f029b4bedafafd8da5d705b93e650dbbe0efbf'&&frozenAlphaBuildingDisposition(canonicalId,'0fb0a569ae425dda938dc53ea528a87169e251fd83ea5d442b5831c548d84d96')==='alpha'?'alpha':undefined;
   if(canonicalId==='r2:butcher:snow:small:04')return sourceVersion==='255d1d461af97fdd20286e4177c4082c5695992f6a1bb5185d068f22914c751f'&&frozenAlphaBuildingDisposition(canonicalId,'829f00ad6361a4aa48df408a55c4b4add92aedd4432e3688be32204450ed8bfb')==='alpha'?'alpha':undefined;

@@ -68,8 +68,8 @@ const originals = [
   },
   {
     canonicalId: 'r3a:stonemason:snow:small:1',
-    sourceVersion: '2f3c8564ca93a36b8db1370fe94a955925da8bed6d8960fb324c646f2c5d7177',
-    placementContractSha256: '387026c50447054035a1b378472079a2ce210532bbe09edea9402dced9e08bf0',
+    sourceVersion: '86cab3de4becfb1fedab41d0fcb37c8603ddfe82ad19f8df205f664135420fe6',
+    placementContractSha256: '395cc5f603e50b0218eebd83045071c27af2f142e7eb33d111b8fe4c697966f2',
     extents: { x: 25, z: 27 }, gate: [11, 2, 26],
     bench: [6, 2, 6], finish: [16, 2, 20], finishId: 15,
   },

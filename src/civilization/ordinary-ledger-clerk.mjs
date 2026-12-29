@@ -25,7 +25,7 @@ const guildSources = [
   ['r4:guildhall:enchanted-forest:large:02', '9dac15cfc516a4daa199e914d09eb31a571d8175d6760c75ee2548aafa96c1e9', '4319a1934c16489b4390335294d06f03e96cd4346ff83b443f1ab31ff33c0346'],
   ['r4:guildhall:mountain:large:01', '3be491bdc6a22869da9ecc760ebdc8b42d81f017723c2867a7f22fd9df73095f', '5acd69f7da6ba722a364a5ae2add34b2746db9d05bb5ac6f6dcb0c4cfca7adde'],
   ['r4:guildhall:mountain:large:02', '2b0e926fd99b11d53416e2406da2a1bc52b32103f23cff1f904e2c69a4c22027', '2e8619d57fe45ea5f20e4248b59c84f8e8626598af070fb8ad318c20d73f7e87'],
-  ['r4:guildhall:snow:large:01', '469dd4ad0a685dedc385cafe1745065535d52f9b29611aeda6a2402fc122e038', '3c9606c5b0fb9271e4d3cc8e80863cdfb1ae3e79250cb3f36820358ea197ed54'],
+  ['r4:guildhall:snow:large:01', 'fc80fe5e2b2485ac0fb5fd6b286e25a19b9817cc838369834897b950f98d0b0c', '7e1dad600d2b38666a365339fb890fb4578a1aeab1b7cc24c4fb37ccf288884e'],
   ['r4:guildhall:snow:large:02', '3ddc8b06c01d0b0596f1299ac49d24960bfc75a53befbdc4ac465fa3b8ca64c9', 'e5b554fa6bfcb57faa502ab0408b8b49fd0bc7020575bede910767faa415b366'],
   ['r4:guildhall:temperate:large:01', 'eaeaba74352b196a2cedaae04dfada3325dccd0fcd27880f5c2a92ec9f4ed5e8', '1753265605e02557663fd1bc9397eb2973a36703104768bda0f793dd0d2a7a3f'],
   ['r4:guildhall:temperate:large:02', '1b745f5fba8996c32c2e9cc558f64d911dd394bec7d00ae6bdf521c8989aaeac', 'b197dd5bf0d1afd7617cf244330b5dea800cfa6dc27327d6c97706640484eb2f'],
@@ -59,8 +59,8 @@ const embassySources = [
   ['r4:embassy:temperate:medium:02', '2dd96b6bd9519429e7f07b69a5d51c0e4b6588b26214f23cf766caa420708b75', '52e98257e54d2de28fb7303d5c018606be69b9d8dd48eee6064d40b2f9fc2526', 'treaty-archive'],
   ['r4:embassy:desert:small:01', 'd5d71cd228e536c78bb60dbebf7af707d6fa2d4db2266dbcc91fdf5a3a345bca', 'cb70b59f4c1e6c8f95cbaf4347bee135be9b975659e078155d0733145cab41a7', 'treaty-archive'],
   ['r4:embassy:temperate:small:02', '2ebb7ae0b06f92813e786cafc32be066b5d4ed3bd048e252b1e22a92cafbe084', 'ff7e182c5fbc2467a4cb867c8ef5da51cb8f1e7b6a206e4c18c6f94074687fcb', 'treaty-archive'],
-  ['r4:embassy:mountain:medium:01', '4660c40e1711d5ee5c094165bb264aa1acc04ffadde52726e01013ff6a09a48f', 'c397e259bebb28107de1f755e4d90f8629a71925a8d179952f5c982f0ce47862', 'treaty-archive'],
-  ['r4:embassy:mountain:small:01', 'd29dffa99f81ee5e06027a53bafd41da1f19b21a2d22974b5c1f411813bcc342', '96c2eaa410148d4b94838e88489e8524681ad41c34ae32b6dfefe2ceefa36b89', 'treaty-archive'],
+  ['r4:embassy:mountain:medium:01', '137fd37fc5f05a538f144571e63fbb39aaf11af643fe0c6fe9d1e26ee320eda6', 'a173712c38f5a00e0e648a172cfff2647f6aeb6e847afff58a82739c2e8514d7', 'treaty-archive'],
+  ['r4:embassy:mountain:small:01', '0b1d63a3422bafff2bb64ba54a2e09e5a96562fdb82db8b03edbc5e40f70b4bb', '208386f179986856538d8ed1162a8e1d8307151e3ee5c61799b8e3d772fd9e4f', 'treaty-archive'],
 ].map(([canonicalId, sourceVersion, placementSha256, recordsRoom]) => {
   const [, category, biome, size] = canonicalId.split(':');
   return Object.freeze({ canonicalId, sourceVersion, placementSha256, category, biome, size, recordsRoom,
