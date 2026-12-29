@@ -1,0 +1,507 @@
+{
+  "schema": "mythwrought.sunthresh.q1450.fresh-exterior-only.v1",
+  "head": "4b152e108835c725f03de9546c6e6117b9655e97",
+  "scope": {
+    "site": "civ:surface-v1:32232:-40:-8",
+    "seed": 32232,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:desert:large:002",
+    "sourceVersion": "dacc14f23bc84569bbbc33959dc562243f5e6f3d918d521ae55f18e4bad60587",
+    "origin": [
+      -30355,
+      10,
+      -5759
+    ],
+    "turns": 0
+  },
+  "ownerPin": "983c8044af8e1b1ad24787d04e07d06c5eb9e5002d5ba4ef99b2115ed4390a25",
+  "manifestPin": "06d128dd171a03ce263ed677f44b800c4dbc6b43421cf4c3c2609da41a246321",
+  "queueRevision": 1450,
+  "expected": [
+    "a8d84d46de99ff522d29a740ad677c17b6f1ee2e65d17590d6decb23b5531317",
+    "9d674bf60fcd419181e734164242b69fdbb4df24d10d8ebf2813eca7474ef227"
+  ],
+  "pairSha256": "69063bec294bcfdc0320b0505ea453725b7b17ad7ecd6addd6c3de314dbd6f39",
+  "nativeSha256": "b7abf26b5af5da32a366356f4c518789478e094da7763f4f0d7452d3ea64f28f",
+  "visualOnly": true,
+  "profileReuse": false,
+  "priorRoleReplayed": false,
+  "tradeInvoked": false,
+  "saveInvoked": false,
+  "offlineRecoveryVerified": false,
+  "admitted": false,
+  "poolCredit": false,
+  "installed": true,
+  "imageReviewPending": true,
+  "semantic": {
+    "version": "20261224-v1562756",
+    "release": "20261228-alpha-armorer-snow-small4-691",
+    "modulePins": 1203,
+    "assets": 2155
+  },
+  "qualificationEnv": "1",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "errors": [],
+  "workdayWrites": [],
+  "success": true,
+  "runnerSha256": "47c6063430971f00b28b995fb48aff635fcedd303e9be11ad95753da0aba9832",
+  "boundPlanSha256": "d3f3eec7d97cd210f295e4927f2bd29640f612193c062fb971f064d08010ae87",
+  "step": "Exact site mounted, no workday or trade",
+  "shellAttempts": [
+    {
+      "profileId": "mw-CNHqMH",
+      "shellRequests": 2152,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261228-alpha-armorer-snow-small4-691",
+      "verified": 2153,
+      "elapsedMs": 8283
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:34463",
+    "profileAbsentMs": 1798534692767,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798534694406,
+        "requests": [
+          {
+            "requestId": "A23901912DA71463B4ECD0A5F7A26943",
+            "method": "GET",
+            "url": "http://127.0.0.1:34463/preboot",
+            "ms": 1798534694491
+          },
+          {
+            "requestId": "72A1C8E0A2EE8843AC0470B4D308F2CE",
+            "method": "GET",
+            "url": "http://127.0.0.1:34463/?alpha-preview",
+            "ms": 1798534726196
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "A23901912DA71463B4ECD0A5F7A26943",
+            "url": "http://127.0.0.1:34463/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798534695158
+          },
+          {
+            "requestId": "72A1C8E0A2EE8843AC0470B4D308F2CE",
+            "url": "http://127.0.0.1:34463/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798534726203
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:34463/preboot",
+            "ms": 1798534695166
+          },
+          {
+            "url": "http://127.0.0.1:34463/?alpha-preview",
+            "ms": 1798534726215
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:34463/preboot",
+            "ms": 1798534694443
+          },
+          {
+            "url": "http://127.0.0.1:34463/?alpha-preview",
+            "ms": 1798534726186
+          }
+        ],
+        "closedMs": 1798534787475,
+        "sessions": [
+          {
+            "name": "Session_13443008296461080",
+            "bytes": 15049,
+            "sha256": "ca76737b54e5c7bafc1e9712498d91a244013f816f383c770109ccb37c32b80d",
+            "createdMs": 1798534696459.7336,
+            "modifiedMs": 1798534745581.6772,
+            "visits": [
+              "http://127.0.0.1:34463/preboot",
+              "http://127.0.0.1:34463/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "qualification": {
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:32232:-40:-8",
+    "seed": 32232,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "a8d84d46de99ff522d29a740ad677c17b6f1ee2e65d17590d6decb23b5531317",
+    "pavedStageSha256": "9d674bf60fcd419181e734164242b69fdbb4df24d10d8ebf2813eca7474ef227"
+  },
+  "before": {
+    "owners": {
+      "receipt": {
+        "placementSha256": "a8d84d46de99ff522d29a740ad677c17b6f1ee2e65d17590d6decb23b5531317",
+        "pavedStageSha256": "9d674bf60fcd419181e734164242b69fdbb4df24d10d8ebf2813eca7474ef227",
+        "plots": [
+          {
+            "canonicalId": "r1:farm-barn:desert:large:002",
+            "sourceVersion": "dacc14f23bc84569bbbc33959dc562243f5e6f3d918d521ae55f18e4bad60587",
+            "origin": [
+              -30355,
+              10,
+              -5759
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "road": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            -30317,
+            11,
+            -5753
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -30303,
+            11,
+            -5732
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            -30299,
+            11,
+            -5746
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -30348,
+            11,
+            -5745
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -30337,
+            11,
+            -5733
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            -30333,
+            11,
+            -5734
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            -30317,
+            11,
+            -5711
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            -30299,
+            11,
+            -5713
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -30274,
+            11,
+            -5713
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -30317,
+            11,
+            -5693
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            -30339,
+            11,
+            -5697
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -30290,
+            11,
+            -5693
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        }
+      ],
+      "banks": {
+        "base": "0c4321577caacc562646eb94780a409615ed303755eea3f3198a41240bc261de",
+        "profile": "9c26a3ee07debc154a31ceedad4156db0bafe28249ce0ac0238cc50eee17e448",
+        "pack2": "0710789609848febe49f00d3b652036afae6dac029b12981fc95c3976e5e4fc9",
+        "manual14": "40e1ac2aa8d6e7116eba1785af60ae33396b2ba09057851366558d5daf0f5dd1",
+        "pack5": "83a71c0a2a8bbe364cbef18977ed2fedf92324f15e5f92941e3e9db3b91feb63",
+        "pack3": "ab89b6d8a155c1502777db0fa86197ecedd83eba809a3423eed14ff42c1993c2"
+      }
+    },
+    "ledger": "f85b38fb2e0ebc8de073c3068b7621147f97dd3d19d0945851bd1c7c267485e5",
+    "workday": null
+  },
+  "after": {
+    "owners": {
+      "receipt": {
+        "placementSha256": "a8d84d46de99ff522d29a740ad677c17b6f1ee2e65d17590d6decb23b5531317",
+        "pavedStageSha256": "9d674bf60fcd419181e734164242b69fdbb4df24d10d8ebf2813eca7474ef227",
+        "plots": [
+          {
+            "canonicalId": "r1:farm-barn:desert:large:002",
+            "sourceVersion": "dacc14f23bc84569bbbc33959dc562243f5e6f3d918d521ae55f18e4bad60587",
+            "origin": [
+              -30355,
+              10,
+              -5759
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "road": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            -30317,
+            11,
+            -5753
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -30303,
+            11,
+            -5732
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            -30299,
+            11,
+            -5746
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -30348,
+            11,
+            -5745
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -30337,
+            11,
+            -5733
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            -30333,
+            11,
+            -5734
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            -30317,
+            11,
+            -5711
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            -30299,
+            11,
+            -5713
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -30274,
+            11,
+            -5713
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -30317,
+            11,
+            -5693
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            -30339,
+            11,
+            -5697
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            -30290,
+            11,
+            -5693
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        }
+      ],
+      "banks": {
+        "base": "0c4321577caacc562646eb94780a409615ed303755eea3f3198a41240bc261de",
+        "profile": "9c26a3ee07debc154a31ceedad4156db0bafe28249ce0ac0238cc50eee17e448",
+        "pack2": "0710789609848febe49f00d3b652036afae6dac029b12981fc95c3976e5e4fc9",
+        "manual14": "40e1ac2aa8d6e7116eba1785af60ae33396b2ba09057851366558d5daf0f5dd1",
+        "pack5": "83a71c0a2a8bbe364cbef18977ed2fedf92324f15e5f92941e3e9db3b91feb63",
+        "pack3": "ab89b6d8a155c1502777db0fa86197ecedd83eba809a3423eed14ff42c1993c2"
+      }
+    },
+    "ledger": "f85b38fb2e0ebc8de073c3068b7621147f97dd3d19d0945851bd1c7c267485e5",
+    "workday": null
+  },
+  "visualSha256": "3b0c78803fb0eb5e9391137835cd0647ec8034244a79f6693ec657af7ff86a18",
+  "images": [
+    [
+      "segment-0.png",
+      "ac1515400d64c4d0dd9f0c5e2502074468484378c81c49fd1b1b13aed3b2fa01"
+    ],
+    [
+      "segment-1.png",
+      "278773b6abac33e40677d5a4a36f42130548c1c8fc8e21fe83020680383a0666"
+    ],
+    [
+      "segment-2.png",
+      "f7ff012df0cce73a8744f4a5b92068390dd89fc52a38759eb477e2db8b3af326"
+    ]
+  ],
+  "originClosed": "ECONNREFUSED"
+}

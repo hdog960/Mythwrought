@@ -593,7 +593,9 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       if(entry.canonicalId===fernharvestId)approvedFernharvestRows.add(row);
       if(entry.canonicalId===forestFiberBarnId)approvedForestFiberBarnRows.add(row);
       recordRole(row,jobPins);
-      row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
+      const grainPrimary=review.reviewedRegisteredTownGrainArtifacts?.sites?.find(a=>a.site===sites[0].scope.site)?.report;
+      if(review.reviewedRegisteredTownGrainArtifacts!==undefined)assert(grainPrimary&&jobPins.includes(grainPrimary)&&grainPrimary===sites[0].evidence.gameplay.artifactSha256,'Registered grain functional receipt must bind first actual gameplay report');
+      row.functional='sha256:'+(grainPrimary??jobPins[0])+'#'+entry.canonicalId;
     }
       if(entry.canonicalId===mosswhorlId){
         const {verifyReviewedMosswhorl}=await import('./reviewed-mosswhorl-two-site.mjs');
