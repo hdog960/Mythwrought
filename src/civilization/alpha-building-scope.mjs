@@ -1,3 +1,5 @@
+import {desertShopLineage} from './desert-shop-lineage.mjs';
+import {arcaneRimLineage} from './arcane-rim-lineage.mjs';
 import{approvedArmorerRoofSuccessor}from'./armorer-roof-successors.mjs';
 import { alphaBuildingScope } from '../../assets/civilization/alpha-1515-scope.mjs';
 
@@ -15,6 +17,8 @@ export function frozenAlphaBuildingDisposition(canonicalId, sourceVersion) {
 }
 
 export function alphaBuildingDisposition(canonicalId, sourceVersion) {
+  const shop=desertShopLineage(canonicalId);if(shop)return sourceVersion===shop.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,shop.predecessor)==='alpha'?'alpha':undefined;
+  const rim=arcaneRimLineage(canonicalId);if(rim)return sourceVersion===rim.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,rim.predecessor)==='alpha'?'alpha':undefined;
   if(canonicalId==='r2:potion-shop:mountain:small:01')return sourceVersion==='5842c87a147ba99a3da0f7440ca16af98fc44e2ca06832150dcc3890945f08e4'&&frozenAlphaBuildingDisposition(canonicalId,'1c005d13d257659e371ed2cac4168cf5c6d73c289e7f9712b3ae6343f5ecb530')==='alpha'?'alpha':undefined;
   if(canonicalId==='r2:potion-shop:mountain:medium:02')return sourceVersion==='9a9edf59b834be4d28ab0854a09709e847f46256ccf59395a536c89d745a278a'&&frozenAlphaBuildingDisposition(canonicalId,'01b91c104b1c23bc58760228cf1e5d5a8e6f52c5153a78c861695273662a6922')==='alpha'?'alpha':undefined;
   if(canonicalId==='r2:magic-shop:mountain:medium:01')return sourceVersion==='79724d2fec16a075f7ad87bd340ef67fd95707ba8e0a37dddd554769c6b0160f'&&frozenAlphaBuildingDisposition(canonicalId,'4ec5520556c277e697a7009618f8da421d821445e676c78c35f93dd61c00b994')==='alpha'?'alpha':undefined;

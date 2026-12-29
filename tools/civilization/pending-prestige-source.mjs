@@ -1,3 +1,7 @@
+import {desertShopLineage} from '../../src/civilization/desert-shop-lineage.mjs';
+import {deriveDesertShop} from './desert-shop-successor.mjs';
+import {arcaneRimLineage} from '../../src/civilization/arcane-rim-lineage.mjs';
+import {deriveArcaneRim} from './arcane-rim-successor.mjs';
 import {isReviewedPassiveInstitutionId,requireReviewedPassiveSource} from './reviewed-passive-institution-policy.mjs';
 import { caravanShelters } from '../../src/civilization/caravan-shelters.mjs';
 import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops.mjs';
@@ -99,7 +103,8 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     const bakeryRepair=approvedMediumBakerySuccessor(canonicalId);if(bakeryRepair)check(original.version===bakeryRepair.predecessor&&original.versionBasis!=='compiled-cells-and-source','changed-frozen-medium-bakery-predecessor');
     const armorerRepair=approvedArmorerRoofSuccessor(canonicalId);if(armorerRepair)check(original.version===armorerRepair.predecessor&&original.versionBasis!=='compiled-cells-and-source','changed-frozen-armorer-roof-predecessor');
     const arcaneRepair=canonicalId===approvedHighrockRoofSuccessor.canonicalId?approvedHighrockRoofSuccessor:approvedArcaneRoofSuccessors.find(r=>r.canonicalId===canonicalId);if(arcaneRepair)check(original.version===arcaneRepair.predecessor&&original.versionBasis!=='compiled-cells-and-source','changed-frozen-arcane-roof-predecessor');
-    const sourceVersion=arcaneRepair?.sourceVersion??armorerRepair?.sourceVersion??repaired?.sourceVersion??(mossglen?mossglen.mossglenSuccessor.sourceVersion:bakeryRepair?bakeryRepair.sourceVersion:original.version), subject={canonicalId,sourceVersion};
+    const shopRepair=desertShopLineage(canonicalId),rimRepair=arcaneRimLineage(canonicalId);
+    const sourceVersion=shopRepair?.sourceVersion??rimRepair?.sourceVersion??arcaneRepair?.sourceVersion??armorerRepair?.sourceVersion??repaired?.sourceVersion??(mossglen?mossglen.mossglenSuccessor.sourceVersion:bakeryRepair?bakeryRepair.sourceVersion:original.version), subject={canonicalId,sourceVersion};
     requireNewAlphaBuilding(subject);
     check(!registered.sourceVersion && !registered.placement && registered.settlements.length===0,'occupied-production-row');
     check(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath)===original.sourceBlob,'changed-producer');
@@ -117,8 +122,8 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     inspected??=await frozen.inherited.inspectPlacementSource(canonicalId,original.version);
     const {entry}=inspected,fixture=(repaired||arcaneRepair)?null:inspected.fixture;
     const originalBlueprint=inspected.blueprint, predecessorPayload=authenticatePinnedBlueprint(originalBlueprint,original);
-    const blueprint=arcaneRepair?(canonicalId===approvedHighrockRoofSuccessor.canonicalId?deriveApprovedHighrockRoofSuccessor(originalBlueprint):deriveApprovedArcaneRoofSuccessor(originalBlueprint)):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,originalBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(originalBlueprint):mossglen?mossglen.deriveMossglenSuccessor(originalBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(originalBlueprint):originalBlueprint;
-    const transferOriginal=arcaneRepair||armorerRepair||repaired||mossglen||bakeryRepair?{...original,version:sourceVersion}:original;
+    const blueprint=shopRepair?deriveDesertShop(original,originalBlueprint):rimRepair?deriveArcaneRim(original,originalBlueprint):arcaneRepair?(canonicalId===approvedHighrockRoofSuccessor.canonicalId?deriveApprovedHighrockRoofSuccessor(originalBlueprint):deriveApprovedArcaneRoofSuccessor(originalBlueprint)):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,originalBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(originalBlueprint):mossglen?mossglen.deriveMossglenSuccessor(originalBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(originalBlueprint):originalBlueprint;
+    const transferOriginal=shopRepair||rimRepair||arcaneRepair||armorerRepair||repaired||mossglen||bakeryRepair?{...original,version:sourceVersion}:original;
     const payloadSha256=authenticatePinnedBlueprint(blueprint,transferOriginal);check(original.versionBasis==='compiled-cells-and-source'||payloadSha256===sourceVersion,'requires-separate-payload-version');
     const readTransfer=()=>({original:structuredClone(transferOriginal),payload:Buffer.from(JSON.stringify(blueprint)),payloadSha256});
     const {category,biome,size}=entry;
@@ -256,6 +261,8 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
       const source=generalStoreSources.find(s=>s.canonicalId===canonicalId);
       if(source){
         check(source.sourceVersion===sourceVersion&&source.biome===biome&&size===reviewedShopSize(source)&&(source.settlement??'village')===merchantClass,'unsupported-reviewed-general-store-source');
+        if(shopRepair)check(source.placementSha256===shopRepair.placementSha256,'changed-desert-shop-contract');
+        if(rimRepair)check(source.placementSha256===rimRepair.placementSha256,'changed-arcane-rim-contract');
         const prepared=await prepareReviewedGeneralStore(blueprint,sourceVersion);
         check(prepared&&prepared.authority===false,'unverified-reviewed-general-store-fixtures');
         const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
