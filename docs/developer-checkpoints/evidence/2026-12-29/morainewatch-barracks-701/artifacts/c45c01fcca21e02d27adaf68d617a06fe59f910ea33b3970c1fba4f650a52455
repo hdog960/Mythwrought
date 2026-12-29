@@ -1,0 +1,91 @@
+// Node 24. Read-only q1447 check for one archived pair against patched #691.
+// node verify-owner.mjs PATCHED_CHECKOUT PROOF_DIR CLAIMS_JSON OWNER_PAIRS_JSON
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {gunzipSync} from 'node:zlib';
+
+assert.equal(process.argv.length,6,'Expected PATCHED_CHECKOUT PROOF_DIR CLAIMS_JSON OWNER_PAIRS_JSON');
+const [root,proof,claimsFile,pairsFile]=process.argv.slice(2).map(p=>resolve(p));
+const head='4b152e108835c725f03de9546c6e6117b9655e97', queueRevision=1447;
+const snapshotSha256='a1b18ccb474142cb17074d7d26ac722e854ad158a0fa5218faf8f88901ec072a';
+const archiveSha256='22258c3fcec1346bb8bcbf021e59d8051cae30b3696654c0ea06f302bc40b576';
+assert.equal(execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),head);
+const get=p=>import(pathToFileURL(resolve(root,p)));
+const {readPinnedOwnerFile,createPrestigeOwnerIndex,nativeOwnerGeometry,digest}=await get('tools/civilization/prestige-owner-claims.mjs');
+const {openVillagePlacementStage,villagePlacementStageScope}=await get('src/civilization/placement-stage.mjs');
+const {smallBarracksSource}=await get('src/civilization/small-barracks-sources.mjs');
+const {originalModulePlacement}=await get('src/civilization/original-module-placement-contract.mjs');
+const {alphaBuildingScope}=await get('assets/civilization/alpha-1515-scope.mjs');
+const ownerSnapshot=readPinnedOwnerFile(claimsFile,snapshotSha256),db=readPinnedOwnerFile(pairsFile,archiveSha256);
+assert.deepEqual([db.schema,db.commit,db.queueRevision,db.snapshotSha256,ownerSnapshot.registry.commit,ownerSnapshot.registry.approvedCount],
+  ['mythwrought.owner-pairs.v1',head,queueRevision,snapshotSha256,head,691]);
+const index=createPrestigeOwnerIndex({ownerSnapshot,ownerPairs:db.rows,queueRevision,snapshotSha256,archiveSha256});
+assert.equal(index.size,792);
+const approvals=gunzipSync(readFileSync(resolve(root,'assets/civilization/ordinary-desert-production/production-approvals.json.gz')));
+const approvalSha256=digest(approvals);
+assert.equal(approvalSha256,'867f8a305dcad658dd09d0d94163a0152cc5ac67aa3548abb3531dc1690ceeed');
+const {admissions}=JSON.parse(approvals);
+assert.equal(admissions.length,691);
+const bytes=name=>readFileSync(resolve(proof,name+'.json'));
+const receiptBytes=bytes('job-ready-receipt'),receiptSha256=digest(receiptBytes);
+const {id,version,scope,contractSha256,nativePairSha256,nativeReportSha256,placementSha256,pavingSha256}=JSON.parse(receiptBytes);
+const pinned={
+ 'r3:barracks:desert:medium:1':['5c1114a4d18c73165c0b6ab4737d925be902ac8c8853b73bb39c309d4b3fb7e5',4052],
+ 'r3:barracks:snow:medium:1':['18a1f7f8e4fd36475a0701887819b3e1cadf1f2b4711cd18879d7ead8ba2222a',3843],
+ 'r3:barracks:snow:medium:2':['c86888710dbb189556a6a86050fd3747f21c8e4136e464608d63fdf694bc3639',4586],
+ 'r3:barracks:temperate:medium:2':['ef0dc3eef54c7b7bc89970f961229c806b5e6a285ab9dea5dae529a2d2f23a29',5676]
+};
+assert(Object.hasOwn(pinned,id));
+assert.equal(receiptSha256,pinned[id][0]);
+const load=(key,pin)=>{const b=bytes(key);assert.equal(digest(b),pin,key);return JSON.parse(b)};
+const source=load('original-source',version),contract=load('contract',contractSha256);
+const pair=load('native-pair',nativePairSha256),native=load('native-report',nativeReportSha256);
+assert.equal(source.id,id);
+assert(alphaBuildingScope.originals.some(a=>a[0]===id&&a[1]===version&&a[2]==='alpha'));
+assert(!admissions.some(a=>a.canonicalId===id||a.sourceVersion===version));
+assert(smallBarracksSource(id,version,scope.biome),'Apply the supplied receiver patch first');
+assert.deepEqual(contract,originalModulePlacement(source,version,scope.biome));
+const references=[...ownerSnapshot.claims,...ownerSnapshot.reservations,...ownerSnapshot.unknown,...db.rows].filter(r=>
+  r.owner===id||r.candidate===id||r.version===version||r.pairSha256===nativePairSha256||
+  r.placementSha256===placementSha256||r.pavingSha256===pavingSha256);
+assert.equal(references.length,0,'Existing source, version, pair or signed stage');
+const matches=native.results.filter(r=>r.canonicalId===id&&r.sourceVersion===version&&r.state==='native-placement');
+assert.equal(matches.length,1);
+const a=matches[0].accepted,course=a.institutionRoad.course;
+assert(course?.length);
+assert.deepEqual([native.seed,native.site.id,a.origin,a.turns,a.stageSha256,a.pavedStageSha256,a.publicApproachCourse.contractSha256],
+ [scope.seed,scope.site,scope.origin,0,placementSha256,pavingSha256,contractSha256]);
+const candidate=nativeOwnerGeometry(pair,contract,course);
+assert.deepEqual([candidate.owner,candidate.version,candidate.seed,candidate.site,candidate.origin,candidate.turns,candidate.placementSha256,candidate.pavingSha256],
+ [id,version,scope.seed,scope.site,scope.origin,0,placementSha256,pavingSha256]);
+const mask=index.forSeed(scope.seed),review=mask.review(candidate);
+assert.deepEqual([review.state,review.conflicts,review.unresolved,review.existing,review.hints,review.grantsPlacementAuthority],
+ ['pending-root-reservation',[],[],[],[],false]);
+const all=new Set(),footprint=new Set(),edits=new Set();
+function put([x,y,z],group){
+ assert([x,y,z].every(Number.isSafeInteger));
+ const key=x+','+z;all.add(key);group?.add(key);
+}
+const [ox,oy,oz]=scope.origin,[width,,depth]=candidate.dimensions;
+for(let x=ox;x<ox+width;x++)for(let z=oz;z<oz+depth;z++)put([x,oy,z],footprint);
+for(const module of source.modules)for(const [x,y,z] of module.cells)put([x+ox,y+oy,z+oz]);
+for(const at of candidate.road)put(at);
+for(const record of [pair.placement,pair.paving]){
+ const v=openVillagePlacementStage(record,villagePlacementStageScope(record)).stage.staged;
+ const bank=k=>JSON.parse(v[k][0]),m=bank('manual14');
+ for(const entries of [bank('base').edits,bank('pack2').cells,bank('pack3').entries,bank('pack5').entries,
+  m.state?m.state.pages.flatMap(p=>p.changes):m.entries]){
+  for(const x of entries)put(Array.isArray(x.at)?x.at:x,edits);
+ }
+}
+const hits=[...all].filter(k=>mask.occupied(...k.split(',').map(Number)));
+const columns={footprint:footprint.size,edits:edits.size,all:all.size,occupied:hits.length,first:hits.slice(0,6)};
+assert.equal(columns.all,pinned[id][1]);assert.deepEqual(hits,[]);
+assert.equal(digest(readFileSync(claimsFile)),snapshotSha256);
+assert.equal(digest(readFileSync(pairsFile)),archiveSha256);
+console.log(JSON.stringify({head,queueRevision,snapshotSha256,archiveSha256,approvalSha256,ownerCount:index.size,
+ id,version,receiptSha256,contractSha256,nativePairSha256,nativeReportSha256,columns,ownerReferences:references,
+ roadCoverage:'full native report course',candidate,review,readOnly:true,reservation:false,admitted:false},null,2));

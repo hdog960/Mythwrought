@@ -1,0 +1,5 @@
+set -eu
+dest=$1
+test -f "$dest/native-pair.json"
+nice -n 6 node mora1457/physical.mjs b1457 "$dest/original-source.json" "$dest/native-pair.json" "$dest/native-report.json" --world >"$dest/contact.json" 2>"$dest/physical.log" || { tail -c720 "$dest/physical.log";exit 1; }
+node -p "require('./$dest/contact.json').camera"

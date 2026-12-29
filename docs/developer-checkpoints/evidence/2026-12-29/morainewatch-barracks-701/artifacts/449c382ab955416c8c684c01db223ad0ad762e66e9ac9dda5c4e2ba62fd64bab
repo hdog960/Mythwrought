@@ -1,0 +1,132 @@
+{
+  "disposition": "Exact archive candidate for DOT review. Receiver absent at #691. Require compatible source pin and current verification before reuse",
+  "history": {
+    "delta": false,
+    "strictVisual": true,
+    "strictOwners": 23,
+    "guard": "civ:surface-v1:9337112:1:4:barracks:guard",
+    "duty": "on-duty",
+    "workdaySha256": "26a788c0faa3a05eae6a051b9a2ebeaa692a46b9724c78dcc4b5cd2bf7cdbb00",
+    "coldDayStoredSeparately": true,
+    "runnerSha256": "2fdba36aadd73ee180d2485908af068cebb94ee8a72a0cbdad0e0f80ed22b03f",
+    "coldAuditSha256": "7a9f1e2cff7ca4f50598a8664f0d056b30b3241aba959d89d70ad89eb65a426e",
+    "settings": {
+      "phase": "normal Settings Save verified",
+      "ms": 51360
+    },
+    "origin": "ECONNREFUSED"
+  },
+  "columns": {
+    "footprint": 4221,
+    "edits": 4324,
+    "all": 4586,
+    "occupied": 0,
+    "first": []
+  },
+  "id": "r3:barracks:snow:medium:2",
+  "version": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+  "title": "Morainewatch Split-Helix Snow Barracks with Twin Open Ice Courts",
+  "scope": {
+    "site": "civ:surface-v1:9337112:1:4",
+    "seed": 9337112,
+    "generator": "mythwrought-world-ascension-v120",
+    "region": [
+      1,
+      4
+    ],
+    "biome": "snow",
+    "classification": "village",
+    "name": "Glazestead",
+    "origin": [
+      1105,
+      8,
+      3448
+    ],
+    "turns": 0
+  },
+  "worker": "civ:surface-v1:9337112:1:4:barracks:guard",
+  "post": "frostline-guard-duty-crown",
+  "sourceHead": "c8032ca6add73046f377030b515ffb90ceac3133",
+  "delta": false,
+  "stockRegistered": false,
+  "files": {
+    "receipt": "extract557/Morainewatch/proof/snow-medium-2/job-ready-receipt.json",
+    "source": "extract557/Morainewatch/proof/snow-medium-2/original-source.json",
+    "pair": "extract557/Morainewatch/proof/snow-medium-2/native-pair.json",
+    "native": "extract557/Morainewatch/proof/snow-medium-2/native-report.json",
+    "report": "extract557/Morainewatch/proof/snow-medium-2/actual-job-report.json",
+    "manifest": "extract557/Morainewatch/proof/snow-medium-2/private-manifest.json",
+    "visual": "extract557/Morainewatch/proof/snow-medium-2/visual-union-proof.json"
+  },
+  "hashes": {
+    "receipt": "c86888710dbb189556a6a86050fd3747f21c8e4136e464608d63fdf694bc3639",
+    "source": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+    "pair": "29bcc03e662edd057a7d7a8851f8ff49251b34fbd0d52d1ea647f533a4809aa8",
+    "native": "68bd20088002dccad8057911a27a31550ef9dbdfd38f7ada2696cb8debde5de6",
+    "report": "c7c86903fbc149d0c8c7a7745e9d95a89d97cc5c50ff9dfe1431cc7ef978d190",
+    "manifest": "f676f33a6a4545863e42f8f4559b152bbaacf978e7160b5060ba62ab7f4d7177",
+    "visual": "73d2b6644b252d09b1e6fbbfbbb4daf61a619f4028283a389f453f7916c1530d"
+  },
+  "contractSha256": "cfe47f9b11804b1b8bc47d49f02d5484682c4971ec1f5b758a16d3874ec7461d",
+  "roadCoverage": "full native report course",
+  "candidate": {
+    "owner": "r3:barracks:snow:medium:2",
+    "version": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+    "seed": 9337112,
+    "site": "civ:surface-v1:9337112:1:4",
+    "origin": [
+      1105,
+      8,
+      3448
+    ],
+    "turns": 0,
+    "dimensions": [
+      63,
+      20,
+      67
+    ],
+    "road": [
+      [
+        1134,
+        7,
+        3519
+      ],
+      [
+        1133,
+        7,
+        3519
+      ],
+      [
+        1132,
+        7,
+        3519
+      ],
+      [
+        1135,
+        8,
+        3519
+      ],
+      [
+        1131,
+        8,
+        3519
+      ]
+    ],
+    "placementSha256": "6fccd6e52f94754ff032ce9c427a2119bf4c97e285794e50a587b5f1b1804513",
+    "pavingSha256": "9b4d13a2ebafddc57ae34daa831c2652db37f1ed723c2a4635a629673089a043"
+  },
+  "review": {
+    "queueRevision": 1447,
+    "snapshotSha256": "a1b18ccb474142cb17074d7d26ac722e854ad158a0fa5218faf8f88901ec072a",
+    "archiveSha256": "22258c3fcec1346bb8bcbf021e59d8051cae30b3696654c0ea06f302bc40b576",
+    "geometrySha256": "1a19d1a63dbc4f315b268d541d374494c8ecf90117156ef8781f8854817500bb",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "ownerReferences": []
+}

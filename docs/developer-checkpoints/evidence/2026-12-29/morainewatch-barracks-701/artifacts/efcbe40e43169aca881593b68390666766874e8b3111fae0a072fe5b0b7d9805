@@ -1,0 +1,235 @@
+{
+  "checker": "Companion verify.mjs and stock guard, workday, placement and custody functions",
+  "oneSiteFunctionalCheck": "pass",
+  "missingGroundOrWrongDutyRefused": true,
+  "companionPinsVerified": true,
+  "changedCompanionsRefused": true,
+  "confirmedRegistrySha256": "3f6e171a3e500af748b89af932dd6958dad245846c7f97f352982eb4ba47e1c8",
+  "localProjectionOnly": true,
+  "alreadyAdmitted": false,
+  "actualSourceSha256": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+  "placementSha256": "6fccd6e52f94754ff032ce9c427a2119bf4c97e285794e50a587b5f1b1804513",
+  "pavingSha256": "9b4d13a2ebafddc57ae34daa831c2652db37f1ed723c2a4635a629673089a043",
+  "manifestSha256": "f676f33a6a4545863e42f8f4559b152bbaacf978e7160b5060ba62ab7f4d7177",
+  "reportSha256": "c7c86903fbc149d0c8c7a7745e9d95a89d97cc5c50ff9dfe1431cc7ef978d190",
+  "nativePairSha256": "29bcc03e662edd057a7d7a8851f8ff49251b34fbd0d52d1ea647f533a4809aa8",
+  "stockRoutes": 13,
+  "actualSettingsSave": {
+    "phase": "normal Settings Save verified",
+    "ms": 51360
+  },
+  "coldOrigin": "ECONNREFUSED",
+  "coldResponses": 1,
+  "guardRestored": true,
+  "workerId": "civ:surface-v1:9337112:1:4:barracks:guard",
+  "wallMs": 278894,
+  "exteriorReviewPending": false,
+  "visual": {
+    "ok": true,
+    "reason": "all-source-owners-reviewed",
+    "owners": [
+      "69,215",
+      "69,216",
+      "69,217",
+      "69,218",
+      "69,219",
+      "70,215",
+      "70,216",
+      "70,217",
+      "70,218",
+      "70,219",
+      "71,215",
+      "71,216",
+      "71,217",
+      "71,218",
+      "71,219",
+      "72,216",
+      "72,217",
+      "72,218",
+      "72,219",
+      "sky:69,216,0",
+      "sky:70,216,0",
+      "sky:71,215,0",
+      "sky:72,218,0"
+    ],
+    "covered": [
+      "69,215",
+      "69,216",
+      "69,217",
+      "69,218",
+      "69,219",
+      "70,215",
+      "70,216",
+      "70,217",
+      "70,218",
+      "70,219",
+      "71,215",
+      "71,216",
+      "71,217",
+      "71,218",
+      "71,219",
+      "72,216",
+      "72,217",
+      "72,218",
+      "72,219",
+      "sky:69,216,0",
+      "sky:70,216,0",
+      "sky:71,215,0",
+      "sky:72,218,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "view-1",
+        "seat": [
+          1125,
+          15,
+          3443
+        ],
+        "target": [
+          1136.5,
+          16.2,
+          3481.5
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "69,215",
+          "69,216",
+          "69,217",
+          "70,215",
+          "70,216",
+          "70,217",
+          "71,215",
+          "71,216",
+          "71,217",
+          "72,216",
+          "72,217",
+          "sky:69,216,0",
+          "sky:70,216,0",
+          "sky:71,215,0"
+        ],
+        "ineligible": [
+          "69,218",
+          "69,219",
+          "70,218",
+          "70,219",
+          "71,218",
+          "71,219",
+          "72,218",
+          "72,219",
+          "sky:72,218,0"
+        ],
+        "offscreen": [],
+        "frame": 108
+      },
+      {
+        "label": "view-2",
+        "seat": [
+          1125,
+          10,
+          3519
+        ],
+        "target": [
+          1136.5,
+          16.2,
+          3481.5
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "69,217",
+          "69,218",
+          "69,219",
+          "70,217",
+          "70,218",
+          "70,219",
+          "71,217",
+          "71,218",
+          "71,219",
+          "72,217",
+          "72,218",
+          "72,219",
+          "sky:72,218,0"
+        ],
+        "ineligible": [
+          "69,215",
+          "69,216",
+          "70,215",
+          "70,216",
+          "71,215",
+          "71,216",
+          "72,216",
+          "sky:69,216,0",
+          "sky:70,216,0",
+          "sky:71,215,0"
+        ],
+        "offscreen": [],
+        "frame": 166
+      },
+      {
+        "label": "view-3",
+        "seat": [
+          1107,
+          19,
+          3450
+        ],
+        "target": [
+          1136.5,
+          16,
+          3481.5
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "69,215",
+          "69,216",
+          "69,217",
+          "70,215",
+          "70,216",
+          "70,217",
+          "71,215",
+          "71,216",
+          "71,217",
+          "sky:69,216,0",
+          "sky:70,216,0",
+          "sky:71,215,0"
+        ],
+        "ineligible": [
+          "69,218",
+          "69,219",
+          "70,218",
+          "70,219",
+          "71,218",
+          "71,219",
+          "72,216",
+          "72,217",
+          "72,218",
+          "72,219",
+          "sky:72,218,0"
+        ],
+        "offscreen": [],
+        "frame": 222
+      }
+    ]
+  },
+  "detachedStructuralCells": 0,
+  "localProjection": {
+    "status": "accepted",
+    "entry": {
+      "id": "r3:barracks:snow:medium:2",
+      "version": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+      "eligibility": "job-verified",
+      "evidence": {
+        "sourceSeal": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+        "jobReportSha256": "c7c86903fbc149d0c8c7a7745e9d95a89d97cc5c50ff9dfe1431cc7ef978d190",
+        "nativePairSha256": "29bcc03e662edd057a7d7a8851f8ff49251b34fbd0d52d1ea647f533a4809aa8",
+        "manifestSha256": "f676f33a6a4545863e42f8f4559b152bbaacf978e7160b5060ba62ab7f4d7177",
+        "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-defense-institutions-557/snow-medium-2/job-ready-receipt.json"
+      },
+      "stage": "job-ready",
+      "next": "Await an exact catalog assignment",
+      "placementHold": null,
+      "lane": "dispatchable"
+    },
+    "alteredManifestPinRefused": true,
+    "sharedQueueChanged": false
+  }
+}

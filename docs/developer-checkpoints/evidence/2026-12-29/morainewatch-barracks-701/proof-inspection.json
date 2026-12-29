@@ -1,0 +1,310 @@
+{
+  "basis": {
+    "schema": "mythwrought.medium-barracks.morainewatch.v1",
+    "canonicalId": "r3:barracks:snow:medium:2",
+    "sourceVersion": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+    "files": {
+      "A/QA/archive-check.json": "e5300a0f83b363a08f58d6b29e1f4f1722de22aafa2bc903c44f4a305fe04a33",
+      "A/QA/build.mjs": "30bf903cae440ab9b7a84047639ee0523c2d3d64a2e4aa25a750c71a24061840",
+      "A/QA/check-current.mjs": "1e2aed63b9b23538642e8236d1402c5779b4e2032ee0bf9f9230ad7e4a229dfe",
+      "A/QA/deps.json": "4e41e58e6157b9076c5d01b30fddf942ff216a7bf8c7bb242fea46141e406d8e",
+      "A/QA/deps.mjs": "d249c16b867ec7159e5861329a75b5fcee381b2d59d5616c7d71c0290617ec3f",
+      "A/QA/hp.mjs": "666d4732faee34dd45097589117c2319cf58020934ba6849dc62d22317fd2e11",
+      "A/QA/owner-check.json": "2432beea79eb7a28cee530a1d6ecbedf69d4b35045e1516e2e9b78efcbad8632",
+      "A/QA/port.test": "ab96fe3b954e5dc5682ac59880689da8e6fc4e68c277314df85c668bf94f68df",
+      "A/QA/preflight.mjs": "175c391df82e7363d49eb19d978d19d17d355154e1ad40ff3d9f1a5397e768ec",
+      "A/QA/qhp.test": "b7441d98b0002f45edb1d6ca8ceebc20d55c5d33a8f56239dd3424e1474873c2",
+      "A/QA/run-config.json": "50984c1cc74ee6a4f6464d071be8292fb695fb00e7b21ff97de6725d0de0051c",
+      "A/QA/supp4.mjs": "eda449343999e6143fd2c640831a1ff0c68f003cc43d1aa3e6bf140e99ed98b4",
+      "A/QA/verify-owner.mjs": "c45c01fcca21e02d27adaf68d617a06fe59f910ea33b3970c1fba4f650a52455",
+      "A/QA/verify.mjs": "edd7064b9b183a90de007a44c753c97c2e321a1268fedd6782f7b2bbd6413f0c",
+      "A/README.txt": "10b8e2730c5c8214cbcc7b5706ad55249142d9fd13f328a00fe8b135231c2350",
+      "A/SHA256SUMS": "c2a5ec9f9df83f5001e844ef4866d54dab4e2e464d9d6d1e8e4a686113c90007",
+      "A/barracks.patch": "ad67846370865c3f60401cc7782194c1eaf99a2b7de96cc436d67951decab7c9",
+      "A/contact.json": "8fa0a650e2ef20be53de1786fb53570dc2c54fb0c1a2df742206880d6ccabb49",
+      "A/current/barracks-installed-setup.json": "fc1acae06f2620a5977dc225f6dde93954b97ebc8ab2ee7fb41a3c676073459e",
+      "A/current/cold-guard.png": "ceedb8f4e9f3953aa547618597e672f0c0bdb36f5a6cad3bdbddcbeeb2a02f63",
+      "A/current/cold-workday.bin": "bda082f15949a87d9a236bb62b60075cba6b0ab8a59e7adb0e87a7d08d71eff3",
+      "A/current/combined-review.json": "d5bd07c3617626c3db141a6346fd6602d76a2fa13c46e83ad0474cc4fadc56b5",
+      "A/current/nonblock-stage-assets.json": "ac3952d665fe30b5ebe322f0bb1a5d64e4fa35e1c9d39657ba3ce39121221700",
+      "A/current/preflight.json": "122ee8c109a67f297201f6d0261c83a6258e6695a9ff6cff5dddb9f6182f0d3e",
+      "A/current/q1447.json": "449c382ab955416c8c684c01db223ad0ad762e66e9ac9dda5c4e2ba62fd64bab",
+      "A/current/review.json": "a72cbc3a3052d4b42360010fd1443fb6244f6c4cb9b4d878b177e138eea4460b",
+      "A/current/run.log": "b86e65e810be2fa8187fd86720d105ed6c762a588641e146393491e0be0ad41b",
+      "A/current/seats.json": "1e48122f042c7db547bccaf8111f806c394c35adadfe7ec7c73f159f59d59e1c",
+      "A/current/settings.png": "ed05296e75df64ce26151e41a285f527aba5c555d6589db4b698d23553bede2f",
+      "A/current/supplement-1.png": "07a8846da861de334e2ca73673aa78a8df98aa2549720073be1e27af325c6fa2",
+      "A/current/supplement-2.png": "9c99c48669a0748d3a191b25953baa643915520e1ed497bf4670958a176613bd",
+      "A/current/supplement.json": "3cc33ceb81eb18fac8d58a16b138b27c8ea03ca501bd1a574164f0a5c354a19c",
+      "A/current/warm-guard.png": "a09b0ad2f3334bd7d193246ff04a6c4fa7ab179a9e8bc96c50f596b52cdc1384",
+      "A/current/workday.bin": "bda082f15949a87d9a236bb62b60075cba6b0ab8a59e7adb0e87a7d08d71eff3",
+      "A/foreground-691.json": "93e02b036e1fbfcad8f955831203cc07fcebb3f57ef3ae56e2b7b4c60480f71e",
+      "A/preflight-692.json": "a23cd034d573ff52c8aeea3fd7f981684aac0cb543571d9de48b2b8fc870d0ab",
+      "A/proof/actual-job-report.json": "c7c86903fbc149d0c8c7a7745e9d95a89d97cc5c50ff9dfe1431cc7ef978d190",
+      "A/proof/actual-runner.mjs": "2fdba36aadd73ee180d2485908af068cebb94ee8a72a0cbdad0e0f80ed22b03f",
+      "A/proof/approach.bin": "0e68233df55592863e777b12e608373c7dbe936bc7e798264107615dda165ead",
+      "A/proof/approach.png": "46565a71bc13a0ffef394c393c1f043552fb34ad7a258eaeb417e10832649440",
+      "A/proof/barracks-exterior.png": "2549e759d5e68c57ec8ce00dd60eada85fb0cbe1db46c0af104b1ad03cd30b42",
+      "A/proof/barracks-installed-setup.json": "632d62991875defd8e00833e73f19fe8e886c9355643fdfeb2f13c46a3948501",
+      "A/proof/build.log": "003d0270ba011eca4c71babba01ef620e27e5855be35cc59265eca9c9152dd43",
+      "A/proof/checked.json": "efcbe40e43169aca881593b68390666766874e8b3111fae0a072fe5b0b7d9805",
+      "A/proof/cold-audit.json": "7a9f1e2cff7ca4f50598a8664f0d056b30b3241aba959d89d70ad89eb65a426e",
+      "A/proof/cold-workday.bin": "26a788c0faa3a05eae6a051b9a2ebeaa692a46b9724c78dcc4b5cd2bf7cdbb00",
+      "A/proof/contract.json": "cfe47f9b11804b1b8bc47d49f02d5484682c4971ec1f5b758a16d3874ec7461d",
+      "A/proof/custody/Default/History": "bb117015ce717221d0d96d61619adc30b3a486700deef3f3e37fd703bbed6148",
+      "A/proof/custody/Default/Sessions/Session_13442773502898619": "2dbed89a66b6ce66ccdaf83a1b2567683c85981bdcb74876c1954fdd5cf59cea",
+      "A/proof/custody/Default/Sessions/Session_13442773554771766": "82b5e7b9a5a0734fb5c971c8f2e3be607ad328c2ee08605508331116c692302a",
+      "A/proof/ground.json": "dc1a5191f0092880b2583dff129fc7d03d0a6bb7c8d7e14c9e94c76721d9acb9",
+      "A/proof/guard-trace.json": "cc0a930eb3662b0c23d4dd6d78e4f91f853cd01a7e080806870abde2b5200f10",
+      "A/proof/job-ready-receipt.json": "c86888710dbb189556a6a86050fd3747f21c8e4136e464608d63fdf694bc3639",
+      "A/proof/mounted-door.json": "a877b4077c474be3aa8f52a3be47f97562fc0472bcdb00af340b7b927755d2a8",
+      "A/proof/mounted.log": "cafa849c7df0a68bdd5f426e4d7eacd011ab8d2e45559f277c02bd6559d0397a",
+      "A/proof/native-geometry.json": "af342b1253024029ec4b148e39061287b32daa5abcc8bebbd68cb14fe070c4e0",
+      "A/proof/native-pair.json": "29bcc03e662edd057a7d7a8851f8ff49251b34fbd0d52d1ea647f533a4809aa8",
+      "A/proof/native-report.json": "68bd20088002dccad8057911a27a31550ef9dbdfd38f7ada2696cb8debde5de6",
+      "A/proof/observer-plan.json": "ce6df06c95c5b1481ad95d7047a1a472c46edf553c7112c24c4233c434821da3",
+      "A/proof/offline-duty.png": "d3e7284bfd9bb3ff3112eac6b7c7479408eab45ee804d7bfc5be1d5146d7cf87",
+      "A/proof/open-door.png": "8fb5fad55829a3273162ad2f930d2dc87e8415bb0a053694548bf11d668aa1e9",
+      "A/proof/original-source.json": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+      "A/proof/original-source.json.gz": "2fba0dadc1453098e5d75fad2824b18ae2e1c84eb4b9799adc9bdca9517bfae5",
+      "A/proof/ownership.json": "75b55a800fd06517d7d985b95dec01cfe95561c1dc37439ed1dc7bb8af102df8",
+      "A/proof/paved-door.json": "f3947abd8fc56269bb0ee0bc12f06f1d75df10ac8727e64e64d344059befe6fb",
+      "A/proof/private-manifest.json": "f676f33a6a4545863e42f8f4559b152bbaacf978e7160b5060ba62ab7f4d7177",
+      "A/proof/review.json": "0520db4b6ca36dd40855fab32af7720a017afafb3da7242a8659dc1d0d3c6568",
+      "A/proof/settings.png": "d4bdba89d22ebab1026c7530ce048117f3ebdc104668abc1a74f5d5e1360ebcc",
+      "A/proof/staffed.png": "244139f012b1dc3fbd14e74f70cc6cde72782a06d99027b6369a8ccdc69e8d35",
+      "A/proof/view-2.png": "2caf04bb3f14ef6f2d131a882ca0e85d472f2c5b0307460e027d657203ce1e11",
+      "A/proof/view-3.png": "28661cf223045adcbed820f43281adc579818c22c2386a06f5eceb951075e503",
+      "A/proof/visual-union-proof.json": "73d2b6644b252d09b1e6fbbfbbb4daf61a619f4028283a389f453f7916c1530d",
+      "A/proof/warmup.mjs": "1c547ebff7b0095aab48d83780d6f91f4978134b148c7fba44709bdb7236cb76",
+      "A/proof/workday.bin": "26a788c0faa3a05eae6a051b9a2ebeaa692a46b9724c78dcc4b5cd2bf7cdbb00",
+      "A/proof/writer-decision.json": "05f86daa989820b5007e9f7dddb991fb4e6449795840b75c8fcc9e3ae632608f",
+      "A/receipt.json": "44059a34e043c3fff47126c541895c7cc1d8dda71512a59c2caef15f9b772e3d",
+      "B/camera.json": "0e51b71699191977ebbbe2f986acad1e7b789bd800f4ab2089a175ed05b9316b",
+      "B/contact.json": "9b387c77cafb41f15d9be269b353516b3a125b4a62b39089792d2e8a57ab98d3",
+      "B/contract.json": "cfe47f9b11804b1b8bc47d49f02d5484682c4971ec1f5b758a16d3874ec7461d",
+      "B/exit": "b3e5258e87fc845ed403cb7b0e61f1cdabdac141967ae3c55653d8457144f45a",
+      "B/native-pair.json": "104433970cf7a2fc508bd1848892f96a92ac1446a86783213a74bba455064114",
+      "B/native-placement.json": "4e9508cb24ede2393e197d8abcc38b4a1100cc86c24d96b73dd764a598611f47",
+      "B/native-report.json": "9913cc317c2851b2b0d7b5855ab72f7044e5a6f180fa777d09a36c0bbadcd1f4",
+      "B/original-source.json": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+      "B/seed-check.json": "3c5b94f2f63d1750799360ff18c8d7282ddf467e134fdf3979e5f974ad934c30",
+      "B/survey.log": "ee3a9fd4c01612f1c42fe4a6a884d9554f7844df7c0cb4c5ce45b0e9bdcc6367",
+      "QA/A-check.json": "7f173a6f8863675057492c16f4744bb584c5fefeb0d36fc836426b8c53a454ee",
+      "QA/camera.mjs": "e07495234c3fb0d1d76e997e914153f32c73e1777ea1c9b2cff7994f114c0c0e",
+      "QA/native-next.sh": "133d0f189c8f8f53743daf533164519efdb188f1a52f56dba3444a4bfa9bd66e",
+      "QA/owner.flags.example": "f7e68e1721d4131ccc39450eb2787c2d3df121072700a3d11b2512827f8171e7",
+      "QA/physical.mjs": "c4641c92331bd0505ea12fd5218da9d28ecc57720bb588087d85d8fd6700107e",
+      "QA/physical.sh": "61b178d7b60d70dfc880d0c7c55c3f2ccd273c5782b43259bd1fe055916a06b4",
+      "QA/reservation.mjs": "6e19783404fa09994286dbdfd4e6f3d249912ca8be84e1a8e1700e5f2b7f8579",
+      "README.md": "df846e235801db2e00a6e0dcbf30bb082e6f46d90e1b9cd8e74e63825227ae4b",
+      "Root-GO.json": "1af332d8dedcd877e4b6dc3e91f040654de0ea6680ab52f704cb40df3259db9b",
+      "Root-GO.txt": "0a2fc3ce51ff4a93f8ca0020b19f2915b202626e8dc70be6864636efee1a6ce9",
+      "SHA256SUMS": "077e46bd269c390874406db2a3308f8e8305d43a776328271bf3eaa38e25459f",
+      "barracks.patch": "ad67846370865c3f60401cc7782194c1eaf99a2b7de96cc436d67951decab7c9",
+      "columns.json": "86db3b2b2ce1c296df7e14d8bcce11a68e5233963f0848289def639e10207ca1",
+      "custody.json": "b77f40a9cf47428735ab9eaa6efe87290714dfd8724c3e666bb46335cbf3741d",
+      "live/actual-job-report.json": "fe168bace44f124249de1b790cc6522a5787cd898182e13413b40d4765b69889",
+      "live/actual-runner.mjs": "b8c5cbb385d792cec4e5ed503745250d6fad89a706796a2fbb9d8c89dc66a263",
+      "live/approach.bin": "b41c809f179e979518f4a10ed740b38ae474a1412b0996f9a7ecfb83a3dc3be5",
+      "live/approach.png": "9507da99921814f3172077313093cfe2077f9615dd938fc7269634c2dd4c57d5",
+      "live/barracks-installed-setup.json": "75d9167cf62a2797907598c863293fce614726c40cfbff6218efb36983b453ef",
+      "live/broad-1.png": "013691618630cf0cba253c77132c890bbd52736b2d33f58728f4a5517da43947",
+      "live/broad-2.png": "19fd4a8ce8d7cbca8d870829f4db6e8c6aa8b2a4926afd335a42e32513895e22",
+      "live/cold-audit.json": "9c2e6f7a6c2a08f396205abe81bdfb53fe1512836e93b5cce6c01bb979378aa5",
+      "live/cold-workday.bin": "6364cc6a9c33656b7f308a210d2a8a1cebab3d3e8dfaa04c47c3b91a0fbb39dc",
+      "live/contact.json": "8755420eb18e45881743834e060d2c48a71413cb1273ca264790c9be40cacca6",
+      "live/custody/Default/History": "6b67d5da82005024da9e7ace558dd9c64ac952711c9de76243f9b2a85a93f99b",
+      "live/custody/Default/Sessions/Session_13443014741714569": "e08389dcdd1e57b3e25cf445ac2ee0c632d8f7d3a58c7b94086cc4570f00b256",
+      "live/custody/Default/Sessions/Session_13443014882143224": "06a6e4172d43feb34b6830690b1ea8e4d6478caf0457afc6d607625a1a4faf12",
+      "live/detail-3.png": "bed1b882e84632a1cdaafb8677d0ecd35ae152980ed8beffab84dc684c738d8b",
+      "live/detail-4.png": "abf67730d065e0dfc53cacaef4057a93ce87e65256988361f068531714222caa",
+      "live/guard-trace.json": "c8646adc8145c15464c11282e11b23009792234952d26b8a5cc045df216c505f",
+      "live/observer-plan.json": "2794b2b26939ea435507a46b9fba34e78ec09950519c3c083993e5fb6cfaff0b",
+      "live/offline-duty.png": "3bf55706f7d9d80c97bc2a95df9be1941970bdaa58bd6e71b6d233fc415e78a0",
+      "live/open-door.png": "1fb99375d51df55b937d94ba3475736c5d03c0c82066d798bba2a82c4f279038",
+      "live/preflight.json": "d71260295f5b771b2b846285d1c8b3489f602a58e46a3d5b0cb3058bdb677f7a",
+      "live/private-manifest.json": "d18eb7c144c1d30876954905171fb116691ac18f856babc2a51934663d7c59b0",
+      "live/review.json": "6422489f1f72f10b63b5b905fe8fea5846d7ecb95785aad92dc1b4da951aa529",
+      "live/settings.png": "2f5f48a3e3f7de3cd5c309b29c2a98fee7b551b05cc92ea7f150c94da6dfa5bf",
+      "live/staffed.png": "06aebe381b37183abae78da1d12b0e02e3de940803368148e0f4e88eee1e3207",
+      "live/warmup.mjs": "1c547ebff7b0095aab48d83780d6f91f4978134b148c7fba44709bdb7236cb76",
+      "live/workday.bin": "6364cc6a9c33656b7f308a210d2a8a1cebab3d3e8dfaa04c47c3b91a0fbb39dc",
+      "receipt.json": "ae2521e85fffe3a628123e184e412195642604848bb4216fe8777d5d1e0dd7cd",
+      "review700/visualA/archived/History": "78cf0413049777d5d71d34fefcb0e57b7a671e2e948e283fb5913fae2fb44feb",
+      "review700/visualA/copy/History": "ee25aba1a324259d45400599bd01c95bb42fd3912fc5c8e1b13f951fcff9a382",
+      "verify-custody.mjs": "21325c5f8345ff986d1e5cc793e461425d8d89f3e1d64affe46e256bfdf20468",
+      "visualA/broad-1.png": "0c5f60f63f6bf58742c32251d75bd2fbfbcf173665d79b889d19d8d7ca944d10",
+      "visualA/broad-2.png": "b50f76266ebbd3b5a842aa09062e8446880f1c69118ff9f53b980cf7f1b4111b",
+      "visualA/cameras.json": "c828374b355eb15e904e45da85622716517e661a1900213b419c6ec8931fa2a2",
+      "visualA/profile-check.json": "6f6ed1cf34ce653301991dfad91cedc75d0b86ff1e67729bf0232bcce705c8a9",
+      "visualA/review.json": "dea7e481694c615ae0e575802b96fe7a7ef59d23bae2735daae10be188f398de",
+      "visualA/runner.mjs": "2465d34fd9f5c11eb8d61955c398e2682c30d19d301b46ad6c86b82dcc2f1e2f",
+      "visualA/targeted-1.png": "c35a764baebc9e81e7d0cb55e14a66b6574c28cb253a9e54597dbc7050ed84ab",
+      "visualA/targeted-2.png": "a1e42baa794e4756867d9be74a0a6e3b81f07a27cb5f04eb040a751e915e98ac",
+      "visualA/visual.json": "21c980a3d37beeaa1e54c2fed4399cae24e79633e48c03ce9f042cb716c8ae91"
+    }
+  },
+  "sites": [
+    {
+      "scope": {
+        "site": "civ:surface-v1:9337112:1:4",
+        "seed": 9337112,
+        "generator": "mythwrought-world-ascension-v120",
+        "classification": "village",
+        "biome": "snow",
+        "origin": [
+          1105,
+          8,
+          3448
+        ],
+        "turns": 0,
+        "placementAuthority": "ordinary",
+        "servicePath": "ordinary",
+        "placementSha256": "6fccd6e52f94754ff032ce9c427a2119bf4c97e285794e50a587b5f1b1804513",
+        "pavingSha256": "9b4d13a2ebafddc57ae34daa831c2652db37f1ed723c2a4635a629673089a043",
+        "baselineSha256": "2bf94709644a23b412c7c322c83cd9698c70f671ffae44a999f2685b38fead5d",
+        "runtimeDependenciesSha256": "ac3952d665fe30b5ebe322f0bb1a5d64e4fa35e1c9d39657ba3ce39121221700"
+      },
+      "pins": {
+        "bearing": "29bcc03e662edd057a7d7a8851f8ff49251b34fbd0d52d1ea647f533a4809aa8",
+        "road": "29bcc03e662edd057a7d7a8851f8ff49251b34fbd0d52d1ea647f533a4809aa8",
+        "gameplay": "c7c86903fbc149d0c8c7a7745e9d95a89d97cc5c50ff9dfe1431cc7ef978d190",
+        "settingsSave": "3cc33ceb81eb18fac8d58a16b138b27c8ea03ca501bd1a574164f0a5c354a19c",
+        "offlineRecovery": "3cc33ceb81eb18fac8d58a16b138b27c8ea03ca501bd1a574164f0a5c354a19c"
+      },
+      "images": [
+        {
+          "name": "visualA/broad-1.png",
+          "sha256": "0c5f60f63f6bf58742c32251d75bd2fbfbcf173665d79b889d19d8d7ca944d10"
+        },
+        {
+          "name": "visualA/broad-2.png",
+          "sha256": "b50f76266ebbd3b5a842aa09062e8446880f1c69118ff9f53b980cf7f1b4111b"
+        },
+        {
+          "name": "visualA/targeted-1.png",
+          "sha256": "c35a764baebc9e81e7d0cb55e14a66b6574c28cb253a9e54597dbc7050ed84ab"
+        },
+        {
+          "name": "visualA/targeted-2.png",
+          "sha256": "a1e42baa794e4756867d9be74a0a6e3b81f07a27cb5f04eb040a751e915e98ac"
+        }
+      ],
+      "roleImages": [
+        {
+          "name": "A/proof/approach.png",
+          "sha256": "46565a71bc13a0ffef394c393c1f043552fb34ad7a258eaeb417e10832649440"
+        },
+        {
+          "name": "A/proof/staffed.png",
+          "sha256": "244139f012b1dc3fbd14e74f70cc6cde72782a06d99027b6369a8ccdc69e8d35"
+        },
+        {
+          "name": "A/proof/settings.png",
+          "sha256": "d4bdba89d22ebab1026c7530ce048117f3ebdc104668abc1a74f5d5e1360ebcc"
+        },
+        {
+          "name": "A/proof/offline-duty.png",
+          "sha256": "d3e7284bfd9bb3ff3112eac6b7c7479408eab45ee804d7bfc5be1d5146d7cf87"
+        },
+        {
+          "name": "A/proof/open-door.png",
+          "sha256": "8fb5fad55829a3273162ad2f930d2dc87e8415bb0a053694548bf11d668aa1e9"
+        },
+        {
+          "name": "A/current/settings.png",
+          "sha256": "ed05296e75df64ce26151e41a285f527aba5c555d6589db4b698d23553bede2f"
+        },
+        {
+          "name": "A/current/warm-guard.png",
+          "sha256": "a09b0ad2f3334bd7d193246ff04a6c4fa7ab179a9e8bc96c50f596b52cdc1384"
+        },
+        {
+          "name": "A/current/cold-guard.png",
+          "sha256": "ceedb8f4e9f3953aa547618597e672f0c0bdb36f5a6cad3bdbddcbeeb2a02f63"
+        }
+      ]
+    },
+    {
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-5:0",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "classification": "village",
+        "biome": "snow",
+        "origin": [
+          -3542,
+          10,
+          320
+        ],
+        "turns": 0,
+        "placementAuthority": "ordinary",
+        "servicePath": "ordinary",
+        "placementSha256": "4e9508cb24ede2393e197d8abcc38b4a1100cc86c24d96b73dd764a598611f47",
+        "pavingSha256": "c800c4bf7fb7e96b1cf7275f2eb0bbaf423bfcd0361a29d3c2add779f1616d87",
+        "baselineSha256": "363b49253d8d1fc367b074410b3d65a0ce63184837eec85ff444d375708486eb",
+        "runtimeDependenciesSha256": "d18eb7c144c1d30876954905171fb116691ac18f856babc2a51934663d7c59b0"
+      },
+      "pins": {
+        "bearing": "104433970cf7a2fc508bd1848892f96a92ac1446a86783213a74bba455064114",
+        "road": "104433970cf7a2fc508bd1848892f96a92ac1446a86783213a74bba455064114",
+        "gameplay": "fe168bace44f124249de1b790cc6522a5787cd898182e13413b40d4765b69889",
+        "settingsSave": "fe168bace44f124249de1b790cc6522a5787cd898182e13413b40d4765b69889",
+        "offlineRecovery": "fe168bace44f124249de1b790cc6522a5787cd898182e13413b40d4765b69889"
+      },
+      "images": [
+        {
+          "name": "live/broad-1.png",
+          "sha256": "013691618630cf0cba253c77132c890bbd52736b2d33f58728f4a5517da43947"
+        },
+        {
+          "name": "live/broad-2.png",
+          "sha256": "19fd4a8ce8d7cbca8d870829f4db6e8c6aa8b2a4926afd335a42e32513895e22"
+        },
+        {
+          "name": "live/detail-3.png",
+          "sha256": "bed1b882e84632a1cdaafb8677d0ecd35ae152980ed8beffab84dc684c738d8b"
+        },
+        {
+          "name": "live/detail-4.png",
+          "sha256": "abf67730d065e0dfc53cacaef4057a93ce87e65256988361f068531714222caa"
+        }
+      ],
+      "roleImages": [
+        {
+          "name": "live/approach.png",
+          "sha256": "9507da99921814f3172077313093cfe2077f9615dd938fc7269634c2dd4c57d5"
+        },
+        {
+          "name": "live/staffed.png",
+          "sha256": "06aebe381b37183abae78da1d12b0e02e3de940803368148e0f4e88eee1e3207"
+        },
+        {
+          "name": "live/settings.png",
+          "sha256": "2f5f48a3e3f7de3cd5c309b29c2a98fee7b551b05cc92ea7f150c94da6dfa5bf"
+        },
+        {
+          "name": "live/offline-duty.png",
+          "sha256": "3bf55706f7d9d80c97bc2a95df9be1941970bdaa58bd6e71b6d233fc415e78a0"
+        },
+        {
+          "name": "live/open-door.png",
+          "sha256": "1fb99375d51df55b937d94ba3475736c5d03c0c82066d798bba2a82c4f279038"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "path": "src/building-pool/roadmap-3b/m3-morainewatch-medium-barracks-roadmap-c.mjs",
+    "blob": "f51c3155781f97063078dfb2f8ffad3bfe1f2bbe"
+  },
+  "rolePins": [
+    "c7c86903fbc149d0c8c7a7745e9d95a89d97cc5c50ff9dfe1431cc7ef978d190",
+    "3cc33ceb81eb18fac8d58a16b138b27c8ea03ca501bd1a574164f0a5c354a19c",
+    "21c980a3d37beeaa1e54c2fed4399cae24e79633e48c03ce9f042cb716c8ae91",
+    "fe168bace44f124249de1b790cc6522a5787cd898182e13413b40d4765b69889"
+  ],
+  "grantsPlacementAuthority": false,
+  "admitted": false
+}

@@ -1,0 +1,168 @@
+// No page, server, network or game is launched. The two profiles remain closed.
+// Node 24. Pass a fresh writable scratch folder for local LevelDB copies, never an original.
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {readFileSync as read,cpSync,existsSync,mkdtempSync,readdirSync,statSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
+import {DatabaseSync} from 'node:sqlite';
+import {createHash} from 'node:crypto';
+const eq=assert.deepEqual,sha=b=>createHash('sha256').update(b).digest('hex');
+const exportCols=process.argv.includes('--columns');
+const [root,pack,claims,pairs,oldProfile,profile,scratch]=process.argv.slice(2).filter(x=>x!=='--columns').map(x=>resolve(x));
+assert(root&&pack&&claims&&pairs&&(!oldProfile||profile&&scratch),'Expected PATCHED_694 MORAINEWATCH_PACKAGE CLAIMS PAIRS [PROFILE_557 PROFILE_691 SCRATCH]');
+const pin=f=>sha(read(f)),file=p=>join(pack,p),json=p=>JSON.parse(read(file(p))),asset=p=>pin(file(p));
+const get=p=>import(pathToFileURL(join(root,p)));
+const {readPinnedOwnerFile,createPrestigeOwnerIndex,nativeOwnerGeometry}=await get('tools/civilization/prestige-owner-claims.mjs');
+const {openVillagePlacementStage,villagePlacementStageScope}=await get('src/civilization/placement-stage.mjs');
+const {saveFingerprint}=await get('src/persistence.mjs');
+const {readVillagePlacementSave,villagePlacementSaveKeys}=await get('src/civilization/placement-save-repair.mjs');
+const {mountainV8Storage,V8_STORAGE_PREFIX}=await get('src/manual-biomes/mountain-v8-isolated-storage.mjs');
+const {checkColdCustody}=await get('tests/helpers/civ-prestige-cold-custody.mjs');
+const {visualFrameHandoff}=await get('tests/helpers/civ-prestige-visual-handoff.mjs');
+const {strictEmbassyFrameOwners}=await get('tests/helpers/civ-embassy-strict-exterior.mjs');
+const {sourceOwnerKeys}=await get('tests/helpers/civ-prestige-visual-views.mjs');
+const {fullSourceComposition,fullSourceEnvelope,projectSourceEnvelopeBounds}=await get('tools/civilization/source-composition-screen.mjs');
+const registryHead='3cc8806012db03ef830022acf990c5e27b339970',head='dcd20355ae03f8788b8acdeb9746cea20028cee4';
+eq(execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),head);
+const snapshotSha256='e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75',archiveSha256='2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18';
+const ownerSnapshot=readPinnedOwnerFile(claims,snapshotSha256),db=readPinnedOwnerFile(pairs,archiveSha256),queueRevision=1455;
+eq([ownerSnapshot.registry.commit,db.commit,ownerSnapshot.registry.approvedCount,ownerSnapshot.queueRevision,db.queueRevision,db.snapshotSha256],[registryHead,registryHead,693,1455,1455,snapshotSha256]);
+const index=createPrestigeOwnerIndex({ownerSnapshot,ownerPairs:db.rows,queueRevision,snapshotSha256,archiveSha256});
+eq(index.size,814);
+eq(asset('receipt.json'),'44059a34e043c3fff47126c541895c7cc1d8dda71512a59c2caef15f9b772e3d');
+const r=json('receipt.json'),v=json('proof/job-ready-receipt.json'),a=json('proof/actual-job-report.json'),b=json('current/supplement.json');
+const pair=json('proof/native-pair.json'),contract=json('proof/contract.json'),native=json('proof/native-report.json'),m=json('current/nonblock-stage-assets.json');
+const {id,version}=v,origin='http://127.0.0.1:46169';
+eq([id,version],['r3:barracks:snow:medium:2','863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb']);
+const pins={
+ 'proof/job-ready-receipt.json':r.historicalReceiptSha256,'proof/original-source.json':version,
+ 'proof/native-pair.json':r.nativePairSha256,'proof/native-report.json':r.nativeReportSha256,'proof/contract.json':r.contractSha256,
+ 'proof/actual-job-report.json':r.reportSha256,'proof/private-manifest.json':r.manifestSha256,'proof/cold-audit.json':r.coldAuditSha256,
+ 'proof/observer-plan.json':a.planSha256,'current/nonblock-stage-assets.json':r.current.manifestSha256,'current/supplement.json':r.current.reportSha256,
+ 'current/seats.json':'1e48122f042c7db547bccaf8111f806c394c35adadfe7ec7c73f159f59d59e1c'};
+for(const [p,h] of Object.entries(pins))eq(asset(p),h,p);
+checkColdCustody(a.custody,json('proof/cold-audit.json'));
+eq([a.custody.origin,a.ok,a.originClosed,a.coldBytesBeforeObserver,a.day,b.ok,b.originClosed,b.cold.day],[origin,true,'ECONNREFUSED',true,a.coldDay,true,'ECONNREFUSED',b.savedDay]);
+eq(a.saved,a.cold);eq(b.saved,b.cold.known);eq(a.cold,b.saved);
+eq(a.duty.id,a.restored.id);eq(a.restored.id,b.cold.actor.guard.id);eq(b.cold.actor.guard.intent,'on-duty');
+eq(b.cold.actor.guard.actor.position,a.restored.actor.position);eq(b.cold.actor.guard.actor.grounded,true);
+eq([b.original.report,b.original.manifest,b.original.day,b.prebootDay,b.warm.day],[r.reportSha256,r.manifestSha256,sha(a.day),a.day,a.day]);
+eq([a.pin,b.pin,b.manifest,b.planSha256],[r.nativePairSha256,r.nativePairSha256,r.current.manifestSha256,a.planSha256]);
+for(const [dir,day] of [['proof',a.day],['current',b.savedDay]]){
+ for(const f of ['workday.bin','cold-workday.bin'])eq(read(file(dir+'/'+f)),Buffer.from(day));
+}
+function movement(raw){
+ const {checksum,payload}=JSON.parse(raw);eq(saveFingerprint(payload),checksum);
+ const x=JSON.parse(payload);eq([x.id,x.placement,x.movement.position,x.movement.shift],[a.restored.id,a.placementSha256,a.restored.actor.position,0]);
+ const {wait,...duty}=x.movement;
+ return {wait,body:{...x,movement:duty}};
+}
+eq(movement(a.day).body,movement(b.savedDay).body);
+const sealed={};
+for(const path of ['src/civilization/small-barracks-sources.mjs','src/civilization/ordinary-single-shop-health.mjs','src/civilization/settlement-materializer.mjs','src/civilization/placement-stage.mjs','src/civilization/placement-save-repair.mjs','src/manual-biomes/mountain-v8-isolated-storage.mjs','src/persistence.mjs','src/civilization/barracks-guard-post.mjs','src/civilization/original-barracks-guard.mjs','src/main.mjs','src/civilization/prestige-whole-source-preview.mjs']){
+ sealed[path]=pin(join(root,path));eq(sealed[path],m.assets['./'+path],path);
+}
+const {rows,owners}=json('proof/observer-plan.json');eq(sourceOwnerKeys(rows),owners);eq(owners.length,23);
+const seats=json('current/seats.json');eq(seats.length,2);
+const proposed=[];
+for(const [i,u] of [...b.views,...a.views.slice(0,2)].entries()){
+ const {seat,target,frame,priorFrame}=u,dir=i<2?'current':'proof',path=dir+'/'+u.file;
+ eq(asset(path),u.imageSha256);eq(u.imageSha256,r.current.screenshots[path]);
+ assert(!u.samples&&!u.before&&!u.after);
+ const witness=visualFrameHandoff(rows,frame,{target,priorFrame});
+ eq(witness,u.witness);assert(strictEmbassyFrameOwners(witness,owners,witness.expected));
+ const bounds=projectSourceEnvelopeBounds(rows,frame.camera);
+ if(i<2){
+  eq([seat,target,witness.expected],[seats[i].seat,seats[i].target,seats[i].countable]);
+  assert(fullSourceEnvelope(bounds)&&fullSourceComposition(bounds)&&!witness.offscreen.length);
+ }
+ eq(frame.camera.aspect,544/257);
+ proposed.push({label:i<2?'broad-'+(i+1):'targeted-'+(i-1),seat,target,aspect:544/257,countable:witness.expected,kind:i<2?'broad':'targeted-owner',historicFrame:frame.frame,historicPng:path,historicPngSha256:u.imageSha256});
+}
+const cover=vs=>[...new Set(vs.flatMap(x=>x.countable))].sort();
+eq(cover(proposed),owners);for(const i of [2,3])assert(cover(proposed.filter((_,j)=>j!==i)).length<owners.length);
+const scope=villagePlacementStageScope(pair.placement);eq(scope,a.scope);eq(scope,b.scope);
+const {seed,site}=scope;const accepted=native.results[0].accepted;
+const candidate=nativeOwnerGeometry(pair,contract,accepted.institutionRoad.course);
+const mask=index.forSeed(seed),review=mask.review(candidate);
+eq([review.state,review.conflicts,review.unresolved,review.existing,review.hints,review.grantsPlacementAuthority],['pending-root-reservation',[],[],[],[],false]);
+const groups={};
+function add(k,x,z){(groups[k]??=new Set).add([Math.floor(x),Math.floor(z)].join(','))}
+const [ox,,oz]=candidate.origin,[w,,d]=candidate.dimensions;
+for(let x=ox;x<ox+w;x++)for(let z=oz;z<oz+d;z++)add('footprint',x,z);
+for(const r of rows)add('structure',r.at[0],r.at[2]);
+for(const [x,,z] of candidate.road)add('road',x,z);
+for(const text of [pair.placement,pair.paving]){
+ const staged=openVillagePlacementStage(text,scope).stage.staged,first=k=>JSON.parse(staged[k][0]),man=first('manual14');
+ for(const edit of first('base').edits){
+  const [x,,z]=Array.isArray(edit.at)?edit.at:edit;
+  add(text===pair.placement?'terrainPlacement':'terrainPaving',x,z);
+ }
+ for(const bank of [first('base').edits,first('pack2').cells,first('pack3').entries,first('pack5').entries,man.state?man.state.pages.flatMap(p=>p.changes):man.entries]){
+  for(const row of bank){const [x,,z]=Array.isArray(row.at)?row.at:row;add('terrainAndEdits',x,z)}
+ }
+}
+for(const q of accepted.publicApproachCourse.winner.course)add('approach',q.x,q.z);
+for(const q of [a.entry,a.guardObserver])add('observer',q.x,q.z);
+for(const [x,,z] of a.nativeApproach.course)add('guard',x,z);
+for(const q of proposed)add('visual',q.seat[0],q.seat[2]);
+const all=[...new Set(Object.values(groups).flatMap(t=>[...t]))].sort();
+for(const col of all){const [x,z]=col.split(',').map(Number);assert(Number.isSafeInteger(x)&&Number.isSafeInteger(z));assert(!mask.occupied(x,z),'Occupied column '+col)}
+const columns=Object.fromEntries(Object.entries(groups).map(([k,set])=>[k,set.size]));
+const coverage={columns,approach:[...groups.approach],visual:[...groups.visual],total:all.length,orderedXzListSha256:sha(JSON.stringify(all)),occupied:0};
+if(exportCols){
+ const expand=set=>[...set].sort().map(c=>c.split(',').map(Number));
+ console.log(JSON.stringify({head,queueRevision,id,version,seed,site,plot:b.plot,source:r.nativePairSha256,review,coverage,
+ orderedXzList:all,columnsByGroup:Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,expand(v)])),
+ road:candidate.road,course:accepted.institutionRoad.course,mountedEntrances:accepted.mountedEntrances,publicApproach:accepted.publicApproachCourse.winner.course,
+ guardCourse:a.nativeApproach.course,visual:proposed.map(({seat,target,kind,countable})=>({seat,target,kind,countable}))}));
+ process.exitCode=0;
+}else{
+const audits=[];
+if(oldProfile){
+ const require=createRequire(import.meta.url),{ClassicLevel}=require(process.env.CLASSIC_LEVEL_PATH||'classic-level');
+ const profiles=[oldProfile,profile],known=[a.custody.launches[1].historySha256,'78cf0413049777d5d71d34fefcb0e57b7a671e2e948e283fb5913fae2fb44feb'];
+ eq(known[0],b.original.history);
+ for(const [i,path] of profiles.entries()){
+  assert(!scratch.startsWith(path+'/')&&path!==scratch);assert(!existsSync(join(path,'SingletonLock')));
+  const d=join(path,'Default'),h=join(d,'History'),l=join(d,'Local Storage/leveldb');
+  for(const suffix of ['-wal','-journal'])if(existsSync(h+suffix))eq(statSync(h+suffix).size,0);
+  eq(pin(h),known[i]);const sql=new DatabaseSync(h,{readOnly:true});let visits;
+  try{visits=sql.prepare('SELECT v.id,u.url,v.visit_time-11644473600000000 as visitUs,(v.transition & 255) AS core FROM visits v LEFT JOIN urls u ON u.id=v.url ORDER BY v.id').all().map(x=>({...x}));}finally{sql.close()}
+  const start=origin+'/preboot',url=origin+'/?alpha-preview';
+  eq(visits.map(v=>v.url),i?[start,url,url,url,start,url,url]:[start,url,url]);
+  eq(visits.slice(0,3),json('proof/cold-audit.json').documentHistory.rows);
+  if(i){eq(visits[3].core,8);assert(b.startup.warm.includes(url));assert(b.startup.cold.every(p=>p==='about:blank'));}
+  const files=o=>Object.fromEntries(readdirSync(o).sort().map(k=>[k,pin(join(o,k))]));
+  const localPins=files(l),newDir=mkdtempSync(join(scratch,'level-copy-'));
+  cpSync(l,newDir,{recursive:true});eq(files(newDir),localPins);
+  const level=new ClassicLevel(newDir,{createIfMissing:false,keyEncoding:'buffer',valueEncoding:'buffer'});
+  const options={includeConstructionFence:true,includePack3:true},dayKey='mythwrought-civ-'+site+':barracks:guard-workday-v1:'+seed;
+  const kv=new Map();
+  try{
+   await level.open();
+   for(const key of [dayKey,...Object.values(villagePlacementSaveKeys(seed,options)).flat()]){
+    const full=V8_STORAGE_PREFIX+key,val=await level.get(Buffer.from('_'+origin+'\0\x01'+full));
+    if(val===undefined)continue;assert([0,1].includes(val[0]));
+    kv.set(full,val.subarray(1).toString(val[0]===0?'utf16le':'latin1'));
+   }
+  }finally{await level.close()}
+  eq(files(l),localPins);eq(pin(h),known[i]);
+  const refuse=()=>{throw Error('Readonly storage')},storage=mountainV8Storage({getItem:k=>kv.get(k)??null,key:refuse,setItem:refuse,removeItem:refuse});
+  const day=storage.getItem(dayKey);eq(day,i?b.savedDay:a.day);
+  const banks=Object.fromEntries(Object.entries(readVillagePlacementSave(storage,seed,options)).map(([k,v])=>[k,sha(JSON.stringify(v))]));
+  eq(banks,i?b.cold.known.owners:a.cold.owners);
+  const sessionPins=files(join(d,'Sessions'));
+  if(!i)for(const x of a.custody.launches[1].sessions)eq(sessionPins[x.name],x.sha256);
+  audits.push({stage:i?'#691':'#557',historySha256:known[i],visits,localPins,sessionPins,daySha256:sha(day),byteCount:Buffer.byteLength(day),wait:movement(day).wait,banks,originalStorageUnchanged:true});
+ }
+}
+eq(pin(claims),snapshotSha256);eq(pin(pairs),archiveSha256);
+console.log(JSON.stringify({type:'Offline custody and proposed visual-only supplement. No authorization.',head,queueRevision,id,version,scope,plot:a.plot,origin,pins,review,coverage,sealed,
+ workday:{guardId:a.restored.id,station:a.restored.actor.position,originalSha256:sha(a.day),retainedSha256:sha(b.savedDay),dutyPreservedExceptTimer:true,saveColdByteEquality:true,originalCustodyPassed:true,retainedWarmExtraAutoRestore:true,retainedColdAutoRestore:false},
+ localProfileVerification:audits.length===2,audits,
+ plan:{status:'awaiting signed Root GO',readyAsSustainedEvidence:false,observedBursts:0,observedBracketPairs:0,proposed,owners,viewport:[822,312],drawing:[544,257],consecutiveSamplesRequired:4,requiredPrePostCaptureWitnesses:2},
+ admitted:false,reserved:false,liveWork:false,roleReplayed:false},null,2));
+}

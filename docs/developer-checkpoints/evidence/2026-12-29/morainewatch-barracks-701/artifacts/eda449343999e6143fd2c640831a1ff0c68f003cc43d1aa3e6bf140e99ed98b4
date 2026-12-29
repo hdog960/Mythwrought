@@ -1,0 +1,243 @@
+import {describeProceduralSettlement} from './src/civilization/settlement-identity.mjs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {createServer} from 'node:http';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {extname,resolve} from 'node:path';
+import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE??'playwright');
+import {recoverScopedSettlementFixture} from './tests/helpers/civ-reviewed-offline-stage.mjs';
+import {startColdCustody,retireSavedTab} from './tests/helpers/civ-prestige-cold-custody.mjs';
+
+import {readOrdinaryPlacementReceipts} from './tests/helpers/civ-ordinary-service-ledger.mjs';
+
+import {openVillagePlacementStage,villagePlacementStageScope,consecutiveVillageRoadStages} from './src/civilization/placement-stage.mjs';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+import {cp} from 'node:fs/promises';
+import {armPrestigeQualification,verifyPrestigeQualification,assertPrestigeQualificationLaunch} from './tests/helpers/civ-reviewed-offline-stage.mjs';
+import {projectSourceEnvelopeBounds,fullSourceComposition,fullSourceEnvelope} from './tools/civilization/source-composition-screen.mjs';
+import {ownerFileOptions,nativeOwnerGeometry} from './tools/civilization/prestige-owner-claims.mjs';
+assertPrestigeQualificationLaunch();
+const [spec,runRoot]=process.argv.slice(2);
+const config=JSON.parse(await readFile(spec));
+const {archive,evidence,slug,proof:gate,ownerFlags}=config;
+const out=resolve(runRoot),file=resolve(evidence,'native-pair.json'),pin=gate.pairSha256;
+assert(gate.ready&&gate.state==='canonical-health-wiring-and-native-scope-ready');
+const priorRaw=await readFile(resolve(evidence,'actual-job-report.json')),prior=JSON.parse(priorRaw);
+const receipt=JSON.parse(await readFile(resolve(evidence,'job-ready-receipt.json')));
+assert.equal(sha(priorRaw),receipt.reportSha256);
+assert.equal(sha(await readFile(resolve(evidence,'original-source.json'))),receipt.version);
+assert.equal(prior.manifest,receipt.manifestSha256);
+assert(prior.ok&&prior.coldBytesBeforeObserver&&prior.originClosed==='ECONNREFUSED'&&prior.pin===pin&&receipt.nativePairSha256===pin);
+const origin=prior.custody.origin;
+assert.match(origin,/^http:\/\/127\.0\.0\.1:[0-9]+$/);
+const ownerFiles=ownerFileOptions([...ownerFlags]);
+const contract=JSON.parse(await readFile(resolve(evidence,'contract.json')));
+const accepted=JSON.parse(await readFile(resolve(evidence,'native-report.json'))).results[0].accepted;
+const proposal=nativeOwnerGeometry(JSON.parse(await readFile(file)),contract,accepted.institutionRoad.course);
+const review=config.self?ownerFiles.recheck(await readFile(file),contract,config.self):ownerFiles.forSeed(proposal.seed).review(proposal);
+assert.equal(review.state,'pending-root-reservation');
+assert(!review.hints.length&&!review.unresolved.length&&!review.conflicts.length);
+ownerFiles.checkCurrent();
+await assert.rejects(fetch(origin,{signal:AbortSignal.timeout(3000)}),e=>e.cause?.code==='ECONNREFUSED');
+const start=performance.now(),raw=await readFile(file);
+assert.equal(sha(raw),pin);
+const setup=JSON.parse(await readFile('barracks-installed-setup.json'));
+const {placement,paving}=JSON.parse(raw),scope=villagePlacementStageScope(placement);
+const stage=openVillagePlacementStage(paving,scope).stage;
+const [plot]=stage.plots,placementSha256=sha(placement),pavingSha256=sha(paving);
+assert(consecutiveVillageRoadStages(placement,paving,scope));
+const row=setup.cases.find(r=>r.pair===pin);
+assert(row);assert.deepEqual([row.scope,row.plot,row.placementSha256,row.pavingSha256],[scope,plot,placementSha256,pavingSha256]);
+assert(row.door.id==="main-guard-door" && row.door.width===2);
+const name=describeProceduralSettlement({id:scope.site,biome:row.biome,classification:'village'}).name;
+const manifest=await readFile('nonblock-stage-assets.json'),{assets,version}=JSON.parse(manifest);
+assert.deepEqual([sha(manifest),version,gate.manifestSha256],[setup.manifest,setup.version,setup.manifest]);assert.deepEqual(prior.plot,plot);
+const profile=resolve(out,'profile'),report={scope,pin,version,manifest:sha(manifest),placementSha256,pavingSha256,plot,
+ errors:[],steps:[],officialBase:setup.base,officialStage:setup.officialStage,firstAssigned:null,
+ installedCandidateQA:true,naturallyDiscovered:false,approval:false};
+await mkdir(out);
+const archived=resolve(archive,'run/profile');
+report.type='supplemental health and full exterior on a private copy of saved guard duty';
+report.original={report:sha(priorRaw),manifest:prior.manifest,history:sha(await readFile(resolve(archived,'Default/History'))),day:sha(prior.day)};
+assert.equal(report.original.history,prior.custody.launches[1].historySha256);
+report.owner=review;
+await cp(archived,profile,{recursive:true,force:false,errorOnExist:true});
+assert.equal(sha(await readFile(resolve(profile,'Default/History'))),report.original.history);
+const note=async phase=>{report.phase=phase;report.steps.push({phase,ms:Math.round(performance.now()-start)});await writeFile(resolve(out,'progress.json'),JSON.stringify(report,null,2));console.log(phase,report.steps.at(-1).ms)};
+const mim={'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html','.json':'application/json','.png':'image/png','.css':'text/css','.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.gz':'application/gzip'};
+const server=createServer(async(req,res)=>{
+ try{
+  const path=new URL(req.url,'http://localhost').pathname;
+  if(path==='/preboot')return res.writeHead(200,{'content-type':'text/html'}).end('<title>Exact local Barracks custody</title>');
+  const key='.'+path;if(!Object.hasOwn(assets,key))throw Error('not sealed');
+  const body=await readFile(path==='/'?'index.html':key);assert.equal(sha(body),assets[key]);
+  res.writeHead(200,{'content-type':mim[extname(path)]??(path==='/'?'text/html':'application/octet-stream'),'cache-control':'no-store'}).end(body);
+ }catch{res.writeHead(404).end();}
+});
+await new Promise((ok,no)=>server.once('error',no).listen(Number(new URL(origin).port),'127.0.0.1',ok));
+assert.equal(origin,'http://127.0.0.1:'+server.address().port);
+const stop=()=>new Promise(ok=>{server.close(ok);server.closeAllConnections()});
+let context,page,custody;
+const executablePath=process.env.CHROMIUM_EXECUTABLE_PATH??'/usr/bin/chromium';
+const wait=(fn,arg,timeout=120000)=>page.waitForFunction(fn,arg,{timeout,polling:200}).then(h=>h.jsonValue());
+const label=(name,role='button')=>page.getByRole(role,{name,exact:true});
+async function launch(which){
+ context=await chromium.launchPersistentContext(profile,{executablePath,headless:true,offline:which==='cold',viewport:process.env.PRESTIGE_NATIVE_GPU==='0'?{width:822,height:312}:{width:1168,height:656},isMobile:true,hasTouch:true,args:[...process.env.PRESTIGE_NATIVE_GPU==='0'?['--use-gl=angle','--use-angle=gl-egl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader','--ozone-platform=headless','--enable-gpu']:['--enable-gpu'],'--disable-crash-reporter']});
+ const existing=context.pages();
+ (report.startup??={})[which]=existing.map(p=>p.url());
+ assert(existing.every(p=>['about:blank','',origin+'/?alpha-preview'].includes(p.url())));
+ page=await context.newPage();
+ for(const tab of existing)await tab.close();
+ assert.equal(context.pages().length,1);
+ page.setDefaultTimeout(105000);page.on('pageerror',e=>report.errors.push(e.message));
+ assert.equal(page.url(),'about:blank');
+ await armPrestigeQualification(page,origin,scope,[placementSha256,pavingSha256]);
+ page.on('response',r=>{if(r.request().isNavigationRequest())(report.documents??=[]).push({which,url:r.url(),status:r.status(),fromServiceWorker:r.fromServiceWorker()})});
+}
+async function boot(){
+ await context.setOffline(true);
+ const resp=await page.goto(origin+'/?alpha-preview',{waitUntil:'domcontentloaded'});
+ assert(resp?.fromServiceWorker());assert.equal(sha(await resp.body()),assets['./']);
+ await note('browser received offline document'); await wait(s=>{if(document.querySelector('#status')?.textContent==='World not created')throw Error(document.querySelector('#notice')?.textContent);const t=window.__mythwroughtTest,p=t?.fourBiomeProfile();return p?.seed===s.seed&&p.generator===s.generator&&t.ordinarySettlementStatus().saveLease;},scope,240000);
+ await note('lease current'); if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
+}
+// The stage itself says whether this original needs the expanded construction fence.
+const fenced=Object.hasOwn(stage.staged,'constructionFence');
+const banks=()=>page.evaluate(async ({seed,fenced})=>{
+ const {readVillagePlacementSave}=await import('/src/civilization/placement-save-repair.mjs');
+ const {mountainV8Storage}=await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+ return readVillagePlacementSave(mountainV8Storage(localStorage),seed,{includePack3:true,includeConstructionFence:fenced});
+},{seed:scope.seed,fenced});
+const day=()=>page.evaluate(async ({site,seed})=>{
+ const {mountainV8Storage}=await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+ return mountainV8Storage(localStorage).getItem('mythwrought-civ-'+site+':barracks:guard-workday-v1:'+seed);
+},scope);
+async function held(){
+ const receipts=await readOrdinaryPlacementReceipts(page,scope);
+ assert.deepEqual(receipts,{placementSha256,pavedStageSha256:pavingSha256,plots:[plot]});
+ const road=await page.evaluate(cells=>cells.map(c=>window.__mythwroughtTest.block(...c)),row.roads);
+ assert.deepEqual(road,row.roads.map(()=>71));
+ const save=await banks();assert.deepEqual(Object.keys(save).sort(),Object.keys(stage.staged).sort());
+ for(const k of ['manual14','pack2','pack3','pack5','profile',...(fenced?['constructionFence']:[])])assert.deepEqual(save[k],stage.staged[k],k);
+ return {receipts,road,owners:Object.fromEntries(Object.entries(save).map(([k,v])=>[k,sha(JSON.stringify(v))]))};
+}
+import {visualFrameHandoff,sourceVisualOccupancy} from './tests/helpers/civ-prestige-visual-handoff.mjs';
+import {readSessions,readDocumentHistory,checkColdCustody} from './tests/helpers/civ-prestige-cold-custody.mjs';
+const planRaw=await readFile(resolve(evidence,'observer-plan.json')),{rows,planned,owners,plot:expectedPlot}=JSON.parse(planRaw);
+assert.deepEqual(plot,expectedPlot);assert(planned.length);
+report.planSha256=sha(planRaw);report.owners=owners;report.views=[];
+async function occupied(){
+ const ids=await page.evaluate(rows=>{
+  const t=window.__mythwroughtTest;
+  return rows.map(r=>{
+   if(r.pack5){
+    const p=t.pack5Block(...r.at);
+    return p?.symbolicId===r.pack5 && p?.variant===r.variant ? p.numericId??r.id : null;
+   }
+   return r.manual ? t.manual14Block(...r.at)?.numericId : t.block(...r.at);
+  });
+ },rows);
+ const result=sourceVisualOccupancy(rows,ids);
+ if(!result.ok)throw Error('Physical mismatch '+JSON.stringify(result.failures.slice(0,3)));
+ return {...result,actualIdsSha256:sha(JSON.stringify(ids)),changed:rows.filter(r=>r.before).length};
+}
+async function witnessView(view,i){
+ const {seat,target}=view;
+ const label='supplement-'+i;
+ await page.evaluate(()=>window.__mythwroughtTest.startCivVisualWitness());
+ try{
+  const priorFrame=await wait(()=>window.__mythwroughtTest.civVisualWitnessFrame()?.frame);
+  await page.evaluate(({seat,target})=>{const t=window.__mythwroughtTest;t.teleportCave(...seat);t.aimAt(...target.map(v=>v-.5));},{seat,target});
+  const deadline=Date.now()+60000;
+  let frame,witness;
+  do{
+   frame=await page.evaluate(()=>window.__mythwroughtTest.civVisualWitnessFrame());
+   witness=visualFrameHandoff(rows,frame,{target,priorFrame});
+   await writeFile(resolve(out,'current-view.json'),JSON.stringify({label,seat,target,witness,pose:frame?.pose,remaining:deadline-Date.now()}));
+   if(witness.legal&&witness.fresh&&witness.aimed&&witness.healthy&&witness.expected.length&&
+      !witness.missing.length&&!witness.pending.length&&!witness.notDrawn.length)break;
+   await new Promise(r=>setTimeout(r,260));
+  }while(Date.now()<deadline);
+  const envelope=projectSourceEnvelopeBounds(rows,frame.camera);
+  const file=label+'.png';
+  const png=await page.locator('#scene').screenshot({path:resolve(out,file),timeout:90000});
+  report.views.push({envelope,whole:fullSourceEnvelope(envelope),margin:fullSourceComposition(envelope),seat,target,label,file,priorFrame,frame,witness,imageSha256:sha(png)});
+  await note(label+' '+witness.reason+' '+witness.expected.length+' owners');
+ } finally{await page.evaluate(()=>window.__mythwroughtTest.stopCivVisualWitness());}
+}
+
+import {saveFingerprint} from './src/persistence.mjs';
+function readDay(raw){
+ const {payload,checksum}=JSON.parse(raw);
+ assert.equal(saveFingerprint(payload),checksum);
+ const a=JSON.parse(payload);
+ assert.equal(a.id,prior.restored.id);assert.equal(a.placement,placementSha256);
+ const {wait,...motion}=a.movement;
+ assert(wait>=0&&wait<=60&&motion.shift===0);
+ assert.deepEqual(motion.position,prior.restored.actor.position);
+ return {wait,normalized:{...a,movement:motion}};
+}
+function sameDuty(bytes){
+ const x=readDay(bytes),y=readDay(prior.day);
+ assert.deepEqual(x.normalized,y.normalized);
+ return {originalWait:y.wait,observedWait:x.wait,observedSha256:sha(bytes),onlyTimerChanged:bytes!==prior.day};
+}
+async function sample(which) {
+ const ecology=await verifyPrestigeQualification(page,scope,[placementSha256,pavingSha256]);
+ await note(which+' ecology verified');const known=await held();assert.deepEqual(known.receipts,prior.cold.receipts);assert.deepEqual(known.road,prior.cold.road);
+ const before=await day();assert.equal(before,which==='warm'?report.prebootDay:report.savedDay,'Stored bytes changed before observation');
+ const cells=await occupied();assert.deepEqual(cells,prior.coldOccupied);
+ report[which]={known,ecology,day:before,cells,duty:sameDuty(before)};
+ await note(which+' original receipts, guard save, physical cells and paving present');
+ const place=row.observer;
+ await page.evaluate(({place,target})=>{const t=window.__mythwroughtTest;t.teleportCave(...[Math.floor(place[0]),Math.ceil(place[1]),Math.floor(place[2])]);t.aimAt(...target.map((v,i)=>v+(i===1?.6:-.5)));},{place,target:row.guardRoute.at(-1)});
+ const actor=await wait(site=>{
+  const t=window.__mythwroughtTest,w=t.ordinaryVillageWorkday('barracks:guard',site),m=t.mobStatus();
+  return m?.enabled&&w?.actor?.grounded&&t.m5ObservedPose()?.onGround&&{guard:w,health:m.health,authority:m.healthAuthority,readonly:m.readonly,damaged:m.damaged,pose:t.m5ObservedPose(),actorHealth:t.mobCommittedHealth?.(w.actor.id)};
+ },scope.site,120000);
+ report[which].actor=actor;await note(which+' measured health and loaded guard');
+ assert.equal(actor.authority,'canonical');assert(actor.health>0&&actor.health<=100&&!actor.readonly&&!actor.damaged);
+ assert.equal(actor.guard.id,prior.restored.id);assert.equal(actor.guard.intent,'on-duty');assert(actor.guard.restored);
+ assert.deepEqual(actor.guard.actor.position,prior.restored.actor.position);
+ const shot=which+'-guard.png';
+ report[which].image=sha(await page.locator('#scene').screenshot({path:resolve(out,shot)}));
+}
+try{
+ await launch('warm');
+ await page.goto(origin+'/preboot',{waitUntil:'domcontentloaded'});
+ report.install=await page.evaluate(async release=>{
+  const worker=await navigator.serviceWorker.register('/sw-m5.js?qualification='+release,{scope:'/',updateViaCache:'none'});
+  for(let i=0;i<1200;i++){
+   if(navigator.serviceWorker.controller?.scriptURL.endsWith('qualification='+release)&&navigator.serviceWorker.controller?.state==='activated')return {active:worker.active.scriptURL};
+   await new Promise(r=>setTimeout(r,100));
+  }
+  throw Error('Isolated cache update did not activate');
+ },setup.release);
+ report.prebootDay=await day();report.beforeEntry=sameDuty(report.prebootDay);await note('updated private shell on exact copied profile');
+ await boot();await sample('warm');
+ await page.locator('#menu').tap();
+ if(await page.locator('#advancedMenu').getAttribute('open')===null)await page.locator('#advancedMenu summary').first().tap();
+ await page.locator('#save').tap();await page.getByText('World edits verified and saved',{exact:true}).waitFor();
+ report.settings=sha(await page.locator('#scene').screenshot({path:resolve(out,'settings.png')}));
+ report.saved=await held();report.savedDay=await day();report.savedDuty=sameDuty(report.savedDay);
+ await note('Settings Save verified on preserved on-duty guard');
+ await retireSavedTab(page,origin);await context.close();context=null;await stop();
+ await assert.rejects(fetch(origin,{signal:AbortSignal.timeout(3000)}),e=>e.cause?.code==='ECONNREFUSED');
+ report.originClosed='ECONNREFUSED';await note('loopback closed');
+ await launch('cold');await boot();await sample('cold');
+ assert.deepEqual(report.saved,report.cold.known);assert.equal(report.warm.actor.health,report.cold.actor.health);
+ const seats=JSON.parse(await readFile(resolve(config.seats)));
+ await note('cold guard, numeric health and Settings bytes match before exterior');
+ for(const [i,view] of seats.slice(0,2).entries())await witnessView(view,i+1);
+ report.afterViews=await occupied();assert.deepEqual(report.afterViews,prior.coldOccupied);
+ assert.deepEqual(report.errors,[]);ownerFiles.checkCurrent();report.ok=true;await note('offline cold recovery verified');
+}catch(e){
+ report.failure=e.stack;
+ try{report.last=await page.evaluate(site=>({body:document.body.innerText.slice(0,1200),dataset:{...document.querySelector('#scene')?.dataset},actor:window.__mythwroughtTest?.ordinaryVillageWorkday('barracks:guard',site),mob:window.__mythwroughtTest?.mobStatus(),status:document.querySelector('#status')?.textContent}),scope.site)}catch{}
+ throw e;
+}finally{
+ if(server.listening)await stop();
+ if(context)await context.close();
+ await writeFile(resolve(out,'supplement.json'),JSON.stringify(report,null,2));
+}

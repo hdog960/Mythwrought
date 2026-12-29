@@ -1,4 +1,4 @@
-// Read-only evidence for the three q1455 medium barracks. No writer dispatch,
+// Read-only evidence for pinned medium barracks. No writer dispatch,
 // placement authorization, registration, site selection or one-site fallback.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -27,7 +27,89 @@ import {verifyCapturedCanvasRaster,verifyCaptureWitness} from '../../tests/helpe
 const rootPin='92e7103234fd157c7cc08377aaadf6ec3f6ceb9fca2bd3107af33af94f0b233b';
 const head='3cc8806012db03ef830022acf990c5e27b339970';
 const role='barracks-guard',generator='mythwrought-world-ascension-v120';
+const moraineId='r3:barracks:snow:medium:2';
+const moraineHead='50db024add3aa49f65a4ae6c3578d0b962979f4d';
+const moraineGO='1af332d8dedcd877e4b6dc3e91f040654de0ea6680ab52f704cb40df3259db9b';
+const moraineManifest='d18eb7c144c1d30876954905171fb116691ac18f856babc2a51934663d7c59b0';
+
+// This reservation is Root's exact #700 two-site instruction. The old
+// q1455 owner export belongs only to the historical preflight.
+export function verifyMorainewatchReservation(go,columns) {
+  eq([go.schema,go.head,go.catalog,go.currentOwnerVerificationBy,go.historicalExportsAreCurrent,
+    go.publicationAuthorized,go.sites.length,columns.sites.length],
+    ['mythwrought.lane09.morainewatch.intake.v1',moraineHead,700,'Root',false,false,2,2]);
+  return go.sites.map((o,i)=>{
+    const c=columns.sites[i];
+    const {label,seed,site,plot,pairSha256,nativeSha256,placementSha256,pavingSha256,
+      contractSha256,physicalContactSha256,exclusionColumns,columnSha256,pavers}=o;
+    eq([label,seed,site,plot.canonicalId,plot.sourceVersion,plot.origin,plot.turns,contractSha256,o.mode,
+      exclusionColumns,c.ownerCount],[i?'B':'A',i?1417612859:9337112,i?'civ:surface-v1:1417612859:-5:0':
+      'civ:surface-v1:9337112:1:4',moraineId,columns.version,i?[-3542,10,320]:[1105,8,3448],0,
+      columns.contractSha256,i?'fresh-installed':'visual-only',i?4625:4592,i?41:23]);
+    for(const k of ['label','seed','site','plot','pairSha256','nativeSha256','contractSha256','placementSha256',
+      'pavingSha256','road','pavers','physicalContactSha256'])eq(o[k],c[k],k);
+    const union=[...new Set(Object.values(c.columnsByGroup).flat().map(p=>p.join(',')))].sort();
+    eq([union.length,hash(union),c.orderedXzList,c.coverage.orderedXzListSha256],
+      [exclusionColumns,columnSha256,union,columnSha256]);
+    eq(c.visual.map(v=>xy(v.seat)).sort(),c.columnsByGroup.visual.map(p=>p.join(',')).sort());
+    eq([c.visual.length,c.guardCourse.length,c.road.length,c.pavers.length],[4,56,5,3]);
+    return {owner:moraineId,version:plot.sourceVersion,origin:plot.origin,turns:plot.turns,
+      seed,site,pairSha256,nativeReportSha256:nativeSha256,placementSha256,pavingSha256,
+      placementContractSha256:contractSha256,nativeRoad:pavers,columns:exclusionColumns,
+      cameraPlanSha256:i?o.cameraProposalSha256:'1e48122f042c7db547bccaf8111f806c394c35adadfe7ec7c73f159f59d59e1c'};
+  });
+}
+
+async function moraineInputs(io) {
+  const go=await io.json('Root-GO.json',moraineGO);
+  eq(await io.digest('Root-GO.txt'),go.goSha256);
+  const members=await io.bytes('SHA256SUMS');
+  eq(sha(members),'077e46bd269c390874406db2a3308f8e8305d43a776328271bf3eaa38e25459f');
+  const lines=members.toString().trimEnd().split('\n');
+  eq(lines.length,99);
+  for(const line of lines) {
+    const [digest,name]=line.split('  ');
+    eq(await io.digest(name),digest,name);
+  }
+  const prior=await io.json('receipt.json',go.receiptSha256);
+  const columns=await io.json('columns.json',go.columnsSha256);
+  eq([prior.columnsSha256,prior.id,prior.reserved,prior.liveAuthorized,columns.id,columns.reserved],
+    [go.columnsSha256,moraineId,false,false,moraineId,false]);
+  const custody=await io.json('custody.json',prior.custodySha256);
+  return {go,columns,custody,reservations:verifyMorainewatchReservation(go,columns)};
+}
+
+function checkObservers(report,c) {
+  const poses=[report.guardObserver,report.entry];
+  eq(poses.map(p=>[Math.floor(p.x),Math.floor(p.z)].join(',')).sort(),c.columnsByGroup.observer.map(p=>p.join(',')).sort());
+}
+
+// Recover the exclusion sets from the native stage banks, authored cells
+// and approved routes. Occupancy of other owners remains a Root decision.
+function checkMorainewatchTerrain(c,placed,paved,rows) {
+  const groups=c.columnsByGroup,asKey=p=>p.join(',');
+  const key=([x,,z])=>[Math.floor(x),Math.floor(z)].join(',');
+  const check=(group,points)=>eq([...new Set(points.map(key))].sort(),groups[group].map(asKey).sort(),group);
+  const [ox,,oz]=c.plot.origin,[w,,d]=c.nativeOwnerGeometry.dimensions;
+  check('footprint',Array.from({length:w*d},(_,i)=>[ox+i%w,0,oz+Math.floor(i/w)]));
+  check('structure',rows.map(r=>r.at));
+  check('road',c.road);
+  check('paved',c.pavers);
+  check('guard',c.guardCourse);
+  check('approach',c.publicApproach.flatMap(({x,z})=>[[x,0,z],[Math.round(x),0,Math.round(z)]]));
+  const edits=[];
+  for(const [stage,label] of [[placed,'terrainPlacement'],[paved,'terrainPaving']]) {
+    const bank=k=>JSON.parse(stage.staged[k][0]),man=bank('manual14');
+    const points=b=>b.map(v=>v.at instanceof Array?v.at:v);
+    check(label,points(bank('base').edits));
+    for(const batch of [bank('base').edits,bank('pack2').cells,bank('pack3').entries,bank('pack5').entries,
+      man.state?man.state.pages.flatMap(p=>p.changes):man.entries])edits.push(...points(batch));
+  }
+  check('terrainAndEdits',edits);
+}
+
 const subjects=new Map([
+  [moraineId,{name:'Morainewatch',structural:16076,seal:'3ef282ff617a44d5c36af0a8d99c738cf2ead302e24c9413655c92a8f4864e3a'}],
   ['r3:barracks:desert:medium:1',{name:'Sandglass',receipt:'af110a0232408a9f27b53f18de92d3d17de0fc2bcff7b5bfff0b23c205f85016',structural:15852,seal:'56e908f249fd381d3ce357a8745363f8df4d6074f32535d99ef4c9dd9c0a5d98'}],
   ['r3:barracks:snow:medium:1',{name:'Whitegale',receipt:'4bfd670c64c55c5a2cc57b3afcf7dbff605650b759275627e6e64762105945cc',structural:14260,seal:'e8ee859c2d52734a7e513a0aac09dbc96b060737535da1ff6fc5a792fb0e374b'}],
   ['r3:barracks:temperate:medium:2',{name:'Oakriver',receipt:'64304e202c0345c76ee354b950c2bd1d1c2584e5cbb89d72478f84de929dbe08',structural:17561,seal:'f7c53ed4aac1e4773b71f635122a7a71003d9eda0f6b239219f2ad5b7e20890f'}]
@@ -106,10 +188,13 @@ async function nativeSite(io,root,columns,model,label) {
     placementSha256,pavingSha256,placementContractSha256,cameraPlanSha256}=root;
   const a=label==='A', prefix=a?'A/proof/':'B/';
   const scope={site,seed,generator}, plot={canonicalId,sourceVersion,origin,turns};
-  eq([root.visualOnly,root.stage,root.reservationRevision,root.candidate,root.dimensions,turns],
-    [a,'reserved',1455,canonicalId,contract.dimensions,0]);
-  eq([root.rootReview.label,root.rootReview.foreign,root.rootReview.geometrySha256],
-    [spec.name+label,0,root.reviewedGeometrySha256]);
+  if(canonicalId===moraineId)eq(columns.nativeOwnerGeometry.dimensions,contract.dimensions);
+  else {
+    eq([root.visualOnly,root.stage,root.reservationRevision,root.candidate,root.dimensions,turns],
+      [a,'reserved',1455,canonicalId,contract.dimensions,0]);
+    eq([root.rootReview.label,root.rootReview.foreign,root.rootReview.geometrySha256],
+      [spec.name+label,0,root.reviewedGeometrySha256]);
+  }
   eq(settlementClassForSite(site),'village');
   const pair=await json(prefix+'native-pair.json',pairSha256), {placement,paving}=pair;
   eq([sha(placement),sha(paving)],[placementSha256,pavingSha256]);
@@ -135,13 +220,16 @@ async function nativeSite(io,root,columns,model,label) {
   eq(columns.nativeOwnerGeometry,nativeOwnerGeometry(pair,contract,n.institutionRoad.course));
   eq([columns.label,columns.plot,columns.pairSha256,columns.nativeSha256,columns.pavers,columns.road,columns.publicApproach],
     [label,plot,pairSha256,nativeReportSha256,root.nativeRoad,n.institutionRoad.course,approach.winner.course]);
-  eq(columns.orderedXzList,root.terrainApproachColumns.map(xy).sort());
-  eq(new Set(columns.orderedXzList).size,root.rootReview.columns);
+  if(canonicalId===moraineId)eq(new Set(columns.orderedXzList).size,root.columns);
+  else {
+    eq(columns.orderedXzList,root.terrainApproachColumns.map(xy).sort());
+    eq(new Set(columns.orderedXzList).size,root.rootReview.columns);
+  }
   const contact=await json(label+'/contact.json',columns.physicalContactSha256);
   eq([contact.nativePairSha256,contact.nativeReportSha256,contact.scope,contact.plot,contact.stockProjectedRoof],
     [pairSha256,nativeReportSha256,scope,plot,roof]);
   eq([contact.placedCells,contact.pavedCells,contact.structuralWithoutEquipment,contact.terrainChecked],
-    [rows.length,rows.length,spec.structural,!a]);
+    [rows.length,rows.length,spec.structural,!a||canonicalId===moraineId]);
   eq(contact.equipment.map(({at,asset})=>({at,asset})),equipment);
   assert(contact.equipment.every(c=>c.connections.length>0));
   for(const type of ['visible','collision']) {
@@ -156,10 +244,16 @@ async function nativeSite(io,root,columns,model,label) {
     return [origin[0]+x,origin[1]+y-(floor.asset==='pack1:007'?.5:0),origin[2]+z];
   }
   const routine=createGuardRoutine(post,{playerAt},{guardId,placementDigest:placementSha256});
-  if(!a)eq([contact.guardCourse,contact.roads,contact.saveUnchanged],[routine.course,root.nativeRoad,true]);
+  if(!a||canonicalId===moraineId)eq([contact.guardCourse,contact.roads,contact.saveUnchanged],[routine.course,root.nativeRoad,true]);
   eq(columns.guardCourse,routine.course);
   const worldRows=rows.map(({at,asset,role})=>({at:at.map((n,i)=>n+origin[i]),asset,role}));
   const owners=sourceOwnerKeys(worldRows);
+  if(canonicalId===moraineId) {
+    checkMorainewatchTerrain(columns,placed,stage,worldRows);
+    const {ground:g}=contact;
+    eq([g.footings,g.fullCubeContacts,g.support.length,g.supportSha256,contact.uneditedFoundationCells],
+      [3026,3026,3026,hash(g.support),0]);
+  }
   eq([columns.ownerCount,columns.uncovered],[owners.length,[]]);
   const camera=await json(a?'A/current/seats.json':'B/camera.json',cameraPlanSha256);
   if(!a)eq([camera.plot,camera.scope,camera.nativePairSha256,camera.nativeReportSha256,camera.owners,
@@ -318,7 +412,7 @@ async function job(io,site,model,owner) {
   verifyMediumBarracksShift(r,site);
   eq(await bytes(dir+'approach.bin'),Buffer.from(r.nativeApproach.workday));
   eq(await bytes(dir+'workday.bin'),Buffer.from(r.day));
-  if(!a||model.spec.name==='Oakriver') {
+  if(!a||model.spec.name==='Oakriver'||plot.canonicalId===moraineId) {
     eq(r.coldDay,r.day);
     eq(await bytes(dir+'cold-workday.bin'),Buffer.from(r.coldDay));
   } else {
@@ -343,8 +437,11 @@ async function job(io,site,model,owner) {
       [site.gameplay,r.manifest,await digest(dir+'visual-union-proof.json'),await digest(dir+'cold-audit.json'),
         await digest(dir+'actual-runner.mjs'),await digest(dir+'guard-trace.json'),guardId,site.post.postRoom,sha(r.day)]);
   } else {
-    eq([r.officialBase,r.manifest,r.owner,r.queueRevision,r.ownerReviewSha256,r.runnerSha256,r.warmupSha256],
-      [head,currentManifest,owner,1455,reviewPin,await digest(dir+'actual-runner.mjs'),await digest(dir+'warmup.mjs')]);
+    eq([r.owner,r.runnerSha256,r.warmupSha256],[owner,await digest(dir+'actual-runner.mjs'),await digest(dir+'warmup.mjs')]);
+    if(plot.canonicalId===moraineId)
+      eq([r.officialBase,r.manifest,r.reservationCatalog,r.ownerReviewSha256,r.queueRevision],
+        [moraineHead,moraineManifest,700,moraineGO,undefined]);
+    else eq([r.officialBase,r.manifest,r.queueRevision,r.ownerReviewSha256],[head,currentManifest,1455,reviewPin]);
     eq([plan.cameraPlanSha256,plan.pair,plan.planned],[root.cameraPlanSha256,pairSha256,site.camera.views.map(v=>({...v,aspect:site.camera.aspect}))]);
     const closed=time('warm profile closed and origin stopped');
     assert(t<closed&&closed<cold);
@@ -375,7 +472,7 @@ function reviewImage(review,digest) {
 
 // Pure strict capture gate. The caller derives rows and owners from the
 // approved source and supplies the exact signed camera seat and PNG bytes.
-export function verifyMediumBarracksCapture(v,{rows,owners,spec,broad,png}) {
+export function verifyMediumBarracksCapture(v,{rows,owners,spec,broad,png,directSeed}) {
   const {seat,target,countable,aspect}=spec,priorFrame=v.priorFrame;
   const drawing={width:544,height:257};
   eq(v.imageSha256,sha(png));
@@ -384,6 +481,11 @@ export function verifyMediumBarracksCapture(v,{rows,owners,spec,broad,png}) {
   const judge=f=>{
     const w=visualFrameHandoff(rows,f,{target,priorFrame});
     assert(strictEmbassyFrameOwners(w,owners,countable),'Source owners absent');
+    if(directSeed!==undefined) {
+      eq(f.pose.seed,directSeed);
+      assert(w.expected.every(k=>f.drawn.includes(k)&&f.resident.includes(k)&&!f.pending.includes(k)),
+        'Selected source owner lacks a direct, resident draw');
+    }
     eq(f.camera.aspect,aspect);
     const p=f.pose;
     assert(Math.abs(p.x-seat[0]-.5)<.025&&Math.abs(p.z-seat[2]-.5)<.025&&Math.abs(p.feet-seat[1])<.025);
@@ -411,21 +513,27 @@ export function verifyMediumBarracksCapture(v,{rows,owners,spec,broad,png}) {
 
 async function sustained(io,site,plan,report,reviews,retained=[]) {
   const {a,owners}=site, {rows}=plan;
-  const specs=a?site.camera.slice(0,2):plan.planned;
+  const freshA=a&&site.plot.canonicalId===moraineId;
+  const specs=freshA?plan.planned:a?site.camera.slice(0,2):plan.planned;
   eq(report.views.length,specs.length);
   assert(specs.length>=2&&specs.length<=6);
   const views=[];
   for(const [i,v] of report.views.entries()) {
-    const path=(a?'A/visual/':'live/')+v.file;
-    const note=reviews[(a?'visual/':'')+v.file];
+    const path=(freshA?'visualA/':a?'A/visual/':'live/')+v.file;
+    const note=reviews[(a&&!freshA?'visual/':'')+v.file];
     reviewImage(note,v.imageSha256);
     site.images.push(await io.image(path,v.imageSha256));
-    verifyMediumBarracksCapture(v,{rows,owners,spec:specs[i],broad:i<2,png:await io.bytes(path)});
+    const directSeed=site.plot.canonicalId===moraineId?site.scope.seed:undefined;
+    if(directSeed!==undefined) {
+      eq([v.beforeHealth.pose.seed,v.afterHealth.pose.seed],[directSeed,directSeed]);
+      if(i)assert(v.priorFrame>=views[i-1].after.witness.frame,'Reused observation interval');
+    }
+    verifyMediumBarracksCapture(v,{rows,owners,spec:specs[i],broad:i<2,png:await io.bytes(path),directSeed});
     views.push({...v,review:note});
   }
   const [x,y]=views.map(v=>v.seat);
   assert(Math.hypot(x[0]-y[0],x[2]-y[2])>=12);
-  if(!a) {
+  if(!a||freshA) {
     eq([...new Set(views.flatMap(v=>v.stable))].sort(),owners);
     eq(report.covered,owners);
   }
@@ -546,7 +654,107 @@ async function sandglassRoof(io,site,original,previous,saved,owner,plan) {
   }
 }
 
-async function supplement(io,site,{r:original,plan},owner) {
+// Both previously closed profiles have their own exact workday and cold
+// readback. Only the on-duty timer advanced between those two save points.
+export function verifyMorainewatchHistory(original,saved,custody) {
+  const site={guardId:original.scope.site+':barracks:guard',root:{placementSha256:original.placementSha256}};
+  eq([original.coldDay,saved.prebootDay,saved.warm.day,saved.cold.day,saved.saved,saved.cold.known],
+    [original.day,original.day,original.day,saved.savedDay,original.cold,original.cold]);
+  eq([custody.localProfileVerification,custody.audits.length,custody.scope,custody.plot,custody.origin],
+    [true,2,original.scope,original.plot,original.custody.origin]);
+  const moves=[original.day,saved.savedDay].map((bytes,i)=>{
+    const move=readDay(bytes,site),audit=custody.audits[i];
+    eq([audit.stage,audit.daySha256,audit.byteCount,audit.wait,audit.banks,audit.originalStorageUnchanged],
+      [i?'#691':'#557',sha(bytes),Buffer.byteLength(bytes),move.wait,original.cold.owners,true]);
+    return move;
+  });
+  eq({...moves[0],wait:moves[1].wait},moves[1]);
+  eq(saved.savedDuty,{originalWait:moves[0].wait,observedWait:moves[1].wait,
+    observedSha256:sha(saved.savedDay),onlyTimerChanged:true});
+  eq(custody.audits[0].historySha256,original.custody.launches[1].historySha256);
+  assert(saved.startup.warm.includes(custody.origin+'/?alpha-preview'));
+  assert(saved.startup.cold.length&&saved.startup.cold.every(x=>x==='about:blank'));
+}
+
+export function verifyMorainewatchVisual(r,{original,saved,custody,owner}) {
+  eq([r.schema,r.head,r.ownerReviewSha256,r.owner,r.sourceVersion,r.profileCopy,r.offline],
+    ['mythwrought.morainewatch.supplemental-exterior.v1',moraineHead,moraineGO,owner,original.plot.sourceVersion,true,true]);
+  eq([r.ok,r.errors,r.approval,r.installedCandidateQA,r.guardInvoked,r.saveInvoked,r.workdayReplayed],
+    [true,[],false,true,false,false,false]);
+  eq([r.history,r.sourceHistoryCount,r.origin,r.originClosed,r.startup],
+    [custody.audits[1].historySha256,custody.audits[1].visits.length,custody.origin,'ECONNREFUSED',{cold:['about:blank']}]);
+  eq(r.documents,[{which:'cold',url:custody.origin+'/?alpha-preview',status:200,fromServiceWorker:true}]);
+  eq([r.inputFingerprint,r.copyFingerprint,r.afterFingerprint],
+    Array(3).fill('b236551fb3eaba49c0c492340fdf1629c6110710aa9a98dd21d143929492277b'));
+  eq([r.manifest,r.version,r.officialBase,r.ecology],[saved.manifest,saved.version,saved.officialBase,saved.cold.ecology]);
+  for(const key of ['scope','plot','placementSha256','pavingSha256','pin','owners','planSha256'])
+    eq([r[key],saved[key]],[original[key],original[key]]);
+  eq([r.initial,r.final,r.cells,r.afterCells],[saved.saved,saved.saved,saved.cold.cells,saved.cold.cells]);
+  eq([r.day,r.afterDay,r.savedDay,r.savedDaySha256,r.historicalDaySha256,r.retainedDayWait,r.historicalDayWait],
+    [saved.savedDay,saved.savedDay,saved.savedDay,sha(saved.savedDay),sha(original.day),
+      custody.audits[1].wait,custody.audits[0].wait]);
+  for(const h of [r.startHealth,r.endHealth]) {
+    checkHealth(h);
+    eq(h.pose.seed,original.scope.seed);
+  }
+  eq([r.views.length,r.covered,r.uncovered],[4,original.owners,[]]);
+  for(const [i,v] of r.views.entries()) {
+    const c=custody.plan.proposed[i];
+    eq([v.label,v.file,v.seat,v.drop,v.kind,v.target,v.countable],[c.label,c.label+'.png',c.seat,c.seat,c.kind,c.target,c.countable]);
+    assert(!custody.plan.proposed.some(x=>x.historicPngSha256===v.imageSha256),'Historical frame substituted');
+    const p=v.grounded;
+    assert(p.seed===original.scope.seed&&p.onGround&&!p.creative&&Math.abs(p.x-v.seat[0]-.5)<.025&&
+      Math.abs(p.z-v.seat[2]-.5)<.025&&Math.abs(p.feet-v.seat[1])<.025);
+  }
+}
+
+// The offline copy's browser tab list and captured service-worker response
+// are separate from its closed History. The latter includes one reload (8)
+// preceding the explicit navigation (1). Neither visit is a Save proof.
+export function verifyMorainewatchCopy(profile,r,custody) {
+  const h=custody.audits[1],url=custody.origin+'/?alpha-preview';
+  const prior=h.visits.map(({id,url,visitUs,core})=>[id,url,visitUs,core]);
+  const added=profile.newVisits;
+  eq([profile.fingerprint,profile.sourceHistory.digest,profile.sourceHistory.visits],
+    [r.inputFingerprint,h.historySha256,prior]);
+  eq([r.offlineStartupOnly,r.recoveredPriorCold,r.startup.cold],[true,false,['about:blank']]);
+  eq(added.map(([,u,,core])=>[u,core]),[[url,8],[url,1]]);
+  eq(profile.copyHistory.visits,[...prior,...added]);
+  assert(added[0][2]>prior.at(-1)[2]&&added[1][2]>added[0][2]);
+  eq([profile.historyHasReload,profile.playwrightStartup,profile.playwrightListedRestoration],
+    [true,r.startup,false]);
+  eq(profile.historyDetails.map(d=>[d.id,d.url,d.visitUs,d.transition&255]),added);
+  const [reload,explicit]=profile.historyDetails;
+  assert(reload.durationUs>0&&explicit.durationUs>0&&profile.gapUs>0);
+  eq(explicit.visitUs-reload.visitUs-reload.durationUs,profile.gapUs);
+  eq([profile.archivedProfileUnchanged,profile.saveInvoked,profile.guardReplayed,profile.nativePin,
+    profile.workdaySha256,profile.cells,profile.docs],[true,false,false,r.pin,sha(r.day),r.cells,r.documents]);
+}
+
+async function moraineVisual(io,site,original,saved,plan,owner,custody) {
+  verifyMorainewatchHistory(original,saved,custody);
+  for(const [path,digest] of Object.entries(custody.pins))eq(await io.digest('A/'+path),digest);
+  const r=await io.json('visualA/visual.json');
+  const manifest=await io.json('A/current/nonblock-stage-assets.json');
+  site.sustained=await io.digest('visualA/visual.json');
+  verifyMorainewatchVisual(r,{original,saved,custody,owner});
+  const profile=await io.json('visualA/profile-check.json');
+  verifyMorainewatchCopy(profile,r,custody);
+  eq([await io.digest('review700/visualA/archived/History'),await io.digest('review700/visualA/copy/History')],
+    [profile.sourceHistory.digest,profile.copyHistory.digest]);
+  eq([r.goSha256,r.historicalReportSha256,r.companion,r.custodySha256,r.runnerSha256],
+    [await io.digest('Root-GO.txt'),site.gameplay,site.persist,await io.digest('custody.json'),await io.digest('visualA/runner.mjs')]);
+  eq([r.offlineDocumentSha256,r.receivedBodySha256],[manifest.assets['./'],manifest.assets['./']]);
+  const planned=await io.json('visualA/cameras.json',r.camerasSha256);
+  eq(planned,custody.plan.proposed);
+  const reviews=await io.json('visualA/review.json');
+  eq(Object.keys(reviews).sort(),r.views.map(v=>v.file).sort());
+  // Historical stills are retained in the sealed raw inventory. The complete
+  // owner union must come from the four new sustained observations alone.
+  await sustained(io,site,{...plan,planned},r,reviews);
+}
+
+async function supplement(io,site,{r:original,plan},owner,custody) {
   const {json,digest,image,bytes}=io,dir='A/current/';
   const r=await json(dir+'supplement.json');
   site.persist=await digest(dir+'supplement.json');
@@ -575,6 +783,10 @@ async function supplement(io,site,{r:original,plan},owner) {
     eq([k.cells,k.known,k.ecology],[original.coldOccupied,r.saved,ecology(site)]);
     site.roleImages.push(await image(dir+key+'-guard.png',k.image));
     assert(r.documents.some(d=>d.which===key&&d.url===original.custody.origin+'/?alpha-preview'&&d.status===200&&d.fromServiceWorker===true));
+  }
+  if(site.plot.canonicalId===moraineId) {
+    await moraineVisual(io,site,original,r,plan,owner,custody);
+    return m;
   }
   // Retained reviewed frames cover every owner. The two broad supplement
   // views are independently sustained and must use the exact original save.
@@ -623,6 +835,7 @@ async function supplement(io,site,{r:original,plan},owner) {
 }
 
 const frozen=new Map([
+  ['Morainewatch',{path:'src/building-pool/roadmap-3b/m3-morainewatch-medium-barracks-roadmap-c.mjs',blob:'f51c3155781f97063078dfb2f8ffad3bfe1f2bbe'}],
   ['Sandglass',{path:'src/building-pool/roadmap-3b/m3-sandglass-medium-barracks-roadmap-c.mjs',blob:'1d4442c862e74709f7c171381dc5b23c948cff4b'}],
   ['Whitegale',{path:'src/building-pool/roadmap-3b/m3-whitegale-medium-barracks-roadmap-c.mjs',blob:'40a4b675d07f9c3c10a54904e2a15f88bcc9a8ed'}],
   ['Oakriver',{path:'src/building-pool/master-builder/session14-barracks.mjs',blob:'0afe7374def1990a4f5cad34b7777b7995043153'}]
@@ -656,12 +869,17 @@ function describe(site) {
   return {scope:scopePins,pins,images,roleImages,...(site.historicalImages?{historicalImages:site.historicalImages}:{})};
 }
 
-/** Inspect the raw files from ONE independently extracted ZIP. readFile is
- * relative to its root. This returns unsigned findings for DOT's own review. */
-export async function inspectMediumBarracksProof({canonicalId,readFile}) {
-  const spec=subjects.get(canonicalId);
-  assert(spec,'Only the three q1455 medium barracks are supported');
-  const io=evidence(readFile);
+async function ownersQ1455(io,handback,A,B) {
+  const {owner:canonicalId,version:sourceVersion,placementContractSha256}=A.root;
+  const review=await io.json('q1455-review.json',reviewPin);
+  eq([handback.version,handback.role,handback.placementContractSha256,handback.reservations],
+    [sourceVersion,role,placementContractSha256,review.results.filter(x=>x.owner===canonicalId)]);
+  eq([handback.A.worker.id,handback.A.owners,handback.B.worker.id,handback.B.owners,handback.B.worker.course],
+    [A.guardId,A.owners.length,B.guardId,B.owners.length,B.routine.course]);
+  return [verifyOwner(review,A),verifyOwner(review,B)];
+}
+
+async function readQ1455(io,spec,canonicalId) {
   const root=await io.json('Root-Reservation-Receipt-q1455.json',rootPin);
   eq([root.revision,root.head,root.officialCount],[1455,head,693]);
   const handback=await io.json('receipt-q1455.json',spec.receipt);
@@ -674,6 +892,17 @@ export async function inspectMediumBarracksProof({canonicalId,readFile}) {
   for(const set of [handback.assets,handback.A.proof,handback.B.proof,handback.A.images,handback.B.images])
     for(const [path,digest] of Object.entries(set))eq(await io.digest(path),digest,path);
   const reservations=root.reservations.filter(r=>r.owner===canonicalId);
+  return {reservations,handback};
+}
+
+/** Inspect the raw files from ONE independently extracted ZIP. readFile is
+ * relative to its root. This returns unsigned findings for DOT's own review. */
+export async function inspectMediumBarracksProof({canonicalId,readFile}) {
+  const spec=subjects.get(canonicalId);
+  assert(spec,'Only the exact reviewed medium barracks are supported');
+  const io=evidence(readFile);
+  const current=canonicalId===moraineId?await moraineInputs(io):null;
+  const {reservations,handback}=current??await readQ1455(io,spec,canonicalId);
   eq([reservations.length,new Set(reservations.map(r=>r.seed)).size,new Set(reservations.map(r=>r.site)).size],[2,2,2]);
   const [a,b]=reservations;
   const {version:sourceVersion,placementContractSha256,routeProofSha256}=a;
@@ -687,27 +916,30 @@ export async function inspectMediumBarracksProof({canonicalId,readFile}) {
   eq(contract,originalModulePlacement(source,sourceVersion,source.biome));
   await io.json('B/original-source.json',sourceVersion);
   await io.json('B/contract.json',placementContractSha256);
-  const columns=await io.json('columns.json',routeProofSha256);
+  const columns=current?.columns??await io.json('columns.json',routeProofSha256);
   eq([columns.id,columns.version,columns.contractSha256,columns.sites.length],
     [canonicalId,sourceVersion,placementContractSha256,2]);
   const model={spec,source,contract,...physical(source,sourceVersion,spec)};
   const A=await nativeSite(io,a,columns.sites[0],model,'A');
   const B=await nativeSite(io,b,columns.sites[1],model,'B');
-  const review=await io.json('q1455-review.json',reviewPin);
-  eq([handback.version,handback.role,handback.placementContractSha256,handback.reservations],
-    [sourceVersion,role,placementContractSha256,review.results.filter(x=>x.owner===canonicalId)]);
-  eq([handback.A.worker.id,handback.A.owners,handback.B.worker.id,handback.B.owners,handback.B.worker.course],
-    [A.guardId,A.owners.length,B.guardId,B.owners.length,B.routine.course]);
-  const ownerA=verifyOwner(review,A);
+  const [ownerA,ownerB]=current?.go.sites??await ownersQ1455(io,handback,A,B);
   const aa=await job(io,A,model,ownerA);
-  const retained=await supplement(io,A,aa,ownerA);
-  const bb=await job(io,B,model,verifyOwner(review,B));
+  const retained=await supplement(io,A,aa,ownerA,current?.custody);
+  const bb=await job(io,B,model,ownerB);
+  if(current) {
+    for(const [i,[site,report]] of [[A,aa.r],[B,bb.r]].entries()) {
+      const c=columns.sites[i];
+      checkObservers(report,c);
+      const views=i?site.camera.views:current.custody.plan.proposed;
+      eq(views.map(({seat,target,countable,label})=>({seat,target,countable,label})),c.visual);
+    }
+  }
   verifyDependencies(aa.manifest,retained,bb.manifest,sourceVersion);
   await sustained(io,B,bb.plan,bb.r,await io.json('live/review.json'));
   const files=sorted(io.artifacts);
   verifyArtifactSets(files,spec,'Changed or incomplete two-site artifact set');
   return {
-    basis:{schema:'mythwrought.medium-barracks.q1455.v1',canonicalId,sourceVersion,files},
+    basis:{schema:current?'mythwrought.medium-barracks.morainewatch.v1':'mythwrought.medium-barracks.q1455.v1',canonicalId,sourceVersion,files},
     sites:[describe(A),describe(B)],source:{...frozen.get(spec.name)},
     rolePins:[A.gameplay,A.persist,A.sustained,B.gameplay],
     grantsPlacementAuthority:false,admitted:false

@@ -1,0 +1,48 @@
+{
+  "mode": "Archive and current receiver check only. No replay, new approval or queue operation.",
+  "base": "4b152e108835c725f03de9546c6e6117b9655e97",
+  "currentApprovalSha256": "867f8a305dcad658dd09d0d94163a0152cc5ac67aa3548abb3531dc1690ceeed",
+  "held": 0,
+  "canonicalCount": 691,
+  "localVerifiedCount": 1,
+  "sources": [
+    {
+      "source": "r3:barracks:snow:medium:2",
+      "version": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+      "worker": "civ:surface-v1:9337112:1:4:barracks:guard",
+      "sourceHead": "c8032ca6add73046f377030b515ffb90ceac3133",
+      "site": "civ:surface-v1:9337112:1:4",
+      "receiptSha256": "c86888710dbb189556a6a86050fd3747f21c8e4136e464608d63fdf694bc3639",
+      "reportSha256": "c7c86903fbc149d0c8c7a7745e9d95a89d97cc5c50ff9dfe1431cc7ef978d190",
+      "nativePairSha256": "29bcc03e662edd057a7d7a8851f8ff49251b34fbd0d52d1ea647f533a4809aa8",
+      "manifestSha256": "f676f33a6a4545863e42f8f4559b152bbaacf978e7160b5060ba62ab7f4d7177",
+      "visualUnionProofSha256": "73d2b6644b252d09b1e6fbbfbbb4daf61a619f4028283a389f453f7916c1530d",
+      "placementSha256": "6fccd6e52f94754ff032ce9c427a2119bf4c97e285794e50a587b5f1b1804513",
+      "pavingSha256": "9b4d13a2ebafddc57ae34daa831c2652db37f1ed723c2a4635a629673089a043",
+      "receiver": {
+        "installed": "3ff5ee4bc7f5dcf7b3b822b9ceb537d8e564c570ee1fb2886142f99c30aed95e",
+        "now": "662bab6b1a2495cb56ca061032da1fe11817cef38553651ca468d7d03b6a3f2c",
+        "pinned": true,
+        "same": false
+      },
+      "duty": "on-duty",
+      "restored": "on-duty",
+      "workdaySha256": "26a788c0faa3a05eae6a051b9a2ebeaa692a46b9724c78dcc4b5cd2bf7cdbb00",
+      "traceTicks": 893,
+      "installedSamples": 2,
+      "installedCells": 16088,
+      "owners": 23,
+      "uncovered": 0,
+      "screenshots": 8,
+      "actualSettingsSave": {
+        "phase": "normal Settings Save verified",
+        "ms": 51360
+      },
+      "coldOrigin": "ECONNREFUSED",
+      "coldResponses": 1,
+      "coldDay": "separate cold-workday.bin and report.coldDay equal saved bytes",
+      "localProjection": "dispatchable"
+    }
+  ]
+}
+

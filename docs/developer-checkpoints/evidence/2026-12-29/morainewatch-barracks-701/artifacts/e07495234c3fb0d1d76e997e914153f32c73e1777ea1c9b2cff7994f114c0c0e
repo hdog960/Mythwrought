@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {dirname,resolve} from 'node:path';
+export async function inspect({world,plot,scope,origin,blueprint,course,contract,use,load,originalModuleStaticPlacements,seal,pairFile,sha,native,road,guardCheck}){
+ const {stockCamera,sourceOwnerKeys,predictStockView}=await use('tests/helpers/civ-prestige-visual-views');
+ const {screenForegroundFacade,foregroundFacadeClear,foregroundStockAimTouchesSource}=await use('tools/civilization/prestige-foreground-clear-exterior');
+ const {screenSourceSight,balancedShellSight}=await use('tools/civilization/material-balanced-shell-plan');
+ const {fullSourceComposition,fullSourceEnvelope,projectSourceEnvelopeBounds}=await use('tools/civilization/source-composition-screen');
+ const {collides}=await load('voxel');
+ const {ownerFileOptions}=await use('tools/civilization/prestige-owner-claims');
+ const flags=readFileSync(new URL('./owner.flags',import.meta.url),'utf8').trim().split('\n');
+ const pinned=ownerFileOptions(flags),mask=pinned.forSeed(scope.seed),out=dirname(pairFile);
+ const roles=blueprint.modules.flatMap(m=>m.cells.map(()=>m.role));
+ const rows=originalModuleStaticPlacements(blueprint,plot.sourceVersion).map(({at,asset},i)=>({at:at.map((n,j)=>n+origin[j]),asset,role:roles[i]}));
+ const owners=sourceOwnerKeys(rows),cells=new Set(rows.map(c=>c.at.join())),[x,y,z]=origin,[w,h,d]=contract.dimensions;
+ const cx=x+w/2,cz=z+d/2,aspect=544/257,chosen=[],broad=[],pending=new Set(owners),tried=new Set(),target=[cx,y+8,cz];
+ function add(view){chosen.push(view);for(const k of view.countable)pending.delete(k);}
+ const seats=(i,k,inside=false)=>{
+  if(mask.occupied(i,k)||(!inside&&i>=x&&i<x+w&&k>=z&&k<z+d))return [];
+  const seats=[];for(let j=y+22;j>=y-12&&seats.length<2;j--)if(!collides(world,i+.5,j+.01,k+.5)&&collides(world,i+.5,j-.04,k+.5))seats.push([i,j,k]);return seats;
+ };
+ function projection(seat,target){
+  const p=predictStockView(world,rows,{seat,target,aspect}),countable=p.visible.filter(k=>!p.ineligible.includes(k));
+  return {...p,countable};
+ }
+ const difference=(a,b)=>Math.acos(Math.cos(a.angle-b.angle));
+ const possible=()=>broad.some(a=>broad.some(b=>difference(a,b)>=Math.PI/3));
+ const start=performance.now();
+ function* aims(seat){
+   yield target;
+   const {camera}=stockCamera(seat,target,aspect),eye=camera.eye;
+   const [left,right]=projectSourceEnvelopeBounds(rows,camera).bounds.slice(0,2).map(t=>Math.atan(t*aspect*camera.tan));
+   const theta=Math.atan2(cx-eye[0],cz-eye[2])-(left+right)/2,dist=Math.hypot(cx-eye[0],cz-eye[2]);
+   const tx=eye[0]+dist*Math.sin(theta),tz=eye[2]+dist*Math.cos(theta);
+   for(const ty of [8.2,10,7,11.6,6])yield [tx,y+ty,tz];
+   yield [cx,y+10,cz]; yield [cx,y+7,cz];
+ }
+ screen:for(const gap of [22,24,20,26,23,21,25,19,28,30,18,27,29,31,32,17,16,33]){
+  for(const i of [0,16,32,48,2,18,34,50,62,14,30,46,4,20,36,52,60,12,28,44,6,22,38,54,58,10,26,42,...Array.from({length:128},(_,i)=>(i*17)%128)]){
+   const a=i*Math.PI/64,u=Math.sin(a),v=Math.cos(a),r=Math.min(w/2/Math.abs(u),d/2/Math.abs(v))+gap;
+   for(const seat of seats(Math.floor(cx+r*u),Math.floor(cz+r*v))){
+    if(tried.has(seat.join()))continue;tried.add(seat.join());
+    if(broad.length&&!broad.some(o=>difference(o,{angle:a})>=Math.PI/3))continue;
+    const f=screenForegroundFacade(world,rows,{seat,target},aspect);
+    if(!foregroundFacadeClear(f))continue;
+    for(const aim of aims(seat)){
+     const view={seat,target:aim},env=projectSourceEnvelopeBounds(rows,stockCamera(seat,aim,aspect).camera);
+     if(!fullSourceEnvelope(env)||!fullSourceComposition(env)||!foregroundStockAimTouchesSource(world,cells,view,aspect))continue;
+     const sight=screenSourceSight(world,rows,view,aspect);
+     if(!balancedShellSight(sight)||!fullSourceComposition(sight))continue;
+     const pr=projection(seat,aim);
+     if(!pr.countable.length)continue;
+     broad.push({...pr,angle:Math.atan2(seat[0]+.5-cx,seat[2]+.5-cz),sight,foreground:f,compositionEnvelope:env});break;
+    }
+    if(possible())break screen;
+   }
+   if(performance.now()-start>63000)break screen;
+  }
+  if(possible())break;
+ }
+ const pairs=broad.flatMap(a=>broad.filter(b=>difference(a,b)>=Math.PI/3).map(b=>[a,b])).sort((a,b)=>new Set(b.flatMap(v=>v.countable)).size-new Set(a.flatMap(v=>v.countable)).size);
+ for(const v of pairs[0]??broad.slice(0,1))add(v);
+ const opened=performance.now();
+ const touch=(seat,t)=>foregroundStockAimTouchesSource(world,cells,{seat,target:t},aspect);
+ // Supplementary, source-targeted seats count only the actual stock-selected subset in a later frame.
+ const candidates=[];
+ for(const gap of [6,3,9,1,13,16]){
+  for(let i=0;i<32;i++){
+   const a=i*Math.PI/16,u=Math.sin(a),v=Math.cos(a),r=Math.min(w/2/Math.abs(u),d/2/Math.abs(v))+gap;
+   for(const seat of seats(Math.floor(cx+r*u),Math.floor(cz+r*v))){
+    if(!touch(seat,target))continue;
+    const pr=projection(seat,target);
+    if(!pr.countable.some(k=>pending.has(k)))continue;
+    candidates.push({...pr,kind:'source-detail'});
+   }
+  }
+  const gain=v=>v.countable.filter(k=>pending.has(k)).length;
+  const leftover=new Set(pending),keep=[];
+  for(let n=chosen.length;n<6&&pending.size;n++){
+   const top=candidates.sort((a,b)=>gain(b)-gain(a))[0];if(!top||!gain(top))break;
+   for(const key of top.countable)pending.delete(key);keep.push(top);
+  }
+  const complete=!pending.size;for(const k of leftover)pending.add(k);
+  if(complete||gap===16||performance.now()-opened>30000){for(const item of keep)add(item);break;}
+ }
+ const plan={candidateOnly:true,live:false,approved:false,scope,plot,owner:pinned.stamp,nativePairSha256:sha(readFileSync(pairFile)),nativeReportSha256:sha(native),rowsSha256:seal(rows),viewport:{width:544,height:257},aspect,owners,views:chosen.map((v,i)=>({label:'proposed-'+(i+1),...v})),broadCount:chosen.filter(v=>!v.kind).length,uncovered:[...pending],elapsedMs:Math.round(performance.now()-start)};
+ pinned.checkCurrent();
+ writeFileSync(resolve(out,'camera.json'),JSON.stringify(plan,null,2)+'\n');
+ return {planSha256:seal(plan),broad:plan.broadCount,views:chosen.length,owners:owners.length,uncovered:plan.uncovered};
+}

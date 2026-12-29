@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -eu
+name=$1;test "$name" = Morainewatch;seed=$2;region=$3;reach=$4;center=${5:-}
+p=/workspace/packages691/$name/proof
+id=$(node -p "require('$p/job-ready-receipt.json').id")
+ver=$(sha256sum "$p/original-source.json"|cut -d' ' -f1)
+out=/workspace/mora1457/$name-$seed-$region-$reach${center:+-$center}
+mkdir "$out"
+mapfile -t flags <mora1457/owner.flags
+cd b1457
+test "$(git rev-parse HEAD)" = dcd20355ae03f8788b8acdeb9746cea20028cee4
+node tools/civilization/catalog-independent-seed-preflight.mjs ../mora1457/A-check.json "$id" "$ver" "$seed" >"$out/seed-check.json"
+opts=()
+if [ -n "$center" ];then opts+=("--terrain-center=$center");fi
+set +e
+start=$(date +%s)
+# Stock ordinary hill search has a hard 90,000 ms deadline. A successful search
+# can continue through the independent native mount and route gates.
+grep -Fq 'deadline=terrainReachFlag&&ids.length===1?90000:performance.now()+90000' tools/civilization/audit-original-city-service-terrain.mjs || exit 3
+GIT_NO_LAZY_FETCH=1 timeout -k 2s 165s node tools/civilization/audit-original-city-service-terrain.mjs ../builder "$out/native-report.json" "$seed" mythwrought-world-ascension-v120 "$region" "$id" --village-module-probe --terrain-reach="$reach" --turn=0 --capture-public-approach-course --geometry-directory=../mora1457/cache "${flags[@]}" "${opts[@]}" > "$out/survey.log" 2>&1
+code=$?
+set -e
+echo "$code $(( $(date +%s)-start ))" >"$out/exit"
+tail -c450 "$out/survey.log"
+if [ "$code" = 0 ] && [ -f "$out/native-report.json" ];then
+ node - "$out/native-report.json" "$ver" <<'JS'
+const [p,v]=process.argv.slice(2);const r=require(p).results[0];console.log(r.state,r.accepted?.origin,r.mountedRefusals?.[0]?.reason);if(r.state!=='native-placement'||r.sourceVersion!==v)process.exit(2)
+JS
+ cp "$out/native-report.json."${id//:/-}".module.json" "$out/native-pair.json"
+ cp "$p"/{original-source,contract}.json "$out"
+fi
+exit "$code"

@@ -1,0 +1,246 @@
+// Offline Node 24. node physical.mjs PATCHED_694 original-source.json native-pair.json native-report.json [--world]
+// No game session, player, save, local server, queue, or reservation. --world adds static terrain reopening.
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import assert from 'node:assert/strict';
+const started=performance.now(), [game,original,pairFile,reportFile,flag]=process.argv.slice(2);
+assert(game&&original&&pairFile&&reportFile&&[undefined,'--world'].includes(flag));
+const sha=b=>createHash('sha256').update(b).digest('hex'),seal=o=>sha(JSON.stringify(o)),eq=assert.deepEqual;
+const use=p=>import(pathToFileURL(resolve(game,p+'.mjs'))),load=p=>use('src/'+p);
+const {originalModuleStaticPlacements,mountSettlementConstruction}=await load('civilization/settlement-materializer');
+const {smallBarracksSource,hasBarracksPaving}=await load('civilization/small-barracks-sources');
+const {resolveHearthCell}=await load('civilization/hearth-materializer');
+const {originalModulePlacement}=await load('civilization/original-module-placement-contract');
+const {inspectAuthoredRoofContact}=await use('tools/civilization/prestige-authored-roof-contact');
+const {decodeManual14ExpandedDocument}=await load('builder-assets/manual14-expanded-documents');
+const {villagePlacementStageScope,openVillagePlacementStage,consecutiveVillageRoadStages}=await load('civilization/placement-stage');
+const {requireNewAlphaBuilding}=await load('civilization/alpha-building-scope');
+const {BLOCK}=await load('voxel');
+const {biome130Block,isBiome130BlockId}=await load('biome130-registry');
+const {isCandidateGeologyMaterial}=await load('living-underworld/protected-entrance-envelope');
+const raw=readFileSync(pairFile),native=readFileSync(reportFile),report=JSON.parse(native);
+const {placement,paving}=JSON.parse(raw),scope=villagePlacementStageScope(placement);
+assert(consecutiveVillageRoadStages(placement,paving,scope));
+const placed=openVillagePlacementStage(placement,scope).stage,stage=openVillagePlacementStage(paving,scope).stage;
+const [plot]=stage.plots,{seed,generator}=scope;
+eq(placed.plots,[plot]);eq(stage.plots,[plot]);
+requireNewAlphaBuilding(plot);
+const blue=readFileSync(original),blueprint=JSON.parse(blue);
+const {canonicalId,sourceVersion,origin,turns}=plot;
+assert.equal(sha(blue),sourceVersion);assert.equal(seal(blueprint),sourceVersion);
+eq([blueprint.id,blueprint.size,blueprint.type,turns],[canonicalId,'medium','barracks',0]);
+assert(smallBarracksSource(canonicalId,sourceVersion,blueprint.biome));
+const contract=JSON.parse(readFileSync(resolve(original,'..','contract.json')));eq(contract,originalModulePlacement(blueprint,sourceVersion,blueprint.biome));
+const [row]=report.results.filter(r=>r.canonicalId===canonicalId&&r.sourceVersion===sourceVersion),accepted=row.accepted,approach=accepted.publicApproachCourse;
+eq([row.state,row.role,accepted.origin,accepted.turns,accepted.stageSha256,accepted.pavedStageSha256],['native-placement','barracks-guard',origin,turns,sha(placement),sha(paving)]);
+eq([approach.scope,approach.plot,approach.contractSha256,approach.placementSha256,approach.companionPavingSha256,approach.mountedImageSha256],[scope,plot,seal(contract),sha(placement),sha(paving),seal(placed.staged)]);
+eq([report.seed,report.site.id,report.generator,report.site.classification,report.site.biome],[seed,scope.site,generator,'village',blueprint.biome]);
+// Per-box graph adapted from the preserved medium-guard mounted checks. Every box is kept.
+const solid=[[0,0,0,1,1,1]], eps=1e-8;
+const shapes=new Map(),adjacencies=new Map();
+const structural=['foundation','floor','wall','room-bulkhead','roof','source-bearing-roof-mass','regional-eave-pier','roof-watch-spur'];
+function shape(p){
+  const key=JSON.stringify([p.asset,p.numericId,p.orientation,p.variant]);
+  if(!shapes.has(key)){
+    const cube=['builtin:stone','builtin:wood','builtin:dirt'].includes(p.asset);
+    const a=cube?{visibleBoxes:solid,collisionBoxes:solid,orientation:0,variant:null}:resolveHearthCell(p);
+    for(const boxes of [a.visibleBoxes,a.collisionBoxes])assert.ok(boxes.length&&boxes.every(b=>
+      b.length===6&&b.every(n=>Number.isFinite(n)&&n>=0&&n<=1)&&[0,1,2].every(i=>b[i+3]>b[i])),key);
+    const visible=a.visibleBoxes;
+    shapes.set(key,{key,collision:a.collisionBoxes,visible,raw:a.visibleBoxes,
+      identity:JSON.stringify([p.asset,a.orientation,a.variant])});
+  }
+  return shapes.get(key);
+}
+function boxLinks(a,b,axis,type){
+  const id=[type,axis,a.key,b.key].join('|');
+  if(adjacencies.has(id))return adjacencies.get(id);
+  const result=[];
+  for(const [i,u] of a[type].entries())for(const [j,v] of b[type].entries()){
+    if(axis===-1&&j<=i)continue;
+    let overlap=0;
+    for(let d=0;d<3;d++){
+      const shift=Number(d===axis);
+      const span=Math.min(u[d+3],v[d+3]+shift)-Math.max(u[d],v[d]+shift);
+      if(span < -eps){overlap=-1;break;}
+      if(span>eps)overlap++;
+    }
+    if(overlap>=2)result.push([i,j]);
+  }
+  adjacencies.set(id,result);
+  return result;
+}
+function graph(cells,type){
+  const parent=[0],pieces=new Map(),contacts=[0,0,0];
+  function root(i){while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i}
+  function union(a,b){a=root(a);b=root(b);parent[Math.max(a,b)]=Math.min(a,b);}
+  for(const [key,cell] of cells){
+    const ids=cell.physical[type].map(()=>parent.push(parent.length)-1);
+    if(cell.role==='foundation'){
+      assert.equal(cell.at[1],0);assert.equal(cell.asset,'builtin:stone');
+      for(const id of ids)union(0,id);
+    }
+    pieces.set(key,{...cell,ids,side:false,under:false});
+  }
+  // Count every face once. The undirected graph includes both directions on all axes.
+  for(const p of pieces.values())for(const axis of [-1,0,1,2]){
+    const q=pieces.get(p.at.map((n,i)=>n+Number(axis===i)).join());
+    if(!q)continue;
+    const links=boxLinks(p.physical,q.physical,axis,type);
+    if(!links.length)continue;
+    for(const [i,j] of links)union(p.ids[i],q.ids[j]);
+    if(axis===-1)continue;
+    contacts[axis]++;
+    if(axis===1)q.under=true;
+    else p.side=q.side=true;
+  }
+  const byRole={},badRoots=new Set();
+  let detached=0,total=0,detachedBoxes=0,structuralBoxes=0;
+  for(const role of [...structural,'equipment-store']){
+    const group=[...pieces.values()].filter(p=>p.role===role);
+    if(!group.length)continue;
+    const loose=group.filter(p=>p.ids.every(i=>root(i)!==0));
+    const partial=group.filter(p=>p.ids.some(i=>root(i)!==0)&&p.ids.some(i=>root(i)===0));
+    const failed=[...loose,...partial],lost=failed.flatMap(p=>p.ids.map(root).filter(Boolean));
+    if(role!=='equipment-store'){
+      for(const id of lost)badRoots.add(id);
+      detached+=failed.length;total+=group.length;detachedBoxes+=lost.length;structuralBoxes+=group.reduce((n,p)=>n+p.ids.length,0);
+    }
+    byRole[role]={cells:group.length,noPathToFoundation:loose.length,partiallyDetached:partial.length,
+      withSideContact:group.filter(p=>p.side).length,withLowerContact:group.filter(p=>p.under).length,
+      detachedComponents:new Set(lost).size,...(failed.length&&{exampleLocal:failed[0].at})};
+  }
+  return {structuralCells:total,structuralBoxes,detachedBoxes,detachedStructuralCells:detached,detachedStructuralComponents:badRoots.size,
+    contactsXYZ:contacts,byRole};
+}
+function actualLayers(stage,source){
+  const {staged,plots:[{origin}]}=stage;
+  const document=name=>JSON.parse(staged[name][0]);
+  const base=new Map(document('base').edits.map(([x,y,z,id])=>[[x,y,z].join(),id]));
+  const records=new Map();
+  const add=p=>{assert(!records.has(p.at.join()));records.set(p.at.join(),p)};
+  const m=staged.constructionFence?{state:decodeManual14ExpandedDocument(staged.manual14[0],scope)}:document('manual14');
+  for(const p of m.entries??m.state.pages.flatMap(page=>page.changes.map(change=>change.row)))add(p);
+  for(const p of document('pack3').entries)add(p);
+  for(const [x,y,z,asset,orientation,variant] of document('pack5').entries)add({at:[x,y,z],asset,orientation,variant});
+  for(const [x,y,z,numericId,state] of document('pack2')?.cells??[]){
+    const asset=source.get([x,y,z].map((n,i)=>n-origin[i]).join())?.asset;
+    if(!asset)continue;
+    assert.equal(state.id,numericId);assert.equal(resolveHearthCell({asset,orientation:state.rotation}).numericId,numericId);
+    add({at:[x,y,z],asset,orientation:state.rotation,numericId});
+  }
+  const cells=new Map();let uneditedFoundation=0;
+  for(const [key,{at,asset,role}] of source){
+    const world=at.map((n,i)=>n+origin[i]).join();
+    let p=records.get(world);
+    if(asset==='builtin:stone'){
+      assert.equal(role,'foundation');assert(!p);
+      if(base.has(world))assert.equal(base.get(world),BLOCK.STONE);
+      else uneditedFoundation++;
+      p={asset};
+    }
+    assert.equal(p?.asset,asset,'Survey stage mismatch at '+world);
+    cells.set(key,{at,asset,role,physical:shape(p)});
+  }
+  return {cells,uneditedFoundation};
+}
+function geometry(b,version){
+  const source=new Map(),corrected=new Map();
+  for(const {role,cells} of b.modules)for(const [x,y,z,asset] of cells){
+    const at=[x,y,z];assert(!source.has(at.join()));
+    assert(structural.includes(role)||role==='equipment-store');
+    source.set(at.join(),{at,role,asset});
+  }
+  const raw=JSON.stringify(b);
+  for(const p of originalModuleStaticPlacements(b,version)){
+    const key=p.at.join(),cell=source.get(key);
+    assert(cell&&!corrected.has(key),'Changed source coordinates '+key);
+    assert.equal(p.originalAsset??p.asset,cell.asset);assert.equal(p.role??cell.role,cell.role,'Changed source role '+key);
+    corrected.set(key,{at:cell.at,role:cell.role,asset:p.asset,physical:shape(p)});
+  }
+  assert.equal(JSON.stringify(b),raw);assert.equal(corrected.size,source.size);
+  return {source,corrected};
+}
+
+const {source,corrected}=geometry(blueprint,sourceVersion);
+const a=actualLayers(placed,corrected),b=actualLayers(stage,corrected);
+for(const [k,p] of corrected){
+ for(const f of [a,b])assert.equal(f.cells.get(k).physical.identity,p.physical.identity,'Owner mismatch '+k);
+}
+const structuralOnly=new Map([...b.cells].filter(([,p])=>p.role!=='equipment-store'));
+const mapping={'foundation':'foundation','floor':'floor','wall':'wall','room-bulkhead':'wall','roof':'roof','source-bearing-roof-mass':'roof','regional-eave-pier':'column','roof-watch-spur':'roof'};
+const voxels=[];
+for(const {at:[x,y,z],role,asset,physical} of structuralOnly.values()){
+ const [,orientation,physicalVariant]=JSON.parse(physical.identity),kind=mapping[role];assert(kind);
+ voxels.push({x,y,z,material:asset==='builtin:stone'?'live:stone':asset,kind,orientation,physicalVariant});
+}
+const projection={id:canonicalId,voxels};
+const roof=inspectAuthoredRoofContact(projection,seal(projection));
+assert.equal(roof.state,'verified',JSON.stringify([roof.reason,roof.unsupported?.slice(0,1),roof.unresolved?.slice(0,1)]));
+eq([roof.unresolvedStructuralCells,roof.unsupportedRoofCells],[0,0]);
+const groups={};
+for(const type of ['collision','visible']){
+ const g=graph(structuralOnly,type),full=graph(b.cells,type);
+ eq([g.detachedStructuralCells,g.detachedBoxes,full.detachedStructuralCells,full.detachedBoxes],[0,0,0,0]);
+ const equipment=full.byRole['equipment-store'];
+ eq([equipment.cells,equipment.noPathToFoundation,equipment.partiallyDetached],[12,0,0]);
+ groups[type]={...g,equipmentIncludingAttachments:equipment};
+}
+const equipment=[];
+for(const c of b.cells.values()){
+ const [x,y,z]=c.at;
+ if(c.role==='floor'||(y===2&&['room-bulkhead','wall','equipment-store'].includes(c.role))||['regional-eave-pier','roof-watch-spur'].includes(c.role)){
+  const below=b.cells.get([x,y-1,z].join());
+  for(const type of ['collision','visible'])assert(below&&boxLinks(below.physical,c.physical,1,type).length,'No lower contact '+c.role+' '+c.at);
+ }
+ if(c.role==='equipment-store'){
+  const connections=[];
+  for(const [dx,dy,dz] of [[1,0,0],[-1,0,0],[0,-1,0],[0,1,0],[0,0,-1],[0,0,1]]){
+   const delta=[dx,dy,dz],other=structuralOnly.get([x+dx,y+dy,z+dz].join());if(!other)continue;
+   const axis=delta.findIndex(Boolean),[lower,upper]=delta[axis]===1?[c,other]:[other,c];
+   if(['collision','visible'].every(t=>boxLinks(lower.physical,upper.physical,axis,t).length))connections.push({at:other.at,role:other.role,asset:other.asset});
+  }
+  assert(connections.length>0,'Missing equipment attachment '+c.at);
+  equipment.push({at:c.at,asset:c.asset,connections});
+ }
+}
+const gateMs=Math.round(performance.now()-started);
+const summary={type:'#694 original barracks static physical preflight',canonicalId,sourceVersion,scope,plot,contractSha256:seal(contract),nativePairSha256:sha(raw),nativeReportSha256:sha(native),placementSha256:sha(placement),pavingSha256:sha(paving),placedCells:a.cells.size,pavedCells:b.cells.size,uneditedFoundationCells:b.uneditedFoundation,structuralWithoutEquipment:structuralOnly.size,stockProjectedRoof:roof,groups,equipment,gateMs,terrainChecked:false,live:false,admitted:false,reserved:false};
+if(flag==='--world'){
+ const {draftVillagePlacementStorage,readVillagePlacementSave}=await load('civilization/placement-save-repair');
+ const {openManual14ConstructionWorldStorage}=await load('civilization/manual14-construction-world-storage');
+ const {openManual14ExpandedStore}=await load('builder-assets/manual14-expanded-store');
+ const {resolveOriginalManual14Construction}=await load('civilization/manual14-expanded-world');
+ const {openM2World,planM2WorldChoice}=await load('manual-biomes/m2-runtime-bridge');
+ const {inspectPlacedBarracksGuard}=await load('civilization/original-barracks-guard');
+ const bank=draftVillagePlacementStorage(seed,stage.staged);
+ let storage=bank,expandedManual14Store;
+ if(stage.staged.constructionFence){
+   const catalog={get:id=>id===canonicalId?{canonicalId,sourceVersion,placement:contract,settlements:['village']}:null,
+      loadBlueprint:(id,q)=>id===canonicalId&&q.version===sourceVersion&&q.settlement==='village'?blueprint:null};
+   expandedManual14Store=await openManual14ExpandedStore(bank,{seed,generator,resolveSource:s=>resolveOriginalManual14Construction(catalog,s),hasWriteAuthority:()=>false});
+   assert.equal(expandedManual14Store.state,'current');
+   storage=openManual14ConstructionWorldStorage(bank,{seed,generator,constructionFence:stage.staged.constructionFence[0],manual14:stage.staged.manual14});
+ }
+ const opened=openM2World(storage,planM2WorldChoice(String(seed))),world=opened.world;
+ assert.equal(opened.source,'primary');mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true,expandedManual14Store});
+ eq([world.seed,world.base.generationProfile.generator],[seed,generator]);
+ const support=[],types={};
+ for(const p of b.cells.values())if(p.role==='foundation'){
+  const [x,y,z]=p.at.map((n,i)=>n+origin[i]);
+  assert.equal(world.get(x,y,z),BLOCK.STONE);
+  const below=world.get(x,y-1,z),bb=isBiome130BlockId(below)?biome130Block(below):null;
+  const cube=bb?bb.solid&&bb.boxes.some(v=>v.every((n,i)=>solid[0][i]===n)):[BLOCK.GRASS,BLOCK.DIRT,BLOCK.STONE,BLOCK.ORE,BLOCK.DEEPSTONE].includes(below);
+  assert(cube&&(isCandidateGeologyMaterial(below)||[BLOCK.ORE,262,263,264].includes(below)),'Unexpected ground material '+below+' at '+[x,y-1,z]);
+  support.push([x,y-1,z,below]);types[below]=(types[below]??0)+1;
+ }
+ assert.equal(support.length,roof.foundationCells);
+ const roads=stage.road.map(r=>r.at);assert(hasBarracksPaving(world,roads.map(r=>r.join())));
+ const {course}=inspectPlacedBarracksGuard(world,blueprint,plot);
+ if(scope.site!=='civ:surface-v1:9337112:1:4')summary.camera=await (await import("./camera.mjs")).inspect({world,plot,scope,origin,blueprint,course,contract,use,load,originalModuleStaticPlacements,seal,pairFile,sha,native});
+ eq(readVillagePlacementSave(bank,seed,{includePack3:true,includeConstructionFence:!!stage.staged.constructionFence}),stage.staged);
+ Object.assign(summary,{terrainChecked:true,ground:{footings:support.length,types,fullCubeContacts:support.length,supportSha256:seal(support),support},roads,guardCourse:course,saveUnchanged:true});
+}
+console.log(JSON.stringify({...summary,elapsedMs:Math.round(performance.now()-started)}));

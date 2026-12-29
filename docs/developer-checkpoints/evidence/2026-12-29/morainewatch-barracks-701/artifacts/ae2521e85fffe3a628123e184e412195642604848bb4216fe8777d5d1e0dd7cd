@@ -1,0 +1,386 @@
+{
+  "head": "dcd20355ae03f8788b8acdeb9746cea20028cee4",
+  "registryHead": "3cc8806012db03ef830022acf990c5e27b339970",
+  "registryCount": 693,
+  "currentApproved": 694,
+  "approvalSha256": "89e639a47618ac7470810187aec92db9f8640234fa7044a744e71a02ecc9e3e7",
+  "latestCatalogEntry": "r1:greenhouse:mountain:large:003",
+  "latestWriterPath": "docs/developer-checkpoints/evidence/2026-12-29/cragroot-greenhouse-694/owner-writer-receipts.json",
+  "latestWriterSha256": "4d88fcaac37df5f920555850c32c71657566311672af04a23e875a8ce5ac4339",
+  "newestPairsAlreadyInSnapshot": [
+    "027fd56b29f517d23af085da7ef50ff191c8bd5fca7070aa41ce9ec00999b1a5",
+    "9b145c4a7b75ccac904a9de5d3826871d518ac9039b22e04895b2195065be333"
+  ],
+  "queueRevision": 1455,
+  "snapshotSha256": "e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75",
+  "archiveSha256": "2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18",
+  "id": "r3:barracks:snow:medium:2",
+  "version": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+  "contractSha256": "cfe47f9b11804b1b8bc47d49f02d5484682c4971ec1f5b758a16d3874ec7461d",
+  "ownerReferences": 0,
+  "liveAuthorized": false,
+  "reserved": false,
+  "admitted": false,
+  "purpose": "Offline custody and native reservation request. Requires fresh Root ownership check and explicit GO.",
+  "latestLocalOwnerPinsOnly": true,
+  "newLiveSessions": 0,
+  "newWorkdays": 0,
+  "newSaves": 0,
+  "newVisualEvidence": 0,
+  "sourceTitle": "Morainewatch Split-Helix Snow Barracks with Twin Open Ice Courts",
+  "role": "barracks-guard",
+  "fixture": {
+    "id": "main-guard-door",
+    "facing": "south",
+    "x": 30,
+    "y": 2,
+    "z": 66,
+    "width": 2,
+    "height": 3,
+    "entrances": [
+      {
+        "at": [
+          1135,
+          10,
+          3514
+        ],
+        "facing": "south",
+        "road": true
+      }
+    ],
+    "pavers": 3,
+    "doorSteps": 65,
+    "pairedStoneSlabs": 722,
+    "pack5Finish": [
+      "pack5:079 chalk-lime-oak-backed east"
+    ]
+  },
+  "historicalArchive": {
+    "name": "Morainewatch-691.zip",
+    "sha256": "7a2b127088f0e1a59d0b4b9b0c6067f93a28b9d321fd3c804c4a223d09a81473",
+    "exactFiles": 73
+  },
+  "custodySha256": "b77f40a9cf47428735ab9eaa6efe87290714dfd8724c3e666bb46335cbf3741d",
+  "columnsSha256": "86db3b2b2ce1c296df7e14d8bcce11a68e5233963f0848289def639e10207ca1",
+  "commonReceiverPatchSha256": "ad67846370865c3f60401cc7782194c1eaf99a2b7de96cc436d67951decab7c9",
+  "sites": [
+    {
+      "label": "A",
+      "seed": 9337112,
+      "site": "civ:surface-v1:9337112:1:4",
+      "region": [
+        1,
+        4
+      ],
+      "plot": {
+        "canonicalId": "r3:barracks:snow:medium:2",
+        "sourceVersion": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+        "origin": [
+          1105,
+          8,
+          3448
+        ],
+        "turns": 0
+      },
+      "pairSha256": "29bcc03e662edd057a7d7a8851f8ff49251b34fbd0d52d1ea647f533a4809aa8",
+      "nativeSha256": "68bd20088002dccad8057911a27a31550ef9dbdfd38f7ada2696cb8debde5de6",
+      "contractSha256": "cfe47f9b11804b1b8bc47d49f02d5484682c4971ec1f5b758a16d3874ec7461d",
+      "placementSha256": "6fccd6e52f94754ff032ce9c427a2119bf4c97e285794e50a587b5f1b1804513",
+      "pavingSha256": "9b4d13a2ebafddc57ae34daa831c2652db37f1ed723c2a4635a629673089a043",
+      "coverage": {
+        "columns": {
+          "footprint": 4221,
+          "structure": 3026,
+          "road": 5,
+          "paved": 3,
+          "terrainPlacement": 4321,
+          "terrainAndEdits": 4324,
+          "terrainPaving": 4324,
+          "approach": 7,
+          "guard": 56,
+          "observer": 2,
+          "visual": 4
+        },
+        "total": 4592,
+        "orderedXzListSha256": "6e90209b33b8bd1a87bb624a7d3c30bdcde1799ae7796ce30a63d73c3e02992b",
+        "occupied": 0
+      },
+      "road": [
+        [
+          1135,
+          8,
+          3519
+        ],
+        [
+          1134,
+          8,
+          3519
+        ],
+        [
+          1133,
+          8,
+          3519
+        ],
+        [
+          1132,
+          8,
+          3519
+        ],
+        [
+          1131,
+          8,
+          3519
+        ]
+      ],
+      "pavers": [
+        [
+          1134,
+          7,
+          3519
+        ],
+        [
+          1133,
+          7,
+          3519
+        ],
+        [
+          1132,
+          7,
+          3519
+        ]
+      ],
+      "ownerCount": 23,
+      "uncovered": [],
+      "physicalContactSha256": "8fa0a650e2ef20be53de1786fb53570dc2c54fb0c1a2df742206880d6ccabb49",
+      "review": {
+        "queueRevision": 1455,
+        "snapshotSha256": "e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75",
+        "archiveSha256": "2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18",
+        "geometrySha256": "1a19d1a63dbc4f315b268d541d374494c8ecf90117156ef8781f8854817500bb",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "paths": {
+        "source": "A/proof/original-source.json",
+        "contract": "A/proof/contract.json",
+        "pair": "A/proof/native-pair.json",
+        "native": "A/proof/native-report.json",
+        "physical": "A/contact.json"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "generator": "mythwrought-world-ascension-v120",
+      "nativeMilliseconds": 40765,
+      "interiorTwoWayCourses": 13,
+      "guardRouteCells": 56,
+      "publicApproachSamples": 8,
+      "proposedSeats": 4,
+      "requiresSustainedWitness": true,
+      "contact": {
+        "cells": 16088,
+        "rootedStructure": 16076,
+        "equipment": 12,
+        "fullCubeFootings": 3026,
+        "rootedRoof": 6363,
+        "detachedBoxes": {
+          "visible": 0,
+          "collision": 0
+        }
+      },
+      "historicalInstalledOnly": true,
+      "historicalWorker": {
+        "id": "civ:surface-v1:9337112:1:4:barracks:guard",
+        "muster": "main-muster",
+        "room": "frostline-guard-duty-crown",
+        "courseCells": 56,
+        "duties": [
+          "report-to-post",
+          "on-duty"
+        ],
+        "workdaySha256": "26a788c0faa3a05eae6a051b9a2ebeaa692a46b9724c78dcc4b5cd2bf7cdbb00"
+      },
+      "retainedWorkday": {
+        "guardId": "civ:surface-v1:9337112:1:4:barracks:guard",
+        "station": [
+          1147.4066605391733,
+          9.5,
+          3492.4999999999995
+        ],
+        "originalSha256": "26a788c0faa3a05eae6a051b9a2ebeaa692a46b9724c78dcc4b5cd2bf7cdbb00",
+        "retainedSha256": "bda082f15949a87d9a236bb62b60075cba6b0ab8a59e7adb0e87a7d08d71eff3",
+        "dutyPreservedExceptTimer": true,
+        "saveColdByteEquality": true,
+        "originalCustodyPassed": true,
+        "retainedWarmExtraAutoRestore": true,
+        "retainedColdAutoRestore": false
+      },
+      "closedProfiles": [
+        {
+          "stage": "#557",
+          "historySha256": "bb117015ce717221d0d96d61619adc30b3a486700deef3f3e37fd703bbed6148",
+          "daySha256": "26a788c0faa3a05eae6a051b9a2ebeaa692a46b9724c78dcc4b5cd2bf7cdbb00",
+          "byteCount": 316,
+          "wait": 0.05277777777777776,
+          "originalStorageUnchanged": true
+        },
+        {
+          "stage": "#691",
+          "historySha256": "78cf0413049777d5d71d34fefcb0e57b7a671e2e948e283fb5913fae2fb44feb",
+          "daySha256": "bda082f15949a87d9a236bb62b60075cba6b0ab8a59e7adb0e87a7d08d71eff3",
+          "byteCount": 315,
+          "wait": 0.1027777777777778,
+          "originalStorageUnchanged": true
+        }
+      ],
+      "canonicalPlayerHealth": [
+        100,
+        100
+      ],
+      "historicalReportSha256": "c7c86903fbc149d0c8c7a7745e9d95a89d97cc5c50ff9dfe1431cc7ef978d190",
+      "historicalManifestSha256": "f676f33a6a4545863e42f8f4559b152bbaacf978e7160b5060ba62ab7f4d7177",
+      "historicalColdAuditSha256": "7a9f1e2cff7ca4f50598a8664f0d056b30b3241aba959d89d70ad89eb65a426e",
+      "historicalGuardTraceSha256": "cc0a930eb3662b0c23d4dd6d78e4f91f853cd01a7e080806870abde2b5200f10",
+      "priorExteriorReviewSha256": "d5bd07c3617626c3db141a6346fd6602d76a2fa13c46e83ad0474cc4fadc56b5",
+      "requires": "Only a future visual supplement on exact retained profile after authorization."
+    },
+    {
+      "label": "B",
+      "seed": 1417612859,
+      "site": "civ:surface-v1:1417612859:-5:0",
+      "region": [
+        -5,
+        0
+      ],
+      "plot": {
+        "canonicalId": "r3:barracks:snow:medium:2",
+        "sourceVersion": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+        "origin": [
+          -3542,
+          10,
+          320
+        ],
+        "turns": 0
+      },
+      "pairSha256": "104433970cf7a2fc508bd1848892f96a92ac1446a86783213a74bba455064114",
+      "nativeSha256": "9913cc317c2851b2b0d7b5855ab72f7044e5a6f180fa777d09a36c0bbadcd1f4",
+      "contractSha256": "cfe47f9b11804b1b8bc47d49f02d5484682c4971ec1f5b758a16d3874ec7461d",
+      "placementSha256": "4e9508cb24ede2393e197d8abcc38b4a1100cc86c24d96b73dd764a598611f47",
+      "pavingSha256": "c800c4bf7fb7e96b1cf7275f2eb0bbaf423bfcd0361a29d3c2add779f1616d87",
+      "coverage": {
+        "columns": {
+          "footprint": 4221,
+          "structure": 3026,
+          "road": 5,
+          "paved": 3,
+          "terrainPlacement": 4270,
+          "terrainAndEdits": 4273,
+          "terrainPaving": 4273,
+          "approach": 7,
+          "guard": 56,
+          "observer": 2,
+          "visual": 4
+        },
+        "total": 4625,
+        "orderedXzListSha256": "ae4b0a9d3fd550f6d3077cac7e6451ded338d89d441ff2d467c2ac0b46c5739a",
+        "occupied": 0
+      },
+      "road": [
+        [
+          -3512,
+          10,
+          391
+        ],
+        [
+          -3513,
+          10,
+          391
+        ],
+        [
+          -3514,
+          10,
+          391
+        ],
+        [
+          -3515,
+          10,
+          391
+        ],
+        [
+          -3516,
+          10,
+          391
+        ]
+      ],
+      "pavers": [
+        [
+          -3513,
+          9,
+          391
+        ],
+        [
+          -3514,
+          9,
+          391
+        ],
+        [
+          -3515,
+          9,
+          391
+        ]
+      ],
+      "ownerCount": 41,
+      "uncovered": [],
+      "physicalContactSha256": "9b387c77cafb41f15d9be269b353516b3a125b4a62b39089792d2e8a57ab98d3",
+      "review": {
+        "queueRevision": 1455,
+        "snapshotSha256": "e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75",
+        "archiveSha256": "2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18",
+        "geometrySha256": "27a9c82787e0e350e4bed70be0fb207067b95bf6b79ee4c3447601297db60d88",
+        "state": "pending-root-reservation",
+        "advanced": false,
+        "conflicts": [],
+        "unresolved": [],
+        "existing": [],
+        "hints": [],
+        "grantsPlacementAuthority": false
+      },
+      "paths": {
+        "source": "B/original-source.json",
+        "contract": "B/contract.json",
+        "pair": "B/native-pair.json",
+        "native": "B/native-report.json",
+        "physical": "B/contact.json"
+      },
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "generator": "mythwrought-world-ascension-v120",
+      "nativeMilliseconds": 62423,
+      "interiorTwoWayCourses": 13,
+      "guardRouteCells": 56,
+      "publicApproachSamples": 8,
+      "proposedSeats": 4,
+      "requiresSustainedWitness": true,
+      "contact": {
+        "cells": 16088,
+        "rootedStructure": 16076,
+        "equipment": 12,
+        "fullCubeFootings": 3026,
+        "rootedRoof": 6363,
+        "detachedBoxes": {
+          "visible": 0,
+          "collision": 0
+        }
+      },
+      "historicalInstalledOnly": false,
+      "installed": false,
+      "cameraProposalSha256": "0e51b71699191977ebbbe2f986acad1e7b789bd800f4ab2089a175ed05b9316b",
+      "independencePreflightSha256": "3c5b94f2f63d1750799360ff18c8d7282ddf467e134fdf3979e5f974ad934c30",
+      "requires": "Full future installed guard, approach, health, Settings Save, stopped-origin cold and sustained visual work after authorization."
+    }
+  ]
+}

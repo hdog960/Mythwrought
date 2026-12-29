@@ -1,0 +1,425 @@
+// Usage: node verify.mjs PATCHED_CHECKOUT BARRACKS_EVIDENCE_DIR...
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync, existsSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {gunzipSync} from 'node:zlib';
+const [checkout,...args]=process.argv.slice(2);
+assert(checkout&&args.length,'Pass CHECKOUT EVIDENCE_DIR...');
+const root=resolve(checkout);
+const get=p=>import(pathToFileURL(resolve(root,p)));
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const json=value=>JSON.stringify(value,null,2)+'\n';
+const {deriveGuardPost,createGuardRoutine,createGuardDutyCheck}=await get('src/civilization/barracks-guard-post.mjs');
+const {originalModuleStaticPlacements}=await get('src/civilization/settlement-materializer.mjs');
+const {smallBarracksSource}=await get('src/civilization/small-barracks-sources.mjs');
+const {resolveManualFivePackAsset}=await get('src/builder-assets/manual-five-pack.mjs');
+const {checkColdCustody}=await get('tests/helpers/civ-prestige-cold-custody.mjs');
+const {consecutiveVillageRoadStages}=await get('src/civilization/placement-stage.mjs');
+const {verifyCompanionPins}=await get('tools/civilization/read-tracked-pool-receipt.mjs');
+const {projectVerifiedPool}=await get('tools/civilization/verified-pool-projection.mjs');
+const {saveFingerprint}=await get('src/persistence.mjs');
+const {FIXED_STEP}=await get('src/mobs/engine.mjs');
+const {requireNewAlphaBuilding}=await get('src/civilization/alpha-building-scope.mjs');
+const {openVillagePlacementStage,villagePlacementStageScope}=await get('src/civilization/placement-stage.mjs');
+const {describeProceduralSettlement}=await get('src/civilization/settlement-identity.mjs');
+const {VILLAGE_ROAD_PAVING_ID}=await get('src/civilization/village-road.mjs');
+const {pins}=await get('assets/civilization/ordinary-desert-production/catalog-pins.mjs');
+const approvalBytes=gunzipSync(readFileSync(resolve(root,'assets/civilization/ordinary-desert-production/production-approvals.json.gz')));
+assert.equal(sha(approvalBytes),pins.expectedApprovalSha256);
+const {admissions}=JSON.parse(approvalBytes);
+const alphaSha=sha(readFileSync(resolve(root,'assets/civilization/alpha-1515-scope.mjs')));
+// Read-only review of four archived jobs, preserving the #556 and #557 checks.
+// The exact historical manifest cannot use the combined receiver hash.
+const evidence=readFileSync(new URL('./deps.json',import.meta.url));
+assert.equal(sha(evidence),'4e41e58e6157b9076c5d01b30fddf942ff216a7bf8c7bb242fea46141e406d8e');
+const {base,results:historical}=JSON.parse(evidence);
+const specs={
+  "r3:barracks:desert:medium:1": {
+    "v": "4daeb001d32edc89e94e785525efb87956ec4b69e17181a3a2cfeaf990550301",
+    "door": {
+      "id": "main-guard-door",
+      "facing": "south",
+      "x": 29,
+      "y": 2,
+      "z": 58,
+      "width": 2,
+      "height": 3
+    },
+    "count": 15864,
+    "structural": 15852,
+    "room": "sunward-command-balcony",
+    "steps": 45,
+    "changed": 3693,
+    "assets": {
+      "roof/pack3:023/pack2:013": 1346,
+      "source-bearing-roof-mass/pack3:023/pack2:013": 2267,
+      "roof-watch-spur/pack2:015/pack2:022": 48,
+      "regional-eave-pier/pack2:015/pack2:022": 32
+    },
+    "slabs": 655
+  },
+  "r3:barracks:snow:medium:1": {
+    "v": "81c02fe97bbaea745de56e05a986a2c26efbb45688369c60a7761dbb9ac22e5d",
+    "door": {
+      "id": "main-guard-door",
+      "facing": "south",
+      "x": 27,
+      "y": 2,
+      "z": 60,
+      "width": 2,
+      "height": 3
+    },
+    "count": 14272,
+    "structural": 14260,
+    "room": "windward-command-platform",
+    "steps": 54,
+    "changed": 3043,
+    "assets": {
+      "roof/pack3:023/pack2:013": 1154,
+      "source-bearing-roof-mass/pack3:023/pack2:013": 1825,
+      "roof-watch-spur/pack2:015/pack2:022": 44,
+      "regional-eave-pier/pack2:015/pack2:022": 20
+    },
+    "slabs": 672
+  },
+  "r3:barracks:snow:medium:2": {
+    "v": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+    "door": {
+      "id": "main-guard-door",
+      "facing": "south",
+      "x": 30,
+      "y": 2,
+      "z": 66,
+      "width": 2,
+      "height": 3
+    },
+    "count": 16088,
+    "structural": 16076,
+    "room": "frostline-guard-duty-crown",
+    "steps": 56,
+    "changed": 3376,
+    "assets": {
+      "roof/pack3:023/pack2:013": 1298,
+      "source-bearing-roof-mass/pack3:023/pack2:013": 2019,
+      "roof-watch-spur/pack2:015/pack2:022": 36,
+      "regional-eave-pier/pack2:015/pack2:022": 23
+    },
+    "slabs": 722
+  },
+  "r3:barracks:temperate:medium:2": {
+    "v": "afc3cfd1b6b48832f70e7672d09db71c916995d4ff07bb58ce469d42abd7afb6",
+    "door": {
+      "id": "main-guard-door",
+      "facing": "south",
+      "x": 34,
+      "y": 2,
+      "z": 68,
+      "width": 2,
+      "height": 3
+    },
+    "count": 17573,
+    "structural": 17561,
+    "room": "watch-captain-office",
+    "steps": 56,
+    "changed": 4320,
+    "assets": {
+      "roof/pack3:023/pack2:013": 1629,
+      "source-bearing-roof-mass/pack3:023/pack2:013": 2624,
+      "roof-watch-spur/pack2:015/pack2:022": 44,
+      "regional-eave-pier/pack2:015/pack2:022": 23
+    },
+    "slabs": 821
+  }
+};
+const extras={
+  "r3:barracks:desert:medium:1": {
+    "checked.json": "f1e151547b842644be09515806a0ac44700e132ce1cff9f43ce205380dc2d8ae",
+    "barracks-installed-setup.json": "d72902248d96d11483e2410198c2d043f30173f48efd4918e8bb4cf46c37a3ac",
+    "review.json": "144135fa32052371dc52dd75e956feabc8c3a775a67df03674cc71422c253fb5",
+    "paved-door.json": "9a86b0a4e2497956e0452e9a10a31193f0d5d015879b383046e0a9431aec4f6e"
+  },
+  "r3:barracks:snow:medium:1": {
+    "checked.json": "109d7a2314fdb842f8cf966393c3d9eccd43c40f2dd64b17d31cf67985a39828",
+    "barracks-installed-setup.json": "971bd54194fda4ad1166aa167af76d4da5a636e623e005ba92ab2f779461f041",
+    "review.json": "094f203dcc0b618560dda16d55fdc52835f9cca13c40491ec97cfe35ea99ae47",
+    "paved-door.json": "5c5b3ec159b90022dfe7f6e44c2d725977100a64c34927681855d0c3f6a86a4d"
+  },
+  "r3:barracks:snow:medium:2": {
+    "checked.json": "efcbe40e43169aca881593b68390666766874e8b3111fae0a072fe5b0b7d9805",
+    "barracks-installed-setup.json": "632d62991875defd8e00833e73f19fe8e886c9355643fdfeb2f13c46a3948501",
+    "review.json": "0520db4b6ca36dd40855fab32af7720a017afafb3da7242a8659dc1d0d3c6568",
+    "paved-door.json": "f3947abd8fc56269bb0ee0bc12f06f1d75df10ac8727e64e64d344059befe6fb"
+  },
+  "r3:barracks:temperate:medium:2": {
+    "checked.json": "e84928abeb9f7770999895744f152d06853040d7d4678773f1290f85a4af4f34",
+    "barracks-installed-setup.json": "b196cc7cd5240c251d62490cea2c85720ed4520a367d00e2995c77d604f8ea49",
+    "review.json": "d10ff150b9e8593aabb5adb75ab7eec9b085f6c7c70bdb727024c450dd8e15c7",
+    "paved-door.json": "5a8a69b4b6ebb129a57d0986867faef5654088ec128bb6db9b6e6a87b3e53f0e"
+  }
+};
+const {originalModulePlacement}=await get('src/civilization/original-module-placement-contract.mjs');
+const {resolveHearthCell}=await get('src/civilization/hearth-materializer.mjs');
+const {BLOCK}=await get('src/voxel.mjs');
+const results=[];
+for(const dir of args.map(p=>resolve(p))){
+  const read=f=>readFileSync(resolve(dir,f));
+  const report=read('actual-job-report.json'),pair=read('native-pair.json'),manifest=read('private-manifest.json'),
+    native=read('native-report.json'),original=read('original-source.json'),runner=read('actual-runner.mjs');
+  const r=JSON.parse(report),{placement,paving}=JSON.parse(pair),m=JSON.parse(manifest),n=JSON.parse(native),blueprint=JSON.parse(original);
+  const reportSha256=sha(report),nativePairSha256=sha(pair),manifestSha256=sha(manifest);
+  const scope=villagePlacementStageScope(placement),stage=openVillagePlacementStage(paving,scope).stage;
+  assert.equal(stage.plots.length,1);
+  const [plot]=stage.plots, {canonicalId:id,sourceVersion:version,origin,turns}=plot;
+  const biome=id.split(':')[2],role='barracks-guard',classification='village';
+  requireNewAlphaBuilding(plot);
+  const archive=historical.find(x=>x.id===id&&x.version===version);
+  assert(archive?.allEqual&&archive.verifiedArchivedDutyAndRestored);
+  const receiptBytes=read('job-ready-receipt.json');
+  assert.equal(sha(receiptBytes),archive.hashes.receipt);
+  const receipt=JSON.parse(receiptBytes);
+  assert(verifyCompanionPins(receipt,read));
+  assert.deepEqual([reportSha256,nativePairSha256,manifestSha256,sha(native),sha(original)],
+    ['report','pair','manifest','native','source'].map(k=>archive.hashes[k]));
+  for (const [file,pin] of Object.entries(extras[id]))assert.equal(sha(read(file)),pin,file);
+  for (const [file,dep] of Object.entries(archive.matrix)){
+    assert.equal(sha(readFileSync(resolve(root,file))),dep.now,'Current dependency '+file);
+    if(dep.pinned)assert.equal(m.assets['./'+file],dep.installed,'Historical dependency '+file);
+  }
+  const receiver=archive.matrix['src/civilization/small-barracks-sources.mjs'];
+  assert(receiver.pinned&&!receiver.same&&receiver.installed!==receiver.now);
+  assert.equal(sha(read('contract.json')),archive.contractSha256);
+  assert.deepEqual(JSON.parse(read('contract.json')),originalModulePlacement(blueprint,version,biome));
+  assert.deepEqual([sha(original),blueprint.id,blueprint.biome,blueprint.type],[version,id,biome,'barracks']);
+  const admitted=admissions.some(a=>a.canonicalId===id||a.sourceVersion===version);
+  assert(!admitted,'Already cataloged, refusing duplicate '+id);
+  assert(!results.some(x=>x.receipt.id===id||x.receipt.version===version),'Duplicate original');
+  const settlement=describeProceduralSettlement({id:scope.site,biome,classification});
+  assert(settlement);
+  assert.deepEqual([n.builderHead,n.saveUnchanged,n.productionQualified,n.site.id,n.site.biome,n.site.classification,n.generator,n.seed],
+    [pins.expectedBuilderHead,true,false,scope.site,biome,classification,scope.generator,scope.seed]);
+  const rows=n.results.filter(x=>x.canonicalId===id&&x.sourceVersion===version&&x.role===role&&x.state==='native-placement');
+  assert.equal(rows.length,1);
+  const {accepted}=rows[0],placementSha256=sha(placement),pavingSha256=sha(paving);
+  assert.deepEqual([accepted.origin,accepted.turns,accepted.stageSha256,accepted.pavedStageSha256],[origin,turns,placementSha256,pavingSha256]);
+  assert.deepEqual(accepted.mountedEntrances,blueprint.openings.map(({x,y,z,facing})=>({at:[x+origin[0],y+origin[1],z+origin[2]],facing,road:true})));
+  assert.equal(accepted.mountedEntrances.length,1);
+  const approach=accepted.publicApproachCourse,paved=JSON.parse(read('paved-door.json'));
+  assert.deepEqual([approach.scope,approach.plot,approach.placementSha256,approach.companionPavingSha256,approach.mountedImageSha256],
+    [scope,plot,placementSha256,pavingSha256,sha(JSON.stringify(openVillagePlacementStage(placement,scope).stage.staged))]);
+  assert.deepEqual([paved.id,paved.version,paved.scope,paved.manifestSha256,paved.nativePairSha256,paved.nativeReportSha256,
+    paved.mountedSource,paved.opening,paved.pavedCells,paved.missingPaverRejected],
+    [id,version,scope,manifestSha256,nativePairSha256,sha(native),'primary',blueprint.openings[0],stage.road.length,true]);
+  assert.deepEqual(paved.combined.slice(stage.road.length),approach.winner.course);
+  assert.deepEqual(paved.combined.slice(0,stage.road.length).map(c=>[c.x,c.z]),stage.road.toReversed().map(({at})=>[at[0],at[2]]));
+  for(const trip of [approach.winner,paved]){
+    for(const run of [trip.forward,trip.reverse]){
+      assert(run.ok&&run.frames>0&&run.reason===null&&run.reached===(trip.course??trip.combined).length);
+    }
+  }
+  const {courses}=accepted.interiors;
+  assert(courses.length>0&&courses.some(c=>c.from===blueprint.navigation.entry));
+  assert(courses.every(c=>c.movementTicks.length===2&&c.movementTicks.every(t=>Number.isInteger(t)&&t>0)));
+  assert.equal(m.version,r.version);
+  assert.equal(r.manifest,manifestSha256);
+  assert.equal(m.assets['./assets/civilization/alpha-1515-scope.mjs'],alphaSha);
+  for(const path of ['services/'+version+'.json.gz','catalog-pins.mjs','production-approvals.json.gz','catalog.json.gz'])
+    assert.match(m.assets['./assets/civilization/ordinary-desert-production/'+path],/^[0-9a-f]{64}$/);
+  assert(smallBarracksSource(id,version,biome));
+  assert.equal(sha(read('original-source.json.gz')),m.assets['./assets/civilization/ordinary-desert-production/services/'+version+'.json.gz']);
+  assert.deepEqual(gunzipSync(read('original-source.json.gz')),original);
+  assert(consecutiveVillageRoadStages(placement,paving,scope));
+  assert.deepEqual([r.ok,r.installedCandidateQA,r.errors,r.scope,r.plot,r.pin,r.placementSha256,r.pavingSha256],
+    [true,true,[],scope,plot,nativePairSha256,placementSha256,pavingSha256]);
+  assert.equal(r.officialBase,archive.archivedBase);
+  const separate=archive.archivedBase==='c8032ca6add73046f377030b515ffb90ceac3133';
+  assert.equal(Object.hasOwn(r,'coldDay'),separate);
+  assert.equal(existsSync(resolve(dir,'cold-workday.bin')),separate);
+  if(separate){
+    assert.equal(r.coldDay,r.day);
+    assert.deepEqual(read('cold-workday.bin'),Buffer.from(r.coldDay));
+  }else{
+    assert.equal(r.officialBase,'c628f577e8e8c7e968a119c633c38c3eef0c38ab');
+    assert.equal(sha(runner),receipt.runnerSha256);
+    assert(runner.includes('assert.equal(await day(),report.day);'));
+  }
+  assert.deepEqual([r.originClosed,r.coldBytesBeforeObserver],['ECONNREFUSED',true]);
+  checkColdCustody(r.custody,JSON.parse(read('cold-audit.json')));
+  const verifiedSave=r.steps.find(s=>s.phase==='normal Settings Save verified');
+  assert(verifiedSave&&verifiedSave.ms<r.steps.find(s=>s.phase==='cold reopened exact barracks and native workday bytes').ms);
+  assert.deepEqual(r.saved,r.cold);
+  assert(stage.road.length>0);
+  for(const sample of [r.held,r.saved,r.cold]){
+    assert.deepEqual(sample.receipts,{placementSha256,pavedStageSha256:pavingSha256,plots:[plot]});
+    assert.deepEqual(sample.road,stage.road.map(()=>VILLAGE_ROAD_PAVING_ID));
+    for(const k of Object.keys(stage.staged).filter(k=>k!=='base'))
+      assert.equal(sample.owners[k],sha(JSON.stringify(stage.staged[k])),k);
+  }
+  const post=deriveGuardPost(blueprint),guardId=scope.site+':barracks:guard';
+  const mounts=originalModuleStaticPlacements(blueprint,version);
+  assert.deepEqual(mounts.map(({at,asset,originalAsset})=>[...at,originalAsset??asset]),blueprint.modules.flatMap(m=>m.cells).map(c=>c.slice(0,4)));
+  const index=new Map(mounts.map(c=>[c.at.join(),c]));
+  const playerAt=([x,y,z])=>{
+    const floor=index.get([Math.floor(x),y-1,Math.floor(z)].join());
+    assert(['pack1:007','pack2:013'].includes(floor.asset)&&!floor.variant);
+    return [origin[0]+x,origin[1]+y-(floor.asset==='pack1:007'?.5:0),origin[2]+z];
+  };
+  const routine=createGuardRoutine(post,{playerAt},{guardId,placementDigest:placementSha256});
+  const {course,station}=routine;
+  const [door]=blueprint.openings;
+  assert.deepEqual([door.id,door.width,door.height,door.facing],['main-guard-door',2,3,'south']);
+  assert([r.entry,r.guardObserver].every(p=>p.onGround&&!p.creative&&p.seed===scope.seed));
+  assert(Math.hypot(r.entry.x-origin[0]-door.x-.5,r.entry.z-origin[2]-door.z+.5,r.entry.feet-course[0][1])<.12);
+  const delta=(a,b)=>Math.hypot(...a.map((v,j)=>v-b[j]));
+  const dayRecord=bytes=>{
+    const {payload,checksum}=JSON.parse(bytes);
+    assert.equal(saveFingerprint(payload),checksum);
+    const day=JSON.parse(payload);
+    assert.deepEqual([day.version,day.id,day.placement],[1,guardId,placementSha256]);
+    return day.movement;
+  };
+  const w=r.nativeApproach,walking=dayRecord(w.workday),saved=dayRecord(r.day);
+  assert.deepEqual([w.scope,w.plot,w.pair,w.placementSha256,w.pavingSha256,w.guardId,w.source,w.ordinaryLocationVerified,w.gameplaySaveUnchanged],
+    [scope,plot,nativePairSha256,placementSha256,pavingSha256,guardId,'primary',true,true]);
+  assert.deepEqual([w.workdaySha256,w.course,w.fixedStep,w.steps,w.checkpoint],[sha(w.workday),course,FIXED_STEP,w.trace.length,w.trace.length]);
+  assert.deepEqual(w.columns,['tick','intent','state','grounded','x','feet','z','duty']);
+  for(const [i,[tick,intent,state,grounded,x,y,z,duty]] of w.trace.entries()){
+    assert(tick===i+1&&grounded&&['idle','active','dormant'].includes(state)&&[x,y,z].every(Number.isFinite));
+    assert.equal(intent,'report-to-post');
+    assert.equal(duty,false);
+    const prev=i?w.trace[i-1].slice(4,7):course[0];
+    assert(delta([x,y,z],prev)<.18,'Discontinuous approach');
+  }
+  assert(course.slice(0,-2).every(p=>w.trace.some(t=>delta(p,t.slice(4,7))<.18)),'Skipped approach cells');
+  assert.deepEqual(walking.position,w.trace.at(-1).slice(4,7));
+  assert(walking.shift===0&&walking.wait===0&&delta(walking.position,station)<1.85&&delta(walking.position,station)>1);
+  assert.notEqual(w.workday,r.day);
+  assert.deepEqual(read('workday.bin'),Buffer.from(r.day));
+  assert.deepEqual(read('approach.bin'),Buffer.from(w.workday));
+  assert.equal(sha(read('private-manifest.json')),JSON.parse(read('barracks-installed-setup.json')).manifest);
+  const geometry=JSON.parse(read('native-geometry.json'));
+  assert.deepEqual([geometry.owner,geometry.version,geometry.origin,geometry.site,geometry.placementSha256,geometry.pavingSha256],
+    [id,version,origin,scope.site,placementSha256,pavingSha256]);
+  assert.equal(sha(read('contract.json')),approach.contractSha256);
+  assert.deepEqual(JSON.parse(read('guard-trace.json')),r.trace);
+  assert(r.trace.length>0&&r.trace.every(x=>x.worker.id===guardId&&x.worker.actor.grounded));
+  assert(r.trace.some(x=>x.worker.intent==='on-duty'));
+  const setup=JSON.parse(read('barracks-installed-setup.json')).cases[0];
+  assert.deepEqual([setup.pair,setup.guardRoute,setup.door],[nativePairSha256,course,door]);
+  const ids=mounts.map(c=>c.asset.startsWith('builtin:')?BLOCK[c.asset.split(':')[1].toUpperCase()]:resolveHearthCell(c).numericId);
+  assert.equal(sha(JSON.stringify(ids)),r.occupied.actualIdsSha256);
+  for(const [key,value] of Object.entries({mounts,ids,course,post,station,door:blueprint.openings,road:stage.road,plots:stage.plots}))
+    assert.equal(sha(JSON.stringify(value)),archive.commonSha256[key],key);
+  assert.equal(r.travel.actor.id,r.duty.actor.id);
+  assert(['report-to-post','on-duty'].includes(r.travel.intent));
+  assert(delta(r.travel.actor.position,station)<=1.85);
+  for(const obs of [r.travel,r.duty,r.restored]){
+    assert.deepEqual([obs.id,obs.registrationRevision,obs.placementRevision,obs.restored,obs.actor.grounded],[guardId,1,1,true,true]);
+  }
+  const onDuty=guard=>createGuardDutyCheck({guardId,registrationRevision:1,routine,readCitizen:id=>guard.id===id?guard:null})();
+  for(const obs of [r.duty,r.restored]){
+    assert(onDuty(obs));
+    assert(!onDuty({...obs,actor:{...obs.actor,grounded:false}}));
+    assert(!onDuty({...obs,intent:'muster'}));
+  }
+  assert.deepEqual([saved.shift,saved.waypoint,saved.position],[0,course.length-2,r.duty.actor.position]);
+  assert.deepEqual(saved.position,r.restored.actor.position);
+  const images={};
+  for(const [label,key] of Object.entries({'approach':'travelImage','staffed':'dutyImage','settings':'saveImage',
+    'offline-duty':'offlineImage','open-door':'doorImage','barracks-exterior':'visual'})){
+    const name=label+'.png',digest=sha(read(name));
+    assert.equal(digest,r[key].pngSha256);
+    images[name]=digest;
+  }
+  // Test the mounted collision and render graphs, including lateral contacts.
+  const owner=JSON.parse(read('ownership.json'));
+  assert.deepEqual([owner.id,owner.version,owner.nativePairSha256,owner.nativeReportSha256,owner.origin,owner.actualGuardCourse],
+    [id,version,nativePairSha256,sha(native),origin,course]);
+  const spec=specs[id];
+  assert(spec&&spec.v===plot.sourceVersion&&plot.turns===0);
+  assert.deepEqual([door,post.postRoom,post.course.length],[spec.door,spec.room,spec.steps]);
+  assert.equal(mounts.filter(c=>c.variant==='paired-stone-slab').length,spec.slabs);
+  const specCovered=Object.entries(spec.assets).filter(([k])=>k.endsWith('/pack2:013')).reduce((n,[,v])=>n+v,0);
+  assert.equal(owner.paved,spec.count);assert.equal(owner.placed,spec.count);
+  for(const type of ['collision','visible','raw']){
+    const g=owner.groups[type];
+    assert(g.structuralCells===spec.structural&&g.detachedStructuralCells===0&&g.detachedBoxes===0);
+  }
+  const changed=mounts.filter(c=>c.originalAsset);
+  const covered=changed.filter(c=>c.asset==='pack2:013');
+  const posts=changed.filter(c=>c.asset==='pack2:022');
+  assert(posts.length===spec.changed-specCovered&&posts.every(c=>c.originalAsset==='pack2:015')&&covered.length+posts.length===changed.length);
+  assert.equal(covered.length,owner.coveredSeats);
+  assert(covered.length===specCovered && covered.every(c=>c.asset==='pack2:013'&&/^pack3:02[35]$/.test(c.originalAsset)));
+  assert.deepEqual(r.occupied,r.coldOccupied);
+  assert(r.occupied.ok && r.occupied.count===owner.placed && r.occupied.changed===changed.length);
+  const {qualifyVisualViews}=await get('tests/helpers/civ-prestige-visual-views.mjs');
+  const rawPlan=read('observer-plan.json'), plan=JSON.parse(rawPlan);
+  assert.equal(r.planSha256,sha(rawPlan));assert.deepEqual(plan.plot,plot);
+  assert.deepEqual(plan.rows.map(c=>[c.at,c.asset]),mounts.map(c=>[c.at.map((v,i)=>v+origin[i]),c.asset]));
+  const review=JSON.parse(read('review.json'));
+  const views=r.views.filter(v=>review[v.file]).map(v=>{
+    assert.equal(v.imageSha256,sha(read(v.file)));
+    assert.equal(review[v.file].imageSha256,v.imageSha256);
+    images[v.file]=v.imageSha256;
+    return {...v,review:review[v.file]};
+  });
+  const visual=qualifyVisualViews(plan.rows,views,{coverageMode:'complete-union'});
+  assert.deepEqual(visual.owners,plan.owners);
+  assert(visual.ok && visual.uncovered.length===0 && visual.owners.length===plan.owners.length && plan.owners.length>0,JSON.stringify(visual.uncovered));
+  const visualFile=json({coverageMode:'complete-union',visual,views,planSha256:r.planSha256});
+  const visualUnionProofSha256=sha(read('visual-union-proof.json'));
+  assert.equal(visualUnionProofSha256,archive.hashes.visual);
+  assert.equal(sha(visualFile),visualUnionProofSha256);
+  assert.deepEqual(r.owners,plan.owners);
+  for(const view of r.views)assert.equal(sha(read(view.file)),view.imageSha256);
+  const fixture={...door,entrances:accepted.mountedEntrances,pavers:stage.road.length,doorSteps:post.doorSteps,
+    pairedStoneSlabs:mounts.filter(c=>c.variant==='paired-stone-slab').length,
+    pack5Finish:[...new Set(mounts.filter(c=>c.asset.startsWith('pack5:')).map(c=>[c.asset,c.variant,c.orientation].join(' ')))]};
+  const expectedFields={schema:'mythwrought.business-defense-job-ready.v1',id,version,title:blueprint.architecture.kind,role,
+    scope:{...scope,region:scope.site.split(':').slice(-2).map(Number),biome,classification,name:settlement.name,origin,turns},
+    worker:{id:guardId,muster:post.musterSpace,room:post.postRoom,courseCells:course.length,duties:['report-to-post','on-duty'],workdaySha256:sha(r.day)},
+    fixture,job:'A stock guard walked from muster to the authored duty room. Settings Save retained the post and the workday. The same guard returned on duty after cold launch with the origin stopped.',
+    verifiedFunctional:true,ordinarySitesVerified:1,catalogSitesRequired:2,admitted:false,cataloged:false,agent:'Business Defense & Public Institutions',
+    liveOwnerReview:'pending-root',reservation:false,
+    exteriorReviewPending:false,visualUnionProofSha256,ownershipSha256:sha(read('ownership.json')),
+    sourceHead:r.officialBase,builderHead:n.builderHead,builderTree:n.builderTree,alphaScopeSha256:alphaSha,reportSha256,nativePairSha256,manifestSha256,
+    nativeReportSha256:sha(native),nativeGeometrySha256:sha(read('native-geometry.json')),contractSha256:sha(read('contract.json')),
+    guardTraceSha256:sha(read('guard-trace.json')),coldAuditSha256:sha(read('cold-audit.json')),coldBytesBeforeObserver:r.coldBytesBeforeObserver,
+    runnerSha256:sha(runner),warmup:{sourceSha256:sha(read('warmup.mjs')),method:w.method,steps:w.steps,dt:w.fixedStep,
+    workdaySha256:w.workdaySha256,traceVerified:true},placementSha256,pavingSha256,stage:m.version,screenshots:images};
+  assert.deepEqual(receipt,expectedFields);
+  for(const path of ['actual-job-report.json','native-pair.json','private-manifest.json','visual-union-proof.json'])
+    assert.equal(verifyCompanionPins(receipt,name=>name===path?Buffer.from('changed'):read(name)),false);
+  const receiptPath=JSON.parse(read('checked.json')).localProjection.entry.evidence.receiptPath;
+  assert.equal(receiptPath,'docs/developer-checkpoints/evidence/2026-12-26/business-defense-institutions-'+(separate?'557':'556')+'/'+id.split(':').slice(2).join('-')+'/job-ready-receipt.json');
+  const candidate={id,version,stage:'job-ready',eligibility:'job-verified',verifiedReady:true,
+    evidence:{sourceSeal:version,jobReportSha256:reportSha256,nativePairSha256,manifestSha256,receiptPath}};
+  const checked={source:id,version,worker:guardId,sourceHead:r.officialBase,site:scope.site,receiptSha256:sha(receiptBytes),
+    reportSha256,nativePairSha256,manifestSha256,visualUnionProofSha256,placementSha256,pavingSha256,receiver,
+    duty:r.duty.intent,restored:r.restored.intent,workdaySha256:sha(r.day),traceTicks:w.trace.length,installedSamples:r.trace.length,
+    installedCells:ids.length,owners:visual.owners.length,uncovered:visual.uncovered.length,screenshots:Object.keys(images).length,
+    actualSettingsSave:verifiedSave,coldOrigin:r.originClosed,coldResponses:r.custody.launches[1].responses.length,
+    coldDay:separate?'separate cold-workday.bin and report.coldDay equal saved bytes':'pinned runner asserted equality, no separate coldDay field'};
+  results.push({dir,checked,receipt,candidate,receiptPath});
+}
+// Feed only this local batch to the repository's strict projection with the actual canonical exclusions.
+// This does not measure, replace, or edit the shared queue.
+const entries=results.map(x=>x.candidate);
+const queue={revision:'private-one-site-check',registry:{approvedCount:admissions.length,alphaTarget:1515},
+  rows:entries,eligibilityPool:{workingJobCandidates:entries,workerFreeCandidates:[]}};
+const projected=projectVerifiedPool(queue,admissions,path=>results.find(r=>r.receiptPath===path)?.receipt);
+assert.equal(projected.count,entries.length);
+{
+  assert.equal(projectVerifiedPool(queue,admissions,path=>({...results.find(r=>r.receiptPath===path)?.receipt,manifestSha256:'0'.repeat(64)})).count,0);
+  for(const {dir,receipt,checked,candidate} of results){
+    const entry=projected.entries.find(e=>e.id===receipt.id);
+    assert.deepEqual(entry.evidence,candidate.evidence);
+    assert.equal(entry.lane,'dispatchable');
+    checked.localProjection=entry.lane;
+  }
+}
+console.log(json({mode:'Archive and current receiver check only. No replay, new approval or queue operation.',
+  base,currentApprovalSha256:pins.expectedApprovalSha256,held:projected.placementHeldCount,canonicalCount:admissions.length,
+  localVerifiedCount:projected.count,sources:results.map(x=>x.checked)}));

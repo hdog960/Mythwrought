@@ -1,0 +1,175 @@
+// Node 24. Reopen each paved pair with stock M2 in the exact installed candidate directory.
+// Usage from workspace root: node cam691/preflight.mjs INSTALL NATIVE_REPORT NATIVE_PAIR OUTPUT [expanded]
+// Read-only pair and exact source. Camera predictions do not certify any live frame.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const [out,report,file]=process.argv.slice(2,5).map(p=>resolve(p));
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const get=(rel,dir)=>import(pathToFileURL(resolve(dir,rel)));
+const source=path=>get('src/'+path+'.mjs',out);
+const {openOrdinaryDesertProduction}=await source('civilization/ordinary-desert-production');
+const {draftVillagePlacementStorage}=await source('civilization/placement-save-repair');
+const {openManual14ConstructionWorldStorage}=await source('civilization/manual14-construction-world-storage');
+const {openManual14ExpandedStore}=await source('builder-assets/manual14-expanded-store');
+const {resolveOriginalManual14Construction}=await source('civilization/manual14-expanded-world');
+const {openM2World,planM2WorldChoice}=await source('manual-biomes/m2-runtime-bridge');
+const {mountSettlementConstruction}=await source('civilization/settlement-materializer');
+const {inspectPlacedBarracksGuard}=await source('civilization/original-barracks-guard');
+
+
+const {catalog:active}=await openOrdinaryDesertProduction({assets:new URL('http://localhost/assets/civilization/'),fetcher:async url=>new Response(await readFile(resolve(out,new URL(url).pathname.slice(1))))});
+
+const {openVillagePlacementStage,villagePlacementStageScope,consecutiveVillageRoadStages}=await source('civilization/placement-stage');
+const {pavedRoadPosition}=await source('civilization/village-road');
+const {traverseRetainedDescent}=await source('living-underworld/retained-switchback-descent-route');
+const {hasBarracksPaving}=await source('civilization/small-barracks-sources');
+const raw=await readFile(file),{placement,paving}=JSON.parse(raw),scope=villagePlacementStageScope(placement);
+const {seed,generator}=scope;
+const {stage}=openVillagePlacementStage(paving,scope),[plot]=stage.plots;
+assert(consecutiveVillageRoadStages(placement,paving,scope));
+const data=await readFile(report),native=JSON.parse(data);
+const approach=native.results[0].accepted.publicApproachCourse;
+assert.deepEqual([approach.scope,approach.plot,approach.placementSha256,approach.companionPavingSha256,approach.mountedImageSha256],
+  [scope,plot,sha(placement),sha(paving),sha(JSON.stringify(openVillagePlacementStage(placement,scope).stage.staged))]);
+const manifest=await readFile(resolve(out,'nonblock-stage-assets.json'));
+const setup=JSON.parse(await readFile(resolve(out,'barracks-installed-setup.json')));
+assert.equal(sha(manifest),setup.manifest);
+const row=setup.cases.find(item=>item.pair===sha(raw));
+assert(row);
+const {canonicalId,sourceVersion}=plot;
+const blueprint=await active.loadBlueprint(canonicalId,{settlement:'village',version:sourceVersion});
+assert.equal(sha(JSON.stringify(blueprint)),sourceVersion);
+const bank=draftVillagePlacementStorage(seed,stage.staged);
+let storage=bank,expandedManual14Store;
+if(stage.staged.constructionFence){
+  expandedManual14Store=await openManual14ExpandedStore(bank,{seed,generator,resolveSource:source=>resolveOriginalManual14Construction(active,source),hasWriteAuthority:()=>false});
+  assert.equal(expandedManual14Store.state,'current');
+  storage=openManual14ConstructionWorldStorage(bank,{seed,generator,constructionFence:stage.staged.constructionFence[0],manual14:stage.staged.manual14});
+}
+const opened=openM2World(storage,planM2WorldChoice(String(seed)));
+assert.equal(opened.source,'primary');
+const {world}=opened;
+mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true,expandedManual14Store});
+const roads=stage.road.map(r=>r.at);
+assert(roads.every(c=>world.get(...c)===71));
+const {course:guardRoute}=inspectPlacedBarracksGuard(world,blueprint,plot);
+
+assert.deepEqual(guardRoute,row.guardRoute);
+const {originalModuleStaticPlacements}=await source('civilization/settlement-materializer');
+const {resolveHearthCell}=await source('civilization/hearth-materializer');
+const {BLOCK, collides}=await source('voxel');
+const {predictStockView,sourceOwnerKeys}=await get('tests/helpers/civ-prestige-visual-views.mjs',out);
+const {physicalRegionAt}=await source('world-height');
+const allCells=originalModuleStaticPlacements(blueprint,plot.sourceVersion);
+const [x,y,z]=plot.origin,[w,h,d]=row.dimensions;
+const roles=blueprint.modules.flatMap(m=>m.cells.map(()=>m.role));
+const rows=allCells.map((p,i)=>{
+ const at=p.at.map((v,i)=>v+plot.origin[i]);
+ const shape=p.asset.startsWith('builtin:')?null:resolveHearthCell(p);
+ const id=shape?shape.numericId:BLOCK[p.asset.split(':')[1].toUpperCase()];
+ const manual=shape?.sourcePack===1 || shape?.sourcePack===4;
+ return {at,id,role:roles[i],manual,...(shape?.sourcePack===5?{pack5:p.asset,variant:p.variant}:{}),...(p.originalAsset?{before:p.originalAsset}:{}),asset:p.asset};
+});
+const owners=sourceOwnerKeys(rows);
+import {stockCamera} from '../d691/tests/helpers/civ-prestige-visual-views.mjs';
+import {screenForegroundFacade,foregroundFacadeClear,foregroundStockAimTouchesSource} from '../d691/tools/civilization/prestige-foreground-clear-exterior.mjs';
+import {screenSourceSight,balancedShellSight} from '../d691/tools/civilization/material-balanced-shell-plan.mjs';
+import {fullSourceComposition,projectSourceEnvelopeBounds} from '../d691/tools/civilization/source-composition-screen.mjs';
+import fs from 'node:fs';
+const aspect=2.1167315175097277, dname=resolve(out,'..'), slug=dname.split('trial-').pop(), dest=process.argv[5]||'cam691/'+slug+'.json', sourceCells=new Set(rows.map(r=>r.at.join())),result=[],seen=new Set();
+const cx=x+w/2,cz=z+d/2;
+const expanded=process.argv[6]==='expanded', stats={};
+function count(why) {stats[why]=(stats[why]||0)+1;}
+function test(seat,target) {
+ const [i,j,k]=seat,v={seat,target},mid=seat.join();
+ if(seen.has(mid)||collides(world,i+.5,j+.01,k+.5)||!collides(world,i+.5,j-.04,k+.5))return;
+ seen.add(mid);
+ return check(seat,target);
+}
+function check(seat,target,foreground){
+ const [i,j,k]=seat,v={seat,target};
+ const {camera}=stockCamera(seat,target,aspect);
+ const compositionEnvelope=projectSourceEnvelopeBounds(rows,camera);
+ if(!fullSourceComposition(compositionEnvelope))return count("cropped");
+ foreground??=screenForegroundFacade(world,rows,v,aspect);
+ if(!foregroundFacadeClear(foreground))return count("foreground");
+ if(!foregroundStockAimTouchesSource(world,sourceCells,v,aspect)) return count("aim");
+ const sight=screenSourceSight(world,rows,v,aspect);
+ if(!balancedShellSight(sight)||!fullSourceComposition(sight))return count(sight.occupancy<.18?"tooSmall":"sight");
+ const p=predictStockView(world,rows,{seat,target,aspect}),countable=p.visible.filter(k=>!p.ineligible.includes(k));
+ if(!countable.length)return count("owner");
+ result.push({...v,angle:Math.atan2(i+.5-cx,k+.5-cz),aspect,sight,compositionEnvelope,face:foreground.face,clear:foreground.clear,visible:p.visible,ineligible:p.ineligible,countable,candidateOnly:true});return true;
+}
+function write(){
+ const ranks=v=>v.sight.ratio*3+v.sight.occupancy*1.5+v.sight.hits*.03+v.countable.length*.04+.02*v.seat[1];
+ result.sort((a,b)=>ranks(b)-ranks(a));
+ let others=result.slice(),ans=[];
+ while(others.length){
+ const n=others.findIndex(a=>ans.every(b=>Math.acos(Math.cos(a.angle-b.angle))>=Math.PI/3));
+ if(n===-1)break;
+ ans.push(...others.splice(n,1));
+ }
+ fs.writeFileSync(dest,JSON.stringify([...ans,...others],null,2));
+ console.log(slug,seen.size,result.length,stats,ans.map(v=>[v.seat,v.sight.ratio,v.sight.occupancy,v.countable.length]));
+}
+if(!expanded){
+for(const v of JSON.parse(fs.readFileSync(dname+'/roof-seat.json')).wide)test(v.seat,v.target);
+for(const extra of [24,28,21,33,26]){
+ for(let a=0;a<32;a++){
+  const u=Math.sin(a*Math.PI/16),v=Math.cos(a*Math.PI/16),r=Math.min(w/2/Math.abs(u),d/2/Math.abs(v))+extra;
+  const i=Math.floor(cx+r*u),k=Math.floor(cz+r*v);
+  for(let j=y+18;j>=y-10;j--)if(!collides(world,i+.5,j+.01,k+.5)&&collides(world,i+.5,j-.04,k+.5)){test([i,j,k],[cx,y+8,cz]);break;}
+ }
+ write();
+ if(result.length>=15)break;
+}
+}
+
+// Additional exterior candidates. Terrain is mounted exactly once for each source.
+// The foreground rays depend only on the camera eye and the exact source extent.
+// Recheck each passing view with its final aim before saving any candidate.
+if(expanded){
+ const lo=[0,1,2].map(i=>Math.min(...rows.map(v=>v.at[i])));
+ const hi=[0,1,2].map(i=>Math.max(...rows.map(v=>v.at[i]))+1);
+ const center=lo.map((v,i)=>(hi[i]+v)/2);
+ const trySeat=seat=>{
+   const [i,j,k]=seat,mid=seat.join();
+   if(seen.has(mid))return;
+   seen.add(mid);
+   const foreground=screenForegroundFacade(world,rows,{seat,target:center},aspect);
+   if(!foregroundFacadeClear(foreground))return count("foreground");
+   const aim=[center[0],lo[1]+.41*(hi[1]-lo[1]),center[2]];
+   if(check(seat,aim))return;
+   // If the centered aim crops one side, re-aim at the bisector of the actual
+   // horizontal cone, preserving the same exterior seat, FOV, and all checks.
+   const {camera}=stockCamera(seat,aim,aspect),eye=camera.eye;
+   const env=projectSourceEnvelopeBounds(rows,camera);
+   const [left,right]=env.bounds.slice(0,2).map(t=>Math.atan(t*aspect*camera.tan));
+   const theta=Math.atan2(aim[0]-eye[0],aim[2]-eye[2])-(left+right)/2;
+   const dist=Math.hypot(aim[0]-eye[0],aim[2]-eye[2]);
+   const ax=eye[0]+dist*Math.sin(theta),az=eye[2]+dist*Math.cos(theta);
+   for(const ratio of [.41,.50,.58,.35]){
+     const target=[ax,lo[1]+ratio*(hi[1]-lo[1]),az];
+     if(check(seat,target))return;
+   }
+   if(check(seat,[cx,y+8,cz]))return;
+   check(seat,[center[0],lo[1]+.35*(hi[1]-lo[1]),center[2]]);
+ };
+ for(const gap of [22,20,24,18,26,23,21,19,28,25,17,30]){
+   for(let a=0;a<128;a++){
+     const theta=a*Math.PI/64,u=Math.sin(theta),v=Math.cos(theta);
+     const r=Math.min((hi[0]-lo[0])/2/Math.abs(u),(hi[2]-lo[2])/2/Math.abs(v))+gap;
+     const i=Math.floor(center[0]+r*u),k=Math.floor(center[2]+r*v);
+     let floors=0;
+     for(let j=lo[1]+23;j>=lo[1]-10&&floors<3;j--){
+       if(collides(world,i+.5,j+.01,k+.5)||!collides(world,i+.5,j-.04,k+.5))continue;
+       trySeat([i,j,k]);floors++;
+     }
+   }
+   write();
+   if(result.length>=8&&result.some(a=>result.some(b=>Math.cos(a.angle-b.angle)<=.5)))break;
+ }
+}

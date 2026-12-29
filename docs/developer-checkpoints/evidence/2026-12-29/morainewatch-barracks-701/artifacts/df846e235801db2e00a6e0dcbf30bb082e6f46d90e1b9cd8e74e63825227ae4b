@@ -1,0 +1,30 @@
+# Morainewatch · offline intake for DOT
+
+**Hold for a signed GO.** Both exact sites require a fresh owner check against q1457 or later and a Root reservation. The latest available files are the two hash-pinned q1455 exports. No live launch, new shift, Save, capture, registration or publication took place during this preparation.
+
+`r3:barracks:snow:medium:2` · original Alpha SHA-256 `863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb`  
+Guard duty at main-muster, south-facing main-guard-door. No trade, price or route changes.
+
+| Site | Seed | Region | Origin | Road samples | Pavers | Distinct XZ columns | Predicted source owners |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| A | 9337112 | [1, 4] | [1105, 8, 3448] | 5 | 3 | 4592 | 23 |
+| B | 1417612859 | [-5, 0] | [-3542, 10, 320] | 5 | 3 | 4625 | 41 |
+
+A retains the complete 73-member historical #691 archive, including the source-exact #557 installed guard, Settings Save, stopped-origin readback and #691 health check. Current static custody also covers the two closed profiles. The serialized guard differs across profiles solely at `movement.wait`. The #557 value is 0.05277777777777776 (316 bytes) and #691 is 0.1027777777777778 (315 bytes). Each profile’s stopped-origin cold read matched its own Save bytes exactly. The guard, station, duty and all seven placement banks are unchanged. Both closed-profile hashes are in `receipt.json`. The second profile history contains a prior preview startup during the warm session. Both histories and all cold startup checks are listed in `custody.json` or the archived reports. Raw profiles stay private. The preserved views lack consecutive fully drawn frame records and capture brackets. Request only the missing visual evidence at A on the retained profile.
+
+B is a proposal at an independent ordinary snow village. Stock native generation took 62.423 seconds. The survey used seed 1417612859, region -5,0, center -3511,359, reach 45 and turn 0. The stock survey, placement, paved terrain, bidirectional movement and contact checks ran offline. The proposed camera set in `B/camera.json` is a static prediction. After approval, B needs a genuine installed guard shift, player health, normal Settings Save, an offline cold reopen with the origin stopped, and sustained exterior evidence. At both sites check the exact active source owners, at least four consecutive fully drawn fresh frames and the actual capture brackets. Nothing here qualifies either site as complete.
+
+`columns.json` carries both full candidate geometries, native roads, paving, terrain and structure edits, complete guard courses, public approaches, observer and proposed visual XZ columns. Each union is checked against the q1455 index including six reserved defense pairs. The two #694 greenhouse pairs are already in the snapshot. The scope of the owner check ends there. Both reviews remain pending Root reservations.
+
+## Repeat the offline checks
+
+Use Node 24 and an isolated checkout of `dcd20355ae03f8788b8acdeb9746cea20028cee4` with the included `barracks.patch` applied. CL and PAIR are the exact external q1455 claims and owner pair paths. G is this isolated game checkout. The stock Alpha source, contract, placement and paving bytes are included for both sites. The archived A instructions and older snapshots are historical.
+
+```sh
+sha256sum -c SHA256SUMS
+node verify-custody.mjs "$G" A "$CL" "$PAIR" > /tmp/moraine-public-custody.json
+node QA/reservation.mjs "$G" . "$CL" "$PAIR" > /tmp/moraine-columns.json
+cmp columns.json /tmp/moraine-columns.json
+```
+
+The public custody run omits private profile checks and returns an empty profile audit list. The `QA` shell traces record the private checkout paths used for generation. The static contact scripts can also be run from a disposable copy with a local `QA/owner.flags` copied from `QA/owner.flags.example` with updated absolute file locations. Those scripts create a new camera proposal beside the B pair. Preserve the originals.

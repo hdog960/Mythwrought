@@ -1,0 +1,24 @@
+Morainewatch Split-Helix Snow Barracks with Twin Open Ice Courts  |  Defense 09  |  #691 q1447
+
+r3:barracks:snow:medium:2
+863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb
+civ:surface-v1:9337112:1:4  Origin [1105, 8, 3448]  Turns 0
+
+DOT intake for one ordinary village. No owner reservation, second-site qualification, registry action or production approval. DOT must recheck the latest owners and queue. The two external q1447 exports are referenced by their supplied pins. This package contains the full native road, source, signed pair and original contract.
+
+The original installed report, guard movement trace, normal Settings Save, stopped-origin cold evidence and source-exact screenshots are unchanged under proof/. The retained job uses the existing barracks guard. There is no sale or restock action. The attached common patch restores four exact receivers and binds stock health for those four plus Glimmerroot. It grants no admission. Apply it once across the batch. Glimmerroot remains held.
+
+The private #691 shell served only sealed files on the copied trial's loopback origin. The stock qualification scope suppressed unrelated natural births. Both launches measured canonical player health 100. The guard was grounded at its original duty position. Guard HP is not inferred from the player. A new Settings Save recorded the duty timer. The comparison permits only that timer to advance from the archived shift. The current saved and cold workday bytes must match exactly. The server refused connections before the offline launch. Original profiles are excluded.
+
+The complete union uses 23 physical owner regions from the original reviewed views and two additional full-projection views. Only drawn eligible regions count. Any pending or missing selected region fails. Each wide shot is segmented by stock range. No single shot is claimed to draw all owners. See current/review.json and current/combined-review.json. The two current/supplement-*.png files each have one measured witness. There is no multi-frame PNG bracket for those shots.
+
+Read-only verification from this package with Node 24 and a detached #691 checkout. Keep the paired q1447 exports outside the package. The original paths in historical logs and automation inputs describe the private sessions.
+
+sha256sum -c SHA256SUMS
+git -C "$CHECKOUT" -c core.whitespace=cr-at-eol apply --check "$PWD/barracks.patch"
+git -C "$CHECKOUT" -c core.whitespace=cr-at-eol apply "$PWD/barracks.patch"
+node QA/verify.mjs "$CHECKOUT" proof
+node QA/check-current.mjs "$CHECKOUT" .
+node QA/verify-owner.mjs "$CHECKOUT" proof "$CLAIMS" "$PAIRS"
+
+Use the unchanged proof/job-ready-receipt.json and companion bytes for the historical job. The top-level receipt indexes the current checks. QA/deps.json binds historical and #691 dependencies. These tests do not open a browser, replay a workday or write a queue.

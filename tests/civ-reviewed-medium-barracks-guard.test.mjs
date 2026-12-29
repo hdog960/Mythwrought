@@ -4,18 +4,19 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {delimiter,join} from 'node:path';
 import {inspectMediumBarracksProof,verifyReviewedMediumBarracksGuard,
+  verifyMorainewatchReservation,verifyMorainewatchHistory,verifyMorainewatchVisual,verifyMorainewatchCopy,
   verifySandglassRoofSession,verifySandglassRoofCapture,
   verifyMediumBarracksShift,verifyMediumBarracksCapture,verifyMediumBarracksReopen} from '../tools/civilization/reviewed-medium-barracks-guard.mjs';
 
 const sha=b=>createHash('sha256').update(b).digest('hex');
-const id='r3:barracks:desert:medium:1';
+const id='r3:barracks:desert:medium:1',moraineId='r3:barracks:snow:medium:2';
 const unexpected=()=>assert.fail('Unexpected reads before validating scope');
 const seed=(seed,site)=>({scope:{seed,site}});
 const pair=[seed(1,'a'),seed(2,'b')];
 
 test('nonreserved identity stops before opening any archive',async()=>{
-  for(const canonicalId of ['r3:barracks:snow:medium:2','r3:barracks:desert:small:2','r3:gatehouse:temperate:medium:1']) {
-    await assert.rejects(inspectMediumBarracksProof({canonicalId,readFile:unexpected}),/Only the three/);
+  for(const canonicalId of ['r3:barracks:mountain:medium:2','r3:barracks:desert:small:2','r3:gatehouse:temperate:medium:1']) {
+    await assert.rejects(inspectMediumBarracksProof({canonicalId,readFile:unexpected}),/Only the exact/);
     await assert.rejects(verifyReviewedMediumBarracksGuard({entry:{canonicalId},sites:pair,readArtifact:unexpected}),/Unsupported/);
   }
 });
@@ -37,13 +38,32 @@ test('foreign reservation, missing bytes and JSON in place of raw custody fail c
 });
 
 // Additional integration tests take genuine evidence from external extracted
-// archives. No production writer, queue, localStorage, browser or network.
+// archives. No production writes, queue, localStorage, browser or network.
 // The owner-shaped fixtures below exist only in process memory. They have
 // no owner signature and are never persisted as acceptance or admission.
+test('no unreviewed Morainewatch row can bypass the typed stock owner gate',async()=>{
+  const {writeOriginalServiceProduction}=await import('../tools/civilization/write-original-service-production.mjs');
+  // No output path, catalog, packet or side-effect ports are supplied.
+  const entry={canonicalId:moraineId,role:'barracks-guard',
+    sourceVersion:'863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb'};
+  await assert.rejects(writeOriginalServiceProduction({entries:[entry]}),/Medium barracks requires the typed exact two-site/);
+});
+test('Morainewatch requires the exact Root GO before any retained profile',async()=>{
+  const paths=[];
+  await assert.rejects(inspectMediumBarracksProof({canonicalId:moraineId,readFile:name=>{
+    paths.push(name);
+    return Buffer.from('{"queueRevision":1455}');
+  }}),/Root-GO.json/);
+  assert.deepEqual(paths,['Root-GO.json']);
+  await assert.rejects(verifyReviewedMediumBarracksGuard({
+    entry:{canonicalId:moraineId},sites:pair.slice(1),readArtifact:unexpected
+  }),/Two different ordinary/);
+});
 const dirs=(process.env.MW_BARRACKS_Q1455??'').split(delimiter).filter(Boolean);
 const typed=(assertion,artifactSha256)=>({assertion,artifactSha256});
 const jsonBytes=x=>Buffer.from(JSON.stringify(x));
-for(const dir of dirs) test('independent q1455 archive '+dir,async t=>{
+if(process.env.MW_MORAINEWATCH)dirs.push(process.env.MW_MORAINEWATCH);
+for(const dir of dirs) test('independent barracks archive '+dir,async t=>{
   const store=new Map();
   const put=b=>{const p=sha(b);store.set(p,b);return p;};
   const readFileRaw=async path=>{
@@ -53,6 +73,7 @@ for(const dir of dirs) test('independent q1455 archive '+dir,async t=>{
   };
   const placement=JSON.parse(await readFileRaw('B/contract.json'));
   const {canonicalId,sourceVersion}=placement;
+  if(dir===process.env.MW_MORAINEWATCH)assert.equal(canonicalId,moraineId);
   const proof=await inspectMediumBarracksProof({canonicalId,readFile:readFileRaw});
   assert.equal(proof.admitted,false);
   assert.equal(proof.grantsPlacementAuthority,false);
@@ -136,6 +157,7 @@ for(const dir of dirs) test('independent q1455 archive '+dir,async t=>{
   });
   const plan=get('live/observer-plan.json'),view=original.views[0];
   const capture={rows:plan.rows,owners:plan.owners,spec:plan.planned[0],broad:true,
+    directSeed:canonicalId===moraineId?original.scope.seed:undefined,
     png:store.get(proof.basis.files['live/'+view.file])};
   verifyMediumBarracksCapture(view,capture);
   for(const [label,change] of [
@@ -257,15 +279,113 @@ for(const dir of dirs) test('independent q1455 archive '+dir,async t=>{
       await assert.rejects(verify(changed));
     });
   }
+  if(canonicalId===moraineId) {
+    const go=get('Root-GO.json'),columns=get('columns.json');
+    const retained=get('A/current/supplement.json'),history=get('A/proof/actual-job-report.json');
+    const custody=get('custody.json'),visual=get('visualA/visual.json'),camera=get('visualA/cameras.json');
+    assert.deepEqual(proof.sites.map(s=>s.images.length),[4,4]);
+    assert(proof.sites[0].images.every(im=>im.name.startsWith('visualA/')));
+    assert.deepEqual(proof.rolePins,['A/proof/actual-job-report.json','A/current/supplement.json',
+      'visualA/visual.json','live/actual-job-report.json'].map(k=>proof.basis.files[k]));
+    verifyMorainewatchReservation(go,columns);
+    for(const [label,change] of [
+      ['q1455 presented as current',g=>g.historicalExportsAreCurrent=true],
+      ['other intake',g=>g.catalog--],
+      ['replay authorization',g=>g.sites[0].mode='fresh-installed'],
+      ['foreign native pair',g=>g.sites[1].pairSha256=g.sites[0].pairSha256],
+      ['other source',g=>g.sites[0].plot.sourceVersion=sha('wrong')],
+      ['moved original',g=>g.sites[1].plot.origin[0]++],
+      ['paving changed',g=>g.sites[1].pavers.pop()],
+      ['changed A terrain',(_,c)=>c.sites[0].orderedXzList.pop()],
+      ['unreserved camera',(_,c)=>c.sites[1].visual[0].seat[0]++],
+      ['altered root exclusion',g=>g.sites[1].exclusionColumns--]
+    ])await t.test('Root #700 refuses '+label,()=>{
+      const g=structuredClone(go),c=structuredClone(columns);
+      change(g,c);
+      assert.throws(()=>verifyMorainewatchReservation(g,c));
+    });
+    verifyMorainewatchHistory(history,retained,custody);
+    for(const [label,change] of [
+      ['different #557 cold bytes',a=>a.coldDay+=' '],
+      ['other prior workday',(_,s)=>s.prebootDay=s.savedDay],
+      ['different #691 cold bytes',(_,s)=>s.cold.day+=' '],
+      ['substitute #691 bank',(_,s,c)=>c.audits[1].banks.base=sha('wrong')],
+      ['altered #557 custody',(_,s,c)=>c.audits[0].historySha256=sha('wrong')],
+      ['unrecorded warm restore',(_,s)=>s.startup.warm=['about:blank']],
+      ['automatically resumed cold',(_,s)=>s.startup.cold=s.startup.warm]
+    ])await t.test('preserved profiles refuse '+label,()=>{
+      const [a,s,c]=structuredClone([history,retained,custody]);
+      change(a,s,c);
+      assert.throws(()=>verifyMorainewatchHistory(a,s,c));
+    });
+    const context={original:history,saved:retained,custody,owner:go.sites[0]};
+    verifyMorainewatchVisual(visual,context);
+    for(const [label,change] of [
+      ['wrong reserved user input',v=>v.ownerReviewSha256=sha('prior')],
+      ['swapped site',v=>v.owner=go.sites[1]],
+      ['old workday replay',v=>v.workdayReplayed=true],
+      ['duty invoked',v=>v.guardInvoked=true],
+      ['new Settings Save',v=>v.saveInvoked=true],
+      ['altered archived input',v=>v.afterFingerprint=sha('changed')],
+      ['substituted profile',v=>v.copyFingerprint=sha('other')],
+      ['online document',v=>v.documents[0].fromServiceWorker=false],
+      ['running origin',v=>v.originClosed=false],
+      ['altered native cells',v=>v.afterCells.count--],
+      ['damaged before camera',v=>v.startHealth.damaged=true],
+      ['depleted final health',v=>v.endHealth.value--],
+      ['day changed',v=>v.afterDay=history.day],
+      ['lost owner',v=>v.covered.pop()],
+      ['historic PNG',v=>v.views[0].imageSha256=camera[0].historicPngSha256],
+      ['foreign target',v=>v.views[3].target[0]++]
+    ])await t.test('visual-only A refuses '+label,()=>{
+      const v=structuredClone(visual);
+      change(v);
+      assert.throws(()=>verifyMorainewatchVisual(v,context));
+    });
+    const profile=get('visualA/profile-check.json');
+    verifyMorainewatchCopy(profile,visual,custody);
+    for(const [label,change] of [
+      ['omitted implicit reload',x=>x.newVisits.shift()],
+      ['reload overlapped explicit visit',x=>x.historyDetails[0].durationUs+=x.gapUs+1],
+      ['ambiguous startup tab list',x=>x.playwrightListedRestoration=true],
+      ['different History',x=>x.sourceHistory.visits.pop()],
+      ['foreign URL',x=>x.newVisits[0][1]='about:blank'],
+      ['extra navigation',x=>x.copyHistory.visits.push(x.newVisits[1])]
+    ])await t.test('closed copy refuses '+label,()=>{
+      const changed=structuredClone(profile);
+      change(changed);
+      assert.throws(()=>verifyMorainewatchCopy(changed,visual,custody));
+    });
+    const aPlan=get('A/proof/observer-plan.json');
+    for(const i of [0,3])await t.test('A capture '+i+' refuses gaps and bracket losses',()=>{
+      const v=visual.views[i],args={rows:aPlan.rows,owners:aPlan.owners,spec:camera[i],broad:i<2,directSeed:history.scope.seed,
+        png:store.get(proof.basis.files['visualA/'+v.file])};
+      verifyMediumBarracksCapture(v,args);
+      for(const mutate of [
+        x=>x.samples[1].frame.frame++,
+        x=>x.samples[1].frame.pose.seed++,
+        x=>x.samples.pop(),
+        x=>x.samples[1].frame.drawn=[],
+        x=>x.before.witness.pending.push(x.countable[0]),
+        x=>x.after.witness.drawn=[],
+        x=>x.afterHealth.value--
+      ]){
+        const bad=structuredClone(v);
+        mutate(bad);
+        assert.throws(()=>verifyMediumBarracksCapture(bad,args));
+      }
+    });
+  }
   // Even a recomputed prefab reference cannot replace the byte-exact map.
   for(const [label,path,change] of [
-    ['prior owner review','q1455-review.json',x=>x.queueRevision--],
+    canonicalId===moraineId?['stale root','Root-GO.json',x=>x.catalog--]:
+      ['prior owner review','q1455-review.json',x=>x.queueRevision--],
     ['foreign native pair','B/native-pair.json',x=>x.placement=x.paving],
     ['incomplete route','columns.json',x=>x.sites[1].orderedXzList.pop()],
     ['detached structure','live/contact.json',x=>x.groups.visible.detachedBoxes++],
     ['alternate A save','A/current/cold-workday.bin',x=>x.checksum='00000000'],
     ['alternate B save','live/cold-workday.bin',x=>x.checksum='00000000'],
-    ['replayed A guard','A/visual/visual.json',x=>x.workdayReplayed=true],
+    ['replayed A guard',canonicalId===moraineId?'visualA/visual.json':'A/visual/visual.json',x=>x.workdayReplayed=true],
     ['actor swap','live/actual-job-report.json',x=>x.restored.id='other'],
     ['missed shift','live/actual-job-report.json',x=>x.duty.intent='muster'],
     ['interrupted trace','live/actual-job-report.json',x=>x.trace.at(-1).worker=null],
@@ -285,8 +405,15 @@ for(const dir of dirs) test('independent q1455 archive '+dir,async t=>{
       for(const key of ['gameplay','settingsSave','offlineRecovery'])changed.sites[1].evidence[key].artifactSha256=p;
     await assert.rejects(verify(changed),/Unreviewed artifact list/);
   });
+  if(canonicalId===moraineId)for(const path of ['review700/visualA/archived/History','review700/visualA/copy/History'])
+    await t.test('changed raw History at '+path,async()=>{
+      const basis=structuredClone(proof.basis),changed=structuredClone(input);
+      basis.files[path]=proof.basis.files['A/proof/custody/Default/History'];
+      changed.prefab.evidence.structure.artifactSha256=put(jsonBytes(basis));
+      await assert.rejects(verify(changed),/Unreviewed artifact list/);
+    });
   await t.test('wrong bytes at a genuine owner pin',async()=>{
-    const pin=proof.basis.files['Root-Reservation-Receipt-q1455.json'];
+    const pin=proof.basis.files[canonicalId===moraineId?'Root-GO.json':'Root-Reservation-Receipt-q1455.json'];
     await assert.rejects(verifyReviewedMediumBarracksGuard({...input,readArtifact:k=>
       k===pin?Buffer.from('stale'):store.get(k)}),/Artifact differs from owner pin/);
   });

@@ -305,7 +305,7 @@ const registeredMountainForgeIds=new Set(['r3:blacksmith:mountain:small:1','r3:b
 const snowLibraryId='r4:library:snow:medium:01';
 const approvedSnowCivicHallRows=new WeakSet();
 const approvedBarracksRows=new WeakSet();
-const reviewedMediumBarracksIds=new Set(['r3:barracks:desert:medium:1','r3:barracks:snow:medium:1','r3:barracks:temperate:medium:2']);
+const reviewedMediumBarracksIds=new Set(['r3:barracks:snow:medium:2','r3:barracks:desert:medium:1','r3:barracks:snow:medium:1','r3:barracks:temperate:medium:2']);
 const approvedMediumBarracksRows=new WeakSet();
 const barracksId='r3:barracks:temperate:small:1';
 const suncutId='r3:barracks:desert:small:2',approvedSuncutRows=new WeakSet();

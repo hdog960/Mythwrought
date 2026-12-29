@@ -1,0 +1,207 @@
+{
+  "files": 4381,
+  "fingerprint": "b236551fb3eaba49c0c492340fdf1629c6110710aa9a98dd21d143929492277b",
+  "origin": "http://127.0.0.1:46169",
+  "sourceHistory": {
+    "digest": "78cf0413049777d5d71d34fefcb0e57b7a671e2e948e283fb5913fae2fb44feb",
+    "visits": [
+      [
+        1,
+        "http://127.0.0.1:46169/preboot",
+        1798299901341520,
+        1
+      ],
+      [
+        2,
+        "http://127.0.0.1:46169/?alpha-preview",
+        1798299921957055,
+        1
+      ],
+      [
+        3,
+        "http://127.0.0.1:46169/?alpha-preview",
+        1798299952867010,
+        1
+      ],
+      [
+        4,
+        "http://127.0.0.1:46169/?alpha-preview",
+        1798532811870478,
+        8
+      ],
+      [
+        5,
+        "http://127.0.0.1:46169/preboot",
+        1798532816606584,
+        1
+      ],
+      [
+        6,
+        "http://127.0.0.1:46169/?alpha-preview",
+        1798532860288097,
+        1
+      ],
+      [
+        7,
+        "http://127.0.0.1:46169/?alpha-preview",
+        1798532995200360,
+        1
+      ]
+    ]
+  },
+  "copyHistory": {
+    "digest": "ee25aba1a324259d45400599bd01c95bb42fd3912fc5c8e1b13f951fcff9a382",
+    "visits": [
+      [
+        1,
+        "http://127.0.0.1:46169/preboot",
+        1798299901341520,
+        1
+      ],
+      [
+        2,
+        "http://127.0.0.1:46169/?alpha-preview",
+        1798299921957055,
+        1
+      ],
+      [
+        3,
+        "http://127.0.0.1:46169/?alpha-preview",
+        1798299952867010,
+        1
+      ],
+      [
+        4,
+        "http://127.0.0.1:46169/?alpha-preview",
+        1798532811870478,
+        8
+      ],
+      [
+        5,
+        "http://127.0.0.1:46169/preboot",
+        1798532816606584,
+        1
+      ],
+      [
+        6,
+        "http://127.0.0.1:46169/?alpha-preview",
+        1798532860288097,
+        1
+      ],
+      [
+        7,
+        "http://127.0.0.1:46169/?alpha-preview",
+        1798532995200360,
+        1
+      ],
+      [
+        8,
+        "http://127.0.0.1:46169/?alpha-preview",
+        1798540956210210,
+        8
+      ],
+      [
+        9,
+        "http://127.0.0.1:46169/?alpha-preview",
+        1798540964048476,
+        1
+      ]
+    ]
+  },
+  "newVisits": [
+    [
+      8,
+      "http://127.0.0.1:46169/?alpha-preview",
+      1798540956210210,
+      8
+    ],
+    [
+      9,
+      "http://127.0.0.1:46169/?alpha-preview",
+      1798540964048476,
+      1
+    ]
+  ],
+  "historyDetails": [
+    {
+      "id": 8,
+      "url": "http://127.0.0.1:46169/?alpha-preview",
+      "visitUs": 1798540956210210,
+      "from": 0,
+      "transition": 805306376,
+      "durationUs": 7672565
+    },
+    {
+      "id": 9,
+      "url": "http://127.0.0.1:46169/?alpha-preview",
+      "visitUs": 1798540964048476,
+      "from": 0,
+      "transition": 939524097,
+      "durationUs": 166603313
+    }
+  ],
+  "gapUs": 165701,
+  "playwrightStartup": {
+    "cold": [
+      "about:blank"
+    ]
+  },
+  "playwrightListedRestoration": false,
+  "historyHasReload": true,
+  "historyDisclosure": "Closed-copy History contains a Chromium reload (core 8) followed by the explicit navigation (core 1) to the same stopped-origin preview. Playwright initially listed only about:blank, so the runner field recoveredPriorCold reflects only the tab listing. The reload ended before the explicit visit. Only the latter had a monitored service-worker response. This is a visual-only witness.",
+  "archivedProfileUnchanged": true,
+  "saveInvoked": false,
+  "guardReplayed": false,
+  "workdaySha256": "bda082f15949a87d9a236bb62b60075cba6b0ab8a59e7adb0e87a7d08d71eff3",
+  "nativePin": "29bcc03e662edd057a7d7a8851f8ff49251b34fbd0d52d1ea647f533a4809aa8",
+  "cells": {
+    "count": 16088,
+    "roof": 3026,
+    "failures": [],
+    "ok": true,
+    "actualIdsSha256": "3eb669b5d5c367bbce7c209c6dff995e707adebad467fb3fcfb7234e418acc95",
+    "changed": 3376
+  },
+  "docs": [
+    {
+      "which": "cold",
+      "url": "http://127.0.0.1:46169/?alpha-preview",
+      "status": 200,
+      "fromServiceWorker": true
+    }
+  ],
+  "steps": [
+    {
+      "phase": "browser received offline document",
+      "ms": 42299
+    },
+    {
+      "phase": "lease current",
+      "ms": 66812
+    },
+    {
+      "phase": "preserved guard bytes and full occupancy before visuals",
+      "ms": 77778
+    },
+    {
+      "phase": "broad-1 sustained 5 selected owners with raster and capture bracket",
+      "ms": 98354
+    },
+    {
+      "phase": "broad-2 sustained 5 selected owners with raster and capture bracket",
+      "ms": 113412
+    },
+    {
+      "phase": "targeted-1 sustained 14 selected owners with raster and capture bracket",
+      "ms": 143614
+    },
+    {
+      "phase": "targeted-2 sustained 13 selected owners with raster and capture bracket",
+      "ms": 187208
+    },
+    {
+      "phase": "no save or duty replay, all cells unchanged",
+      "ms": 203112
+    }
+  ]
+}

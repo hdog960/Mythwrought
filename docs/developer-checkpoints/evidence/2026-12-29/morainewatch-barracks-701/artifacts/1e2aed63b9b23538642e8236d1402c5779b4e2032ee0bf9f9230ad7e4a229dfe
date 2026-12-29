@@ -1,0 +1,88 @@
+// node QA/check-current.mjs PATCHED_CHECKOUT PACKAGE_ROOT
+import {readFileSync as read,existsSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+const [root,dir]=process.argv.slice(2);
+const get=p=>import(pathToFileURL(resolve(root,p)));
+const bytes=p=>read(resolve(dir,p)),json=p=>JSON.parse(bytes(p));
+const sha=x=>createHash('sha256').update(x).digest('hex'),pin=p=>sha(bytes(p));
+const eq=assert.deepEqual;
+const {qualifyVisualViews}=await get('tests/helpers/civ-prestige-visual-views.mjs');
+const {visualFrameHandoff}=await get('tests/helpers/civ-prestige-visual-handoff.mjs');
+const {fullSourceComposition,fullSourceEnvelope,projectSourceEnvelopeBounds}=await get('tools/civilization/source-composition-screen.mjs');
+const {strictEmbassyFrameOwners,stableEmbassyCaptureOwners}=await get('tests/helpers/civ-embassy-strict-exterior.mjs');
+const {verifyCapturedCanvasRaster,verifyCaptureWitness}=await get('tests/helpers/civ-owned-canvas-raster.mjs');
+const {saveFingerprint}=await get('src/persistence.mjs');
+const {createGuardDutyCheck}=await get('src/civilization/barracks-guard-post.mjs');
+const original=json('proof/actual-job-report.json'),receipt=json('proof/job-ready-receipt.json'),prior=json('proof/visual-union-proof.json');
+const {rows,owners}=json('proof/observer-plan.json');
+const r=json('current/supplement.json'),m=json('current/nonblock-stage-assets.json'),setup=json('current/barracks-installed-setup.json');
+const pre=json('current/preflight.json').proof,review=json('current/q1447.json');
+const id=receipt.id,version=receipt.version;
+assert(r.ok&&!r.errors.length&&!r.approval&&r.installedCandidateQA);
+eq(r.officialBase,'4b152e108835c725f03de9546c6e6117b9655e97');
+eq(r.manifest,'ac3952d665fe30b5ebe322f0bb1a5d64e4fa35e1c9d39657ba3ce39121221700');
+eq([r.manifest,r.version,setup.manifest,setup.version],[pin('current/nonblock-stage-assets.json'),m.version,r.manifest,m.version]);
+for(const p of ['src/civilization/ordinary-single-shop-health.mjs','src/civilization/small-barracks-sources.mjs','src/civilization/settlement-materializer.mjs','src/civilization/barracks-guard-post.mjs','src/civilization/original-barracks-guard.mjs','assets/civilization/alpha-1515-scope.mjs'])
+ eq(m.assets['./'+p],sha(read(resolve(root,p))),p);
+eq(m.assets['./assets/civilization/ordinary-desert-production/services/'+version+'.json.gz'],pin('proof/original-source.json.gz'));
+eq([r.planSha256,r.owners,r.original.report,r.original.manifest,r.original.day,r.original.history],[pin('proof/observer-plan.json'),owners,pin('proof/actual-job-report.json'),pin('proof/private-manifest.json'),pin('proof/workday.bin'),original.custody.launches[1].historySha256]);
+for(const k of ['pin','plot','scope','placementSha256','pavingSha256'])eq(r[k],original[k]);
+eq([pre.ready,pre.registration.occupation,pre.source,pre.version,pre.manifestSha256,pre.placementContractSha256,pre.pairSha256,pre.nativeSha256],[true,'guard',id,version,r.manifest,receipt.contractSha256,r.pin,pin('proof/native-report.json')]);
+eq([r.owner.queueRevision,r.owner.snapshotSha256,r.owner.archiveSha256,r.owner.state,r.owner.grantsPlacementAuthority],[1447,'a1b18ccb474142cb17074d7d26ac722e854ad158a0fa5218faf8f88901ec072a','22258c3fcec1346bb8bcbf021e59d8051cae30b3696654c0ea06f302bc40b576','pending-root-reservation',false]);
+eq([r.owner.conflicts,r.owner.unresolved,r.owner.hints,r.owner.existing],[[],[],[],[]]);
+eq([review.id,review.version,review.review,review.columns.occupied,review.ownerReferences],[id,version,r.owner,0,[]]);
+const binding=setup.cases.find(x=>x.pair===r.pin);
+eq([binding.guardRoute,binding.plot,binding.scope],[original.nativeApproach.course,r.plot,r.scope]);
+const normalize=b=>{const {payload,checksum}=JSON.parse(b);eq(checksum,saveFingerprint(payload));const rec=JSON.parse(payload);assert(rec.movement.wait>=0&&rec.movement.wait<=60);delete rec.movement.wait;return rec};
+eq(normalize(r.prebootDay),normalize(original.day));eq(normalize(r.savedDay),normalize(original.day));
+assert(r.steps.find(s=>s.phase.startsWith('Settings Save verified')).ms<r.steps.find(s=>s.phase==='loopback closed').ms);
+eq(r.originClosed,'ECONNREFUSED');eq(r.saved,r.cold.known);eq(r.savedDay,r.cold.day);eq(r.prebootDay,r.warm.day);
+eq(bytes('current/workday.bin'),Buffer.from(r.savedDay));eq(bytes('current/cold-workday.bin'),bytes('current/workday.bin'));
+eq(r.settings,pin('current/settings.png'));eq(r.afterViews,original.coldOccupied);
+for(const key of ['warm','cold']){
+ const {actor:a,cells,known,image,ecology}=r[key],g=a.guard;
+ eq([a.health,a.authority,a.damaged,a.readonly],[100,'canonical',false,false]);
+ eq([g.id,g.intent,g.restored,g.actor.grounded,g.actor.position,g.registrationRevision,g.placementRevision],[receipt.worker.id,'on-duty',true,true,original.restored.actor.position,1,1]);
+ assert(createGuardDutyCheck({guardId:g.id,registrationRevision:1,routine:{station:binding.guardRoute.at(-1),course:binding.guardRoute},readCitizen:id=>id===g.id?g:null})());
+ eq([cells,known.receipts,known.road,image],[original.coldOccupied,original.cold.receipts,original.cold.road,pin('current/'+key+'-guard.png')]);
+ eq(ecology,{active:true,naturalBirthAllowed:false,...r.scope,placementSha256:r.placementSha256,pavedStageSha256:r.pavingSha256});
+ assert(r.documents.some(d=>d.which===key&&d.url===original.custody.origin+'/?alpha-preview'&&d.status===200&&d.fromServiceWorker));
+}
+for(const v of r.views)eq(v.imageSha256,pin('current/'+v.file));
+const seats=json('current/seats.json'),extra=existsSync(resolve(dir,'visual/visual.json'))?json('visual/visual.json'):null;
+if(extra){
+ assert(extra.ok&&!extra.workdayReplayed&&!extra.saveInvoked&&!extra.errors.length);
+ eq([extra.companion,extra.initial,extra.final,extra.day,extra.afterDay,extra.cells,extra.afterCells,extra.owner,extra.manifest],[pin('current/supplement.json'),r.saved,r.saved,r.savedDay,r.savedDay,r.cold.cells,r.cold.cells,r.owner,r.manifest]);
+}
+const files=json('current/review.json'),views=[],detail=[];
+for(const [i,v] of (extra??r).views.entries()){
+ const path=(extra?'visual/':'current/')+v.file;
+ const spec=seats[i],{seat,target,priorFrame}=v,planned=spec.countable;
+ eq([seat,target,v.imageSha256],[spec.seat,spec.target,pin(path)]);
+ const judge=f=>{
+  const w=visualFrameHandoff(rows,f,{target,priorFrame}),env=projectSourceEnvelopeBounds(rows,f.camera);
+  assert(strictEmbassyFrameOwners(w,owners,planned)&&!w.offscreen.length&&f.camera.aspect===spec.aspect&&fullSourceEnvelope(env)&&fullSourceComposition(env));
+  assert(Math.abs(f.pose.x-seat[0]-.5)<.025&&Math.abs(f.pose.z-seat[2]-.5)<.025&&Math.abs(f.pose.feet-seat[1])<.025);
+  return w;
+ };
+ eq(judge(v.frame),v.witness);
+ const note=files[path];assert(note?.accepted&&note.imageSha256===v.imageSha256);
+ if(extra){
+  const drawing={width:544,height:257};
+  eq(v.samples.length,4);eq(v.frame,v.samples[3].frame);
+  const witnesses=v.samples.map((s,j)=>{if(j)eq(s.frame.frame,v.samples[j-1].frame.frame+1);eq(judge(s.frame),s.witness);return s.witness});
+  eq(verifyCapturedCanvasRaster(bytes(path),v.before,v.after,v.beforeLocator,v.afterLocator,drawing),v.raster);
+  verifyCaptureWitness({before:v.before.witness,after:v.after.witness,last:v.frame,priorFrame,plannedDrawing:drawing,countable:planned,seat,frameValid:judge});
+  eq(stableEmbassyCaptureOwners({owners,planned,witnesses:[...witnesses,judge(v.before.witness),judge(v.after.witness)]}),v.stable);
+  for(const h of [v.beforeHealth,v.afterHealth])eq([h.value,h.source,h.damaged,h.faults],[100,'canonical',false,[]]);
+ }
+ views.push({...v,review:note});
+ detail.push({path,sha256:v.imageSha256,seat,target,selected:v.witness.expected.length,ineligible:v.witness.ineligible.length,missing:0,pending:0,notDrawn:0,cornerBounds:projectSourceEnvelopeBounds(rows,v.frame.camera),consecutiveSamples:extra?4:1,verifiedImageBracket:!!extra});
+}
+eq(views.length,2);const [a,b]=views;const separation=Math.hypot(a.seat[0]-b.seat[0],a.seat[2]-b.seat[2]);assert(separation>=12);
+const union=qualifyVisualViews(rows,[...views,...prior.views],{coverageMode:'complete-union'});
+assert(union.ok&&!union.uncovered.length);eq(union.covered,owners);
+console.log(JSON.stringify({id,version,site:r.scope.site,ordinarySitesVerified:1,canonicalPlayerHealth:[r.warm.actor.health,r.cold.actor.health],guard:r.cold.actor.guard.id,settingsSave:pin('current/workday.bin'),cold:pin('current/cold-workday.bin'),originClosed:r.originClosed,details:detail,separation,union,admitted:false},null,2));

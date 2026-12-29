@@ -1,0 +1,13 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+import {resolve} from 'node:path';import {createHash}from 'node:crypto';
+import {preflightInstalledOrdinaryPlayerHealth} from '../batch691/tools/civilization/prestige-player-health-preflight.mjs';
+const json=p=>JSON.parse(fs.readFileSync(p)),sha=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const setup=json('batch691/barracks-installed-setup.json');
+for(const [k,v] of Object.entries(json('s691/cases.json'))){
+ const pairPath=resolve(v.evidence,'native-pair.json'),nativePath=resolve(v.evidence,'native-report.json'),pairSha256=sha(pairPath);
+ const {plot,scope}=setup.cases.find(x=>x.pair===pairSha256);
+ const plan={source:plot.canonicalId,version:plot.sourceVersion,mode:'staffed',occupation:'guard',scope,plot,placementContractSha256:sha(resolve(v.evidence,'contract.json')),pairPath,pairSha256,nativePath,nativeSha256:sha(nativePath),manifestSha256:setup.manifest};
+ const proof=await preflightInstalledOrdinaryPlayerHealth(plan,{stage:resolve('batch691')});
+ fs.writeFileSync('s691/preflight/'+k+'.json',JSON.stringify({plan,proof},null,2));
+ console.log(k,proof.ready,proof.state,proof.detail);
+}

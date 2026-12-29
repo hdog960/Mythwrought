@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import {readFileSync as read,writeFileSync,existsSync} from 'node:fs';
+import {resolve,dirname} from 'node:path';
+import {gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+const sha=b=>createHash('sha256').update(b).digest('hex'), digest=x=>sha(JSON.stringify(x)), json=f=>JSON.parse(read(f));
+const prev=json('old691/reconciled.json'),current='b691',results=[];
+assert.equal(execFileSync('git',['-C',current,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),prev.head);
+const paths=[...'small-barracks-sources original-barracks-guard barracks-guard-post workplace-citizen placement-stage settlement-materializer hearth-materializer original-module-placement-contract ordinary-theater-hill ordinary-desert-village site-discovery placement-save-repair village-road barracks-brick-binding alpha-building-scope settlement-identity placement-owner'.split(' ').map(f=>'src/civilization/'+f),...'src/main src/persistence src/voxel src/mobs/engine src/mobs/live-game assets/civilization/alpha-1515-scope src/pack5-integration/construction-layer src/manual-biomes/mountain-v8-isolated-storage src/builder-assets/manual-five-pack'.split(' ')].map(f=>f+'.mjs');
+for(const r of prev.rows.filter(x=>!x.delta)){
+ const {id,version,files,hashes,scope:{origin,biome},candidate:{placementSha256,pavingSha256}}=r;
+ const slug=id.split(':').slice(2).join('-'),old=(slug==='snow-medium-2'?'solo-':slug==='temperate-medium-2'?'last-':'')+'trial-'+slug+'/install';
+ for(const k in files)assert.equal(sha(read(files[k])),hashes[k]);
+ const m=json(files.manifest),report=json(files.report),{placement,paving}=json(files.pair),d=dirname(files.report);
+ const setup=json(d+'/barracks-installed-setup.json').cases[0];
+ assert.equal(sha(read(old+'/nonblock-stage-assets.json')),hashes.manifest);
+ const service='assets/civilization/ordinary-desert-production/services/'+version+'.json.gz',raw=read(old+'/'+service);
+ assert.equal(sha(raw),m.assets['./'+service]); assert.equal(sha(gunzipSync(raw)),version);assert.equal(version,hashes.source);
+ assert.equal(sha(read(d+'/contract.json')),r.contractSha256);
+ const matrix={};
+ for(const f of paths){
+  const h=root=>existsSync(root+'/'+f)?sha(read(root+'/'+f)):null;
+  const installed=h(old), now=h(current),pinned=m.assets['./'+f]??null;
+  if(pinned)assert.equal(installed,pinned);
+  if(installed||now)matrix[f]={installed,now,pinned:!!pinned,same:installed===now};
+ }
+ async function project(root){
+  const get=f=>import(resolve(root,'src/civilization',f+'.mjs'));
+  const {deriveGuardPost,createGuardRoutine,createGuardDutyCheck}=await get('barracks-guard-post');
+  const {originalModuleStaticPlacements}=await get('settlement-materializer');
+  const {smallBarracksSource}=await get('small-barracks-sources');
+  const {resolveHearthCell}=await get('hearth-materializer');
+  const {BLOCK}=await get('../voxel');
+  const {requireNewAlphaBuilding}=await get('alpha-building-scope');
+  const {openVillagePlacementStage,villagePlacementStageScope,consecutiveVillageRoadStages}=await get('placement-stage');
+  const scope=villagePlacementStageScope(placement),stage=openVillagePlacementStage(paving,scope).stage;
+  assert(consecutiveVillageRoadStages(placement,paving,scope));
+  requireNewAlphaBuilding(stage.plots[0]);assert(smallBarracksSource(id,version,biome));
+  const bp=root===old?JSON.parse(gunzipSync(raw)):json(files.source);
+  const post=deriveGuardPost(bp),guardId=scope.site+':barracks:guard';
+  const mounts=originalModuleStaticPlacements(bp,version);
+  assert.equal(digest(mounts.map(({at,asset,originalAsset})=>[...at,originalAsset??asset])),digest(bp.modules.flatMap(m=>m.cells).map(c=>c.slice(0,4))));
+  const index=new Map(mounts.map(c=>[c.at.join(),c]));
+  const playerAt=([x,y,z])=>{
+   const floor=index.get([Math.floor(x),y-1,Math.floor(z)].join());
+   assert(['pack1:007','pack2:013'].includes(floor.asset)&&!floor.variant);
+   return [origin[0]+x,origin[1]+y-(floor.asset==='pack1:007'?.5:0),origin[2]+z];
+  };
+  const routine=createGuardRoutine(post,{playerAt},{guardId,placementDigest:placementSha256});
+  const {course,station}=routine;
+  assert.deepEqual(course,setup.guardRoute);assert.deepEqual(bp.openings,[setup.door]);assert.deepEqual(course,report.nativeApproach.course);
+  const ids=mounts.map(c=>c.asset.startsWith('builtin:')?BLOCK[c.asset.split(':')[1].toUpperCase()]:resolveHearthCell(c).numericId);
+  assert.equal(report.occupied.actualIdsSha256,digest(ids));
+  for(const guard of [report.duty,report.restored]) assert(createGuardDutyCheck({guardId,registrationRevision:1,routine,readCitizen:id=>guard.id===id?guard:null})());
+  return {mounts,ids,post,course,station,door:bp.openings,road:stage.road,plots:stage.plots};
+ }
+ const a=await project(old),b=await project(current);
+ for(const k in a){assert.equal(digest(a[k]),digest(b[k]),k);assert.deepEqual(a[k],b[k]);}
+ results.push({id,version,archivedBase:r.sourceHead,old,hashes,contractSha256:r.contractSha256,compressedSha256:sha(raw),placementSha256,pavingSha256,allEqual:true,mountCount:a.mounts.length,post:r.post,course:a.course,door:a.door,verifiedArchivedDutyAndRestored:true,commonSha256:Object.fromEntries(Object.entries(a).map(([k,v])=>[k,digest(v)])),changed:paths.filter(k=>matrix[k]&&!matrix[k].same),matrix});
+ console.log(id,a.mounts.length);
+}
+assert.equal(results.length,4);
+writeFileSync('old691/deps.json',JSON.stringify({base:prev.head,receiver:'Local four-source patch on b691. Both projections use the exact archived source bytes. Offline dependency check only, no new gameplay or admission.',results},null,2)+'\n');

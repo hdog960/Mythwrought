@@ -1,0 +1,407 @@
+{
+  "type": "Offline custody and proposed visual-only supplement. No authorization.",
+  "head": "dcd20355ae03f8788b8acdeb9746cea20028cee4",
+  "queueRevision": 1455,
+  "id": "r3:barracks:snow:medium:2",
+  "version": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+  "scope": {
+    "site": "civ:surface-v1:9337112:1:4",
+    "seed": 9337112,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:barracks:snow:medium:2",
+    "sourceVersion": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+    "origin": [
+      1105,
+      8,
+      3448
+    ],
+    "turns": 0
+  },
+  "origin": "http://127.0.0.1:46169",
+  "pins": {
+    "proof/job-ready-receipt.json": "c86888710dbb189556a6a86050fd3747f21c8e4136e464608d63fdf694bc3639",
+    "proof/original-source.json": "863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb",
+    "proof/native-pair.json": "29bcc03e662edd057a7d7a8851f8ff49251b34fbd0d52d1ea647f533a4809aa8",
+    "proof/native-report.json": "68bd20088002dccad8057911a27a31550ef9dbdfd38f7ada2696cb8debde5de6",
+    "proof/contract.json": "cfe47f9b11804b1b8bc47d49f02d5484682c4971ec1f5b758a16d3874ec7461d",
+    "proof/actual-job-report.json": "c7c86903fbc149d0c8c7a7745e9d95a89d97cc5c50ff9dfe1431cc7ef978d190",
+    "proof/private-manifest.json": "f676f33a6a4545863e42f8f4559b152bbaacf978e7160b5060ba62ab7f4d7177",
+    "proof/cold-audit.json": "7a9f1e2cff7ca4f50598a8664f0d056b30b3241aba959d89d70ad89eb65a426e",
+    "proof/observer-plan.json": "ce6df06c95c5b1481ad95d7047a1a472c46edf553c7112c24c4233c434821da3",
+    "current/nonblock-stage-assets.json": "ac3952d665fe30b5ebe322f0bb1a5d64e4fa35e1c9d39657ba3ce39121221700",
+    "current/supplement.json": "3cc33ceb81eb18fac8d58a16b138b27c8ea03ca501bd1a574164f0a5c354a19c",
+    "current/seats.json": "1e48122f042c7db547bccaf8111f806c394c35adadfe7ec7c73f159f59d59e1c"
+  },
+  "review": {
+    "queueRevision": 1455,
+    "snapshotSha256": "e8ed82fc9c5e8f8a2e94d92d45067e31a0fca83c4634447fef164dd78b4c9e75",
+    "archiveSha256": "2181e1d7e9f937bd861b0e6a08b05b0bd6a8be2cff0f409b80c6673b3eb4df18",
+    "geometrySha256": "1a19d1a63dbc4f315b268d541d374494c8ecf90117156ef8781f8854817500bb",
+    "state": "pending-root-reservation",
+    "advanced": false,
+    "conflicts": [],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "coverage": {
+    "columns": {
+      "footprint": 4221,
+      "structure": 3026,
+      "road": 5,
+      "terrainPlacement": 4321,
+      "terrainAndEdits": 4324,
+      "terrainPaving": 4324,
+      "approach": 7,
+      "observer": 2,
+      "guard": 56,
+      "visual": 4
+    },
+    "approach": [
+      "1135,3519",
+      "1135,3518",
+      "1135,3517",
+      "1135,3516",
+      "1135,3515",
+      "1135,3514",
+      "1135,3513"
+    ],
+    "visual": [
+      "1187,3502",
+      "1085,3460",
+      "1125,3443",
+      "1125,3519"
+    ],
+    "total": 4592,
+    "orderedXzListSha256": "6e90209b33b8bd1a87bb624a7d3c30bdcde1799ae7796ce30a63d73c3e02992b",
+    "occupied": 0
+  },
+  "sealed": {
+    "src/civilization/small-barracks-sources.mjs": "662bab6b1a2495cb56ca061032da1fe11817cef38553651ca468d7d03b6a3f2c",
+    "src/civilization/ordinary-single-shop-health.mjs": "f08fc7dd3f597de1060fff85d152ef8743934f1cd724aaec8e1290570cdfae21",
+    "src/civilization/settlement-materializer.mjs": "340da851cac8962622631602a1b6dc247ec9bb7611a3d5ff86711361cf504ab3",
+    "src/civilization/placement-stage.mjs": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde",
+    "src/civilization/placement-save-repair.mjs": "170bbca28b1c972a51333674f2b6ca2e3e9ef489ba3e80c09b6a76119380ee16",
+    "src/manual-biomes/mountain-v8-isolated-storage.mjs": "faa3c54207803a60d2f2c9fb85199565468fb63b27b392804047cbe83a7d5fe0",
+    "src/persistence.mjs": "2c967bab8d2e86b5874d6077c0bc88755b5046baef0709377d443628a5d5578e",
+    "src/civilization/barracks-guard-post.mjs": "db6db5d9fa76240dea2ad7d6ad74cb29526af941b17ff4a11eb3fea5142d86b2",
+    "src/civilization/original-barracks-guard.mjs": "b3e8eb83060a50d949da8091238790e69b8d77709ae56fc2719bfb1543662fb0",
+    "src/main.mjs": "4900e44809a2f282aed2d5a99a01afa94ec0b9fcfd5ada17110b7c8b2ae0b3f6",
+    "src/civilization/prestige-whole-source-preview.mjs": "3319f981016653f018267b82019039dc3f56b1d511cb1abe8524d04268df5fba"
+  },
+  "workday": {
+    "guardId": "civ:surface-v1:9337112:1:4:barracks:guard",
+    "station": [
+      1147.4066605391733,
+      9.5,
+      3492.4999999999995
+    ],
+    "originalSha256": "26a788c0faa3a05eae6a051b9a2ebeaa692a46b9724c78dcc4b5cd2bf7cdbb00",
+    "retainedSha256": "bda082f15949a87d9a236bb62b60075cba6b0ab8a59e7adb0e87a7d08d71eff3",
+    "dutyPreservedExceptTimer": true,
+    "saveColdByteEquality": true,
+    "originalCustodyPassed": true,
+    "retainedWarmExtraAutoRestore": true,
+    "retainedColdAutoRestore": false
+  },
+  "localProfileVerification": true,
+  "audits": [
+    {
+      "stage": "#557",
+      "historySha256": "bb117015ce717221d0d96d61619adc30b3a486700deef3f3e37fd703bbed6148",
+      "visits": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:46169/preboot",
+          "visitUs": 1798299901341520,
+          "core": 1
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:46169/?alpha-preview",
+          "visitUs": 1798299921957055,
+          "core": 1
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:46169/?alpha-preview",
+          "visitUs": 1798299952867010,
+          "core": 1
+        }
+      ],
+      "localPins": {
+        "000003.ldb": "fe8be2097b3d113a8e891e924f7d2db1da4e8f714b2b4883cbe40e43646f2b3d",
+        "000004.ldb": "1fc53896158019bcc7789e179709f54141d0fd2123f9adccb035b20056005654",
+        "000005.log": "7bc855bbfb6121e81c314f6465c580471871c3e22d19b540a6ecf5211a93e4e8",
+        "CURRENT": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443",
+        "LOCK": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "LOG": "1180cc5d6c9598303aacecfbed4e5c6bdbd333a7fc1e5d9c58c4a80fcdedf5e5",
+        "LOG.old": "5ec29ab85d00c1634f934edf37e7edb79dc8c477270230598abfac2b267c27a5",
+        "MANIFEST-000001": "5e22094a42067bb1762efb387e96a21861ceb066bc7fd3b0802c16774860d4cf"
+      },
+      "sessionPins": {
+        "Session_13442773502898619": "2dbed89a66b6ce66ccdaf83a1b2567683c85981bdcb74876c1954fdd5cf59cea",
+        "Session_13442773554771766": "82b5e7b9a5a0734fb5c971c8f2e3be607ad328c2ee08605508331116c692302a",
+        "Tabs_13442773503581137": "35ee1559244cc8e48d12dd6b1db3fc2dd6383dae459a821b55e4db7f9fecbcec",
+        "Tabs_13442773554890800": "d11bad3284e395db45c250b5016bc4eadbae6b9455ef36ca8ebda441dda6c0b4"
+      },
+      "daySha256": "26a788c0faa3a05eae6a051b9a2ebeaa692a46b9724c78dcc4b5cd2bf7cdbb00",
+      "byteCount": 316,
+      "wait": 0.05277777777777776,
+      "banks": {
+        "base": "d54f8aa3a0c47231756b31397f5c58cca03c2b0604aa1228d7da4b64ab47d474",
+        "profile": "01e732bb1867648f8dcded9e7d14394064a14859ae04d6519bbf68dc78baa67a",
+        "pack2": "9259d1e4eab2fe0e97a627fa9ee5181312025fef3956d59119e780730847a340",
+        "manual14": "529722ca91f8b77239ec7622afcf9ebe772e5aeb6f7df1f5298ec5c4d0619cbb",
+        "pack5": "f93c6d773facd4396c99aa71a66bdbc10ed62a5ebc062a7065af4af4a12ad83e",
+        "pack3": "24174c80413cd0529e67b2c34d8556522e6ef9bd8e2d80cbafec3e01e6a2b6d6",
+        "constructionFence": "52ab96a976a696043422cae5d866caef8c0474496d7d1b5abb0641a2369f7f95"
+      },
+      "originalStorageUnchanged": true
+    },
+    {
+      "stage": "#691",
+      "historySha256": "78cf0413049777d5d71d34fefcb0e57b7a671e2e948e283fb5913fae2fb44feb",
+      "visits": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:46169/preboot",
+          "visitUs": 1798299901341520,
+          "core": 1
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:46169/?alpha-preview",
+          "visitUs": 1798299921957055,
+          "core": 1
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:46169/?alpha-preview",
+          "visitUs": 1798299952867010,
+          "core": 1
+        },
+        {
+          "id": 4,
+          "url": "http://127.0.0.1:46169/?alpha-preview",
+          "visitUs": 1798532811870478,
+          "core": 8
+        },
+        {
+          "id": 5,
+          "url": "http://127.0.0.1:46169/preboot",
+          "visitUs": 1798532816606584,
+          "core": 1
+        },
+        {
+          "id": 6,
+          "url": "http://127.0.0.1:46169/?alpha-preview",
+          "visitUs": 1798532860288097,
+          "core": 1
+        },
+        {
+          "id": 7,
+          "url": "http://127.0.0.1:46169/?alpha-preview",
+          "visitUs": 1798532995200360,
+          "core": 1
+        }
+      ],
+      "localPins": {
+        "000003.ldb": "fe8be2097b3d113a8e891e924f7d2db1da4e8f714b2b4883cbe40e43646f2b3d",
+        "000004.ldb": "1fc53896158019bcc7789e179709f54141d0fd2123f9adccb035b20056005654",
+        "000005.log": "07a61fef4ac578425ef57149555ca767e7e516ae0d58e4e80a99b710fbb0197f",
+        "CURRENT": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443",
+        "LOCK": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "LOG": "f9ba79b85ed7e5b84dd33917c94c9b093ec861f72d138a93c463074ed16201ef",
+        "LOG.old": "8806fd735d9d4c0d60be094a9e3a0438f20a05057fc73edae7b59222dc16437f",
+        "MANIFEST-000001": "5e22094a42067bb1762efb387e96a21861ceb066bc7fd3b0802c16774860d4cf"
+      },
+      "sessionPins": {
+        "Session_13443006410299922": "5a2ae07c451ed5bd99719e00353ab1e7a067127449721159c4aa243bfb80ebf3",
+        "Session_13443006590603186": "77f72b0c6be47e594bddb4571781d2101beb62a7e95a9fe0d2ec94046bbb3ab1",
+        "Tabs_13443006411342184": "25d6d37dc2c91d47b598931d1d685a7d125eef700a0f725a3f5154713af80d35",
+        "Tabs_13443006591507134": "39019da3e178894ca384f55eaf244846ef937b00547b3392e5d4f48243e81139"
+      },
+      "daySha256": "bda082f15949a87d9a236bb62b60075cba6b0ab8a59e7adb0e87a7d08d71eff3",
+      "byteCount": 315,
+      "wait": 0.1027777777777778,
+      "banks": {
+        "base": "d54f8aa3a0c47231756b31397f5c58cca03c2b0604aa1228d7da4b64ab47d474",
+        "profile": "01e732bb1867648f8dcded9e7d14394064a14859ae04d6519bbf68dc78baa67a",
+        "pack2": "9259d1e4eab2fe0e97a627fa9ee5181312025fef3956d59119e780730847a340",
+        "manual14": "529722ca91f8b77239ec7622afcf9ebe772e5aeb6f7df1f5298ec5c4d0619cbb",
+        "pack5": "f93c6d773facd4396c99aa71a66bdbc10ed62a5ebc062a7065af4af4a12ad83e",
+        "pack3": "24174c80413cd0529e67b2c34d8556522e6ef9bd8e2d80cbafec3e01e6a2b6d6",
+        "constructionFence": "52ab96a976a696043422cae5d866caef8c0474496d7d1b5abb0641a2369f7f95"
+      },
+      "originalStorageUnchanged": true
+    }
+  ],
+  "plan": {
+    "status": "awaiting signed Root GO",
+    "readyAsSustainedEvidence": false,
+    "observedBursts": 0,
+    "observedBracketPairs": 0,
+    "proposed": [
+      {
+        "label": "broad-1",
+        "seat": [
+          1187,
+          9,
+          3502
+        ],
+        "target": [
+          1136.5,
+          16,
+          3481.5
+        ],
+        "aspect": 2.1167315175097277,
+        "countable": [
+          "72,216",
+          "72,217",
+          "72,218",
+          "72,219",
+          "sky:72,218,0"
+        ],
+        "kind": "broad",
+        "historicFrame": 134,
+        "historicPng": "current/supplement-1.png",
+        "historicPngSha256": "07a8846da861de334e2ca73673aa78a8df98aa2549720073be1e27af325c6fa2"
+      },
+      {
+        "label": "broad-2",
+        "seat": [
+          1085,
+          10,
+          3460
+        ],
+        "target": [
+          1136.5,
+          16,
+          3481.5
+        ],
+        "aspect": 2.1167315175097277,
+        "countable": [
+          "69,215",
+          "69,216",
+          "69,217",
+          "69,218",
+          "sky:69,216,0"
+        ],
+        "kind": "broad",
+        "historicFrame": 217,
+        "historicPng": "current/supplement-2.png",
+        "historicPngSha256": "9c99c48669a0748d3a191b25953baa643915520e1ed497bf4670958a176613bd"
+      },
+      {
+        "label": "targeted-1",
+        "seat": [
+          1125,
+          15,
+          3443
+        ],
+        "target": [
+          1136.5,
+          16.2,
+          3481.5
+        ],
+        "aspect": 2.1167315175097277,
+        "countable": [
+          "69,215",
+          "69,216",
+          "69,217",
+          "70,215",
+          "70,216",
+          "70,217",
+          "71,215",
+          "71,216",
+          "71,217",
+          "72,216",
+          "72,217",
+          "sky:69,216,0",
+          "sky:70,216,0",
+          "sky:71,215,0"
+        ],
+        "kind": "targeted-owner",
+        "historicFrame": 108,
+        "historicPng": "proof/barracks-exterior.png",
+        "historicPngSha256": "2549e759d5e68c57ec8ce00dd60eada85fb0cbe1db46c0af104b1ad03cd30b42"
+      },
+      {
+        "label": "targeted-2",
+        "seat": [
+          1125,
+          10,
+          3519
+        ],
+        "target": [
+          1136.5,
+          16.2,
+          3481.5
+        ],
+        "aspect": 2.1167315175097277,
+        "countable": [
+          "69,217",
+          "69,218",
+          "69,219",
+          "70,217",
+          "70,218",
+          "70,219",
+          "71,217",
+          "71,218",
+          "71,219",
+          "72,217",
+          "72,218",
+          "72,219",
+          "sky:72,218,0"
+        ],
+        "kind": "targeted-owner",
+        "historicFrame": 166,
+        "historicPng": "proof/view-2.png",
+        "historicPngSha256": "2caf04bb3f14ef6f2d131a882ca0e85d472f2c5b0307460e027d657203ce1e11"
+      }
+    ],
+    "owners": [
+      "69,215",
+      "69,216",
+      "69,217",
+      "69,218",
+      "69,219",
+      "70,215",
+      "70,216",
+      "70,217",
+      "70,218",
+      "70,219",
+      "71,215",
+      "71,216",
+      "71,217",
+      "71,218",
+      "71,219",
+      "72,216",
+      "72,217",
+      "72,218",
+      "72,219",
+      "sky:69,216,0",
+      "sky:70,216,0",
+      "sky:71,215,0",
+      "sky:72,218,0"
+    ],
+    "viewport": [
+      822,
+      312
+    ],
+    "drawing": [
+      544,
+      257
+    ],
+    "consecutiveSamplesRequired": 4,
+    "requiredPrePostCaptureWitnesses": 2
+  },
+  "admitted": false,
+  "reserved": false,
+  "liveWork": false,
+  "roleReplayed": false
+}
