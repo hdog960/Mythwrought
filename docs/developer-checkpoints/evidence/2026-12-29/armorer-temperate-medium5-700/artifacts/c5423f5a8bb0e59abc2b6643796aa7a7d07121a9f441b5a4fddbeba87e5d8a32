@@ -1,0 +1,15 @@
+set -euo pipefail
+d=/workspace/hc1457
+cd /dev/shm/c694
+export PYTHONDONTWRITEBYTECODE=1
+(cd "$d";sha256sum --quiet -c logs/pins)
+case $1 in desert) suffix=04;; temperate) suffix=05;; *) exit 1;;esac
+node "$d/tools/check-site.mjs" "$1" "${2:-AB}" reviewed
+if [ "${2:-AB}" = AB ];then
+ file="$d/delivery/B05-$1-Medium$suffix-AB-q1457.zip"
+ if [ ! -f "$file" ];then python3 "$d/tools/pack.py" "$1";fi
+ node "$d/tools/verify-packet.mjs" "$file"
+ unzip -p "$file" role-verifier.json >"$d/delivery/$1-role-verifier.json"
+ unzip -p "$file" receipt.tsv >"$d/delivery/$1.tsv"
+ sha256sum "$file"
+fi

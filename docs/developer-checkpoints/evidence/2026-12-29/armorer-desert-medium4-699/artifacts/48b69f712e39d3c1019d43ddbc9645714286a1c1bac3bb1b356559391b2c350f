@@ -1,0 +1,56 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {resolve} from 'node:path';import {execFileSync} from 'node:child_process';
+const load=m=>import(resolve(m+'.mjs')),same=assert.deepStrictEqual,sha=b=>createHash('sha256').update(Buffer.isBuffer(b)?b:JSON.stringify(b)).digest('hex'),read=f=>fs.readFileSync(f),get=f=>JSON.parse(read(f)),d='/workspace/hc1457',o=d+'/inputs/',head='dcd20355ae03f8788b8acdeb9746cea20028cee4',queueRevision=1457;
+const auth='493b040d7290aa0d3a37cf8acd184dfbbd7b1f8da9722f09dc74f8688a78c1e7',claims='0245a3af08e28f9269bf4251b26b6414ee1f6779a033b6b44d2be8b9d11fae3e',owners='a399d646414554f148bc7116ca9d03c07110a44b60816963c5c0b785484ec6f4';
+const rootPath=o+'Root-Reservation-Receipt-q1457.json',sp=o+'mythwrought-claims-rev1457.json',pp=o+'owner-pairs-rev1457.json';
+same([rootPath,sp,pp].map(f=>sha(read(f))),[auth,claims,owners]);
+const root=get(rootPath),s=get(sp),a=get(pp);
+same([root.head,root.revision,root.claimsSha256,root.ownersSha256,root.officialCount,root.reservations.length,s.queueRevision,s.registry.commit,a.commit,a.snapshotSha256],[head,queueRevision,claims,owners,694,4,queueRevision,head,head,claims]);
+same(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),head);
+const {ownerFileOptions,createPrestigeOwnerIndex,nativeOwnerGeometry}=await load('tools/civilization/prestige-owner-claims');
+const {approvedArmorerRoofSuccessor}=await load('src/civilization/armorer-roof-successors'),{armorerForPlot}=await load('src/civilization/original-armorers'),{inspectAuthoredArmorerModuleRoofContact}=await load('tools/civilization/prestige-module-roof-contact');
+const index=ownerFileOptions(['--queue-revision=1457','--owner-snapshot='+sp,'--owner-sha256='+claims,'--owner-pairs='+pp,'--owner-pairs-sha256='+owners]);
+const {requireFullSourceComposition,requireFullSourceEnvelope}=await load('tools/civilization/source-composition-screen');const key=([x,,z])=>x+','+z,outputs=[],all=new Set();
+for(const [i,r] of root.reservations.entries()){
+
+ const biome=['desert','temperate'][i>>1],tag='AB'[i%2],label=biome+tag,folder=['D1','D2','T2','T4'][i],site='/dev/shm/p1455/'+folder,dir=site,game='/dev/shm/qa1457';
+ const source=get(dir+'/original-source.json'),contract=get(dir+'/contract.json'),pair=get(site+'/native-pair.json'),native=get(site+'/native-report.json'),check=get(site+'/full1451.json'),pre=get(site+'/proposal.json');
+ const {plot,scope}=native.results[0].accepted.publicApproachCourse,plan=get('/dev/shm/views-'+folder+'.json');
+ same(scope,pre.scope);
+ const id='r3:armorer:'+biome+':medium:'+(i<2?'4':'5'),worker=armorerForPlot(plot),line=approvedArmorerRoofSuccessor(id);
+ const w={contract:pre.contractSha256,pair:pre.pairSha256,native:pre.nativeReportSha256,owners:check.owners,worker:scope.site+':'+worker.key+':'+worker.occupation};
+ const wide={manifest:sha(read(game+'/nonblock-stage-assets.json'))};
+ same(wide.manifest,'e9eee00e76ee4e38ff42dc123620016a4805c33322b70bf521f21102263bbaf1');
+ same([r.rootReview.label,r.rootReview.owner,r.rootReview.site,r.rootReview.foreign,r.rootReview.columns,r.road.length,r.reservationRevision,r.stage,r.visualOnly],[['Desert-A','Desert-B','Temperate-A','Temperate-B'][i],id,scope.site,0,[1203,1202,1474,1270][i],r.rootReview.columns,1457,'reserved',false]);
+ for(const key of ['road','nativeRoad','terrainApproachColumns','placementContractSha256','pairSha256','nativeReportSha256','routeProofSha256'])same(r[key],check.request[key],key);
+ same(check.audit.missing,0);
+ same([r.owner,r.candidate,r.site,r.seed,r.version,r.origin,r.turns,r.dimensions,r.placementContractSha256],[id,id,scope.site,scope.seed,plot.sourceVersion,plot.origin,0,contract.dimensions,sha(contract)]);
+ same([plot.canonicalId,source.id,sha(source),line.sourceVersion,line.placementContractSha256,worker.sourceVersion,inspectAuthoredArmorerModuleRoofContact(source,r.version).state],[id,id.replace('r3:','r3a:'),r.version,r.version,r.placementContractSha256,r.version,'verified']);
+ for(const [file,pin] of [['native-pair',r.pairSha256],['native-report',r.nativeReportSha256],['proposal',r.routeProofSha256]])same(sha(read(site+'/'+file+'.json')),pin,file);
+ const g=nativeOwnerGeometry(pair,contract,native.results[0].accepted.institutionRoad?.course);
+ same(g,pre.geometry);same([g.owner,g.version,g.site,g.origin,g.placementSha256,g.pavingSha256],[r.owner,r.version,r.site,r.origin,r.placementSha256,r.pavingSha256]);
+ same([w.pair,w.native,w.contract,wide.manifest],[r.pairSha256,r.nativeReportSha256,r.placementContractSha256,sha(read(game+'/nonblock-stage-assets.json'))]);
+ const match=t=>t.owner===id&&t.site===r.site;
+ const mem=s.reservations.filter(match),rows=a.rows.filter(match);same([mem.length,rows.length,s.claims.filter(match).length],[1,1,0]);same(mem[0],r);same(rows[0],{...r,kind:'active'});
+ const full=index.forSeed(r.seed).review(r);
+ assert(full.conflicts.length&&full.conflicts.every(x=>x.owner===id&&x.pairSha256===r.pairSha256));
+ const mask=createPrestigeOwnerIndex({ownerSnapshot:{...s,reservations:s.reservations.filter(t=>t!==mem[0])},ownerPairs:a.rows.filter(t=>t!==rows[0]),queueRevision}).forSeed(r.seed);
+ const cols=new Map(r.road.map(p=>[key(p),p])),covered=p=>cols.has(key(p)),extras=check.request.road.filter(p=>!covered(p));
+ for(const v of [g.road,r.nativeRoad,check.audit.terrainEdits,plan.views.map(v=>v.seat),pre.workRoute,pre.customerPath,pre.retreat,pre.observer.aside,[pre.observer.point,pre.service,pre.entrance],pre.approach.map(t=>[t.x,t.feet,t.z])])for(const p of v)assert(covered(p.map(Math.floor)),'unreserved access '+p);
+ for(const k of pre.columnsToCheck)assert(cols.has(k),'unreserved '+k);
+ const [ox,,oz]=r.origin,[width,,depth]=r.dimensions;
+ for(let x=ox;x<ox+width;x++)for(let z=oz;z<oz+depth;z++)assert(cols.has(x+','+z));
+ const union=new Map([...r.road,...check.request.road].map(p=>[key(p),p]));
+ for(const p of union.values()){const k=r.seed+','+key(p);assert(!all.has(k)&&!mask.occupied(p[0],p[2]),'foreign '+k);all.add(k)}
+ const nom=mask.review(r),expanded=mask.review({...r,road:[...union.values()]});
+ for(const t of [nom,expanded])same([t.state,t.conflicts,t.unresolved,t.hints,t.existing],['pending-root-reservation',[],[],[],[]]);
+ same(plan.views.map(v=>v.seat),check.views.map(v=>v.seat));same(plan.coverageMode,'strict');same(plan.uncovered,[]);
+ for(const v of plan.views){same(v.countable,w.owners);same(v.visible,w.owners);same(v.ineligible,[]);same(v.foreground.clear,20);requireFullSourceComposition(v);requireFullSourceEnvelope(v)}
+ same(full.conflicts.length,2);same(nom.geometrySha256,r.reviewedGeometrySha256);same(extras,[]);same(cols.size,r.road.length);
+ const record={label,folder,head,queueRevision,authorizationSha256:auth,claims,owners,owner:id,producer:source.id,scope,plot,contractSha256:w.contract,nativeSha256:w.native,pairSha256:w.pair,manifestSha256:wide.manifest,worker:w.worker,approval:line.approval,verifiedRoof:true,exactClaimSha256:sha(r),ownerMaskColumns:cols.size,extraStageColumns:extras,allCheckedColumns:union.size,excludingExactSelf:nom,expanded,preflight:sha(read(site+"/full1451.json")),selfConflicts:full.conflicts.length};
+ const exterior={schema:'mythwrought.armorer-warm-exterior-plan.v1',qualificationSiteLabel:tag,scope,plot,canonicalId:id,sourceVersion:r.version,sourcePayloadSha256:sha(source),manifestSha256:wide.manifest,pairSha256:w.pair,nativeReportSha256:w.native,head,queueRevision,reservationSha256:auth,authorizationSha256:auth,...plan};
+ const planBytes=Buffer.from(JSON.stringify(exterior,null,2)+'\n'),path='/dev/shm/actual1457-'+label+'-plan.json';
+ if(fs.existsSync(path))same(read(path),planBytes);else fs.writeFileSync(path,planBytes,{flag:'wx'});
+ outputs.push({...record,planSha256:sha(planBytes)});
+ console.error(label,'OK',cols.size,union.size,nom.geometrySha256===r.reviewedGeometrySha256)
+}
+index.checkCurrent();same(all.size,5149);console.log(JSON.stringify(outputs,null,2))

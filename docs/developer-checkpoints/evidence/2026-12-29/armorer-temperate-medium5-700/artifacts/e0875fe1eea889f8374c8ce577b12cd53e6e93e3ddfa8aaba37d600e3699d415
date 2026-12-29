@@ -1,0 +1,81 @@
+from pathlib import Path
+import hashlib,json,sys,zipfile,io
+from buildpins import seal_generated
+d=Path('/workspace/hc1457');shm=Path('/dev/shm');b=sys.argv[1];base=shm/'c694';game=shm/'qa1457';suffix={'desert':'04','temperate':'05'}[b]
+def h(x):return hashlib.sha256(x).hexdigest()
+def asjson(a):return (json.dumps(a,indent=2,ensure_ascii=False)+'\n').encode()
+p=shm/('q1457-proof-'+b+'-proof.json')
+packet=json.loads(p.read_bytes());files={'packet.json':p.read_bytes()}
+def add(name,path):assert name not in files;files[name]=path.read_bytes()
+manifest=seal_generated(game,base,files)
+for key in ('verify-packet.mjs','verify-geometry.mjs','check-site.mjs','review.sh','pack.py','actual.mjs','views.mjs','wide.mjs','buildpins.py','live.sh','private-build.mjs','build.sh','qualified.mjs'):add('checks/'+key,d/'tools'/key)
+for key in ('reviewed-fresh-armorer-two-site.mjs','prestige-owner-claims.mjs','worker-interior-visibility-guard.mjs','source-composition-screen.mjs'):add('reference/'+key,base/'tools/civilization'/key)
+add('Root-Reservation-Receipt-q1457.json',d/'inputs/Root-Reservation-Receipt-q1457.json')
+add('q1457-check.json',d/'logs/ready.json')
+add('private-build.log',d/'logs/build')
+owners=json.loads(files['q1457-check.json']);root=json.loads(files['Root-Reservation-Receipt-q1457.json'])
+assert h(files['Root-Reservation-Receipt-q1457.json'])=='493b040d7290aa0d3a37cf8acd184dfbbd7b1f8da9722f09dc74f8688a78c1e7'
+assert all(row['selfConflicts']==2 and not row['excludingExactSelf']['conflicts'] for row in owners)
+pre=Path('/workspace/hc1455/delivery/B05-693-Anvil-Native-Review.zip')
+assert h(pre.read_bytes())=='47e7d48eefe4861965844636f1ce08770bf7108d77e444d28b4a1f209a8eec6e'
+old=zipfile.ZipFile(pre)
+for line in old.read('SHA256SUMS').decode().splitlines():
+ k,v=line.split('  ');assert h(old.read(v))==k
+checks=[]
+files['role-verifier.json']=asjson({k:packet[k] for k in ['entry','sites','proofs','prefab','roleVerification','verifiedPins']})
+for s,receipt,answer in zip('AB',packet['summaries'],packet['roleVerification'],strict=True):
+ files[s+'/role-verifier.json']=asjson(answer)
+ key=b+s;dir=shm/('run1457-'+key);assert receipt['label']==key
+ audit=next(o for o in owners if o['label']==key);files[s+'/ownership.json']=asjson(audit)
+ row,=[r for r in root['reservations'] if r.get('site')==receipt['site'] and r.get('owner')==receipt['source']]
+ body=json.dumps(row,ensure_ascii=False,separators=(',',':')).encode()
+ assert h(body)==audit['exactClaimSha256']
+ files[s+'/ownership/exact-q1457.json']=body
+ add(s+'/run.log',d/'logs'/(key+'.log'))
+ f=audit['folder'];src=shm/'p1455'/f
+ for i in ('proposal.json','full1451.json'):
+  add(s+'/ownership/'+i,src/i);assert files[s+'/ownership/'+i]==old.read('native/'+f+'/'+i)
+ add(s+'/ownership/wide.json',shm/('views-'+f+'.json'))
+ for i in dir.iterdir():
+  if i.is_file():add(s+'/'+i.name,i)
+ assert receipt['manifest']==manifest
+ for name in ('native-report.json','native-pair.json','original-source.json'):assert files[s+'/'+name]==old.read('native/'+f+'/'+name)
+ if s=='A':
+  for name in ('contract.json','receiver.json'):add(name,src/name)
+ else:
+  for name in ('contract.json','receiver.json'):assert files[name]==(src/name).read_bytes()
+ for name,keyname in [('fixture','version'),('native','pair')]:
+  rows=json.loads(old.read('observations/'+name+'.json'))
+  mat,=[m for m in rows if m[keyname]==receipt[keyname]]
+  files[s+'/material/'+name+'.json']=asjson(mat)
+ files[s+'/private-app-update.mjs']=files['private-app-update.mjs']
+ files[s+'/private-sw-m5.js']=files['generated/sw-m5.js']
+ assert h(files[s+'/private-app-update.mjs'])==json.loads(files[s+'/private-manifest.json'])['assets']['./src/app-update.mjs']
+ assert h(files[s+'/report.json'])==receipt['report']
+ assert h(files[s+'/native-pair.json'])==receipt['pair'] and h(files[s+'/native-report.json'])==receipt['native']
+ assert h(files[s+'/original-source.json'])==receipt['version'] and h(files[s+'/exterior-plan.json'])==audit['planSha256']
+ assert h(files[s+'/private-manifest.json'])==receipt['manifest'] and h(files[s+'/direct-review.json'])==receipt['directReview']
+ assert files[s+'/ledger.json']==files[s+'/cold-ledger.json'] and files[s+'/workday.json']==files[s+'/cold-workday.json']
+ checks.append([key,receipt['site'],','.join(map(str,receipt['origin'])),receipt['report'],receipt['pair'],receipt['native'],receipt['version'],receipt['manifest'],receipt['wallSeconds'],receipt['stock'],receipt['views'],receipt['owners'],receipt['hp'],receipt['worker'],receipt['product'],receipt['contract'],receipt['workday'],receipt['ledger'],receipt['visual'],receipt['directReview']])
+files['receipt.tsv']=('label\tsite\torigin\treport\tpair\tnative\tversion\tmanifest\tliveSeconds\tstock\tviews\towners\thp\tworker\titem\tcontract\tworkday\tledger\tvisual\tdirectReview\n'+''.join('\t'.join(map(str,row))+'\n' for row in checks)).encode()
+pins={h(data):name for name,data in files.items()}
+for proof in packet['proofs']:
+ for k in [*proof['files'].values(),*proof['atomic']]:assert k in pins,k
+for k in packet.get('verifiedPins',[]):assert k in pins,k
+files['artifacts.json']=asjson(pins)
+files['README.txt']=b"""B05 Heavy Crafts | q1457 | independent two-site armorer candidate
+DOT review only. Nothing published or credited.
+Base dcd20355ae03f8788b8acdeb9746cea20028cee4 (#694). Run node /path/to/extracted/checks/verify-packet.mjs /path/to/archive.zip from that base with Python 3 available. It replays the stock evidence verifier offline, checks all pinned artifacts and rebuilds the manifest comparison without opening a browser.
+packet.json supplies entry, sites, proofs, prefab and stock verifier pins. artifacts.json maps hashes to included raw files. Each site directory contains the installed run, sealed native stages, exact original, report, screenshots, worker and scene draw witnesses, paid ledger, Settings Save, cold and readiness records. Each role-verifier.json contains the exact stock verifier output. The separate visual inspection is direct-review.json. Browser profile omitted. The private overlay contains the two authorized candidate services. The generated directory includes the private update module, all differing runtime bytes, asset manifest and build decision.
+The q1457 signed receipt and self-masked checks cover all terrain, access and camera positions. Exact site rows are included. full1451.json and proposal.json are preserved historical offline planning inputs only. The current checks applied the q1457 owner exports identified by the signed receipt. Camera plans use the reserved seats and stock wide canvas. The gameplay runner waits at a smaller viewport for initial loading and remeasures after returning to capture size. First grounded cold restoration and recovered counter service are distinct observations. The authored anvil sits over full planks on supported masonry. Its 0.015 intrinsic clearance is unchanged.
+"""
+files['SHA256SUMS']=''.join(h(data)+'  '+k+'\n' for k,data in sorted(files.items())).encode()
+target=d/'delivery'/('B05-'+b+'-Medium'+suffix+'-AB-q1457.zip')
+buf=io.BytesIO()
+with zipfile.ZipFile(buf,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as z:
+ for k,data in files.items():z.writestr(k,data)
+with zipfile.ZipFile(buf) as z:assert not z.testzip() and all(z.read(k)==v for k,v in files.items())
+with target.open('xb') as dst:dst.write(buf.getvalue())
+assert h(target.read_bytes())==h(buf.getvalue())
+print(target.name,len(files),target.stat().st_size,h(target.read_bytes()))
+print(files['receipt.tsv'].decode())

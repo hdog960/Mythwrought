@@ -1,0 +1,109 @@
+// Detached Town playtest ONLY. Stock candidateOnly writer, never the owner publication path.
+// From a fresh non-Git product copy: node private-build.mjs BUILDER NATIVE_JSON [...NATIVE_JSON]
+// Each native report requires its adjacent native-pair.json. Reseal the disposable stage after running.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync as read, renameSync, realpathSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { gunzipSync } from 'node:zlib';
+import { execFileSync } from 'node:child_process';
+
+const [builderArg,...reports] = process.argv.slice(2);
+const root = process.cwd(), directory = resolve('assets/civilization/ordinary-desert-production');
+const load = path => import(pathToFileURL(resolve(path)));
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const json = file => JSON.parse(read(file));
+const readAdmissions = () => JSON.parse(gunzipSync(read(resolve(directory,'production-approvals.json.gz')))).admissions;
+
+// Reopen stock in a fresh Node process so catalog-pins cannot resolve to the pre-write module cache.
+if (builderArg === '--verify-private') {
+  const { openOrdinaryDesertProduction } = await load('src/civilization/ordinary-desert-production.mjs');
+  const { catalog } = await openOrdinaryDesertProduction({assets:new URL('http://localhost/'),
+    fetcher:async path=>new Response(read('assets/civilization'+new URL(path).pathname))});
+  for (const {canonicalId,sourceVersion,contractSha256} of JSON.parse(reports[0])) {
+    const e = catalog.get(canonicalId);
+    assert.deepEqual([e.category,e.sourceVersion,e.settlements,sha(JSON.stringify(e.placement))],
+      ['armorer',sourceVersion,['town'],contractSha256]);
+    for (const settlement of ['village','city'])
+      assert.equal(await catalog.loadBlueprint(canonicalId,{settlement,version:sourceVersion}),null);
+    const blueprint = await catalog.loadBlueprint(canonicalId,{settlement:'town',version:sourceVersion});
+    assert.equal(sha(JSON.stringify(blueprint)),sourceVersion);
+    assert.deepEqual(await catalog.inspectBlueprint(canonicalId,sourceVersion),blueprint);
+  }
+  process.exit(0);
+}
+
+assert(builderArg && reports.length && !existsSync('.git'), 'Use a disposable, non-Git copy of the product');
+for(const path of [directory,resolve(directory,'services')]) assert.equal(realpathSync(path),path,'Shared directory refused');
+const builder = resolve(builderArg);
+const { bindPendingWriterSources } = await load('tools/civilization/prestige-qualification-flow.mjs');
+const { openOriginalServiceProduction,writeOriginalServiceProduction } = await load('tools/civilization/write-original-service-production.mjs');
+const { requireNewAlphaBuilding } = await load('src/civilization/alpha-building-scope.mjs');
+const { openVillagePlacementStage,consecutiveVillageRoadStages } = await load('src/civilization/placement-stage.mjs');
+const before = readAdmissions();
+assert.equal(before.length,694);
+assert.equal(sha(read(resolve(directory,"production-approvals.json.gz"))),"49a1686530e4a5ef4c44ff60c3ffe778f19dd7266fe60de996e92d231c56b023");
+const batch = reports.map(file => {
+  const nativeBytes = read(file), native = JSON.parse(nativeBytes);
+  assert.deepEqual([native.townModuleProbe,native.saveUnchanged,native.site.classification,native.results.length],[true,true,'town',1]);
+  const [{ canonicalId,sourceVersion,role,state,accepted }] = native.results;
+  assert.match(canonicalId,/^r3a?:armorer:[a-z-]+:(small|medium|large):\d+$/);
+  requireNewAlphaBuilding({canonicalId,sourceVersion});
+  assert(!before.some(s=>s.canonicalId===canonicalId || s.sourceVersion===sourceVersion));
+  assert.deepEqual([role,state,accepted?.turns],['craft','native-placement',0]);
+  const course = accepted.publicApproachCourse;
+  const scope = {site:native.site.id,seed:native.seed,generator:native.generator};
+  const plot = {canonicalId,sourceVersion,turns:0,origin:accepted.origin};
+  assert.deepEqual([course.scope,course.plot,course.classification,course.winner.forward.ok,course.winner.reverse.ok],
+    [scope,plot,'town',true,true]);
+  const rawPair = read(resolve(file,'..','native-pair.json'));
+  const {placement,paving} = JSON.parse(rawPair);
+  assert(consecutiveVillageRoadStages(placement,paving,scope));
+  assert.deepEqual(openVillagePlacementStage(paving,scope).stage.plots,[plot]);
+  assert.deepEqual([accepted.stageSha256,accepted.pavedStageSha256,course.placementSha256,course.companionPavingSha256],
+    [sha(placement),sha(paving),sha(placement),sha(paving)]);
+  return {canonicalId,sourceVersion,scope,biome:native.site.biome,contractSha256:course.contractSha256,
+    builderHead:native.builderHead,builderTree:native.builderTree,nativeSha256:sha(nativeBytes),pairSha256:sha(rawPair)};
+});
+assert.equal(new Set(batch.map(x=>x.canonicalId)).size,batch.length);
+const {builderHead,builderTree} = batch[0];
+const ports = await openOriginalServiceProduction(directory,{builderHead,builderTree});
+const entries = [], payloads = new Map();
+const catalog = structuredClone(ports.catalog), geometry = {...ports.geometry};
+for (let i=0;i<batch.length;i+=6) {
+  const slice = batch.slice(i,i+6);
+  const pending = await bindPendingWriterSources({root,builder,entries:slice});
+  const transfer = pending.prepareTransfer(ports);
+  for (const [j,entry] of pending.bound.entries()) {
+    const {canonicalId,sourceVersion} = entry, row = slice[j];
+    assert.deepEqual([row.builderHead,row.builderTree],[pending.builderHead,pending.builderTree]);
+    const payload = transfer.payloads.get(sourceVersion);
+    assert.equal(sha(payload),sourceVersion);
+    payloads.set(sourceVersion,payload);
+    row.payloadSha256=sha(payload); row.source=entry.source;
+    geometry[sourceVersion] = transfer.geometry[sourceVersion];
+    // Pending references bind the test input only. No installed or visual result is claimed here.
+    const input = 'sha256:'+row.nativeSha256+'#candidate-only/'+canonicalId;
+    entries.push({...entry,classes:['town'],role:'armorer',native:input,originalVisual:input,functional:input,
+      placementReceipt:'sha256:'+row.pairSha256+'#'+canonicalId});
+  }
+  catalog.sources.push(...transfer.catalog.sources.slice(ports.catalog.sources.length));
+  catalog.geometry.records.push(...transfer.catalog.geometry.records.slice(ports.catalog.geometry.records.length));
+}
+const output = resolve('.candidate-armorer');
+const result = await writeOriginalServiceProduction({...ports,catalog,geometry,payloads,output,builderHead,builderTree,candidateOnly:true,entries});
+const decision = json(resolve(output,'decision.json'));
+assert.equal(decision.status,'pending-canonical-review');
+assert.equal(decision.candidateVersions,batch.length);
+for (const {sourceVersion} of batch) {
+  const name = 'services/'+sourceVersion+'.json.gz';
+  assert(!existsSync(resolve(directory,name)));
+  renameSync(resolve(output,name),resolve(directory,name));
+}
+for (const name of ['catalog.json.gz','production-approvals.json.gz','catalog-pins.mjs','decision.json'])
+  renameSync(resolve(output,name),resolve(directory,name));
+assert.deepEqual(readAdmissions().slice(0,before.length),before);
+execFileSync(process.execPath,[process.argv[1],'--verify-private',JSON.stringify(batch)],{stdio:'inherit'});
+console.log(JSON.stringify({candidateOnly:true,admitted:false,productionQualified:false,priorVersions:before.length,
+  priorAdmissionsSha256:sha(JSON.stringify(before)),...result,verifiedSources:batch},null,2));

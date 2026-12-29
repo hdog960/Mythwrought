@@ -1,0 +1,147 @@
+{
+  "scopeOfReview": "Reserved whole-source exterior, worker at the counter, trade and normal Settings Save. Authored intrinsic anvil clearance separately confirmed in the signed receipt.",
+  "material": {
+    "status": "all body and non-anvil stock markers rooted; intrinsic stock 24-box anvil unchanged over full supported floor",
+    "anvil": [
+      -15731,
+      10,
+      -360
+    ],
+    "support": [
+      -15731,
+      9,
+      -360
+    ],
+    "foundation": [
+      -15731,
+      8,
+      -360
+    ],
+    "clearance": 0.015,
+    "plank": {
+      "id": 59,
+      "rotation": 0
+    },
+    "structural": {
+      "cells": 4814,
+      "boxes": 13804,
+      "unrootedBoxes": 0,
+      "unrootedCells": 0,
+      "partlyRooted": 0,
+      "roles": {},
+      "lostSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "components": []
+    },
+    "disconnected": [
+      {
+        "cells": 1,
+        "boxes": 24,
+        "roles": {
+          "fixture": 1
+        },
+        "at": [
+          [
+            29,
+            2,
+            32
+          ]
+        ]
+      }
+    ]
+  },
+  "interior": [
+    {
+      "phase": "warm",
+      "frames": [
+        527,
+        530,
+        534,
+        538,
+        541,
+        551
+      ],
+      "grounded": true,
+      "rays": 112,
+      "hits": 19,
+      "walls": 11,
+      "physical": 19,
+      "expected": [
+        "-983,-23",
+        "-984,-23"
+      ],
+      "drawn": [
+        "-983,-23",
+        "-984,-23"
+      ],
+      "ready": true
+    },
+    {
+      "phase": "cold",
+      "frames": [
+        17,
+        19,
+        22,
+        26,
+        30,
+        41
+      ],
+      "grounded": true,
+      "rays": 112,
+      "hits": 18,
+      "walls": 10,
+      "physical": 18,
+      "expected": [
+        "-983,-23",
+        "-984,-23"
+      ],
+      "drawn": [
+        "-983,-23",
+        "-984,-23"
+      ],
+      "ready": true
+    }
+  ],
+  "schema": "mythwrought.armorer-direct-visual-review.v1",
+  "sourceVersion": "718ae37d5dc8c7f315a007d6cfcbe44ebb5dea5150d3a6543024ff03dcbb4bc0",
+  "site": "civ:surface-v1:1417612859:-21:-1",
+  "roleReportSha256": "c67da91d727f0382d812209566be6a8cee8012e8cc3dc8c779c8aa1516840cff",
+  "visualReportSha256": "c35f6b44218a226bcc6c4e1e703db3fd5f673a8291f5d0ec8cdef84e817de661",
+  "accepted": true,
+  "images": [
+    {
+      "name": "source-exterior-0.png",
+      "sha256": "c2ce1411ddfbdb3b11b2875d11f1acc25c6e7e79132c0cf1651506897bde826b",
+      "accepted": true
+    },
+    {
+      "name": "source-exterior-1.png",
+      "sha256": "4d86aa71b2f3378f6db8c2290c13b0c97b561af03b597d21968aa958213113bc",
+      "accepted": true
+    },
+    {
+      "name": "warmWorker",
+      "sha256": "e3c970a7cf1b5bdc62f6d2d1b654cb81bfe93ed04d1773330b326cabc311b59f",
+      "accepted": true
+    },
+    {
+      "name": "coldWorker",
+      "sha256": "0b1f09500c5250e4064c0d90e0d693fa4cc28ff4f1bfda14f9afd40e8ca2df87",
+      "accepted": true
+    },
+    {
+      "name": "buy",
+      "sha256": "9dfc364306974b06e772b1c7850eda8cb7e65ba98e2fe4e125fd0adc4f2f332a",
+      "accepted": true
+    },
+    {
+      "name": "sell",
+      "sha256": "edfde75aa5307d0de01665007b20a91bd2e359d2e98838edc2a2410bdb8fd09c",
+      "accepted": true
+    },
+    {
+      "name": "save",
+      "sha256": "cef4d2bb1e39c3439bf19276b75e5d11f98fa2728a53bf8472e80e75253e33aa",
+      "accepted": true
+    }
+  ]
+}

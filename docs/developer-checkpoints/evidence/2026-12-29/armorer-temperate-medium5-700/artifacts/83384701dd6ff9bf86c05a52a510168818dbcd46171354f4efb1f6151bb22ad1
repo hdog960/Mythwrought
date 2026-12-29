@@ -1,0 +1,490 @@
+{
+  "verifiedWarmRole": true,
+  "settingsSave": "World edits verified and saved",
+  "source": {
+    "canonicalId": "r3:armorer:temperate:medium:5",
+    "sourceVersion": "718ae37d5dc8c7f315a007d6cfcbe44ebb5dea5150d3a6543024ff03dcbb4bc0",
+    "origin": [
+      -15760,
+      8,
+      -392
+    ],
+    "turns": 0
+  },
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-21:-1",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Fiber Mat\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "53dbad31-2ce7-4270-acbd-993743781710",
+        "quoteId": "53dbad31-2ce7-4270-acbd-993743781710",
+        "merchantId": "r3:armorer:temperate:medium:5",
+        "itemId": "artifice:material:fiber-mat",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "account": {
+        "wallet": 880,
+        "funds": 1120,
+        "stock": 0,
+        "revision": 2,
+        "lastSupplyCycle": 1
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:-21:-1:r3-armorer-temperate-medium-5:armorer",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-harness-padding",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -15731.509677216094,
+            10,
+            -359.6007201553593
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nSell Fiber Mat\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "de2c19c9-4ba8-45f1-83fd-6370651a22ec",
+        "quoteId": "de2c19c9-4ba8-45f1-83fd-6370651a22ec",
+        "merchantId": "r3:armorer:temperate:medium:5",
+        "itemId": "artifice:material:fiber-mat",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "account": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 1,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:-21:-1:r3-armorer-temperate-medium-5:armorer",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-harness-padding",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -15731.509677216094,
+            10,
+            -359.6007201553593
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:armorer:temperate:medium:5",
+      "itemId": "artifice:material:fiber-mat",
+      "cycle": 1,
+      "quantity": 1,
+      "recipeId": "artifice:recipe:fiber-mat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:plant-fiber",
+          "quantity": 4
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "ledgerSha256": "c8460491cdf8fb19623e9966ae7dc2e170f10d425fe571a32e902182b34a823e",
+    "workdaySha256": "78151e4e55778b281b3b889b33831d52ae79313867421b6a953214dee3fc10ba",
+    "cycle": 1,
+    "ownership": [
+      "0a01a194c0051e8c437c8b1d613bddb7df020a9d2b2434b6e441d0526b9c9423",
+      "7e67d94e57e15be74df65b8a7b0556e50e13ca2071eae6069c76df11e62d6007"
+    ]
+  },
+  "health": [
+    {
+      "phase": "warm-ready",
+      "at": 1798539478002,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.29329999999999934
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 0,
+          "awake": 0
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 0.29329999999999934
+      },
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 11,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "exterior-before-0",
+      "at": 1798539519757,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 3.164900000000015
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 3.164900000000015
+      },
+      "customer": {
+        "x": -15714.5,
+        "z": -389.5,
+        "feet": 7.00099625,
+        "yaw": -1.059240199624591,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "exterior-after-0",
+      "at": 1798539582151,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 3.6830000000000362
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 3.6830000000000362
+      },
+      "customer": {
+        "x": -15714.5,
+        "z": -389.5,
+        "feet": 7.00099625,
+        "yaw": -1.059240199624591,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "exterior-before-1",
+      "at": 1798539614497,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 4.101300000000055
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 4.101300000000055
+      },
+      "customer": {
+        "x": -15713.5,
+        "z": -356.5,
+        "feet": 6.00099625,
+        "yaw": -2.093585412175299,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "exterior-after-1",
+      "at": 1798539662100,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 4.624700000000051
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 4.624700000000051
+      },
+      "customer": {
+        "x": -15713.5,
+        "z": -356.5,
+        "feet": 6.00099625,
+        "yaw": -2.093585412175299,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "exterior",
+      "at": 1798539670348,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 4.694700000000052
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 4.694700000000052
+      },
+      "customer": {
+        "x": -15713.5,
+        "z": -356.5,
+        "feet": 6.00099625,
+        "yaw": -2.093585412175299,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "workday",
+      "at": 1798539731954,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 13.184699999999989
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 13.184699999999989
+      },
+      "customer": {
+        "x": -15732.519157465815,
+        "z": -359.5,
+        "feet": 10.000627187255514,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "buy",
+      "at": 1798539743155,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 15.326599999999958
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 15.326599999999958
+      },
+      "customer": {
+        "x": -15732.519157465815,
+        "z": -359.5,
+        "feet": 10.000627187255514,
+        "yaw": 1.670241479602182,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "sell",
+      "at": 1798539746104,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 15.831599999999959
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 15.831599999999959
+      },
+      "customer": {
+        "x": -15732.519157465815,
+        "z": -359.5,
+        "feet": 10.000627187255514,
+        "yaw": 1.670241479602182,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "settings-save",
+      "at": 1798539751468,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 16.163299999999914
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 16.163299999999914
+      },
+      "customer": {
+        "x": -15732.519157465815,
+        "z": -359.5,
+        "feet": 10.000627187255514,
+        "yaw": 1.670241479602182,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';import {resolve} from 'node:path';
+const load=f=>import(resolve(f+'.mjs'));
+const {stockCamera,predictStockView}=await load('tests/helpers/civ-prestige-visual-views');
+const {screenSourceSight,balancedShellSight}=await load('tools/civilization/material-balanced-shell-plan');
+const {projectSourceEnvelopeBounds,fullSourceComposition,fullSourceEnvelope}=await load('tools/civilization/source-composition-screen');
+const {screenForegroundFacade,foregroundFacadeClear,foregroundStockAimTouchesSource}=await load('tools/civilization/prestige-foreground-clear-exterior');
+const {qualificationCanvasMode}=await load('tests/helpers/civ-qualification-owned-canvas-mode');
+export function wide(world,rows,previous){
+ const canvas={width:1252,height:595},viewport=qualificationCanvasMode(canvas).viewport,aspect=canvas.width/canvas.height;
+ const cells=new Set(rows.map(r=>r.at.join())),views=[];
+ for(const v of previous.views){
+  let view;
+  for(const dy of [0,1,2,3,-1,4,-2,5,-3,.5,1.5,2.5,3.5,-.5,-1.5]){
+   const seat=v.seat,target=v.target.map((n,i)=>i===1?n+dy:n),base={seat,target};
+   const envelope=projectSourceEnvelopeBounds(rows,stockCamera(seat,target,aspect).camera);
+   if(!fullSourceEnvelope(envelope)||!fullSourceComposition(envelope))continue;
+   if(!foregroundStockAimTouchesSource(world,cells,base,aspect))continue;
+   const foreground=screenForegroundFacade(world,rows,base,aspect);if(!foregroundFacadeClear(foreground))continue;
+   const sight=screenSourceSight(world,rows,base,aspect);if(!balancedShellSight(sight)||!fullSourceComposition(sight))continue;
+   const pr=predictStockView(world,rows,{seat,target,aspect});
+   if(pr.ineligible.length||JSON.stringify(pr.visible)!==JSON.stringify(previous.owners))continue;
+   view={...v,target,sight,foreground,compositionEnvelope:envelope,visible:pr.visible,ineligible:[],countable:pr.visible};
+   break;
+  }
+  if(!view)console.error('No wide shot at',v.seat);else views.push(view);
+ }
+ assert(views.length,'No complete strict source shot at proposed positions');
+ const plan={...previous,aspect,viewport,canvas,views,complementaryShellFraming:views.map(({label,sight})=>({label,sight}))};
+ return plan;
+}

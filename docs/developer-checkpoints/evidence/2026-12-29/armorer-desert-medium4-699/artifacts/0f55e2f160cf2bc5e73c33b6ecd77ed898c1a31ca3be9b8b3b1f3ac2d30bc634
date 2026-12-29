@@ -1,0 +1,490 @@
+{
+  "verifiedWarmRole": true,
+  "settingsSave": "World edits verified and saved",
+  "source": {
+    "canonicalId": "r3:armorer:desert:medium:4",
+    "sourceVersion": "a7cbc61d8b5d556a497de7dad32a8547291e28c8697bd8136c88c108eb784ef4",
+    "origin": [
+      -15744,
+      10,
+      16413
+    ],
+    "turns": 0
+  },
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-21:21",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Flint Flake\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "61f1d799-913e-49db-bf54-7f4a9dc263b0",
+        "quoteId": "61f1d799-913e-49db-bf54-7f4a9dc263b0",
+        "merchantId": "r3:armorer:desert:medium:4",
+        "itemId": "artifice:material:flint-flake",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "account": {
+        "wallet": 880,
+        "funds": 1120,
+        "stock": 1,
+        "revision": 2,
+        "lastSupplyCycle": 1
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:-21:21:r3-armorer-desert-medium-4:armorer",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-cutting-flakes",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -15715.500005973774,
+            12,
+            16442.40601804821
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nBuy Flint Flake\nReview offer\nSell Flint Flake\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "0e63eebf-710a-4ab8-931b-7de6afde2224",
+        "quoteId": "0e63eebf-710a-4ab8-931b-7de6afde2224",
+        "merchantId": "r3:armorer:desert:medium:4",
+        "itemId": "artifice:material:flint-flake",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "account": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 2,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "worker": {
+        "id": "civ:surface-v1:1417612859:-21:21:r3-armorer-desert-medium-4:armorer",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "prepare-cutting-flakes",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -15715.500005973774,
+            12,
+            16442.40601804821
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:armorer:desert:medium:4",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "ledgerSha256": "d91e3a0830dad1f68a531052921783b8588e09d73874b60a5cacfa694b026ded",
+    "workdaySha256": "176a4c555ffa640f669aababe595691bc841869b0155337c6ac34c52fd3efe15",
+    "cycle": 1,
+    "ownership": [
+      "60d1fabdc119c83829ddc4358b01c6a71d038b3a089b5125c32d3bb793d102de",
+      "fabc9fa8127b23e7d43e2d129212a9f402be9d7e8af15e6c614a8da7747c1505"
+    ]
+  },
+  "health": [
+    {
+      "phase": "warm-ready",
+      "at": 1798538748896,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.3365999999999985
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 0,
+          "awake": 0
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 0.3365999999999985
+      },
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 11,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "exterior-before-0",
+      "at": 1798538782843,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 3.1227999999999763
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 3.1227999999999763
+      },
+      "customer": {
+        "x": -15704.5,
+        "z": 16408.5,
+        "feet": 8.000996249999998,
+        "yaw": -0.7966336456554111,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "exterior-after-0",
+      "at": 1798538821369,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 3.592599999999988
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 3.592599999999988
+      },
+      "customer": {
+        "x": -15704.5,
+        "z": 16408.5,
+        "feet": 8.000996249999998,
+        "yaw": -0.7966336456554111,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "exterior-before-1",
+      "at": 1798538856566,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 3.9942999999999866
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 3.9942999999999866
+      },
+      "customer": {
+        "x": -15699.5,
+        "z": 16446.5,
+        "feet": 8.000996249999998,
+        "yaw": -2.097739553984326,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "exterior-after-1",
+      "at": 1798538913648,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 4.515899999999965
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 4.515899999999965
+      },
+      "customer": {
+        "x": -15699.5,
+        "z": 16446.5,
+        "feet": 8.000996249999998,
+        "yaw": -2.097739553984326,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "exterior",
+      "at": 1798538920256,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 4.585899999999965
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 4.585899999999965
+      },
+      "customer": {
+        "x": -15699.5,
+        "z": 16446.5,
+        "feet": 8.000996249999998,
+        "yaw": -2.097739553984326,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "workday",
+      "at": 1798538983367,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 17.596999999999994
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 17.596999999999994
+      },
+      "customer": {
+        "x": -15716.523332177234,
+        "z": 16442.500000000004,
+        "feet": 12.000564850953092,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "buy",
+      "at": 1798538992913,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 19.566799999999958
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 19.566799999999958
+      },
+      "customer": {
+        "x": -15716.523332177234,
+        "z": 16442.500000000004,
+        "feet": 12.000564850953092,
+        "yaw": 1.662379098321193,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "sell",
+      "at": 1798538996097,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 20.03849999999997
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 20.03849999999997
+      },
+      "customer": {
+        "x": -15716.523332177234,
+        "z": 16442.500000000004,
+        "feet": 12.000564850953092,
+        "yaw": 1.662379098321193,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "settings-save",
+      "at": 1798539002387,
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 20.335100000000008
+      },
+      "mobStatus": {
+        "enabled": true,
+        "species": 40,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "healthAuthority": "canonical",
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 20.335100000000008
+      },
+      "customer": {
+        "x": -15716.523332177234,
+        "z": 16442.500000000004,
+        "feet": 12.000564850953092,
+        "yaw": 1.662379098321193,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    }
+  ]
+}

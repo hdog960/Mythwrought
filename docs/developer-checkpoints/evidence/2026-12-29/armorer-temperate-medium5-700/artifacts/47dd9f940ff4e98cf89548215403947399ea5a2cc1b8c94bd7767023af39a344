@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import {resolve} from 'node:path';import {createHash} from 'node:crypto';
+const [biome,tag,mode]=process.argv.slice(2),root='/workspace/hc1457',load=m=>import(resolve(m+'.mjs')),read=f=>fs.readFileSync(f),get=f=>JSON.parse(read(f)),sha=b=>createHash('sha256').update(b).digest('hex'),eq=assert.deepStrictEqual;
+const {verifyReviewedFreshArmorerSite,verifyReviewedFreshArmorers}=await load('tools/civilization/reviewed-fresh-armorer-two-site');
+const {armorerForPlot}=await load('src/civilization/original-armorers');
+const index=new Map(),path='/dev/shm/p1455/'+(biome==='desert'?'D1':'T2'),entryPlacement=get(path+'/contract.json'),receipts=get(root+'/logs/ready.json'),input=get(root+'/inputs/Root-Reservation-Receipt-q1457.json');
+const sites=[],proofs=[],summaries=[],roleVerification=[];
+const readArtifact=key=>read(index.get(key));
+let entry;
+for(const side of tag){
+ const label=biome+side,loc='/dev/shm/run1457-'+label,verify=receipts.find(t=>t.label===label),q=input.reservations.find(t=>t.site===verify.scope.site&&t.owner===verify.owner),raw=f=>read(loc+'/'+f),j=f=>JSON.parse(raw(f));
+ assert(fs.existsSync(root+'/logs/'+label+'.pass'));
+ const r=j('report.json'),v=j('source-visual-report.json'),p=j('exterior-plan.json'),worker=armorerForPlot(verify.plot);
+ const names={source:'original-source.json',pair:'native-pair.json',native:'native-report.json',manifest:'private-manifest.json',report:'report.json',ledger:'ledger.json',workday:'workday.json',coldLedger:'cold-ledger.json',coldWorkday:'cold-workday.json',coldAudit:'cold-audit.json',healthWarm:'health-warm-readiness.json',healthCold:'health-cold-readiness.json',visual:'source-visual-report.json',plan:'exterior-plan.json',warmWorker:'worker.png',coldWorker:'cold-worker.png',buy:'buy.png',sell:'sell.png',save:'save.png',warmInterior:'worker.png.visibility.json',coldInterior:'cold-worker.png.visibility.json'};
+ const record=f=>{let h=sha(raw(f));index.set(h,loc+'/'+f);return h};
+ const f=Object.fromEntries(Object.entries(names).map(([k,a])=>[k,record(a)]));
+ eq([r.scope,r.plot,r.installed,r.verified,r.jobReady,r.admitted,r.candidateOnly,r.authorizationSha256,r.queueRevision,r.head,r.workerId,r.health,r.cold.health],[verify.scope,verify.plot,true,true,false,false,true,verify.authorizationSha256,1457,input.head,verify.worker,100,100]);
+ eq([f.native,f.pair,f.source,f.manifest,f.plan,sha(raw('actual-installed-runner.mjs'))],[q.nativeReportSha256,q.pairSha256,q.version,verify.manifestSha256,verify.planSha256,'6e02dbe04d5ced0aa347f90ec57a6c0da85541820e347a2a475973019a67eecc']);
+ eq([p.qualificationSiteLabel,p.coverageMode,p.owners,v.visualUnion.covered,v.visualUnion.uncovered],[side,'strict',v.visualUnion.owners,p.owners,[]]);
+ assert(r.healthChecks.length>=8&&r.healthChecks.every(h=>h.state==='ready'&&h.measured.health===100&&h.mobStatus.health===100&&h.lease&&!h.measured.incident));
+ const intents=[...new Set(r.samples.filter(s=>s.grounded).map(s=>s.intent))];
+ for(const intent of [...worker.intents.travel,...worker.intents.rest])assert(intents.includes(intent),'missing '+intent);
+ eq(r.trades.map(t=>[t.side,t.units]),[['buy',120],['sell',80]]);
+ eq([f.ledger,f.workday,r.originClosed,r.settingsSave],[f.coldLedger,f.coldWorkday,'ECONNREFUSED','World edits verified and saved']);
+ const images=v.visualUnion.captured.map(c=>{eq(record(c.imageName),c.imageSha256);return{name:c.imageName,sha256:c.imageSha256,accepted:true}});
+ for(const k of ['warmWorker','coldWorker','buy','sell','save'])images.push({name:k,sha256:f[k],accepted:true});
+
+ const contact=[...get('/workspace/hc1455/logs/mounted3.json'),...get('/workspace/hc1455/logs/mountedT4.json')].find(t=>t.label===verify.folder);
+ const src=get('/workspace/hc1455/logs/fixture.json').find(t=>t.version===q.version);
+ eq([contact.id,contact.version,contact.pair,contact.plankState.id,contact.collisionClearance,src.body.unrootedCells,src.body.unrootedBoxes,src.disconnected.length,src.disconnected[0].boxes],[q.owner,q.version,q.pairSha256,59,0.015,0,0,1,24]);
+ eq(src.disconnected[0].at,[src.originalFeature.position]);
+ const material={status:q.rootReview.physical,anvil:contact.anchor,support:contact.support,foundation:contact.foundation,clearance:contact.collisionClearance,plank:contact.plankState,structural:src.body,disconnected:src.disconnected};
+ const interior=[];
+ for(const [img,phase] of [['worker.png','warm'],['cold-worker.png','cold']]){
+  const d=j(img+'.visibility.json'),before=d.rayStatusBefore,after=d.rayStatusAfter;
+  const frames=[...d.stable.map(x=>x.f),d.beforeOwned.witness,d.afterOwned.witness];
+  eq(frames.length,6);assert(frames.every(f=>f.pose.onGround&&!f.pose.creative&&f.pose.seed===verify.scope.seed));
+  for(const st of [...d.stable.map(x=>x.st),before,after]){
+   assert(st.ready&&st.walls.length>0&&st.poseLegal);for(const k of ['pending','missing','ineligible','notDrawn'])eq(st[k],[]);
+  }
+  const roleView=r[phase+'WorkerVisual'];
+  for(const w of [roleView.worker,roleView.actualBefore,roleView.actualAfter]){eq(w.id,r.workerId);assert(w.actor.grounded);}
+  interior.push({phase,frames:frames.map(f=>f.frame),grounded:true,rays:before.rays.length,hits:before.hits.length,walls:before.walls.length,physical:before.physical.length,expected:before.expected,drawn:before.expected.filter(k=>d.beforeOwned.witness.drawn.includes(k)),ready:before.ready&&after.ready});
+ }
+ for(const c of v.visualUnion.captured){eq(c.sustained.length,4);for(const t of [...c.sustained,c.beforeOwned.witness,c.afterOwned.witness,c.postFrame])assert(t.pose.onGround&&!t.pose.creative);}
+ assert(r.cold.fromServiceWorker&&r.firstGrounded.restored&&r.firstGrounded.actor.grounded&&r.recoveredCounter.w.actor.grounded);
+ eq([r.firstGrounded.id,r.firstGrounded.completedCycles],[r.workerId,r.saved.cycle]);
+ const direct={scopeOfReview:'Reserved whole-source exterior, worker at the counter, trade and normal Settings Save. Authored intrinsic anvil clearance separately confirmed in the signed receipt.',material,interior,schema:'mythwrought.armorer-direct-visual-review.v1',sourceVersion:q.version,site:q.site,roleReportSha256:f.report,visualReportSha256:f.visual,accepted:true,images};
+ const reviewPath=loc+'/direct-review.json';
+ if(mode==='reviewed'&&!fs.existsSync(reviewPath))fs.writeFileSync(reviewPath,JSON.stringify(direct,null,2)+'\n',{flag:'wx'});
+ eq(get(reviewPath),direct);f.directReview=record('direct-review.json');
+ entry={canonicalId:q.owner,sourceVersion:q.version,role:'armorer',classes:['town'],placement:entryPlacement,placementContractSha256:q.placementContractSha256};
+ const site={scope:{...verify.scope,origin:q.origin,turns:q.turns,classification:'town',biome,placementAuthority:'ordinary',servicePath:'ordinary',placementSha256:q.placementSha256,pavingSha256:q.pavingSha256,runtimeDependenciesSha256:f.manifest},evidence:Object.fromEntries(['bearing','road','gameplay','settingsSave','offlineRecovery'].map((k,i)=>[k,{artifactSha256:i<2?f.pair:f.report}]))};
+ const proof={site:q.site,files:f,atomic:v.visualUnion.captured.map((_,i)=>record('source-exterior-'+i+'.json'))};
+ sites.push(site);proofs.push(proof);
+ const summary={label,material,source:q.owner,producer:verify.producer,version:q.version,head:input.head,queueRevision:1457,reservation:verify.authorizationSha256,terrainRevision:1457,exactSelf:verify.exactClaimSha256,protectedColumns:verify.allCheckedColumns,self:verify.selfConflicts,foreign:verify.excludingExactSelf.conflicts.length,interior,manifest:f.manifest,report:f.report,pair:f.pair,native:f.native,contract:q.placementContractSha256,site:q.site,origin:q.origin,worker:r.workerId,workerFixture:worker.anvil,stockFixture:worker.stock,localFixtures:r.fixtures,worldFixtures:r.fixtures.map(f=>({...f,at:f.at.map((v,i)=>v+q.origin[i])})),intents,product:r.supply.itemId,recipe:r.crafting.id,paid:r.trades.map(t=>[t.side,t.units]),restocks:r.restock,stock:r.account.stock,savedCycle:r.saved.cycle,firstRestoredCycle:r.firstGrounded.completedCycles,coldVisualCycle:r.recoveredCounter.w.completedCycles,ledger:f.ledger,workday:f.workday,settingsSave:r.settingsSave,originClosed:r.originClosed,offline:r.cold.fromServiceWorker,healthChecks:r.healthChecks.length,hp:100,owners:p.owners.length,views:proof.atomic.length,visual:f.visual,directReview:f.directReview,wallSeconds:r.wallSeconds,candidateOnly:true,admitted:false,credit:false};
+ summaries.push(summary);
+ {const result=await verifyReviewedFreshArmorerSite({entry,site,proof,readArtifact});assert(result.verifiedFunctional&&!result.admitted);roleVerification.push(result);console.log('PASS',label,result.pins.length,summary.wallSeconds,summary.owners,summary.stock);}
+}
+if(tag==='AB'){
+ const prefab={evidence:{authoredRole:{artifactSha256:entry.sourceVersion}}};
+ const pins=await verifyReviewedFreshArmorers({entry,prefab,sites,proofs,readArtifact});
+ eq(pins,[...new Set(roleVerification.flatMap(v=>v.pins))]);
+ const packet={entry,sites,proofs,prefab,summaries,roleVerification,verifiedPins:pins,candidateOnly:true,authority:false,admitted:false};
+ fs.writeFileSync('/dev/shm/q1457-proof-'+biome+'-proof.json',JSON.stringify(packet,null,2)+'\n');
+ console.log('BOTH PASS',biome,pins.length);
+}else fs.writeFileSync('/dev/shm/q1457-proof-'+biome+tag+'-proof.json',JSON.stringify({entry,sites,proofs,summaries},null,2)+'\n');

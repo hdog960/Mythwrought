@@ -1,0 +1,25 @@
+set -euo pipefail
+d=/workspace/hc1457
+export MW_PRESTIGE_QUALIFICATION=1 TMPDIR=/dev/shm CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium XDG_CACHE_HOME=/dev/shm/xdg-cache XDG_CONFIG_HOME=/dev/shm/xdg-config
+test "$(git -C /dev/shm/c694 rev-parse HEAD)" = dcd20355ae03f8788b8acdeb9746cea20028cee4
+runner="$d/tools/qualified.mjs"
+printf '6e02dbe04d5ced0aa347f90ec57a6c0da85541820e347a2a475973019a67eecc  %s\n' "$runner" | sha256sum -c -
+cd /dev/shm/qa1457
+for site in "$@";do
+ case "$site" in desertA|desertB|temperateA|temperateB);;*) exit 1;;esac
+ plan=/dev/shm/actual1457-$site-plan.json
+ read manifest pin folder < <(node -e "let c=require('$d/logs/ready.json').find(t=>t.label==='$site');console.log(c.manifestSha256,c.planSha256,c.folder)")
+ input=/dev/shm/p1455/$folder
+ (cd "$d";sha256sum -c --quiet logs/pins)
+ out="/dev/shm/run1457-$site"
+ test ! -e "$out"
+ echo "START $site $(date +%T)"
+ if node "$runner" "$manifest" "$input/native-report.json" "$input/native-pair.json" "$out" "$plan" "$pin" >"$d/logs/$site.log" 2>&1;then
+  echo "PASS $site $(date +%T)";touch "$d/logs/$site.pass"
+  bash "$d/tools/board.sh" "$site" &
+ else
+  echo "FAIL $site $(date +%T)";tail -c750 "$d/logs/$site.log";touch "$d/logs/$site.fail"
+  exit 1
+ fi
+done
+wait

@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+const load=p=>import(resolve(p+'.mjs')),sha=x=>createHash('sha256').update(x).digest('hex');
+const {nativeOwnerGeometry}=await load('tools/civilization/prestige-owner-claims');
+const {openVillagePlacementStage}=await load('src/civilization/placement-stage');
+const {decodeManual14ExpandedDocument}=await load('src/builder-assets/manual14-expanded-documents');
+const eq=assert.deepEqual;
+export function checkColumns(read,tag,r){
+ const get=f=>JSON.parse(read(tag+'/'+f+'.json')),pair=get('native-pair'),contract=JSON.parse(read('contract.json')),nat=get('native-report'),p=get('ownership/proposal'),g=nativeOwnerGeometry(pair,contract,nat.results[0].accepted.institutionRoad?.course),report=get('report'),wide=get('exterior-plan');
+ eq(sha(read('contract.json')),r.placementContractSha256);
+ eq(g,p.geometry);eq(p.scope,report.scope);eq([g.owner,g.site,g.seed,g.origin,g.turns,g.dimensions,g.pavingSha256,g.placementSha256,g.road],[r.owner,r.site,r.seed,r.origin,r.turns,r.dimensions,r.pavingSha256,r.placementSha256,r.nativeRoad]);
+ const col=([x,,z])=>[Math.floor(x),Math.floor(z)].join();
+ const road=new Set(r.road.map(col)),used=new Set(),terrain=new Set();
+ const check=v=>{const k=col(v);assert(road.has(k),'Unprotected column '+k);used.add(k)};
+ eq(road.size,r.road.length);
+ for(let i=0;i<r.dimensions[0];++i)for(let k=0;k<r.dimensions[2];++k)check([r.origin[0]+i,0,r.origin[2]+k]);
+ for(const a of [g.road,p.pavers,p.workRoute,p.customerPath,p.retreat,p.observer.aside,[p.observer.point,p.service,p.entrance,p.frontage.at],p.approach.map(v=>[v.x,v.feet,v.z]),p.camera.plan.views.map(v=>v.seat),wide.views.map(v=>v.seat),report.footpath])a.forEach(check);
+ for(const k of p.columnsToCheck)assert(road.has(k));
+ for(const generation of ['placement','paving']){
+  const stage=openVillagePlacementStage(pair[generation],p.scope).stage;
+  for(const step of ['before','staged'])for(const layer of ['base','manual14','pack2','pack3','pack5'])for(const bytes of stage[step][layer]){
+   if(!bytes)continue;
+   const x=JSON.parse(bytes),doc=x.raw?JSON.parse(x.raw):x;
+   let entries=layer==='base'?doc.edits:layer==='pack2'?doc.cells:doc.entries;
+   if(layer==='manual14'&&doc.state)entries=decodeManual14ExpandedDocument(bytes,stage).pages.flatMap(pg=>pg.changes.map(c=>c.at));
+   assert(Array.isArray(entries));
+   for(const row of entries){const v=Array.isArray(row.at)?row.at:row;check(v);if(layer==='base')terrain.add(col(v))}
+  }
+ }
+ eq(used,road);eq(terrain,new Set(get('ownership/full1451').audit.terrainColumns));
+ return {site:r.site,protected:road.size,terrain:terrain.size,walk:report.footpath.length};
+}

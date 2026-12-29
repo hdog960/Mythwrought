@@ -1,0 +1,329 @@
+{
+  "id": "r3:armorer:temperate:medium:5",
+  "producer": "r3a:armorer:temperate:medium:5",
+  "version": "718ae37d5dc8c7f315a007d6cfcbe44ebb5dea5150d3a6543024ff03dcbb4bc0",
+  "originalFeature": {
+    "name": "plate shaping bench",
+    "position": [
+      29,
+      2,
+      32
+    ],
+    "assetRef": "pack5:088",
+    "active": false
+  },
+  "contract": "42e9477f2b305e8808ebc036fb32ba86cd1ef11fd25197b8e58bc38ab8c68717",
+  "sourceAnchor": [
+    29,
+    2,
+    32
+  ],
+  "anvilReceiver": {
+    "at": [
+      29,
+      2,
+      32
+    ],
+    "asset": "pack5:088",
+    "variant": "blackiron-horn",
+    "orientation": 0
+  },
+  "foundation": {
+    "at": [
+      29,
+      0,
+      32
+    ],
+    "asset": "pack1:002",
+    "module": "foundation-01",
+    "role": "foundation",
+    "index": 974,
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "under": {
+    "at": [
+      29,
+      1,
+      32
+    ],
+    "asset": "pack2:013",
+    "module": "floor-01",
+    "role": "floor",
+    "index": 974,
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "body": {
+    "cells": 4814,
+    "boxes": 13804,
+    "unrootedBoxes": 0,
+    "unrootedCells": 0,
+    "partlyRooted": 0,
+    "roles": {},
+    "lostSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "components": []
+  },
+  "disconnected": [
+    {
+      "cells": 1,
+      "boxes": 24,
+      "roles": {
+        "fixture": 1
+      },
+      "at": [
+        [
+          29,
+          2,
+          32
+        ]
+      ]
+    }
+  ],
+  "label": "temperate",
+  "anchor": [
+    29,
+    2,
+    32
+  ],
+  "rotation": 0,
+  "support": [
+    29,
+    1,
+    32
+  ],
+  "plankState": {
+    "id": 59,
+    "rotation": 0
+  },
+  "collisionClearance": 0.015,
+  "contactArea": 0,
+  "renderedBottom": 2.015000104904175,
+  "plankMaxY": 2.001699924468994,
+  "wholeMeshVerticalSeparation": 0.013300180435180664,
+  "nearestUnderFeet": 0.013499975204467773,
+  "feet": [
+    {
+      "i": 1,
+      "localBox": [
+        0.23,
+        0.015,
+        0.23,
+        0.32,
+        0.09,
+        0.32
+      ],
+      "worldMeshBounds": [
+        29.229999542236328,
+        2.015000104904175,
+        32.22999954223633,
+        29.31999969482422,
+        2.0899999141693115,
+        32.31999969482422
+      ],
+      "probeAt": [
+        29.275,
+        32.275
+      ],
+      "collisionProbes": [
+        false,
+        true,
+        true
+      ],
+      "renderHeightAbovePlane": 0.015000104904174805,
+      "underFootTriangleHits": [
+        {
+          "triangle": 32,
+          "top": 2,
+          "area": 0.008100027465843596
+        },
+        {
+          "triangle": 34,
+          "top": 2.001500129699707,
+          "area": 0.0016321598484236454
+        },
+        {
+          "triangle": 35,
+          "top": 2.001500129699707,
+          "area": 0.0005276872582445215
+        }
+      ],
+      "highest": 2.001500129699707,
+      "footToVisibleSurface": 0.013499975204467773
+    },
+    {
+      "i": 2,
+      "localBox": [
+        0.23,
+        0.015,
+        0.68,
+        0.32,
+        0.09,
+        0.77
+      ],
+      "worldMeshBounds": [
+        29.229999542236328,
+        2.015000104904175,
+        32.68000030517578,
+        29.31999969482422,
+        2.0899999141693115,
+        32.77000045776367
+      ],
+      "probeAt": [
+        29.275,
+        32.725
+      ],
+      "collisionProbes": [
+        false,
+        true,
+        true
+      ],
+      "renderHeightAbovePlane": 0.015000104904174805,
+      "underFootTriangleHits": [
+        {
+          "triangle": 32,
+          "top": 2,
+          "area": 0.004050013732921798
+        },
+        {
+          "triangle": 33,
+          "top": 2,
+          "area": 0.004050013732921798
+        },
+        {
+          "triangle": 34,
+          "top": 2.001500129699707,
+          "area": 0.0005276872582445215
+        },
+        {
+          "triangle": 35,
+          "top": 2.001500129699707,
+          "area": 0.0016321598484236454
+        }
+      ],
+      "highest": 2.001500129699707,
+      "footToVisibleSurface": 0.013499975204467773
+    },
+    {
+      "i": 3,
+      "localBox": [
+        0.68,
+        0.015,
+        0.23,
+        0.77,
+        0.09,
+        0.32
+      ],
+      "worldMeshBounds": [
+        29.68000030517578,
+        2.015000104904175,
+        32.22999954223633,
+        29.770000457763672,
+        2.0899999141693115,
+        32.31999969482422
+      ],
+      "probeAt": [
+        29.725,
+        32.275
+      ],
+      "collisionProbes": [
+        false,
+        true,
+        true
+      ],
+      "renderHeightAbovePlane": 0.015000104904174805,
+      "underFootTriangleHits": [
+        {
+          "triangle": 32,
+          "top": 2,
+          "area": 0.004050013732921798
+        },
+        {
+          "triangle": 33,
+          "top": 2,
+          "area": 0.004050013732921798
+        },
+        {
+          "triangle": 38,
+          "top": 2.001500129699707,
+          "area": 0.0016321598484236454
+        },
+        {
+          "triangle": 39,
+          "top": 2.001500129699707,
+          "area": 0.0005276872582445215
+        }
+      ],
+      "highest": 2.001500129699707,
+      "footToVisibleSurface": 0.013499975204467773
+    },
+    {
+      "i": 4,
+      "localBox": [
+        0.68,
+        0.015,
+        0.68,
+        0.77,
+        0.09,
+        0.77
+      ],
+      "worldMeshBounds": [
+        29.68000030517578,
+        2.015000104904175,
+        32.68000030517578,
+        29.770000457763672,
+        2.0899999141693115,
+        32.77000045776367
+      ],
+      "probeAt": [
+        29.725,
+        32.725
+      ],
+      "collisionProbes": [
+        false,
+        true,
+        true
+      ],
+      "renderHeightAbovePlane": 0.015000104904174805,
+      "underFootTriangleHits": [
+        {
+          "triangle": 33,
+          "top": 2,
+          "area": 0.008100027465843596
+        },
+        {
+          "triangle": 38,
+          "top": 2.001500129699707,
+          "area": 0.0005276872582445215
+        },
+        {
+          "triangle": 39,
+          "top": 2.001500129699707,
+          "area": 0.0016321598484236454
+        }
+      ],
+      "highest": 2.001500129699707,
+      "footToVisibleSurface": 0.013499975204467773
+    }
+  ],
+  "triangleRefs": 864,
+  "uploadedRows": 192,
+  "meshUploadSha256": "98984da10a2967ca3a7b860521a83780eab0e482fba2ab5846c28e9b0d9708dd",
+  "plankUploadSha256": "f823e21840b778aefbaae8949eb66a0640e82187cf2e1d25a90fad0cc480d0f0"
+}

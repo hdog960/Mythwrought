@@ -1,0 +1,23 @@
+from pathlib import Path
+import json,hashlib
+def seal_generated(game,base,files):
+ def sha(data):return hashlib.sha256(data).hexdigest()
+ mf=(game/'nonblock-stage-assets.json').read_bytes()
+ assets=json.loads(mf)['assets'];idx={}
+ files['generated/nonblock-stage-assets.json']=mf
+ for raw,pin in assets.items():
+  assert raw.startswith('./') and '..' not in raw
+  key=raw[2:] or 'index.html'
+  b=(game/key).read_bytes()
+  assert sha(b)==pin,key
+  old=base/key
+  if not old.is_file() or old.read_bytes()!=b or key=='src/app-update.mjs':
+   idx[raw]=pin;files['generated/'+key]=b
+ for key in ['assets/civilization/ordinary-desert-production/decision.json','result.json']:
+  files['generated/'+key]=(game/key).read_bytes()
+ for k in ['src/app-update.mjs','sw-m5.js','assets/civilization/ordinary-desert-production/catalog.json.gz','assets/civilization/ordinary-desert-production/production-approvals.json.gz','assets/civilization/ordinary-desert-production/catalog-pins.mjs']:
+  assert './'+k in idx
+ for r in json.loads(files['generated/result.json'])['verifiedSources']:assert './assets/civilization/ordinary-desert-production/services/'+r['sourceVersion']+'.json.gz' in idx
+ files['generated/build-pins.json']=(json.dumps(dict(manifestSha256=sha(mf),checked=len(assets),mismatches=0,paths=idx,base='dcd20355ae03f8788b8acdeb9746cea20028cee4'),indent=2)+'\n').encode()
+ files['private-app-update.mjs']=files['generated/src/app-update.mjs']
+ return sha(mf)

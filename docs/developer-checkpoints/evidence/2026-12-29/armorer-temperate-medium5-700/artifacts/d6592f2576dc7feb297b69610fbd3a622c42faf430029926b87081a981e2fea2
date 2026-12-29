@@ -1,0 +1,19 @@
+import {wide} from './wide.mjs';
+import fs from 'node:fs';import {resolve} from 'node:path';import assert from 'node:assert/strict';
+const load=f=>import(resolve(f+'.mjs'));
+const {inspectSavedVillageStage}=await load('tools/civilization/village-plot-replay');
+const {originalModuleStaticPlacements}=await load('src/civilization/settlement-materializer');
+const {openOrdinaryDesertProduction}=await load('src/civilization/ordinary-desert-production');
+const {resolveOriginalManual14Construction}=await load('src/civilization/manual14-expanded-world');
+const {validateShopWarmExteriorSeats}=await load('tools/civilization/shop-warm-exterior-plan');
+const {assertFreshMaterialComposition,recheckMaterialShellFraming}=await load('tools/civilization/material-strict-broad-candidate-DOT');
+const {catalog}=await openOrdinaryDesertProduction({assets:new URL('http://localhost/'),fetcher:async url=>new Response(fs.readFileSync('assets/civilization'+new URL(url).pathname))});
+for(const folder of process.argv.slice(2)){
+const read=f=>JSON.parse(fs.readFileSync('/dev/shm/p1455/'+folder+'/'+f+'.json'));
+const p=read('proposal'),source=read('original-source'),{paving}=read('native-pair'),rows=originalModuleStaticPlacements(source,p.sourceSha256).map(r=>({...r,at:r.at.map((v,j)=>v+p.geometry.origin[j])}));
+const plan=await inspectSavedVillageStage(paving,world=>{
+const plan=wide(world,rows,p.camera.plan);assertFreshMaterialComposition(plan);recheckMaterialShellFraming(world,rows,plan);validateShopWarmExteriorSeats(world,{rows,plan});
+assert.deepEqual(plan.owners,p.camera.plan.owners);
+return plan;},{allowCompactPack1:true,resolveManual14Source:source=>resolveOriginalManual14Construction(catalog,source)});
+fs.writeFileSync('/dev/shm/views-'+folder+'.json',JSON.stringify(plan,null,2)+'\n',{flag:'wx'});console.log(folder,plan.views.length,plan.owners.length)
+}

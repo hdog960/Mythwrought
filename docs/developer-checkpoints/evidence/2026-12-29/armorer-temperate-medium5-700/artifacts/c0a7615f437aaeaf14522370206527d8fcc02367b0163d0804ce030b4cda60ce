@@ -1,0 +1,56 @@
+import {checkColumns} from './verify-geometry.mjs';
+// Run from the pinned Mythwrought base. Reads only the A/B archive and the base.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {execFileSync} from 'node:child_process';
+const sha=b=>createHash('sha256').update(b).digest('hex'),eq=assert.deepStrictEqual;
+const {verifyReviewedFreshArmorers,verifyReviewedFreshArmorerSite}=await import(resolve('tools/civilization/reviewed-fresh-armorer-two-site.mjs'));
+const file=process.argv[2],loaded=JSON.parse(execFileSync('python3',['-c',`
+import sys,json,zipfile,base64
+with zipfile.ZipFile(sys.argv[1]) as z:
+ assert z.testzip()==None and len(z.namelist())==len(set(z.namelist()))
+ print(json.dumps({k:base64.b64encode(z.read(k)).decode() for k in z.namelist()}))
+`,file],{maxBuffer:128*1024*1024}));
+const read=k=>Buffer.from(loaded[k],'base64'),j=k=>JSON.parse(read(k));
+const lines=read('SHA256SUMS').toString().trimEnd().split('\n');
+eq(lines.length,Object.keys(loaded).length-1);
+const paths=new Set();
+for(const line of lines){const [pin,path]=line.split('  ');eq(sha(read(path)),pin);paths.add(path)}
+eq(paths.size,lines.length);
+const packet=j('packet.json'),idx=j('artifacts.json'),qp=j('q1457-check.json'),build=j('generated/build-pins.json');
+const receipt='Root-Reservation-Receipt-q1457.json',root=j(receipt);
+eq(sha(read(receipt)),'493b040d7290aa0d3a37cf8acd184dfbbd7b1f8da9722f09dc74f8688a78c1e7');
+eq([root.revision,root.head,root.officialCount,root.claimsSha256,root.ownersSha256],[1457,build.base,694,'0245a3af08e28f9269bf4251b26b6414ee1f6779a033b6b44d2be8b9d11fae3e','a399d646414554f148bc7116ca9d03c07110a44b60816963c5c0b785484ec6f4']);
+eq(qp.map(a=>[a.ownerMaskColumns,a.selfConflicts,a.excludingExactSelf.conflicts.length,a.extraStageColumns.length]),[1203,1202,1474,1270].map(n=>[n,2,0,0]));
+const readArtifact=h=>{const x=read(idx[h]);eq(sha(x),h);return x};
+for(const h of Object.keys(idx))readArtifact(h);
+const assetList=j('generated/nonblock-stage-assets.json').assets;
+for(const [key,pin] of Object.entries(assetList)){
+ assert(key.startsWith('./')&&!key.includes('..'));const asset=key.slice(2)||'index.html';
+ const b=Object.hasOwn(build.paths,key)?read('generated/'+asset):readFileSync(asset);
+ eq(sha(b),pin,asset);
+}
+for(const [i,k] of packet.summaries.map(s=>s.label.slice(-1)).entries()){
+ const s=packet.summaries[i],r=j(k+'/report.json'),cur=qp.find(t=>t.label===s.label);
+ const row=root.reservations.find(t=>t.site===s.site&&t.owner===s.source);
+ console.log(checkColumns(read,k,row));
+ eq([s.pair,s.site,s.version,s.native,s.contract,s.self,s.foreign],[cur.pairSha256,cur.scope.site,row.version,row.nativeReportSha256,row.placementContractSha256,2,0]);
+ eq(sha(read(k+'/ownership/exact-q1457.json')),cur.exactClaimSha256);
+ eq(j(k+'/ownership/exact-q1457.json'),row);
+ eq(sha(read(k+'/ownership/proposal.json')),row.routeProofSha256);
+ eq(sha(read(k+'/ownership/full1451.json')),cur.preflight);
+ eq(sha(read(k+'/exterior-plan.json')),cur.planSha256);
+ eq(j(k+'/ownership/full1451.json').request.road,row.road);
+ eq([r.queueRevision,r.authorizationSha256,r.head,r.cold.fromServiceWorker,r.originClosed,r.settingsSave],[1457,sha(read(receipt)),root.head,true,'ECONNREFUSED','World edits verified and saved']);
+ eq([s.ledger,s.workday],[sha(read(k+'/cold-ledger.json')),sha(read(k+'/cold-workday.json'))]);
+ eq([s.report,s.pair,s.native,s.manifest,s.version],['report.json','native-pair.json','native-report.json','private-manifest.json','original-source.json'].map(n=>sha(read(k+'/'+n))));
+ eq(s.manifest,sha(read('generated/nonblock-stage-assets.json')));
+ eq(sha(read(k+'/private-app-update.mjs')),assetList['./src/app-update.mjs']);eq(sha(read(k+'/private-sw-m5.js')),assetList['./sw-m5.js']);
+ eq([r.firstGrounded.id,r.firstGrounded.completedCycles,r.firstGrounded.restored,r.recoveredCounter.w.id,r.recoveredCounter.w.actor.grounded],[r.workerId,r.saved.cycle,true,r.workerId,true]);
+}
+let pins;
+if(packet.proofs.length===2){pins=await verifyReviewedFreshArmorers({...packet,readArtifact});eq(pins,packet.verifiedPins);eq(pins,j('role-verifier.json').verifiedPins);for(const [i,k] of ['A','B'].entries()){const site=packet.sites[i],proof=packet.proofs[i];eq(j(k+'/role-verifier.json'),packet.roleVerification[i]);eq(await verifyReviewedFreshArmorerSite({entry:packet.entry,site,proof,readArtifact}),packet.roleVerification[i]);}}
+else{eq(packet.proofs.length,1);const result=await verifyReviewedFreshArmorerSite({entry:packet.entry,site:packet.sites[0],proof:packet.proofs[0],readArtifact});assert(result.verifiedFunctional&&!result.admitted);pins=result.pins;}
+console.log('ZIP PASS',file,sha(readFileSync(file)),lines.length,'checked files',pins.length,'verifier pins',Object.keys(assetList).length,'runtime assets');

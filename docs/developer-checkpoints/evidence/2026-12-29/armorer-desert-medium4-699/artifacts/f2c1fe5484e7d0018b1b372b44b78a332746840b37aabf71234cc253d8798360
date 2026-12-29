@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+dest=$1
+shift
+case "$dest" in /*) ;; *) exit 1;; esac
+mkdir "$dest"
+cp -a assets src tests tools scripts mob-preview sw-m5.js sw-nonblock-stage.js nonblock-stage-assets.json manifest.webmanifest index.html recover.html recover.mjs styles.css package.json "$dest/"
+cp --parents docs/developer-checkpoints/evidence/2026-12-10/{v397-snow,v401-mountain-after-snow,v408-larkhollow-after-snow-mountain,v410-brookmere-after-larkhollow,v412-duneflute-after-brookmere}.stage.json.gz "$dest/"
+script=$(realpath "$(dirname "$0")/private-build.mjs")
+cd "$dest"
+node "$script" "$@" > result.json
+node scripts/ci/build-stage-cache-manifest.mjs
+node scripts/ci/build-stage-cache-manifest.mjs --check
+sha256sum nonblock-stage-assets.json
