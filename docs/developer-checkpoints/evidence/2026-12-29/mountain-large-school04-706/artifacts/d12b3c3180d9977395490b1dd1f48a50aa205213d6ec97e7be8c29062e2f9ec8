@@ -1,0 +1,1077 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1447,
+    "snapshotSha256": "a1b18ccb474142cb17074d7d26ac722e854ad158a0fa5218faf8f88901ec072a",
+    "archiveSha256": "22258c3fcec1346bb8bcbf021e59d8051cae30b3696654c0ea06f302bc40b576"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:7:57",
+    "classification": "town",
+    "biome": "mountain",
+    "center": [
+      5640,
+      18,
+      44160
+    ],
+    "radius": 30,
+    "minY": 3,
+    "maxY": 17,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      3,
+      402,
+      502,
+      503,
+      504,
+      506
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 54,
+  "terrainCenter": [
+    5914,
+    44193
+  ],
+  "townInstitutionProbe": true,
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:schoolhouse:mountain:large:04",
+      "sourceVersion": "743553ec490c64447881a1d11a4dd79c8884ad7f7b5a77086511d99d783bacc4",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              5871,
+              13,
+              44147
+            ],
+            "turns": 0
+          },
+          "reason": "protected-fill",
+          "at": [
+            5895,
+            12,
+            44146
+          ],
+          "owner": "beside district-tree"
+        }
+      ],
+      "accepted": {
+        "origin": [
+          5870,
+          13,
+          44152
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "196f1bed274d831be852ffdc581b008e7743adbe43e2540f660965a456e1372c",
+        "mountedEntrances": [
+          {
+            "at": [
+              5886,
+              15,
+              44153
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "classroom",
+              "entranceToRoom": 33,
+              "forward": 33,
+              "reverse": 33
+            },
+            {
+              "kind": "shared-study",
+              "entranceToRoom": 92,
+              "forward": 92,
+              "reverse": 92
+            },
+            {
+              "kind": "teacher-area",
+              "entranceToRoom": 7,
+              "forward": 7,
+              "reverse": 7
+            },
+            {
+              "kind": "stone-engineering",
+              "entranceToRoom": 40,
+              "forward": 40,
+              "reverse": 40
+            },
+            {
+              "kind": "bridge-workshop",
+              "entranceToRoom": 82,
+              "forward": 82,
+              "reverse": 82
+            },
+            {
+              "kind": "survey-library",
+              "entranceToRoom": 99,
+              "forward": 99,
+              "reverse": 99
+            },
+            {
+              "kind": "rescue-training",
+              "entranceToRoom": 143,
+              "forward": 143,
+              "reverse": 143
+            },
+            {
+              "kind": "wind-observatory",
+              "entranceToRoom": 60,
+              "forward": 60,
+              "reverse": 60
+            },
+            {
+              "kind": "geology-archive",
+              "entranceToRoom": 75,
+              "forward": 75,
+              "reverse": 75
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                5890,
+                16,
+                44153
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44155
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44158
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5913,
+                16,
+                44160
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5920,
+                16,
+                44160
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5896,
+                16,
+                44161
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5902,
+                16,
+                44161
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5908,
+                16,
+                44161
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5923,
+                16,
+                44161
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5929,
+                16,
+                44161
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5935,
+                16,
+                44161
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5941,
+                16,
+                44161
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5947,
+                16,
+                44161
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5949,
+                16,
+                44163
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5920,
+                16,
+                44166
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5880,
+                16,
+                44168
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5880,
+                16,
+                44171
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5880,
+                16,
+                44172
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5950,
+                16,
+                44174
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5895,
+                16,
+                44175
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5901,
+                16,
+                44175
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5907,
+                16,
+                44175
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5922,
+                16,
+                44175
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5928,
+                16,
+                44175
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5934,
+                16,
+                44175
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5915,
+                16,
+                44176
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5935,
+                16,
+                44176
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5952,
+                16,
+                44177
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44179
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5952,
+                16,
+                44180
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5952,
+                16,
+                44183
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44185
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5952,
+                16,
+                44186
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44188
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5952,
+                16,
+                44189
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44191
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5952,
+                16,
+                44192
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44194
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5952,
+                16,
+                44195
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44197
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5952,
+                16,
+                44198
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44200
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5895,
+                16,
+                44201
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5901,
+                16,
+                44201
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5907,
+                16,
+                44201
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5913,
+                16,
+                44201
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5919,
+                16,
+                44201
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5925,
+                16,
+                44201
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5931,
+                16,
+                44201
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5952,
+                16,
+                44202
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5952,
+                16,
+                44205
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5952,
+                16,
+                44208
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5952,
+                16,
+                44211
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5895,
+                16,
+                44213
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5901,
+                16,
+                44213
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5928,
+                16,
+                44213
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5934,
+                16,
+                44213
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5935,
+                16,
+                44214
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5935,
+                16,
+                44215
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5935,
+                16,
+                44216
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5958,
+                16,
+                44216
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44217
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44218
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44219
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44220
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44221
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44222
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44223
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44224
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5880,
+                16,
+                44225
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5917,
+                16,
+                44225
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5939,
+                16,
+                44225
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5945,
+                16,
+                44225
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5918,
+                16,
+                44226
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5905,
+                16,
+                44227
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5880,
+                16,
+                44228
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5946,
+                16,
+                44228
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5905,
+                16,
+                44230
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5880,
+                16,
+                44231
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5917,
+                16,
+                44231
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5905,
+                16,
+                44232
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44233
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44234
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5892,
+                16,
+                44235
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5949,
+                16,
+                44235
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5955,
+                16,
+                44235
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5961,
+                16,
+                44235
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5884,
+                16,
+                44236
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5890,
+                16,
+                44236
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5906,
+                16,
+                44237
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5912,
+                16,
+                44237
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5919,
+                16,
+                44237
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                5882,
+                15,
+                44184
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                5948,
+                15,
+                44211
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:167826651:7:57",
+            "seed": 167826651,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r4:schoolhouse:mountain:large:04",
+            "sourceVersion": "743553ec490c64447881a1d11a4dd79c8884ad7f7b5a77086511d99d783bacc4",
+            "origin": [
+              5870,
+              13,
+              44152
+            ],
+            "turns": 0
+          },
+          "contractSha256": "561cfd406feeb4957bd2e132152eee44f28ac2b31dee10c3bf648cdcea3ad8ca",
+          "placementSha256": "196f1bed274d831be852ffdc581b008e7743adbe43e2540f660965a456e1372c",
+          "mountedImageSha256": "cc5cbc7995ebc5087afb2135be82f648b2bbd86ee00c5d67a73ce59ac22be674",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                5886,
+                15,
+                44153
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 5886,
+              "feet": 12,
+              "z": 44148
+            },
+            "approachRoadEnd": {
+              "x": 5886,
+              "feet": 12,
+              "z": 44148
+            },
+            "course": [
+              {
+                "x": 5886,
+                "feet": 12,
+                "z": 44148
+              },
+              {
+                "x": 5886.1,
+                "feet": 12,
+                "z": 44148
+              },
+              {
+                "x": 5886.1,
+                "feet": 12,
+                "z": 44149
+              },
+              {
+                "x": 5886.1,
+                "feet": 12,
+                "z": 44150
+              },
+              {
+                "x": 5886.1,
+                "feet": 13,
+                "z": 44151
+              },
+              {
+                "x": 5886.1,
+                "feet": 14,
+                "z": 44152
+              },
+              {
+                "x": 5886.1,
+                "feet": 15,
+                "z": 44153
+              },
+              {
+                "x": 5886,
+                "feet": 15,
+                "z": 44154
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 148,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "34818ac7c295b8352b657e32c739ae22c60c0609a77ddb136b4b4614244998e6"
+        },
+        "ownerReview": {
+          "queueRevision": 1447,
+          "snapshotSha256": "a1b18ccb474142cb17074d7d26ac722e854ad158a0fa5218faf8f88901ec072a",
+          "archiveSha256": "22258c3fcec1346bb8bcbf021e59d8051cae30b3696654c0ea06f302bc40b576",
+          "geometrySha256": "5b6ae2fc158ca549d09bd5df787e8fd86300f9c40b10972f003f968a71cc9c5f",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "institutionRoad": {
+          "end": [
+            5883,
+            15,
+            44149
+          ],
+          "counts": {
+            "road-preflight": 2
+          },
+          "course": [
+            [
+              5886,
+              12,
+              44148
+            ],
+            [
+              5885,
+              13,
+              44148
+            ],
+            [
+              5884,
+              14,
+              44148
+            ],
+            [
+              5883,
+              15,
+              44148
+            ],
+            [
+              5883,
+              15,
+              44149
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "34818ac7c295b8352b657e32c739ae22c60c0609a77ddb136b4b4614244998e6"
+      }
+    }
+  ],
+  "worldMilliseconds": 8567,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:167826651:41:41",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "ef6d6ac13d0d8f2df0632bcff608f5d098fcdc965ffd1eb12a209f4255480cc2",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 70531
+}
