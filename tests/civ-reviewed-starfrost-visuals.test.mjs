@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{verifyStarfrostVisuals}from'../tools/civilization/reviewed-starfrost-visuals.mjs';
+const entry={canonicalId:'r2:magic-shop:snow:small:03',sourceVersion:'931ccd1ccde007fefb7d1345eb7bd2f4b719b47a0a6a5ac8949ac74ca3e01734',placementContractSha256:'6f98e9d40f4feede817ee5bec1e51ffa60793aec6048138d8c429feef20d4055'};
+test('Source-exact Starfrost requires two fresh independent complete proof sites',async()=>{await assert.rejects(verifyStarfrostVisuals({entry,sites:[],artifacts:[],readArtifact:()=>Buffer.from('{}')}));await assert.rejects(verifyStarfrostVisuals({entry,sites:[{scope:{seed:1}},{scope:{seed:1}}],artifacts:[],readArtifact:()=>Buffer.from('{}')}));});
