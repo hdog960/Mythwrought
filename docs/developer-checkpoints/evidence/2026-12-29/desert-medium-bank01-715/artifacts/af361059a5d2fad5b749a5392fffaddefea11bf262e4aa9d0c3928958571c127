@@ -1,0 +1,6246 @@
+{
+  "schema": "mythwrought.finance-clerk-installed.v1",
+  "scope": {
+    "site": "civ:surface-v1:27379:1:1",
+    "seed": 27379,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "site": {
+    "id": "civ:surface-v1:27379:1:1",
+    "biome": "desert",
+    "classification": "village",
+    "name": "Copperfold"
+  },
+  "plot": {
+    "canonicalId": "r2:bank:desert:medium:01",
+    "sourceVersion": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+    "origin": [
+      1105,
+      9,
+      1109
+    ],
+    "turns": 0
+  },
+  "canonicalId": "r2:bank:desert:medium:01",
+  "sourceVersion": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+  "category": "bank",
+  "pairSha256": "2119b13c79702ac00463db5d1ab2bce293242f8f5b4730a74b0cf214c727ae77",
+  "nativeReportSha256": "37e9376fd1799b0f9c2a60cf08cd98da7ce2df6eee972466cbf07f76e88da319",
+  "manifestSha256": "064e1a40e7b27118f15e479a8bcb4a2fb3769bf91ab507b20df1fe6501533af9",
+  "runnerSha256": "f1a4c0f0b760c443d8d4bc3b0f0104b7797cf35a6113eadba051c58948dd7dff",
+  "version": "20261224-v1562778",
+  "placementContractSha256": "2a9b9710c3f99d6d596550d42fe2a157f72d853d3cb8c9b08ee6f9f4118df990",
+  "placementSha256": "b3d563116f90f5dd90b72c77c1007cab69cfc499d68a665c3978a802df830803",
+  "pavingSha256": "c222ad70974379090cc2cf20368eb7c7cd2d049bc327f85cf3bfd990c3293ed3",
+  "workerId": "civ:surface-v1:27379:1:1:bank:clerk",
+  "service": {
+    "name": "Check the bank ledger",
+    "title": "Bank ledger",
+    "arrival": "bank-counter",
+    "destination": "bank-ledger",
+    "arrivalLabel": "Bank Counter",
+    "destinationLabel": "Bank Ledger",
+    "instruction": "Check the records with the clerk in the office, then return to the counter.",
+    "recordedMessage": "Ledger visit registered in the Adventure Journal",
+    "intents": {
+      "travel": [
+        "walk-to-ledger",
+        "return-to-counter"
+      ],
+      "rest": [
+        "staff-ledger",
+        "staff-counter"
+      ]
+    }
+  },
+  "route": [
+    [
+      1115.5,
+      11,
+      1123.5
+    ],
+    [
+      1116.5,
+      11,
+      1123.5
+    ],
+    [
+      1117.5,
+      11,
+      1123.5
+    ],
+    [
+      1118.5,
+      11,
+      1123.5
+    ],
+    [
+      1119.5,
+      11,
+      1123.5
+    ],
+    [
+      1120.5,
+      11,
+      1123.5
+    ],
+    [
+      1121.5,
+      11,
+      1123.5
+    ],
+    [
+      1121.5,
+      11,
+      1124.5
+    ],
+    [
+      1121.5,
+      11,
+      1125.5
+    ],
+    [
+      1122.5,
+      11,
+      1125.5
+    ],
+    [
+      1123.5,
+      11,
+      1125.5
+    ],
+    [
+      1124.5,
+      11,
+      1125.5
+    ],
+    [
+      1125.5,
+      11,
+      1125.5
+    ],
+    [
+      1126.5,
+      11,
+      1125.5
+    ],
+    [
+      1127.5,
+      11,
+      1125.5
+    ],
+    [
+      1128.5,
+      11,
+      1125.5
+    ],
+    [
+      1129.5,
+      11,
+      1125.5
+    ],
+    [
+      1130.5,
+      11,
+      1125.5
+    ],
+    [
+      1131.5,
+      11,
+      1125.5
+    ],
+    [
+      1132.5,
+      11,
+      1125.5
+    ],
+    [
+      1133.5,
+      11,
+      1125.5
+    ],
+    [
+      1134.5,
+      11,
+      1125.5
+    ],
+    [
+      1135.5,
+      11,
+      1125.5
+    ],
+    [
+      1136.5,
+      11,
+      1125.5
+    ],
+    [
+      1137.5,
+      11,
+      1125.5
+    ],
+    [
+      1138.5,
+      11,
+      1125.5
+    ],
+    [
+      1138.5,
+      11,
+      1124.5
+    ],
+    [
+      1138.5,
+      11,
+      1123.5
+    ],
+    [
+      1139.5,
+      11,
+      1123.5
+    ],
+    [
+      1140.5,
+      11,
+      1123.5
+    ]
+  ],
+  "records": [
+    1115,
+    11,
+    1125
+  ],
+  "council": 2,
+  "fixtures": [
+    {
+      "at": [
+        1145,
+        11,
+        1120
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1115,
+        11,
+        1124
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        1140,
+        11,
+        1124
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1151,
+        11,
+        1125
+      ],
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "curio-arcade",
+      "pack5": "pack5:087"
+    },
+    {
+      "at": [
+        1117,
+        11,
+        1134
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1119,
+        11,
+        1139
+      ],
+      "numericId": 172,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1143,
+        11,
+        1141
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1138,
+        11,
+        1150
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1154,
+        11,
+        1150
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1125,
+        11,
+        1151
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1146,
+        11,
+        1153
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1122,
+        11,
+        1155
+      ],
+      "numericId": 217,
+      "orientation": 0,
+      "variant": "curio-arcade",
+      "pack5": "pack5:087"
+    },
+    {
+      "at": [
+        1142,
+        12,
+        1114
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1149,
+        12,
+        1114
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1113,
+        12,
+        1115
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1120,
+        12,
+        1115
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1155,
+        12,
+        1115
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1110,
+        12,
+        1118
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1123,
+        12,
+        1119
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1128,
+        12,
+        1121
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1155,
+        12,
+        1122
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1110,
+        12,
+        1125
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1127,
+        12,
+        1129
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1134,
+        12,
+        1129
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1155,
+        12,
+        1129
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1110,
+        12,
+        1132
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1123,
+        12,
+        1133
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1137,
+        12,
+        1133
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1151,
+        12,
+        1133
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1147,
+        12,
+        1137
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1139,
+        12,
+        1138
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1110,
+        12,
+        1139
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1123,
+        12,
+        1140
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1134,
+        12,
+        1143
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1148,
+        12,
+        1143
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1155,
+        12,
+        1143
+      ],
+      "numericId": 159,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1133,
+        12,
+        1144
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1110,
+        12,
+        1146
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1159,
+        12,
+        1146
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1123,
+        12,
+        1147
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1115,
+        12,
+        1148
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1133,
+        12,
+        1151
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1117,
+        12,
+        1153
+      ],
+      "numericId": 159,
+      "orientation": 3
+    },
+    {
+      "at": [
+        1159,
+        12,
+        1153
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1128,
+        12,
+        1156
+      ],
+      "numericId": 159,
+      "orientation": 1
+    },
+    {
+      "at": [
+        1135,
+        12,
+        1156
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1142,
+        12,
+        1156
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1149,
+        12,
+        1156
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1156,
+        12,
+        1156
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1119,
+        12,
+        1158
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1126,
+        12,
+        1158
+      ],
+      "numericId": 159,
+      "orientation": 2
+    },
+    {
+      "at": [
+        1115,
+        11,
+        1115
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1115,
+        12,
+        1115
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1116,
+        11,
+        1115
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1116,
+        12,
+        1115
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "screenshots": {
+    "front": "cfc984d75c4084a12c58c6d7b697004856c7d7fde72aeffd4d3d6d1e672497fa",
+    "interior": "a8c426e235a841150c6b5a190fce813e16b7148d3698cd27bd4003b6831b9887",
+    "journal": "67c22ab58b9cc668d8732f2f0cb998b82aabc5a603651a49bf26795978f9c150",
+    "settings-save": "89ea729ef969e12e3d27461cb5f6044f988d30cf21761ea393455c1564b60d34",
+    "cold-front": "473ebed5143b7903f662ae65aa24dcbb781ce6f969ca661f43d254dc34f8721a",
+    "cold-clerk": "affe91926ef197f4c06e8e52447349804d8bb5650a9aceb63cf66d4c0feef85f"
+  },
+  "elapsedMs": {
+    "mounted": 14782,
+    "warm": 27578,
+    "front": 39575,
+    "accepted": 71434,
+    "recorded": 92837,
+    "completed": 114193,
+    "saved": 115555,
+    "cold-front": 131108,
+    "cold": 133275
+  },
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "verified": true,
+  "jobReady": true,
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "shellAttempts": [
+    {
+      "profileId": "mw-FAYiCd",
+      "shellRequests": 2175,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261229-alpha-forest-armorer-large05-714",
+      "verified": 2176,
+      "elapsedMs": 5258
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:62522",
+    "profileAbsentMs": 1798555292320,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798555292772,
+        "requests": [
+          {
+            "requestId": "A12C5CAEFE5B54E3975002C9FF6A061A",
+            "method": "GET",
+            "url": "http://127.0.0.1:62522/preboot",
+            "ms": 1798555292785
+          },
+          {
+            "requestId": "3CCF6568BD78DE3E04984AB9D739DA01",
+            "method": "GET",
+            "url": "http://127.0.0.1:62522/?alpha-preview",
+            "ms": 1798555307098
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "A12C5CAEFE5B54E3975002C9FF6A061A",
+            "url": "http://127.0.0.1:62522/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798555292793
+          },
+          {
+            "requestId": "3CCF6568BD78DE3E04984AB9D739DA01",
+            "url": "http://127.0.0.1:62522/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798555307101
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:62522/preboot",
+            "ms": 1798555292795
+          },
+          {
+            "url": "http://127.0.0.1:62522/?alpha-preview",
+            "ms": 1798555307106
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:62522/preboot",
+            "ms": 1798555292778
+          },
+          {
+            "url": "http://127.0.0.1:62522/?alpha-preview",
+            "ms": 1798555307093
+          }
+        ],
+        "closedMs": 1798555407866,
+        "sessions": [
+          {
+            "name": "Session_13443028895112859",
+            "bytes": 12285,
+            "sha256": "3b51e4385c77c698444b02c42ede53384ccf9dc429e2f8c81dc361c85a8baf20",
+            "createdMs": 1798555295111.2256,
+            "modifiedMs": 1798555407694.2332,
+            "visits": [
+              "http://127.0.0.1:62522/preboot",
+              "http://127.0.0.1:62522/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798555408281,
+        "requests": [
+          {
+            "requestId": "D2008686630B4F7AF636B0BC3C98F95E",
+            "method": "GET",
+            "url": "http://127.0.0.1:62522/?alpha-preview",
+            "ms": 1798555408290
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "D2008686630B4F7AF636B0BC3C98F95E",
+            "url": "http://127.0.0.1:62522/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798555408308
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:62522/?alpha-preview",
+            "ms": 1798555408311
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:62522/?alpha-preview",
+            "ms": 1798555408285
+          }
+        ],
+        "closedMs": 1798555425568,
+        "sessions": [
+          {
+            "name": "Session_13443028895112859",
+            "bytes": 12285,
+            "sha256": "3b51e4385c77c698444b02c42ede53384ccf9dc429e2f8c81dc361c85a8baf20",
+            "createdMs": 1798555295111.2256,
+            "modifiedMs": 1798555407694.2332,
+            "visits": [
+              "http://127.0.0.1:62522/preboot",
+              "http://127.0.0.1:62522/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13443029010662941",
+            "bytes": 13395,
+            "sha256": "dcda5bfa126830051ac506cdfa2af3813ef9c20586b2725c9125824fdafebf73",
+            "createdMs": 1798555410663.0117,
+            "modifiedMs": 1798555421158.9849,
+            "visits": [
+              "http://127.0.0.1:62522/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "9a383d2a227f6ed93c1061c60501115141f9fd9e29a88fd7e6c678fa27be249e"
+      }
+    ]
+  },
+  "renderPreset": "economy",
+  "network": [
+    {
+      "online": true,
+      "blocked": true
+    },
+    {
+      "online": true,
+      "blocked": true
+    }
+  ],
+  "observedPresets": [
+    "economy",
+    "economy"
+  ],
+  "qualification": [
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27379:1:1",
+      "seed": 27379,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "b3d563116f90f5dd90b72c77c1007cab69cfc499d68a665c3978a802df830803",
+      "pavedStageSha256": "c222ad70974379090cc2cf20368eb7c7cd2d049bc327f85cf3bfd990c3293ed3"
+    },
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27379:1:1",
+      "seed": 27379,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "b3d563116f90f5dd90b72c77c1007cab69cfc499d68a665c3978a802df830803",
+      "pavedStageSha256": "c222ad70974379090cc2cf20368eb7c7cd2d049bc327f85cf3bfd990c3293ed3"
+    }
+  ],
+  "healthChecks": [
+    {
+      "phase": "boot",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.050100000000000366,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 6,
+        "yaw": 3.141592653589793,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "before-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 5.728499999999999,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 1170.5,
+        "z": 1120.5,
+        "feet": 10.001535642,
+        "yaw": -1.1473569206351775,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "warm-after-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 77.96880000000137,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 1115.5,
+        "z": 1125.5,
+        "feet": 11.001535641999993,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "warm-after-save",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 78.03560000000135,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 1115.5,
+        "z": 1125.5,
+        "feet": 11.001535641999993,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "before-cold-close",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 78.03560000000135,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 1115.5,
+        "z": 1125.5,
+        "feet": 11.001535641999993,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "boot",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.03339999999999964,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 6,
+        "yaw": 3.141592653589793,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "cold-before-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 2.1580999999999975,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 1135.5,
+        "z": 1094.5,
+        "feet": 9.001800634,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "cold-after-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 3.169500000000001,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 1115.5,
+        "z": 1125.5,
+        "feet": 11.001469247,
+        "yaw": 3.141592653589793,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    }
+  ],
+  "before": {
+    "receipt": {
+      "placementSha256": "b3d563116f90f5dd90b72c77c1007cab69cfc499d68a665c3978a802df830803",
+      "pavedStageSha256": "c222ad70974379090cc2cf20368eb7c7cd2d049bc327f85cf3bfd990c3293ed3",
+      "plots": [
+        {
+          "canonicalId": "r2:bank:desert:medium:01",
+          "sourceVersion": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+          "origin": [
+            1105,
+            9,
+            1109
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          1145,
+          11,
+          1120
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1115,
+          11,
+          1124
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1140,
+          11,
+          1124
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1151,
+          11,
+          1125
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1117,
+          11,
+          1134
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1119,
+          11,
+          1139
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1143,
+          11,
+          1141
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1138,
+          11,
+          1150
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1154,
+          11,
+          1150
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1125,
+          11,
+          1151
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1146,
+          11,
+          1153
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1122,
+          11,
+          1155
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1142,
+          12,
+          1114
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1149,
+          12,
+          1114
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1113,
+          12,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1120,
+          12,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1155,
+          12,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1110,
+          12,
+          1118
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1123,
+          12,
+          1119
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1128,
+          12,
+          1121
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1155,
+          12,
+          1122
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1110,
+          12,
+          1125
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1127,
+          12,
+          1129
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1134,
+          12,
+          1129
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1155,
+          12,
+          1129
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1110,
+          12,
+          1132
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1123,
+          12,
+          1133
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1137,
+          12,
+          1133
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1151,
+          12,
+          1133
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1147,
+          12,
+          1137
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1139,
+          12,
+          1138
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1110,
+          12,
+          1139
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1123,
+          12,
+          1140
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1134,
+          12,
+          1143
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1148,
+          12,
+          1143
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1155,
+          12,
+          1143
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1133,
+          12,
+          1144
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1110,
+          12,
+          1146
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1159,
+          12,
+          1146
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1123,
+          12,
+          1147
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1115,
+          12,
+          1148
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1133,
+          12,
+          1151
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1117,
+          12,
+          1153
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1159,
+          12,
+          1153
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1128,
+          12,
+          1156
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1135,
+          12,
+          1156
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1142,
+          12,
+          1156
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1149,
+          12,
+          1156
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1156,
+          12,
+          1156
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1119,
+          12,
+          1158
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1126,
+          12,
+          1158
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1115,
+          11,
+          1115
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1115,
+          12,
+          1115
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1116,
+          11,
+          1115
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1116,
+          12,
+          1115
+        ],
+        "numericId": 67,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "8a033f37689a26d8b0212838f5e111dbe7e58d51bd29b505d97eae9091e91710",
+      "profile": "b22f1fb88100fdb4f341b104c948e1da9d4ac1937721091d9664c8420dc87ff0",
+      "pack2": "7f41d8e977e02c8450f194e33b9c53e76dabf31521468b37249f2ecf32fe6305",
+      "manual14": "f49a60e6c638cc2244ba4c39361690b19904a64bbb0872f44f3d69c5c9335ac7",
+      "pack5": "969721db71b3dcaeeb8a44fa2d1472566b3d8379fcb2b1349dba424eeb822949",
+      "pack3": "d3eb5b27a70325fb5e336db38d51f200127c30e4dd30622ddf5c92f1e905f2de"
+    }
+  },
+  "strictWarm": {
+    "schema": "mythwrought.bank-strict-exterior-supplement.v1",
+    "phase": "B-warm",
+    "planSha256": "c043bf93ef0d792d3a7e415ffa4b494f2306fecb951f37593f895a7e9fdd4284",
+    "owners": [
+      "69,69",
+      "69,70",
+      "69,71",
+      "69,72",
+      "70,69",
+      "70,70",
+      "70,71",
+      "70,72",
+      "71,69",
+      "71,70",
+      "71,71",
+      "71,72",
+      "72,69",
+      "72,70",
+      "72,71",
+      "72,72"
+    ],
+    "covered": [
+      "69,69",
+      "69,70",
+      "69,71",
+      "69,72",
+      "70,69",
+      "70,70",
+      "70,71",
+      "70,72",
+      "71,69",
+      "71,70",
+      "71,71",
+      "71,72",
+      "72,69",
+      "72,70",
+      "72,71",
+      "72,72"
+    ],
+    "uncovered": [],
+    "captured": [
+      {
+        "label": "foreground-clear@1090,8,1130/0.41",
+        "seat": [
+          1090,
+          8,
+          1130
+        ],
+        "target": [
+          1135,
+          12.28,
+          1136.5
+        ],
+        "angle": 4.569589314312426,
+        "gap": 20,
+        "visible": [
+          "69,69",
+          "69,70",
+          "69,71",
+          "69,72",
+          "70,69",
+          "70,70",
+          "70,71",
+          "70,72",
+          "71,69",
+          "71,70",
+          "71,71",
+          "71,72",
+          "72,69",
+          "72,70",
+          "72,71",
+          "72,72"
+        ],
+        "ineligible": [
+          "71,69",
+          "71,70",
+          "71,71",
+          "71,72",
+          "72,69",
+          "72,70",
+          "72,71",
+          "72,72"
+        ],
+        "countable": [
+          "69,69",
+          "69,70",
+          "69,71",
+          "69,72",
+          "70,69",
+          "70,70",
+          "70,71",
+          "70,72"
+        ],
+        "foreground": {
+          "face": "west",
+          "rays": [
+            {
+              "f": 0.15,
+              "h": 0.18,
+              "point": [
+                1110.3,
+                10.44,
+                1120.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.43,
+              "point": [
+                1110.3,
+                12.44,
+                1120.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.7,
+              "point": [
+                1110.3,
+                14.6,
+                1120.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.9,
+              "point": [
+                1110.3,
+                16.2,
+                1120.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.18,
+              "point": [
+                1110.3,
+                10.44,
+                1129.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.43,
+              "point": [
+                1110.3,
+                12.44,
+                1129.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.7,
+              "point": [
+                1110.3,
+                14.6,
+                1129.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.9,
+              "point": [
+                1110.3,
+                16.2,
+                1129.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.18,
+              "point": [
+                1110.3,
+                10.44,
+                1138.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.43,
+              "point": [
+                1110.3,
+                12.44,
+                1138.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.7,
+              "point": [
+                1110.3,
+                14.6,
+                1138.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.9,
+              "point": [
+                1110.3,
+                16.2,
+                1138.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.18,
+              "point": [
+                1110.3,
+                10.44,
+                1147.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.43,
+              "point": [
+                1110.3,
+                12.44,
+                1147.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.7,
+              "point": [
+                1110.3,
+                14.6,
+                1147.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.9,
+              "point": [
+                1110.3,
+                16.2,
+                1147.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.18,
+              "point": [
+                1110.3,
+                10.44,
+                1154.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.43,
+              "point": [
+                1110.3,
+                12.44,
+                1154.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.7,
+              "point": [
+                1110.3,
+                14.6,
+                1154.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.9,
+              "point": [
+                1110.3,
+                16.2,
+                1154.5
+              ],
+              "blocker": null
+            }
+          ],
+          "clear": 20,
+          "blocked": 0,
+          "total": 20
+        },
+        "sight": {
+          "hits": 23,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 23,
+          "ratio": 1,
+          "occupancy": 0.18266636681773085,
+          "bounds": [
+            -0.7636704841298618,
+            0.6140105416234942,
+            -0.08802816637900716,
+            0.44233078726294656
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.809261539205963,
+            0.637914207779353,
+            -0.12829943597650184,
+            0.4971419032943358
+          ],
+          "behind": 0,
+          "corners": 61056
+        },
+        "priorFrame": 84,
+        "sustained": [
+          {
+            "frame": 166,
+            "camera": {
+              "eye": [
+                1090.5,
+                9.551601743,
+                1130.5
+              ],
+              "forward": [
+                0.9892190744883341,
+                0.060464626575466696,
+                0.1333778527400001
+              ],
+              "right": [
+                -0.13362233609796584,
+                0,
+                0.9910323260599133
+              ],
+              "up": [
+                -0.05992239951942881,
+                0.9981703406398577,
+                -0.008079424654305008
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1090.5,
+              "z": 1130.5,
+              "feet": 8.001601743,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": 1.4367731252148332,
+            "pitch": 0.06050153014191869,
+            "wanted": [
+              "68,70",
+              "68,69",
+              "67,70",
+              "69,70",
+              "68,71",
+              "67,69",
+              "69,69",
+              "67,71",
+              "69,71",
+              "68,68",
+              "66,70",
+              "70,70",
+              "68,72",
+              "67,68",
+              "69,68",
+              "66,69",
+              "70,69",
+              "66,71",
+              "70,71",
+              "67,72",
+              "69,72",
+              "66,68",
+              "70,68",
+              "66,72",
+              "70,72",
+              "71,69",
+              "72,69",
+              "71,70",
+              "72,70",
+              "71,71",
+              "72,71",
+              "71,72",
+              "72,72"
+            ],
+            "resident": [
+              "68,70",
+              "68,69",
+              "67,70",
+              "69,70",
+              "68,71",
+              "67,69",
+              "69,69",
+              "67,71",
+              "69,71",
+              "68,68",
+              "66,70",
+              "70,70",
+              "68,72",
+              "67,68",
+              "69,68",
+              "66,69",
+              "70,69",
+              "66,71",
+              "70,71",
+              "67,72",
+              "69,72",
+              "66,68",
+              "70,68",
+              "66,72",
+              "70,72",
+              "71,70",
+              "71,69",
+              "71,71",
+              "71,72",
+              "72,70",
+              "72,69",
+              "72,71",
+              "72,72"
+            ],
+            "pending": [],
+            "drawn": [
+              "68,70",
+              "68,69",
+              "67,70",
+              "69,70",
+              "68,71",
+              "69,69",
+              "69,71",
+              "70,70",
+              "68,72",
+              "69,68",
+              "70,69",
+              "70,71",
+              "69,72",
+              "70,68",
+              "70,72",
+              "71,70",
+              "71,69",
+              "71,71",
+              "71,72",
+              "72,70",
+              "72,69",
+              "72,71",
+              "72,72"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1115,11,1124/pack5:086/0/ledger-service",
+              "1122,11,1155/pack5:087/0/curio-arcade"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 167,
+            "camera": {
+              "eye": [
+                1090.5,
+                9.551601743,
+                1130.5
+              ],
+              "forward": [
+                0.9892190744883341,
+                0.060464626575466696,
+                0.1333778527400001
+              ],
+              "right": [
+                -0.13362233609796584,
+                0,
+                0.9910323260599133
+              ],
+              "up": [
+                -0.05992239951942881,
+                0.9981703406398577,
+                -0.008079424654305008
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1090.5,
+              "z": 1130.5,
+              "feet": 8.001601743,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": 1.4367731252148332,
+            "pitch": 0.06050153014191869,
+            "wanted": [
+              "68,70",
+              "68,69",
+              "67,70",
+              "69,70",
+              "68,71",
+              "67,69",
+              "69,69",
+              "67,71",
+              "69,71",
+              "68,68",
+              "66,70",
+              "70,70",
+              "68,72",
+              "67,68",
+              "69,68",
+              "66,69",
+              "70,69",
+              "66,71",
+              "70,71",
+              "67,72",
+              "69,72",
+              "66,68",
+              "70,68",
+              "66,72",
+              "70,72",
+              "71,69",
+              "72,69",
+              "71,70",
+              "72,70",
+              "71,71",
+              "72,71",
+              "71,72",
+              "72,72"
+            ],
+            "resident": [
+              "68,70",
+              "68,69",
+              "67,70",
+              "69,70",
+              "68,71",
+              "67,69",
+              "69,69",
+              "67,71",
+              "69,71",
+              "68,68",
+              "66,70",
+              "70,70",
+              "68,72",
+              "67,68",
+              "69,68",
+              "66,69",
+              "70,69",
+              "66,71",
+              "70,71",
+              "67,72",
+              "69,72",
+              "66,68",
+              "70,68",
+              "66,72",
+              "70,72",
+              "71,70",
+              "71,69",
+              "71,71",
+              "71,72",
+              "72,70",
+              "72,69",
+              "72,71",
+              "72,72"
+            ],
+            "pending": [],
+            "drawn": [
+              "68,70",
+              "68,69",
+              "67,70",
+              "69,70",
+              "68,71",
+              "69,69",
+              "69,71",
+              "70,70",
+              "68,72",
+              "69,68",
+              "70,69",
+              "70,71",
+              "69,72",
+              "70,68",
+              "70,72",
+              "71,70",
+              "71,69",
+              "71,71",
+              "71,72",
+              "72,70",
+              "72,69",
+              "72,71",
+              "72,72"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1115,11,1124/pack5:086/0/ledger-service",
+              "1122,11,1155/pack5:087/0/curio-arcade"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 168,
+            "camera": {
+              "eye": [
+                1090.5,
+                9.551601743,
+                1130.5
+              ],
+              "forward": [
+                0.9892190744883341,
+                0.060464626575466696,
+                0.1333778527400001
+              ],
+              "right": [
+                -0.13362233609796584,
+                0,
+                0.9910323260599133
+              ],
+              "up": [
+                -0.05992239951942881,
+                0.9981703406398577,
+                -0.008079424654305008
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1090.5,
+              "z": 1130.5,
+              "feet": 8.001601743,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": 1.4367731252148332,
+            "pitch": 0.06050153014191869,
+            "wanted": [
+              "68,70",
+              "68,69",
+              "67,70",
+              "69,70",
+              "68,71",
+              "67,69",
+              "69,69",
+              "67,71",
+              "69,71",
+              "68,68",
+              "66,70",
+              "70,70",
+              "68,72",
+              "67,68",
+              "69,68",
+              "66,69",
+              "70,69",
+              "66,71",
+              "70,71",
+              "67,72",
+              "69,72",
+              "66,68",
+              "70,68",
+              "66,72",
+              "70,72",
+              "71,69",
+              "72,69",
+              "71,70",
+              "72,70",
+              "71,71",
+              "72,71",
+              "71,72",
+              "72,72"
+            ],
+            "resident": [
+              "68,70",
+              "68,69",
+              "67,70",
+              "69,70",
+              "68,71",
+              "67,69",
+              "69,69",
+              "67,71",
+              "69,71",
+              "68,68",
+              "66,70",
+              "70,70",
+              "68,72",
+              "67,68",
+              "69,68",
+              "66,69",
+              "70,69",
+              "66,71",
+              "70,71",
+              "67,72",
+              "69,72",
+              "66,68",
+              "70,68",
+              "66,72",
+              "70,72",
+              "71,70",
+              "71,69",
+              "71,71",
+              "71,72",
+              "72,70",
+              "72,69",
+              "72,71",
+              "72,72"
+            ],
+            "pending": [],
+            "drawn": [
+              "68,70",
+              "68,69",
+              "67,70",
+              "69,70",
+              "68,71",
+              "69,69",
+              "69,71",
+              "70,70",
+              "68,72",
+              "69,68",
+              "70,69",
+              "70,71",
+              "69,72",
+              "70,68",
+              "70,72",
+              "71,70",
+              "71,69",
+              "71,71",
+              "71,72",
+              "72,70",
+              "72,69",
+              "72,71",
+              "72,72"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1115,11,1124/pack5:086/0/ledger-service",
+              "1122,11,1155/pack5:087/0/curio-arcade"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 169,
+            "camera": {
+              "eye": [
+                1090.5,
+                9.551601743,
+                1130.5
+              ],
+              "forward": [
+                0.9892190744883341,
+                0.060464626575466696,
+                0.1333778527400001
+              ],
+              "right": [
+                -0.13362233609796584,
+                0,
+                0.9910323260599133
+              ],
+              "up": [
+                -0.05992239951942881,
+                0.9981703406398577,
+                -0.008079424654305008
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1090.5,
+              "z": 1130.5,
+              "feet": 8.001601743,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": 1.4367731252148332,
+            "pitch": 0.06050153014191869,
+            "wanted": [
+              "68,70",
+              "68,69",
+              "67,70",
+              "69,70",
+              "68,71",
+              "67,69",
+              "69,69",
+              "67,71",
+              "69,71",
+              "68,68",
+              "66,70",
+              "70,70",
+              "68,72",
+              "67,68",
+              "69,68",
+              "66,69",
+              "70,69",
+              "66,71",
+              "70,71",
+              "67,72",
+              "69,72",
+              "66,68",
+              "70,68",
+              "66,72",
+              "70,72",
+              "71,69",
+              "72,69",
+              "71,70",
+              "72,70",
+              "71,71",
+              "72,71",
+              "71,72",
+              "72,72"
+            ],
+            "resident": [
+              "68,70",
+              "68,69",
+              "67,70",
+              "69,70",
+              "68,71",
+              "67,69",
+              "69,69",
+              "67,71",
+              "69,71",
+              "68,68",
+              "66,70",
+              "70,70",
+              "68,72",
+              "67,68",
+              "69,68",
+              "66,69",
+              "70,69",
+              "66,71",
+              "70,71",
+              "67,72",
+              "69,72",
+              "66,68",
+              "70,68",
+              "66,72",
+              "70,72",
+              "71,70",
+              "71,69",
+              "71,71",
+              "71,72",
+              "72,70",
+              "72,69",
+              "72,71",
+              "72,72"
+            ],
+            "pending": [],
+            "drawn": [
+              "68,70",
+              "68,69",
+              "67,70",
+              "69,70",
+              "68,71",
+              "69,69",
+              "69,71",
+              "70,70",
+              "68,72",
+              "69,68",
+              "70,69",
+              "70,71",
+              "69,72",
+              "70,68",
+              "70,72",
+              "71,70",
+              "71,69",
+              "71,71",
+              "71,72",
+              "72,70",
+              "72,69",
+              "72,71",
+              "72,72"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1115,11,1124/pack5:086/0/ledger-service",
+              "1122,11,1155/pack5:087/0/curio-arcade"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "frame": {
+          "frame": 169,
+          "camera": {
+            "eye": [
+              1090.5,
+              9.551601743,
+              1130.5
+            ],
+            "forward": [
+              0.9892190744883341,
+              0.060464626575466696,
+              0.1333778527400001
+            ],
+            "right": [
+              -0.13362233609796584,
+              0,
+              0.9910323260599133
+            ],
+            "up": [
+              -0.05992239951942881,
+              0.9981703406398577,
+              -0.008079424654305008
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 1090.5,
+            "z": 1130.5,
+            "feet": 8.001601743,
+            "onGround": true,
+            "creative": false,
+            "seed": 27379
+          },
+          "yaw": 1.4367731252148332,
+          "pitch": 0.06050153014191869,
+          "wanted": [
+            "68,70",
+            "68,69",
+            "67,70",
+            "69,70",
+            "68,71",
+            "67,69",
+            "69,69",
+            "67,71",
+            "69,71",
+            "68,68",
+            "66,70",
+            "70,70",
+            "68,72",
+            "67,68",
+            "69,68",
+            "66,69",
+            "70,69",
+            "66,71",
+            "70,71",
+            "67,72",
+            "69,72",
+            "66,68",
+            "70,68",
+            "66,72",
+            "70,72",
+            "71,69",
+            "72,69",
+            "71,70",
+            "72,70",
+            "71,71",
+            "72,71",
+            "71,72",
+            "72,72"
+          ],
+          "resident": [
+            "68,70",
+            "68,69",
+            "67,70",
+            "69,70",
+            "68,71",
+            "67,69",
+            "69,69",
+            "67,71",
+            "69,71",
+            "68,68",
+            "66,70",
+            "70,70",
+            "68,72",
+            "67,68",
+            "69,68",
+            "66,69",
+            "70,69",
+            "66,71",
+            "70,71",
+            "67,72",
+            "69,72",
+            "66,68",
+            "70,68",
+            "66,72",
+            "70,72",
+            "71,70",
+            "71,69",
+            "71,71",
+            "71,72",
+            "72,70",
+            "72,69",
+            "72,71",
+            "72,72"
+          ],
+          "pending": [],
+          "drawn": [
+            "68,70",
+            "68,69",
+            "67,70",
+            "69,70",
+            "68,71",
+            "69,69",
+            "69,71",
+            "70,70",
+            "68,72",
+            "69,68",
+            "70,69",
+            "70,71",
+            "69,72",
+            "70,68",
+            "70,72",
+            "71,70",
+            "71,69",
+            "71,71",
+            "71,72",
+            "72,70",
+            "72,69",
+            "72,71",
+            "72,72"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [
+            "1115,11,1124/pack5:086/0/ledger-service",
+            "1122,11,1155/pack5:087/0/curio-arcade"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "69,69",
+            "69,70",
+            "69,71",
+            "69,72",
+            "70,69",
+            "70,70",
+            "70,71",
+            "70,72",
+            "71,69",
+            "71,70",
+            "71,71",
+            "71,72",
+            "72,69",
+            "72,70",
+            "72,71",
+            "72,72"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.00018634656234478575
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 169
+        },
+        "postFrame": {
+          "frame": 187,
+          "camera": {
+            "eye": [
+              1090.5,
+              9.551601743,
+              1130.5
+            ],
+            "forward": [
+              0.9892190744883341,
+              0.060464626575466696,
+              0.1333778527400001
+            ],
+            "right": [
+              -0.13362233609796584,
+              0,
+              0.9910323260599133
+            ],
+            "up": [
+              -0.05992239951942881,
+              0.9981703406398577,
+              -0.008079424654305008
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 1090.5,
+            "z": 1130.5,
+            "feet": 8.001601743,
+            "onGround": true,
+            "creative": false,
+            "seed": 27379
+          },
+          "yaw": 1.4367731252148332,
+          "pitch": 0.06050153014191869,
+          "wanted": [
+            "68,70",
+            "68,69",
+            "67,70",
+            "69,70",
+            "68,71",
+            "67,69",
+            "69,69",
+            "67,71",
+            "69,71",
+            "68,68",
+            "66,70",
+            "70,70",
+            "68,72",
+            "67,68",
+            "69,68",
+            "66,69",
+            "70,69",
+            "66,71",
+            "70,71",
+            "67,72",
+            "69,72",
+            "66,68",
+            "70,68",
+            "66,72",
+            "70,72",
+            "71,69",
+            "72,69",
+            "71,70",
+            "72,70",
+            "71,71",
+            "72,71",
+            "71,72",
+            "72,72"
+          ],
+          "resident": [
+            "68,70",
+            "68,69",
+            "67,70",
+            "69,70",
+            "68,71",
+            "67,69",
+            "69,69",
+            "67,71",
+            "69,71",
+            "68,68",
+            "66,70",
+            "70,70",
+            "68,72",
+            "67,68",
+            "69,68",
+            "66,69",
+            "70,69",
+            "66,71",
+            "70,71",
+            "67,72",
+            "69,72",
+            "66,68",
+            "70,68",
+            "66,72",
+            "70,72",
+            "71,70",
+            "71,69",
+            "71,71",
+            "71,72",
+            "72,70",
+            "72,69",
+            "72,71",
+            "72,72"
+          ],
+          "pending": [],
+          "drawn": [
+            "68,70",
+            "68,69",
+            "67,70",
+            "69,70",
+            "68,71",
+            "69,69",
+            "69,71",
+            "70,70",
+            "68,72",
+            "69,68",
+            "70,69",
+            "70,71",
+            "69,72",
+            "70,68",
+            "70,72",
+            "71,70",
+            "71,69",
+            "71,71",
+            "71,72",
+            "72,70",
+            "72,69",
+            "72,71",
+            "72,72"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [
+            "1115,11,1124/pack5:086/0/ledger-service",
+            "1122,11,1155/pack5:087/0/curio-arcade"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "before": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 2.9316999999999958,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": 1090.5,
+            "z": 1130.5,
+            "feet": 8.001601743,
+            "yaw": 1.4367731252148332,
+            "seed": 27379,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "after": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 3.0816999999999957,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": 1090.5,
+            "z": 1130.5,
+            "feet": 8.001601743,
+            "yaw": 1.4367731252148332,
+            "seed": 27379,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "imageName": "B-warm-source-exterior-0.png",
+        "imageSha256": "43795789bd764327053c43749d47d8ec8085abd8f82bb792f213ec9ff3d168f0",
+        "preview": {
+          "verifiedWholeSource": true,
+          "budget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:27379:1:1",
+              "seed": 27379,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:desert:medium:01",
+              "sourceVersion": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+              "origin": [
+                1105,
+                9,
+                1109
+              ],
+              "turns": 0
+            },
+            "pairSha256": "2119b13c79702ac00463db5d1ab2bce293242f8f5b4730a74b0cf214c727ae77",
+            "manifestSha256": "064e1a40e7b27118f15e479a8bcb4a2fb3769bf91ab507b20df1fe6501533af9",
+            "sourceOwners": [
+              "69,69",
+              "69,70",
+              "69,71",
+              "69,72",
+              "70,69",
+              "70,70",
+              "70,71",
+              "70,72",
+              "71,69",
+              "71,70",
+              "71,71",
+              "71,72",
+              "72,69",
+              "72,70",
+              "72,71",
+              "72,72"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "66,68",
+              "66,69",
+              "66,70",
+              "66,71",
+              "66,72",
+              "67,68",
+              "67,69",
+              "67,70",
+              "67,71",
+              "67,72",
+              "68,68",
+              "68,69",
+              "68,70",
+              "68,71",
+              "68,72",
+              "69,68",
+              "69,69",
+              "69,70",
+              "69,71",
+              "69,72",
+              "70,68",
+              "70,69",
+              "70,70",
+              "70,71",
+              "70,72",
+              "71,69",
+              "71,70",
+              "71,71",
+              "71,72",
+              "72,69",
+              "72,70",
+              "72,71",
+              "72,72"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 35362896,
+            "budgetVerified": true,
+            "residentBytes": 35362896,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+            "residentOwners": 33
+          },
+          "afterBudget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:27379:1:1",
+              "seed": 27379,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:desert:medium:01",
+              "sourceVersion": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+              "origin": [
+                1105,
+                9,
+                1109
+              ],
+              "turns": 0
+            },
+            "pairSha256": "2119b13c79702ac00463db5d1ab2bce293242f8f5b4730a74b0cf214c727ae77",
+            "manifestSha256": "064e1a40e7b27118f15e479a8bcb4a2fb3769bf91ab507b20df1fe6501533af9",
+            "sourceOwners": [
+              "69,69",
+              "69,70",
+              "69,71",
+              "69,72",
+              "70,69",
+              "70,70",
+              "70,71",
+              "70,72",
+              "71,69",
+              "71,70",
+              "71,71",
+              "71,72",
+              "72,69",
+              "72,70",
+              "72,71",
+              "72,72"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "66,68",
+              "66,69",
+              "66,70",
+              "66,71",
+              "66,72",
+              "67,68",
+              "67,69",
+              "67,70",
+              "67,71",
+              "67,72",
+              "68,68",
+              "68,69",
+              "68,70",
+              "68,71",
+              "68,72",
+              "69,68",
+              "69,69",
+              "69,70",
+              "69,71",
+              "69,72",
+              "70,68",
+              "70,69",
+              "70,70",
+              "70,71",
+              "70,72",
+              "71,69",
+              "71,70",
+              "71,71",
+              "71,72",
+              "72,69",
+              "72,70",
+              "72,71",
+              "72,72"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 35362896,
+            "budgetVerified": true,
+            "residentBytes": 35362896,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+            "residentOwners": 33
+          },
+          "manifestRead": {
+            "reads": 1,
+            "serviceWorkerChecks": [],
+            "rejected": [],
+            "manifestSha256": "064e1a40e7b27118f15e479a8bcb4a2fb3769bf91ab507b20df1fe6501533af9"
+          },
+          "offlineBeforeImage": true
+        }
+      },
+      {
+        "label": "foreground-clear@1170,10,1120/0.58",
+        "seat": [
+          1170,
+          10,
+          1120
+        ],
+        "target": [
+          1135,
+          13.64,
+          1136.5
+        ],
+        "angle": 1.9991953250116865,
+        "gap": 11,
+        "visible": [
+          "69,69",
+          "69,70",
+          "69,71",
+          "69,72",
+          "70,69",
+          "70,70",
+          "70,71",
+          "70,72",
+          "71,69",
+          "71,70",
+          "71,71",
+          "71,72",
+          "72,69",
+          "72,70",
+          "72,71",
+          "72,72"
+        ],
+        "ineligible": [
+          "69,69",
+          "69,70",
+          "69,71",
+          "69,72",
+          "70,69",
+          "70,70",
+          "70,71",
+          "70,72"
+        ],
+        "countable": [
+          "71,69",
+          "71,70",
+          "71,71",
+          "71,72",
+          "72,69",
+          "72,70",
+          "72,71",
+          "72,72"
+        ],
+        "foreground": {
+          "face": "east",
+          "rays": [
+            {
+              "f": 0.15,
+              "h": 0.18,
+              "point": [
+                1159.7,
+                10.44,
+                1120.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.43,
+              "point": [
+                1159.7,
+                12.44,
+                1120.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.7,
+              "point": [
+                1159.7,
+                14.6,
+                1120.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.9,
+              "point": [
+                1159.7,
+                16.2,
+                1120.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.18,
+              "point": [
+                1159.7,
+                10.44,
+                1129.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.43,
+              "point": [
+                1159.7,
+                12.44,
+                1129.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.7,
+              "point": [
+                1159.7,
+                14.6,
+                1129.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.9,
+              "point": [
+                1159.7,
+                16.2,
+                1129.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.18,
+              "point": [
+                1159.7,
+                10.44,
+                1138.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.43,
+              "point": [
+                1159.7,
+                12.44,
+                1138.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.7,
+              "point": [
+                1159.7,
+                14.6,
+                1138.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.9,
+              "point": [
+                1159.7,
+                16.2,
+                1138.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.18,
+              "point": [
+                1159.7,
+                10.44,
+                1147.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.43,
+              "point": [
+                1159.7,
+                12.44,
+                1147.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.7,
+              "point": [
+                1159.7,
+                14.6,
+                1147.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.9,
+              "point": [
+                1159.7,
+                16.2,
+                1147.75
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.18,
+              "point": [
+                1159.7,
+                10.44,
+                1154.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.43,
+              "point": [
+                1159.7,
+                12.44,
+                1154.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.7,
+              "point": [
+                1159.7,
+                14.6,
+                1154.5
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.9,
+              "point": [
+                1159.7,
+                16.2,
+                1154.5
+              ],
+              "blocker": null
+            }
+          ],
+          "clear": 20,
+          "blocked": 0,
+          "total": 20
+        },
+        "sight": {
+          "hits": 29,
+          "blocked": 1,
+          "misses": 3,
+          "bins": 33,
+          "ratio": 0.8787878787878788,
+          "occupancy": 0.361564436835233,
+          "bounds": [
+            -0.8879521914745607,
+            0.8126029003731122,
+            -0.329692349330373,
+            0.5207698052179728
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.9190060862594835,
+            0.8849442053439047,
+            -0.4129056621816383,
+            0.6192354383629696
+          ],
+          "behind": 0,
+          "corners": 61056
+        },
+        "priorFrame": 210,
+        "sustained": [
+          {
+            "frame": 284,
+            "camera": {
+              "eye": [
+                1170.5,
+                11.551535642000001,
+                1120.5
+              ],
+              "forward": [
+                -0.9103831903922922,
+                0.053340761577914585,
+                0.4103135505993429
+              ],
+              "right": [
+                -0.4108985187917567,
+                0,
+                -0.9116810885692104
+              ],
+              "up": [
+                0.04862976358046388,
+                0.9985763682134121,
+                -0.02191763992358935
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1170.5,
+              "z": 1120.5,
+              "feet": 10.001535642,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": -1.1473569206351775,
+            "pitch": 0.053366088535573945,
+            "wanted": [
+              "73,70",
+              "73,69",
+              "72,70",
+              "74,70",
+              "73,71",
+              "72,69",
+              "74,69",
+              "72,71",
+              "74,71",
+              "73,68",
+              "71,70",
+              "75,70",
+              "73,72",
+              "72,68",
+              "74,68",
+              "71,69",
+              "75,69",
+              "71,71",
+              "75,71",
+              "72,72",
+              "74,72",
+              "71,68",
+              "75,68",
+              "71,72",
+              "75,72",
+              "70,69",
+              "69,69",
+              "69,70",
+              "70,70",
+              "69,71",
+              "70,71",
+              "69,72",
+              "70,72"
+            ],
+            "resident": [
+              "73,70",
+              "73,69",
+              "72,70",
+              "74,70",
+              "73,71",
+              "72,69",
+              "74,69",
+              "72,71",
+              "74,71",
+              "73,68",
+              "71,70",
+              "75,70",
+              "73,72",
+              "72,68",
+              "74,68",
+              "71,69",
+              "75,69",
+              "71,71",
+              "75,71",
+              "72,72",
+              "74,72",
+              "71,68",
+              "75,68",
+              "71,72",
+              "75,72",
+              "70,70",
+              "70,69",
+              "70,71",
+              "70,72",
+              "69,70",
+              "69,69",
+              "69,71",
+              "69,72"
+            ],
+            "pending": [],
+            "drawn": [
+              "73,70",
+              "73,69",
+              "72,70",
+              "73,71",
+              "72,69",
+              "72,71",
+              "71,70",
+              "71,69",
+              "71,71",
+              "72,72",
+              "71,68",
+              "71,72",
+              "70,70",
+              "70,69",
+              "70,71",
+              "70,72",
+              "69,70",
+              "69,69",
+              "69,71",
+              "69,72"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1151,11,1125/pack5:087/0/curio-arcade"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 285,
+            "camera": {
+              "eye": [
+                1170.5,
+                11.551535642000001,
+                1120.5
+              ],
+              "forward": [
+                -0.9103831903922922,
+                0.053340761577914585,
+                0.4103135505993429
+              ],
+              "right": [
+                -0.4108985187917567,
+                0,
+                -0.9116810885692104
+              ],
+              "up": [
+                0.04862976358046388,
+                0.9985763682134121,
+                -0.02191763992358935
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1170.5,
+              "z": 1120.5,
+              "feet": 10.001535642,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": -1.1473569206351775,
+            "pitch": 0.053366088535573945,
+            "wanted": [
+              "73,70",
+              "73,69",
+              "72,70",
+              "74,70",
+              "73,71",
+              "72,69",
+              "74,69",
+              "72,71",
+              "74,71",
+              "73,68",
+              "71,70",
+              "75,70",
+              "73,72",
+              "72,68",
+              "74,68",
+              "71,69",
+              "75,69",
+              "71,71",
+              "75,71",
+              "72,72",
+              "74,72",
+              "71,68",
+              "75,68",
+              "71,72",
+              "75,72",
+              "70,69",
+              "69,69",
+              "69,70",
+              "70,70",
+              "69,71",
+              "70,71",
+              "69,72",
+              "70,72"
+            ],
+            "resident": [
+              "73,70",
+              "73,69",
+              "72,70",
+              "74,70",
+              "73,71",
+              "72,69",
+              "74,69",
+              "72,71",
+              "74,71",
+              "73,68",
+              "71,70",
+              "75,70",
+              "73,72",
+              "72,68",
+              "74,68",
+              "71,69",
+              "75,69",
+              "71,71",
+              "75,71",
+              "72,72",
+              "74,72",
+              "71,68",
+              "75,68",
+              "71,72",
+              "75,72",
+              "70,70",
+              "70,69",
+              "70,71",
+              "70,72",
+              "69,70",
+              "69,69",
+              "69,71",
+              "69,72"
+            ],
+            "pending": [],
+            "drawn": [
+              "73,70",
+              "73,69",
+              "72,70",
+              "73,71",
+              "72,69",
+              "72,71",
+              "71,70",
+              "71,69",
+              "71,71",
+              "72,72",
+              "71,68",
+              "71,72",
+              "70,70",
+              "70,69",
+              "70,71",
+              "70,72",
+              "69,70",
+              "69,69",
+              "69,71",
+              "69,72"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1151,11,1125/pack5:087/0/curio-arcade"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 286,
+            "camera": {
+              "eye": [
+                1170.5,
+                11.551535642000001,
+                1120.5
+              ],
+              "forward": [
+                -0.9103831903922922,
+                0.053340761577914585,
+                0.4103135505993429
+              ],
+              "right": [
+                -0.4108985187917567,
+                0,
+                -0.9116810885692104
+              ],
+              "up": [
+                0.04862976358046388,
+                0.9985763682134121,
+                -0.02191763992358935
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1170.5,
+              "z": 1120.5,
+              "feet": 10.001535642,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": -1.1473569206351775,
+            "pitch": 0.053366088535573945,
+            "wanted": [
+              "73,70",
+              "73,69",
+              "72,70",
+              "74,70",
+              "73,71",
+              "72,69",
+              "74,69",
+              "72,71",
+              "74,71",
+              "73,68",
+              "71,70",
+              "75,70",
+              "73,72",
+              "72,68",
+              "74,68",
+              "71,69",
+              "75,69",
+              "71,71",
+              "75,71",
+              "72,72",
+              "74,72",
+              "71,68",
+              "75,68",
+              "71,72",
+              "75,72",
+              "70,69",
+              "69,69",
+              "69,70",
+              "70,70",
+              "69,71",
+              "70,71",
+              "69,72",
+              "70,72"
+            ],
+            "resident": [
+              "73,70",
+              "73,69",
+              "72,70",
+              "74,70",
+              "73,71",
+              "72,69",
+              "74,69",
+              "72,71",
+              "74,71",
+              "73,68",
+              "71,70",
+              "75,70",
+              "73,72",
+              "72,68",
+              "74,68",
+              "71,69",
+              "75,69",
+              "71,71",
+              "75,71",
+              "72,72",
+              "74,72",
+              "71,68",
+              "75,68",
+              "71,72",
+              "75,72",
+              "70,70",
+              "70,69",
+              "70,71",
+              "70,72",
+              "69,70",
+              "69,69",
+              "69,71",
+              "69,72"
+            ],
+            "pending": [],
+            "drawn": [
+              "73,70",
+              "73,69",
+              "72,70",
+              "73,71",
+              "72,69",
+              "72,71",
+              "71,70",
+              "71,69",
+              "71,71",
+              "72,72",
+              "71,68",
+              "71,72",
+              "70,70",
+              "70,69",
+              "70,71",
+              "70,72",
+              "69,70",
+              "69,69",
+              "69,71",
+              "69,72"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1151,11,1125/pack5:087/0/curio-arcade"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          },
+          {
+            "frame": 287,
+            "camera": {
+              "eye": [
+                1170.5,
+                11.551535642000001,
+                1120.5
+              ],
+              "forward": [
+                -0.9103831903922922,
+                0.053340761577914585,
+                0.4103135505993429
+              ],
+              "right": [
+                -0.4108985187917567,
+                0,
+                -0.9116810885692104
+              ],
+              "up": [
+                0.04862976358046388,
+                0.9985763682134121,
+                -0.02191763992358935
+              ],
+              "aspect": 1.7777777777777777,
+              "tan": 0.7265425280053609
+            },
+            "pose": {
+              "x": 1170.5,
+              "z": 1120.5,
+              "feet": 10.001535642,
+              "onGround": true,
+              "creative": false,
+              "seed": 27379
+            },
+            "yaw": -1.1473569206351775,
+            "pitch": 0.053366088535573945,
+            "wanted": [
+              "73,70",
+              "73,69",
+              "72,70",
+              "74,70",
+              "73,71",
+              "72,69",
+              "74,69",
+              "72,71",
+              "74,71",
+              "73,68",
+              "71,70",
+              "75,70",
+              "73,72",
+              "72,68",
+              "74,68",
+              "71,69",
+              "75,69",
+              "71,71",
+              "75,71",
+              "72,72",
+              "74,72",
+              "71,68",
+              "75,68",
+              "71,72",
+              "75,72",
+              "70,69",
+              "69,69",
+              "69,70",
+              "70,70",
+              "69,71",
+              "70,71",
+              "69,72",
+              "70,72"
+            ],
+            "resident": [
+              "73,70",
+              "73,69",
+              "72,70",
+              "74,70",
+              "73,71",
+              "72,69",
+              "74,69",
+              "72,71",
+              "74,71",
+              "73,68",
+              "71,70",
+              "75,70",
+              "73,72",
+              "72,68",
+              "74,68",
+              "71,69",
+              "75,69",
+              "71,71",
+              "75,71",
+              "72,72",
+              "74,72",
+              "71,68",
+              "75,68",
+              "71,72",
+              "75,72",
+              "70,70",
+              "70,69",
+              "70,71",
+              "70,72",
+              "69,70",
+              "69,69",
+              "69,71",
+              "69,72"
+            ],
+            "pending": [],
+            "drawn": [
+              "73,70",
+              "73,69",
+              "72,70",
+              "73,71",
+              "72,69",
+              "72,71",
+              "71,70",
+              "71,69",
+              "71,71",
+              "72,72",
+              "71,68",
+              "71,72",
+              "70,70",
+              "70,69",
+              "70,71",
+              "70,72",
+              "69,70",
+              "69,69",
+              "69,71",
+              "69,72"
+            ],
+            "admittedInstitutionOverlay": {
+              "upperBytes": 0,
+              "hosts": [],
+              "owners": [],
+              "bytes": 0,
+              "reason": "inactive",
+              "opaqueDrawn": [],
+              "drawFaults": []
+            },
+            "transparentDrawn": [],
+            "transparentDrawFaults": [],
+            "normalStockHeightSelection": null,
+            "pack5Drawn": [
+              "1151,11,1125/pack5:087/0/curio-arcade"
+            ],
+            "graphics": {
+              "lost": false,
+              "shaderReady": true,
+              "faults": []
+            }
+          }
+        ],
+        "frame": {
+          "frame": 287,
+          "camera": {
+            "eye": [
+              1170.5,
+              11.551535642000001,
+              1120.5
+            ],
+            "forward": [
+              -0.9103831903922922,
+              0.053340761577914585,
+              0.4103135505993429
+            ],
+            "right": [
+              -0.4108985187917567,
+              0,
+              -0.9116810885692104
+            ],
+            "up": [
+              0.04862976358046388,
+              0.9985763682134121,
+              -0.02191763992358935
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 1170.5,
+            "z": 1120.5,
+            "feet": 10.001535642,
+            "onGround": true,
+            "creative": false,
+            "seed": 27379
+          },
+          "yaw": -1.1473569206351775,
+          "pitch": 0.053366088535573945,
+          "wanted": [
+            "73,70",
+            "73,69",
+            "72,70",
+            "74,70",
+            "73,71",
+            "72,69",
+            "74,69",
+            "72,71",
+            "74,71",
+            "73,68",
+            "71,70",
+            "75,70",
+            "73,72",
+            "72,68",
+            "74,68",
+            "71,69",
+            "75,69",
+            "71,71",
+            "75,71",
+            "72,72",
+            "74,72",
+            "71,68",
+            "75,68",
+            "71,72",
+            "75,72",
+            "70,69",
+            "69,69",
+            "69,70",
+            "70,70",
+            "69,71",
+            "70,71",
+            "69,72",
+            "70,72"
+          ],
+          "resident": [
+            "73,70",
+            "73,69",
+            "72,70",
+            "74,70",
+            "73,71",
+            "72,69",
+            "74,69",
+            "72,71",
+            "74,71",
+            "73,68",
+            "71,70",
+            "75,70",
+            "73,72",
+            "72,68",
+            "74,68",
+            "71,69",
+            "75,69",
+            "71,71",
+            "75,71",
+            "72,72",
+            "74,72",
+            "71,68",
+            "75,68",
+            "71,72",
+            "75,72",
+            "70,70",
+            "70,69",
+            "70,71",
+            "70,72",
+            "69,70",
+            "69,69",
+            "69,71",
+            "69,72"
+          ],
+          "pending": [],
+          "drawn": [
+            "73,70",
+            "73,69",
+            "72,70",
+            "73,71",
+            "72,69",
+            "72,71",
+            "71,70",
+            "71,69",
+            "71,71",
+            "72,72",
+            "71,68",
+            "71,72",
+            "70,70",
+            "70,69",
+            "70,71",
+            "70,72",
+            "69,70",
+            "69,69",
+            "69,71",
+            "69,72"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [
+            "1151,11,1125/pack5:087/0/curio-arcade"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "69,69",
+            "69,70",
+            "69,71",
+            "69,72",
+            "70,69",
+            "70,70",
+            "70,71",
+            "70,72",
+            "71,69",
+            "71,70",
+            "71,71",
+            "71,72",
+            "72,69",
+            "72,70",
+            "72,71",
+            "72,72"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.0002167535152724706
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 287
+        },
+        "postFrame": {
+          "frame": 306,
+          "camera": {
+            "eye": [
+              1170.5,
+              11.551535642000001,
+              1120.5
+            ],
+            "forward": [
+              -0.9103831903922922,
+              0.053340761577914585,
+              0.4103135505993429
+            ],
+            "right": [
+              -0.4108985187917567,
+              0,
+              -0.9116810885692104
+            ],
+            "up": [
+              0.04862976358046388,
+              0.9985763682134121,
+              -0.02191763992358935
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 1170.5,
+            "z": 1120.5,
+            "feet": 10.001535642,
+            "onGround": true,
+            "creative": false,
+            "seed": 27379
+          },
+          "yaw": -1.1473569206351775,
+          "pitch": 0.053366088535573945,
+          "wanted": [
+            "73,70",
+            "73,69",
+            "72,70",
+            "74,70",
+            "73,71",
+            "72,69",
+            "74,69",
+            "72,71",
+            "74,71",
+            "73,68",
+            "71,70",
+            "75,70",
+            "73,72",
+            "72,68",
+            "74,68",
+            "71,69",
+            "75,69",
+            "71,71",
+            "75,71",
+            "72,72",
+            "74,72",
+            "71,68",
+            "75,68",
+            "71,72",
+            "75,72",
+            "70,69",
+            "69,69",
+            "69,70",
+            "70,70",
+            "69,71",
+            "70,71",
+            "69,72",
+            "70,72"
+          ],
+          "resident": [
+            "73,70",
+            "73,69",
+            "72,70",
+            "74,70",
+            "73,71",
+            "72,69",
+            "74,69",
+            "72,71",
+            "74,71",
+            "73,68",
+            "71,70",
+            "75,70",
+            "73,72",
+            "72,68",
+            "74,68",
+            "71,69",
+            "75,69",
+            "71,71",
+            "75,71",
+            "72,72",
+            "74,72",
+            "71,68",
+            "75,68",
+            "71,72",
+            "75,72",
+            "70,70",
+            "70,69",
+            "70,71",
+            "70,72",
+            "69,70",
+            "69,69",
+            "69,71",
+            "69,72"
+          ],
+          "pending": [],
+          "drawn": [
+            "73,70",
+            "73,69",
+            "72,70",
+            "73,71",
+            "72,69",
+            "72,71",
+            "71,70",
+            "71,69",
+            "71,71",
+            "72,72",
+            "71,68",
+            "71,72",
+            "70,70",
+            "70,69",
+            "70,71",
+            "70,72",
+            "69,70",
+            "69,69",
+            "69,71",
+            "69,72"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [
+            "1151,11,1125/pack5:087/0/curio-arcade"
+          ],
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "before": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 5.528600000000001,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": 1170.5,
+            "z": 1120.5,
+            "feet": 10.001535642,
+            "yaw": -1.1473569206351775,
+            "seed": 27379,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "after": {
+          "state": "ready",
+          "measured": {
+            "health": 100,
+            "elapsed": 5.695100000000001,
+            "authority": "canonical"
+          },
+          "firstHealth": 100,
+          "customer": {
+            "x": 1170.5,
+            "z": 1120.5,
+            "feet": 10.001535642,
+            "yaw": -1.1473569206351775,
+            "seed": 27379,
+            "creative": false,
+            "onGround": true
+          },
+          "lease": true
+        },
+        "imageName": "B-warm-source-exterior-1.png",
+        "imageSha256": "4f3b8a4c9748aef3896909b017fef0e2af990c531b27a5d9c3fa4476aa67aa0d",
+        "preview": {
+          "verifiedWholeSource": true,
+          "budget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:27379:1:1",
+              "seed": 27379,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:desert:medium:01",
+              "sourceVersion": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+              "origin": [
+                1105,
+                9,
+                1109
+              ],
+              "turns": 0
+            },
+            "pairSha256": "2119b13c79702ac00463db5d1ab2bce293242f8f5b4730a74b0cf214c727ae77",
+            "manifestSha256": "064e1a40e7b27118f15e479a8bcb4a2fb3769bf91ab507b20df1fe6501533af9",
+            "sourceOwners": [
+              "69,69",
+              "69,70",
+              "69,71",
+              "69,72",
+              "70,69",
+              "70,70",
+              "70,71",
+              "70,72",
+              "71,69",
+              "71,70",
+              "71,71",
+              "71,72",
+              "72,69",
+              "72,70",
+              "72,71",
+              "72,72"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "69,69",
+              "69,70",
+              "69,71",
+              "69,72",
+              "70,69",
+              "70,70",
+              "70,71",
+              "70,72",
+              "71,68",
+              "71,69",
+              "71,70",
+              "71,71",
+              "71,72",
+              "72,68",
+              "72,69",
+              "72,70",
+              "72,71",
+              "72,72",
+              "73,68",
+              "73,69",
+              "73,70",
+              "73,71",
+              "73,72",
+              "74,68",
+              "74,69",
+              "74,70",
+              "74,71",
+              "74,72",
+              "75,68",
+              "75,69",
+              "75,70",
+              "75,71",
+              "75,72"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 35262888,
+            "budgetVerified": true,
+            "residentBytes": 35262888,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+            "residentOwners": 33
+          },
+          "afterBudget": {
+            "active": true,
+            "scope": {
+              "site": "civ:surface-v1:27379:1:1",
+              "seed": 27379,
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "plot": {
+              "canonicalId": "r2:bank:desert:medium:01",
+              "sourceVersion": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+              "origin": [
+                1105,
+                9,
+                1109
+              ],
+              "turns": 0
+            },
+            "pairSha256": "2119b13c79702ac00463db5d1ab2bce293242f8f5b4730a74b0cf214c727ae77",
+            "manifestSha256": "064e1a40e7b27118f15e479a8bcb4a2fb3769bf91ab507b20df1fe6501533af9",
+            "sourceOwners": [
+              "69,69",
+              "69,70",
+              "69,71",
+              "69,72",
+              "70,69",
+              "70,70",
+              "70,71",
+              "70,72",
+              "71,69",
+              "71,70",
+              "71,71",
+              "71,72",
+              "72,69",
+              "72,70",
+              "72,71",
+              "72,72"
+            ],
+            "limits": {
+              "totalOwners": 64,
+              "upperOwners": 24,
+              "residentBytes": 67108864
+            },
+            "allowed": [
+              "69,69",
+              "69,70",
+              "69,71",
+              "69,72",
+              "70,69",
+              "70,70",
+              "70,71",
+              "70,72",
+              "71,68",
+              "71,69",
+              "71,70",
+              "71,71",
+              "71,72",
+              "72,68",
+              "72,69",
+              "72,70",
+              "72,71",
+              "72,72",
+              "73,68",
+              "73,69",
+              "73,70",
+              "73,71",
+              "73,72",
+              "74,68",
+              "74,69",
+              "74,70",
+              "74,71",
+              "74,72",
+              "75,68",
+              "75,69",
+              "75,70",
+              "75,71",
+              "75,72"
+            ],
+            "measured": true,
+            "stagedBytes": 0,
+            "peakBytes": 35262888,
+            "budgetVerified": true,
+            "residentBytes": 35262888,
+            "residentByteLimit": 67108864,
+            "sourceVersion": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+            "residentOwners": 33
+          },
+          "manifestRead": {
+            "reads": 1,
+            "serviceWorkerChecks": [],
+            "rejected": [],
+            "manifestSha256": "064e1a40e7b27118f15e479a8bcb4a2fb3769bf91ab507b20df1fe6501533af9"
+          },
+          "offlineBeforeImage": true
+        }
+      }
+    ],
+    "optionalTargetedSkipped": 0,
+    "healths": [
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 0.4047999999999993,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 0.5,
+          "z": 0.5,
+          "feet": 6,
+          "yaw": 3.141592653589793,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 0.49139999999999795,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1090.5,
+          "z": 1130.5,
+          "feet": 8.001601743,
+          "yaw": 1.4367731252148332,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 2.9316999999999958,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1090.5,
+          "z": 1130.5,
+          "feet": 8.001601743,
+          "yaw": 1.4367731252148332,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 3.0816999999999957,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1090.5,
+          "z": 1130.5,
+          "feet": 8.001601743,
+          "yaw": 1.4367731252148332,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 3.0816999999999957,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1090.5,
+          "z": 1130.5,
+          "feet": 8.001601743,
+          "yaw": 1.4367731252148332,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 3.1683999999999966,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1170.5,
+          "z": 1120.5,
+          "feet": 10.001535642,
+          "yaw": -1.1473569206351775,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 5.528600000000001,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1170.5,
+          "z": 1120.5,
+          "feet": 10.001535642,
+          "yaw": -1.1473569206351775,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      },
+      {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 5.695100000000001,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": 1170.5,
+          "z": 1120.5,
+          "feet": 10.001535642,
+          "yaw": -1.1473569206351775,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      }
+    ],
+    "imageReviewPending": true,
+    "verified": false,
+    "admitted": false
+  },
+  "exterior": {
+    "target": [
+      1135,
+      13.3,
+      1112
+    ],
+    "witness": {
+      "frame": 359,
+      "consecutive": 4,
+      "pose": {
+        "x": 1135.5,
+        "z": 1094.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "70,69",
+        "71,69",
+        "72,69",
+        "69,69",
+        "69,70",
+        "70,70",
+        "71,70",
+        "72,70"
+      ],
+      "drawn": [
+        "72,70",
+        "72,69",
+        "71,70",
+        "72,68",
+        "71,69",
+        "71,68",
+        "70,68",
+        "69,68",
+        "70,69",
+        "69,69",
+        "70,70",
+        "68,69",
+        "69,70"
+      ],
+      "faults": []
+    },
+    "sha256": "cfc984d75c4084a12c58c6d7b697004856c7d7fde72aeffd4d3d6d1e672497fa"
+  },
+  "recordsVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:27379:1:1:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-counter",
+      "restored": false,
+      "actor": {
+        "id": "mob-l4j-1",
+        "position": [
+          1115.6134878985888,
+          11,
+          1123.500000049667
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_1_1_bank-counter",
+      "label": "Bank Counter",
+      "sourceRevision": 0,
+      "point": [
+        1115,
+        11,
+        1125
+      ]
+    },
+    "pose": {
+      "x": 1115.5,
+      "z": 1125.5,
+      "feet": 11.001535642,
+      "yaw": 0,
+      "seed": 27379,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "started": 1,
+  "shortWalk": {
+    "completed": [
+      {
+        "point": [
+          1140.5,
+          11,
+          1125.5
+        ],
+        "reached": {
+          "x": 1140.3603367911703,
+          "z": 1125.5,
+          "feet": 11.001601743,
+          "yaw": 1.5707963267948966,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "councilVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:27379:1:1:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-ledger",
+      "restored": false,
+      "actor": {
+        "id": "mob-l4j-1",
+        "position": [
+          1140.413096456481,
+          11,
+          1123.500690632413
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_1_1_bank-ledger",
+      "label": "Bank Ledger",
+      "sourceRevision": 0,
+      "point": [
+        1140,
+        11,
+        1125
+      ]
+    },
+    "pose": {
+      "x": 1140.3656600110999,
+      "z": 1125.5,
+      "feet": 11.001601743,
+      "yaw": 1.5707963267948966,
+      "seed": 27379,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "interior": {
+    "target": [
+      1140,
+      11,
+      1124
+    ],
+    "witness": {
+      "frame": 3361,
+      "consecutive": 4,
+      "pose": {
+        "x": 1140.3656600110999,
+        "z": 1125.5,
+        "feet": 11.001601743,
+        "yaw": 3.0080521799700026,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "70,69",
+        "71,69",
+        "72,69",
+        "69,69",
+        "69,70",
+        "70,70",
+        "71,70",
+        "72,70",
+        "69,71",
+        "70,71",
+        "71,71",
+        "72,71",
+        "69,72",
+        "70,72",
+        "71,72",
+        "72,72"
+      ],
+      "drawn": [
+        "71,70",
+        "71,69",
+        "71,68",
+        "70,68",
+        "69,68",
+        "70,69",
+        "69,69",
+        "70,70",
+        "72,70",
+        "72,69",
+        "72,68",
+        "73,69",
+        "73,68"
+      ],
+      "faults": []
+    },
+    "sha256": "a8c426e235a841150c6b5a190fce813e16b7148d3698cd27bd4003b6831b9887"
+  },
+  "returnVisit": {
+    "clerk": {
+      "id": "civ:surface-v1:27379:1:1:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-counter",
+      "restored": false,
+      "actor": {
+        "id": "mob-l4j-1",
+        "position": [
+          1115.6134878985888,
+          11,
+          1123.500000049667
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_1_1_bank-counter",
+      "label": "Bank Counter",
+      "sourceRevision": 0,
+      "point": [
+        1115,
+        11,
+        1125
+      ]
+    },
+    "pose": {
+      "x": 1115.5,
+      "z": 1125.5,
+      "feet": 11.001535641999993,
+      "yaw": 0,
+      "seed": 27379,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "journalSha256": "fcdca9644adf1f26c7281a10d01ae1ace12f66119d8fa279ad43cd5aa53d0a5f",
+  "journalReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:accept",
+        "attemptId": "discovery:quest:bank-ledger-27379-1-1",
+        "expectedRevision": 0,
+        "sourceRevision": "0",
+        "evidence": "{\"id\":\"civ_1_1_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":0,\"point\":[1115,11,1125]}"
+      },
+      "claim": "discovery:quest:bank-ledger-27379-1-1",
+      "outcome": "{\"lesson\":\"discovery:quest:bank-ledger-27379-1-1\",\"visit\":{\"id\":\"civ_1_1_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":0,\"point\":[1115,11,1125]},\"source\":\"adventure:quest:accept\"}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:civic:register",
+        "attemptId": "civ_1_1_bank-ledger",
+        "expectedRevision": 1,
+        "sourceRevision": "1",
+        "evidence": "{\"id\":\"civ_1_1_bank-ledger\",\"label\":\"Bank Ledger\",\"sourceRevision\":1,\"point\":[1140,11,1125]}"
+      },
+      "claim": "civ_1_1_bank-ledger",
+      "outcome": "{\"lesson\":\"discovery:quest:bank-ledger-27379-1-1\",\"visit\":{\"id\":\"civ_1_1_bank-ledger\",\"label\":\"Bank Ledger\",\"sourceRevision\":1,\"point\":[1140,11,1125]},\"source\":\"adventure:civic:register\"}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:complete",
+        "attemptId": "discovery:quest:bank-ledger-27379-1-1:complete",
+        "expectedRevision": 2,
+        "sourceRevision": "2",
+        "evidence": "{\"id\":\"civ_1_1_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":2,\"point\":[1115,11,1125]}"
+      },
+      "claim": "discovery:quest:bank-ledger-27379-1-1:complete",
+      "outcome": "{\"lesson\":\"discovery:quest:bank-ledger-27379-1-1\",\"visit\":{\"id\":\"civ_1_1_bank-counter\",\"label\":\"Bank Counter\",\"sourceRevision\":2,\"point\":[1115,11,1125]},\"source\":\"adventure:quest:complete\"}"
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "receipt": {
+      "placementSha256": "b3d563116f90f5dd90b72c77c1007cab69cfc499d68a665c3978a802df830803",
+      "pavedStageSha256": "c222ad70974379090cc2cf20368eb7c7cd2d049bc327f85cf3bfd990c3293ed3",
+      "plots": [
+        {
+          "canonicalId": "r2:bank:desert:medium:01",
+          "sourceVersion": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+          "origin": [
+            1105,
+            9,
+            1109
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          1145,
+          11,
+          1120
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1115,
+          11,
+          1124
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1140,
+          11,
+          1124
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1151,
+          11,
+          1125
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1117,
+          11,
+          1134
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1119,
+          11,
+          1139
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1143,
+          11,
+          1141
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1138,
+          11,
+          1150
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1154,
+          11,
+          1150
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1125,
+          11,
+          1151
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1146,
+          11,
+          1153
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1122,
+          11,
+          1155
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1142,
+          12,
+          1114
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1149,
+          12,
+          1114
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1113,
+          12,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1120,
+          12,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1155,
+          12,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1110,
+          12,
+          1118
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1123,
+          12,
+          1119
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1128,
+          12,
+          1121
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1155,
+          12,
+          1122
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1110,
+          12,
+          1125
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1127,
+          12,
+          1129
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1134,
+          12,
+          1129
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1155,
+          12,
+          1129
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1110,
+          12,
+          1132
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1123,
+          12,
+          1133
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1137,
+          12,
+          1133
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1151,
+          12,
+          1133
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1147,
+          12,
+          1137
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1139,
+          12,
+          1138
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1110,
+          12,
+          1139
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1123,
+          12,
+          1140
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1134,
+          12,
+          1143
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1148,
+          12,
+          1143
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1155,
+          12,
+          1143
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1133,
+          12,
+          1144
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1110,
+          12,
+          1146
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1159,
+          12,
+          1146
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1123,
+          12,
+          1147
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1115,
+          12,
+          1148
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1133,
+          12,
+          1151
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1117,
+          12,
+          1153
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1159,
+          12,
+          1153
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1128,
+          12,
+          1156
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1135,
+          12,
+          1156
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1142,
+          12,
+          1156
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1149,
+          12,
+          1156
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1156,
+          12,
+          1156
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1119,
+          12,
+          1158
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1126,
+          12,
+          1158
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1115,
+          11,
+          1115
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1115,
+          12,
+          1115
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1116,
+          11,
+          1115
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1116,
+          12,
+          1115
+        ],
+        "numericId": 67,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "8a033f37689a26d8b0212838f5e111dbe7e58d51bd29b505d97eae9091e91710",
+      "profile": "b22f1fb88100fdb4f341b104c948e1da9d4ac1937721091d9664c8420dc87ff0",
+      "pack2": "7f41d8e977e02c8450f194e33b9c53e76dabf31521468b37249f2ecf32fe6305",
+      "manual14": "f49a60e6c638cc2244ba4c39361690b19904a64bbb0872f44f3d69c5c9335ac7",
+      "pack5": "969721db71b3dcaeeb8a44fa2d1472566b3d8379fcb2b1349dba424eeb822949",
+      "pack3": "d3eb5b27a70325fb5e336db38d51f200127c30e4dd30622ddf5c92f1e905f2de"
+    }
+  },
+  "workdaySha256": "861fb8c0361f9d451c4a35b532db97ef07d3b60076fad49349cc5fbc0182e5df",
+  "movement": {
+    "shift": 1,
+    "waypoint": 28,
+    "wait": 0.19999999999999998,
+    "position": [
+      1115.6134878985888,
+      11,
+      1123.500000049667
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldWorkdaySha256": "861fb8c0361f9d451c4a35b532db97ef07d3b60076fad49349cc5fbc0182e5df",
+  "cold": {
+    "receipt": {
+      "placementSha256": "b3d563116f90f5dd90b72c77c1007cab69cfc499d68a665c3978a802df830803",
+      "pavedStageSha256": "c222ad70974379090cc2cf20368eb7c7cd2d049bc327f85cf3bfd990c3293ed3",
+      "plots": [
+        {
+          "canonicalId": "r2:bank:desert:medium:01",
+          "sourceVersion": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+          "origin": [
+            1105,
+            9,
+            1109
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          1145,
+          11,
+          1120
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1115,
+          11,
+          1124
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1140,
+          11,
+          1124
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1151,
+          11,
+          1125
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1117,
+          11,
+          1134
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1119,
+          11,
+          1139
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1143,
+          11,
+          1141
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1138,
+          11,
+          1150
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1154,
+          11,
+          1150
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1125,
+          11,
+          1151
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1146,
+          11,
+          1153
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1122,
+          11,
+          1155
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0
+      },
+      {
+        "at": [
+          1142,
+          12,
+          1114
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1149,
+          12,
+          1114
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1113,
+          12,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1120,
+          12,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1155,
+          12,
+          1115
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1110,
+          12,
+          1118
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1123,
+          12,
+          1119
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1128,
+          12,
+          1121
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1155,
+          12,
+          1122
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1110,
+          12,
+          1125
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1127,
+          12,
+          1129
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1134,
+          12,
+          1129
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1155,
+          12,
+          1129
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1110,
+          12,
+          1132
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1123,
+          12,
+          1133
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1137,
+          12,
+          1133
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1151,
+          12,
+          1133
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1147,
+          12,
+          1137
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1139,
+          12,
+          1138
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1110,
+          12,
+          1139
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1123,
+          12,
+          1140
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1134,
+          12,
+          1143
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1148,
+          12,
+          1143
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1155,
+          12,
+          1143
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1133,
+          12,
+          1144
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1110,
+          12,
+          1146
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1159,
+          12,
+          1146
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1123,
+          12,
+          1147
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1115,
+          12,
+          1148
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1133,
+          12,
+          1151
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1117,
+          12,
+          1153
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1159,
+          12,
+          1153
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1128,
+          12,
+          1156
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1135,
+          12,
+          1156
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1142,
+          12,
+          1156
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1149,
+          12,
+          1156
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1156,
+          12,
+          1156
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1119,
+          12,
+          1158
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1126,
+          12,
+          1158
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1115,
+          11,
+          1115
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1115,
+          12,
+          1115
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1116,
+          11,
+          1115
+        ],
+        "numericId": 67,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1116,
+          12,
+          1115
+        ],
+        "numericId": 67,
+        "orientation": 0
+      }
+    ],
+    "banks": {
+      "base": "8a033f37689a26d8b0212838f5e111dbe7e58d51bd29b505d97eae9091e91710",
+      "profile": "b22f1fb88100fdb4f341b104c948e1da9d4ac1937721091d9664c8420dc87ff0",
+      "pack2": "7f41d8e977e02c8450f194e33b9c53e76dabf31521468b37249f2ecf32fe6305",
+      "manual14": "f49a60e6c638cc2244ba4c39361690b19904a64bbb0872f44f3d69c5c9335ac7",
+      "pack5": "969721db71b3dcaeeb8a44fa2d1472566b3d8379fcb2b1349dba424eeb822949",
+      "pack3": "d3eb5b27a70325fb5e336db38d51f200127c30e4dd30622ddf5c92f1e905f2de"
+    }
+  },
+  "coldJournalSha256": "fcdca9644adf1f26c7281a10d01ae1ace12f66119d8fa279ad43cd5aa53d0a5f",
+  "coldExterior": {
+    "target": [
+      1135,
+      13.3,
+      1112
+    ],
+    "witness": {
+      "frame": 141,
+      "consecutive": 4,
+      "pose": {
+        "x": 1135.5,
+        "z": 1094.5,
+        "feet": 9.001800634,
+        "yaw": 0,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "70,69",
+        "71,69",
+        "72,69",
+        "69,69",
+        "69,70",
+        "70,70",
+        "71,70",
+        "72,70"
+      ],
+      "drawn": [
+        "70,68",
+        "69,68",
+        "71,68",
+        "70,69",
+        "69,69",
+        "71,69",
+        "72,68",
+        "70,70",
+        "68,69",
+        "72,69",
+        "69,70",
+        "71,70",
+        "68,70",
+        "72,70"
+      ],
+      "faults": []
+    },
+    "sha256": "473ebed5143b7903f662ae65aa24dcbb781ce6f969ca661f43d254dc34f8721a"
+  },
+  "coldClerk": {
+    "clerk": {
+      "id": "civ:surface-v1:27379:1:1:bank:clerk",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-counter",
+      "restored": true,
+      "actor": {
+        "id": "mob-l4j-2",
+        "position": [
+          1115.6134878985888,
+          11,
+          1123.500000049667
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "id": "civ_1_1_bank-counter",
+      "label": "Bank Counter",
+      "sourceRevision": 0,
+      "point": [
+        1115,
+        11,
+        1125
+      ]
+    },
+    "pose": {
+      "x": 1115.5,
+      "z": 1125.5,
+      "feet": 11.001469247,
+      "yaw": 0,
+      "seed": 27379,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "clerkView": {
+    "target": [
+      1115,
+      11,
+      1123
+    ],
+    "witness": {
+      "frame": 188,
+      "consecutive": 4,
+      "pose": {
+        "x": 1115.5,
+        "z": 1125.5,
+        "feet": 11.001469247,
+        "yaw": 3.141592653589793,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "required": [
+        "70,69",
+        "71,69",
+        "69,69",
+        "69,70",
+        "70,70",
+        "71,70",
+        "69,71",
+        "70,71",
+        "71,71",
+        "69,72",
+        "70,72",
+        "71,72"
+      ],
+      "drawn": [
+        "70,68",
+        "69,68",
+        "71,68",
+        "70,69",
+        "69,69",
+        "71,69",
+        "68,68",
+        "70,70",
+        "68,69",
+        "69,70",
+        "68,70",
+        "67,69",
+        "67,68"
+      ],
+      "faults": []
+    },
+    "sha256": "affe91926ef197f4c06e8e52447349804d8bb5650a9aceb63cf66d4c0feef85f"
+  },
+  "graphics": {
+    "glError": 0,
+    "contextLost": false
+  },
+  "coldAuditSha256": "f92de8fa9f1af490f41a81d56b140f5595e486979a92d6cf4b7bf61d660c537f"
+}

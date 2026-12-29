@@ -1,0 +1,659 @@
+{
+  "role": {
+    "schema": "mythwrought.ledger-clerk-job-ready.v1",
+    "id": "r2:bank:desert:medium:01",
+    "version": "b8ed9d219242d7b677008c70d7b48140b77971430fa6b9ec1b2667e8e41d52b6",
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "verifiedFunctional": true,
+    "cataloged": false,
+    "role": "clerk",
+    "workerId": "civ:surface-v1:29265:1:0:bank:clerk",
+    "service": "Check the bank ledger",
+    "scope": {
+      "site": "civ:surface-v1:29265:1:0",
+      "seed": 29265,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "settlement": {
+      "id": "civ:surface-v1:29265:1:0",
+      "biome": "desert",
+      "classification": "village",
+      "name": "Ambergrove"
+    },
+    "origin": [
+      1084,
+      10,
+      301
+    ],
+    "turns": 0,
+    "routeStops": 30,
+    "fixtures": [
+      {
+        "at": [
+          1124,
+          12,
+          312
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1094,
+          12,
+          316
+        ],
+        "numericId": 216,
+        "orientation": 0,
+        "variant": "ledger-service",
+        "pack5": "pack5:086"
+      },
+      {
+        "at": [
+          1119,
+          12,
+          316
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1130,
+          12,
+          317
+        ],
+        "numericId": 217,
+        "orientation": 0,
+        "variant": "curio-arcade",
+        "pack5": "pack5:087"
+      },
+      {
+        "at": [
+          1096,
+          12,
+          326
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1098,
+          12,
+          331
+        ],
+        "numericId": 172,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1122,
+          12,
+          333
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1117,
+          12,
+          342
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1133,
+          12,
+          342
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1104,
+          12,
+          343
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1125,
+          12,
+          345
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1101,
+          12,
+          347
+        ],
+        "numericId": 217,
+        "orientation": 0,
+        "variant": "curio-arcade",
+        "pack5": "pack5:087"
+      },
+      {
+        "at": [
+          1121,
+          13,
+          306
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1128,
+          13,
+          306
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1092,
+          13,
+          307
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1099,
+          13,
+          307
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1134,
+          13,
+          307
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1089,
+          13,
+          310
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1102,
+          13,
+          311
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1107,
+          13,
+          313
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1134,
+          13,
+          314
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1089,
+          13,
+          317
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1106,
+          13,
+          321
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1113,
+          13,
+          321
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1134,
+          13,
+          321
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1089,
+          13,
+          324
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1102,
+          13,
+          325
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1116,
+          13,
+          325
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1130,
+          13,
+          325
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1126,
+          13,
+          329
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1118,
+          13,
+          330
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1089,
+          13,
+          331
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1102,
+          13,
+          332
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1113,
+          13,
+          335
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1127,
+          13,
+          335
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1134,
+          13,
+          335
+        ],
+        "numericId": 159,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1112,
+          13,
+          336
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1089,
+          13,
+          338
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1138,
+          13,
+          338
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1102,
+          13,
+          339
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1094,
+          13,
+          340
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1112,
+          13,
+          343
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1096,
+          13,
+          345
+        ],
+        "numericId": 159,
+        "orientation": 3
+      },
+      {
+        "at": [
+          1138,
+          13,
+          345
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1107,
+          13,
+          348
+        ],
+        "numericId": 159,
+        "orientation": 1
+      },
+      {
+        "at": [
+          1114,
+          13,
+          348
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1121,
+          13,
+          348
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1128,
+          13,
+          348
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1135,
+          13,
+          348
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1098,
+          13,
+          350
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1105,
+          13,
+          350
+        ],
+        "numericId": 159,
+        "orientation": 2
+      },
+      {
+        "at": [
+          1094,
+          12,
+          307
+        ],
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          1094,
+          13,
+          307
+        ],
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          1095,
+          12,
+          307
+        ],
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          1095,
+          13,
+          307
+        ],
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      }
+    ],
+    "settingsSave": "World edits verified and saved",
+    "originClosed": "ECONNREFUSED",
+    "reportSha256": "c03f88b02826c7520b5abc8f0cf549ecde201ed2286923dcdfab5e09d747e1f1",
+    "nativePairSha256": "fa57477c305b1267a390ee7508675f04021d7590f4ee710d11a22871c61aa51e",
+    "nativeReportSha256": "67b0b92ce1c4d01afe730589b736059d53124b538e8c6d0121d93d1f34caadce",
+    "manifestSha256": "064e1a40e7b27118f15e479a8bcb4a2fb3769bf91ab507b20df1fe6501533af9",
+    "runnerSha256": "f1a4c0f0b760c443d8d4bc3b0f0104b7797cf35a6113eadba051c58948dd7dff",
+    "placementContractSha256": "2a9b9710c3f99d6d596550d42fe2a157f72d853d3cb8c9b08ee6f9f4118df990",
+    "placementSha256": "1747aed8ceb8a865410fda138f402c1b283774333f621bee0541fedf02922391",
+    "pavingSha256": "ef6cc0e0cdab2cec3ab6e49f3401a20631e6c9ec153b37e2038ab88f7fd29948",
+    "ledgerSha256": "bc55ec66ebf45fcca53e9eb193c11398618abc6965c2d929cc142af49591b75c",
+    "workdaySha256": "c10b15b79d1b63fb2f922bc0f8823313b0060211de2d52e7144bb4d651878cbb",
+    "coldAuditSha256": "a0ca10847972e234ab33b8984c182f6224d1689df717fdbe1af85a36495d7885",
+    "screenshots": {
+      "front": "26b8d7051b023711dfc3473ce30556674e2fa02aeb05156d0f005ea22268251c",
+      "interior": "590a892367a227bca727a5c0abb7980a4d5761e970c73fc16c6f38990c5c0d14",
+      "journal": "064a34c9ee65d56ed94792250dc67580e7af96c75d4198f9f81a0d2756ebf367",
+      "settings-save": "ada0f4a75fe458fd2ab6f49e786e86b173b785284f4b473690b4f0a95c945b50",
+      "cold-front": "6eb04e2ea0000a6d9964cacf1bf39294f465d5dec083117ecda9897269b3766e",
+      "cold-clerk": "ed5b4f5838fff0c7530d713995ce6f1674f1e796805c910170962c8efa67caef"
+    }
+  },
+  "rawHistory": {
+    "sha256": "1ceb7a50aa63e6306f4b3b25f6d163b679ffb9ee8e4f0b6339ee09064950f4b3",
+    "rows": [
+      {
+        "id": 1,
+        "url": "http://127.0.0.1:61282/preboot",
+        "visitUs": 1798555438199806,
+        "core": 1
+      },
+      {
+        "id": 2,
+        "url": "http://127.0.0.1:61282/?alpha-preview",
+        "visitUs": 1798555454808016,
+        "core": 1
+      },
+      {
+        "id": 3,
+        "url": "http://127.0.0.1:61282/?alpha-preview",
+        "visitUs": 1798555567535515,
+        "core": 1
+      }
+    ]
+  },
+  "rawSessions": [
+    {
+      "name": "Session_13443029040516236",
+      "bytes": 12285,
+      "sha256": "cfd06e76259322849fcf82e28847464af29d9d63a3a4096aa76f48fc7337fe0d",
+      "createdMs": 1798555440515.947,
+      "modifiedMs": 1798555566868.8691,
+      "visits": [
+        "http://127.0.0.1:61282/preboot",
+        "http://127.0.0.1:61282/?alpha-preview"
+      ]
+    },
+    {
+      "name": "Session_13443029169861630",
+      "bytes": 13395,
+      "sha256": "d0b82a1d983a4b5f0a5ccee211ea2b502a17078e0bfab75ae1a1cc2a209a49fb",
+      "createdMs": 1798555569861.2122,
+      "modifiedMs": 1798555583578.448,
+      "visits": [
+        "http://127.0.0.1:61282/?alpha-preview"
+      ]
+    }
+  ],
+  "actualHealthChecks": [
+    {
+      "phase": "boot",
+      "authority": "canonical",
+      "health": 100
+    },
+    {
+      "phase": "before-role",
+      "authority": "canonical",
+      "health": 100
+    },
+    {
+      "phase": "warm-after-role",
+      "authority": "canonical",
+      "health": 100
+    },
+    {
+      "phase": "warm-after-save",
+      "authority": "canonical",
+      "health": 100
+    },
+    {
+      "phase": "before-cold-close",
+      "authority": "canonical",
+      "health": 100
+    },
+    {
+      "phase": "boot",
+      "authority": "canonical",
+      "health": 100
+    },
+    {
+      "phase": "cold-before-role",
+      "authority": "canonical",
+      "health": 100
+    },
+    {
+      "phase": "cold-after-role",
+      "authority": "canonical",
+      "health": 100
+    }
+  ],
+  "visualSha256": "6a74ea7f1f3ed4d015a5de9b5628d6359b78efbcdfcd9eb7ae4ad4730e1bfbd4",
+  "visualOwners": 11,
+  "actualProfileReadback": true,
+  "technicalVisualVerified": true,
+  "rootAuthorization": "ac8392406a0f1d6a68161084a8e86707320b6754bb9d371714bc61ce1bdf36d6",
+  "reservation": "ecfa2586e058fca4270fec765cc89af1d9b297a59582f05826a86242fe307b7f",
+  "authority": false
+}
