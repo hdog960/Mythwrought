@@ -1,0 +1,512 @@
+{
+  "base": "3cc8806012db03ef830022acf990c5e27b339970",
+  "thresholdMs": 25000,
+  "timingOnly": true,
+  "catalog": false,
+  "cases": [
+    {
+      "rev": "3cc8806012db03ef830022acf990c5e27b339970",
+      "scope": {
+        "site": "civ:surface-v1:27611:6:-2",
+        "seed": 27611,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "site": "689B",
+      "pairSha256": "7292c1b54fe2cfd47200c0fae3aac4503f30c5d5452854e9ce76ade33ae266d2",
+      "cameraSha256": "e7cc75a03b51cfca4e32e58b3da902f76ec75de81be13707dc374adc094c4204",
+      "plot": {
+        "canonicalId": "r3a:armorer:mountain:small:1",
+        "sourceVersion": "c86c4d2401c8a230dce78af9284071563539e3ce7df54dcf906c2785af738bb6",
+        "origin": [
+          5029,
+          17,
+          -1245
+        ],
+        "turns": 0
+      },
+      "sourceRows": 2568,
+      "owners": [
+        "314,-77",
+        "314,-78",
+        "315,-77",
+        "315,-78",
+        "sky:314,-77,0",
+        "sky:314,-78,0",
+        "sky:315,-77,0",
+        "sky:315,-78,0"
+      ],
+      "seat": [
+        5018,
+        14,
+        -1233
+      ],
+      "target": [
+        5042,
+        24.5,
+        -1233
+      ],
+      "expected": [
+        "3219863f62f4877b245f82074cd973dcd20a1887f91befa058da3aaef9d9f8a0",
+        "8d898dc20b61f04b175d05aaee91264c9a2e3a24f64255ff7105ba1b60d5f1bc"
+      ],
+      "ledgerSha256": "8e23704853c2376d84226f1924a2436a8e90d7b04906f889bec8f952c132a060",
+      "driver": [
+        "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        {
+          "alpha": false,
+          "antialias": false,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        }
+      ],
+      "stock": {
+        "shell": "c07e0c49d9bd9948c9f515953b7f975eb555da6e921f762ccd9790652fab9e7b",
+        "verifiedAssets": 2154,
+        "setupThroughVisualStartMs": 100674,
+        "healthReadyMs": 11264,
+        "streamMs": 14694,
+        "restoreMs": 1087,
+        "layoutAndPostGuardMs": 11974,
+        "layoutSamples": [
+          223,
+          224,
+          225
+        ],
+        "priorFrame": 226,
+        "missing": [],
+        "unwanted": [],
+        "pending": [],
+        "undrawn": [],
+        "observedBalancedFullSize": 8,
+        "observedMeshCounts": [
+          50
+        ],
+        "editBatches": [
+          0
+        ],
+        "scene": {
+          "renderedMeshVertices": [
+            "201634"
+          ],
+          "upperDrawnVertices": [
+            "85036"
+          ],
+          "upperGpuBytes": [
+            "2333560"
+          ],
+          "pack3IndexedDraws": [
+            "4"
+          ],
+          "mobActors": [
+            "1"
+          ],
+          "mobDrawCalls": [
+            "1"
+          ],
+          "mobWriter": [
+            "active"
+          ]
+        },
+        "framesReturnedInTime": [
+          227,
+          228,
+          229,
+          230
+        ],
+        "firstFourHostMs": 18719,
+        "diagnosticIntervalsMs": [
+          3927.7,
+          3779.3,
+          3694.5,
+          3820.3
+        ],
+        "medianDiagnosticMs": 3799.8,
+        "qualifiedFrames": [],
+        "gateMs": null,
+        "headroomMs": null,
+        "refused": "Error: Exterior animation stalled",
+        "fullVisualThroughImageMs": null
+      },
+      "patched": {
+        "shell": "8bfabf2d1214e4aa51a05cd29c30ee073ef50422e435c41df708e0186d8c5a46",
+        "verifiedAssets": 2154,
+        "setupThroughVisualStartMs": 94616,
+        "healthReadyMs": 10533,
+        "streamMs": 14815,
+        "restoreMs": 736,
+        "layoutAndPostGuardMs": 8351,
+        "layoutSamples": [
+          208,
+          209,
+          210
+        ],
+        "priorFrame": 212,
+        "missing": [],
+        "unwanted": [],
+        "pending": [],
+        "undrawn": [],
+        "observedBalancedFullSize": 24,
+        "observedMeshCounts": [
+          50
+        ],
+        "editBatches": [
+          0
+        ],
+        "scene": {
+          "renderedMeshVertices": [
+            "201634"
+          ],
+          "upperDrawnVertices": [
+            "85036"
+          ],
+          "upperGpuBytes": [
+            "2333560"
+          ],
+          "pack3IndexedDraws": [
+            "4"
+          ],
+          "mobActors": [
+            "1"
+          ],
+          "mobDrawCalls": [
+            "1"
+          ],
+          "mobWriter": [
+            "active"
+          ]
+        },
+        "framesReturnedInTime": [
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224
+        ],
+        "firstFourHostMs": 7926,
+        "diagnosticIntervalsMs": [
+          1993.8,
+          1995.4,
+          1958.8,
+          2125.3,
+          28.8,
+          2314.8,
+          2564.9,
+          2095.6,
+          2092.0,
+          2419.4,
+          1914.1
+        ],
+        "medianDiagnosticMs": 2092.0,
+        "qualifiedFrames": [
+          221,
+          222,
+          223,
+          224
+        ],
+        "gateMs": 23607.819,
+        "headroomMs": 1392.181,
+        "refused": null,
+        "fullVisualThroughImageMs": 65062
+      },
+      "screenshot": {
+        "sha256": "03e0d26748a5a65a6e254552dc8c9acbf33cab55c8ee9ca026af28e627f85b37",
+        "bytes": 352120,
+        "raster": [
+          1252,
+          595
+        ],
+        "drawing": {
+          "width": 1252,
+          "height": 595
+        },
+        "preset": "balanced",
+        "pre": 224,
+        "post": 232,
+        "owners": [
+          "314,-77",
+          "314,-78",
+          "315,-77",
+          "315,-78",
+          "sky:314,-77,0",
+          "sky:314,-78,0",
+          "sky:315,-77,0",
+          "sky:315,-78,0"
+        ]
+      },
+      "corners": 20544,
+      "rereadFPS": 0.5114899236484864,
+      "refusalsChecked": 16,
+      "firstFourDeltaMs": 10793
+    },
+    {
+      "rev": "3cc8806012db03ef830022acf990c5e27b339970",
+      "scope": {
+        "site": "civ:surface-v1:2131249359:0:-10",
+        "seed": 2131249359,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "site": "687A",
+      "pairSha256": "92e70ddb9447f6a1c36e89a56ba15ba1f28ed6c7549a72c48a9b610c44266288",
+      "cameraSha256": "e6aa166860bca97a0b7a2f7c6b3b8df9d628078117637151165c78e40e005e5a",
+      "plot": {
+        "canonicalId": "r3a:armorer:enchanted-forest:small:1",
+        "sourceVersion": "f72d1d165fe69f78673b032cc72ef2e5a836b5150dabaa82079670e75791baac",
+        "origin": [
+          359,
+          8,
+          -7415
+        ],
+        "turns": 0
+      },
+      "sourceRows": 2475,
+      "owners": [
+        "22,-462",
+        "22,-463",
+        "22,-464",
+        "23,-462",
+        "23,-463",
+        "23,-464",
+        "sky:22,-462,0",
+        "sky:22,-463,0",
+        "sky:23,-462,0",
+        "sky:23,-463,0"
+      ],
+      "seat": [
+        348,
+        8,
+        -7411
+      ],
+      "target": [
+        370,
+        13.739999999999998,
+        -7401.5
+      ],
+      "expected": [
+        "54db74445b974d168fadd6cdadb3ed5a4736c18842ba9118618b16cebe7b3396",
+        "f719755b11ae7e430045a2f28761853d206cc64839d03f4d8059e99738c598e4"
+      ],
+      "ledgerSha256": "83998f09379cfdc04aa519cf7d4aaa81386ad74cc3041801f7b89d955fff6047",
+      "driver": [
+        "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        {
+          "alpha": false,
+          "antialias": false,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        }
+      ],
+      "stock": {
+        "shell": "c07e0c49d9bd9948c9f515953b7f975eb555da6e921f762ccd9790652fab9e7b",
+        "verifiedAssets": 2154,
+        "setupThroughVisualStartMs": 114139,
+        "healthReadyMs": 13120,
+        "streamMs": 15834,
+        "restoreMs": 619,
+        "layoutAndPostGuardMs": 11072,
+        "layoutSamples": [
+          221,
+          222,
+          223
+        ],
+        "priorFrame": 226,
+        "missing": [],
+        "unwanted": [],
+        "pending": [],
+        "undrawn": [],
+        "observedBalancedFullSize": 10,
+        "observedMeshCounts": [
+          50
+        ],
+        "editBatches": [
+          0
+        ],
+        "scene": {
+          "renderedMeshVertices": [
+            "235728"
+          ],
+          "upperDrawnVertices": [
+            "29314"
+          ],
+          "upperGpuBytes": [
+            "1133280"
+          ],
+          "pack3IndexedDraws": [
+            "4"
+          ],
+          "mobActors": [
+            "1"
+          ],
+          "mobDrawCalls": [
+            "1"
+          ],
+          "mobWriter": [
+            "active"
+          ]
+        },
+        "framesReturnedInTime": [
+          227,
+          228,
+          229,
+          230
+        ],
+        "firstFourHostMs": 13278,
+        "diagnosticIntervalsMs": [
+          3227.3,
+          73.9,
+          3079.9,
+          3167.9,
+          6383.1
+        ],
+        "medianDiagnosticMs": 3167.9,
+        "qualifiedFrames": [],
+        "gateMs": null,
+        "headroomMs": null,
+        "refused": "Error: Exterior animation stalled",
+        "fullVisualThroughImageMs": null
+      },
+      "patched": {
+        "shell": "8bfabf2d1214e4aa51a05cd29c30ee073ef50422e435c41df708e0186d8c5a46",
+        "verifiedAssets": 2154,
+        "setupThroughVisualStartMs": 97972,
+        "healthReadyMs": 11122,
+        "streamMs": 14921,
+        "restoreMs": 615,
+        "layoutAndPostGuardMs": 3820,
+        "layoutSamples": [
+          193,
+          194,
+          195
+        ],
+        "priorFrame": 196,
+        "missing": [],
+        "unwanted": [],
+        "pending": [],
+        "undrawn": [],
+        "observedBalancedFullSize": 23,
+        "observedMeshCounts": [
+          50
+        ],
+        "editBatches": [
+          0
+        ],
+        "scene": {
+          "renderedMeshVertices": [
+            "235728"
+          ],
+          "upperDrawnVertices": [
+            "29314"
+          ],
+          "upperGpuBytes": [
+            "1133280"
+          ],
+          "pack3IndexedDraws": [
+            "4"
+          ],
+          "mobActors": [
+            "1"
+          ],
+          "mobDrawCalls": [
+            "1"
+          ],
+          "mobWriter": [
+            "active"
+          ]
+        },
+        "framesReturnedInTime": [
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208
+        ],
+        "firstFourHostMs": 8086,
+        "diagnosticIntervalsMs": [
+          1796.4,
+          1717.1,
+          1704.8,
+          1802.9,
+          1724.3,
+          1840.7,
+          1700.3,
+          1823.1,
+          1696.8,
+          1768.7,
+          1721.5
+        ],
+        "medianDiagnosticMs": 1724.3,
+        "qualifiedFrames": [
+          205,
+          206,
+          207,
+          208
+        ],
+        "gateMs": 22229.689,
+        "headroomMs": 2770.311,
+        "refused": null,
+        "fullVisualThroughImageMs": 55300
+      },
+      "screenshot": {
+        "sha256": "3dd0352b25893aae38007eb87bf2af70a281373447f6122e8f713ae66c2dc711",
+        "bytes": 314753,
+        "raster": [
+          1252,
+          595
+        ],
+        "drawing": {
+          "width": 1252,
+          "height": 595
+        },
+        "preset": "balanced",
+        "pre": 208,
+        "post": 216,
+        "owners": [
+          "22,-462",
+          "22,-463",
+          "22,-464",
+          "23,-462",
+          "23,-463",
+          "23,-464",
+          "sky:22,-462,0",
+          "sky:22,-463,0",
+          "sky:23,-462,0",
+          "sky:23,-463,0"
+        ]
+      },
+      "corners": 19800,
+      "rereadFPS": 0.5700722437007072,
+      "refusalsChecked": 16,
+      "firstFourDeltaMs": 5192
+    }
+  ],
+  "separateWebGLControl": {
+    "samplePairs": 12,
+    "rgbaPixelsCompared": 435456,
+    "differingChannels": 0
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "site": "687A",
+  "source": "r3a:armorer:enchanted-forest:small:1",
+  "priorFrame": 196,
+  "mark": {
+    "label": "four-ready",
+    "ms": 139880,
+    "gateMs": 22229.689219999986,
+    "frames": [
+      205,
+      206,
+      207,
+      208
+    ]
+  },
+  "framesPerSecond": 0.5700722437007072,
+  "bounds": {
+    "bounds": [
+      -0.59620694122377,
+      0.6133125837064223,
+      -0.4579528396522815,
+      0.8348540477760773
+    ],
+    "behind": 0,
+    "corners": 19800
+  },
+  "owners": 10,
+  "shot": {
+    "sha256": "3dd0352b25893aae38007eb87bf2af70a281373447f6122e8f713ae66c2dc711",
+    "bytes": 314753,
+    "raster": [
+      1252,
+      595
+    ],
+    "drawing": {
+      "width": 1252,
+      "height": 595
+    },
+    "preset": "balanced",
+    "pre": 208,
+    "post": 216,
+    "owners": [
+      "22,-462",
+      "22,-463",
+      "22,-464",
+      "23,-462",
+      "23,-463",
+      "23,-464",
+      "sky:22,-462,0",
+      "sky:22,-463,0",
+      "sky:23,-462,0",
+      "sky:23,-463,0"
+    ]
+  },
+  "rejected": [
+    "deadline",
+    "stale",
+    "gap",
+    "health",
+    "lostLease",
+    "actor",
+    "mode",
+    "wrongRaster",
+    "changedSource",
+    "otherWorld",
+    "missing",
+    "pending",
+    "notDrawn",
+    "lostGraphics",
+    "cropped",
+    "changedPng"
+  ]
+}

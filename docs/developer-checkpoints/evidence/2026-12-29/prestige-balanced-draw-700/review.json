@@ -1,0 +1,98 @@
+{
+  "schema": "mythwrought.prestige-runtime-efficiency-review.v1",
+  "reviewedUtc": "2026-12-29T10:49:16.574Z",
+  "head": "50db024add3aa49f65a4ae6c3578d0b962979f4d",
+  "release": "20261229-alpha-prestige-balanced-draw-700",
+  "priorTestHead": "3cc8806012db03ef830022acf990c5e27b339970",
+  "scope": "Balanced loopback alphaPreview only. No public gameplay FPS claim, no catalog eligibility or quality waiver.",
+  "testResults": {
+    "focusedTests": 72,
+    "renderControlA": {
+      "site": "689B",
+      "fullFrameGateMs": 23607.819218999997,
+      "owners": 8,
+      "freshFrames": [
+        221,
+        222,
+        223,
+        224
+      ]
+    },
+    "renderControlB": {
+      "site": "687A",
+      "fullFrameGateMs": 22229.689219999986,
+      "owners": 10,
+      "freshFrames": [
+        205,
+        206,
+        207,
+        208
+      ]
+    },
+    "negativeCasesEach": 16,
+    "parityPixels": 435456,
+    "divergentPixels": 0,
+    "control": "software renderer original timed out at 25 seconds; exact receipt verified twice locally; no render cap, duration budget or frame expectation loosened"
+  },
+  "evidence": [
+    {
+      "name": "README.md",
+      "sha256": "bdec359d490ea0294cf3a2f63aacd960df310ee1487a908098773ab8427bfaa3"
+    },
+    {
+      "name": "report.json",
+      "sha256": "755acd5321b6f5bf02afb086e683894480f27884b3569adcb69733f5cb5b7e58"
+    },
+    {
+      "name": "test8.json",
+      "sha256": "d9eb332f4b44352c2fdd060ad05bcaf3569d52086fc4062726f649ca71ca0d82"
+    },
+    {
+      "name": "test10.json",
+      "sha256": "2649997ea8f580b58784ccb0013af6d74486a46f2ff66c6fdd39b3be050ab90b"
+    },
+    {
+      "name": "test8.png",
+      "sha256": "03e0d26748a5a65a6e254552dc8c9acbf33cab55c8ee9ca026af28e627f85b37"
+    },
+    {
+      "name": "test10.png",
+      "sha256": "3dd0352b25893aae38007eb87bf2af70a281373447f6122e8f713ae66c2dc711"
+    },
+    {
+      "name": "test8-verified.json",
+      "sha256": "339cd722a7de544aa6b4bf78defd0f862759fb07b1125ccea1becc99e2f023de"
+    },
+    {
+      "name": "test10-verified.json",
+      "sha256": "1198e3d2a7006de7826516ae864b369dedb95ff76e589e9099cfbffb63328e3a"
+    },
+    {
+      "name": "parity1.json",
+      "sha256": "a3b4acc3e11007ba71e87d789b71974e53317b0e49ec69c6c5eaab86bf9fcc76"
+    },
+    {
+      "name": "root-tests.tap",
+      "sha256": "5326f882261e1a13e735cf6d89d8bf0d49cd0f44ba22d777cfd46013518dcc54"
+    },
+    {
+      "name": "verify.mjs",
+      "sha256": "53b9e2d98b8805486b65f46b0dcb69857dd3c20726811e6b33a3068778170250"
+    },
+    {
+      "name": "renderer.patch",
+      "sha256": "eacb2a15d75fd34475839cdd58a7c484a4a71b0428671c4af49706d9663ef5b3"
+    },
+    {
+      "name": "prewarm.patch",
+      "sha256": "fb4d8efa964fb79638321eb5384c5f7ef8c6ba43efcd434f93b84ddcc78ebc84"
+    }
+  ],
+  "stage": {
+    "version": "20261224-v1562764",
+    "release": "20261229-alpha-prestige-balanced-draw-700",
+    "modulePins": 1203,
+    "assets": 2163
+  },
+  "officialCatalogCount": 700
+}

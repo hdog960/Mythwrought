@@ -1,0 +1,71 @@
+{
+  "site": "689B",
+  "source": "r3a:armorer:mountain:small:1",
+  "priorFrame": 212,
+  "mark": {
+    "label": "four-ready",
+    "ms": 142456,
+    "gateMs": 23607.819218999997,
+    "frames": [
+      221,
+      222,
+      223,
+      224
+    ]
+  },
+  "framesPerSecond": 0.5114899236484864,
+  "bounds": {
+    "bounds": [
+      -0.7591518018551384,
+      0.7591994319784124,
+      -0.46205813213994695,
+      0.8552473125524185
+    ],
+    "behind": 0,
+    "corners": 20544
+  },
+  "owners": 8,
+  "shot": {
+    "sha256": "03e0d26748a5a65a6e254552dc8c9acbf33cab55c8ee9ca026af28e627f85b37",
+    "bytes": 352120,
+    "raster": [
+      1252,
+      595
+    ],
+    "drawing": {
+      "width": 1252,
+      "height": 595
+    },
+    "preset": "balanced",
+    "pre": 224,
+    "post": 232,
+    "owners": [
+      "314,-77",
+      "314,-78",
+      "315,-77",
+      "315,-78",
+      "sky:314,-77,0",
+      "sky:314,-78,0",
+      "sky:315,-77,0",
+      "sky:315,-78,0"
+    ]
+  },
+  "rejected": [
+    "deadline",
+    "stale",
+    "gap",
+    "health",
+    "lostLease",
+    "actor",
+    "mode",
+    "wrongRaster",
+    "changedSource",
+    "otherWorld",
+    "missing",
+    "pending",
+    "notDrawn",
+    "lostGraphics",
+    "cropped",
+    "changedPng"
+  ]
+}

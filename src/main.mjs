@@ -121,7 +121,7 @@ import {ForegroundFrameDriver,MeshFrameCadence} from './foreground.mjs';
 import {GpuUploadRetry,uploadChunkBuffer,uploadChunkIndexBuffer,uploadPackedOpaqueTerrain,drawPackedOpaqueTerrain} from './gpu-recovery.mjs';
 import {combineTerrainVertices,composeTerrainMesh,prepareOwnedUpperSource} from './terrain-mesh-composition.mjs';
 import {composeIndexedTransparentStream,isIndexedTransparentStream,transparentStreamBytes,transparentStreamVertices} from './indexed-transparent-stream.mjs';
-import {buildEconomyTerrain,buildGpuPipeline,linkedProgram} from './gpu-pipeline.mjs';
+import {buildEconomyTerrain,buildGpuPipeline,linkedProgram,createTerrainPaletteCache} from './gpu-pipeline.mjs';
 import {deleteIndexedTerrainStyle,drawIndexedTerrainStyle,indexedTerrainStyleVertex,uploadIndexedTerrainStyle} from './indexed-terrain-style-gpu.mjs';
 import {refineLunarShader} from './polish/sky/lunar-shader.mjs';
 import {composeTwilightStars} from './polish/sky/twilight-stars.mjs';
@@ -1156,7 +1156,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     ).replaceAll('smoothstep(29.0,68.0,vDistance)','worldFog(vDistance)');
   const FS=withCompactPack3RoofSampling(alphaPreview?withCompactPack1Sampling(terrainFragment):terrainFragment);
   let program,skyProgram,atPos,atColor,atUv,atMat,U,skyU,outlineBuffer,skyVao,roofInstanceGpu,styledTerrainGpu,brickRoofGpu;
-  let economyTerrain;
+  let economyTerrain,paintedTerrain;
   function economyTerrainForContext(){
     if(economyTerrain===undefined){
       try{
@@ -1198,6 +1198,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     U=resources.uniforms;skyU=resources.skyUniforms;
     U.uVeilreachWorld=gl.getUniformLocation(program,'uVeilreachWorld');
     U.uIslandView=gl.getUniformLocation(program,'uIslandView');
+    // Loopback Alpha only. Recreate every ephemeral mapping after context loss.
+    if(alphaPreview)paintedTerrain=createTerrainPaletteCache(gl,{
+      vertex:VS,fragment:terrainFragment,uniformNames:Object.keys(U),
+      attributeLocations:{aPos:atPos,aColor:atColor,aUv:atUv,aMat:atMat},
+      pack1:withCompactPack1Sampling,roof:withCompactPack3RoofSampling
+    });
     if(alphaPreview){
       uploadCompactPack1Atlas(gl);
       gl.useProgram(program);
@@ -5699,6 +5705,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         waterIndexBuffer,waterIndexCount:waterIndices?.length??0,packedOpaque,instancedRoof,styledOpaque,brickRoof,manualVertices,manualInstances,
         visualBounds:section>0||world.base?.upperSourceProfile?veilreachUploadedBounds(styled?.positions??vertices,styled?3:9):null,
         waterVisualBounds:world.base?.upperSourceProfile?veilreachUploadedBounds(waterVertices):null};
+      if(paintedTerrain&&buffer)paintedTerrain.record(buffer,vertices);
       // Local witness metadata is bound to the exact uploaded stream.
       // No hosted-game work, no change to streaming or material rendering.
       if(transparentWitnessSource&&section>0&&waterBuffer&&manualVertices>0&&waterVertices.length===manualVertices*9){
@@ -7148,6 +7155,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
         }else gl.drawArrays(gl.TRIANGLES,0,count);
       };
+      const painted=paintedTerrain&&renderPreset==='balanced'
+        ?paintedTerrain.frame(terrainPass,setTerrainUniforms):null;
       const drawInstancedRoof=part=>{
         drawPack3RoofInstances(gl,roofInstanceGpu,part,terrainPass,instancedRoofDraws?null:setTerrainUniforms);
         instancedRoofDraws++;
@@ -7188,13 +7197,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(primaryVisible||packedVisible||instancedVisible||brickVisible)civDrawKeys?.add(key);
         if(primaryVisible){
           if(styled)drawStyledTerrain(styled);
+          else if(painted)painted(c.buffer,()=>drawTerrainBuffer(c.buffer,c.count,c.indexBuffer,c.indexCount,c.indexRanges));
           else drawTerrainBuffer(c.buffer,c.count,c.indexBuffer,c.indexCount,c.indexRanges);
           if(loopback&&(c.indexBuffer||styled))pack3IndexedDraws++;
         }
         if(instancedVisible)drawInstancedRoof(instanced);
         if(brickVisible)drawExactBrickRoof(gl,brickRoofGpu,brick,terrainPass,setTerrainUniforms);
         if(packedVisible){
-          drawPackedOpaqueTerrain(gl,packed,terrainAttributes);
+          if(painted)painted(null,()=>drawPackedOpaqueTerrain(gl,packed,terrainAttributes));
+          else drawPackedOpaqueTerrain(gl,packed,terrainAttributes);
           packedOpaqueDraws++;
         }
         if(c.section>0){
