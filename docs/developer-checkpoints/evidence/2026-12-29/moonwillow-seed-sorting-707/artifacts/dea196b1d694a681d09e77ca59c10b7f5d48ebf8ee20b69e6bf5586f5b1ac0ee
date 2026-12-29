@@ -1,0 +1,279 @@
+{
+  "schema": "lane08.q1463.fresh-seed-sorters.raw-check.v1",
+  "head": "50db024add3aa49f65a4ae6c3578d0b962979f4d",
+  "mode": "service",
+  "goTranscriptionSha256": "604f8bf5faaba06201af2d0ee9e35749d421dbf8b6fb15f2a25eb10ed08d1cf4",
+  "ownerReview": "Reported by Root. Current ownership files retained by Root. No local claim authentication.",
+  "authority": false,
+  "historicalRoleTransferred": false,
+  "independentImageApproval": false,
+  "writerInvoked": false,
+  "credit": false,
+  "sites": [
+    {
+      "key": "moonwillow-B",
+      "scope": {
+        "site": "civ:surface-v1:32232:-474:-144",
+        "seed": 32232,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+        "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+        "origin": [
+          -363848,
+          13,
+          -110277
+        ],
+        "turns": 0
+      },
+      "role": "seed-sorter",
+      "sourceCells": 18251,
+      "fixtureCount": 16,
+      "waypoints": 69,
+      "stations": 3,
+      "contractSha256": "0905b624d7918cc1ed594ec9dbf60bca7dae64b8143a72c4e8b4a1b206bed594",
+      "intakeSha256": "b8ee676702a60e744eb129b5c3c6f247e634cb379915351c6c0fcd4ebc2783ac",
+      "packetSha256": "4da1eb7ebf87cf3c1b986d9e74d1648a79c97aff7fcee9ff15c2c2ad1c8e7cfa",
+      "pairSha256": "d31e6a9e93b22aee4a1eea61edfa44fd0ed7e8cba91ed9e4e6be240d206db8b2",
+      "nativeSha256": "9a8971573996ecc39512e78311273f85aca930f14371225cdf1492c2d88c23fc",
+      "geometrySha256": "4332c152572f2092093d3f07a9726413b10b723b6d85fb9cb76c60383fe13319",
+      "columns": 8081,
+      "exclusionColumns": 1195,
+      "pavers": 3,
+      "cameraSha256": "333aeb022f63142e6e9a52cb0b8046814ace8e566481bd6438245cc48302dc03",
+      "expectedOwners": 50,
+      "expectedViews": 3,
+      "approach": {
+        "distance": 5.962001599735231,
+        "actor": "mob-ovc-1",
+        "position": [
+          -363811.49999999994,
+          14,
+          -110257.53799840026
+        ]
+      },
+      "service": {
+        "site": "civ:surface-v1:32232:-474:-144",
+        "seal": "bee12ea5b2cae2e13719ab0c769c2e819e0a4e58898fd038991681ce6af799ec",
+        "reportSha256": "9bc2704d8c116ce0ed9f1c7981fc6d56993f9eaa34e54e978725835be4542276",
+        "workerId": "civ:surface-v1:32232:-474:-144:enchanted-forest-moonwillow:seed-sorter",
+        "stations": 3,
+        "cycle": 1,
+        "handoff": {
+          "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+          "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+          "point": [
+            -363811,
+            14,
+            -110264
+          ],
+          "cycle": 1
+        },
+        "healthSamples": 12,
+        "minimumHP": 100,
+        "trades": [],
+        "workdaySha256": "4114aee95e052b20f831e48a1ed1accb5598ef7e808ba6dba8c5502c7ae5227a",
+        "ledgerSha256": "7b7a8309b2e6b5b18995253082c994800bb121b28a1df65497415d6519bbbec3",
+        "coldOrigin": "ECONNREFUSED",
+        "coldWorkerMs": 22637.288528999983,
+        "visitAuditSha256": "aba789acff762aa9c5a7524611c71cebf89944de6713e002419b9f7878ee8511",
+        "coldInteriorSha256": "533557506e64f4609436cffd94e7266ea2e4e6af82bac498eb44b72601a5f8d8",
+        "images": {
+          "counter.png": "d6745774a4983c5799d6a457c679f912bcd515d5afdab070ba94814e01278a22",
+          "confirmed.png": "ee1e7da74ac91d6b2d023a4f40acff890d92f8d067df28f49ce63943bc4e20e5",
+          "saved.png": "66c51888e398d28da1c87c461edc671d128b5477ccac6c4f219931ac67809ee3",
+          "cold-counter.png": "d87342c7e1d8f1ac38e3cd32c8de1dee30373ac484b9bff8614723fc973f6ac6"
+        },
+        "interior": {
+          "viewports": [
+            {
+              "file": "cold-counter-viewport.png",
+              "sha256": "fe85a5d4ecfb8e5f4c9b51333bf37d98ec6028c82a3d67aafa132ea2756aca49",
+              "width": 1008,
+              "height": 661,
+              "box": {
+                "x": 174,
+                "y": 33,
+                "width": 660,
+                "height": 600
+              },
+              "scene": "cold-counter.png",
+              "sceneSha256": "d87342c7e1d8f1ac38e3cd32c8de1dee30373ac484b9bff8614723fc973f6ac6",
+              "rgbSha256": "8d600d706576661778d1c141e2e577962f5a06c473be4b93d729157b8ce5d007",
+              "matchedPixels": 396000
+            },
+            {
+              "file": "cold-arrival-1-viewport.png",
+              "sha256": "b1650ce746aba61b954fcbc087ff5322d1141f936ccb7eb62a7bb189964f715e",
+              "width": 1008,
+              "height": 661,
+              "box": {
+                "x": 174,
+                "y": 33,
+                "width": 660,
+                "height": 600
+              },
+              "scene": "cold-arrival-1.png",
+              "sceneSha256": "95e691c334108d7794c13ac492139ddd20410d8f9bda0c061e1ed856933b6cb4",
+              "rgbSha256": "c5750284d0c9fe40264292e639363061ae6a7b87cb33b0dc082bec4d0e88b02f",
+              "matchedPixels": 396000
+            },
+            {
+              "file": "cold-arrival-2-viewport.png",
+              "sha256": "dbdda6532781fe10b38fba2c29345ce5ae73e86718a2344866c4b5c4fe4cff26",
+              "width": 1008,
+              "height": 661,
+              "box": {
+                "x": 174,
+                "y": 33,
+                "width": 660,
+                "height": 600
+              },
+              "scene": "cold-arrival-2.png",
+              "sceneSha256": "9b41000a7a9443ba2bf8176c00e18af40d13a228e88ca4f43fc89af00b87dd4d",
+              "rgbSha256": "2ca40bd18421852de3a9a34a7181e661d5576b1a563bd56044484f86f7c5335b",
+              "matchedPixels": 396000
+            }
+          ],
+          "arrivalUnion": [
+            "-22738,-6891",
+            "-22738,-6892",
+            "-22739,-6891",
+            "-22739,-6892",
+            "-22740,-6890",
+            "-22740,-6891",
+            "-22740,-6892",
+            "sky:-22738,-6891,0",
+            "sky:-22738,-6892,0",
+            "sky:-22739,-6891,0",
+            "sky:-22739,-6892,0",
+            "sky:-22740,-6890,0",
+            "sky:-22740,-6891,0",
+            "sky:-22740,-6892,0"
+          ],
+          "supplements": [
+            {
+              "file": "cold-arrival-1.png",
+              "sha256": "95e691c334108d7794c13ac492139ddd20410d8f9bda0c061e1ed856933b6cb4"
+            },
+            {
+              "file": "cold-arrival-2.png",
+              "sha256": "9b41000a7a9443ba2bf8176c00e18af40d13a228e88ca4f43fc89af00b87dd4d"
+            }
+          ],
+          "first": 104,
+          "preFrame": 107,
+          "postFrame": 112,
+          "through": 9,
+          "arrival": {
+            "id": "arrival",
+            "min": [
+              35,
+              1,
+              11
+            ],
+            "max": [
+              48,
+              5,
+              30
+            ]
+          },
+          "cells": 1865,
+          "rows": "f6d9376a9f18a0d43f5e3f9b395988a7d2da0b44a6c96299ff46c31123a62f43",
+          "roomCells": 1381,
+          "roomOwners": [
+            "-22738,-6891",
+            "-22738,-6892",
+            "-22739,-6891",
+            "-22739,-6892",
+            "sky:-22738,-6891,0",
+            "sky:-22738,-6892,0",
+            "sky:-22739,-6891,0",
+            "sky:-22739,-6892,0"
+          ],
+          "projected": 1865,
+          "projectedOwners": [
+            "-22739,-6891",
+            "-22739,-6892",
+            "-22740,-6890",
+            "-22740,-6891",
+            "-22740,-6892",
+            "sky:-22739,-6891,0",
+            "sky:-22739,-6892,0",
+            "sky:-22740,-6890,0",
+            "sky:-22740,-6891,0",
+            "sky:-22740,-6892,0"
+          ],
+          "wallCells": 1236,
+          "wallOwners": [
+            "-22739,-6891",
+            "-22739,-6892",
+            "-22740,-6890",
+            "-22740,-6891",
+            "-22740,-6892",
+            "sky:-22739,-6891,0",
+            "sky:-22739,-6892,0",
+            "sky:-22740,-6890,0",
+            "sky:-22740,-6891,0",
+            "sky:-22740,-6892,0"
+          ],
+          "owners": [
+            "-22739,-6891",
+            "-22739,-6892",
+            "-22740,-6890",
+            "-22740,-6891",
+            "-22740,-6892",
+            "sky:-22739,-6891,0",
+            "sky:-22739,-6892,0",
+            "sky:-22740,-6890,0",
+            "sky:-22740,-6891,0",
+            "sky:-22740,-6892,0"
+          ],
+          "rayHits": 154,
+          "rays": "2d2782818c0ce7a7b41793babfc5a53f999997e7c9fe56d11032e139d6752f56"
+        }
+      }
+    }
+  ],
+  "pinmap": {
+    "GO.json": "604f8bf5faaba06201af2d0ee9e35749d421dbf8b6fb15f2a25eb10ed08d1cf4",
+    "moonwillow-B/camera.json": "333aeb022f63142e6e9a52cb0b8046814ace8e566481bd6438245cc48302dc03",
+    "moonwillow-B/columns.json": "12198511b93a955bd6b8235feed01e51edd803a2f16508f03ee7bd76597107f4",
+    "moonwillow-B/contract.json": "a8889c5071cd9908873e0a858be4aa47640af9118706335965d7e88547b35dca",
+    "moonwillow-B/geometry.json": "b020f578b04fe6bd5c7f047e1e5391c69bf86969cb5e955abb3a5f5528f36cc2",
+    "moonwillow-B/native.json": "9a8971573996ecc39512e78311273f85aca930f14371225cdf1492c2d88c23fc",
+    "moonwillow-B/original-source.json": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+    "moonwillow-B/pair.json": "d31e6a9e93b22aee4a1eea61edfa44fd0ed7e8cba91ed9e4e6be240d206db8b2",
+    "moonwillow-B/request.json": "7d44933a616ce34f9cdae78fbc8730219558a84a653ca627f1cc53a68316b001",
+    "moonwillow-B/role.json": "aa87b2fafc5ecf2193d6a2ef4b5628fc0fdfb83fa6d782c2a7814698fb4a381d",
+    "moonwillow-B/screen.json": "e94a3db8420b8eaba44790f4ed67187951e8e34875d7d3681f765b915422a00b",
+    "moonwillow-B/summary.json": "06b82e5cb68771b947d504e141c5299ea335bde3147536795a02d350c89002c7",
+    "moonwillow-B/supervisor-timing.json": "2b61facae26ba200c1d9d6ab4285be03eda4444908d7316b1f3f63717a6cd34b",
+    "moonwillow-B-service/report.json": "9bc2704d8c116ce0ed9f1c7981fc6d56993f9eaa34e54e978725835be4542276",
+    "moonwillow-B-service/private-manifest.json": "bee12ea5b2cae2e13719ab0c769c2e819e0a4e58898fd038991681ce6af799ec",
+    "moonwillow-B-service/counter.png": "d6745774a4983c5799d6a457c679f912bcd515d5afdab070ba94814e01278a22",
+    "moonwillow-B-service/confirmed.png": "ee1e7da74ac91d6b2d023a4f40acff890d92f8d067df28f49ce63943bc4e20e5",
+    "moonwillow-B-service/saved.png": "66c51888e398d28da1c87c461edc671d128b5477ccac6c4f219931ac67809ee3",
+    "moonwillow-B-service/cold-counter.png": "d87342c7e1d8f1ac38e3cd32c8de1dee30373ac484b9bff8614723fc973f6ac6",
+    "moonwillow-B-service/functional-cold-before-image.json": "74d3f424a279bff49acf9e6cdf6f68303f74cdb4e44bf6a6d908e54b5c35e596",
+    "moonwillow-B-service/ledger.json": "7b7a8309b2e6b5b18995253082c994800bb121b28a1df65497415d6519bbbec3",
+    "moonwillow-B-service/workday.json": "4114aee95e052b20f831e48a1ed1accb5598ef7e808ba6dba8c5502c7ae5227a",
+    "moonwillow-B-service/cold-ledger.json": "7b7a8309b2e6b5b18995253082c994800bb121b28a1df65497415d6519bbbec3",
+    "moonwillow-B-service/cold-workday.json": "4114aee95e052b20f831e48a1ed1accb5598ef7e808ba6dba8c5502c7ae5227a",
+    "moonwillow-B-service/cold-recovery.json": "5b56ea2943e40de250a5914200abe864e1141c602fd219d0b0ad21666c032ccf",
+    "moonwillow-B-service/visit-audit.json": "aba789acff762aa9c5a7524611c71cebf89944de6713e002419b9f7878ee8511",
+    "moonwillow-B-service/cold-interior.json": "533557506e64f4609436cffd94e7266ea2e4e6af82bac498eb44b72601a5f8d8",
+    "moonwillow-B-service/role-before-save.json": "d5d66f3dac95810a833e0f2f9d37bc6a827c2e94a397c1b8698ca929a24e3943",
+    "moonwillow-B-service/saved-before-cold.json": "5dcc18e7858537ef302c094d89464f1fb052e937217ad572c14f85102e389be0",
+    "moonwillow-shell/seed-job-v5.mjs": "5b615a72e39fc747b6d5b1a3d90e844f1f8a7f73dffafd2564aa9ea51c1f9c55",
+    "interior/full.mjs": "d78b3a0a8ed2e341ed08b0e1ec5f1590c3aff7249d5dda8d8cf1f7fa365068f1",
+    "moonwillow-B-service/cold-arrival-1.png": "95e691c334108d7794c13ac492139ddd20410d8f9bda0c061e1ed856933b6cb4",
+    "moonwillow-B-service/cold-arrival-2.png": "9b41000a7a9443ba2bf8176c00e18af40d13a228e88ca4f43fc89af00b87dd4d",
+    "moonwillow-B-service/cold-counter-viewport.png": "fe85a5d4ecfb8e5f4c9b51333bf37d98ec6028c82a3d67aafa132ea2756aca49",
+    "moonwillow-B-service/cold-arrival-1-viewport.png": "b1650ce746aba61b954fcbc087ff5322d1141f936ccb7eb62a7bb189964f715e",
+    "moonwillow-B-service/cold-arrival-2-viewport.png": "dbdda6532781fe10b38fba2c29345ce5ae73e86718a2344866c4b5c4fe4cff26"
+  },
+  "rejectedCases": 0,
+  "witnessPins": 36
+}

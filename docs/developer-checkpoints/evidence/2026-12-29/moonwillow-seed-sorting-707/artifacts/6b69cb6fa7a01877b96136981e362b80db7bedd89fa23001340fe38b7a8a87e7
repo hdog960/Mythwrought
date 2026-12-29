@@ -1,0 +1,218 @@
+{
+  "schema": "lane08.moonwillow.A2.return-motion.held.v1",
+  "head": "50db024add3aa49f65a4ae6c3578d0b962979f4d",
+  "key": "moonwillow-A2",
+  "service": {
+    "scope": {
+      "site": "civ:surface-v1:22403:373:10",
+      "seed": 22403,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+      "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+      "origin": [
+        286780,
+        13,
+        7946
+      ],
+      "turns": 0
+    },
+    "role": "seed-sorter",
+    "stations": 3,
+    "workerId": "civ:surface-v1:22403:373:10:enchanted-forest-moonwillow:seed-sorter",
+    "manifestSha256": "bee12ea5b2cae2e13719ab0c769c2e819e0a4e58898fd038991681ce6af799ec",
+    "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+    "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+    "sourceContractSha256": "0905b624d7918cc1ed594ec9dbf60bca7dae64b8143a72c4e8b4a1b206bed594",
+    "pairSha256": "b13e52be21502db42c117ff8c9f0803e866772dc87e91f66efbb4a650239edba",
+    "nativeSha256": "0cd168a266bf868e7f0a210a28e6b7ab5d3798c5810598c37bf7b22289de67fd",
+    "geometrySha256": "eeb6d3fb4eda9f7f794e0e9f2eec94cfaef026e3af862499ce86c9b8698696af",
+    "columns": 8124,
+    "reportSha256": "adf49df302ae8dab9706217f02910e21b5332daf4c16650fccb48cccc914c9b1",
+    "handoff": {
+      "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+      "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+      "point": [
+        286817,
+        14,
+        7959
+      ],
+      "cycle": 1
+    },
+    "trades": [],
+    "settingsSave": "World edits verified and saved",
+    "ledgerSha256": "a8e01c1674f1790681c6c10ab0f08f656dd2f2467912af359da1d1a1a0ea389c",
+    "workdaySha256": "a288dfa60606a8a8b58621d70b51bb6061570f57c6bcad7be8df5f37454a66b9",
+    "closedCustodySha256": "5a8ebcfe983cc9c318d2c7cef900e7cc0972254fc40d66580269569e7c40f062",
+    "originClosed": "ECONNREFUSED",
+    "healthSamples": 11,
+    "minimumHP": 100,
+    "coldWorkerMs": 15647.832190000016,
+    "stockClosedCustodyPass": true,
+    "images": {
+      "counter.png": "a5e65cc0be432dcb0081d27a033629c1c989a5bb5a7ca1803c78e3f3bae2d11e",
+      "confirmed.png": "3698390c7bad8f62ee8fd5e6a4310ffa84a9f9acbf11437753b7d3259878a4aa",
+      "saved.png": "e4436e495411a765f7150e739898827f3135040f44d47e2cab67f237349cf5b1"
+    },
+    "movement": {
+      "saved": {
+        "shift": 1,
+        "waypoint": 0,
+        "wait": 0,
+        "position": [
+          286816.50000000006,
+          14,
+          7960.400071302569
+        ],
+        "completedCycles": 1
+      },
+      "firstGrounded": {
+        "id": "civ:surface-v1:22403:373:10:enchanted-forest-moonwillow:seed-sorter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-seed-store",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-hab-2",
+          "position": [
+            286816.50000000006,
+            14,
+            7960.461404635902
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "firstGoal": [
+        286816.5,
+        14,
+        7960.5
+      ],
+      "nextGoal": [
+        286816.5,
+        14,
+        7961.5
+      ],
+      "stepSeconds": 0.03333333333333333,
+      "speed": 2.3,
+      "command": {
+        "direction": [
+          -5.29194856443081e-11,
+          1
+        ],
+        "mode": "walk",
+        "pace": 0.8
+      },
+      "exactPositionFromOneStep": [
+        286816.50000000006,
+        14,
+        7960.461404635902
+      ],
+      "deltaZ": 0.06133333333309565,
+      "sameWorkerId": true,
+      "restoredHandoff": {
+        "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+        "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+        "point": [
+          286817,
+          14,
+          7959
+        ],
+        "cycle": 1
+      },
+      "observedStationary": false,
+      "measuredTickCount": null
+    },
+    "stationaryGatePass": false,
+    "coldImagePass": false,
+    "originalVerified": false,
+    "originalFailure": "Error: Interior witness hold, initial service retained\n    at file:///workspace/q1463/moonwillow-shell/seed-job-v4.mjs:748:35",
+    "originalInteriorRefusal": "AssertionError [ERR_ASSERTION]: Stock camera selection excludes 17924,500\n    at Module.captureColdInterior (file:///workspace/q1463/interior/full.mjs:286:4)\n    at async file:///workspace/q1463/moonwillow-shell/seed-job-v4.mjs:737:3",
+    "residentOwners": 28,
+    "unavailableOwners": [
+      "17924,500",
+      "17924,501",
+      "17925,500",
+      "17925,501",
+      "sky:17924,500,0",
+      "sky:17924,501,0",
+      "sky:17925,500,0",
+      "sky:17925,501,0"
+    ]
+  },
+  "stock": {
+    "mobs/engine": "aafe6bad033fb99316a51d907fe3b0bbd11a11131a99d05929f4bc0c5ec0ada5",
+    "mobs/movement": "40afec0aa6c10448c5975b62a9e20175c80bca4b005e852922c8a942fecc2af3",
+    "civilization/workplace-citizen": "21a5bf72745f8d87ad8901b3db1124e4f85502c7e60ad494724904146e363150",
+    "world-ascension/aetherwilds-workplace-actors": "6d7d39fc0cddcbbb4bd55b63149a4a50fdce967e7bbb071ca4de3ec60a2f0c4d"
+  },
+  "pinmap": {
+    "GO.json": "604f8bf5faaba06201af2d0ee9e35749d421dbf8b6fb15f2a25eb10ed08d1cf4",
+    "moonwillow-A2/camera.json": "d8464bb38d69e8c1fe44f9206fc8205b15d7743ba74c461b6aa1620df6fd8025",
+    "moonwillow-A2/columns.json": "9e49ef23ed79b5729a524cf85260859077728a409d529e79df8f7478421ba61c",
+    "moonwillow-A2/contract.json": "a8889c5071cd9908873e0a858be4aa47640af9118706335965d7e88547b35dca",
+    "moonwillow-A2/geometry.json": "415e93f678686b0341fd17758dda602cea1a1238890197b16151da9c9a953bfa",
+    "moonwillow-A2/native.json": "0cd168a266bf868e7f0a210a28e6b7ab5d3798c5810598c37bf7b22289de67fd",
+    "moonwillow-A2/original-source.json": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+    "moonwillow-A2/pair.json": "b13e52be21502db42c117ff8c9f0803e866772dc87e91f66efbb4a650239edba",
+    "moonwillow-A2/request.json": "3306548ceca6cafe4e4d04c734e6e0b6294b6b6d06364636d2cf7fa1a2f8ae63",
+    "moonwillow-A2/role.json": "aa87b2fafc5ecf2193d6a2ef4b5628fc0fdfb83fa6d782c2a7814698fb4a381d",
+    "moonwillow-A2/screen.json": "f9014fe44f048cab1540acfa18bc185b3b5ae61f8c0565f3cf39c48170c06518",
+    "moonwillow-A2/summary.json": "638270ddf0e1c06950ea7f1cca1e15a4fea9fe7816c714057b2c1fb8a2b0e733",
+    "moonwillow-A2/supervisor-timing.json": "06d6080b0da5a726ca4b1eb4707936827efdce1a2c991761a3631fca4e4ba8e4",
+    "moonwillow-A2-service/report.json": "adf49df302ae8dab9706217f02910e21b5332daf4c16650fccb48cccc914c9b1",
+    "moonwillow-A2-service/private-manifest.json": "bee12ea5b2cae2e13719ab0c769c2e819e0a4e58898fd038991681ce6af799ec",
+    "moonwillow-A2-service/counter.png": "a5e65cc0be432dcb0081d27a033629c1c989a5bb5a7ca1803c78e3f3bae2d11e",
+    "moonwillow-A2-service/confirmed.png": "3698390c7bad8f62ee8fd5e6a4310ffa84a9f9acbf11437753b7d3259878a4aa",
+    "moonwillow-A2-service/saved.png": "e4436e495411a765f7150e739898827f3135040f44d47e2cab67f237349cf5b1",
+    "moonwillow-A2-service/functional-cold-before-image.json": "c1ecc103a583e6a3c11ec35f8d58001e140d38ade9cc40d87ba589f0a3292342",
+    "moonwillow-A2-service/ledger.json": "a8e01c1674f1790681c6c10ab0f08f656dd2f2467912af359da1d1a1a0ea389c",
+    "moonwillow-A2-service/workday.json": "a288dfa60606a8a8b58621d70b51bb6061570f57c6bcad7be8df5f37454a66b9",
+    "moonwillow-A2-service/cold-ledger.json": "a8e01c1674f1790681c6c10ab0f08f656dd2f2467912af359da1d1a1a0ea389c",
+    "moonwillow-A2-service/cold-workday.json": "a288dfa60606a8a8b58621d70b51bb6061570f57c6bcad7be8df5f37454a66b9",
+    "moonwillow-A2-service/cold-recovery.json": "f0e11a3178b9e0c7840f2ab6feeb6bb88a6780b266517e0852115b99705a46d7",
+    "moonwillow-A2-service/visit-audit.json": "5a8ebcfe983cc9c318d2c7cef900e7cc0972254fc40d66580269569e7c40f062",
+    "moonwillow-A2-service/cold-interior.json": "927c93c649c212dc070f437f3334e95378d518e76e4fe1b42b3451c9a6657839",
+    "moonwillow-A2-service/role-before-save.json": "82ae9f3eba1940b746798e1f71d5a06601a86c9dd9fbf1e4d0211e6854b15c58",
+    "moonwillow-A2-service/saved-before-cold.json": "c603c8be6660a770f3eada886462ccc6031d13eac6fd49d790596063f606f8f6",
+    "moonwillow-shell/seed-job-v4.mjs": "7a98a3a899f42fad2f080cffb02584bc96120359f1e35ab35c5cfbf7fbaec23f",
+    "interior/full.mjs": "d78b3a0a8ed2e341ed08b0e1ec5f1590c3aff7249d5dda8d8cf1f7fa365068f1"
+  },
+  "rejected": [
+    "noStep",
+    "backward",
+    "offAxis",
+    "extraTick",
+    "wrongFloor",
+    "noWarm",
+    "unverifiedContact",
+    "priorQueue",
+    "paid",
+    "badHP",
+    "noLease",
+    "noObserver",
+    "substituteWorker",
+    "missingHandoff",
+    "missingSave",
+    "alteredCycle",
+    "wrongWaypoint",
+    "falseReceipt",
+    "falsePhoto",
+    "warmPose",
+    "coldHealth",
+    "unclosed",
+    "noOriginStop",
+    "falseOccupancy",
+    "hiddenRefusal",
+    "coldLedger",
+    "coldWorkday"
+  ],
+  "authority": false,
+  "writerHold": true,
+  "credit": false,
+  "approved": false,
+  "currentOwners": "Root only",
+  "newGameplay": false
+}

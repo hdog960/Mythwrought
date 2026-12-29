@@ -1,0 +1,393 @@
+{
+  "schema": "lane08.moonwillow.corrective.closed.v1",
+  "leg": "B",
+  "phase": "visual",
+  "reference": {
+    "key": "moonwillow-B",
+    "origin": "http://127.0.0.1:34585",
+    "archiveSha256": "4b995dbd0ee7313796f400a3fba6dd907373ce60d523e1889e4686807bc1c0af",
+    "tarSha256": "2c93c441bc96a144719f8f4bf5793b40d420e0eb1852d15c49fde814736e9243",
+    "reportSha256": "9bc2704d8c116ce0ed9f1c7981fc6d56993f9eaa34e54e978725835be4542276",
+    "custodySha256": "663aeb60db1f3bfdbf9d5aadc56aa65496f509c36efd001956556cbea2a2bfe9",
+    "workdaysSha256": "663aeb60db1f3bfdbf9d5aadc56aa65496f509c36efd001956556cbea2a2bfe9",
+    "initialSha256": "4114aee95e052b20f831e48a1ed1accb5598ef7e808ba6dba8c5502c7ae5227a",
+    "initialWait": 3.3999999999999977,
+    "closedSha256": "e41497ae69704a552a913f015e9770a542dd4f19e3960f000546b4e9d46a4278",
+    "closedWait": 4.399999999999994,
+    "originalLedgerSha256": "7b7a8309b2e6b5b18995253082c994800bb121b28a1df65497415d6519bbbec3",
+    "name": "_http://127.0.0.1:34585\u0000\u0001mythwrought-mountain-v8-isolated-v1:mythwrought-civ-civ:surface-v1:32232:-474:-144:enchanted-forest-moonwillow-workday-v1:32232",
+    "originalClosedState": {
+      "version": 1,
+      "id": "civ:surface-v1:32232:-474:-144:enchanted-forest-moonwillow:seed-sorter",
+      "placement": "4361a3934858d1da82d0788abc5ab046592c3c5cc96e01f61d7ce6ccc9c1f4f2",
+      "movement": {
+        "shift": 0,
+        "waypoint": 67,
+        "wait": 4.399999999999994,
+        "position": [
+          -363811.49999999994,
+          14,
+          -110263.38012792895
+        ],
+        "completedCycles": 1
+      },
+      "handoff": {
+        "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+        "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+        "point": [
+          -363811,
+          14,
+          -110264
+        ],
+        "cycle": 1
+      }
+    }
+  },
+  "original": {
+    "history": {
+      "sha256": "415e7d5f218aa10354e7d08661a4b355e22bda5be27c55b0e5204084f34278bc",
+      "rows": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:34585/preboot",
+          "visitUs": 1798543332821321,
+          "core": 1
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:34585/?alpha-preview",
+          "visitUs": 1798543356890649,
+          "core": 1
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:34585/?alpha-preview",
+          "visitUs": 1798543521670991,
+          "core": 1
+        }
+      ]
+    },
+    "sessions": [
+      {
+        "name": "Session_13443016934321027",
+        "bytes": 16978,
+        "sha256": "49cd68eec251f906a3f6f7f0f7d1c0f51b2610795ae504eb892d33e86f6bc42d",
+        "visits": [
+          "http://127.0.0.1:34585/preboot",
+          "http://127.0.0.1:34585/?alpha-preview"
+        ],
+        "modifiedMs": 1798543519000
+      },
+      {
+        "name": "Session_13443017123728791",
+        "bytes": 18544,
+        "sha256": "ca41e26a1ac5e54a148fc47799c8d57261208df92c9dbd6f212316bfa8b2e498",
+        "visits": [
+          "http://127.0.0.1:34585/?alpha-preview"
+        ],
+        "modifiedMs": 1798543693000
+      },
+      {
+        "name": "Tabs_13443016934612743",
+        "bytes": 9870,
+        "sha256": "ff51bbee8755d4700806afc8b06118358d11f516a228e2fadf70b6749c982c54",
+        "visits": [
+          "http://127.0.0.1:34585/preboot",
+          "http://127.0.0.1:34585/?alpha-preview"
+        ],
+        "modifiedMs": 1798543520000
+      },
+      {
+        "name": "Tabs_13443017123852940",
+        "bytes": 19556,
+        "sha256": "44557e3a8a8170c1e980691d6e0e47a0fde19f40797b4ee7f2739b4e93cc8196",
+        "visits": [
+          "http://127.0.0.1:34585/preboot",
+          "http://127.0.0.1:34585/?alpha-preview"
+        ],
+        "modifiedMs": 1798543694000
+      }
+    ],
+    "ledger": {
+      "scope": "[\"world:32232:civ:surface-v1:32232:-474:-144\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]",
+      "sha256": "7b7a8309b2e6b5b18995253082c994800bb121b28a1df65497415d6519bbbec3",
+      "bytes": 1753,
+      "sequence": 69,
+      "indexSequence": 73,
+      "encodedKeySha256": "5f4f7f2c20f80fba287ee9daeb83c04d098acb9a92c7ee31fade1adf1f8b0937",
+      "recordSha256": "80de778b34d319e59bfbd32f6cb7facd8619cc45c5256899d3fbb3a82aedc7f8",
+      "manifestSha256": "720a78803b84cbcc8eb204d5cf8ea6ee2f693be0ab2124ddf2b81455de02a3ed",
+      "walSha256": "2f63c9d5f9c9700823c9ff314ff0dd1e316e212ff7d245af7894896bab5ff465"
+    },
+    "role": {
+      "manifest": "MANIFEST-000001",
+      "tables": [
+        "000005.ldb",
+        "000007.ldb"
+      ],
+      "walName": "000008.log",
+      "lastSequence": 42,
+      "container": "000008.log",
+      "seq": 41,
+      "versions": [
+        {
+          "container": "000007.ldb",
+          "seq": 19,
+          "sha256": "4114aee95e052b20f831e48a1ed1accb5598ef7e808ba6dba8c5502c7ae5227a"
+        },
+        {
+          "container": "000008.log",
+          "seq": 41,
+          "sha256": "e41497ae69704a552a913f015e9770a542dd4f19e3960f000546b4e9d46a4278"
+        }
+      ],
+      "files": [
+        {
+          "name": "000005.ldb",
+          "bytes": 658390,
+          "sha256": "9fa02abd45f5ed43832a71846ddc30f388dfc51c762c1313ae0fe8803dc937e0"
+        },
+        {
+          "name": "000007.ldb",
+          "bytes": 717810,
+          "sha256": "adf87bf7d632e900bc5aadeea854d5f6430f2b03c97ab6350383c5e275096118"
+        },
+        {
+          "name": "000008.log",
+          "bytes": 1510,
+          "sha256": "a737838f3196f1ca4d3acc95f47ab79a0d1b7dbccaa84e1e32051b42fae5e97e"
+        },
+        {
+          "name": "CURRENT",
+          "bytes": 16,
+          "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+        },
+        {
+          "name": "MANIFEST-000001",
+          "bytes": 369,
+          "sha256": "5ee8e658f2967c095d52752ff76ae50467989946713e27526507521c09bfaed3"
+        }
+      ],
+      "sha256": "e41497ae69704a552a913f015e9770a542dd4f19e3960f000546b4e9d46a4278",
+      "wait": 4.399999999999994,
+      "envelope": {
+        "payload": "{\"version\":1,\"id\":\"civ:surface-v1:32232:-474:-144:enchanted-forest-moonwillow:seed-sorter\",\"placement\":\"4361a3934858d1da82d0788abc5ab046592c3c5cc96e01f61d7ce6ccc9c1f4f2\",\"movement\":{\"shift\":0,\"waypoint\":67,\"wait\":4.399999999999994,\"position\":[-363811.49999999994,14,-110263.38012792895],\"completedCycles\":1},\"handoff\":{\"canonicalId\":\"r1:greenhouse:enchanted-forest:large:003\",\"sourceVersion\":\"0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed\",\"point\":[-363811,14,-110264],\"cycle\":1}}",
+        "checksum": "60778112"
+      }
+    }
+  },
+  "closed": {
+    "history": {
+      "sha256": "54ff8c322bbb25e6cd0161fac99f1c326477ded03a98d9d4d3c958b408aa3fb5",
+      "rows": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:34585/preboot",
+          "visitUs": 1798543332821321,
+          "core": 1
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:34585/?alpha-preview",
+          "visitUs": 1798543356890649,
+          "core": 1
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:34585/?alpha-preview",
+          "visitUs": 1798543521670991,
+          "core": 1
+        },
+        {
+          "id": 4,
+          "url": "http://127.0.0.1:34585/?alpha-preview",
+          "visitUs": 1798546703801819,
+          "core": 1
+        },
+        {
+          "id": 5,
+          "url": "http://127.0.0.1:34585/?alpha-preview",
+          "visitUs": 1798546753233386,
+          "core": 1
+        },
+        {
+          "id": 6,
+          "url": "http://127.0.0.1:34585/?alpha-preview",
+          "visitUs": 1798547103313859,
+          "core": 1
+        }
+      ]
+    },
+    "sessions": [
+      {
+        "name": "Session_13443020705338437",
+        "bytes": 14195,
+        "sha256": "79d51b716e4d9a4914c09aa7f83c2d6c9f40ca879df8aec4712b8db51faa1118",
+        "visits": [
+          "http://127.0.0.1:34585/?alpha-preview"
+        ],
+        "modifiedMs": 1798547128410.264
+      },
+      {
+        "name": "Tabs_13443020705704633",
+        "bytes": 8229,
+        "sha256": "96647bdd0c82d57cbc41a9c904d33c561c5e55c701b2b07e1c22169d7174793c",
+        "visits": [
+          "http://127.0.0.1:34585/?alpha-preview"
+        ],
+        "modifiedMs": 1798547129674.2522
+      }
+    ],
+    "ledger": {
+      "scope": "[\"world:32232:civ:surface-v1:32232:-474:-144\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]",
+      "sha256": "7b7a8309b2e6b5b18995253082c994800bb121b28a1df65497415d6519bbbec3",
+      "bytes": 1753,
+      "sequence": 69,
+      "indexSequence": 73,
+      "encodedKeySha256": "5f4f7f2c20f80fba287ee9daeb83c04d098acb9a92c7ee31fade1adf1f8b0937",
+      "recordSha256": "80de778b34d319e59bfbd32f6cb7facd8619cc45c5256899d3fbb3a82aedc7f8",
+      "manifestSha256": "720a78803b84cbcc8eb204d5cf8ea6ee2f693be0ab2124ddf2b81455de02a3ed",
+      "walSha256": "596d114110afbad5c1e60ed9ac3bb7c13acfa4c95d29fff9d8f547ff901b9757"
+    },
+    "role": {
+      "manifest": "MANIFEST-000001",
+      "tables": [
+        "000005.ldb",
+        "000007.ldb"
+      ],
+      "walName": "000008.log",
+      "lastSequence": 45,
+      "container": "000008.log",
+      "seq": 41,
+      "versions": [
+        {
+          "container": "000007.ldb",
+          "seq": 19,
+          "sha256": "4114aee95e052b20f831e48a1ed1accb5598ef7e808ba6dba8c5502c7ae5227a"
+        },
+        {
+          "container": "000008.log",
+          "seq": 41,
+          "sha256": "e41497ae69704a552a913f015e9770a542dd4f19e3960f000546b4e9d46a4278"
+        }
+      ],
+      "files": [
+        {
+          "name": "000005.ldb",
+          "bytes": 658390,
+          "sha256": "9fa02abd45f5ed43832a71846ddc30f388dfc51c762c1313ae0fe8803dc937e0"
+        },
+        {
+          "name": "000007.ldb",
+          "bytes": 717810,
+          "sha256": "adf87bf7d632e900bc5aadeea854d5f6430f2b03c97ab6350383c5e275096118"
+        },
+        {
+          "name": "000008.log",
+          "bytes": 1702,
+          "sha256": "70be797d472817dcc23e88380b343c76a878486d16a860ad24fd409cf906d1ae"
+        },
+        {
+          "name": "CURRENT",
+          "bytes": 16,
+          "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+        },
+        {
+          "name": "MANIFEST-000001",
+          "bytes": 369,
+          "sha256": "5ee8e658f2967c095d52752ff76ae50467989946713e27526507521c09bfaed3"
+        }
+      ],
+      "sha256": "e41497ae69704a552a913f015e9770a542dd4f19e3960f000546b4e9d46a4278",
+      "wait": 4.399999999999994,
+      "envelope": {
+        "payload": "{\"version\":1,\"id\":\"civ:surface-v1:32232:-474:-144:enchanted-forest-moonwillow:seed-sorter\",\"placement\":\"4361a3934858d1da82d0788abc5ab046592c3c5cc96e01f61d7ce6ccc9c1f4f2\",\"movement\":{\"shift\":0,\"waypoint\":67,\"wait\":4.399999999999994,\"position\":[-363811.49999999994,14,-110263.38012792895],\"completedCycles\":1},\"handoff\":{\"canonicalId\":\"r1:greenhouse:enchanted-forest:large:003\",\"sourceVersion\":\"0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed\",\"point\":[-363811,14,-110264],\"cycle\":1}}",
+        "checksum": "60778112"
+      }
+    },
+    "originalSessions": [
+      {
+        "name": "Session_13443016934321027",
+        "bytes": 16978,
+        "sha256": "49cd68eec251f906a3f6f7f0f7d1c0f51b2610795ae504eb892d33e86f6bc42d",
+        "visits": [
+          "http://127.0.0.1:34585/preboot",
+          "http://127.0.0.1:34585/?alpha-preview"
+        ],
+        "modifiedMs": 1798543519000
+      },
+      {
+        "name": "Session_13443017123728791",
+        "bytes": 18544,
+        "sha256": "ca41e26a1ac5e54a148fc47799c8d57261208df92c9dbd6f212316bfa8b2e498",
+        "visits": [
+          "http://127.0.0.1:34585/?alpha-preview"
+        ],
+        "modifiedMs": 1798543693000
+      },
+      {
+        "name": "Tabs_13443016934612743",
+        "bytes": 9870,
+        "sha256": "ff51bbee8755d4700806afc8b06118358d11f516a228e2fadf70b6749c982c54",
+        "visits": [
+          "http://127.0.0.1:34585/preboot",
+          "http://127.0.0.1:34585/?alpha-preview"
+        ],
+        "modifiedMs": 1798543520000
+      },
+      {
+        "name": "Tabs_13443017123852940",
+        "bytes": 19556,
+        "sha256": "44557e3a8a8170c1e980691d6e0e47a0fde19f40797b4ee7f2739b4e93cc8196",
+        "visits": [
+          "http://127.0.0.1:34585/preboot",
+          "http://127.0.0.1:34585/?alpha-preview"
+        ],
+        "modifiedMs": 1798543694000
+      }
+    ],
+    "coldSessions": [
+      {
+        "name": "Session_13443020355301167",
+        "bytes": 15211,
+        "sha256": "8346b29440abc8cae125d8e6617b31df0a588b35df6012004c71a85e5a9d23c1",
+        "visits": [
+          "http://127.0.0.1:34585/?alpha-preview"
+        ],
+        "modifiedMs": 1798546781557.5107
+      },
+      {
+        "name": "Tabs_13443020355562582",
+        "bytes": 8963,
+        "sha256": "59f414549be43835df4ba310fa3a71383b8d3960c87719cc8891c41bccbd379e",
+        "visits": [
+          "http://127.0.0.1:34585/?alpha-preview"
+        ],
+        "modifiedMs": 1798546781625.51
+      }
+    ],
+    "saveSessions": [
+      {
+        "name": "Session_13443020305784479",
+        "bytes": 15211,
+        "sha256": "68e815241bca31f64f7d6e315c3667168154fcbd6e303a3eec800ac6426e921c",
+        "visits": [
+          "http://127.0.0.1:34585/?alpha-preview"
+        ],
+        "modifiedMs": 1798546733749.9666
+      },
+      {
+        "name": "Tabs_13443020306137455",
+        "bytes": 8963,
+        "sha256": "f2b4d6d63cf0c1df6efcd2dde99a28422ea983594af3ad12dd372448971ce0f2",
+        "visits": [
+          "http://127.0.0.1:34585/?alpha-preview"
+        ],
+        "modifiedMs": 1798546733781.966
+      }
+    ]
+  },
+  "visitUs": 1798547103313859,
+  "unchangedAfterRead": true,
+  "writerApproval": false
+}

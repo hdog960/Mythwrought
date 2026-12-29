@@ -1,0 +1,63 @@
+{
+  "schema": "lane08.q1475.moonwillow-A2.interior-reconstruction.v1",
+  "writerApproval": false,
+  "originalArchiveSha256": "79e629c848fc83f75666c8e8a90b2964f18163c9a3ffbf2cb952741a69572770",
+  "originalTarSha256": "3c7aa030805e9639b4a5f4506dc41d85ff6bfa1e63970a66fd19c3cff4d279e0",
+  "deltaSha256": "62f8fb69379bc1405d93ea1d8badf8fbee2bc39d095f4f56bf2b7b7458b2f33c",
+  "tarSha256": "58f4eb8833d3e11fe89d0cf0928b4a407fc41c3f1e0d80cd4485cef0e88d2954",
+  "auditSha256": "55f8e5ed70bfb9ff8073496d56dcd2b1a8a851893d4b06b73c6206faa61f5662",
+  "reportSha256": "ec62d6463d93eb838089f11697fe47002d9799c84aab5de521a6e9b10d5471fe",
+  "identicalObservation": true,
+  "leg": "A2",
+  "phase": "interior",
+  "visitUs": 1798548289175771,
+  "visitCount": 4,
+  "wal": {
+    "role": {
+      "originalBytes": 1480,
+      "originalSha256": "90da3f01ee79fcbe02420e8ef8ab0fbce98f1da0868f8f662df3bca96d2fcc2d",
+      "prefixSha256": "90da3f01ee79fcbe02420e8ef8ab0fbce98f1da0868f8f662df3bca96d2fcc2d",
+      "closedBytes": 3174,
+      "closedSha256": "37edd6f1708705d2829fd8dd8a8ba7212ac4d2640cff9dfb8ab23c0a5c9329fc",
+      "appendedBytes": 1694,
+      "appendedSha256": "3b1ec4546d72bf431fda6db36ecb49d42179d296bad31fb7ad42974cab3bcd10"
+    },
+    "ledger": {
+      "originalBytes": 16081,
+      "originalSha256": "a44e9c296fe689e4d38a493047467c21530eff15370fca167279ad0a44a2a0e1",
+      "prefixSha256": "a44e9c296fe689e4d38a493047467c21530eff15370fca167279ad0a44a2a0e1",
+      "closedBytes": 16100,
+      "closedSha256": "7ff2dbe7da3ea01a0ea36316c70f0a702d36bc1cfcb7275bad2a3098645bdfa9",
+      "appendedBytes": 19,
+      "appendedSha256": "e032f9cadc445dab62a62963ae3617420b12155d5df7483ba839a8f5f4f48356"
+    }
+  },
+  "originalRoleSha256": "217cbfce2231133a0d83c4a9cd8b9fab3d9c0089e030dd79bae575cc4685965e",
+  "closedRoleSha256": "217cbfce2231133a0d83c4a9cd8b9fab3d9c0089e030dd79bae575cc4685965e",
+  "ledgerSha256": "a8e01c1674f1790681c6c10ab0f08f656dd2f2467912af359da1d1a1a0ea389c",
+  "originalMovement": {
+    "shift": 1,
+    "waypoint": 1,
+    "wait": 0,
+    "position": [
+      286816.50000000006,
+      14,
+      7960.461404635902
+    ],
+    "completedCycles": 1
+  },
+  "observedMovement": {
+    "shift": 1,
+    "waypoint": 1,
+    "wait": 0,
+    "position": [
+      286816.50000000006,
+      14,
+      7960.461404635902
+    ],
+    "completedCycles": 1
+  },
+  "runtimeVerified": true,
+  "physicalUnchanged": true,
+  "reportBound": true
+}

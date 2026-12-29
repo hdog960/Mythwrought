@@ -1,0 +1,90 @@
+{
+  "schema": "lane08.q1472.moonwillow.timer-refusal.v1",
+  "pins": {
+    "runner.mjs": "effd4d5698664b0c02df8b336b66c9a4a98ff226292a5dcadc2134648db916a0",
+    "raw/report.json": "a31cced4e1a3fd7e9b0aa30c9ec5cb3eac09144903d2f43025c8301b279c11a4",
+    "raw/visual-only.json": "4edbfe8d258ca560b9f37c5b5e4edfe6f204c856a8de8e6e4c0ca60826facfa4",
+    "audit.json.refused.json": "a08d2e9aa80e609664d89ae947b52758723e6623e2ec05e81390995f29d72096"
+  },
+  "stage": "active-3",
+  "refusal": "AssertionError [ERR_ASSERTION]: No sustained stock segment 3 camera-selection",
+  "measuredSubtraction": 18000.000000000007,
+  "originalStrictEquality": false,
+  "activeBudgetMs": 18000,
+  "differenceMs": 7.275957614183426e-12,
+  "throughFrameMs": 6567.781826999999,
+  "observedFrames": [
+    304,
+    305,
+    306,
+    307,
+    308
+  ],
+  "firstAttempt": {
+    "leg": "A2",
+    "unchangedWorkday": "REFUSED",
+    "approval": false,
+    "priorSaveAndCold": "unchanged",
+    "originalSha256": "217cbfce2231133a0d83c4a9cd8b9fab3d9c0089e030dd79bae575cc4685965e",
+    "observerSha256": "446355fe8dc65deb9d3f08d76a84c6f642506a36e898aa2e45c351b88db891a1",
+    "observerSequence": 51,
+    "ledgerSha256": "a8e01c1674f1790681c6c10ab0f08f656dd2f2467912af359da1d1a1a0ea389c",
+    "actor": "mob-hab-3",
+    "originalMovement": {
+      "shift": 1,
+      "waypoint": 1,
+      "wait": 0,
+      "position": [
+        286816.50000000006,
+        14,
+        7960.461404635902
+      ],
+      "completedCycles": 1
+    },
+    "finalMovement": {
+      "shift": 1,
+      "waypoint": 12,
+      "wait": 0,
+      "position": [
+        286816.50000000006,
+        14,
+        7972.019996553315
+      ],
+      "completedCycles": 1
+    },
+    "exactWalkingSteps": 192,
+    "captures": [
+      0
+    ],
+    "samples": [
+      {
+        "tag": "0-captureBefore",
+        "atMs": 1798546839863,
+        "tick": 85,
+        "reportedActor": true
+      },
+      {
+        "tag": "0-captureAfter",
+        "atMs": 1798546842030,
+        "tick": 143,
+        "reportedActor": true
+      }
+    ],
+    "preCloseWitness": false,
+    "runtimeFailure": "AssertionError [ERR_ASSERTION]: No sustained stock segment 3 camera-selection"
+  },
+  "retry": {
+    "runnerSha256": "f9508223b265634a0d126639c1e90b60635b395feee772cc2ad053090ae106ec",
+    "sameLimitMs": 18000,
+    "throughFrameMs": 8237.193629000001,
+    "frames": [
+      286,
+      287,
+      288,
+      289
+    ],
+    "imageSha256": "69f9757e48458a76e0d77ab38d913d261aedeb7423b8ee423f8dba5d4f6a225a"
+  },
+  "originalRefusalRetained": true,
+  "qualification": false
+}

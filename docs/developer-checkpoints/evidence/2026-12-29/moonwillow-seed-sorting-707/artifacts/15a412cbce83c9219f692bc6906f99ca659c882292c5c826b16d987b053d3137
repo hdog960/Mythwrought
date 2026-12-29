@@ -1,0 +1,271 @@
+// Offline forensic check for the exact Moonwillow A2 data only. It cannot authorize
+// a writer or grant a stationary image pass. The original refusal stays binding.
+import assert from 'node:assert/strict';
+import {readFileSync as read} from 'node:fs';
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {readSite,checkNative,sha,hash,head,goPin} from './native.mjs';
+import {readService,checkBinding,png} from './service.mjs';
+import {checkRoleAndSave,checkPortraits,qualified,centered} from './fresh.mjs';
+import {checkColdCustody} from '../../ag700/tests/helpers/civ-prestige-cold-custody-observed.mjs';
+import {checkKnownColdCustody} from '../../ag700/tests/helpers/civ-prestige-known-cold-custody.mjs';
+import {coldLimit} from '../../ag700/tools/civilization/workday-observer.mjs';
+import {seedSortingFor} from '../../ag700/src/civilization/original-seed-sorting.mjs';
+import {saveFingerprint} from '../../ag700/src/persistence.mjs';
+import {routePosition,openWorkdayStorage,citizenWalkPace} from '../../ag700/src/civilization/workplace-citizen.mjs';
+import {FIXED_STEP} from '../../ag700/src/mobs/engine.mjs';
+import {ELDERWOOD_WORKERS} from '../../ag700/src/world-ascension/aetherwilds-workplace-actors.mjs';
+import {consecutiveVillageRoadStages,openVillagePlacementStage,villageCohortPlacementOutcome,
+  villagePlacementReceiptReference,villagePlacementSiteWorldId} from '../../ag700/src/civilization/placement-stage.mjs';
+
+const eq=assert.deepStrictEqual,digest=/^[a-f0-9]{64}$/,base=fileURLToPath(new URL('../',import.meta.url));
+const key='moonwillow-A2',add=origin=>at=>at.map((n,i)=>n+origin[i]);
+const nearby=(p,q)=>Math.hypot(p[0]-q[0],p[2]-q[2])<=.18&&Math.abs(p[1]-q[1])<=.025;
+const stock={
+  'mobs/engine':'aafe6bad033fb99316a51d907fe3b0bbd11a11131a99d05929f4bc0c5ec0ada5',
+  'mobs/movement':'40afec0aa6c10448c5975b62a9e20175c80bca4b005e852922c8a942fecc2af3',
+  'civilization/workplace-citizen':'21a5bf72745f8d87ad8901b3db1124e4f85502c7e60ad494724904146e363150',
+  'world-ascension/aetherwilds-workplace-actors':'6d7d39fc0cddcbbb4bd55b63149a4a50fdce967e7bbb071ca4de3ec60a2f0c4d'
+};
+// Bind actual saved bytes to stock restore and the one observed displacement.
+// Numeric equality to the stock fixed-step command is a consistency check only.
+// No actor or world is created and no clock or storage is advanced.
+export function motion(r,bytes){
+  const role=seedSortingFor(r.plot);eq(r.role,role);
+  const route=role.routeOffset.map(add(r.plot.origin)),shifts=[route.slice(1),route.slice(0,-1).reverse()];
+  const id=r.scope.site+':'+role.key+':seed-sorter',w=r.cold.worker;
+  eq(w,r.cold.snapshot.worker);eq(id,r.workerId);
+  const k='mythwrought-civ-'+r.scope.site+':'+role.key+'-workday-v1:'+r.scope.seed;
+  const handoff={canonicalId:r.plot.canonicalId,sourceVersion:r.plot.sourceVersion,point:add(r.plot.origin)(role.publicCell),cycle:1};
+  const store=openWorkdayStorage({storage:{getItem(name){eq(name,k);return bytes.toString()}},key:k,id,placement:r.placementSha256,
+    home:route[0],shifts,intents:role.intents,isCurrent:()=>true,trackCycles:true,visitorHandoff:handoff});
+  const day=store.open(),m=r.savedMovement;
+  eq([day.restored,day.snapshot(day.start),day.goal,day.intent,day.completedCycles,store.readCompletedCycles(),store.readHandoff()],
+    [true,m,shifts[1][0],role.intents.travel[1],1,1,handoff]);eq(handoff,r.handoff);
+  eq([m.shift,m.waypoint,m.wait,m.completedCycles],[1,0,0,1]);assert(routePosition(m,route[0],shifts));
+  eq([w.id,w.registrationRevision,w.placementRevision,w.intent,w.restored,w.completedCycles,w.actor.grounded,w.actor.state],
+    [id,1,1,role.intents.travel[1],true,1,true,'active']);
+  assert(/^mob-hab-\d+$/.test(w.actor.id));
+  const species=ELDERWOOD_WORKERS.find(x=>x.id===role.appearance).species;
+  const {speed}=species.movement;eq([role.appearance,speed,FIXED_STEP,citizenWalkPace],['aw:seed-trader',2.3,1/30,.8]);
+  // A single point is queried by command(). Both pinned consecutive cells
+  // belong to the same resident worker column section as the grounded actor.
+  const section=p=>[Math.floor(p[0]/16),Math.floor(p[2]/16)];
+  const command=day.command({position:day.start},FIXED_STEP,p=>{
+    eq(p,shifts[1][1]);eq(section(p),section(w.actor.position));return true;
+  },false);
+  eq([day.goal,command.mode,command.pace],[shifts[1][1],'walk',citizenWalkPace]);
+  const [dx,dz]=command.direction,scale=speed*command.pace/Math.max(1,Math.hypot(dx,dz));
+  const observed=w.actor.position,predicted=[day.start[0]+dx*scale*FIXED_STEP,day.start[1],day.start[2]+dz*scale*FIXED_STEP];
+  eq(observed,predicted);assert(observed[2]>day.start[2]);eq(day.snapshot(observed),{...m,waypoint:1,position:observed});
+  assert(routePosition(day.snapshot(observed),route[0],shifts));
+  eq(sha(bytes),'a288dfa60606a8a8b58621d70b51bb6061570f57c6bcad7be8df5f37454a66b9');
+  return {saved:m,firstGrounded:w,firstGoal:shifts[1][0],nextGoal:shifts[1][1],stepSeconds:FIXED_STEP,speed,command,
+    exactPositionFromOneStep:predicted,deltaZ:observed[2]-m.position[2],sameWorkerId:true,restoredHandoff:handoff,
+    observedStationary:false,measuredTickCount:null};
+}
+function checkWarmAndSave({report:r,pair,ledger,workday,manifest},restoredWorker,restoredSnapshot){
+  const {scope,plot,warmOwners:w,handoff,seedWorkday}=r;
+  const role=seedSortingFor(plot);
+  assert(role&&['r1:greenhouse:desert:large:003','r1:greenhouse:enchanted-forest:large:003'].includes(plot.canonicalId));
+  const {canonicalId,sourceVersion,origin}=plot, world=add(origin);
+  const id=scope.site+':'+role.key+':seed-sorter',route=role.routeOffset.map(world),point=world(role.publicCell);
+  const p=sha(pair.placement),q=sha(pair.paving);
+  eq([r.source,r.sourceVersion,r.sourceContractSha256,r.placementSha256,r.pavingSha256],
+    [canonicalId,sourceVersion,role.placementContractSha256,p,q]);
+  eq(pair.scope,scope);
+  assert(consecutiveVillageRoadStages(pair.placement,pair.paving,scope));
+  const stage=openVillagePlacementStage(pair.paving,scope).stage;
+  eq(stage.plots,[plot]);
+  eq(w.receipt,{placementSha256:p,pavedStageSha256:q,plots:[plot]});
+  assert(w.road.length&&w.road.every(x=>x===71));
+  for(const key of ['base','profile','manual14','pack2','pack3','pack5'])assert.match(w.banks[key],digest);
+  eq(r.role,role);
+  eq(r.nativeWorkers,[{contract:role,route,publicCell:point}]);
+  eq(w.fixtures.length,role.fixtures.length);
+  for(const [i,f] of role.fixtures.entries()){
+    const x=w.fixtures[i];
+    eq([x.at,x.asset,x.id,x.expected,x.facing],[world(f.at),f.asset??(f.block===2?'live:dirt':'live:stone'),f.numericId??f.block,f.numericId??f.block,f.orientation]);
+  }
+  for(const station of role.seedStations){
+    const {fixture,waypoint}=station,s=r.closestStations[waypoint],f=role.fixtures[fixture];
+    for(const k of Object.keys(station))eq(s[k],station[k]);
+    eq(s.point,route[waypoint]);
+    assert(s.mode==='grounded-actor'&&nearby(s.position,s.point));
+    const hits=r.adjacentStations.find(x=>x.numericId===f.numericId).hits;
+    assert(hits.some(x=>x.index===waypoint&&hash(x.at)===hash(world(f.at))));
+  }
+  const cycle=handoff.cycle;
+  assert(Number.isSafeInteger(cycle)&&cycle>=1);
+  eq(handoff,{canonicalId,sourceVersion,point,cycle});
+  const trace=r.warmTrace;
+  assert(trace[0].completedCycles===0&&trace.at(-1).completedCycles===cycle&&
+    trace.every(x=>x.unloaded===false)&&trace.some(x=>x.grounded&&x.intent===role.intents.travel[0]));
+  eq([...new Set(trace.map(x=>x.intent))],[role.intents.travel[0],role.intents.rest[0],role.intents.travel[1],role.intents.rest[1]]);
+  for(const [worker,restored] of [[seedWorkday,false],[r.beforeHandoff.worker,false],[r.afterHandoff.worker,false]]){
+    eq([worker.id,worker.restored,worker.registrationRevision,worker.placementRevision,worker.completedCycles,
+      worker.intent,worker.actor.grounded],[id,restored,1,1,cycle,role.intents.rest[0],true]);
+    assert(nearby(worker.actor.position,route.at(-1)));
+  }
+  const offer=r.beforeHandoff.duty.offer;
+  eq([offer.canonicalId,offer.sourceVersion,offer.point,offer.cycle,offer.service,offer.label,offer.sourceRevision],
+    [canonicalId,sourceVersion,point,cycle,'seed-sorting',role.building,0]);
+  eq(r.beforeHandoff.duty.handoff,null);
+  for(const snap of [r.beforeHandoff,r.afterHandoff,restoredSnapshot]){
+    eq(snap.acceptance.site,{...scope,isolated:true});
+    eq(snap.acceptance.citizens,[id]);
+    eq(snap.acceptance.tradeAvailable,false);
+    if(snap!==restoredSnapshot)eq(snap.confirmationVisible,snap===r.beforeHandoff);
+    const {seed,x,z,feet,onGround,creative}=snap.pose;
+    // Stock centered seat tolerance covers grounded feet infinitesimally below integer Y.
+    eq(seed,scope.seed);assert(centered(snap.pose,point));
+    if(snap!==r.beforeHandoff)eq(snap.duty,{offer:null,handoff});
+  }
+  eq(r.confirmationMessage,'You confirm the seed sorting with the worker at '+role.building+'.');
+  eq(r.saved,'World edits verified and saved');
+  eq(saveFingerprint(workday.payload),workday.checksum);
+  const movement=r.savedMovement;
+  eq(JSON.parse(workday.payload),{version:1,id,placement:p,movement,handoff});
+  assert(movement.completedCycles===cycle&&routePosition(movement,route[0],[route.slice(1),route.slice(0,-1).reverse()]));
+  // motion() separately proves the moving cold observation on this exact return segment.
+  const place=villagePlacementReceiptReference(scope,p,'placement'),road=villagePlacementReceiptReference(scope,q,'road');
+  const receipt=(i,source,claim,evidence,outcome)=>({revision:i+1,request:{actorId:'civ-builder',source,
+    sourceRevision:'0',attemptId:claim,expectedRevision:i,evidence},claim,outcome});
+  eq(ledger,{version:1,scope:JSON.stringify([villagePlacementSiteWorldId(scope),scope.generator,'combined-civ-placement-v1']),
+    revision:2,state:JSON.stringify({settlement:scope.site}),receipts:[
+      receipt(0,'civ:placement',scope.site,place,villageCohortPlacementOutcome(place,pair.placement)),
+      receipt(1,'civ:road',scope.site+':road',road,road)]});
+  assert.match(manifest.assets['./'],digest);
+  eq(r.boots,[false,true].map(originStopped=>({fromServiceWorker:true,offline:true,originStopped,htmlSha256:manifest.assets['./']})));
+}
+function healthy(m){
+  assert(m.enabled&&m.health===100&&!m.readonly&&!m.damaged&&m.gpuSafe&&Number.isFinite(m.elapsed)&&m.elapsed>=0);
+}
+function checkMeasured(r,manifest){
+  const {scope,plot,role}=r, q=qualified(scope,[r.placementSha256,r.pavingSha256]);
+  eq([r.qualificationEnv,r.trades,r.actorFramesTracked,r.originClosed,r.settingsSave],['1',[],undefined,'ECONNREFUSED',r.saved]);
+  eq(r.prestigeQualification,['warm','cold'].map(phase=>({phase,...q})));
+  eq(r.bootTiming.map(x=>x.phase),['warm','cold']);
+  assert(r.coldReadyMs===r.bootTiming[1].readyMs&&r.coldReadyMs>0&&r.coldReadyMs<=r.coldWorkerMs&&r.coldWorkerMs<coldLimit);
+  for(const tag of ['warm-ready','grounded-visitor','workday-complete','before-visitor-confirmation',
+    'after-visitor-confirmation','settings-saved','cold-ready','cold-grounded-worker','cold-complete'])
+    assert(r.healthChecks.some(x=>x.tag===tag&&x.phase===(tag.startsWith('cold-')?'cold':'warm')));
+  for(const d of r.healthChecks){
+    healthy(d.mob);
+    assert(d.mob.elapsed===d.elapsed&&d.continuity.samples>0&&!d.continuity.fault&&!d.incident);
+    eq([d.health,d.coldHealth,d.online,d.qualified,d.lease,d.faults,d.pose.creative,d.pose.seed],[100,'ready',false,true,true,[],false,scope.seed]);
+  }
+  eq(r.cold.finalHealth,r.healthChecks.at(-1));
+  eq(r.coldCache,r.warmCache);
+  const cache=r.coldCache;
+  assert(!cache.online&&cache.controller===r.custody.origin+'/sw-m5.js');
+  for(const key of ['./','./src/main.mjs','./src/civilization/original-seed-sorting.mjs',
+    './src/civilization/desert-village-workplaces.mjs','./src/civilization/workplace-citizen.mjs',
+    './src/civilization/prestige-qualification-ecology.mjs',
+    './assets/civilization/ordinary-desert-production/services/'+plot.sourceVersion+'.json.gz']){
+    assert.match(cache.entries[key],digest);eq(cache.entries[key],manifest.assets[key]);
+  }
+  checkPortraits(r,['warm']);
+}
+export function checkHeld(c,b){
+  const {r,manifest}=b, {scope,pair,expected,role}=c;
+  checkBinding(c,b);
+  eq([r.key,r.leg,r.head,r.runnerSha256,r.interiorRunnerSha256],
+    [key,'A2',head,'7a98a3a899f42fad2f080cffb02584bc96120359f1e35ab35c5cfbf7fbaec23f',
+     'd78b3a0a8ed2e341ed08b0e1ec5f1590c3aff7249d5dda8d8cf1f7fa365068f1']);
+  eq([r.verified,r.installedFunctional,r.installed,r.candidateOnly,r.admitted,r.poolCredit,r.errors,r.coldInterior],
+    [false,false,true,true,false,false,[],undefined]);
+  assert(r.failure.startsWith('Error: Interior witness hold, initial service retained'));
+  assert(r.interiorRefusal.startsWith('AssertionError [ERR_ASSERTION]: Stock camera selection excludes 17924,500'));
+  eq(b.coldLedger,b.ledger);eq(b.coldWorkday,b.workday);
+  eq([r.ledgerBeforeSha256,r.ledgerSha256,r.cold.ledgerSha256],Array(3).fill(sha(b.ledger)));
+  eq([r.workdaySha256,r.cold.workdaySha256],Array(2).fill(sha(b.workday)));
+  const visit=JSON.parse(b.audit);eq(sha(b.audit),r.visitAuditSha256);
+  checkColdCustody(r.custody,visit);checkKnownColdCustody(r.custody,visit);
+  for(const k of ['scope','plot','pairSha256','seedWorkday','handoff','afterHandoff','confirmationMessage','warmTrace','beforeHandoff','trades']){
+    eq(r[k],b.role[k]);eq(r[k],b.save[k]);eq(r[k],b.beforeColdImage[k]);
+  }
+  eq([b.role.saved,b.save.cold],[undefined,undefined]);
+  for(const k of ['saved','settingsSave','workdaySha256','ledgerSha256','savedMovement'])eq(r[k],b.save[k]);
+  for(const k of ['workdaySha256','ledgerSha256','coldReadyMs','coldWorkerMs','coldCache','boots','warmOwners'])eq(r[k],b.beforeColdImage[k]);
+  const {finalHealth,...pre}=r.cold;eq(pre,b.beforeColdImage.cold);
+  eq(b.recovery,{worker:r.cold.worker,stance:r.coldStance,readyMs:r.coldReadyMs,workerMs:r.coldWorkerMs,origin:'ECONNREFUSED'});
+  eq([r.cold.snapshot.acceptance.phase,r.cold.snapshot.confirmationVisible,r.cold.owners,r.cold.handoff],['reopened',false,r.warmOwners,r.handoff]);
+  const d=r.cold;
+  eq([d.originState,d.offline,d.glError,d.contextLost,d.sameWorker,d.exactOwners,d.exactLedger,d.exactInitialWorkday],
+    ['ECONNREFUSED',true,0,false,true,true,true,true]);
+  const args={report:r,pair,ledger:JSON.parse(b.ledger),workday:JSON.parse(b.workday),manifest};
+  const movement=motion(r,b.coldWorkday);
+  checkWarmAndSave(args,d.worker,d.snapshot);checkMeasured(r,manifest);
+  for(const h of [r.initialWarmHealth,r.initialColdHealth]){
+    const s=h.sample;assert(h.reads>0&&h.ms>=0&&!s.incident);
+    eq([s.health,s.coldHealth,s.lease,s.customer.seed,s.customer.creative],[100,'ready',true,scope.seed,false]);
+  }
+  eq(r.healthChecks.map(h=>h.tag),['warm-ready','grounded-visitor','workday-complete','image-counter.png','before-visitor-confirmation','after-visitor-confirmation','before-settings','settings-saved','cold-ready','cold-grounded-worker','cold-complete']);
+  assert(r.healthChecks.every(h=>h.mob.creativeSpawned===0));
+  eq(Object.keys(r.screenshots),['counter.png','confirmed.png','saved.png']);
+  eq(r.views.map(v=>[v.phase,v.file,v.tracked]),[['warm','counter.png',true]]);
+  eq(new Set(Object.values(r.screenshots)).size,3);
+  for(const [file,pin]of Object.entries(r.screenshots))png(b.images[file],pin);
+  const x=JSON.parse(b.interior),a=x.nativePrewarm;
+  eq([x.refusal,x.scope,x.plot,x.expected,x.point,x.qualification,x.copyOnly,x.workday,x.handoff,x.runnerPin,x.ownerPin,x.rolePin,x.pair,x.manifest,x.sourceContract],
+    [r.interiorRefusal,c.scope,c.plot,expected,r.handoff.point,qualified(c.scope,expected),false,sha(b.workday),r.handoff,r.interiorRunnerSha256,goPin,hash(role),c.p.pairSha256,c.seal,r.sourceContractSha256]);
+  eq([x.occupancy.ok,x.occupancy.failures,x.occupancy.count,x.before.ids,x.before.road],[true,[],c.rows.length,c.rows.map(x=>x.id),r.warmOwners.road]);
+  eq([a.stock.length,a.last.health,a.last.lease,a.last.pending,a.visualAccepted],[28,100,true,[],false]);
+  eq([...a.last.frame.wanted].sort(),a.stock);
+  assert(a.stock.every(k=>a.last.frame.resident.includes(k)));
+  const inaccessible=[...new Set([...a.projected,...a.room])].filter(k=>!a.stock.includes(k));
+  eq(inaccessible,['17924,500','17924,501','17925,500','17925,501','sky:17924,500,0','sky:17924,501,0','sky:17925,500,0','sky:17925,501,0']);
+  // The original strict stationary gate is expected to refuse this exact worker.
+  assert.throws(()=>checkRoleAndSave(args,d.worker,d.snapshot),e=>e.code==='ERR_ASSERTION'&&
+    e.actual?.[5]===role.intents.travel[1]&&e.expected?.[5]===role.intents.rest[0]);
+  return {scope,plot:r.plot,role:r.job,stations:role.seedStations.length,workerId:r.workerId,manifestSha256:c.seal,
+    canonicalId:r.source,sourceVersion:r.sourceVersion,sourceContractSha256:r.sourceContractSha256,pairSha256:r.pairSha256,
+    nativeSha256:r.nativeReportSha256,geometrySha256:r.geometrySha256,columns:r.columns,reportSha256:b.reportSha256,
+    handoff:r.handoff,trades:r.trades,settingsSave:r.settingsSave,ledgerSha256:r.ledgerSha256,workdaySha256:r.workdaySha256,
+    closedCustodySha256:r.visitAuditSha256,originClosed:r.originClosed,healthSamples:r.healthChecks.length,minimumHP:100,
+    coldWorkerMs:r.coldWorkerMs,stockClosedCustodyPass:true,images:r.screenshots,movement,
+    stationaryGatePass:false,coldImagePass:false,originalVerified:false,originalFailure:r.failure,originalInteriorRefusal:r.interiorRefusal,
+    residentOwners:a.stock.length,unavailableOwners:inaccessible};
+}
+export function readHeld(load){
+  const c=checkNative(readSite(key,load)), b=readService(c,load);
+  eq(b.reportSha256,'adf49df302ae8dab9706217f02910e21b5332daf4c16650fccb48cccc914c9b1');
+  eq(sha(b.interior),'927c93c649c212dc070f437f3334e95378d518e76e4fe1b42b3451c9a6657839');
+  eq(sha(b.audit),'5a8ebcfe983cc9c318d2c7cef900e7cc0972254fc40d66580269569e7c40f062');
+  eq(sha(load(key+'-service/functional-cold-before-image.json')),'c1ecc103a583e6a3c11ec35f8d58001e140d38ade9cc40d87ba589f0a3292342');
+  eq(sha(load('moonwillow-shell/seed-job-v4.mjs')),b.r.runnerSha256);eq(sha(load('interior/full.mjs')),b.r.interiorRunnerSha256);
+  for(const [file,pin]of Object.entries(stock))eq(sha(read(base+'../ag700/src/'+file+'.mjs')),pin);
+  return {c,b};
+}
+function main(){
+  const pinmap={},load=f=>{assert(resolve(base,f).startsWith(base));const x=read(base+f);pinmap[f]=sha(x);return x};
+  const {c,b}=readHeld(load),service=checkHeld(c,b);
+  const rejected=[];
+  if(process.argv[2]==='--negatives'){
+    const refuse=(key,f)=>{assert.throws(f,e=>e.code==='ERR_ASSERTION',key);rejected.push(key)};
+    for(const [label,edit]of Object.entries({
+      noStep:p=>p[2]=b.r.savedMovement.position[2],backward:p=>p[2]-=.12,offAxis:p=>p[0]+=.000001,
+      extraTick:p=>p[2]+=.061333333333333,wrongFloor:p=>p[1]+=.001
+    })){
+      const r=structuredClone(b.r);edit(r.cold.worker.actor.position);edit(r.cold.snapshot.worker.actor.position);
+      refuse(label,()=>motion(r,b.coldWorkday));
+    }
+    for(const [label,edit]of Object.entries({
+      noWarm:r=>r.seedWorkday.restored=true,unverifiedContact:r=>Object.values(r.closestStations)[0].mode='unloaded-route',
+      priorQueue:r=>r.queue=1454,paid:r=>r.trades.push(1),badHP:r=>r.healthChecks[2].health=99,
+      noLease:r=>r.healthChecks.at(-1).lease=false,noObserver:r=>r.cold.snapshot.acceptance.tradeAvailable=true,
+      substituteWorker:r=>r.cold.worker.id='foreign',missingHandoff:r=>r.handoff.cycle=0,missingSave:r=>r.saved='fail',
+      alteredCycle:r=>r.cold.worker.completedCycles++,wrongWaypoint:r=>r.savedMovement.waypoint=1,
+      falseReceipt:r=>r.verified=true, falsePhoto:r=>r.screenshots['cold-counter.png']=r.screenshots['counter.png'],
+      warmPose:r=>r.beforeHandoff.pose.feet-=.03,coldHealth:r=>r.cold.finalHealth.online=true,unclosed:r=>r.custody.launches[1].closedMs=0,
+      noOriginStop:r=>r.originClosed='online',falseOccupancy:r=>r.cold.owners.road[0]=0,hiddenRefusal:r=>r.interiorRefusal=''
+    })){
+      const r=structuredClone(b.r);edit(r);refuse(label,()=>checkHeld(c,{...b,r}));
+    }
+    for(const k of ['coldLedger','coldWorkday'])refuse(k,()=>checkHeld(c,{...b,[k]:Buffer.from('foreign')}));
+  }
+  console.log(JSON.stringify({schema:'lane08.moonwillow.A2.return-motion.held.v1',head,key,service,stock,pinmap,rejected,
+    authority:false,writerHold:true,credit:false,approved:false,currentOwners:'Root only',newGameplay:false},null,2));
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main();

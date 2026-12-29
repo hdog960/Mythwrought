@@ -1,0 +1,31 @@
+set -euo pipefail
+cd /workspace
+export MW_PRESTIGE_QUALIFICATION=1 CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium
+dest=/workspace/q1475/live
+export SUPPLEMENT_PHASE=interior SUPPLEMENT_OUT=$dest/raw
+if [[ ${1:-} == --preflight ]];then TMPDIR=/dev/shm/checkA2;else TMPDIR=/dev/shm/restA2q1475;test ! -e "$SUPPLEMENT_OUT";fi
+export TMPDIR MW_PRESTIGE_PROFILE_ROOT="$TMPDIR"
+mkdir "$TMPDIR" "$TMPDIR/pristine" "$TMPDIR/interior"
+sha256sum -c <(head -1 q1463/moonwillow-A2-preservation.sha256)
+echo '4623b68133a0a5f84df4ea9ab59e75c7b8906d8a351eb4d475b5969acaa20f7f  q1463/sunglass-A2-closed.tar.zst'|sha256sum -c
+zstd -dq q1463/sunglass-A2-closed.tar.zst -o "$TMPDIR/base.tar"
+echo "a1386cfc8e7a73a237e45aaccc61b52fada6edac11f867cc8c99ae9466d4dc30  $TMPDIR/base.tar"|sha256sum -c
+zstd -dq --patch-from="$TMPDIR/base.tar" "q1463/moonwillow-A2-closed.tar.zst" -o "$TMPDIR/closed.tar"
+echo "3c7aa030805e9639b4a5f4506dc41d85ff6bfa1e63970a66fd19c3cff4d279e0  $TMPDIR/closed.tar"|sha256sum -c
+tar -C "$TMPDIR/pristine" -xf "$TMPDIR/closed.tar"
+cp -a "$TMPDIR/pristine/p" "$TMPDIR/interior/p"
+diff -qr "$TMPDIR/pristine/p" "$TMPDIR/interior/p"
+cd /workspace/q1463/moonwillow-shell
+if [[ ${1:-} == --preflight ]];then exec node "$dest/runner.mjs" moonwillow-A2 --preflight;fi
+r=0
+node "$dest/runner.mjs" moonwillow-A2 >"$dest/log" 2>&1 || r=$?
+tail -c 650 "$dest/log"
+cd "$TMPDIR"
+if [[ -e "$dest/raw/report.json" ]];then
+ tar --format=posix --pax-option=delete=atime,delete=ctime -C interior -cf output.tar p
+ sha256sum output.tar >"$dest/tar.sha256"
+ zstd -q -9 --patch-from=closed.tar output.tar -o "$dest/profile.delta.zst"
+ (cd "$dest";sha256sum profile.delta.zst >delta.sha256)
+ node /workspace/q1475/audit/closed.mjs "$TMPDIR/pristine/p" "$TMPDIR/interior/p" "$dest/audit.json" || exit 2
+fi
+exit $r

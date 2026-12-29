@@ -1,0 +1,519 @@
+{
+  "schema": "mythwrought.greenhouse.q1463.fresh-exterior-only.v1",
+  "head": "50db024add3aa49f65a4ae6c3578d0b962979f4d",
+  "scope": {
+    "site": "civ:surface-v1:22403:373:10",
+    "seed": 22403,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+    "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+    "origin": [
+      286780,
+      13,
+      7946
+    ],
+    "turns": 0
+  },
+  "ownerPin": "604f8bf5faaba06201af2d0ee9e35749d421dbf8b6fb15f2a25eb10ed08d1cf4",
+  "ownerBasis": {
+    "transcriptionSha256": "604f8bf5faaba06201af2d0ee9e35749d421dbf8b6fb15f2a25eb10ed08d1cf4",
+    "recordSha256": "d4a5c38ffc4ae4b25c2d7f935c6b02eda8933b421f7a202e8ddf638cb5a5f21d",
+    "reviewedBy": "Root",
+    "reported": {
+      "selfOnly": true,
+      "foreign": 0
+    },
+    "localSnapshotChecked": false
+  },
+  "serviceSha256": "adf49df302ae8dab9706217f02910e21b5332daf4c16650fccb48cccc914c9b1",
+  "serviceVerificationSha256": "6b69cb6fa7a01877b96136981e362b80db7bedd89fa23001340fe38b7a8a87e7",
+  "heldEvidence": {
+    "serviceSha256": "adf49df302ae8dab9706217f02910e21b5332daf4c16650fccb48cccc914c9b1",
+    "closedAuditSha256": "9c35e0060bb882840f39a9f8c20ad8fb869fc74091e418ef817b5ff338b4d6ab",
+    "closedWorkdaySha256": "217cbfce2231133a0d83c4a9cd8b9fab3d9c0089e030dd79bae575cc4685965e",
+    "serviceVerificationSha256": "6b69cb6fa7a01877b96136981e362b80db7bedd89fa23001340fe38b7a8a87e7",
+    "auditRunnerSha256": "15a412cbce83c9219f692bc6906f99ca659c882292c5c826b16d987b053d3137",
+    "archiveSha256": "79e629c848fc83f75666c8e8a90b2964f18163c9a3ffbf2cb952741a69572770",
+    "originalFailure": "Error: Interior witness hold, initial service retained\n    at file:///workspace/q1463/moonwillow-shell/seed-job-v4.mjs:748:35",
+    "originalInteriorRefusal": "AssertionError [ERR_ASSERTION]: Stock camera selection excludes 17924,500\n    at Module.captureColdInterior (file:///workspace/q1463/interior/full.mjs:286:4)\n    at async file:///workspace/q1463/moonwillow-shell/seed-job-v4.mjs:737:3",
+    "originalVerified": false,
+    "stockClosedCustodyPass": true,
+    "visitAuditSha256": "5a8ebcfe983cc9c318d2c7cef900e7cc0972254fc40d66580269569e7c40f062",
+    "historySha256": "6983c19f0e164b41c19179398b4e6400ed489acadadec589e7f4428d383b6aa0",
+    "coldClosedMs": 1798543270448,
+    "workdaySha256": "a288dfa60606a8a8b58621d70b51bb6061570f57c6bcad7be8df5f37454a66b9",
+    "ledgerSha256": "a8e01c1674f1790681c6c10ab0f08f656dd2f2467912af359da1d1a1a0ea389c",
+    "coldRecoverySha256": "f0e11a3178b9e0c7840f2ab6feeb6bb88a6780b266517e0852115b99705a46d7",
+    "refusedInteriorSha256": "927c93c649c212dc070f437f3334e95378d518e76e4fe1b42b3451c9a6657839",
+    "movement": {
+      "saved": {
+        "shift": 1,
+        "waypoint": 0,
+        "wait": 0,
+        "position": [
+          286816.50000000006,
+          14,
+          7960.400071302569
+        ],
+        "completedCycles": 1
+      },
+      "firstGrounded": {
+        "id": "civ:surface-v1:22403:373:10:enchanted-forest-moonwillow:seed-sorter",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-seed-store",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-hab-2",
+          "position": [
+            286816.50000000006,
+            14,
+            7960.461404635902
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "firstGoal": [
+        286816.5,
+        14,
+        7960.5
+      ],
+      "nextGoal": [
+        286816.5,
+        14,
+        7961.5
+      ],
+      "stepSeconds": 0.03333333333333333,
+      "speed": 2.3,
+      "command": {
+        "direction": [
+          -5.29194856443081e-11,
+          1
+        ],
+        "mode": "walk",
+        "pace": 0.8
+      },
+      "exactPositionFromOneStep": [
+        286816.50000000006,
+        14,
+        7960.461404635902
+      ],
+      "deltaZ": 0.06133333333309565,
+      "sameWorkerId": true,
+      "restoredHandoff": {
+        "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+        "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+        "point": [
+          286817,
+          14,
+          7959
+        ],
+        "cycle": 1
+      },
+      "observedStationary": false,
+      "measuredTickCount": null
+    },
+    "stationaryGatePass": false,
+    "coldImagePass": false,
+    "independentReviewPending": true,
+    "writerHold": true,
+    "approved": false,
+    "credit": false
+  },
+  "writerHold": true,
+  "coldImagePass": false,
+  "stationaryGatePass": false,
+  "manifestPin": "bee12ea5b2cae2e13719ab0c769c2e819e0a4e58898fd038991681ce6af799ec",
+  "queueRevision": 1463,
+  "expected": [
+    "a1669a7d66441955becf2d2380fa03a049d8e3dc5fcc56a0ed745b99e49e9619",
+    "6bb782730e1538167bafcc1bb12eb4c11f56eb1c4425d9ad50827a70fa378eef"
+  ],
+  "pairSha256": "b13e52be21502db42c117ff8c9f0803e866772dc87e91f66efbb4a650239edba",
+  "nativeSha256": "0cd168a266bf868e7f0a210a28e6b7ab5d3798c5810598c37bf7b22289de67fd",
+  "visualOnly": true,
+  "profileReuse": false,
+  "priorRoleReplayed": false,
+  "tradeInvoked": false,
+  "saveInvoked": false,
+  "offlineRecoveryVerified": false,
+  "admitted": false,
+  "poolCredit": false,
+  "installed": true,
+  "imageReviewPending": true,
+  "semantic": {
+    "version": "20261224-v1562763",
+    "release": "20261229-alpha-armorer-desert4-temperate5-700",
+    "modulePins": 1203,
+    "assets": 2164
+  },
+  "qualificationEnv": "1",
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779"
+  },
+  "errors": [],
+  "workdayWrites": [],
+  "success": false,
+  "runnerSha256": "cf47ba121bc33d4d7c33c44e06fbc11b8173d554d668e4208b3d38e8d84e66da",
+  "boundPlanSha256": "8a132bed57afbe7e9bd9c758f6a659763fdc509d4136cf97bce849f3ed753661",
+  "step": "Exact site mounted, no workday or trade",
+  "shellAttempts": [
+    {
+      "profileId": "mw-4p1uTm",
+      "shellRequests": 2161,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261229-alpha-armorer-desert4-temperate5-700",
+      "verified": 2162,
+      "elapsedMs": 5644
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:36423",
+    "profileAbsentMs": 1798543805892,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798543806641,
+        "requests": [
+          {
+            "requestId": "8092290DD737BA11F46DD60007446449",
+            "method": "GET",
+            "url": "http://127.0.0.1:36423/preboot",
+            "ms": 1798543806666
+          },
+          {
+            "requestId": "409FBE30CDA110A46997A10EE72D7286",
+            "method": "GET",
+            "url": "http://127.0.0.1:36423/?alpha-preview",
+            "ms": 1798543825753
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "8092290DD737BA11F46DD60007446449",
+            "url": "http://127.0.0.1:36423/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798543807322
+          },
+          {
+            "requestId": "409FBE30CDA110A46997A10EE72D7286",
+            "url": "http://127.0.0.1:36423/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798543825759
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:36423/preboot",
+            "ms": 1798543807328
+          },
+          {
+            "url": "http://127.0.0.1:36423/?alpha-preview",
+            "ms": 1798543825765
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:36423/preboot",
+            "ms": 1798543806649
+          },
+          {
+            "url": "http://127.0.0.1:36423/?alpha-preview",
+            "ms": 1798543825744
+          }
+        ],
+        "closedMs": 1798544038227,
+        "sessions": [
+          {
+            "name": "Session_13443017408890600",
+            "bytes": 15069,
+            "sha256": "515404d4f4e2cfbf154859e22c1b727b611bc0242ab012aa67904833d5237156",
+            "createdMs": 1798543808889.1094,
+            "modifiedMs": 1798543839032.9746,
+            "visits": [
+              "http://127.0.0.1:36423/preboot",
+              "http://127.0.0.1:36423/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "qualification": {
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:22403:373:10",
+    "seed": 22403,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "a1669a7d66441955becf2d2380fa03a049d8e3dc5fcc56a0ed745b99e49e9619",
+    "pavedStageSha256": "6bb782730e1538167bafcc1bb12eb4c11f56eb1c4425d9ad50827a70fa378eef"
+  },
+  "before": {
+    "owners": {
+      "receipt": {
+        "placementSha256": "a1669a7d66441955becf2d2380fa03a049d8e3dc5fcc56a0ed745b99e49e9619",
+        "pavedStageSha256": "6bb782730e1538167bafcc1bb12eb4c11f56eb1c4425d9ad50827a70fa378eef",
+        "plots": [
+          {
+            "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+            "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+            "origin": [
+              286780,
+              13,
+              7946
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "road": [
+        71,
+        71,
+        71
+      ],
+      "fixtures": [
+        {
+          "at": [
+            286816,
+            14,
+            7958
+          ],
+          "asset": "pack4:058",
+          "expected": 171,
+          "live": false,
+          "id": 171
+        },
+        {
+          "at": [
+            286826,
+            14,
+            7974
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            286816,
+            14,
+            7996
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            286826,
+            14,
+            7978
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            286816,
+            14,
+            8019
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            286826,
+            14,
+            8000
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            286790,
+            14,
+            7958
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            286812,
+            14,
+            7970
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            286793,
+            14,
+            7992
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            286812,
+            14,
+            7982
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            286787,
+            14,
+            8019
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            286812,
+            14,
+            8006
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            286830,
+            14,
+            7980
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            286852,
+            14,
+            7968
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        },
+        {
+          "at": [
+            286830,
+            14,
+            8011
+          ],
+          "asset": "pack4:059",
+          "expected": 172,
+          "live": false,
+          "id": 172
+        },
+        {
+          "at": [
+            286853,
+            14,
+            7998
+          ],
+          "asset": "pack4:057",
+          "expected": 170,
+          "live": false,
+          "id": 170
+        }
+      ],
+      "banks": {
+        "base": "aecb9933c5d9ed60b7f491c23a76d296968a3fb437af3d52e2f0f3e99fb527ac",
+        "profile": "b7f50c5cff5edbee300f66bb9957609cec7a197c5e6e3896400837351dd4d04e",
+        "pack2": "fe716ae19c152ec57ed6dab599451931ac25efeff456e1f6d6a2543a4b7a7542",
+        "manual14": "e4e4e3b4fe1840ea2a5633568adf74a3acb2d7abe2e07eb3950602e2d8e9ee08",
+        "pack5": "1c551cdae15468efc477fe4e8e02fd79ad7d0e4a5e4340baf4bfda0165654cbf",
+        "pack3": "fd863ce47e08bbabd6449b971c3a035d9d735da693af02714c1cea2660de6e07",
+        "constructionFence": "f788554342aca065d768169bdb1cb3108a91da4e082a9d5d0df01249a10bc84e"
+      }
+    },
+    "ledger": "a8e01c1674f1790681c6c10ab0f08f656dd2f2467912af359da1d1a1a0ea389c",
+    "workday": null
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: No sustained stock segment 4 frame\n    at capture (file:///workspace/q1463/moonwillow-shell/held-visual-A2.mjs:336:4)\n    at async file:///workspace/q1463/moonwillow-shell/held-visual-A2.mjs:720:13",
+  "diagnostic": {
+    "help": false,
+    "screen": [
+      960,
+      540,
+      624,
+      351
+    ],
+    "pose": {
+      "x": 286828.5,
+      "z": 8028.5,
+      "feet": 13.000996249999998,
+      "yaw": -2.6728945824799144,
+      "seed": 22403,
+      "creative": false,
+      "onGround": true
+    },
+    "status": {
+      "active": false,
+      "failure": null
+    },
+    "mob": {
+      "enabled": true,
+      "species": 40,
+      "counts": {
+        "total": 1,
+        "awake": 0
+      },
+      "health": 100,
+      "readonly": false,
+      "damaged": false,
+      "companions": 0,
+      "mounted": false,
+      "creativeSpawned": 0,
+      "gpuSafe": true,
+      "elapsed": 3.1116999999999995
+    },
+    "faults": []
+  },
+  "diagnosticError": "page.screenshot: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n",
+  "originClosed": "ECONNREFUSED"
+}

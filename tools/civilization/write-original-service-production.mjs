@@ -28,7 +28,7 @@ const approvedForestFiberBarnRows=new WeakSet();
 const winterbrookHoarhollowId='r3a:mining-workshop:snow:small:2',approvedWinterbrookHoarhollowRows=new WeakSet();
 const pinewickGlazesteadId='r3a:carpenter:snow:small:1',approvedPinewickGlazesteadRows=new WeakSet();
 const glimmerrootId='r1:farm-barn:enchanted-forest:large:002',approvedGlimmerrootRows=new WeakSet();
-const reviewedSeedSortingIds=new Set(['r1:greenhouse:desert:large:003','r1:greenhouse:temperate:large:004','r1:greenhouse:mountain:large:003']);
+const reviewedSeedSortingIds=new Set(['r1:greenhouse:enchanted-forest:large:003','r1:greenhouse:desert:large:003','r1:greenhouse:temperate:large:004','r1:greenhouse:mountain:large:003']);
 const approvedSeedSortingRows=new WeakSet();
 const mosswhorlId='r1:farm-barn:enchanted-forest:medium:002',approvedMosswhorlRows=new WeakSet();
 const forestLumberyardId='r3:lumberyard:enchanted-forest:small:1';

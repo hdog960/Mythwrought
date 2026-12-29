@@ -1,0 +1,791 @@
+// q1463 fresh registered seed sorting only. GO is a local transcription of Root's user message.
+import {assertPrestigeQualificationLaunch,armPrestigeQualification,verifyPrestigeQualification} from './tests/helpers/civ-reviewed-offline-stage.mjs';
+import {installPrestigeShell} from './tests/helpers/civ-prestige-install.mjs';
+import {checkColdCustody,readDocumentHistory,retireSavedTab} from './tests/helpers/civ-prestige-cold-custody-observed.mjs';
+import {ordinaryTheaterBrowserDependency} from './tools/civilization/ordinary-theater-browser-dependency.mjs';
+import {resolveOriginalManual14Construction} from './src/civilization/manual14-expanded-world.mjs';
+import {saveFingerprint} from './src/persistence.mjs';
+import {trackShopPlayer} from './tools/civilization/shop-survival.mjs';
+import {checkCustomer} from './tools/civilization/bakery-duty-watch.mjs';
+import {coldLimit,routeOwners} from './tools/civilization/workday-observer.mjs';
+import {visualFrameHandoff} from './tests/helpers/civ-prestige-visual-handoff.mjs';
+import {V8_STORAGE_PREFIX} from './src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { createServer } from 'node:http';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { resolve, extname } from 'node:path';
+import { createRequire } from 'node:module';
+import { MANUAL_FIVE_PACK_CATALOG } from './src/builder-assets/manual-five-pack.mjs';
+import { BLOCK } from './src/voxel.mjs';
+import { buildStageCacheManifest } from './scripts/ci/build-stage-cache-manifest.mjs';
+import { recoverScopedSettlementFixture } from './tests/helpers/civ-reviewed-offline-stage.mjs';
+import {
+  readOrdinaryPlacementReceipts,
+  readOrdinaryServiceLedger,
+} from './tests/helpers/civ-ordinary-service-ledger.mjs';
+import { openVillagePlacementStage, consecutiveVillageRoadStages } from './src/civilization/placement-stage.mjs';
+import { describeProceduralSettlement } from './src/civilization/settlement-identity.mjs';
+import { openOrdinaryDesertProduction } from './src/civilization/ordinary-desert-production.mjs';
+import { inspectSavedVillageStage } from './tools/civilization/village-plot-replay.mjs';
+import { inspectVillageWorkplaces } from './src/civilization/desert-village-workplaces.mjs';
+import { originalSeedSorting } from './src/civilization/original-seed-sorting.mjs';
+import {routePosition} from './src/civilization/workplace-citizen.mjs';
+import {sectionChunkRadius} from './src/depth.mjs';
+import {chunkCoord} from './src/voxel.mjs';
+import {execFileSync} from 'node:child_process';
+const [key,mode,...extra]=process.argv.slice(2),[label,leg]=key.split('-'),base='/workspace/q1463/',nativeDir=resolve(base,key),out=resolve(base,key+'-service'),
+  sha = (b) =>
+    createHash('sha256')
+      .update(typeof b === 'string' || Buffer.isBuffer(b) ? b : JSON.stringify(b))
+      .digest('hex'),
+  j = async (p) => JSON.parse(await readFile(p));
+
+const eq=assert.deepEqual;
+assertPrestigeQualificationLaunch();
+const head='50db024add3aa49f65a4ae6c3578d0b962979f4d';
+assert(key==='moonwillow-B'&&(!mode||mode==='--preflight')&&!extra.length);
+eq(process.cwd(),base+label+'-shell');
+eq(execFileSync('git',['-C','../../ag700','rev-parse','HEAD'],{encoding:'utf8'}).trim(),head);
+const seal=label==='sunglass'?'81c018baf0af9b46bae2b6dc200692650bc77ec47c1af8ca77ae9abbc1043609':'bee12ea5b2cae2e13719ab0c769c2e819e0a4e58898fd038991681ce6af799ec';
+const reservation=await readFile(base+'GO.json');
+eq(sha(reservation),'604f8bf5faaba06201af2d0ee9e35749d421dbf8b6fb15f2a25eb10ed08d1cf4');
+const auth=JSON.parse(reservation),entryPin=auth.reservations.find(r=>r.key===key);
+eq([auth.head,auth.revision,auth.officialCount,auth.localCurrentSnapshot,entryPin.leg,entryPin.fresh,entryPin.ownerReviewReportedByRoot],[head,1463,700,false,leg,true,{selfOnly:true,foreign:0}]);
+for(const [k,v]of Object.entries(entryPin.members))eq(sha(await readFile(nativeDir+'/'+k)),v,k);
+const {seed,site}=entryPin.scope,originPin=entryPin.plot.origin,cols=entryPin.unionXZ;
+const geoBytes=await readFile(nativeDir+'/geometry.json'),g=JSON.parse(geoBytes),col=await j(nativeDir+'/columns.json');
+eq([g.geometrySha256,sha(geoBytes),col.fullDistinctXZ,g.extraPavers,g.geometry.road.length],[entryPin.geometrySha256,entryPin.geometryFileSha256,cols,0,entryPin.exclusionListSize]);
+const all=new Set(g.geometry.road.map(([x,,z])=>x+','+z));const [ox,,oz]=originPin;
+for(let x=ox;x<ox+g.geometry.dimensions[0];x++)for(let z=oz;z<oz+g.geometry.dimensions[2];z++)all.add(x+','+z);
+eq(new Set(col.fullXZ.map(t=>t.join())),all);eq(all.size,cols);
+const routeBytes=JSON.stringify(g.access,null,2)+'\n',a=g.access;
+const replay={...a,worker:{...a.worker,station:a.worker.serviceStation,routeSha256:sha(a.worker.route),waypoints:a.worker.route.length}};
+for (const walk of [a.road.walk,a.publicApproach.paved,a.customer])assert(walk.forward.ok&&walk.reverse.ok);
+assert(a.worker.outward.ok&&a.worker.returning.ok&&a.customer.disjointWorkerLane&&a.observer.terminalProtected&&a.observer.rays.every(v=>v.unobstructed));
+eq([a.landmarkCheck.protectedCells,a.landmarkCheck.protectedColumns],[[],[]]);
+const approved={...g.geometry,nativeRoad:entryPin.nativePavers.map(p=>p.at),nativeReportSha256:entryPin.nativeSha256,placementContractSha256:entryPin.placementContractSha256,cameraPlanSha256:entryPin.cameraSha256,pairSha256:entryPin.pairSha256};
+eq([approved.owner,approved.version],[entryPin.owner,entryPin.version]);
+const source={source:approved.owner,version:approved.version,contract:approved.placementContractSha256};
+const role=originalSeedSorting.find(r=>r.canonicalId===source.source&&r.sourceVersion===source.version);
+eq(role,await j(nativeDir+'/role.json'));
+eq([role.turns,sha(role),sha(await j(nativeDir+'/contract.json'))],[0,replay.roleSha256,source.contract]);
+const cameraBytes=await readFile(resolve(nativeDir,'camera.json')),observer=JSON.parse(cameraBytes).observer;
+eq(sha(cameraBytes),approved.cameraPlanSha256);
+eq(sha(await readFile(nativeDir+'/original-source.json')),source.version);
+eq(approved.placementContractSha256,source.contract);
+const raw = await readFile(nativeDir + '/pair.json'),
+  summary = await j(nativeDir + '/summary.json'),
+  pair = JSON.parse(raw),
+  { scope, placement, paving } = pair,
+  final = openVillagePlacementStage(paving, scope).stage,
+  plot = final.plots[0];
+assert(summary.ok && sha(raw) === summary.pairSha256 && consecutiveVillageRoadStages(placement, paving, scope));
+assert.deepEqual([plot.canonicalId, plot.sourceVersion, plot.turns], [source.source, source.version, 0]);
+
+eq(scope,{site,seed,generator:'mythwrought-world-ascension-v120'});
+eq(sha(raw),approved.pairSha256);eq(plot.origin,originPin);
+const expected=[sha(placement),sha(paving)];
+eq(expected,[summary.placementSha256,summary.pavingSha256]);
+eq([approved.owner,approved.version,approved.seed,approved.site,approved.origin,approved.turns,approved.placementSha256,approved.pavingSha256],
+  [source.source,source.version,scope.seed,scope.site,plot.origin,0,...expected]);
+eq(final.road.map(r=>[...r.at,r.state.id]),approved.nativeRoad.map(at=>[...at,71]));
+const nativeBytes=await readFile(resolve(nativeDir,'native.json')),native=JSON.parse(nativeBytes);
+assert.equal(sha(nativeBytes),approved.nativeReportSha256);
+eq([native.seed,native.generator,native.site.id,native.results[0].accepted.origin,native.saveUnchanged],[scope.seed,scope.generator,scope.site,plot.origin,true]);
+const manifest = await readFile('nonblock-stage-assets.json'),
+  { assets } = JSON.parse(manifest);
+assert.equal(sha(manifest), seal);
+assert.deepEqual(await buildStageCacheManifest(process.cwd()), JSON.parse(manifest));
+import {assertSealedStageShell} from './scripts/ci/build-stage-cache-manifest.mjs';
+import {readFileSync} from 'node:fs';
+const semantic=assertSealedStageShell(JSON.parse(manifest),f=>readFileSync(f==='./'?'index.html':f));
+eq([semantic.release,semantic.assets,semantic.modulePins],['20261229-alpha-armorer-desert4-temperate5-700',2164,1203]);
+const stock = await openOrdinaryDesertProduction({
+    assets: new URL('http://localhost/'),
+    fetcher: async (p) => new Response(await readFile('assets/civilization/' + new URL(p).pathname.slice(1))),
+  }),
+  entry = stock.catalog.get(source.source);
+assert(
+  entry.sourceVersion === source.version &&
+    entry.settlements.includes('town') &&
+    sha(entry.placement) === source.contract,
+);
+const bp = await stock.catalog.loadBlueprint(source.source, { settlement: 'town', version: source.version }),
+  workers = await inspectSavedVillageStage(paving, (w) => inspectVillageWorkplaces(w, [plot], [role]), {
+    allowCompactPack1: true, resolveManual14Source:s=>resolveOriginalManual14Construction(stock.catalog,s),
+  });
+assert.equal(workers.length, 1);
+assert.deepEqual(workers[0].contract, role);
+assert.equal(role.occupation, 'seed-sorter');
+assert.equal(role.appearance, 'aw:seed-trader');
+assert.equal(role.settlement, 'town');
+assert.equal(role.publicShift, 0);
+assert.equal(role.stockPolicyRevision, undefined);
+assert.equal(role.placementContractSha256,source.contract);
+assert.deepEqual(role.routeOffset.map(p=>p.map((v,i)=>v+plot.origin[i])),workers[0].route);
+assert.deepEqual(role.publicCell.map((v,i)=>v+plot.origin[i]),workers[0].publicCell);
+assert.equal(bp.id, source.source);
+assert.equal(sha(bp), source.version);
+assert.equal(final.plots.length, 1);
+assert(final.road.length > 0);
+const fixtures = bp.placements
+  .filter((p) => p.role === 'furnishing')
+  .map(({ asset, at, purpose, label }) => {
+    const live = asset.startsWith('live:');
+    const variants = MANUAL_FIVE_PACK_CATALOG.filter((r) => r.symbol === asset);
+    if (!live) assert.equal(variants.length, 1, 'Ambiguous or unknown fixture ' + asset);
+    const expected = live ? BLOCK[asset.slice(5).toUpperCase()] : variants[0].numericId;
+    assert(Number.isSafeInteger(expected), asset);
+    return { at: at.map((v, i) => v + plot.origin[i]), asset, purpose: purpose ?? label, expected, live };
+  });
+assert(fixtures.length, 'No furnishing in the original source');
+assert.equal(fixtures.length,role.fixtures.length);
+for(const f of fixtures){
+  const match = role.fixtures.find(t => t.at.every((v,i)=>v+plot.origin[i]===f.at[i]));
+  assert(match);
+  assert.equal(match.block ?? match.numericId,f.expected);
+  if(!f.live) {
+    assert.equal(match.asset,f.asset);
+    f.orientation=match.orientation;
+  }
+}
+const route=workers[0].route;
+const station=route.at(-1);
+const adjacentStations=[170,171,172].map(n=>{
+  const hits=[];
+  for(const f of fixtures.filter(f=>f.expected===n)){
+    route.forEach((p,i)=>{
+      const cell=p.map(Math.floor);
+      if(cell[1]===f.at[1]&&Math.abs(cell[0]-f.at[0])+Math.abs(cell[2]-f.at[2])===1)hits.push({at:f.at,index:i});
+    });
+  }
+  assert(hits.length,'No adjacent station for '+n);
+  return {numericId:n,hits};
+});
+assert.equal(role.publicService,'seed-sorting');
+assert.deepEqual(new Set(role.seedStations.map(({fixture})=>role.fixtures[fixture].numericId)),new Set([170,171,172]));
+for(const stop of role.seedStations){
+  const original=role.fixtures[stop.fixture];
+  const at=original.at.map((v,i)=>v+plot.origin[i]);
+  assert(adjacentStations.find(x=>x.numericId===original.numericId).hits.some(h=>
+    h.index===stop.waypoint&&h.at.join()===at.join()));
+  const deco=fixtures.find(f=>f.at.join()===at.join());
+  assert.equal(deco.purpose,stop.label);
+}
+const point = role.publicCell.map((x, i) => x + plot.origin[i]),
+  workerId = scope.site + ':' + role.key + ':seed-sorter',
+  savedKey = 'mythwrought-civ-' + scope.site + ':' + role.key + '-workday-v1:' + scope.seed,
+  placementSha256 = sha(placement),
+  pavingSha256 = sha(paving),
+  name = describeProceduralSettlement({ id: scope.site, classification: 'town', biome: bp.biome }).name;
+
+const job=role.occupation,plan={course:route},keys=routeOwners(route,role.appearance);
+eq([replay.plot,replay.scope,replay.worker.id,replay.worker.routeSha256,replay.worker.station,replay.worker.waypoints],[plot,scope,workerId,sha(route),station,route.length]);
+eq([observer.worker,observer.station,observer.publicCell,observer.sweptOwners,observer.counterClear,observer.counterGrounded,observer.counterDry],[workerId,station,point,keys,true,true,true]);
+eq(g.access.worker.route,route);
+const radius=sectionChunkRadius(0,0),maxDelta=Math.max(...route.flatMap(t=>[0,2].map(i=>Math.abs(chunkCoord(t[i])-chunkCoord(point[i])))));
+assert(maxDelta<=radius);
+{
+ const h=replay.observer;
+ eq([h.kind,h.maxDelta,h.terminalProtected,h.missing,h.risks,h.continueUnloaded,h.sweptOwners,h.stockResidentKeys],
+  ['grounded-stock-seed-handoff',maxDelta,true,[],[],false,keys,keys.map(o=>o.key)]);
+ assert(!observer.ok&&observer.reason==='no-grounded-resident-aside');
+}
+const {chromium,executablePath,identity}=ordinaryTheaterBrowserDependency();
+const report = {
+    scope,
+    plot,
+    name,
+    biome: bp.biome,
+    classification: 'town',
+    placementSha256,
+    pavingSha256,
+    sourceContractSha256: source.contract,
+    runnerSha256: sha(await readFile(new URL(import.meta.url))),
+    browserDependency:identity,
+    node: process.version,
+    screenshots: {},
+    nativeReportSha256: sha(await readFile(nativeDir + '/native.json')),
+    nativeSummarySha256: sha(await readFile(nativeDir + '/summary.json')),
+    source: source.source,
+    sourceVersion: source.version,
+    pairSha256: sha(raw),
+    manifestSha256: seal,
+    nativeWorkers: workers,
+    adjacentStations,
+    role,
+    steps: [],
+    errors: [],
+    candidateOnly: true,
+    jobReady: false,
+    poolCredit: false,
+    pendingIndependentReview: true,
+    installed: false,
+    admitted: false,
+  },
+  start = performance.now();
+Object.assign(report,{schema:'mythwrought.lane08.q1463.seed-sorting.v1',head,rootGoTranscriptionSha256:sha(reservation),
+ semantic,queue:1463,label,leg,key,ownerReviewBy:'Root',localCurrentSnapshot:false,packetSha256:entryPin.packetSha256,columnsFileSha256:entryPin.columnsFileSha256,routeProofSha256:g.accessSha256,geometryFileSha256:sha(geoBytes),geometrySha256:g.geometrySha256,columns:cols,expected,workerId,job,browser:identity,roleSha256:sha(role),cameraSha256:sha(cameraBytes),
+ publicVisit:{point,station,radius,maxDelta,routeSha256:sha(route),owners:keys,observer:replay.observer.kind??'stock-public-cell',shopAside:observer.ok},
+ qualificationEnv:process.env.MW_PRESTIGE_QUALIFICATION,healthChecks:[],boots:[],bootTiming:[],prestigeQualification:[],views:[],trades:[],verified:false,installedFunctional:false,requiresIndependentReview:true,exteriorIncluded:false});
+if(mode){console.log(JSON.stringify({preflight:true,head,scope,plot,name,expected,workerId,point,station,fixtures:fixtures.length,waypoints:route.length,maxDelta,radius,browser:identity,manifest:seal,runner:report.runnerSha256}));process.exit(0);}
+await mkdir(out);
+await writeFile(resolve(out,'private-manifest.json'),manifest,{flag:'wx'});
+const dir = (n) => resolve(out, n),
+  
+  note = async (m) => {
+    report.steps.push({ phase: m, elapsedMs: Math.round(performance.now() - start) });
+    console.log(m);
+    await writeFile(dir('progress.json'), JSON.stringify(report, null, 2));
+  };
+const mime = {
+  '.mjs': 'text/javascript',
+  '.js': 'text/javascript',
+  '.html': 'text/html',
+  '.json': 'application/json',
+  '.png': 'image/png',
+  '.css': 'text/css',
+  '.svg': 'image/svg+xml',
+  '.webmanifest': 'application/manifest+json',
+  '.gz': 'application/gzip',
+};
+const server = createServer(async (req, res) => {
+  try {
+    const p = new URL(req.url, 'http://localhost').pathname;
+    // Allow the browser request observer to run before this empty landing page commits.
+    if (p === '/preboot') await new Promise(resolve => setTimeout(resolve, 650));
+    if (p === '/preboot')
+      return res.writeHead(200, { 'content-type': 'text/html','cache-control':'no-store' }).end('<title>Exact private seed-sorting visit</title>');
+    const k = '.' + p;
+    if (!Object.hasOwn(assets, k)) throw Error('unsealed');
+    const body = await readFile(p === '/' ? 'index.html' : k);
+    assert.equal(sha(body), assets[k]);
+    res
+      .writeHead(200, {
+        'content-type': mime[extname(p)] ?? (p === '/' ? 'text/html' : 'application/octet-stream'),
+        'cache-control': 'no-store',
+      })
+      .end(body);
+  } catch {
+    res.writeHead(404).end();
+  }
+});
+await new Promise((ok, no) => server.once('error', no).listen(0, '127.0.0.1', ok));
+const origin = 'http://127.0.0.1:' + server.address().port,
+  stop = () =>
+    new Promise((ok) => {
+      server.close(ok);
+      server.closeAllConnections();
+    });
+
+let context,page,profile,custody,player,phase,ledger,stopped=false;
+const wait=(fn,arg,timeout=45000)=>page.waitForFunction(fn,arg,{timeout,polling:100}).then(h=>h.jsonValue());
+const small={width:320,height:180},large={width:932,height:520},citizenId=workerId;
+const persist=(key,bytes)=>writeFile(dir(key+'.json'),bytes,{flag:'wx'});
+const capture=async file=>report.screenshots[file]=sha(await page.screenshot({path:dir(file)}));
+const aim=target=>page.evaluate(p=>window.__mythwroughtTest.aimAtStagedPoint(...p),target);
+const workerNow=()=>page.evaluate(([job,site])=>window.__mythwroughtTest.ordinaryVillageWorkday(job,site),[job,scope.site]);
+async function launch(label,fresh){
+ assertPrestigeQualificationLaunch();
+ if(label==='warm')({profile,custody}=fresh);
+ context=await chromium.launchPersistentContext(profile,{executablePath,headless:true,
+  args:process.env.CHROMIUM_ARGS?.split(' ')??['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-crash-reporter'],
+  viewport:label==='warm'?{width:628,height:354}:small,isMobile:true,hasTouch:true});
+ page=context.pages()[0]??await context.newPage();
+ page.setDefaultTimeout(60000);
+ page.on('pageerror',e=>report.errors.push(e.message));
+ page.on('crash',()=>report.errors.push('renderer crashed'));
+ phase=label;
+ assert(await armPrestigeQualification(page,origin,scope,expected));
+ await custody.begin(page,label);
+ if(label==='cold')await page.addInitScript(key=>{globalThis.initialSeedWorkday=localStorage.getItem(key);},V8_STORAGE_PREFIX+savedKey);
+ return page;
+}
+async function guard(tag){
+ await checkCustomer(player,scope.seed,tag);
+ const data=await player.evaluate((handle,site)=>{
+   const t=window.__mythwroughtTest,p=t.m5ObservedPose(),q=t.prestigeQualificationEcologyStatus(),s=handle.read();
+   return {...s,coldHealth:handle.coldHealth(),mob:t.mobStatus(),continuity:globalThis.seedHealthMonitor?.read(),pose:p,online:navigator.onLine,qualified:q.active&&!q.naturalBirthAllowed&&q.site===site,lease:t.ordinarySettlementStatus().saveLease,faults:t.gpuUploadFaults()};
+ },scope.site);
+ report.healthChecks.push({phase,tag,...data});
+ const mob=data.mob;
+ assert(data.coldHealth==='ready'&&mob?.enabled===true&&mob.readonly===false&&mob.damaged===false&&mob.gpuSafe===true&&mob.health===100&&Number.isFinite(mob.elapsed)&&mob.elapsed>=0&&mob.elapsed===data.elapsed&&data.continuity?.samples>0&&!data.continuity.fault,JSON.stringify(data));
+ assert(!data.incident&&data.health===100&&!data.online&&data.qualified&&data.lease&&data.faults.length===0&&!data.pose.creative&&data.pose.seed===scope.seed,JSON.stringify(data));
+}
+async function boot(){
+ const cold=phase==='cold';await context.setOffline(true);
+ const cdp=await context.newCDPSession(page),offline={offline:true,latency:0,downloadThroughput:-1,uploadThroughput:-1};
+ await cdp.send('Network.enable');await cdp.send('Network.emulateNetworkConditions',offline);
+ custody.observeNavigation(origin+'/?alpha-preview');const start=performance.now(),until=start+coldLimit;
+ const response=await page.goto(origin+'/?alpha-preview',{waitUntil:'domcontentloaded'});
+ assert(response.fromServiceWorker()&&sha(await response.body())===assets['./']);
+ await cdp.send('Network.emulateNetworkConditions',offline);await cdp.send('Network.overrideNetworkState',offline);
+ await wait(s=>{const t=window.__mythwroughtTest,p=t?.fourBiomeProfile();return !navigator.onLine&&p?.seed===s.seed&&p.generator===s.generator&&t.ordinarySettlementStatus().saveLease;},scope,cold?Math.max(1,until-performance.now()):180000);
+ const readyMs=performance.now()-start;
+ if(cold){report.coldReadyMs=readyMs;assert(readyMs<coldLimit);}
+ report.boots.push({fromServiceWorker:true,offline:true,originStopped:cold,htmlSha256:sha(await response.body())});report.bootTiming.push({phase,readyMs});
+ const q=await verifyPrestigeQualification(page,scope,expected);assert(q);report.prestigeQualification.push({phase,...q});
+ player=await page.evaluateHandle(trackShopPlayer);
+ if(!cold){if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();}
+ else {if(!await page.locator('#closeHelp').isVisible())await page.locator('#menu').press('Enter');await page.locator('#closeHelp').waitFor({state:'visible',timeout:5000});}
+ report[cold?'initialColdHealth':'initialWarmHealth']=await checkCustomer(player,scope.seed,cold?'before-cold-counter':'before-warm-first-approach');
+ // Keep frame-by-frame authority and hardware checks even during the long stock duty.
+ await page.evaluate(()=>{
+   let samples=0,fault;
+   const inspect=()=>{
+     const m=window.__mythwroughtTest.mobStatus();samples++;
+     if(!(m?.enabled===true&&m.readonly===false&&m.damaged===false&&m.health===100&&m.gpuSafe===true&&Number.isFinite(m.elapsed)&&m.elapsed>=0&&!window.__mythwroughtTest.gpuUploadFaults().length))
+       fault??={at:performance.now(),status:m};
+   };
+   const tick=()=>{inspect();requestAnimationFrame(tick);};tick();
+   globalThis.seedHealthMonitor={read(){inspect();return {samples,fault};}};
+ });
+ await guard(phase+'-ready');
+
+ return until;
+}
+async function cacheEvidence(){
+ const keys=['./','./src/main.mjs','./src/civilization/original-seed-sorting.mjs','./src/civilization/desert-village-workplaces.mjs','./src/civilization/workplace-citizen.mjs','./src/civilization/prestige-qualification-ecology.mjs','./assets/civilization/ordinary-desert-production/services/'+plot.sourceVersion+'.json.gz'];
+ const cache=await page.evaluate(async keys=>{
+   const entries={};for(const key of keys){const v=await caches.match(new URL(key,location.origin+'/').href);if(!v?.ok)throw Error('Missing '+key);entries[key]=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await v.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');}
+   return {entries,controller:navigator.serviceWorker.controller.scriptURL,online:navigator.onLine};
+ },keys);
+ assert.equal(cache.controller,origin+'/sw-m5.js');assert(!cache.online);
+ for(const k of keys)assert.equal(cache.entries[k],assets[k]);
+ report[phase+'Cache']=cache;
+
+}
+async function owners() {
+  const receipt = await readOrdinaryPlacementReceipts(page, scope);
+  assert.deepEqual(receipt, { placementSha256, pavedStageSha256: pavingSha256, plots: final.plots });
+  const x = await page.evaluate(
+    async ({ seed, road, fixtures, options }) => {
+      const { readVillagePlacementSave } = await import('/src/civilization/placement-save-repair.mjs');
+      const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+      const t = window.__mythwroughtTest;
+      return {
+        banks: readVillagePlacementSave(mountainV8Storage(localStorage), seed, options),
+        road: road.map((at) => t.block(...at)),
+        fixtures: fixtures.map((f) => ({
+          ...f,
+          id: f.live ? t.block(...f.at) : t.manual14Block(...f.at)?.numericId,
+          ...(!f.live ? {facing:t.manual14Block(...f.at)?.orientation} : {}),
+        })),
+      };
+    },
+    { seed: scope.seed, road: final.road.map((r) => r.at), fixtures,
+      options: {includePack3: Object.hasOwn(final.staged,'pack3'),
+        includeConstructionFence: Object.hasOwn(final.staged,'constructionFence')} },
+  );
+  assert.deepEqual(
+    x.road,
+    final.road.map(() => 71),
+  );
+  const base = (b) => {
+    const v = JSON.parse(b);
+    return { ...v, edits: [...v.edits].sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]) };
+  };
+  assert.deepEqual(base(x.banks.base[0]), base(final.staged.base[0]));
+  eq(Object.keys(x.banks).sort(),Object.keys(final.staged).sort());
+  for (const k of Object.keys(final.staged).filter((x) => x !== 'base'))
+    assert.deepEqual(x.banks[k], final.staged[k], k);
+  for (const r of x.fixtures) {
+    assert.equal(r.id, r.expected, 'Fixture mismatch ' + JSON.stringify(r));
+    if (!r.live) assert.equal(r.facing,r.orientation);
+  }
+  return {
+    receipt,
+    road: x.road,
+    fixtures: x.fixtures,
+    banks: {
+      base: sha(base(x.banks.base[0])),
+      ...Object.fromEntries(
+        Object.entries(x.banks)
+          .filter(([k]) => k !== 'base')
+          .map(([k, v]) => [k, sha(v)]),
+      ),
+    },
+  };
+}
+async function seat(until) {
+  await page.setViewportSize({ width: 320, height: 180 });
+  await page.evaluate((at) => {
+    const t=window.__mythwroughtTest;
+    t.teleportCave(...at);
+    t.aimAt(at[0],at[1]-2,at[2]);
+  }, point);
+  return wait(([x, y, z]) => {
+    const t = window.__mythwroughtTest,
+      p = t.m5ObservedPose();
+    return (
+      t.flightInfo().resident &&
+      p.onGround &&
+      !p.creative &&
+      Math.hypot(p.x - x - 0.5, p.z - z - 0.5) < 0.12 &&
+      Math.abs(p.feet - y) < 0.08 &&
+      p
+    );
+  }, point, until?Math.max(1,until-performance.now()):90000);
+}
+const workday = () =>
+  page.evaluate(async (key) => {
+    const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    return mountainV8Storage(localStorage).getItem(key);
+  }, savedKey);
+async function worker(approach=false) {
+  return wait(
+    ({ site, id, intent, stops, point, approach, station }) => {
+      const t = window.__mythwroughtTest,
+        w = t?.ordinaryVillageWorkday('seed-sorter', site);
+      const monitor=globalThis.seedHealthMonitor.read(),pose=t.m5ObservedPose();
+      if(monitor.fault||!pose.onGround||pose.creative||Math.abs(pose.feet-point[1])>=.08||Math.hypot(pose.x-point[0]-.5,pose.z-point[2]-.5)>=.12)
+        throw Error('Visitor or health lost '+JSON.stringify({monitor,pose}));
+      if(w?.distant)throw Error('Unexpected unloaded worker on resident hosted route');
+      // Observe each change of duty and one position per second without advancing the simulation.
+      if (!window.nextProgress || performance.now()>window.nextProgress) {
+        window.nextProgress=performance.now()+12000;
+        window.workerProgress([Math.round(performance.now()),w?.id,w?.actor?.position,w?.intent,w?.completedCycles,t.ordinaryVillageAcceptance(site).tradeAvailable]);
+      }
+      if (w?.id === id) {
+        const trace = (window.seedWorkerObservations ??= []);
+        const closest=(window.seedWorkerStations ??= {});
+        const location=w.actor?.position ?? w.distant?.position;
+        if (location && (w.actor?.grounded || w.distant)) {
+          for (const stop of stops) {
+            const distance=Math.hypot(...location.map((x,i)=>x-stop.point[i]));
+            if (!closest[stop.waypoint] || closest[stop.waypoint].distance>distance) {
+              closest[stop.waypoint]={...stop,distance,elapsedMs:Math.round(performance.now()),
+                position:location.slice(),intent:w.intent,completedCycles:w.completedCycles,
+                mode:w.distant?'unloaded-route':'grounded-actor'};
+            }
+          }
+        }
+        const prior = trace.at(-1);
+        const elapsedMs = Math.round(performance.now());
+        if (
+          !prior ||
+          prior.intent !== w.intent ||
+          prior.completedCycles !== w.completedCycles ||
+          elapsedMs - prior.elapsedMs >= 1000
+        ) {
+          trace.push({
+            elapsedMs,
+            intent: w.intent,
+            completedCycles: w.completedCycles,
+            position: location?.slice(),
+            unloaded: Boolean(w.distant),
+            grounded: w.actor?.grounded,
+          });
+        }
+      }
+      if(approach){
+        return w?.id===id&&w.actor?.grounded&&w.completedCycles>=1&&
+          w.intent==='carry-sorted-seeds'&&Math.hypot(...w.actor.position.map((v,i)=>v-station[i]))<=6&&w;
+      }
+      return (
+        w?.id === id &&
+        w.actor?.grounded &&
+        w.intent === intent &&
+        w.completedCycles >= 1 &&
+        !t.ordinaryVillageAcceptance(site).tradeAvailable &&
+        t.ordinarySeedSorting(site)?.offer &&
+        w
+      );
+    },
+    { site: scope.site, id: workerId, approach, station, intent: role.intents.rest[role.publicShift], point,
+      stops:role.seedStations.map(stop=>({...stop,point:route[stop.waypoint]})) },
+    Math.max(420000, route.length * 5900),
+  );
+}
+async function snapshot(){
+  const snap=await page.evaluate(({site})=>{
+    const t=window.__mythwroughtTest;
+    return {
+      pose:t.m5ObservedPose(), acceptance:t.ordinaryVillageAcceptance(site),
+      duty:t.ordinarySeedSorting(site), worker:t.ordinaryVillageWorkday('seed-sorter',site),
+      confirmationVisible:Array.from(document.querySelectorAll('button')).some(b=>
+        b.textContent.trim()==='Confirm seed sorting' && !b.disabled && b.getClientRects().length>0),
+    };
+  },scope);
+  assert.deepEqual(snap.acceptance.citizens,[workerId]);
+  assert.equal(snap.acceptance.tradeAvailable,false);
+  return snap;
+}
+function checkWorkday(raw,handoff) {
+  const {payload,checksum}=JSON.parse(raw);
+  assert.equal(checksum,saveFingerprint(payload));
+  const saved=JSON.parse(payload);
+  assert.equal(saved.id,workerId);
+  assert.equal(saved.placement,placementSha256);
+  assert.deepEqual(saved.handoff,handoff);
+  assert(saved.movement.completedCycles>=handoff.cycle);
+  assert(routePosition(saved.movement,route[0],[route.slice(1),route.slice(0,-1).reverse()]));
+  return saved;
+}
+async function sampleActor(){
+ return page.evaluate(({site,job})=>{
+  const t=window.__mythwroughtTest,worker=t.ordinaryVillageWorkday(job,site);
+  const {tracked,visible,drawn,drawCalls,gpuBytes,glError,contextLost,renderedFrames}=t.mobAcceptanceSnapshot(worker?.actor?.id);
+  const {resident,bodyClear,active}=t.flightInfo(),pose=t.m5ObservedPose();
+  return {pose,resident,bodyClear,active,offline:!navigator.onLine,worker,
+    mob:{tracked:tracked&&{id:tracked.id,species:tracked.species.id,position:tracked.position,grounded:tracked.grounded},
+     visible,drawn,drawCalls,gpuBytes,glError,contextLost,renderedFrames},frame:t.civVisualWitnessFrame(),atMs:Date.now()};
+ },{site:scope.site,job});
+}
+let portraitPrior;
+const portraitTarget=station.map((v,i)=>i===1?v+1.20:v);
+async function portrait(file,wide){
+ const target=portraitTarget,prior=portraitPrior;
+ try{
+  await wait(prior=>window.__mythwroughtTest.civVisualWitnessFrame()?.frame>prior+9,prior,25000);
+  const before=await sampleActor(),pin=await capture(file),after=await sampleActor();
+  const around=[{at:point},{at:plan.course.at(-1).map(Math.floor)}];
+  const handoff=visualFrameHandoff(around,before.frame,{target,priorFrame:prior});
+  const good=s=>s.worker?.id===citizenId&&s.worker.restored===(phase==='cold')&&s.worker.actor?.grounded&&s.worker.actor.id===s.mob.tracked?.id&&s.mob.tracked.species===citizenId&&s.mob.tracked.grounded&&s.mob.visible&&s.mob.drawn>0&&s.mob.drawCalls>0&&!s.mob.glError&&!s.mob.contextLost&&s.pose.onGround&&!s.pose.creative&&s.resident&&s.bodyClear&&!s.active&&s.offline;
+  const tracked=!!(good(before)&&good(after)&&before.worker.actor.id===after.worker.actor.id&&handoff.ready);
+  report.views.push({file,sha256:pin,phase,wide,prior,target,around,before,after,handoff,tracked});
+  await guard('image-'+file);console.log('image',file,tracked,handoff.reason,JSON.stringify(after.worker?.actor?.position));
+  return tracked;
+ }finally{await page.evaluate(()=>window.__mythwroughtTest.stopCivVisualWitness());}
+}
+
+async function workerImage(file,wide=false){
+ const tracked=await portrait(file,wide);
+ if(!tracked)console.log('frame requires review',file);
+ return tracked;
+}
+
+
+async function guardPoint(tag) {
+ await guard(tag);
+ const p=report.healthChecks.at(-1).pose;
+ assert(p.onGround&&Math.abs(p.feet-point[1])<.08&&Math.hypot(p.x-point[0]-.5,p.z-point[2]-.5)<.12);
+}
+try{
+  await installPrestigeShell({origin,server,assets,report,launch});
+  assert.deepEqual(await page.evaluate(async()=>[localStorage.length,(await indexedDB.databases()).length]),[0,0]);
+  assert.ok(await recoverScopedSettlementFixture(page,{identity:scope,placement,paving,expected,name}));
+  await page.evaluate(async()=>{
+    const {RENDER_PREF}=await import('/src/render-budget.mjs');
+    const {mountainV8Storage}=await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    mountainV8Storage(localStorage).setItem(RENDER_PREF,'economy');
+  });
+  await boot();
+  report.preset=await page.locator('#renderPreset').inputValue();
+  assert.equal(report.preset,'economy');
+
+  await cacheEvidence();
+  report.warmOwners=await owners();
+  report.installed=true;
+  await note('Private installed shell, exact original fixtures, native road and stock worker activated');
+  ledger=await readOrdinaryServiceLedger(page,scope);
+  assert.deepEqual(JSON.parse(ledger).receipts.map(r=>r.request.source),['civ:placement','civ:road']);
+  report.ledgerBeforeSha256=sha(ledger);
+  report.seedStance = await seat();
+  await guardPoint('grounded-visitor');
+  await note('grounded player at the original visitor cell');
+  await page.exposeFunction('workerProgress', (data)=>console.log('worker',JSON.stringify(data)));
+  report.approach=await worker(true);
+  // Align to the authored end of the route while the worker is approaching.
+  await page.setViewportSize(large);
+  await aim(portraitTarget);
+  portraitPrior=await page.evaluate(()=>{const t=window.__mythwroughtTest;t.startCivVisualWitness();return Number(document.querySelector('#scene').dataset.renderedFrames);});
+  report.seedWorkday = await worker();
+  report.warmTrace = await page.evaluate(() => window.seedWorkerObservations);
+  report.visitorReturns=await page.evaluate(()=>window.visitorReturns??[]);eq(report.visitorReturns,[]);
+  report.closestStations = await page.evaluate(() => window.seedWorkerStations);
+  assert.equal(report.seedWorkday.restored, false);
+
+  assert(Math.hypot(...report.seedWorkday.actor.position.map((x,i)=>x-station[i]))<.19);
+  assert.equal(report.seedWorkday.placementRevision,1);
+  assert.equal(report.seedWorkday.registrationRevision,1);
+  const button=page.getByRole('button',{name:'Confirm seed sorting',exact:true});
+  await guardPoint('workday-complete');
+  for(const stop of role.seedStations)assert(report.closestStations[stop.waypoint]?.mode==='grounded-actor');
+  await button.waitFor({state:'visible',timeout:35000});
+  await workerImage('counter.png');
+  report.beforeHandoff=await snapshot();
+  assert(report.beforeHandoff.duty.offer && !report.beforeHandoff.duty.handoff);
+  assert.equal(report.beforeHandoff.worker.id,workerId);
+  assert.equal(report.beforeHandoff.confirmationVisible,true);
+  const offer=report.beforeHandoff.duty.offer;
+  assert.deepEqual([offer.canonicalId,offer.sourceVersion,offer.service,offer.point,offer.cycle,offer.label],
+    [source.source,source.version,'seed-sorting',point,report.seedWorkday.completedCycles,role.building]);
+  await page.evaluate(()=>{
+    const el=document.querySelector('#status');
+    const observer=new MutationObserver(()=>{
+      if (el.textContent.startsWith('You confirm the seed sorting with the worker at ')) {
+        window.observedSeedConfirmation=el.textContent;
+        observer.disconnect();
+      }
+    });
+    observer.observe(el,{childList:true,characterData:true,subtree:true});
+  });
+  await note('original seed sorter completed a full cycle and offered a visitor handoff');
+
+  await guardPoint('before-visitor-confirmation');
+  try { await button.press('Enter',{timeout:60000}); }
+  catch(e){if(!await page.evaluate(site=>Boolean(window.__mythwroughtTest.ordinarySeedSorting(site)?.handoff),scope.site))throw e;}
+  const confirmed = await wait(site=>window.__mythwroughtTest.ordinarySeedSorting(site)?.handoff,scope.site,30000);
+  report.handoff=confirmed;
+  report.confirmationMessage=await wait(()=>window.observedSeedConfirmation,null,6000);
+  assert.equal(report.confirmationMessage,'You confirm the seed sorting with the worker at '+role.building+'.');
+  assert.deepEqual(confirmed,{canonicalId:source.source,sourceVersion:source.version,point,cycle:report.seedWorkday.completedCycles});
+  await button.waitFor({state:'hidden',timeout:15000});
+
+  await guardPoint('after-visitor-confirmation');
+  await capture('confirmed.png');
+  await page.locator('#menu').press('Enter');await page.locator('#closeHelp').waitFor({state:'visible'});
+  report.afterHandoff=await snapshot();
+  assert.deepEqual(report.afterHandoff.duty.handoff,confirmed);
+  assert(!report.afterHandoff.duty.offer);
+  assert.equal(report.afterHandoff.confirmationVisible,false);
+  assert.equal(await readOrdinaryServiceLedger(page,scope),ledger);
+  await note('player confirmed the sorted seed handoff without inventory or commerce changes');
+
+  await persist('role-before-save',JSON.stringify(report,null,2));
+  await guardPoint('before-settings');
+  await page.setViewportSize(leg==='B'?{width:1440,height:900}:{width:1280,height:800});
+  if ((await page.locator('#advancedMenu').getAttribute('open')) === null)
+    await page.locator('#advancedMenu summary').first().tap();
+  await page.locator('#save').tap();
+  assert(
+    await wait(
+      () => document.querySelector('#status')?.textContent === 'World edits verified and saved',
+      null,
+      33000,
+    ),
+  );
+  report.saved = 'World edits verified and saved';
+  const warm = await workday();
+  assert(warm);
+  const stateAtSave=checkWorkday(warm,confirmed);
+  assert.equal(await readOrdinaryServiceLedger(page,scope),ledger);
+  report.savedMovement=stateAtSave.movement;
+  report.workdaySha256 = sha(warm);
+  report.ledgerSha256 = sha(ledger);
+  await capture('saved.png');
+  await writeFile(dir('ledger.json'), ledger);
+  await writeFile(dir('workday.json'), warm);
+  await note('normal Settings Save retained the exact seed sorter workday and visitor handoff');
+
+  report.settingsSave=report.saved;eq(await owners(),report.warmOwners);
+  await guard('settings-saved');await persist('saved-before-cold',JSON.stringify(report,null,2));
+  await retireSavedTab(page,origin);await context.close();context=null;
+  await custody.closed('warm');
+  await stop();stopped=true;
+  report.originClosed=await fetch(origin,{signal:AbortSignal.timeout(4000)}).then(()=>'still open',e=>e.cause?.code);
+  assert.equal(report.originClosed,'ECONNREFUSED');
+  await launch('cold');
+  const coldUntil=await boot();
+
+  const restored=await page.evaluate(()=>globalThis.initialSeedWorkday);
+  eq(restored,warm);checkWorkday(restored,confirmed);
+  const coldLedger=await readOrdinaryServiceLedger(page,scope);eq(coldLedger,ledger);
+  await persist('cold-workday',restored);await persist('cold-ledger',coldLedger);
+  report.coldStance=await seat(coldUntil);
+  await page.evaluate(({site,id})=>{
+    const tick=()=>{
+      const w=window.__mythwroughtTest?.ordinaryVillageWorkday('seed-sorter',site);
+      if(w?.id===id && w.actor?.grounded) {
+        document.getElementById('menu').click();
+      }else requestAnimationFrame(tick);
+    };
+    if(document.getElementById('help').hidden)throw Error('Help must be open before cold activation');
+    document.getElementById('closeHelp').click();requestAnimationFrame(tick);
+  },{site:scope.site,id:workerId});
+  const recovered = await wait(
+    ({ site, id }) => {
+      const w = window.__mythwroughtTest?.ordinaryVillageWorkday('seed-sorter', site);
+      return w?.id === id && w.actor?.grounded && w;
+    },
+    { site: scope.site, id: workerId },
+    Math.max(1,coldUntil-performance.now()),
+  );
+  assert.equal(recovered.restored, true);
+  assert(recovered.completedCycles>=confirmed.cycle);
+
+  report.coldWorkerMs=coldLimit-coldUntil+performance.now();assert(report.coldWorkerMs<coldLimit);
+  await page.locator('#closeHelp').waitFor({state:'visible',timeout:4000});
+  await guardPoint('cold-grounded-worker');
+  await note('Restored grounded seed sorter with origin stopped');
+  await persist('cold-recovery',JSON.stringify({worker:recovered,stance:report.coldStance,readyMs:report.coldReadyMs,workerMs:report.coldWorkerMs,origin:report.originClosed}));
+  const coldOwners=await owners();eq(coldOwners,report.warmOwners);
+  const coldSnapshot=await snapshot();
+  assert.deepEqual(coldSnapshot.duty.handoff,confirmed);
+  assert.equal(coldSnapshot.worker.id,workerId);
+  assert.equal(coldSnapshot.acceptance.phase,'reopened');
+  const gpu = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
+  assert.equal(gpu.glError, 0);
+  assert.equal(gpu.contextLost, false);
+  report.cold = {
+    originState: 'ECONNREFUSED',
+    worker: recovered,
+    snapshot:coldSnapshot,
+    handoff:coldSnapshot.duty.handoff,
+    owners: coldOwners,
+    exactLedger: true,
+    exactInitialWorkday: true,
+    workdaySha256: sha(restored),
+    ledgerSha256: sha(coldLedger),
+    sameWorker: recovered.id === workerId,
+    exactOwners: true,
+    offline: true,
+    glError: gpu.glError,
+    contextLost: gpu.contextLost,
+  };
+
+
+  await cacheEvidence();
+  await persist('functional-cold-before-image',JSON.stringify(report,null,2));
+  try{
+  const coldModule=await import('../interior/full.mjs');
+  report.interiorRunnerSha256=sha(await readFile(base+'interior/full.mjs'));
+  await coldModule.captureColdInterior({page,nativeDir,out,report,scope,plot,role,expected,restored,point,coldUntil,guardPoint});
+  }catch(err){report.interiorRefusal=String(err.stack??err);console.error(report.interiorRefusal)}
+  await guardPoint('cold-complete');
+  report.cold.finalHealth=report.healthChecks.at(-1);
+  eq(await readOrdinaryServiceLedger(page,scope),ledger);
+  await retireSavedTab(page,origin);await context.close();context=null;
+  await custody.closed('cold');
+  const audit={sessions:custody.data.launches[1].sessions,launcherSha256:custody.data.launcherSha256,documentHistory:await readDocumentHistory(profile,custody.data)};
+  checkColdCustody(custody.data,audit);
+  const auditBytes=JSON.stringify(audit,null,2)+'\n';await persist('visit-audit',auditBytes);
+  report.visitAuditSha256=sha(auditBytes);eq(report.errors,[]);
+  if(report.interiorRefusal)throw Error('Interior witness hold, initial service retained');
+  report.actorFramesTracked=['warm','cold'].every(label=>report.views.some(s=>s.phase===label&&s.tracked));
+  report.installedFunctional=true;report.verified=report.actorFramesTracked;
+  await note('Fresh Settings Save and stopped-origin cold profile verified. Independent role and exterior review pending');
+} catch (e) {
+  report.failure = e.stack ?? e.message;
+  try {
+    await page.screenshot({ path: dir('failure.png'), timeout: 4000 }).catch(() => {});
+    report.failureState = await page.evaluate(
+      (site) => ({
+        worker: window.__mythwroughtTest?.ordinaryVillageWorkday('seed-sorter', site),
+        warmTrace: window.seedWorkerObservations,
+        duty: window.__mythwroughtTest?.ordinarySeedSorting?.(site),
+        acceptance: window.__mythwroughtTest?.ordinaryVillageAcceptance(site),
+        pose: window.__mythwroughtTest?.m5ObservedPose(),
+        status: document.querySelector('#status')?.textContent,
+        dialogs: [...document.querySelectorAll('dialog.stock-commerce-dialog')].map((d) => ({
+          open: d.open,
+          text: d.textContent,
+        })),
+      }),
+      scope.site,
+    );
+  } catch {}
+  console.error(report.failure);
+} finally {
+  if (context) {
+    await context.close().catch(() => {});
+  }
+  if (!stopped) await stop().catch(() => {});
+  report.custody = custody?.data;
+  if(profile)await writeFile(dir('profile-path.txt'),profile+'\n');
+  report.wallSeconds = (performance.now() - start) / 1000;
+  await writeFile(dir('report.json'), JSON.stringify(report, null, 2));
+  if (!report.verified) process.exitCode = 1;
+}

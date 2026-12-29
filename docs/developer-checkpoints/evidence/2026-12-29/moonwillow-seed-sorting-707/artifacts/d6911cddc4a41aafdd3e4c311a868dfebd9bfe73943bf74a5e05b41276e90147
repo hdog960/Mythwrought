@@ -1,0 +1,422 @@
+{
+  "schema": "lane08.moonwillow.closed-correction.inspection.v1",
+  "head": "50db024add3aa49f65a4ae6c3578d0b962979f4d",
+  "subject": {
+    "canonicalId": "r1:greenhouse:enchanted-forest:large:003",
+    "sourceVersion": "0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed",
+    "role": "seed-sorter",
+    "placementContractSha256": "0905b624d7918cc1ed594ec9dbf60bca7dae64b8143a72c4e8b4a1b206bed594",
+    "prefabDependenciesSha256": "80913529d6700001ada9333cdb8c5ed3e64d1dfa6382f4fae4e300f92fed7f1c"
+  },
+  "index": "28fb04654f2808fff0bb74d1d9c935a55345bcf104c907be0da65b42d1b15b12",
+  "pathCount": 233,
+  "distinctDigests": 186,
+  "priorPins": 107,
+  "originalHolds": [
+    {
+      "label": "A2",
+      "reason": "missing same-session exterior post-ledger, owners and occupancy",
+      "missing": [
+        "moonwillow-A2-visual/after-ledger.json",
+        "moonwillow-A2-visual/retained.json#/after",
+        "moonwillow-A2-visual/visual-only.json#/finalOccupancy"
+      ]
+    },
+    {
+      "label": "A2",
+      "reason": "Original cold interior refused. Returning worker supplement has no stationary pass or independent approval."
+    },
+    {
+      "label": "B",
+      "reason": "missing same-session exterior post-ledger, owners and occupancy",
+      "missing": [
+        "moonwillow-B-visual/after-ledger.json",
+        "moonwillow-B-visual/retained.json#/after",
+        "moonwillow-B-visual/visual-only.json#/finalOccupancy"
+      ]
+    },
+    {
+      "reason": "Root direct image and independent review pending. q1463 GO is a transcription, no current owner snapshot."
+    }
+  ],
+  "sites": [
+    {
+      "label": "A2",
+      "scope": {
+        "site": "civ:surface-v1:22403:373:10",
+        "seed": 22403,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "worker": "civ:surface-v1:22403:373:10:enchanted-forest-moonwillow:seed-sorter",
+      "cycle": 1,
+      "originalService": "adf49df302ae8dab9706217f02910e21b5332daf4c16650fccb48cccc914c9b1",
+      "archivedServiceWorkday": "a288dfa60606a8a8b58621d70b51bb6061570f57c6bcad7be8df5f37454a66b9",
+      "originalClosedWorkday": "217cbfce2231133a0d83c4a9cd8b9fab3d9c0089e030dd79bae575cc4685965e",
+      "ledger": "a8e01c1674f1790681c6c10ab0f08f656dd2f2467912af359da1d1a1a0ea389c",
+      "signedPair": "b13e52be21502db42c117ff8c9f0803e866772dc87e91f66efbb4a650239edba",
+      "sourceContract": "0905b624d7918cc1ed594ec9dbf60bca7dae64b8143a72c4e8b4a1b206bed594",
+      "seal": "bee12ea5b2cae2e13719ab0c769c2e819e0a4e58898fd038991681ce6af799ec",
+      "profileArchive": "79e629c848fc83f75666c8e8a90b2964f18163c9a3ffbf2cb952741a69572770",
+      "closureVerified": true,
+      "phases": [
+        {
+          "phase": "save",
+          "profile": "/dev/shm/mmA2save/save/p",
+          "openedMs": 1798546619189,
+          "closedMs": 1798546643043,
+          "seconds": 23.880465064999996,
+          "readyMs": 13121.750971000001,
+          "report": "1739e677972787d434193ccc179612768ce5651a1c405d9fe8fc0ae96f0d053c",
+          "closedAudit": "7f95f6cbe06ec97396aed1260372316e3826610f845a312499fdd37abe786f77",
+          "delta": "84c1c5430a69ac462e2435dfe4774cfde86281b00b3fa08930bafd72f9d3d8c8",
+          "closedTar": "47d8da6588047c930caf77dd523890130458dc0b9c5af0b17bf067b97229d539",
+          "closedSequence": 41,
+          "closedWorkday": "217cbfce2231133a0d83c4a9cd8b9fab3d9c0089e030dd79bae575cc4685965e",
+          "ledger": "a8e01c1674f1790681c6c10ab0f08f656dd2f2467912af359da1d1a1a0ea389c",
+          "images": {
+            "settings.png": "6f79c569565a209d2a4a109abbf0714a9b6a5884ccbfc5204db9605494092d3c",
+            "confirmation.png": "b5043ee58bb53738c5fa4f8bf5532cb33cb4cc587355bc1857e6aca3739c504f"
+          }
+        },
+        {
+          "phase": "cold",
+          "profile": "/dev/shm/mmA2cold/cold/p",
+          "openedMs": 1798546665129,
+          "closedMs": 1798546684791,
+          "seconds": 19.695128818,
+          "readyMs": 12450.654263,
+          "report": "8e64378fa0ae575ccb0018dd209b08877f6b2de31cd89a623a755fb0dfa020c9",
+          "closedAudit": "257dd12487ee6a64459a4d1c635ab02438fe626c3d41b3f56f0adffd718da5b9",
+          "delta": "4bac41846c38ab62d401ff12bb076a97e85e09cbeb7d578f64e2ad79f5ad4575",
+          "closedTar": "9005f5263a8200a7fb6e7908eed960585db691a5ca7d0f4a2240bf5adaed3d1b",
+          "closedSequence": 41,
+          "closedWorkday": "217cbfce2231133a0d83c4a9cd8b9fab3d9c0089e030dd79bae575cc4685965e",
+          "ledger": "a8e01c1674f1790681c6c10ab0f08f656dd2f2467912af359da1d1a1a0ea389c",
+          "images": {
+            "reopen.png": "3ee910f54081915a6a6281ccc56da7083a3f8ad4e1b3b4c85524a3191b78bac9"
+          }
+        },
+        {
+          "phase": "visual",
+          "profile": "/dev/shm/mm2A2view/visual/p",
+          "openedMs": 1798546917251,
+          "closedMs": 1798547085903,
+          "seconds": 168.666217931,
+          "readyMs": 12162.314666999999,
+          "report": "81c0a87abdbd85a74dd8fc8b9f3337af9ab0a07ce9bf3f6c3d6d09cbdc967964",
+          "closedAudit": "524d81ef41d0e82504e40988399fef40c52672b8ec717f3892a8d5894cac9ae7",
+          "delta": "ec8e1896039baa79be7c64c3147ffd30de7ffacabca5e2f5513e97f7942b52d4",
+          "closedTar": "28af691de6254e36b02fc572cd8ffa498b82d25ac623db64d8d24c571a86be02",
+          "closedSequence": 41,
+          "closedWorkday": "217cbfce2231133a0d83c4a9cd8b9fab3d9c0089e030dd79bae575cc4685965e",
+          "ledger": "a8e01c1674f1790681c6c10ab0f08f656dd2f2467912af359da1d1a1a0ea389c",
+          "images": {}
+        }
+      ],
+      "physical": {
+        "count": 18251,
+        "roof": 3227,
+        "failures": [],
+        "ok": true,
+        "mountedIdsSha256": "0b3425d8b4ca5f0f4e019fca9a8ec52cb8374d70be2dbca65369382114391d1b",
+        "manualSha256": "963831bbd04ded451ba2125585a1741e5ab97b51ef9fe908c8136a78441bfadb",
+        "pack3Sha256": "e061ab236a31d0d2f21d111766ef3542e4cd9f016029e83d603e925e058e74fc",
+        "pack2Count": 11726,
+        "pack2Sha256": "346232116b54189548fb1f45c76d6503dfcab34f4748ac4e89ecbf1a99836afa",
+        "savedPack2Sha256": "68d560fd14e965764e2427fd2be6714725394b9407dd6eead26a0a09a3aa79bc",
+        "road": [
+          71,
+          71,
+          71
+        ]
+      },
+      "refusedLaunch": {
+        "report": "a31cced4e1a3fd7e9b0aa30c9ec5cb3eac09144903d2f43025c8301b279c11a4",
+        "reason": "AssertionError [ERR_ASSERTION]: No sustained stock segment 3 camera-selection",
+        "accepted": false,
+        "workdayAfter": "446355fe8dc65deb9d3f08d76a84c6f642506a36e898aa2e45c351b88db891a1"
+      },
+      "foreground": {
+        "report": "81c0a87abdbd85a74dd8fc8b9f3337af9ab0a07ce9bf3f6c3d6d09cbdc967964",
+        "visual": "8fe276d8e2848d13a473eb7b00c48a56bbae5791b704a441f65a8e6d08284051",
+        "plan": "8a132bed57afbe7e9bd9c758f6a659763fdc509d4136cf97bce849f3ed753661",
+        "views": 5,
+        "owners": 46,
+        "unionCounts": [
+          46,
+          46,
+          46,
+          46,
+          46,
+          46
+        ],
+        "interval": [
+          1798546934379,
+          1798547083391
+        ],
+        "windows": [
+          {
+            "index": 0,
+            "throughFrameMs": 2830.480708000003,
+            "budgetMs": 18000,
+            "priorFrame": 194,
+            "preload": 203,
+            "sustained": [
+              204,
+              205,
+              206,
+              207
+            ],
+            "pre": 207,
+            "post": 216
+          },
+          {
+            "index": 3,
+            "throughFrameMs": 8237.193629000001,
+            "budgetMs": 18000,
+            "priorFrame": 276,
+            "preload": 285,
+            "sustained": [
+              286,
+              287,
+              288,
+              289
+            ],
+            "pre": 289,
+            "post": 298
+          },
+          {
+            "index": 4,
+            "throughFrameMs": 15804.971455000006,
+            "budgetMs": 18000,
+            "priorFrame": 382,
+            "preload": 391,
+            "sustained": [
+              392,
+              393,
+              394,
+              395
+            ],
+            "pre": 395,
+            "post": 402
+          },
+          {
+            "index": 1,
+            "throughFrameMs": 4562.8756529999955,
+            "budgetMs": 18000,
+            "priorFrame": 447,
+            "preload": 456,
+            "sustained": [
+              457,
+              458,
+              459,
+              460
+            ],
+            "pre": 460,
+            "post": 469
+          },
+          {
+            "index": 2,
+            "throughFrameMs": 7395.1408369999845,
+            "budgetMs": 18000,
+            "priorFrame": 544,
+            "preload": 553,
+            "sustained": [
+              554,
+              555,
+              556,
+              557
+            ],
+            "pre": 558,
+            "post": 566
+          }
+        ],
+        "images": {
+          "segment-0.png": "1c0a2bb09e2358d2360a7520049e6e9c27cbedf86e373c76d221366ca48fc720",
+          "segment-3.png": "69f9757e48458a76e0d77ab38d913d261aedeb7423b8ee423f8dba5d4f6a225a",
+          "segment-4.png": "dbbdd5b67a540aff082ce1797d08eb2b944d0758fa9ad3c510a107e1d408a702",
+          "segment-1.png": "7ceac0035c55cde13be8d504e0cab73ef9e1bbf22c8207c9f566ca743286a959",
+          "segment-2.png": "078947e9918277a123c3afa8bcfaec9509209ad082b301465b1d4d09aa5ee5ae"
+        }
+      },
+      "directReviewRequired": true,
+      "stationaryInteriorClaim": false
+    },
+    {
+      "label": "B",
+      "scope": {
+        "site": "civ:surface-v1:32232:-474:-144",
+        "seed": 32232,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "worker": "civ:surface-v1:32232:-474:-144:enchanted-forest-moonwillow:seed-sorter",
+      "cycle": 1,
+      "originalService": "9bc2704d8c116ce0ed9f1c7981fc6d56993f9eaa34e54e978725835be4542276",
+      "archivedServiceWorkday": "4114aee95e052b20f831e48a1ed1accb5598ef7e808ba6dba8c5502c7ae5227a",
+      "originalClosedWorkday": "e41497ae69704a552a913f015e9770a542dd4f19e3960f000546b4e9d46a4278",
+      "ledger": "7b7a8309b2e6b5b18995253082c994800bb121b28a1df65497415d6519bbbec3",
+      "signedPair": "d31e6a9e93b22aee4a1eea61edfa44fd0ed7e8cba91ed9e4e6be240d206db8b2",
+      "sourceContract": "0905b624d7918cc1ed594ec9dbf60bca7dae64b8143a72c4e8b4a1b206bed594",
+      "seal": "bee12ea5b2cae2e13719ab0c769c2e819e0a4e58898fd038991681ce6af799ec",
+      "profileArchive": "4b995dbd0ee7313796f400a3fba6dd907373ce60d523e1889e4686807bc1c0af",
+      "closureVerified": true,
+      "phases": [
+        {
+          "phase": "save",
+          "profile": "/dev/shm/mmBsave/save/p",
+          "openedMs": 1798546702615,
+          "closedMs": 1798546733838,
+          "seconds": 31.241292935999997,
+          "readyMs": 18822.004602,
+          "report": "084fac1829f266b601d5b1188f89bf1c53c0408c55e1b86a6d553fc47af71fa1",
+          "closedAudit": "5783ff253f80aca44317254dcf6518511c1796743ad3d91d5774c718294e8775",
+          "delta": "9ae54e57c2195a6c5b593c98416555129f137790c0ceab24469009d831ee1028",
+          "closedTar": "6f83e6a48a1dcb7a8e09540348fdba036961087ab2b2e75b24ed5316ba3282f3",
+          "closedSequence": 41,
+          "closedWorkday": "e41497ae69704a552a913f015e9770a542dd4f19e3960f000546b4e9d46a4278",
+          "ledger": "7b7a8309b2e6b5b18995253082c994800bb121b28a1df65497415d6519bbbec3",
+          "images": {
+            "settings.png": "7cb458fb96425d22fa52ff6609e0f45fe3952e072dc27a613781854807d6265f",
+            "confirmation.png": "303bf0a65d082b2ccb69a22c7e9f19633812eac35830db628559e2f682ef6825"
+          }
+        },
+        {
+          "phase": "cold",
+          "profile": "/dev/shm/mmBcold/cold/p",
+          "openedMs": 1798546752172,
+          "closedMs": 1798546781704,
+          "seconds": 29.634731594000005,
+          "readyMs": 21666.232507999997,
+          "report": "42ee7f9a9ce2ccc08e81e0d75be5dc7acb74c1c6abec7270c813b91f79c2ff3d",
+          "closedAudit": "900887c030620bd4a0184c20c1ae10cf965cc770f700c387b7dab11310bc880c",
+          "delta": "991770f7cab6386dd3fe8a6b82d3d0337ff7433447a04f0494a529cec5b2155f",
+          "closedTar": "b81126b97caf9c46f42edc0eb28894787848d14796cbb5855898a6f4e261ee35",
+          "closedSequence": 41,
+          "closedWorkday": "e41497ae69704a552a913f015e9770a542dd4f19e3960f000546b4e9d46a4278",
+          "ledger": "7b7a8309b2e6b5b18995253082c994800bb121b28a1df65497415d6519bbbec3",
+          "images": {
+            "reopen.png": "b722bd31a351998b3cdd313865fc207139c4a908b238f38587d5e428a4408310"
+          }
+        },
+        {
+          "phase": "visual",
+          "profile": "/dev/shm/mm3Bview/visual/p",
+          "openedMs": 1798547180611,
+          "closedMs": 1798547355186,
+          "seconds": 174.59983180100002,
+          "readyMs": 16498.977654,
+          "report": "5b35a35b5f522c02ffcfff2971677b770704063e3845b00dc01dd51884e2cea1",
+          "closedAudit": "b1f90a5c4518445df5f87c9625e4996b1644fffa8ad85c29f486183a70b427e9",
+          "delta": "42ea5017a0d7e816bb626a4e8d299766c67cf97ce938f2145b67a4efd0a434c9",
+          "closedTar": "6291e152a807aac06f892ac551de5e2aeb9456a078fb90afbc39d77c4c5698c0",
+          "closedSequence": 41,
+          "closedWorkday": "e41497ae69704a552a913f015e9770a542dd4f19e3960f000546b4e9d46a4278",
+          "ledger": "7b7a8309b2e6b5b18995253082c994800bb121b28a1df65497415d6519bbbec3",
+          "images": {}
+        }
+      ],
+      "physical": {
+        "count": 18251,
+        "roof": 3227,
+        "failures": [],
+        "ok": true,
+        "mountedIdsSha256": "0b3425d8b4ca5f0f4e019fca9a8ec52cb8374d70be2dbca65369382114391d1b",
+        "manualSha256": "963831bbd04ded451ba2125585a1741e5ab97b51ef9fe908c8136a78441bfadb",
+        "pack3Sha256": "e061ab236a31d0d2f21d111766ef3542e4cd9f016029e83d603e925e058e74fc",
+        "pack2Count": 11726,
+        "pack2Sha256": "1d2466242a708c6b98241020ce15753a13b1b46ea7590fb7e9a3503ea79326d2",
+        "savedPack2Sha256": "c1ad4f80dfb25dcbe8e13b07898e12272d9fb22580bdd393589e8b731d0c6814",
+        "road": [
+          71,
+          71,
+          71
+        ]
+      },
+      "refusedLaunch": {
+        "report": "8885bf9c0bffedff20418fb40f349a1d8ee58dc7531506a5c81715cc508c2364",
+        "reason": "Error: Bakery qualification stopped: observer-unavailable",
+        "accepted": false,
+        "workdayAfter": "e41497ae69704a552a913f015e9770a542dd4f19e3960f000546b4e9d46a4278"
+      },
+      "foreground": {
+        "report": "5b35a35b5f522c02ffcfff2971677b770704063e3845b00dc01dd51884e2cea1",
+        "visual": "f12cbf0989eeb0bc390e67743f0b2ae818bae20545c0700ea83872db80df9182",
+        "plan": "5b64363065e69109c9ad0ccdc9095b291909ae74ec8bef54e0a021344a221b0b",
+        "views": 3,
+        "owners": 50,
+        "unionCounts": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "interval": [
+          1798547202133,
+          1798547352185
+        ],
+        "windows": [
+          {
+            "index": 2,
+            "throughFrameMs": 10152.040036999999,
+            "budgetMs": 18000,
+            "priorFrame": 189,
+            "preload": 199,
+            "sustained": [
+              200,
+              201,
+              202,
+              203
+            ],
+            "pre": 203,
+            "post": 213
+          },
+          {
+            "index": 1,
+            "throughFrameMs": 16732.591471000007,
+            "budgetMs": 18000,
+            "priorFrame": 279,
+            "preload": 288,
+            "sustained": [
+              289,
+              290,
+              291,
+              292
+            ],
+            "pre": 292,
+            "post": 300
+          },
+          {
+            "index": 0,
+            "throughFrameMs": 8398.271104999993,
+            "budgetMs": 18000,
+            "priorFrame": 372,
+            "preload": 381,
+            "sustained": [
+              382,
+              383,
+              385,
+              386
+            ],
+            "pre": 386,
+            "post": 394
+          }
+        ],
+        "images": {
+          "segment-2.png": "4e175c586c58e1fd5a63f8ed2e1f23e49c4ac9a176726bfa0edf34fa92eab182",
+          "segment-1.png": "9948b229441b5b7fe54396d25ae96a849b3d311e8a20b1008ffa40701506fa6b",
+          "segment-0.png": "cbc065a8542b31029b716f886e4f1493c0d1b9441923ae67b1e2ccd5a10ca24f"
+        }
+      },
+      "directReviewRequired": true,
+      "stationaryInteriorClaim": false
+    }
+  ],
+  "correctionVerified": true,
+  "writerHold": true,
+  "approved": false,
+  "poolCredit": false,
+  "currentOwnershipVerified": false,
+  "stationaryInteriorClaim": false
+}

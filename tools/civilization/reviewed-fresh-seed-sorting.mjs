@@ -15,6 +15,13 @@ const fresh=new Map([
     jobs:[
       ['a9cfca6d155e687e9bc3f7a0b5890ce3aa96a73879c0efa14e8fdf9b27d1c224','a5561e91725a5ef31468ec38755f2d22e0608f4b02e5c36dcca1ee8cd4ae69bb'],
       ['2a6974939f8716814691823d65452eb8230acadd05909e3a14570422161df0e7','785f6d2f40a76b7aa9845dfa7d5bda23ad47f231f11babe01087acc57b033ee1']
+    ]}],
+  ['r1:greenhouse:enchanted-forest:large:003',{
+    version:'0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed',
+    verify:async ports=>(await import('./reviewed-moonwillow-final.mjs')).verifyReviewedMoonwillowFinal(ports),
+    jobs:[
+      ['adf49df302ae8dab9706217f02910e21b5332daf4c16650fccb48cccc914c9b1','b13e52be21502db42c117ff8c9f0803e866772dc87e91f66efbb4a650239edba'],
+      ['9bc2704d8c116ce0ed9f1c7981fc6d56993f9eaa34e54e978725835be4542276','d31e6a9e93b22aee4a1eea61edfa44fd0ed7e8cba91ed9e4e6be240d206db8b2']
     ]}]
 ]);
 export function freshSeedSortingFor(entry){
