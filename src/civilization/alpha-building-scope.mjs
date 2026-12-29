@@ -15,6 +15,7 @@ export function frozenAlphaBuildingDisposition(canonicalId, sourceVersion) {
 }
 
 export function alphaBuildingDisposition(canonicalId, sourceVersion) {
+  if(canonicalId==='r2:potion-shop:snow:medium:01')return sourceVersion==='d75bf103145a8029c54834975174c25193c36099257a4f0c6e56ffbb5850bed2'&&frozenAlphaBuildingDisposition(canonicalId,'6529898bea86f78e628fb5952c4726056e8ed86d3589136f6638bf968ed7d2b6')==='alpha'?'alpha':undefined;
   const armorer=approvedArmorerRoofSuccessor(canonicalId);if(armorer)return sourceVersion===armorer.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,armorer.predecessor)==='alpha'?'alpha':undefined;
   if(canonicalId==='r1:lighthouse:desert:small:001') return sourceVersion==='e6a6c7352ab3ed5a0b696c709d25b415e5574449e5631e11dab664a39b2efbdc'&&frozenAlphaBuildingDisposition(canonicalId,'90e69c6c66a89d52262d7f77909ccfbfe50246f24e358d8bfff8a8c865359d99')==='alpha'?'alpha':undefined;
   if(canonicalId==='r2:bakery:mountain:medium:01')return sourceVersion==='b32d15c3e72f1932425e92e156cedef93dc4030a89facc59f1344dd3d943b381'&&frozenAlphaBuildingDisposition(canonicalId,'93772411748b90d3499fc8ea2766e25a3c01f104eb40d9be7035d4a554614065')==='alpha'?'alpha':undefined;

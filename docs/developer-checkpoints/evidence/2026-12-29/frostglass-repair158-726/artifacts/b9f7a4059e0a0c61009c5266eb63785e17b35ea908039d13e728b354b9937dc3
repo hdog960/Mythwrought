@@ -1,0 +1,159 @@
+{
+  "schema": "mythwrought.verified-potion-shop-job-site.v1",
+  "source": "r2:potion-shop:snow:medium:01",
+  "version": "6529898bea86f78e628fb5952c4726056e8ed86d3589136f6638bf968ed7d2b6",
+  "contract": "5100b44e2df3e923b571e0619093455b9985882e55e7b3d1d13518a8e47a5f6f",
+  "role": "shopkeeper",
+  "ware": "artifice:material:frontier-meadow-dawn-dew",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:6:-7",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pins": {
+    "pair": "9bb17030abbf5d9e74ac2ae151b379457daa915ba03dd37ff11f9a4c84226f23",
+    "native": "b29672914d74a553407753b7529896c5880a40bae4168da9d08772e8c16977e1",
+    "manifest": "3f91deef99bee184e8c8b2e398453eba51816abbd8c1b38e536572b2e2245348",
+    "report": "812da7d4dbf0ab85ca4a2e8b6387c11be2f078326b94c1062b90427eaca9832e",
+    "ledger": "097eafa88b472d217fc902fec30f13b6d0e923e8c9a640a401d9b3dedd63c8f3",
+    "workdays": "1dd97b4b917feca969a841bff1705b1b2a985ec2f3e8a5e830d7be176392eed9",
+    "coldAudit": "9a9a6918893cfc3dda1c4c0f2d9c8dfb7f8e22a91d4460b600d6b4c3f61227ba",
+    "front": "0007f6261f3ddbf894dbd3f9b026d28ca9d596f365fabf84f44a6b8f42051d7d",
+    "counter": "77058a09670115a7c4f95062448f3b4afde361861adca019f1db233aaf73786f",
+    "coldCounter": "6593e52d32f13fa166e67d22ef779e9bc2b86c415dfb7df6ae3fc7cef67e1bf2"
+  },
+  "installedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "canonicalId": "r2:potion-shop:snow:medium:01",
+  "building": "Frostglass Apothecary Hall",
+  "directory": "jobs/frostglass",
+  "build": "paid-beta",
+  "runner": "arcane-trade.mjs",
+  "worker": "civ:surface-v1:1417612859:6:-7:frostglass:shopkeeper",
+  "settlement": "Winterbrook",
+  "site": "civ:surface-v1:1417612859:6:-7",
+  "origin": [
+    4850,
+    8,
+    -5138
+  ],
+  "placementContractSha256": "5100b44e2df3e923b571e0619093455b9985882e55e7b3d1d13518a8e47a5f6f",
+  "reportSha256": "812da7d4dbf0ab85ca4a2e8b6387c11be2f078326b94c1062b90427eaca9832e",
+  "nativePairSha256": "9bb17030abbf5d9e74ac2ae151b379457daa915ba03dd37ff11f9a4c84226f23",
+  "manifestSha256": "3f91deef99bee184e8c8b2e398453eba51816abbd8c1b38e536572b2e2245348",
+  "ledgerSha256": "097eafa88b472d217fc902fec30f13b6d0e923e8c9a640a401d9b3dedd63c8f3",
+  "nativeSha256": "b29672914d74a553407753b7529896c5880a40bae4168da9d08772e8c16977e1",
+  "stockAfter": 8,
+  "wallet": 840,
+  "publicCell": [
+    4855,
+    10,
+    -5135
+  ],
+  "workerStops": 19,
+  "jobFixtures": [
+    {
+      "at": [
+        14,
+        2,
+        5
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "orientation": 0,
+      "authoredUse": "formula-table"
+    },
+    {
+      "at": [
+        15,
+        2,
+        8
+      ],
+      "asset": "pack5:089",
+      "variant": "alchemists-spiral-stand",
+      "orientation": 0,
+      "authoredUse": "unpowered-alchemy-station"
+    },
+    {
+      "at": [
+        5,
+        2,
+        4
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 2,
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        9,
+        2,
+        6
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 1,
+      "authoredUse": "sealed-bottle-shelf"
+    },
+    {
+      "at": [
+        4,
+        2,
+        7
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 3,
+      "authoredUse": "sealed-bottle-shelf"
+    },
+    {
+      "at": [
+        6,
+        2,
+        8
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 3,
+      "authoredUse": "sealed-bottle-shelf"
+    },
+    {
+      "at": [
+        4,
+        2,
+        15
+      ],
+      "asset": "pack4:057",
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        9,
+        2,
+        3
+      ],
+      "asset": "pack4:035",
+      "numericId": 165,
+      "orientation": 0
+    }
+  ],
+  "sourcePath": "src/building-pool/roadmap-2a/m1-specialist-exemplars.mjs",
+  "sourceBlob": "882e1b689e2d0b9055b28e0d9246d198c0f16a5f",
+  "stockCycles": [
+    1,
+    2
+  ],
+  "elapsedBrowserSeconds": 615.046,
+  "id": "r2:potion-shop:snow:medium:01",
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "workerFree": false,
+  "tradeSha256": "547e862e7b7516093984243869b40b0f75c1d8f218460e58fed7c75b8966c8f1",
+  "restockedSha256": "26902a058894e356a16a3aac3fabde82bd2b6b7d4c165b116ac15fdd7d929c32",
+  "settingsSaveSha256": "ab470df5de0fafbf32c1fb0a54060b2783aba0dcafff2b9a22c17925a56bc3ab",
+  "nativeRunSha256": "2ca23d0e806d2db021edd942848a280ae7f41bb15accc3ffee7ef834bfd6cc81"
+}
