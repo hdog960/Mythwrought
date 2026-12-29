@@ -1,0 +1,172 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:-20:1",
+    "classification": "town",
+    "biome": "enchanted-forest",
+    "center": [
+      -14925,
+      9,
+      1179
+    ],
+    "radius": 30,
+    "minY": 4,
+    "maxY": 10,
+    "bearingSamples": 19,
+    "surfaceMaterials": [
+      3,
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 57,
+  "townModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:armorer:enchanted-forest:large:5",
+      "sourceVersion": "4cfe81b4b32874fd41f97691f673c2551609c7ea38d4cb2e559f91b1ff428e0e",
+      "producerId": "r3a:armorer:enchanted-forest:large:5",
+      "role": "craft",
+      "state": "terrain-refusal",
+      "reason": "no-hill-fit",
+      "terrainSurvey": {
+        "flat": {
+          "reason": "no-complete-dry-bearing",
+          "center": [
+            -14925,
+            1179
+          ],
+          "reach": 57,
+          "distance": 57,
+          "dimensions": [
+            45,
+            29,
+            47
+          ],
+          "margin": 1,
+          "orientations": [
+            0
+          ],
+          "windows": 4403,
+          "dry": 0,
+          "reserved": 0,
+          "best": {
+            "left": -14927,
+            "front": 1144,
+            "width": 47,
+            "depth": 49,
+            "absent": 103,
+            "first": {
+              "x": -14907,
+              "z": 1152,
+              "kind": "noBearing"
+            },
+            "counts": {
+              "offBiome": 0,
+              "noBearing": 103,
+              "water": 0
+            }
+          }
+        },
+        "hill": {
+          "entered": true,
+          "startedMs": 18776,
+          "deadlineMs": 90000,
+          "parcels": 3,
+          "rank": {
+            "candidates": 313,
+            "refusals": {
+              "landmark": 4026,
+              "reservedOrWet": 0,
+              "bearing": 14,
+              "road": 2,
+              "sourceRoute": 310
+            }
+          }
+        }
+      },
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              -14919,
+              9,
+              1179
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            -14898,
+            15,
+            1237
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              -14919,
+              9,
+              1180
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            -14898,
+            15,
+            1237
+          ],
+          "owner": null
+        },
+        {
+          "pose": {
+            "origin": [
+              -14919,
+              9,
+              1178
+            ],
+            "turns": 0
+          },
+          "reason": "reserved-generated-tree",
+          "at": [
+            -14898,
+            15,
+            1237
+          ],
+          "owner": null
+        }
+      ]
+    }
+  ],
+  "worldMilliseconds": 10530,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:1417612859:7:5",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "70199d3a88a701088d5a61bd0fd4d67e2d93b6a1bfeb869ac28d86f7e7134209",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 19919
+}

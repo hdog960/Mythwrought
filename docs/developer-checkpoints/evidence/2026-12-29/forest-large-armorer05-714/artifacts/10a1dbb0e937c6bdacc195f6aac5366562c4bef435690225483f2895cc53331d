@@ -1,0 +1,174 @@
+{
+  "label": "B",
+  "site": {
+    "schema": "mythwrought.production-qualification-receipt.v1",
+    "kind": "site",
+    "subject": {
+      "canonicalId": "r3:armorer:enchanted-forest:large:5",
+      "sourceVersion": "4cfe81b4b32874fd41f97691f673c2551609c7ea38d4cb2e559f91b1ff428e0e",
+      "role": "armorer",
+      "placementContractSha256": "5b7af002207506831bd632d3ea9bc7a34e3bebbb959b2b71f8c199a6f4579938",
+      "prefabDependenciesSha256": "e54b2e6f4867274679a102c480aac850ff173a55752bd055b3370efbfb1ab75f"
+    },
+    "scope": {
+      "site": "civ:surface-v1:180:7:24",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v120",
+      "classification": "town",
+      "biome": "enchanted-forest",
+      "origin": [
+        5801,
+        9,
+        18878
+      ],
+      "turns": 0,
+      "placementAuthority": "ordinary",
+      "servicePath": "ordinary",
+      "placementSha256": "cc59f976b185d5ac3d5b1f467b8fb92e145cc5c5ace09ee4ae1bb2fb66cc3599",
+      "pavingSha256": "72c183a7418dec5fdbdeb97eb5b92bc2593f5b63bb4e923d1d806a6905316979",
+      "baselineSha256": "12d67e7b942be5377a34a41bba4b1d434522c1f10f04c1e0d7191c0826b4062d",
+      "runtimeDependenciesSha256": "e54b2e6f4867274679a102c480aac850ff173a55752bd055b3370efbfb1ab75f"
+    },
+    "evidence": {
+      "bearing": {
+        "assertion": "bearing",
+        "artifactSha256": "5b7fcacbb4776895ce8051d2aa7490eacc84618c753db1700e8381ce2205af50"
+      },
+      "road": {
+        "assertion": "road",
+        "artifactSha256": "5b7fcacbb4776895ce8051d2aa7490eacc84618c753db1700e8381ce2205af50"
+      },
+      "gameplay": {
+        "assertion": "gameplay",
+        "artifactSha256": "badadf43109b6ef4301f1ca6e464e4d41dd22f60a5c2800d6e6f2ffbeb1f37d1"
+      },
+      "settingsSave": {
+        "assertion": "settingsSave",
+        "artifactSha256": "badadf43109b6ef4301f1ca6e464e4d41dd22f60a5c2800d6e6f2ffbeb1f37d1"
+      },
+      "offlineRecovery": {
+        "assertion": "offlineRecovery",
+        "artifactSha256": "badadf43109b6ef4301f1ca6e464e4d41dd22f60a5c2800d6e6f2ffbeb1f37d1"
+      }
+    }
+  },
+  "proof": {
+    "site": "civ:surface-v1:180:7:24",
+    "files": {
+      "source": "4cfe81b4b32874fd41f97691f673c2551609c7ea38d4cb2e559f91b1ff428e0e",
+      "native": "ff7f4eaa33fab06bb0ee00288b744468776b19266596bebab1280860c8beb55c",
+      "pair": "5b7fcacbb4776895ce8051d2aa7490eacc84618c753db1700e8381ce2205af50",
+      "segmentCamera": "32286c776acc4aaaf31cfc5fb86973e0ca09fedd4e7e4ecaae7068b5c6e513bf",
+      "segmentMask": "e3c6821660bac20b5401495d6dc16e6da3a73f2c96fe1fb7d66b914da1fcbd24",
+      "segmentRoute": "a617ea049e09013bb8ff2377235a45e994957449dc881fb93a24f25ab9231cc7",
+      "plan": "c8d775381eef37e6cb7334224e5e384d2ee6f0438d107ae5a7deabf736b83d1b",
+      "manifest": "e54b2e6f4867274679a102c480aac850ff173a55752bd055b3370efbfb1ab75f",
+      "visual": "77582146f6dd89ca79fc6776d63b111936f4f27ee1c0351a345ff4fb375cde37",
+      "report": "badadf43109b6ef4301f1ca6e464e4d41dd22f60a5c2800d6e6f2ffbeb1f37d1",
+      "ledger": "51ab888150e3f7c21f6e3a46c3953146011988ee2d9093da401bc10963428b63",
+      "workday": "a26d0561d04033d0515ab404ad663f282b756c1a8a7cd4c3087322af1dfb5545",
+      "coldLedger": "51ab888150e3f7c21f6e3a46c3953146011988ee2d9093da401bc10963428b63",
+      "coldWorkday": "a26d0561d04033d0515ab404ad663f282b756c1a8a7cd4c3087322af1dfb5545",
+      "coldAudit": "030e4af9beb01ae1e4afa4a337d1b493d8588832068e8b9fbdb94bb0201d1c93",
+      "healthWarm": "81f2c83c9339f70e525c183e784f66cb1d0148ddbc0a7407a8277332a2380186",
+      "healthCold": "72f6315a447e2736e1abed8997237b9523f7e3244f630c202d09a0b193a49a5b",
+      "warmWorker": "d1f80097c84beb3d6009317c1a10c576526d8c25232d9000eef24f920eb635fb",
+      "coldWorker": "8f608a9ed8405c49c9d5c81d21750cb48d1e58533ffa712e634f9694f1130412",
+      "warmInterior": "936cba73cfb1614c07f6da4975ea665ac50c980e8b417f4c5254a861843b004d",
+      "coldInterior": "47ba1a46a3d484f7a0182b9ea7d908037c8c6692d7cd763954d9a1e497224c9b",
+      "buy": "f5d79da016c01eae1d99aa145c1e8b431d165c5237a0e2c080fe7d0c184bb7f5",
+      "sell": "84dd34d2b5eed3e19f8374516d6303f0dcaa4ec1ff1441316d306e39a26b9722",
+      "save": "89c70b55d3ffdcbff727a8fafaa738d5935997a6dad1082dc8d4d2eb444674d2",
+      "directReview": "78cd3be88a01e70df5a2b092a479d89375ac4c4fb37a8ac68ca2dd0bf5c568bf"
+    },
+    "atomic": [
+      "e1ac0648bf095bd4049cef00b1571068c4a78efd0520dd153629b9f450641f57",
+      "e6f4010d1aec22b5d0f4dd7af11d8408d45450b06789e4c85f3ebe55dae35f0e"
+    ],
+    "segmentOccupancy": [
+      "694e8f30400a678bd8673f6d8aa0f99b3b6048f21c409281494b8999dec23db1",
+      "9e8cf97e0e73f7385ac74f6c4482174d51607c8475e448e173547ee1dddaac31"
+    ],
+    "wholeShellCredit": false
+  },
+  "paths": {
+    "source": "4cfe81b4b32874fd41f97691f673c2551609c7ea38d4cb2e559f91b1ff428e0e",
+    "native": "ff7f4eaa33fab06bb0ee00288b744468776b19266596bebab1280860c8beb55c",
+    "pair": "5b7fcacbb4776895ce8051d2aa7490eacc84618c753db1700e8381ce2205af50",
+    "segmentCamera": "32286c776acc4aaaf31cfc5fb86973e0ca09fedd4e7e4ecaae7068b5c6e513bf",
+    "segmentMask": "e3c6821660bac20b5401495d6dc16e6da3a73f2c96fe1fb7d66b914da1fcbd24",
+    "segmentRoute": "a617ea049e09013bb8ff2377235a45e994957449dc881fb93a24f25ab9231cc7",
+    "plan": "c8d775381eef37e6cb7334224e5e384d2ee6f0438d107ae5a7deabf736b83d1b",
+    "manifest": "e54b2e6f4867274679a102c480aac850ff173a55752bd055b3370efbfb1ab75f",
+    "visual": "77582146f6dd89ca79fc6776d63b111936f4f27ee1c0351a345ff4fb375cde37",
+    "report": "badadf43109b6ef4301f1ca6e464e4d41dd22f60a5c2800d6e6f2ffbeb1f37d1",
+    "ledger": "51ab888150e3f7c21f6e3a46c3953146011988ee2d9093da401bc10963428b63",
+    "workday": "a26d0561d04033d0515ab404ad663f282b756c1a8a7cd4c3087322af1dfb5545",
+    "coldLedger": "51ab888150e3f7c21f6e3a46c3953146011988ee2d9093da401bc10963428b63",
+    "coldWorkday": "a26d0561d04033d0515ab404ad663f282b756c1a8a7cd4c3087322af1dfb5545",
+    "coldAudit": "030e4af9beb01ae1e4afa4a337d1b493d8588832068e8b9fbdb94bb0201d1c93",
+    "healthWarm": "81f2c83c9339f70e525c183e784f66cb1d0148ddbc0a7407a8277332a2380186",
+    "healthCold": "72f6315a447e2736e1abed8997237b9523f7e3244f630c202d09a0b193a49a5b",
+    "warmWorker": "d1f80097c84beb3d6009317c1a10c576526d8c25232d9000eef24f920eb635fb",
+    "coldWorker": "8f608a9ed8405c49c9d5c81d21750cb48d1e58533ffa712e634f9694f1130412",
+    "warmInterior": "936cba73cfb1614c07f6da4975ea665ac50c980e8b417f4c5254a861843b004d",
+    "coldInterior": "47ba1a46a3d484f7a0182b9ea7d908037c8c6692d7cd763954d9a1e497224c9b",
+    "buy": "f5d79da016c01eae1d99aa145c1e8b431d165c5237a0e2c080fe7d0c184bb7f5",
+    "sell": "84dd34d2b5eed3e19f8374516d6303f0dcaa4ec1ff1441316d306e39a26b9722",
+    "save": "89c70b55d3ffdcbff727a8fafaa738d5935997a6dad1082dc8d4d2eb444674d2",
+    "directReview": "78cd3be88a01e70df5a2b092a479d89375ac4c4fb37a8ac68ca2dd0bf5c568bf",
+    "atomic0": "e1ac0648bf095bd4049cef00b1571068c4a78efd0520dd153629b9f450641f57",
+    "atomic1": "e6f4010d1aec22b5d0f4dd7af11d8408d45450b06789e4c85f3ebe55dae35f0e",
+    "occupancy0": "694e8f30400a678bd8673f6d8aa0f99b3b6048f21c409281494b8999dec23db1",
+    "occupancy1": "9e8cf97e0e73f7385ac74f6c4482174d51607c8475e448e173547ee1dddaac31",
+    "source-exterior-0.png": "c5606b62115ef359bf90aa57175d6612c7cb3235f57c79a1dbf13b2553fddae7",
+    "source-exterior-1.png": "a9e1c8d50e6ae422810ee203b98eaf5e84fccfd51a4841054bb717ee5b05bf7d",
+    "rootGo": "0873a3c53bc4c7178721e0d08d4beb41eb0a1f69644d4f95598fc8d1feb846a6",
+    "runner": "37c10e4ff7b47874be95573114357a50ef97c7007bcf11836012f14e67ccf502",
+    "rootGate": "648a5818682d1e3da2ad14d6f79de1f2eacf4a029b75708f9f75cae0f224ff84",
+    "segmentVerifier": "b125d1838142e5c453b26b932c23bba2e7ccde38262ba5144cbe908258b52bee",
+    "segmentRegistry": "b1e6e0c5d2702bd37fbc712c20fdd34caa91db361defdf9f3320c4e0b7b37524",
+    "reservation": "7dad02399922044e671be49e5eae4bb21f780d0936d98d1a805c789c6fde60e1"
+  },
+  "stock": {
+    "pins": [
+      "badadf43109b6ef4301f1ca6e464e4d41dd22f60a5c2800d6e6f2ffbeb1f37d1",
+      "4cfe81b4b32874fd41f97691f673c2551609c7ea38d4cb2e559f91b1ff428e0e",
+      "5b7fcacbb4776895ce8051d2aa7490eacc84618c753db1700e8381ce2205af50",
+      "ff7f4eaa33fab06bb0ee00288b744468776b19266596bebab1280860c8beb55c",
+      "e54b2e6f4867274679a102c480aac850ff173a55752bd055b3370efbfb1ab75f",
+      "51ab888150e3f7c21f6e3a46c3953146011988ee2d9093da401bc10963428b63",
+      "a26d0561d04033d0515ab404ad663f282b756c1a8a7cd4c3087322af1dfb5545",
+      "030e4af9beb01ae1e4afa4a337d1b493d8588832068e8b9fbdb94bb0201d1c93",
+      "81f2c83c9339f70e525c183e784f66cb1d0148ddbc0a7407a8277332a2380186",
+      "72f6315a447e2736e1abed8997237b9523f7e3244f630c202d09a0b193a49a5b",
+      "77582146f6dd89ca79fc6776d63b111936f4f27ee1c0351a345ff4fb375cde37",
+      "c8d775381eef37e6cb7334224e5e384d2ee6f0438d107ae5a7deabf736b83d1b",
+      "e3c6821660bac20b5401495d6dc16e6da3a73f2c96fe1fb7d66b914da1fcbd24",
+      "32286c776acc4aaaf31cfc5fb86973e0ca09fedd4e7e4ecaae7068b5c6e513bf",
+      "a617ea049e09013bb8ff2377235a45e994957449dc881fb93a24f25ab9231cc7",
+      "78cd3be88a01e70df5a2b092a479d89375ac4c4fb37a8ac68ca2dd0bf5c568bf",
+      "e1ac0648bf095bd4049cef00b1571068c4a78efd0520dd153629b9f450641f57",
+      "694e8f30400a678bd8673f6d8aa0f99b3b6048f21c409281494b8999dec23db1",
+      "c5606b62115ef359bf90aa57175d6612c7cb3235f57c79a1dbf13b2553fddae7",
+      "e6f4010d1aec22b5d0f4dd7af11d8408d45450b06789e4c85f3ebe55dae35f0e",
+      "9e8cf97e0e73f7385ac74f6c4482174d51607c8475e448e173547ee1dddaac31",
+      "a9e1c8d50e6ae422810ee203b98eaf5e84fccfd51a4841054bb717ee5b05bf7d",
+      "936cba73cfb1614c07f6da4975ea665ac50c980e8b417f4c5254a861843b004d",
+      "d1f80097c84beb3d6009317c1a10c576526d8c25232d9000eef24f920eb635fb",
+      "47ba1a46a3d484f7a0182b9ea7d908037c8c6692d7cd763954d9a1e497224c9b",
+      "8f608a9ed8405c49c9d5c81d21750cb48d1e58533ffa712e634f9694f1130412",
+      "f5d79da016c01eae1d99aa145c1e8b431d165c5237a0e2c080fe7d0c184bb7f5",
+      "84dd34d2b5eed3e19f8374516d6303f0dcaa4ec1ff1441316d306e39a26b9722",
+      "89c70b55d3ffdcbff727a8fafaa738d5935997a6dad1082dc8d4d2eb444674d2"
+    ],
+    "site": "civ:surface-v1:180:7:24",
+    "sourceVersion": "4cfe81b4b32874fd41f97691f673c2551609c7ea38d4cb2e559f91b1ff428e0e",
+    "verifiedFunctional": true,
+    "admitted": false
+  },
+  "goPin": "0873a3c53bc4c7178721e0d08d4beb41eb0a1f69644d4f95598fc8d1feb846a6",
+  "closed": true,
+  "coldHistory": "dcf96257ade32e250005c256cda867b7b819777d74c6832d479adb155dc19a8f",
+  "wallSeconds": 143.585
+}

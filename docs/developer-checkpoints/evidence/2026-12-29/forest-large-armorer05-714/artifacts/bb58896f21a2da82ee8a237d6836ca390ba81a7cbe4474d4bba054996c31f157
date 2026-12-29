@@ -1,0 +1,43 @@
+civ:surface-v1:1417612859:-26:15 [ -19671, 9, 11918 ] A3 2483 pending-root-reservation 7c411c44a97d2b1df6af7a89b6ef3b29246278f97f8759471b78f901e3b2c177
+all 7964 shell 7962 legacy interval [ [ -19664, -19633 ], [ 11920, 11951 ] ] owners 28 cases 16 {
+  offset: [ 9, 14 ],
+  localAllGroundIntervalInclusive: [ [ 7, 38 ], [ 2, 33 ] ],
+  adjacent: [],
+  exteriors: [],
+  broad: [],
+  foundationChunks: 14
+}
+Elderreach { width: 1252, height: 595 } 7964 28 2299.341728
+stock 11172 false no-complementary-grounded-whole-shell 29 [
+  '-1227,745',       '-1227,746',
+  '-1227,747',       '-1228,744',
+  '-1228,745',       '-1228,746',
+  '-1228,747',       '-1229,744',
+  '-1229,745',       '-1229,746',
+  '-1229,747',       '-1230,745',
+  '-1230,746',       '-1230,747',
+  'sky:-1227,745,0', 'sky:-1227,746,0',
+  'sky:-1227,747,0', 'sky:-1228,744,0',
+  'sky:-1228,745,0', 'sky:-1228,746,0',
+  'sky:-1228,747,0', 'sky:-1229,744,0',
+  'sky:-1229,745,0', 'sky:-1229,746,0',
+  'sky:-1229,747,0', 'sky:-1230,745,0',
+  'sky:-1230,746,0', 'sky:-1230,747,0'
+] []
+node:fs:621
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open '/dev/shm/q1482/A3/camera.json'
+    at Object.openSync (node:fs:621:18)
+    at Object.readFileSync (node:fs:487:35)
+    at read (file:///dev/shm/q1482/tools/exclusions.mjs:11:18)
+    at get (file:///dev/shm/q1482/tools/exclusions.mjs:11:68)
+    at file:///dev/shm/q1482/tools/exclusions.mjs:70:35 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/dev/shm/q1482/A3/camera.json'
+}
+
+Node.js v24.22.3
