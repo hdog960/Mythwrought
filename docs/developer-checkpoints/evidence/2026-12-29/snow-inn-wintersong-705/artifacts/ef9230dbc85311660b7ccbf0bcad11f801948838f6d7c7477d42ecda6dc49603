@@ -1,0 +1,5491 @@
+{
+ "scope": {
+  "site": "civ:surface-v1:1165802:5:1",
+  "seed": 1165802,
+  "generator": "mythwrought-world-ascension-v120"
+ },
+ "plot": {
+  "canonicalId": "r1:inn:snow:large:001",
+  "sourceVersion": "66a606dbc143a61b5970b2551f798ca07ea59a9878e544fd2f0d89382c21dac0",
+  "origin": [
+   4071,
+   8,
+   1119
+  ],
+  "turns": 0
+ },
+ "source": "r1:inn:snow:large:001",
+ "sourceVersion": "66a606dbc143a61b5970b2551f798ca07ea59a9878e544fd2f0d89382c21dac0",
+ "pairSha256": "e6fb51fb9a048ce802a1745922ecb2aa83f625cea1a11e9ec1c0d4016eb3a2c9",
+ "manifestSha256": "b133c9ce18f8152ef8f9a31f211bb13c8bfb157e26b64f8776bee30890dc09fc",
+ "nativeSha256": "f77b9f2ce9d785b179c8a45e7c6264fc3d68b0ae171bddd948daed62631a1f33",
+ "native": {
+  "workers": [
+   {
+    "contract": {
+     "key": "wintersong",
+     "canonicalId": "r1:inn:snow:large:001",
+     "sourceVersion": "66a606dbc143a61b5970b2551f798ca07ea59a9878e544fd2f0d89382c21dac0",
+     "turns": 0,
+     "settlement": "town",
+     "placementContractSha256": "7370c75141ada718eb4c7b7b95f75dd2bb361b15a1215b06795a51fde6f72715",
+     "extents": {
+      "x": 71,
+      "z": 66
+     },
+     "label": "Wintersong Auroral Lodge",
+     "building": "Wintersong Auroral Lodge",
+     "displayName": "Wintersong Innkeeper",
+     "occupation": "innkeeper",
+     "floor": 4,
+     "publicCell": [
+      29,
+      1,
+      4
+     ],
+     "route": [
+      [
+       30,
+       1,
+       3
+      ],
+      [
+       29,
+       1,
+       3
+      ]
+     ],
+     "publicShift": 0,
+     "fixture": {
+      "at": [
+       29,
+       3,
+       2
+      ],
+      "asset": "pack4:064",
+      "orientation": 2,
+      "numericId": 177
+     },
+     "rooms": [
+      {
+       "id": "western-traveler-bedroom",
+       "label": "Western traveler bedroom",
+       "bed": [
+        7,
+        1,
+        5
+       ],
+       "stance": [
+        6.5,
+        1,
+        5.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      },
+      {
+       "id": "eastern-traveler-bedroom",
+       "label": "Eastern traveler bedroom",
+       "bed": [
+        64,
+        1,
+        5
+       ],
+       "stance": [
+        63.5,
+        1,
+        5.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      },
+      {
+       "id": "rear-family-lodging",
+       "label": "Rear family lodging",
+       "bed": [
+        38,
+        1,
+        58
+       ],
+       "stance": [
+        37.5,
+        1,
+        58.5
+       ],
+       "variant": "wanderer-quilt",
+       "rotation": 0
+      }
+     ],
+     "intents": {
+      "travel": [
+       "walk-to-guest-reception",
+       "walk-to-arrival-hall"
+      ],
+      "rest": [
+       "staff-guest-reception",
+       "attend-arrival-hall"
+      ]
+     }
+    },
+    "route": [
+     [
+      4101.5,
+      9,
+      1122.5
+     ],
+     [
+      4100.5,
+      9,
+      1122.5
+     ]
+    ],
+    "publicCell": [
+     4100,
+     9,
+     1123
+    ]
+   }
+  ],
+  "rooms": {
+   "policy": {
+    "currencyRef": "adventure:coin",
+    "revision": "civ:lodging:v1",
+    "tariff": 120,
+    "bedAsset": "pack5:082",
+    "key": "wintersong",
+    "canonicalId": "r1:inn:snow:large:001",
+    "sourceVersion": "66a606dbc143a61b5970b2551f798ca07ea59a9878e544fd2f0d89382c21dac0",
+    "turns": 0,
+    "settlement": "town",
+    "placementContractSha256": "7370c75141ada718eb4c7b7b95f75dd2bb361b15a1215b06795a51fde6f72715",
+    "extents": {
+     "x": 71,
+     "z": 66
+    },
+    "label": "Wintersong Auroral Lodge",
+    "building": "Wintersong Auroral Lodge",
+    "displayName": "Wintersong Innkeeper",
+    "occupation": "innkeeper",
+    "floor": 4,
+    "publicCell": [
+     29,
+     1,
+     4
+    ],
+    "route": [
+     [
+      30,
+      1,
+      3
+     ],
+     [
+      29,
+      1,
+      3
+     ]
+    ],
+    "publicShift": 0,
+    "fixture": {
+     "at": [
+      29,
+      3,
+      2
+     ],
+     "asset": "pack4:064",
+     "orientation": 2,
+     "numericId": 177
+    },
+    "rooms": [
+     {
+      "id": "western-traveler-bedroom",
+      "label": "Western traveler bedroom",
+      "bed": [
+       7,
+       1,
+       5
+      ],
+      "stance": [
+       6.5,
+       1,
+       5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     },
+     {
+      "id": "eastern-traveler-bedroom",
+      "label": "Eastern traveler bedroom",
+      "bed": [
+       64,
+       1,
+       5
+      ],
+      "stance": [
+       63.5,
+       1,
+       5.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     },
+     {
+      "id": "rear-family-lodging",
+      "label": "Rear family lodging",
+      "bed": [
+       38,
+       1,
+       58
+      ],
+      "stance": [
+       37.5,
+       1,
+       58.5
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0
+     }
+    ],
+    "intents": {
+     "travel": [
+      "walk-to-guest-reception",
+      "walk-to-arrival-hall"
+     ],
+     "rest": [
+      "staff-guest-reception",
+      "attend-arrival-hall"
+     ]
+    }
+   },
+   "rooms": [
+    {
+     "id": "western-traveler-bedroom",
+     "label": "Western traveler bedroom",
+     "bed": [
+      4078,
+      9,
+      1124
+     ],
+     "stance": [
+      4077.5,
+      9,
+      1124.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    },
+    {
+     "id": "eastern-traveler-bedroom",
+     "label": "Eastern traveler bedroom",
+     "bed": [
+      4135,
+      9,
+      1124
+     ],
+     "stance": [
+      4134.5,
+      9,
+      1124.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    },
+    {
+     "id": "rear-family-lodging",
+     "label": "Rear family lodging",
+     "bed": [
+      4109,
+      9,
+      1177
+     ],
+     "stance": [
+      4108.5,
+      9,
+      1177.5
+     ],
+     "variant": "wanderer-quilt",
+     "rotation": 0
+    }
+   ]
+  }
+ },
+ "role": {
+  "key": "wintersong",
+  "canonicalId": "r1:inn:snow:large:001",
+  "sourceVersion": "66a606dbc143a61b5970b2551f798ca07ea59a9878e544fd2f0d89382c21dac0",
+  "turns": 0,
+  "settlement": "town",
+  "placementContractSha256": "7370c75141ada718eb4c7b7b95f75dd2bb361b15a1215b06795a51fde6f72715",
+  "extents": {
+   "x": 71,
+   "z": 66
+  },
+  "label": "Wintersong Auroral Lodge",
+  "building": "Wintersong Auroral Lodge",
+  "displayName": "Wintersong Innkeeper",
+  "occupation": "innkeeper",
+  "floor": 4,
+  "publicCell": [
+   29,
+   1,
+   4
+  ],
+  "route": [
+   [
+    30,
+    1,
+    3
+   ],
+   [
+    29,
+    1,
+    3
+   ]
+  ],
+  "publicShift": 0,
+  "fixture": {
+   "at": [
+    29,
+    3,
+    2
+   ],
+   "asset": "pack4:064",
+   "orientation": 2,
+   "numericId": 177
+  },
+  "rooms": [
+   {
+    "id": "western-traveler-bedroom",
+    "label": "Western traveler bedroom",
+    "bed": [
+     7,
+     1,
+     5
+    ],
+    "stance": [
+     6.5,
+     1,
+     5.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   },
+   {
+    "id": "eastern-traveler-bedroom",
+    "label": "Eastern traveler bedroom",
+    "bed": [
+     64,
+     1,
+     5
+    ],
+    "stance": [
+     63.5,
+     1,
+     5.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   },
+   {
+    "id": "rear-family-lodging",
+    "label": "Rear family lodging",
+    "bed": [
+     38,
+     1,
+     58
+    ],
+    "stance": [
+     37.5,
+     1,
+     58.5
+    ],
+    "variant": "wanderer-quilt",
+    "rotation": 0
+   }
+  ],
+  "intents": {
+   "travel": [
+    "walk-to-guest-reception",
+    "walk-to-arrival-hall"
+   ],
+   "rest": [
+    "staff-guest-reception",
+    "attend-arrival-hall"
+   ]
+  }
+ },
+ "binding": {
+  "head": "bf34058f77e341caae6eba292ca61b0e2afd20e8",
+  "authority": {
+   "head": "bdbf3b6adac45a4592159fa84609c9038378fe53",
+   "approvalsSha256": "23fdf0a5482cfa6be2eec7ebb189318443d1589c004a0c73e25a7d76c135c230"
+  },
+  "queueRevision": 1475,
+  "source": "r1:inn:snow:large:001",
+  "version": "66a606dbc143a61b5970b2551f798ca07ea59a9878e544fd2f0d89382c21dac0",
+  "label": "B",
+  "scope": {
+   "site": "civ:surface-v1:1165802:5:1",
+   "seed": 1165802,
+   "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+   "canonicalId": "r1:inn:snow:large:001",
+   "sourceVersion": "66a606dbc143a61b5970b2551f798ca07ea59a9878e544fd2f0d89382c21dac0",
+   "origin": [
+    4071,
+    8,
+    1119
+   ],
+   "turns": 0
+  },
+  "sealPin": "479b7a6930a7d9400406f85ecebdfc58b1c8df965c4f7efbcb2e342a55061b15",
+  "operation": "full-inn-role",
+  "runnerSha256": "8a2c6a453f92c34b6ae60606cc54d7269912ae1cc4b83b26fdefe71c442bae2c",
+  "closureSha256": "a585301a382c4db45a10c6d6dd2d04d60b170d31976e65834b446aeb3bf44db5",
+  "manifestSha256": "b133c9ce18f8152ef8f9a31f211bb13c8bfb157e26b64f8776bee30890dc09fc",
+  "hearthSha256": "4cdde9b626af5310e395257d9eea8eb26c37ad1a192bb32620b707bedecee61d",
+  "rawPairSha256": "30abcc6cc8dccec60b01e826ed44bd538e70e7152528ff63a899057b2f18e9fb",
+  "pairSha256": "e6fb51fb9a048ce802a1745922ecb2aa83f625cea1a11e9ec1c0d4016eb3a2c9",
+  "nativeSha256": "f77b9f2ce9d785b179c8a45e7c6264fc3d68b0ae171bddd948daed62631a1f33",
+  "placementSha256": "834f71399d70f8fd5527b65fa3a0091ad863f3a358eb0d38123d139e1a710132",
+  "pavingSha256": "c0bc0eae5c93f2b643e148c88c1218880c69bf0d0c5d5934a89769dbafd71f64",
+  "contractSha256": "7370c75141ada718eb4c7b7b95f75dd2bb361b15a1215b06795a51fde6f72715",
+  "columns": 5074,
+  "columnSha256": "d5e3678e6de2011b3f392ec8210e628ca041707809c12d982b72372f8beba282",
+  "road": [
+   [
+    4098,
+    7,
+    1115
+   ],
+   [
+    4097,
+    8,
+    1115
+   ],
+   [
+    4096,
+    8,
+    1115
+   ],
+   [
+    4099,
+    8,
+    1115
+   ],
+   [
+    4095,
+    9,
+    1115
+   ]
+  ],
+  "cameraPlanSha256": "71556731a9273fb8826d719c0582f2f6aa8256d0d62dc526e5baba395269327d",
+  "seats": [
+   [
+    4098,
+    9,
+    1112
+   ],
+   [
+    4151,
+    7,
+    1182
+   ],
+   [
+    4064,
+    9,
+    1152
+   ]
+  ],
+  "output": "D:\\MW-CIV-Inn-Dispatch-Adapter-q1471\\out-snow-B-q1475"
+ },
+ "rootGoSha256": "929a983657083497ed972891495da35211a19801caa5aec062989ce2bd4d1fe4",
+ "steps": [
+  {
+   "message": "exact sealed inn, paved street, desk and guest beds opened by the installed game",
+   "seconds": 25.193
+  },
+  {
+   "message": "the guest walked from the paved road through the front door toward the desk",
+   "seconds": 62.465
+  },
+  {
+   "message": "the innkeeper worked a whole shift and rented the western traveler bedroom for 120 coins",
+   "seconds": 76.173
+  },
+  {
+   "message": "the guest walked on, was refused in the eastern traveler bedroom, and rested once in the paid room",
+   "seconds": 105.721
+  },
+  {
+   "message": "the normal Settings Save kept the payment, the used stay and the innkeeper",
+   "seconds": 108.495
+  },
+  {
+   "message": "a separate offline start recovered the same innkeeper, payment, used stay, desk, beds and road",
+   "seconds": 120.292
+  }
+ ],
+ "errors": [],
+ "pictures": {
+  "exterior.png": {
+   "frame": 1619,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 6,
+   "pack5Pending": 0
+  },
+  "counter.png": {
+   "frame": 2480,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  },
+  "interior.png": {
+   "frame": 4144,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  },
+  "cold-counter.png": {
+   "frame": 64,
+   "n": 4,
+   "reason": "capture-for-review",
+   "drawnInView": 4,
+   "pack5Pending": 0
+  }
+ },
+ "candidateOnly": true,
+ "installed": true,
+ "admitted": false,
+ "warmOwners": {
+  "receipt": {
+   "placementSha256": "834f71399d70f8fd5527b65fa3a0091ad863f3a358eb0d38123d139e1a710132",
+   "pavedStageSha256": "c0bc0eae5c93f2b643e148c88c1218880c69bf0d0c5d5934a89769dbafd71f64",
+   "plots": [
+    {
+     "canonicalId": "r1:inn:snow:large:001",
+     "sourceVersion": "66a606dbc143a61b5970b2551f798ca07ea59a9878e544fd2f0d89382c21dac0",
+     "origin": [
+      4071,
+      8,
+      1119
+     ],
+     "turns": 0
+    }
+   ]
+  },
+  "road": [
+   71,
+   71,
+   71
+  ],
+  "desk": {
+   "at": [
+    4100,
+    11,
+    1121
+   ],
+   "numericId": 177,
+   "asset": "pack4:064",
+   "sourcePack": 4,
+   "orientation": 2,
+   "variant": null,
+   "supportAt": null,
+   "supports": [
+    [
+     4100,
+     11,
+     1120
+    ]
+   ],
+   "shape": {
+    "symbol": "pack4:064",
+    "sourcePack": 4,
+    "numericId": 177,
+    "orientation": 2,
+    "variant": null,
+    "visibleBoxes": [
+     [
+      0.08,
+      0.08,
+      0.09,
+      0.92,
+      0.19,
+      0.88
+     ],
+     [
+      0.1,
+      0.19,
+      0,
+      0.9,
+      0.8,
+      0.19
+     ],
+     [
+      0.74,
+      0.19,
+      0.15,
+      0.91,
+      0.84,
+      0.82
+     ],
+     [
+      0.09,
+      0.19,
+      0.15,
+      0.26,
+      0.84,
+      0.82
+     ],
+     [
+      0.08,
+      0.76,
+      0.07,
+      0.92,
+      0.88,
+      0.87
+     ],
+     [
+      0.15,
+      0.88,
+      0.13,
+      0.85,
+      0.94,
+      0.78
+     ],
+     [
+      0.28,
+      0.19,
+      0.24,
+      0.72,
+      0.24,
+      0.34
+     ],
+     [
+      0.29,
+      0.24,
+      0.23,
+      0.71,
+      0.29,
+      0.33
+     ],
+     [
+      0.61,
+      0.24,
+      0.23,
+      0.69,
+      0.32,
+      0.33
+     ],
+     [
+      0.31,
+      0.24,
+      0.23,
+      0.39,
+      0.31,
+      0.33
+     ],
+     [
+      0.37,
+      0.35,
+      0.19,
+      0.63,
+      0.47,
+      0.21
+     ],
+     [
+      0.68,
+      0.21,
+      0.2,
+      0.72,
+      0.31,
+      0.64
+     ],
+     [
+      0.55,
+      0.21,
+      0.2,
+      0.59,
+      0.31,
+      0.64
+     ],
+     [
+      0.42,
+      0.21,
+      0.2,
+      0.46,
+      0.31,
+      0.64
+     ],
+     [
+      0.29,
+      0.21,
+      0.2,
+      0.33,
+      0.31,
+      0.64
+     ],
+     [
+      0.245,
+      0.36,
+      0.73,
+      0.755,
+      0.4,
+      0.81
+     ],
+     [
+      0.245,
+      0.59,
+      0.73,
+      0.755,
+      0.63,
+      0.81
+     ],
+     [
+      0.76,
+      0.28,
+      0.77,
+      0.9,
+      0.37,
+      0.83
+     ],
+     [
+      0.76,
+      0.56,
+      0.77,
+      0.9,
+      0.65,
+      0.83
+     ],
+     [
+      0.11,
+      0.28,
+      0.77,
+      0.25,
+      0.37,
+      0.83
+     ],
+     [
+      0.11,
+      0.56,
+      0.77,
+      0.25,
+      0.65,
+      0.83
+     ]
+    ],
+    "selectionBoxes": [
+     [
+      0.08,
+      0.08,
+      0.09,
+      0.92,
+      0.19,
+      0.88
+     ],
+     [
+      0.1,
+      0.19,
+      0,
+      0.9,
+      0.8,
+      0.19
+     ],
+     [
+      0.74,
+      0.19,
+      0.15,
+      0.91,
+      0.84,
+      0.82
+     ],
+     [
+      0.09,
+      0.19,
+      0.15,
+      0.26,
+      0.84,
+      0.82
+     ],
+     [
+      0.08,
+      0.76,
+      0.07,
+      0.92,
+      0.88,
+      0.87
+     ],
+     [
+      0.15,
+      0.88,
+      0.13,
+      0.85,
+      0.94,
+      0.78
+     ],
+     [
+      0.28,
+      0.19,
+      0.24,
+      0.72,
+      0.24,
+      0.34
+     ],
+     [
+      0.29,
+      0.24,
+      0.23,
+      0.71,
+      0.29,
+      0.33
+     ],
+     [
+      0.61,
+      0.24,
+      0.23,
+      0.69,
+      0.32,
+      0.33
+     ],
+     [
+      0.31,
+      0.24,
+      0.23,
+      0.39,
+      0.31,
+      0.33
+     ],
+     [
+      0.37,
+      0.35,
+      0.19,
+      0.63,
+      0.47,
+      0.21
+     ],
+     [
+      0.68,
+      0.21,
+      0.2,
+      0.72,
+      0.31,
+      0.64
+     ],
+     [
+      0.55,
+      0.21,
+      0.2,
+      0.59,
+      0.31,
+      0.64
+     ],
+     [
+      0.42,
+      0.21,
+      0.2,
+      0.46,
+      0.31,
+      0.64
+     ],
+     [
+      0.29,
+      0.21,
+      0.2,
+      0.33,
+      0.31,
+      0.64
+     ],
+     [
+      0.245,
+      0.36,
+      0.73,
+      0.755,
+      0.4,
+      0.81
+     ],
+     [
+      0.245,
+      0.59,
+      0.73,
+      0.755,
+      0.63,
+      0.81
+     ],
+     [
+      0.76,
+      0.28,
+      0.77,
+      0.9,
+      0.37,
+      0.83
+     ],
+     [
+      0.76,
+      0.56,
+      0.77,
+      0.9,
+      0.65,
+      0.83
+     ],
+     [
+      0.11,
+      0.28,
+      0.77,
+      0.25,
+      0.37,
+      0.83
+     ],
+     [
+      0.11,
+      0.56,
+      0.77,
+      0.25,
+      0.65,
+      0.83
+     ]
+    ],
+    "collisionBoxes": [
+     [
+      0.08,
+      0.08,
+      0.09,
+      0.92,
+      0.19,
+      0.88
+     ],
+     [
+      0.1,
+      0.19,
+      0,
+      0.9,
+      0.8,
+      0.19
+     ],
+     [
+      0.74,
+      0.19,
+      0.15,
+      0.91,
+      0.84,
+      0.82
+     ],
+     [
+      0.09,
+      0.19,
+      0.15,
+      0.26,
+      0.84,
+      0.82
+     ],
+     [
+      0.08,
+      0.76,
+      0.07,
+      0.92,
+      0.88,
+      0.87
+     ],
+     [
+      0.15,
+      0.88,
+      0.13,
+      0.85,
+      0.94,
+      0.78
+     ],
+     [
+      0.28,
+      0.19,
+      0.24,
+      0.72,
+      0.24,
+      0.34
+     ],
+     [
+      0.68,
+      0.21,
+      0.2,
+      0.72,
+      0.31,
+      0.64
+     ],
+     [
+      0.55,
+      0.21,
+      0.2,
+      0.59,
+      0.31,
+      0.64
+     ],
+     [
+      0.42,
+      0.21,
+      0.2,
+      0.46,
+      0.31,
+      0.64
+     ],
+     [
+      0.29,
+      0.21,
+      0.2,
+      0.33,
+      0.31,
+      0.64
+     ],
+     [
+      0.245,
+      0.36,
+      0.73,
+      0.755,
+      0.4,
+      0.81
+     ],
+     [
+      0.245,
+      0.59,
+      0.73,
+      0.755,
+      0.63,
+      0.81
+     ]
+    ],
+    "occupiedOffsets": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "supportOffsets": [
+     [
+      0,
+      0,
+      -1
+     ]
+    ],
+    "supportPolicy": "wall-face",
+    "physical": true,
+    "builderResolvable": true,
+    "livePlaceable": false,
+    "saveWritten": false
+   }
+  },
+  "beds": [
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     4078,
+     9,
+     1124
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     4135,
+     9,
+     1124
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   },
+   {
+    "symbolicId": "pack5:082",
+    "anchor": [
+     4109,
+     9,
+     1177
+    ],
+    "rotation": 0,
+    "variant": "wanderer-quilt"
+   }
+  ],
+  "banks": {
+   "base": "bdfeda25ecc41cdb6ed22788c10742a29efa2a17d0a0faafcaf19305f3f5afb7",
+   "profile": "38284b7369e44910f5656e1fc4b4435ff3ad4529a0c0288b7c0189de0642bbbf",
+   "pack2": "5bc9bb185cf1fc5566ac969745579d1d13325348f03bec992121edfb2d0073b4",
+   "manual14": "b6681f407b7c728bb1748404d3814e3a34dcca39d211a825525f5ba71e979c57",
+   "pack5": "984836b9a8c5068d0cd44c60a7b8d67c52dbb7ce0b351e09d15a633859c71642",
+   "pack3": "90e110dddf9965c26536ce6b74023ae9b1ef7b016a154b7cd94ac93285b937cc"
+  }
+ },
+ "segmentedVisual": {
+  "schema": "mythwrought.private-inn-exterior.v1",
+  "scope": {
+   "site": "civ:surface-v1:1165802:5:1",
+   "seed": 1165802,
+   "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+   "canonicalId": "r1:inn:snow:large:001",
+   "sourceVersion": "66a606dbc143a61b5970b2551f798ca07ea59a9878e544fd2f0d89382c21dac0",
+   "origin": [
+    4071,
+    8,
+    1119
+   ],
+   "turns": 0
+  },
+  "sourceVersion": "66a606dbc143a61b5970b2551f798ca07ea59a9878e544fd2f0d89382c21dac0",
+  "manifestSha256": "b133c9ce18f8152ef8f9a31f211bb13c8bfb157e26b64f8776bee30890dc09fc",
+  "pairSha256": "e6fb51fb9a048ce802a1745922ecb2aa83f625cea1a11e9ec1c0d4016eb3a2c9",
+  "nativeSha256": "f77b9f2ce9d785b179c8a45e7c6264fc3d68b0ae171bddd948daed62631a1f33",
+  "wholeShellCredit": false,
+  "rootDirectReviewPending": true,
+  "captures": [
+   {
+    "label": "complementary-shell-segment@4098,9,1112/4106.5,12.600000000000001,1152",
+    "seat": [
+     4098,
+     9,
+     1112
+    ],
+    "target": [
+     4106.5,
+     12.600000000000001,
+     1152
+    ],
+    "kind": "complementary-shell-segment",
+    "frame": {
+     "frame": 116,
+     "camera": {
+      "eye": [
+       4098.5,
+       10.550996249999999,
+       1112.5
+      ],
+      "forward": [
+       0.19824757939553217,
+       0.05055313274586073,
+       0.97884742326544
+      ],
+      "right": [
+       -0.9801006064211447,
+       0,
+       0.19850138864225716
+      ],
+      "up": [
+       -0.010034867050269717,
+       0.998721372941212,
+       -0.049547156060706726
+      ],
+      "aspect": 2.104201680672269,
+      "tan": 0.7265425280053609
+     },
+     "pose": {
+      "x": 4098.5,
+      "z": 1112.5,
+      "feet": 9.000996249999998,
+      "onGround": true,
+      "creative": false,
+      "seed": 1165802
+     },
+     "yaw": 0.19982864507299022,
+     "pitch": 0.050574689972870276,
+     "wanted": [
+      "256,69",
+      "256,68",
+      "255,69",
+      "257,69",
+      "256,70",
+      "255,68",
+      "257,68",
+      "255,70",
+      "257,70",
+      "256,67",
+      "254,69",
+      "258,69",
+      "256,71",
+      "255,67",
+      "257,67",
+      "254,68",
+      "258,68",
+      "254,70",
+      "258,70",
+      "255,71",
+      "257,71",
+      "254,67",
+      "258,67",
+      "254,71",
+      "258,71"
+     ],
+     "resident": [
+      "256,69",
+      "256,68",
+      "255,69",
+      "257,69",
+      "256,70",
+      "255,68",
+      "257,68",
+      "255,70",
+      "257,70",
+      "256,67",
+      "254,69",
+      "258,69",
+      "256,71",
+      "255,67",
+      "257,67",
+      "254,68",
+      "258,68",
+      "254,70",
+      "258,70",
+      "255,71",
+      "257,71",
+      "254,67",
+      "258,67",
+      "254,71",
+      "258,71"
+     ],
+     "pending": [],
+     "drawn": [
+      "256,69",
+      "256,68",
+      "255,69",
+      "257,69",
+      "256,70",
+      "255,70",
+      "257,70",
+      "254,69",
+      "258,69",
+      "256,71",
+      "254,70",
+      "258,70",
+      "255,71",
+      "257,71",
+      "254,71",
+      "258,71"
+     ],
+     "admittedInstitutionOverlay": {
+      "upperBytes": 0,
+      "hosts": [],
+      "owners": [],
+      "bytes": 0,
+      "reason": "inactive",
+      "opaqueDrawn": [],
+      "drawFaults": []
+     },
+     "transparentDrawn": [],
+     "transparentDrawFaults": [],
+     "normalStockHeightSelection": null,
+     "pack5Drawn": [
+      "4078,9,1124/pack5:082/0/wanderer-quilt",
+      "4135,9,1124/pack5:082/0/wanderer-quilt"
+     ],
+     "graphics": {
+      "lost": false,
+      "shaderReady": true,
+      "faults": []
+     }
+    },
+    "sustained": [
+     {
+      "frame": {
+       "frame": 97,
+       "camera": {
+        "eye": [
+         4098.5,
+         10.550996249999999,
+         1112.5
+        ],
+        "forward": [
+         0.19824757939553217,
+         0.05055313274586073,
+         0.97884742326544
+        ],
+        "right": [
+         -0.9801006064211447,
+         0,
+         0.19850138864225716
+        ],
+        "up": [
+         -0.010034867050269717,
+         0.998721372941212,
+         -0.049547156060706726
+        ],
+        "aspect": 2.104201680672269,
+        "tan": 0.7265425280053609
+       },
+       "pose": {
+        "x": 4098.5,
+        "z": 1112.5,
+        "feet": 9.000996249999998,
+        "onGround": true,
+        "creative": false,
+        "seed": 1165802
+       },
+       "yaw": 0.19982864507299022,
+       "pitch": 0.050574689972870276,
+       "wanted": [
+        "256,69",
+        "256,68",
+        "255,69",
+        "257,69",
+        "256,70",
+        "255,68",
+        "257,68",
+        "255,70",
+        "257,70",
+        "256,67",
+        "254,69",
+        "258,69",
+        "256,71",
+        "255,67",
+        "257,67",
+        "254,68",
+        "258,68",
+        "254,70",
+        "258,70",
+        "255,71",
+        "257,71",
+        "254,67",
+        "258,67",
+        "254,71",
+        "258,71"
+       ],
+       "resident": [
+        "256,69",
+        "256,68",
+        "255,69",
+        "257,69",
+        "256,70",
+        "255,68",
+        "257,68",
+        "255,70",
+        "257,70",
+        "256,67",
+        "254,69",
+        "258,69",
+        "256,71",
+        "255,67",
+        "257,67",
+        "254,68",
+        "258,68",
+        "254,70",
+        "258,70",
+        "255,71",
+        "257,71",
+        "254,67",
+        "258,67",
+        "254,71",
+        "258,71"
+       ],
+       "pending": [],
+       "drawn": [
+        "256,69",
+        "256,68",
+        "255,69",
+        "257,69",
+        "256,70",
+        "255,70",
+        "257,70",
+        "254,69",
+        "258,69",
+        "256,71",
+        "254,70",
+        "258,70",
+        "255,71",
+        "257,71",
+        "254,71",
+        "258,71"
+       ],
+       "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+       },
+       "transparentDrawn": [],
+       "transparentDrawFaults": [],
+       "normalStockHeightSelection": null,
+       "pack5Drawn": [
+        "4078,9,1124/pack5:082/0/wanderer-quilt",
+        "4135,9,1124/pack5:082/0/wanderer-quilt"
+       ],
+       "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+       }
+      },
+      "witness": {
+       "ready": false,
+       "reason": "camera-selection",
+       "expected": [
+        "254,69",
+        "254,70",
+        "254,71",
+        "255,69",
+        "255,70",
+        "255,71",
+        "256,69",
+        "256,70",
+        "256,71",
+        "257,69",
+        "257,70",
+        "257,71",
+        "258,69",
+        "258,70",
+        "258,71"
+       ],
+       "offscreen": [],
+       "ineligible": [
+        "256,72",
+        "256,73",
+        "256,74",
+        "257,72",
+        "257,73",
+        "257,74",
+        "258,72",
+        "258,73"
+       ],
+       "missing": [],
+       "pending": [],
+       "notDrawn": [],
+       "aimError": {
+        "yaw": 0,
+        "pitch": 0.00022283364910472697
+       },
+       "legal": true,
+       "aimed": true,
+       "fresh": true,
+       "healthy": true,
+       "frame": 97
+      }
+     },
+     {
+      "frame": {
+       "frame": 98,
+       "camera": {
+        "eye": [
+         4098.5,
+         10.550996249999999,
+         1112.5
+        ],
+        "forward": [
+         0.19824757939553217,
+         0.05055313274586073,
+         0.97884742326544
+        ],
+        "right": [
+         -0.9801006064211447,
+         0,
+         0.19850138864225716
+        ],
+        "up": [
+         -0.010034867050269717,
+         0.998721372941212,
+         -0.049547156060706726
+        ],
+        "aspect": 2.104201680672269,
+        "tan": 0.7265425280053609
+       },
+       "pose": {
+        "x": 4098.5,
+        "z": 1112.5,
+        "feet": 9.000996249999998,
+        "onGround": true,
+        "creative": false,
+        "seed": 1165802
+       },
+       "yaw": 0.19982864507299022,
+       "pitch": 0.050574689972870276,
+       "wanted": [
+        "256,69",
+        "256,68",
+        "255,69",
+        "257,69",
+        "256,70",
+        "255,68",
+        "257,68",
+        "255,70",
+        "257,70",
+        "256,67",
+        "254,69",
+        "258,69",
+        "256,71",
+        "255,67",
+        "257,67",
+        "254,68",
+        "258,68",
+        "254,70",
+        "258,70",
+        "255,71",
+        "257,71",
+        "254,67",
+        "258,67",
+        "254,71",
+        "258,71"
+       ],
+       "resident": [
+        "256,69",
+        "256,68",
+        "255,69",
+        "257,69",
+        "256,70",
+        "255,68",
+        "257,68",
+        "255,70",
+        "257,70",
+        "256,67",
+        "254,69",
+        "258,69",
+        "256,71",
+        "255,67",
+        "257,67",
+        "254,68",
+        "258,68",
+        "254,70",
+        "258,70",
+        "255,71",
+        "257,71",
+        "254,67",
+        "258,67",
+        "254,71",
+        "258,71"
+       ],
+       "pending": [],
+       "drawn": [
+        "256,69",
+        "256,68",
+        "255,69",
+        "257,69",
+        "256,70",
+        "255,70",
+        "257,70",
+        "254,69",
+        "258,69",
+        "256,71",
+        "254,70",
+        "258,70",
+        "255,71",
+        "257,71",
+        "254,71",
+        "258,71"
+       ],
+       "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+       },
+       "transparentDrawn": [],
+       "transparentDrawFaults": [],
+       "normalStockHeightSelection": null,
+       "pack5Drawn": [
+        "4078,9,1124/pack5:082/0/wanderer-quilt",
+        "4135,9,1124/pack5:082/0/wanderer-quilt"
+       ],
+       "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+       }
+      },
+      "witness": {
+       "ready": false,
+       "reason": "camera-selection",
+       "expected": [
+        "254,69",
+        "254,70",
+        "254,71",
+        "255,69",
+        "255,70",
+        "255,71",
+        "256,69",
+        "256,70",
+        "256,71",
+        "257,69",
+        "257,70",
+        "257,71",
+        "258,69",
+        "258,70",
+        "258,71"
+       ],
+       "offscreen": [],
+       "ineligible": [
+        "256,72",
+        "256,73",
+        "256,74",
+        "257,72",
+        "257,73",
+        "257,74",
+        "258,72",
+        "258,73"
+       ],
+       "missing": [],
+       "pending": [],
+       "notDrawn": [],
+       "aimError": {
+        "yaw": 0,
+        "pitch": 0.00022283364910472697
+       },
+       "legal": true,
+       "aimed": true,
+       "fresh": true,
+       "healthy": true,
+       "frame": 98
+      }
+     },
+     {
+      "frame": {
+       "frame": 99,
+       "camera": {
+        "eye": [
+         4098.5,
+         10.550996249999999,
+         1112.5
+        ],
+        "forward": [
+         0.19824757939553217,
+         0.05055313274586073,
+         0.97884742326544
+        ],
+        "right": [
+         -0.9801006064211447,
+         0,
+         0.19850138864225716
+        ],
+        "up": [
+         -0.010034867050269717,
+         0.998721372941212,
+         -0.049547156060706726
+        ],
+        "aspect": 2.104201680672269,
+        "tan": 0.7265425280053609
+       },
+       "pose": {
+        "x": 4098.5,
+        "z": 1112.5,
+        "feet": 9.000996249999998,
+        "onGround": true,
+        "creative": false,
+        "seed": 1165802
+       },
+       "yaw": 0.19982864507299022,
+       "pitch": 0.050574689972870276,
+       "wanted": [
+        "256,69",
+        "256,68",
+        "255,69",
+        "257,69",
+        "256,70",
+        "255,68",
+        "257,68",
+        "255,70",
+        "257,70",
+        "256,67",
+        "254,69",
+        "258,69",
+        "256,71",
+        "255,67",
+        "257,67",
+        "254,68",
+        "258,68",
+        "254,70",
+        "258,70",
+        "255,71",
+        "257,71",
+        "254,67",
+        "258,67",
+        "254,71",
+        "258,71"
+       ],
+       "resident": [
+        "256,69",
+        "256,68",
+        "255,69",
+        "257,69",
+        "256,70",
+        "255,68",
+        "257,68",
+        "255,70",
+        "257,70",
+        "256,67",
+        "254,69",
+        "258,69",
+        "256,71",
+        "255,67",
+        "257,67",
+        "254,68",
+        "258,68",
+        "254,70",
+        "258,70",
+        "255,71",
+        "257,71",
+        "254,67",
+        "258,67",
+        "254,71",
+        "258,71"
+       ],
+       "pending": [],
+       "drawn": [
+        "256,69",
+        "256,68",
+        "255,69",
+        "257,69",
+        "256,70",
+        "255,70",
+        "257,70",
+        "254,69",
+        "258,69",
+        "256,71",
+        "254,70",
+        "258,70",
+        "255,71",
+        "257,71",
+        "254,71",
+        "258,71"
+       ],
+       "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+       },
+       "transparentDrawn": [],
+       "transparentDrawFaults": [],
+       "normalStockHeightSelection": null,
+       "pack5Drawn": [
+        "4078,9,1124/pack5:082/0/wanderer-quilt",
+        "4135,9,1124/pack5:082/0/wanderer-quilt"
+       ],
+       "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+       }
+      },
+      "witness": {
+       "ready": false,
+       "reason": "camera-selection",
+       "expected": [
+        "254,69",
+        "254,70",
+        "254,71",
+        "255,69",
+        "255,70",
+        "255,71",
+        "256,69",
+        "256,70",
+        "256,71",
+        "257,69",
+        "257,70",
+        "257,71",
+        "258,69",
+        "258,70",
+        "258,71"
+       ],
+       "offscreen": [],
+       "ineligible": [
+        "256,72",
+        "256,73",
+        "256,74",
+        "257,72",
+        "257,73",
+        "257,74",
+        "258,72",
+        "258,73"
+       ],
+       "missing": [],
+       "pending": [],
+       "notDrawn": [],
+       "aimError": {
+        "yaw": 0,
+        "pitch": 0.00022283364910472697
+       },
+       "legal": true,
+       "aimed": true,
+       "fresh": true,
+       "healthy": true,
+       "frame": 99
+      }
+     },
+     {
+      "frame": {
+       "frame": 100,
+       "camera": {
+        "eye": [
+         4098.5,
+         10.550996249999999,
+         1112.5
+        ],
+        "forward": [
+         0.19824757939553217,
+         0.05055313274586073,
+         0.97884742326544
+        ],
+        "right": [
+         -0.9801006064211447,
+         0,
+         0.19850138864225716
+        ],
+        "up": [
+         -0.010034867050269717,
+         0.998721372941212,
+         -0.049547156060706726
+        ],
+        "aspect": 2.104201680672269,
+        "tan": 0.7265425280053609
+       },
+       "pose": {
+        "x": 4098.5,
+        "z": 1112.5,
+        "feet": 9.000996249999998,
+        "onGround": true,
+        "creative": false,
+        "seed": 1165802
+       },
+       "yaw": 0.19982864507299022,
+       "pitch": 0.050574689972870276,
+       "wanted": [
+        "256,69",
+        "256,68",
+        "255,69",
+        "257,69",
+        "256,70",
+        "255,68",
+        "257,68",
+        "255,70",
+        "257,70",
+        "256,67",
+        "254,69",
+        "258,69",
+        "256,71",
+        "255,67",
+        "257,67",
+        "254,68",
+        "258,68",
+        "254,70",
+        "258,70",
+        "255,71",
+        "257,71",
+        "254,67",
+        "258,67",
+        "254,71",
+        "258,71"
+       ],
+       "resident": [
+        "256,69",
+        "256,68",
+        "255,69",
+        "257,69",
+        "256,70",
+        "255,68",
+        "257,68",
+        "255,70",
+        "257,70",
+        "256,67",
+        "254,69",
+        "258,69",
+        "256,71",
+        "255,67",
+        "257,67",
+        "254,68",
+        "258,68",
+        "254,70",
+        "258,70",
+        "255,71",
+        "257,71",
+        "254,67",
+        "258,67",
+        "254,71",
+        "258,71"
+       ],
+       "pending": [],
+       "drawn": [
+        "256,69",
+        "256,68",
+        "255,69",
+        "257,69",
+        "256,70",
+        "255,70",
+        "257,70",
+        "254,69",
+        "258,69",
+        "256,71",
+        "254,70",
+        "258,70",
+        "255,71",
+        "257,71",
+        "254,71",
+        "258,71"
+       ],
+       "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+       },
+       "transparentDrawn": [],
+       "transparentDrawFaults": [],
+       "normalStockHeightSelection": null,
+       "pack5Drawn": [
+        "4078,9,1124/pack5:082/0/wanderer-quilt",
+        "4135,9,1124/pack5:082/0/wanderer-quilt"
+       ],
+       "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+       }
+      },
+      "witness": {
+       "ready": false,
+       "reason": "camera-selection",
+       "expected": [
+        "254,69",
+        "254,70",
+        "254,71",
+        "255,69",
+        "255,70",
+        "255,71",
+        "256,69",
+        "256,70",
+        "256,71",
+        "257,69",
+        "257,70",
+        "257,71",
+        "258,69",
+        "258,70",
+        "258,71"
+       ],
+       "offscreen": [],
+       "ineligible": [
+        "256,72",
+        "256,73",
+        "256,74",
+        "257,72",
+        "257,73",
+        "257,74",
+        "258,72",
+        "258,73"
+       ],
+       "missing": [],
+       "pending": [],
+       "notDrawn": [],
+       "aimError": {
+        "yaw": 0,
+        "pitch": 0.00022283364910472697
+       },
+       "legal": true,
+       "aimed": true,
+       "fresh": true,
+       "healthy": true,
+       "frame": 100
+      }
+     }
+    ],
+    "pre": {
+     "ready": false,
+     "reason": "camera-selection",
+     "expected": [
+      "254,69",
+      "254,70",
+      "254,71",
+      "255,69",
+      "255,70",
+      "255,71",
+      "256,69",
+      "256,70",
+      "256,71",
+      "257,69",
+      "257,70",
+      "257,71",
+      "258,69",
+      "258,70",
+      "258,71"
+     ],
+     "offscreen": [],
+     "ineligible": [
+      "256,72",
+      "256,73",
+      "256,74",
+      "257,72",
+      "257,73",
+      "257,74",
+      "258,72",
+      "258,73"
+     ],
+     "missing": [],
+     "pending": [],
+     "notDrawn": [],
+     "aimError": {
+      "yaw": 0,
+      "pitch": 0.00022283364910472697
+     },
+     "legal": true,
+     "aimed": true,
+     "fresh": true,
+     "healthy": true,
+     "frame": 102
+    },
+    "post": {
+     "ready": false,
+     "reason": "camera-selection",
+     "expected": [
+      "254,69",
+      "254,70",
+      "254,71",
+      "255,69",
+      "255,70",
+      "255,71",
+      "256,69",
+      "256,70",
+      "256,71",
+      "257,69",
+      "257,70",
+      "257,71",
+      "258,69",
+      "258,70",
+      "258,71"
+     ],
+     "offscreen": [],
+     "ineligible": [
+      "256,72",
+      "256,73",
+      "256,74",
+      "257,72",
+      "257,73",
+      "257,74",
+      "258,72",
+      "258,73"
+     ],
+     "missing": [],
+     "pending": [],
+     "notDrawn": [],
+     "aimError": {
+      "yaw": 0,
+      "pitch": 0.00022283364910472697
+     },
+     "legal": true,
+     "aimed": true,
+     "fresh": true,
+     "healthy": true,
+     "frame": 116
+    },
+    "before": {
+     "identity": {
+      "id": "scene",
+      "tag": "CANVAS",
+      "connected": true
+     },
+     "rect": {
+      "x": 174,
+      "y": 33,
+      "width": 1252,
+      "height": 595
+     },
+     "client": {
+      "width": 1252,
+      "height": 595
+     },
+     "drawing": {
+      "width": 1252,
+      "height": 595
+     },
+     "dpr": 1,
+     "renderPreset": "balanced",
+     "renderScale": 1,
+     "scroll": {
+      "x": 0,
+      "y": 0
+     },
+     "viewport": {
+      "width": 1600,
+      "height": 656,
+      "visualScale": 1,
+      "visualOffsetX": 0,
+      "visualOffsetY": 0
+     },
+     "border": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+     ],
+     "padding": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+     ],
+     "transform": "none",
+     "renderedFrame": 102,
+     "witness": {
+      "frame": 102,
+      "camera": {
+       "eye": [
+        4098.5,
+        10.550996249999999,
+        1112.5
+       ],
+       "forward": [
+        0.19824757939553217,
+        0.05055313274586073,
+        0.97884742326544
+       ],
+       "right": [
+        -0.9801006064211447,
+        0,
+        0.19850138864225716
+       ],
+       "up": [
+        -0.010034867050269717,
+        0.998721372941212,
+        -0.049547156060706726
+       ],
+       "aspect": 2.104201680672269,
+       "tan": 0.7265425280053609
+      },
+      "pose": {
+       "x": 4098.5,
+       "z": 1112.5,
+       "feet": 9.000996249999998,
+       "onGround": true,
+       "creative": false,
+       "seed": 1165802
+      },
+      "yaw": 0.19982864507299022,
+      "pitch": 0.050574689972870276,
+      "wanted": [
+       "256,69",
+       "256,68",
+       "255,69",
+       "257,69",
+       "256,70",
+       "255,68",
+       "257,68",
+       "255,70",
+       "257,70",
+       "256,67",
+       "254,69",
+       "258,69",
+       "256,71",
+       "255,67",
+       "257,67",
+       "254,68",
+       "258,68",
+       "254,70",
+       "258,70",
+       "255,71",
+       "257,71",
+       "254,67",
+       "258,67",
+       "254,71",
+       "258,71"
+      ],
+      "resident": [
+       "256,69",
+       "256,68",
+       "255,69",
+       "257,69",
+       "256,70",
+       "255,68",
+       "257,68",
+       "255,70",
+       "257,70",
+       "256,67",
+       "254,69",
+       "258,69",
+       "256,71",
+       "255,67",
+       "257,67",
+       "254,68",
+       "258,68",
+       "254,70",
+       "258,70",
+       "255,71",
+       "257,71",
+       "254,67",
+       "258,67",
+       "254,71",
+       "258,71"
+      ],
+      "pending": [],
+      "drawn": [
+       "256,69",
+       "256,68",
+       "255,69",
+       "257,69",
+       "256,70",
+       "255,70",
+       "257,70",
+       "254,69",
+       "258,69",
+       "256,71",
+       "254,70",
+       "258,70",
+       "255,71",
+       "257,71",
+       "254,71",
+       "258,71"
+      ],
+      "admittedInstitutionOverlay": {
+       "upperBytes": 0,
+       "hosts": [],
+       "owners": [],
+       "bytes": 0,
+       "reason": "inactive",
+       "opaqueDrawn": [],
+       "drawFaults": []
+      },
+      "transparentDrawn": [],
+      "transparentDrawFaults": [],
+      "normalStockHeightSelection": null,
+      "pack5Drawn": [
+       "4078,9,1124/pack5:082/0/wanderer-quilt",
+       "4135,9,1124/pack5:082/0/wanderer-quilt"
+      ],
+      "graphics": {
+       "lost": false,
+       "shaderReady": true,
+       "faults": []
+      }
+     }
+    },
+    "after": {
+     "identity": {
+      "id": "scene",
+      "tag": "CANVAS",
+      "connected": true
+     },
+     "rect": {
+      "x": 174,
+      "y": 33,
+      "width": 1252,
+      "height": 595
+     },
+     "client": {
+      "width": 1252,
+      "height": 595
+     },
+     "drawing": {
+      "width": 1252,
+      "height": 595
+     },
+     "dpr": 1,
+     "renderPreset": "balanced",
+     "renderScale": 1,
+     "scroll": {
+      "x": 0,
+      "y": 0
+     },
+     "viewport": {
+      "width": 1600,
+      "height": 656,
+      "visualScale": 1,
+      "visualOffsetX": 0,
+      "visualOffsetY": 0
+     },
+     "border": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+     ],
+     "padding": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+     ],
+     "transform": "none",
+     "renderedFrame": 116,
+     "witness": {
+      "frame": 116,
+      "camera": {
+       "eye": [
+        4098.5,
+        10.550996249999999,
+        1112.5
+       ],
+       "forward": [
+        0.19824757939553217,
+        0.05055313274586073,
+        0.97884742326544
+       ],
+       "right": [
+        -0.9801006064211447,
+        0,
+        0.19850138864225716
+       ],
+       "up": [
+        -0.010034867050269717,
+        0.998721372941212,
+        -0.049547156060706726
+       ],
+       "aspect": 2.104201680672269,
+       "tan": 0.7265425280053609
+      },
+      "pose": {
+       "x": 4098.5,
+       "z": 1112.5,
+       "feet": 9.000996249999998,
+       "onGround": true,
+       "creative": false,
+       "seed": 1165802
+      },
+      "yaw": 0.19982864507299022,
+      "pitch": 0.050574689972870276,
+      "wanted": [
+       "256,69",
+       "256,68",
+       "255,69",
+       "257,69",
+       "256,70",
+       "255,68",
+       "257,68",
+       "255,70",
+       "257,70",
+       "256,67",
+       "254,69",
+       "258,69",
+       "256,71",
+       "255,67",
+       "257,67",
+       "254,68",
+       "258,68",
+       "254,70",
+       "258,70",
+       "255,71",
+       "257,71",
+       "254,67",
+       "258,67",
+       "254,71",
+       "258,71"
+      ],
+      "resident": [
+       "256,69",
+       "256,68",
+       "255,69",
+       "257,69",
+       "256,70",
+       "255,68",
+       "257,68",
+       "255,70",
+       "257,70",
+       "256,67",
+       "254,69",
+       "258,69",
+       "256,71",
+       "255,67",
+       "257,67",
+       "254,68",
+       "258,68",
+       "254,70",
+       "258,70",
+       "255,71",
+       "257,71",
+       "254,67",
+       "258,67",
+       "254,71",
+       "258,71"
+      ],
+      "pending": [],
+      "drawn": [
+       "256,69",
+       "256,68",
+       "255,69",
+       "257,69",
+       "256,70",
+       "255,70",
+       "257,70",
+       "254,69",
+       "258,69",
+       "256,71",
+       "254,70",
+       "258,70",
+       "255,71",
+       "257,71",
+       "254,71",
+       "258,71"
+      ],
+      "admittedInstitutionOverlay": {
+       "upperBytes": 0,
+       "hosts": [],
+       "owners": [],
+       "bytes": 0,
+       "reason": "inactive",
+       "opaqueDrawn": [],
+       "drawFaults": []
+      },
+      "transparentDrawn": [],
+      "transparentDrawFaults": [],
+      "normalStockHeightSelection": null,
+      "pack5Drawn": [
+       "4078,9,1124/pack5:082/0/wanderer-quilt",
+       "4135,9,1124/pack5:082/0/wanderer-quilt"
+      ],
+      "graphics": {
+       "lost": false,
+       "shaderReady": true,
+       "faults": []
+      }
+     }
+    },
+    "beforeLocator": {
+     "x": 174,
+     "y": 33,
+     "width": 1252,
+     "height": 595
+    },
+    "afterLocator": {
+     "x": 174,
+     "y": 33,
+     "width": 1252,
+     "height": 595
+    },
+    "raster": {
+     "scale": "css",
+     "drawing": {
+      "width": 1252,
+      "height": 595
+     },
+     "dpr": 1,
+     "client": {
+      "width": 1252,
+      "height": 595
+     },
+     "rect": {
+      "x": 174,
+      "y": 33,
+      "width": 1252,
+      "height": 595
+     },
+     "expectedRaster": {
+      "x": 174,
+      "y": 33,
+      "width": 1252,
+      "height": 595
+     },
+     "image": {
+      "width": 1252,
+      "height": 595
+     },
+     "preFrame": 102,
+     "postFrame": 116
+    },
+    "priorFrame": 76,
+    "image": "source-segment-0.png",
+    "imageSha256": "610aa7b8eeb29ffbdf9c11c6acfdb3cd3f3610bb33d31baa9bafebe4bb440309",
+    "reviewPending": true,
+    "wholeShellCredit": false
+   },
+   {
+    "label": "complementary-shell-segment@4151,7,1182/4106.5,12.600000000000001,1152",
+    "seat": [
+     4151,
+     7,
+     1182
+    ],
+    "target": [
+     4106.5,
+     12.600000000000001,
+     1152
+    ],
+    "kind": "complementary-shell-segment",
+    "frame": {
+     "frame": 1287,
+     "camera": {
+      "eye": [
+       4151.5,
+       8.55099625,
+       1182.5
+      ],
+      "forward": [
+       -0.8255044414881909,
+       0.07411195430249537,
+       -0.5595085658975514
+      ],
+      "right": [
+       0.5610514981005331,
+       0,
+       -0.8277808988368525
+      ],
+      "up": [
+       0.06134846014707535,
+       0.9972499276658108,
+       0.041580622988573276
+      ],
+      "aspect": 2.104201680672269,
+      "tan": 0.7265425280053609
+     },
+     "pose": {
+      "x": 4151.5,
+      "z": 1182.5,
+      "feet": 7.00099625,
+      "onGround": true,
+      "creative": false,
+      "seed": 1165802
+     },
+     "yaw": -2.166451842160607,
+     "pitch": 0.0741799668692228,
+     "wanted": [
+      "259,73",
+      "259,72",
+      "258,73",
+      "260,73",
+      "259,74",
+      "258,72",
+      "260,72",
+      "258,74",
+      "260,74",
+      "259,71",
+      "257,73",
+      "261,73",
+      "259,75",
+      "258,71",
+      "260,71",
+      "257,72",
+      "261,72",
+      "257,74",
+      "261,74",
+      "258,75",
+      "260,75",
+      "257,71",
+      "261,71",
+      "257,75",
+      "261,75"
+     ],
+     "resident": [
+      "257,71",
+      "258,71",
+      "259,73",
+      "259,72",
+      "258,73",
+      "260,73",
+      "259,74",
+      "258,72",
+      "260,72",
+      "258,74",
+      "260,74",
+      "259,71",
+      "257,73",
+      "261,73",
+      "259,75",
+      "260,71",
+      "257,72",
+      "261,72",
+      "257,74",
+      "261,74",
+      "258,75",
+      "260,75",
+      "261,71",
+      "257,75",
+      "261,75"
+     ],
+     "pending": [],
+     "drawn": [
+      "257,71",
+      "258,71",
+      "259,73",
+      "259,72",
+      "258,73",
+      "260,73",
+      "259,74",
+      "258,72",
+      "260,72",
+      "258,74",
+      "260,74",
+      "259,71",
+      "257,73",
+      "260,71",
+      "257,72",
+      "257,74",
+      "258,75",
+      "257,75"
+     ],
+     "admittedInstitutionOverlay": {
+      "upperBytes": 0,
+      "hosts": [],
+      "owners": [],
+      "bytes": 0,
+      "reason": "inactive",
+      "opaqueDrawn": [],
+      "drawFaults": []
+     },
+     "transparentDrawn": [],
+     "transparentDrawFaults": [],
+     "normalStockHeightSelection": null,
+     "pack5Drawn": [
+      "4134,9,1153/pack5:084/0/scholar-oak-stack",
+      "4109,9,1177/pack5:082/0/wanderer-quilt"
+     ],
+     "graphics": {
+      "lost": false,
+      "shaderReady": true,
+      "faults": []
+     }
+    },
+    "sustained": [
+     {
+      "frame": {
+       "frame": 1267,
+       "camera": {
+        "eye": [
+         4151.5,
+         8.55099625,
+         1182.5
+        ],
+        "forward": [
+         -0.8255044414881909,
+         0.07411195430249537,
+         -0.5595085658975514
+        ],
+        "right": [
+         0.5610514981005331,
+         0,
+         -0.8277808988368525
+        ],
+        "up": [
+         0.06134846014707535,
+         0.9972499276658108,
+         0.041580622988573276
+        ],
+        "aspect": 2.104201680672269,
+        "tan": 0.7265425280053609
+       },
+       "pose": {
+        "x": 4151.5,
+        "z": 1182.5,
+        "feet": 7.00099625,
+        "onGround": true,
+        "creative": false,
+        "seed": 1165802
+       },
+       "yaw": -2.166451842160607,
+       "pitch": 0.0741799668692228,
+       "wanted": [
+        "259,73",
+        "259,72",
+        "258,73",
+        "260,73",
+        "259,74",
+        "258,72",
+        "260,72",
+        "258,74",
+        "260,74",
+        "259,71",
+        "257,73",
+        "261,73",
+        "259,75",
+        "258,71",
+        "260,71",
+        "257,72",
+        "261,72",
+        "257,74",
+        "261,74",
+        "258,75",
+        "260,75",
+        "257,71",
+        "261,71",
+        "257,75",
+        "261,75"
+       ],
+       "resident": [
+        "257,71",
+        "258,71",
+        "259,73",
+        "259,72",
+        "258,73",
+        "260,73",
+        "259,74",
+        "258,72",
+        "260,72",
+        "258,74",
+        "260,74",
+        "259,71",
+        "257,73",
+        "261,73",
+        "259,75",
+        "260,71",
+        "257,72",
+        "261,72",
+        "257,74",
+        "261,74",
+        "258,75",
+        "260,75",
+        "261,71",
+        "257,75",
+        "261,75"
+       ],
+       "pending": [],
+       "drawn": [
+        "257,71",
+        "258,71",
+        "259,73",
+        "259,72",
+        "258,73",
+        "260,73",
+        "259,74",
+        "258,72",
+        "260,72",
+        "258,74",
+        "260,74",
+        "259,71",
+        "257,73",
+        "260,71",
+        "257,72",
+        "257,74",
+        "258,75",
+        "257,75"
+       ],
+       "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+       },
+       "transparentDrawn": [],
+       "transparentDrawFaults": [],
+       "normalStockHeightSelection": null,
+       "pack5Drawn": [
+        "4134,9,1153/pack5:084/0/scholar-oak-stack",
+        "4109,9,1177/pack5:082/0/wanderer-quilt"
+       ],
+       "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+       }
+      },
+      "witness": {
+       "ready": false,
+       "reason": "camera-selection",
+       "expected": [
+        "257,71",
+        "257,72",
+        "257,73",
+        "257,74",
+        "258,71",
+        "258,72",
+        "258,73"
+       ],
+       "offscreen": [],
+       "ineligible": [
+        "254,69",
+        "254,70",
+        "254,71",
+        "255,69",
+        "255,70",
+        "255,71",
+        "256,69",
+        "256,70",
+        "256,71",
+        "256,72",
+        "256,73",
+        "256,74",
+        "257,69",
+        "257,70",
+        "258,69",
+        "258,70"
+       ],
+       "missing": [],
+       "pending": [],
+       "notDrawn": [],
+       "aimError": {
+        "yaw": 0,
+        "pitch": 0.00016471343401146255
+       },
+       "legal": true,
+       "aimed": true,
+       "fresh": true,
+       "healthy": true,
+       "frame": 1267
+      }
+     },
+     {
+      "frame": {
+       "frame": 1268,
+       "camera": {
+        "eye": [
+         4151.5,
+         8.55099625,
+         1182.5
+        ],
+        "forward": [
+         -0.8255044414881909,
+         0.07411195430249537,
+         -0.5595085658975514
+        ],
+        "right": [
+         0.5610514981005331,
+         0,
+         -0.8277808988368525
+        ],
+        "up": [
+         0.06134846014707535,
+         0.9972499276658108,
+         0.041580622988573276
+        ],
+        "aspect": 2.104201680672269,
+        "tan": 0.7265425280053609
+       },
+       "pose": {
+        "x": 4151.5,
+        "z": 1182.5,
+        "feet": 7.00099625,
+        "onGround": true,
+        "creative": false,
+        "seed": 1165802
+       },
+       "yaw": -2.166451842160607,
+       "pitch": 0.0741799668692228,
+       "wanted": [
+        "259,73",
+        "259,72",
+        "258,73",
+        "260,73",
+        "259,74",
+        "258,72",
+        "260,72",
+        "258,74",
+        "260,74",
+        "259,71",
+        "257,73",
+        "261,73",
+        "259,75",
+        "258,71",
+        "260,71",
+        "257,72",
+        "261,72",
+        "257,74",
+        "261,74",
+        "258,75",
+        "260,75",
+        "257,71",
+        "261,71",
+        "257,75",
+        "261,75"
+       ],
+       "resident": [
+        "257,71",
+        "258,71",
+        "259,73",
+        "259,72",
+        "258,73",
+        "260,73",
+        "259,74",
+        "258,72",
+        "260,72",
+        "258,74",
+        "260,74",
+        "259,71",
+        "257,73",
+        "261,73",
+        "259,75",
+        "260,71",
+        "257,72",
+        "261,72",
+        "257,74",
+        "261,74",
+        "258,75",
+        "260,75",
+        "261,71",
+        "257,75",
+        "261,75"
+       ],
+       "pending": [],
+       "drawn": [
+        "257,71",
+        "258,71",
+        "259,73",
+        "259,72",
+        "258,73",
+        "260,73",
+        "259,74",
+        "258,72",
+        "260,72",
+        "258,74",
+        "260,74",
+        "259,71",
+        "257,73",
+        "260,71",
+        "257,72",
+        "257,74",
+        "258,75",
+        "257,75"
+       ],
+       "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+       },
+       "transparentDrawn": [],
+       "transparentDrawFaults": [],
+       "normalStockHeightSelection": null,
+       "pack5Drawn": [
+        "4134,9,1153/pack5:084/0/scholar-oak-stack",
+        "4109,9,1177/pack5:082/0/wanderer-quilt"
+       ],
+       "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+       }
+      },
+      "witness": {
+       "ready": false,
+       "reason": "camera-selection",
+       "expected": [
+        "257,71",
+        "257,72",
+        "257,73",
+        "257,74",
+        "258,71",
+        "258,72",
+        "258,73"
+       ],
+       "offscreen": [],
+       "ineligible": [
+        "254,69",
+        "254,70",
+        "254,71",
+        "255,69",
+        "255,70",
+        "255,71",
+        "256,69",
+        "256,70",
+        "256,71",
+        "256,72",
+        "256,73",
+        "256,74",
+        "257,69",
+        "257,70",
+        "258,69",
+        "258,70"
+       ],
+       "missing": [],
+       "pending": [],
+       "notDrawn": [],
+       "aimError": {
+        "yaw": 0,
+        "pitch": 0.00016471343401146255
+       },
+       "legal": true,
+       "aimed": true,
+       "fresh": true,
+       "healthy": true,
+       "frame": 1268
+      }
+     },
+     {
+      "frame": {
+       "frame": 1269,
+       "camera": {
+        "eye": [
+         4151.5,
+         8.55099625,
+         1182.5
+        ],
+        "forward": [
+         -0.8255044414881909,
+         0.07411195430249537,
+         -0.5595085658975514
+        ],
+        "right": [
+         0.5610514981005331,
+         0,
+         -0.8277808988368525
+        ],
+        "up": [
+         0.06134846014707535,
+         0.9972499276658108,
+         0.041580622988573276
+        ],
+        "aspect": 2.104201680672269,
+        "tan": 0.7265425280053609
+       },
+       "pose": {
+        "x": 4151.5,
+        "z": 1182.5,
+        "feet": 7.00099625,
+        "onGround": true,
+        "creative": false,
+        "seed": 1165802
+       },
+       "yaw": -2.166451842160607,
+       "pitch": 0.0741799668692228,
+       "wanted": [
+        "259,73",
+        "259,72",
+        "258,73",
+        "260,73",
+        "259,74",
+        "258,72",
+        "260,72",
+        "258,74",
+        "260,74",
+        "259,71",
+        "257,73",
+        "261,73",
+        "259,75",
+        "258,71",
+        "260,71",
+        "257,72",
+        "261,72",
+        "257,74",
+        "261,74",
+        "258,75",
+        "260,75",
+        "257,71",
+        "261,71",
+        "257,75",
+        "261,75"
+       ],
+       "resident": [
+        "257,71",
+        "258,71",
+        "259,73",
+        "259,72",
+        "258,73",
+        "260,73",
+        "259,74",
+        "258,72",
+        "260,72",
+        "258,74",
+        "260,74",
+        "259,71",
+        "257,73",
+        "261,73",
+        "259,75",
+        "260,71",
+        "257,72",
+        "261,72",
+        "257,74",
+        "261,74",
+        "258,75",
+        "260,75",
+        "261,71",
+        "257,75",
+        "261,75"
+       ],
+       "pending": [],
+       "drawn": [
+        "257,71",
+        "258,71",
+        "259,73",
+        "259,72",
+        "258,73",
+        "260,73",
+        "259,74",
+        "258,72",
+        "260,72",
+        "258,74",
+        "260,74",
+        "259,71",
+        "257,73",
+        "260,71",
+        "257,72",
+        "257,74",
+        "258,75",
+        "257,75"
+       ],
+       "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+       },
+       "transparentDrawn": [],
+       "transparentDrawFaults": [],
+       "normalStockHeightSelection": null,
+       "pack5Drawn": [
+        "4134,9,1153/pack5:084/0/scholar-oak-stack",
+        "4109,9,1177/pack5:082/0/wanderer-quilt"
+       ],
+       "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+       }
+      },
+      "witness": {
+       "ready": false,
+       "reason": "camera-selection",
+       "expected": [
+        "257,71",
+        "257,72",
+        "257,73",
+        "257,74",
+        "258,71",
+        "258,72",
+        "258,73"
+       ],
+       "offscreen": [],
+       "ineligible": [
+        "254,69",
+        "254,70",
+        "254,71",
+        "255,69",
+        "255,70",
+        "255,71",
+        "256,69",
+        "256,70",
+        "256,71",
+        "256,72",
+        "256,73",
+        "256,74",
+        "257,69",
+        "257,70",
+        "258,69",
+        "258,70"
+       ],
+       "missing": [],
+       "pending": [],
+       "notDrawn": [],
+       "aimError": {
+        "yaw": 0,
+        "pitch": 0.00016471343401146255
+       },
+       "legal": true,
+       "aimed": true,
+       "fresh": true,
+       "healthy": true,
+       "frame": 1269
+      }
+     },
+     {
+      "frame": {
+       "frame": 1270,
+       "camera": {
+        "eye": [
+         4151.5,
+         8.55099625,
+         1182.5
+        ],
+        "forward": [
+         -0.8255044414881909,
+         0.07411195430249537,
+         -0.5595085658975514
+        ],
+        "right": [
+         0.5610514981005331,
+         0,
+         -0.8277808988368525
+        ],
+        "up": [
+         0.06134846014707535,
+         0.9972499276658108,
+         0.041580622988573276
+        ],
+        "aspect": 2.104201680672269,
+        "tan": 0.7265425280053609
+       },
+       "pose": {
+        "x": 4151.5,
+        "z": 1182.5,
+        "feet": 7.00099625,
+        "onGround": true,
+        "creative": false,
+        "seed": 1165802
+       },
+       "yaw": -2.166451842160607,
+       "pitch": 0.0741799668692228,
+       "wanted": [
+        "259,73",
+        "259,72",
+        "258,73",
+        "260,73",
+        "259,74",
+        "258,72",
+        "260,72",
+        "258,74",
+        "260,74",
+        "259,71",
+        "257,73",
+        "261,73",
+        "259,75",
+        "258,71",
+        "260,71",
+        "257,72",
+        "261,72",
+        "257,74",
+        "261,74",
+        "258,75",
+        "260,75",
+        "257,71",
+        "261,71",
+        "257,75",
+        "261,75"
+       ],
+       "resident": [
+        "257,71",
+        "258,71",
+        "259,73",
+        "259,72",
+        "258,73",
+        "260,73",
+        "259,74",
+        "258,72",
+        "260,72",
+        "258,74",
+        "260,74",
+        "259,71",
+        "257,73",
+        "261,73",
+        "259,75",
+        "260,71",
+        "257,72",
+        "261,72",
+        "257,74",
+        "261,74",
+        "258,75",
+        "260,75",
+        "261,71",
+        "257,75",
+        "261,75"
+       ],
+       "pending": [],
+       "drawn": [
+        "257,71",
+        "258,71",
+        "259,73",
+        "259,72",
+        "258,73",
+        "260,73",
+        "259,74",
+        "258,72",
+        "260,72",
+        "258,74",
+        "260,74",
+        "259,71",
+        "257,73",
+        "260,71",
+        "257,72",
+        "257,74",
+        "258,75",
+        "257,75"
+       ],
+       "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+       },
+       "transparentDrawn": [],
+       "transparentDrawFaults": [],
+       "normalStockHeightSelection": null,
+       "pack5Drawn": [
+        "4134,9,1153/pack5:084/0/scholar-oak-stack",
+        "4109,9,1177/pack5:082/0/wanderer-quilt"
+       ],
+       "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+       }
+      },
+      "witness": {
+       "ready": false,
+       "reason": "camera-selection",
+       "expected": [
+        "257,71",
+        "257,72",
+        "257,73",
+        "257,74",
+        "258,71",
+        "258,72",
+        "258,73"
+       ],
+       "offscreen": [],
+       "ineligible": [
+        "254,69",
+        "254,70",
+        "254,71",
+        "255,69",
+        "255,70",
+        "255,71",
+        "256,69",
+        "256,70",
+        "256,71",
+        "256,72",
+        "256,73",
+        "256,74",
+        "257,69",
+        "257,70",
+        "258,69",
+        "258,70"
+       ],
+       "missing": [],
+       "pending": [],
+       "notDrawn": [],
+       "aimError": {
+        "yaw": 0,
+        "pitch": 0.00016471343401146255
+       },
+       "legal": true,
+       "aimed": true,
+       "fresh": true,
+       "healthy": true,
+       "frame": 1270
+      }
+     }
+    ],
+    "pre": {
+     "ready": false,
+     "reason": "camera-selection",
+     "expected": [
+      "257,71",
+      "257,72",
+      "257,73",
+      "257,74",
+      "258,71",
+      "258,72",
+      "258,73"
+     ],
+     "offscreen": [],
+     "ineligible": [
+      "254,69",
+      "254,70",
+      "254,71",
+      "255,69",
+      "255,70",
+      "255,71",
+      "256,69",
+      "256,70",
+      "256,71",
+      "256,72",
+      "256,73",
+      "256,74",
+      "257,69",
+      "257,70",
+      "258,69",
+      "258,70"
+     ],
+     "missing": [],
+     "pending": [],
+     "notDrawn": [],
+     "aimError": {
+      "yaw": 0,
+      "pitch": 0.00016471343401146255
+     },
+     "legal": true,
+     "aimed": true,
+     "fresh": true,
+     "healthy": true,
+     "frame": 1273
+    },
+    "post": {
+     "ready": false,
+     "reason": "camera-selection",
+     "expected": [
+      "257,71",
+      "257,72",
+      "257,73",
+      "257,74",
+      "258,71",
+      "258,72",
+      "258,73"
+     ],
+     "offscreen": [],
+     "ineligible": [
+      "254,69",
+      "254,70",
+      "254,71",
+      "255,69",
+      "255,70",
+      "255,71",
+      "256,69",
+      "256,70",
+      "256,71",
+      "256,72",
+      "256,73",
+      "256,74",
+      "257,69",
+      "257,70",
+      "258,69",
+      "258,70"
+     ],
+     "missing": [],
+     "pending": [],
+     "notDrawn": [],
+     "aimError": {
+      "yaw": 0,
+      "pitch": 0.00016471343401146255
+     },
+     "legal": true,
+     "aimed": true,
+     "fresh": true,
+     "healthy": true,
+     "frame": 1287
+    },
+    "before": {
+     "identity": {
+      "id": "scene",
+      "tag": "CANVAS",
+      "connected": true
+     },
+     "rect": {
+      "x": 174,
+      "y": 33,
+      "width": 1252,
+      "height": 595
+     },
+     "client": {
+      "width": 1252,
+      "height": 595
+     },
+     "drawing": {
+      "width": 1252,
+      "height": 595
+     },
+     "dpr": 1,
+     "renderPreset": "balanced",
+     "renderScale": 1,
+     "scroll": {
+      "x": 0,
+      "y": 0
+     },
+     "viewport": {
+      "width": 1600,
+      "height": 656,
+      "visualScale": 1,
+      "visualOffsetX": 0,
+      "visualOffsetY": 0
+     },
+     "border": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+     ],
+     "padding": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+     ],
+     "transform": "none",
+     "renderedFrame": 1273,
+     "witness": {
+      "frame": 1273,
+      "camera": {
+       "eye": [
+        4151.5,
+        8.55099625,
+        1182.5
+       ],
+       "forward": [
+        -0.8255044414881909,
+        0.07411195430249537,
+        -0.5595085658975514
+       ],
+       "right": [
+        0.5610514981005331,
+        0,
+        -0.8277808988368525
+       ],
+       "up": [
+        0.06134846014707535,
+        0.9972499276658108,
+        0.041580622988573276
+       ],
+       "aspect": 2.104201680672269,
+       "tan": 0.7265425280053609
+      },
+      "pose": {
+       "x": 4151.5,
+       "z": 1182.5,
+       "feet": 7.00099625,
+       "onGround": true,
+       "creative": false,
+       "seed": 1165802
+      },
+      "yaw": -2.166451842160607,
+      "pitch": 0.0741799668692228,
+      "wanted": [
+       "259,73",
+       "259,72",
+       "258,73",
+       "260,73",
+       "259,74",
+       "258,72",
+       "260,72",
+       "258,74",
+       "260,74",
+       "259,71",
+       "257,73",
+       "261,73",
+       "259,75",
+       "258,71",
+       "260,71",
+       "257,72",
+       "261,72",
+       "257,74",
+       "261,74",
+       "258,75",
+       "260,75",
+       "257,71",
+       "261,71",
+       "257,75",
+       "261,75"
+      ],
+      "resident": [
+       "257,71",
+       "258,71",
+       "259,73",
+       "259,72",
+       "258,73",
+       "260,73",
+       "259,74",
+       "258,72",
+       "260,72",
+       "258,74",
+       "260,74",
+       "259,71",
+       "257,73",
+       "261,73",
+       "259,75",
+       "260,71",
+       "257,72",
+       "261,72",
+       "257,74",
+       "261,74",
+       "258,75",
+       "260,75",
+       "261,71",
+       "257,75",
+       "261,75"
+      ],
+      "pending": [],
+      "drawn": [
+       "257,71",
+       "258,71",
+       "259,73",
+       "259,72",
+       "258,73",
+       "260,73",
+       "259,74",
+       "258,72",
+       "260,72",
+       "258,74",
+       "260,74",
+       "259,71",
+       "257,73",
+       "260,71",
+       "257,72",
+       "257,74",
+       "258,75",
+       "257,75"
+      ],
+      "admittedInstitutionOverlay": {
+       "upperBytes": 0,
+       "hosts": [],
+       "owners": [],
+       "bytes": 0,
+       "reason": "inactive",
+       "opaqueDrawn": [],
+       "drawFaults": []
+      },
+      "transparentDrawn": [],
+      "transparentDrawFaults": [],
+      "normalStockHeightSelection": null,
+      "pack5Drawn": [
+       "4134,9,1153/pack5:084/0/scholar-oak-stack",
+       "4109,9,1177/pack5:082/0/wanderer-quilt"
+      ],
+      "graphics": {
+       "lost": false,
+       "shaderReady": true,
+       "faults": []
+      }
+     }
+    },
+    "after": {
+     "identity": {
+      "id": "scene",
+      "tag": "CANVAS",
+      "connected": true
+     },
+     "rect": {
+      "x": 174,
+      "y": 33,
+      "width": 1252,
+      "height": 595
+     },
+     "client": {
+      "width": 1252,
+      "height": 595
+     },
+     "drawing": {
+      "width": 1252,
+      "height": 595
+     },
+     "dpr": 1,
+     "renderPreset": "balanced",
+     "renderScale": 1,
+     "scroll": {
+      "x": 0,
+      "y": 0
+     },
+     "viewport": {
+      "width": 1600,
+      "height": 656,
+      "visualScale": 1,
+      "visualOffsetX": 0,
+      "visualOffsetY": 0
+     },
+     "border": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+     ],
+     "padding": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+     ],
+     "transform": "none",
+     "renderedFrame": 1287,
+     "witness": {
+      "frame": 1287,
+      "camera": {
+       "eye": [
+        4151.5,
+        8.55099625,
+        1182.5
+       ],
+       "forward": [
+        -0.8255044414881909,
+        0.07411195430249537,
+        -0.5595085658975514
+       ],
+       "right": [
+        0.5610514981005331,
+        0,
+        -0.8277808988368525
+       ],
+       "up": [
+        0.06134846014707535,
+        0.9972499276658108,
+        0.041580622988573276
+       ],
+       "aspect": 2.104201680672269,
+       "tan": 0.7265425280053609
+      },
+      "pose": {
+       "x": 4151.5,
+       "z": 1182.5,
+       "feet": 7.00099625,
+       "onGround": true,
+       "creative": false,
+       "seed": 1165802
+      },
+      "yaw": -2.166451842160607,
+      "pitch": 0.0741799668692228,
+      "wanted": [
+       "259,73",
+       "259,72",
+       "258,73",
+       "260,73",
+       "259,74",
+       "258,72",
+       "260,72",
+       "258,74",
+       "260,74",
+       "259,71",
+       "257,73",
+       "261,73",
+       "259,75",
+       "258,71",
+       "260,71",
+       "257,72",
+       "261,72",
+       "257,74",
+       "261,74",
+       "258,75",
+       "260,75",
+       "257,71",
+       "261,71",
+       "257,75",
+       "261,75"
+      ],
+      "resident": [
+       "257,71",
+       "258,71",
+       "259,73",
+       "259,72",
+       "258,73",
+       "260,73",
+       "259,74",
+       "258,72",
+       "260,72",
+       "258,74",
+       "260,74",
+       "259,71",
+       "257,73",
+       "261,73",
+       "259,75",
+       "260,71",
+       "257,72",
+       "261,72",
+       "257,74",
+       "261,74",
+       "258,75",
+       "260,75",
+       "261,71",
+       "257,75",
+       "261,75"
+      ],
+      "pending": [],
+      "drawn": [
+       "257,71",
+       "258,71",
+       "259,73",
+       "259,72",
+       "258,73",
+       "260,73",
+       "259,74",
+       "258,72",
+       "260,72",
+       "258,74",
+       "260,74",
+       "259,71",
+       "257,73",
+       "260,71",
+       "257,72",
+       "257,74",
+       "258,75",
+       "257,75"
+      ],
+      "admittedInstitutionOverlay": {
+       "upperBytes": 0,
+       "hosts": [],
+       "owners": [],
+       "bytes": 0,
+       "reason": "inactive",
+       "opaqueDrawn": [],
+       "drawFaults": []
+      },
+      "transparentDrawn": [],
+      "transparentDrawFaults": [],
+      "normalStockHeightSelection": null,
+      "pack5Drawn": [
+       "4134,9,1153/pack5:084/0/scholar-oak-stack",
+       "4109,9,1177/pack5:082/0/wanderer-quilt"
+      ],
+      "graphics": {
+       "lost": false,
+       "shaderReady": true,
+       "faults": []
+      }
+     }
+    },
+    "beforeLocator": {
+     "x": 174,
+     "y": 33,
+     "width": 1252,
+     "height": 595
+    },
+    "afterLocator": {
+     "x": 174,
+     "y": 33,
+     "width": 1252,
+     "height": 595
+    },
+    "raster": {
+     "scale": "css",
+     "drawing": {
+      "width": 1252,
+      "height": 595
+     },
+     "dpr": 1,
+     "client": {
+      "width": 1252,
+      "height": 595
+     },
+     "rect": {
+      "x": 174,
+      "y": 33,
+      "width": 1252,
+      "height": 595
+     },
+     "expectedRaster": {
+      "x": 174,
+      "y": 33,
+      "width": 1252,
+      "height": 595
+     },
+     "image": {
+      "width": 1252,
+      "height": 595
+     },
+     "preFrame": 1273,
+     "postFrame": 1287
+    },
+    "priorFrame": 120,
+    "image": "source-segment-1.png",
+    "imageSha256": "8360fe50dda930dd3f50be9ed43f69b80d2a0472549b239848cc183b6764a979",
+    "reviewPending": true,
+    "wholeShellCredit": false
+   },
+   {
+    "label": "complementary-shell-segment@4064,9,1152/4106.5,12.600000000000001,1152",
+    "seat": [
+     4064,
+     9,
+     1152
+    ],
+    "target": [
+     4106.5,
+     12.600000000000001,
+     1152
+    ],
+    "kind": "complementary-shell-segment",
+    "frame": {
+     "frame": 1577,
+     "camera": {
+      "eye": [
+       4064.5,
+       10.551402557999998,
+       1152.5
+      ],
+      "forward": [
+       0.9987518870587933,
+       0.04851080594285569,
+       -0.011889903417366487
+      ],
+      "right": [
+       0.011903918403013856,
+       0,
+       0.9999291458531722
+      ],
+      "up": [
+       -0.04850736875108868,
+       0.998822657786043,
+       0.0005774686756081938
+      ],
+      "aspect": 2.104201680672269,
+      "tan": 0.7265425280053609
+     },
+     "pose": {
+      "x": 4064.5,
+      "z": 1152.5,
+      "feet": 9.001402557999997,
+      "onGround": true,
+      "creative": false,
+      "seed": 1165802
+     },
+     "yaw": 1.5827005263532063,
+     "pitch": 0.048529852852939905,
+     "wanted": [
+      "254,72",
+      "254,71",
+      "253,72",
+      "255,72",
+      "254,73",
+      "253,71",
+      "255,71",
+      "253,73",
+      "255,73",
+      "254,70",
+      "252,72",
+      "256,72",
+      "254,74",
+      "253,70",
+      "255,70",
+      "252,71",
+      "256,71",
+      "252,73",
+      "256,73",
+      "253,74",
+      "255,74",
+      "252,70",
+      "256,70",
+      "252,74",
+      "256,74"
+     ],
+     "resident": [
+      "254,72",
+      "254,71",
+      "253,72",
+      "255,72",
+      "254,73",
+      "253,71",
+      "255,71",
+      "253,73",
+      "255,73",
+      "254,70",
+      "252,72",
+      "256,72",
+      "254,74",
+      "253,70",
+      "255,70",
+      "252,71",
+      "256,71",
+      "252,73",
+      "256,73",
+      "253,74",
+      "255,74",
+      "252,70",
+      "256,70",
+      "252,74",
+      "256,74"
+     ],
+     "pending": [],
+     "drawn": [
+      "254,72",
+      "254,71",
+      "253,72",
+      "255,72",
+      "254,73",
+      "253,71",
+      "255,71",
+      "255,73",
+      "254,70",
+      "256,72",
+      "254,74",
+      "255,70",
+      "256,71",
+      "256,73",
+      "255,74",
+      "256,70",
+      "256,74"
+     ],
+     "admittedInstitutionOverlay": {
+      "upperBytes": 0,
+      "hosts": [],
+      "owners": [],
+      "bytes": 0,
+      "reason": "inactive",
+      "opaqueDrawn": [],
+      "drawFaults": []
+     },
+     "transparentDrawn": [],
+     "transparentDrawFaults": [],
+     "normalStockHeightSelection": null,
+     "pack5Drawn": [
+      "4078,9,1124/pack5:082/0/wanderer-quilt"
+     ],
+     "graphics": {
+      "lost": false,
+      "shaderReady": true,
+      "faults": []
+     }
+    },
+    "sustained": [
+     {
+      "frame": {
+       "frame": 1558,
+       "camera": {
+        "eye": [
+         4064.5,
+         10.551402557999998,
+         1152.5
+        ],
+        "forward": [
+         0.9987518870587933,
+         0.04851080594285569,
+         -0.011889903417366487
+        ],
+        "right": [
+         0.011903918403013856,
+         0,
+         0.9999291458531722
+        ],
+        "up": [
+         -0.04850736875108868,
+         0.998822657786043,
+         0.0005774686756081938
+        ],
+        "aspect": 2.104201680672269,
+        "tan": 0.7265425280053609
+       },
+       "pose": {
+        "x": 4064.5,
+        "z": 1152.5,
+        "feet": 9.001402557999997,
+        "onGround": true,
+        "creative": false,
+        "seed": 1165802
+       },
+       "yaw": 1.5827005263532063,
+       "pitch": 0.048529852852939905,
+       "wanted": [
+        "254,72",
+        "254,71",
+        "253,72",
+        "255,72",
+        "254,73",
+        "253,71",
+        "255,71",
+        "253,73",
+        "255,73",
+        "254,70",
+        "252,72",
+        "256,72",
+        "254,74",
+        "253,70",
+        "255,70",
+        "252,71",
+        "256,71",
+        "252,73",
+        "256,73",
+        "253,74",
+        "255,74",
+        "252,70",
+        "256,70",
+        "252,74",
+        "256,74"
+       ],
+       "resident": [
+        "254,72",
+        "254,71",
+        "253,72",
+        "255,72",
+        "254,73",
+        "253,71",
+        "255,71",
+        "253,73",
+        "255,73",
+        "254,70",
+        "252,72",
+        "256,72",
+        "254,74",
+        "253,70",
+        "255,70",
+        "252,71",
+        "256,71",
+        "252,73",
+        "256,73",
+        "253,74",
+        "255,74",
+        "252,70",
+        "256,70",
+        "252,74",
+        "256,74"
+       ],
+       "pending": [],
+       "drawn": [
+        "254,72",
+        "254,71",
+        "253,72",
+        "255,72",
+        "254,73",
+        "253,71",
+        "255,71",
+        "255,73",
+        "254,70",
+        "256,72",
+        "254,74",
+        "255,70",
+        "256,71",
+        "256,73",
+        "255,74",
+        "256,70",
+        "256,74"
+       ],
+       "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+       },
+       "transparentDrawn": [],
+       "transparentDrawFaults": [],
+       "normalStockHeightSelection": null,
+       "pack5Drawn": [
+        "4078,9,1124/pack5:082/0/wanderer-quilt"
+       ],
+       "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+       }
+      },
+      "witness": {
+       "ready": false,
+       "reason": "camera-selection",
+       "expected": [
+        "254,70",
+        "254,71",
+        "255,70",
+        "255,71",
+        "256,70",
+        "256,71",
+        "256,72",
+        "256,73",
+        "256,74"
+       ],
+       "offscreen": [],
+       "ineligible": [
+        "254,69",
+        "255,69",
+        "256,69",
+        "257,69",
+        "257,70",
+        "257,71",
+        "257,72",
+        "257,73",
+        "257,74",
+        "258,69",
+        "258,70",
+        "258,71",
+        "258,72",
+        "258,73"
+       ],
+       "missing": [],
+       "pending": [],
+       "notDrawn": [],
+       "aimError": {
+        "yaw": 2.220446049250313e-16,
+        "pitch": 0.0002042027796194182
+       },
+       "legal": true,
+       "aimed": true,
+       "fresh": true,
+       "healthy": true,
+       "frame": 1558
+      }
+     },
+     {
+      "frame": {
+       "frame": 1559,
+       "camera": {
+        "eye": [
+         4064.5,
+         10.551402557999998,
+         1152.5
+        ],
+        "forward": [
+         0.9987518870587933,
+         0.04851080594285569,
+         -0.011889903417366487
+        ],
+        "right": [
+         0.011903918403013856,
+         0,
+         0.9999291458531722
+        ],
+        "up": [
+         -0.04850736875108868,
+         0.998822657786043,
+         0.0005774686756081938
+        ],
+        "aspect": 2.104201680672269,
+        "tan": 0.7265425280053609
+       },
+       "pose": {
+        "x": 4064.5,
+        "z": 1152.5,
+        "feet": 9.001402557999997,
+        "onGround": true,
+        "creative": false,
+        "seed": 1165802
+       },
+       "yaw": 1.5827005263532063,
+       "pitch": 0.048529852852939905,
+       "wanted": [
+        "254,72",
+        "254,71",
+        "253,72",
+        "255,72",
+        "254,73",
+        "253,71",
+        "255,71",
+        "253,73",
+        "255,73",
+        "254,70",
+        "252,72",
+        "256,72",
+        "254,74",
+        "253,70",
+        "255,70",
+        "252,71",
+        "256,71",
+        "252,73",
+        "256,73",
+        "253,74",
+        "255,74",
+        "252,70",
+        "256,70",
+        "252,74",
+        "256,74"
+       ],
+       "resident": [
+        "254,72",
+        "254,71",
+        "253,72",
+        "255,72",
+        "254,73",
+        "253,71",
+        "255,71",
+        "253,73",
+        "255,73",
+        "254,70",
+        "252,72",
+        "256,72",
+        "254,74",
+        "253,70",
+        "255,70",
+        "252,71",
+        "256,71",
+        "252,73",
+        "256,73",
+        "253,74",
+        "255,74",
+        "252,70",
+        "256,70",
+        "252,74",
+        "256,74"
+       ],
+       "pending": [],
+       "drawn": [
+        "254,72",
+        "254,71",
+        "253,72",
+        "255,72",
+        "254,73",
+        "253,71",
+        "255,71",
+        "255,73",
+        "254,70",
+        "256,72",
+        "254,74",
+        "255,70",
+        "256,71",
+        "256,73",
+        "255,74",
+        "256,70",
+        "256,74"
+       ],
+       "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+       },
+       "transparentDrawn": [],
+       "transparentDrawFaults": [],
+       "normalStockHeightSelection": null,
+       "pack5Drawn": [
+        "4078,9,1124/pack5:082/0/wanderer-quilt"
+       ],
+       "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+       }
+      },
+      "witness": {
+       "ready": false,
+       "reason": "camera-selection",
+       "expected": [
+        "254,70",
+        "254,71",
+        "255,70",
+        "255,71",
+        "256,70",
+        "256,71",
+        "256,72",
+        "256,73",
+        "256,74"
+       ],
+       "offscreen": [],
+       "ineligible": [
+        "254,69",
+        "255,69",
+        "256,69",
+        "257,69",
+        "257,70",
+        "257,71",
+        "257,72",
+        "257,73",
+        "257,74",
+        "258,69",
+        "258,70",
+        "258,71",
+        "258,72",
+        "258,73"
+       ],
+       "missing": [],
+       "pending": [],
+       "notDrawn": [],
+       "aimError": {
+        "yaw": 2.220446049250313e-16,
+        "pitch": 0.0002042027796194182
+       },
+       "legal": true,
+       "aimed": true,
+       "fresh": true,
+       "healthy": true,
+       "frame": 1559
+      }
+     },
+     {
+      "frame": {
+       "frame": 1560,
+       "camera": {
+        "eye": [
+         4064.5,
+         10.551402557999998,
+         1152.5
+        ],
+        "forward": [
+         0.9987518870587933,
+         0.04851080594285569,
+         -0.011889903417366487
+        ],
+        "right": [
+         0.011903918403013856,
+         0,
+         0.9999291458531722
+        ],
+        "up": [
+         -0.04850736875108868,
+         0.998822657786043,
+         0.0005774686756081938
+        ],
+        "aspect": 2.104201680672269,
+        "tan": 0.7265425280053609
+       },
+       "pose": {
+        "x": 4064.5,
+        "z": 1152.5,
+        "feet": 9.001402557999997,
+        "onGround": true,
+        "creative": false,
+        "seed": 1165802
+       },
+       "yaw": 1.5827005263532063,
+       "pitch": 0.048529852852939905,
+       "wanted": [
+        "254,72",
+        "254,71",
+        "253,72",
+        "255,72",
+        "254,73",
+        "253,71",
+        "255,71",
+        "253,73",
+        "255,73",
+        "254,70",
+        "252,72",
+        "256,72",
+        "254,74",
+        "253,70",
+        "255,70",
+        "252,71",
+        "256,71",
+        "252,73",
+        "256,73",
+        "253,74",
+        "255,74",
+        "252,70",
+        "256,70",
+        "252,74",
+        "256,74"
+       ],
+       "resident": [
+        "254,72",
+        "254,71",
+        "253,72",
+        "255,72",
+        "254,73",
+        "253,71",
+        "255,71",
+        "253,73",
+        "255,73",
+        "254,70",
+        "252,72",
+        "256,72",
+        "254,74",
+        "253,70",
+        "255,70",
+        "252,71",
+        "256,71",
+        "252,73",
+        "256,73",
+        "253,74",
+        "255,74",
+        "252,70",
+        "256,70",
+        "252,74",
+        "256,74"
+       ],
+       "pending": [],
+       "drawn": [
+        "254,72",
+        "254,71",
+        "253,72",
+        "255,72",
+        "254,73",
+        "253,71",
+        "255,71",
+        "255,73",
+        "254,70",
+        "256,72",
+        "254,74",
+        "255,70",
+        "256,71",
+        "256,73",
+        "255,74",
+        "256,70",
+        "256,74"
+       ],
+       "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+       },
+       "transparentDrawn": [],
+       "transparentDrawFaults": [],
+       "normalStockHeightSelection": null,
+       "pack5Drawn": [
+        "4078,9,1124/pack5:082/0/wanderer-quilt"
+       ],
+       "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+       }
+      },
+      "witness": {
+       "ready": false,
+       "reason": "camera-selection",
+       "expected": [
+        "254,70",
+        "254,71",
+        "255,70",
+        "255,71",
+        "256,70",
+        "256,71",
+        "256,72",
+        "256,73",
+        "256,74"
+       ],
+       "offscreen": [],
+       "ineligible": [
+        "254,69",
+        "255,69",
+        "256,69",
+        "257,69",
+        "257,70",
+        "257,71",
+        "257,72",
+        "257,73",
+        "257,74",
+        "258,69",
+        "258,70",
+        "258,71",
+        "258,72",
+        "258,73"
+       ],
+       "missing": [],
+       "pending": [],
+       "notDrawn": [],
+       "aimError": {
+        "yaw": 2.220446049250313e-16,
+        "pitch": 0.0002042027796194182
+       },
+       "legal": true,
+       "aimed": true,
+       "fresh": true,
+       "healthy": true,
+       "frame": 1560
+      }
+     },
+     {
+      "frame": {
+       "frame": 1561,
+       "camera": {
+        "eye": [
+         4064.5,
+         10.551402557999998,
+         1152.5
+        ],
+        "forward": [
+         0.9987518870587933,
+         0.04851080594285569,
+         -0.011889903417366487
+        ],
+        "right": [
+         0.011903918403013856,
+         0,
+         0.9999291458531722
+        ],
+        "up": [
+         -0.04850736875108868,
+         0.998822657786043,
+         0.0005774686756081938
+        ],
+        "aspect": 2.104201680672269,
+        "tan": 0.7265425280053609
+       },
+       "pose": {
+        "x": 4064.5,
+        "z": 1152.5,
+        "feet": 9.001402557999997,
+        "onGround": true,
+        "creative": false,
+        "seed": 1165802
+       },
+       "yaw": 1.5827005263532063,
+       "pitch": 0.048529852852939905,
+       "wanted": [
+        "254,72",
+        "254,71",
+        "253,72",
+        "255,72",
+        "254,73",
+        "253,71",
+        "255,71",
+        "253,73",
+        "255,73",
+        "254,70",
+        "252,72",
+        "256,72",
+        "254,74",
+        "253,70",
+        "255,70",
+        "252,71",
+        "256,71",
+        "252,73",
+        "256,73",
+        "253,74",
+        "255,74",
+        "252,70",
+        "256,70",
+        "252,74",
+        "256,74"
+       ],
+       "resident": [
+        "254,72",
+        "254,71",
+        "253,72",
+        "255,72",
+        "254,73",
+        "253,71",
+        "255,71",
+        "253,73",
+        "255,73",
+        "254,70",
+        "252,72",
+        "256,72",
+        "254,74",
+        "253,70",
+        "255,70",
+        "252,71",
+        "256,71",
+        "252,73",
+        "256,73",
+        "253,74",
+        "255,74",
+        "252,70",
+        "256,70",
+        "252,74",
+        "256,74"
+       ],
+       "pending": [],
+       "drawn": [
+        "254,72",
+        "254,71",
+        "253,72",
+        "255,72",
+        "254,73",
+        "253,71",
+        "255,71",
+        "255,73",
+        "254,70",
+        "256,72",
+        "254,74",
+        "255,70",
+        "256,71",
+        "256,73",
+        "255,74",
+        "256,70",
+        "256,74"
+       ],
+       "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+       },
+       "transparentDrawn": [],
+       "transparentDrawFaults": [],
+       "normalStockHeightSelection": null,
+       "pack5Drawn": [
+        "4078,9,1124/pack5:082/0/wanderer-quilt"
+       ],
+       "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+       }
+      },
+      "witness": {
+       "ready": false,
+       "reason": "camera-selection",
+       "expected": [
+        "254,70",
+        "254,71",
+        "255,70",
+        "255,71",
+        "256,70",
+        "256,71",
+        "256,72",
+        "256,73",
+        "256,74"
+       ],
+       "offscreen": [],
+       "ineligible": [
+        "254,69",
+        "255,69",
+        "256,69",
+        "257,69",
+        "257,70",
+        "257,71",
+        "257,72",
+        "257,73",
+        "257,74",
+        "258,69",
+        "258,70",
+        "258,71",
+        "258,72",
+        "258,73"
+       ],
+       "missing": [],
+       "pending": [],
+       "notDrawn": [],
+       "aimError": {
+        "yaw": 2.220446049250313e-16,
+        "pitch": 0.0002042027796194182
+       },
+       "legal": true,
+       "aimed": true,
+       "fresh": true,
+       "healthy": true,
+       "frame": 1561
+      }
+     }
+    ],
+    "pre": {
+     "ready": false,
+     "reason": "camera-selection",
+     "expected": [
+      "254,70",
+      "254,71",
+      "255,70",
+      "255,71",
+      "256,70",
+      "256,71",
+      "256,72",
+      "256,73",
+      "256,74"
+     ],
+     "offscreen": [],
+     "ineligible": [
+      "254,69",
+      "255,69",
+      "256,69",
+      "257,69",
+      "257,70",
+      "257,71",
+      "257,72",
+      "257,73",
+      "257,74",
+      "258,69",
+      "258,70",
+      "258,71",
+      "258,72",
+      "258,73"
+     ],
+     "missing": [],
+     "pending": [],
+     "notDrawn": [],
+     "aimError": {
+      "yaw": 2.220446049250313e-16,
+      "pitch": 0.0002042027796194182
+     },
+     "legal": true,
+     "aimed": true,
+     "fresh": true,
+     "healthy": true,
+     "frame": 1563
+    },
+    "post": {
+     "ready": false,
+     "reason": "camera-selection",
+     "expected": [
+      "254,70",
+      "254,71",
+      "255,70",
+      "255,71",
+      "256,70",
+      "256,71",
+      "256,72",
+      "256,73",
+      "256,74"
+     ],
+     "offscreen": [],
+     "ineligible": [
+      "254,69",
+      "255,69",
+      "256,69",
+      "257,69",
+      "257,70",
+      "257,71",
+      "257,72",
+      "257,73",
+      "257,74",
+      "258,69",
+      "258,70",
+      "258,71",
+      "258,72",
+      "258,73"
+     ],
+     "missing": [],
+     "pending": [],
+     "notDrawn": [],
+     "aimError": {
+      "yaw": 2.220446049250313e-16,
+      "pitch": 0.0002042027796194182
+     },
+     "legal": true,
+     "aimed": true,
+     "fresh": true,
+     "healthy": true,
+     "frame": 1577
+    },
+    "before": {
+     "identity": {
+      "id": "scene",
+      "tag": "CANVAS",
+      "connected": true
+     },
+     "rect": {
+      "x": 174,
+      "y": 33,
+      "width": 1252,
+      "height": 595
+     },
+     "client": {
+      "width": 1252,
+      "height": 595
+     },
+     "drawing": {
+      "width": 1252,
+      "height": 595
+     },
+     "dpr": 1,
+     "renderPreset": "balanced",
+     "renderScale": 1,
+     "scroll": {
+      "x": 0,
+      "y": 0
+     },
+     "viewport": {
+      "width": 1600,
+      "height": 656,
+      "visualScale": 1,
+      "visualOffsetX": 0,
+      "visualOffsetY": 0
+     },
+     "border": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+     ],
+     "padding": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+     ],
+     "transform": "none",
+     "renderedFrame": 1563,
+     "witness": {
+      "frame": 1563,
+      "camera": {
+       "eye": [
+        4064.5,
+        10.551402557999998,
+        1152.5
+       ],
+       "forward": [
+        0.9987518870587933,
+        0.04851080594285569,
+        -0.011889903417366487
+       ],
+       "right": [
+        0.011903918403013856,
+        0,
+        0.9999291458531722
+       ],
+       "up": [
+        -0.04850736875108868,
+        0.998822657786043,
+        0.0005774686756081938
+       ],
+       "aspect": 2.104201680672269,
+       "tan": 0.7265425280053609
+      },
+      "pose": {
+       "x": 4064.5,
+       "z": 1152.5,
+       "feet": 9.001402557999997,
+       "onGround": true,
+       "creative": false,
+       "seed": 1165802
+      },
+      "yaw": 1.5827005263532063,
+      "pitch": 0.048529852852939905,
+      "wanted": [
+       "254,72",
+       "254,71",
+       "253,72",
+       "255,72",
+       "254,73",
+       "253,71",
+       "255,71",
+       "253,73",
+       "255,73",
+       "254,70",
+       "252,72",
+       "256,72",
+       "254,74",
+       "253,70",
+       "255,70",
+       "252,71",
+       "256,71",
+       "252,73",
+       "256,73",
+       "253,74",
+       "255,74",
+       "252,70",
+       "256,70",
+       "252,74",
+       "256,74"
+      ],
+      "resident": [
+       "254,72",
+       "254,71",
+       "253,72",
+       "255,72",
+       "254,73",
+       "253,71",
+       "255,71",
+       "253,73",
+       "255,73",
+       "254,70",
+       "252,72",
+       "256,72",
+       "254,74",
+       "253,70",
+       "255,70",
+       "252,71",
+       "256,71",
+       "252,73",
+       "256,73",
+       "253,74",
+       "255,74",
+       "252,70",
+       "256,70",
+       "252,74",
+       "256,74"
+      ],
+      "pending": [],
+      "drawn": [
+       "254,72",
+       "254,71",
+       "253,72",
+       "255,72",
+       "254,73",
+       "253,71",
+       "255,71",
+       "255,73",
+       "254,70",
+       "256,72",
+       "254,74",
+       "255,70",
+       "256,71",
+       "256,73",
+       "255,74",
+       "256,70",
+       "256,74"
+      ],
+      "admittedInstitutionOverlay": {
+       "upperBytes": 0,
+       "hosts": [],
+       "owners": [],
+       "bytes": 0,
+       "reason": "inactive",
+       "opaqueDrawn": [],
+       "drawFaults": []
+      },
+      "transparentDrawn": [],
+      "transparentDrawFaults": [],
+      "normalStockHeightSelection": null,
+      "pack5Drawn": [
+       "4078,9,1124/pack5:082/0/wanderer-quilt"
+      ],
+      "graphics": {
+       "lost": false,
+       "shaderReady": true,
+       "faults": []
+      }
+     }
+    },
+    "after": {
+     "identity": {
+      "id": "scene",
+      "tag": "CANVAS",
+      "connected": true
+     },
+     "rect": {
+      "x": 174,
+      "y": 33,
+      "width": 1252,
+      "height": 595
+     },
+     "client": {
+      "width": 1252,
+      "height": 595
+     },
+     "drawing": {
+      "width": 1252,
+      "height": 595
+     },
+     "dpr": 1,
+     "renderPreset": "balanced",
+     "renderScale": 1,
+     "scroll": {
+      "x": 0,
+      "y": 0
+     },
+     "viewport": {
+      "width": 1600,
+      "height": 656,
+      "visualScale": 1,
+      "visualOffsetX": 0,
+      "visualOffsetY": 0
+     },
+     "border": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+     ],
+     "padding": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+     ],
+     "transform": "none",
+     "renderedFrame": 1577,
+     "witness": {
+      "frame": 1577,
+      "camera": {
+       "eye": [
+        4064.5,
+        10.551402557999998,
+        1152.5
+       ],
+       "forward": [
+        0.9987518870587933,
+        0.04851080594285569,
+        -0.011889903417366487
+       ],
+       "right": [
+        0.011903918403013856,
+        0,
+        0.9999291458531722
+       ],
+       "up": [
+        -0.04850736875108868,
+        0.998822657786043,
+        0.0005774686756081938
+       ],
+       "aspect": 2.104201680672269,
+       "tan": 0.7265425280053609
+      },
+      "pose": {
+       "x": 4064.5,
+       "z": 1152.5,
+       "feet": 9.001402557999997,
+       "onGround": true,
+       "creative": false,
+       "seed": 1165802
+      },
+      "yaw": 1.5827005263532063,
+      "pitch": 0.048529852852939905,
+      "wanted": [
+       "254,72",
+       "254,71",
+       "253,72",
+       "255,72",
+       "254,73",
+       "253,71",
+       "255,71",
+       "253,73",
+       "255,73",
+       "254,70",
+       "252,72",
+       "256,72",
+       "254,74",
+       "253,70",
+       "255,70",
+       "252,71",
+       "256,71",
+       "252,73",
+       "256,73",
+       "253,74",
+       "255,74",
+       "252,70",
+       "256,70",
+       "252,74",
+       "256,74"
+      ],
+      "resident": [
+       "254,72",
+       "254,71",
+       "253,72",
+       "255,72",
+       "254,73",
+       "253,71",
+       "255,71",
+       "253,73",
+       "255,73",
+       "254,70",
+       "252,72",
+       "256,72",
+       "254,74",
+       "253,70",
+       "255,70",
+       "252,71",
+       "256,71",
+       "252,73",
+       "256,73",
+       "253,74",
+       "255,74",
+       "252,70",
+       "256,70",
+       "252,74",
+       "256,74"
+      ],
+      "pending": [],
+      "drawn": [
+       "254,72",
+       "254,71",
+       "253,72",
+       "255,72",
+       "254,73",
+       "253,71",
+       "255,71",
+       "255,73",
+       "254,70",
+       "256,72",
+       "254,74",
+       "255,70",
+       "256,71",
+       "256,73",
+       "255,74",
+       "256,70",
+       "256,74"
+      ],
+      "admittedInstitutionOverlay": {
+       "upperBytes": 0,
+       "hosts": [],
+       "owners": [],
+       "bytes": 0,
+       "reason": "inactive",
+       "opaqueDrawn": [],
+       "drawFaults": []
+      },
+      "transparentDrawn": [],
+      "transparentDrawFaults": [],
+      "normalStockHeightSelection": null,
+      "pack5Drawn": [
+       "4078,9,1124/pack5:082/0/wanderer-quilt"
+      ],
+      "graphics": {
+       "lost": false,
+       "shaderReady": true,
+       "faults": []
+      }
+     }
+    },
+    "beforeLocator": {
+     "x": 174,
+     "y": 33,
+     "width": 1252,
+     "height": 595
+    },
+    "afterLocator": {
+     "x": 174,
+     "y": 33,
+     "width": 1252,
+     "height": 595
+    },
+    "raster": {
+     "scale": "css",
+     "drawing": {
+      "width": 1252,
+      "height": 595
+     },
+     "dpr": 1,
+     "client": {
+      "width": 1252,
+      "height": 595
+     },
+     "rect": {
+      "x": 174,
+      "y": 33,
+      "width": 1252,
+      "height": 595
+     },
+     "expectedRaster": {
+      "x": 174,
+      "y": 33,
+      "width": 1252,
+      "height": 595
+     },
+     "image": {
+      "width": 1252,
+      "height": 595
+     },
+     "preFrame": 1563,
+     "postFrame": 1577
+    },
+    "priorFrame": 1302,
+    "image": "source-segment-2.png",
+    "imageSha256": "e3c1ce0e29b06ac8bb1055f080d8d6dc0ebf78d1a9eeaf41a700d6301a1d2ba9",
+    "reviewPending": true,
+    "wholeShellCredit": false
+   }
+  ],
+  "union": [
+   "254,69",
+   "254,70",
+   "254,71",
+   "255,69",
+   "255,70",
+   "255,71",
+   "256,69",
+   "256,70",
+   "256,71",
+   "256,72",
+   "256,73",
+   "256,74",
+   "257,69",
+   "257,70",
+   "257,71",
+   "257,72",
+   "257,73",
+   "257,74",
+   "258,69",
+   "258,70",
+   "258,71",
+   "258,72",
+   "258,73"
+  ]
+ },
+ "exterior": "32764ec5e8b84066ff3a553fbd2476a02e24700ecd69cc231bdd4fc97a24996e",
+ "walkedIn": {
+  "stops": 11,
+  "reached": {
+   "x": 4103.506751142407,
+   "z": 1123.403390163323,
+   "feet": 9.000663023005886,
+   "yaw": -0.0685597548178294,
+   "seed": 1165802,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "shift": [
+  {
+   "intent": "staff-guest-reception",
+   "position": [
+    4100.60323768257,
+    9,
+    1122.5
+   ],
+   "seconds": 48.911
+  },
+  {
+   "intent": "attend-arrival-hall",
+   "position": [
+    4101.38853812658,
+    9,
+    1122.5
+   ],
+   "seconds": 54.334
+  },
+  {
+   "intent": "staff-guest-reception",
+   "position": [
+    4100.6057597677645,
+    9,
+    1122.5
+   ],
+   "seconds": 59.75
+  }
+ ],
+ "walkedToDesk": {
+  "stops": 2,
+  "reached": {
+   "x": 4100.605879759147,
+   "z": 1123.4967729876032,
+   "feet": 9.000663023005886,
+   "yaw": -1.5403276727854598,
+   "seed": 1165802,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "innkeeper": {
+  "id": "civ:surface-v1:1165802:5:1:wintersong:innkeeper",
+  "registrationRevision": 1,
+  "placementRevision": 1,
+  "intent": "staff-guest-reception",
+  "restored": false,
+  "actor": {
+   "id": "mob-ozje-1",
+   "position": [
+    4100.6057597677645,
+    9,
+    1122.5
+   ],
+   "state": "idle",
+   "grounded": true
+  }
+ },
+ "publicStance": {
+  "x": 4100.605879759147,
+  "z": 1123.4967729876032,
+  "feet": 9.000663023005886,
+  "yaw": -1.5403276727854598,
+  "seed": 1165802,
+  "creative": false,
+  "onGround": true
+ },
+ "counterSha256": "54e6fd6bdf61a6e239c9156ba46964a3f2d93a39f83413b24bbdce41b3018124",
+ "walkedToOther": {
+  "stops": 5,
+  "reached": {
+   "x": 4134.510653680226,
+   "z": 1124.622186155089,
+   "feet": 9.000663023005886,
+   "yaw": -3.0552557755831833,
+   "seed": 1165802,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "wrongRoomRefused": true,
+ "walkedToPaid": {
+  "stops": 9,
+  "reached": {
+   "x": 4077.492386627178,
+   "z": 1124.6139543031284,
+   "feet": 9.000663023005886,
+   "yaw": 3.075590610475229,
+   "seed": 1165802,
+   "creative": false,
+   "onGround": true
+  }
+ },
+ "repeatRefused": true,
+ "interior": "8840c25c75e3cb7744da03f48e58e7265433952c369988244cba832b7c6c545a",
+ "saved": "World edits verified and saved",
+ "coldCounterSha256": "da98841af1914b9b63c7091000b2fe9cc2b4e1fce8017ae8da5013bf7dbf3e52",
+ "cold": {
+  "originState": "ECONNREFUSED",
+  "ledgerSha256": "debfd0c8a0fd088e4e379698f62cf02154c475b0f921211e2531e589074bd75d",
+  "workdaySha256": "4fc32b26b899852b68e80cfa82cd214e57b3a54ed218a6ce974de75895cdcc34",
+  "sameWorker": true,
+  "exactOwners": true,
+  "offline": true,
+  "glError": 0,
+  "contextLost": false
+ },
+ "jobReady": true,
+ "verified": true,
+ "custody": {
+  "schema": "mythwrought.prestige-cold-custody.v1",
+  "origin": "http://127.0.0.1:52865",
+  "profileAbsentMs": 1798547826317,
+  "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+  "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+  "launches": [
+   {
+    "label": "warm",
+    "startedMs": 1798547826880,
+    "requests": [
+     {
+      "requestId": "2587BECB5524305180ED3F89877E3A37",
+      "method": "GET",
+      "url": "http://127.0.0.1:52865/preboot",
+      "ms": 1798547826901
+     },
+     {
+      "requestId": "11EFD9C8C3E0A64DCB130E1D59D14EE0",
+      "method": "GET",
+      "url": "http://127.0.0.1:52865/?alpha-preview",
+      "ms": 1798547840418
+     }
+    ],
+    "responses": [
+     {
+      "requestId": "2587BECB5524305180ED3F89877E3A37",
+      "url": "http://127.0.0.1:52865/preboot",
+      "status": 200,
+      "serviceWorker": false,
+      "ms": 1798547826912
+     },
+     {
+      "requestId": "11EFD9C8C3E0A64DCB130E1D59D14EE0",
+      "url": "http://127.0.0.1:52865/?alpha-preview",
+      "status": 200,
+      "serviceWorker": true,
+      "ms": 1798547840421
+     }
+    ],
+    "visits": [
+     {
+      "url": "http://127.0.0.1:52865/preboot",
+      "ms": 1798547826915
+     },
+     {
+      "url": "http://127.0.0.1:52865/?alpha-preview",
+      "ms": 1798547840424
+     }
+    ],
+    "navigationStarts": [
+     {
+      "url": "http://127.0.0.1:52865/preboot",
+      "ms": 1798547826890
+     },
+     {
+      "url": "http://127.0.0.1:52865/?alpha-preview",
+      "ms": 1798547840411
+     }
+    ],
+    "closedMs": 1798547934802,
+    "sessions": [
+     {
+      "name": "Session_13443021429176567",
+      "bytes": 19314,
+      "sha256": "95edd182977ffb9153a51c62c1b2085c67a4ffc7d28ba94090ed92164d39623d",
+      "createdMs": 1798547829176.03,
+      "modifiedMs": 1798547934495.9646,
+      "visits": [
+       "http://127.0.0.1:52865/preboot",
+       "http://127.0.0.1:52865/?alpha-preview"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "cold",
+    "startedMs": 1798547935286,
+    "requests": [
+     {
+      "requestId": "FA72E57DEDD86C27CDB9980FFCCBD3BD",
+      "method": "GET",
+      "url": "http://127.0.0.1:52865/?alpha-preview",
+      "ms": 1798547935300
+     }
+    ],
+    "responses": [
+     {
+      "requestId": "FA72E57DEDD86C27CDB9980FFCCBD3BD",
+      "url": "http://127.0.0.1:52865/?alpha-preview",
+      "status": 200,
+      "serviceWorker": true,
+      "ms": 1798547935322
+     }
+    ],
+    "visits": [
+     {
+      "url": "http://127.0.0.1:52865/?alpha-preview",
+      "ms": 1798547935325
+     }
+    ],
+    "navigationStarts": [
+     {
+      "url": "http://127.0.0.1:52865/?alpha-preview",
+      "ms": 1798547935294
+     }
+    ],
+    "closedMs": 1798547946594,
+    "sessions": [
+     {
+      "name": "Session_13443021429176567",
+      "bytes": 19314,
+      "sha256": "95edd182977ffb9153a51c62c1b2085c67a4ffc7d28ba94090ed92164d39623d",
+      "createdMs": 1798547829176.03,
+      "modifiedMs": 1798547934495.9646,
+      "visits": [
+       "http://127.0.0.1:52865/preboot",
+       "http://127.0.0.1:52865/?alpha-preview"
+      ]
+     },
+     {
+      "name": "Session_13443021537639493",
+      "bytes": 14384,
+      "sha256": "281b1a19c3e317a856b66f8dc21e57287f5294ef7465bd05cee325e970976703",
+      "createdMs": 1798547937639.6306,
+      "modifiedMs": 1798547946410.5015,
+      "visits": [
+       "http://127.0.0.1:52865/?alpha-preview"
+      ]
+     }
+    ],
+    "historySha256": "659f2a4ea7fd81185c127e5407d9abca6a2f976a7370d7fe35a8ee4675a2a7f1"
+   }
+  ]
+ },
+ "wallSeconds": 120.292
+}
