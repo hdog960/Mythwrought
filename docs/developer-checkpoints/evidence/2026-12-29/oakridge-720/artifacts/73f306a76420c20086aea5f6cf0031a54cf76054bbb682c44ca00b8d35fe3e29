@@ -1,0 +1,232 @@
+[
+  {
+    "tag": "cold-initial-restored",
+    "atMs": 1798564601104,
+    "raw": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker\\\",\\\"placement\\\":\\\"d834f9d88ac2e8377b35468a8328a67e43c4d940f5da905f6edbec811ef64ff5\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":25,\\\"wait\\\":1.7666666666666688,\\\"position\\\":[69519.40666849447,9,-52862.5],\\\"completedCycles\\\":2}}\",\"checksum\":\"261f1571\"}",
+    "worker": {
+      "id": "civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-grain-reception",
+      "restored": true,
+      "completedCycles": 2
+    },
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 8,
+      "yaw": 3.141592653589793,
+      "seed": 22403,
+      "creative": false,
+      "onGround": true
+    },
+    "mob": {
+      "enabled": true,
+      "species": 40,
+      "counts": {
+        "total": 0,
+        "awake": 0
+      },
+      "health": 100,
+      "readonly": false,
+      "damaged": false,
+      "companions": 0,
+      "mounted": false,
+      "creativeSpawned": 0,
+      "gpuSafe": true,
+      "elapsed": 0.21839999999999965
+    }
+  },
+  {
+    "tag": "cold-stationary",
+    "atMs": 1798564639778,
+    "raw": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker\\\",\\\"placement\\\":\\\"d834f9d88ac2e8377b35468a8328a67e43c4d940f5da905f6edbec811ef64ff5\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":0,\\\"wait\\\":0,\\\"position\\\":[69493.5960802886,9,-52862.5],\\\"completedCycles\\\":3}}\",\"checksum\":\"a76d33b0\"}",
+    "worker": {
+      "id": "civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-grain-reception",
+      "restored": true,
+      "completedCycles": 3,
+      "actor": {
+        "id": "mob-hab-2",
+        "position": [
+          69519.40666849447,
+          9,
+          -52862.5
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": 69518.52711124749,
+      "z": -52862.583893639676,
+      "feet": 9.001535642,
+      "yaw": 1.4757023375051384,
+      "seed": 22403,
+      "creative": false,
+      "onGround": true
+    },
+    "mob": {
+      "enabled": true,
+      "species": 40,
+      "counts": {
+        "total": 1,
+        "awake": 1
+      },
+      "health": 100,
+      "readonly": false,
+      "damaged": false,
+      "companions": 0,
+      "mounted": false,
+      "creativeSpawned": 0,
+      "gpuSafe": true,
+      "elapsed": 38.031900000000014
+    }
+  },
+  {
+    "tag": "after-exterior",
+    "atMs": 1798564650298,
+    "raw": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker\\\",\\\"placement\\\":\\\"d834f9d88ac2e8377b35468a8328a67e43c4d940f5da905f6edbec811ef64ff5\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":0,\\\"wait\\\":0,\\\"position\\\":[69493.5960802886,9,-52862.5],\\\"completedCycles\\\":3}}\",\"checksum\":\"a76d33b0\"}",
+    "worker": {
+      "id": "civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "return-to-grain-store",
+      "restored": true,
+      "completedCycles": 3,
+      "actor": {
+        "id": "mob-hab-2",
+        "position": [
+          69516.2776209839,
+          9,
+          -52862.5
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": 69536.5,
+      "z": -52878.5,
+      "feet": 7.999990030717284,
+      "yaw": -0.7298996581517315,
+      "seed": 22403,
+      "creative": false,
+      "onGround": true
+    },
+    "mob": {
+      "enabled": true,
+      "species": 40,
+      "counts": {
+        "total": 1,
+        "awake": 1
+      },
+      "health": 100,
+      "readonly": false,
+      "damaged": false,
+      "companions": 0,
+      "mounted": false,
+      "creativeSpawned": 0,
+      "gpuSafe": true,
+      "elapsed": 45.05010000000015
+    }
+  },
+  {
+    "tag": "departed",
+    "atMs": 1798564650435,
+    "raw": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker\\\",\\\"placement\\\":\\\"d834f9d88ac2e8377b35468a8328a67e43c4d940f5da905f6edbec811ef64ff5\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":0,\\\"wait\\\":0,\\\"position\\\":[69493.5960802886,9,-52862.5],\\\"completedCycles\\\":3}}\",\"checksum\":\"a76d33b0\"}",
+    "worker": {
+      "id": "civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "return-to-grain-store",
+      "restored": true,
+      "completedCycles": 3,
+      "actor": {
+        "id": "mob-hab-2",
+        "position": [
+          69516.2776209839,
+          9,
+          -52862.5
+        ],
+        "state": "dormant",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": 69540.5,
+      "z": -52792.5,
+      "feet": 8.001535641999995,
+      "yaw": -2.7554152597675974,
+      "seed": 22403,
+      "creative": false,
+      "onGround": true
+    },
+    "mob": {
+      "enabled": true,
+      "species": 40,
+      "counts": {
+        "total": 1,
+        "awake": 0
+      },
+      "health": 100,
+      "readonly": false,
+      "damaged": false,
+      "companions": 0,
+      "mounted": false,
+      "creativeSpawned": 0,
+      "gpuSafe": true,
+      "elapsed": 45.16830000000015
+    }
+  },
+  {
+    "tag": "pre-close",
+    "atMs": 1798564650642,
+    "raw": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker\\\",\\\"placement\\\":\\\"d834f9d88ac2e8377b35468a8328a67e43c4d940f5da905f6edbec811ef64ff5\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":0,\\\"wait\\\":0,\\\"position\\\":[69493.5960802886,9,-52862.5],\\\"completedCycles\\\":3}}\",\"checksum\":\"a76d33b0\"}",
+    "worker": {
+      "id": "civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "return-to-grain-store",
+      "restored": true,
+      "completedCycles": 3,
+      "actor": {
+        "id": "mob-hab-2",
+        "position": [
+          69516.2776209839,
+          9,
+          -52862.5
+        ],
+        "state": "dormant",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": 69540.5,
+      "z": -52792.5,
+      "feet": 8.001535641999995,
+      "yaw": -2.7554152597675974,
+      "seed": 22403,
+      "creative": false,
+      "onGround": true
+    },
+    "mob": {
+      "enabled": true,
+      "species": 40,
+      "counts": {
+        "total": 1,
+        "awake": 0
+      },
+      "health": 100,
+      "readonly": false,
+      "damaged": false,
+      "companions": 0,
+      "mounted": false,
+      "creativeSpawned": 0,
+      "gpuSafe": true,
+      "elapsed": 45.35340000000016
+    }
+  }
+]

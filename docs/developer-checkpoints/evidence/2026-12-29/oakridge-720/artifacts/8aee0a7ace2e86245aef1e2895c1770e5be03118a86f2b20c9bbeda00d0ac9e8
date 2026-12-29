@@ -1,0 +1,194 @@
+{
+  "originalSha256": "0e3d3a695efeafa2f2ee19351f58070a37431825cb6d78c045f0328b3cd57ac7",
+  "originalSequence": 17,
+  "closedSha256": "a096303f10d7bf4e8f9473a32f7d23b2656bf2799e6396ea065e67f7eda884dd",
+  "closedSequence": 39,
+  "unchangedHandoff": true,
+  "exactRecordedRole": true,
+  "routeBound": true,
+  "monotonic": true,
+  "exactFinalObserved": true,
+  "rawHistory": [
+    {
+      "container": "000007.ldb",
+      "seq": 17,
+      "sha256": "0e3d3a695efeafa2f2ee19351f58070a37431825cb6d78c045f0328b3cd57ac7",
+      "envelope": {
+        "payload": "{\"version\":1,\"id\":\"civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker\",\"placement\":\"d834f9d88ac2e8377b35468a8328a67e43c4d940f5da905f6edbec811ef64ff5\",\"movement\":{\"shift\":0,\"waypoint\":25,\"wait\":1.7666666666666688,\"position\":[69519.40666849447,9,-52862.5],\"completedCycles\":2}}",
+        "checksum": "261f1571"
+      }
+    },
+    {
+      "container": "000008.log",
+      "seq": 39,
+      "sha256": "a096303f10d7bf4e8f9473a32f7d23b2656bf2799e6396ea065e67f7eda884dd",
+      "envelope": {
+        "payload": "{\"version\":1,\"id\":\"civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker\",\"placement\":\"d834f9d88ac2e8377b35468a8328a67e43c4d940f5da905f6edbec811ef64ff5\",\"movement\":{\"shift\":0,\"waypoint\":0,\"wait\":0,\"position\":[69493.5960802886,9,-52862.5],\"completedCycles\":3}}",
+        "checksum": "a76d33b0"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "tag": "cold-initial-restored",
+      "atMs": 1798564601104,
+      "sha256": "0e3d3a695efeafa2f2ee19351f58070a37431825cb6d78c045f0328b3cd57ac7",
+      "movement": {
+        "shift": 0,
+        "waypoint": 25,
+        "wait": 1.7666666666666688,
+        "position": [
+          69519.40666849447,
+          9,
+          -52862.5
+        ],
+        "completedCycles": 2
+      },
+      "worker": {
+        "id": "civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-grain-reception",
+        "restored": true,
+        "completedCycles": 2
+      }
+    },
+    {
+      "tag": "cold-stationary",
+      "atMs": 1798564639778,
+      "sha256": "a096303f10d7bf4e8f9473a32f7d23b2656bf2799e6396ea065e67f7eda884dd",
+      "movement": {
+        "shift": 0,
+        "waypoint": 0,
+        "wait": 0,
+        "position": [
+          69493.5960802886,
+          9,
+          -52862.5
+        ],
+        "completedCycles": 3
+      },
+      "worker": {
+        "id": "civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-grain-reception",
+        "restored": true,
+        "completedCycles": 3,
+        "actor": {
+          "id": "mob-hab-2",
+          "position": [
+            69519.40666849447,
+            9,
+            -52862.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "tag": "after-exterior",
+      "atMs": 1798564650298,
+      "sha256": "a096303f10d7bf4e8f9473a32f7d23b2656bf2799e6396ea065e67f7eda884dd",
+      "movement": {
+        "shift": 0,
+        "waypoint": 0,
+        "wait": 0,
+        "position": [
+          69493.5960802886,
+          9,
+          -52862.5
+        ],
+        "completedCycles": 3
+      },
+      "worker": {
+        "id": "civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-grain-store",
+        "restored": true,
+        "completedCycles": 3,
+        "actor": {
+          "id": "mob-hab-2",
+          "position": [
+            69516.2776209839,
+            9,
+            -52862.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "tag": "departed",
+      "atMs": 1798564650435,
+      "sha256": "a096303f10d7bf4e8f9473a32f7d23b2656bf2799e6396ea065e67f7eda884dd",
+      "movement": {
+        "shift": 0,
+        "waypoint": 0,
+        "wait": 0,
+        "position": [
+          69493.5960802886,
+          9,
+          -52862.5
+        ],
+        "completedCycles": 3
+      },
+      "worker": {
+        "id": "civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-grain-store",
+        "restored": true,
+        "completedCycles": 3,
+        "actor": {
+          "id": "mob-hab-2",
+          "position": [
+            69516.2776209839,
+            9,
+            -52862.5
+          ],
+          "state": "dormant",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "tag": "pre-close",
+      "atMs": 1798564650642,
+      "sha256": "a096303f10d7bf4e8f9473a32f7d23b2656bf2799e6396ea065e67f7eda884dd",
+      "movement": {
+        "shift": 0,
+        "waypoint": 0,
+        "wait": 0,
+        "position": [
+          69493.5960802886,
+          9,
+          -52862.5
+        ],
+        "completedCycles": 3
+      },
+      "worker": {
+        "id": "civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-grain-store",
+        "restored": true,
+        "completedCycles": 3,
+        "actor": {
+          "id": "mob-hab-2",
+          "position": [
+            69516.2776209839,
+            9,
+            -52862.5
+          ],
+          "state": "dormant",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "ledgerSha256": "996672751264cdc5d3071c40bf9e292873b914099be9cf76b7152621f7377fa9"
+}

@@ -1,0 +1,291 @@
+{
+  "history": {
+    "sha256": "f00293977bead9b8b91498c0c4a1feffc8e40f04d9a3f3185e4fb3026aed9404",
+    "rows": [
+      {
+        "id": 1,
+        "url": "http://127.0.0.1:55173/preboot",
+        "visitUs": 1798562265047627,
+        "core": 1
+      },
+      {
+        "id": 2,
+        "url": "http://127.0.0.1:55173/?alpha-preview",
+        "visitUs": 1798562279072805,
+        "core": 1
+      },
+      {
+        "id": 3,
+        "url": "http://127.0.0.1:55173/?alpha-preview",
+        "visitUs": 1798564592481013,
+        "core": 1
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "name": "Session_13443035866694298",
+      "bytes": 12417,
+      "sha256": "a5501ef4de37aea80e88f85d4112a284afae63f349ecdfb2d57fdc38100453b9",
+      "visits": [
+        "http://127.0.0.1:55173/preboot",
+        "http://127.0.0.1:55173/?alpha-preview"
+      ],
+      "modifiedMs": 1798562385548.1528
+    },
+    {
+      "name": "Session_13443038194772993",
+      "bytes": 21085,
+      "sha256": "3f990d11e7609f223a69f8ac4c0ff8903ede518bc637c04eef455cb55202d889",
+      "visits": [
+        "http://127.0.0.1:55173/?alpha-preview"
+      ],
+      "modifiedMs": 1798564650724.2708
+    },
+    {
+      "name": "Tabs_13443035866859049",
+      "bytes": 9854,
+      "sha256": "f2e59b905afcf365c25a8fab37fe9f8211c2f42a389f668892d4477ee558c96e",
+      "visits": [
+        "http://127.0.0.1:55173/preboot",
+        "http://127.0.0.1:55173/?alpha-preview"
+      ],
+      "modifiedMs": 1798562385570.5466
+    },
+    {
+      "name": "Tabs_13443038194888662",
+      "bytes": 18806,
+      "sha256": "cfcce00b7ba00c41c1ad9259678221db83920e14b3513f744794dfad7ef1eb54",
+      "visits": [
+        "http://127.0.0.1:55173/preboot",
+        "http://127.0.0.1:55173/?alpha-preview"
+      ],
+      "modifiedMs": 1798564650734.1682
+    }
+  ],
+  "ledger": {
+    "scope": "[\"world:22403:civ:surface-v1:22403:90:-69\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]",
+    "sha256": "996672751264cdc5d3071c40bf9e292873b914099be9cf76b7152621f7377fa9",
+    "bytes": 17544,
+    "recordVersion": "14",
+    "versionEncoding": "0e",
+    "sequence": 189,
+    "indexSequence": 193,
+    "encodedKeySha256": "ebab177e30850f3ba0175b4877fc06ee0a084ec2f4c28df0cb46e91958300147",
+    "recordSha256": "73199e0b24a834c54da8bf6ecbb2dd7421cf3167196a6a73b87bf3ddc47b8d77",
+    "manifest": "MANIFEST-000007",
+    "manifestSha256": "67772aebd0a4db458980de580665381891829353bddac4df005c08d91c4ff77d",
+    "walName": "000009.log",
+    "walSha256": "a6ae01092be61a5797957ea3a52cd8c4327d7401831880905da0621608f01331",
+    "liveTables": [
+      {
+        "name": "000005.ldb",
+        "sha256": "4b9e96b57d31c1d5f3c0f2ab2229814d8e08b9d067d31f4a2f217668a4bdd895",
+        "bytes": 3748
+      },
+      {
+        "name": "000008.ldb",
+        "sha256": "668e19ed276a07a2aea8a021a85a3b4a12166a2988bca08c3e5672e74d2a4a1b",
+        "bytes": 34894
+      }
+    ],
+    "recordContainer": "000008.ldb",
+    "indexContainer": "000008.ldb",
+    "lastSequence": 199,
+    "recordVersions": [
+      {
+        "container": "000005.ldb",
+        "seq": 45,
+        "sha256": "d6c7295d3125317f8aada49cd9a2b52a6c512af7a71d62ab95b3f17e561fc5e1",
+        "latin1Digest": null
+      },
+      {
+        "container": "000005.ldb",
+        "seq": 57,
+        "sha256": "a01f7d2aac273fc514e4a075be5501d838d2c88c0eb4d7ad06c190beb3f6bf54",
+        "latin1Digest": null
+      },
+      {
+        "container": "000005.ldb",
+        "seq": 69,
+        "sha256": "02d132e7a07d73c78e065387cd0bf1f9a355799d7250a5ba0443522ddca60f8e",
+        "latin1Digest": null
+      },
+      {
+        "container": "000008.ldb",
+        "seq": 129,
+        "sha256": "622a89bc40edd8f8be41ef04b047c043dc99bf565c99c3f2186e9fad1bef6540",
+        "latin1Digest": null
+      },
+      {
+        "container": "000008.ldb",
+        "seq": 141,
+        "sha256": "7642b52bc25671b64e57e2f6068c2d1e575ac2a3614c545019f4f2c56b003d88",
+        "latin1Digest": null
+      },
+      {
+        "container": "000008.ldb",
+        "seq": 153,
+        "sha256": "454f40a4604596906bea3d88e75fa728e3b58734fd3ea3fca8189562dac5af16",
+        "latin1Digest": null
+      },
+      {
+        "container": "000008.ldb",
+        "seq": 165,
+        "sha256": "9ab87c1fa27a3591348eda5062cea97f56a5300ae694246d27f68dd838c1ac27",
+        "latin1Digest": null
+      },
+      {
+        "container": "000008.ldb",
+        "seq": 177,
+        "sha256": "15e01358f5b2da0aa34a5303bacad1484a43abd15488d293d675f001f917949f",
+        "latin1Digest": null
+      },
+      {
+        "container": "000008.ldb",
+        "seq": 189,
+        "sha256": "73199e0b24a834c54da8bf6ecbb2dd7421cf3167196a6a73b87bf3ddc47b8d77",
+        "latin1Digest": null
+      }
+    ],
+    "indexVersions": [
+      {
+        "container": "000005.ldb",
+        "seq": 49,
+        "sha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+        "latin1Digest": null
+      },
+      {
+        "container": "000005.ldb",
+        "seq": 61,
+        "sha256": "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5",
+        "latin1Digest": null
+      },
+      {
+        "container": "000005.ldb",
+        "seq": 73,
+        "sha256": "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71",
+        "latin1Digest": null
+      },
+      {
+        "container": "000008.ldb",
+        "seq": 133,
+        "sha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9",
+        "latin1Digest": null
+      },
+      {
+        "container": "000008.ldb",
+        "seq": 145,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "latin1Digest": null
+      },
+      {
+        "container": "000008.ldb",
+        "seq": 157,
+        "sha256": "e7cf46a078fed4fafd0b5e3aff144802b853f8ae459a4f0c14add3314b7cc3a6",
+        "latin1Digest": null
+      },
+      {
+        "container": "000008.ldb",
+        "seq": 169,
+        "sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977",
+        "latin1Digest": null
+      },
+      {
+        "container": "000008.ldb",
+        "seq": 181,
+        "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4",
+        "latin1Digest": null
+      },
+      {
+        "container": "000008.ldb",
+        "seq": 193,
+        "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47",
+        "latin1Digest": null
+      }
+    ],
+    "files": [
+      {
+        "name": "000005.ldb",
+        "bytes": 3748,
+        "sha256": "4b9e96b57d31c1d5f3c0f2ab2229814d8e08b9d067d31f4a2f217668a4bdd895"
+      },
+      {
+        "name": "000008.ldb",
+        "bytes": 34894,
+        "sha256": "668e19ed276a07a2aea8a021a85a3b4a12166a2988bca08c3e5672e74d2a4a1b"
+      },
+      {
+        "name": "000009.log",
+        "bytes": 19,
+        "sha256": "a6ae01092be61a5797957ea3a52cd8c4327d7401831880905da0621608f01331"
+      },
+      {
+        "name": "CURRENT",
+        "bytes": 16,
+        "sha256": "8af72f43857550b01eab1019335772b367a17a9884a7a759fdf4fe6f272b90aa"
+      },
+      {
+        "name": "MANIFEST-000007",
+        "bytes": 530,
+        "sha256": "67772aebd0a4db458980de580665381891829353bddac4df005c08d91c4ff77d"
+      }
+    ]
+  },
+  "role": {
+    "manifest": "MANIFEST-000006",
+    "tables": [
+      "000005.ldb",
+      "000007.ldb"
+    ],
+    "walName": "000008.log",
+    "lastSequence": 43,
+    "container": "000008.log",
+    "seq": 39,
+    "versions": [
+      {
+        "container": "000007.ldb",
+        "seq": 17,
+        "sha256": "0e3d3a695efeafa2f2ee19351f58070a37431825cb6d78c045f0328b3cd57ac7"
+      },
+      {
+        "container": "000008.log",
+        "seq": 39,
+        "sha256": "a096303f10d7bf4e8f9473a32f7d23b2656bf2799e6396ea065e67f7eda884dd"
+      }
+    ],
+    "files": [
+      {
+        "name": "000005.ldb",
+        "bytes": 404620,
+        "sha256": "ef11bcff65995400cba0c528fc875e938eb19412a339811a8eaacab4093910b2"
+      },
+      {
+        "name": "000007.ldb",
+        "bytes": 295255,
+        "sha256": "a9ec07e89267c95d5efaf456061ec1cf9925cecc2393040026f56b57905a9116"
+      },
+      {
+        "name": "000008.log",
+        "bytes": 4732,
+        "sha256": "90a5179168fe9000b228c726426b8d82c3d8e0d0703b9a7d196255c1ec2cb6fb"
+      },
+      {
+        "name": "CURRENT",
+        "bytes": 16,
+        "sha256": "4166bf17b2da789b0d0cc5c74203041d98005f5d4ef88c27e8281e00148cd611"
+      },
+      {
+        "name": "MANIFEST-000006",
+        "bytes": 348,
+        "sha256": "5349468a60d6079ca32d172219a452363f60e22959e791abfdf148d4c6606d5d"
+      }
+    ],
+    "sha256": "a096303f10d7bf4e8f9473a32f7d23b2656bf2799e6396ea065e67f7eda884dd",
+    "wait": 0,
+    "envelope": {
+      "payload": "{\"version\":1,\"id\":\"civ:surface-v1:22403:90:-69:r1-farm-barn-temperate-large-003:barn-worker\",\"placement\":\"d834f9d88ac2e8377b35468a8328a67e43c4d940f5da905f6edbec811ef64ff5\",\"movement\":{\"shift\":0,\"waypoint\":0,\"wait\":0,\"position\":[69493.5960802886,9,-52862.5],\"completedCycles\":3}}",
+      "checksum": "a76d33b0"
+    }
+  }
+}
