@@ -17,6 +17,7 @@ export function frozenAlphaBuildingDisposition(canonicalId, sourceVersion) {
 }
 
 export function alphaBuildingDisposition(canonicalId, sourceVersion) {
+  if(canonicalId==='r2:butcher:snow:medium:04')return sourceVersion==='9c7e40cd7dce70248cff9e13297ec39fede09a78612ce2d88f8dc9ed2d0b442f'&&frozenAlphaBuildingDisposition(canonicalId,'f2ee475892173ba610baa3142d57e2d9e1fb4628b6ee0692405c8a76a1385898')==='alpha'?'alpha':undefined;
   const shop=desertShopLineage(canonicalId);if(shop)return sourceVersion===shop.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,shop.predecessor)==='alpha'?'alpha':undefined;
   const rim=arcaneRimLineage(canonicalId);if(rim)return sourceVersion===rim.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,rim.predecessor)==='alpha'?'alpha':undefined;
   if(canonicalId==='r2:potion-shop:mountain:small:01')return sourceVersion==='5842c87a147ba99a3da0f7440ca16af98fc44e2ca06832150dcc3890945f08e4'&&frozenAlphaBuildingDisposition(canonicalId,'1c005d13d257659e371ed2cac4168cf5c6d73c289e7f9712b3ae6343f5ecb530')==='alpha'?'alpha':undefined;
