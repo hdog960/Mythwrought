@@ -1,0 +1,268 @@
+{
+  "schema": "mythwrought.material-workshop-retained-cold.v1",
+  "authority": false,
+  "admitted": false,
+  "ready": true,
+  "noTrade": true,
+  "noSave": true,
+  "noRoleReplay": true,
+  "scope": {
+    "site": "civ:surface-v1:27194:-20:-7",
+    "seed": 27194,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:carpenter:temperate:small:2",
+    "sourceVersion": "4bffebab6a655fbd537f8d1de0180a2b48f4d7398be17df448fc2ccf48b20e88",
+    "origin": [
+      -15050,
+      8,
+      -5021
+    ],
+    "turns": 0
+  },
+  "manifestSha256": "f07c2f4a6667486610fe4361878142ce6f29af7e53b1d9169443e21934ed49cf",
+  "pairSha256": "ed03e8b6cdf7366903a6cc1801a288a63a83d764f5882f9d9d2e66fc52ece565",
+  "nativeSha256": "eb9669bf385b17ca20063d1deec8507a698ede7f0ec473daf63610d276e23270",
+  "priorFailedReport": "dd9df23a3177873c68ad3f4e0dbbc059a207cb7dac85758a0c4711ff652a93cf",
+  "priorFailurePng": "4a2c3d226f3262ef272cb4098197e7152367fbcefe5190797bba7bee7dcd6ade",
+  "profileCloneReceiptSha256": "dff357614397513beff6aaaa3c4e4d339225ad49e9d8c3c75135805cd98c428a",
+  "profileTreeSha256": "682df2dcaced75a38eef8a790463bc5b1e6ef604e6bd53cd37aaa44995539e98",
+  "ledgerSha256": "d0d9e1a954b95958392bcd307840b4e449b974d67656c9cc9adb71b9bc7d1616",
+  "workdaySha256": "88597e02703635ac6f076363afc21bb87b3e0e93f68177c6738ff210ced7dfd2",
+  "healthChecks": [
+    {
+      "phase": "cold-before-role",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.0833000000000011,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 9,
+        "yaw": 3.141592653589793,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "cold-before-visual",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 2.175400000000002,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -15043.5,
+        "z": -4998.5,
+        "feet": 10.01,
+        "yaw": -0.7430771730371348,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    },
+    {
+      "phase": "cold-after-visual",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 3.8702000000000036,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": -15016.5,
+        "z": -5025.5,
+        "feet": 9.001469246999998,
+        "yaw": -0.7853981633974483,
+        "seed": 27194,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    }
+  ],
+  "origin": "http://127.0.0.1:59729",
+  "originClosed": "ECONNREFUSED",
+  "qualification": {
+    "active": true,
+    "naturalBirthAllowed": false,
+    "site": "civ:surface-v1:27194:-20:-7",
+    "seed": 27194,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "b65866ed196bdfa6762da2ffdc6cbd1a519b66cbfb32f28703aed49646d535b9",
+    "pavedStageSha256": "2ba611626c24c2d1519b7a6d576e028a5c52bdd6fbc76eaace24d2fb7d73162e"
+  },
+  "beforeBanks": {
+    "receipt": {
+      "placementSha256": "b65866ed196bdfa6762da2ffdc6cbd1a519b66cbfb32f28703aed49646d535b9",
+      "pavedStageSha256": "2ba611626c24c2d1519b7a6d576e028a5c52bdd6fbc76eaace24d2fb7d73162e",
+      "plots": [
+        {
+          "canonicalId": "r3:carpenter:temperate:small:2",
+          "sourceVersion": "4bffebab6a655fbd537f8d1de0180a2b48f4d7398be17df448fc2ccf48b20e88",
+          "origin": [
+            -15050,
+            8,
+            -5021
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "d08816bf550237295683f8c5d5c692e2f5473321f2fde8699f213ef97dfeef64",
+      "profile": "094c5bd49f2c70e93f0d26f649cb840d294f4d6f4c1bf02ae2856d90d9009deb",
+      "pack2": "6e93883ae7ccb088283c0d9b9394ff1a11a323dba5ea45fbb202147c962640da",
+      "manual14": "1aabc101d400b084c2c8e47876f6477c9dce638dc4f6c67843e2b3e8d3f5563e",
+      "pack5": "195f66e37cc6e64fc2520984086bda4208958c9a4f05eec17fab7c5fa59cc159",
+      "pack3": "08b48eaf0ec0926dc8dbf73e263f7baded904e9c7de4436fe741878df9bd8d65"
+    },
+    "road": [
+      71,
+      71,
+      71
+    ]
+  },
+  "observation": {
+    "w": {
+      "id": "civ:surface-v1:27194:-20:-7:r3-carpenter-temperate-small-2:carpenter",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "prepare-splitwood-slats",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-kze-3",
+        "position": [
+          -15044.499077562386,
+          10,
+          -4998.4125664648
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "p": {
+      "x": -15043.5,
+      "z": -4998.5,
+      "feet": 10.001469247000001,
+      "yaw": 3.141592653589793,
+      "seed": 27194,
+      "creative": false,
+      "onGround": true
+    },
+    "phase": "reopened",
+    "tradeAvailable": true
+  },
+  "strictInterior": {
+    "witnessSha256": "c005f0c7dc36bf287cc47ed8b90d95f126937e730f31f28583dd2b5ff85b7d14",
+    "imageSha256": "893edd1d28869f49b1b97a8e3b93812543ec4f4b3e479b60ed3dfdf711408af4",
+    "seat": [
+      -15044,
+      10,
+      -5000
+    ],
+    "target": [
+      -15044.499077562386,
+      11.3,
+      -4998.4125664648
+    ]
+  },
+  "workerAfter": {
+    "id": "civ:surface-v1:27194:-20:-7:r3-carpenter-temperate-small-2:carpenter",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "return-to-material-stock",
+    "restored": true,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-kze-3",
+      "position": [
+        -15042.98853804864,
+        10,
+        -4996.505161726675
+      ],
+      "state": "active",
+      "grounded": true
+    }
+  },
+  "coldSourceVisualReportSha256": "14c2d6df3bbd51fe5672c222dbd6da6b25341c49ddce584a94349a644f895566",
+  "afterBanks": {
+    "receipt": {
+      "placementSha256": "b65866ed196bdfa6762da2ffdc6cbd1a519b66cbfb32f28703aed49646d535b9",
+      "pavedStageSha256": "2ba611626c24c2d1519b7a6d576e028a5c52bdd6fbc76eaace24d2fb7d73162e",
+      "plots": [
+        {
+          "canonicalId": "r3:carpenter:temperate:small:2",
+          "sourceVersion": "4bffebab6a655fbd537f8d1de0180a2b48f4d7398be17df448fc2ccf48b20e88",
+          "origin": [
+            -15050,
+            8,
+            -5021
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "d08816bf550237295683f8c5d5c692e2f5473321f2fde8699f213ef97dfeef64",
+      "profile": "094c5bd49f2c70e93f0d26f649cb840d294f4d6f4c1bf02ae2856d90d9009deb",
+      "pack2": "6e93883ae7ccb088283c0d9b9394ff1a11a323dba5ea45fbb202147c962640da",
+      "manual14": "1aabc101d400b084c2c8e47876f6477c9dce638dc4f6c67843e2b3e8d3f5563e",
+      "pack5": "195f66e37cc6e64fc2520984086bda4208958c9a4f05eec17fab7c5fa59cc159",
+      "pack3": "08b48eaf0ec0926dc8dbf73e263f7baded904e9c7de4436fe741878df9bd8d65"
+    },
+    "road": [
+      71,
+      71,
+      71
+    ]
+  },
+  "exactLedger": true,
+  "exactWorkday": true,
+  "fromServiceWorker": true,
+  "offline": true,
+  "rootDirectReviewPending": true,
+  "closed": true,
+  "originalUntouched": true,
+  "documentHistory": {
+    "sha256": "e89260f1292fd814cfdbaaf961ec6a2e11f8338530fbc290a8605200619775e9",
+    "rows": [
+      {
+        "id": 1,
+        "url": "http://127.0.0.1:59729/preboot",
+        "visitUs": 1798593044640174,
+        "core": 1
+      },
+      {
+        "id": 2,
+        "url": "http://127.0.0.1:59729/?alpha-preview",
+        "visitUs": 1798593058615931,
+        "core": 1
+      },
+      {
+        "id": 3,
+        "url": "http://127.0.0.1:59729/?alpha-preview",
+        "visitUs": 1798593122288923,
+        "core": 1
+      },
+      {
+        "id": 4,
+        "url": "http://127.0.0.1:59729/?alpha-preview",
+        "visitUs": 1798593322888353,
+        "core": 1
+      }
+    ]
+  }
+}

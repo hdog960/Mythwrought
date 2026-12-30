@@ -1,0 +1,60 @@
+{
+  "schema": "mythwrought.retained-cold-profile-summary.v1",
+  "authority": false,
+  "rawCustodySha256": "dff357614397513beff6aaaa3c4e4d339225ad49e9d8c3c75135805cd98c428a",
+  "treeSha256": "682df2dcaced75a38eef8a790463bc5b1e6ef604e6bd53cd37aaa44995539e98",
+  "files": 2426,
+  "separateInodes": true,
+  "workday": {
+    "report": "88597e02703635ac6f076363afc21bb87b3e0e93f68177c6738ff210ced7dfd2",
+    "rows": [
+      {
+        "seq": "17",
+        "type": 1,
+        "file": "000007.ldb",
+        "key": "1b67c0ceca74e56604919af58bbee467589766a0166b968e89219b95f7018064",
+        "sha256": "88597e02703635ac6f076363afc21bb87b3e0e93f68177c6738ff210ced7dfd2",
+        "matches": true,
+        "cycle": 1,
+        "idMatches": true,
+        "placementMatches": true
+      }
+    ],
+    "latest": {
+      "seq": "17",
+      "type": 1,
+      "file": "000007.ldb",
+      "key": "1b67c0ceca74e56604919af58bbee467589766a0166b968e89219b95f7018064",
+      "sha256": "88597e02703635ac6f076363afc21bb87b3e0e93f68177c6738ff210ced7dfd2",
+      "matches": true,
+      "cycle": 1,
+      "idMatches": true,
+      "placementMatches": true
+    }
+  },
+  "history": {
+    "sha256": "467f8b1352c3c94c4728a31df02ebdf64adc4efc2b94647a2a5adc498fde4f99",
+    "rows": [
+      {
+        "id": 1,
+        "url": "http://127.0.0.1:59729/preboot",
+        "visitUs": 1798593044640174,
+        "core": 1
+      },
+      {
+        "id": 2,
+        "url": "http://127.0.0.1:59729/?alpha-preview",
+        "visitUs": 1798593058615931,
+        "core": 1
+      },
+      {
+        "id": 3,
+        "url": "http://127.0.0.1:59729/?alpha-preview",
+        "visitUs": 1798593122288923,
+        "core": 1
+      }
+    ]
+  },
+  "priorReport": "dd9df23a3177873c68ad3f4e0dbbc059a207cb7dac85758a0c4711ff652a93cf",
+  "priorFailurePng": "4a2c3d226f3262ef272cb4098197e7152367fbcefe5190797bba7bee7dcd6ade"
+}

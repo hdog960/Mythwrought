@@ -1,0 +1,76 @@
+{
+  "schema": "mythwrought.retained-visual-profile-summary.v1",
+  "authority": false,
+  "rawCustodySha256": "952ed02fb0efdf97793796247e4f414e71e9750f26cbaee399d53fea311a03e7",
+  "treeSha256": "14ba8eff2fa06d453601ccfc3f7e485d386d6dbcadcea799ee2f83444dbeda60",
+  "files": 2426,
+  "separateInodes": true,
+  "workday": {
+    "report": "4634334cef8c2034162a3c3ee4c834ac99d56ce23a81bcf9a54a1c5276c0961d",
+    "rows": [
+      {
+        "seq": "17",
+        "type": 1,
+        "file": "000007.ldb",
+        "key": "e6b7fef38e4dd7be9dfe327732eb7a4025149d6fa8ca9df5bf1ed9ce21b78b57",
+        "sha256": "4634334cef8c2034162a3c3ee4c834ac99d56ce23a81bcf9a54a1c5276c0961d",
+        "matches": true,
+        "cycle": 1,
+        "idMatches": true,
+        "placementMatches": true,
+        "raw": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:27379:20:26:r3-carpenter-temperate-small-2:carpenter\\\",\\\"placement\\\":\\\"010358194d2d9d1ef6b5b6ddb867347e782d07fd4ecd3ff3ec43692dad1b110a\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":18,\\\"wait\\\":4.95,\\\"position\\\":[15667.500922437614,10,20354.587433535213],\\\"completedCycles\\\":1}}\",\"checksum\":\"534a0936\"}"
+      },
+      {
+        "seq": "39",
+        "type": 1,
+        "file": "000008.log",
+        "key": "e6b7fef38e4dd7be9dfe327732eb7a4025149d6fa8ca9df5bf1ed9ce21b78b57",
+        "sha256": "3c1d70eabd5be2aa94d906c7e203b52518286b2c2ed50e10ba75d003076b663f",
+        "matches": false,
+        "cycle": 1,
+        "idMatches": true,
+        "placementMatches": true,
+        "raw": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:27379:20:26:r3-carpenter-temperate-small-2:carpenter\\\",\\\"placement\\\":\\\"010358194d2d9d1ef6b5b6ddb867347e782d07fd4ecd3ff3ec43692dad1b110a\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":7,\\\"wait\\\":0,\\\"position\\\":[15673.213563560019,10,20356.499999831467],\\\"completedCycles\\\":1}}\",\"checksum\":\"1824fd37\"}"
+      }
+    ],
+    "latest": {
+      "seq": "39",
+      "type": 1,
+      "file": "000008.log",
+      "key": "e6b7fef38e4dd7be9dfe327732eb7a4025149d6fa8ca9df5bf1ed9ce21b78b57",
+      "sha256": "3c1d70eabd5be2aa94d906c7e203b52518286b2c2ed50e10ba75d003076b663f",
+      "matches": false,
+      "cycle": 1,
+      "idMatches": true,
+      "placementMatches": true,
+      "raw": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:27379:20:26:r3-carpenter-temperate-small-2:carpenter\\\",\\\"placement\\\":\\\"010358194d2d9d1ef6b5b6ddb867347e782d07fd4ecd3ff3ec43692dad1b110a\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":7,\\\"wait\\\":0,\\\"position\\\":[15673.213563560019,10,20356.499999831467],\\\"completedCycles\\\":1}}\",\"checksum\":\"1824fd37\"}"
+    }
+  },
+  "history": {
+    "sha256": "0fb0da13811f2757408970a9b95199af661b5cc591ada1014dec3c664791d66c",
+    "rows": [
+      {
+        "id": 1,
+        "url": "http://127.0.0.1:63939/preboot",
+        "visitUs": 1798593399509746,
+        "core": 1
+      },
+      {
+        "id": 2,
+        "url": "http://127.0.0.1:63939/?alpha-preview",
+        "visitUs": 1798593411754476,
+        "core": 1
+      },
+      {
+        "id": 3,
+        "url": "http://127.0.0.1:63939/?alpha-preview",
+        "visitUs": 1798593475668519,
+        "core": 1
+      }
+    ]
+  },
+  "priorReport": "d3d1147095b713616e202a0368bf0f5253c1567ea35dccae2e6d307d0c686c92",
+  "rejectedWorkerImage": "b759e5d438dffdb40dfc303c7163c5f45449d9bf5574c65ef6545527b2cf7d16",
+  "originalSaveAlreadyVerified": true,
+  "latestMovementDiffers": true
+}

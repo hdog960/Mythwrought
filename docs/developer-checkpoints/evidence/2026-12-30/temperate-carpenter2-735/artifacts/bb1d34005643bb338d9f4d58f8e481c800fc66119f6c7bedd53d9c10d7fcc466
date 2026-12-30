@@ -1,0 +1,84 @@
+{
+  "schema": "mythwrought.material-workshop-retained-composite-one-site.v1",
+  "id": "r3:carpenter:temperate:small:2",
+  "version": "4bffebab6a655fbd537f8d1de0180a2b48f4d7398be17df448fc2ccf48b20e88",
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:27194:-20:-7:r3-carpenter-temperate-small-2:carpenter",
+  "producerId": "r3a:carpenter:temperate:small:2",
+  "source": {
+    "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-carpenter-ten/295/repaired-source.json"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "c8a0be15ac9f91f3f0e8a8bf08c419d6769612972b353e9eb8155f7c2ff12afb",
+  "scope": {
+    "site": "civ:surface-v1:27194:-20:-7",
+    "seed": 27194,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -15050,
+    8,
+    -5021
+  ],
+  "settlement": "Yarrowbrook",
+  "fixtures": [
+    {
+      "at": [
+        23,
+        2,
+        24
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        -15027,
+        10,
+        -4997
+      ]
+    },
+    {
+      "at": [
+        5,
+        2,
+        21
+      ],
+      "asset": "pack2:013",
+      "orientation": 0,
+      "numericId": 59,
+      "pack2": true,
+      "point": [
+        -15045,
+        10,
+        -5000
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:carpenter:temperate:small:2",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1,
+      "recipeId": "artifice:recipe:splitwood-slat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "retainedColdSha256": "afeb5880d9f39ecb2ac6bcca2cef8843c099e7bda1f09c7694fba9c0c43767ba",
+  "originalAdmissionRefused": true,
+  "reportSha256": "dd9df23a3177873c68ad3f4e0dbbc059a207cb7dac85758a0c4711ff652a93cf",
+  "nativeSha256": "eb9669bf385b17ca20063d1deec8507a698ede7f0ec473daf63610d276e23270",
+  "nativePairSha256": "ed03e8b6cdf7366903a6cc1801a288a63a83d764f5882f9d9d2e66fc52ece565",
+  "manifestSha256": "f07c2f4a6667486610fe4361878142ce6f29af7e53b1d9169443e21934ed49cf"
+}
