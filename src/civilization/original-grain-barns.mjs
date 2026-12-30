@@ -122,8 +122,8 @@ export function fernharvestApproachLength(contract, site, normal) {
 export const originalTownGrainBarns = Object.freeze([
   townGrainBarn({
     canonicalId: "r1:farm-barn:mountain:small:004",
-    sourceVersion: "867c952b2cf12899de8e2bd7ce2fd25b5e661bbc9b39a3ef4d2d57086bba1181",
-    placementContractSha256: "17471311adc9352c9cc372dc9e6e2b775e654b7b645bc699124af608385c2fbc",
+    sourceVersion: "be7122b0af3b2664bb57f1efee3cd45787a083d8bdd33e0df27c1d7bc9f42696",
+    placementContractSha256: "26ecc7032b32524f1c47e5dc7fd3a2da0f4d45f39635d33dfa51b205ec1a46f7",
     building: "Ironheather Switchridge Granary",
     extents: {"x":124,"z":62},
     fixtures: [{"at":[52,1,6],"asset":"pack4:059","numericId":172,"orientation":0},{"at":[38,1,27],"asset":"pack4:059","numericId":172,"orientation":0}],
@@ -144,8 +144,8 @@ export const originalTownGrainBarns = Object.freeze([
   }),
   townGrainBarn({
     canonicalId: "r1:farm-barn:mountain:large:001",
-    sourceVersion: "3e46e04443e39d5d0cc00cbc12c125a09b569a162875f5f4969ea5f103c02e76",
-    placementContractSha256: "df78ef23a09528b82c6c2b7e7090e8c5a7d4c5f165971c4a776014a1026d8d43",
+    sourceVersion: "b36a528bedaf0ca103f427174090d4facf9ce2efe333add04659e065ad8e8905",
+    placementContractSha256: "3859977111ce7bceed048d084a7cfe33081444d42b0878e1d3be0fcbf089b8f5",
     building: "Highhay Cliff-Branch Storage Barn",
     extents: {"x":41,"z":47},
     fixtures: [{"at":[15,1,5],"block":4},{"at":[6,1,22],"block":4}],
@@ -155,8 +155,8 @@ export const originalTownGrainBarns = Object.freeze([
   }),
   townGrainBarn({
     canonicalId: "r1:farm-barn:snow:large:004",
-    sourceVersion: "720d6aa28d36ca0fd62295a8f1fc727c2ebcc062d1973b07f45bafcceb406d2f",
-    placementContractSha256: "4036c92762b55b3a8d1b3a259e438fb6bb70f4c7b792d5fcfb6ff15c2d49ad28",
+    sourceVersion: "a36b0f18be8866cd03a9dd040cce90f9b843089e9a0a208194c7b8968998b02b",
+    placementContractSha256: "ff5588024698f9df447e3137f91e3ac7bcc9571e0d25fd401c4586a758c2b946",
     building: "Icemeadow Shinglefold Grain Bastion",
     extents: {"x":56,"z":55},
     fixtures: [{"at":[16,1,5],"asset":"pack4:059","numericId":172,"orientation":0},{"at":[34,1,14],"asset":"pack4:059","numericId":172,"orientation":0}],
@@ -166,8 +166,8 @@ export const originalTownGrainBarns = Object.freeze([
   }),
   townGrainBarn({
     canonicalId: "r1:farm-barn:temperate:large:002",
-    sourceVersion: "2394cab284bf889f8640a1d7730f6a0cc26615c344346260772476f525bc22c4",
-    placementContractSha256: "7b33d4ac0aaf15e51b9e1ff63ad7b462704c3eec446b7474eb5dcdd3a79eb2a7",
+    sourceVersion: "513789fee51015eb4c4f8b0ff216a0fa6d6a6d529696bb9246a822bf4e462493",
+    placementContractSha256: "92b642afc1d1773e0ee99481f4cdc68759c68543cf086a40a5bd5ae186a05f43",
     building: "Alderfield Windmill-Cross Barn",
     extents: {"x":45,"z":50},
     fixtures: [{"at":[32,1,5],"block":4},{"at":[5,1,27],"block":4}],

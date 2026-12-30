@@ -118,8 +118,8 @@ export const originalInventoryInspections = Object.freeze([
   inspection({
     key: "snow-sleetgrove",
     canonicalId: "r1:farm-barn:snow:large:003",
-    sourceVersion: "a58f97e876d263cb4e7259812098825080d8791652068e0dfd1d4016bb8cc1b9",
-    placementContractSha256: "45c544ffe15adb85817768eba0796a172bf42a0ce869134037848e5763e65046",
+    sourceVersion: "0156fc605d108838f8a4ff185e16f19f04b2ec60ee5ccbe0be8ee601a6426360",
+    placementContractSha256: "722e42449ced8f79526d2cfd582c0db87297bcb07d2f9c00030b4f400dd678f5",
     building: "Sleetgrove Rafter-Lattice Winter Barn",
     recordKind: "storage",
     extents: {"x":79,"z":80},
