@@ -1,0 +1,29 @@
+{
+  "schema": "mythwrought.exact-bank-source-only-binding.v1",
+  "id": "r2:bank:mountain:large:01",
+  "predecessor": "d9831a6966688058c815efdfbeca8f3fbab40a82d2477290f185848847df7faa",
+  "sourceVersion": "d2fab0f351e51c44038696d8c8f5c8d87be8653ea8a0f73399541b726dcefce8",
+  "placementContractSha256": "6f1eac5d03a4ca881bd59403fa959fc93187cddb1da4616385a04e84106c4c16",
+  "stockPlacementSha256": "6f1eac5d03a4ca881bd59403fa959fc93187cddb1da4616385a04e84106c4c16",
+  "sourcePath": "docs/developer-checkpoints/evidence/2026-12-30/scout-banks-ten/263/repaired-source.json",
+  "contractPath": "docs/developer-checkpoints/evidence/2026-12-30/scout-banks-ten/263/repaired-contract.json",
+  "scopePath": "docs/developer-checkpoints/evidence/2026-12-30/scout-banks-ten/263/approved-coordinates.json",
+  "sourceOnly": true,
+  "authority": false,
+  "poolCredit": 0,
+  "approvalKind": "Root verified exact stock source repair",
+  "originalRole": {
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-pool-03-finance-ii-iii/proofs/r2-bank-mountain-large-01/job-ready-receipt.json",
+    "reportSha256": "e1d11649fd08583f6af0360173c212269b696d70240f2fe9c25d381d29c1aff0",
+    "pairSha256": "c955ed3a1ef4103b1bcf7a22372186423545ef255bce51e863f8ad52a416fa8d"
+  },
+  "repairCells": 290,
+  "roofCells": 662,
+  "lantern": 2,
+  "dependenciesAdded": [
+    {
+      "ref": "pack2:013",
+      "issue": "Real shape dimensions, variant, yaw, collision, transparency, support and schema-1 save sidecar need separate physical ABI verification"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+import {exactBank} from '../../src/civilization/exact-bank-lineage.mjs';
+import {createHash} from 'node:crypto';
+const hash=b=>createHash('sha256').update(JSON.stringify(b)).digest('hex');
+export function deriveBank(id,b){const w=exactBank(id);if(!w||b.id!==id||hash(b)!==w.old)throw Error('Wrong bank predecessor');const n=structuredClone(b);for(const [row,[x,y,z],from,to] of w.edits){if(from===null){if(row!==n.voxels.length)throw Error('Wrong bank brace append');n.voxels.push({x,y,z,kind:'support',material:to});}else{const v=n.voxels[row];if(v.x!==x||v.y!==y||v.z!==z||v.material!==from)throw Error('Wrong bank edit preimage');v.material=to;}}n.unresolvedDependencies.push(...w.dependenciesAdded);if(hash(n)!==w.next||n.voxels.length!==w.placements)throw Error('Wrong bank successor');return n;}
