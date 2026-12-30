@@ -1,3 +1,4 @@
+import {sourceLocalFeet,appendSourceLocalFeet} from './civilization/combined-source-local-fixtures.mjs';
 // Mythwrought Gate A — creator-approved Block Pack 2 physical geometry adapter.
 // These 18 candidate sources are unchanged; this module is opt-in by the live
 // world integration. It never writes to schema-1 saves or generates terrain.
@@ -75,7 +76,7 @@ export function pack2WorldVertices(id,state,cell){
     out[k+7]=mesh.uv?mesh.uv[at*2+1]:mesh.positions[p+2];
     out[k+8]=id===WATER_CANDIDATE_ID?20+mesh.alpha[at]:21;
   }
-  return out;
+  return id===61?appendSourceLocalFeet(out,sourceLocalFeet(state,cell),cell):out;
 }
 function boxRay(box,eye,dir,cell,limit){
   const e=1e-9;let enter=-Infinity,exit=Infinity,axis=-1,sign=0;
@@ -103,7 +104,8 @@ export function pack2RayHit(id,state,eye,dir,cell,limit){
 export function pack2BodyIntersects(id,state,cell,player){
   if(id===WATER_CANDIDATE_ID)return false;
   const shape=pack2ShapeOf(id,state),{x,z,feet,radius,height}=player,e=1e-5;
-  return shape.boxes.some(b=>
+  const feetBoxes=id===61?sourceLocalFeet(state,cell):null;
+  return (feetBoxes?shape.boxes.concat(feetBoxes):shape.boxes).some(b=>
     x+radius>cell[0]+b[0]+e&&x-radius<cell[0]+b[3]-e&&
     feet+height>cell[1]+b[1]+e&&feet<cell[1]+b[4]-e&&
     z+radius>cell[2]+b[2]+e&&z-radius<cell[2]+b[5]-e);

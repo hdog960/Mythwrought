@@ -1,3 +1,4 @@
+import {archivePin} from './archive518-bearing-pins.mjs';
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
@@ -43,7 +44,7 @@ export function originalInstitutionPlacement(blueprint, sourceVersion) {
   if (!isOriginalInstitutionBlueprint(blueprint)) throw Error('Invalid original institution schema');
   const legacy = blueprint.schema === legacyInstitutionSchema;
   const archive = publicArchives.has(blueprint.id);
-  if (archive && (!legacy || sourceVersion !== publicArchives.get(blueprint.id) ||
+  if (archive && (!legacy || (sourceVersion !== publicArchives.get(blueprint.id)&&!(blueprint.id===archivePin.canonicalId&&sourceVersion===archivePin.sourceVersion)) ||
     blueprint.id !== ['r4', blueprint.type, blueprint.biome, blueprint.size, String(blueprint.variant).padStart(2, '0')].join(':') ||
     blueprint.architecturalNotes?.storyCount !== 1 || blueprint.openings.some(row => row.plannedClosure) ||
     blueprint.cells.some(c => c.role === 'fixture' && c.asset !== 'pack2:015')))

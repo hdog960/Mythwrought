@@ -1,3 +1,4 @@
+import {exactSourceLocalLineage} from './exact-source-local-three-lineage.mjs';
 import {exactGreenhousePotion} from './exact-greenhouse-potion-lineage.mjs';
 import {exactBank} from './exact-bank-lineage.mjs';
 import{insetMasonPilot as inset,insetDesertPilot as desertInset,insetMountainPilot as mountainInset}from'./inset-mason-pilot.mjs';
@@ -23,6 +24,7 @@ export function frozenAlphaBuildingDisposition(canonicalId, sourceVersion) {
 }
 
 export function alphaBuildingDisposition(canonicalId, sourceVersion) {
+  const local=exactSourceLocalLineage(canonicalId);if(local)return sourceVersion===local.next&&frozenAlphaBuildingDisposition(canonicalId,local.old)==='alpha'?'alpha':undefined;
   if(canonicalId==='r2:tailor:snow:medium:02')return sourceVersion==='2508cea7ccd6d1c4905e0b910a4a9da1d1ef5aa7db10f50b421bde8da3bd6a63'&&frozenAlphaBuildingDisposition(canonicalId,'6d641e3f97c86f82476407145577ea8234e4a76e32496ba1021b12e3fdd7bca6')==='alpha'?'alpha':undefined;
   if(canonicalId==='r1:lighthouse:snow:small:002')return sourceVersion==='42f3fbd3153d4a78d77eae116e132fefa556cad58aeb39d8f19628efc1579567'&&frozenAlphaBuildingDisposition(canonicalId,'5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0')==='alpha'?'alpha':undefined;
   const gp=exactGreenhousePotion(canonicalId);if(gp)return sourceVersion===gp.next&&frozenAlphaBuildingDisposition(canonicalId,gp.frozen)==='alpha'?'alpha':undefined;

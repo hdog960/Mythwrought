@@ -1,3 +1,4 @@
+import {sourceLocalSource,mountSourceLocalWindow} from '../civilization/combined-source-local-registry.mjs';
 import {markMobSourceMutation} from '../mobs/source-edit-epoch.mjs';
 // Integrator-owned physical construction adapter for MANUAL Block Packs 1 and 4.
 // Source geometry comes from the independent pack builders. This adapter never
@@ -261,7 +262,10 @@ export function createManual14SectionView(world,{directory,readRows,readRow,read
     typeof allowCompactPack1!=='boolean'||(externalCell!==null&&typeof externalCell!=='function')||
     (externalBacking!==null&&typeof externalBacking!=='function'))
   throw TypeError('Invalid Manual 1/4 section view');
- const decode=raw=>decodeRecord(raw,{allowInset:raw?.variant===INSET_STONE_BEARING&&Array.isArray(sources)&&sources.filter(s=>insetPilotRow(s,raw)).length===1&&typeof readSourceRow==='function'&&JSON.stringify(readSourceRow(raw.at))===JSON.stringify(raw)});
+ const decode=raw=>{
+  const row=decodeRecord(raw,{allowInset:raw?.variant===INSET_STONE_BEARING&&Array.isArray(sources)&&sources.filter(s=>insetPilotRow(s,raw)).length===1&&typeof readSourceRow==='function'&&JSON.stringify(readSourceRow(raw.at))===JSON.stringify(raw)});
+  return mountSourceLocalWindow(row,raw,world,sources,readSourceRow,readRow);
+ };
  const counts=new Map(),upper=new Set(),backing=new Set(),cache=new Map();
  let count=0,cachedRows=0,peakDecodedRows=0;
  for(const [name,value] of directory){
@@ -373,7 +377,7 @@ export function createManual14ExpandedBridge(world,store,{
  // or a source with overrides must never substitute for the prepared rows.
  if(preparedOriginal&&(store.view.revision!==0||store.view.count!==0||store.view.sources.length||
     preparedOriginal.revision!==1||preparedOriginal.sources.length!==1||preparedOriginal.pages.length||
-    preparedOriginal.sources[0].count!==preparedOriginal.count||preparedOriginal.count<=MANUAL14_EXPANDED_MAX_CELLS&&!insetPilotSource(preparedOriginal.sources[0])))
+    preparedOriginal.sources[0].count!==preparedOriginal.count||preparedOriginal.count<=MANUAL14_EXPANDED_MAX_CELLS&&!insetPilotSource(preparedOriginal.sources[0])&&!sourceLocalSource(preparedOriginal.sources[0])))
   throw Error('Expected one unmodified Manual 1/4 original and an empty draft');
  const physical=owner=>createManual14SectionView(world,{
   directory:owner.directory,readRows:owner.readRows,readRow:owner.readRow,readSourceRow:owner.readSourceRow,sources:owner.sources,generation:owner.revision,

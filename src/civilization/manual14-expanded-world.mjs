@@ -1,3 +1,4 @@
+import {sourceLocalProfile} from './combined-source-local-registry.mjs';
 import { matchesModuleProducer } from './original-material-workshops.mjs';
 import { openManual14ExpandedStore } from '../builder-assets/manual14-expanded-store.mjs';
 import { resolveHearthCell } from './hearth-materializer.mjs';
@@ -11,6 +12,7 @@ import { tradePlacementTransform } from './trade-materializer.mjs';
  * modules with a retained placement contract in the pinned catalog.
  */
 export async function resolveOriginalManual14Construction(catalog, source) {
+  if(sourceLocalProfile(source))return sourceLocalProfile(source).resolve(catalog,source);
   const {canonicalId,sourceVersion,turns}=source;
   const entry=catalog.get(canonicalId);
   if(entry?.canonicalId!==canonicalId||entry.sourceVersion!==sourceVersion||

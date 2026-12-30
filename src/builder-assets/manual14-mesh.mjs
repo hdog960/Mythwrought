@@ -91,6 +91,8 @@ function trianglesForPack4(asset){
    if(a>.001)emit(a<.999?transparent:out,[0,0,0],p,color,a,[p[0],p[1]]);
   }
  }
+ // Exact Archive518 source-local stone sill; ordinary stock glass unchanged.
+ for(const b of asset.sillFeet??[]){for(const face of [[0,4,6,2],[1,3,7,5],[0,1,5,4],[2,6,7,3],[0,2,3,1],[4,5,7,6]])for(const i of [0,1,2,0,2,3]){const p=[0,1,2].map(j=>b[j+3*((face[i]>>j)&1)]);emit(opaque,[0,0,0],p,asset.sillTint??[.57,.54,.49],1,[p[0],p[1]]);}}
  // A split opaque draw can only meet another cell directly underneath.
  let insetSides=true;
  for(let i=0;i<opaque.length;i+=9){
@@ -103,7 +105,7 @@ function trianglesForPack4(asset){
 }
 function geometry(asset,compact=false){
  compact=compact&&asset.sourcePack===1&&asset.numericId<=23&&asset.variant!=='upper';
- const key=[asset.numericId,asset.orientation,asset.variant??'',compact].join(':');
+ const key=[asset.numericId,asset.orientation,asset.variant??'',compact,asset.sillFeet?[asset.sillProfile??'archive518-legacy-pad',...(asset.sillTint??[.57,.54,.49])].join(','):''].join(':');
  if(geometryCache.has(key))return geometryCache.get(key);
  // Pack 1 upper slabs/stairs have variant-owned physical geometry. Never
  // silently substitute lower faces; the generic union renderer is used instead.

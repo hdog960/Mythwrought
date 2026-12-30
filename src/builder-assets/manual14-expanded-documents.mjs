@@ -1,3 +1,4 @@
+import {markSourceLocalView,sourceLocalCandidate,sourceLocalSource,sourceLocalProtect,verifySourceLocalRows} from '../civilization/combined-source-local-registry.mjs';
 import { OPEN_FLUE_MASONRY } from '../block-packs/pack-4/hearth-civic.mjs';
 import { INSET_STONE_BEARING, PAIRED_STONE_SLAB, STONE_SHAPE_IDS } from '../block-packs/pack-1/stone-shapes.mjs';
 import{insetPilotFor,insetPilotSource,insetPilotRow}from'../civilization/inset-mason-pilot.mjs';
@@ -100,6 +101,7 @@ function normalizeRows(rows, source) {
   if (!Array.isArray(rows) || rows.length > MANUAL14_EXPANDED_MAX_ROWS && rows.length !== manual14OriginalCount(source))
     throw RangeError('Expanded Manual 1/4 directory row budget exceeded');
   const next = rows.map(shapeRow).sort((a, b) => order(a.at, b.at));
+  verifySourceLocalRows(source,next);
   const insets=next.filter(row=>row.variant===INSET_STONE_BEARING);
   if(insets.some(row=>!insetPilotRow(source,row))||insetPilotSource(source)&&insets.length!==insetPilotFor(source).inset.length)throw Error('Unauthenticated inset masonry source rows');
   if (next.some((row, i) => i && order(row.at, next[i - 1].at) === 0))
@@ -126,6 +128,7 @@ function normalizeSource(source) {
       !coordinate(source.origin) || !turn(source.turns) || !integer(source.count) || source.count < 1 ||
       source.count > MANUAL14_EXPANDED_MAX_ROWS &&
         (source.count !== manual14OriginalCount(source) || source.recipeSha256 !== source.sourceVersion)) throw TypeError('Invalid original Manual 1/4 source reference');
+  if(sourceLocalCandidate(source)&&!sourceLocalSource(source))throw Error('Invalid source-local directory');
   const { canonicalId, sourceVersion, recipeSha256, rowsSha256, origin, turns, count } = source;
   return { canonicalId, sourceVersion, recipeSha256, rowsSha256, origin: [...origin], turns, count };
 }
@@ -286,6 +289,7 @@ function sectionView(raw, state, sourceRows) {
   const insetProtected=new Set();for(const row of sourceRows.values())if(row.variant===INSET_STONE_BEARING)for(const y of [-1,0,1])insetProtected.add([row.at[0],row.at[1]+y,row.at[2]].join(','));
   for (const page of state.pages) for (const { at, row } of page.changes) {
     const key = at.join(',');
+    if(state.sources.some(s=>sourceLocalProtect(s,at,sourceRows)))throw Error('Original source-local window and backing protected');
     if(insetProtected.has(key))throw Error('Original inset masonry support column is protected');
     if (row === null) {
       if (!rows.delete(key)) throw Error('Expanded Manual 1/4 tombstone has no original row');
@@ -307,7 +311,7 @@ function sectionView(raw, state, sourceRows) {
     page.push(row);
   }
   for (const page of groups.values()) Object.freeze(page.sort((a, b) => order(a.at, b.at)));
-  return Object.freeze({ raw, revision: state.revision, count: rows.size,
+  return markSourceLocalView(Object.freeze({ raw, revision: state.revision, count: rows.size,
     get sources() { return structuredClone(state.sources); },
     get pages() { return structuredClone(state.pages); },
     prepareEdits(pages) {
@@ -327,5 +331,5 @@ function sectionView(raw, state, sourceRows) {
       if (!coordinate(at)) throw TypeError('Invalid expanded Manual 1/4 source cell lookup');
       return sourceRows.get(at.join(',')) ?? null;
     },
-  });
+  }));
 }

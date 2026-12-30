@@ -1,3 +1,4 @@
+import {sourceLocalDeveloperRequest,openExactSourceLocalDeveloperSource} from './pending-source-local-three.mjs';
 import {frost,deriveFrostwake} from './exact-frostwake.mjs';
 import {exactWorkshop} from '../../src/civilization/exact-workshop-lineage.mjs';
 import {exactGreenhousePotion} from '../../src/civilization/exact-greenhouse-potion-lineage.mjs';
@@ -111,6 +112,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
   async function inspect(canonicalId) {
     const original=frozen.sources.get(canonicalId), registered=production.catalog.get(canonicalId);
     check(original && registered,'unknown-original');
+    const localRequest=sourceLocalDeveloperRequest(canonicalId);if(localRequest)return openExactSourceLocalDeveloperSource({request:localRequest,original,registered,frozen,geometryDirectory});
     const {approvedSaffronRiverbendSuccessor,deriveApprovedSaffronRiverbendSuccessor}=await import('./pending-approved-saffron-riverbend-successor.mjs');
     const repaired=approvedSaffronRiverbendSuccessor(canonicalId);
     if(repaired)check(original.version===repaired.predecessor&&original.versionBasis!=='compiled-cells-and-source','changed-frozen-approved-structural-predecessor');

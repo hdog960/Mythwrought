@@ -1,3 +1,4 @@
+import {sourceLocalCandidate,sourceLocalProfile,sourceLocalFixtureMount} from './combined-source-local-registry.mjs';
 import { inventoryInspectionFor } from './original-inventory-inspection.mjs';
 import { seedSortingFor } from './original-seed-sorting.mjs';
 import {inactiveSecondForgeAnvilAt} from './original-blacksmith-second-layout.mjs';
@@ -400,6 +401,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
   world.manual14Collision = manual14.collision;
   world.pack5Layer = pack5.layer;
   world.pack5Collision = pack5.collision;
+  if(expandedManual14Store&&!preparedOriginal&&expandedManual14Store.view.sources.some(sourceLocalCandidate))sourceLocalFixtureMount(world,expandedManual14Store.view);
   if (!expandedManual14Store) for (const name of manual14.layer.sectionKeys()) {
     const [cx, cz, section] = name.split(',').map(Number);
     if (section === 0) surfaceOwners.add(runtimeMeshKey(cx, cz, section));
@@ -632,6 +634,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     }
     if (planned.entranceCuts?.length || planned.footingFills?.length || planned.footprintCuts?.length)
       terrainCandidates.push(planned);
+    if(sourceLocalCandidate(plan)){const p=sourceLocalProfile(plan);if(!p.plan(plan)||site.classification!==p.site||site.biome!==p.biome||survey.plots.length!==1||priorSave||world.seed===167826651&&plan.origin?.join()==='6504,8,14118')throw Error('Source-local requires one pristine exact site, never historical');await p.bind(blueprint,catalog.get(plan.canonicalId)?.placement,plan);}
     const institution = isOriginalInstitutionBlueprint(blueprint);
     if(snowCityBearing){
       const shape=snowCityBearing.receipt?.shape;
@@ -853,6 +856,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         { writePack5: plot.writePack5, preparedFoundationAir, cleared });
       return plot;
     });
+    if(positioned.some(({plan})=>sourceLocalCandidate(plan))&&!sourceLocalFixtureMount(candidateWorld,layers.manual14.snapshot()))throw Error('Archive518 exact source-backed fixture owner required');
     layers.validateUpperFurnishings(survey.ownedFinalLimit,survey.nativeUpperGroup);
     if (hillside && !verifyMountedHillsideReceiver(hillside, candidateWorld, hillsideHearth))
       throw new SettlementLayoutRefusal('Mounted hillside floor or approach is not walkable');
@@ -876,6 +880,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   // The cohort owner supplies a storage port for the already-verified slot.
   function writeNative(storage) {
     requireCurrent();
+    if(positioned.some(({plan})=>sourceLocalCandidate(plan)))throw Error('Archive518 detached source-backed construction only');
     if (hillside || trees || snowCityBearing) throw new SettlementLayoutRefusal('Hillside receiver is detached-preview only');
     const candidate = openSource(storage);
     saveNative(storage, candidate, mountSettlementConstruction(candidate, storage, { includePack3, allowCompactPack1 }));
@@ -883,6 +888,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
 
   function stage(storage, takeReadback) {
     requireCurrent();
+    if(positioned.some(({plan})=>sourceLocalCandidate(plan)))throw Error('Archive518 detached source-backed construction only');
     const owners = { allowCompactPack1, includePack3: includePack3 || Boolean(world.pack3Runtime?.size()) ||
       storage.getItem(pack3OverlayKey(seed)) !== null };
     const before = readVillagePlacementSave(storage, seed, owners);
@@ -987,15 +993,16 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     const port = worldPort(), candidate = openSource(port);
     let preparedOriginal;
     const plan = positioned.length === 1 && positioned[0].plan;
-    const insetPlan=insetPilotSource(plan);
+    const insetPlan=insetPilotSource(plan),local=sourceLocalProfile(plan);
+    if(local&&!(local.plan(plan)&&additions.manual14===local.rows&&site.classification===local.site&&site.biome===local.biome&&expanding&&baseline.count===0&&typeof resolveSource==='function'))throw Error('Source-local requires pristine exact source-backed construction');
     if(insetPlan&&!(additions.manual14===insetPilotFor(plan).manualRows&&site.classification==='town'&&site.biome===(insetPilotFor(plan).biome??'temperate')&&expanding&&baseline.count===0&&typeof resolveSource==='function'))throw Error('Inset masonry requires pristine exact source-backed construction');
     if (plan && ((additions.manual14 > MANUAL14_EXPANDED_MAX_ROWS && additions.manual14 === manual14OriginalCount(plan) &&
-        site.classification === 'town' && site.biome === 'desert') || insetPlan) && expanding && baseline.count === 0 &&
+        site.classification === 'town' && site.biome === 'desert') || insetPlan || local) && expanding && baseline.count === 0 &&
         typeof resolveSource === 'function') {
       // Authenticate the recipe in the private store. The live physical checks
       // still run after the foundation, Pack 2 and roof have been placed.
       const { canonicalId, sourceVersion, origin, turns } = plan;
-      const source = { canonicalId, sourceVersion, origin, turns, recipeSha256: sourceVersion, count: additions.manual14 };
+      const source = { canonicalId, sourceVersion, origin, turns, recipeSha256: local?local.recipe:sourceVersion, count: additions.manual14 };
       const { rows } = await resolveSource(source);
       source.rowsSha256 = await fingerprintManual14Rows(rows, source);
       preparedOriginal = await store.prepare({ sources: [source], pages: [] });
@@ -1045,6 +1052,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
 
   function stageForWorld(storage, { manual14Expansion, resolveManual14Source }, takeReadback) {
     if (manual14Expansion) return stageExpanded(storage, manual14Expansion, takeReadback);
+    if(positioned.some(({plan})=>sourceLocalCandidate(plan))){if(typeof resolveManual14Source!=='function')throw Error('Archive518 exact source resolver required');return stageExpanded(storage,{resolveSource:resolveManual14Source},takeReadback);}
     const manual14Cells = (world.manual14Layer?.size() ?? 0) + additions.manual14;
     if (manual14Cells > MANUAL14_MAX_CELLS && typeof resolveManual14Source === 'function')
       return stageExpanded(storage, { resolveSource: resolveManual14Source }, takeReadback);
