@@ -16,3 +16,17 @@ export function verifiedMediumMasonContract(row,blueprint){
  for(const [c]of selected)assert(c[3]==='pack1:007'&&c[4]?.orientation==='north'&&Object.keys(c[4].state??{}).length===0);
  return Object.freeze({size:'medium',route:k.route,fixtureKeys:Object.freeze(k.fixtures.map(at=>at.join()))});
 }
+// Exact large source remains independently pinned; this metadata gate never
+// qualifies a job. The enclosing reader authenticates raw source, full native,
+// installed workday and cold custody before producing a functional receipt.
+const large=Object.freeze({id:'r3a:stonemason:desert:large:1',version:'5f9a671e9209e2701faa41bcc6a8a7f7c6bb65ccbd900c34c6a23ac8ca64425a',contract:'d644f2d9e8ef8fbb1963d073f0d9120effc8128ac3564930f853d5808c949dbd',biome:'desert',route:40,fixtures:Object.freeze([{at:Object.freeze([6,2,5]),numericId:15,asset:'pack1:007'},{at:Object.freeze([28,2,24]),numericId:18,asset:'pack1:010'}].map(Object.freeze))});
+export function verifiedRegisteredMasonShape(row,blueprint){
+ if(row?.canonicalId!==large.id){const m=verifiedMediumMasonContract(row,blueprint);return m&&Object.freeze({...m,fixtureAssets:Object.freeze(Object.fromEntries(m.fixtureKeys.map(k=>[k,Object.freeze({numericId:15,asset:'pack1:007'})]))) });}
+ assert.deepEqual([row.sourceVersion,row.placementContractSha256,row.biome,row.occupation,row.classification,row.turns],[large.version,large.contract,large.biome,'stonemason','town',0]);
+ assert.deepEqual([blueprint.id,blueprint.type,blueprint.biome,blueprint.size],[large.id,'stonemason',large.biome,'large']);
+ assert.equal(row.route.length,large.route);
+ assert.deepEqual(row.fixtures.map(f=>[f.at,f.numericId,f.orientation,f.variant]),large.fixtures.map(f=>[f.at,f.numericId,0,'lower']));
+ const cells=blueprint.modules.flatMap(m=>m.cells);
+ for(const f of large.fixtures){const selected=cells.filter(c=>c.slice(0,3).join()===f.at.join());assert.equal(selected.length,1,'exact large fixture cell required');const c=selected[0];assert(c[3]===f.asset&&c[4]?.orientation==='north'&&Object.keys(c[4].state??{}).length===0);}
+ return Object.freeze({size:'large',route:large.route,fixtureKeys:Object.freeze(large.fixtures.map(f=>f.at.join())),fixtureAssets:Object.freeze(Object.fromEntries(large.fixtures.map(f=>[f.at.join(),Object.freeze({numericId:f.numericId,asset:f.asset})])))});
+}
