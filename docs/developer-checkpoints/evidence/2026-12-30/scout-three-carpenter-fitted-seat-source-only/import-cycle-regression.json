@@ -1,0 +1,102 @@
+{
+  "schema": "mythwrought.source-local-import-cycle-regression.v1",
+  "head": "eac29744ca7429258e85179ec994739e526f49df",
+  "authority": false,
+  "engineeringOnly": true,
+  "noRoleCredit": true,
+  "preimage": "88fe9f9305d35a0bfe8d690ea0a077d629262edf4002083148a7e57443819974",
+  "postimage": "55e2b5b3ca9545d14eaa83875e5df543aaa3516ed5ccb7a5a506efd68e93dd3e",
+  "results": [
+    {
+      "mode": "old",
+      "order": "mountain-first",
+      "loaded": 604,
+      "domBoundary": null,
+      "error": "ReferenceError: Cannot access 'PACK2_LIVE_IDS' before initialization\n    at src/builder-assets/pack2.mjs:10:27\n    at #evaluateSync (node:internal/modules/esm/module_job:702:24)\n    at ModuleJobSync.run (node:internal/modules/esm/module_job:687:25)\n    at node:internal/modules/esm/loader:698:42",
+      "authenticCurrentManifest": true,
+      "actualBrowser": false
+    },
+    {
+      "mode": "fixed",
+      "order": "mountain-first",
+      "loaded": 294,
+      "domBoundary": null,
+      "error": null,
+      "authenticCurrentManifest": true,
+      "actualBrowser": false
+    },
+    {
+      "mode": "fixed",
+      "order": "pack2-first",
+      "loaded": 294,
+      "domBoundary": null,
+      "error": null,
+      "authenticCurrentManifest": true,
+      "actualBrowser": false
+    },
+    {
+      "mode": "fixed",
+      "order": "application-first",
+      "loaded": 853,
+      "domBoundary": "document is not defined",
+      "error": null,
+      "authenticCurrentManifest": true,
+      "actualBrowser": false
+    }
+  ],
+  "geometry": {
+    "head": "eac29744ca7429258e85179ec994739e526f49df",
+    "cycleFix": true,
+    "ready": true,
+    "authority": false,
+    "sourceOnly": true,
+    "syntheticFixtureUnitControls": true,
+    "actualMounted": false,
+    "records": [
+      {
+        "id": "r3a:carpenter:snow:large:1",
+        "source": "1dc4027a19f59ee7a7c38095a7f578429950f2606dcdaab6798b6030ec6e9c0c",
+        "manualRows": 1208,
+        "fixtureRows": 11,
+        "newVertices": 1224,
+        "rayControls": 34,
+        "collisionControls": 34,
+        "sourceHash": true,
+        "wrongSourceRefusal": true,
+        "unboundStockByteBehavior": true,
+        "staleOwnerRefusal": true,
+        "actualMounted": false
+      },
+      {
+        "id": "r3:carpenter:temperate:medium:5",
+        "source": "7cb00bac661c6f4b479a580d1228d4f450c333e3bb9f85f1f59e3233104cdd98",
+        "manualRows": 1324,
+        "fixtureRows": 18,
+        "newVertices": 2160,
+        "rayControls": 60,
+        "collisionControls": 60,
+        "sourceHash": true,
+        "wrongSourceRefusal": true,
+        "unboundStockByteBehavior": true,
+        "staleOwnerRefusal": true,
+        "actualMounted": false
+      },
+      {
+        "id": "r3:carpenter:enchanted-forest:large:5",
+        "source": "6946fe1bb6d7bd1380bc1e6f896ebee1c4b450bb0a00ea1223409c833444320f",
+        "manualRows": 1980,
+        "fixtureRows": 18,
+        "newVertices": 2160,
+        "rayControls": 60,
+        "collisionControls": 60,
+        "sourceHash": true,
+        "wrongSourceRefusal": true,
+        "unboundStockByteBehavior": true,
+        "staleOwnerRefusal": true,
+        "actualMounted": false
+      }
+    ]
+  },
+  "portableTestSha256": "5800a5bf2cb6c17120ce78c8de7e63a6dc4327c43a35eeb46a3694c36feb8b54",
+  "actualBrowser": false
+}

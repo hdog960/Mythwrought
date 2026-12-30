@@ -1,7 +1,7 @@
 // Exact prospective source-local fitted timber seats. Never change stock asset 61.
 import {carpenterSeats} from './carpenter-seat-pins.mjs';
-import {originalModuleStaticPlacements} from './settlement-materializer.mjs';
-import {resolveHearthCell} from './hearth-materializer.mjs';
+
+
 const key=a=>a.join(','),coord=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isSafeInteger),at=(s,a)=>a.map((v,i)=>v+s.origin[i]),bytes=x=>new TextEncoder().encode(JSON.stringify(x)),sha=async x=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes(x))),v=>v.toString(16).padStart(2,'0')).join('');
 const candidate=(p,s)=>s?.canonicalId===p.canonicalId&&s.sourceVersion===p.sourceVersion;
 const plan=(p,s)=>candidate(p,s)&&s.turns===0&&coord(s.origin)&&key(s.origin)!==key(p.historicOrigin);
@@ -16,6 +16,7 @@ async function resolve(p,catalog,s){
  if(!source(p,s))throw Error('Carpenter exact source-local reference required');
  const entry=catalog.get(p.canonicalId);if(entry?.canonicalId!==p.canonicalId||entry.sourceVersion!==p.sourceVersion||!entry.settlements?.includes(p.site))throw Error('Carpenter exact registered class required');
  const b=await catalog.loadBlueprint(p.canonicalId,{settlement:p.site,version:p.sourceVersion});await bind(p,b,entry.placement,s);
+ const [{originalModuleStaticPlacements},{resolveHearthCell}]=await Promise.all([import("./settlement-materializer.mjs"),import("./hearth-materializer.mjs")]);
  const rows=originalModuleStaticPlacements(b,p.sourceVersion).filter(c=>/^pack[14]:/.test(c.asset)).map(c=>{const x=resolveHearthCell(c);return {asset:c.asset,numericId:x.numericId,at:at(s,c.at),orientation:x.orientation,...(x.variant!==null&&{variant:x.variant}),...(c.supportAt&&{supportAt:at(s,c.supportAt)})}});
  if(rows.length!==p.manualRows||new Set(rows.map(x=>key(x.at))).size!==rows.length)throw Error('Carpenter exact expanded source rows mismatch');
  return{recipeBytes:bytes(p.profile),rows};
