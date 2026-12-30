@@ -1,0 +1,236 @@
+{
+  "authority": false,
+  "strictSourcePass": true,
+  "source": "r1:tavern:temperate:large:002",
+  "version": "1ce92aa74b25166298a5900aae3703dc86c8e6c7aee237a714e5e084d1128eec",
+  "contractSha256": "b30187c0e2b43a4f971dbabe7ceb54d6ae1ffb16468cfd31d69b6d81f05876a1",
+  "manifest": "a5f9a31ffe7d77b6109267e14c44bb507f604bf8cacd7af6e70d3e1c9c848d54",
+  "stockResolver": {
+    "visible": "visibleBoxes explicitly, no fallback",
+    "collision": "collisionBoxes explicitly, no fallback",
+    "pack3StructuralRows": 0,
+    "materials": [
+      {
+        "asset": "live:stone",
+        "orientation": "north",
+        "variant": null,
+        "kind": "stock full-cell native voxel",
+        "visible": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        "collision": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        "count": 1162
+      },
+      {
+        "asset": "live:wood",
+        "orientation": "north",
+        "variant": null,
+        "kind": "stock full-cell native voxel",
+        "visible": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        "collision": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        "count": 5321
+      },
+      {
+        "asset": "pack2:022",
+        "orientation": "north",
+        "variant": null,
+        "kind": "stock resolver visibleBoxes and collisionBoxes",
+        "visible": [
+          [
+            0.33,
+            0,
+            0.33,
+            0.67,
+            1,
+            0.67
+          ],
+          [
+            0.23,
+            0,
+            0.23,
+            0.77,
+            0.14,
+            0.77
+          ],
+          [
+            0.27,
+            0.86,
+            0.27,
+            0.73,
+            1,
+            0.73
+          ]
+        ],
+        "collision": [
+          [
+            0.33,
+            0,
+            0.33,
+            0.67,
+            1,
+            0.67
+          ],
+          [
+            0.23,
+            0,
+            0.23,
+            0.77,
+            0.14,
+            0.77
+          ],
+          [
+            0.27,
+            0.86,
+            0.27,
+            0.73,
+            1,
+            0.73
+          ]
+        ],
+        "count": 9
+      }
+    ]
+  },
+  "visible": {
+    "field": "visible",
+    "parts": 6510,
+    "rootedParts": 6510,
+    "structuralCells": 6492,
+    "rootedCells": 6492,
+    "roofParts": 1108,
+    "roofRootedParts": 1108,
+    "missingParts": [],
+    "missingCells": []
+  },
+  "collision": {
+    "field": "collision",
+    "parts": 6510,
+    "rootedParts": 6510,
+    "structuralCells": 6492,
+    "rootedCells": 6492,
+    "roofParts": 1108,
+    "roofRootedParts": 1108,
+    "missingParts": [],
+    "missingCells": []
+  },
+  "controls": {
+    "visible": {
+      "edge": {
+        "roofParts": 1,
+        "roofRootedParts": 0,
+        "missingParts": 1,
+        "missingCells": 1
+      },
+      "corner": {
+        "roofParts": 1,
+        "roofRootedParts": 0,
+        "missingParts": 1,
+        "missingCells": 1
+      },
+      "gap": {
+        "roofParts": 1,
+        "roofRootedParts": 0,
+        "missingParts": 1,
+        "missingCells": 1
+      },
+      "connected": {
+        "roofParts": 1,
+        "roofRootedParts": 1,
+        "missingParts": 0,
+        "missingCells": 0
+      },
+      "disconnected": {
+        "roofParts": 1,
+        "roofRootedParts": 0,
+        "missingParts": 2,
+        "missingCells": 2
+      },
+      "isolatedExactRoof": {
+        "roofParts": 1106,
+        "roofRootedParts": 1105,
+        "missingParts": 1,
+        "missingCells": 1
+      }
+    },
+    "collision": {
+      "edge": {
+        "roofParts": 1,
+        "roofRootedParts": 0,
+        "missingParts": 1,
+        "missingCells": 1
+      },
+      "corner": {
+        "roofParts": 1,
+        "roofRootedParts": 0,
+        "missingParts": 1,
+        "missingCells": 1
+      },
+      "gap": {
+        "roofParts": 1,
+        "roofRootedParts": 0,
+        "missingParts": 1,
+        "missingCells": 1
+      },
+      "connected": {
+        "roofParts": 1,
+        "roofRootedParts": 1,
+        "missingParts": 0,
+        "missingCells": 0
+      },
+      "disconnected": {
+        "roofParts": 1,
+        "roofRootedParts": 0,
+        "missingParts": 2,
+        "missingCells": 2
+      },
+      "isolatedExactRoof": {
+        "roofParts": 1106,
+        "roofRootedParts": 1105,
+        "missingParts": 1,
+        "missingCells": 1
+      }
+    }
+  },
+  "isolatedExactRoofAt": [
+    0,
+    7,
+    9
+  ],
+  "priorShellAuditSha256": "430fbea621f00611c18158937d8b84575bf77420cca1f2fa6e536cd6e4a4ff0e",
+  "physicalSourceOnly": true,
+  "actualPixelsNotCaptured": true
+}

@@ -1,0 +1,312 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1605,
+    "snapshotSha256": "3dbf64dd796e6aa934f0e12a33b6a9af81eacff6d54195e2e2d12d3021b501fb",
+    "archiveSha256": "e679aac542146c0264e8b46a77557fdd4eb6516d50a53c1cad4bace274bad74f"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27194,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27194:-2:0",
+    "classification": "town",
+    "biome": "temperate",
+    "center": [
+      -1184,
+      4,
+      471
+    ],
+    "radius": 30,
+    "minY": 3,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1,
+      3
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 44,
+  "terrainCenter": [
+    -1184,
+    471
+  ],
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:tavern:temperate:large:002",
+      "sourceVersion": "1ce92aa74b25166298a5900aae3703dc86c8e6c7aee237a714e5e084d1128eec",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 12,
+      "attempts": 5,
+      "indexedRefusals": 1,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3,
+        "foundation-depth": 1
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -1192,
+          12,
+          476
+        ],
+        "turns": 0,
+        "foundations": 2500,
+        "stageSha256": "4733b63e7bf0657e67e3e425f385d5baaf451e003fc2c11de674c331c30a463f",
+        "mountedEntrances": [
+          {
+            "at": [
+              -1176,
+              13,
+              477
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "occupation": "publican",
+          "route": [
+            [
+              -1178.5,
+              13,
+              489.5
+            ],
+            [
+              -1178.5,
+              13,
+              490.5
+            ],
+            [
+              -1178.5,
+              13,
+              491.5
+            ],
+            [
+              -1178.5,
+              13,
+              492.5
+            ],
+            [
+              -1177.5,
+              13,
+              492.5
+            ]
+          ],
+          "publicCell": [
+            -1178,
+            13,
+            494
+          ],
+          "fixtures": [
+            {
+              "at": [
+                14,
+                1,
+                17
+              ],
+              "asset": "pack5:086",
+              "variant": "ledger-service",
+              "orientation": 0
+            }
+          ],
+          "stockPolicyRevision": "adventure:ad6:saffroncup-v1",
+          "verifiedMovementTicks": [
+            128,
+            128
+          ],
+          "outward": {
+            "ok": true,
+            "reached": 5,
+            "ticks": 128,
+            "position": [
+              -1177.6018750961723,
+              13,
+              492.48830577149863
+            ],
+            "grounded": true
+          },
+          "returning": {
+            "ok": true,
+            "reached": 5,
+            "ticks": 128,
+            "position": [
+              -1178.4999169000832,
+              13,
+              489.61574822902577
+            ],
+            "grounded": true
+          }
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:27194:-2:0",
+            "seed": 27194,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r1:tavern:temperate:large:002",
+            "sourceVersion": "1ce92aa74b25166298a5900aae3703dc86c8e6c7aee237a714e5e084d1128eec",
+            "origin": [
+              -1192,
+              12,
+              476
+            ],
+            "turns": 0
+          },
+          "contractSha256": "b30187c0e2b43a4f971dbabe7ceb54d6ae1ffb16468cfd31d69b6d81f05876a1",
+          "placementSha256": "4733b63e7bf0657e67e3e425f385d5baaf451e003fc2c11de674c331c30a463f",
+          "mountedImageSha256": "140fbaa9a023949c7c5e6a631f96115f19fbc180598fca2ec18fd8e958aa9b2c",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -1176,
+                13,
+                477
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -1176,
+              "feet": 8,
+              "z": 471
+            },
+            "approachRoadEnd": {
+              "x": -1176,
+              "feet": 8,
+              "z": 471
+            },
+            "course": [
+              {
+                "x": -1176,
+                "feet": 8,
+                "z": 471
+              },
+              {
+                "x": -1175.9,
+                "feet": 8,
+                "z": 471
+              },
+              {
+                "x": -1175.9,
+                "feet": 9,
+                "z": 472
+              },
+              {
+                "x": -1175.9,
+                "feet": 10,
+                "z": 473
+              },
+              {
+                "x": -1175.9,
+                "feet": 11,
+                "z": 474
+              },
+              {
+                "x": -1175.9,
+                "feet": 12,
+                "z": 475
+              },
+              {
+                "x": -1175.9,
+                "feet": 13,
+                "z": 477
+              },
+              {
+                "x": -1176,
+                "feet": 13,
+                "z": 478
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 102,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 199,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "f4c5255f1857c571a885115548108e3535e94cb5b82b3a0a6a705106f2c6861a"
+        },
+        "ownerReview": {
+          "queueRevision": 1605,
+          "snapshotSha256": "3dbf64dd796e6aa934f0e12a33b6a9af81eacff6d54195e2e2d12d3021b501fb",
+          "archiveSha256": "e679aac542146c0264e8b46a77557fdd4eb6516d50a53c1cad4bace274bad74f",
+          "geometrySha256": "57ff8af45fcf1a15290380730e07d63e301a5d6a41540c669e09f592a39b5ad4",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "institutionRoad": {
+          "course": [
+            [
+              -1176,
+              8,
+              471
+            ],
+            [
+              -1175,
+              8,
+              471
+            ],
+            [
+              -1174,
+              8,
+              471
+            ],
+            [
+              -1173,
+              8,
+              471
+            ],
+            [
+              -1172,
+              8,
+              471
+            ],
+            [
+              -1171,
+              7,
+              471
+            ],
+            [
+              -1170,
+              7,
+              471
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "f4c5255f1857c571a885115548108e3535e94cb5b82b3a0a6a705106f2c6861a"
+      }
+    }
+  ],
+  "hearthEvidenceSha256": "c2ca65d02339b05ded348df3bcbe33bb9f946340a70b2c5c599383ff3ecd78e3",
+  "worldMilliseconds": 7817,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 11482
+}
