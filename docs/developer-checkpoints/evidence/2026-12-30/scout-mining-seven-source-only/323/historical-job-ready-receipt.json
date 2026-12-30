@@ -1,0 +1,82 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:mining-workshop:desert:medium:2",
+  "version": "bbd9dba9e5a183288e524e30bba339c2d50d8e0cf4b41f673ae56640b3285588",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:27193:1:0:r3a-mining-workshop-desert-medium-2:mining-workshop",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m4-mining-second-variants.mjs",
+    "blob": "27279ff765ff080652bbc031bf9648d09817b5b0"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "dc0e6a724526a7921834b2cde510374dfe4c3ee272b645af9beb0fb2aa9ad518",
+  "scope": {
+    "site": "civ:surface-v1:27193:1:0",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    1163,
+    12,
+    421
+  ],
+  "settlement": "Dunestead",
+  "fixtures": [
+    {
+      "at": [
+        11,
+        2,
+        30
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        1174,
+        14,
+        451
+      ]
+    },
+    {
+      "at": [
+        28,
+        2,
+        41
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        1191,
+        14,
+        462
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:mining-workshop:desert:medium:2",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "8eea829b29d68f463ebc33aeca0ef3054b03a6c8d6c51837e336ce60fbf08498",
+  "nativeSha256": "03ad29e92930709677603720e38c4679ce39f8bc28cff44576bdd375994ce698",
+  "nativePairSha256": "ddeea86b3b6e1327108eefec6d6129f0882a2a694990db165a61cbef92be9b1a",
+  "manifestSha256": "b682e14f1a379a3d1f9870b6e0c23e6de0bc49070809f5ee29e754de114caf29"
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:mining-workshop:temperate:medium:2",
+  "version": "bb5d2dc8492a0754f2cf5ff767e33e95c51697871a211c585bdfe0133d45e926",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:1417612859:-3:5:r3a-mining-workshop-temperate-medium-2:mining-workshop",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m4-mining-second-variants.mjs",
+    "blob": "27279ff765ff080652bbc031bf9648d09817b5b0"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "813ae65b06a6717e6427f476ba6452a4c380d964dc0fe4faf90ad23381b53cb8",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-3:5",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -1967,
+    8,
+    4173
+  ],
+  "settlement": "Aldergrove",
+  "fixtures": [
+    {
+      "at": [
+        9,
+        2,
+        29
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        -1958,
+        10,
+        4202
+      ]
+    },
+    {
+      "at": [
+        27,
+        2,
+        40
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -1940,
+        10,
+        4213
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:mining-workshop:temperate:medium:2",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "a8728ae9f87545d225e355fe9acbf030eab7866de80ec6793f61a7779f5aaa6b",
+  "nativeSha256": "59ac6b46a1df8581bb332c4d5f821e29507ad0b35eb724c4f656762aa64a47d5",
+  "nativePairSha256": "6b1151afe4b47951694b9d4644551bad5bbd3ce28f18b0ec2c7393aa1a85ee83",
+  "manifestSha256": "aa9b90faa016cca530512a10ad21119b55907f1526816da158d59536f61d9d12"
+}
