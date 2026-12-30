@@ -1,0 +1,347 @@
+{
+  "schema": "mythwrought.material-workshop-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:27194:-2:-1",
+    "seed": 27194,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:carpenter:mountain:large:1",
+    "sourceVersion": "28d3797cdf4545981cd815dde2583183a7d8b6ec443c033940ba657a24652d9b",
+    "origin": [
+      -1162,
+      16,
+      -254
+    ],
+    "turns": 0
+  },
+  "name": "Flintmarket",
+  "expected": [
+    "dbae23e840c23bcfbdff7498af16218c4f20d6bc2d435d6f372d3d0caf0f50f6",
+    "7d419256a0bd11074013282f868d0d95a1fe90e28a9e304b50d58b28f1abc30a"
+  ],
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:27194:-2:-1:r3a-carpenter-mountain-large-1:carpenter",
+  "displayName": "Carpenter",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        5
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -1156,
+        18,
+        -249
+      ]
+    },
+    {
+      "at": [
+        26,
+        2,
+        25
+      ],
+      "asset": "pack1:010",
+      "orientation": 0,
+      "numericId": 18,
+      "variant": "lower",
+      "point": [
+        -1136,
+        18,
+        -229
+      ]
+    }
+  ],
+  "supply": {
+    "canonicalId": "r3a:carpenter:mountain:large:1",
+    "itemId": "artifice:material:splitwood-slat",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:splitwood-slat",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:splitwood-slat",
+          "quantity": 1
+        }
+      ],
+      "durationTicks": 9,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "capacity": 8,
+    "foundingLots": 8
+  },
+  "pairSha256": "f0a9dfd67121b3fdb6b524f637b742e9650c5d5d965ec688ae39973ee6d17008",
+  "nativeSha256": "2249237c886116390f849912c363b4e1f00aaa2e27a55f1972afea75582de060",
+  "manifestSha256": "29ad596333e5a22076540838df496d0cf22e6793fadbe2ede343cfa514ea5d59",
+  "runnerSha256": "035f1a0548aa5b25092c2f4cc28a7dcdc912747fc16593e252a772ec33a3f085",
+  "browser": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "node": "v26.15.0",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": false,
+  "steps": [
+    {
+      "message": "Installed exact workshop, road and owner banks with no prior deliveries or trades",
+      "seconds": 35.8
+    }
+  ],
+  "errors": [],
+  "trades": [],
+  "shellAttempts": [
+    {
+      "profileId": "mw-wOKUC3",
+      "shellRequests": 2230,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261230-alpha-desertcarpenterlarge1-761",
+      "verified": 2231,
+      "elapsedMs": 6466
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:57877",
+    "profileAbsentMs": 1798642247727,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798642248200,
+        "requests": [
+          {
+            "requestId": "95274E912FAE11E87A90B064A4A11338",
+            "method": "GET",
+            "url": "http://127.0.0.1:57877/preboot",
+            "ms": 1798642248210
+          },
+          {
+            "requestId": "7A03CD1BAF9DBE1D227C2982798AFEF6",
+            "method": "GET",
+            "url": "http://127.0.0.1:57877/?alpha-preview",
+            "ms": 1798642272122
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "95274E912FAE11E87A90B064A4A11338",
+            "url": "http://127.0.0.1:57877/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798642248248
+          },
+          {
+            "requestId": "7A03CD1BAF9DBE1D227C2982798AFEF6",
+            "url": "http://127.0.0.1:57877/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798642272125
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:57877/preboot",
+            "ms": 1798642248251
+          },
+          {
+            "url": "http://127.0.0.1:57877/?alpha-preview",
+            "ms": 1798642272130
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:57877/preboot",
+            "ms": 1798642248203
+          },
+          {
+            "url": "http://127.0.0.1:57877/?alpha-preview",
+            "ms": 1798642272114
+          }
+        ]
+      }
+    ]
+  },
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27194:-2:-1",
+      "seed": 27194,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "dbae23e840c23bcfbdff7498af16218c4f20d6bc2d435d6f372d3d0caf0f50f6",
+      "pavedStageSha256": "7d419256a0bd11074013282f868d0d95a1fe90e28a9e304b50d58b28f1abc30a"
+    }
+  ],
+  "preset": "economy",
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "dbae23e840c23bcfbdff7498af16218c4f20d6bc2d435d6f372d3d0caf0f50f6",
+      "pavedStageSha256": "7d419256a0bd11074013282f868d0d95a1fe90e28a9e304b50d58b28f1abc30a",
+      "plots": [
+        {
+          "canonicalId": "r3a:carpenter:mountain:large:1",
+          "sourceVersion": "28d3797cdf4545981cd815dde2583183a7d8b6ec443c033940ba657a24652d9b",
+          "origin": [
+            -1162,
+            16,
+            -254
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "0eb420322abcce7e8c7bceecc3908dc46d78f6cdeba0263287bc907094d89263",
+      "profile": "094c5bd49f2c70e93f0d26f649cb840d294f4d6f4c1bf02ae2856d90d9009deb",
+      "pack2": "ee31bd4afacf3beb1974f625f1581b68b9d396535d026fdd692a695dee04f3de",
+      "manual14": "0914c3f7a8483ce0e9d8b4947273470d7cdd618c85c0a0e74740cecdce849c41",
+      "pack5": "195f66e37cc6e64fc2520984086bda4208958c9a4f05eec17fab7c5fa59cc159",
+      "pack3": "ba47e86a0465127b1b668d0600a99423c14e15475ca74b253ee4febb125c9566"
+    },
+    "road": [
+      71,
+      71,
+      71
+    ]
+  },
+  "frontage": {
+    "point": [
+      -1147,
+      18,
+      -211
+    ],
+    "target": [
+      -1146,
+      20.5,
+      -223.5
+    ],
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-71,-14",
+        "-71,-15",
+        "-72,-14",
+        "-72,-15",
+        "-73,-14",
+        "-73,-15",
+        "sky:-71,-14,0",
+        "sky:-71,-15,0",
+        "sky:-72,-14,0",
+        "sky:-72,-15,0",
+        "sky:-73,-14,0",
+        "sky:-73,-15,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 64
+    },
+    "consecutive": 4,
+    "sha256": "b39bb56433130a096776fa286724ab7343bb45aed017791c7657aa5d1bfd3590"
+  },
+  "failure": "Error: Source exterior not fully drawn foreground-clear@-1120,16,-256/0.58\n    at captureShopWarmExterior (file:///D:/MW-CIV-SmallB-Sweep-q1625-Pixel-Backup2/stage-installed-pixel-q1630/tools/civilization/shop-warm-exterior-plan.mjs:42:436)\n    at async captureMaterialWarmExterior (file:///D:/MW-CIV-SmallB-Sweep-q1625-Pixel-Backup2/stage-installed-pixel-q1630/tools/civilization/snowcarpenter-wide-exterior-DOT.mjs:6:709)\n    at async file:///D:/MW-CIV-SmallB-Sweep-q1625-Pixel-Backup2/stage-installed-pixel-q1630/tests/civ-mountain-carpenter-large1-strict-v5-DOT.mjs:424:90",
+  "failureState": {
+    "pose": {
+      "x": -1119.5,
+      "z": -255.5,
+      "feet": 16.000996250000004,
+      "yaw": -0.9917220574271658,
+      "seed": 27194,
+      "creative": false,
+      "onGround": true
+    },
+    "worker": {
+      "id": "civ:surface-v1:27194:-2:-1:r3a-carpenter-mountain-large-1:carpenter",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "carry-splitwood-slats",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-kze-1",
+        "position": [
+          -1136.5000000000543,
+          18,
+          -239.6386274363955
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "observed": [
+      {
+        "w": {
+          "id": "civ:surface-v1:27194:-2:-1:r3a-carpenter-mountain-large-1:carpenter",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "carry-splitwood-slats",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-kze-1",
+            "position": [
+              -1154.1933333333334,
+              18,
+              -248.5
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "available": false,
+        "ms": 13771.399999976158
+      }
+    ],
+    "venue": {
+      "site": {
+        "site": "civ:surface-v1:27194:-2:-1",
+        "seed": 27194,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Flintmarket",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:27194:-2:-1:r3a-carpenter-mountain-large-1:carpenter"
+      ],
+      "tradeAvailable": false
+    },
+    "status": "3D pixel workload: Economy — smallest GPU pixel budget"
+  },
+  "wallSeconds": 73.82
+}

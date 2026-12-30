@@ -1,0 +1,6 @@
+import assert from'node:assert/strict';import{saveFingerprint}from'../../src/persistence.mjs';import{routePosition}from'../../src/civilization/workplace-citizen.mjs';
+const eq=assert.deepStrictEqual;
+export function validateNaturalMaterialWorkday(raw,savedRaw,{workerId,placement,route,minCycle,maxCycle=Number.MAX_SAFE_INTEGER}){
+ const saved=JSON.parse(savedRaw),actual=JSON.parse(raw),old=JSON.parse(saved.payload),day=JSON.parse(actual.payload);eq([saved.checksum,actual.checksum],[saveFingerprint(saved.payload),saveFingerprint(actual.payload)]);eq([old.version,old.id,old.placement,day.version,day.id,day.placement],[1,workerId,placement,1,workerId,placement]);assert(Array.isArray(route)&&route.length>=2);const m=day.movement;assert(Number.isSafeInteger(m.completedCycles)&&m.completedCycles>=old.movement.completedCycles&&m.completedCycles>=minCycle&&m.completedCycles<=maxCycle);assert(routePosition(m,route[0],[route.slice(1),route.slice(0,-1).reverse()]),'Invalid exact stock route cursor');
+ return{workerId,placement,completedCycles:m.completedCycles,shift:m.shift,waypoint:m.waypoint,wait:m.wait,position:m.position,originalSavedCycle:old.movement.completedCycles,naturalMovementOnly:true};
+}

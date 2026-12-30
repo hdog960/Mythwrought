@@ -1,0 +1,79 @@
+{
+  "schema": "mythwrought.material-cold-continuation-post-close-readback.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "originalHeldReportSha256": "350b64cfcf07e1b5ec38f98993640dd0fa9c1255f3ee1c3f24b8886e5637ec41",
+  "rawContinuationReportSha256": "c8159fd6ad1932c4571d602c5d4f65c78127e14399a8f3bba5ad6dbcc455e583",
+  "rawContinuationExitReceiptSha256": "b3b5a04db34397b1b4250a6028fb46d7a5aa55c33fe12f1d0ba2f0762d210155",
+  "rawContinuationExitCode": 1,
+  "rawReportStillHeld": true,
+  "onlyFailure": "SQLite null-prototype rows vs plain JSON; fields independently equal, no live replay",
+  "originalProfileUnchangedVerified": true,
+  "originStoppedAfterVerified": true,
+  "history": {
+    "sha256": "823de80c16fbdeb777651ff77d3d927ee820985b3529b011da289d4cec8da126",
+    "rows": [
+      {
+        "id": 1,
+        "url": "http://127.0.0.1:61453/preboot",
+        "visitUs": 1798642008248109,
+        "core": 1
+      },
+      {
+        "id": 2,
+        "url": "http://127.0.0.1:61453/?alpha-preview",
+        "visitUs": 1798642030098662,
+        "core": 1
+      },
+      {
+        "id": 3,
+        "url": "http://127.0.0.1:61453/?alpha-preview",
+        "visitUs": 1798642130482714,
+        "core": 1
+      },
+      {
+        "id": 4,
+        "url": "http://127.0.0.1:61453/?alpha-preview",
+        "visitUs": 1798643088463036,
+        "core": 1
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "name": "Session_13443115732777223",
+      "bytes": 9623,
+      "sha256": "baa6c6943b474746c4696af83bf44696d339a5386e2fa02cf8ed104a875c85bb",
+      "createdMs": 1798643012215.7231,
+      "modifiedMs": 1798642142881.0608,
+      "visits": [
+        "http://127.0.0.1:61453/?alpha-preview"
+      ]
+    },
+    {
+      "name": "Session_13443116690764049",
+      "bytes": 21085,
+      "sha256": "229b21a824b7a80dec5a4180da5d9a5755bf563d7eca2733742071a0ed7ac22c",
+      "createdMs": 1798643090764.2144,
+      "modifiedMs": 1798643125146.267,
+      "visits": [
+        "http://127.0.0.1:61453/?alpha-preview"
+      ]
+    }
+  ],
+  "newSessionVerified": true,
+  "rawProfileProofSha256": "b0231baed5e009e01c2b257fd2355c6926103579fa27b91be1b68dacf73f6206",
+  "originalCopyInventorySha256": "5dc79c0ebf5dbf0f886bf836efe950a1271cc1a7fe9b1f33ba92a6b454d2544d",
+  "originalProfileFiles": 2484,
+  "originalProfileBytes": 64465662,
+  "originalSavedLedgerSha256": "5268524a3c7d655062841b9130b6eb5d830e1f11f6e5994366a3e666e5d7fd6c",
+  "ledgerEqualityActuallyAssertedBeforeAfterInRaw": true,
+  "originalSavedWorkdaySha256": "bd89b5bb38cc787bda7a906feada13422f0eefa966ee99943a8ee45668db238f",
+  "initialWorkdaySha256": "4c90b53d1141bc20835a674b0dc51ee0c18335dcf5859b02d3dc2c0da3b5f819",
+  "finalWorkdaySha256": "4c90b53d1141bc20835a674b0dc51ee0c18335dcf5859b02d3dc2c0da3b5f819",
+  "actualOwnerBanksEqual": true,
+  "exactColdNavigationVerified": true,
+  "sameHardwareRendererVerified": true,
+  "completedUtc": "2026-12-30T15:07:12.786Z",
+  "readyForIndependentTypedReview": true
+}
