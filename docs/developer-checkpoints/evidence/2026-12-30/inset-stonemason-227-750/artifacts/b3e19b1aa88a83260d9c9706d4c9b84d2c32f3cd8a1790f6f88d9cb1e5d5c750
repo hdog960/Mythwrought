@@ -1,0 +1,50 @@
+{
+  "report": "6ad137b68fd23487b051ba36cfc9014ca8bb594cceeb97ac52a4de34188275a3",
+  "nativeSourceReadback": "8786d469a4d74a3146ab7d9a3942158b694fec9c5e9e99855082d92a8ce24fe3",
+  "actualInstalledManual14BankHash": "27d86805292c88b2eec3533b20c6e000fd01c96ba12689d377dbbff058d6d07a",
+  "identicalColdBank": true,
+  "sourceReference": {
+    "canonicalId": "r3a:stonemason:desert:small:2",
+    "sourceVersion": "e7c8afb927df463eae6e3e4bdd8f723d126c1fc74b88575bbe8b90648f95e286",
+    "recipeSha256": "e7c8afb927df463eae6e3e4bdd8f723d126c1fc74b88575bbe8b90648f95e286",
+    "rowsSha256": "103315688915b4dea10fac58ee1b67bc3659760aac87f94527e8e93023519e0c",
+    "origin": [
+      -475,
+      10,
+      7995
+    ],
+    "turns": 0,
+    "count": 3164
+  },
+  "expandedRows": 3164,
+  "insetRows": 14,
+  "insetPerCellProof": "exact native+mounted source-backed row readback, then exact actual installed warm/cold stored bank equality; no new unobserved direct browser per-cell claim",
+  "sourceApertureAudit": "b703e1eb8877cfbe4d80fb7d36dfcc2e07d42bedc6d373cf0f401bdf752feccb",
+  "sourceBandOriginal720": true,
+  "warmColdExteriorOwners": 16,
+  "warmColdStrictFrames": 4,
+  "role": "civ:surface-v1:27051:-1:10:desert-stonemason-small-2:stonemason",
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:desert:small:2",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "tradePrices": [
+    120,
+    80
+  ],
+  "coldRestored": true,
+  "officialAdmission": false,
+  "publicationAuthorized": false
+}

@@ -1,6 +1,6 @@
 import { OPEN_FLUE_MASONRY } from '../block-packs/pack-4/hearth-civic.mjs';
 import { INSET_STONE_BEARING, PAIRED_STONE_SLAB, STONE_SHAPE_IDS } from '../block-packs/pack-1/stone-shapes.mjs';
-import{insetMasonPilot,insetPilotSource,insetPilotRow}from'../civilization/inset-mason-pilot.mjs';
+import{insetPilotFor,insetPilotSource,insetPilotRow}from'../civilization/inset-mason-pilot.mjs';
 import { saveFingerprint } from '../persistence.mjs';
 import { physicalCellY, runtimeSectionBounds } from '../world-height.mjs';
 import { MANUAL14_EXPANDED_MAX_CELLS, MANUAL14_FORMAT, MANUAL14_MAX_CELLS } from './manual14-layer.mjs';
@@ -101,7 +101,7 @@ function normalizeRows(rows, source) {
     throw RangeError('Expanded Manual 1/4 directory row budget exceeded');
   const next = rows.map(shapeRow).sort((a, b) => order(a.at, b.at));
   const insets=next.filter(row=>row.variant===INSET_STONE_BEARING);
-  if(insets.some(row=>!insetPilotRow(source,row))||insetPilotSource(source)&&insets.length!==insetMasonPilot.inset.length)throw Error('Unauthenticated inset masonry source rows');
+  if(insets.some(row=>!insetPilotRow(source,row))||insetPilotSource(source)&&insets.length!==insetPilotFor(source).inset.length)throw Error('Unauthenticated inset masonry source rows');
   if (next.some((row, i) => i && order(row.at, next[i - 1].at) === 0))
     throw TypeError('Duplicate expanded Manual 1/4 cell');
   return next;

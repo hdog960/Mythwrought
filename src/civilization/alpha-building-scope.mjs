@@ -1,6 +1,6 @@
 import {exactGreenhousePotion} from './exact-greenhouse-potion-lineage.mjs';
 import {exactBank} from './exact-bank-lineage.mjs';
-import{insetMasonPilot as inset}from'./inset-mason-pilot.mjs';
+import{insetMasonPilot as inset,insetDesertPilot as desertInset}from'./inset-mason-pilot.mjs';
 import {exactWorkshop} from './exact-workshop-lineage.mjs';
 import {exactStockWorkshop} from './exact-stock-workshop-lineage.mjs';
 import {guildFascia} from './guild-fascia-lineage.mjs';
@@ -27,7 +27,8 @@ export function alphaBuildingDisposition(canonicalId, sourceVersion) {
   const gp=exactGreenhousePotion(canonicalId);if(gp)return sourceVersion===gp.next&&frozenAlphaBuildingDisposition(canonicalId,gp.frozen)==='alpha'?'alpha':undefined;
   const bank=exactBank(canonicalId);if(bank)return sourceVersion===bank.next&&frozenAlphaBuildingDisposition(canonicalId,bank.old)==='alpha'?'alpha':undefined;
   const stock=exactStockWorkshop(canonicalId);if(stock)return sourceVersion===stock.next&&frozenAlphaBuildingDisposition(canonicalId,stock.old)==='alpha'?'alpha':undefined;
-  if(canonicalId===inset.canonicalId)return sourceVersion===inset.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,inset.previous)==='alpha'?'alpha':undefined;
+  if(canonicalId===desertInset.canonicalId)return sourceVersion===desertInset.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,desertInset.previous)==='alpha'?'alpha':undefined;
+    if(canonicalId===inset.canonicalId)return sourceVersion===inset.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,inset.previous)==='alpha'?'alpha':undefined;
   const w=exactWorkshop(canonicalId);if(w)return sourceVersion===w.next&&frozenAlphaBuildingDisposition(canonicalId,w.old)==='alpha'?'alpha':undefined;
   const fascia=guildFascia(canonicalId);if(fascia)return sourceVersion===fascia.version&&frozenAlphaBuildingDisposition(canonicalId,fascia.previous)==='alpha'?'alpha':undefined;
   if(canonicalId==='r2:jeweler:desert:medium:01')return sourceVersion==='fae6ca6644d59d0a7cca510470f029b4bedafafd8da5d705b93e650dbbe0efbf'&&frozenAlphaBuildingDisposition(canonicalId,'0fb0a569ae425dda938dc53ea528a87169e251fd83ea5d442b5831c548d84d96')==='alpha'?'alpha':undefined;
