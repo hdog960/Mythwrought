@@ -1,0 +1,303 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1622,
+    "snapshotSha256": "513a0e316a3cc755b54c2e40506706f4e977cc96c58fca73bc5b504a4832dae6",
+    "archiveSha256": "d8fa7a9ec116cf985f1b403bf9a1640eeec7104521aeae14d0ae640a00dd1b97"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27379,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27379:2:2",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      1851,
+      10,
+      1980
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 10,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      272,
+      276
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 59,
+  "terrainCenter": [
+    1851,
+    1980
+  ],
+  "villageModuleProbe": true,
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:carpenter:snow:small:4",
+      "sourceVersion": "543f3c64ed451b2743b75e001d4029558a6110e77f960b4ba846a82bcb969acc",
+      "producerId": "r3a:carpenter:snow:small:4",
+      "role": "craft",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1854,
+          8,
+          1946
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "ba4f7b978db8e0781daa00e197616f5e6c46fa2e9d60a6feda8c042fce7f984c",
+        "mountedEntrances": [
+          {
+            "at": [
+              1871,
+              10,
+              1981
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "rear-hall",
+              "accessNode": "rear-hall"
+            },
+            {
+              "id": "sales-gallery",
+              "accessNode": "sales-gallery"
+            },
+            {
+              "id": "wood-stock-or-quarry",
+              "accessNode": "wood-stock-or-quarry"
+            },
+            {
+              "id": "dressing-workshop",
+              "accessNode": "dressing-workshop"
+            },
+            {
+              "id": "open-loading-court",
+              "accessNode": "open-loading-court"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entrance",
+              "to": "sales-gallery",
+              "positions": 4,
+              "movementTicks": [
+                44,
+                44
+              ]
+            },
+            {
+              "from": "sales-gallery",
+              "to": "rear-hall",
+              "positions": 29,
+              "movementTicks": [
+                397,
+                397
+              ]
+            },
+            {
+              "from": "rear-hall",
+              "to": "wood-stock-or-quarry",
+              "positions": 20,
+              "movementTicks": [
+                272,
+                272
+              ]
+            },
+            {
+              "from": "rear-hall",
+              "to": "dressing-workshop",
+              "positions": 19,
+              "movementTicks": [
+                258,
+                258
+              ]
+            },
+            {
+              "from": "rear-hall",
+              "to": "open-loading-court",
+              "positions": 15,
+              "movementTicks": [
+                199,
+                199
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:27379:2:2",
+            "seed": 27379,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r3:carpenter:snow:small:4",
+            "sourceVersion": "543f3c64ed451b2743b75e001d4029558a6110e77f960b4ba846a82bcb969acc",
+            "origin": [
+              1854,
+              8,
+              1946
+            ],
+            "turns": 0
+          },
+          "contractSha256": "8f1c0f21df02c342b62fd67e99d7ea98df08a8503c3dd98b8c571ac1be6e7c88",
+          "placementSha256": "ba4f7b978db8e0781daa00e197616f5e6c46fa2e9d60a6feda8c042fce7f984c",
+          "mountedImageSha256": "b918a2b1e99e4f16c11a2239383dbe8a34ac7fc2191c35c605a27473db92cf94",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                1871,
+                10,
+                1981
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 1871,
+              "feet": 9,
+              "z": 1986
+            },
+            "approachRoadEnd": {
+              "x": 1871,
+              "feet": 9,
+              "z": 1986
+            },
+            "course": [
+              {
+                "x": 1871,
+                "feet": 9,
+                "z": 1986
+              },
+              {
+                "x": 1871.1,
+                "feet": 9,
+                "z": 1986
+              },
+              {
+                "x": 1871.1,
+                "feet": 9,
+                "z": 1985
+              },
+              {
+                "x": 1871.1,
+                "feet": 8,
+                "z": 1984
+              },
+              {
+                "x": 1871.1,
+                "feet": 8,
+                "z": 1983
+              },
+              {
+                "x": 1871.1,
+                "feet": 9,
+                "z": 1982
+              },
+              {
+                "x": 1871.1,
+                "feet": 10,
+                "z": 1981
+              },
+              {
+                "x": 1871,
+                "feet": 10,
+                "z": 1980
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 125,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "2cff9b2a3bb781dee13959a75901e16f31fa87743ec2d9c10c204f960b3e4da3"
+        },
+        "ownerReview": {
+          "queueRevision": 1622,
+          "snapshotSha256": "513a0e316a3cc755b54c2e40506706f4e977cc96c58fca73bc5b504a4832dae6",
+          "archiveSha256": "d8fa7a9ec116cf985f1b403bf9a1640eeec7104521aeae14d0ae640a00dd1b97",
+          "geometrySha256": "87b3400ddbd2d07faeb1563fbcde2e762a717e038e2144df14fc1cb10b0f803b",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "institutionRoad": {
+          "end": [
+            1867,
+            9,
+            1986
+          ],
+          "counts": {},
+          "course": [
+            [
+              1871,
+              9,
+              1986
+            ],
+            [
+              1870,
+              9,
+              1986
+            ],
+            [
+              1869,
+              9,
+              1986
+            ],
+            [
+              1868,
+              9,
+              1986
+            ],
+            [
+              1867,
+              9,
+              1986
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "2cff9b2a3bb781dee13959a75901e16f31fa87743ec2d9c10c204f960b3e4da3"
+      }
+    }
+  ],
+  "worldMilliseconds": 6062,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 17010
+}
