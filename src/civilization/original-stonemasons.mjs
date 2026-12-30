@@ -323,5 +323,7 @@ function carvingWorkplace(source) {
 export const stonemasons = Object.freeze([...originals.map(makeWorkplace), ...alternates.filter(r=>r!==priorInsetRow).map(carvingWorkplace)]);
 
 const historicalInsetMason=carvingWorkplace(priorInsetRow);
-export const stonemasonForPlot = plot => plot?.turns === 0 && stonemasons.find(row =>
+const previousStonemasonForPlot = plot => plot?.turns === 0 && stonemasons.find(row =>
   row.canonicalId === plot.canonicalId && row.sourceVersion === plot.sourceVersion) || plot?.turns===0&&plot.canonicalId===inset.canonicalId&&plot.sourceVersion===inset.previous&&historicalInsetMason;
+
+export const stonemasonForPlot=plot=>{if(plot?.turns===0&&plot.canonicalId==="r3a:stonemason:temperate:large:1"&&plot.sourceVersion==="d07c250a95fa40f0ea6476a8208573f873e5bd684c1628e6aa10c7b67bb3cfeb"){const prior=previousStonemasonForPlot({...plot,sourceVersion:"5fb8aab575d50bca20f7d1ea9e1e1c5dabc3ea8b502bf605c0a3301acf39ace1"});if(!prior||prior.placementContractSha256!=="bf453454c6ed60f34ec3ff6cad12d76662e30cc2b0eaae2bec83a175b7d25684")throw Error('Wrong exact temperate mason role predecessor');return Object.freeze({...prior,sourceVersion:plot.sourceVersion,placementContractSha256:"d86005e5d787d80daae9ddb421985f556fb9355bf993195ddef41945cb301928",sourceLineage:'stock-preserving-overhead-rail-successor',priorRoleCredit:false,priorPlacementCredit:false});}return previousStonemasonForPlot(plot);};

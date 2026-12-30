@@ -1,0 +1,223 @@
+{
+  "schema": "private.217-current-source-stock-structural-hold-proof.v1",
+  "authority": false,
+  "head": "1b601602b7de911234a424a58af26c091f8394db",
+  "revision": 1641,
+  "id": "r3:stonemason:mountain:large:4",
+  "source": "a2d226399d1ff67960e5e93b806eea38410ac457ee0c1af8514ab2eafcb5e093",
+  "contract": "d15e22cd9edff7ba5a81f70121b0b2b798e4eae231997bd4c2778902cf442b8c",
+  "producer": "r3a:stonemason:mountain:large:4",
+  "stock": {
+    "visible": {
+      "roof": 1601,
+      "rootedRoof": 0,
+      "fixtures": [
+        {
+          "at": [
+            4,
+            0,
+            17
+          ],
+          "rooted": true
+        },
+        {
+          "at": [
+            4,
+            1,
+            17
+          ],
+          "rooted": true
+        },
+        {
+          "at": [
+            45,
+            0,
+            16
+          ],
+          "rooted": true
+        },
+        {
+          "at": [
+            45,
+            1,
+            16
+          ],
+          "rooted": true
+        },
+        {
+          "at": [
+            4,
+            2,
+            17
+          ],
+          "rooted": true
+        },
+        {
+          "at": [
+            45,
+            2,
+            16
+          ],
+          "rooted": true
+        }
+      ],
+      "floor": {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "asset": "pack1:007"
+      },
+      "wall": {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "asset": "pack1:002"
+      },
+      "floorBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "wallBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "positiveContact": false
+    },
+    "collision": {
+      "roof": 1601,
+      "rootedRoof": 0,
+      "fixtures": [
+        {
+          "at": [
+            4,
+            0,
+            17
+          ],
+          "rooted": true
+        },
+        {
+          "at": [
+            4,
+            1,
+            17
+          ],
+          "rooted": true
+        },
+        {
+          "at": [
+            45,
+            0,
+            16
+          ],
+          "rooted": true
+        },
+        {
+          "at": [
+            45,
+            1,
+            16
+          ],
+          "rooted": true
+        },
+        {
+          "at": [
+            4,
+            2,
+            17
+          ],
+          "rooted": true
+        },
+        {
+          "at": [
+            45,
+            2,
+            16
+          ],
+          "rooted": true
+        }
+      ],
+      "floor": {
+        "at": [
+          2,
+          1,
+          2
+        ],
+        "asset": "pack1:007"
+      },
+      "wall": {
+        "at": [
+          2,
+          2,
+          2
+        ],
+        "asset": "pack1:002"
+      },
+      "floorBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "wallBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "positiveContact": false
+    }
+  },
+  "strictEntry": {
+    "id": "r3:stonemason:mountain:large:4",
+    "version": "a2d226399d1ff67960e5e93b806eea38410ac457ee0c1af8514ab2eafcb5e093",
+    "eligibility": "job-verified",
+    "evidence": {
+      "integrationCommit": "8f4f39d8e0ae05adfa76b73a96a5c1129aa25ada",
+      "sourceSeal": "a2d226399d1ff67960e5e93b806eea38410ac457ee0c1af8514ab2eafcb5e093",
+      "publishedUTC": "2026-12-26T23:53:15.976Z",
+      "jobReportSha256": "58034b7fdb55c676694e49d228ba6c73922a91a670bbe8440f56ac3781d9e254",
+      "nativePairSha256": "c90f974aaf6fdd91bedfc3e422a9113dc476fdd18e87d8d1d77e5c9fc28bd0bf",
+      "manifestSha256": "1b0a18b891e7882122193e217425bf165a18fb99bae091500b3c266684ccaeef",
+      "receiptPath": "docs/developer-checkpoints/evidence/2026-12-26/business-05-stonemasons/proofs/r3-stonemason-mountain-large-4/job-ready-receipt.json",
+      "ordinarySitesVerified": 1,
+      "catalogSitesRequired": 2,
+      "independentPixelCredit": false,
+      "workSource": "Business Lane05 prior actual exact Town stonemason one-site role, paid Stone Grit, normal Save/stopped-origin offline; current source and 57 tests verified."
+    },
+    "stage": "job-ready",
+    "next": "Historical genuine job proof; find fresh owner-clear placement before catalog dispatch.",
+    "placementHold": {
+      "reason": "Historical verified working role; current owner overlap requires distinct fresh placement.",
+      "basis": "Business Lane05 current exact owner review rev1104"
+    },
+    "lane": "held"
+  },
+  "operationalA": true,
+  "operationalB": false,
+  "historicalReceiptSha256": "9fc8f62ccd1964d6f969ddad4d790f94dee7e731c1e027e846a58cdf5e96a9c7",
+  "priorRoleCreditRetainedHistorical": true
+}

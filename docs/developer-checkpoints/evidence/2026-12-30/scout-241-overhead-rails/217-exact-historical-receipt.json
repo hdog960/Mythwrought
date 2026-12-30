@@ -1,0 +1,97 @@
+{
+  "schema": "mythwrought.business-pool05-stonemason.v1",
+  "id": "r3:stonemason:mountain:large:4",
+  "version": "a2d226399d1ff67960e5e93b806eea38410ac457ee0c1af8514ab2eafcb5e093",
+  "role": "stonemason",
+  "worker": "civ:surface-v1:1417612859:7:5:mountain-stonemason-large-4:stonemason",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:7:5",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Stonecross",
+    "origin": [
+      5852,
+      14,
+      4060
+    ],
+    "turns": 0,
+    "classification": "town"
+  },
+  "fixtures": [
+    {
+      "name": "nonoperative rough stone crate",
+      "position": [
+        4,
+        2,
+        17
+      ],
+      "assetRef": "pack4:057",
+      "active": false
+    },
+    {
+      "name": "unpowered measured-ashlar table",
+      "position": [
+        45,
+        2,
+        16
+      ],
+      "assetRef": "pack1:007",
+      "active": false
+    }
+  ],
+  "stock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:stonemason:mountain:large:4",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120,
+      "itemId": "artifice:material:stone-grit"
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80,
+      "itemId": "artifice:material:stone-grit"
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "reportSha256": "58034b7fdb55c676694e49d228ba6c73922a91a670bbe8440f56ac3781d9e254",
+  "nativePairSha256": "c90f974aaf6fdd91bedfc3e422a9113dc476fdd18e87d8d1d77e5c9fc28bd0bf",
+  "manifestSha256": "1b0a18b891e7882122193e217425bf165a18fb99bae091500b3c266684ccaeef",
+  "nativeReportSha256": "919b57cbd2762e5be18fa810a836baaa69ff1b1246c10a9afb0936501b2781f8",
+  "workdaySha256": "1d089f027d5810305cbaf313c1e82b756adae943fb83f80813b3b204d2ab4506",
+  "ledgerSha256": "303a6d7faf1462e97b9c33897f553752f41746997b809b59e18e7bb4fb8eb1d8",
+  "verificationSha256": "a7af7dd07d60d1433c21cc7fa51fd2f61336da07b89c95ddc8c7d7b1818410c2",
+  "runnerSha256": "3d4cb96466b0c2fa43dc2cdef8236d1ae1459c76b8c941d9f97517ced4278fec",
+  "separateOfflineProof": true,
+  "primaryReportSha256": "749f5e108a641ef7330b7fec08c309aa77125d05a270bff01bac1d3b0bbd693f",
+  "restoreRunnerSha256": "7ad3b09971d8dd8506d698b55f079e50ed63d207537e8d14e21e3fe1bf3f4164",
+  "primaryCustodyAccepted": false,
+  "reinstallationCustodyAccepted": true
+}
