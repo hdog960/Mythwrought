@@ -488,7 +488,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
       const { createTradeFixtureContract } = await load('tools/building-pool/fixture-placement-contracts.mjs');
       const stock = createPlacementContract(createTradeFixtureContract(blueprint, { sourceVersion, turns: 0, maxFoundationCells: 3000 }));
       const placement = await bankPlacement(blueprint, stock, createPlacementContract);
-      check(hash(placement) === source.placementSha256 && blueprint.voxels.length === transferOriginal.placements,
+      check(hash(placement) === source.placementSha256 && blueprint.voxels.length === transferOriginal.placements-(fittedRepair?.canonicalId==='r2:bank:enchanted-forest:small:02'?1:0),
         'incompatible-bank-contract');
       return { placement, readTransfer, report: { ...subject, category, biome, size, eligibleClasses, ordinaryClasses,
         sourcePath: original.sourcePath, sourceBlob: original.sourceBlob, contractSha256: hash(placement),

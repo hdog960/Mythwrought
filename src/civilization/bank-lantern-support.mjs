@@ -1,3 +1,4 @@
+import {practicalForgePin} from './practical-forge-bearing-pins.mjs';
 // One solid wood block beneath the suspended Pack 4 lantern in each pinned
 // original. Coordinates stay local. This table confers no bank eligibility.
 // The stock bank receiver authenticates the complete original before placement.
@@ -29,7 +30,7 @@ export const requiresBankLanternSupport = id => originals.has(id);
 
 export function bankLanternSupport(blueprint, plan) {
   const pin = originals.get(blueprint?.id);
-  if (!pin || plan?.canonicalId !== blueprint.id || pin[0] !== plan.sourceVersion ||
+  if (!pin || plan?.canonicalId !== blueprint.id || (pin[0] !== plan.sourceVersion && !(()=>{const p=practicalForgePin(blueprint.id);return blueprint.id==='r2:bank:enchanted-forest:small:02'&&p?.previous===pin[0]&&p.sourceVersion===plan.sourceVersion&&JSON.stringify(blueprint.localBearings)===JSON.stringify(p.profile)})()) ||
       plan.turns !== undefined && plan.turns !== 0 || blueprint.category !== 'bank' ||
       blueprint.id.split(':')[2] !== blueprint.biome || blueprint.id.split(':')[3] !== blueprint.size ||
       !Array.isArray(blueprint.voxels) || !Array.isArray(blueprint.openings)) return null;

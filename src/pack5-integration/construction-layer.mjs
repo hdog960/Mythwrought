@@ -29,6 +29,7 @@ const worldBox=(box,cell)=>box.map((v,i)=>v+cell[i%3]);
 const pack2PlankId=59;
 const fullCell=[0,0,0,1,1,1];
 const fullCollision=boxes=>boxes.some(box=>box.length===fullCell.length&&box.every((value,index)=>value===fullCell[index]));
+function seatedDescriptor(world,cell,record,descriptor){const kind=fitted.seat(world,cell,record.symbolicId);if(!kind)return descriptor;if(record.rotation!==0||record.anchor.some((v,i)=>v!==cell[i])||descriptor.parts.length!==1)throw Error('Wrong seated Pack5 fixture owner');const p=descriptor.parts[0];const adapt=(boxes)=>boxes.map((b,i)=>{const a=[...b];if(kind==='desk'){if(i===6){if(a[1]!==.838)throw Error('Changed desk tabletop');a[1]=.835;}if(i>=7&&i<=12){if(a[1]!==.858)throw Error('Changed desk grid');a[1]=.857;}}else if(i>=18){let n=0;if(a[0]===0&&a[3]===.019){a[3]=.09;n++}if(a[3]===1&&a[0]===.981){a[0]=.91;n++}if(a[2]===0&&a[5]===.019){a[5]=.09;n++}if(n!==1)throw Error('Changed kiln return geometry');}return a;});if(kind==='desk'&&(record.symbolicId!=='pack5:091'||record.variant!=='cartographers-oak-desk'||p.boxes.length!==19||p.collisionBoxes.length!==19)||kind==='brick'&&(record.symbolicId!=='pack5:080'||record.variant!=='hearth-running-bond'||p.boxes.length!==42||p.collisionBoxes.length!==1))throw Error('Wrong seated stock descriptor');const boxes=adapt(p.boxes),change=(a,i)=>({...a,box:boxes[i]});return {...descriptor,parts:[{...p,boxes,collisionBoxes:kind==='desk'?adapt(p.collisionBoxes):p.collisionBoxes}],art:kind==='desk'?descriptor.art.map(a=>({...a,details:a.details.map(change)})):descriptor.art.map(change)};}
 export const PACK5_FIRED_BRICK='pack5:080';
 function firedBrickBackingAt(fixture,cell){
   const record=fixture.cell(cell);
@@ -259,7 +260,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
         }
       }
       for(const {cell,record,parts} of graniteglowFixtureRows(world)) {const length=Math.hypot(...direction),unit=direction.map(v=>v/length);for(const part of parts){const t=hitBox(origin,unit,worldBox(part.box,cell));if(t!==null&&t<=maxDistance&&(!hit||t<hit.distance))hit={symbolicId:record.symbolicId,anchor:[...record.anchor],cell:[...cell],distance:t};}}
-      for(const cell of fitted.worldCells(world,'pack5:')){const record=fixture.cell(cell);if(!record)throw Error('Missing fitted Pack5 owner');const unit=direction.map(v=>v/Math.hypot(...direction));for(const p of fitted.worldParts(world,cell,record.symbolicId)??[]){const t=hitBox(origin,unit,worldBox(p.box,cell));if(t!==null&&t<=maxDistance&&(!hit||t<hit.distance))hit={symbolicId:record.symbolicId,anchor:[...record.anchor],cell:[...cell],distance:t};}}
+      for(const cell of fitted.worldCells(world,'pack5:')){const record=fixture.cell(cell);if(!record)throw Error('Missing fitted Pack5 owner');const unit=direction.map(v=>v/Math.hypot(...direction));for(const p of [...(fitted.worldParts(world,cell,record.symbolicId)??[]),...(fitted.seat(world,cell,record.symbolicId)?seatedDescriptor(world,cell,record,resolvePack5BuilderAsset(record.symbolicId,record.variant).descriptor).parts[0].boxes.map(box=>({box})):[])]){const t=hitBox(origin,unit,worldBox(p.box,cell));if(t!==null&&t<=maxDistance&&(!hit||t<hit.distance))hit={symbolicId:record.symbolicId,anchor:[...record.anchor],cell:[...cell],distance:t};}}
       if(!hit)return null;
       const obstruction=raycastLegacy(world,origin,direction,maxDistance);
       return obstruction&&obstruction.distance<=hit.distance+1e-8?null:hit;
@@ -282,7 +283,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
             if(!record)continue;
             const asset=resolvePack5BuilderAsset(record.symbolicId,record.variant);
             if(graniteglowFixtureParts(world,cell,record).some(p=>overlap(worldBox(p.box,cell),box))||(fitted.worldParts(world,cell,record.symbolicId)??[]).some(p=>overlap(worldBox(p.box,cell),box)))return true;
-            for(const part of orientedParts(asset.descriptor,record.rotation)){
+            for(const part of orientedParts(seatedDescriptor(world,cell,record,asset.descriptor),record.rotation)){
               const at=offset(record.anchor,part.cell);
               if(at[0]!==x||at[1]!==y||at[2]!==z)continue;
               if(part.collisionBoxes.some(b=>overlap(worldBox(b,cell),box)))return true;
@@ -293,7 +294,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     /** Collision against Pack 5 partial shapes AND legacy solid cubes. */
     collides(box){
       checkBox(box);
-      if(fixture.collides(box)||graniteglowFixtureRows(world).some(r=>r.parts.some(p=>overlap(worldBox(p.box,r.cell),box)))||fitted.worldCells(world,'pack5:').some(cell=>{const r=fixture.cell(cell);if(!r)throw Error('Missing fitted Pack5 owner');return (fitted.worldParts(world,cell,r.symbolicId)??[]).some(p=>overlap(worldBox(p.box,cell),box));}))return true;
+      if(fixture.collides(box)||fitted.worldCells(world,'pack5:').some(c=>{const r=fixture.cell(c);return r&&fitted.seat(world,c,r.symbolicId)==='desk'&&seatedDescriptor(world,c,r,resolvePack5BuilderAsset(r.symbolicId,r.variant).descriptor).parts[0].collisionBoxes.some(b=>overlap(worldBox(b,c),box));})||graniteglowFixtureRows(world).some(r=>r.parts.some(p=>overlap(worldBox(p.box,r.cell),box)))||fitted.worldCells(world,'pack5:').some(cell=>{const r=fixture.cell(cell);if(!r)throw Error('Missing fitted Pack5 owner');return (fitted.worldParts(world,cell,r.symbolicId)??[]).some(p=>overlap(worldBox(p.box,cell),box));}))return true;
       if(box.some((v,i)=>i<3&&box[i+3]-v>8))
         throw Error('Collision probe exceeds 8-voxel budget');
       const eps=1e-6;
@@ -310,7 +311,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
       const {descriptor,mesh}=resolvePack5BuilderAsset(record.symbolicId,record.variant);
       const extra=graniteglowFixtureParts(world,record.anchor,record);
       const scoped=extra.length?{...descriptor,parts:descriptor.parts.map(p=>({...p,boxes:[...p.boxes,...extra.map(x=>x.box)],collisionBoxes:[...p.collisionBoxes,...extra.map(x=>x.box)]})),art:descriptor.art.map(a=>({...a,details:[...a.details,...extra]}))}:descriptor;
-      const result=mesh(scoped,{rotation:record.rotation});
+      const result=mesh(seatedDescriptor(world,record.anchor,record,scoped),{rotation:record.rotation});
       if(!result||result.vertexCount<1||result.vertexCount>6144||
          !result.positions||!result.indices||!result.colors||
          result.positions.length!==result.vertexCount*3 ||

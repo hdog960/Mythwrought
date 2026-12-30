@@ -1,3 +1,4 @@
+import {practicalForgePin} from './practical-forge-bearing-pins.mjs';
 import { bankLanternSupport } from './bank-lantern-support.mjs';
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 
@@ -73,8 +74,11 @@ const fable = freeze({
     ],
   },
 });
+const fittedFablePin=practicalForgePin(fable.canonicalId);
+const fittedFable=fittedFablePin&&fittedFablePin.previous===fable.sourceVersion&&fittedFablePin.oldContract===fable.placementSha256?freeze({...fable,sourceVersion:fittedFablePin.sourceVersion,placementSha256:fittedFablePin.placementContractSha256,originalPlacementSha256:fittedFablePin.stockRawNextContract,priorRoleCredit:false,priorPlacementCredit:false}):null;
+const isFable=row=>row===fable||Boolean(fittedFable&&row===fittedFable);
 export const bankClerkSources = Object.freeze([
-  fable,
+  fable,...(fittedFable?[fittedFable]:[]),
   courtyard('mountain', '01', 'small',
     '47baba4d5d7cbd5440a260c81f69508ec6122adddc29225c7e5c065f1d747483', '24791ff3bac3c56fb9346a0dc11016677a5c31cd954ec9ebb182151adeb251c5',
     [18, 13, 18], 9, 2, 702,
@@ -178,7 +182,7 @@ export function bankHillSource(plot) {
   return (row?.paths && row) || expandedLedgerBank(plot) || (['EN29', 'EN31', 'A29', 'C39'].includes(row?.audit) ? row : null);
 }
 export function fableApproach(contract) {
-  return bankSource(contract) === fable && same(contract.entrances, fable.entrances) &&
+  return isFable(bankSource(contract)) && same(contract.entrances, fable.entrances) &&
     same(contract.dimensions, fable.contractDimensions) && same(contract.orientations, [0]) && contract.setbacks === 1;
 }
 export function eldercoinApproach(contract) {
@@ -222,7 +226,7 @@ function arcadeEntrances(blueprint) {
 // Only the two exact pinned sources below may correct those normals.
 export async function bankPlacement(blueprint, stock, createPlacementContract) {
   const row = bankSource(stock);
-  if (row !== eldercoin && row !== fable) return stock;
+  if (row !== eldercoin && !isFable(row)) return stock;
   const title = row === eldercoin ? 'Eldercoin' : 'Fablegrove';
   const raw = JSON.stringify(blueprint), old = JSON.stringify(stock);
   const digest = async value => {
@@ -306,12 +310,12 @@ export function auditedBankFixtures(blueprint, row) {
 }
 export function bankDoorLeaves(blueprint, row) {
   if (row === eldercoin && !southPair(blueprint)) return null;
-  if (row === fable && !arcadeEntrances(blueprint)) return null;
+  if (isFable(row) && !arcadeEntrances(blueprint)) return null;
   const doors = blueprint.openings.filter(o => o.doorSymbol === 'pack2:020')
     .map((o, i) => ({ at: [o.x, o.y, o.z], external: o.type === 'entrance',
       facing: row === eldercoin ? ['north', 'south'][i] :
         o.intendedFacing ?? ((row.audit || row.paths) && o.type === 'entrance' ? 'north' : null) }));
-  if (row === fable && (doors.length !== 2 || doors.some(d => !d.external || d.facing !== 'north'))) return null;
+  if (isFable(row) && (doors.length !== 2 || doors.some(d => !d.external || d.facing !== 'north'))) return null;
   if (row.paths) return doors;
   const front = doors.filter(d => d.external).map(({ at, facing }) => ({
     at, facing: row === eldercoin ? 'south' : facing, road: true,
@@ -335,7 +339,7 @@ export async function prepareBankDoors(blueprint, plan) {
   if (row.paths) {
     const lanes = blueprint.openings.filter(o => o.type === 'entrance');
     if (!bankLanternSupport(blueprint, plan) || !bankVault(blueprint, row) ||
-        (row !== fable && !same(lanes.map(o => ({ at: [o.x, o.y, o.z], facing: 'north', road: true })), row.entrances)) ||
+        (!isFable(row) && !same(lanes.map(o => ({ at: [o.x, o.y, o.z], facing: 'north', road: true })), row.entrances)) ||
         lanes.some(o => o.doorSymbol && o.doorSymbol !== 'pack2:020') || !front.length ||
         front.length !== doors.length || !same(front, row.entrances.slice(0, doors.length))) return false;
   }
@@ -372,7 +376,7 @@ export function bankVault(blueprint, row) {
   if (orientation < 0) return null;
   const shape = resolveManualFivePackAsset(gate.doorSymbol, { orientation, variant: gate.physicalVariant });
   const footprint = shape.occupiedOffsets.map(([x,y,z]) => [gate.x + x, gate.y + y, gate.z + z]);
-  if (row === fable && (orientation !== 1 || !same(footprint, [[33, 2, 27], [33, 2, 28]]))) return null;
+  if (isFable(row) && (orientation !== 1 || !same(footprint, [[33, 2, 27], [33, 2, 28]]))) return null;
   if (footprint.length !== 2 || !footprint.every(([x,y,z], i) =>
       blueprint.openings.some(o => o.x === x && o.y === y && o.z === z && o.clearHeightCells === 3 &&
         o.role === (i ? 'vault-wide-secondary' : 'vault-threshold')) &&
