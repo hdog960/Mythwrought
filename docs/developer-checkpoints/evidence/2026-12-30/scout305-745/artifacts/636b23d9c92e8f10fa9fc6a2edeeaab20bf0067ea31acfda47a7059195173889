@@ -1,0 +1,88 @@
+{
+  "schema": "mythwrought.material-workshop-supplemented-one-site.v1",
+  "id": "r3a:carpenter:enchanted-forest:medium:1",
+  "version": "40ff724a5636f1b6aa5d192776634124adaa96172b64c1c300c9246341e90397",
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:167826651:-2:-5:r3a-carpenter-enchanted-forest-medium-1:carpenter",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+    "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "750193b52cf8e35cd3cd3926426e4a72ae97cf66a7efcef58d74be1b0c9176f3",
+  "scope": {
+    "site": "civ:surface-v1:167826651:-2:-5",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -1171,
+    9,
+    -3464
+  ],
+  "settlement": "Moonacre",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        5
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -1165,
+        11,
+        -3459
+      ]
+    },
+    {
+      "at": [
+        20,
+        2,
+        19
+      ],
+      "asset": "pack1:010",
+      "orientation": 0,
+      "numericId": 18,
+      "variant": "lower",
+      "point": [
+        -1151,
+        11,
+        -3445
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:carpenter:enchanted-forest:medium:1",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1,
+      "recipeId": "artifice:recipe:splitwood-slat",
+      "consumed": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "2122f2290e65290048c5b99a47c458b251f8a5fd40acc863ba4c7d3c25acfe04",
+  "coldSupplementSha256": "fc03e11a09c64b87a21eabff77c6432bd52a4146179d7b3b807b4e4e1442ee1b",
+  "nativeSha256": "d4f0c549035cbe0af024dceb043e09dd0c86dafb60e924ca82e3a1790621ed58",
+  "nativePairSha256": "ba893a86b53d50de883c84ba4c684c2f633799220d80b38ea02ff396e819e0bc",
+  "manifestSha256": "f63caa4cb8b1471e47ec4a307b1a664c46aafbd569898ab4e4d19c254a77c533",
+  "originalRoleRunHeld": true,
+  "roleReplay": false,
+  "paidReplay": false,
+  "saveReplay": false
+}

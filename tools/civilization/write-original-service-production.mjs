@@ -30,6 +30,7 @@ const winterbrookHoarhollowId='r3a:mining-workshop:snow:small:2',approvedWinterb
 const reviewedMountainCarpenterId='r3a:carpenter:mountain:small:1',approvedMountainCarpenterRows=new WeakSet();
 const reviewedScout302Id='r3a:carpenter:desert:small:1',approvedScout302Rows=new WeakSet();
 const reviewedScout303Id='r3a:carpenter:desert:small:2',approvedScout303Rows=new WeakSet();
+const reviewedScout305Id='r3a:carpenter:enchanted-forest:medium:1',approvedScout305Rows=new WeakSet();
 const reviewedTemperateCarpenter2Id='r3:carpenter:temperate:small:2',approvedTemperateCarpenter2Rows=new WeakSet();
 const reviewedForestCarpenterId='r3a:carpenter:enchanted-forest:small:1',approvedForestCarpenterRows=new WeakSet();
 const reviewedTemperateStonemasonId='r3a:stonemason:temperate:small:1',approvedTemperateStonemasonRows=new WeakSet();
@@ -178,6 +179,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedScout302Rows.has(entry),'Scout302 needs exact two-world typed actual current-role and warm/cold exterior proof');
   for(const entry of entries)if(entry.canonicalId===reviewedScout303Id&&entry.sourceVersion==='af1efa89eb42561ddd217356e8c938e79692f94349e9db6d60e47c25126aa7dd'&&!candidateOnly)
     assert.ok(approvedScout303Rows.has(entry),'Scout303 needs exact two-world typed actual current-role and warm/cold exterior proof');
+  for(const entry of entries)if(entry.canonicalId===reviewedScout305Id&&entry.sourceVersion==='40ff724a5636f1b6aa5d192776634124adaa96172b64c1c300c9246341e90397'&&!candidateOnly)
+    assert.ok(approvedScout305Rows.has(entry),'Scout305 needs exact two-world typed actual current-role and warm/cold exterior proof');
   for(const entry of entries)if(entry.canonicalId===reviewedMountainCarpenterId&&entry.sourceVersion==='5c5d374b848849b78ff21c112bbd739ebfd949df57b93131e45d4465da9c383d'&&!candidateOnly)
     assert.ok(approvedMountainCarpenterRows.has(entry),'Mountain carpenter needs exact two-site actual typed role and both warm/cold visual review');
   for(const entry of entries)if(entry.canonicalId===reviewedTemperateCarpenter2Id&&entry.sourceVersion==='4bffebab6a655fbd537f8d1de0180a2b48f4d7398be17df448fc2ccf48b20e88'&&!candidateOnly)
@@ -698,6 +701,11 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(!result.alphaSingleSitePolicySha256&&sites.length===2&&!materialCohortSites.length);
       const {verifyReviewedScout303}=await import('./reviewed-scout303-direct.mjs');
       const pins=await verifyReviewedScout303({entry,sites,artifacts:review.reviewedScout303Artifacts,readArtifact:review.readStaffedArtifact});recordRole(row,pins);approvedScout303Rows.add(row);row.functional='sha256:'+sites[0].evidence.gameplay.artifactSha256+'#'+entry.canonicalId;
+    }
+    if(entry.canonicalId===reviewedScout305Id&&entry.sourceVersion==='40ff724a5636f1b6aa5d192776634124adaa96172b64c1c300c9246341e90397'){
+      assert(!result.alphaSingleSitePolicySha256&&sites.length===2&&!materialCohortSites.length);
+      const {verifyReviewedScout305}=await import('./reviewed-scout305-direct.mjs');
+      const pins=await verifyReviewedScout305({entry,sites,artifacts:review.reviewedScout305Artifacts,readArtifact:review.readStaffedArtifact});recordRole(row,pins);approvedScout305Rows.add(row);row.functional='sha256:'+sites[0].evidence.gameplay.artifactSha256+'#'+entry.canonicalId;
     }
     if(entry.canonicalId===reviewedMountainCarpenterId&&entry.sourceVersion==='5c5d374b848849b78ff21c112bbd739ebfd949df57b93131e45d4465da9c383d'){
       assert(!result.alphaSingleSitePolicySha256&&sites.length===2&&!materialCohortSites.length);
