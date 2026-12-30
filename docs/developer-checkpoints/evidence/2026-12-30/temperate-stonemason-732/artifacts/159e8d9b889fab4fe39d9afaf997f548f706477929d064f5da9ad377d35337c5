@@ -1,0 +1,80 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:stonemason:temperate:small:1",
+  "version": "343dca485c8474f251668ca7fdf676f8522c7538f0472073fb5807483ea29598",
+  "role": "stonemason",
+  "workerId": "civ:surface-v1:27379:1:4:temperate-stonemason-small-1:stonemason",
+  "source": {
+    "path": "docs/developer-checkpoints/evidence/2026-12-29/scout-six-workshops-frostwake/244/repaired-source.json"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "76d8747535a133d1373c9e8d3832d2b9ba2ff929bf125c594973aa1de1e09a86",
+  "scope": {
+    "site": "civ:surface-v1:27379:1:4",
+    "seed": 27379,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    1160,
+    7,
+    3469
+  ],
+  "settlement": "Meadowbridge",
+  "fixtures": [
+    {
+      "at": [
+        3,
+        2,
+        7
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        1163,
+        9,
+        3476
+      ]
+    },
+    {
+      "at": [
+        17,
+        2,
+        12
+      ],
+      "numericId": 18,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        1177,
+        9,
+        3481
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:temperate:small:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "57ad5e140a47991440d4e6c0713f1fb917ec9175389053fd8d94db2f50925992",
+  "nativeSha256": "e978f3acc492f0df4dfa1b6cb276d51538c637cd262ad368066e2a7d39321c8b",
+  "nativePairSha256": "37383d1fa73b114cc46baabacc5144e6ea8fb68813214dacec3e91ba3b90e9d5",
+  "manifestSha256": "e059a9f068cf5fc073eeaa905028f3a7ac833b5634b2b5c3f54da1d2ff3ca603"
+}

@@ -67,7 +67,7 @@ export function verifyMaterialWorkshopPinned(read,baseManifestBytes,readSourceFi
   assert.deepEqual([witness.route, r.fixtures, witness.fixtures], [
     { route: row.route.map(p => at(p, .5)), publicCell: customer }, fixtures, fixtures]);
   for (const fixture of fixtures) assert.ok(blueprint.modules.some(m => m.cells.some(c =>
-    fixture.numericId===15 && fixture.orientation===0 && fixture.variant==='lower' && c[3] === 'pack1:007' && c[4]?.orientation==='north' && c.slice(0, 3).join() === fixture.at.join())));
+    fixture.orientation===0 && fixture.variant==='lower' && ((canonicalId==='r3a:stonemason:snow:small:1'&&sourceVersion==='86cab3de4becfb1fedab41d0fcb37c8603ddfe82ad19f8df205f664135420fe6'&&fixture.numericId===15&&c[3]==='pack1:007'&&c[4]?.orientation==='north')||(canonicalId==='r3a:stonemason:temperate:small:1'&&sourceVersion==='343dca485c8474f251668ca7fdf676f8522c7538f0472073fb5807483ea29598'&&((fixture.at.join()==='3,2,7'&&fixture.numericId===15&&c[3]==='pack1:007')||(fixture.at.join()==='17,2,12'&&fixture.numericId===18&&c[3]==='pack1:010'))&&c.length===4)) && c.slice(0, 3).join() === fixture.at.join())));
   const id = scope.site + ':' + row.key + ':' + occupation;
   assert.deepEqual([r.workerId, receipt.workerId, witness.workerId, witness.role, receipt.scope, receipt.origin,
     receipt.fixtures, receipt.settlement, witness.name, receipt.placementContractSha256, witness.placementContractSha256],

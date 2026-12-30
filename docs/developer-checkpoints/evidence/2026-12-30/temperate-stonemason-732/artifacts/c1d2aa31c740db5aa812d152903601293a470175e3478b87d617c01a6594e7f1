@@ -1,0 +1,582 @@
+{
+  "schema": "mythwrought.shop-warm-exterior-candidate.v1",
+  "scope": {
+    "site": "civ:surface-v1:27194:-1:0",
+    "seed": 27194,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:stonemason:temperate:small:1",
+    "sourceVersion": "343dca485c8474f251668ca7fdf676f8522c7538f0472073fb5807483ea29598",
+    "origin": [
+      -447,
+      11,
+      312
+    ],
+    "turns": 0
+  },
+  "sourceVersion": "343dca485c8474f251668ca7fdf676f8522c7538f0472073fb5807483ea29598",
+  "sourcePayloadSha256": "343dca485c8474f251668ca7fdf676f8522c7538f0472073fb5807483ea29598",
+  "manifestSha256": "e059a9f068cf5fc073eeaa905028f3a7ac833b5634b2b5c3f54da1d2ff3ca603",
+  "pairSha256": "30d021131744ad66b027f72ea8e868a38bb3fa7f2ecd8c283d76edbd7889e548",
+  "nativeReportSha256": "ca615603cd08aa70758d43005d985d55601111c43e952141a7ebec92e2c42aa7",
+  "installed": true,
+  "verified": false,
+  "jobReady": false,
+  "admitted": false,
+  "candidateOnly": true,
+  "visualOnly": true,
+  "engine": {
+    "seed": 27194,
+    "generator": "mythwrought-world-ascension-v120",
+    "saveLease": true,
+    "online": true
+  },
+  "offlineRecoveryVerified": false,
+  "workdayReplayed": false,
+  "saveInvoked": false,
+  "tradeInvoked": false,
+  "visualUnion": {
+    "ok": true,
+    "reason": "all-source-owners-reviewed",
+    "owners": [
+      "-27,19",
+      "-27,20",
+      "-28,19",
+      "-28,20",
+      "sky:-28,19,0",
+      "sky:-28,20,0"
+    ],
+    "covered": [
+      "-27,19",
+      "-27,20",
+      "-28,19",
+      "-28,20",
+      "sky:-28,19,0",
+      "sky:-28,20,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "complementary@-460,9,330",
+        "seat": [
+          -460,
+          9,
+          330
+        ],
+        "target": [
+          -436,
+          16,
+          324
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-27,19",
+          "-27,20",
+          "-28,19",
+          "-28,20",
+          "sky:-28,19,0",
+          "sky:-28,20,0"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 153
+      },
+      {
+        "label": "complementary@-430,10,347",
+        "seat": [
+          -430,
+          10,
+          347
+        ],
+        "target": [
+          -436,
+          13,
+          324
+        ],
+        "reason": "view-ready",
+        "expected": [
+          "-27,19",
+          "-27,20",
+          "-28,19",
+          "-28,20",
+          "sky:-28,19,0",
+          "sky:-28,20,0"
+        ],
+        "ineligible": [],
+        "offscreen": [],
+        "frame": 185
+      }
+    ],
+    "captured": [
+      {
+        "label": "complementary@-460,9,330",
+        "seat": [
+          -460,
+          9,
+          330
+        ],
+        "target": [
+          -436,
+          16,
+          324
+        ],
+        "priorFrame": 0,
+        "frame": {
+          "frame": 153,
+          "camera": {
+            "eye": [
+              -459.5,
+              10.550996249999999,
+              330.5
+            ],
+            "forward": [
+              0.940608475618745,
+              0.21810123876290752,
+              -0.2601683017668869
+            ],
+            "right": [
+              0.2665860545383951,
+              0,
+              0.9638111202541979
+            ],
+            "up": [
+              -0.21020839926090618,
+              0.9759261496906849,
+              0.05814274873174
+            ],
+            "aspect": 1.2986577181208054,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": -459.5,
+            "z": 330.5,
+            "feet": 9.000996249999998,
+            "onGround": true,
+            "creative": false,
+            "seed": 27194
+          },
+          "yaw": 1.8406454827333658,
+          "pitch": 0.21986844680242515,
+          "wanted": [
+            "-29,20",
+            "-29,19",
+            "-30,20",
+            "-28,20",
+            "-29,21",
+            "-30,19",
+            "-28,19",
+            "-30,21",
+            "-28,21",
+            "sky:-28,20,0",
+            "sky:-28,19,0",
+            "-29,18",
+            "-31,20",
+            "-27,20",
+            "-29,22",
+            "-30,18",
+            "-28,18",
+            "-31,19",
+            "-27,19",
+            "-31,21",
+            "-27,21",
+            "-30,22",
+            "-28,22",
+            "-31,18",
+            "-27,18"
+          ],
+          "resident": [
+            "-27,20",
+            "-27,19",
+            "-28,20",
+            "-27,21",
+            "-28,19",
+            "-28,21",
+            "-27,18",
+            "-29,20",
+            "-28,18",
+            "-29,19",
+            "-29,21",
+            "-28,22",
+            "-29,18",
+            "sky:-28,20,0",
+            "sky:-28,19,0",
+            "-30,20",
+            "-30,19",
+            "-30,21",
+            "-31,20",
+            "-29,22",
+            "-30,18",
+            "-31,19",
+            "-31,21",
+            "-30,22"
+          ],
+          "pending": [
+            "-31,18"
+          ],
+          "drawn": [
+            "-27,20",
+            "-27,19",
+            "-28,20",
+            "-27,21",
+            "-28,19",
+            "-28,21",
+            "-27,18",
+            "-29,20",
+            "-28,18",
+            "-29,19",
+            "-29,21",
+            "sky:-28,20,0",
+            "sky:-28,19,0",
+            "-30,20"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": {
+            "policy": "stock-height-surface-pairs-v1",
+            "baseOwners": [
+              "-29,20",
+              "-29,19",
+              "-30,20",
+              "-28,20",
+              "-29,21",
+              "-30,19",
+              "-28,19",
+              "-30,21",
+              "-28,21",
+              "sky:-28,20,0",
+              "sky:-28,19,0",
+              "-29,18",
+              "-31,20",
+              "-27,20",
+              "-29,22",
+              "-30,18",
+              "-28,18",
+              "-31,19",
+              "-27,19",
+              "-31,21",
+              "-27,21",
+              "-30,22",
+              "-28,22",
+              "-31,18",
+              "-27,18"
+            ],
+            "pairedExtras": [],
+            "selected": [
+              "-29,20",
+              "-29,19",
+              "-30,20",
+              "-28,20",
+              "-29,21",
+              "-30,19",
+              "-28,19",
+              "-30,21",
+              "-28,21",
+              "sky:-28,20,0",
+              "sky:-28,19,0",
+              "-29,18",
+              "-31,20",
+              "-27,20",
+              "-29,22",
+              "-30,18",
+              "-28,18",
+              "-31,19",
+              "-27,19",
+              "-31,21",
+              "-27,21",
+              "-30,22",
+              "-28,22",
+              "-31,18",
+              "-27,18"
+            ]
+          },
+          "pack5Drawn": [],
+          "pack5Renderer": {
+            "brickInstancedAnchors": 0,
+            "brickInstancedDrawn": false,
+            "brickInstancedBytes": 0
+          },
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "-27,19",
+            "-27,20",
+            "-28,19",
+            "-28,20",
+            "sky:-28,19,0",
+            "sky:-28,20,0"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 2.220446049250313e-16,
+            "pitch": 2.7755575615628914e-17
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 153
+        },
+        "faults": [],
+        "imageName": "source-exterior-0.png",
+        "imageSha256": "ee92588c4bbd06eac4843fd92aced4bf5029158ded7fb6eea414729b16a4224e",
+        "ready": true
+      },
+      {
+        "label": "complementary@-430,10,347",
+        "seat": [
+          -430,
+          10,
+          347
+        ],
+        "target": [
+          -436,
+          13,
+          324
+        ],
+        "priorFrame": 0,
+        "frame": {
+          "frame": 185,
+          "camera": {
+            "eye": [
+              -429.5,
+              11.549990052316286,
+              347.5
+            ],
+            "forward": [
+              -0.2661158926266994,
+              0.059364721776222394,
+              -0.9621113041119135
+            ],
+            "right": [
+              0.9638111202541979,
+              0,
+              -0.26658605453839507
+            ],
+            "up": [
+              0.015825806957092674,
+              0.9982363596906455,
+              0.05721637899871968
+            ],
+            "aspect": 1.2986577181208054,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": -429.5,
+            "z": 347.5,
+            "feet": 9.999990052316285,
+            "onGround": true,
+            "creative": false,
+            "seed": 27194
+          },
+          "yaw": -2.871743497651324,
+          "pitch": 0.05939964575355751,
+          "wanted": [
+            "-27,21",
+            "-27,20",
+            "-28,21",
+            "-26,21",
+            "-27,22",
+            "-28,20",
+            "-26,20",
+            "-28,22",
+            "-26,22",
+            "sky:-28,20,0",
+            "sky:-28,19,0",
+            "-27,19",
+            "-29,21",
+            "-25,21",
+            "-27,23",
+            "-28,19",
+            "-26,19",
+            "-29,20",
+            "-25,20",
+            "-29,22",
+            "-25,22",
+            "-28,23",
+            "-26,23",
+            "-29,19",
+            "-25,19"
+          ],
+          "resident": [
+            "-27,20",
+            "-27,19",
+            "-28,20",
+            "-27,21",
+            "-28,19",
+            "-28,21",
+            "-29,20",
+            "-29,19",
+            "-29,21",
+            "-28,22",
+            "sky:-28,20,0",
+            "sky:-28,19,0",
+            "-29,22",
+            "-26,21",
+            "-27,22",
+            "-26,20",
+            "-26,22",
+            "-25,21",
+            "-27,23",
+            "-26,19"
+          ],
+          "pending": [
+            "-25,20",
+            "-25,22",
+            "-28,23",
+            "-26,23",
+            "-25,19"
+          ],
+          "drawn": [
+            "-27,20",
+            "-27,19",
+            "-28,20",
+            "-27,21",
+            "-28,19",
+            "-28,21",
+            "-29,20",
+            "-29,19",
+            "-29,21",
+            "sky:-28,20,0",
+            "sky:-28,19,0",
+            "-27,22",
+            "-26,20",
+            "-26,19"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": {
+            "policy": "stock-height-surface-pairs-v1",
+            "baseOwners": [
+              "-27,21",
+              "-27,20",
+              "-28,21",
+              "-26,21",
+              "-27,22",
+              "-28,20",
+              "-26,20",
+              "-28,22",
+              "-26,22",
+              "sky:-28,20,0",
+              "sky:-28,19,0",
+              "-27,19",
+              "-29,21",
+              "-25,21",
+              "-27,23",
+              "-28,19",
+              "-26,19",
+              "-29,20",
+              "-25,20",
+              "-29,22",
+              "-25,22",
+              "-28,23",
+              "-26,23",
+              "-29,19",
+              "-25,19"
+            ],
+            "pairedExtras": [],
+            "selected": [
+              "-27,21",
+              "-27,20",
+              "-28,21",
+              "-26,21",
+              "-27,22",
+              "-28,20",
+              "-26,20",
+              "-28,22",
+              "-26,22",
+              "sky:-28,20,0",
+              "sky:-28,19,0",
+              "-27,19",
+              "-29,21",
+              "-25,21",
+              "-27,23",
+              "-28,19",
+              "-26,19",
+              "-29,20",
+              "-25,20",
+              "-29,22",
+              "-25,22",
+              "-28,23",
+              "-26,23",
+              "-29,19",
+              "-25,19"
+            ]
+          },
+          "pack5Drawn": [],
+          "pack5Renderer": {
+            "brickInstancedAnchors": 0,
+            "brickInstancedDrawn": false,
+            "brickInstancedBytes": 0
+          },
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "witness": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "-27,19",
+            "-27,20",
+            "-28,19",
+            "-28,20",
+            "sky:-28,19,0",
+            "sky:-28,20,0"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 2.7755575615628914e-17
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 185
+        },
+        "faults": [],
+        "imageName": "source-exterior-1.png",
+        "imageSha256": "c4597fe3d202a4a53111dc2f9ccc12d9819b556b807a257a5050ed7d851cc679",
+        "ready": true
+      }
+    ]
+  },
+  "imageReviewPending": true,
+  "wallSeconds": 3.74
+}

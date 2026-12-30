@@ -1,0 +1,94 @@
+{
+  "schema": "mythwrought.business-pool05-stonemason.v1",
+  "id": "r3a:stonemason:temperate:small:1",
+  "version": "af887d573420dae09944e5043553db1303f4c772699e5b7360c88c5ebdd0f671",
+  "role": "stonemason",
+  "worker": "civ:surface-v1:2131249359:-1:4:temperate-stonemason-small-1:stonemason",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-1:4",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Cloverway",
+    "origin": [
+      -300,
+      8,
+      3436
+    ],
+    "turns": 0,
+    "classification": "town"
+  },
+  "fixtures": [
+    {
+      "name": "non-operating carving table",
+      "position": [
+        3,
+        2,
+        7
+      ],
+      "assetRef": "pack1:007",
+      "unresolvedDependency": "Tool interaction and slab orientation pending",
+      "active": false
+    },
+    {
+      "name": "unfinished stone column",
+      "position": [
+        17,
+        2,
+        12
+      ],
+      "assetRef": "pack1:010",
+      "unresolvedDependency": "Physical collision and load support require approval",
+      "active": false
+    }
+  ],
+  "stock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:temperate:small:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120,
+      "itemId": "artifice:material:stone-grit"
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80,
+      "itemId": "artifice:material:stone-grit"
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "reportSha256": "476f1e4ce8805ab609a418a148e6e7b1b118cb8fdaacc7c262584076e0ea6305",
+  "nativePairSha256": "497b68e6bd92b29d003511a453fba108dfd539e5161c7c48c6b0c23ec5efa7d5",
+  "manifestSha256": "49d0d35be50ce65ad61f1e41e26ac9a4a865d51fbcada5070e145cd9734da2f5",
+  "nativeReportSha256": "808cd1ce3f33145b582d2923abf8868a14f9a73d52bcae246063406d2c4f4554",
+  "workdaySha256": "1077971c5b60c6350bccfa30889a03cf1aeee8b9beb5e356628b4a3a7216ad95",
+  "ledgerSha256": "61ebb5bd238d152254297e1366879afbbe38df62a7b22c298077aad3b126b4f5",
+  "verificationSha256": "d867e419d1d6d17d1bd041a0d96afd6747f3ed1ab3f7f3b09c732052195ef841",
+  "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc"
+}

@@ -1,0 +1,250 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1540,
+    "snapshotSha256": "bc076b0c1dc898a6f2ecaeaed690c22213651cc758e6f196ee15126a4042c8a6",
+    "archiveSha256": "dc3b0257a2fdf063cff8226e96e0271d06f453bff75a21b8e99816f3dfd647c9"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27379,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27379:1:4",
+    "classification": "town",
+    "biome": "temperate",
+    "center": [
+      1190,
+      3,
+      3487
+    ],
+    "radius": 30,
+    "minY": 2,
+    "maxY": 9,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      1,
+      3
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 32,
+  "terrainCenter": [
+    1185,
+    3470
+  ],
+  "townModuleProbe": true,
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3a:stonemason:temperate:small:1",
+      "sourceVersion": "343dca485c8474f251668ca7fdf676f8522c7538f0472073fb5807483ea29598",
+      "role": "craft",
+      "state": "native-placement",
+      "centers": 1,
+      "attempts": 5,
+      "indexedRefusals": 1,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3,
+        "plot-surface": 1
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            1161,
+            7,
+            3469
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Indexed upper terrain exceeds the staging budget",
+          "sectionKey": "73,217",
+          "stack": "Error: Indexed upper terrain exceeds the staging budget\n    at Object.validateUpperFurnishings (file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/src/civilization/settlement-materializer.mjs:440:23)\n    at place (file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/src/civilization/settlement-materializer.mjs:853:12)\n    at saveNative (file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/src/civilization/settlement-materializer.mjs:867:5)\n    at stage (file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/src/civilization/settlement-materializer.mjs:901:22)\n    at Object.stageForWorld (file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/src/civilization/settlement-materializer.mjs:1046:12)\n    at file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/tools/civilization/audit-original-city-service-terrain-exact-temperate-stonemason-DOT.mjs:1694:34",
+          "renderBudget": {
+            "phase": "indexed-staging",
+            "bytes": 2826636,
+            "cap": 2097152,
+            "subphase": "roof-instance-staging"
+          },
+          "causeStack": "RangeError: Indexed upper terrain exceeds the staging budget\n    at requireUpperStaging (file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/src/terrain-mesh-composition.mjs:14:17)\n    at requireRoofInstanceStaging (file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/src/terrain-mesh-composition.mjs:246:5)\n    at Object.compactChunkMesh (file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/src/builder-assets/pack3-runtime.mjs:548:47)\n    at composeTerrainMesh (file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/src/terrain-mesh-composition.mjs:226:59)\n    at Object.validateUpperFurnishings (file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/src/civilization/settlement-materializer.mjs:427:90)\n    at place (file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/src/civilization/settlement-materializer.mjs:853:12)\n    at saveNative (file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/src/civilization/settlement-materializer.mjs:867:5)\n    at stage (file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/src/civilization/settlement-materializer.mjs:901:22)\n    at Object.stageForWorld (file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/src/civilization/settlement-materializer.mjs:1046:12)\n    at file:///D:/MW-CIV-Next-Rank-q1538-Private/stage-q1538-temperate-v2/tools/civilization/audit-original-city-service-terrain-exact-temperate-stonemason-DOT.mjs:1694:34"
+        }
+      ],
+      "accepted": {
+        "origin": [
+          1160,
+          7,
+          3469
+        ],
+        "turns": 0,
+        "foundations": 710,
+        "stageSha256": "ba7ebac57bde2bd99fd6e6a1300476b760d8b2d76e26a268447d28348bfd4973",
+        "mountedEntrances": [
+          {
+            "at": [
+              1170,
+              9,
+              3492
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "front-bay",
+              "accessNode": "front"
+            },
+            {
+              "id": "back-bay",
+              "accessNode": "back"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "front",
+              "positions": 6,
+              "movementTicks": [
+                72,
+                72
+              ]
+            },
+            {
+              "from": "front",
+              "to": "back",
+              "positions": 15,
+              "movementTicks": [
+                199,
+                199
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:27379:1:4",
+            "seed": 27379,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r3a:stonemason:temperate:small:1",
+            "sourceVersion": "343dca485c8474f251668ca7fdf676f8522c7538f0472073fb5807483ea29598",
+            "origin": [
+              1160,
+              7,
+              3469
+            ],
+            "turns": 0
+          },
+          "contractSha256": "76d8747535a133d1373c9e8d3832d2b9ba2ff929bf125c594973aa1de1e09a86",
+          "placementSha256": "ba7ebac57bde2bd99fd6e6a1300476b760d8b2d76e26a268447d28348bfd4973",
+          "mountedImageSha256": "6925abdc0865a79b5e96ba98273fb22897649327fda8b3784eba18ec962b2b13",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                1170,
+                9,
+                3492
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 1170,
+              "feet": 5,
+              "z": 3497
+            },
+            "approachRoadEnd": {
+              "x": 1170,
+              "feet": 5,
+              "z": 3497
+            },
+            "course": [
+              {
+                "x": 1170,
+                "feet": 5,
+                "z": 3497
+              },
+              {
+                "x": 1170.1,
+                "feet": 5,
+                "z": 3497
+              },
+              {
+                "x": 1170.1,
+                "feet": 5,
+                "z": 3496
+              },
+              {
+                "x": 1170.1,
+                "feet": 6,
+                "z": 3495
+              },
+              {
+                "x": 1170.1,
+                "feet": 7,
+                "z": 3494
+              },
+              {
+                "x": 1170.1,
+                "feet": 8,
+                "z": 3493
+              },
+              {
+                "x": 1170.1,
+                "feet": 9,
+                "z": 3492
+              },
+              {
+                "x": 1170,
+                "feet": 9,
+                "z": 3491
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 163,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "d75f1016e5882d3857af94a1e0fe10f7961fc3d240528eeabfa368eb9f416b4f"
+        },
+        "ownerReview": {
+          "queueRevision": 1540,
+          "snapshotSha256": "bc076b0c1dc898a6f2ecaeaed690c22213651cc758e6f196ee15126a4042c8a6",
+          "archiveSha256": "dc3b0257a2fdf063cff8226e96e0271d06f453bff75a21b8e99816f3dfd647c9",
+          "geometrySha256": "4d52cdc772c64493cf4635df58ebf4543e894ec45a171ced0755feccf2fdfaa7",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "pavedStageSha256": "d75f1016e5882d3857af94a1e0fe10f7961fc3d240528eeabfa368eb9f416b4f"
+      }
+    }
+  ],
+  "worldMilliseconds": 6117,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 8911
+}
