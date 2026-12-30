@@ -44,6 +44,8 @@ import { villageBakeryStreet } from '../../src/civilization/ordinary-village-bak
 import { villageBakeryPlacement } from './village-bakery-source.mjs';
 import {approvedSaffronRiverbendSuccessor,deriveApprovedSaffronRiverbendSuccessor} from './pending-approved-saffron-riverbend-successor.mjs';
 import {approvedArmorerRoofSuccessor,deriveApprovedArmorerRoofSuccessor} from './pending-armorer-roof-successor.mjs';
+import {exactStockWorkshop} from '../../src/civilization/exact-stock-workshop-lineage.mjs';
+import {deriveStockWorkshop,requireStockWorkshopSuccessor} from './exact-stock-workshop.mjs';
 import {approvedMediumBakerySuccessor,deriveApprovedMediumBakerySuccessor} from './pending-medium-bakery-successor.mjs';
 import {prepareApprovedMediumBakeryUpperFit} from './approved-medium-bakery-upper-fit.mjs';
 import {institutionRoadIntermediatesClear,hasAdjacentPavedFrontage} from './rank-local-road-outlets.mjs';
@@ -877,7 +879,8 @@ for (const canonicalId of ids) {
   const exactTownArmorer = townModuleProbe && entry?.category === 'armorer' && requestedTurn === 0 &&
     armorers.some(row => row.canonicalId === canonicalId && row.sourceVersion === (approvedArmorerRoofSuccessor(canonicalId)?.sourceVersion??source?.version) &&
       row.biome === site.biome && row.classification === classification);
-  const exactVillageCraft=exactTownArmorer || exactTownMason || moduleProbe&&['blacksmith','lumberyard','carpenter','mining-workshop'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,source?.version??null,site.biome,classification);
+  const stockWorkshop=exactStockWorkshop(canonicalId);
+  const exactVillageCraft=exactTownArmorer || exactTownMason || moduleProbe&&['blacksmith','lumberyard','carpenter','mining-workshop'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,stockWorkshop?.next??source?.version??null,site.biome,classification);
   const bank = bankProbe && bankClerkSources.find(b => b.canonicalId === canonicalId && b.sourceVersion === source?.version);
   const exactBarracks=villageModuleProbe&&entry?.category==='barracks'&&requestedTurn===0&&smallBarracksSource(canonicalId,source?.version??null,site.biome);
   const role = bank ? 'clerk' : exactBarracks ? 'barracks-guard' : exactVillageCraft ? 'craft' : exactVillageGatehouse ? 'gatehouse-guard' : exactTownLookout ? 'watchtower-lookout' : auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
@@ -899,9 +902,10 @@ for (const canonicalId of ids) {
   const bakeryRepair=bakerySource&&approvedMediumBakerySuccessor(canonicalId);
   if(bakeryRepair)assert.deepEqual([entry.sourceVersion,source.version,bakerySource.sourceVersion],[bakeryRepair.predecessor,bakeryRepair.predecessor,bakeryRepair.sourceVersion]);
   const armorerRepair=approvedArmorerRoofSuccessor(canonicalId);if(armorerRepair)assert.deepEqual([entry.sourceVersion,source.version,exactTownArmorer],[armorerRepair.predecessor,armorerRepair.predecessor,true]);
-  const sourceVersion=armorerRepair?.sourceVersion??repaired?.sourceVersion??(bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion);
+  if(stockWorkshop)assert.deepEqual([entry.sourceVersion,source.version,exactVillageCraft],[stockWorkshop.old,stockWorkshop.old,true]);
+  const sourceVersion=stockWorkshop?.next??armorerRepair?.sourceVersion??repaired?.sourceVersion??(bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion);
   const { blueprint: frozenBlueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, geometryDirectory, loadPinnedTransfer);
-  const authoredBlueprint=armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,frozenBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
+  const authoredBlueprint=stockWorkshop?deriveStockWorkshop(canonicalId,frozenBlueprint):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,frozenBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
   archiveReads += Number(archiveRead);
   transferReads += Number(!archiveRead);
   const producerId = authoredBlueprint.id;
@@ -1013,6 +1017,7 @@ for (const canonicalId of ids) {
         continue;
       }
       contract = createPlacementContract(originalModulePlacement(blueprint, sourceVersion, site.biome));
+      if(stockWorkshop)requireStockWorkshopSuccessor(canonicalId,blueprint,contract);
     } else if (authoredTrade) {
       contract = authoredTrade.contract;
     } else if (Array.isArray(blueprint.voxels)) {

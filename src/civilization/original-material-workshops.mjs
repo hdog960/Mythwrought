@@ -533,7 +533,11 @@ function bind({ canonicalId, producerId, sourceVersion, placementContractSha256,
   });
 }
 
-export const materialWorkshops = Object.freeze(originals.map(bind));
+// Frozen rows remain available for historical receipt review only. New native
+// and installed candidates use the separately typed successor binding.
+import {bindStockWorkshopRole} from './exact-stock-workshop-lineage.mjs';
+export const historicalMaterialWorkshops = Object.freeze(originals.map(bind));
+export const materialWorkshops = Object.freeze(historicalMaterialWorkshops.map(bindStockWorkshopRole));
 export const materialWorkshopForPlot = plot => plot?.turns === 0 ? materialWorkshops.find(row =>
   row.canonicalId === plot.canonicalId && row.sourceVersion === plot.sourceVersion) : undefined;
 
