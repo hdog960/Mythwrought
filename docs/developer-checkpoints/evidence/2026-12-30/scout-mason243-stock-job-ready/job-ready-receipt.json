@@ -1,0 +1,144 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:stonemason:temperate:medium:2",
+  "version": "95cf7f7ab2e8d8c0d116deb5cb4471397268a3e9a6b43f2b0f14317e248a8b62",
+  "role": "stonemason",
+  "workerId": "civ:surface-v1:2131249359:-37:-40:temperate-stonemason-medium-2:stonemason",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+    "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "5677f359589fa8d799f33b1a0c11b85ce6308bd0980f1d8bfcded2edb0d993ed",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-37:-40",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -28028,
+    9,
+    -30353
+  ],
+  "settlement": "Meadowbridge",
+  "fixtures": [
+    {
+      "at": [
+        31,
+        0,
+        34
+      ],
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        -27997,
+        9,
+        -30319
+      ]
+    },
+    {
+      "at": [
+        31,
+        1,
+        34
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab",
+      "point": [
+        -27997,
+        10,
+        -30319
+      ]
+    },
+    {
+      "at": [
+        5,
+        0,
+        32
+      ],
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        -28023,
+        9,
+        -30321
+      ]
+    },
+    {
+      "at": [
+        5,
+        1,
+        32
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab",
+      "point": [
+        -28023,
+        10,
+        -30321
+      ]
+    },
+    {
+      "at": [
+        31,
+        2,
+        34
+      ],
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "point": [
+        -27997,
+        11,
+        -30319
+      ]
+    },
+    {
+      "at": [
+        5,
+        2,
+        32
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        -28023,
+        11,
+        -30321
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:temperate:medium:2",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "4582e88e57a4927afca3ce46cf9a14e4208b152d39184d0239db15d8ff896a69",
+  "nativeSha256": "77d377097204abc36210d457f0875a1f7f328644a6e1c43faa0e71a1579026e4",
+  "nativePairSha256": "d60d4849687b71c4bd9b28fa491d857e8290d26f9629f6006c221e870b22d6f4",
+  "manifestSha256": "8031e7117a9c30a2a1850588a3a2e9f5d22f5f5a8da5332a62acada5112fc8de",
+  "requireExactCloseFrontAtB": true,
+  "firstSiteOnly": true,
+  "farFrontHistoricalOnly": true
+}
