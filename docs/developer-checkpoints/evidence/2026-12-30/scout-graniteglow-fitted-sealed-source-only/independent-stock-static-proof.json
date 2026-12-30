@@ -1,0 +1,178 @@
+{
+  "head": "628539805e6023d329c27cd0f7bf143d2da92aa8",
+  "revision": 1666,
+  "authority": false,
+  "sourceOnly": true,
+  "original": "b96fbbc7efaed818a93b18d80a609dcb167d46ca3e6de0871e3d502f5373ea48",
+  "successorFixtureOnly": "cbfa7b84cdf1bda0098136737fe47cd93b7e58f8046bf0aecad4f3adaa47d838",
+  "contract": "81b98c2014b969497658bad628856ad969f95621ba8952e05fe67189acbffeda",
+  "priorRoleHistoricalOnly": true,
+  "oldReceipt": "9a9cb38a43eb647d8b16899ee00ff4c9df4c407fcf897bcd7dd15890631804b1",
+  "manifestMembers": 55,
+  "stockRows": 5425,
+  "graphs": [
+    {
+      "channel": "visible",
+      "old": {
+        "parts": 12345,
+        "rooted": 12195,
+        "detached": [
+          "35,2,11",
+          "20,2,14",
+          "14,2,28",
+          "30,3,4",
+          "40,3,4",
+          "43,3,7",
+          "15,3,9",
+          "23,3,9",
+          "12,3,14",
+          "43,3,17",
+          "33,3,20",
+          "5,3,24",
+          "40,3,28",
+          "5,3,32",
+          "44,3,34",
+          "11,3,36",
+          "31,3,43",
+          "40,3,43"
+        ],
+        "detachedParts": 150
+      },
+      "new": {
+        "parts": 12428,
+        "rooted": 12428,
+        "detached": [],
+        "detachedParts": 0
+      }
+    },
+    {
+      "channel": "collision",
+      "old": {
+        "parts": 12335,
+        "rooted": 12185,
+        "detached": [
+          "35,2,11",
+          "20,2,14",
+          "14,2,28",
+          "30,3,4",
+          "40,3,4",
+          "43,3,7",
+          "15,3,9",
+          "23,3,9",
+          "12,3,14",
+          "43,3,17",
+          "33,3,20",
+          "5,3,24",
+          "40,3,28",
+          "5,3,32",
+          "44,3,34",
+          "11,3,36",
+          "31,3,43",
+          "40,3,43"
+        ],
+        "detachedParts": 150
+      },
+      "new": {
+        "parts": 12418,
+        "rooted": 12418,
+        "detached": [],
+        "detachedParts": 0
+      }
+    }
+  ],
+  "necessity": [
+    {
+      "asset": "pack5:087",
+      "at": [
+        35,
+        2,
+        11
+      ],
+      "channel": 0,
+      "extra": 13,
+      "individuallyNecessary": 3
+    },
+    {
+      "asset": "pack5:087",
+      "at": [
+        35,
+        2,
+        11
+      ],
+      "channel": 1,
+      "extra": 13,
+      "individuallyNecessary": 3
+    },
+    {
+      "asset": "pack5:086",
+      "at": [
+        20,
+        2,
+        14
+      ],
+      "channel": 0,
+      "extra": 4,
+      "individuallyNecessary": 0
+    },
+    {
+      "asset": "pack5:086",
+      "at": [
+        20,
+        2,
+        14
+      ],
+      "channel": 1,
+      "extra": 4,
+      "individuallyNecessary": 0
+    },
+    {
+      "asset": "pack5:087",
+      "at": [
+        14,
+        2,
+        28
+      ],
+      "channel": 0,
+      "extra": 6,
+      "individuallyNecessary": 0
+    },
+    {
+      "asset": "pack5:087",
+      "at": [
+        14,
+        2,
+        28
+      ],
+      "channel": 1,
+      "extra": 6,
+      "individuallyNecessary": 0
+    }
+  ],
+  "windowCount": 15,
+  "windowFourStripCoverageExact": true,
+  "route": {
+    "points": 41,
+    "historicalFractional": true,
+    "center": {
+      "blocked": [
+        13,
+        31
+      ],
+      "segments": [
+        12,
+        13,
+        30,
+        31
+      ]
+    },
+    "fractional": {
+      "blocked": [],
+      "segments": []
+    },
+    "prospectiveSourceBindingStillRequired": true,
+    "sourceBoundOffsetsSixSweepPass": true,
+    "priorCombinedSource": "f2927c65c2a19fe810cc25baeed2643e78e99e034343b109b8444dc90351a910"
+  },
+  "actualMounted": false,
+  "sourceRepairRegistrationReady": false
+}

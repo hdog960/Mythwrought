@@ -1,3 +1,4 @@
+import {graniteglowCourse} from './graniteglow-seat-source.mjs';
 import {originalDunewellBath} from './original-dunewell-bath.mjs';
 import {fitAuthoredWorkerDoorways} from './worker-doorway-course.mjs';
 import {generalStoreSources} from './original-general-store.mjs';
@@ -111,6 +112,7 @@ export function inspectVillageWorkplaces(world, plots, contracts, {onRefusal}={}
       const local=contract.route.map(center),doorways=pairedStore.paired.doors.filter(d=>local.some(p=>p.map(Math.floor).join(',')===d.at.join(','))).map(d=>({...d,plannedClosure:'pack2:020'}));
       const fitted=fitAuthoredWorkerDoorways(world,{local,doorways,turns:plot.turns,at,playerAt:p=>at(p,0),check:p=>supportedFloor(world,p,floor)&&query.grounded(p,worker.body)});
       if(!fitted)return refuse('paired-merchant-doorway-fit',{doors:doorways});route=fitted;
+      if(pairedStore.sourceLocalBearing==="graniteglow-exact-mounted-v2"){const exact=graniteglowCourse(world,plot,contract,local,at,p=>supportedFloor(world,p,floor)&&query.grounded(p,worker.body));if(!exact)return refuse("graniteglow-exact-mounted-course");route=exact;}
     }
     const unsupported=route.find(point=>!supportedFloor(world,point,floor))??(publicCell&&!supportedFloor(world,center(publicCell),floor)?center(publicCell):null);
     if(unsupported)return refuse('worker-floor',{point:unsupported,expectedFloor:floor,actualFloor:world.get(Math.floor(unsupported[0]),Math.ceil(unsupported[1])-1,Math.floor(unsupported[2])),floorMatches:matchesServiceFloor(world,unsupported,floor),bodyClear:!collides(world,...unsupported),grounded:collides(world,unsupported[0],unsupported[1]-.002,unsupported[2])});

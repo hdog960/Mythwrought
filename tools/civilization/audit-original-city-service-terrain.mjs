@@ -1,3 +1,4 @@
+import {graniteglow450Successor,deriveGraniteglow450Successor,requireGraniteglow450Successor} from './pending-graniteglow450-source-local.mjs';
 import {exactCarpenterSeat} from '../../src/civilization/carpenter-seat-pins.mjs';
 import {deriveCarpenterSeatSource,requireCarpenterSeatSuccessor} from './pending-carpenter-seat-source.mjs';
 import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops.mjs';
@@ -889,6 +890,7 @@ for (const canonicalId of ids) {
   const exactTownArmorer = townModuleProbe && entry?.category === 'armorer' && requestedTurn === 0 &&
     armorers.some(row => row.canonicalId === canonicalId && row.sourceVersion === (approvedArmorerRoofSuccessor(canonicalId)?.sourceVersion??source?.version) &&
       row.biome === site.biome && row.classification === classification);
+  const graniteRepair=canonicalId===graniteglow450Successor.canonicalId?graniteglow450Successor:null;if(graniteRepair)assert.deepEqual([entry?.sourceVersion,source?.version,classification],[graniteRepair.predecessor,graniteRepair.predecessor,graniteRepair.site]);
   const carpenterRepair=exactCarpenterSeat(canonicalId);
   const stockWorkshop=exactStockWorkshop(canonicalId);
   const exactVillageCraft=exactTownArmorer || exactTownMason || moduleProbe&&['blacksmith','lumberyard','carpenter','mining-workshop'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,carpenterRepair?.sourceVersion??stockWorkshop?.next??source?.version??null,site.biome,classification);
@@ -917,9 +919,9 @@ for (const canonicalId of ids) {
   if(carpenterRepair)assert.deepEqual([entry.sourceVersion,source.version,exactVillageCraft],[carpenterRepair.previous,carpenterRepair.previous,true]);
   if(stockWorkshop)assert.deepEqual([entry.sourceVersion,source.version,exactVillageCraft],[stockWorkshop.old,stockWorkshop.old,true]);
   if(insetRepair)assert.deepEqual([entry.sourceVersion,source.version,exactTownMason],[inset.previous,inset.previous,true]);
-  const sourceVersion=carpenterRepair?carpenterRepair.sourceVersion:barracksRepair?barracksRepair.sourceVersion:insetRepair?inset.sourceVersion:stockWorkshop?.next??armorerRepair?.sourceVersion??repaired?.sourceVersion??(bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion);
+  const sourceVersion=graniteRepair?graniteRepair.sourceVersion:carpenterRepair?carpenterRepair.sourceVersion:barracksRepair?barracksRepair.sourceVersion:insetRepair?inset.sourceVersion:stockWorkshop?.next??armorerRepair?.sourceVersion??repaired?.sourceVersion??(bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion);
   const { blueprint: frozenBlueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, geometryDirectory, loadPinnedTransfer);
-  const authoredBlueprint=carpenterRepair?deriveCarpenterSeatSource(canonicalId,frozenBlueprint):barracksRepair?deriveBarracksStockAlcove(frozenBlueprint):insetRepair?(inset===insetMountainPilot?deriveInsetMountainPilot(frozenBlueprint) :inset===insetDesertPilot?deriveInsetDesertPilot(frozenBlueprint):masonStockThreeSource(canonicalId)?deriveMasonStockThree(frozenBlueprint):deriveInsetMasonPilot(frozenBlueprint)):stockWorkshop?deriveStockWorkshop(canonicalId,frozenBlueprint):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,frozenBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
+  const authoredBlueprint=graniteRepair?deriveGraniteglow450Successor(frozenBlueprint):carpenterRepair?deriveCarpenterSeatSource(canonicalId,frozenBlueprint):barracksRepair?deriveBarracksStockAlcove(frozenBlueprint):insetRepair?(inset===insetMountainPilot?deriveInsetMountainPilot(frozenBlueprint) :inset===insetDesertPilot?deriveInsetDesertPilot(frozenBlueprint):masonStockThreeSource(canonicalId)?deriveMasonStockThree(frozenBlueprint):deriveInsetMasonPilot(frozenBlueprint)):stockWorkshop?deriveStockWorkshop(canonicalId,frozenBlueprint):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,frozenBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
   archiveReads += Number(archiveRead);
   transferReads += Number(!archiveRead);
   const producerId = authoredBlueprint.id;
@@ -946,7 +948,7 @@ for (const canonicalId of ids) {
       assert(general);
       contract = bakerySource ? villageBakeryPlacement(blueprint,bakerySource,createTradeFixtureContract,createPlacementContract) :
         butcherSource ? villageButcherPlacement(blueprint,butcherSource,createTradeFixtureContract) : await reviewedGeneralStorePlacement(blueprint,sourceVersion,createTradeFixtureContract(blueprint,{sourceVersion,turns:0,maxFoundationCells:blueprint.voxels.filter(v=>v.kind==='foundation').length*4}),createPlacementContract);assert(contract);
-      assert.equal(createHash('sha256').update(JSON.stringify(contract)).digest('hex'),storeBank.source.placementContractSha256);
+      assert.equal(createHash('sha256').update(JSON.stringify(contract)).digest('hex'),storeBank.source.placementContractSha256);if(graniteRepair)requireGraniteglow450Successor(blueprint,contract);
       assert.deepEqual([site.biome,storeBank.site.biome],[generalSource.biome,generalSource.biome]);
       if(retainedShopOption){assert(!bakerySource&&!butcherSource);retainedShopFilter=await openPinnedRetainedShopPoseFilter({option:retainedShopOption.slice('--retained-shop-residency='.length),blueprint,sourceVersion,contract,destinationSeed:seed});}
     } else if (scopedService) {
@@ -1083,7 +1085,7 @@ for (const canonicalId of ids) {
   const arcanePages = generalStoreSources.includes(generalSource) && (generalSource.settlement??'village') === classification &&
     generalSource.placementSha256 === storeBank?.source?.placementContractSha256 && generalSource.sourceVersion === sourceVersion &&
     generalSource.manual14Rows === tradeManualCells.length && (
-      (canonicalId === 'r2:magic-shop:mountain:small:02' && sourceVersion === 'b96fbbc7efaed818a93b18d80a609dcb167d46ca3e6de0871e3d502f5373ea48' && tradeManualCells.length === 2053) ||
+      (canonicalId === 'r2:magic-shop:mountain:small:02' && sourceVersion === 'f2927c65c2a19fe810cc25baeed2643e78e99e034343b109b8444dc90351a910' && tradeManualCells.length === 2053) ||
       (canonicalId === 'r2:magic-shop:temperate:medium:01' && sourceVersion === 'c5eed2cf34b7b88cff95f8bc8b50ccf3f203e3eb0928738b21b33693fc6cfb8c' && tradeManualCells.length === 2713) ||
       (canonicalId === 'r2:potion-shop:mountain:medium:01' && sourceVersion === '2f1c6a4883e8f43072ddf62c02462e01088dadc5579204e92ad8eaf8ac94d96b' && tradeManualCells.length === 3546) ||
       (canonicalId === 'r2:magic-shop:temperate:medium:03' && sourceVersion === 'f4e847f684c87a4507ba7fc3087e78aa22d06a896c9eca0be21f2ba94c279a5e' && classification === 'village' && tradeManualCells.length === 4020) ||

@@ -16,7 +16,7 @@ const shop = source => freezeSource({ ...source, itemId: stock[source.category].
 
 // Exact frozen Builder rows. All positions are local, including the stockroom
 // route, both approaches where paired, and the unpowered display fixtures.
-export const arcaneShops = Object.freeze([
+export const historicalArcaneShops = Object.freeze([
   shop({
     key: "whitecap",
     canonicalId: "r2:potion-shop:snow:small:01",
@@ -1137,5 +1137,6 @@ export const arcaneShops = Object.freeze([
   }),
 ]);
 
+export const arcaneShops=Object.freeze(historicalArcaneShops.map(r=>r.canonicalId==="r2:magic-shop:mountain:small:02"?Object.freeze({...r,sourceVersion:"f2927c65c2a19fe810cc25baeed2643e78e99e034343b109b8444dc90351a910",placementSha256:"cf8743bbefaa5b2f34fd720360de8e05f2553d3eae2e5168531531c31229c3b2",originalPlacementSha256:"dcc482f75444ef62e5f61df5ef7e0cb549f107a6da098f7f95753dbe05376a9b",sourceLocalRouteOffsets:[{"index":12,"at":[25,2,32],"delta":[0,0,0.1]},{"index":13,"at":[24,2,32],"delta":[0,0,0.1]},{"index":14,"at":[23,2,32],"delta":[0,0,0.1]},{"index":30,"at":[18,2,21],"delta":[-0.1,0,0]},{"index":31,"at":[18,2,20],"delta":[-0.1,0,0]},{"index":32,"at":[18,2,19],"delta":[-0.1,0,0]}],sourceLocalBearing:"graniteglow-exact-mounted-v2",priorRoleCredit:false,priorPlacementCredit:false}):r));
 export const arcaneWares = Object.freeze(arcaneShops.map(({ canonicalId, category, stockPolicyRevision }) =>
   Object.freeze({ canonicalId, policy: stockPolicyRevision, item: stock[category], capacity: 8, dailyTopUp: true })));

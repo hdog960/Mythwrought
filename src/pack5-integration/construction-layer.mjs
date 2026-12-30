@@ -1,3 +1,4 @@
+import {graniteglowFixtureParts,graniteglowFixtureRows,graniteglowReserved} from '../civilization/graniteglow-seat-source.mjs';
 import {moonwovenJoint,towerStructure} from './moonwoven-tower.mjs';
 import {biome130Block} from '../biome130-registry.mjs';
 import {markMobSourceMutation} from '../mobs/source-edit-epoch.mjs';
@@ -200,7 +201,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
       return result;
     },
     remove(cell){
-      if(structures.get(fixture)?.members.has(cellKey(cell)))return false;
+      if(graniteglowReserved(world,cell)||structures.get(fixture)?.members.has(cellKey(cell)))return false;
       const record=fixture.cell(cell);if(!record)return false;
       if((firedBrickBackingAt(fixture,cell)||structuralFloorBackingAt(fixture,world,cell))&&world.manual14Layer?.supportsLegacyCell?.(cell))return false;
       if(structuralFloorBackingAt(fixture,world,cell)&&api.supportsLegacyCell(cell))return false;
@@ -256,6 +257,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
               }
         }
       }
+      for(const {cell,record,parts} of graniteglowFixtureRows(world)) {const length=Math.hypot(...direction),unit=direction.map(v=>v/length);for(const part of parts){const t=hitBox(origin,unit,worldBox(part.box,cell));if(t!==null&&t<=maxDistance&&(!hit||t<hit.distance))hit={symbolicId:record.symbolicId,anchor:[...record.anchor],cell:[...cell],distance:t};}}
       if(!hit)return null;
       const obstruction=raycastLegacy(world,origin,direction,maxDistance);
       return obstruction&&obstruction.distance<=hit.distance+1e-8?null:hit;
@@ -277,6 +279,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
             const cell=[x,y,z],record=fixture.cell(cell);
             if(!record)continue;
             const asset=resolvePack5BuilderAsset(record.symbolicId,record.variant);
+            if(graniteglowFixtureParts(world,cell,record).some(p=>overlap(worldBox(p.box,cell),box)))return true;
             for(const part of orientedParts(asset.descriptor,record.rotation)){
               const at=offset(record.anchor,part.cell);
               if(at[0]!==x||at[1]!==y||at[2]!==z)continue;
@@ -288,7 +291,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     /** Collision against Pack 5 partial shapes AND legacy solid cubes. */
     collides(box){
       checkBox(box);
-      if(fixture.collides(box))return true;
+      if(fixture.collides(box)||graniteglowFixtureRows(world).some(r=>r.parts.some(p=>overlap(worldBox(p.box,r.cell),box))))return true;
       if(box.some((v,i)=>i<3&&box[i+3]-v>8))
         throw Error('Collision probe exceeds 8-voxel budget');
       const eps=1e-6;
@@ -303,7 +306,9 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
       const record=fixture.cell(cell);
       if(!record)return null;
       const {descriptor,mesh}=resolvePack5BuilderAsset(record.symbolicId,record.variant);
-      const result=mesh(descriptor,{rotation:record.rotation});
+      const extra=graniteglowFixtureParts(world,record.anchor,record);
+      const scoped=extra.length?{...descriptor,parts:descriptor.parts.map(p=>({...p,boxes:[...p.boxes,...extra.map(x=>x.box)],collisionBoxes:[...p.collisionBoxes,...extra.map(x=>x.box)]})),art:descriptor.art.map(a=>({...a,details:[...a.details,...extra]}))}:descriptor;
+      const result=mesh(scoped,{rotation:record.rotation});
       if(!result||result.vertexCount<1||result.vertexCount>6144||
          !result.positions||!result.indices||!result.colors||
          result.positions.length!==result.vertexCount*3 ||
