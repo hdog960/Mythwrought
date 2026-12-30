@@ -547,7 +547,10 @@ export const materialWorkshopForPlot = plot => plot?.turns === 0 ? materialWorks
 // Alpha catalog ID. Only these exact rows may place the unchanged producer bytes.
 import { masonAliases } from './stonemason-identities.mjs';
 import { armorerReceivers } from './original-armorers.mjs';
-const mapped = [...armorerReceivers.filter(row => row.producerId), ...masonAliases, ...materialWorkshops.filter(row => row.producerId),...familyForgeCandidates.filter(row=>row.producerId!==row.canonicalId)];
+// Exact historical #420 producer alias for frozen physical recipe reads only; active materialWorkshops remains successor-only.
+const historicalMining420=historicalMaterialWorkshops.find(r=>r.canonicalId==='r3:mining-workshop:desert:large:3'&&r.producerId==='r3a:mining-workshop:desert:large:3'&&r.sourceVersion==='7bae41ce0153e5280a78f851cbd34c9ed4020cea47d6642b9cdeae9e630dd1cc');
+if(!historicalMining420)throw Error('Missing exact historical Desert mining producer');
+const mapped = [...armorerReceivers.filter(row => row.producerId), ...masonAliases, ...materialWorkshops.filter(row => row.producerId),historicalMining420,...familyForgeCandidates.filter(row=>row.producerId!==row.canonicalId)];
 export const workshopForProducer = (producerId, sourceVersion) =>
   mapped.find(row => row.producerId === producerId && row.sourceVersion === sourceVersion);
 

@@ -92,7 +92,12 @@ function sectionKey(key) {
 
 // A single frozen original can be reconstructed from its verified recipe.
 // This is not space for additional page edits, another plot or a free-form batch.
+// Exact frozen stone-preserving mining directory cases, no global cap or edit policy change.
+const miningLimits=Object.freeze([{"id":"r3:mining-workshop:desert:large:3","v":"f77ef4dad091b408ae3003befbb6e5bc5786cb2565312b6842d0da99a18b72eb","count":9365,"sha":"8edb23e57449db10f552b0104a9c3d363f3dc676ca1a5aea9f0ca8740081af3c"}].map(Object.freeze));
+const miningLimit=s=>miningLimits.find(p=>p.id===s?.canonicalId&&p.v===s.sourceVersion);
 export function manual14OriginalCount(source) {
+  const limit=miningLimit(source);
+  if(limit)return source.turns===0&&source.count===limit.count&&source.recipeSha256===limit.v?limit.count:0;
   return source?.canonicalId === 'r3:mining-workshop:desert:large:3' && source.turns === 0 &&
     source.sourceVersion === '7bae41ce0153e5280a78f851cbd34c9ed4020cea47d6642b9cdeae9e630dd1cc' ? 9336 : 0;
 }
@@ -128,6 +133,8 @@ function normalizeSource(source) {
       !coordinate(source.origin) || !turn(source.turns) || !integer(source.count) || source.count < 1 ||
       source.count > MANUAL14_EXPANDED_MAX_ROWS &&
         (source.count !== manual14OriginalCount(source) || source.recipeSha256 !== source.sourceVersion)) throw TypeError('Invalid original Manual 1/4 source reference');
+  const limit=miningLimit(source);
+  if(limit&&(source.turns!==0||source.count!==limit.count||source.recipeSha256!==limit.v))throw Error('Invalid exact mining descriptor');
   if(sourceLocalCandidate(source)&&!sourceLocalSource(source))throw Error('Invalid source-local directory');
   const { canonicalId, sourceVersion, recipeSha256, rowsSha256, origin, turns, count } = source;
   return { canonicalId, sourceVersion, recipeSha256, rowsSha256, origin: [...origin], turns, count };
@@ -275,6 +282,12 @@ export async function verifyManual14ExpandedDocument(raw, scope, resolveSource) 
     const exactRows = normalizeRows(resolved.rows, source);
     if (exactRows.length !== source.count || await digest(JSON.stringify(exactRows)) !== source.rowsSha256)
       throw Error('Original Manual 1/4 expanded rows differ');
+    const limit=miningLimit(source);
+    if(limit){
+      const local=a=>a?a.map((v,i)=>v-source.origin[i]):null;
+      const geometry=exactRows.map(r=>[local(r.at),r.asset,r.numericId,r.orientation,r.variant??null,local(r.supportAt)]);
+      if(await digest(JSON.stringify(geometry))!==limit.sha)throw Error('Changed exact mining geometry');
+    }
     for (const row of exactRows) {
       const key = row.at.join(',');
       if (sourceRows.has(key)) throw Error('Original Manual 1/4 source placements overlap');

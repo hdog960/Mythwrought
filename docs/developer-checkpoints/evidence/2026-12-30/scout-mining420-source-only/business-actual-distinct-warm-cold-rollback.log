@@ -1,0 +1,29 @@
+(node:87031) ExperimentalWarning: Web Storage is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+seed mounted 9365 2175 536 085deaf666357095c04540dec50cbf49f020055329e43f2021750060137ac012
+route 26 [] [
+  { ok: true, reached: 26, reason: null, frames: 357 },
+  { ok: true, reached: 26, reason: null, frames: 357 }
+]
+fixtures 2
+budgets 3006 32 27972 85219b6a12a777a36090c3a558304c0ae70ef3c80ae6301d3672b0d4309ddddc
+PASS seed
+(node:87111) ExperimentalWarning: Web Storage is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+cold mounted 9365 2175 536 085deaf666357095c04540dec50cbf49f020055329e43f2021750060137ac012
+route 26 [] [
+  { ok: true, reached: 26, reason: null, frames: 357 },
+  { ok: true, reached: 26, reason: null, frames: 357 }
+]
+fixtures 2
+budgets 3006 32 27972 85219b6a12a777a36090c3a558304c0ae70ef3c80ae6301d3672b0d4309ddddc
+PASS cold
+(node:87151) ExperimentalWarning: Web Storage is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+back mounted 9336 2175 536 a05bd2aebff3bb2deee50c6ee9239f5170c60b00c3bff26f538d5829de246245
+route 26 [] [
+  { ok: true, reached: 26, reason: null, frames: 357 },
+  { ok: true, reached: 26, reason: null, frames: 357 }
+]
+fixtures 2
+PASS back
