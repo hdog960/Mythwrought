@@ -126,57 +126,13 @@ if (course === authored) {
 steps[steps.length - 1] = shifted(steps.at(-1), course[0][lateral] - door.at[lateral] - .5);
 const walkIn = [...steps, ...course];
 assert.ok(aside && course.at(-1).map(Math.floor).join() === counter.join());
-// A standing place in front of the door with a clear view of the shop front.
-const target = [door.at[0] + .5, door.at[1] + 1.8, door.at[2] + .5], front = [];
-// A long north facade can include the last corner of the camera's surface
-// window. Check the real stock owner plan before selecting an exterior view.
-import {chunkWindow} from '../src/voxel.mjs';
-import {planHeightStream} from '../src/world-height-stream.mjs';
-import {sectionWindow, sectionChunkRadius} from '../src/depth.mjs';
-import {runtimeMeshKey} from '../src/world-height.mjs';
-const projected = new Map();
+// Nominate a real stock front only when all exact required regions project into
+// the selected owner set. The installed draw and full exterior remain required.
+import {selectShopFrontCamera} from '../tools/civilization/shop-front-camera-selection.mjs';
 const previewSpan = { fernmantle: 28, fernhaven: 29, rimehaven: 39, rimefin: 25, dunepaw: 42, willowpaw: 44 }[source.key];
-function projectsFullFront({at:[x,feet,z]}) {
-  if (!previewSpan) return true;
-  const key = [Math.floor(x/16),feet,Math.floor(z/16)].join();
-  if (!projected.has(key)) {
-    const sections = sectionWindow(feet);
-    const ground = sections.flatMap(section => chunkWindow(x+.5,z+.5,sectionChunkRadius(section,sections[0])).map(c=>({...c,section})));
-    const plan = planHeightStream(world,{x:x+.5,z:z+.5,feet,onGround:true,vX:0,vZ:0},ground);
-    const selected = new Set(plan.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
-    projected.set(key,regions.every(k=>selected.has(k)));
-  }
-  return projected.get(key);
-}
-const span = previewSpan ?? 6;
-for (let reach = 8; reach <= 15; reach++) for (let side = -span; side <= span; side++) {
-  const x = door.at[0] + dx * reach - dz * side, z = door.at[2] + dz * reach + dx * side;
-  const feet = Array.from({ length: 12 }, (_, drop) => door.at[1] + 3 - drop).find(y => stands([x, y, z]));
-  if (feet === undefined || inside([x, feet, z])) continue;
-  const eye = [x + .5, feet + 1.55, z + .5], clear = [[0, 0], [-3, 0], [3, 0], [-3, 2], [3, 2], [0, 3], [-5, 1], [5, 1]].filter(([across, up]) => {
-    const goal = [target[0] - dz * across, target[1] + up, target[2] + dx * across], steps = Math.ceil(Math.hypot(...goal.map((value, axis) => value - eye[axis])) * 5);
-    for (let step = 1; step < steps; step++) {
-      const cell = goal.map((value, axis) => Math.floor(eye[axis] + (value - eye[axis]) * step / steps));
-      if (inside(cell)) return true;
-      if (world.get(...cell) || world.manual14Layer?.get(cell) || world.pack5Layer?.cell(cell)) return false;
-    }
-    return true;
-  }).length;
-  front.push({ at: [x, feet, z], clear, score: clear * 100 - Math.abs(reach - 12) * 5 - Math.abs(side) * 4 });
-}
-// The game draws the 16-block sections up to two away from the customer. Stand where all of the required front is among them, if such a clear place exists.
-const drawsWholeFront = ({ at: [x, , z], clear }) => clear >= 5 && regions.every(key => {
-  const [cx, cz] = key.replace('sky:', '').split(',').map(Number);
-  return Math.max(Math.abs(cx - Math.floor(x / 16)), Math.abs(cz - Math.floor(z / 16))) <= 2;
-});
-front.sort((a, b) => drawsWholeFront(b) - drawsWholeFront(a) || b.score - a.score);
-if (previewSpan) {
-  const chosen = front.find(view => drawsWholeFront(view) && projectsFullFront(view));
-  if (preflight) console.log(JSON.stringify({regions, projected:Object.fromEntries(projected),chosen}));
-  assert(chosen, 'No clear exterior view projects all of the exact merchant frontage');
-  front.unshift(chosen);
-}
-assert.ok(front[0]?.clear >= 5, 'No clear standing view of the shop front');
+const frontProof=selectShopFrontCamera(world,rows,{plot,extents:blueprint.extents,door,minimumSpan:previewSpan??6});
+assert(frontProof.ready,JSON.stringify(frontProof));
+const target=frontProof.target,front=[frontProof.view];
 const browserDependency=installedBrowserDependency({requireFromLauncher:createRequire(import.meta.url)});
 if (preflight) {
   console.log(JSON.stringify({ ready: true, healthCapability, browserDependencies:browserDependency.identity, classification, aside, routeOwners: shiftPlan.owners, bodyProtected: shiftPlan.protectedKeys, scope, plot, ware: ware.id, counter, station, workerId, walkIn: walkIn.length, front: front[0], regions: regions.length, pairSha256: sha(pairBytes), manifestSha256, installed: false, ...(warmExterior&&{warmExteriorPlanVerified:true,warmExteriorOwners:warmExterior.owners.length,warmExteriorViews:warmExterior.plan.views.length}) }));

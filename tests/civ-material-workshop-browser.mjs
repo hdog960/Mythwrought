@@ -28,6 +28,7 @@ import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './help
 import { installPrestigeShell } from './helpers/civ-prestige-install.mjs';
 import { readDocumentHistory, retireSavedTab } from './helpers/civ-prestige-cold-custody-observed.mjs';
 import { rememberMaterialInteriorPreflight,reuseMaterialInteriorPreflight } from './helpers/civ-material-interior-preflight-cache.mjs';
+import { verifyMaterialActorLineOfSight } from './helpers/civ-material-actor-visibility.mjs';
 import { rankMountedMaterialInteriorSeats } from '../tools/civilization/material-interior-residency-rank.mjs';
 import { deriveMaterialInteriorScope,deriveMaterialInteriorRayProof,captureStrictMaterialInterior } from './helpers/civ-material-strict-interior-visual.mjs';
 import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
@@ -113,7 +114,9 @@ const plan = await inspectSavedVillageStage(paving, world => {
   }
   const strictWarm=exteriorPlanPath?rankMountedMaterialInteriorSeats(world,interiorScope,{publicCell,station,route,extents:row.extents,aspect:MATERIAL_EXTERIOR_CANVAS.aspect}):null;
   if(strictWarm)assert(strictWarm.ready.length,'No exact normal interior seat accepted before installed gameplay');
-  return { route, station, publicCell, walk, views: views.sort((a, b) => Number(b.clear) - Number(a.clear)), viewTarget,strictWarm:strictWarm?.results.find(x=>x.proof)?.proof??null };
+  const strictCold=exteriorPlanPath?rankMountedMaterialInteriorSeats(world,interiorScope,{publicCell,station,route,extents:row.extents,aspect:MATERIAL_EXTERIOR_CANVAS.aspect,requirePostedActorEnvelope:true}):null;
+  if(strictCold)assert(strictCold.ready.length,'No exact normal interior + posted actor seat before installed gameplay');
+  return { route, station, publicCell, walk, views: views.sort((a, b) => Number(b.clear) - Number(a.clear)), viewTarget,strictWarm:strictWarm?.results.find(x=>x.proof)?.proof??null,strictCold:strictCold?.results.find(x=>x.proof)?.proof??null };
 }, { allowCompactPack1: true, resolveManual14Source: source => resolveOriginalManual14Construction(catalog, source) });
 const exteriorInput={scope,plot,blueprint,manifestSha256,pairSha256,nativeReportSha256:nativeSha256};
 const exteriorIdentity=materialExteriorIdentity(exteriorInput);
@@ -278,14 +281,24 @@ async function serving(cycles) {
   assert.equal(observed.p.seed, scope.seed);
   return observed;
 }
-async function workerPicture(file,target=warmTarget) {
+async function workerPicture(file,target=warmTarget,restoredActor=null) {
   const aspect=await drawingAspect(),warm=file==='worker.png';
   await materialTiming(file+':capture-start');
-  let rayProof;
+  let rayProof,actorWitness;
   if(warm){rayProof=reuseMaterialInteriorPreflight(warmPreflight,interiorScope,interiorIdentity,{target,aspect});assert(rayProof,'Warm source/seat/aspect preflight changed after serving; do not reopen during service');}
-  else {rayProof=await inspectSavedVillageStage(paving,world=>deriveMaterialInteriorRayProof(world,interiorScope,{seat:publicCell,target,aspect}),{allowCompactPack1:true,resolveManual14Source:source=>resolveOriginalManual14Construction(catalog,source)});}
-  const seat=rayProof.seat;if(warm)await stand(seat);
-  const proof=await captureStrictMaterialInterior(page,{scope:interiorScope,rayProof,target,seat,output:out(file),deadlineMs:30000});
+  else {
+    // Prepare a stock camera before any live posted actor wait. Mounted bank
+    // reopening is never done while trying to chase a moving worker.
+    target=warmTarget;
+    rayProof=plan.strictCold?.aspect===aspect?plan.strictCold:null;
+    if(!rayProof){const ranked=await inspectSavedVillageStage(paving,world=>rankMountedMaterialInteriorSeats(world,interiorScope,{publicCell,station,route:plan.route,extents:row.extents,aspect,requirePostedActorEnvelope:true}),{allowCompactPack1:true,resolveManual14Source:source=>resolveOriginalManual14Construction(catalog,source)});rayProof=ranked.results.find(x=>x.proof)?.proof;}
+    assert(rayProof,'Cold actual actor has no strict grounded left/right optical seat');
+    assert(restoredActor?.id===workerId&&restoredActor.restored&&restoredActor.actor?.grounded,'Exact restored actor required');
+    actorWitness={site:scope.site,occupation,workerId,actorId:restoredActor.actor.id,restored:true,registrationRevision:restoredActor.registrationRevision,placementRevision:restoredActor.placementRevision,minCycle:report.saved.cycle,station,posting:row.intents.rest[0]};
+  }
+  const seat=rayProof.seat;await stand(seat);
+  const verifyActorLineOfSight=samples=>inspectSavedVillageStage(paving,world=>({...verifyMaterialActorLineOfSight(world,samples),actualTargets:samples.map(s=>deriveMaterialInteriorRayProof(world,interiorScope,{seat,target:[s.position[0],s.position[1]+1.3,s.position[2]],aspect}))}),{allowCompactPack1:true,resolveManual14Source:source=>resolveOriginalManual14Construction(catalog,source)});
+  const proof=await captureStrictMaterialInterior(page,{scope:interiorScope,rayProof,target,seat,output:out(file),deadlineMs:30000,...(actorWitness?{actorWitness,verifyActorLineOfSight}:{})});
   const witnessFile=file.replace(/\.png$/,'-strict-interior.json'),raw=JSON.stringify({rayProof,capture:proof},null,2)+'\n';
   await writeFile(out(witnessFile),raw,{flag:'wx'});
   report.strictInterior??={};report.strictInterior[file]={witnessFile,witnessSha256:sha(raw),imageSha256:proof.imageSha256,ready:proof.ready,rootDirectReviewPending:true};
@@ -441,7 +454,7 @@ try {
   assert.equal(again.w.restored, true);
   assert.equal(again.w.registrationRevision, report.warm.serving.w.registrationRevision);
   const [x, y, z] = again.w.actor.position;
-  report.coldWorkerSha256 = await workerPicture('cold-worker.png',[x,y+1.3,z]);
+  report.coldWorkerSha256 = await workerPicture('cold-worker.png',[x,y+1.3,z],again.w);
   assert.equal(await ledger(), savedLedger);
   const { glError, contextLost } = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
   assert.deepEqual([glError, contextLost, report.errors], [0, false, []]);
