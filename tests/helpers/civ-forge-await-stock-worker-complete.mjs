@@ -1,0 +1,3 @@
+import assert from'node:assert/strict';
+// Explicitly await each browser evaluation; a bare async waitForFunction predicate is a truthy Promise in installed Playwright 1.64.1.
+export async function waitStockWorkerComplete({readStatus,delay,now=Date.now,timeoutMs=240000}){assert(typeof readStatus==='function'&&typeof delay==='function'&&Number.isFinite(timeoutMs)&&timeoutMs>0);const deadline=now()+timeoutMs;let attempts=0,last;while(now()<deadline){last=await readStatus();attempts++;if(last?.ready===true)return{attempts,...last};await delay(250);}throw Error('Exact stock worker install not complete: '+JSON.stringify({attempts,last}));}
