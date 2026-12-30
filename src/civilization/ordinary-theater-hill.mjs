@@ -83,6 +83,22 @@ export function registeredTownTailorHillSource(site,contract){
  const s=registeredTownTailorSource(contract);if(!s||site?.classification!=='town'||site.biome!==s.biome||!allowsNewAlphaBuilding(contract))return null;
  return js(contract.dimensions)===js(s.contractDimensions)&&js(contract.orientations)===js([0])&&js(contract.entrances)===js(s.paired.entrances)?s:null;
 }
+// Only the already registered exact Town tailor contract may use translated placement geometry here.
+export function matchesRegisteredTownTailorWorldPlan(site,plan,contract){
+ const row=registeredTownTailorHillSource(site,contract);if(!row||plan?.ok!==true||plan.canonicalId!==contract.canonicalId||plan.sourceVersion!==contract.sourceVersion||plan.turns!==0||!Array.isArray(plan.origin)||plan.origin.length!==3||!plan.origin.every(Number.isSafeInteger))return false;
+ const [x,y,z]=plan.origin,[w,h,d]=contract.dimensions,m=contract.setbacks;
+ const bounds={min:[x-m,y,z-m],max:[x+w+m,y+h,z+d+m]};
+ const entrances=contract.entrances.map(({at,facing,road})=>({at:[x+at[0],y+at[1],z+at[2]],facing,road}));
+ return js(plan.bounds)===js(bounds)&&js(plan.entrances)===js(entrances);
+}
+// The existing native issuance weak maps bind the exact authenticated source bytes, contract, site and pose.
+// A local matching shape alone cannot authorize a changed or unissued owner/terrain proof.
+export function supportsRegisteredTownTailorHillPlacement(site,plan,contract,blueprint,proof){
+ if(!matchesRegisteredTownTailorWorldPlan(site,plan,contract))return false;
+ const entry=institutionIssued.get(proof),terrain=entry&&issued.get(entry.terrain);
+ return !!(entry&&terrain&&entry.binding.source===js(blueprint)&&entry.binding.contract===js(contract)&&js(terrain.input.site)===js(site)&&js(terrain.input.pose)===js({origin:plan.origin,turns:plan.turns})&&js(terrain.input.contract)===js(contract)&&terrain.input.scope.site===site.id);
+}
+
 export function supportsOrdinaryInstitutionHillSite(site,contract){
  if(registeredTownTailorHillSource(site,contract))return true;
  if(registeredTownForgeHillPolicy(site,contract))return true;

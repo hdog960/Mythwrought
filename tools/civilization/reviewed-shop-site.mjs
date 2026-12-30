@@ -1,7 +1,7 @@
 import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops.mjs';
 // Developer dispatch only. A request cannot supply its own settlement class.
 import assert from 'node:assert/strict';
-import {generalStoreSources,isDesertManuscriptShop} from '../../src/civilization/original-general-store.mjs';
+import {generalStoreSources,isDesertManuscriptShop,registeredTownTailorSource} from '../../src/civilization/original-general-store.mjs';
 import {settlementClassAtRegion} from '../../src/civilization/site-discovery.mjs';
 
 export function registeredSettlement(id,version,placementPin){
@@ -13,7 +13,7 @@ export function registeredSettlement(id,version,placementPin){
   assert(row.sourceVersion===version && (placementPin===undefined||row.placementSha256===placementPin),
     'Shop registration differs from the source or contract');
   const kind=row.settlement??'village';
-  assert(kind==='village'||kind==='town'&&row.size==='large'&&(['magic-shop','potion-shop','butcher'].includes(row.category)||isRegisteredTownPetShop(row)||isDesertManuscriptShop(row)),
+  assert(kind==='village'||kind==='town'&&row.size==='large'&&(['magic-shop','potion-shop','butcher'].includes(row.category)||isRegisteredTownPetShop(row)||isDesertManuscriptShop(row)||registeredTownTailorSource(row)),
     'Unsupported native shop registration');
   return kind;
 }

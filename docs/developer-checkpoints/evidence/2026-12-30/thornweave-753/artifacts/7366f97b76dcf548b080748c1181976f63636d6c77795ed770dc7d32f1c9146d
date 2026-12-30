@@ -1,0 +1,38 @@
+{
+  "schema": "mythwrought.thornweave-B-root-installed-preview.v1",
+  "authority": false,
+  "head": "d56194a6d1d4ea64d3a318de725127ea9c105588",
+  "revision": 1610,
+  "pins": [
+    "1fa8ae0985ed45849fb8bed3f68abf4b656be7c67bbac702e9ebbe203c820d80",
+    "5db44f88b1e44ad7ba7dc096a0d8f8febf2b4e16ccaec87df61665c2db51fb3b",
+    "58c5ab553073d4f182a4ef80ee7674a12ee249b35912e104563b8640636e676a",
+    "0a39526e23faed5dc54a2bc3e242ddeebeb4fa91bf31955caa1a791ee2d7d3d0",
+    "957b14c8b799835d6568021c4ab13a58ca40454f8e416ffb3d2de73e62f52c37"
+  ],
+  "rootReceiptSha256": "3bd9649917fb67c9305f2d76592becc5d201945be032218f7dabde38e059b2b0",
+  "reservationSha256": "1b62b3c091fc1ed35273116a31e54a5a2255e7eb0ad587bc585e960478f7bc81",
+  "manifestSha256": "90b66be6b5c0fc51b276595091f21da5693d86004275a38b5e1a7bd736cb967a",
+  "stage": "D:\\MW-CIV-Thornweave-q1605-ReadOnly/installed-A-candidate-q1609",
+  "runner": "tests/civ-reviewed-general-store-browser.mjs",
+  "runnerSha256": "c368e2a09b45aaaaf02e3c79784e2a9003cffb8b665da7d502f3bcc3c82ec6f6",
+  "developerSiteGateSha256": "5a678df795173535716bbc92782b93416ea677a09d1c037b0bce86445f764eea",
+  "nativePairSha256": "10117797fb51ca5c52ec1f25641146a3c916cddf48f3194d8b9da9ac447cc5f2",
+  "nativeReportSha256": "3e442f7dc0e17b3242fa2102eb864f45f31e9e8164b72b2b7f87cb0d766cae1b",
+  "frontAndRouteProofSha256": "19393c4c17ed447bef4a93d864d1c3c7bc57fea979d452f230ab9791f3c8db26",
+  "strictVisualPlanSha256": "f4b87e6416573a565b612a025595506c0eea41238b0a2979d40ddb06161f58f5",
+  "exactIdentitySha256": "5603969de4706de299bde9c8095221e1d495210b8d804526df2b97ae36311a6a",
+  "columns": 2147,
+  "requiresActualHealth": true,
+  "actualRoleOnly": true,
+  "roleReplayA": false,
+  "args": [
+    "tests/civ-reviewed-general-store-browser.mjs",
+    "90b66be6b5c0fc51b276595091f21da5693d86004275a38b5e1a7bd736cb967a",
+    "D:\\MW-CIV-Thornweave-q1605-ReadOnly/native-B-q1608/native-report.json.r2-tailor-enchanted-forest-large-01.general-store.json",
+    "D:\\MW-CIV-Thornweave-q1605-ReadOnly/native-B-q1608/native-report.json",
+    "D:\\MW-CIV-Thornweave-q1605-ReadOnly/actual-B-role-q1610",
+    "--exterior-plan=D:\\MW-CIV-Thornweave-q1605-ReadOnly/B-visual-plan-candidate-q1609.json",
+    "--exact-identity=D:\\MW-CIV-Thornweave-q1605-ReadOnly/B-exact-identity-q1609.json#5603969de4706de299bde9c8095221e1d495210b8d804526df2b97ae36311a6a"
+  ]
+}
