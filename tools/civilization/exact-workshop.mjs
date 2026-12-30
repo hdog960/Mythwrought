@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 const hash=b=>createHash('sha256').update(JSON.stringify(b)).digest('hex');
 export function deriveWorkshop(id,b){
  const w=exactWorkshop(id);
- if(!w||b.id!==id||hash(b)!==w.old)throw Error('Wrong workshop source');
+ if(!w||b.id!==(w.producerId??id)||hash(b)!==w.old)throw Error('Wrong workshop source');
  const n=structuredClone(b);
  for(const [name,i,asset] of w.replace)n.modules.find(m=>m.id===name).cells[i][3]=asset;
  if(Array.isArray(w.material)){if(w.id!=='r3a:stonemason:enchanted-forest:large:1'||w.material.length!==w.add.length||w.material.filter(a=>a==='pack1:002').length!==81||w.material.filter(a=>a==='pack2:013').length!==76)throw Error('Wrong exact mixed-workshop material scope');}
