@@ -1,0 +1,96 @@
+{
+  "schema": "mythwrought.business-pool05-stonemason.v1",
+  "id": "r3a:stonemason:enchanted-forest:small:1",
+  "version": "2ef8ddeb067aa8d1cfe8c144933a85da0b3861e270163315d942873f7521bd1d",
+  "role": "stonemason",
+  "worker": "civ:surface-v1:2131249359:-2:3:enchanted-forest-stonemason-small-1:stonemason",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-2:3",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Glimmerway",
+    "origin": [
+      -1336,
+      10,
+      2464
+    ],
+    "turns": 0,
+    "classification": "town"
+  },
+  "fixtures": [
+    {
+      "name": "primary stonemason preparation bench",
+      "position": [
+        6,
+        2,
+        7
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    },
+    {
+      "name": "glimmerstone-cutter stock marker",
+      "position": [
+        14,
+        2,
+        21
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    }
+  ],
+  "stock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:enchanted-forest:small:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120,
+      "itemId": "artifice:material:stone-grit"
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80,
+      "itemId": "artifice:material:stone-grit"
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "reportSha256": "f4dfcfda8f0c76f2647953263a18da8bd222bf39b296ab872964db5c24d1af91",
+  "nativePairSha256": "42a1523836869b8e892c89345a282d7ef5eadecb63ba19c0b9a2657f0b5b2c94",
+  "manifestSha256": "49d0d35be50ce65ad61f1e41e26ac9a4a865d51fbcada5070e145cd9734da2f5",
+  "nativeReportSha256": "89862279929d5fbbbbd591e78eba1ffeded1708e544e553c4ef1be0a652365b2",
+  "workdaySha256": "f8e479ebd1ca57e44e92fa8dd37e78eb653186adb61388df9d76e914b7b0af95",
+  "ledgerSha256": "b7db208522afee1443a5e94290a15a573e35d1b11098ce75549d6673f152cbd3",
+  "verificationSha256": "ef74d0758e21175d13c9b604422da41074045a88082f27dd348f37a3804273fa",
+  "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc"
+}
