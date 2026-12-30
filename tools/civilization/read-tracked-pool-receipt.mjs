@@ -23,6 +23,7 @@ function companions(r){
     [pair,['native-pair.json','pair.json','site-1/native-pair.json']],
     [manifest,['private-manifest.json','nonblock-stage-assets.json','site-1/private-manifest.json',...(r.schema==='mythwrought.dot-verified-job-ready.v1'?['manifest.json']:[])]]
   ];
+  if(r.schema==='mythwrought.material-workshop-supplemented-one-site.v1')groups.push([r.coldSupplementSha256,['cold-supplement-report.json']]);
   if(r.visualUnionProofSha256)groups.push([r.visualUnionProofSha256,['visual-union-proof.json']]);
   if(r.secondReportSha256)groups.push([r.secondReportSha256,['owner-packet/artifacts/'+(pin(r.secondReportSha256)?r.secondReportSha256:''),'site-2/actual-job-report.json']]);
   if(r.secondPairSha256)groups.push([r.secondPairSha256,['owner-packet/artifacts/'+(pin(r.secondPairSha256)?r.secondPairSha256:''),'site-2/native-pair.json']]);
@@ -119,3 +120,4 @@ export function readTrackedPoolReceipts(head,paths){
 export function readTrackedPoolReceipt(head,path){
   try{return readTrackedPoolReceipts(head,[path]).get(path)??null;}catch{return null;}
 }
+

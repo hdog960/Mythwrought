@@ -26,7 +26,7 @@ export function verifyMaterialWorkshop(dir) {
 export function verifyMaterialWorkshopPinned(read,baseManifestBytes,readSourceFile){
   assert(typeof read==='function'&&typeof readSourceFile==='function');
   const open=name=>JSON.parse(read(name));
-  const receipt = open('job-ready-receipt.json');
+  const receipt = open('job-ready-receipt.json'),supplemented=receipt.schema==='mythwrought.material-workshop-supplemented-one-site.v1';const supplement=supplemented?open('cold-supplement-report.json'):null;
   assert.ok(verifyCompanionPins(receipt, read));
   const r = open('report.json'), witness = open('witness.json'), manifest = open('private-manifest.json');
   const native = read('native.json'), pair = read('pair.json');
@@ -59,8 +59,10 @@ export function verifyMaterialWorkshopPinned(read,baseManifestBytes,readSourceFi
   }
   const service = './assets/civilization/ordinary-desert-production/services/' + sourceVersion + '.json.gz';
   assert.equal(manifest.assets[service], sha(read('service.json.gz')));
-  assert.deepEqual([r.candidateOnly, r.admitted, r.installed, r.verified, r.jobReady, r.errors, r.settingsSave,
-    r.originClosed], [true, false, true, true, true, [], 'World edits verified and saved', 'ECONNREFUSED']);
+  assert.deepEqual([r.candidateOnly, r.admitted, r.installed, r.verified, supplemented?(r.jobReady??false):r.jobReady, r.errors, r.settingsSave,
+    r.originClosed], [true, false, true, !supplemented, !supplemented, [], 'World edits verified and saved', 'ECONNREFUSED']);
+  if(supplemented){assert(r.failure?.includes('Actor not naturally posted')&&r.plot.canonicalId==='r3a:carpenter:enchanted-forest:medium:1'&&r.plot.sourceVersion==='40ff724a5636f1b6aa5d192776634124adaa96172b64c1c300c9246341e90397');assert(supplement.schema==='mythwrought.material-cold-actor-exterior-supplement.v1'&&supplement.ready&&!supplement.authority&&!supplement.admitted&&supplement.visualOnly&&!supplement.workdayReplayed&&!supplement.saveInvoked&&!supplement.tradeInvoked&&!supplement.placementInvoked);assert.deepEqual([receipt.coldSupplementSha256,supplement.originalReportSha256,supplement.source,supplement.version,supplement.scope,supplement.plot,supplement.manifestSha256,supplement.nativeSha256,supplement.pairSha256],[sha(read('cold-supplement-report.json')),sha(read('report.json')),canonicalId,sourceVersion,scope,plot,r.manifestSha256,nativeSha256,pairSha256]);assert.deepEqual([supplement.beforeOwners,supplement.afterOwners],[r.coldOwners,r.coldOwners]);assert(supplement.originalProfileUnchanged&&supplement.fromServiceWorker&&supplement.workdayIdentityAndNaturalProgressionVerified&&supplement.exactLedger&&supplement.exactWorkday&&supplement.offlineRecoveryVerified&&!supplement.errors.length&&supplement.naturalPostedGate.residentFrames.length>=4);}
+  const coldWorker=supplemented?supplement.supplementActorObservation:r.cold.restored,coldCustomer=supplemented?supplement.coldCustomer:r.cold.customer;
   const at = (p, step = 0) => p.map((v, i) => plot.origin[i] + v + (i === 1 ? 0 : step));
   const station = at(row.route.at(-1), .5), customer = at(row.publicCell);
   const fixtures = row.fixtures.map(f => ({ ...f, point: at(f.at) }));
@@ -81,10 +83,10 @@ export function verifyMaterialWorkshopPinned(read,baseManifestBytes,readSourceFi
     if (!returning) assert.ok(Math.hypot(w.actor.position[0] - station[0], w.actor.position[2] - station[2]) <= .18);
   }
   for (const w of [r.warm.serving.w, ...r.trades.map(t => t.worker)]) verifyWorker(w);
-  const after = r.cold.observation;
+  const after = supplemented?null:r.cold.observation;
   if (after) assert.deepEqual([after.w, after.p, after.phase, after.tradeAvailable],
     [r.cold.restored, r.cold.customer, 'reopened', !after.from]);
-  if (!after?.from) verifyWorker(r.cold.restored);
+  if (!after?.from) verifyWorker(coldWorker);
   else {
     // Match each observation to the closest point along the actual reverse
     // course. Segments are unit axis steps, so the projection is fractional.
@@ -107,7 +109,7 @@ export function verifyMaterialWorkshopPinned(read,baseManifestBytes,readSourceFi
     assert.equal(after.w.actor.id, after.from.w.actor.id);
     assert.ok(after.ms > after.from.ms && progress(after) > progress(after.from) + .1);
   }
-  for (const p of [r.warm.serving.p, r.cold.customer, ...(after?.from ? [after.from.p] : [])]) {
+  for (const p of [r.warm.serving.p, coldCustomer, ...(after?.from ? [after.from.p] : [])]) {
     assert.ok(p.onGround && !p.creative && p.seed === scope.seed && Math.abs(p.feet - customer[1]) <= .025);
     assert.deepEqual([Math.floor(p.x), Math.floor(p.z)], [customer[0], customer[2]]);
   }
@@ -157,13 +159,13 @@ export function verifyMaterialWorkshopPinned(read,baseManifestBytes,readSourceFi
     [saveFingerprint(saved.payload), id, pins[0], r.saved.cycle]);
   assert.deepEqual([r.saved.ledgerSha256, r.saved.workdaySha256, r.saved.ownership],
     [sha(read('ledger.json')), sha(read('workday.json')), pins]);
-  assert.deepEqual([r.cold.exactLedger, r.cold.exactWorkday, r.cold.fromServiceWorker, r.cold.restored.restored,
-    r.cold.glError, r.cold.contextLost], [true, true, true, true, 0, false]);
-  assert.ok(r.cold.startedMs > r.warm.closedMs && r.cold.restored.completedCycles >= r.saved.cycle);
-  checkKnownColdCustody(r.custody, open('cold-audit.json'));
-  assert.ok(r.frontage.witness.ready && r.frontage.consecutive >= 4);
+  if(!supplemented){
+    assert.deepEqual([r.cold.exactLedger, r.cold.exactWorkday, r.cold.fromServiceWorker, r.cold.restored.restored,r.cold.glError, r.cold.contextLost],[true,true,true,true,0,false]);assert.ok(r.cold.startedMs>r.warm.closedMs&&coldWorker.completedCycles>=r.saved.cycle);checkKnownColdCustody(r.custody,open('cold-audit.json'));
+  }else{
+    const audit=open('cold-audit.json'),profile=open('closed-profile-proof.json'),live=open('cold-supplement-live-receipt.json'),originalLive=open('root-live-receipt.json');assert(audit.schema==='mythwrought.independent-failed-run-closed-profile-audit.v1'&&audit.originalColdCloseWasNotRecorded&&audit.stoppedOriginObserved&&audit.originalReportSha256===sha(read('report.json'))&&audit.originalLiveReceiptSha256===sha(read('root-live-receipt.json')));assert(originalLive.exitCode===1&&originalLive.pinsUnchanged&&live.exitCode===0&&live.pinsUnchanged&&live.visualOnly&&!live.publicationAuthorized);assert(profile.originalUnchanged&&profile.profileCopyFresh&&profile.coldAuditSha256===sha(read('cold-audit.json'))&&profile.originalReportSha256===sha(read('report.json'))&&supplement.profileProofSha256===sha(read('closed-profile-proof.json')));const [warm,cold]=r.custody.launches;assert(warm.closedMs&&cold.startedMs>warm.closedMs&&!cold.closedMs&&cold.responses.length===1&&cold.responses[0].serviceWorker&&cold.responses[0].status===200);assert.deepEqual(audit.documentHistory.rows.map(x=>x.url),[r.custody.origin+'/preboot',r.custody.origin+'/?alpha-preview',r.custody.origin+'/?alpha-preview']);assert(supplement.originalSavedLedgerSha256===r.saved.ledgerSha256&&supplement.originalSavedWorkdaySha256===r.saved.workdaySha256&&coldWorker.restored&&coldWorker.completedCycles>=r.saved.cycle);assert(supplement.initialWorkday.naturalMovementOnly&&supplement.finalWorkday.naturalMovementOnly&&supplement.finalWorkday.completedCycles>=supplement.initialWorkday.completedCycles);const cw=open('cold-worker-strict-interior.json'),cap=cw.capture;assert.deepEqual([sha(read('cold-worker-strict-interior.json')),sha(read('cold-worker.png')),cap.imageSha256],[supplement.coldWorkerWitnessSha256,supplement.coldWorkerSha256,supplement.coldWorkerSha256]);assert(cap.ready&&cap.normalStockOnly&&cw.rayProof.left.length&&cw.rayProof.right.length&&cap.actorBracket?.actualDrawProved&&!cap.actorBracket.opticalPending&&cap.actorBracket.samples.length===6&&cap.actorOptical?.clear&&cap.actorOptical.actualTargets.length===6&&cap.actorOptical.actualTargets.every(p=>p.left.length&&p.right.length));for(const [prefix,digest]of [['',r.sourceVisualReportSha256],['cold-',supplement.coldSourceVisualReportSha256]]){const name=prefix+'source-visual-report.json',vis=open(name);assert.equal(sha(read(name)),digest);assert.deepEqual([vis.sourceVersion,vis.pairSha256],[sourceVersion,pairSha256]);assert(vis.visualUnion.ok&&!vis.visualUnion.uncovered.length&&vis.visualUnion.views.length===2&&vis.visualUnion.captured.length===2);for(const v of vis.visualUnion.captured){assert(v.ready&&!v.faults.length);assert.equal(sha(read(prefix+v.imageName)),v.imageSha256);}}
+  }  assert.ok(r.frontage.witness.ready && r.frontage.consecutive >= 4);
   for (const [file, digest] of Object.entries({ front: r.frontage.sha256, worker: r.workerSha256,
-    'cold-worker': r.coldWorkerSha256, quote: r.quoteSha256, trade: r.tradeSha256, 'settings-save': r.saveSha256 })) {
+    'cold-worker': supplemented?supplement.coldWorkerSha256:r.coldWorkerSha256, quote: r.quoteSha256, trade: r.tradeSha256, 'settings-save': r.saveSha256 })) {
     const png = read(file + '.png');
     assert.equal(sha(png), digest);
     assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
@@ -176,4 +178,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   assert(process.argv.length > 2, 'Pass one or more workshop evidence directories');
   for (const dir of process.argv.slice(2)) console.log(JSON.stringify(verifyMaterialWorkshop(dir)));
 }
+
+
 

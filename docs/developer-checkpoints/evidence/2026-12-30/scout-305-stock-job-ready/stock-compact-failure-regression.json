@@ -1,0 +1,118 @@
+{
+  "schema": "mythwrought.private.stock-materializer-compact-screen.v1",
+  "authority": false,
+  "officialNative": false,
+  "productionMutated": false,
+  "noGpu": true,
+  "privateDryMemory": true,
+  "revision": 1582,
+  "head": "33ed01e07bdaec815663d06056f8a69e0cc78524",
+  "pins": [
+    "c7cbd2c9850659272edf6f63979fd3bcc24959d7b5dcbe4fff897ac9b499d3ee",
+    "db3338643b025e7d0555f72d03f4fec5f56403eb7a622cfb9816eba859b5df8e",
+    "6dd721680fe01a6b3055673b298f645b9abdb8ef8b097e9cd8210594f362a512",
+    "20079537049c24897889741e1418b9f579d3898f8d228c8ba49706b576880d12",
+    "1b963542d7ed79398660ea49d1498b1adb7d39088a1b8a83b92cae62a39dac64"
+  ],
+  "source": {
+    "id": "r3a:carpenter:enchanted-forest:medium:1",
+    "version": "40ff724a5636f1b6aa5d192776634124adaa96172b64c1c300c9246341e90397",
+    "contractSha256": "750193b52cf8e35cd3cd3926426e4a72ae97cf66a7efcef58d74be1b0c9176f3"
+  },
+  "seed": 1417612859,
+  "region": [
+    1,
+    -1
+  ],
+  "site": {
+    "id": "civ:surface-v1:1417612859:1:-1",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      1199,
+      8,
+      -404
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      403,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "results": [
+    {
+      "i": 0,
+      "origin": [
+        1210,
+        8,
+        -445
+      ],
+      "center": [
+        1223,
+        7,
+        -433
+      ],
+      "clear": false,
+      "reason": "Indexed upper terrain exceeds the staging budget",
+      "sectionKey": "75,-27",
+      "renderBudget": {
+        "phase": "indexed-staging",
+        "bytes": 2560234,
+        "cap": 2097152,
+        "subphase": "roof-instance-staging"
+      },
+      "causeStack": "RangeError: Indexed upper terrain exceeds the staging budget\n    at requireUpperStaging (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/native-305-stage-q1580/src/terrain-mesh-composition.mjs:14:17)\n    at requireRoofInstanceStaging (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/native-305-stage-q1580/src/terrain-mesh-composition.mjs:246:5)\n    at Object.compactChunkMesh (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/native-305-stage-q1580/src/builder-assets/pack3-runtime.mjs:548:47)\n    at composeTerrainMesh (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/native-305-stage-q1580/src/terrain-mesh-composition.mjs:226:59)\n    at Object.validateUpperFurnishings (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/native-305-stage-q1580/src/civilization/settlement-materializer.mjs:427:90)\n    at place (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/native-305-stage-q1580/src/civilization/settlement-materializer.mjs:853:12)\n    at saveNative (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/native-305-stage-q1580/src/civilization/settlement-materializer.mjs:867:5)\n    at stage (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/native-305-stage-q1580/src/civilization/settlement-materializer.mjs:901:22)\n    at Object.stageForWorld (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/native-305-stage-q1580/src/civilization/settlement-materializer.mjs:1046:12)\n    at file:///D:/MW-CIV-Scout-302-305-Typed-q1561/dry-305-compact-hill-stock-v3.mjs:15:1384",
+      "elapsedMs": 10943
+    },
+    {
+      "i": 2,
+      "origin": [
+        1160,
+        10,
+        -402
+      ],
+      "center": [
+        1173,
+        10,
+        -390
+      ],
+      "clear": true,
+      "approaches": [
+        [
+          [
+            1172,
+            11,
+            -377
+          ],
+          [
+            1172,
+            11,
+            -376
+          ],
+          [
+            1172,
+            11,
+            -375
+          ],
+          [
+            1172,
+            11,
+            -374
+          ],
+          [
+            1172,
+            11,
+            -373
+          ]
+        ]
+      ],
+      "stageBuiltInMemoryOnly": true,
+      "stockMaterializerPass": true,
+      "elapsedMs": 5293
+    }
+  ]
+}
