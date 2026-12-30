@@ -16,6 +16,8 @@ import {manual14ChunkKey,validateManual14ChunkBudgets,Manual14ChunkBudgetExceede
 import {MASONRY_IDS} from '../block-packs/pack-1/core-masonry.mjs';
 import {INSET_STONE_BEARING,PAIRED_STONE_SLAB} from '../block-packs/pack-1/stone-shapes.mjs';
 import{insetPilotSource,insetPilotRow}from'../civilization/inset-mason-pilot.mjs';
+import{miningMarkerAt}from'../civilization/mining-inset-source-lineage.mjs';
+const miningMarkerRows=new WeakSet();
 import {OPEN_FLUE_MASONRY,PACK4_CIVIC_IDS} from '../block-packs/pack-4/hearth-civic.mjs';
 
 export const MANUAL14_FORMAT='mythwrought.manual-block-packs-1-and-4.v1';
@@ -122,7 +124,7 @@ function verifyPhysicalRecords(world, rows, read, {externalCell=null,externalBac
    throw Error('The paired stone slab requires its stone bearing');
   if(entry.variant===INSET_STONE_BEARING){
    const [x,y,z]=entry.at,below=[x,y-1,z],above=read([x,y+1,z]);
-   if(!entry.supportAt||key(entry.supportAt)!==key(below)||!hasStoneBrickBearing(entry,read)||!above||![15,18].includes(above.numericId)||
+   if(!entry.supportAt||key(entry.supportAt)!==key(below)||!hasStoneBrickBearing(entry,read)||!above||(![15,18].includes(above.numericId)&&!(miningMarkerRows.has(entry)&&above.numericId===170&&above.asset==='pack4:057'&&above.orientation===0))||
       ![above.shape.visibleBoxes,above.shape.collisionBoxes].every(boxes=>boxes.some(b=>b[1]===0&&b[0]<=.33&&b[2]<=.33&&b[3]>=.67&&b[5]>=.67)))throw Error('Inset masonry lacks exact stone base or overhead stock contact');
   }
   if(entry.numericId===PACK4_CIVIC_IDS.ASHEN_CHIMNEY){
@@ -262,10 +264,7 @@ export function createManual14SectionView(world,{directory,readRows,readRow,read
     typeof allowCompactPack1!=='boolean'||(externalCell!==null&&typeof externalCell!=='function')||
     (externalBacking!==null&&typeof externalBacking!=='function'))
   throw TypeError('Invalid Manual 1/4 section view');
- const decode=raw=>{
-  const row=decodeRecord(raw,{allowInset:raw?.variant===INSET_STONE_BEARING&&Array.isArray(sources)&&sources.filter(s=>insetPilotRow(s,raw)).length===1&&typeof readSourceRow==='function'&&JSON.stringify(readSourceRow(raw.at))===JSON.stringify(raw)});
-  return mountSourceLocalWindow(row,raw,world,sources,readSourceRow,readRow);
- };
+ const decode=raw=>{const allowed=raw?.variant===INSET_STONE_BEARING&&Array.isArray(sources)&&sources.filter(s=>insetPilotRow(s,raw)).length===1&&typeof readSourceRow==='function'&&JSON.stringify(readSourceRow(raw.at))===JSON.stringify(raw);const row=decodeRecord(raw,{allowInset:allowed});if(allowed&&miningMarkerAt(sources,row))miningMarkerRows.add(row);return mountSourceLocalWindow(row,raw,world,sources,readSourceRow,readRow);};
  const counts=new Map(),upper=new Set(),backing=new Set(),cache=new Map();
  let count=0,cachedRows=0,peakDecodedRows=0;
  for(const [name,value] of directory){

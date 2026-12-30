@@ -4,6 +4,7 @@ import {exactBank} from './exact-bank-lineage.mjs';
 import{insetMasonPilot as inset,insetDesertPilot as desertInset,insetMountainPilot as mountainInset}from'./inset-mason-pilot.mjs';
 import {exactWorkshop} from './exact-workshop-lineage.mjs';
 import {exactStockWorkshop} from './exact-stock-workshop-lineage.mjs';
+import{miningInsetLineage}from'./mining-inset-source-lineage.mjs';
 import {guildFascia} from './guild-fascia-lineage.mjs';
 import {desertShopLineage} from './desert-shop-lineage.mjs';
 import {arcaneRimLineage} from './arcane-rim-lineage.mjs';
@@ -29,6 +30,7 @@ export function alphaBuildingDisposition(canonicalId, sourceVersion) {
   if(canonicalId==='r1:lighthouse:snow:small:002')return sourceVersion==='42f3fbd3153d4a78d77eae116e132fefa556cad58aeb39d8f19628efc1579567'&&frozenAlphaBuildingDisposition(canonicalId,'5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0')==='alpha'?'alpha':undefined;
   const gp=exactGreenhousePotion(canonicalId);if(gp)return sourceVersion===gp.next&&frozenAlphaBuildingDisposition(canonicalId,gp.frozen)==='alpha'?'alpha':undefined;
   const bank=exactBank(canonicalId);if(bank)return sourceVersion===bank.next&&frozenAlphaBuildingDisposition(canonicalId,bank.old)==='alpha'?'alpha':undefined;
+  const mining=miningInsetLineage(canonicalId);if(mining)return sourceVersion===mining.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,mining.previous)==='alpha'?'alpha':undefined;
   const stock=exactStockWorkshop(canonicalId);if(stock)return sourceVersion===stock.next&&frozenAlphaBuildingDisposition(canonicalId,stock.old)==='alpha'?'alpha':undefined;
   if(canonicalId===mountainInset.canonicalId)return sourceVersion===mountainInset.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,mountainInset.previous)==='alpha'?'alpha':undefined;
     if(canonicalId===desertInset.canonicalId)return sourceVersion===desertInset.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,desertInset.previous)==='alpha'?'alpha':undefined;

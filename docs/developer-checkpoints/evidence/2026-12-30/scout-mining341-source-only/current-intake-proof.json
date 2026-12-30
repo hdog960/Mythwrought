@@ -1,0 +1,74 @@
+{
+  "schema": "private.mining341-current-intake-proof.v1",
+  "head": "6dd86e0ac80f07c8a5949e6ec51d42d05c7e2fe4",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "authority": false,
+  "productionAdmissionsUnchanged": true,
+  "previousSourceRegistrations": [
+    {
+      "id": "r1:lighthouse:mountain:medium:001",
+      "source": "d447d79ad6b6b2576d04948031cbe818ede532886c099039aaefacf520922338",
+      "retained": true
+    },
+    {
+      "id": "r4:grand-archive:desert:small:01",
+      "source": "3036fc15e45b22613f56e71ee3326a84efad7deb3f8065146c8f9f98a0cdac49",
+      "retained": true
+    },
+    {
+      "id": "r4:civic-hall:snow:large:05",
+      "source": "72cdd05cad8d98ccf82fa04cebc373777ea5d062a5a4558b92ce7c7fcc5bdf3b",
+      "retained": true
+    }
+  ],
+  "source341": "9b0c08407e553c272e68ca0ba974d6089b0227e3e93af5377631b1acac1609f1",
+  "contract341": "f8949fcdef77a66ee51528dba907ccf4da59a20b8ae6f5f35d53d233d7aa863b",
+  "sourceOnly": true,
+  "hold327": "Mining327 original structural hold and private entry weather exposure unresolved",
+  "report": {
+    "canonicalId": "r3a:mining-workshop:temperate:large:1",
+    "sourceVersion": "9b0c08407e553c272e68ca0ba974d6089b0227e3e93af5377631b1acac1609f1",
+    "category": "mining-workshop",
+    "biome": "temperate",
+    "size": "large",
+    "eligibleClasses": [
+      "town",
+      "city"
+    ],
+    "ordinaryClasses": [],
+    "sourcePath": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+    "sourceBlob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713",
+    "contractSha256": "f8949fcdef77a66ee51528dba907ccf4da59a20b8ae6f5f35d53d233d7aa863b",
+    "dimensions": [
+      36,
+      25,
+      34
+    ],
+    "contacts": 1158,
+    "turns": 0,
+    "openings": [
+      {
+        "at": [
+          17,
+          2,
+          33
+        ],
+        "facing": "south",
+        "width": 2,
+        "height": 3
+      }
+    ],
+    "cells": 5125,
+    "state": "source-bound-only",
+    "basis": "frozen-original-module",
+    "requires": [
+      "prefab-receipt",
+      "site-evidence",
+      "owner-review"
+    ],
+    "milliseconds": 316,
+    "grantsPlacementAuthority": false,
+    "admitted": false
+  }
+}

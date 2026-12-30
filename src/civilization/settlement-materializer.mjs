@@ -26,7 +26,8 @@ import { frostwardExactCityHillDimensions } from './frostward-temple.mjs';
 import { villageTempleForPlot } from './settlement-temple.mjs';
 import { fourWindsExactCityHillDimensions } from './original-four-winds-market.mjs';
 import { verifySnowCityServiceBearing } from './snow-city-service-bearing.mjs';
-import{insetPilotFor,insetPilotSource}from'./inset-mason-pilot.mjs';
+import{bindInsetMasonPilot,insetPilotFor,insetPilotSource}from'./inset-mason-pilot.mjs';
+import{miningInsetPilots}from'./mining-inset-source-lineage.mjs';
 import { MANUAL14_EXPANDED_MAX_ROWS, manual14OriginalCount, fingerprintManual14Rows } from '../builder-assets/manual14-expanded-documents.mjs';
 import { createManual14ExpandedBridge, createManual14SavedBridge, MANUAL14_MAX_CELLS,
   prepareManual14MasonryRecovery } from '../builder-assets/manual14-layer.mjs';
@@ -265,6 +266,7 @@ export function originalModuleStaticPlacements(blueprint, sourceVersion) {
   }));
   if (blueprint.type === 'armorer' && blueprint.variant === 1)
     return bindArmorerBearings(blueprint, sourceVersion, staticPlacements);
+  if(miningInsetPilots.some(p=>p.sourceVersion===sourceVersion&&p.producerId===blueprint.id))return bindInsetMasonPilot(blueprint,sourceVersion,staticPlacements);
   if (staticPlacements.some(p=>p.variant==='inset-stone-bearing-v1')&&!isAlternateMasonId(blueprint.id)) throw Error('Unregistered inset masonry source');
   if (isAlternateMasonId(blueprint.id)) return bindMasonBearings(blueprint, sourceVersion, staticPlacements);
   return originalBlacksmithHearthPlacements(blueprint, sourceVersion, staticPlacements);
@@ -995,7 +997,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     const plan = positioned.length === 1 && positioned[0].plan;
     const insetPlan=insetPilotSource(plan),local=sourceLocalProfile(plan);
     if(local&&!(local.plan(plan)&&additions.manual14===local.rows&&site.classification===local.site&&site.biome===local.biome&&expanding&&baseline.count===0&&typeof resolveSource==='function'))throw Error('Source-local requires pristine exact source-backed construction');
-    if(insetPlan&&!(additions.manual14===insetPilotFor(plan).manualRows&&site.classification==='town'&&site.biome===(insetPilotFor(plan).biome??'temperate')&&expanding&&baseline.count===0&&typeof resolveSource==='function'))throw Error('Inset masonry requires pristine exact source-backed construction');
+    if(insetPlan&&!(additions.manual14===insetPilotFor(plan).manualRows&&site.classification===(insetPilotFor(plan).classification??'town')&&site.biome===(insetPilotFor(plan).biome??'temperate')&&expanding&&baseline.count===0&&typeof resolveSource==='function'))throw Error('Inset masonry requires pristine exact source-backed construction');
     if (plan && ((additions.manual14 > MANUAL14_EXPANDED_MAX_ROWS && additions.manual14 === manual14OriginalCount(plan) &&
         site.classification === 'town' && site.biome === 'desert') || insetPlan || local) && expanding && baseline.count === 0 &&
         typeof resolveSource === 'function') {
