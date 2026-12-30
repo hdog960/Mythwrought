@@ -1,0 +1,32 @@
+{
+  "authority": false,
+  "roof": {
+    "schema": "mythwrought.authored-roof-contact.v1",
+    "canonicalId": "r2:magic-shop:enchanted-forest:small:01",
+    "payloadSha256": "7d0654b935e4c77cce52ba4b60fe5f26738de54a4e6c82ce9bb84ee3de989e73",
+    "grantsPlacementAuthority": false,
+    "state": "verified",
+    "roofCells": 508,
+    "rootedRoofCells": 508,
+    "unsupportedRoofCells": 0,
+    "foundationCells": 306,
+    "unresolvedStructuralCells": 0,
+    "unresolved": [],
+    "unsupported": [],
+    "reviewedStockProjection": {
+      "schema": "mythwrought.reviewed-shop-stock-structural-contact.v1",
+      "sourceVersion": "7d0654b935e4c77cce52ba4b60fe5f26738de54a4e6c82ce9bb84ee3de989e73",
+      "contractSha256": "477c7314693fa9bfd6928fc6bc13c65e48fecb59a206d77b317f221decb6b251",
+      "choiceSha256": "53485a531d3203d2312ab15054cf0e24aecbdb448423392480d17e989092e016",
+      "projectionSha256": "a228cc66da8cb7eff0838752a9af976962ca1b624a984ecccedf599c4ff5e72e",
+      "applied": 382,
+      "rawRefusal": {
+        "reason": "roof-contact-unresolved",
+        "unsupportedRoofCells": 508,
+        "unresolvedStructuralCells": 382
+      },
+      "sourceUnchanged": true,
+      "authority": false
+    }
+  }
+}
