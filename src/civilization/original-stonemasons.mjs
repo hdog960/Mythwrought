@@ -5,15 +5,15 @@ import { masonCanonicalId } from './stonemason-identities.mjs';
 const originals = [
   {
     canonicalId: 'r3a:stonemason:desert:large:1',
-    sourceVersion: '8e9d3c9d3d5e82b4b289fa56b85f54ad1a52fae4ec58933ab8eb4d09ca940d0b',
-    placementContractSha256: '77b004fa10830e2c1f24e4d5b2f8e32b97bf7e9133d31ac6025457cc6fa54bba',
+    sourceVersion: '5f9a671e9209e2701faa41bcc6a8a7f7c6bb65ccbd900c34c6a23ac8ca64425a',
+    placementContractSha256: 'd644f2d9e8ef8fbb1963d073f0d9120effc8128ac3564930f853d5808c949dbd',
     extents: { x: 35, z: 30 }, gate: [16, 2, 29],
     bench: [6, 2, 5], finish: [28, 2, 24], finishId: 18,
   },
   {
     canonicalId: 'r3a:stonemason:desert:medium:1',
-    sourceVersion: 'cefb2edecd0e277a0600878092add0a6249bbf19555e54deb96856302d47d098',
-    placementContractSha256: 'eadff0afc8f4a7280c624e73f0ded3ce81b2fea789db7ffa6c3461171ac2c9d7',
+    sourceVersion: '969b037d3461e2ff77daeaa748afef8acfc8b5c48dff529707b9a3e96972aa02',
+    placementContractSha256: 'f43fef95bafa872bf7b94da47da93af6eb1140ea9acac32f6bf19af8b11fd444',
     extents: { x: 30, z: 28 }, gate: [14, 2, 27],
     bench: [6, 2, 5], finish: [21, 2, 22], finishId: 15,
   },
