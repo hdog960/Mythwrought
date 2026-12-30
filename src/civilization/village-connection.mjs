@@ -1,6 +1,6 @@
 import { readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
 import { traverseRetainedDescent } from '../living-underworld/retained-switchback-descent-route.mjs';
-import { STEP_HEIGHT } from '../physics.mjs';
+import { STEP_HEIGHT, WALK_SPEED } from '../physics.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 
@@ -77,7 +77,7 @@ export function inspectWalkableSettlementEntrance(world, candidate, requiredEntr
   return inspected;
 }
 
-function walkSettlementEntrance(world, { plan, approaches }, requiredEntrance, inspect) {
+function walkSettlementEntrance(world, { plan, approaches }, requiredEntrance, inspect, independentRoadIndices = null) {
   const roadEnd = approaches[0]?.at(-1);
   if (!roadEnd) return false;
   const terrain = walkWorld(world);
@@ -102,8 +102,9 @@ function walkSettlementEntrance(world, { plan, approaches }, requiredEntrance, i
       approach.length>=3 && [1,2].every(i=>approach[i-1][0]===x && approach[i-1][2]===z-i &&
         terrain.get(x,y-1,z-i)===BLOCK.STONE);
     for (const offset of [.1, -.1, 0, .25, -.25, .375, -.375]) {
-      const route = [roadPose(terrain, separateGateRoads?approach.at(-1):roadEnd)];
-      if (index > 0&&!separateGateRoads) route.push(roadPose(terrain, approach.at(-1)));
+      const separateRoad = separateGateRoads || independentRoadIndices?.has(index);
+      const route = [roadPose(terrain, separateRoad?approach.at(-1):roadEnd)];
+      if (index > 0&&!separateRoad) route.push(roadPose(terrain, approach.at(-1)));
       route.push(...approach.toReversed().map(point => {
         const step = roadPose(terrain, point);
         // A raised authored front threshold can occupy the last planned approach.
@@ -129,13 +130,54 @@ function walkSettlementEntrance(world, { plan, approaches }, requiredEntrance, i
         const course = Object.freeze(route.map(point => Object.freeze(point)));
         inspect(Object.freeze({
           entrance: Object.freeze({ index, at: Object.freeze([...entry]), facing }),
-          offset, roadStart: course[0], approachRoadEnd: course[index > 0&&!separateGateRoads ? 1 : 0], course, forward, reverse,
+          offset, roadStart: course[0], approachRoadEnd: course[index > 0&&!separateRoad ? 1 : 0], course, forward, reverse,
         }));
       }
       return true;
     }
     return false;
   });
+}
+
+
+// Opt-in for a caller that also produces and verifies a complete connected
+// public-road network. The old shared-road contract remains unchanged elsewhere.
+// At most 120 stock 1/60 s frames are allowed per waypoint. A shared direct
+// link beyond this generous physical upper bound cannot be the real network.
+export function settlementEntranceRoadIndices({plan,approaches}) {
+  const first=approaches[0]?.at(-1); if(!first||!Array.isArray(plan.entrances)||plan.entrances.length!==approaches.length)return null;
+  const validPoint=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isSafeInteger);
+  if(!validPoint(first)||approaches.some(a=>!a?.length||!a.every(validPoint)))return null;
+  const oppositeGate=plan.canonicalId?.startsWith('r3:gatehouse:')&&plan.entrances.length===2&&plan.entrances.some(e=>e.facing==='north')&&plan.entrances.some(e=>e.facing==='south');
+  const indices=[0];
+  for(let i=1;i<approaches.length;i++){
+    const end=approaches[i].at(-1);
+    if(oppositeGate||plan.entrances[i].road===true&&Math.hypot(end[0]-first[0],end[2]-first[2])>2*WALK_SPEED+.12)indices.push(i);
+  }
+  return Object.freeze(indices);
+}
+// Preliminary local door access ONLY; never ready or road connected by itself.
+export function inspectSettlementEntranceRoadApproaches(world,candidate){
+  const indices=settlementEntranceRoadIndices(candidate);if(!indices)return null;
+  const courses=[];
+  for(const entrance of candidate.plan.entrances){let proof=null;if(!walkSettlementEntrance(world,candidate,entrance,result=>{proof=result;},new Set(indices)))return null;courses.push(proof);}
+  return Object.freeze({indices,courses:Object.freeze(courses),publicNetworkVerified:false});
+}
+// Each independent endpoint must have its own exact real route to the SAME
+// nominated public graph anchor. This intentionally rejects partial networks,
+// missing paving, grade discontinuity and ungrounded forward/reverse travel.
+// The caller must still use stock prepareSurveyedRoadPlacement with owner mask.
+export function verifyConnectedSettlementEntrances(world,candidate,routes,anchor){
+  const indices=settlementEntranceRoadIndices(candidate),same=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===3&&b.length===3&&a.every((n,i)=>n===b[i]),valid=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isSafeInteger);
+  if(!indices||!valid(anchor)||!Array.isArray(routes)||routes.length!==indices.length)return {ok:false,reason:'incomplete-independent-roads'};
+  for(let j=0;j<indices.length;j++){
+    const route=routes[j],index=indices[j];
+    if(!Array.isArray(route)||route.length<3||!route.every(valid)||!same(route[0],candidate.approaches[index].at(-1))||!same(route.at(-1),anchor)||new Set(route.map(([x,,z])=>x+','+z)).size!==route.length||route.slice(1).some(([x,y,z],i)=>Math.abs(x-route[i][0])+Math.abs(z-route[i][2])!==1||Math.abs(y-route[i][1])>STEP_HEIGHT))return {ok:false,reason:'disconnected-independent-road',entranceIndex:index};
+    if(!route.slice(1,-1).some(([x,y,z])=>world.get(x,y-1,z)===VILLAGE_ROAD_PAVING_ID))return {ok:false,reason:'unpaved-independent-road',entranceIndex:index};
+  }
+  const graph=verifyPavedVillageConnections(world,routes);if(!graph.ok)return {ok:false,reason:'public-road-walk',detail:graph};
+  const local=inspectSettlementEntranceRoadApproaches(world,candidate);if(!local)return {ok:false,reason:'local-entrance-walk'};
+  return Object.freeze({ok:true,indices:local.indices,courses:local.courses,publicNetworkVerified:true,anchor:Object.freeze([...anchor])});
 }
 
 export function findVillageConnection(...args) {
