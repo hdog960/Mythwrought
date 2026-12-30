@@ -1,0 +1,377 @@
+{
+  "schema": "mythwrought.road-to-beta-render-observation.v1",
+  "authority": false,
+  "source": "r3a:mining-workshop:temperate:large:1",
+  "version": "9b0c08407e553c272e68ca0ba974d6089b0227e3e93af5377631b1acac1609f1",
+  "site": "civ:surface-v1:27194:1:-2",
+  "actualReportSha256": "ef5d2b2aeec209ac05c55456a83c1cedead56505da2e0a26240a0d7c59611cfa",
+  "stockShapeProofSha256": "0d6b001d0c1d779139f7accc9fd3aad14be948e26fc31f086e18f2c06753086a",
+  "stockRules": {
+    "src/depth.mjs": "b47d956c98e848f4e954b411ff0136a6d1df87d0107e2f1b1e78cd9eadc069f1",
+    "src/voxel.mjs": "9a8e2c2989b595b484b72bd92dcf555888858e31baacd8cb39f4c643f96c12e7",
+    "src/main.mjs": "f6b09af85b700c9c64a930877f978dff54ccdf3a1da63731c4f459aa30b15081",
+    "src/world-height-stream.mjs": "f2edffaf4a272ef483bfd422127974912ed9e8d44c8443c9f93bd3b55f5ac411",
+    "tests/helpers/civ-prestige-visual-handoff.mjs": "faaca1c9168952720f248326e174646037dc7ee250237e1c93c971c28cb29f6f",
+    "tools/civilization/prestige-foreground-clear-exterior.mjs": "cf812c89a01f171c95a2fa71bbca3931bebbe080be86b34e3f6afb9492ea4b6e"
+  },
+  "observations": [
+    {
+      "phase": "warm",
+      "actualFrame": 184,
+      "eye": [
+        1178.5,
+        8.55099625,
+        -1151.5
+      ],
+      "playerChunk": [
+        73,
+        -72
+      ],
+      "legacyChunkRadius": 2,
+      "legacyBoundsXZ": [
+        1136,
+        1216,
+        -1184,
+        -1104
+      ],
+      "actualStockRay": {
+        "phase": "warm",
+        "view": 1,
+        "pixel": [
+          100,
+          380
+        ],
+        "ray": [
+          0.5088907566867017,
+          -0.015956579798747653,
+          -0.8606832084570735
+        ],
+        "precise": {
+          "visible": [],
+          "collision": []
+        },
+        "stockHit": {
+          "at": [
+            1226,
+            7,
+            -1234
+          ],
+          "id": 1,
+          "natural": 1,
+          "source": null
+        },
+        "owner": "76,-78",
+        "wanted": false,
+        "resident": false,
+        "drawn": false,
+        "stockFrame": 184
+      },
+      "hitCenterDistance": 95.02160066594077,
+      "ownerOffset": [
+        3,
+        -6
+      ],
+      "ndc": [
+        -0.8394568690095847,
+        -0.27899159663865536
+      ],
+      "sourceEnvelope": [
+        -0.7374026758659152,
+        0.7499158210681764,
+        -0.23041853479664595,
+        0.8654420595738348
+      ],
+      "otherSampledStockHitsDrawn": 13,
+      "sourceUnionOwners": 18,
+      "sourceUnionUncovered": []
+    },
+    {
+      "phase": "cold",
+      "actualFrame": 2012,
+      "eye": [
+        1178.5,
+        8.55099625,
+        -1151.5
+      ],
+      "playerChunk": [
+        73,
+        -72
+      ],
+      "legacyChunkRadius": 2,
+      "legacyBoundsXZ": [
+        1136,
+        1216,
+        -1184,
+        -1104
+      ],
+      "actualStockRay": {
+        "phase": "cold",
+        "view": 1,
+        "pixel": [
+          100,
+          380
+        ],
+        "ray": [
+          0.5088907566867017,
+          -0.015956579798747653,
+          -0.8606832084570735
+        ],
+        "precise": {
+          "visible": [],
+          "collision": []
+        },
+        "stockHit": {
+          "at": [
+            1226,
+            7,
+            -1234
+          ],
+          "id": 1,
+          "natural": 1,
+          "source": null
+        },
+        "owner": "76,-78",
+        "wanted": false,
+        "resident": false,
+        "drawn": false,
+        "stockFrame": 2012
+      },
+      "hitCenterDistance": 95.02160066594077,
+      "ownerOffset": [
+        3,
+        -6
+      ],
+      "ndc": [
+        -0.8394568690095847,
+        -0.27899159663865536
+      ],
+      "sourceEnvelope": [
+        -0.7374026758659152,
+        0.7499158210681764,
+        -0.23041853479664595,
+        0.8654420595738348
+      ],
+      "otherSampledStockHitsDrawn": 13,
+      "sourceUnionOwners": 18,
+      "sourceUnionUncovered": []
+    }
+  ],
+  "precedent": {
+    "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-312-stock-job-ready/road-to-beta-render-observation.json",
+    "commit": "e9cf7d7c3b7678164da901715ecbe4bdf5e9acb0",
+    "sha256": "91c841c0e18cba451c3472cf39d10e0203594bc7784aaf3c68a6755045dda866"
+  },
+  "observation": "Natural grass about95m away lies outside both legacy 5×5 stock candidate window and projected authored source envelope. No source geometry intersects these rays. All other sampled local terrain and source controls were wanted, resident and drawn; complete authored source union18/18.",
+  "action": "Road to Beta: distant horizon terrain LOD / continuous sight residency and instant turn visibility without unloading behind player, benchmark exact site and preserve near quality/mobile FPS. No assertion of unlimited Alpha draw distance. Near/local and authored geometry missing remains a hold. Preserve precise front camera size/telemetry limitation; require independent final site B close front check before final catalog admission.",
+  "frontQualification": {
+    "proofSha256": "0561717af69a354f41d3c7ee365ac018779563ee340cb69f4f797c73d4fe5e38",
+    "frontImageSha256": "5c63a1460694825b2ef02a7ec72e99da022cdb663fbbb7032a8d53258081fdf4",
+    "actualStockWitness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "74,-72",
+        "75,-72",
+        "76,-72",
+        "sky:74,-72,0",
+        "sky:75,-72,0",
+        "sky:76,-72,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 70
+    },
+    "fullFrontCameraTelemetryAbsent": true,
+    "farWall": {
+      "pixel": [
+        458,
+        309
+      ],
+      "jitter": 0,
+      "hit": {
+        "t": 45.631711429962834,
+        "at": [
+          1211,
+          13,
+          -1173
+        ],
+        "local": [
+          18,
+          4,
+          0
+        ],
+        "asset": "pack1:002",
+        "role": "wall",
+        "box": [
+          1211,
+          13,
+          -1173,
+          1212,
+          14,
+          -1172
+        ]
+      },
+      "owner": "75,-74",
+      "legacyEligible": false,
+      "predictedWanted": false,
+      "actualExpected": false,
+      "actualFrameFullTelemetryAbsent": true
+    },
+    "intermediatePartitions": [
+      {
+        "pixel": [
+          448,
+          304
+        ],
+        "jitter": 0,
+        "hit": {
+          "t": 37.657369506919714,
+          "at": [
+            1209,
+            13,
+            -1165
+          ],
+          "local": [
+            16,
+            4,
+            8
+          ],
+          "asset": "pack1:002",
+          "role": "workroom-partition",
+          "box": [
+            1209,
+            13,
+            -1165,
+            1210,
+            14,
+            -1164
+          ]
+        },
+        "owner": "75,-73",
+        "legacyEligible": true,
+        "predictedWanted": true,
+        "actualExpected": false,
+        "actualFrameFullTelemetryAbsent": true
+      },
+      {
+        "pixel": [
+          466,
+          325
+        ],
+        "jitter": 0,
+        "hit": {
+          "t": 37.54211654471128,
+          "at": [
+            1212,
+            11,
+            -1165
+          ],
+          "local": [
+            19,
+            2,
+            8
+          ],
+          "asset": "pack1:002",
+          "role": "workroom-partition",
+          "box": [
+            1212,
+            11,
+            -1165,
+            1213,
+            12,
+            -1164
+          ]
+        },
+        "owner": "75,-73",
+        "legacyEligible": true,
+        "predictedWanted": true,
+        "actualExpected": false,
+        "actualFrameFullTelemetryAbsent": true
+      }
+    ],
+    "nearPartitions": [
+      {
+        "pixel": [
+          443,
+          285
+        ],
+        "jitter": 0,
+        "hit": {
+          "t": 20.741761023808106,
+          "at": [
+            1209,
+            13,
+            -1148
+          ],
+          "local": [
+            16,
+            4,
+            25
+          ],
+          "asset": "pack1:002",
+          "role": "workroom-partition",
+          "box": [
+            1209,
+            13,
+            -1148,
+            1210,
+            14,
+            -1147
+          ]
+        },
+        "owner": "75,-72",
+        "legacyEligible": true,
+        "predictedWanted": true,
+        "actualExpected": true,
+        "actualFrameFullTelemetryAbsent": true
+      },
+      {
+        "pixel": [
+          481,
+          289
+        ],
+        "jitter": 0,
+        "hit": {
+          "t": 20.773324524319214,
+          "at": [
+            1212,
+            13,
+            -1148
+          ],
+          "local": [
+            19,
+            4,
+            25
+          ],
+          "asset": "pack1:002",
+          "role": "workroom-partition",
+          "box": [
+            1212,
+            13,
+            -1148,
+            1213,
+            14,
+            -1147
+          ]
+        },
+        "owner": "75,-72",
+        "legacyEligible": true,
+        "predictedWanted": true,
+        "actualExpected": true,
+        "actualFrameFullTelemetryAbsent": true
+      }
+    ],
+    "scope": "Front actual witness, approach, installed physical source and two whole-source exterior unions accepted for first-site Alpha source job qualification only. Intermediate partitions ~37.6m predicted wanted, actual draw not independently proved. No claim they were drawn. Far wall45.63m outside stock legacy. Near partition20.74m is actual expected and stock witness ready; full frontend draw telemetry absent. Require exact close front on independent B for final catalog admission; retain all A role/Save/cold and source union, no A role replay."
+  }
+}
