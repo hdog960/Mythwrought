@@ -1,0 +1,1554 @@
+{
+  "schema": "mythwrought.material-workshop-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:27379:6:2",
+    "seed": 27379,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:stonemason:desert:small:1",
+    "sourceVersion": "2fe3af5f4d9e7f7e73a26f2070442ef52bc2ab2da0f2a756a5baafb190dab839",
+    "origin": [
+      5172,
+      8,
+      1789
+    ],
+    "turns": 0
+  },
+  "name": "Coppermarket",
+  "expected": [
+    "627b569ec4976bb4d2172ae6ba69c953c04712e9f3ab173e8307a2d369c7b670",
+    "f764a17e29ccf4398f69afc54829cfed730bc482083a23ffd75d3d8d0bdc0d4f"
+  ],
+  "role": "stonemason",
+  "workerId": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+  "displayName": "Stonemason",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        7
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        5178,
+        10,
+        1796
+      ]
+    },
+    {
+      "at": [
+        15,
+        2,
+        21
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        5187,
+        10,
+        1810
+      ]
+    }
+  ],
+  "supply": {
+    "canonicalId": "r3a:stonemason:desert:small:1",
+    "itemId": "artifice:material:stone-grit",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:stone-grit",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:stone-grit",
+          "quantity": 3
+        }
+      ],
+      "durationTicks": 7,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "foundingLots": 4,
+    "capacity": 12
+  },
+  "pairSha256": "b0701be6d956a12c47b6914f9be6d935f4b271eebb66d06596262b4394d45f50",
+  "nativeSha256": "fdcb4a6318d5eeab881276239a660165e3f6170d2099eb018ff567814006030d",
+  "manifestSha256": "c8b6116351aebe79eb28cc60074487b8286875bceea588f1a280b3c643c8784a",
+  "runnerSha256": "b309aa6e494a74724432090fc2dba9d23cbf7aff8c4ec0ff7cd0f09531ef6cdf",
+  "browser": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "node": "v26.15.0",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": true,
+  "steps": [
+    {
+      "message": "Installed exact workshop, road and owner banks with no prior deliveries or trades",
+      "seconds": 22.6
+    },
+    {
+      "message": "Captured full exact exterior in the original warm role session",
+      "seconds": 51.2
+    },
+    {
+      "message": "Captured the mounted workshop from natural ground",
+      "seconds": 51.2
+    },
+    {
+      "message": "Customer walked the last steps to the service cell",
+      "seconds": 53.6
+    },
+    {
+      "message": "The registered worker completed a material workday and staffed the counter",
+      "seconds": 89.5
+    },
+    {
+      "message": "Confirmed the stock purchase and sale",
+      "seconds": 93.1
+    },
+    {
+      "message": "Settings Save verified and origin stopped",
+      "seconds": 98.4
+    },
+    {
+      "message": "Offline browser restored the saved workday, stock, placement and paving",
+      "seconds": 106.8
+    },
+    {
+      "message": "Captured complete exact exterior during original closed-origin offline recovery",
+      "seconds": 161.5
+    },
+    {
+      "message": "A fresh offline browser recovered the same worker, workday, stock, paid ledger and owners",
+      "seconds": 165.3
+    }
+  ],
+  "errors": [],
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "quote": "Commerce\nClose\nBuy Stone Grit\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "531d4d3e-5051-4fde-af54-40042cbc07f3",
+        "quoteId": "531d4d3e-5051-4fde-af54-40042cbc07f3",
+        "merchantId": "r3a:stonemason:desert:small:1",
+        "itemId": "artifice:material:stone-grit",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-finishing-bay",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-l4j-1",
+          "position": [
+            5186.383933032877,
+            10,
+            1810.499902415053
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "merchantAccount": {
+        "wallet": 880,
+        "funds": 1120,
+        "stock": 2,
+        "revision": 2,
+        "lastSupplyCycle": 1
+      },
+      "stock": {
+        "artifice:material:stone-grit": 1
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "quote": "Commerce\nClose\nBuy Stone Grit\nReview offer\nSell Stone Grit\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "86215bd1-ed26-4b4a-ac26-9c53a5804c76",
+        "quoteId": "86215bd1-ed26-4b4a-ac26-9c53a5804c76",
+        "merchantId": "r3a:stonemason:desert:small:1",
+        "itemId": "artifice:material:stone-grit",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-finishing-bay",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-l4j-1",
+          "position": [
+            5186.383933032877,
+            10,
+            1810.499902415053
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "merchantAccount": {
+        "wallet": 960,
+        "funds": 1040,
+        "stock": 3,
+        "revision": 3,
+        "lastSupplyCycle": 1
+      },
+      "stock": {}
+    }
+  ],
+  "shellAttempts": [
+    {
+      "profileId": "mw-ErAUez",
+      "shellRequests": 2213,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261230-alpha-scout305-745",
+      "verified": 2214,
+      "elapsedMs": 6060
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:56939",
+    "profileAbsentMs": 1798623056559,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798623057096,
+        "requests": [
+          {
+            "requestId": "3CEBC62AB926933427A04AE35F89C3B4",
+            "method": "GET",
+            "url": "http://127.0.0.1:56939/preboot",
+            "ms": 1798623057111
+          },
+          {
+            "requestId": "293AD7804E0EBC03BEF9605DD5AA4B61",
+            "method": "GET",
+            "url": "http://127.0.0.1:56939/?alpha-preview",
+            "ms": 1798623070519
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "3CEBC62AB926933427A04AE35F89C3B4",
+            "url": "http://127.0.0.1:56939/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798623057118
+          },
+          {
+            "requestId": "293AD7804E0EBC03BEF9605DD5AA4B61",
+            "url": "http://127.0.0.1:56939/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798623070522
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:56939/preboot",
+            "ms": 1798623057122
+          },
+          {
+            "url": "http://127.0.0.1:56939/?alpha-preview",
+            "ms": 1798623070526
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:56939/preboot",
+            "ms": 1798623057102
+          },
+          {
+            "url": "http://127.0.0.1:56939/?alpha-preview",
+            "ms": 1798623070512
+          }
+        ],
+        "closedMs": 1798623154921,
+        "sessions": [
+          {
+            "name": "Session_13443096659389499",
+            "bytes": 29409,
+            "sha256": "ca36d16d64e911ca2a527381d5b106af0d8eef2d3c59b6cb691bc9e63f312699",
+            "createdMs": 1798623059389.0085,
+            "modifiedMs": 1798623152366.5042,
+            "visits": [
+              "http://127.0.0.1:56939/preboot",
+              "http://127.0.0.1:56939/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798623155407,
+        "requests": [
+          {
+            "requestId": "47D684189D8F8C5F261DB5CA950EDECA",
+            "method": "GET",
+            "url": "http://127.0.0.1:56939/?alpha-preview",
+            "ms": 1798623155421
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "47D684189D8F8C5F261DB5CA950EDECA",
+            "url": "http://127.0.0.1:56939/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798623155442
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:56939/?alpha-preview",
+            "ms": 1798623155445
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:56939/?alpha-preview",
+            "ms": 1798623155412
+          }
+        ],
+        "closedMs": 1798623221890,
+        "sessions": [
+          {
+            "name": "Session_13443096659389499",
+            "bytes": 29409,
+            "sha256": "ca36d16d64e911ca2a527381d5b106af0d8eef2d3c59b6cb691bc9e63f312699",
+            "createdMs": 1798623059389.0085,
+            "modifiedMs": 1798623152366.5042,
+            "visits": [
+              "http://127.0.0.1:56939/preboot",
+              "http://127.0.0.1:56939/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13443096757731303",
+            "bytes": 17313,
+            "sha256": "8d09bad1c54bc3aab8ef385b563a02fb0f2d17b08eedc601c9b2e35ad6459306",
+            "createdMs": 1798623157730.7905,
+            "modifiedMs": 1798623219326.9692,
+            "visits": [
+              "http://127.0.0.1:56939/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "aaa2c472cbaca731d9f3e91910b4b146a4db6cc6f1cef3216359156b738796d8"
+      }
+    ]
+  },
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27379:6:2",
+      "seed": 27379,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "627b569ec4976bb4d2172ae6ba69c953c04712e9f3ab173e8307a2d369c7b670",
+      "pavedStageSha256": "f764a17e29ccf4398f69afc54829cfed730bc482083a23ffd75d3d8d0bdc0d4f"
+    },
+    {
+      "phase": "cold",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27379:6:2",
+      "seed": 27379,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "627b569ec4976bb4d2172ae6ba69c953c04712e9f3ab173e8307a2d369c7b670",
+      "pavedStageSha256": "f764a17e29ccf4398f69afc54829cfed730bc482083a23ffd75d3d8d0bdc0d4f"
+    }
+  ],
+  "preset": "economy",
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "627b569ec4976bb4d2172ae6ba69c953c04712e9f3ab173e8307a2d369c7b670",
+      "pavedStageSha256": "f764a17e29ccf4398f69afc54829cfed730bc482083a23ffd75d3d8d0bdc0d4f",
+      "plots": [
+        {
+          "canonicalId": "r3a:stonemason:desert:small:1",
+          "sourceVersion": "2fe3af5f4d9e7f7e73a26f2070442ef52bc2ab2da0f2a756a5baafb190dab839",
+          "origin": [
+            5172,
+            8,
+            1789
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "6bd86f17161f2ee733d9fb8a918d8f74e7451ebf3beaf77162fe46a01887ae2d",
+      "profile": "b22f1fb88100fdb4f341b104c948e1da9d4ac1937721091d9664c8420dc87ff0",
+      "pack2": "570c1011a6835e58d2802c51628d81d6607ca7b7f13b7fdcef24bb2d096bc413",
+      "manual14": "203eea8f5056d6346923ae9a18db0e85dce49f72ef5b8e3dd3dff229daaf8328",
+      "pack5": "d846823345f74d5a3f925087822f232b50a5aac7b3853fa2841a612c4bf93e51",
+      "pack3": "26b68916bf7095d7323c8533556dbcdaaf576af46072329d856ce1f691681e7d"
+    },
+    "road": [
+      71,
+      71,
+      71
+    ]
+  },
+  "frontage": {
+    "point": [
+      5183,
+      9,
+      1829
+    ],
+    "target": [
+      5184,
+      12.5,
+      1816.5
+    ],
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "323,112",
+        "323,113",
+        "324,112",
+        "324,113"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 55
+    },
+    "consecutive": 4,
+    "sha256": "7f41a7252b28d14eec2ff4a0848e088fd56bfae29a41a6fdcbb483bdb7ecbb03"
+  },
+  "sourceVisualReportSha256": "33931ccf0fcf8faee480242d7d738c0a0a4b4562d4dd5fa1ba182811ba566e69",
+  "customerWalk": {
+    "initialization": "separate grounded start beside public station",
+    "completed": [
+      {
+        "point": [
+          5186.5,
+          10,
+          1813.5
+        ],
+        "reached": {
+          "x": 5186.5,
+          "z": 1813.5,
+          "feet": 10.000996249999998,
+          "yaw": 2.609868586330988,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          5186.5,
+          10,
+          1812.5
+        ],
+        "reached": {
+          "x": 5186.5,
+          "z": 1812.6122248478803,
+          "feet": 10.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          5186.5,
+          10,
+          1811.5
+        ],
+        "reached": {
+          "x": 5186.5,
+          "z": 1811.5234639934306,
+          "feet": 10.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 27379,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "walkedIn": 3,
+  "roleLayoutChecks": [
+    {
+      "ready": true,
+      "planned": {
+        "width": 387,
+        "height": 298
+      },
+      "samples": [
+        {
+          "rect": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          },
+          "client": {
+            "width": 596,
+            "height": 459
+          },
+          "drawing": {
+            "width": 387,
+            "height": 298
+          },
+          "dpr": 1,
+          "renderPreset": "economy",
+          "renderScale": 0.65,
+          "viewport": {
+            "width": 932,
+            "height": 520,
+            "visualScale": 1,
+            "visualOffsetX": 0,
+            "visualOffsetY": 0
+          },
+          "renderedFrame": 150,
+          "witnessFrame": null,
+          "reason": "Canvas and renderer witness frame differ"
+        },
+        {
+          "rect": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          },
+          "client": {
+            "width": 596,
+            "height": 459
+          },
+          "drawing": {
+            "width": 387,
+            "height": 298
+          },
+          "dpr": 1,
+          "renderPreset": "economy",
+          "renderScale": 0.65,
+          "viewport": {
+            "width": 932,
+            "height": 520,
+            "visualScale": 1,
+            "visualOffsetX": 0,
+            "visualOffsetY": 0
+          },
+          "renderedFrame": 152,
+          "witnessFrame": 152,
+          "raster": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          }
+        },
+        {
+          "rect": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          },
+          "client": {
+            "width": 596,
+            "height": 459
+          },
+          "drawing": {
+            "width": 387,
+            "height": 298
+          },
+          "dpr": 1,
+          "renderPreset": "economy",
+          "renderScale": 0.65,
+          "viewport": {
+            "width": 932,
+            "height": 520,
+            "visualScale": 1,
+            "visualOffsetX": 0,
+            "visualOffsetY": 0
+          },
+          "renderedFrame": 155,
+          "witnessFrame": 155,
+          "raster": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          }
+        },
+        {
+          "rect": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          },
+          "client": {
+            "width": 596,
+            "height": 459
+          },
+          "drawing": {
+            "width": 387,
+            "height": 298
+          },
+          "dpr": 1,
+          "renderPreset": "economy",
+          "renderScale": 0.65,
+          "viewport": {
+            "width": 932,
+            "height": 520,
+            "visualScale": 1,
+            "visualOffsetX": 0,
+            "visualOffsetY": 0
+          },
+          "renderedFrame": 156,
+          "witnessFrame": 156,
+          "raster": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          }
+        }
+      ],
+      "stableFrames": 3
+    },
+    {
+      "ready": true,
+      "planned": {
+        "width": 387,
+        "height": 298
+      },
+      "samples": [
+        {
+          "rect": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          },
+          "client": {
+            "width": 596,
+            "height": 459
+          },
+          "drawing": {
+            "width": 387,
+            "height": 298
+          },
+          "dpr": 1,
+          "renderPreset": "economy",
+          "renderScale": 0.65,
+          "viewport": {
+            "width": 932,
+            "height": 520,
+            "visualScale": 1,
+            "visualOffsetX": 0,
+            "visualOffsetY": 0
+          },
+          "renderedFrame": 728,
+          "witnessFrame": null,
+          "reason": "Canvas and renderer witness frame differ"
+        },
+        {
+          "rect": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          },
+          "client": {
+            "width": 596,
+            "height": 459
+          },
+          "drawing": {
+            "width": 387,
+            "height": 298
+          },
+          "dpr": 1,
+          "renderPreset": "economy",
+          "renderScale": 0.65,
+          "viewport": {
+            "width": 932,
+            "height": 520,
+            "visualScale": 1,
+            "visualOffsetX": 0,
+            "visualOffsetY": 0
+          },
+          "renderedFrame": 729,
+          "witnessFrame": 729,
+          "raster": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          }
+        },
+        {
+          "rect": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          },
+          "client": {
+            "width": 596,
+            "height": 459
+          },
+          "drawing": {
+            "width": 387,
+            "height": 298
+          },
+          "dpr": 1,
+          "renderPreset": "economy",
+          "renderScale": 0.65,
+          "viewport": {
+            "width": 932,
+            "height": 520,
+            "visualScale": 1,
+            "visualOffsetX": 0,
+            "visualOffsetY": 0
+          },
+          "renderedFrame": 730,
+          "witnessFrame": 730,
+          "raster": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          }
+        },
+        {
+          "rect": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          },
+          "client": {
+            "width": 596,
+            "height": 459
+          },
+          "drawing": {
+            "width": 387,
+            "height": 298
+          },
+          "dpr": 1,
+          "renderPreset": "economy",
+          "renderScale": 0.65,
+          "viewport": {
+            "width": 932,
+            "height": 520,
+            "visualScale": 1,
+            "visualOffsetX": 0,
+            "visualOffsetY": 0
+          },
+          "renderedFrame": 731,
+          "witnessFrame": 731,
+          "raster": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          }
+        }
+      ],
+      "stableFrames": 3
+    },
+    {
+      "ready": true,
+      "planned": {
+        "width": 387,
+        "height": 298
+      },
+      "samples": [
+        {
+          "rect": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          },
+          "client": {
+            "width": 596,
+            "height": 459
+          },
+          "drawing": {
+            "width": 387,
+            "height": 298
+          },
+          "dpr": 1,
+          "renderPreset": "economy",
+          "renderScale": 0.65,
+          "viewport": {
+            "width": 932,
+            "height": 520,
+            "visualScale": 1,
+            "visualOffsetX": 0,
+            "visualOffsetY": 0
+          },
+          "renderedFrame": 30,
+          "witnessFrame": 30,
+          "raster": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          }
+        },
+        {
+          "rect": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          },
+          "client": {
+            "width": 596,
+            "height": 459
+          },
+          "drawing": {
+            "width": 387,
+            "height": 298
+          },
+          "dpr": 1,
+          "renderPreset": "economy",
+          "renderScale": 0.65,
+          "viewport": {
+            "width": 932,
+            "height": 520,
+            "visualScale": 1,
+            "visualOffsetX": 0,
+            "visualOffsetY": 0
+          },
+          "renderedFrame": 35,
+          "witnessFrame": 35,
+          "raster": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          }
+        },
+        {
+          "rect": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          },
+          "client": {
+            "width": 596,
+            "height": 459
+          },
+          "drawing": {
+            "width": 387,
+            "height": 298
+          },
+          "dpr": 1,
+          "renderPreset": "economy",
+          "renderScale": 0.65,
+          "viewport": {
+            "width": 932,
+            "height": 520,
+            "visualScale": 1,
+            "visualOffsetX": 0,
+            "visualOffsetY": 0
+          },
+          "renderedFrame": 38,
+          "witnessFrame": 38,
+          "raster": {
+            "x": 168,
+            "y": 33,
+            "width": 596,
+            "height": 459
+          }
+        }
+      ],
+      "stableFrames": 3
+    }
+  ],
+  "materialTiming": [
+    {
+      "label": "warm-preflight-before-serving-start",
+      "hostMs": 53976.0807,
+      "browserMs": 40009.19999998808,
+      "cycle": 0,
+      "intent": "carry-grit-to-finishing-bay",
+      "tradeAvailable": false
+    },
+    {
+      "label": "warm-preflight-before-serving-end",
+      "hostMs": 54865.6367,
+      "browserMs": 40898.80000001192,
+      "cycle": 0,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": false
+    },
+    {
+      "label": "warm-serving-wait-start",
+      "hostMs": 54867.492,
+      "browserMs": 40900.90000003576,
+      "cycle": 0,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": false
+    },
+    {
+      "label": "warm-serving-observed",
+      "hostMs": 87094.40239999999,
+      "browserMs": 73127.90000003576,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": true
+    },
+    {
+      "label": "worker.png:capture-start",
+      "hostMs": 87292.6413,
+      "browserMs": 73326.10000002384,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": true
+    },
+    {
+      "label": "worker.png:capture-end",
+      "hostMs": 89536.3629,
+      "browserMs": 75569,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": false
+    },
+    {
+      "label": "warm-counter-returned",
+      "hostMs": 89546.6875,
+      "browserMs": 75579,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": false
+    },
+    {
+      "label": "trade-tap-start",
+      "hostMs": 89560.7574,
+      "browserMs": 75583,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": false
+    },
+    {
+      "label": "trade-tap-end",
+      "hostMs": 90517.9719,
+      "browserMs": 76549.30000001192,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": true
+    },
+    {
+      "label": "buy:quote-start",
+      "hostMs": 90637.1846,
+      "browserMs": 76666.69999998808,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": true
+    },
+    {
+      "label": "buy:quote-ready",
+      "hostMs": 91115.30159999999,
+      "browserMs": 77148.80000001192,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": true
+    },
+    {
+      "label": "buy:confirm-start",
+      "hostMs": 91471.9006,
+      "browserMs": 77505,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": true
+    },
+    {
+      "label": "buy:confirm-ready",
+      "hostMs": 91826.049,
+      "browserMs": 77858.60000002384,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": true
+    },
+    {
+      "label": "buy:receipt-verified",
+      "hostMs": 91850.5216,
+      "browserMs": 77882.5,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": true
+    },
+    {
+      "label": "sell:quote-start",
+      "hostMs": 91854.8761,
+      "browserMs": 77887.10000002384,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": true
+    },
+    {
+      "label": "sell:quote-ready",
+      "hostMs": 92178.8247,
+      "browserMs": 78212.30000001192,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": true
+    },
+    {
+      "label": "sell:confirm-start",
+      "hostMs": 92180.10459999999,
+      "browserMs": 78213.69999998808,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": true
+    },
+    {
+      "label": "sell:confirm-ready",
+      "hostMs": 92530.68149999999,
+      "browserMs": 78562.90000003576,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": true
+    },
+    {
+      "label": "sell:receipt-verified",
+      "hostMs": 92564.9951,
+      "browserMs": 78598.40000003576,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": true
+    },
+    {
+      "label": "cold-worker.png:capture-start",
+      "hostMs": 109955.652,
+      "browserMs": 11088.600000023842,
+      "cycle": 1,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": true
+    },
+    {
+      "label": "cold-natural-posted-resident",
+      "hostMs": 140969.5,
+      "browserMs": 42101.89999997616,
+      "cycle": 2,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": false
+    },
+    {
+      "label": "cold-worker.png:capture-end",
+      "hostMs": 144420.8199,
+      "browserMs": 45553.80000001192,
+      "cycle": 2,
+      "intent": "attend-finishing-bay",
+      "tradeAvailable": false
+    }
+  ],
+  "warm": {
+    "serving": {
+      "p": {
+        "x": 5186.5,
+        "z": 1811.5187546532336,
+        "feet": 10.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-finishing-bay",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-l4j-1",
+          "position": [
+            5186.383933032877,
+            10,
+            1810.499902415053
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "history": [
+        {
+          "w": {
+            "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "carry-grit-to-finishing-bay",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-l4j-1",
+              "position": [
+                5179.867999999999,
+                10,
+                1796.5
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 10794
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "attend-finishing-bay",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-l4j-1",
+              "position": [
+                5186.383933045578,
+                10,
+                1810.4999024156043
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 40376.80000001192
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "return-to-carving-bench",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-l4j-1",
+              "position": [
+                5186.1999330467,
+                10,
+                1810.4999227288267
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 45384.30000001192
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "prepare-stone-grit",
+            "restored": false,
+            "completedCycles": 0,
+            "actor": {
+              "id": "mob-l4j-1",
+              "position": [
+                5179.594251572154,
+                10,
+                1796.5000082410304
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 56723.90000003576
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "carry-grit-to-finishing-bay",
+            "restored": false,
+            "completedCycles": 1,
+            "actor": {
+              "id": "mob-l4j-1",
+              "position": [
+                5179.655584905484,
+                10,
+                1796.5000076829838
+              ],
+              "state": "active",
+              "grounded": true
+            }
+          },
+          "available": false,
+          "ms": 61702.80000001192
+        },
+        {
+          "w": {
+            "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "attend-finishing-bay",
+            "restored": false,
+            "completedCycles": 1,
+            "actor": {
+              "id": "mob-l4j-1",
+              "position": [
+                5186.383933032877,
+                10,
+                1810.499902415053
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "available": true,
+          "ms": 73105.60000002384
+        }
+      ]
+    },
+    "startedMs": 1798623057096,
+    "closedMs": 1798623154921
+  },
+  "warmMeasuredNaturalCycle": {
+    "measuredMs": 32728.80000001192,
+    "budgetMs": 40729,
+    "routeCells": 22
+  },
+  "strictInterior": {
+    "worker.png": {
+      "witnessFile": "worker-strict-interior.json",
+      "witnessSha256": "35015adefa3c9898915439067585ce8beedba1cfc5d34402e336315f3077add2",
+      "imageSha256": "96c0eb39165d2b4eadc3b41f0a5d81a0bcbdf5a8e0715892809488c545808da8",
+      "ready": true,
+      "rootDirectReviewPending": true
+    },
+    "cold-worker.png": {
+      "witnessFile": "cold-worker-strict-interior.json",
+      "witnessSha256": "004b3831491d7085279cce9b39d0e74c6a77a66fd3559a8de968a0103fb16c86",
+      "imageSha256": "0a022f81427df57bdb8990675389e16825b72cfa42a91d62e15082e9cb5a2f2f",
+      "ready": true,
+      "rootDirectReviewPending": true
+    }
+  },
+  "workerSha256": "96c0eb39165d2b4eadc3b41f0a5d81a0bcbdf5a8e0715892809488c545808da8",
+  "quoteSha256": "c351bcf251446599db799267f8de1853b185932231bde648152c8a1056ee8823",
+  "tradeSha256": "e36cb7967aa3c5007cca3315ebf75dd91e787e99e1006d432b9c94366dc9f671",
+  "settingsSave": "World edits verified and saved",
+  "saveSha256": "38d5f630d175a1fb1ad94b5a4ed5a68626cf3898164c2e3820eb358f925fc347",
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:desert:small:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "inventory": {},
+  "saved": {
+    "ledgerSha256": "a5f4a9f1a0798b1ecb50d27af6120dcb11f356ccfbebb87ed4eb2c0b730630e0",
+    "workdaySha256": "ee4dff644910f2f7f8fb326bd75db8eae0b7c5e9000956024d48b079ec21b44f",
+    "cycle": 1,
+    "ownership": [
+      "627b569ec4976bb4d2172ae6ba69c953c04712e9f3ab173e8307a2d369c7b670",
+      "f764a17e29ccf4398f69afc54829cfed730bc482083a23ffd75d3d8d0bdc0d4f"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldOwners": {
+    "receipt": {
+      "placementSha256": "627b569ec4976bb4d2172ae6ba69c953c04712e9f3ab173e8307a2d369c7b670",
+      "pavedStageSha256": "f764a17e29ccf4398f69afc54829cfed730bc482083a23ffd75d3d8d0bdc0d4f",
+      "plots": [
+        {
+          "canonicalId": "r3a:stonemason:desert:small:1",
+          "sourceVersion": "2fe3af5f4d9e7f7e73a26f2070442ef52bc2ab2da0f2a756a5baafb190dab839",
+          "origin": [
+            5172,
+            8,
+            1789
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "6bd86f17161f2ee733d9fb8a918d8f74e7451ebf3beaf77162fe46a01887ae2d",
+      "profile": "b22f1fb88100fdb4f341b104c948e1da9d4ac1937721091d9664c8420dc87ff0",
+      "pack2": "570c1011a6835e58d2802c51628d81d6607ca7b7f13b7fdcef24bb2d096bc413",
+      "manual14": "203eea8f5056d6346923ae9a18db0e85dce49f72ef5b8e3dd3dff229daaf8328",
+      "pack5": "d846823345f74d5a3f925087822f232b50a5aac7b3853fa2841a612c4bf93e51",
+      "pack3": "26b68916bf7095d7323c8533556dbcdaaf576af46072329d856ce1f691681e7d"
+    },
+    "road": [
+      71,
+      71,
+      71
+    ]
+  },
+  "coldNaturalPosting": {
+    "measuredMs": 32728.80000001192,
+    "budgetMs": 40729,
+    "routeCells": 22,
+    "residentFrames": [
+      103,
+      104,
+      105,
+      106
+    ],
+    "waitedMs": 27674,
+    "observed": {
+      "worker": {
+        "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-finishing-bay",
+        "restored": true,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-l4j-2",
+          "position": [
+            5186.383933032877,
+            10,
+            1810.499902415053
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "initial": {
+        "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-carving-bench",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-l4j-2",
+          "position": [
+            5186.077266368081,
+            10,
+            1810.4999362706158
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "samples": [
+        {
+          "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "return-to-carving-bench",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-l4j-2",
+            "position": [
+              5186.077266368081,
+              10,
+              1810.4999362706158
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        {
+          "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "prepare-stone-grit",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-l4j-2",
+            "position": [
+              5179.594251572154,
+              10,
+              1796.5000082410304
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        {
+          "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "carry-grit-to-finishing-bay",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-l4j-2",
+            "position": [
+              5179.778251572145,
+              10,
+              1796.5000065668905
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        {
+          "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-finishing-bay",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-l4j-2",
+            "position": [
+              5186.383933032877,
+              10,
+              1810.499902415053
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        }
+      ]
+    },
+    "authority": false
+  },
+  "coldWorkerSha256": "0a022f81427df57bdb8990675389e16825b72cfa42a91d62e15082e9cb5a2f2f",
+  "coldSourceVisualReportSha256": "858fe063a009ff4fb1956a4d430177df57e92ae850c9293e7d43242dfb72f607",
+  "cold": {
+    "restored": {
+      "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-finishing-bay",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-l4j-2",
+        "position": [
+          5186.383933032877,
+          10,
+          1810.499902415053
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "customer": {
+      "x": 5186.5,
+      "z": 1811.5,
+      "feet": 10.000996249999998,
+      "yaw": 3.141592653589793,
+      "seed": 27379,
+      "creative": false,
+      "onGround": true
+    },
+    "observation": {
+      "w": {
+        "id": "civ:surface-v1:27379:6:2:desert-stonemason-small-1:stonemason",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-finishing-bay",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-l4j-2",
+          "position": [
+            5186.383933032877,
+            10,
+            1810.499902415053
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "p": {
+        "x": 5186.5,
+        "z": 1811.5,
+        "feet": 10.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 27379,
+        "creative": false,
+        "onGround": true
+      },
+      "phase": "reopened",
+      "tradeAvailable": true
+    },
+    "fromServiceWorker": true,
+    "exactLedger": true,
+    "exactWorkday": true,
+    "glError": 0,
+    "contextLost": false,
+    "startedMs": 1798623155407
+  },
+  "jobReady": true,
+  "wallSeconds": 165.345
+}
