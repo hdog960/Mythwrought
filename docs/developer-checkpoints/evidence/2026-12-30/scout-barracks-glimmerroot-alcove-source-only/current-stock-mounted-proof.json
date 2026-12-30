@@ -1,0 +1,880 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noActualNative": true,
+  "noActualRoleReplay": true,
+  "privateRetainedHistoricalSiteOnly": true,
+  "currentHead": "93af168b065fed20cecc2f91a1423747d724b7b0",
+  "revision": 1661,
+  "source": "2b1fc6919b885432e276ec59c168dedafefa43ff8316176c46da7f97cb7c051f",
+  "contract": "938bb8ac79b017289c10ba3cf4fea8241b133515b4fdb0fe5e3dc5febcd56006",
+  "rawPriorPair": "30053e4723ff6ec670cb337b9923e1bf13f3c8f5c437f58f628111baa903bc40",
+  "rawPriorReport": "4052db3c0e1821556b9eed7faa5ce18d7a9928de3849909e902f9f19d0aaf133",
+  "seed": 9011662,
+  "origin": [
+    -2786,
+    8,
+    4194
+  ],
+  "sourceStamp": {
+    "canonicalId": "r3:barracks:enchanted-forest:medium:1",
+    "sourceVersion": "2b1fc6919b885432e276ec59c168dedafefa43ff8316176c46da7f97cb7c051f",
+    "recipeSha256": "2b1fc6919b885432e276ec59c168dedafefa43ff8316176c46da7f97cb7c051f",
+    "origin": [
+      -2786,
+      8,
+      4194
+    ],
+    "turns": 0,
+    "count": 7514,
+    "rowsSha256": "723cdba0cfeab9622d09a16c0df4398f5f5d4945aefb3c171e4e821d01cdc5c4"
+  },
+  "oldBanks": "e9a0d6fdb7bea15bc7a5717b7121de0c275cab51a777b96b674b7195756777b6",
+  "newBanks": "5c7ddd659281d40598abdf34221793dfdbecbee40c122da38851be5034abbdef",
+  "cold": "5c7ddd659281d40598abdf34221793dfdbecbee40c122da38851be5034abbdef",
+  "rollback": "e9a0d6fdb7bea15bc7a5717b7121de0c275cab51a777b96b674b7195756777b6",
+  "negativeBindings": 6,
+  "rollbackMounted": {
+    "rows": 7517,
+    "originalBulkheadRestored": true,
+    "originalFloorVariant": "paired-stone-slab"
+  },
+  "warm": {
+    "phase": "warm",
+    "manualRows": 7514,
+    "pack3": 3433,
+    "pack5": 6,
+    "body": {
+      "radius": 0.28,
+      "height": 1.78
+    },
+    "groundedAisle": [
+      -2779,
+      9.5,
+      4229
+    ],
+    "reachable": 2644,
+    "paths": [
+      {
+        "target": [
+          3,
+          4
+        ],
+        "feet": 9.5,
+        "points": 90,
+        "forward": {
+          "ok": true,
+          "frames": 1273,
+          "reached": 90,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 1272,
+          "reached": 90,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          39,
+          8
+        ],
+        "feet": 9.5,
+        "points": 66,
+        "forward": {
+          "ok": true,
+          "frames": 930,
+          "reached": 66,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 930,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          7,
+          35
+        ],
+        "feet": 9.5,
+        "points": 55,
+        "forward": {
+          "ok": true,
+          "frames": 773,
+          "reached": 55,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 773,
+          "reached": 55,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          39,
+          38
+        ],
+        "feet": 9.5,
+        "points": 36,
+        "forward": {
+          "ok": true,
+          "frames": 507,
+          "reached": 36,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 506,
+          "reached": 36,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          12,
+          55
+        ],
+        "feet": 9.5,
+        "points": 30,
+        "forward": {
+          "ok": true,
+          "frames": 420,
+          "reached": 30,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 420,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          40,
+          55
+        ],
+        "feet": 9.5,
+        "points": 20,
+        "forward": {
+          "ok": true,
+          "frames": 280,
+          "reached": 20,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 280,
+          "reached": 20,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          65
+        ],
+        "feet": 9.5,
+        "points": 1,
+        "forward": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          1
+        ],
+        "feet": 9.5,
+        "points": 65,
+        "forward": {
+          "ok": true,
+          "frames": 905,
+          "reached": 65,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 905,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          11
+        ],
+        "feet": 9.5,
+        "points": 55,
+        "forward": {
+          "ok": true,
+          "frames": 764,
+          "reached": 55,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 764,
+          "reached": 55,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          22,
+          11
+        ],
+        "feet": 9.5,
+        "points": 64,
+        "forward": {
+          "ok": true,
+          "frames": 908,
+          "reached": 64,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 908,
+          "reached": 64,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          16
+        ],
+        "feet": 9.5,
+        "points": 50,
+        "forward": {
+          "ok": true,
+          "frames": 694,
+          "reached": 50,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 694,
+          "reached": 50,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          41,
+          16
+        ],
+        "feet": 9.5,
+        "points": 60,
+        "forward": {
+          "ok": true,
+          "frames": 849,
+          "reached": 60,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 849,
+          "reached": 60,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          41
+        ],
+        "feet": 9.5,
+        "points": 25,
+        "forward": {
+          "ok": true,
+          "frames": 341,
+          "reached": 25,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 341,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          24,
+          41
+        ],
+        "feet": 9.5,
+        "points": 32,
+        "forward": {
+          "ok": true,
+          "frames": 448,
+          "reached": 32,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 448,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          43
+        ],
+        "feet": 9.5,
+        "points": 23,
+        "forward": {
+          "ok": true,
+          "frames": 312,
+          "reached": 23,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 312,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          41,
+          43
+        ],
+        "feet": 9.5,
+        "points": 33,
+        "forward": {
+          "ok": true,
+          "frames": 468,
+          "reached": 33,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 468,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          58
+        ],
+        "feet": 9.5,
+        "points": 8,
+        "forward": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          23,
+          58
+        ],
+        "feet": 9.5,
+        "points": 16,
+        "forward": {
+          "ok": true,
+          "frames": 223,
+          "reached": 16,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 223,
+          "reached": 16,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          59
+        ],
+        "feet": 9.5,
+        "points": 7,
+        "forward": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          42,
+          59
+        ],
+        "feet": 9.5,
+        "points": 18,
+        "forward": {
+          "ok": true,
+          "frames": 256,
+          "reached": 18,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 255,
+          "reached": 18,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "coldProof": {
+    "phase": "cold",
+    "manualRows": 7514,
+    "pack3": 3433,
+    "pack5": 6,
+    "body": {
+      "radius": 0.28,
+      "height": 1.78
+    },
+    "groundedAisle": [
+      -2779,
+      9.5,
+      4229
+    ],
+    "reachable": 2644,
+    "paths": [
+      {
+        "target": [
+          3,
+          4
+        ],
+        "feet": 9.5,
+        "points": 90,
+        "forward": {
+          "ok": true,
+          "frames": 1273,
+          "reached": 90,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 1272,
+          "reached": 90,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          39,
+          8
+        ],
+        "feet": 9.5,
+        "points": 66,
+        "forward": {
+          "ok": true,
+          "frames": 930,
+          "reached": 66,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 930,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          7,
+          35
+        ],
+        "feet": 9.5,
+        "points": 55,
+        "forward": {
+          "ok": true,
+          "frames": 773,
+          "reached": 55,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 773,
+          "reached": 55,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          39,
+          38
+        ],
+        "feet": 9.5,
+        "points": 36,
+        "forward": {
+          "ok": true,
+          "frames": 507,
+          "reached": 36,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 506,
+          "reached": 36,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          12,
+          55
+        ],
+        "feet": 9.5,
+        "points": 30,
+        "forward": {
+          "ok": true,
+          "frames": 420,
+          "reached": 30,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 420,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          40,
+          55
+        ],
+        "feet": 9.5,
+        "points": 20,
+        "forward": {
+          "ok": true,
+          "frames": 280,
+          "reached": 20,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 280,
+          "reached": 20,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          65
+        ],
+        "feet": 9.5,
+        "points": 1,
+        "forward": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          1
+        ],
+        "feet": 9.5,
+        "points": 65,
+        "forward": {
+          "ok": true,
+          "frames": 905,
+          "reached": 65,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 905,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          11
+        ],
+        "feet": 9.5,
+        "points": 55,
+        "forward": {
+          "ok": true,
+          "frames": 764,
+          "reached": 55,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 764,
+          "reached": 55,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          22,
+          11
+        ],
+        "feet": 9.5,
+        "points": 64,
+        "forward": {
+          "ok": true,
+          "frames": 908,
+          "reached": 64,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 908,
+          "reached": 64,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          16
+        ],
+        "feet": 9.5,
+        "points": 50,
+        "forward": {
+          "ok": true,
+          "frames": 694,
+          "reached": 50,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 694,
+          "reached": 50,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          41,
+          16
+        ],
+        "feet": 9.5,
+        "points": 60,
+        "forward": {
+          "ok": true,
+          "frames": 849,
+          "reached": 60,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 849,
+          "reached": 60,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          41
+        ],
+        "feet": 9.5,
+        "points": 25,
+        "forward": {
+          "ok": true,
+          "frames": 341,
+          "reached": 25,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 341,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          24,
+          41
+        ],
+        "feet": 9.5,
+        "points": 32,
+        "forward": {
+          "ok": true,
+          "frames": 448,
+          "reached": 32,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 448,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          43
+        ],
+        "feet": 9.5,
+        "points": 23,
+        "forward": {
+          "ok": true,
+          "frames": 312,
+          "reached": 23,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 312,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          41,
+          43
+        ],
+        "feet": 9.5,
+        "points": 33,
+        "forward": {
+          "ok": true,
+          "frames": 468,
+          "reached": 33,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 468,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          58
+        ],
+        "feet": 9.5,
+        "points": 8,
+        "forward": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          23,
+          58
+        ],
+        "feet": 9.5,
+        "points": 16,
+        "forward": {
+          "ok": true,
+          "frames": 223,
+          "reached": 16,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 223,
+          "reached": 16,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          31,
+          59
+        ],
+        "feet": 9.5,
+        "points": 7,
+        "forward": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        }
+      },
+      {
+        "target": [
+          42,
+          59
+        ],
+        "feet": 9.5,
+        "points": 18,
+        "forward": {
+          "ok": true,
+          "frames": 256,
+          "reached": 18,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 255,
+          "reached": 18,
+          "reason": null
+        }
+      }
+    ]
+  }
+}

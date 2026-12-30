@@ -25,6 +25,7 @@ const barracksHealthSources=Object.freeze([
   ['r3:barracks:snow:medium:2','863e6508169461265128d3b9979a0c1c5dcf6c83d3e2c20ae23a07b8d8fc68fb','cfe47f9b11804b1b8bc47d49f02d5484682c4971ec1f5b758a16d3874ec7461d'],
   ['r3:barracks:temperate:medium:2','afc3cfd1b6b48832f70e7672d09db71c916995d4ff07bb58ce469d42abd7afb6','ca3580619a75fe0b8bf2cf2de8c70a998377d2d99b973990e31eaf6b5a90e176'],
   ['r3:barracks:enchanted-forest:medium:1','d91bf9f271baeb37dbbeaf180b3eb59b02f025a0188cc1076e294e7b17665b03','f173d1f53f80f689103d8fe2b9391e07e98b19a50fcc2d6582c3b152847a572f'],
+  ['r3:barracks:enchanted-forest:medium:1','2b1fc6919b885432e276ec59c168dedafefa43ff8316176c46da7f97cb7c051f','938bb8ac79b017289c10ba3cf4fea8241b133515b4fdb0fe5e3dc5febcd56006'],
   ['r3:barracks:enchanted-forest:medium:2','8e8aa0a86c4fb8804d97d6cf2850f614279c9ee37dd433f21ca13574a074a790','7a41966137d1f82d54fc4205d0462b0da1799196d7c3ff3aa2a15b07ad7f5c57'],
 ].map(([canonicalId,sourceVersion,placementContractSha256])=>Object.freeze({
   canonicalId,sourceVersion,placementContractSha256,biome:canonicalId.split(':')[2],

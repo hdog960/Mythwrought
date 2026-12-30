@@ -26,6 +26,7 @@ export function frozenAlphaBuildingDisposition(canonicalId, sourceVersion) {
 }
 
 export function alphaBuildingDisposition(canonicalId, sourceVersion) {
+  if(canonicalId==='r3:barracks:enchanted-forest:medium:1')return sourceVersion==='2b1fc6919b885432e276ec59c168dedafefa43ff8316176c46da7f97cb7c051f'&&frozenAlphaBuildingDisposition(canonicalId,'d91bf9f271baeb37dbbeaf180b3eb59b02f025a0188cc1076e294e7b17665b03')==='alpha'?'alpha':undefined;
   const masonStock=masonStockThreeSource(canonicalId);if(masonStock)return sourceVersion===masonStock.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,masonStock.previous)==='alpha'?'alpha':undefined;
   const local=exactSourceLocalLineage(canonicalId);if(local)return sourceVersion===local.next&&frozenAlphaBuildingDisposition(canonicalId,local.old)==='alpha'?'alpha':undefined;
   if(canonicalId==='r2:tailor:snow:medium:02')return sourceVersion==='2508cea7ccd6d1c4905e0b910a4a9da1d1ef5aa7db10f50b421bde8da3bd6a63'&&frozenAlphaBuildingDisposition(canonicalId,'6d641e3f97c86f82476407145577ea8234e4a76e32496ba1021b12e3fdd7bca6')==='alpha'?'alpha':undefined;

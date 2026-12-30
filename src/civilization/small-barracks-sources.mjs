@@ -10,6 +10,8 @@ const smallBarracks = [
     fingerprint:'a328d2a4', finish:'pack5:079', roles:{"equipment-store":6}},
   {canonicalId:'r3:barracks:enchanted-forest:medium:1', sourceVersion:'d91bf9f271baeb37dbbeaf180b3eb59b02f025a0188cc1076e294e7b17665b03',
     fingerprint:'a02fbe3d', finish:'pack5:079', roles:{"equipment-store":6}},
+  {canonicalId:'r3:barracks:enchanted-forest:medium:1', sourceVersion:'2b1fc6919b885432e276ec59c168dedafefa43ff8316176c46da7f97cb7c051f',
+    fingerprint:'4d1ecfc5', finish:'pack5:079', roles:{"equipment-store":6}},
   {canonicalId:'r3:barracks:temperate:medium:1', sourceVersion:'98a32244cb6690149868edd484da0f841afa142a488b763d8eef50605c82a93b',
     fingerprint:'b084afbb', finish:'pack5:079', roles:{"equipment-store":6}},
   {canonicalId:'r3:barracks:desert:small:1', sourceVersion:'9a76bb72030012fba63166d1f085cec3c69510596168e912c263830924721da1',
@@ -36,7 +38,7 @@ const smallBarracks = [
     fingerprint:'eaf93202', finish:'pack5:079', roles:{"equipment-store":6}},
 ];
 
-export const smallBarracksIds = Object.freeze(smallBarracks.map(s=>s.canonicalId));
+export const smallBarracksIds = Object.freeze([...new Set(smallBarracks.map(s=>s.canonicalId))]);
 export function smallBarracksSource(id, version, biome) {
   return smallBarracks.some(s=>s.canonicalId===id && s.sourceVersion===version && id.split(':')[2]===biome);
 }
@@ -51,7 +53,7 @@ export function hasBarracksPaving(world, roads) {
 
 export function smallBarracksSurfaces(blueprint, sourceVersion) {
   if(blueprint?.type!=='barracks' || !smallBarracksSource(blueprint.id,sourceVersion,blueprint.biome))return null;
-  const source=smallBarracks.find(s=>s.canonicalId===blueprint.id);
+  const source=smallBarracks.find(s=>s.canonicalId===blueprint.id&&s.sourceVersion===sourceVersion);
   const bindings=new Map(), counts={};
   for (const {role,cells} of blueprint.modules) for (const [x,y,z,asset,...extra] of cells) {
     if (!asset.startsWith('pack5:')) continue;

@@ -6,6 +6,7 @@ import {rankedVillagePotionMerchant,rankedVillageSnowTailorMerchant,rankedTownSn
 import {switchbackStoneMarketWorkdays} from '../../src/civilization/original-mountain-market-workday.mjs';
 import {observeBearing,emptyTerrainResult,sourceSurveyEnvelope} from './empty-terrain-survey.mjs';
 import {smallBarracksIds,smallBarracksSource} from '../../src/civilization/small-barracks-sources.mjs';
+import {barracksStockAlcoveSource,deriveBarracksStockAlcove} from './pending-barracks-stock-alcove.mjs';
 import {ownerFileOptions,nativeOwnerGeometry} from './prestige-owner-claims.mjs';
 import { bankFixtureVariant, bankApproachLength, bankHillSource, bankPlacement, expandedLedgerBank } from '../../src/civilization/bank-source.mjs';
 import { bankClerkSources, inspectBankClerk } from '../../src/civilization/original-bank.mjs';
@@ -889,7 +890,8 @@ for (const canonicalId of ids) {
   const stockWorkshop=exactStockWorkshop(canonicalId);
   const exactVillageCraft=exactTownArmorer || exactTownMason || moduleProbe&&['blacksmith','lumberyard','carpenter','mining-workshop'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,stockWorkshop?.next??source?.version??null,site.biome,classification);
   const bank = bankProbe && bankClerkSources.find(b => b.canonicalId === canonicalId && b.sourceVersion === source?.version);
-  const exactBarracks=villageModuleProbe&&entry?.category==='barracks'&&requestedTurn===0&&smallBarracksSource(canonicalId,source?.version??null,site.biome);
+  const barracksRepair=barracksStockAlcoveSource(canonicalId);if(barracksRepair)assert.deepEqual([source?.version,entry?.sourceVersion],[barracksRepair.predecessor,barracksRepair.predecessor]);
+  const exactBarracks=villageModuleProbe&&entry?.category==='barracks'&&requestedTurn===0&&smallBarracksSource(canonicalId,barracksRepair?.sourceVersion??source?.version??null,site.biome);
   const role = bank ? 'clerk' : exactBarracks ? 'barracks-guard' : exactVillageCraft ? 'craft' : exactVillageGatehouse ? 'gatehouse-guard' : exactTownLookout ? 'watchtower-lookout' : auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
     ((townTradeProbe || institutionProbe) && isSettlementSizeEligible(classification, entry?.size) ?
       townTradeProbe ? 'optional-trade' : 'optional-institution' : undefined);
@@ -911,9 +913,9 @@ for (const canonicalId of ids) {
   const armorerRepair=approvedArmorerRoofSuccessor(canonicalId);if(armorerRepair)assert.deepEqual([entry.sourceVersion,source.version,exactTownArmorer],[armorerRepair.predecessor,armorerRepair.predecessor,true]);
   if(stockWorkshop)assert.deepEqual([entry.sourceVersion,source.version,exactVillageCraft],[stockWorkshop.old,stockWorkshop.old,true]);
   if(insetRepair)assert.deepEqual([entry.sourceVersion,source.version,exactTownMason],[inset.previous,inset.previous,true]);
-  const sourceVersion=insetRepair?inset.sourceVersion:stockWorkshop?.next??armorerRepair?.sourceVersion??repaired?.sourceVersion??(bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion);
+  const sourceVersion=barracksRepair?barracksRepair.sourceVersion:insetRepair?inset.sourceVersion:stockWorkshop?.next??armorerRepair?.sourceVersion??repaired?.sourceVersion??(bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion);
   const { blueprint: frozenBlueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, geometryDirectory, loadPinnedTransfer);
-  const authoredBlueprint=insetRepair?(inset===insetMountainPilot?deriveInsetMountainPilot(frozenBlueprint) :inset===insetDesertPilot?deriveInsetDesertPilot(frozenBlueprint):masonStockThreeSource(canonicalId)?deriveMasonStockThree(frozenBlueprint):deriveInsetMasonPilot(frozenBlueprint)):stockWorkshop?deriveStockWorkshop(canonicalId,frozenBlueprint):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,frozenBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
+  const authoredBlueprint=barracksRepair?deriveBarracksStockAlcove(frozenBlueprint):insetRepair?(inset===insetMountainPilot?deriveInsetMountainPilot(frozenBlueprint) :inset===insetDesertPilot?deriveInsetDesertPilot(frozenBlueprint):masonStockThreeSource(canonicalId)?deriveMasonStockThree(frozenBlueprint):deriveInsetMasonPilot(frozenBlueprint)):stockWorkshop?deriveStockWorkshop(canonicalId,frozenBlueprint):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,frozenBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
   archiveReads += Number(archiveRead);
   transferReads += Number(!archiveRead);
   const producerId = authoredBlueprint.id;
