@@ -1,3 +1,4 @@
+import {masonStockThree} from './mason-stock-three-lineage.mjs';
 import{insetMasonPilot as inset,insetDesertPilot as desertInset,insetMountainPilot as mountainInset,bindInsetMasonPilot}from'./inset-mason-pilot.mjs';
 import { PAIRED_STONE_SLAB } from '../block-packs/pack-1/stone-shapes.mjs';
 import { masonCanonicalId } from './stonemason-identities.mjs';
@@ -260,6 +261,7 @@ const alternates = [
 ];
 
 // Register the exact successor without replacing its historical receiver.
+for(const p of masonStockThree){const prior=alternates.find(r=>r.canonicalId===p.canonicalId&&r.sourceVersion===p.previous);if(!prior)throw Error('Missing exact stock masonry predecessor');alternates.push({...prior,producerId:p.producerId,sourceVersion:p.sourceVersion,placementContractSha256:p.placementContractSha256,priorRoleCredit:false,priorPlacementCredit:false});}
 const priorInsetRow=alternates.find(r=>r.canonicalId===inset.canonicalId&&r.sourceVersion===inset.previous);
 alternates.push({...priorInsetRow,producerId:inset.producerId,sourceVersion:inset.sourceVersion,placementContractSha256:inset.placementContractSha256,priorRoleCredit:false,priorPlacementCredit:false});
 const priorDesertInset=alternates.find(r=>r.canonicalId===desertInset.canonicalId&&r.sourceVersion===desertInset.previous);

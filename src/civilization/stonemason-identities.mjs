@@ -1,6 +1,7 @@
 // Alias pairs from bound-roadmap-3a.json at Builder adcdef7351e4c18a0129c50624cad4f7889e828b.
 // The ordinary catalog verifies the SHA-256 of the original producer bytes before placement.
 // Eight slots have a distinct producer ID. Never rename the source to match its placement.
+import {masonStockThree} from './mason-stock-three-lineage.mjs';
 import{insetMasonPilot as inset,insetDesertPilot as desertInset,insetMountainPilot as mountainInset}from'./inset-mason-pilot.mjs';
 const byProducer = new Map();
 const canonicalIds = new Set();
@@ -34,7 +35,8 @@ export const masonAliases = Object.freeze([...byProducer]
 export const isAlternateMasonId = id => canonicalIds.has(id) || byProducer.has(id);
 
 export function masonCanonicalId(blueprint, version) {
-  const pin = blueprint?.id===mountainInset.producerId&&version===mountainInset.sourceVersion?{canonicalId:mountainInset.canonicalId,version}:blueprint?.id===desertInset.producerId&&version===desertInset.sourceVersion?{canonicalId:desertInset.canonicalId,version}:blueprint?.id===inset.producerId&&version===inset.sourceVersion?{canonicalId:inset.canonicalId,version}:byProducer.get(blueprint?.id);
+  const fresh=masonStockThree.find(p=>p.producerId===blueprint?.id&&p.sourceVersion===version);
+  const pin = fresh?{canonicalId:fresh.canonicalId,version}:blueprint?.id===mountainInset.producerId&&version===mountainInset.sourceVersion?{canonicalId:mountainInset.canonicalId,version}:blueprint?.id===desertInset.producerId&&version===desertInset.sourceVersion?{canonicalId:desertInset.canonicalId,version}:blueprint?.id===inset.producerId&&version===inset.sourceVersion?{canonicalId:inset.canonicalId,version}:byProducer.get(blueprint?.id);
   if (!pin || pin.version !== version || blueprint.type !== 'stonemason') return null;
   const [, , biome, size, variant] = pin.canonicalId.split(':');
   return blueprint.biome === biome && blueprint.size === size && blueprint.variant === Number(variant)

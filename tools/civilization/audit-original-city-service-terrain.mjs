@@ -63,6 +63,8 @@ import {inspectAuthoredRoofContact} from './prestige-authored-roof-contact.mjs';
 import{inspectMountedSourceStyleOwners}from'./dev-mounted-source-style-preflight.mjs';
 import{insetMasonPilots,insetDesertPilot,insetMountainPilot}from'../../src/civilization/inset-mason-pilot.mjs';
 import{deriveInsetMasonPilot,deriveInsetDesertPilot,deriveInsetMountainPilot}from'./inset-mason-pilot-source.mjs';
+import {deriveMasonStockThree} from './pending-mason-stock-three.mjs';
+import {masonStockThreeSource} from '../../src/civilization/mason-stock-three-lineage.mjs';
 import {inspectAuthoredArmorerModuleRoofContact} from './prestige-module-roof-contact.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -334,7 +336,7 @@ if(fresh){
   const more=alternatives?alternatives.slice('--fresh-alternates='.length).split(','):[];
   nomination=freshRegions([first,...more],classification,entry.biome);
   ownerFiles?.checkCurrent();
-  const inset=insetMasonPilots.find(p=>p.canonicalId===id);let candidateVersion=version,candidateContract=null;if(inset){assert.deepEqual([entry.sourceVersion,version],[inset.previous,inset.previous]);const {blueprint:frozen}=await readOriginalGeometryTransfer(inherited,sources.get(id));const authored=inset===insetMountainPilot?deriveInsetMountainPilot(frozen) :inset===insetDesertPilot?deriveInsetDesertPilot(frozen):deriveInsetMasonPilot(frozen);assert.equal(createHash('sha256').update(JSON.stringify(authored)).digest('hex'),inset.sourceVersion);assert(matchesMasonSource(id,authored,inset.sourceVersion));const candidate=find=>createHash('sha256').update(JSON.stringify(find)).digest('hex');candidateContract=candidate(createPlacementContract(originalModulePlacement(authored,inset.sourceVersion,entry.biome)));assert.equal(candidateContract,inset.placementContractSha256);candidateVersion=inset.sourceVersion;}
+  const inset=insetMasonPilots.find(p=>p.canonicalId===id);let candidateVersion=version,candidateContract=null;if(inset){assert.deepEqual([entry.sourceVersion,version],[inset.previous,inset.previous]);const {blueprint:frozen}=await readOriginalGeometryTransfer(inherited,sources.get(id));const authored=inset===insetMountainPilot?deriveInsetMountainPilot(frozen) :inset===insetDesertPilot?deriveInsetDesertPilot(frozen):masonStockThreeSource(id)?deriveMasonStockThree(frozen):deriveInsetMasonPilot(frozen);assert.equal(createHash('sha256').update(JSON.stringify(authored)).digest('hex'),inset.sourceVersion);assert(matchesMasonSource(id,authored,inset.sourceVersion));const candidate=find=>createHash('sha256').update(JSON.stringify(find)).digest('hex');candidateContract=candidate(createPlacementContract(originalModulePlacement(authored,inset.sourceVersion,entry.biome)));assert.equal(candidateContract,inset.placementContractSha256);candidateVersion=inset.sourceVersion;}
   const record={freshRegionPreflight:{canonicalId:id,sourceVersion:candidateVersion,predecessorVersion:version,candidateContractSha256:candidateContract,...nomination,
     authority:false,worldOpened:false,placement:false}};
   if(freshOnly||!nomination.selected){
@@ -911,7 +913,7 @@ for (const canonicalId of ids) {
   if(insetRepair)assert.deepEqual([entry.sourceVersion,source.version,exactTownMason],[inset.previous,inset.previous,true]);
   const sourceVersion=insetRepair?inset.sourceVersion:stockWorkshop?.next??armorerRepair?.sourceVersion??repaired?.sourceVersion??(bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion);
   const { blueprint: frozenBlueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, geometryDirectory, loadPinnedTransfer);
-  const authoredBlueprint=insetRepair?(inset===insetMountainPilot?deriveInsetMountainPilot(frozenBlueprint) :inset===insetDesertPilot?deriveInsetDesertPilot(frozenBlueprint):deriveInsetMasonPilot(frozenBlueprint)):stockWorkshop?deriveStockWorkshop(canonicalId,frozenBlueprint):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,frozenBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
+  const authoredBlueprint=insetRepair?(inset===insetMountainPilot?deriveInsetMountainPilot(frozenBlueprint) :inset===insetDesertPilot?deriveInsetDesertPilot(frozenBlueprint):masonStockThreeSource(canonicalId)?deriveMasonStockThree(frozenBlueprint):deriveInsetMasonPilot(frozenBlueprint)):stockWorkshop?deriveStockWorkshop(canonicalId,frozenBlueprint):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,frozenBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
   archiveReads += Number(archiveRead);
   transferReads += Number(!archiveRead);
   const producerId = authoredBlueprint.id;
