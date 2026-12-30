@@ -270,7 +270,7 @@ export function originalModuleStaticPlacements(blueprint, sourceVersion) {
   const overlaySource=miningInsetPilots.find(p=>p.authoredFloorOverlayFingerprint&&p.sourceVersion===sourceVersion);
   if(overlaySource&&overlaySource.producerId!==blueprint.id)throw Error('Wrong exact authored mining floor overlay source');
   if(miningInsetPilots.some(p=>p.sourceVersion===sourceVersion&&p.producerId===blueprint.id))return bindInsetMasonPilot(blueprint,sourceVersion,staticPlacements);
-  if (staticPlacements.some(p=>p.variant==='inset-stone-bearing-v1')&&!isAlternateMasonId(blueprint.id)) throw Error('Unregistered inset masonry source');
+  if (staticPlacements.some(p=>p.variant==='inset-stone-bearing-v1')&&!isAlternateMasonId(blueprint.id)) {const rows=staticPlacements.filter(p=>p.variant==='inset-stone-bearing-v1'),pairs=staticPlacements.filter(p=>p.variant==='paired-stone-slab');if(blueprint.id!=="r3a:blacksmith:mountain:large:2"||sourceVersion!=="453ca7011330de612675c02c00d99c3c8b071c00af9739f10fb287a3cb6e1fa4"||saveFingerprint(JSON.stringify(blueprint))!=="00592434"||JSON.stringify(rows.map(p=>p.at))!=="[[7,1,3],[7,1,26],[32,1,3]]"||JSON.stringify(pairs.map(p=>p.at))!=="[[0,1,0],[0,1,14],[6,1,3],[34,1,5],[35,1,5],[35,1,12],[35,1,26]]")throw Error('Unregistered inset masonry source');for(const row of [...rows,...pairs]){const at=[row.at[0],row.at[1]-1,row.at[2]];if(!staticPlacements.some(r=>r.asset==='pack1:002'&&r.at.join(',')===at.join(',')))throw Error('Missing exact fitted stone foundation');row.supportAt=at;}}
   if (isAlternateMasonId(blueprint.id)) return bindMasonBearings(blueprint, sourceVersion, staticPlacements);
   return originalBlacksmithHearthPlacements(blueprint, sourceVersion, staticPlacements);
 }
