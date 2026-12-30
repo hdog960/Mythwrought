@@ -1,0 +1,287 @@
+{
+  "schema": "mythwrought.independent-willowmere-site.v1",
+  "source": "r2:magic-shop:temperate:small:01",
+  "version": "9ed731461bcca060ddde44da3fcd7c91ac1f020690036f4de3e1262f7819992d",
+  "scope": {
+    "site": "civ:surface-v1:27611:1:0",
+    "seed": 27611,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "reportSha256": "46bbb2a679cfd7f1c21f87b28c339719db5d53ecc093c211b4f557ca65bfba8d",
+  "site": {
+    "schema": "mythwrought.production-qualification-receipt.v1",
+    "kind": "site",
+    "subject": {
+      "canonicalId": "r2:magic-shop:temperate:small:01",
+      "sourceVersion": "9ed731461bcca060ddde44da3fcd7c91ac1f020690036f4de3e1262f7819992d",
+      "role": "shopkeeper",
+      "placementContractSha256": "4a6a952522cb7fdea96e89e542a1cc5bade6c3daae043b57368f2ab40b6d2f34",
+      "prefabDependenciesSha256": "e862fc81259c1f459b4cd539ea12467fe321f2f73dcd452e8fbc987199b05743"
+    },
+    "scope": {
+      "site": "civ:surface-v1:27611:1:0",
+      "seed": 27611,
+      "generator": "mythwrought-world-ascension-v120",
+      "origin": [
+        1084,
+        9,
+        397
+      ],
+      "turns": 0,
+      "classification": "village",
+      "biome": "temperate",
+      "placementAuthority": "ordinary",
+      "servicePath": "ordinary",
+      "placementSha256": "b18f5857f17834dbaf83b5c4e7024ab20de26eba2e95e968ce55ff4214563f5a",
+      "pavingSha256": "d8297edfe79723ed9df86251e46f3cab92826704e1f43d6f7726c426922f5f52",
+      "baselineSha256": "9137596d7269ea870e3728909f21b36b8404df93e18666f095820b7cf69ad9ac",
+      "runtimeDependenciesSha256": "e862fc81259c1f459b4cd539ea12467fe321f2f73dcd452e8fbc987199b05743"
+    },
+    "evidence": {
+      "bearing": {
+        "assertion": "bearing",
+        "artifactSha256": "2e8b153b54687620f5fd8dbc889294829ae978aa20584106738c43dc8e48cb4d"
+      },
+      "road": {
+        "assertion": "road",
+        "artifactSha256": "2e8b153b54687620f5fd8dbc889294829ae978aa20584106738c43dc8e48cb4d"
+      },
+      "gameplay": {
+        "assertion": "gameplay",
+        "artifactSha256": "46bbb2a679cfd7f1c21f87b28c339719db5d53ecc093c211b4f557ca65bfba8d"
+      },
+      "settingsSave": {
+        "assertion": "settingsSave",
+        "artifactSha256": "46bbb2a679cfd7f1c21f87b28c339719db5d53ecc093c211b4f557ca65bfba8d"
+      },
+      "offlineRecovery": {
+        "assertion": "offlineRecovery",
+        "artifactSha256": "46bbb2a679cfd7f1c21f87b28c339719db5d53ecc093c211b4f557ca65bfba8d"
+      }
+    }
+  },
+  "artifact": {
+    "site": "civ:surface-v1:27611:1:0",
+    "pairSha256": "ef0f0dc076b0f150d2b38dcea9163ba485a8aa4877232f6b7b081f4cb35cf99a",
+    "ledgerSha256": "01962b908b9fcea9c83b503590353db8c384e193a3f7ee213b3c2c140f2e579e",
+    "workdaysSha256": "442975baf1f535a0f9f3aba0157c0fbc6f4af74500aa844ba066bc95ef79fe33",
+    "coldAuditSha256": "2fedbc03fb7d2375d868139a46e00438ea68e5a64486fcc978425939673772a7",
+    "frontSha256": "f4987c4a9bb6dca6beadacd827f72b5282216221d5145b089e73a94c852fc631",
+    "counterSha256": "a92829b4720b20637a2b58e07dee38e5633bca5401a735b23c4ff4ff2ae670b0",
+    "coldCounterSha256": "361ca487c04a6765ea6d4e88b3683b492f8cdb4d9de91938c25078c76b7ccb47",
+    "visualReportSha256": "64e3d901bec0162c9627cbc43b87fd859c0cb92c508497f2a5224bdb87bb97e1",
+    "coldVisualReportSha256": "7a44b9469f1b7a13919dedacb9ea34fc9951615c37b749bf0edc33720dae9290"
+  },
+  "typedRole": [
+    "46bbb2a679cfd7f1c21f87b28c339719db5d53ecc093c211b4f557ca65bfba8d",
+    "01962b908b9fcea9c83b503590353db8c384e193a3f7ee213b3c2c140f2e579e",
+    "442975baf1f535a0f9f3aba0157c0fbc6f4af74500aa844ba066bc95ef79fe33",
+    "2fedbc03fb7d2375d868139a46e00438ea68e5a64486fcc978425939673772a7"
+  ],
+  "currentOwner": {
+    "schema": "mythwrought.receiver-current-footprint-discriminator.v1",
+    "authority": false,
+    "mode": "retained-first-site",
+    "currentSiteClear": true,
+    "historicalRolePreserved": false,
+    "newEligibility": false,
+    "readyForExistingTypedSecondSiteGate": false,
+    "needsReplacement": false,
+    "historicalConflictOnly": false,
+    "reason": "geometry-clear",
+    "foreignColumns": [],
+    "unresolvedColumns": [],
+    "review": {
+      "queueRevision": 1563,
+      "snapshotSha256": "54175c408d6d8a53eabb22527b7c85858cb4f97c82088c82a3ecbff21ea4bbc9",
+      "archiveSha256": "8322a0a65b4576e31d94add1fd50881170c1153890b2597105904c3fcaafb34b",
+      "geometrySha256": "eafd0f551ed191444ded2b0a1c9bd020f666b06159628805412343bd3e6d6865",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "exactSelfExcluded": true,
+    "coverageComplete": true,
+    "uncoveredOwnColumns": [],
+    "scopeSha256": "c524e15132f98c6862038c66e2ae50d9ee7a7fd2112af216c0d5fc564d3c59a2",
+    "source": "r2:magic-shop:temperate:small:01",
+    "version": "9ed731461bcca060ddde44da3fcd7c91ac1f020690036f4de3e1262f7819992d"
+  },
+  "files": {
+    "cold-actor-actual.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/cold-actor-actual.json",
+      "sha256": "8d18813c9ed6c582c0109c16b265ad2557c9239a9f1e41d130d3cfcfafea27a4"
+    },
+    "cold-actor.png": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/cold-actor.png",
+      "sha256": "cdae670f9d7f58ffa8a17e9e61f6a390b0cccacc3eb150a6c54693bb958ea287"
+    },
+    "cold-audit.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/cold-audit.json",
+      "sha256": "2fedbc03fb7d2375d868139a46e00438ea68e5a64486fcc978425939673772a7"
+    },
+    "cold-counter.png": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/cold-counter.png",
+      "sha256": "361ca487c04a6765ea6d4e88b3683b492f8cdb4d9de91938c25078c76b7ccb47"
+    },
+    "cold-source-exterior-0.png": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/cold-source-exterior-0.png",
+      "sha256": "d1eca952594e3864fe26b500e717276754b962c71ce6541227df19aa9bf7d00e"
+    },
+    "cold-source-exterior-1.png": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/cold-source-exterior-1.png",
+      "sha256": "840920a45b8320c2c0770a16b6c09fd5d630a6d237d721d918aecc90dc6ee076"
+    },
+    "cold-source-visual-report.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/cold-source-visual-report.json",
+      "sha256": "7a44b9469f1b7a13919dedacb9ea34fc9951615c37b749bf0edc33720dae9290"
+    },
+    "counter.png": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/counter.png",
+      "sha256": "a92829b4720b20637a2b58e07dee38e5633bca5401a735b23c4ff4ff2ae670b0"
+    },
+    "front.png": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/front.png",
+      "sha256": "f4987c4a9bb6dca6beadacd827f72b5282216221d5145b089e73a94c852fc631"
+    },
+    "job-ready-receipt.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/job-ready-receipt.json",
+      "sha256": "e645207674c581a42ca2682a11efab8192d3e7f31a2be5604bec893683208e7e"
+    },
+    "ledger.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/ledger.json",
+      "sha256": "01962b908b9fcea9c83b503590353db8c384e193a3f7ee213b3c2c140f2e579e"
+    },
+    "prior-ledger.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/prior-ledger.json",
+      "sha256": "a925a3e257762d780ec988d36686c94ea39fea6d6edfcb2b4ea3db439ca07067"
+    },
+    "prior-workday.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/prior-workday.json",
+      "sha256": "daf9c124ba487282dea51a456dd6078e6339df77714efa714600c04f60475dd3"
+    },
+    "report.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/report.json",
+      "sha256": "46bbb2a679cfd7f1c21f87b28c339719db5d53ecc093c211b4f557ca65bfba8d"
+    },
+    "source-exterior-0.png": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/source-exterior-0.png",
+      "sha256": "09b73c6faba28753456674c4913ad0ee45f7f964c967e61ede28e47ac8199ced"
+    },
+    "source-exterior-1.png": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/source-exterior-1.png",
+      "sha256": "7d15f6ae52499d392946bbd1850fc6c069197878b57e690342fff6b59ad00b51"
+    },
+    "source-visual-report.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/source-visual-report.json",
+      "sha256": "64e3d901bec0162c9627cbc43b87fd859c0cb92c508497f2a5224bdb87bb97e1"
+    },
+    "warm-actor-actual.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/warm-actor-actual.json",
+      "sha256": "130012af7926b4f80a5db1a8cac5a99d2a13286d8c3530f8d8b9be27bad9214a"
+    },
+    "warm-actor.png": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/warm-actor.png",
+      "sha256": "b47f4f7cbe3ad3cfba3cb2fef3941b00494a445dea740bcf19b9fd58ab0ceeaf"
+    },
+    "workdays.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/actual-C-willowmere-q1563-v6/workdays.json",
+      "sha256": "442975baf1f535a0f9f3aba0157c0fbc6f4af74500aa844ba066bc95ef79fe33"
+    },
+    "pair.json": {
+      "path": "D:\\MW-CIV-Willowmere-q1562-SiteC/native-C-q1562/native-report.json.r2-magic-shop-temperate-small-01.general-store.json",
+      "sha256": "ef0f0dc076b0f150d2b38dcea9163ba485a8aa4877232f6b7b081f4cb35cf99a"
+    },
+    "native.json": {
+      "path": "D:\\MW-CIV-Willowmere-q1562-SiteC/native-C-q1562/native-report.json",
+      "sha256": "2e8b153b54687620f5fd8dbc889294829ae978aa20584106738c43dc8e48cb4d"
+    },
+    "original-source.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/original.json",
+      "sha256": "9ed731461bcca060ddde44da3fcd7c91ac1f020690036f4de3e1262f7819992d"
+    },
+    "private-manifest.json": {
+      "path": "D:/MW-CIV-Willowmere-q1561-Pixel-Assist/stage-installed-v6/nonblock-stage-assets.json",
+      "sha256": "e862fc81259c1f459b4cd539ea12467fe321f2f73dcd452e8fbc987199b05743"
+    },
+    "runner-v4.mjs": {
+      "path": "D:/MW-CIV-Willowmere-q1561-Pixel-Assist/stage-installed-v6/tests/civ-willowmere-strict-shop-v4-DOT.mjs",
+      "sha256": "0d264b757ae45b3d1b544fc470fe13363c34af0af9a9fafaf980ebe5efaa3a71"
+    },
+    "full-owner-plan.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/willowmere-full-C-q1562.json",
+      "sha256": "6653a99369066df848a6f31c6b6699e0120190c79d585e9a7da1c73d09d1adb0"
+    },
+    "camera-plan.json": {
+      "path": "D:\\MW-CIV-Willowmere-q1562-SiteC/willowmere-input-C-q1562/whole-exterior-plan.json",
+      "sha256": "00dab9f2a623c219e87a5b0787ebb9c9aa182968e0706ec6bf9d9b0c0f665050"
+    },
+    "physical-roof.json": {
+      "path": "D:\\MW-CIV-Willowmere-q1562-SiteC/willowmere-input-C-q1562/approved-roof-native-readback.json",
+      "sha256": "06c27f868558492dc1878945f3a6019634cf4dd1b39a2e4cabf6f09e63c83b85"
+    },
+    "installed-closure-v4.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/installed-closure-C-willowmere-v6.json",
+      "sha256": "09b3b2910bf0c1a92c6341aec01c8cc97539af7ed790699bb1aae0d139565fe6"
+    },
+    "reservation.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/ROOT-reservation-1563.json",
+      "sha256": "23276a2ef65ea58846b17c1b49d82627d0477c77772014d1c9e533a85fa33391"
+    },
+    "root-go.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/ROOT-GO-v6-C-willowmere-q1563.json",
+      "sha256": "7df66fa0fd714342c2cb93aee9dfbce53bb53947bc9afde007eaa75a4f24c9c6"
+    },
+    "actor-sampler-regression.json": {
+      "path": "D:/MW-CIV-Willowmere-q1561-Pixel-Assist/runtime-actor-sampler-regression-v5.json",
+      "sha256": "a2134def995d45175e34d44e706d06fea89c152b3d58f67ff4b26c36799fdfd0"
+    },
+    "actor-sampler.mjs": {
+      "path": "D:/MW-CIV-Willowmere-q1561-Pixel-Assist/stage-installed-v6/tests/helpers/civ-owned-canvas-raster.mjs",
+      "sha256": "44cb1b7d706888b4f72cf55ee7af0efa3eaca5c10a7d1a54345b1b1ccc8b5032"
+    },
+    "catalog-seed-plan.json": {
+      "path": "D:/MW-CIV-Willowmere-q1562-SiteC/catalog-seed-plan-A-C.json",
+      "sha256": "d722ea12e3cd339e0fdb42f26366ad117c9830c3e0614ee2e4a1a7997fdfbcd5"
+    },
+    "catalog-seed-guard.mjs": {
+      "path": "D:/MW-CIV-Willowmere-q1561-Pixel-Assist/stage-installed-v6/tools/civilization/prestige-catalog-seed-plan.mjs",
+      "sha256": "4eee483c492fa7b58a0eed4baa3c0c69b8014f7e67ec235d758f26f76a5dd180"
+    },
+    "catalog-installed-dispatch.mjs": {
+      "path": "D:/MW-CIV-Willowmere-q1561-Pixel-Assist/stage-installed-v6/tools/civilization/prestige-installed-dispatch.mjs",
+      "sha256": "3220499271b58fc99260b89a2e3832dc436a3656f1907fe390e9bed8d51e015c"
+    }
+  },
+  "images": [
+    {
+      "name": "source-exterior-0.png",
+      "sha256": "09b73c6faba28753456674c4913ad0ee45f7f964c967e61ede28e47ac8199ced"
+    },
+    {
+      "name": "source-exterior-1.png",
+      "sha256": "7d15f6ae52499d392946bbd1850fc6c069197878b57e690342fff6b59ad00b51"
+    },
+    {
+      "name": "cold-source-exterior-0.png",
+      "sha256": "d1eca952594e3864fe26b500e717276754b962c71ce6541227df19aa9bf7d00e"
+    },
+    {
+      "name": "cold-source-exterior-1.png",
+      "sha256": "840920a45b8320c2c0770a16b6c09fd5d630a6d237d721d918aecc90dc6ee076"
+    },
+    {
+      "name": "warm-actor.png",
+      "sha256": "b47f4f7cbe3ad3cfba3cb2fef3941b00494a445dea740bcf19b9fd58ab0ceeaf"
+    },
+    {
+      "name": "cold-actor.png",
+      "sha256": "cdae670f9d7f58ffa8a17e9e61f6a390b0cccacc3eb150a6c54693bb958ea287"
+    }
+  ],
+  "authority": false
+}

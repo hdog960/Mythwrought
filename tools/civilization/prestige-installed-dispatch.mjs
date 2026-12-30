@@ -9,6 +9,7 @@ import {isBuiltin} from 'node:module';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {assertCatalogSecondSiteTicket} from './prestige-catalog-second-site-dispatch.mjs';
+import {assertCatalogSiteSeedTarget} from './prestige-catalog-seed-plan.mjs';
 import {checkStageDependencies} from './prestige-stage-deps.mjs';
 import {checkPrestigeOutputTarget} from './prestige-output-parent.mjs';
 import {assertSealedStageShell} from '../../scripts/ci/build-stage-cache-manifest.mjs';
@@ -65,12 +66,21 @@ export function preflightInstalledPlayerHealth(config){
  let result;try{result=JSON.parse(child.stdout);}catch{throw Error('Semantic player health preflight could not execute: '+String(child.stderr).slice(0,600));}
  assert(child.status===0&&result.ready===true&&result.actualHealth===false&&result.authority===false&&result.state==='canonical-health-wiring-and-native-scope-ready','Semantic player health refused: '+result.state+' '+(result.detail??''));return result;
 }
+// Explicit two-world fresh catalog lanes must provide a sealed seed plan before
+// checking browser dependencies; ordinary one-site job lanes need no such plan.
+export function preflightInstalledCatalogSeedPlan(config){
+ const gate=config.catalogSeedPlan;
+ if(gate===undefined){assert(config.catalogPlanRequired!==true,'Required two-world catalog seed plan missing');return null;}
+ assert(config.catalogPlanRequired===true&&gate&&typeof gate.path==='string'&&path.isAbsolute(gate.path)&&/^[a-f0-9]{64}$/.test(gate.sha256)&&typeof gate.nativePath==='string'&&path.isAbsolute(gate.nativePath)&&/^[a-f0-9]{64}$/.test(gate.nativeSha256),'Exact catalog seed plan and native target pins required');
+ const bytes=fs.readFileSync(gate.path),nativeBytes=fs.readFileSync(gate.nativePath);assert.equal(sha(bytes),gate.sha256,'Catalog seed plan changed');assert.equal(sha(nativeBytes),gate.nativeSha256,'Catalog native target changed');const plan=JSON.parse(bytes),n=JSON.parse(nativeBytes),checked=assertCatalogSiteSeedTarget(plan,gate.target);assert.equal(checked.purpose,'two-world-catalog','Not a catalog two-world plan');assert.deepEqual([n.seed,n.site?.id],[gate.target.seed,gate.target.site],'Catalog native target scope drift');const rows=n.results.filter(r=>r.canonicalId===gate.target.id&&r.sourceVersion===gate.target.version&&r.state==='native-placement'&&r.accepted);assert.equal(rows.length,1,'Exact accepted catalog native target required');assert(n.saveUnchanged===true);return{...checked,planSha256:gate.sha256,nativeSha256:gate.nativeSha256,target:gate.target};
+}
 export function preflightInstalledDispatch(config){
+ const catalogSeedPlan=preflightInstalledCatalogSeedPlan(config);
  const profile=preflightPrestigeProfileRoot(); const outputTarget=config.outputTarget===undefined?null:checkPrestigeOutputTarget(config.outputTarget);
  const p=planInstalledDispatch(config);
  const health=preflightInstalledPlayerHealth(config);
  const dep=checkStageDependencies({stage:p.stage,consumers:p.consumers,modules:config.modules,chromium:config.chromium,playwright:config.playwright});
- return {...p,profile,...(outputTarget&&{outputTarget}),...(health&&{playerHealthPreflight:health}),dependencies:dep,ready:true};
+ return {...p,profile,...(catalogSeedPlan&&{catalogSeedPlan}),...(outputTarget&&{outputTarget}),...(health&&{playerHealthPreflight:health}),dependencies:dep,ready:true};
 }
 export const d3d11InstalledFlags='--enable-gpu --use-gl=angle --use-angle=d3d11 --disable-software-rasterizer --disable-crash-reporter';
 export function installedDispatchEnvironment(config,dependencies,parent=process.env){
@@ -79,7 +89,7 @@ export function installedDispatchEnvironment(config,dependencies,parent=process.
  if(config.rendererProfile==='windows-d3d11'){assert(process.platform==='win32','D3D11 profile requires Windows');env.CHROMIUM_ARGS=d3d11InstalledFlags;}
  return env;
 }
-export function runInstalledDispatch(config,args=[],historicalTicket){ if(config.dispatchPurpose==='catalog-second-site')assertCatalogSecondSiteTicket(historicalTicket,config);else assert(config.dispatchPurpose===undefined||config.dispatchPurpose==='fresh-first-site','Unknown installed dispatch purpose'); const p=preflightInstalledDispatch(config);assert(Array.isArray(args)&&args.every(v=>typeof v==='string'),'Provide exact runner arguments');if(p.outputTarget){assert.equal(path.resolve(args[p.outputTarget.argumentIndex]??''),p.outputTarget.path,'Runner output argument differs from checked target');checkPrestigeOutputTarget(config.outputTarget);}const env=installedDispatchEnvironment(config,p.dependencies);
+export function runInstalledDispatch(config,args=[],historicalTicket){ if(config.dispatchPurpose==='catalog-second-site')assertCatalogSecondSiteTicket(historicalTicket,config);else assert(config.dispatchPurpose===undefined||config.dispatchPurpose==='fresh-first-site','Unknown installed dispatch purpose'); const p=preflightInstalledDispatch(config);assert(Array.isArray(args)&&args.every(v=>typeof v==='string'),'Provide exact runner arguments');if(p.catalogSeedPlan)assert(args.some(a=>path.resolve(a)===path.resolve(config.catalogSeedPlan.nativePath)),'Catalog native target must be exact runner input');if(p.outputTarget){assert.equal(path.resolve(args[p.outputTarget.argumentIndex]??''),p.outputTarget.path,'Runner output argument differs from checked target');checkPrestigeOutputTarget(config.outputTarget);}const env=installedDispatchEnvironment(config,p.dependencies);
  // Pass the checked absolute parent across the stage cwd change. Never rewrite global TEMP or TMP.
  env.MW_PRESTIGE_PROFILE_ROOT=p.profile.root;
  const result=spawnSync(process.execPath,[path.join(p.stage,p.runner),...args],{cwd:p.stage,env,stdio:'inherit'});if(result.error)throw result.error;return{...p,exitCode:result.status};}
