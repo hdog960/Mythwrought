@@ -1,3 +1,4 @@
+import {verifiedMediumMasonContract} from './verified-medium-mason-contract.mjs';
 import {verifyGeneratedMaterialReleaseSource} from './verify-generated-material-release.mjs';
 // Verify one installed workday from its files. Emits no admission or catalog entries.
 import assert from 'node:assert/strict';
@@ -37,9 +38,9 @@ export function verifyMaterialWorkshopPinned(read,baseManifestBytes,readSourceFi
   const source = read('original-source.json'), blueprint = JSON.parse(source);
   assert.equal(sha(source), sourceVersion);
   assert.deepEqual(gunzipSync(read('service.json.gz')), source);
-  const exactTemperateMedium=canonicalId==='r3a:stonemason:temperate:medium:1'&&sourceVersion==='f800c04400e30dfa0dc05a8fd8a086a63d014767998d2e349e73a9f9292c28ad';
+  const exactMedium=verifiedMediumMasonContract(row,blueprint);
   assert.deepEqual([blueprint.id, blueprint.type, blueprint.biome, blueprint.size],
-    [row.producerId ?? canonicalId, occupation, row.biome, exactTemperateMedium?'medium':'small']);
+    [row.producerId ?? canonicalId, occupation, row.biome, exactMedium?.size??'small']);
   assert.equal(receipt.producerId, row.producerId);
   const nativeReport = JSON.parse(native);
   assert.deepEqual([receipt.nativeSha256, receipt.builderHead, receipt.builderTree],
@@ -65,11 +66,10 @@ export function verifyMaterialWorkshopPinned(read,baseManifestBytes,readSourceFi
   const at = (p, step = 0) => p.map((v, i) => plot.origin[i] + v + (i === 1 ? 0 : step));
   const station = at(row.route.at(-1), .5), customer = at(row.publicCell);
   const fixtures = row.fixtures.map(f => ({ ...f, point: at(f.at) }));
-  if(exactTemperateMedium){assert.equal(row.route.length,28);assert.deepEqual(row.fixtures.map(f=>[f.at,f.numericId,f.orientation,f.variant]),[[[6,2,5],15,0,'lower'],[[19,2,21],15,0,'lower']]);}
   assert.deepEqual([witness.route, r.fixtures, witness.fixtures], [
     { route: row.route.map(p => at(p, .5)), publicCell: customer }, fixtures, fixtures]);
   for (const fixture of fixtures) assert.ok(blueprint.modules.some(m => m.cells.some(c =>
-    fixture.orientation===0 && fixture.variant==='lower' && ((exactTemperateMedium&&['6,2,5','19,2,21'].includes(fixture.at.join())&&fixture.numericId===15&&c[3]==='pack1:007'&&c[4]?.orientation==='north'&&Object.keys(c[4].state??{}).length===0)||(canonicalId==='r3a:stonemason:desert:small:1'&&sourceVersion==='2fe3af5f4d9e7f7e73a26f2070442ef52bc2ab2da0f2a756a5baafb190dab839'&&['6,2,7','15,2,21'].includes(fixture.at.join())&&fixture.numericId===15&&c[3]==='pack1:007'&&c[4]?.orientation==='north'&&Object.keys(c[4].state??{}).length===0)||(canonicalId==='r3a:stonemason:mountain:small:1'&&sourceVersion==='82c94e8920d79b3bc24f50179aa61350314539186454fb0f3849428a8b3d0679'&&['6,2,6','17,2,18'].includes(fixture.at.join())&&fixture.numericId===15&&c[3]==='pack1:007'&&c[4]?.orientation==='north'&&Object.keys(c[4].state??{}).length===0)||(canonicalId==='r3a:stonemason:snow:small:1'&&sourceVersion==='86cab3de4becfb1fedab41d0fcb37c8603ddfe82ad19f8df205f664135420fe6'&&fixture.numericId===15&&c[3]==='pack1:007'&&c[4]?.orientation==='north')||(canonicalId==='r3a:stonemason:temperate:small:1'&&sourceVersion==='343dca485c8474f251668ca7fdf676f8522c7538f0472073fb5807483ea29598'&&((fixture.at.join()==='3,2,7'&&fixture.numericId===15&&c[3]==='pack1:007')||(fixture.at.join()==='17,2,12'&&fixture.numericId===18&&c[3]==='pack1:010'))&&c.length===4)) && c.slice(0, 3).join() === fixture.at.join())));
+    fixture.orientation===0 && fixture.variant==='lower' && ((exactMedium?.fixtureKeys.includes(fixture.at.join())&&fixture.numericId===15&&c[3]==='pack1:007'&&c[4]?.orientation==='north'&&Object.keys(c[4].state??{}).length===0)||(canonicalId==='r3a:stonemason:desert:small:1'&&sourceVersion==='2fe3af5f4d9e7f7e73a26f2070442ef52bc2ab2da0f2a756a5baafb190dab839'&&['6,2,7','15,2,21'].includes(fixture.at.join())&&fixture.numericId===15&&c[3]==='pack1:007'&&c[4]?.orientation==='north'&&Object.keys(c[4].state??{}).length===0)||(canonicalId==='r3a:stonemason:mountain:small:1'&&sourceVersion==='82c94e8920d79b3bc24f50179aa61350314539186454fb0f3849428a8b3d0679'&&['6,2,6','17,2,18'].includes(fixture.at.join())&&fixture.numericId===15&&c[3]==='pack1:007'&&c[4]?.orientation==='north'&&Object.keys(c[4].state??{}).length===0)||(canonicalId==='r3a:stonemason:snow:small:1'&&sourceVersion==='86cab3de4becfb1fedab41d0fcb37c8603ddfe82ad19f8df205f664135420fe6'&&fixture.numericId===15&&c[3]==='pack1:007'&&c[4]?.orientation==='north')||(canonicalId==='r3a:stonemason:temperate:small:1'&&sourceVersion==='343dca485c8474f251668ca7fdf676f8522c7538f0472073fb5807483ea29598'&&((fixture.at.join()==='3,2,7'&&fixture.numericId===15&&c[3]==='pack1:007')||(fixture.at.join()==='17,2,12'&&fixture.numericId===18&&c[3]==='pack1:010'))&&c.length===4)) && c.slice(0, 3).join() === fixture.at.join())));
   const id = scope.site + ':' + row.key + ':' + occupation;
   assert.deepEqual([r.workerId, receipt.workerId, witness.workerId, witness.role, receipt.scope, receipt.origin,
     receipt.fixtures, receipt.settlement, witness.name, receipt.placementContractSha256, witness.placementContractSha256],

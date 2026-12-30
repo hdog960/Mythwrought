@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+// A known-source contract is not a source admission or a replacement for raw source/witness verification.
+// Keep medium cases explicitly pinned; other sizes retain the existing small-fixture policy.
+const known=new Map([
+ ['r3a:stonemason:temperate:medium:1',{version:'f800c04400e30dfa0dc05a8fd8a086a63d014767998d2e349e73a9f9292c28ad',contract:'8fa1914e33e9ab2a443377be5865eab7a63c0d41a6f6141f3b34d1eefe5540fa',biome:'temperate',route:28,fixtures:[[6,2,5],[19,2,21]]}],
+ ['r3a:stonemason:desert:medium:1',{version:'969b037d3461e2ff77daeaa748afef8acfc8b5c48dff529707b9a3e96972aa02',contract:'f43fef95bafa872bf7b94da47da93af6eb1140ea9acac32f6bf19af8b11fd444',biome:'desert',route:31,fixtures:[[6,2,5],[21,2,22]]}],
+]);
+export function verifiedMediumMasonContract(row,blueprint){
+ const k=known.get(row?.canonicalId);if(!k)return null;
+ assert.deepEqual([row.sourceVersion,row.placementContractSha256,row.biome,row.occupation,row.classification,row.turns],[k.version,k.contract,k.biome,'stonemason','town',0]);
+ assert.deepEqual([blueprint.id,blueprint.type,blueprint.biome,blueprint.size],[row.canonicalId,'stonemason',k.biome,'medium']);
+ assert.equal(row.route.length,k.route);
+ assert.deepEqual(row.fixtures.map(f=>[f.at,f.numericId,f.orientation,f.variant]),k.fixtures.map(at=>[at,15,0,'lower']));
+ const selected=k.fixtures.map(at=>blueprint.modules.flatMap(m=>m.cells).filter(c=>c.slice(0,3).join()===at.join()));
+ assert(selected.every(x=>x.length===1),'exact stock fixture cell required');
+ for(const [c]of selected)assert(c[3]==='pack1:007'&&c[4]?.orientation==='north'&&Object.keys(c[4].state??{}).length===0);
+ return Object.freeze({size:'medium',route:k.route,fixtureKeys:Object.freeze(k.fixtures.map(at=>at.join()))});
+}

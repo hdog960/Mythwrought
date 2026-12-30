@@ -1,0 +1,96 @@
+{
+  "schema": "mythwrought.business-pool05-stonemason.v1",
+  "id": "r3a:stonemason:desert:medium:1",
+  "version": "cefb2edecd0e277a0600878092add0a6249bbf19555e54deb96856302d47d098",
+  "role": "stonemason",
+  "worker": "civ:surface-v1:180:3:3:desert-stonemason-medium-1:stonemason",
+  "scope": {
+    "site": "civ:surface-v1:180:3:3",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Saffronbridge",
+    "origin": [
+      2543,
+      13,
+      2676
+    ],
+    "turns": 0,
+    "classification": "town"
+  },
+  "fixtures": [
+    {
+      "name": "primary stonemason preparation bench",
+      "position": [
+        6,
+        2,
+        5
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    },
+    {
+      "name": "sandstone-inlay-gallery stock marker",
+      "position": [
+        21,
+        2,
+        22
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    }
+  ],
+  "stock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:desert:medium:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120,
+      "itemId": "artifice:material:stone-grit"
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80,
+      "itemId": "artifice:material:stone-grit"
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "reportSha256": "8a0e2fac46e5acdfa5bf4b3a15a2ba97b3e345aa70bf563822fb1b4cb72fd402",
+  "nativePairSha256": "423ad3caf438450aca01ae8cf07432501f509f724e8f3af8c6f529970264c3b7",
+  "manifestSha256": "49d0d35be50ce65ad61f1e41e26ac9a4a865d51fbcada5070e145cd9734da2f5",
+  "nativeReportSha256": "e4e019ec3d4db5604188320c0be1412707d8e1c940a21c1525508ab4726b72d8",
+  "workdaySha256": "9ddc5ad4f29e9fdc36968104d50fb1d0f3ac0f6bcbee1ef60e2e6f1d182f38b3",
+  "ledgerSha256": "98e30a5f53e5c8b623b9505dee751598c9401382f13e2d8a328d1722dcdb3af4",
+  "verificationSha256": "40dfe87015de7267811dc17799cae833e19a8d27b293bc9836b063217e3f72d8",
+  "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc"
+}

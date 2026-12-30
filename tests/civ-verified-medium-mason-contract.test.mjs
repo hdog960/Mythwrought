@@ -1,0 +1,13 @@
+import test from'node:test';import assert from'node:assert/strict';
+import{verifiedMediumMasonContract}from'../tools/civilization/verified-medium-mason-contract.mjs';
+const cases=[
+ ['temperate','f800c04400e30dfa0dc05a8fd8a086a63d014767998d2e349e73a9f9292c28ad','8fa1914e33e9ab2a443377be5865eab7a63c0d41a6f6141f3b34d1eefe5540fa',28,[[6,2,5],[19,2,21]]],
+ ['desert','969b037d3461e2ff77daeaa748afef8acfc8b5c48dff529707b9a3e96972aa02','f43fef95bafa872bf7b94da47da93af6eb1140ea9acac32f6bf19af8b11fd444',31,[[6,2,5],[21,2,22]]]
+];
+for(const [biome,version,contract,route,positions]of cases)test('exact '+biome+' medium mason source contract',()=>{
+ const id='r3a:stonemason:'+biome+':medium:1',row={canonicalId:id,sourceVersion:version,placementContractSha256:contract,biome,occupation:'stonemason',classification:'town',turns:0,route:Array(route).fill([0,0,0]),fixtures:positions.map(at=>({at,numericId:15,orientation:0,variant:'lower'}))},blueprint={id,type:'stonemason',biome,size:'medium',modules:[{cells:positions.map(at=>[...at,'pack1:007',{orientation:'north',state:{}}])}]};
+ assert.deepEqual(verifiedMediumMasonContract(row,blueprint),{size:'medium',route,fixtureKeys:positions.map(at=>at.join())});
+ for(const change of [{sourceVersion:'0'.repeat(64)},{placementContractSha256:'0'.repeat(64)},{biome:'snow'},{classification:'village'},{turns:1},{route:row.route.slice(1)},{fixtures:row.fixtures.map((f,i)=>i?f:{...f,variant:'upper'})}])assert.throws(()=>verifiedMediumMasonContract({...row,...change},blueprint));
+ for(const change of [{id:'foreign'},{size:'small'},{type:'blacksmith'},{modules:[{cells:blueprint.modules[0].cells.slice(1)}]},{modules:[{cells:[...blueprint.modules[0].cells,blueprint.modules[0].cells[0]]}]},{modules:[{cells:blueprint.modules[0].cells.map((c,i)=>i?c:[...c.slice(0,4),{orientation:'south',state:{}}])}]},{modules:[{cells:blueprint.modules[0].cells.map((c,i)=>i?c:[...c.slice(0,4),{orientation:'north',state:{foo:1}}])}]}])assert.throws(()=>verifiedMediumMasonContract(row,{...blueprint,...change}));
+});
+test('unknown and historic small sources cannot be treated as known medium',()=>{for(const id of ['r3a:stonemason:temperate:small:1','r3a:stonemason:desert:small:1','r3a:stonemason:mountain:small:1','r3a:stonemason:snow:small:1','r3a:stonemason:temperate:medium:2','r3a:stonemason:snow:medium:1'])assert.equal(verifiedMediumMasonContract({canonicalId:id},{size:'medium'}),null);});

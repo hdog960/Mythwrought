@@ -1,0 +1,345 @@
+{
+  "schema": "mythwrought.material-workshop-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:27379:-7:2",
+    "seed": 27379,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:stonemason:desert:medium:1",
+    "sourceVersion": "969b037d3461e2ff77daeaa748afef8acfc8b5c48dff529707b9a3e96972aa02",
+    "origin": [
+      -4952,
+      8,
+      1958
+    ],
+    "turns": 0
+  },
+  "name": "Umbercross",
+  "expected": [
+    "251f8c0cd9f86dd1d4e52583cf00ec03e6ce99f63bacf1697a1037f106d0dd5f",
+    "d8ef47f2c2f38c40cecf91f1053bd985e054b5bb61027af4ac9c7754c2c5cb60"
+  ],
+  "role": "stonemason",
+  "workerId": "civ:surface-v1:27379:-7:2:desert-stonemason-medium-1:stonemason",
+  "displayName": "Stonemason",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        5
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        -4946,
+        10,
+        1963
+      ]
+    },
+    {
+      "at": [
+        21,
+        2,
+        22
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        -4931,
+        10,
+        1980
+      ]
+    }
+  ],
+  "supply": {
+    "canonicalId": "r3a:stonemason:desert:medium:1",
+    "itemId": "artifice:material:stone-grit",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:stone-grit",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:stone-grit",
+          "quantity": 3
+        }
+      ],
+      "durationTicks": 7,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "foundingLots": 4,
+    "capacity": 12
+  },
+  "pairSha256": "15bf026f076bd42c8f701adad584f51c89bd7dbb367e9fcc6477f452d4e66582",
+  "nativeSha256": "531d7b8be3675fe0810f061c6bf868a5a4cd12d59ca1eec3ef42e57f9d5071cd",
+  "manifestSha256": "c11f259384d62febf808e7c298a45ab6071ce3db2edce44514db9dd66511d0cb",
+  "runnerSha256": "ecb0e02d892e4c295ff8765fa78a75900aee7a8b51504f01968da5c7ecc0ab4c",
+  "browser": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "node": "v26.15.0",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": false,
+  "steps": [
+    {
+      "message": "Installed exact workshop, road and owner banks with no prior deliveries or trades",
+      "seconds": 25.4
+    }
+  ],
+  "errors": [],
+  "trades": [],
+  "shellAttempts": [
+    {
+      "profileId": "mw-hsJVLg",
+      "shellRequests": 2225,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261230-alpha-temperatemasonmedium-756",
+      "verified": 2226,
+      "elapsedMs": 7417
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:57301",
+    "profileAbsentMs": 1798636559282,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798636559916,
+        "requests": [
+          {
+            "requestId": "55949B3F401A4FB3082B0AD134A9A712",
+            "method": "GET",
+            "url": "http://127.0.0.1:57301/preboot",
+            "ms": 1798636559930
+          },
+          {
+            "requestId": "79E2A4264933ED2A6220D3D0285EFEC6",
+            "method": "GET",
+            "url": "http://127.0.0.1:57301/?alpha-preview",
+            "ms": 1798636575584
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "55949B3F401A4FB3082B0AD134A9A712",
+            "url": "http://127.0.0.1:57301/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798636559959
+          },
+          {
+            "requestId": "79E2A4264933ED2A6220D3D0285EFEC6",
+            "url": "http://127.0.0.1:57301/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798636575588
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:57301/preboot",
+            "ms": 1798636559962
+          },
+          {
+            "url": "http://127.0.0.1:57301/?alpha-preview",
+            "ms": 1798636575593
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:57301/preboot",
+            "ms": 1798636559921
+          },
+          {
+            "url": "http://127.0.0.1:57301/?alpha-preview",
+            "ms": 1798636575573
+          }
+        ]
+      }
+    ]
+  },
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:27379:-7:2",
+      "seed": 27379,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "251f8c0cd9f86dd1d4e52583cf00ec03e6ce99f63bacf1697a1037f106d0dd5f",
+      "pavedStageSha256": "d8ef47f2c2f38c40cecf91f1053bd985e054b5bb61027af4ac9c7754c2c5cb60"
+    }
+  ],
+  "preset": "economy",
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "251f8c0cd9f86dd1d4e52583cf00ec03e6ce99f63bacf1697a1037f106d0dd5f",
+      "pavedStageSha256": "d8ef47f2c2f38c40cecf91f1053bd985e054b5bb61027af4ac9c7754c2c5cb60",
+      "plots": [
+        {
+          "canonicalId": "r3a:stonemason:desert:medium:1",
+          "sourceVersion": "969b037d3461e2ff77daeaa748afef8acfc8b5c48dff529707b9a3e96972aa02",
+          "origin": [
+            -4952,
+            8,
+            1958
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "b7e51d9a32628aefca74b1035881e55926268b111b0df49d20c376b6ac2ce925",
+      "profile": "b22f1fb88100fdb4f341b104c948e1da9d4ac1937721091d9664c8420dc87ff0",
+      "pack2": "89f189300d5caa1ada58a889732c0586b5fc7e2e8903fe044c42c3d7e03de773",
+      "manual14": "654703984efaa069be00747bf347b2bc2422a774388acd91600d56dd03bc7f3b",
+      "pack5": "d846823345f74d5a3f925087822f232b50a5aac7b3853fa2841a612c4bf93e51",
+      "pack3": "17bc8eb3caa1a732c42d5417853007f27fc8c882da6f2fce931498360c36974d"
+    },
+    "road": [
+      71,
+      71,
+      71
+    ]
+  },
+  "frontage": {
+    "point": [
+      -4938,
+      11,
+      1998
+    ],
+    "target": [
+      -4937,
+      12.5,
+      1985.5
+    ],
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-308,123",
+        "-308,124",
+        "-309,123",
+        "-309,124",
+        "-310,123",
+        "-310,124",
+        "sky:-308,123,0",
+        "sky:-308,124,0",
+        "sky:-309,123,0",
+        "sky:-309,124,0",
+        "sky:-310,123,0",
+        "sky:-310,124,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 79
+    },
+    "consecutive": 4,
+    "sha256": "293157cdc3e5163741c8c45dc67825be1f895a2687d6d4feb059efa8f1f9b0bb"
+  },
+  "failure": "Error: Source exterior not fully drawn foreground-clear@-4911,11,1972/0.58\n    at captureShopWarmExterior (file:///D:/MW-CIV-SmallB-Sweep-q1615-Pixel-Assist/stage-installed/tools/civilization/shop-warm-exterior-plan.mjs:42:436)\n    at async captureMaterialWarmExterior (file:///D:/MW-CIV-SmallB-Sweep-q1615-Pixel-Assist/stage-installed/tools/civilization/mountainmason-warm-exterior-DOT.mjs:6:709)\n    at async file:///D:/MW-CIV-SmallB-Sweep-q1615-Pixel-Assist/stage-installed/tests/civ-desert-mason-medium1-strict-v3-DOT.mjs:403:90",
+  "failureState": {
+    "pose": {
+      "x": -4910.5,
+      "z": 1972.5,
+      "feet": 11.000996249999998,
+      "yaw": -1.5896620128165675,
+      "seed": 27379,
+      "creative": false,
+      "onGround": true
+    },
+    "worker": {
+      "id": "civ:surface-v1:27379:-7:2:desert-stonemason-medium-1:stonemason",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "carry-grit-to-finishing-bay",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-l4j-1",
+        "position": [
+          -4937.500000000002,
+          10,
+          1974.212671078166
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "observed": [
+      {
+        "w": {
+          "id": "civ:surface-v1:27379:-7:2:desert-stonemason-medium-1:stonemason",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "carry-grit-to-finishing-bay",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-l4j-1",
+            "position": [
+              -4944.254666666668,
+              10,
+              1963.5
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "available": false,
+        "ms": 12379.399999976158
+      }
+    ],
+    "venue": {
+      "site": {
+        "site": "civ:surface-v1:27379:-7:2",
+        "seed": 27379,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Umbercross",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:27379:-7:2:desert-stonemason-medium-1:stonemason"
+      ],
+      "tradeAvailable": false
+    },
+    "status": "3D pixel workload: Economy — smallest GPU pixel budget"
+  },
+  "wallSeconds": 65.275
+}
