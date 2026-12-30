@@ -1,3 +1,4 @@
+import {fittedBearingRuntime as fitted} from '../civilization/fitted-bearing-runtime.mjs';
 import {graniteglowFixtureParts,graniteglowFixtureRows,graniteglowReserved} from '../civilization/graniteglow-seat-source.mjs';
 import {moonwovenJoint,towerStructure} from './moonwoven-tower.mjs';
 import {biome130Block} from '../biome130-registry.mjs';
@@ -201,7 +202,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
       return result;
     },
     remove(cell){
-      if(graniteglowReserved(world,cell)||structures.get(fixture)?.members.has(cellKey(cell)))return false;
+      if(fitted.reserved(world,...cell)||graniteglowReserved(world,cell)||structures.get(fixture)?.members.has(cellKey(cell)))return false;
       const record=fixture.cell(cell);if(!record)return false;
       if((firedBrickBackingAt(fixture,cell)||structuralFloorBackingAt(fixture,world,cell))&&world.manual14Layer?.supportsLegacyCell?.(cell))return false;
       if(structuralFloorBackingAt(fixture,world,cell)&&api.supportsLegacyCell(cell))return false;
@@ -258,6 +259,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
         }
       }
       for(const {cell,record,parts} of graniteglowFixtureRows(world)) {const length=Math.hypot(...direction),unit=direction.map(v=>v/length);for(const part of parts){const t=hitBox(origin,unit,worldBox(part.box,cell));if(t!==null&&t<=maxDistance&&(!hit||t<hit.distance))hit={symbolicId:record.symbolicId,anchor:[...record.anchor],cell:[...cell],distance:t};}}
+      for(const cell of fitted.worldCells(world,'pack5:')){const record=fixture.cell(cell);if(!record)throw Error('Missing fitted Pack5 owner');const unit=direction.map(v=>v/Math.hypot(...direction));for(const p of fitted.worldParts(world,cell,record.symbolicId)??[]){const t=hitBox(origin,unit,worldBox(p.box,cell));if(t!==null&&t<=maxDistance&&(!hit||t<hit.distance))hit={symbolicId:record.symbolicId,anchor:[...record.anchor],cell:[...cell],distance:t};}}
       if(!hit)return null;
       const obstruction=raycastLegacy(world,origin,direction,maxDistance);
       return obstruction&&obstruction.distance<=hit.distance+1e-8?null:hit;
@@ -279,7 +281,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
             const cell=[x,y,z],record=fixture.cell(cell);
             if(!record)continue;
             const asset=resolvePack5BuilderAsset(record.symbolicId,record.variant);
-            if(graniteglowFixtureParts(world,cell,record).some(p=>overlap(worldBox(p.box,cell),box)))return true;
+            if(graniteglowFixtureParts(world,cell,record).some(p=>overlap(worldBox(p.box,cell),box))||(fitted.worldParts(world,cell,record.symbolicId)??[]).some(p=>overlap(worldBox(p.box,cell),box)))return true;
             for(const part of orientedParts(asset.descriptor,record.rotation)){
               const at=offset(record.anchor,part.cell);
               if(at[0]!==x||at[1]!==y||at[2]!==z)continue;
@@ -291,7 +293,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     /** Collision against Pack 5 partial shapes AND legacy solid cubes. */
     collides(box){
       checkBox(box);
-      if(fixture.collides(box)||graniteglowFixtureRows(world).some(r=>r.parts.some(p=>overlap(worldBox(p.box,r.cell),box))))return true;
+      if(fixture.collides(box)||graniteglowFixtureRows(world).some(r=>r.parts.some(p=>overlap(worldBox(p.box,r.cell),box)))||fitted.worldCells(world,'pack5:').some(cell=>{const r=fixture.cell(cell);if(!r)throw Error('Missing fitted Pack5 owner');return (fitted.worldParts(world,cell,r.symbolicId)??[]).some(p=>overlap(worldBox(p.box,cell),box));}))return true;
       if(box.some((v,i)=>i<3&&box[i+3]-v>8))
         throw Error('Collision probe exceeds 8-voxel budget');
       const eps=1e-6;
@@ -316,6 +318,8 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
          result.indices.length%3!==0)throw Error('Invalid authored Pack 5 GPU mesh');
       const translated=new Float32Array(result.positions.length);
       for(let i=0;i<translated.length;i++)translated[i]=result.positions[i]+record.anchor[i%3];
+      const parts=fitted.worldParts(world,record.anchor,record.symbolicId);
+      if(parts?.length){if(record.anchor[1]>=UPPER_MIN_Y)throw Error('Fitted upper Pack5 not implemented');const packed=fitted.appendPacked(new Float32Array(0),parts,record.anchor),n=packed.length/9,total=result.vertexCount+n;if(total>6144)throw Error('Fitted Pack5 authored mesh budget');const positions=new Float32Array(total*3),colors=new Float32Array(total*4),indices=new Uint16Array(result.indices.length+n);positions.set(translated);colors.set(result.colors);indices.set(result.indices);for(let i=0;i<n;i++){positions.set(packed.subarray(i*9,i*9+3),(result.vertexCount+i)*3);colors.set([...packed.subarray(i*9+3,i*9+6),1],(result.vertexCount+i)*4);indices[result.indices.length+i]=result.vertexCount+i;}return{symbolicId:record.symbolicId,variant:record.variant,anchor:[...record.anchor],rotation:record.rotation,positions,colors,indices,vertexCount:total,triangles:indices.length/3};}
       return {symbolicId:record.symbolicId,variant:record.variant,
         anchor:[...record.anchor],rotation:record.rotation,
         positions:translated,colors:result.colors,indices:result.indices,

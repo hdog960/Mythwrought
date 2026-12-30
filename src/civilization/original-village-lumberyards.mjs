@@ -1,3 +1,4 @@
+import {fittedBearingRuntime as fit} from './fitted-bearing-runtime.mjs';
 import { villageLumberyardStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { BLOCK } from '../voxel.mjs';
 
@@ -161,9 +162,11 @@ const originals = [
     surfaces: {"fireglaze cold-protection drying strip": ["pack5:081", 5]},
   },
 ];
-export const villageLumberyards = Object.freeze(originals.map(yard => Object.freeze({ classification: 'village', ...yard, turns: 0, publicShift: 0,
+const historicalVillageLumberyards = Object.freeze(originals.map(yard => Object.freeze({ classification: 'village', ...yard, turns: 0, publicShift: 0,
   displayName: 'Lumberyard Worker', occupation: 'lumber-worker', registryGeneration: 'civ-' + yard.key + '-worker-v1',
   intents: { travel: ['carry-timber-to-freight', 'return-to-log-racks'], rest: ['load-freight-stock', 'sort-log-racks'] },
   stockPolicyRevision: villageLumberyardStockPolicy(yard.canonicalId) })));
+const fittedRoles=fit.profiles.filter(p=>p.canonicalId.includes(':lumberyard:')).map(p=>{const old=historicalVillageLumberyards.find(r=>r.canonicalId===p.canonicalId&&r.sourceVersion===p.previous);return fit.bindRole(old,p)});
+export const villageLumberyards=Object.freeze(historicalVillageLumberyards.concat(fittedRoles));
 export const villageLumberyardForPlot = plot => plot?.turns === 0 ? villageLumberyards.find(({ canonicalId, sourceVersion }) =>
   canonicalId === plot.canonicalId && sourceVersion === plot.sourceVersion) : undefined;

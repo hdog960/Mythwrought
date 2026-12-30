@@ -133,7 +133,7 @@ function geometry(asset,compact=false){
  }else{
   parts=asset.sourcePack===1?trianglesForPack1(asset,compact):trianglesForPack4(asset);
  }
- if(fitted)parts={...parts,opaque:fittedBearingRuntime.appendPacked(parts.opaque,fitted,[0,0,0]),insetSides:false};
+ if(fitted)parts={...parts,opaque:fittedBearingRuntime.appendPacked(parts.opaque,fitted,[0,0,0],MATERIAL_COLOR),insetSides:false};
  if((parts.opaque.length+parts.transparent.length)/9>legacySectionVertices)
   throw RangeError('One authored manual1/4 shape exceeds mobile vertex budget');
  if(geometryCache.size>=CACHE_LIMIT)geometryCache.delete(geometryCache.keys().next().value);
@@ -355,3 +355,4 @@ export function validateManual14ChunkBudgets(entries,{
  return Object.freeze({instances:entries.length,chunkSections:buckets.size,
   busiestVertices:busiest,maxVertices,allSectionsWithinBudget:true});
 }
+

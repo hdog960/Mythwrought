@@ -1,4 +1,5 @@
 import {carpenterFeet} from './civilization/carpenter-seat-source.mjs';
+import {fittedBearingRuntime} from './civilization/fitted-bearing-runtime.mjs';
 import {sourceLocalFeet,appendSourceLocalFeet} from './civilization/combined-source-local-fixtures.mjs';
 // Mythwrought Gate A — creator-approved Block Pack 2 physical geometry adapter.
 // These 18 candidate sources are unchanged; this module is opt-in by the live
@@ -77,7 +78,7 @@ export function pack2WorldVertices(id,state,cell){
     out[k+7]=mesh.uv?mesh.uv[at*2+1]:mesh.positions[p+2];
     out[k+8]=id===WATER_CANDIDATE_ID?20+mesh.alpha[at]:21;
   }
-  return id===61?appendSourceLocalFeet(out,sourceLocalFeet(state,cell),cell):out;
+  return fittedBearingRuntime.appendPacked(id===61?appendSourceLocalFeet(out,sourceLocalFeet(state,cell),cell):out,fittedBearingRuntime.pack2Parts(state,cell),cell);
 }
 function boxRay(box,eye,dir,cell,limit){
   const e=1e-9;let enter=-Infinity,exit=Infinity,axis=-1,sign=0;
@@ -96,7 +97,7 @@ function boxRay(box,eye,dir,cell,limit){
 export function pack2RayHit(id,state,eye,dir,cell,limit){
   if(id===WATER_CANDIDATE_ID)return waterRaycast(state,eye,dir,cell,limit);
   const shape=pack2ShapeOf(id,state);let best=null;
-  const seats=id===61?carpenterFeet(state,cell):null;
+  const seats=[...(id===61?carpenterFeet(state,cell)??[]:[]),...(fittedBearingRuntime.pack2Parts(state,cell)??[]).map(p=>p.box)];
   for(const box of seats?shape.boxes.concat(seats):shape.boxes){
     const hit=boxRay(box,eye,dir,cell,limit);
     if(hit&&(!best||hit.distance<best.distance))best=hit;
@@ -106,7 +107,7 @@ export function pack2RayHit(id,state,eye,dir,cell,limit){
 export function pack2BodyIntersects(id,state,cell,player){
   if(id===WATER_CANDIDATE_ID)return false;
   const shape=pack2ShapeOf(id,state),{x,z,feet,radius,height}=player,e=1e-5;
-  const feetBoxes=id===61?sourceLocalFeet(state,cell):null;
+  const feetBoxes=[...(id===61?sourceLocalFeet(state,cell)??[]:[]),...(fittedBearingRuntime.pack2Parts(state,cell)??[]).map(p=>p.box)];
   return (feetBoxes?shape.boxes.concat(feetBoxes):shape.boxes).some(b=>
     x+radius>cell[0]+b[0]+e&&x-radius<cell[0]+b[3]-e&&
     feet+height>cell[1]+b[1]+e&&feet<cell[1]+b[4]-e&&
