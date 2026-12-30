@@ -7,9 +7,13 @@ import {createHash} from 'node:crypto';
 import {prepareOrdinaryInstitutionHill,ordinaryTheaterHillDoorLanes,readOrdinaryInstitutionHillTreeProbes} from '../../src/civilization/ordinary-theater-hill.mjs';
 import {settlementCellProtected,settlementRegionContains} from '../../src/civilization/site-discovery.mjs';
 import {readVillagePlacementSave} from '../../src/civilization/placement-save-repair.mjs';
-import {mountSettlementConstruction,prepareSettlementMaterializer} from '../../src/civilization/settlement-materializer.mjs';
+import {isOriginalModuleBlueprint,mountSettlementConstruction,prepareSettlementMaterializer} from '../../src/civilization/settlement-materializer.mjs';
 import {resolveOriginalManual14Construction} from '../../src/civilization/manual14-expanded-world.mjs';
 import {scanHearthPlot} from '../../src/civilization/village-plot.mjs';
+import {tradePlacementTransform} from '../../src/civilization/trade-materializer.mjs';
+import {isOriginalInstitutionBlueprint} from '../../src/civilization/original-institution.mjs';
+import {isOriginalMountainMarket} from '../../src/civilization/original-mountain-market.mjs';
+import {rankStockCompactDry,screenStockTradeRoofCandidate} from './prestige-stock-trade-roof-budget.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex'),snap=(world,storage)=>JSON.stringify([world.save(),world.pack2Snapshot(),Array.from({length:storage.length},(_,i)=>{const k=storage.key(i);return[k,storage.getItem(k)];})]);
 export async function preflightStockHillCompact({world,storage,sourceBytes,contractBytes,source,site,region,pose,reach,owners,checkCurrent,planBuildingPlacement}){
   assert(world&&storage&&source&&site&&pose&&owners&&typeof checkCurrent==='function'&&typeof planBuildingPlacement==='function');
@@ -25,8 +29,19 @@ export async function preflightStockHillCompact({world,storage,sourceBytes,contr
   const columns=new Set(lanes),probes=[];for(let a=x-1;a<=x+w;a++)for(let c=z-1;c<=z+d;c++)columns.add([a,c].join(','));for(const k of columns){const[a,c]=k.split(',').map(Number);if(!isReserved(a,c))probes.push(...readOrdinaryInstitutionHillTreeProbes(world,site.biome,contract,exactPose,a,c));}
   const proof=await prepareOrdinaryInstitutionHill(world,{scope,before,beforeSha256:sha(before),site,pose:exactPose,contract,blueprint,probes,reservedAt,current,autoExteriorRamp:true});if(!proof.ok)return result({clear:false,reason:proof.reason,at:proof.at});
   const candidates=[],scan=scanHearthPlot(proof.view,site,contract,planBuildingPlacement,site.classification,{centers:[pose.center],radius:1,stride:1,tradeApproach:true,isReserved,adaptEntranceTerrain:true,screenFoundation:(x,z,t)=>x===origin[0]&&z===origin[2]&&t===turns?undefined:'other-pose',acceptPlacement(candidate){if(JSON.stringify(candidate.plan.origin)!==JSON.stringify(origin)||candidate.plan.turns!==turns)return'different-pose';candidates.push(candidate);return true;}});let step=scan.next();while(!step.done&&current())step=scan.next();if(!step.done||!candidates.length)return result({clear:false,reason:'exact-hill-pose-not-accepted',refusals:step.done?step.value.refusals:null});
+  const selected=candidates[0],plan=selected.plan;
+  if(blueprint.type!=='city-wall'&&!isOriginalMountainMarket(plan.canonicalId)&&!isOriginalModuleBlueprint(blueprint)&&!isOriginalInstitutionBlueprint(blueprint)&&!(Array.isArray(blueprint.placements)&&Array.isArray(blueprint.walkable))&&Array.isArray(blueprint.voxels)&&Number.isSafeInteger(blueprint.extents?.x)&&Number.isSafeInteger(blueprint.extents?.z)){
+    const budget=screenStockTradeRoofCandidate(world,{blueprint,plan,candidate:selected,orient:tradePlacementTransform(blueprint,plan)});
+    if(budget.stockCompactBudgetRefusal)return result(budget);
+  }
   const catalog={loadBlueprint:(id,scope)=>id===source.id&&scope.version===source.version&&scope.settlement===site.classification?blueprint:null,get:id=>id===source.id?{canonicalId:source.id,sourceVersion:source.version,placement:contract,settlements:[site.classification]}:null};
   const resolveManual14Source=s=>resolveOriginalManual14Construction(catalog,s),writer=await prepareSettlementMaterializer({world,survey:{site,plots:[{candidate:candidates[0]}],isCurrent:current,ordinaryInstitutionHill:proof.proof},catalog});
   try{let rb;const staged=await writer.stageForWorld(storage,{resolveManual14Source},x=>{rb=x;});assert(staged.ok&&rb?.reopened?.source==='primary');return result({clear:true,stockMaterializerPass:true,stageBuiltInMemoryOnly:true,approaches:candidates[0].approaches});}
   catch(e){return result({clear:false,reason:e.message,sectionKey:e.sectionKey??null,renderBudget:e.renderBudget??null,indexBudget:e.indexBudget??null});}
+}
+
+/** Ordered dry-only candidates; makeInput must supply exact current source and dedicated world/bank each time. */
+export function rankStockHillCompact({rankedPoses,checkCurrent,makeInput}){
+  assert(typeof makeInput==='function');
+  return rankStockCompactDry({rankedPoses,checkCurrent,preflight:async pose=>preflightStockHillCompact({...await makeInput(pose),pose,checkCurrent})});
 }
