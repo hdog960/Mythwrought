@@ -1,3 +1,4 @@
+import {fittedBearingRuntime as fit} from '../civilization/fitted-bearing-runtime.mjs';
 import {markMobSourceMutation} from '../mobs/source-edit-epoch.mjs';
 // Pack 3 isolated physical runtime bridge candidate. Not activated in main.mjs.
 // The existing VoxelWorld, schema-1 saves and player control path are unchanged.
@@ -383,7 +384,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
   }
   function available(entry,temporary){
     const k=key(entry.at);
-    if((overlays.has(k)&&!temporary?.has(k))||editRefuses(entry,k)||
+    if(fit.reserved(world,...entry.at)||(overlays.has(k)&&!temporary?.has(k))||editRefuses(entry,k)||
        world.ownsForgottenDepthsConstructionCell?.(...entry.at)||
        world.manual14Layer?.get?.(entry.at)||world.pack5Layer?.cell?.(entry.at)||
        world.get(...entry.at)!==BLOCK.AIR)
@@ -420,7 +421,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
   }
   function readOverlayShape(x,y,z){
     const e=overlays.get(x+','+y+','+z);
-    return e?resolveAsset(e.asset,e.yaw,e.authoredRoof).shape:null;
+    if(!e)return null;const stock=resolveAsset(e.asset,e.yaw,e.authoredRoof).shape,parts=fit.worldParts(world,[x,y,z],e.asset);return parts?.length?{...stock,boxes:[...stock.boxes,...parts.map(p=>p.box)]}:stock;
   }
   function shapeAt(x,y,z,sampledId){
     // Player eyes and targeting rays may legitimately be above the highest
@@ -445,7 +446,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
       if(!state)throw Error('Pack 2 overlay state missing from physical shape query');
       // Pack 2 water is traced precisely by the existing fluid ray code.
       if(id===76)return null;
-      return {boxes:pack2ShapeOf(id,state).boxes};
+      const boxes=pack2ShapeOf(id,state).boxes,parts=fit.pack2Parts(state,[x,y,z]);return {boxes:parts?.length?[...boxes,...parts.map(p=>p.box)]:boxes};
     }
     if(Number.isInteger(id)&&id>0&&id<=BLOCK.DEEPSTONE)return FULL_CUBE;
     throw new Error('Unknown live block identity; cannot synthesize geometry');
@@ -461,7 +462,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
       return null;
     return shapeAt(x,y,z,id);
   }
-  function remove(at){return unregister(at);}
+  function remove(at){return !fit.reserved(world,...at)&&unregister(at);}
   function get(at){
     if(!Array.isArray(at)||at.length!==3||!at.every(Number.isSafeInteger))throw TypeError('Invalid physical query');
     if(at[1]<WORLD_MIN_Y||at[1]>WORLD_MAX_Y)return null;

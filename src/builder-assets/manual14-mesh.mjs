@@ -280,10 +280,14 @@ export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VE
  const entries=(layer.entriesInSection?.(cx,cz,section)??layer.entries()).filter(({at:[x,y,z]})=>
   x>=worldX&&x<worldX+CHUNK_SIZE&&z>=worldZ&&z<worldZ+CHUNK_SIZE&&y>=minY&&y<=maxY);
  const compiled=sectionGeometry(entries,maxVertices,layer.allowCompactPack1===true,section);
+ // The stock Pack3 owner keeps its original roof instancing/indexing. Only authenticated source-local roof bearing pads use this additive opaque stream.
+ const extra=fittedBearingRuntime.roofRows(layer.world,([x,y,z])=>x>=worldX&&x<worldX+CHUNK_SIZE&&z>=worldZ&&z<worldZ+CHUNK_SIZE&&y>=minY&&y<=maxY);
+ const extraVertices=extra.reduce((n,r)=>n+r.parts.length*36,0);
+ if(compiled.vertices+extraVertices>maxVertices)throw new Manual14ChunkBudgetExceeded([cx,cz,section].join(','));
  if(compiled.vertices>maxVertices)throw RangeError('Manual 1/4 chunk exceeds bounded iPhone triangle budget');
  const indexedSection=compiled.packed??compiled.indexedOpaque??compiled.indexedTransparent;
  if(section>0&&!indexedSection&&beforeUpperOpaque){
-  const count=compiled.parts.reduce((n,part)=>n+part.opaque.length/9,0)-(compiled.contacts?.vertices??0);
+  const count=compiled.parts.reduce((n,part)=>n+part.opaque.length/9,0)-(compiled.contacts?.vertices??0)+extraVertices;
   if(count)beforeUpperOpaque(count);
  }
  let draw;
@@ -319,9 +323,10 @@ export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VE
   }};
   add(opaque,parts.opaque,compiled.contacts?.offsets.get(index));add(transparent,parts.transparent);
  }
- return Object.freeze({opaque:new Float32Array(opaque),transparent:new Float32Array(transparent),
+ const appended=extra.reduce((buf,e)=>fittedBearingRuntime.appendPacked(buf,e.parts,e.at,MATERIAL_COLOR),new Float32Array(opaque));
+ return Object.freeze({opaque:appended,transparent:new Float32Array(transparent),
    ...draw,
-   instances:entries.length,vertices:compiled.vertices,
+   instances:entries.length,vertices:compiled.vertices+extraVertices,
    compactPack1:compiled.compact&&(!compiled.packed||Boolean(compiled.packedRows)),
    authoringSource:'original-Pack1-pixels-and-Pack4-material-meshes'});
 }

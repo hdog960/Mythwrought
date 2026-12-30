@@ -1,0 +1,683 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noActualNative": true,
+  "noActualRoleReplay": true,
+  "privateRetainedGroundOnly": false,
+  "privateSyntheticLowerHost": true,
+  "hostPairSha256": "22df20972b7d37c7c7d35ebd1d3621c65f7857e762e839ef98543cd519f983d4",
+  "syntheticEdits": [],
+  "hostSeed": 2131249359,
+  "revision": 1670,
+  "head": "d286986a2bfbd376fd6f0fa521a0fd583a10612c",
+  "pins": [
+    "29fe77e7b1e438118fc45a290f8aa8cf58994542e85c29a42daa4f03a281762a",
+    "3e6fc4dc491f9fc7a89d956f563577071da479c538b92344b84763893aebbceb",
+    "69236761043727490b0027305df09aa60e1c17804996b6a80d4c58548a9189e2",
+    "7748d78839513ca3f623f9c4779c9bcd8d348319b335cea208184f1df3f7820a",
+    "a22819825974a66e9c14dae80f37da48f5285c5ca0e5909e895ea9e221297ae5"
+  ],
+  "source": "07a85fdafb415e53526edeecb1750417bc6261e694e153b3b71ae71e224a66a6",
+  "contract": "a49f1ff52b1aed3c220fe3e2f034a22bad413a6be1658cc434c610f04339bda6",
+  "profile": "54e051592fe1e77926c8f9078347516cea1ca1d2f2e99f4c0458bbbbf768cd4c",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:0:-5",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    -1950,
+    10,
+    2723
+  ],
+  "pairSha256": "04a2356d11a423381ef41c8bed4d5a0c65fdec5f59f20936b7afa9b837d50928",
+  "before": "193b56202e098e6659eed72e9cca8f8d90af60e49211e8580d3182633cb5d2b4",
+  "saved": "44dd641b6ec852df91b94fbfd8ef17c3268d7f23c15a5f485c0d5f24134758da",
+  "cold": "44dd641b6ec852df91b94fbfd8ef17c3268d7f23c15a5f485c0d5f24134758da",
+  "rollback": "193b56202e098e6659eed72e9cca8f8d90af60e49211e8580d3182633cb5d2b4",
+  "negativeBindings": 6,
+  "warm": {
+    "phase": "warm",
+    "rows": 662,
+    "parts": 2568,
+    "uniqueRays": 2568,
+    "ownerCounts": {
+      "pack4": 22,
+      "pack2": 2506,
+      "pack5": 22,
+      "pack3": 18
+    },
+    "meshSections": 4,
+    "allVisibleCorners": 20544,
+    "protectedThreePacks": true,
+    "routes": [
+      {
+        "name": "worker",
+        "points": 7,
+        "forward": {
+          "ok": true,
+          "frames": 88,
+          "reached": 7,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 88,
+          "reached": 7,
+          "reason": null
+        }
+      },
+      {
+        "name": "customer",
+        "points": 20,
+        "forward": {
+          "ok": true,
+          "frames": 272,
+          "reached": 20,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 272,
+          "reached": 20,
+          "reason": null
+        }
+      }
+    ],
+    "representativeWitnesses": [
+      {
+        "at": [
+          -1947,
+          13,
+          2723
+        ],
+        "box": [
+          0.05,
+          0,
+          0.47,
+          0.95,
+          0.045,
+          0.53
+        ],
+        "owner": "pack4",
+        "ray": {
+          "eye": [
+            -1946.725,
+            13.01125,
+            2723.533
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.0029999999997016857,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1947,
+          13,
+          2723
+        ],
+        "box": [
+          0.05,
+          0.955,
+          0.47,
+          0.95,
+          1,
+          0.53
+        ],
+        "owner": "pack4",
+        "ray": {
+          "eye": [
+            -1946.725,
+            13.96625,
+            2723.533
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.0029999999997016857,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1947,
+          12,
+          2723
+        ],
+        "box": [
+          0.06,
+          0,
+          0.42,
+          0.14,
+          0.2,
+          0.58
+        ],
+        "owner": "pack2",
+        "ray": {
+          "eye": [
+            -1946.92,
+            12.05,
+            2723.583
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.003000000000156433,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1947,
+          12,
+          2723
+        ],
+        "box": [
+          0.86,
+          0,
+          0.42,
+          0.94,
+          0.2,
+          0.58
+        ],
+        "owner": "pack2",
+        "ray": {
+          "eye": [
+            -1946.12,
+            12.05,
+            2723.583
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.003000000000156433,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1947,
+          12,
+          2723
+        ],
+        "box": [
+          0.06,
+          0.8,
+          0.42,
+          0.14,
+          1,
+          0.58
+        ],
+        "owner": "pack2",
+        "ray": {
+          "eye": [
+            -1946.92,
+            12.85,
+            2723.583
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.003000000000156433,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1947,
+          12,
+          2723
+        ],
+        "box": [
+          0.86,
+          0.8,
+          0.42,
+          0.94,
+          1,
+          0.58
+        ],
+        "owner": "pack2",
+        "ray": {
+          "eye": [
+            -1946.12,
+            12.85,
+            2723.583
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.003000000000156433,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1931,
+          13,
+          2723
+        ],
+        "box": [
+          0.05,
+          0,
+          0.47,
+          0.95,
+          0.045,
+          0.53
+        ],
+        "owner": "pack4",
+        "ray": {
+          "eye": [
+            -1930.725,
+            13.01125,
+            2723.533
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.0029999999997016857,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1931,
+          13,
+          2723
+        ],
+        "box": [
+          0.05,
+          0.955,
+          0.47,
+          0.95,
+          1,
+          0.53
+        ],
+        "owner": "pack4",
+        "ray": {
+          "eye": [
+            -1930.725,
+            13.96625,
+            2723.533
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.0029999999997016857,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1949,
+          17,
+          2729
+        ],
+        "box": [
+          0.020625,
+          0.25,
+          0.545625,
+          0.229375,
+          1,
+          0.765625
+        ],
+        "owner": "pack3",
+        "ray": {
+          "eye": [
+            -1948.9271875,
+            17.4375,
+            2729.768625
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.003000000000156433,
+          "stockDistance": null
+        }
+      }
+    ]
+  },
+  "coldProof": {
+    "phase": "cold",
+    "rows": 662,
+    "parts": 2568,
+    "uniqueRays": 2568,
+    "ownerCounts": {
+      "pack4": 22,
+      "pack2": 2506,
+      "pack5": 22,
+      "pack3": 18
+    },
+    "meshSections": 4,
+    "allVisibleCorners": 20544,
+    "protectedThreePacks": true,
+    "routes": [
+      {
+        "name": "worker",
+        "points": 7,
+        "forward": {
+          "ok": true,
+          "frames": 88,
+          "reached": 7,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 88,
+          "reached": 7,
+          "reason": null
+        }
+      },
+      {
+        "name": "customer",
+        "points": 20,
+        "forward": {
+          "ok": true,
+          "frames": 272,
+          "reached": 20,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 272,
+          "reached": 20,
+          "reason": null
+        }
+      }
+    ],
+    "representativeWitnesses": [
+      {
+        "at": [
+          -1947,
+          13,
+          2723
+        ],
+        "box": [
+          0.05,
+          0,
+          0.47,
+          0.95,
+          0.045,
+          0.53
+        ],
+        "owner": "pack4",
+        "ray": {
+          "eye": [
+            -1946.725,
+            13.01125,
+            2723.533
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.0029999999997016857,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1947,
+          13,
+          2723
+        ],
+        "box": [
+          0.05,
+          0.955,
+          0.47,
+          0.95,
+          1,
+          0.53
+        ],
+        "owner": "pack4",
+        "ray": {
+          "eye": [
+            -1946.725,
+            13.96625,
+            2723.533
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.0029999999997016857,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1947,
+          12,
+          2723
+        ],
+        "box": [
+          0.06,
+          0,
+          0.42,
+          0.14,
+          0.2,
+          0.58
+        ],
+        "owner": "pack2",
+        "ray": {
+          "eye": [
+            -1946.92,
+            12.05,
+            2723.583
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.003000000000156433,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1947,
+          12,
+          2723
+        ],
+        "box": [
+          0.86,
+          0,
+          0.42,
+          0.94,
+          0.2,
+          0.58
+        ],
+        "owner": "pack2",
+        "ray": {
+          "eye": [
+            -1946.12,
+            12.05,
+            2723.583
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.003000000000156433,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1947,
+          12,
+          2723
+        ],
+        "box": [
+          0.06,
+          0.8,
+          0.42,
+          0.14,
+          1,
+          0.58
+        ],
+        "owner": "pack2",
+        "ray": {
+          "eye": [
+            -1946.92,
+            12.85,
+            2723.583
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.003000000000156433,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1947,
+          12,
+          2723
+        ],
+        "box": [
+          0.86,
+          0.8,
+          0.42,
+          0.94,
+          1,
+          0.58
+        ],
+        "owner": "pack2",
+        "ray": {
+          "eye": [
+            -1946.12,
+            12.85,
+            2723.583
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.003000000000156433,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1931,
+          13,
+          2723
+        ],
+        "box": [
+          0.05,
+          0,
+          0.47,
+          0.95,
+          0.045,
+          0.53
+        ],
+        "owner": "pack4",
+        "ray": {
+          "eye": [
+            -1930.725,
+            13.01125,
+            2723.533
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.0029999999997016857,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1931,
+          13,
+          2723
+        ],
+        "box": [
+          0.05,
+          0.955,
+          0.47,
+          0.95,
+          1,
+          0.53
+        ],
+        "owner": "pack4",
+        "ray": {
+          "eye": [
+            -1930.725,
+            13.96625,
+            2723.533
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.0029999999997016857,
+          "stockDistance": null
+        }
+      },
+      {
+        "at": [
+          -1949,
+          17,
+          2729
+        ],
+        "box": [
+          0.020625,
+          0.25,
+          0.545625,
+          0.229375,
+          1,
+          0.765625
+        ],
+        "owner": "pack3",
+        "ray": {
+          "eye": [
+            -1948.9271875,
+            17.4375,
+            2729.768625
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.003000000000156433,
+          "stockDistance": null
+        }
+      }
+    ]
+  }
+}

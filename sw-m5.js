@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261230-alpha-scout-mining296-source-only';
-const ASSET_RELEASE='20261230-alpha-scout-mining296-source-only';
+const CACHE_NAME=CACHE_PREFIX+'20261230-alpha-scout-trade-two-fitted-source-only';
+const ASSET_RELEASE='20261230-alpha-scout-trade-two-fitted-source-only';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b.json.gz",
@@ -212,6 +212,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/ordinary-village-butcher.mjs",
   "./src/civilization/stonemason-identities.mjs",
   "./src/civilization/inset-mason-pilot.mjs",
+  "./src/civilization/trade-two-fitted-bearing-pins-q1666.mjs",
   "./src/civilization/yard-local-bearing-pins-v2.mjs",
   "./src/civilization/graniteglow-seat-pins.mjs",
   "./src/civilization/graniteglow-seat-source.mjs",

@@ -1,3 +1,4 @@
+import {fittedBearingRuntime as fit} from './civilization/fitted-bearing-runtime.mjs';
 import {veilreachPlant,veilreachPlantColor} from './veilreach/flora.mjs';
 import {markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
 import {createSnowS14EdgePigment} from './manual-biomes/snowy-s14-edge-pigment.mjs';
@@ -623,7 +624,7 @@ export function raycast(world,eye,direction,maxDistance=7,{includeNaturalPack2Wa
       const id=world.get(x,y,z);
       if(id===BLOCK.AIR||id===76)return null;
       if(isPack2LiveId(id))
-        return {boxes:pack2ShapeOf(id,world.getPack2State(x,y,z)).boxes};
+        {const state=world.getPack2State(x,y,z),boxes=pack2ShapeOf(id,state).boxes,parts=fit.pack2Parts(state,[x,y,z]);return {boxes:parts?.length?[...boxes,...parts.map(p=>p.box)]:boxes};}
       if(isPhysicalShape(id))
         return {boxes:physicalShape(id,world.rotationAt?.(x,y,z)??0).boxes};
       return FULL_CUBE;

@@ -1,3 +1,4 @@
+import {fittedBearingRuntime as fit} from '../civilization/fitted-bearing-runtime.mjs';
 import {sourceLocalSource,mountSourceLocalWindow} from '../civilization/combined-source-local-registry.mjs';
 import {markMobSourceMutation} from '../mobs/source-edit-epoch.mjs';
 // Integrator-owned physical construction adapter for MANUAL Block Packs 1 and 4.
@@ -352,7 +353,7 @@ export function createManual14SectionView(world,{directory,readRows,readRow,read
   return boxes.length?{boxes}:null;
  }
  return Object.freeze({world,allowCompactPack1,get,readShape,entries,entriesInSection,size:()=>count,
-  upperRevision:generation,upperOccupied:key=>upper.has(key),
+  upperRevision:generation,upperOccupied:key=>upper.has(key)||fit.worldCells(world,'pack3:').some(at=>{const [cx,cz,section]=manual14ChunkKey(at).split(',').map(Number);return runtimeMeshKey(cx,cz,section)===key;}),
   supportsLegacyCell(at){
    if(!bounded(at))throw TypeError('Invalid backing query');
    return backing.has(key(at));

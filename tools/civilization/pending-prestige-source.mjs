@@ -303,7 +303,7 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     const merchantClass = size === 'large' && (['potion-shop','magic-shop','butcher'].includes(category) || townPet || townTailor || canonicalId==='r2:bookshop:desert:large:04') ? 'town' : 'village';
     if(['general-store','bookshop','tailor','jeweler','butcher','potion-shop','magic-shop','pet-shop'].includes(category)&&(!fixture||category==='butcher'||townTailor||(category==='tailor'&&[["r2:tailor:mountain:small:02","d6f33d36f91781b6944ffae574fabb36ddd8f33779bf7542e237ab3abc30cc95"],["r2:tailor:mountain:medium:01","7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b"],["r2:tailor:temperate:medium:04","7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b"]].some(([id,version])=>id===canonicalId&&version===sourceVersion)))&&(merchantClass==='town'?eligibleClasses:ordinaryClasses).includes(merchantClass)){
       const {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement,reviewedShopSize}=await import('../../src/civilization/original-general-store.mjs');
-      const source=generalStoreSources.find(s=>s.canonicalId===canonicalId);
+      const source=generalStoreSources.find(s=>s.canonicalId===canonicalId&&(!fittedRepair||s.sourceVersion===sourceVersion));
       if(source){
         check(source.sourceVersion===sourceVersion&&source.biome===biome&&size===reviewedShopSize(source)&&(source.settlement??'village')===merchantClass,'unsupported-reviewed-general-store-source');
         if(envelopeRepair)check(source.placementSha256===envelopeRepair.placementSha256,'changed-pool-envelope-contract');
