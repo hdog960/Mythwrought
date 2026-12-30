@@ -1,4 +1,4 @@
-import{insetMasonPilot as inset,insetDesertPilot as desertInset,bindInsetMasonPilot}from'./inset-mason-pilot.mjs';
+import{insetMasonPilot as inset,insetDesertPilot as desertInset,insetMountainPilot as mountainInset,bindInsetMasonPilot}from'./inset-mason-pilot.mjs';
 import { PAIRED_STONE_SLAB } from '../block-packs/pack-1/stone-shapes.mjs';
 import { masonCanonicalId } from './stonemason-identities.mjs';
 
@@ -264,6 +264,8 @@ const priorInsetRow=alternates.find(r=>r.canonicalId===inset.canonicalId&&r.sour
 alternates.push({...priorInsetRow,producerId:inset.producerId,sourceVersion:inset.sourceVersion,placementContractSha256:inset.placementContractSha256,priorRoleCredit:false,priorPlacementCredit:false});
 const priorDesertInset=alternates.find(r=>r.canonicalId===desertInset.canonicalId&&r.sourceVersion===desertInset.previous);
 alternates.push({...priorDesertInset,producerId:desertInset.producerId,sourceVersion:desertInset.sourceVersion,placementContractSha256:desertInset.placementContractSha256,priorRoleCredit:false,priorPlacementCredit:false});
+const priorMountainInset=alternates.find(r=>r.canonicalId===mountainInset.canonicalId&&r.sourceVersion===mountainInset.previous);
+alternates.push({...priorMountainInset,producerId:mountainInset.producerId,sourceVersion:mountainInset.sourceVersion,placementContractSha256:mountainInset.placementContractSha256,priorRoleCredit:false,priorPlacementCredit:false});
 
 // Only the two original bearing columns receive the existing paired stone profile.
 // Their supporting stone bricks must survive the independent Manual14 physical check.

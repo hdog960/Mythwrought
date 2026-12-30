@@ -1,6 +1,6 @@
 import {exactGreenhousePotion} from './exact-greenhouse-potion-lineage.mjs';
 import {exactBank} from './exact-bank-lineage.mjs';
-import{insetMasonPilot as inset,insetDesertPilot as desertInset}from'./inset-mason-pilot.mjs';
+import{insetMasonPilot as inset,insetDesertPilot as desertInset,insetMountainPilot as mountainInset}from'./inset-mason-pilot.mjs';
 import {exactWorkshop} from './exact-workshop-lineage.mjs';
 import {exactStockWorkshop} from './exact-stock-workshop-lineage.mjs';
 import {guildFascia} from './guild-fascia-lineage.mjs';
@@ -27,7 +27,8 @@ export function alphaBuildingDisposition(canonicalId, sourceVersion) {
   const gp=exactGreenhousePotion(canonicalId);if(gp)return sourceVersion===gp.next&&frozenAlphaBuildingDisposition(canonicalId,gp.frozen)==='alpha'?'alpha':undefined;
   const bank=exactBank(canonicalId);if(bank)return sourceVersion===bank.next&&frozenAlphaBuildingDisposition(canonicalId,bank.old)==='alpha'?'alpha':undefined;
   const stock=exactStockWorkshop(canonicalId);if(stock)return sourceVersion===stock.next&&frozenAlphaBuildingDisposition(canonicalId,stock.old)==='alpha'?'alpha':undefined;
-  if(canonicalId===desertInset.canonicalId)return sourceVersion===desertInset.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,desertInset.previous)==='alpha'?'alpha':undefined;
+  if(canonicalId===mountainInset.canonicalId)return sourceVersion===mountainInset.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,mountainInset.previous)==='alpha'?'alpha':undefined;
+    if(canonicalId===desertInset.canonicalId)return sourceVersion===desertInset.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,desertInset.previous)==='alpha'?'alpha':undefined;
     if(canonicalId===inset.canonicalId)return sourceVersion===inset.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,inset.previous)==='alpha'?'alpha':undefined;
   const w=exactWorkshop(canonicalId);if(w)return sourceVersion===w.next&&frozenAlphaBuildingDisposition(canonicalId,w.old)==='alpha'?'alpha':undefined;
   const fascia=guildFascia(canonicalId);if(fascia)return sourceVersion===fascia.version&&frozenAlphaBuildingDisposition(canonicalId,fascia.previous)==='alpha'?'alpha':undefined;

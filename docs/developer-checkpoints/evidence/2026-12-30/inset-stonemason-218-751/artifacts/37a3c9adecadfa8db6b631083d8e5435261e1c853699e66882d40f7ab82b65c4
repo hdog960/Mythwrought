@@ -1,0 +1,354 @@
+{
+  "schema": "mythwrought.inset218-actual-cold-roof-shape-audit.v1",
+  "source": "4e71694c8093fb73b4cea62fb094c96ef0c643638e1dcb2efd453c8236f3da39",
+  "prior": "489afb9c863e55ccb789d7658c5a498b6369b3f9e190585c3c92717fe99e5e68",
+  "sourceRows": 4865,
+  "roofRows": 869,
+  "floorRows": 907,
+  "actualFrame": 391,
+  "actualWorkerImage": "8aabb21217de3fd29f335f2e0ab7e26231b5dc3a4c6088b3f520229b946a84b7",
+  "actualWitness": "4187c6fb29b936d103f3c1ed40e0743db876424ca21b01afd5821941e5df000d",
+  "sourceSupportProof": "11b4e3752bdfad642a100b1e2e712e6d79842a3066b7541101436adc98640f07",
+  "samples": [
+    {
+      "phase": "cold",
+      "pixel": [
+        285,
+        55
+      ],
+      "sourceExit": [
+        5,
+        17,
+        0
+      ],
+      "firstOutsideFloorAfterEntry": [
+        5,
+        14,
+        5
+      ],
+      "intersectingVisibleBoxes": [
+        {
+          "at": [
+            5,
+            11,
+            14
+          ],
+          "role": "roof",
+          "asset": "pack3:025",
+          "visibleBoxHits": [
+            {
+              "enter": 17.063951685679303,
+              "exit": 17.33225281868577
+            },
+            {
+              "enter": 17.33225281868577,
+              "exit": 17.466403385189004
+            }
+          ]
+        }
+      ],
+      "openCourtRay": false,
+      "allIntersectingAuthoredCellsUnchanged": true,
+      "changedRows": []
+    },
+    {
+      "phase": "cold",
+      "pixel": [
+        320,
+        65
+      ],
+      "sourceExit": [
+        8,
+        16,
+        0
+      ],
+      "firstOutsideFloorAfterEntry": [
+        8,
+        14,
+        5
+      ],
+      "intersectingVisibleBoxes": [
+        {
+          "at": [
+            7,
+            11,
+            12
+          ],
+          "role": "roof",
+          "asset": "pack3:025",
+          "visibleBoxHits": [
+            {
+              "enter": 18.771129042971097,
+              "exit": 18.80700436600602
+            }
+          ]
+        },
+        {
+          "at": [
+            7,
+            11,
+            13
+          ],
+          "role": "roof",
+          "asset": "pack3:025",
+          "visibleBoxHits": [
+            {
+              "enter": 18.303373786944487,
+              "exit": 18.591162689265364
+            },
+            {
+              "enter": 18.591162689265364,
+              "exit": 18.7350571404258
+            }
+          ]
+        }
+      ],
+      "openCourtRay": false,
+      "allIntersectingAuthoredCellsUnchanged": true,
+      "changedRows": []
+    },
+    {
+      "phase": "cold",
+      "pixel": [
+        270,
+        80
+      ],
+      "sourceExit": [
+        3,
+        15,
+        0
+      ],
+      "firstOutsideFloorAfterEntry": [
+        4,
+        12,
+        5
+      ],
+      "intersectingVisibleBoxes": [
+        {
+          "at": [
+            4,
+            11,
+            10
+          ],
+          "role": "roof",
+          "asset": "pack3:025",
+          "visibleBoxHits": [
+            {
+              "enter": 20.758541835644905,
+              "exit": 20.864353047384178
+            },
+            {
+              "enter": 20.864353047384178,
+              "exit": 20.87622778309612
+            }
+          ]
+        },
+        {
+          "at": [
+            4,
+            11,
+            11
+          ],
+          "role": "roof",
+          "asset": "pack3:025",
+          "visibleBoxHits": [
+            {
+              "enter": 20.541375439070904,
+              "exit": 20.758541835644905
+            }
+          ]
+        },
+        {
+          "at": [
+            4,
+            10,
+            12
+          ],
+          "role": "roof-purlin",
+          "asset": "pack2:015",
+          "visibleBoxHits": [
+            {
+              "enter": 19.078548217318293,
+              "exit": 19.54199473271874
+            }
+          ]
+        }
+      ],
+      "openCourtRay": false,
+      "allIntersectingAuthoredCellsUnchanged": true,
+      "changedRows": []
+    },
+    {
+      "phase": "cold",
+      "pixel": [
+        350,
+        75
+      ],
+      "sourceExit": [
+        11,
+        15,
+        0
+      ],
+      "firstOutsideFloorAfterEntry": null,
+      "intersectingVisibleBoxes": [
+        {
+          "at": [
+            9,
+            11,
+            10
+          ],
+          "role": "wall",
+          "asset": "pack1:002",
+          "visibleBoxHits": [
+            {
+              "enter": 20.73222891636209,
+              "exit": 21.055679597850474
+            }
+          ]
+        },
+        {
+          "at": [
+            9,
+            11,
+            11
+          ],
+          "role": "wall",
+          "asset": "pack1:002",
+          "visibleBoxHits": [
+            {
+              "enter": 19.76793919932199,
+              "exit": 20.73222891636209
+            }
+          ]
+        },
+        {
+          "at": [
+            9,
+            11,
+            12
+          ],
+          "role": "wall",
+          "asset": "pack1:002",
+          "visibleBoxHits": [
+            {
+              "enter": 19.736946006468816,
+              "exit": 19.76793919932199
+            }
+          ]
+        },
+        {
+          "at": [
+            11,
+            15,
+            1
+          ],
+          "role": "roof",
+          "asset": "pack3:025",
+          "visibleBoxHits": [
+            {
+              "enter": 29.667485095028837,
+              "exit": 29.977814441546336
+            },
+            {
+              "enter": 29.977814441546336,
+              "exit": 30.132979114805085
+            }
+          ]
+        },
+        {
+          "at": [
+            11,
+            14,
+            3
+          ],
+          "role": "roof-purlin",
+          "asset": "pack2:015",
+          "visibleBoxHits": [
+            {
+              "enter": 27.830335363645233,
+              "exit": 28.195831326252442
+            },
+            {
+              "enter": 27.68137727731683,
+              "exit": 27.913815238293203
+            }
+          ]
+        },
+        {
+          "at": [
+            10,
+            13,
+            6
+          ],
+          "role": "bearing-pier",
+          "asset": "pack1:010",
+          "visibleBoxHits": [
+            {
+              "enter": 24.743674139248892,
+              "exit": 25.099437114291227
+            },
+            {
+              "enter": 25.099437114291227,
+              "exit": 25.236735975137925
+            }
+          ]
+        }
+      ],
+      "openCourtRay": false,
+      "allIntersectingAuthoredCellsUnchanged": false,
+      "changedRows": [
+        {
+          "at": [
+            9,
+            11,
+            10
+          ],
+          "old": null,
+          "current": {
+            "at": [
+              9,
+              11,
+              10
+            ],
+            "asset": "pack1:002"
+          }
+        },
+        {
+          "at": [
+            9,
+            11,
+            11
+          ],
+          "old": null,
+          "current": {
+            "at": [
+              9,
+              11,
+              11
+            ],
+            "asset": "pack1:002"
+          }
+        },
+        {
+          "at": [
+            9,
+            11,
+            12
+          ],
+          "old": null,
+          "current": {
+            "at": [
+              9,
+              11,
+              12
+            ],
+            "asset": "pack1:002"
+          }
+        }
+      ]
+    }
+  ],
+  "authority": false,
+  "notNewNative": true,
+  "notGPU": true
+}

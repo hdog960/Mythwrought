@@ -1,0 +1,92 @@
+{
+  "schema": "mythwrought.business-pool05-stonemason.v1",
+  "id": "r3:stonemason:mountain:small:2",
+  "version": "489afb9c863e55ccb789d7658c5a498b6369b3f9e190585c3c92717fe99e5e68",
+  "role": "stonemason",
+  "worker": "civ:surface-v1:1417612859:7:5:mountain-stonemason-small-2:stonemason",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:7:5",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Stonecross",
+    "origin": [
+      5856,
+      18,
+      4072
+    ],
+    "turns": 0,
+    "classification": "town"
+  },
+  "fixtures": [
+    {
+      "name": "rough-cut stone storage crate",
+      "position": [
+        28,
+        2,
+        29
+      ],
+      "assetRef": "pack4:057",
+      "active": false
+    },
+    {
+      "name": "cold stone carving block",
+      "position": [
+        5,
+        2,
+        29
+      ],
+      "assetRef": "pack1:007",
+      "active": false
+    }
+  ],
+  "stock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:stonemason:mountain:small:2",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120,
+      "itemId": "artifice:material:stone-grit"
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80,
+      "itemId": "artifice:material:stone-grit"
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "reportSha256": "0bb155ef785b6fa3851f107280e1ee5367fd73b57d3f71c15d94202809732616",
+  "nativePairSha256": "b3616ffacffbf99442c65ca84766bb58c2a3b3068b9730215eff9de27b156f69",
+  "manifestSha256": "c3d108520ab1d0d219f51990c87c480e84707dbea41fd061e8347120d6ab10cf",
+  "nativeReportSha256": "8aed51eb700f5a1caf12c993ec020de097d64e2b160c6c8f9586d70018f24bfc",
+  "workdaySha256": "4e8e90b06fbc27bee6cb30db13545db16d1da6f7ef5b103255e60824da5dc046",
+  "ledgerSha256": "ca7ba2c1001490e90cc0c94ee8d73f9d7ce3be4a08d05a3fb53f51fe6819ed72",
+  "verificationSha256": "e25216d9b675f42fa2b392d6f0ac7e3dd9987672b9cb399ff2ae900dc52f5783",
+  "runnerSha256": "5e10a9ea7d87e5594713bc3e3daa3e8b0747f0f9b1b3ba0d859a2aefba2b8d95"
+}
