@@ -1,0 +1,1577 @@
+{
+  "schema": "mythwrought.material-actor-only-actual.v1",
+  "authority": false,
+  "wholeExterior": false,
+  "structuralCredit": false,
+  "rootDirectReviewPending": true,
+  "actorWitness": {
+    "site": "civ:surface-v1:9337112:1:0",
+    "occupation": "guildhall",
+    "workerId": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+    "actorId": "mob-5k4k8-2",
+    "restored": true,
+    "registrationRevision": 1,
+    "placementRevision": 1
+  },
+  "seat": [
+    1205,
+    8,
+    489
+  ],
+  "ready": true,
+  "stable": [
+    {
+      "actor": {
+        "frame": 164,
+        "camera": {
+          "eye": [
+            1205.5,
+            9.551898389,
+            489.5
+          ],
+          "forward": [
+            0.9471561064765368,
+            -0.32077298820849504,
+            5.799658470446802e-17
+          ],
+          "right": [
+            -6.123233995736766e-17,
+            0,
+            1
+          ],
+          "up": [
+            0.32077298820849504,
+            0.9471561064765368,
+            1.9641680663123256e-17
+          ],
+          "aspect": 1.2986577181208054,
+          "tan": 0.7265425280053609
+        },
+        "position": [
+          1207.6141487338937,
+          8,
+          489.5
+        ],
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "workerId": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+        "actorId": "mob-5k4k8-2",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "restored": true,
+        "projection": {
+          "bounds": {
+            "minX": -0.34985606869759367,
+            "maxX": 0.3498560686975935,
+            "minY": -0.6521919678800372,
+            "maxY": 0.6307040566228929
+          },
+          "points": [
+            [
+              -0.25425454141618953,
+              -0.6521919678800372,
+              2.042544934533167
+            ],
+            [
+              -0.34985606869759367,
+              0.6307040566228929,
+              1.4843999350503856
+            ],
+            [
+              0.2542545414161894,
+              -0.6521919678800372,
+              2.042544934533167
+            ],
+            [
+              0.3498560686975935,
+              0.6307040566228929,
+              1.4843999350503856
+            ],
+            [
+              -0.1748127379720823,
+              -0.3027696655811163,
+              2.9707579188801905
+            ],
+            [
+              -0.21525472299195092,
+              0.5673902632270247,
+              2.412612919397409
+            ],
+            [
+              0.1748127379720822,
+              -0.3027696655811163,
+              2.9707579188801905
+            ],
+            [
+              0.21525472299195078,
+              0.5673902632270247,
+              2.412612919397409
+            ]
+          ]
+        }
+      },
+      "actual": {
+        "frame": 164,
+        "renderedFrame": 164,
+        "visible": true,
+        "total": 1,
+        "drawn": 1,
+        "drawCalls": 1,
+        "glError": 0,
+        "contextLost": false,
+        "worker": {
+          "id": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-assembly",
+          "restored": true,
+          "actor": {
+            "id": "mob-5k4k8-2",
+            "position": [
+              1207.6141487338937,
+              8,
+              489.5
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "tracked": {
+          "id": "mob-5k4k8-2",
+          "position": [
+            1207.6141487338937,
+            8,
+            489.5
+          ],
+          "speciesId": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+          "body": {
+            "radius": 0.29,
+            "height": 1.68,
+            "collision": "aabb"
+          },
+          "state": "idle"
+        }
+      }
+    },
+    {
+      "actor": {
+        "frame": 165,
+        "camera": {
+          "eye": [
+            1205.5,
+            9.551898389,
+            489.5
+          ],
+          "forward": [
+            0.9471561064765368,
+            -0.32077298820849504,
+            5.799658470446802e-17
+          ],
+          "right": [
+            -6.123233995736766e-17,
+            0,
+            1
+          ],
+          "up": [
+            0.32077298820849504,
+            0.9471561064765368,
+            1.9641680663123256e-17
+          ],
+          "aspect": 1.2986577181208054,
+          "tan": 0.7265425280053609
+        },
+        "position": [
+          1207.6141487338937,
+          8,
+          489.5
+        ],
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "workerId": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+        "actorId": "mob-5k4k8-2",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "restored": true,
+        "projection": {
+          "bounds": {
+            "minX": -0.34985606869759367,
+            "maxX": 0.3498560686975935,
+            "minY": -0.6521919678800372,
+            "maxY": 0.6307040566228929
+          },
+          "points": [
+            [
+              -0.25425454141618953,
+              -0.6521919678800372,
+              2.042544934533167
+            ],
+            [
+              -0.34985606869759367,
+              0.6307040566228929,
+              1.4843999350503856
+            ],
+            [
+              0.2542545414161894,
+              -0.6521919678800372,
+              2.042544934533167
+            ],
+            [
+              0.3498560686975935,
+              0.6307040566228929,
+              1.4843999350503856
+            ],
+            [
+              -0.1748127379720823,
+              -0.3027696655811163,
+              2.9707579188801905
+            ],
+            [
+              -0.21525472299195092,
+              0.5673902632270247,
+              2.412612919397409
+            ],
+            [
+              0.1748127379720822,
+              -0.3027696655811163,
+              2.9707579188801905
+            ],
+            [
+              0.21525472299195078,
+              0.5673902632270247,
+              2.412612919397409
+            ]
+          ]
+        }
+      },
+      "actual": {
+        "frame": 165,
+        "renderedFrame": 165,
+        "visible": true,
+        "total": 1,
+        "drawn": 1,
+        "drawCalls": 1,
+        "glError": 0,
+        "contextLost": false,
+        "worker": {
+          "id": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-assembly",
+          "restored": true,
+          "actor": {
+            "id": "mob-5k4k8-2",
+            "position": [
+              1207.6141487338937,
+              8,
+              489.5
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "tracked": {
+          "id": "mob-5k4k8-2",
+          "position": [
+            1207.6141487338937,
+            8,
+            489.5
+          ],
+          "speciesId": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+          "body": {
+            "radius": 0.29,
+            "height": 1.68,
+            "collision": "aabb"
+          },
+          "state": "idle"
+        }
+      }
+    },
+    {
+      "actor": {
+        "frame": 166,
+        "camera": {
+          "eye": [
+            1205.5,
+            9.551898389,
+            489.5
+          ],
+          "forward": [
+            0.9471561064765368,
+            -0.32077298820849504,
+            5.799658470446802e-17
+          ],
+          "right": [
+            -6.123233995736766e-17,
+            0,
+            1
+          ],
+          "up": [
+            0.32077298820849504,
+            0.9471561064765368,
+            1.9641680663123256e-17
+          ],
+          "aspect": 1.2986577181208054,
+          "tan": 0.7265425280053609
+        },
+        "position": [
+          1207.6141487338937,
+          8,
+          489.5
+        ],
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "workerId": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+        "actorId": "mob-5k4k8-2",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "restored": true,
+        "projection": {
+          "bounds": {
+            "minX": -0.34985606869759367,
+            "maxX": 0.3498560686975935,
+            "minY": -0.6521919678800372,
+            "maxY": 0.6307040566228929
+          },
+          "points": [
+            [
+              -0.25425454141618953,
+              -0.6521919678800372,
+              2.042544934533167
+            ],
+            [
+              -0.34985606869759367,
+              0.6307040566228929,
+              1.4843999350503856
+            ],
+            [
+              0.2542545414161894,
+              -0.6521919678800372,
+              2.042544934533167
+            ],
+            [
+              0.3498560686975935,
+              0.6307040566228929,
+              1.4843999350503856
+            ],
+            [
+              -0.1748127379720823,
+              -0.3027696655811163,
+              2.9707579188801905
+            ],
+            [
+              -0.21525472299195092,
+              0.5673902632270247,
+              2.412612919397409
+            ],
+            [
+              0.1748127379720822,
+              -0.3027696655811163,
+              2.9707579188801905
+            ],
+            [
+              0.21525472299195078,
+              0.5673902632270247,
+              2.412612919397409
+            ]
+          ]
+        }
+      },
+      "actual": {
+        "frame": 166,
+        "renderedFrame": 166,
+        "visible": true,
+        "total": 1,
+        "drawn": 1,
+        "drawCalls": 1,
+        "glError": 0,
+        "contextLost": false,
+        "worker": {
+          "id": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-assembly",
+          "restored": true,
+          "actor": {
+            "id": "mob-5k4k8-2",
+            "position": [
+              1207.6141487338937,
+              8,
+              489.5
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "tracked": {
+          "id": "mob-5k4k8-2",
+          "position": [
+            1207.6141487338937,
+            8,
+            489.5
+          ],
+          "speciesId": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+          "body": {
+            "radius": 0.29,
+            "height": 1.68,
+            "collision": "aabb"
+          },
+          "state": "idle"
+        }
+      }
+    },
+    {
+      "actor": {
+        "frame": 167,
+        "camera": {
+          "eye": [
+            1205.5,
+            9.551898389,
+            489.5
+          ],
+          "forward": [
+            0.9471561064765368,
+            -0.32077298820849504,
+            5.799658470446802e-17
+          ],
+          "right": [
+            -6.123233995736766e-17,
+            0,
+            1
+          ],
+          "up": [
+            0.32077298820849504,
+            0.9471561064765368,
+            1.9641680663123256e-17
+          ],
+          "aspect": 1.2986577181208054,
+          "tan": 0.7265425280053609
+        },
+        "position": [
+          1207.6141487338937,
+          8,
+          489.5
+        ],
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "workerId": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+        "actorId": "mob-5k4k8-2",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "restored": true,
+        "projection": {
+          "bounds": {
+            "minX": -0.34985606869759367,
+            "maxX": 0.3498560686975935,
+            "minY": -0.6521919678800372,
+            "maxY": 0.6307040566228929
+          },
+          "points": [
+            [
+              -0.25425454141618953,
+              -0.6521919678800372,
+              2.042544934533167
+            ],
+            [
+              -0.34985606869759367,
+              0.6307040566228929,
+              1.4843999350503856
+            ],
+            [
+              0.2542545414161894,
+              -0.6521919678800372,
+              2.042544934533167
+            ],
+            [
+              0.3498560686975935,
+              0.6307040566228929,
+              1.4843999350503856
+            ],
+            [
+              -0.1748127379720823,
+              -0.3027696655811163,
+              2.9707579188801905
+            ],
+            [
+              -0.21525472299195092,
+              0.5673902632270247,
+              2.412612919397409
+            ],
+            [
+              0.1748127379720822,
+              -0.3027696655811163,
+              2.9707579188801905
+            ],
+            [
+              0.21525472299195078,
+              0.5673902632270247,
+              2.412612919397409
+            ]
+          ]
+        }
+      },
+      "actual": {
+        "frame": 167,
+        "renderedFrame": 167,
+        "visible": true,
+        "total": 1,
+        "drawn": 1,
+        "drawCalls": 1,
+        "glError": 0,
+        "contextLost": false,
+        "worker": {
+          "id": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-assembly",
+          "restored": true,
+          "actor": {
+            "id": "mob-5k4k8-2",
+            "position": [
+              1207.6141487338937,
+              8,
+              489.5
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "tracked": {
+          "id": "mob-5k4k8-2",
+          "position": [
+            1207.6141487338937,
+            8,
+            489.5
+          ],
+          "speciesId": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+          "body": {
+            "radius": 0.29,
+            "height": 1.68,
+            "collision": "aabb"
+          },
+          "state": "idle"
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "frame": 164,
+      "ready": true
+    },
+    {
+      "frame": 165,
+      "ready": true
+    },
+    {
+      "frame": 166,
+      "ready": true
+    },
+    {
+      "frame": 167,
+      "ready": true
+    }
+  ],
+  "priorFrame": 0,
+  "imageSha256": "5b69ca63b02771b1322d0290d7b9092334fb7e5b4f21cae8f39cb7c199b55052",
+  "beforeCanvas": {
+    "identity": {
+      "id": "scene",
+      "tag": "CANVAS",
+      "connected": true
+    },
+    "rect": {
+      "x": 168,
+      "y": 33,
+      "width": 596,
+      "height": 459
+    },
+    "client": {
+      "width": 596,
+      "height": 459
+    },
+    "drawing": {
+      "width": 387,
+      "height": 298
+    },
+    "dpr": 1,
+    "renderPreset": "economy",
+    "renderScale": 0.65,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "viewport": {
+      "width": 932,
+      "height": 520,
+      "visualScale": 1,
+      "visualOffsetX": 0,
+      "visualOffsetY": 0
+    },
+    "border": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "padding": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "transform": "none",
+    "renderedFrame": 172,
+    "witness": {
+      "frame": 172,
+      "camera": {
+        "eye": [
+          1205.5,
+          9.551898389,
+          489.5
+        ],
+        "forward": [
+          0.9471561064765368,
+          -0.32077298820849504,
+          5.799658470446802e-17
+        ],
+        "right": [
+          -6.123233995736766e-17,
+          0,
+          1
+        ],
+        "up": [
+          0.32077298820849504,
+          0.9471561064765368,
+          1.9641680663123256e-17
+        ],
+        "aspect": 1.2986577181208054,
+        "tan": 0.7265425280053609
+      },
+      "pose": {
+        "x": 1205.5,
+        "z": 489.5,
+        "feet": 8.001898388999999,
+        "onGround": true,
+        "creative": false,
+        "seed": 9337112
+      },
+      "yaw": 1.5707963267948966,
+      "pitch": -0.3265454895292075,
+      "wanted": [
+        "75,30",
+        "75,29",
+        "74,30",
+        "76,30",
+        "75,31",
+        "74,29",
+        "76,29",
+        "74,31",
+        "76,31",
+        "sky:75,30,0",
+        "sky:75,31,0",
+        "sky:74,30,0",
+        "sky:75,29,0",
+        "sky:74,31,0",
+        "75,28",
+        "73,30",
+        "77,30",
+        "75,32",
+        "74,28",
+        "76,28",
+        "73,29",
+        "77,29",
+        "73,31",
+        "77,31",
+        "74,32"
+      ],
+      "resident": [
+        "75,28",
+        "74,28",
+        "76,28",
+        "75,29",
+        "74,29",
+        "76,29",
+        "75,30",
+        "73,29",
+        "77,29",
+        "74,30",
+        "76,30",
+        "73,30",
+        "75,31",
+        "74,31",
+        "76,31",
+        "77,30",
+        "75,32",
+        "73,31",
+        "77,31",
+        "74,32",
+        "sky:75,30,0",
+        "sky:75,29,0",
+        "sky:74,30,0",
+        "sky:75,31,0",
+        "sky:74,31,0"
+      ],
+      "pending": [],
+      "drawn": [
+        "76,28",
+        "75,29",
+        "76,29",
+        "75,30",
+        "77,29",
+        "74,30",
+        "76,30",
+        "75,31",
+        "76,31",
+        "77,30",
+        "77,31"
+      ],
+      "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+      },
+      "transparentDrawn": [],
+      "transparentDrawFaults": [],
+      "normalStockHeightSelection": null,
+      "pack5Drawn": [],
+      "pack5Renderer": {
+        "brickInstancedAnchors": 0,
+        "brickInstancedDrawn": false,
+        "brickInstancedBytes": 0
+      },
+      "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+      }
+    },
+    "actorSample": {
+      "frame": 172,
+      "renderedFrame": 172,
+      "visible": true,
+      "total": 1,
+      "drawn": 1,
+      "drawCalls": 1,
+      "glError": 0,
+      "contextLost": false,
+      "worker": {
+        "id": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-assembly",
+        "restored": true,
+        "actor": {
+          "id": "mob-5k4k8-2",
+          "position": [
+            1207.6141487338937,
+            8,
+            489.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "tracked": {
+        "id": "mob-5k4k8-2",
+        "position": [
+          1207.6141487338937,
+          8,
+          489.5
+        ],
+        "speciesId": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "state": "idle"
+      }
+    },
+    "previewStatus": {
+      "active": false,
+      "failure": null
+    },
+    "faults": [],
+    "pack5Pending": 0
+  },
+  "afterCanvas": {
+    "identity": {
+      "id": "scene",
+      "tag": "CANVAS",
+      "connected": true
+    },
+    "rect": {
+      "x": 168,
+      "y": 33,
+      "width": 596,
+      "height": 459
+    },
+    "client": {
+      "width": 596,
+      "height": 459
+    },
+    "drawing": {
+      "width": 387,
+      "height": 298
+    },
+    "dpr": 1,
+    "renderPreset": "economy",
+    "renderScale": 0.65,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "viewport": {
+      "width": 932,
+      "height": 520,
+      "visualScale": 1,
+      "visualOffsetX": 0,
+      "visualOffsetY": 0
+    },
+    "border": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "padding": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "transform": "none",
+    "renderedFrame": 178,
+    "witness": {
+      "frame": 178,
+      "camera": {
+        "eye": [
+          1205.5,
+          9.551898389,
+          489.5
+        ],
+        "forward": [
+          0.9471561064765368,
+          -0.32077298820849504,
+          5.799658470446802e-17
+        ],
+        "right": [
+          -6.123233995736766e-17,
+          0,
+          1
+        ],
+        "up": [
+          0.32077298820849504,
+          0.9471561064765368,
+          1.9641680663123256e-17
+        ],
+        "aspect": 1.2986577181208054,
+        "tan": 0.7265425280053609
+      },
+      "pose": {
+        "x": 1205.5,
+        "z": 489.5,
+        "feet": 8.001898388999999,
+        "onGround": true,
+        "creative": false,
+        "seed": 9337112
+      },
+      "yaw": 1.5707963267948966,
+      "pitch": -0.3265454895292075,
+      "wanted": [
+        "75,30",
+        "75,29",
+        "74,30",
+        "76,30",
+        "75,31",
+        "74,29",
+        "76,29",
+        "74,31",
+        "76,31",
+        "sky:75,30,0",
+        "sky:75,31,0",
+        "sky:74,30,0",
+        "sky:75,29,0",
+        "sky:74,31,0",
+        "75,28",
+        "73,30",
+        "77,30",
+        "75,32",
+        "74,28",
+        "76,28",
+        "73,29",
+        "77,29",
+        "73,31",
+        "77,31",
+        "74,32"
+      ],
+      "resident": [
+        "75,28",
+        "74,28",
+        "76,28",
+        "75,29",
+        "74,29",
+        "76,29",
+        "75,30",
+        "73,29",
+        "77,29",
+        "74,30",
+        "76,30",
+        "73,30",
+        "75,31",
+        "74,31",
+        "76,31",
+        "77,30",
+        "75,32",
+        "73,31",
+        "77,31",
+        "74,32",
+        "sky:75,30,0",
+        "sky:75,29,0",
+        "sky:74,30,0",
+        "sky:75,31,0",
+        "sky:74,31,0"
+      ],
+      "pending": [],
+      "drawn": [
+        "76,28",
+        "75,29",
+        "76,29",
+        "75,30",
+        "77,29",
+        "74,30",
+        "76,30",
+        "75,31",
+        "76,31",
+        "77,30",
+        "77,31"
+      ],
+      "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+      },
+      "transparentDrawn": [],
+      "transparentDrawFaults": [],
+      "normalStockHeightSelection": null,
+      "pack5Drawn": [],
+      "pack5Renderer": {
+        "brickInstancedAnchors": 0,
+        "brickInstancedDrawn": false,
+        "brickInstancedBytes": 0
+      },
+      "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+      }
+    },
+    "actorSample": {
+      "frame": 178,
+      "renderedFrame": 178,
+      "visible": true,
+      "total": 1,
+      "drawn": 1,
+      "drawCalls": 1,
+      "glError": 0,
+      "contextLost": false,
+      "worker": {
+        "id": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-assembly",
+        "restored": true,
+        "actor": {
+          "id": "mob-5k4k8-2",
+          "position": [
+            1207.6141487338937,
+            8,
+            489.5
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "tracked": {
+        "id": "mob-5k4k8-2",
+        "position": [
+          1207.6141487338937,
+          8,
+          489.5
+        ],
+        "speciesId": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "state": "idle"
+      }
+    },
+    "previewStatus": {
+      "active": false,
+      "failure": null
+    },
+    "faults": [],
+    "pack5Pending": 0
+  },
+  "beforeActor": {
+    "frame": 172,
+    "camera": {
+      "eye": [
+        1205.5,
+        9.551898389,
+        489.5
+      ],
+      "forward": [
+        0.9471561064765368,
+        -0.32077298820849504,
+        5.799658470446802e-17
+      ],
+      "right": [
+        -6.123233995736766e-17,
+        0,
+        1
+      ],
+      "up": [
+        0.32077298820849504,
+        0.9471561064765368,
+        1.9641680663123256e-17
+      ],
+      "aspect": 1.2986577181208054,
+      "tan": 0.7265425280053609
+    },
+    "position": [
+      1207.6141487338937,
+      8,
+      489.5
+    ],
+    "body": {
+      "radius": 0.29,
+      "height": 1.68,
+      "collision": "aabb"
+    },
+    "workerId": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+    "actorId": "mob-5k4k8-2",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "restored": true,
+    "projection": {
+      "bounds": {
+        "minX": -0.34985606869759367,
+        "maxX": 0.3498560686975935,
+        "minY": -0.6521919678800372,
+        "maxY": 0.6307040566228929
+      },
+      "points": [
+        [
+          -0.25425454141618953,
+          -0.6521919678800372,
+          2.042544934533167
+        ],
+        [
+          -0.34985606869759367,
+          0.6307040566228929,
+          1.4843999350503856
+        ],
+        [
+          0.2542545414161894,
+          -0.6521919678800372,
+          2.042544934533167
+        ],
+        [
+          0.3498560686975935,
+          0.6307040566228929,
+          1.4843999350503856
+        ],
+        [
+          -0.1748127379720823,
+          -0.3027696655811163,
+          2.9707579188801905
+        ],
+        [
+          -0.21525472299195092,
+          0.5673902632270247,
+          2.412612919397409
+        ],
+        [
+          0.1748127379720822,
+          -0.3027696655811163,
+          2.9707579188801905
+        ],
+        [
+          0.21525472299195078,
+          0.5673902632270247,
+          2.412612919397409
+        ]
+      ]
+    }
+  },
+  "afterActor": {
+    "frame": 178,
+    "camera": {
+      "eye": [
+        1205.5,
+        9.551898389,
+        489.5
+      ],
+      "forward": [
+        0.9471561064765368,
+        -0.32077298820849504,
+        5.799658470446802e-17
+      ],
+      "right": [
+        -6.123233995736766e-17,
+        0,
+        1
+      ],
+      "up": [
+        0.32077298820849504,
+        0.9471561064765368,
+        1.9641680663123256e-17
+      ],
+      "aspect": 1.2986577181208054,
+      "tan": 0.7265425280053609
+    },
+    "position": [
+      1207.6141487338937,
+      8,
+      489.5
+    ],
+    "body": {
+      "radius": 0.29,
+      "height": 1.68,
+      "collision": "aabb"
+    },
+    "workerId": "civ:surface-v1:9337112:1:0:guildhall:clerk",
+    "actorId": "mob-5k4k8-2",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "restored": true,
+    "projection": {
+      "bounds": {
+        "minX": -0.34985606869759367,
+        "maxX": 0.3498560686975935,
+        "minY": -0.6521919678800372,
+        "maxY": 0.6307040566228929
+      },
+      "points": [
+        [
+          -0.25425454141618953,
+          -0.6521919678800372,
+          2.042544934533167
+        ],
+        [
+          -0.34985606869759367,
+          0.6307040566228929,
+          1.4843999350503856
+        ],
+        [
+          0.2542545414161894,
+          -0.6521919678800372,
+          2.042544934533167
+        ],
+        [
+          0.3498560686975935,
+          0.6307040566228929,
+          1.4843999350503856
+        ],
+        [
+          -0.1748127379720823,
+          -0.3027696655811163,
+          2.9707579188801905
+        ],
+        [
+          -0.21525472299195092,
+          0.5673902632270247,
+          2.412612919397409
+        ],
+        [
+          0.1748127379720822,
+          -0.3027696655811163,
+          2.9707579188801905
+        ],
+        [
+          0.21525472299195078,
+          0.5673902632270247,
+          2.412612919397409
+        ]
+      ]
+    }
+  },
+  "beforeLocator": {
+    "x": 168,
+    "y": 33,
+    "width": 596,
+    "height": 459
+  },
+  "afterLocator": {
+    "x": 168,
+    "y": 33,
+    "width": 596,
+    "height": 459
+  },
+  "raster": {
+    "scale": "css",
+    "drawing": {
+      "width": 387,
+      "height": 298
+    },
+    "dpr": 1,
+    "client": {
+      "width": 596,
+      "height": 459
+    },
+    "rect": {
+      "x": 168,
+      "y": 33,
+      "width": 596,
+      "height": 459
+    },
+    "expectedRaster": {
+      "x": 168,
+      "y": 33,
+      "width": 596,
+      "height": 459
+    },
+    "image": {
+      "width": 596,
+      "height": 459
+    },
+    "preFrame": 172,
+    "postFrame": 178
+  },
+  "optical": {
+    "authority": false,
+    "actualDrawProved": false,
+    "clear": true,
+    "frames": [
+      {
+        "frame": 164,
+        "actorId": "mob-5k4k8-2",
+        "position": [
+          1207.6141487338937,
+          8,
+          489.5
+        ],
+        "rays": [
+          {
+            "target": [
+              1207.6141487338937,
+              9.47,
+              489.5
+            ],
+            "distance": 2.115734438710352,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.11,
+              489.5
+            ],
+            "distance": 2.1598377381703955,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.16,
+              489.37
+            ],
+            "distance": 2.1540912739076328,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.16,
+              489.63
+            ],
+            "distance": 2.1540912739076328,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      },
+      {
+        "frame": 165,
+        "actorId": "mob-5k4k8-2",
+        "position": [
+          1207.6141487338937,
+          8,
+          489.5
+        ],
+        "rays": [
+          {
+            "target": [
+              1207.6141487338937,
+              9.47,
+              489.5
+            ],
+            "distance": 2.115734438710352,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.11,
+              489.5
+            ],
+            "distance": 2.1598377381703955,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.16,
+              489.37
+            ],
+            "distance": 2.1540912739076328,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.16,
+              489.63
+            ],
+            "distance": 2.1540912739076328,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      },
+      {
+        "frame": 166,
+        "actorId": "mob-5k4k8-2",
+        "position": [
+          1207.6141487338937,
+          8,
+          489.5
+        ],
+        "rays": [
+          {
+            "target": [
+              1207.6141487338937,
+              9.47,
+              489.5
+            ],
+            "distance": 2.115734438710352,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.11,
+              489.5
+            ],
+            "distance": 2.1598377381703955,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.16,
+              489.37
+            ],
+            "distance": 2.1540912739076328,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.16,
+              489.63
+            ],
+            "distance": 2.1540912739076328,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      },
+      {
+        "frame": 167,
+        "actorId": "mob-5k4k8-2",
+        "position": [
+          1207.6141487338937,
+          8,
+          489.5
+        ],
+        "rays": [
+          {
+            "target": [
+              1207.6141487338937,
+              9.47,
+              489.5
+            ],
+            "distance": 2.115734438710352,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.11,
+              489.5
+            ],
+            "distance": 2.1598377381703955,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.16,
+              489.37
+            ],
+            "distance": 2.1540912739076328,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.16,
+              489.63
+            ],
+            "distance": 2.1540912739076328,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      },
+      {
+        "frame": 172,
+        "actorId": "mob-5k4k8-2",
+        "position": [
+          1207.6141487338937,
+          8,
+          489.5
+        ],
+        "rays": [
+          {
+            "target": [
+              1207.6141487338937,
+              9.47,
+              489.5
+            ],
+            "distance": 2.115734438710352,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.11,
+              489.5
+            ],
+            "distance": 2.1598377381703955,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.16,
+              489.37
+            ],
+            "distance": 2.1540912739076328,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.16,
+              489.63
+            ],
+            "distance": 2.1540912739076328,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      },
+      {
+        "frame": 178,
+        "actorId": "mob-5k4k8-2",
+        "position": [
+          1207.6141487338937,
+          8,
+          489.5
+        ],
+        "rays": [
+          {
+            "target": [
+              1207.6141487338937,
+              9.47,
+              489.5
+            ],
+            "distance": 2.115734438710352,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.11,
+              489.5
+            ],
+            "distance": 2.1598377381703955,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.16,
+              489.37
+            ],
+            "distance": 2.1540912739076328,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              1207.6141487338937,
+              9.16,
+              489.63
+            ],
+            "distance": 2.1540912739076328,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      }
+    ]
+  }
+}

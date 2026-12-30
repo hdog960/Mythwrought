@@ -62,6 +62,7 @@ const approvedVillageHealerRows=new WeakSet();
 const approvedVillageCivicClerkRows=new WeakSet();
 const approvedRegisteredBankRows=new WeakSet();
 const approvedFreshMountainGuildhallRows=new WeakSet();
+const approvedFreshForestGuildhallRows=new WeakSet();
 const approvedFreshArmorerRows=new WeakSet();
 const approvedEmbassyClerkRows=new WeakSet();
 const approvedReviewedGeneralStoreRows=new WeakSet();
@@ -137,6 +138,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     const {bankSource}=await import('../../src/civilization/bank-source.mjs');
     for(const entry of entries)if(bankSource(entry))assert(approvedRegisteredBankRows.has(entry),'Registered bank requires exact two-site ledger clerk and whole-source visual evidence');
     for(const entry of entries)if(entry.canonicalId==='r4:guildhall:mountain:small:01')assert(approvedFreshMountainGuildhallRows.has(entry),'Mountain Guildhall requires exact independent actual clerk, Save/cold and complete normal exterior visual proof');
+    for(const entry of entries)if(entry.canonicalId==='r4:guildhall:enchanted-forest:medium:01')assert(approvedFreshForestGuildhallRows.has(entry),'Forest Guildhall requires two fresh exact independent actual clerk, Save/cold and complete normal exterior visual proof');
     const {approvedArmorerRoofSuccessor}=await import('../../src/civilization/armorer-roof-successors.mjs');
     for(const entry of entries)if(approvedArmorerRoofSuccessor(entry.canonicalId)?.sourceVersion===entry.sourceVersion)assert(approvedFreshArmorerRows.has(entry),'Approved armorer roof successor requires two fresh actual worker/stock/save/cold and direct whole-source visual reviews');
     for(const entry of entries)if(['r4:embassy:temperate:medium:02','r4:embassy:enchanted-forest:small:01'].includes(entry.canonicalId))assert(approvedEmbassyClerkRows.has(entry),'Reviewed Embassy requires exact two-site ledger clerk and segmented source visual evidence');
@@ -500,6 +502,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       recordRole(row,pins);approvedRegisteredBankRows.add(row);
     }
     if(entry.canonicalId==='r4:guildhall:mountain:small:01'){assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);const {verifyFreshMountainGuildhall}=await import('./reviewed-mountain-guildhall.mjs');const pins=await verifyFreshMountainGuildhall({entry,prefab,sites,readArtifact:review.readStaffedArtifact});recordRole(row,pins);approvedFreshMountainGuildhallRows.add(row);}
+    if(entry.canonicalId==='r4:guildhall:enchanted-forest:medium:01'){assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);const {verifyFreshForestGuildhall}=await import('./reviewed-forest-guildhall.mjs');const pins=await verifyFreshForestGuildhall({entry,prefab,sites,readArtifact:review.readStaffedArtifact});recordRole(row,pins);approvedFreshForestGuildhallRows.add(row);row.functional='sha256:'+sites[0].evidence.gameplay.artifactSha256+'#'+entry.canonicalId;}
     const {approvedArmorerRoofSuccessor}=await import('../../src/civilization/armorer-roof-successors.mjs');
     if(approvedArmorerRoofSuccessor(entry.canonicalId)?.sourceVersion===entry.sourceVersion){
       const {verifyReviewedFreshArmorers}=await import('./reviewed-fresh-armorer-two-site.mjs');
