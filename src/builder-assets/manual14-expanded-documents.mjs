@@ -1,5 +1,6 @@
 import { OPEN_FLUE_MASONRY } from '../block-packs/pack-4/hearth-civic.mjs';
-import { PAIRED_STONE_SLAB, STONE_SHAPE_IDS } from '../block-packs/pack-1/stone-shapes.mjs';
+import { INSET_STONE_BEARING, PAIRED_STONE_SLAB, STONE_SHAPE_IDS } from '../block-packs/pack-1/stone-shapes.mjs';
+import{insetMasonPilot,insetPilotSource,insetPilotRow}from'../civilization/inset-mason-pilot.mjs';
 import { saveFingerprint } from '../persistence.mjs';
 import { physicalCellY, runtimeSectionBounds } from '../world-height.mjs';
 import { MANUAL14_EXPANDED_MAX_CELLS, MANUAL14_FORMAT, MANUAL14_MAX_CELLS } from './manual14-layer.mjs';
@@ -70,7 +71,8 @@ function shapeRow(row) {
   const variant = row.variant ?? (entry.pack === 1 ? 'lower' : null);
   if (entry.pack === 1 ?
     !(variant === 'lower' || variant === 'upper' && [STONE_SHAPE_IDS.SLAB, STONE_SHAPE_IDS.STAIR].includes(row.numericId) ||
-      variant === PAIRED_STONE_SLAB && row.numericId === STONE_SHAPE_IDS.SLAB) :
+      variant === PAIRED_STONE_SLAB && row.numericId === STONE_SHAPE_IDS.SLAB ||
+      variant === INSET_STONE_BEARING && row.numericId === STONE_SHAPE_IDS.SLAB && orientation===0) :
     !(variant === null || variant === OPEN_FLUE_MASONRY))
     throw TypeError('Invalid expanded Manual 1/4 asset variant');
   if (row.supportAt != null && !coordinate(row.supportAt)) throw TypeError('Invalid expanded Manual 1/4 support coordinate');
@@ -98,6 +100,8 @@ function normalizeRows(rows, source) {
   if (!Array.isArray(rows) || rows.length > MANUAL14_EXPANDED_MAX_ROWS && rows.length !== manual14OriginalCount(source))
     throw RangeError('Expanded Manual 1/4 directory row budget exceeded');
   const next = rows.map(shapeRow).sort((a, b) => order(a.at, b.at));
+  const insets=next.filter(row=>row.variant===INSET_STONE_BEARING);
+  if(insets.some(row=>!insetPilotRow(source,row))||insetPilotSource(source)&&insets.length!==insetMasonPilot.inset.length)throw Error('Unauthenticated inset masonry source rows');
   if (next.some((row, i) => i && order(row.at, next[i - 1].at) === 0))
     throw TypeError('Duplicate expanded Manual 1/4 cell');
   return next;
@@ -141,6 +145,7 @@ function normalizePages(pages) {
       if (!exact(change, ['at', 'row']) || !coordinate(change.at) || manual14ChunkKey(change.at) !== key)
         throw TypeError('Expanded Manual 1/4 edit is outside its exact page');
       const row = change.row === null ? null : shapeRow(change.row);
+      if(row?.variant===INSET_STONE_BEARING)throw Error('Inset masonry is not a free-form edit');
       if (row && order(row.at, change.at) !== 0) throw TypeError('Expanded Manual 1/4 edit moved a saved row');
       return { at: [...change.at], row };
     }).sort((a, b) => order(a.at, b.at));
@@ -278,8 +283,10 @@ export async function verifyManual14ExpandedDocument(raw, scope, resolveSource) 
 
 function sectionView(raw, state, sourceRows) {
   const rows = new Map(sourceRows);
+  const insetProtected=new Set();for(const row of sourceRows.values())if(row.variant===INSET_STONE_BEARING)for(const y of [-1,0,1])insetProtected.add([row.at[0],row.at[1]+y,row.at[2]].join(','));
   for (const page of state.pages) for (const { at, row } of page.changes) {
     const key = at.join(',');
+    if(insetProtected.has(key))throw Error('Original inset masonry support column is protected');
     if (row === null) {
       if (!rows.delete(key)) throw Error('Expanded Manual 1/4 tombstone has no original row');
     } else rows.set(key, row);

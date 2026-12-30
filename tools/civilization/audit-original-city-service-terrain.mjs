@@ -60,6 +60,8 @@ import {WORLD_MAX_Y} from '../../src/depth.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import {inspectAuthoredRoofContact} from './prestige-authored-roof-contact.mjs';
+import{insetMasonPilot as inset}from'../../src/civilization/inset-mason-pilot.mjs';
+import{deriveInsetMasonPilot}from'./inset-mason-pilot-source.mjs';
 import {inspectAuthoredArmorerModuleRoofContact} from './prestige-module-roof-contact.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -331,7 +333,8 @@ if(fresh){
   const more=alternatives?alternatives.slice('--fresh-alternates='.length).split(','):[];
   nomination=freshRegions([first,...more],classification,entry.biome);
   ownerFiles?.checkCurrent();
-  const record={freshRegionPreflight:{canonicalId:id,sourceVersion:version,...nomination,
+  let candidateVersion=version,candidateContract=null;if(id===inset.canonicalId){assert.deepEqual([entry.sourceVersion,version],[inset.previous,inset.previous]);const {blueprint:frozen}=await readOriginalGeometryTransfer(inherited,sources.get(id));const authored=deriveInsetMasonPilot(frozen);assert.equal(createHash('sha256').update(JSON.stringify(authored)).digest('hex'),inset.sourceVersion);assert(matchesMasonSource(id,authored,inset.sourceVersion));const candidate=find=>createHash('sha256').update(JSON.stringify(find)).digest('hex');candidateContract=candidate(createPlacementContract(originalModulePlacement(authored,inset.sourceVersion,entry.biome)));assert.equal(candidateContract,inset.placementContractSha256);candidateVersion=inset.sourceVersion;}
+  const record={freshRegionPreflight:{canonicalId:id,sourceVersion:candidateVersion,predecessorVersion:version,candidateContractSha256:candidateContract,...nomination,
     authority:false,worldOpened:false,placement:false}};
   if(freshOnly||!nomination.selected){
     console.log(JSON.stringify(record));
@@ -873,8 +876,9 @@ for (const canonicalId of ids) {
   const classRole = representedSettlementFunctions(classification, [entry?.category])[0];
   const exactTownLookout=townModuleProbe&&entry?.category==='watchtower'&&requestedTurn===0&&lookoutSources.some(r=>r.canonicalId===canonicalId&&r.sourceVersion===source?.version&&r.biome===site.biome&&r.settlement===classification);
   const exactVillageGatehouse=villageModuleProbe && entry?.category==="gatehouse" && requestedTurn===0 && registeredVillageGatehouse(canonicalId,source?.version??null,site.biome);
+  const insetRepair=canonicalId===inset.canonicalId;
   const exactTownMason = townModuleProbe && entry?.category === 'stonemason' && requestedTurn === 0 &&
-    stonemasons.some(row => row.canonicalId === canonicalId && row.sourceVersion === (approvedArmorerRoofSuccessor(canonicalId)?.sourceVersion??source?.version) &&
+    stonemasons.some(row => row.canonicalId === canonicalId && row.sourceVersion === (insetRepair?inset.sourceVersion:approvedArmorerRoofSuccessor(canonicalId)?.sourceVersion??source?.version) &&
       row.biome === site.biome && row.classification === classification);
   const exactTownArmorer = townModuleProbe && entry?.category === 'armorer' && requestedTurn === 0 &&
     armorers.some(row => row.canonicalId === canonicalId && row.sourceVersion === (approvedArmorerRoofSuccessor(canonicalId)?.sourceVersion??source?.version) &&
@@ -903,9 +907,10 @@ for (const canonicalId of ids) {
   if(bakeryRepair)assert.deepEqual([entry.sourceVersion,source.version,bakerySource.sourceVersion],[bakeryRepair.predecessor,bakeryRepair.predecessor,bakeryRepair.sourceVersion]);
   const armorerRepair=approvedArmorerRoofSuccessor(canonicalId);if(armorerRepair)assert.deepEqual([entry.sourceVersion,source.version,exactTownArmorer],[armorerRepair.predecessor,armorerRepair.predecessor,true]);
   if(stockWorkshop)assert.deepEqual([entry.sourceVersion,source.version,exactVillageCraft],[stockWorkshop.old,stockWorkshop.old,true]);
-  const sourceVersion=stockWorkshop?.next??armorerRepair?.sourceVersion??repaired?.sourceVersion??(bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion);
+  if(insetRepair)assert.deepEqual([entry.sourceVersion,source.version,exactTownMason],[inset.previous,inset.previous,true]);
+  const sourceVersion=insetRepair?inset.sourceVersion:stockWorkshop?.next??armorerRepair?.sourceVersion??repaired?.sourceVersion??(bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion);
   const { blueprint: frozenBlueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, geometryDirectory, loadPinnedTransfer);
-  const authoredBlueprint=stockWorkshop?deriveStockWorkshop(canonicalId,frozenBlueprint):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,frozenBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
+  const authoredBlueprint=insetRepair?deriveInsetMasonPilot(frozenBlueprint):stockWorkshop?deriveStockWorkshop(canonicalId,frozenBlueprint):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,frozenBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
   archiveReads += Number(archiveRead);
   transferReads += Number(!archiveRead);
   const producerId = authoredBlueprint.id;
@@ -919,7 +924,7 @@ for (const canonicalId of ids) {
     assert.equal(mappedWorkshop.canonicalId, canonicalId);
     assert.equal(source.producerId, producerId);
   }
-  const blueprint = mappedWorkshop || producerId === canonicalId ? authoredBlueprint : { ...authoredBlueprint, id: canonicalId };
+  const blueprint = insetRepair || mappedWorkshop || producerId === canonicalId ? authoredBlueprint : { ...authoredBlueprint, id: canonicalId };
   const producer = producerId === canonicalId ? {} : { producerId };
   const canAlignRetreat=exactTownLookout?createSourceLookoutRetreatAlignment(blueprint):null;
   let institution, contract, hearthEntry, homeTemplates, buildingOverlay, moduleCells,general,roofScreen,retainedShopFilter;if(retainedShopOption)assert(generalSource&&!bakerySource&&!butcherSource,'Retained shop screen requires registered merchant');

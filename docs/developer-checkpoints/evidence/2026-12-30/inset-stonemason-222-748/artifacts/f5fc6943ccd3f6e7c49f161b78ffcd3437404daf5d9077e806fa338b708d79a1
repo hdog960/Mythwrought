@@ -1,0 +1,322 @@
+{
+  "source": "77f9ac462532d4dc083b545852713642f2c610b4c69e3ecaaf79cb2e32c154d1",
+  "originalDoor": {
+    "kind": "entrance",
+    "x": 13,
+    "y": 2,
+    "z": 30,
+    "width": 2,
+    "height": 4,
+    "facing": "south"
+  },
+  "originalArchitecture": {
+    "name": "brookstone-masons-court",
+    "trade": "stonemason",
+    "roofStyle": "half-vault-gallery",
+    "originalSpatialProgram": "column-carving-west-bays / reinforced-dressing-nave / open-east-rough-block-yard",
+    "westWing": [
+      5,
+      28
+    ],
+    "eastWing": [
+      9,
+      29
+    ],
+    "sourceOpenLoadingCourt": [
+      15,
+      23
+    ],
+    "sourceBearingCadence": 5,
+    "uniqueJoineryOrCuttingBays": 3,
+    "actualIndependentWorkrooms": 4,
+    "physicalLoadApproved": false,
+    "weatherproofApproved": false,
+    "creatorApproved": false,
+    "sourceOnly": true
+  },
+  "originalFloorRows": 683,
+  "unchangedFloorAsset": "pack1:007",
+  "unchangedRoofRows": 650,
+  "originalDoorCellsUnfilled": 8,
+  "clearancesUnchanged": true,
+  "frontGatePlaneSamples": [
+    {
+      "pixel": [
+        292,
+        235
+      ],
+      "localGatePlane": [
+        13.75942809971093,
+        4.2159710212009,
+        30.5
+      ],
+      "withinOriginalDoor": true
+    },
+    {
+      "pixel": [
+        300,
+        245
+      ],
+      "localGatePlane": [
+        14.108172572308831,
+        3.7615907906951502,
+        30.5
+      ],
+      "withinOriginalDoor": true
+    },
+    {
+      "pixel": [
+        292,
+        255
+      ],
+      "localGatePlane": [
+        13.765032748186059,
+        3.3093119690945016,
+        30.5
+      ],
+      "withinOriginalDoor": true
+    },
+    {
+      "pixel": [
+        300,
+        260
+      ],
+      "localGatePlane": [
+        14.106291541327664,
+        3.092756032506017,
+        30.5
+      ],
+      "withinOriginalDoor": true
+    }
+  ],
+  "upperSourceGeometryRays": [
+    {
+      "pixel": [
+        650,
+        330
+      ],
+      "exactFullBlockIntersections": [
+        {
+          "at": [
+            1,
+            11,
+            13
+          ],
+          "hit": {
+            "enter": 38.84953094085495,
+            "exit": 39.88551843261108
+          }
+        }
+      ],
+      "entered": {
+        "at": [
+          28,
+          3,
+          14
+        ],
+        "old": null,
+        "current": null
+      },
+      "firstOriginal": null,
+      "firstCurrent": {
+        "at": [
+          1,
+          11,
+          13
+        ],
+        "old": null,
+        "current": {
+          "role": "wall",
+          "asset": "pack1:002"
+        }
+      },
+      "sourceCells": 38,
+      "sourceAirUnchanged": 37,
+      "throughCurrentSourceAir": false
+    },
+    {
+      "pixel": [
+        650,
+        350
+      ],
+      "exactFullBlockIntersections": [
+        {
+          "at": [
+            1,
+            9,
+            13
+          ],
+          "hit": {
+            "enter": 38.175452486459626,
+            "exit": 39.19346455276522
+          }
+        }
+      ],
+      "entered": {
+        "at": [
+          28,
+          2,
+          14
+        ],
+        "old": null,
+        "current": null
+      },
+      "firstOriginal": {
+        "at": [
+          1,
+          9,
+          13
+        ],
+        "old": {
+          "role": "wall",
+          "asset": "pack1:002"
+        },
+        "current": {
+          "role": "wall",
+          "asset": "pack1:002"
+        }
+      },
+      "firstCurrent": {
+        "at": [
+          1,
+          9,
+          13
+        ],
+        "old": {
+          "role": "wall",
+          "asset": "pack1:002"
+        },
+        "current": {
+          "role": "wall",
+          "asset": "pack1:002"
+        }
+      },
+      "sourceCells": 36,
+      "sourceAirUnchanged": 35,
+      "throughCurrentSourceAir": false
+    },
+    {
+      "pixel": [
+        656,
+        360
+      ],
+      "exactFullBlockIntersections": [
+        {
+          "at": [
+            1,
+            8,
+            12
+          ],
+          "hit": {
+            "enter": 37.84710976728879,
+            "exit": 38.85636602774983
+          }
+        }
+      ],
+      "entered": {
+        "at": [
+          28,
+          2,
+          14
+        ],
+        "old": null,
+        "current": null
+      },
+      "firstOriginal": {
+        "at": [
+          1,
+          8,
+          12
+        ],
+        "old": {
+          "role": "wall",
+          "asset": "pack1:002"
+        },
+        "current": {
+          "role": "wall",
+          "asset": "pack1:002"
+        }
+      },
+      "firstCurrent": {
+        "at": [
+          1,
+          8,
+          12
+        ],
+        "old": {
+          "role": "wall",
+          "asset": "pack1:002"
+        },
+        "current": {
+          "role": "wall",
+          "asset": "pack1:002"
+        }
+      },
+      "sourceCells": 36,
+      "sourceAirUnchanged": 35,
+      "throughCurrentSourceAir": false
+    },
+    {
+      "pixel": [
+        665,
+        370
+      ],
+      "exactFullBlockIntersections": [
+        {
+          "at": [
+            1,
+            7,
+            11
+          ],
+          "hit": {
+            "enter": 37.52436696057629,
+            "exit": 38.52501674619165
+          }
+        }
+      ],
+      "entered": {
+        "at": [
+          28,
+          2,
+          14
+        ],
+        "old": null,
+        "current": null
+      },
+      "firstOriginal": {
+        "at": [
+          1,
+          7,
+          11
+        ],
+        "old": {
+          "role": "wall",
+          "asset": "pack1:002"
+        },
+        "current": {
+          "role": "wall",
+          "asset": "pack1:002"
+        }
+      },
+      "firstCurrent": {
+        "at": [
+          1,
+          7,
+          11
+        ],
+        "old": {
+          "role": "wall",
+          "asset": "pack1:002"
+        },
+        "current": {
+          "role": "wall",
+          "asset": "pack1:002"
+        }
+      },
+      "sourceCells": 36,
+      "sourceAirUnchanged": 35,
+      "throughCurrentSourceAir": false
+    }
+  ],
+  "scope": "Source occupancy only; actual optical reports separate; no world or native run"
+}

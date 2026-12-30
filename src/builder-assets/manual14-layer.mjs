@@ -13,7 +13,8 @@ import {saveConstructionPair,saveFingerprint} from '../persistence.mjs';
 import {MANUAL_FIVE_PACK_CATALOG,resolveManualFivePackAsset} from './manual-five-pack.mjs';
 import {manual14ChunkKey,validateManual14ChunkBudgets,Manual14ChunkBudgetExceeded} from './manual14-mesh.mjs';
 import {MASONRY_IDS} from '../block-packs/pack-1/core-masonry.mjs';
-import {PAIRED_STONE_SLAB} from '../block-packs/pack-1/stone-shapes.mjs';
+import {INSET_STONE_BEARING,PAIRED_STONE_SLAB} from '../block-packs/pack-1/stone-shapes.mjs';
+import{insetPilotSource,insetPilotRow}from'../civilization/inset-mason-pilot.mjs';
 import {OPEN_FLUE_MASONRY,PACK4_CIVIC_IDS} from '../block-packs/pack-4/hearth-civic.mjs';
 
 export const MANUAL14_FORMAT='mythwrought.manual-block-packs-1-and-4.v1';
@@ -31,7 +32,7 @@ const pointIn=(body,box)=>[0,1,2].every(i=>body[i]<box[i+3]-1e-8&&body[i+3]>box[
 const worldBox=(box,at)=>box.map((v,i)=>v+at[i%3]);
 const isBody=body=>Array.isArray(body)&&body.length===6&&body.every(Number.isFinite)&&
   [0,1,2].every(i=>body[i]<body[i+3]);
-function decodeRecord(row){
+function decodeRecord(row,{allowInset=false}={}){
  if(!row||typeof row!=='object'||Array.isArray(row)||!bounded(row.at))
   throw TypeError('Invalid manual 1/4 placement coordinates');
  const id=row.numericId,source=choices.get(id);
@@ -39,6 +40,7 @@ function decodeRecord(row){
  const turn=row.orientation??0;
  if(!Number.isInteger(turn)||turn<0||turn>3)throw RangeError('Invalid manual 1/4 orientation');
  const variant=row.variant??(source.pack===1?'lower':null);
+ if(variant===INSET_STONE_BEARING&&!allowInset)throw Error('Inset masonry requires its authenticated original source');
  if(source.pack===4&&variant!==null&&variant!==OPEN_FLUE_MASONRY)
   throw Error('Pack4 alternate artwork uses an explicit numeric ID');
  const shape=resolveManualFivePackAsset(source.symbol,{numericId:id,orientation:turn,variant});
@@ -70,7 +72,7 @@ function chimneyCoursesTouch(lower,upper){
 // stone. decodeRecord checks the downward offset. Read the actual backing
 // from the same candidate generation, including unloaded sections on restore.
 function hasStoneBrickBearing(entry,read){
- if(entry.variant!==PAIRED_STONE_SLAB||!entry.supportAt)return false;
+ if(![PAIRED_STONE_SLAB,INSET_STONE_BEARING].includes(entry.variant)||!entry.supportAt)return false;
  const brick=read(entry.supportAt);
  if(brick?.numericId!==MASONRY_IDS.STONE_BRICKS||brick.asset!=='pack1:002')return false;
  const boxes=brick.shape.collisionBoxes;
@@ -117,6 +119,11 @@ function verifyPhysicalRecords(world, rows, read, {externalCell=null,externalBac
   if(entry.shape.supportPolicy==='stone-bearing'&&entry.supports.some(support=>world.get(...support)!==BLOCK.STONE)&&
      !hasStoneBrickBearing(entry,read))
    throw Error('The paired stone slab requires its stone bearing');
+  if(entry.variant===INSET_STONE_BEARING){
+   const [x,y,z]=entry.at,below=[x,y-1,z],above=read([x,y+1,z]);
+   if(!entry.supportAt||key(entry.supportAt)!==key(below)||!hasStoneBrickBearing(entry,read)||!above||![15,18].includes(above.numericId)||
+      ![above.shape.visibleBoxes,above.shape.collisionBoxes].every(boxes=>boxes.some(b=>b[1]===0&&b[0]<=.33&&b[2]<=.33&&b[3]>=.67&&b[5]>=.67)))throw Error('Inset masonry lacks exact stone base or overhead stock contact');
+  }
   if(entry.numericId===PACK4_CIVIC_IDS.ASHEN_CHIMNEY){
    const [x,y,z]=entry.at, below=read([x,y-1,z]);
    if((entry.variant===OPEN_FLUE_MASONRY||below?.variant===OPEN_FLUE_MASONRY)&&
@@ -246,7 +253,7 @@ const expandedPageCells=MANUAL14_MAX_CELLS/2;
 const expandedCacheCells=MANUAL14_MAX_CELLS-expandedPageCells-1;
 
 /** Physical read view over one authenticated, immutable construction generation. */
-export function createManual14SectionView(world,{directory,readRows,readRow,generation},{
+export function createManual14SectionView(world,{directory,readRows,readRow,readSourceRow=null,sources=[],generation},{
   allowCompactPack1=false,externalCell=null,externalBacking=null,
 }={}){
  if(!Number.isSafeInteger(world?.seed)||typeof world.get!=='function'||!(directory instanceof Map)||
@@ -254,6 +261,7 @@ export function createManual14SectionView(world,{directory,readRows,readRow,gene
     typeof allowCompactPack1!=='boolean'||(externalCell!==null&&typeof externalCell!=='function')||
     (externalBacking!==null&&typeof externalBacking!=='function'))
   throw TypeError('Invalid Manual 1/4 section view');
+ const decode=raw=>decodeRecord(raw,{allowInset:raw?.variant===INSET_STONE_BEARING&&Array.isArray(sources)&&sources.filter(s=>insetPilotRow(s,raw)).length===1&&typeof readSourceRow==='function'&&JSON.stringify(readSourceRow(raw.at))===JSON.stringify(raw)});
  const counts=new Map(),upper=new Set(),backing=new Set(),cache=new Map();
  let count=0,cachedRows=0,peakDecodedRows=0;
  for(const [name,value] of directory){
@@ -275,7 +283,7 @@ export function createManual14SectionView(world,{directory,readRows,readRow,gene
   const row=readRow(at);
   if(row===null)return null;
   if(!row||!coordinate(row.at)||key(row.at)!==key(at))throw Error('Invalid authenticated Manual 1/4 cell lookup');
-  return decodeRecord(row);
+  return decode(row);
  }
  function decodePage(name){
   const records=readRows(name);
@@ -283,7 +291,7 @@ export function createManual14SectionView(world,{directory,readRows,readRow,gene
    throw Error('Missing or incomplete authenticated Manual 1/4 page '+name);
   const page=new Map();
   for(const raw of records){
-   const row=decodeRecord(raw),identity=key(row.at);
+   const row=decode(raw),identity=key(row.at);
    if(manual14ChunkKey(row.at)!==name||page.has(identity))
     throw Error('Invalid or duplicate authenticated Manual 1/4 page cell '+identity);
    page.set(identity,row);
@@ -331,7 +339,7 @@ export function createManual14SectionView(world,{directory,readRows,readRow,gene
    const rows=readRows(name);
    if(!Array.isArray(rows)||rows.length!==counts.get(name))
     throw Error('Missing or incomplete authenticated Manual 1/4 page '+name);
-   for(const row of rows)yield decodeRecord(row);
+   for(const row of rows)yield decode(row);
   }
  }
  function readShape(x,y,z,kind='selection'){
@@ -365,10 +373,10 @@ export function createManual14ExpandedBridge(world,store,{
  // or a source with overrides must never substitute for the prepared rows.
  if(preparedOriginal&&(store.view.revision!==0||store.view.count!==0||store.view.sources.length||
     preparedOriginal.revision!==1||preparedOriginal.sources.length!==1||preparedOriginal.pages.length||
-    preparedOriginal.sources[0].count!==preparedOriginal.count||preparedOriginal.count<=MANUAL14_EXPANDED_MAX_CELLS))
+    preparedOriginal.sources[0].count!==preparedOriginal.count||preparedOriginal.count<=MANUAL14_EXPANDED_MAX_CELLS&&!insetPilotSource(preparedOriginal.sources[0])))
   throw Error('Expected one unmodified Manual 1/4 original and an empty draft');
  const physical=owner=>createManual14SectionView(world,{
-  directory:owner.directory,readRows:owner.readRows,readRow:owner.readRow,generation:owner.revision,
+  directory:owner.directory,readRows:owner.readRows,readRow:owner.readRow,readSourceRow:owner.readSourceRow,sources:owner.sources,generation:owner.revision,
  },{allowCompactPack1,externalCell,externalBacking});
  let view=physical(store.view),redrawFailure=null;
  const layer=Object.freeze({world,allowCompactPack1,
@@ -434,7 +442,7 @@ export function createManual14ExpandedBridge(world,store,{
    return {ok:false,reason:'Invalid manual 1/4 blueprint batch'};
   try{
    const changes=records.map(raw=>{
-    const entry=decodeRecord(raw);
+    const entry=decodeRecord(raw,{allowInset:Boolean(original&&insetPilotSource(original.sources[0]))});
     if(view.get(entry.at))throw Error('Overlapping manually authored construction '+key(entry.at));
     const row=asRecord(entry);
     if(original&&JSON.stringify(original.readSourceRow(entry.at))!==JSON.stringify(row))

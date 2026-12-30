@@ -1,5 +1,5 @@
 import {candidateFaceTexture,candidateSurface} from '../block-packs/pack-1/webgl2-candidates.mjs';
-import {PAIRED_STONE_SLAB,STONE_SHAPE_IDS} from '../block-packs/pack-1/stone-shapes.mjs';
+import {INSET_STONE_BEARING,PAIRED_STONE_SLAB,STONE_SHAPE_IDS} from '../block-packs/pack-1/stone-shapes.mjs';
 
 export const COMPACT_PACK1_MATERIAL=31;
 export const PACK1_FACE_LIGHT=Object.freeze({west:.78,east:.91,bottom:.54,top:1,north:.84,south:.94});
@@ -38,7 +38,8 @@ function atlas(){
  const samples=[], byAsset=new Map(),known=new Map(),textures=new Map();
  const forms=Array.from({length:15},(_,i)=>({id:i+9,variant:'lower'}));
  forms.push({id:STONE_SHAPE_IDS.SLAB,variant:PAIRED_STONE_SLAB});
- for(const {id,variant} of forms)for(let orientation=0;orientation<4;orientation++){
+ forms.push({id:STONE_SHAPE_IDS.SLAB,variant:INSET_STONE_BEARING});
+ for(const {id,variant} of forms)for(let orientation=0;orientation<(variant===INSET_STONE_BEARING?1:4);orientation++){
   const rows=[];
   for(const face of candidateSurface(id,orientation,variant).quads){
    const textureKey=[id,face.role,face.face].join(':');

@@ -1,7 +1,7 @@
 // Pack 1-only, read-only construction handoff. No production registration or saves.
 // The final integrator decides when these candidate IDs become live block types.
 import {CORE_MASONRY} from './core-masonry.mjs';
-import {PAIRED_STONE_SLAB,STONE_SHAPE_IDS,STONE_SHAPES,stoneShapeDescriptor} from './stone-shapes.mjs';
+import {INSET_STONE_BEARING,PAIRED_STONE_SLAB,STONE_SHAPE_IDS,STONE_SHAPES,stoneShapeDescriptor} from './stone-shapes.mjs';
 import {GARDEN_COMPONENTS,gardenDescriptor} from './garden-components.mjs';
 import {FOLIAGE_ASSETS,foliageDescriptor} from './physical-foliage.mjs';
 import {FLORAL_CANDIDATES,floralDescriptor} from './floral-forms.mjs';
@@ -60,7 +60,9 @@ const cloneBoxes=(boxes,{empty=false}={})=>{
 function validateOptions(id,rotation,variant){
   if(!Number.isInteger(rotation)||rotation<0||rotation>3)
     throw new RangeError('Pack 1 rotation must be a quarter turn 0..3');
-  if(variant===PAIRED_STONE_SLAB){
+  if(variant===INSET_STONE_BEARING){
+    if(id!==STONE_SHAPE_IDS.SLAB||rotation!==0)throw new RangeError('Inset bearing requires default stone slab orientation');
+  }else if(variant===PAIRED_STONE_SLAB){
     if(id!==STONE_SHAPE_IDS.SLAB)throw new RangeError('A paired stone slab requires the original slab family');
   }else if(variant!=='lower'&&variant!=='upper')
     throw new RangeError('Unknown Pack 1 shape variant');

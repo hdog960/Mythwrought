@@ -1,3 +1,4 @@
+import{insetMasonPilot as inset,bindInsetMasonPilot}from'./inset-mason-pilot.mjs';
 import { PAIRED_STONE_SLAB } from '../block-packs/pack-1/stone-shapes.mjs';
 import { masonCanonicalId } from './stonemason-identities.mjs';
 
@@ -258,6 +259,10 @@ const alternates = [
   },
 ];
 
+// Register the exact successor without replacing its historical receiver.
+const priorInsetRow=alternates.find(r=>r.canonicalId===inset.canonicalId&&r.sourceVersion===inset.previous);
+alternates.push({...priorInsetRow,producerId:inset.producerId,sourceVersion:inset.sourceVersion,placementContractSha256:inset.placementContractSha256,priorRoleCredit:false,priorPlacementCredit:false});
+
 // Only the two original bearing columns receive the existing paired stone profile.
 // Their supporting stone bricks must survive the independent Manual14 physical check.
 export function bindMasonBearings(blueprint, version, placements) {
@@ -278,8 +283,8 @@ export function bindMasonBearings(blueprint, version, placements) {
         !exact('floor', 1, 'pack1:007') || !exact('fixture', 2, asset, true)) throw Error('Changed stone workshop fixture');
     return [x, 1, z].join();
   });
-  return placements.map(p => columns.includes(p.at.join()) ?
-    { ...p, variant: PAIRED_STONE_SLAB, supportAt: [p.at[0], 0, p.at[2]] } : p);
+  return bindInsetMasonPilot(blueprint,version,placements.map(p => columns.includes(p.at.join()) ?
+    { ...p, variant: PAIRED_STONE_SLAB, supportAt: [p.at[0], 0, p.at[2]] } : p));
 }
 
 function carvingWorkplace(source) {
@@ -311,7 +316,8 @@ function carvingWorkplace(source) {
   });
 }
 
-export const stonemasons = Object.freeze([...originals.map(makeWorkplace), ...alternates.map(carvingWorkplace)]);
+export const stonemasons = Object.freeze([...originals.map(makeWorkplace), ...alternates.filter(r=>r!==priorInsetRow).map(carvingWorkplace)]);
 
+const historicalInsetMason=carvingWorkplace(priorInsetRow);
 export const stonemasonForPlot = plot => plot?.turns === 0 && stonemasons.find(row =>
-  row.canonicalId === plot.canonicalId && row.sourceVersion === plot.sourceVersion);
+  row.canonicalId === plot.canonicalId && row.sourceVersion === plot.sourceVersion) || plot?.turns===0&&plot.canonicalId===inset.canonicalId&&plot.sourceVersion===inset.previous&&historicalInsetMason;

@@ -1,0 +1,338 @@
+{
+  "source": "77f9ac462532d4dc083b545852713642f2c610b4c69e3ecaaf79cb2e32c154d1",
+  "originalDoor": {
+    "kind": "entrance",
+    "x": 13,
+    "y": 2,
+    "z": 30,
+    "width": 2,
+    "height": 4,
+    "facing": "south"
+  },
+  "originalArchitecture": {
+    "name": "brookstone-masons-court",
+    "trade": "stonemason",
+    "roofStyle": "half-vault-gallery",
+    "originalSpatialProgram": "column-carving-west-bays / reinforced-dressing-nave / open-east-rough-block-yard",
+    "westWing": [
+      5,
+      28
+    ],
+    "eastWing": [
+      9,
+      29
+    ],
+    "sourceOpenLoadingCourt": [
+      15,
+      23
+    ],
+    "sourceBearingCadence": 5,
+    "uniqueJoineryOrCuttingBays": 3,
+    "actualIndependentWorkrooms": 4,
+    "physicalLoadApproved": false,
+    "weatherproofApproved": false,
+    "creatorApproved": false,
+    "sourceOnly": true
+  },
+  "originalFloorRows": 683,
+  "unchangedFloorAsset": "pack1:007",
+  "unchangedRoofRows": 650,
+  "originalDoorCellsUnfilled": 8,
+  "clearancesUnchanged": true,
+  "frontGatePlaneSamples": [
+    {
+      "pixel": [
+        300,
+        240
+      ],
+      "localGatePlane": [
+        14.111535689270568,
+        3.9628644207249586,
+        30.5
+      ],
+      "withinOriginalDoor": true
+    },
+    {
+      "pixel": [
+        300,
+        255
+      ],
+      "localGatePlane": [
+        14.10920425353379,
+        3.254332019091855,
+        30.5
+      ],
+      "withinOriginalDoor": true
+    },
+    {
+      "pixel": [
+        292,
+        250
+      ],
+      "localGatePlane": [
+        13.75831617063136,
+        3.482078167445195,
+        30.5
+      ],
+      "withinOriginalDoor": true
+    },
+    {
+      "pixel": [
+        307,
+        260
+      ],
+      "localGatePlane": [
+        14.412474764696526,
+        3.028700152702484,
+        30.5
+      ],
+      "withinOriginalDoor": true
+    }
+  ],
+  "upperSourceGeometryRays": [
+    {
+      "pixel": [
+        565,
+        315
+      ],
+      "exactFullBlockIntersections": [
+        {
+          "at": [
+            1,
+            12,
+            25
+          ],
+          "hit": {
+            "enter": 40.923875237214574,
+            "exit": 42.045077298508126
+          }
+        }
+      ],
+      "entered": {
+        "at": [
+          28,
+          5,
+          12
+        ],
+        "old": null,
+        "current": null
+      },
+      "firstOriginal": null,
+      "firstCurrent": {
+        "at": [
+          1,
+          12,
+          25
+        ],
+        "old": null,
+        "current": {
+          "role": "wall",
+          "asset": "pack1:002"
+        }
+      },
+      "sourceCells": 48,
+      "sourceAirUnchanged": 47,
+      "throughCurrentSourceAir": false
+    },
+    {
+      "pixel": [
+        565,
+        320
+      ],
+      "exactFullBlockIntersections": [
+        {
+          "at": [
+            1,
+            11,
+            25
+          ],
+          "hit": {
+            "enter": 40.77349681412484,
+            "exit": 41.6805503663215
+          }
+        },
+        {
+          "at": [
+            1,
+            12,
+            25
+          ],
+          "hit": {
+            "enter": 41.6805503663215,
+            "exit": 41.890578918621415
+          }
+        }
+      ],
+      "entered": {
+        "at": [
+          28,
+          4,
+          12
+        ],
+        "old": null,
+        "current": null
+      },
+      "firstOriginal": null,
+      "firstCurrent": {
+        "at": [
+          1,
+          11,
+          25
+        ],
+        "old": null,
+        "current": {
+          "role": "wall",
+          "asset": "pack1:002"
+        }
+      },
+      "sourceCells": 46,
+      "sourceAirUnchanged": 44,
+      "throughCurrentSourceAir": false
+    },
+    {
+      "pixel": [
+        570,
+        315
+      ],
+      "exactFullBlockIntersections": [
+        {
+          "at": [
+            1,
+            12,
+            24
+          ],
+          "hit": {
+            "enter": 40.76759606681942,
+            "exit": 41.01192114025481
+          }
+        },
+        {
+          "at": [
+            1,
+            12,
+            25
+          ],
+          "hit": {
+            "enter": 41.01192114025481,
+            "exit": 41.88451650700626
+          }
+        }
+      ],
+      "entered": {
+        "at": [
+          28,
+          5,
+          12
+        ],
+        "old": null,
+        "current": null
+      },
+      "firstOriginal": {
+        "at": [
+          10,
+          9,
+          20
+        ],
+        "old": {
+          "role": "bearing-pier",
+          "asset": "pack1:010"
+        },
+        "current": {
+          "role": "bearing-pier",
+          "asset": "pack1:010"
+        }
+      },
+      "firstCurrent": {
+        "at": [
+          10,
+          9,
+          20
+        ],
+        "old": {
+          "role": "bearing-pier",
+          "asset": "pack1:010"
+        },
+        "current": {
+          "role": "bearing-pier",
+          "asset": "pack1:010"
+        }
+      },
+      "sourceCells": 45,
+      "sourceAirUnchanged": 42,
+      "throughCurrentSourceAir": false
+    },
+    {
+      "pixel": [
+        570,
+        320
+      ],
+      "exactFullBlockIntersections": [
+        {
+          "at": [
+            1,
+            11,
+            24
+          ],
+          "hit": {
+            "enter": 40.61836188008347,
+            "exit": 40.914352034370225
+          }
+        },
+        {
+          "at": [
+            1,
+            11,
+            25
+          ],
+          "hit": {
+            "enter": 40.914352034370225,
+            "exit": 41.6805503663215
+          }
+        }
+      ],
+      "entered": {
+        "at": [
+          28,
+          4,
+          12
+        ],
+        "old": null,
+        "current": null
+      },
+      "firstOriginal": {
+        "at": [
+          10,
+          9,
+          20
+        ],
+        "old": {
+          "role": "bearing-pier",
+          "asset": "pack1:010"
+        },
+        "current": {
+          "role": "bearing-pier",
+          "asset": "pack1:010"
+        }
+      },
+      "firstCurrent": {
+        "at": [
+          10,
+          9,
+          20
+        ],
+        "old": {
+          "role": "bearing-pier",
+          "asset": "pack1:010"
+        },
+        "current": {
+          "role": "bearing-pier",
+          "asset": "pack1:010"
+        }
+      },
+      "sourceCells": 45,
+      "sourceAirUnchanged": 42,
+      "throughCurrentSourceAir": false
+    }
+  ],
+  "scope": "Source occupancy only; actual optical reports separate; no world or native run"
+}

@@ -25,6 +25,7 @@ import { frostwardExactCityHillDimensions } from './frostward-temple.mjs';
 import { villageTempleForPlot } from './settlement-temple.mjs';
 import { fourWindsExactCityHillDimensions } from './original-four-winds-market.mjs';
 import { verifySnowCityServiceBearing } from './snow-city-service-bearing.mjs';
+import{insetMasonPilot,insetPilotSource}from'./inset-mason-pilot.mjs';
 import { MANUAL14_EXPANDED_MAX_ROWS, manual14OriginalCount, fingerprintManual14Rows } from '../builder-assets/manual14-expanded-documents.mjs';
 import { createManual14ExpandedBridge, createManual14SavedBridge, MANUAL14_MAX_CELLS,
   prepareManual14MasonryRecovery } from '../builder-assets/manual14-layer.mjs';
@@ -984,8 +985,10 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     const port = worldPort(), candidate = openSource(port);
     let preparedOriginal;
     const plan = positioned.length === 1 && positioned[0].plan;
-    if (plan && additions.manual14 > MANUAL14_EXPANDED_MAX_ROWS && additions.manual14 === manual14OriginalCount(plan) &&
-        site.classification === 'town' && site.biome === 'desert' && expanding && baseline.count === 0 &&
+    const insetPlan=insetPilotSource(plan);
+    if(insetPlan&&!(additions.manual14===insetMasonPilot.manualRows&&site.classification==='town'&&site.biome==='temperate'&&expanding&&baseline.count===0&&typeof resolveSource==='function'))throw Error('Inset masonry requires pristine exact source-backed construction');
+    if (plan && ((additions.manual14 > MANUAL14_EXPANDED_MAX_ROWS && additions.manual14 === manual14OriginalCount(plan) &&
+        site.classification === 'town' && site.biome === 'desert') || insetPlan) && expanding && baseline.count === 0 &&
         typeof resolveSource === 'function') {
       // Authenticate the recipe in the private store. The live physical checks
       // still run after the foundation, Pack 2 and roof have been placed.
