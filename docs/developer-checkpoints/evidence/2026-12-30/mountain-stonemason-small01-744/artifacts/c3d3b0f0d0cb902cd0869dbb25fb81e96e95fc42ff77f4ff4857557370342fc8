@@ -1,0 +1,96 @@
+{
+  "schema": "mythwrought.business-pool05-stonemason.v1",
+  "id": "r3a:stonemason:mountain:small:1",
+  "version": "c9c0d1471e670e16a2750c669f09e617398f08324731d308c44e30eb75e6b47c",
+  "role": "stonemason",
+  "worker": "civ:surface-v1:1417612859:7:5:mountain-stonemason-small-1:stonemason",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:7:5",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Stonecross",
+    "origin": [
+      5853,
+      18,
+      4068
+    ],
+    "turns": 0,
+    "classification": "town"
+  },
+  "fixtures": [
+    {
+      "name": "primary stonemason preparation bench",
+      "position": [
+        6,
+        2,
+        6
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    },
+    {
+      "name": "highpass-quarry-shed stock marker",
+      "position": [
+        17,
+        2,
+        18
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    }
+  ],
+  "stock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:mountain:small:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120,
+      "itemId": "artifice:material:stone-grit"
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80,
+      "itemId": "artifice:material:stone-grit"
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "reportSha256": "b4b0ae941fbda06420faf4a3e97b7f3bbb4ff564bd95ebd81e01c1251121dd71",
+  "nativePairSha256": "1ac40f1e15a2de253b732fe0b42432ad23b7d99991e73d29cf5854ec90b1fb39",
+  "manifestSha256": "dafe9f78a6f49c181549d7f4549596663ff9add68500c2b5abf046f9e06f19f3",
+  "nativeReportSha256": "8d6059bd5644042741e7b2510678179dc4538645745e23be7435573abad29493",
+  "workdaySha256": "eb0a8f5991eb40e3aacb35e4b67638367f4a94388acf06c84fc9d88be2fc862c",
+  "ledgerSha256": "422cc99a40006a7d242808d8f353e9762dcdb1a851f2a094c23892798b2dfde7",
+  "verificationSha256": "e6ba5f62227c32cf0c2db1c39bad10504be26ac28173fce475fb906bc5482871",
+  "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc"
+}
