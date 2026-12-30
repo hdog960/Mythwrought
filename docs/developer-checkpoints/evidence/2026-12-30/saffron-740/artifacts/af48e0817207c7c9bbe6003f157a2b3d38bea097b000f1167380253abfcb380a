@@ -1,0 +1,247 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:167826651:6:3",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:jeweler:desert:small:04",
+    "sourceVersion": "04e84f315eb4e41725976ea701e5d233334b0f013791aa0007b46060ab503e60",
+    "origin": [
+      4945,
+      11,
+      2672
+    ],
+    "turns": 0
+  },
+  "pairSha256": "8e938a722cbb405b73e3cae5b8c64e90625f2528448a92992fb13a7cd5d19b55",
+  "manifestSha256": "d2dc2bd05e5b36c4017c34a3a03e303e7a5be063929b85a299d234c948c4c1b3",
+  "reportPin": "f78393056f1d469217c955a3de3ba05a91b8d58c344a69662c1cb0d59e181522",
+  "candidateOnly": true,
+  "verified": false,
+  "installed": false,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed store, paved street and saved owners opened by the installed game",
+      "seconds": 27.304
+    }
+  ],
+  "trades": [],
+  "refills": [],
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:167826651:6:3",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "d1e42a53e9e520da3cfbeca3879c8d1ed127d623ab86e75c4f9516f6fd81144e",
+      "pavedStageSha256": "ecc1e35cde4437619618ba1e60e3499f8e8399a8938901ac6291aecc1c3bd88b"
+    }
+  ],
+  "healthChecks": [
+    {
+      "phase": "warm-before-visual",
+      "state": "ready",
+      "measured": {
+        "health": 100,
+        "elapsed": 0.10010000000000037,
+        "authority": "canonical"
+      },
+      "firstHealth": 100,
+      "customer": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 8,
+        "yaw": 3.141592653589793,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "lease": true
+    }
+  ],
+  "held": {
+    "receipt": {
+      "placementSha256": "d1e42a53e9e520da3cfbeca3879c8d1ed127d623ab86e75c4f9516f6fd81144e",
+      "pavedStageSha256": "ecc1e35cde4437619618ba1e60e3499f8e8399a8938901ac6291aecc1c3bd88b",
+      "plots": [
+        {
+          "canonicalId": "r2:jeweler:desert:small:04",
+          "sourceVersion": "04e84f315eb4e41725976ea701e5d233334b0f013791aa0007b46060ab503e60",
+          "origin": [
+            4945,
+            11,
+            2672
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          4957,
+          13,
+          2678
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          4957,
+          13,
+          2678
+        ]
+      },
+      {
+        "at": [
+          4951,
+          13,
+          2685
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          4951,
+          13,
+          2685
+        ]
+      },
+      {
+        "at": [
+          4956,
+          13,
+          2680
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          4966,
+          13,
+          2680
+        ],
+        "numericId": 165,
+        "orientation": 0
+      }
+    ],
+    "owners": {
+      "base": "d8256ec147547f22b7b5f0071c10fc1af37e532540cc564b0e1223ae7b966ff9",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "76d70fd5fe4103e89fa140d408ab64f1b7230f09be81023fe4b8052b4f9b8634",
+      "manual14": "a198af02f04bf97a68a6eaf2d76048c4917e2007229c05a183b0b16c35097ac3",
+      "pack5": "58a53399fe3b35ec3008cdfccd9b97c3443042db7fe8b874d94e34f4bb5c1c7e",
+      "pack3": "1b29c82f6891f8e4451fd7fedf2ec9090aac381c4360f3a8d043fc7e933e629f"
+    }
+  },
+  "storageWarm": [],
+  "failure": "AssertionError [ERR_ASSERTION]: Actual selected counter frame proof refused: {\"frame\":6960,\"missing\":[\"309,169\",\"310,169\",\"sky:309,169,0\",\"sky:310,169,0\"],\"pending\":[],\"faults\":[],\"pose\":{\"x\":4961.5,\"z\":2662.5,\"feet\":10.001535642,\"yaw\":0,\"seed\":167826651,\"creative\":false,\"onGround\":true},\"pack5Pending\":0,\"ready\":false,\"n\":0,\"reason\":\"camera-selection\",\"drawnInView\":12}\n    at drawn (file:///D:/MW-CIV-SaffronLattice-q1572-Pixel-Assist/stage-installed/tests/civ-saffron-strict-shop-v6-DOT.mjs:364:5)\n    at async shopFront (file:///D:/MW-CIV-SaffronLattice-q1572-Pixel-Assist/stage-installed/tests/civ-saffron-strict-shop-v6-DOT.mjs:400:70)\n    at async file:///D:/MW-CIV-SaffronLattice-q1572-Pixel-Assist/stage-installed/tests/civ-saffron-strict-shop-v6-DOT.mjs:417:3",
+  "failureState": {
+    "pose": {
+      "x": 4961.5,
+      "z": 2662.5,
+      "feet": 10.001535642,
+      "yaw": 0,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "clerk": {
+      "id": "civ:surface-v1:167826651:6:3:saffronlattice:jeweler",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-sales-counter",
+      "restored": false,
+      "completedCycles": 3,
+      "actor": {
+        "id": "mob-2rx3vf-1",
+        "position": [
+          4969.122775719867,
+          13,
+          2687.4999999999995
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "status": "Move, look, mine and place · ☰ for help",
+    "dialog": ""
+  },
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:50160",
+    "profileAbsentMs": 1798615863266,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798615863685,
+        "requests": [
+          {
+            "requestId": "9E9CF22AF19D9DC3EC0814CF13BCD794",
+            "method": "GET",
+            "url": "http://127.0.0.1:50160/preboot",
+            "ms": 1798615863695
+          },
+          {
+            "requestId": "B5013F1F789BEC0405D916EA17D1F5ED",
+            "method": "GET",
+            "url": "http://127.0.0.1:50160/?alpha-preview",
+            "ms": 1798615877137
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "9E9CF22AF19D9DC3EC0814CF13BCD794",
+            "url": "http://127.0.0.1:50160/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798615863702
+          },
+          {
+            "requestId": "B5013F1F789BEC0405D916EA17D1F5ED",
+            "url": "http://127.0.0.1:50160/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798615877140
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:50160/preboot",
+            "ms": 1798615863704
+          },
+          {
+            "url": "http://127.0.0.1:50160/?alpha-preview",
+            "ms": 1798615877144
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:50160/preboot",
+            "ms": 1798615863688
+          },
+          {
+            "url": "http://127.0.0.1:50160/?alpha-preview",
+            "ms": 1798615877130
+          }
+        ]
+      }
+    ]
+  },
+  "wallSeconds": 148.037
+}

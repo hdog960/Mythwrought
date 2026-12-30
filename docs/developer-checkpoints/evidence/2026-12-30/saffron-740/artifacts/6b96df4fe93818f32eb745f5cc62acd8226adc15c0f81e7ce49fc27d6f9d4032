@@ -1,0 +1,671 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1572,
+    "snapshotSha256": "661154797282d32d6aa0e34d3498f6d0e4b6c4d4e670e0d687001921d492efdf",
+    "archiveSha256": "3a97b45f542b69aaf728f60c8f70f22014168ae61e27300faa82e0a0fbbbce1d"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:-6:-7",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      -4165,
+      11,
+      -4951
+    ],
+    "radius": 16,
+    "minY": 7,
+    "maxY": 13,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      256,
+      257,
+      258
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 48,
+  "terrainCenter": [
+    -4165,
+    -4951
+  ],
+  "maxBaseY": 14,
+  "minBaseY": 14,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:jeweler:desert:small:04",
+      "sourceVersion": "04e84f315eb4e41725976ea701e5d233334b0f013791aa0007b46060ab503e60",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 9,
+      "attempts": 28,
+      "indexedRefusals": 1,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "road": 17,
+        "shop-route-window": 6,
+        "unconnected-plot": 3,
+        "plot-surface": 1
+      },
+      "mountedRefusals": [],
+      "seatRefusals": 6,
+      "firstSeatRefusal": {
+        "origin": [
+          -4184,
+          14,
+          -4954
+        ],
+        "turns": 0,
+        "job": "saffronlattice:jeweler",
+        "counter": [
+          -4178,
+          16,
+          -4942
+        ],
+        "owners": [
+          "-260,-309",
+          "-261,-309",
+          "-262,-309"
+        ],
+        "rejected": {
+          "unprotected:-260,-309": 10
+        }
+      },
+      "accepted": {
+        "origin": [
+          -4182,
+          14,
+          -4953
+        ],
+        "turns": 0,
+        "foundations": 1314,
+        "stageSha256": "a91f1e327cede48c6a25198162e981d2075bcec252c4c55f66dda3866ac5c61e",
+        "mountedEntrances": [
+          {
+            "at": [
+              -4166,
+              16,
+              -4951
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "jeweler",
+          "nativeWorkday": {
+            "route": [
+              [
+                -4151.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4152.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4153.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4154.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4155.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4156.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4157.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4158.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4159.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4160.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4161.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4162.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4163.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4164.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4165.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4166.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4167.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4168.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4169.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4170.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4171.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4172.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4173.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4174.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4175.5,
+                16,
+                -4937.5
+              ],
+              [
+                -4175.5,
+                16,
+                -4938.5
+              ]
+            ],
+            "publicCell": [
+              -4176,
+              16,
+              -4941
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  12,
+                  2,
+                  6
+                ],
+                "asset": "pack5:086",
+                "variant": "ledger-service",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  6,
+                  2,
+                  13
+                ],
+                "asset": "pack5:086",
+                "variant": "ledger-service",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  11,
+                  2,
+                  8
+                ],
+                "asset": "pack4:035",
+                "numericId": 165,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  21,
+                  2,
+                  8
+                ],
+                "asset": "pack4:035",
+                "numericId": 165,
+                "orientation": 0
+              }
+            ],
+            "sourceOwnedUpper": [],
+            "lanternMoves": [],
+            "lanternSupports": []
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 274,
+              "reached": 20,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 274,
+              "reached": 20,
+              "reason": null
+            }
+          }
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:1417612859:-6:-7",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r2:jeweler:desert:small:04",
+            "sourceVersion": "04e84f315eb4e41725976ea701e5d233334b0f013791aa0007b46060ab503e60",
+            "origin": [
+              -4182,
+              14,
+              -4953
+            ],
+            "turns": 0
+          },
+          "contractSha256": "458cdfb86dedb4b77e1e49e6b01e42dc621da5cca7df53f77404dc926adcb2b1",
+          "placementSha256": "a91f1e327cede48c6a25198162e981d2075bcec252c4c55f66dda3866ac5c61e",
+          "mountedImageSha256": "9994ff3d2a40085c46d381a1ea61c4ab3b9252c985b32e6c8a5c917dcad601d3",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -4166,
+                16,
+                -4951
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -4166,
+              "feet": 12,
+              "z": -4956
+            },
+            "approachRoadEnd": {
+              "x": -4166,
+              "feet": 12,
+              "z": -4956
+            },
+            "course": [
+              {
+                "x": -4166,
+                "feet": 12,
+                "z": -4956
+              },
+              {
+                "x": -4165.9,
+                "feet": 12,
+                "z": -4956
+              },
+              {
+                "x": -4165.9,
+                "feet": 12,
+                "z": -4955
+              },
+              {
+                "x": -4165.9,
+                "feet": 13,
+                "z": -4954
+              },
+              {
+                "x": -4165.9,
+                "feet": 14,
+                "z": -4953
+              },
+              {
+                "x": -4165.9,
+                "feet": 15,
+                "z": -4952
+              },
+              {
+                "x": -4165.9,
+                "feet": 16,
+                "z": -4951
+              },
+              {
+                "x": -4166,
+                "feet": 16,
+                "z": -4950
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 167,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "8e901d8ab5b59ad318516d9617ce0b3350307725accac79443ee23de4dc6fb03"
+        },
+        "shiftPlan": {
+          "job": "saffronlattice:jeweler",
+          "intents": {
+            "travel": [
+              "walk-to-sales-counter",
+              "return-to-stockroom"
+            ],
+            "rest": [
+              "staff-jewelry-counter",
+              "inspect-finished-jewelry"
+            ]
+          },
+          "appearance": "aw:seed-trader",
+          "course": [
+            [
+              -4151.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4152.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4153.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4154.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4155.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4156.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4157.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4158.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4159.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4160.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4161.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4162.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4163.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4164.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4165.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4166.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4167.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4168.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4169.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4170.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4171.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4172.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4173.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4174.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4175.5,
+              16,
+              -4937.5
+            ],
+            [
+              -4175.5,
+              16,
+              -4938.5
+            ]
+          ],
+          "owners": [
+            {
+              "key": "-260,-309",
+              "cell": [
+                -4152,
+                15,
+                -4938
+              ]
+            },
+            {
+              "key": "-261,-309",
+              "cell": [
+                -4161,
+                15,
+                -4938
+              ]
+            }
+          ],
+          "counter": [
+            -4176,
+            16,
+            -4941
+          ],
+          "aside": [
+            [
+              -4175,
+              16,
+              -4941
+            ],
+            [
+              -4174,
+              16,
+              -4941
+            ]
+          ],
+          "point": [
+            -4173.5,
+            16,
+            -4940.5
+          ],
+          "protectedKeys": [
+            "-261,-309"
+          ],
+          "ranked": [
+            [
+              [
+                -4175,
+                16,
+                -4941
+              ],
+              [
+                -4174,
+                16,
+                -4941
+              ]
+            ],
+            [
+              [
+                -4176,
+                16,
+                -4942
+              ],
+              [
+                -4175,
+                16,
+                -4942
+              ]
+            ],
+            [
+              [
+                -4175,
+                16,
+                -4941
+              ],
+              [
+                -4175,
+                16,
+                -4940
+              ]
+            ],
+            [
+              [
+                -4175,
+                16,
+                -4941
+              ],
+              [
+                -4175,
+                16,
+                -4942
+              ]
+            ]
+          ],
+          "rejected": {
+            "unprotected:-260,-309": 4,
+            "blocked": 2
+          }
+        },
+        "ownerReview": {
+          "queueRevision": 1572,
+          "snapshotSha256": "661154797282d32d6aa0e34d3498f6d0e4b6c4d4e670e0d687001921d492efdf",
+          "archiveSha256": "3a97b45f542b69aaf728f60c8f70f22014168ae61e27300faa82e0a0fbbbce1d",
+          "geometrySha256": "0d2f694d2019997677718ad8c22280c59df0dd81698c1e35a7d0e15ab020c7c5",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "pavedStageSha256": "8e901d8ab5b59ad318516d9617ce0b3350307725accac79443ee23de4dc6fb03"
+      }
+    }
+  ],
+  "worldMilliseconds": 5656,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 11769
+}

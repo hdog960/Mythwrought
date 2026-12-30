@@ -1,0 +1,54 @@
+{
+  "authority": false,
+  "installed": false,
+  "leg": "B",
+  "config": {
+    "stage": "D:\\MW-CIV-SaffronLattice-q1572-Pixel-Assist/stage-installed",
+    "runner": "tests/civ-saffron-strict-shop-v7-DOT.mjs",
+    "runnerSha256": "1fc2b5a3526d10f569d38293d5f98841276cc8c38d244b305b3386b14b4c4e56",
+    "manifestSha256": "d2dc2bd05e5b36c4017c34a3a03e303e7a5be063929b85a299d234c948c4c1b3",
+    "rendererProfile": "windows-d3d11",
+    "playwright": "1.64.1",
+    "modules": "D:/Mythwrought-Local-Workforce-DOT/shared-playwright-deps/node_modules",
+    "chromium": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "dispatchPurpose": "fresh-first-site",
+    "catalogPlanRequired": true,
+    "catalogSeedPlan": {
+      "path": "D:/MW-CIV-SaffronLattice-q1572-Pixel-Assist/catalog-seed-plan-A-B.json",
+      "sha256": "9f70e6def830df67b2ffd8c470fbc906c0f59c1ea38ee9ec449b0c2e861a6fab",
+      "nativePath": "D:\\MW-CIV-SaffronLattice-q1572-Pixel-Assist/native-B-q1572/native-report.json",
+      "nativeSha256": "f78393056f1d469217c955a3de3ba05a91b8d58c344a69662c1cb0d59e181522",
+      "target": {
+        "id": "r2:jeweler:desert:small:04",
+        "version": "04e84f315eb4e41725976ea701e5d233334b0f013791aa0007b46060ab503e60",
+        "contractSha256": "458cdfb86dedb4b77e1e49e6b01e42dc621da5cca7df53f77404dc926adcb2b1",
+        "seed": 167826651,
+        "region": [
+          6,
+          3
+        ],
+        "site": "civ:surface-v1:167826651:6:3"
+      }
+    }
+  },
+  "args": [
+    "d2dc2bd05e5b36c4017c34a3a03e303e7a5be063929b85a299d234c948c4c1b3",
+    "D:\\MW-CIV-SaffronLattice-q1572-Pixel-Assist/native-B-q1572/native-report.json.r2-jeweler-desert-small-04.general-store.json",
+    "D:\\MW-CIV-SaffronLattice-q1572-Pixel-Assist/native-B-q1572/native-report.json",
+    "D:\\MW-CIV-SaffronLattice-q1572-Pixel-Assist/actual-B-saffron-q1574-v7",
+    "--exterior-plan=D:\\MW-CIV-SaffronLattice-q1572-Pixel-Assist/saffronlattice-input-B-q1572/whole-exterior-plan.json",
+    "--exact-identity=D:\\MW-CIV-SaffronLattice-q1572-Pixel-Assist/identity-B-saffron-q1572.json#6a69d74b88003d680039efdb62a8bbcbf713b74a31825cb0da83838d87fe9c95"
+  ],
+  "fullPath": "D:/MW-CIV-SaffronLattice-q1572-Pixel-Assist/saffronlattice-full-B-q1572.json",
+  "fullSha256": "3ed203222f8e9da5219372cb056f244ba7c148aa23798b62402316931d587583",
+  "identityPath": "D:\\MW-CIV-SaffronLattice-q1572-Pixel-Assist/identity-B-saffron-q1572.json",
+  "identitySha256": "6a69d74b88003d680039efdb62a8bbcbf713b74a31825cb0da83838d87fe9c95",
+  "prePath": "D:\\MW-CIV-SaffronLattice-q1572-Pixel-Assist/installed-preflight-B-saffron-q1572-v7.json",
+  "preSha256": "e3ef3703c3c5257b956eb45920acde844f27add7ebf2e5defe0d0df6eb7a1cf5",
+  "closurePath": "D:\\MW-CIV-SaffronLattice-q1572-Pixel-Assist/installed-closure-B-saffron-v7.json",
+  "closureSha256": "50a16d28f0e03e5f879e0e61f872391483d5a8c0023fee4f8abfd97016b28104",
+  "seedPlanPath": "D:/MW-CIV-SaffronLattice-q1572-Pixel-Assist/catalog-seed-plan-A-B.json",
+  "seedPlanSha256": "9f70e6def830df67b2ffd8c470fbc906c0f59c1ea38ee9ec449b0c2e861a6fab",
+  "guardSha256": "4eee483c492fa7b58a0eed4baa3c0c69b8014f7e67ec235d758f26f76a5dd180",
+  "installedDispatcherSha256": "3220499271b58fc99260b89a2e3832dc436a3656f1907fe390e9bed8d51e015c"
+}
