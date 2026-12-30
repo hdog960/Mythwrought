@@ -1,3 +1,4 @@
+import {exactGreenhousePotion} from './exact-greenhouse-potion-lineage.mjs';
 import {exactBank} from './exact-bank-lineage.mjs';
 import {exactWorkshop} from './exact-workshop-lineage.mjs';
 import {guildFascia} from './guild-fascia-lineage.mjs';
@@ -21,6 +22,7 @@ export function frozenAlphaBuildingDisposition(canonicalId, sourceVersion) {
 
 export function alphaBuildingDisposition(canonicalId, sourceVersion) {
   if(canonicalId==='r1:lighthouse:snow:small:002')return sourceVersion==='42f3fbd3153d4a78d77eae116e132fefa556cad58aeb39d8f19628efc1579567'&&frozenAlphaBuildingDisposition(canonicalId,'5cd1035917a6e45048e77cf681263fe26c72e034cea5b76649221dd01aedbda0')==='alpha'?'alpha':undefined;
+  const gp=exactGreenhousePotion(canonicalId);if(gp)return sourceVersion===gp.next&&frozenAlphaBuildingDisposition(canonicalId,gp.frozen)==='alpha'?'alpha':undefined;
   const bank=exactBank(canonicalId);if(bank)return sourceVersion===bank.next&&frozenAlphaBuildingDisposition(canonicalId,bank.old)==='alpha'?'alpha':undefined;
   const w=exactWorkshop(canonicalId);if(w)return sourceVersion===w.next&&frozenAlphaBuildingDisposition(canonicalId,w.old)==='alpha'?'alpha':undefined;
   const fascia=guildFascia(canonicalId);if(fascia)return sourceVersion===fascia.version&&frozenAlphaBuildingDisposition(canonicalId,fascia.previous)==='alpha'?'alpha':undefined;

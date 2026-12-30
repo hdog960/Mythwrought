@@ -20,8 +20,8 @@ export const originalInventoryInspections = Object.freeze([
   inspection({
     key: "enchanted-forest-vesperroot",
     canonicalId: "r1:greenhouse:enchanted-forest:medium:004",
-    sourceVersion: "127b4ed38a1cea28086dd73d64a9609cf30ea35fe6d02d177249839d91421461",
-    placementContractSha256: "14c3f2d0a80f50983d2b5645dce42bd4d8c4b5ab94f22faaae81582edf58884a",
+    sourceVersion: "6ff0d0eff85c440afc30601f0c7c2ddbb521fd7d7f761bb40772678a96a257d6",
+    placementContractSha256: "b1c2f29edcd04eef8b65ee94abb9be96057abd3cd5937234ca8d6bd448df7ef1",
     building: "Vesperroot Lantern-Braid Conservatory",
     recordKind: "inventory",
     extents: {"x":64,"z":108},
@@ -45,8 +45,8 @@ export const originalInventoryInspections = Object.freeze([
   inspection({
     key: "desert-sunshear",
     canonicalId: "r1:greenhouse:desert:small:004",
-    sourceVersion: "bab1adf0685a91fc6bcbd509b0ad80bc95bf28ea1732d07893c5371f0802f632",
-    placementContractSha256: "36dee459aa7f66e569bfdfb886ac24a796f2e023cc1e7969bc922e96b4dd9bba",
+    sourceVersion: "2bf61d1c7f79e5267ace0a5dbed67a237ced06fb2e11c2dbfb43037d95b50b39",
+    placementContractSha256: "3538b5491f7e9531def6dee927d0d11f2f7dd69c8e0538438efc85b5b8371d3c",
     building: "Sunshear Crescent Reed Conservatory",
     recordKind: "inventory",
     extents: {"x":114,"z":78},
@@ -70,8 +70,8 @@ export const originalInventoryInspections = Object.freeze([
   inspection({
     key: "enchanted-forest-starpetal",
     canonicalId: "r1:greenhouse:enchanted-forest:medium:003",
-    sourceVersion: "eafa15a9329a833c403513b14000599f16960c4dcd05fdf47f4bfbc17027e79a",
-    placementContractSha256: "f4ccead8bc97877975228f69c44d6032c4da35579de2339365281c1d3608dc95",
+    sourceVersion: "5e43a890091033b49937d9ae56145cc64829356e09254904b689178b8e81af6f",
+    placementContractSha256: "67a0820832f28694fab083d3d54b925beff03c29ae62ad24ab97d00861ebae95",
     building: "Starpetal Double-Garden Orchidarium",
     recordKind: "inventory",
     extents: {"x":64,"z":65},
@@ -93,8 +93,8 @@ export const originalInventoryInspections = Object.freeze([
   inspection({
     key: "mountain-slatefern",
     canonicalId: "r1:greenhouse:mountain:small:004",
-    sourceVersion: "35510e711ebf3d324ab58f614e6783d67d3ead0cdbda9d510716ef1faf79f76a",
-    placementContractSha256: "190dbd8b97dafecfcdcd92eebc437c275f8e093f4cfe9152f4c0f269401c2f62",
+    sourceVersion: "4e9574cc10897cd3856b4ad5cd8bd2fa0e92cda1dbc01651dbb29f212bb12d56",
+    placementContractSha256: "49e3aa0111ed7158a8d22380c88a36091907893e188dc0802ba9919ab3669cb1",
     building: "Slatefern Tallglass Switchback Conservatory",
     recordKind: "inventory",
     extents: {"x":45,"z":97},

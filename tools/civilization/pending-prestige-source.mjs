@@ -1,5 +1,7 @@
 import {frost,deriveFrostwake} from './exact-frostwake.mjs';
 import {exactWorkshop} from '../../src/civilization/exact-workshop-lineage.mjs';
+import {exactGreenhousePotion} from '../../src/civilization/exact-greenhouse-potion-lineage.mjs';
+import {deriveGreenhousePotion} from './exact-greenhouse-potion.mjs';
 import {exactBank} from '../../src/civilization/exact-bank-lineage.mjs';
 import {deriveBank} from './exact-bank.mjs';
 import {deriveWorkshop} from './exact-workshop.mjs';
@@ -116,10 +118,11 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     const palecreekRepair=palecreekLineage(canonicalId);
     const envelopeRepair=poolEnvelopeLineage(canonicalId);
     const fascia=guildFascia(canonicalId);if(fascia)check(original.version===fascia.previous&&original.versionBasis!=='compiled-cells-and-source','wrong-guildhall-predecessor');
+    const gp=exactGreenhousePotion(canonicalId);if(gp)check(original.version===gp.frozen&&original.versionBasis!=='compiled-cells-and-source','wrong-greenhouse-potion-frozen-predecessor');
     const bankRepair=exactBank(canonicalId);if(bankRepair)check(original.version===bankRepair.old&&original.versionBasis!=='compiled-cells-and-source','wrong-bank-predecessor');
     const w=exactWorkshop(canonicalId);if(w)check(original.version===w.old&&original.versionBasis!=='compiled-cells-and-source','wrong-workshop-predecessor');
     const beacon=canonicalId===frost.id;if(beacon)check(original.version===frost.old&&original.versionBasis!=='compiled-cells-and-source','wrong-frostwake-source');
-    const sourceVersion=beacon?frost.next:bankRepair?.next??w?.next??fascia?.version??envelopeRepair?.sourceVersion??palecreekRepair?.sourceVersion??shopRepair?.sourceVersion??rimRepair?.sourceVersion??arcaneRepair?.sourceVersion??armorerRepair?.sourceVersion??repaired?.sourceVersion??(mossglen?mossglen.mossglenSuccessor.sourceVersion:bakeryRepair?bakeryRepair.sourceVersion:original.version), subject={canonicalId,sourceVersion};
+    const sourceVersion=beacon?frost.next:gp?.next??bankRepair?.next??w?.next??fascia?.version??envelopeRepair?.sourceVersion??palecreekRepair?.sourceVersion??shopRepair?.sourceVersion??rimRepair?.sourceVersion??arcaneRepair?.sourceVersion??armorerRepair?.sourceVersion??repaired?.sourceVersion??(mossglen?mossglen.mossglenSuccessor.sourceVersion:bakeryRepair?bakeryRepair.sourceVersion:original.version), subject={canonicalId,sourceVersion};
     requireNewAlphaBuilding(subject);
     check(!registered.sourceVersion && !registered.placement && registered.settlements.length===0,'occupied-production-row');
     check(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath)===original.sourceBlob,'changed-producer');
@@ -135,10 +138,11 @@ export async function openPendingPrestigeSources(builder,production,{geometryDir
     }
     if(geometryDirectory&&canonicalId==='r1:stable:enchanted-forest:small:001'){const source=await readPinnedBlueprint(frozen.inherited,original,geometryDirectory);inspected={entry:frozen.inherited.get(canonicalId),fixture:null,blueprint:source.blueprint};}
     inspected??=await frozen.inherited.inspectPlacementSource(canonicalId,original.version);
-    const {entry}=inspected,fixture=(bankRepair||repaired||arcaneRepair||palecreekRepair||envelopeRepair)?null:inspected.fixture;
+    const {entry}=inspected,fixture=(gp||bankRepair||repaired||arcaneRepair||palecreekRepair||envelopeRepair)?null:inspected.fixture;
     const originalBlueprint=inspected.blueprint, predecessorPayload=authenticatePinnedBlueprint(originalBlueprint,original);
-    const blueprint=beacon?deriveFrostwake(original,originalBlueprint):bankRepair?deriveBank(canonicalId,originalBlueprint):w?deriveWorkshop(canonicalId,originalBlueprint):fascia?deriveGuildFascia(original,originalBlueprint):envelopeRepair?derivePoolEnvelope(original,originalBlueprint):palecreekRepair?derivePalecreek(original,originalBlueprint):shopRepair?deriveDesertShop(original,originalBlueprint):rimRepair?deriveArcaneRim(original,originalBlueprint):arcaneRepair?(canonicalId===approvedHighrockRoofSuccessor.canonicalId?deriveApprovedHighrockRoofSuccessor(originalBlueprint):deriveApprovedArcaneRoofSuccessor(originalBlueprint)):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,originalBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(originalBlueprint):mossglen?mossglen.deriveMossglenSuccessor(originalBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(originalBlueprint):originalBlueprint;
-    const transferOriginal=beacon?{...original,version:sourceVersion,placements:blueprint.placements.length}:bankRepair?{...original,version:sourceVersion,placements:blueprint.voxels.length}:w?{...original,version:sourceVersion,placements:original.placements+w.add.length}:fascia?{...original,version:sourceVersion,placements:blueprint.cells.length}:envelopeRepair||palecreekRepair||shopRepair||rimRepair||arcaneRepair||armorerRepair||repaired||mossglen||bakeryRepair?{...original,version:sourceVersion}:original;
+    const blueprintBeforeGP=beacon?deriveFrostwake(original,originalBlueprint):bankRepair?deriveBank(canonicalId,originalBlueprint):w?deriveWorkshop(canonicalId,originalBlueprint):fascia?deriveGuildFascia(original,originalBlueprint):envelopeRepair?derivePoolEnvelope(original,originalBlueprint):palecreekRepair?derivePalecreek(original,originalBlueprint):shopRepair?deriveDesertShop(original,originalBlueprint):rimRepair?deriveArcaneRim(original,originalBlueprint):arcaneRepair?(canonicalId===approvedHighrockRoofSuccessor.canonicalId?deriveApprovedHighrockRoofSuccessor(originalBlueprint):deriveApprovedArcaneRoofSuccessor(originalBlueprint)):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,originalBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(originalBlueprint):mossglen?mossglen.deriveMossglenSuccessor(originalBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(originalBlueprint):originalBlueprint;
+    const blueprint=gp?deriveGreenhousePotion(canonicalId,blueprintBeforeGP):blueprintBeforeGP;
+    const transferOriginal=gp?{...original,version:sourceVersion,placements:gp.placements}:beacon?{...original,version:sourceVersion,placements:blueprint.placements.length}:bankRepair?{...original,version:sourceVersion,placements:blueprint.voxels.length}:w?{...original,version:sourceVersion,placements:original.placements+w.add.length}:fascia?{...original,version:sourceVersion,placements:blueprint.cells.length}:envelopeRepair||palecreekRepair||shopRepair||rimRepair||arcaneRepair||armorerRepair||repaired||mossglen||bakeryRepair?{...original,version:sourceVersion}:original;
     const payloadSha256=authenticatePinnedBlueprint(blueprint,transferOriginal);check(original.versionBasis==='compiled-cells-and-source'||payloadSha256===sourceVersion,'requires-separate-payload-version');
     const readTransfer=()=>({original:structuredClone(transferOriginal),payload:Buffer.from(JSON.stringify(blueprint)),payloadSha256});
     const {category,biome,size}=entry;

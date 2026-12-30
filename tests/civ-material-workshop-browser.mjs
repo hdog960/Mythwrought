@@ -27,12 +27,14 @@ import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './helpers/civ-ordinary-service-ledger.mjs';
 import { installPrestigeShell } from './helpers/civ-prestige-install.mjs';
 import { readDocumentHistory, retireSavedTab } from './helpers/civ-prestige-cold-custody-observed.mjs';
+import { rememberMaterialInteriorPreflight,reuseMaterialInteriorPreflight } from './helpers/civ-material-interior-preflight-cache.mjs';
+import { rankMountedMaterialInteriorSeats } from '../tools/civilization/material-interior-residency-rank.mjs';
 import { deriveMaterialInteriorScope,deriveMaterialInteriorRayProof,captureStrictMaterialInterior } from './helpers/civ-material-strict-interior-visual.mjs';
 import { visualFrameHandoff } from './helpers/civ-prestige-visual-handoff.mjs';
 import { assertPrestigeQualificationLaunch,recoverScopedSettlementFixture,armPrestigeQualification,verifyPrestigeQualification } from './helpers/civ-reviewed-offline-stage.mjs';
 
 import { shopExteriorArguments, validateShopWarmExteriorSeats } from '../tools/civilization/shop-warm-exterior-plan.mjs';
-import { MATERIAL_EXTERIOR_VIEWPORT, materialExteriorIdentity, validateMaterialWarmExteriorPlan, captureMaterialWarmExterior } from '../tools/civilization/material-workshop-warm-exterior-plan.mjs';
+import { MATERIAL_EXTERIOR_VIEWPORT, MATERIAL_EXTERIOR_CANVAS, materialExteriorIdentity, validateMaterialWarmExteriorPlan, captureMaterialWarmExterior } from '../tools/civilization/material-workshop-warm-exterior-plan.mjs';
 const [manifestSha256, nativePath, pairPath, directory, ...options] = process.argv.slice(2);
 const {preflight,exteriorPlanPath}=shopExteriorArguments(options);
 assert.ok(/^[a-f0-9]{64}$/.test(manifestSha256) && directory,
@@ -109,13 +111,27 @@ const plan = await inspectSavedVillageStage(paving, world => {
       break;
     }
   }
-  return { route, station, publicCell, walk, views: views.sort((a, b) => Number(b.clear) - Number(a.clear)), viewTarget };
+  const strictWarm=exteriorPlanPath?rankMountedMaterialInteriorSeats(world,interiorScope,{publicCell,station,route,extents:row.extents,aspect:MATERIAL_EXTERIOR_CANVAS.aspect}):null;
+  if(strictWarm)assert(strictWarm.ready.length,'No exact normal interior seat accepted before installed gameplay');
+  return { route, station, publicCell, walk, views: views.sort((a, b) => Number(b.clear) - Number(a.clear)), viewTarget,strictWarm:strictWarm?.results.find(x=>x.proof)?.proof??null };
 }, { allowCompactPack1: true, resolveManual14Source: source => resolveOriginalManual14Construction(catalog, source) });
 const exteriorInput={scope,plot,blueprint,manifestSha256,pairSha256,nativeReportSha256:nativeSha256};
 const exteriorIdentity=materialExteriorIdentity(exteriorInput);
 const fullExterior=exteriorPlanPath?validateMaterialWarmExteriorPlan(JSON.parse(await readFile(exteriorPlanPath)),exteriorInput,{fresh:true}):null;
 if(fullExterior)await inspectSavedVillageStage(paving,world=>validateShopWarmExteriorSeats(world,fullExterior),{allowCompactPack1:true,resolveManual14Source:source=>resolveOriginalManual14Construction(catalog,source)});
 const { station, publicCell } = plan;
+const interiorIdentity={manifestSha256,pairSha256,nativeSha256},warmTarget=[station[0],station[1]+1.3,station[2]];
+let warmPreflight=plan.strictWarm?rememberMaterialInteriorPreflight(interiorScope,interiorIdentity,plan.strictWarm):null;
+async function materialTiming(label){const sample=await page.evaluate(({job,site})=>{const t=window.__mythwroughtTest,w=t.ordinaryVillageWorkday(job,site),s=t.ordinaryVillageAcceptance(site);return{browserMs:performance.now(),cycle:w?.completedCycles??null,intent:w?.intent??null,tradeAvailable:s?.tradeAvailable??null};},{job:occupation,site:scope.site});(report.materialTiming??=[]).push({label,hostMs:performance.now()-began,...sample});}
+async function drawingAspect(){const d=await page.locator('#scene').evaluate(c=>({width:c.width,height:c.height}));assert(Number.isSafeInteger(d.width)&&Number.isSafeInteger(d.height)&&d.width>0&&d.height>0);return d.width/d.height;}
+async function prepareWarmInteriorBeforeServing(){
+ const aspect=await drawingAspect();
+ if(reuseMaterialInteriorPreflight(warmPreflight,interiorScope,interiorIdentity,{target:warmTarget,aspect}))return;
+ await materialTiming('warm-preflight-before-serving-start');
+ const result=await inspectSavedVillageStage(paving,world=>rankMountedMaterialInteriorSeats(world,interiorScope,{publicCell,station,route:plan.route,extents:row.extents,aspect}),{allowCompactPack1:true,resolveManual14Source:source=>resolveOriginalManual14Construction(catalog,source)});
+ assert(result.ready.length,'No exact normal interior seat at actual drawing aspect');warmPreflight=rememberMaterialInteriorPreflight(interiorScope,interiorIdentity,result.results.find(x=>x.proof).proof);
+ await materialTiming('warm-preflight-before-serving-end');
+}
 const frontage = originalModuleStaticPlacements(blueprint, sourceVersion)
   .filter(r => r.at[2] >= Math.floor(row.extents.z * 2 / 3)).map(r => ({ at: at(r.at) }));
 const fixturePoints = row.fixtures.map(f => ({ ...f, point: at(f.at) }));
@@ -262,18 +278,20 @@ async function serving(cycles) {
   assert.equal(observed.p.seed, scope.seed);
   return observed;
 }
-async function workerPicture(file,target=[station[0],station[1]+1.3,station[2]]) {
-  // Use the actual unchanged stock economy drawing aspect. The original public
-  // customer cell and original actor aim remain, not a synthetic camera seat.
-  const drawing=await page.locator('#scene').evaluate(c=>({width:c.width,height:c.height}));
-  assert(Number.isSafeInteger(drawing.width)&&Number.isSafeInteger(drawing.height)&&drawing.width>0&&drawing.height>0);
-  const seat=publicCell,aspect=drawing.width/drawing.height;
-  const rayProof=await inspectSavedVillageStage(paving,world=>deriveMaterialInteriorRayProof(world,interiorScope,{seat,target,aspect}),{allowCompactPack1:true,resolveManual14Source:source=>resolveOriginalManual14Construction(catalog,source)});
+async function workerPicture(file,target=warmTarget) {
+  const aspect=await drawingAspect(),warm=file==='worker.png';
+  await materialTiming(file+':capture-start');
+  let rayProof;
+  if(warm){rayProof=reuseMaterialInteriorPreflight(warmPreflight,interiorScope,interiorIdentity,{target,aspect});assert(rayProof,'Warm source/seat/aspect preflight changed after serving; do not reopen during service');}
+  else {rayProof=await inspectSavedVillageStage(paving,world=>deriveMaterialInteriorRayProof(world,interiorScope,{seat:publicCell,target,aspect}),{allowCompactPack1:true,resolveManual14Source:source=>resolveOriginalManual14Construction(catalog,source)});}
+  const seat=rayProof.seat;if(warm)await stand(seat);
   const proof=await captureStrictMaterialInterior(page,{scope:interiorScope,rayProof,target,seat,output:out(file),deadlineMs:30000});
   const witnessFile=file.replace(/\.png$/,'-strict-interior.json'),raw=JSON.stringify({rayProof,capture:proof},null,2)+'\n';
   await writeFile(out(witnessFile),raw,{flag:'wx'});
   report.strictInterior??={};report.strictInterior[file]={witnessFile,witnessSha256:sha(raw),imageSha256:proof.imageSha256,ready:proof.ready,rootDirectReviewPending:true};
   assert(proof.ready,proof.holdReason??'Strict original counter visual held');
+  await materialTiming(file+':capture-end');
+  if(warm){await stand(publicCell);await materialTiming('warm-counter-returned');}
   return proof.imageSha256;
 }
 // The saved shift is at the counter. When the customer returns, a worker
@@ -303,12 +321,16 @@ async function restoredWork(cycles) {
 const dialog = () => page.locator('dialog.stock-commerce-dialog[open]');
 async function trade(side, units) {
   const offer = dialog().locator('article').filter({ hasText: side + ' ' + item.name });
+  await materialTiming(side+':quote-start');
   await offer.getByRole('button', { name: 'Review offer', exact: true }).tap();
   await dialog().getByText(units + ' coins — confirm to trade.', { exact: true }).waitFor();
   const quote = await dialog().innerText();
+  await materialTiming(side+':quote-ready');
   if (side === 'buy') report.quoteSha256 = await picture('quote.png');
+  await materialTiming(side+':confirm-start');
   await dialog().getByRole('button', { name: 'Confirm trade', exact: true }).tap();
   await dialog().getByText('Trade confirmed.', { exact: true }).waitFor();
+  await materialTiming(side+':confirm-ready');
   const raw = await ledger(), actual = outcomes(raw, 'action').at(-1);
   assert.deepEqual([actual.kind, actual.merchantId, actual.itemId, actual.side, actual.quantity, actual.totalUnits],
     ['adventure-trade', canonicalId, item.id, side, 1, units]);
@@ -316,6 +338,7 @@ async function trade(side, units) {
   const worker = await page.evaluate(([job, site]) => window.__mythwroughtTest.ordinaryVillageWorkday(job, site), [occupation, scope.site]);
   assert.ok(worker.id === workerId && worker.actor.grounded && worker.intent === row.intents.rest[0]);
   report.trades.push({ side, units, quote, actual, worker, merchantAccount, stock: inventory.stock });
+  await materialTiming(side+':receipt-verified');
 }
 function checkLedger(raw) {
   const restock = outcomes(raw, 'restock'), paid = outcomes(raw, 'action');
@@ -368,10 +391,15 @@ try {
   report.walkedIn = walk.completed.length;
   await note('Customer walked the last steps to the service cell');
   await aim([station[0], station[1] + 1.3, station[2]]);
+  await prepareWarmInteriorBeforeServing();
+  await materialTiming('warm-serving-wait-start');
   report.warm = { serving: await serving(1), startedMs: custody.data.launches[0].startedMs };
+  await materialTiming('warm-serving-observed');
   report.workerSha256 = await workerPicture('worker.png');
   await note('The registered worker completed a material workday and staffed the counter');
+  await materialTiming('trade-tap-start');
   await page.getByRole('button', { name: 'Trade', exact: true }).tap();
+  await materialTiming('trade-tap-end');
   await dialog().waitFor();
   assert.equal(await dialog().getAttribute('aria-label'), 'Trade at ' + row.building);
   await trade('buy', 120);
