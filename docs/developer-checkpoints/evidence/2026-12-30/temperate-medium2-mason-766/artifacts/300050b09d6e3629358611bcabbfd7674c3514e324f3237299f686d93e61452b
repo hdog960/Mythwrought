@@ -1,0 +1,8852 @@
+{
+  "authority": false,
+  "actualFrame": false,
+  "scope": {
+    "site": "civ:surface-v1:9337112:2:-1",
+    "seed": 9337112,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:stonemason:temperate:medium:2",
+    "sourceVersion": "95cf7f7ab2e8d8c0d116deb5cb4471397268a3e9a6b43f2b0f14317e248a8b62",
+    "origin": [
+      1895,
+      9,
+      -390
+    ],
+    "turns": 0
+  },
+  "head": "4a2db2cc13a1641d7d46e891412314e9210199ab",
+  "revision": 1658,
+  "pins": [
+    "34dec9474e7518c84cddc72514d3397777646b9859b12d47718e03c686a778ae",
+    "5ddbbdb5b1ff3362602b98c6d85c8a618ce2ce8984bea98fd45632e43a7f19ec",
+    "6231e5a93dc103805a1d4b100e4eb9d2fbb8d2909d338efe5881badeae1ffcf9",
+    "22c25147d69d005608caefc2609a0f712937439b413a605cb491b462117295ab",
+    "6224dd34c03d7f1e1f347edfd5e3705479df89ed1ccbde45dd406f28e2002ec8"
+  ],
+  "actualPairSha256": "6d1dfbdc672a51e89bb1528f09a93ea1bcf93d111074b061d77109c6158b795b",
+  "sourceManifest": "e5b0ec867e08cdf6b8f3122832bc8d83898186f64783ed0fc4e6ce4f390c164e",
+  "currentRuntimeRebindRequiresSeparateSeal": true,
+  "sourceFullSha256": "bc7bcf539a559b5131cd96c476d7edfac95f4203db437952afdb0fda987ac481",
+  "staticRefusalProofSha256": "2374ecedcbed2946a139318f83f07e3e78acb58d10d2d0d508216bea0788a8c0",
+  "currentOwnerReview": {
+    "schema": "mythwrought.receiver-current-footprint-discriminator.v1",
+    "authority": false,
+    "mode": "retained-first-site",
+    "currentSiteClear": true,
+    "historicalRolePreserved": false,
+    "newEligibility": false,
+    "readyForExistingTypedSecondSiteGate": false,
+    "needsReplacement": false,
+    "historicalConflictOnly": false,
+    "reason": "geometry-clear",
+    "foreignColumns": [],
+    "unresolvedColumns": [],
+    "review": {
+      "queueRevision": 1658,
+      "snapshotSha256": "6231e5a93dc103805a1d4b100e4eb9d2fbb8d2909d338efe5881badeae1ffcf9",
+      "archiveSha256": "22c25147d69d005608caefc2609a0f712937439b413a605cb491b462117295ab",
+      "geometrySha256": "9b1c07c17e1817ec468eaea82dd44eb765a95859b88014f00be9c119e3c97f7d",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "exactSelfExcluded": true,
+    "coverageComplete": true,
+    "uncoveredOwnColumns": [],
+    "scopeSha256": "479e601ab9d3fd0391832d741026c121da5183c419c263e79fb14c91183210f6",
+    "source": "r3a:stonemason:temperate:medium:2",
+    "version": "95cf7f7ab2e8d8c0d116deb5cb4471397268a3e9a6b43f2b0f14317e248a8b62"
+  },
+  "views": {
+    "oldFront": {
+      "seat": [
+        1914,
+        10,
+        -348
+      ],
+      "target": [
+        1912.5,
+        13.5,
+        -351.5
+      ],
+      "visible": [
+        "118,-23",
+        "119,-22",
+        "119,-23",
+        "120,-22",
+        "120,-23",
+        "sky:118,-23,0",
+        "sky:119,-22,0",
+        "sky:119,-23,0",
+        "sky:120,-23,0"
+      ],
+      "ineligible": []
+    },
+    "exactUnion": {
+      "seat": [
+        1914,
+        10,
+        -348
+      ],
+      "target": [
+        1912.5,
+        13.5,
+        -351.5
+      ],
+      "visible": [
+        "118,-23",
+        "119,-22",
+        "119,-23",
+        "119,-24",
+        "120,-22",
+        "120,-23",
+        "sky:118,-23,0",
+        "sky:119,-22,0",
+        "sky:119,-23,0",
+        "sky:119,-24,0",
+        "sky:120,-23,0"
+      ],
+      "ineligible": []
+    },
+    "fullSource": {
+      "seat": [
+        1914,
+        10,
+        -348
+      ],
+      "target": [
+        1912.5,
+        13.5,
+        -351.5
+      ],
+      "visible": [
+        "118,-23",
+        "118,-24",
+        "119,-22",
+        "119,-23",
+        "119,-24",
+        "119,-25",
+        "120,-22",
+        "120,-23",
+        "120,-24",
+        "120,-25",
+        "sky:118,-23,0",
+        "sky:118,-24,0",
+        "sky:119,-22,0",
+        "sky:119,-23,0",
+        "sky:119,-24,0",
+        "sky:119,-25,0",
+        "sky:120,-23,0",
+        "sky:120,-24,0",
+        "sky:120,-25,0"
+      ],
+      "ineligible": [
+        "119,-25",
+        "120,-25",
+        "sky:119,-25,0",
+        "sky:120,-25,0"
+      ]
+    }
+  },
+  "raw": [
+    {
+      "at": [
+        1904,
+        14,
+        -352
+      ],
+      "pixel": [
+        11,
+        238
+      ],
+      "source": true,
+      "distance": 11.681335540082735,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1904,
+        14,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1904,
+          14,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1904,
+            14,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1905,
+        13,
+        -352
+      ],
+      "pixel": [
+        11,
+        275
+      ],
+      "source": true,
+      "distance": 10.610070687794686,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1905,
+        13,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1905,
+          13,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1905,
+            13,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1905,
+        12,
+        -352
+      ],
+      "pixel": [
+        11,
+        307
+      ],
+      "source": true,
+      "distance": 10.52110260381487,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1905,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1905,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1905,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1906,
+        11,
+        -352
+      ],
+      "pixel": [
+        11,
+        344
+      ],
+      "source": true,
+      "distance": 9.633981523752265,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1906,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1906,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1906,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1906,
+        11,
+        -352
+      ],
+      "pixel": [
+        11,
+        385
+      ],
+      "source": true,
+      "distance": 9.633981523752265,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1906,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1906,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1906,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1907,
+        10,
+        -352
+      ],
+      "pixel": [
+        11,
+        431
+      ],
+      "source": true,
+      "distance": 8.884458340270385,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1907,
+        10,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1907,
+          10,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "floor"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1907,
+            10,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1905,
+        14,
+        -352
+      ],
+      "pixel": [
+        35,
+        238
+      ],
+      "source": true,
+      "distance": 10.791366919904076,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1905,
+        14,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1905,
+          14,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1905,
+            14,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1906,
+        13,
+        -352
+      ],
+      "pixel": [
+        35,
+        275
+      ],
+      "source": true,
+      "distance": 9.72489588633215,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1906,
+        13,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1906,
+          13,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1906,
+            13,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1906,
+        12,
+        -352
+      ],
+      "pixel": [
+        35,
+        307
+      ],
+      "source": true,
+      "distance": 9.627751554750466,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1906,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1906,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1906,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1907,
+        11,
+        -352
+      ],
+      "pixel": [
+        35,
+        344
+      ],
+      "source": true,
+      "distance": 8.764336826023975,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1907,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1907,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1907,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1907,
+        11,
+        -352
+      ],
+      "pixel": [
+        35,
+        385
+      ],
+      "source": true,
+      "distance": 8.764336826023975,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1907,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1907,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1907,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1907,
+        10,
+        -352
+      ],
+      "pixel": [
+        35,
+        431
+      ],
+      "source": true,
+      "distance": 8.884458340270385,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1907,
+        10,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1907,
+          10,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "floor"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1907,
+            10,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1906,
+        14,
+        -352
+      ],
+      "pixel": [
+        59,
+        238
+      ],
+      "source": true,
+      "distance": 9.922378747054559,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1906,
+        14,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1906,
+          14,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1906,
+            14,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1907,
+        13,
+        -352
+      ],
+      "pixel": [
+        59,
+        275
+      ],
+      "source": true,
+      "distance": 8.864175088523465,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1907,
+        13,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1907,
+          13,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1907,
+            13,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1907,
+        12,
+        -352
+      ],
+      "pixel": [
+        59,
+        307
+      ],
+      "source": true,
+      "distance": 8.757488224371187,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1907,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1907,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1907,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1907,
+        11,
+        -352
+      ],
+      "pixel": [
+        59,
+        344
+      ],
+      "source": true,
+      "distance": 8.764336826023975,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1907,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1907,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1907,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1908,
+        11,
+        -352
+      ],
+      "pixel": [
+        59,
+        385
+      ],
+      "source": true,
+      "distance": 7.925503138602621,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1908,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1908,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1908,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1908,
+        10,
+        -352
+      ],
+      "pixel": [
+        59,
+        431
+      ],
+      "source": true,
+      "distance": 8.058138742910797,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1908,
+        10,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1908,
+          10,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "floor"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1908,
+            10,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1909,
+        13,
+        -352
+      ],
+      "pixel": [
+        131,
+        238
+      ],
+      "source": true,
+      "distance": 7.250765476830705,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1909,
+        13,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1909,
+          13,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1909,
+            13,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1909,
+        13,
+        -352
+      ],
+      "pixel": [
+        131,
+        275
+      ],
+      "source": true,
+      "distance": 7.250765476830705,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1909,
+        13,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1909,
+          13,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1909,
+            13,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1909,
+        12,
+        -352
+      ],
+      "pixel": [
+        131,
+        307
+      ],
+      "source": true,
+      "distance": 7.119943820003077,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1909,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1909,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1909,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1909,
+        11,
+        -352
+      ],
+      "pixel": [
+        131,
+        344
+      ],
+      "source": true,
+      "distance": 7.128365871642673,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1909,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1909,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1909,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1910,
+        11,
+        -352
+      ],
+      "pixel": [
+        131,
+        385
+      ],
+      "source": true,
+      "distance": 6.388552261663045,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1910,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1910,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1910,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1910,
+        10,
+        -352
+      ],
+      "pixel": [
+        131,
+        431
+      ],
+      "source": true,
+      "distance": 6.552373615721253,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1910,
+        10,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1910,
+          10,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "floor"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1910,
+            10,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1911,
+        13,
+        -352
+      ],
+      "pixel": [
+        238,
+        238
+      ],
+      "source": true,
+      "distance": 5.8799319723956,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1911,
+        13,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1911,
+          13,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1911,
+            13,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1911,
+        12,
+        -352
+      ],
+      "pixel": [
+        238,
+        275
+      ],
+      "source": true,
+      "distance": 5.717831756881274,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1911,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1911,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1911,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1911,
+        12,
+        -352
+      ],
+      "pixel": [
+        238,
+        307
+      ],
+      "source": true,
+      "distance": 5.717831756881274,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1911,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1911,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1911,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1911,
+        11,
+        -352
+      ],
+      "pixel": [
+        238,
+        344
+      ],
+      "source": true,
+      "distance": 5.728315633761812,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1911,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1911,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1911,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1911,
+        11,
+        -352
+      ],
+      "pixel": [
+        238,
+        385
+      ],
+      "source": true,
+      "distance": 5.728315633761812,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1911,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1911,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1911,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1911,
+        10,
+        -352
+      ],
+      "pixel": [
+        238,
+        431
+      ],
+      "source": true,
+      "distance": 5.910465294712422,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1911,
+        10,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1911,
+          10,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "floor"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1911,
+            10,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1906,
+        23,
+        -378
+      ],
+      "pixel": [
+        357,
+        238
+      ],
+      "source": true,
+      "distance": 33.66561450501089,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "sky:119,-24,0",
+      "actualStockHit": [
+        1906,
+        23,
+        -378
+      ],
+      "actualStockOwner": "sky:119,-24,0",
+      "authored": {
+        "at": [
+          1906,
+          23,
+          -378
+        ],
+        "asset": "pack2:015",
+        "role": "roof-purlin"
+      },
+      "actualCell": {
+        "id": 61,
+        "manual": null,
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1908,
+        15,
+        -369
+      ],
+      "pixel": [
+        357,
+        307
+      ],
+      "source": true,
+      "distance": 22.722975157316,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-24",
+      "actualStockHit": [
+        1908,
+        15,
+        -369
+      ],
+      "actualStockOwner": "119,-24",
+      "authored": {
+        "at": [
+          1908,
+          15,
+          -369
+        ],
+        "asset": "pack1:002",
+        "role": "workflow-divider"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1908,
+            15,
+            -369
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1908,
+        12,
+        -369
+      ],
+      "pixel": [
+        357,
+        344
+      ],
+      "source": true,
+      "distance": 22.46538670933576,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-24",
+      "actualStockHit": [
+        1908,
+        12,
+        -369
+      ],
+      "actualStockOwner": "119,-24",
+      "authored": {
+        "at": [
+          1908,
+          12,
+          -369
+        ],
+        "asset": "pack1:002",
+        "role": "workflow-divider"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1908,
+            12,
+            -369
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1908,
+        10,
+        -369
+      ],
+      "pixel": [
+        357,
+        385
+      ],
+      "source": true,
+      "distance": 22.515185986351522,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-24",
+      "actualStockHit": [
+        1908,
+        10,
+        -369
+      ],
+      "actualStockOwner": "119,-24",
+      "authored": {
+        "at": [
+          1908,
+          10,
+          -369
+        ],
+        "asset": "pack1:002",
+        "role": "floor"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1908,
+            10,
+            -369
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1912,
+        10,
+        -354
+      ],
+      "pixel": [
+        357,
+        431
+      ],
+      "source": true,
+      "distance": 7.136777984496926,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-23",
+      "actualStockHit": [
+        1912,
+        10,
+        -354
+      ],
+      "actualStockOwner": "119,-23",
+      "authored": {
+        "at": [
+          1912,
+          10,
+          -354
+        ],
+        "asset": "pack1:007",
+        "role": "floor"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1912,
+            10,
+            -354
+          ],
+          "numericId": 15,
+          "asset": "pack1:007",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:007",
+            "sourcePack": 1,
+            "numericId": 15,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                0.5,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                0.5,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                0.5,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1914,
+        12,
+        -352
+      ],
+      "pixel": [
+        464,
+        238
+      ],
+      "source": true,
+      "distance": 4.549021872886522,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1914,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1914,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1914,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1914,
+        12,
+        -352
+      ],
+      "pixel": [
+        464,
+        275
+      ],
+      "source": true,
+      "distance": 4.549021872886522,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1914,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1914,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1914,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1914,
+        12,
+        -352
+      ],
+      "pixel": [
+        464,
+        307
+      ],
+      "source": true,
+      "distance": 4.549021872886522,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1914,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1914,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1914,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1914,
+        11,
+        -352
+      ],
+      "pixel": [
+        464,
+        344
+      ],
+      "source": true,
+      "distance": 4.562192455388089,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1914,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1914,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1914,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1914,
+        11,
+        -352
+      ],
+      "pixel": [
+        464,
+        385
+      ],
+      "source": true,
+      "distance": 4.562192455388089,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1914,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1914,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1914,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1914,
+        11,
+        -352
+      ],
+      "pixel": [
+        464,
+        431
+      ],
+      "source": true,
+      "distance": 4.562192455388089,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1914,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1914,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1914,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        12,
+        -352
+      ],
+      "pixel": [
+        536,
+        238
+      ],
+      "source": true,
+      "distance": 4.549021872886522,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        12,
+        -352
+      ],
+      "pixel": [
+        536,
+        275
+      ],
+      "source": true,
+      "distance": 4.549021872886522,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        12,
+        -352
+      ],
+      "pixel": [
+        536,
+        307
+      ],
+      "source": true,
+      "distance": 4.549021872886522,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        11,
+        -352
+      ],
+      "pixel": [
+        536,
+        344
+      ],
+      "source": true,
+      "distance": 4.562192455388089,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1914,
+        11,
+        -352
+      ],
+      "pixel": [
+        536,
+        385
+      ],
+      "source": true,
+      "distance": 4.562192455388089,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1914,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1914,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1914,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1914,
+        11,
+        -352
+      ],
+      "pixel": [
+        536,
+        431
+      ],
+      "source": true,
+      "distance": 4.562192455388089,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1914,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1914,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1914,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        12,
+        -352
+      ],
+      "pixel": [
+        560,
+        238
+      ],
+      "source": true,
+      "distance": 4.549021872886522,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        12,
+        -352
+      ],
+      "pixel": [
+        560,
+        275
+      ],
+      "source": true,
+      "distance": 4.549021872886522,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        12,
+        -352
+      ],
+      "pixel": [
+        560,
+        307
+      ],
+      "source": true,
+      "distance": 4.549021872886522,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        11,
+        -352
+      ],
+      "pixel": [
+        560,
+        344
+      ],
+      "source": true,
+      "distance": 4.562192455388089,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        11,
+        -352
+      ],
+      "pixel": [
+        560,
+        385
+      ],
+      "source": true,
+      "distance": 4.562192455388089,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        11,
+        -352
+      ],
+      "pixel": [
+        560,
+        431
+      ],
+      "source": true,
+      "distance": 4.562192455388089,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        12,
+        -352
+      ],
+      "pixel": [
+        584,
+        238
+      ],
+      "source": true,
+      "distance": 4.549021872886522,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        12,
+        -352
+      ],
+      "pixel": [
+        584,
+        275
+      ],
+      "source": true,
+      "distance": 4.549021872886522,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        12,
+        -352
+      ],
+      "pixel": [
+        584,
+        307
+      ],
+      "source": true,
+      "distance": 4.549021872886522,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        12,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          12,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        11,
+        -352
+      ],
+      "pixel": [
+        584,
+        344
+      ],
+      "source": true,
+      "distance": 4.562192455388089,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        11,
+        -352
+      ],
+      "pixel": [
+        584,
+        385
+      ],
+      "source": true,
+      "distance": 4.562192455388089,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    },
+    {
+      "at": [
+        1915,
+        11,
+        -352
+      ],
+      "pixel": [
+        584,
+        431
+      ],
+      "source": true,
+      "distance": 4.562192455388089,
+      "sourceDistance": 0,
+      "eligible": true,
+      "owner": "119,-22",
+      "actualStockHit": [
+        1915,
+        11,
+        -352
+      ],
+      "actualStockOwner": "119,-22",
+      "authored": {
+        "at": [
+          1915,
+          11,
+          -352
+        ],
+        "asset": "pack1:002",
+        "role": "wall"
+      },
+      "actualCell": {
+        "id": 0,
+        "manual": {
+          "at": [
+            1915,
+            11,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      }
+    }
+  ],
+  "roofRays": [
+    {
+      "screenPixel": [
+        455,
+        225
+      ],
+      "pixel": [
+        287,
+        192
+      ],
+      "stockHit": null,
+      "exactSourceShape": null,
+      "exactSourceCell": null
+    },
+    {
+      "screenPixel": [
+        461,
+        245
+      ],
+      "pixel": [
+        293,
+        212
+      ],
+      "stockHit": null,
+      "exactSourceShape": null,
+      "exactSourceCell": null
+    },
+    {
+      "screenPixel": [
+        467,
+        262
+      ],
+      "pixel": [
+        299,
+        229
+      ],
+      "stockHit": {
+        "at": [
+          1905,
+          20,
+          -366
+        ],
+        "owner": "sky:119,-23,0",
+        "source": {
+          "at": [
+            1905,
+            20,
+            -366
+          ],
+          "asset": "pack1:010",
+          "role": "bearing-pier"
+        },
+        "id": 0,
+        "manual": {
+          "at": [
+            1905,
+            20,
+            -366
+          ],
+          "numericId": 18,
+          "asset": "pack1:010",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:010",
+            "sourcePack": 1,
+            "numericId": 18,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      },
+      "exactSourceShape": {
+        "t": 21.46689225340677,
+        "at": [
+          1905,
+          20,
+          -366
+        ],
+        "local": [
+          10,
+          11,
+          24
+        ],
+        "asset": "pack1:010",
+        "role": "bearing-pier",
+        "box": [
+          1905.16,
+          20,
+          -365.84,
+          1905.84,
+          20.16,
+          -365.16
+        ],
+        "owner": "sky:119,-23,0"
+      },
+      "exactSourceCell": {
+        "at": [
+          1905,
+          20,
+          -366
+        ],
+        "owner": "sky:119,-23,0",
+        "id": 0,
+        "manual": {
+          "at": [
+            1905,
+            20,
+            -366
+          ],
+          "numericId": 18,
+          "asset": "pack1:010",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:010",
+            "sourcePack": 1,
+            "numericId": 18,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null,
+        "eligible": true
+      }
+    },
+    {
+      "screenPixel": [
+        474,
+        271
+      ],
+      "pixel": [
+        306,
+        238
+      ],
+      "stockHit": {
+        "at": [
+          1903,
+          22,
+          -372
+        ],
+        "owner": "sky:118,-24,0",
+        "source": {
+          "at": [
+            1903,
+            22,
+            -372
+          ],
+          "asset": "pack3:023",
+          "role": "roof"
+        },
+        "id": 0,
+        "manual": null,
+        "pack3": {
+          "at": [
+            1903,
+            22,
+            -372
+          ],
+          "asset": "pack3:023",
+          "id": 109,
+          "yaw": 0
+        }
+      },
+      "exactSourceShape": {
+        "t": 28.099110062254205,
+        "at": [
+          1903,
+          22,
+          -372
+        ],
+        "local": [
+          8,
+          13,
+          18
+        ],
+        "asset": "pack3:023",
+        "role": "roof",
+        "box": [
+          1903,
+          22,
+          -372,
+          1904,
+          22.125,
+          -371
+        ],
+        "owner": "sky:118,-24,0"
+      },
+      "exactSourceCell": {
+        "at": [
+          1903,
+          22,
+          -372
+        ],
+        "owner": "sky:118,-24,0",
+        "id": 0,
+        "manual": null,
+        "pack3": {
+          "at": [
+            1903,
+            22,
+            -372
+          ],
+          "asset": "pack3:023",
+          "id": 109,
+          "yaw": 0
+        },
+        "eligible": true
+      }
+    },
+    {
+      "screenPixel": [
+        483,
+        282
+      ],
+      "pixel": [
+        315,
+        249
+      ],
+      "stockHit": null,
+      "exactSourceShape": null,
+      "exactSourceCell": null
+    },
+    {
+      "screenPixel": [
+        492,
+        294
+      ],
+      "pixel": [
+        324,
+        261
+      ],
+      "stockHit": {
+        "at": [
+          1903,
+          20,
+          -375
+        ],
+        "owner": "sky:118,-24,0",
+        "source": {
+          "at": [
+            1903,
+            20,
+            -375
+          ],
+          "asset": "pack2:015",
+          "role": "roof-purlin"
+        },
+        "id": 61,
+        "manual": null,
+        "pack3": null
+      },
+      "exactSourceShape": {
+        "t": 30.118794222119867,
+        "at": [
+          1903,
+          20,
+          -375
+        ],
+        "local": [
+          8,
+          11,
+          15
+        ],
+        "asset": "pack2:015",
+        "role": "roof-purlin",
+        "box": [
+          1903.86,
+          20.2,
+          -374.8,
+          1904,
+          20.8,
+          -374.2
+        ],
+        "owner": "sky:118,-24,0"
+      },
+      "exactSourceCell": {
+        "at": [
+          1903,
+          20,
+          -375
+        ],
+        "owner": "sky:118,-24,0",
+        "id": 61,
+        "manual": null,
+        "pack3": null,
+        "eligible": true
+      }
+    },
+    {
+      "screenPixel": [
+        498,
+        309
+      ],
+      "pixel": [
+        330,
+        276
+      ],
+      "stockHit": {
+        "at": [
+          1905,
+          18,
+          -372
+        ],
+        "owner": "119,-24",
+        "source": {
+          "at": [
+            1905,
+            18,
+            -372
+          ],
+          "asset": "pack1:010",
+          "role": "bearing-pier"
+        },
+        "id": 0,
+        "manual": {
+          "at": [
+            1905,
+            18,
+            -372
+          ],
+          "numericId": 18,
+          "asset": "pack1:010",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:010",
+            "sourcePack": 1,
+            "numericId": 18,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      },
+      "exactSourceShape": {
+        "t": 26.30861508604173,
+        "at": [
+          1905,
+          18,
+          -372
+        ],
+        "local": [
+          10,
+          9,
+          18
+        ],
+        "asset": "pack1:010",
+        "role": "bearing-pier",
+        "box": [
+          1905.305,
+          18.16,
+          -371.695,
+          1905.695,
+          18.82,
+          -371.305
+        ],
+        "owner": "119,-24"
+      },
+      "exactSourceCell": {
+        "at": [
+          1905,
+          18,
+          -372
+        ],
+        "owner": "119,-24",
+        "id": 0,
+        "manual": {
+          "at": [
+            1905,
+            18,
+            -372
+          ],
+          "numericId": 18,
+          "asset": "pack1:010",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:010",
+            "sourcePack": 1,
+            "numericId": 18,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null,
+        "eligible": true
+      }
+    },
+    {
+      "screenPixel": [
+        508,
+        318
+      ],
+      "pixel": [
+        340,
+        285
+      ],
+      "stockHit": null,
+      "exactSourceShape": null,
+      "exactSourceCell": null
+    },
+    {
+      "screenPixel": [
+        520,
+        314
+      ],
+      "pixel": [
+        352,
+        281
+      ],
+      "stockHit": {
+        "at": [
+          1905,
+          19,
+          -378
+        ],
+        "owner": "119,-24",
+        "source": {
+          "at": [
+            1905,
+            19,
+            -378
+          ],
+          "asset": "pack1:010",
+          "role": "bearing-pier"
+        },
+        "id": 0,
+        "manual": {
+          "at": [
+            1905,
+            19,
+            -378
+          ],
+          "numericId": 18,
+          "asset": "pack1:010",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:010",
+            "sourcePack": 1,
+            "numericId": 18,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      },
+      "exactSourceShape": {
+        "t": 32.04080943184229,
+        "at": [
+          1905,
+          19,
+          -378
+        ],
+        "local": [
+          10,
+          10,
+          12
+        ],
+        "asset": "pack1:010",
+        "role": "bearing-pier",
+        "box": [
+          1905.305,
+          19.16,
+          -377.695,
+          1905.695,
+          19.82,
+          -377.305
+        ],
+        "owner": "119,-24"
+      },
+      "exactSourceCell": {
+        "at": [
+          1905,
+          19,
+          -378
+        ],
+        "owner": "119,-24",
+        "id": 0,
+        "manual": {
+          "at": [
+            1905,
+            19,
+            -378
+          ],
+          "numericId": 18,
+          "asset": "pack1:010",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:010",
+            "sourcePack": 1,
+            "numericId": 18,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null,
+        "eligible": true
+      }
+    },
+    {
+      "screenPixel": [
+        533,
+        307
+      ],
+      "pixel": [
+        365,
+        274
+      ],
+      "stockHit": {
+        "at": [
+          1905,
+          21,
+          -384
+        ],
+        "owner": "sky:119,-24,0",
+        "source": {
+          "at": [
+            1905,
+            21,
+            -384
+          ],
+          "asset": "pack1:010",
+          "role": "bearing-pier"
+        },
+        "id": 0,
+        "manual": {
+          "at": [
+            1905,
+            21,
+            -384
+          ],
+          "numericId": 18,
+          "asset": "pack1:010",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:010",
+            "sourcePack": 1,
+            "numericId": 18,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      },
+      "exactSourceShape": {
+        "t": 38.23557145894522,
+        "at": [
+          1905,
+          21,
+          -384
+        ],
+        "local": [
+          10,
+          12,
+          6
+        ],
+        "asset": "pack1:010",
+        "role": "bearing-pier",
+        "box": [
+          1905.305,
+          21.16,
+          -383.695,
+          1905.695,
+          21.82,
+          -383.305
+        ],
+        "owner": "sky:119,-24,0"
+      },
+      "exactSourceCell": {
+        "at": [
+          1905,
+          21,
+          -384
+        ],
+        "owner": "sky:119,-24,0",
+        "id": 0,
+        "manual": {
+          "at": [
+            1905,
+            21,
+            -384
+          ],
+          "numericId": 18,
+          "asset": "pack1:010",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:010",
+            "sourcePack": 1,
+            "numericId": 18,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0.16,
+                0,
+                0.16,
+                0.84,
+                0.16,
+                0.84
+              ],
+              [
+                0.305,
+                0.16,
+                0.305,
+                0.695,
+                0.82,
+                0.695
+              ],
+              [
+                0.225,
+                0.82,
+                0.225,
+                0.775,
+                1,
+                0.775
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null,
+        "eligible": true
+      }
+    },
+    {
+      "screenPixel": [
+        543,
+        291
+      ],
+      "pixel": [
+        375,
+        258
+      ],
+      "stockHit": {
+        "at": [
+          1906,
+          23,
+          -384
+        ],
+        "owner": "sky:119,-24,0",
+        "source": {
+          "at": [
+            1906,
+            23,
+            -384
+          ],
+          "asset": "pack2:015",
+          "role": "roof-purlin"
+        },
+        "id": 61,
+        "manual": null,
+        "pack3": null
+      },
+      "exactSourceShape": {
+        "t": 38.550129783723065,
+        "at": [
+          1906,
+          23,
+          -384
+        ],
+        "local": [
+          11,
+          14,
+          6
+        ],
+        "asset": "pack2:015",
+        "role": "roof-purlin",
+        "box": [
+          1906,
+          23.26,
+          -383.74,
+          1907,
+          23.74,
+          -383.26
+        ],
+        "owner": "sky:119,-24,0"
+      },
+      "exactSourceCell": {
+        "at": [
+          1906,
+          23,
+          -384
+        ],
+        "owner": "sky:119,-24,0",
+        "id": 61,
+        "manual": null,
+        "pack3": null,
+        "eligible": true
+      }
+    },
+    {
+      "screenPixel": [
+        548,
+        268
+      ],
+      "pixel": [
+        380,
+        235
+      ],
+      "stockHit": {
+        "at": [
+          1908,
+          25,
+          -381
+        ],
+        "owner": "sky:119,-24,0",
+        "source": {
+          "at": [
+            1908,
+            25,
+            -381
+          ],
+          "asset": "pack3:023",
+          "role": "roof"
+        },
+        "id": 0,
+        "manual": null,
+        "pack3": {
+          "at": [
+            1908,
+            25,
+            -381
+          ],
+          "asset": "pack3:023",
+          "id": 109,
+          "yaw": 0
+        }
+      },
+      "exactSourceShape": {
+        "t": 36.50909634232962,
+        "at": [
+          1908,
+          25,
+          -381
+        ],
+        "local": [
+          13,
+          16,
+          9
+        ],
+        "asset": "pack3:023",
+        "role": "roof",
+        "box": [
+          1908,
+          25,
+          -381,
+          1909,
+          25.125,
+          -380
+        ],
+        "owner": "sky:119,-24,0"
+      },
+      "exactSourceCell": {
+        "at": [
+          1908,
+          25,
+          -381
+        ],
+        "owner": "sky:119,-24,0",
+        "id": 0,
+        "manual": null,
+        "pack3": {
+          "at": [
+            1908,
+            25,
+            -381
+          ],
+          "asset": "pack3:023",
+          "id": 109,
+          "yaw": 0
+        },
+        "eligible": true
+      }
+    },
+    {
+      "screenPixel": [
+        537,
+        241
+      ],
+      "pixel": [
+        369,
+        208
+      ],
+      "stockHit": {
+        "at": [
+          1908,
+          25,
+          -374
+        ],
+        "owner": "sky:119,-24,0",
+        "source": {
+          "at": [
+            1908,
+            25,
+            -374
+          ],
+          "asset": "pack3:023",
+          "role": "roof"
+        },
+        "id": 0,
+        "manual": null,
+        "pack3": {
+          "at": [
+            1908,
+            25,
+            -374
+          ],
+          "asset": "pack3:023",
+          "id": 109,
+          "yaw": 0
+        }
+      },
+      "exactSourceShape": {
+        "t": 30.087756374902156,
+        "at": [
+          1908,
+          25,
+          -374
+        ],
+        "local": [
+          13,
+          16,
+          16
+        ],
+        "asset": "pack3:023",
+        "role": "roof",
+        "box": [
+          1908,
+          25,
+          -374,
+          1909,
+          25.125,
+          -373
+        ],
+        "owner": "sky:119,-24,0"
+      },
+      "exactSourceCell": {
+        "at": [
+          1908,
+          25,
+          -374
+        ],
+        "owner": "sky:119,-24,0",
+        "id": 0,
+        "manual": null,
+        "pack3": {
+          "at": [
+            1908,
+            25,
+            -374
+          ],
+          "asset": "pack3:023",
+          "id": 109,
+          "yaw": 0
+        },
+        "eligible": true
+      }
+    },
+    {
+      "screenPixel": [
+        530,
+        217
+      ],
+      "pixel": [
+        362,
+        184
+      ],
+      "stockHit": {
+        "at": [
+          1909,
+          24,
+          -369
+        ],
+        "owner": "sky:119,-24,0",
+        "source": {
+          "at": [
+            1909,
+            24,
+            -369
+          ],
+          "asset": "pack2:015",
+          "role": "roof-purlin"
+        },
+        "id": 61,
+        "manual": null,
+        "pack3": null
+      },
+      "exactSourceShape": {
+        "t": 24.843069608922985,
+        "at": [
+          1909,
+          24,
+          -369
+        ],
+        "local": [
+          14,
+          15,
+          21
+        ],
+        "asset": "pack2:015",
+        "role": "roof-purlin",
+        "box": [
+          1909,
+          24.26,
+          -368.74,
+          1910,
+          24.74,
+          -368.26
+        ],
+        "owner": "sky:119,-24,0"
+      },
+      "exactSourceCell": {
+        "at": [
+          1909,
+          24,
+          -369
+        ],
+        "owner": "sky:119,-24,0",
+        "id": 61,
+        "manual": null,
+        "pack3": null,
+        "eligible": true
+      }
+    },
+    {
+      "screenPixel": [
+        514,
+        195
+      ],
+      "pixel": [
+        346,
+        162
+      ],
+      "stockHit": null,
+      "exactSourceShape": null,
+      "exactSourceCell": null
+    },
+    {
+      "screenPixel": [
+        499,
+        207
+      ],
+      "pixel": [
+        331,
+        174
+      ],
+      "stockHit": {
+        "at": [
+          1907,
+          24,
+          -366
+        ],
+        "owner": "sky:119,-23,0",
+        "source": {
+          "at": [
+            1907,
+            24,
+            -366
+          ],
+          "asset": "pack2:013",
+          "role": "roof-purlin"
+        },
+        "id": 59,
+        "manual": null,
+        "pack3": null
+      },
+      "exactSourceShape": {
+        "t": 23.322929206046044,
+        "at": [
+          1907,
+          24,
+          -366
+        ],
+        "local": [
+          12,
+          15,
+          24
+        ],
+        "asset": "pack2:013",
+        "role": "roof-purlin",
+        "box": [
+          1907,
+          24,
+          -366,
+          1908,
+          25,
+          -365
+        ],
+        "owner": "sky:119,-23,0"
+      },
+      "exactSourceCell": {
+        "at": [
+          1907,
+          24,
+          -366
+        ],
+        "owner": "sky:119,-23,0",
+        "id": 59,
+        "manual": null,
+        "pack3": null,
+        "eligible": true
+      }
+    },
+    {
+      "screenPixel": [
+        489,
+        220
+      ],
+      "pixel": [
+        321,
+        187
+      ],
+      "stockHit": {
+        "at": [
+          1906,
+          24,
+          -368
+        ],
+        "owner": "sky:119,-23,0",
+        "source": {
+          "at": [
+            1906,
+            24,
+            -368
+          ],
+          "asset": "pack3:023",
+          "role": "roof"
+        },
+        "id": 0,
+        "manual": null,
+        "pack3": {
+          "at": [
+            1906,
+            24,
+            -368
+          ],
+          "asset": "pack3:023",
+          "id": 109,
+          "yaw": 0
+        }
+      },
+      "exactSourceShape": {
+        "t": 24.542369919673142,
+        "at": [
+          1906,
+          24,
+          -368
+        ],
+        "local": [
+          11,
+          15,
+          22
+        ],
+        "asset": "pack3:023",
+        "role": "roof",
+        "box": [
+          1906.515625,
+          24.125,
+          -367.484375,
+          1906.734375,
+          24.25,
+          -367.015625
+        ],
+        "owner": "sky:119,-23,0"
+      },
+      "exactSourceCell": {
+        "at": [
+          1906,
+          24,
+          -368
+        ],
+        "owner": "sky:119,-23,0",
+        "id": 0,
+        "manual": null,
+        "pack3": {
+          "at": [
+            1906,
+            24,
+            -368
+          ],
+          "asset": "pack3:023",
+          "id": 109,
+          "yaw": 0
+        },
+        "eligible": true
+      }
+    },
+    {
+      "screenPixel": [
+        471,
+        255
+      ],
+      "pixel": [
+        303,
+        222
+      ],
+      "stockHit": null,
+      "exactSourceShape": null,
+      "exactSourceCell": null
+    },
+    {
+      "screenPixel": [
+        457,
+        235
+      ],
+      "pixel": [
+        289,
+        202
+      ],
+      "stockHit": null,
+      "exactSourceShape": null,
+      "exactSourceCell": null
+    },
+    {
+      "screenPixel": [
+        452,
+        210
+      ],
+      "pixel": [
+        284,
+        177
+      ],
+      "stockHit": {
+        "at": [
+          1911,
+          14,
+          -352
+        ],
+        "owner": "119,-22",
+        "source": {
+          "at": [
+            1911,
+            14,
+            -352
+          ],
+          "asset": "pack1:002",
+          "role": "wall"
+        },
+        "id": 0,
+        "manual": {
+          "at": [
+            1911,
+            14,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      },
+      "exactSourceShape": {
+        "t": 6.049358757521135,
+        "at": [
+          1911,
+          14,
+          -352
+        ],
+        "local": [
+          16,
+          5,
+          38
+        ],
+        "asset": "pack1:002",
+        "role": "wall",
+        "box": [
+          1911,
+          14,
+          -352,
+          1912,
+          15,
+          -351
+        ],
+        "owner": "119,-22"
+      },
+      "exactSourceCell": {
+        "at": [
+          1911,
+          14,
+          -352
+        ],
+        "owner": "119,-22",
+        "id": 0,
+        "manual": {
+          "at": [
+            1911,
+            14,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null,
+        "eligible": true
+      }
+    },
+    {
+      "screenPixel": [
+        570,
+        302
+      ],
+      "pixel": [
+        402,
+        269
+      ],
+      "stockHit": {
+        "at": [
+          1914,
+          12,
+          -352
+        ],
+        "owner": "119,-22",
+        "source": {
+          "at": [
+            1914,
+            12,
+            -352
+          ],
+          "asset": "pack1:002",
+          "role": "wall"
+        },
+        "id": 0,
+        "manual": {
+          "at": [
+            1914,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      },
+      "exactSourceShape": {
+        "t": 3.6633870727092845,
+        "at": [
+          1914,
+          12,
+          -352
+        ],
+        "local": [
+          19,
+          3,
+          38
+        ],
+        "asset": "pack1:002",
+        "role": "wall",
+        "box": [
+          1914,
+          12,
+          -352,
+          1915,
+          13,
+          -351
+        ],
+        "owner": "119,-22"
+      },
+      "exactSourceCell": {
+        "at": [
+          1914,
+          12,
+          -352
+        ],
+        "owner": "119,-22",
+        "id": 0,
+        "manual": {
+          "at": [
+            1914,
+            12,
+            -352
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null,
+        "eligible": true
+      }
+    },
+    {
+      "screenPixel": [
+        490,
+        360
+      ],
+      "pixel": [
+        322,
+        327
+      ],
+      "stockHit": {
+        "at": [
+          1906,
+          13,
+          -369
+        ],
+        "owner": "119,-24",
+        "source": {
+          "at": [
+            1906,
+            13,
+            -369
+          ],
+          "asset": "pack1:002",
+          "role": "workflow-divider"
+        },
+        "id": 0,
+        "manual": {
+          "at": [
+            1906,
+            13,
+            -369
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      },
+      "exactSourceShape": {
+        "t": 22.2879605165893,
+        "at": [
+          1906,
+          13,
+          -369
+        ],
+        "local": [
+          11,
+          4,
+          21
+        ],
+        "asset": "pack1:002",
+        "role": "workflow-divider",
+        "box": [
+          1906,
+          13,
+          -369,
+          1907,
+          14,
+          -368
+        ],
+        "owner": "119,-24"
+      },
+      "exactSourceCell": {
+        "at": [
+          1906,
+          13,
+          -369
+        ],
+        "owner": "119,-24",
+        "id": 0,
+        "manual": {
+          "at": [
+            1906,
+            13,
+            -369
+          ],
+          "numericId": 10,
+          "asset": "pack1:002",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "lower",
+          "supportAt": null,
+          "supports": [],
+          "shape": {
+            "symbol": "pack1:002",
+            "sourcePack": 1,
+            "numericId": 10,
+            "orientation": 0,
+            "variant": "lower",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [],
+            "supportPolicy": "none",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null,
+        "eligible": true
+      }
+    },
+    {
+      "screenPixel": [
+        465,
+        410
+      ],
+      "pixel": [
+        297,
+        377
+      ],
+      "stockHit": {
+        "at": [
+          1905,
+          10,
+          -366
+        ],
+        "owner": "119,-23",
+        "source": {
+          "at": [
+            1905,
+            10,
+            -366
+          ],
+          "asset": "pack1:007",
+          "orientation": "north",
+          "variant": "inset-stone-bearing-v1",
+          "supportAt": [
+            10,
+            0,
+            24
+          ],
+          "role": "floor"
+        },
+        "id": 0,
+        "manual": {
+          "at": [
+            1905,
+            10,
+            -366
+          ],
+          "numericId": 15,
+          "asset": "pack1:007",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "inset-stone-bearing-v1",
+          "supportAt": [
+            1905,
+            9,
+            -366
+          ],
+          "supports": [
+            [
+              1905,
+              9,
+              -366
+            ],
+            [
+              1905,
+              11,
+              -366
+            ],
+            [
+              1905,
+              9,
+              -366
+            ]
+          ],
+          "shape": {
+            "symbol": "pack1:007",
+            "sourcePack": 1,
+            "numericId": 15,
+            "orientation": 0,
+            "variant": "inset-stone-bearing-v1",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                0.5,
+                1
+              ],
+              [
+                0.33,
+                0.5,
+                0.33,
+                0.67,
+                1,
+                0.67
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                0.5,
+                1
+              ],
+              [
+                0.33,
+                0.5,
+                0.33,
+                0.67,
+                1,
+                0.67
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                0.5,
+                1
+              ],
+              [
+                0.33,
+                0.5,
+                0.33,
+                0.67,
+                1,
+                0.67
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [
+              [
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "supportPolicy": "inset-stone-bearing",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null
+      },
+      "exactSourceShape": {
+        "t": 19.957180073688722,
+        "at": [
+          1905,
+          10,
+          -366
+        ],
+        "local": [
+          10,
+          1,
+          24
+        ],
+        "asset": "pack1:007",
+        "role": "floor",
+        "box": [
+          1905.33,
+          10.5,
+          -365.67,
+          1905.67,
+          11,
+          -365.33
+        ],
+        "owner": "119,-23"
+      },
+      "exactSourceCell": {
+        "at": [
+          1905,
+          10,
+          -366
+        ],
+        "owner": "119,-23",
+        "id": 0,
+        "manual": {
+          "at": [
+            1905,
+            10,
+            -366
+          ],
+          "numericId": 15,
+          "asset": "pack1:007",
+          "sourcePack": 1,
+          "orientation": 0,
+          "variant": "inset-stone-bearing-v1",
+          "supportAt": [
+            1905,
+            9,
+            -366
+          ],
+          "supports": [
+            [
+              1905,
+              9,
+              -366
+            ],
+            [
+              1905,
+              11,
+              -366
+            ],
+            [
+              1905,
+              9,
+              -366
+            ]
+          ],
+          "shape": {
+            "symbol": "pack1:007",
+            "sourcePack": 1,
+            "numericId": 15,
+            "orientation": 0,
+            "variant": "inset-stone-bearing-v1",
+            "visibleBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                0.5,
+                1
+              ],
+              [
+                0.33,
+                0.5,
+                0.33,
+                0.67,
+                1,
+                0.67
+              ]
+            ],
+            "selectionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                0.5,
+                1
+              ],
+              [
+                0.33,
+                0.5,
+                0.33,
+                0.67,
+                1,
+                0.67
+              ]
+            ],
+            "collisionBoxes": [
+              [
+                0,
+                0,
+                0,
+                1,
+                0.5,
+                1
+              ],
+              [
+                0.33,
+                0.5,
+                0.33,
+                0.67,
+                1,
+                0.67
+              ]
+            ],
+            "occupiedOffsets": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "supportOffsets": [
+              [
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "supportPolicy": "inset-stone-bearing",
+            "physical": true,
+            "builderResolvable": true,
+            "livePlaceable": false,
+            "saveWritten": false
+          }
+        },
+        "pack3": null,
+        "eligible": true
+      }
+    }
+  ],
+  "exactUnionRowCount": 1951,
+  "oldFrontRowCount": 1947,
+  "fullSourceRowCount": 5362,
+  "raySourceRows": [
+    [
+      1904,
+      14,
+      -352
+    ],
+    [
+      1905,
+      13,
+      -352
+    ],
+    [
+      1905,
+      12,
+      -352
+    ],
+    [
+      1906,
+      11,
+      -352
+    ],
+    [
+      1907,
+      10,
+      -352
+    ],
+    [
+      1905,
+      14,
+      -352
+    ],
+    [
+      1906,
+      13,
+      -352
+    ],
+    [
+      1906,
+      12,
+      -352
+    ],
+    [
+      1907,
+      11,
+      -352
+    ],
+    [
+      1906,
+      14,
+      -352
+    ],
+    [
+      1907,
+      13,
+      -352
+    ],
+    [
+      1907,
+      12,
+      -352
+    ],
+    [
+      1908,
+      11,
+      -352
+    ],
+    [
+      1908,
+      10,
+      -352
+    ],
+    [
+      1909,
+      13,
+      -352
+    ],
+    [
+      1909,
+      12,
+      -352
+    ],
+    [
+      1909,
+      11,
+      -352
+    ],
+    [
+      1910,
+      11,
+      -352
+    ],
+    [
+      1910,
+      10,
+      -352
+    ],
+    [
+      1911,
+      13,
+      -352
+    ],
+    [
+      1911,
+      12,
+      -352
+    ],
+    [
+      1911,
+      11,
+      -352
+    ],
+    [
+      1911,
+      10,
+      -352
+    ],
+    [
+      1906,
+      23,
+      -378
+    ],
+    [
+      1908,
+      15,
+      -369
+    ],
+    [
+      1908,
+      12,
+      -369
+    ],
+    [
+      1908,
+      10,
+      -369
+    ],
+    [
+      1912,
+      10,
+      -354
+    ],
+    [
+      1914,
+      12,
+      -352
+    ],
+    [
+      1914,
+      11,
+      -352
+    ],
+    [
+      1915,
+      12,
+      -352
+    ],
+    [
+      1915,
+      11,
+      -352
+    ]
+  ],
+  "requiredOwners": [
+    "118,-23",
+    "119,-22",
+    "119,-23",
+    "119,-24",
+    "120,-22",
+    "120,-23",
+    "sky:118,-23,0",
+    "sky:119,-22,0",
+    "sky:119,-23,0",
+    "sky:119,-24,0",
+    "sky:120,-23,0"
+  ],
+  "exactUnionMissing": [],
+  "fullSourceIneligible": [
+    "119,-25",
+    "120,-25",
+    "sky:119,-25,0",
+    "sky:120,-25,0"
+  ]
+}
