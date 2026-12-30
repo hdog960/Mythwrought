@@ -1,3 +1,4 @@
+import {watchtower165Profile as fit165} from './watchtower165-bearing-pins.mjs';
 import {watchtower418Profile as fit418} from './watchtower418-bearing-pins.mjs';
 // Ordinary service receiver for the lookout of one exact original watchtower.
 // The lookout alternates between the two posts the tower authors itself: the entry chamber
@@ -52,10 +53,10 @@ const mediumPlatformTurnCells=new Map([[desertMediumWatchtowerLookoutSource.cano
   ...[mountainLargeWatchtowerLookoutSource,forestLargeWatchtowerLookoutSource].map(({canonicalId})=>[canonicalId,[[7,15,3],[8,15,3],[9,15,3],[10,15,3],[11,15,3]]])]);
 const mediumPlatformTurnIds=[...mediumPlatformTurnCells.keys()];
 const variant2LookoutSources=reviewedVariant2WatchtowerSources.map(({canonicalId,sourceVersion})=>{const [, ,biome,size]=canonicalId.split(':');return Object.freeze({canonicalId,sourceVersion,biome,settlement:'town',turns:Object.freeze([0]),registryGeneration:'civ-'+biome+'-'+size+'-2-watchtower-lookout'});});
-export const lookoutSources = Object.freeze([desertSmallWatchtowerLookoutSource, snowSmallWatchtowerLookoutSource, forestSmallWatchtowerLookoutSource, mountainSmallWatchtowerLookoutSource, desertMediumWatchtowerLookoutSource, snowMediumWatchtowerLookoutSource, forestMediumWatchtowerLookoutSource, mountainMediumWatchtowerLookoutSource, desertLargeWatchtowerLookoutSource, mountainLargeWatchtowerLookoutSource, forestLargeWatchtowerLookoutSource, snowLargeWatchtowerLookoutSource,...variant2LookoutSources.map(s=>s.canonicalId===fit418.canonicalId?Object.freeze({...s,sourceVersion:fit418.sourceVersion,priorRoleCredit:false,priorPlacementCredit:false}):s)]);
+export const lookoutSources = Object.freeze([desertSmallWatchtowerLookoutSource, snowSmallWatchtowerLookoutSource, forestSmallWatchtowerLookoutSource, mountainSmallWatchtowerLookoutSource, desertMediumWatchtowerLookoutSource, snowMediumWatchtowerLookoutSource, forestMediumWatchtowerLookoutSource, mountainMediumWatchtowerLookoutSource, desertLargeWatchtowerLookoutSource, mountainLargeWatchtowerLookoutSource, forestLargeWatchtowerLookoutSource, snowLargeWatchtowerLookoutSource,...variant2LookoutSources.map(s=>{const p=[fit418,fit165].find(p=>s.canonicalId===p.canonicalId);return p?Object.freeze({...s,sourceVersion:p.sourceVersion,priorRoleCredit:false,priorPlacementCredit:false}):s})]);
 export const watchtowerLookoutIds = Object.freeze(lookoutSources.map(({ canonicalId }) => canonicalId));
 const sourceFor = plot => lookoutSources.find(source => source.canonicalId === plot?.canonicalId && source.sourceVersion === plot?.sourceVersion);
-const historicalSourceFor = plot => plot?.canonicalId === fit418.canonicalId && plot.sourceVersion === fit418.previous ? variant2LookoutSources.find(s=>s.canonicalId===fit418.canonicalId&&s.sourceVersion===fit418.previous) : null;
+const historicalSourceFor = plot => {const p=[fit418,fit165].find(p=>plot?.canonicalId===p.canonicalId&&plot.sourceVersion===p.previous);return p?variant2LookoutSources.find(s=>s.canonicalId===p.canonicalId&&s.sourceVersion===p.previous):null;};
 export const watchtowerLookoutIntents = Object.freeze({ travel: Object.freeze(['climb-to-lookout', 'descend-to-entry-chamber']),
   rest: Object.freeze(['watch-from-lookout', 'staff-entry-chamber']) });
 // Stock long workplace stay and stock guard model (gatehouse guard); half-slab floors and stair halves rise 0.5.
@@ -186,7 +187,7 @@ const isExactPlot = plot => Boolean(sourceFor(plot)) && plot.sourceVersion === s
 
 /** The placed course from the entry chamber up to the lookout, grounded on the actual world. Null refuses. */
 export function inspectPlacedWatchtowerLookout(world, blueprint, plot) {
-  const source=sourceFor(plot)??historicalSourceFor(plot);if (!source || !source.turns.includes(plot.turns) || !Array.isArray(plot.origin) || plot.origin.length!==3 || !plot.origin.every(Number.isSafeInteger) || blueprint?.id !== plot.canonicalId || blueprint.biome !== source.biome || (source.sourceVersion===fit418.sourceVersion && JSON.stringify(blueprint.localBearings)!==JSON.stringify(fit418.profile)) || (source.sourceVersion===fit418.previous && blueprint.localBearings!==undefined)) return null;
+  const source=sourceFor(plot)??historicalSourceFor(plot);if (!source || !source.turns.includes(plot.turns) || !Array.isArray(plot.origin) || plot.origin.length!==3 || !plot.origin.every(Number.isSafeInteger) || blueprint?.id !== plot.canonicalId || blueprint.biome !== source.biome || [fit418,fit165].some(p=>(source.sourceVersion===p.sourceVersion && JSON.stringify(blueprint.localBearings)!==JSON.stringify(p.profile)) || (source.sourceVersion===p.previous && blueprint.localBearings!==undefined))) return null;
   let posts;
   try { posts = deriveWatchtowerLookoutPosts(blueprint); } catch { return null; }
   const at = tradePlacementTransform({ extents: { x: blueprint.envelope.width, z: blueprint.envelope.depth } }, plot);

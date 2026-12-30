@@ -1,3 +1,4 @@
+import {watchtower165Profile as fitted165} from './watchtower165-bearing-pins.mjs';
 import {watchtower418Profile as fitted418} from './watchtower418-bearing-pins.mjs';
 // Hunter approved these exact 15 original watchtower regional finishes on 2026-12-25.
 // Source pins and role-specific counts constrain the receiving overlay; no generic or user edits.
@@ -149,7 +150,7 @@ const approved=new Map([
 ]);
 export const reviewedVariant2WatchtowerSources=Object.freeze([...approved].map(([canonicalId,r])=>({canonicalId,...r})));
 export function reviewedVariant2WatchtowerSurfaceBindings(blueprint,sourceVersion){
- const source=approved.get(blueprint?.id);const successor=blueprint?.id===fitted418.canonicalId&&sourceVersion===fitted418.sourceVersion&&JSON.stringify(blueprint.localBearings)===JSON.stringify(fitted418.profile);if(!source||(!successor&&source.sourceVersion!==sourceVersion)||blueprint.type!=='watchtower')return null;
+ const source=approved.get(blueprint?.id);const successor=[fitted418,fitted165].some(p=>blueprint?.id===p.canonicalId&&sourceVersion===p.sourceVersion&&JSON.stringify(blueprint.localBearings)===JSON.stringify(p.profile));if(!source||(!successor&&source.sourceVersion!==sourceVersion)||blueprint.type!=='watchtower')return null;
  const counts={},bindings=new Map();for(const m of blueprint.modules)for(const row of m.cells??[]){const[x,y,z,asset,authored,...extra]=row;if(!String(asset).startsWith('pack5:'))continue;const k=m.role+':'+asset,key=[x,y,z].join();if(authored!==undefined||extra.length||bindings.has(key)||!Object.hasOwn(source.counts,k))throw Error('Unreviewed original lookout surface row');counts[k]=(counts[k]||0)+1;
  if(asset==='pack5:080')bindings.set(key,{asset,orientation:'north',variant:'hearth-running-bond',role:m.role});
  else if(asset==='pack5:079')bindings.set(key,{asset,orientation:'east',variant:'chalk-lime-oak-backed',role:m.role});
