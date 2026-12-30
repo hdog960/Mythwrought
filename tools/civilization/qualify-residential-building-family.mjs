@@ -164,7 +164,7 @@ export function intrinsicHearthContract(blueprint,sourceVersion,turns,createHear
   const portals = blueprint.portals.filter(({ from }) => from === 'outside');
   // Hold both doors to the exact Alpha payload before any single-door fallback.
   if (blueprint.id === 'r1:greenhouse:snow:large:001') {
-    assert(turns === 0 && sourceVersion === 'd431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7' &&
+    assert(turns === 0 && ["d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7","6ccbb17bb0381da85314fc2dd7c01f63d20c2ec1c938817260be0d3603bbf246"].includes(sourceVersion) &&
       sha(JSON.stringify(blueprint)) === sourceVersion && portals.length === 2,
       'Bridgefrost requires both authenticated entrances');
     return openPortalPlacement(blueprint, sourceVersion, turns, createPlacementContract, true);

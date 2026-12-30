@@ -16,7 +16,7 @@ function inspection(row) {
     registryGeneration: 'civ-' + row.key + '-inventory-clerk' });
 }
 
-export const originalInventoryInspections = Object.freeze([
+const historicalInventoryInspections = Object.freeze([
   inspection({
     key: "enchanted-forest-vesperroot",
     canonicalId: "r1:greenhouse:enchanted-forest:medium:004",
@@ -214,6 +214,8 @@ export const originalInventoryInspections = Object.freeze([
   }),
 ]);
 
+const greenhousePostRolePins=Object.freeze([{"id":"r1:greenhouse:mountain:large:002","old":"c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031","oldContract":"e2d499ec9c4d7d6f878b4b39aabbf4da7f20aa0bffaa1aa349bc7e8813a6a608","sourceVersion":"5f6d394b0d6e0c157ce11d34fc452d169d620a6b19e8d82cd518c93895cda4d9","placementContractSha256":"8e3b391757485a408e4d80d086f1f458819588a79e295352ae492f9161749b05"},{"id":"r1:greenhouse:snow:large:001","old":"d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7","oldContract":"bc862c671e4b7dac402b0b14de2fbae9c7462f8c70b3be5c6de1a0c80b2a5f51","sourceVersion":"6ccbb17bb0381da85314fc2dd7c01f63d20c2ec1c938817260be0d3603bbf246","placementContractSha256":"787cf33f97f2318b28372186105613cbef4d2f1121bc38c5f68dd89afe31a520"}]);
+export const originalInventoryInspections=Object.freeze([...historicalInventoryInspections,...greenhousePostRolePins.map(p=>{const row=historicalInventoryInspections.find(r=>r.canonicalId===p.id&&r.sourceVersion===p.old&&r.placementContractSha256===p.oldContract);if(!row)throw Error('Missing exact original greenhouse inventory role');return freeze({...row,sourceVersion:p.sourceVersion,placementContractSha256:p.placementContractSha256,priorRoleCredit:false,priorPlacementCredit:false});})]);
 export function inventoryInspectionFor(plot) {
   return originalInventoryInspections.find(p => p.canonicalId === plot?.canonicalId &&
     p.sourceVersion === plot.sourceVersion && p.turns === plot.turns);

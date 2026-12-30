@@ -1,3 +1,4 @@
+import {fittedBearingRuntime as fitted} from './fitted-bearing-runtime.mjs';
 import {exactCarpenterSeat} from './carpenter-seat-pins.mjs';
 import {exactSourceLocalLineage} from './exact-source-local-three-lineage.mjs';
 import {exactGreenhousePotion} from './exact-greenhouse-potion-lineage.mjs';
@@ -27,6 +28,7 @@ export function frozenAlphaBuildingDisposition(canonicalId, sourceVersion) {
 }
 
 export function alphaBuildingDisposition(canonicalId, sourceVersion) {
+  const fit=fitted.profiles.find(p=>p.canonicalId===canonicalId);if(fit)return sourceVersion===fit.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,fit.previous)==='alpha'?'alpha':undefined;
   const carpenter=exactCarpenterSeat(canonicalId);if(carpenter)return sourceVersion===carpenter.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,carpenter.previous)==='alpha'?'alpha':undefined;
   if(canonicalId==='r3:barracks:enchanted-forest:medium:1')return sourceVersion==='2b1fc6919b885432e276ec59c168dedafefa43ff8316176c46da7f97cb7c051f'&&frozenAlphaBuildingDisposition(canonicalId,'d91bf9f271baeb37dbbeaf180b3eb59b02f025a0188cc1076e294e7b17665b03')==='alpha'?'alpha':undefined;
   const masonStock=masonStockThreeSource(canonicalId);if(masonStock)return sourceVersion===masonStock.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,masonStock.previous)==='alpha'?'alpha':undefined;

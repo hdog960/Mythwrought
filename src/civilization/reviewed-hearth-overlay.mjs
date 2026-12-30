@@ -19,10 +19,16 @@ const inventoryTables = new Map([
   }],
 ]);
 
+// Exact source-scoped stock post variants; actual source SHA remains authenticated upstream.
+const greenhousePostInventoryPins=Object.freeze([{"id":"r1:greenhouse:mountain:large:002","old":"c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031","sourceVersion":"5f6d394b0d6e0c157ce11d34fc452d169d620a6b19e8d82cd518c93895cda4d9","fingerprint":"7c5a58ea","rows":5196,"profileFingerprint":"acd330f0","posts":72},{"id":"r1:greenhouse:snow:large:001","old":"d431cadd1e0d9da8cdf47b0c09f043dc00ec4d9d58d21e3e6ce29f581ba7cfa7","sourceVersion":"6ccbb17bb0381da85314fc2dd7c01f63d20c2ec1c938817260be0d3603bbf246","fingerprint":"2e998898","rows":3476,"profileFingerprint":"de8e73b6","posts":47}]);
+const inventoryPostFingerprint=raw=>{let h=2166136261;for(let i=0;i<raw.length;i++)h=Math.imul(h^raw.charCodeAt(i),16777619);return(h>>>0).toString(16).padStart(8,'0')};
 export function inventoryWorktableOverrides(blueprint, sourceVersion) {
   const approved = inventoryTables.get(blueprint.id);
   if (!approved) return [];
-  if (approved.version !== sourceVersion) throw Error('Inventory worktable source changed');
+  if (approved.version !== sourceVersion) {
+    const pin=greenhousePostInventoryPins.find(p=>p.id===blueprint.id&&p.old===approved.version&&p.sourceVersion===sourceVersion);
+    if(!pin||blueprint.placements.length!==pin.rows||blueprint.localBearings?.stockPosts?.length!==pin.posts||inventoryPostFingerprint(JSON.stringify(blueprint))!==pin.fingerprint||inventoryPostFingerprint(JSON.stringify(blueprint.localBearings))!==pin.profileFingerprint)throw Error('Inventory worktable source changed');
+  }
   const occupied = new Map(blueprint.placements.map(cell => [cellKey(cell.at), cell]));
   const reserved = new Set([...blueprint.walkable, ...blueprint.portals.map(p => p.at),
     ...(blueprint.footprintReservations ?? []).flatMap(r => r.extraCells)].map(cellKey));

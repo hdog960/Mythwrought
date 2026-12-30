@@ -2,6 +2,7 @@
 // vertex ABI. No new shader, texture IDs, biome130 registration or world writes.
 // Pack 1 uses original source face pixels (bounded 4x4 texel bake); Pack 4
 // preserves its original opaque and translucent source material triangles.
+import {fittedBearingRuntime} from '../civilization/fitted-bearing-runtime.mjs';
 import {CHUNK_SIZE} from '../voxel.mjs';
 import {runtimeSectionBounds as sectionBounds,runtimeSectionForY as sectionForY} from '../world-height.mjs';
 import {candidateSurface,candidateFaceTexture} from '../block-packs/pack-1/webgl2-candidates.mjs';
@@ -104,8 +105,9 @@ function trianglesForPack4(asset){
  return {opaque:new Float32Array(opaque),transparent:new Float32Array(transparent),insetSides};
 }
 function geometry(asset,compact=false){
+ const fitted=asset.fittedParts; if(fitted)asset={...asset,shape:asset.fittedStockShape};
  compact=compact&&asset.sourcePack===1&&asset.numericId<=23&&asset.variant!=='upper';
- const key=[asset.numericId,asset.orientation,asset.variant??'',compact,asset.sillFeet?[asset.sillProfile??'archive518-legacy-pad',...(asset.sillTint??[.57,.54,.49])].join(','):''].join(':');
+ const key=[asset.numericId,asset.orientation,asset.variant??'',compact,asset.sillFeet?[asset.sillProfile??'archive518-legacy-pad',...(asset.sillTint??[.57,.54,.49])].join(','):'',asset.fittedShapeKey??''].join(':');
  if(geometryCache.has(key))return geometryCache.get(key);
  // Pack 1 upper slabs/stairs have variant-owned physical geometry. Never
  // silently substitute lower faces; the generic union renderer is used instead.
@@ -131,6 +133,7 @@ function geometry(asset,compact=false){
  }else{
   parts=asset.sourcePack===1?trianglesForPack1(asset,compact):trianglesForPack4(asset);
  }
+ if(fitted)parts={...parts,opaque:fittedBearingRuntime.appendPacked(parts.opaque,fitted,[0,0,0]),insetSides:false};
  if((parts.opaque.length+parts.transparent.length)/9>legacySectionVertices)
   throw RangeError('One authored manual1/4 shape exceeds mobile vertex budget');
  if(geometryCache.size>=CACHE_LIMIT)geometryCache.delete(geometryCache.keys().next().value);
