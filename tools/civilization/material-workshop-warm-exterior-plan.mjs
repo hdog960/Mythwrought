@@ -11,12 +11,17 @@ import {inspectSavedVillageStage} from'./village-plot-replay.mjs';
 import {sourceOwnerKeys} from'../../tests/helpers/civ-prestige-visual-views.mjs';
 import {materialBalancedShellPlan,balancedShellSight,validateMaterialShellFramingPlan,assertFreshMaterialComposition} from'./material-balanced-shell-plan.mjs';
 import {validateShopWarmExteriorSeats,captureShopWarmExterior} from'./shop-warm-exterior-plan.mjs';
+import{withQualificationCanvasMode}from'../../tests/helpers/civ-qualification-owned-canvas-mode.mjs';
+import{awaitOwnedCanvasLayout}from'../../tests/helpers/civ-shop-owned-canvas-readiness.mjs';
 import{projectSourceEnvelopeBounds,requireFullSourceEnvelope}from'./source-composition-screen.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.stringify(v)),hex=/^[a-f0-9]{64}$/,vec=(v,int=false)=>Array.isArray(v)&&v.length===3&&v.every(int?Number.isSafeInteger:Number.isFinite);
 export const MATERIAL_EXTERIOR_VIEWPORT=Object.freeze({width:932,height:520});
 export const MATERIAL_EXTERIOR_CANVAS=Object.freeze({width:596,height:459,aspect:774/596});
+export const MATERIAL_WIDE_VIEWPORT=Object.freeze({width:1600,height:656});
+export const MATERIAL_WIDE_CANVAS=Object.freeze({width:1252,height:595,aspect:1252/595});
+export function materialExteriorDrawingSize(plan){const {width,height}=plan.canvas;assert(Number.isSafeInteger(width)&&Number.isSafeInteger(height)&&width>0&&height>0&&plan.aspect===width/height);return {width,height};}
 export function validateMaterialExteriorCanvas(actual,plan){
- assert.deepEqual([actual.width,actual.height],[MATERIAL_EXTERIOR_CANVAS.width,MATERIAL_EXTERIOR_CANVAS.height],'Actual stock scene dimensions differ from sealed exterior plan');
+ assert.deepEqual([actual.width,actual.height],[plan.canvas.width,plan.canvas.height],'Actual stock scene dimensions differ from sealed exterior plan');
  assert.equal(actual.aspect,plan.aspect,'Actual renderer aspect differs from sealed exterior plan');return true;
 }
 export function materialExteriorIdentity({scope,plot,blueprint,manifestSha256,pairSha256,nativeReportSha256}){
@@ -30,7 +35,7 @@ export function validateMaterialWarmExteriorPlan(plan,input,{fresh=false}={}){
  const {scope,plot,blueprint}=input,actual=materialExteriorIdentity(input),row=materialWorkshops.find(s=>s.canonicalId===plot.canonicalId&&s.sourceVersion===plot.sourceVersion);
  assert.equal(plan.schema,'mythwrought.material-workshop-warm-exterior-plan.v1');
  for(const [k,v]of Object.entries(actual))assert.deepEqual(plan[k],v,'Exterior plan identity or seal changed: '+k);
- assert.equal(plan.aspect,MATERIAL_EXTERIOR_CANVAS.aspect);assert.deepEqual(plan.viewport,MATERIAL_EXTERIOR_VIEWPORT);assert.deepEqual(plan.canvas,MATERIAL_EXTERIOR_CANVAS);assert(['strict','complete-union'].includes(plan.coverageMode));
+ const wide=plan.canvasMode==="balanced-wide-v1";assert.equal(plan.aspect,(wide?MATERIAL_WIDE_CANVAS:MATERIAL_EXTERIOR_CANVAS).aspect);assert.deepEqual(plan.viewport,wide?MATERIAL_WIDE_VIEWPORT:MATERIAL_EXTERIOR_VIEWPORT);assert.deepEqual(plan.canvas,wide?MATERIAL_WIDE_CANVAS:MATERIAL_EXTERIOR_CANVAS);assert(['strict','complete-union'].includes(plan.coverageMode));
  const [x,y,z]=plot.origin,rows=originalModuleStaticPlacements(blueprint,plot.sourceVersion).map(p=>({...p,at:p.at.map((n,i)=>n+plot.origin[i])})),owners=sourceOwnerKeys(rows),covered=new Set(),labels=new Set();
  assert.deepEqual(plan.owners,owners);assert.deepEqual(plan.uncovered,[]);assert(plan.views?.length>0&&plan.views.length<=6);
  for(const v of plan.views){assert(typeof v.label==='string'&&v.label&&!labels.has(v.label)&&vec(v.seat,true)&&vec(v.target));labels.add(v.label);assert(v.seat[0]<x||v.seat[0]>=x+row.extents.x||v.seat[2]<z||v.seat[2]>=z+row.extents.z,'Exterior seat inside exact source');assert(v.countable?.length>0&&new Set(v.countable).size===v.countable.length&&v.countable.every(k=>owners.includes(k)));for(const k of v.countable)covered.add(k);}
@@ -52,7 +57,9 @@ export async function assertMaterialExteriorLiveCanvas(page,plan){
  return validateMaterialExteriorCanvas(actual,plan);
 }
 export async function captureMaterialWarmExterior(page,checked,identity,io){
- assertFreshMaterialComposition(checked.plan);await assertMaterialExteriorLiveCanvas(page,checked.plan);
+ assertFreshMaterialComposition(checked.plan);if(checked.plan.canvasMode==="balanced-wide-v1"){const drawing=materialExteriorDrawingSize(checked.plan);return withQualificationCanvasMode(page,drawing,async()=>{const layout=await awaitOwnedCanvasLayout(page,drawing,{layoutBatch:true,record:async trace=>{await io.writeFile(io.file("source-exterior-layout.json"),JSON.stringify(trace,null,2)+"\n",{flag:"wx"});}});assert.equal(layout.measured.renderPreset,"balanced");return captureMaterialExteriorInMode(page,checked,identity,io);});}return captureMaterialExteriorInMode(page,checked,identity,io);
+}
+async function captureMaterialExteriorInMode(page,checked,identity,io){await assertMaterialExteriorLiveCanvas(page,checked.plan);
  const actual=await captureShopWarmExterior(page,checked,identity,io);
  for(const c of actual.receipt.visualUnion.captured){assert.equal(c.frame.camera.aspect,checked.plan.aspect,'Actual stock camera aspect differs from sealed exterior plan');const v=checked.plan.views.find(v=>v.label===c.label);assert(v,'Actual visual view outside sealed plan');if(!v.kind)requireFullSourceEnvelope({compositionEnvelope:projectSourceEnvelopeBounds(checked.rows,c.frame.camera)});}
  return actual;

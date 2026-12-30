@@ -62,7 +62,7 @@ import {enableOrdinarySettlementSlot, readOrdinarySettlementIndex, describeOrdin
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeSectionBounds,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
 import {openAdmittedInstitutionStream,admittedGroundOverlayContext} from './civilization/admitted-institution-stream-priority.mjs';
 import {createAtomicSourceOverlayRenderer} from './civilization/atomic-source-overlay-renderer.mjs';
-import {planHeightStream,surfaceTurnExchange,surfaceGroundTurnExchange,surfaceGroundPrioritySignature,surfaceVisiblePrioritySignature,pickVisibleAuthoredUpperQueue} from './world-height-stream.mjs';
+import {planHeightStream,needsNormalStockSelectionWitnessRefresh,surfaceTurnExchange,surfaceGroundTurnExchange,surfaceGroundPrioritySignature,surfaceVisiblePrioritySignature,pickVisibleAuthoredUpperQueue} from './world-height-stream.mjs';
 import {UPPER_GPU_OWNERS,SURFACE_CONSTRUCTION_GPU_OWNERS,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder,terrainGpuChunkBytes,hasSharedGroundStyleIndex} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
 import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER,refineTwilightShader} from './sky.mjs';
@@ -9396,7 +9396,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       },
       wholeSourcePreviewStatus(){if(!wholePreview)return {active:false,failure:wholePreviewFailure};try{return {active:true,...previewSourceStatus(wholePreview,player,world),...(previewSourceStatus(wholePreview).allowed.length?previewResidentBudget(wholePreview,previewRows()):{measured:false,budgetVerified:false,pendingSelection:true})};}catch(e){stopWholePreview(e.message);return {active:false,failure:wholePreviewFailure};}},
       endWholeSourcePreview(){stopWholePreview();},
-      startCivVisualWitness(){civVisualWitnessEnabled=true;civVisualWitnessFrame=null;},
+      startCivVisualWitness(){civVisualWitnessEnabled=true;civVisualWitnessFrame=null;if(needsNormalStockSelectionWitnessRefresh(wanted,normalStockHeightSelection,wholePreview))lastStreamingCenter="";},
       civVisualWitnessFrame(){return civVisualWitnessFrame&&{...civVisualWitnessFrame,graphics:{lost:graphicsLost,shaderReady:Boolean(program&&skyProgram),faults:[...gpuRetry.faults.keys()]}};},
       stopCivVisualWitness(){civVisualWitnessEnabled=false;civVisualWitnessFrame=null;},
       caveMode(){return {enabled:!!caveSession,seed:world.seed,

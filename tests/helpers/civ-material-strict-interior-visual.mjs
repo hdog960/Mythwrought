@@ -41,7 +41,7 @@ export async function captureStrictMaterialInterior(page,{scope,rayProof,target,
   const locator=page.locator('#scene');
   while(Date.now()-started<deadlineMs){
    for(const v of await read()){const f=actorWitness?v.witness:v.frame;if(!f||f.frame<=last)continue;last=f.frame;
-    try{if(stable.length&&last!==stable.at(-1).frame.frame+1)stable=[];const x=checked(v);if(actorWitness&&stable.length)eq(x.actor.camera,stable[0].actor.camera);stable.push(x);result.samples.push({frame:last,ready:true});if(stable.length===4)break;}catch(e){stable=[];result.samples.push({frame:last,ready:false,reason:e.message});}
+    try{if(stable.length&&last!==stable.at(-1).frame.frame+1)stable=[];const x=checked(v);if(actorWitness&&stable.length)eq(x.actor.camera,stable[0].actor.camera);stable.push(x);result.samples.push({frame:last,ready:true});if(stable.length===4)break;}catch(e){stable=[];result.samples.push({frame:last,ready:false,reason:e.message,...(e.message.includes('25-owner')?{stockSelection:{wanted:(actorWitness?v.witness:v.frame)?.wanted,resident:(actorWitness?v.witness:v.frame)?.resident,pending:(actorWitness?v.witness:v.frame)?.pending,normalStockHeightSelection:(actorWitness?v.witness:v.frame)?.normalStockHeightSelection}}:{})});}
    }
    if(stable.length!==4)continue;
    result.stable=stable;

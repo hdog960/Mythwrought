@@ -44,6 +44,12 @@ function constructionAtSurface(world,positive=false,overlayOnly=false){
  return c=>(overlayOnly?cache.overlays:positive?cache.solid:cache.occupied).has(runtimeMeshKey(c.cx,c.cz,0))||
    world.manual14Layer.entriesInSection(c.cx,c.cz,0).length>0;
 }
+// QA witness acquisition must not invent evidence for an already selected authored pair.
+// If its real planner receipt is absent/stale, request one normal stock replan at the current pose.
+export function needsNormalStockSelectionWitnessRefresh(wanted,proof,wholePreview){
+ if(wholePreview||!(wanted instanceof Set)||wanted.size<=25)return false;
+ const selected=proof?.selected;return proof?.policy!=="stock-height-surface-pairs-v1"||!Array.isArray(selected)||selected.length!==wanted.size||[...wanted].some((k,i)=>k!==selected[i]);
+}
 export function planHeightStream(world,player,legacy,surfaceCandidates,planes=null,groundCandidates,stockSelectionEvidence){
  const pairedExtras=[]; let baseOwners;
  const finish=rows=>{if(stockSelectionEvidence){const key=c=>runtimeMeshKey(c.cx,c.cz,c.section);Object.assign(stockSelectionEvidence,{policy:"stock-height-surface-pairs-v1",baseOwners:baseOwners??rows.map(key),pairedExtras:[...pairedExtras],selected:rows.map(key)});}return rows;};
