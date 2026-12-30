@@ -19,9 +19,11 @@ export function verifiedMediumMasonContract(row,blueprint){
 // Exact large source remains independently pinned; this metadata gate never
 // qualifies a job. The enclosing reader authenticates raw source, full native,
 // installed workday and cold custody before producing a functional receipt.
-const large=Object.freeze({id:'r3a:stonemason:desert:large:1',version:'5f9a671e9209e2701faa41bcc6a8a7f7c6bb65ccbd900c34c6a23ac8ca64425a',contract:'d644f2d9e8ef8fbb1963d073f0d9120effc8128ac3564930f853d5808c949dbd',biome:'desert',route:40,fixtures:Object.freeze([{at:Object.freeze([6,2,5]),numericId:15,asset:'pack1:007'},{at:Object.freeze([28,2,24]),numericId:18,asset:'pack1:010'}].map(Object.freeze))});
+const desertLarge=Object.freeze({id:'r3a:stonemason:desert:large:1',version:'5f9a671e9209e2701faa41bcc6a8a7f7c6bb65ccbd900c34c6a23ac8ca64425a',contract:'d644f2d9e8ef8fbb1963d073f0d9120effc8128ac3564930f853d5808c949dbd',biome:'desert',route:40,fixtures:Object.freeze([{at:Object.freeze([6,2,5]),numericId:15,asset:'pack1:007'},{at:Object.freeze([28,2,24]),numericId:18,asset:'pack1:010'}].map(Object.freeze))});
+const snowLarge=Object.freeze({id:'r3a:stonemason:snow:large:1',version:'be588d6e733301204942767d7b404c141309ea189dd05efe36934dba25d949c3',contract:'9c30ecfbe86be6277e1e570b4733ca886e86f713080ad42e3844f4ecc89f6919',biome:'snow',route:45,fixtures:Object.freeze([{at:Object.freeze([6,2,5]),numericId:15,asset:'pack1:007'},{at:Object.freeze([28,2,29]),numericId:15,asset:'pack1:007'}].map(Object.freeze))});
 export function verifiedRegisteredMasonShape(row,blueprint){
- if(row?.canonicalId!==large.id){const m=verifiedMediumMasonContract(row,blueprint);return m&&Object.freeze({...m,fixtureAssets:Object.freeze(Object.fromEntries(m.fixtureKeys.map(k=>[k,Object.freeze({numericId:15,asset:'pack1:007'})]))) });}
+ const large=[desertLarge,snowLarge].find(x=>x.id===row?.canonicalId);
+ if(!large){const m=verifiedMediumMasonContract(row,blueprint);return m&&Object.freeze({...m,fixtureAssets:Object.freeze(Object.fromEntries(m.fixtureKeys.map(k=>[k,Object.freeze({numericId:15,asset:'pack1:007'})]))) });}
  assert.deepEqual([row.sourceVersion,row.placementContractSha256,row.biome,row.occupation,row.classification,row.turns],[large.version,large.contract,large.biome,'stonemason','town',0]);
  assert.deepEqual([blueprint.id,blueprint.type,blueprint.biome,blueprint.size],[large.id,'stonemason',large.biome,'large']);
  assert.equal(row.route.length,large.route);

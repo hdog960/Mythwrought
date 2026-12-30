@@ -1,0 +1,35 @@
+{
+  "authority": false,
+  "checks": [
+    "legacy unchanged exact",
+    "old sync refuses expanded",
+    "actual expanded 3288 all columns",
+    "wrong pair rejected",
+    "legacy cannot use expanded gate",
+    "source resolver required"
+  ],
+  "snow": {
+    "columns": 1534,
+    "columnSha256": "3a0d8c83ea2f29ae8162f38227098a86cb908ee9a8adf29bccafe455e9da5caa",
+    "categories": {
+      "footprint": 1295,
+      "pavement": 3,
+      "approach": 7,
+      "changedEdits": 1531,
+      "expandedBackupChangedEdits": 0
+    },
+    "expanded": {
+      "stockDecoded": true,
+      "verifiedPrimaryAndBackup": true,
+      "allSourceReferencesVerified": true,
+      "sourceReferences": 0,
+      "logicalBankCounts": [
+        0,
+        3288,
+        0
+      ]
+    }
+  },
+  "old": "073cbdba3e9dbbcc5a8fcbacf74ae16b85c132cf976a37398da628eb3bc5af3c",
+  "next": "2bf3e21d6742c213fb60fa3aee9de02ebd2dbb8cbf69ccb69ea408807f4b9c25"
+}
