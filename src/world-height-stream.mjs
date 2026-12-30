@@ -5,6 +5,7 @@ import {UPPER_GPU_OWNERS,SURFACE_CONSTRUCTION_GPU_OWNERS} from './world-height-b
 import {isWorldAscensionGenerator} from './environment-ground.mjs';
 import {limitCompositionDepthWindow} from './world-ascension/depth-residency.mjs';
 import {createMobSourceRevision} from './mobs/source-edit-epoch.mjs';
+import {chooseNearNaturalDonor} from './near-natural-ground-demand.mjs';
 import {orientedParts} from './block-packs/pack-5/fixture.mjs';
 import {resolvePack5BuilderAsset} from './pack5-integration/catalog.mjs';
 
@@ -288,6 +289,36 @@ export function surfaceGroundTurnExchange(world,candidates,planes,player,chunks,
 }
 
 
+// The same exact stock ground-slot donor policy is used for ordinary natural
+// first hits, after the authored aperture demand has completed. No paired
+// extras may be altered by the local exchange path in this revision.
+export function surfaceNaturalGroundTurnExchange(world,planes,camera,player,chunks,wanted,demand){
+ if(!planes||!camera||!demand||runtimeSectionForY(player.feet)!==0)return null;
+ const ground=constructionAtSurface(world),base=world.base??world,body=new Set((physicalBodyRegions(player)??[]).map(r=>r.key));
+ const authored=ground&&((c)=>{if(ground(c))return true;for(let n=1;n<=UPPER_SECTION_COUNT;n++){const k=runtimeMeshKey(c.cx,c.cz,n);if(upperOccupancy(world,k,{natural:false})||base.surfaceApproachUpperOccupied?.(k)===true||base.surfaceFrostboundCrownOccupied?.(k)===true)return true;}return false;});
+ const donor=chooseNearNaturalDonor({world,player,planes,chunks,wanted,body,authored,outside,sectionBounds:runtimeSectionBounds});
+ if(!donor)return null;const next=demand.next(world,player,camera,wanted);if(!next||outside(planes,upperBounds(next)))return null;
+ demand.committed();return {retire:donor.key,next};
+}
+// A true aperture can expose a paired authored column just outside the legacy
+// two-ring surface window. Only exact ray-proven ring3 pairs may borrow two
+// already resident, dry, unmodified, entirely out-of-frustum outer ground slots.
+export function surfaceAperturePairExchange(world,planes,player,chunks,wanted,pair,upperCapacity=UPPER_GPU_OWNERS){
+ if(!planes||!player?.onGround||![player.feet,player.x,player.z,player.vX,player.vZ].every(Number.isFinite)||player.feet<3||player.feet>=16||Math.hypot(player.vX,player.vZ)>.001||!(wanted instanceof Set)||wanted.size!==25||!(chunks instanceof Map)||!Array.isArray(pair)||![1,2].includes(pair.length)||!Number.isInteger(upperCapacity)||upperCapacity<UPPER_GPU_OWNERS||upperCapacity>SURFACE_CONSTRUCTION_GPU_OWNERS)return null;
+ const cx=Math.floor(player.x/16),cz=Math.floor(player.z/16),ring=c=>Math.max(Math.abs(c.cx-cx),Math.abs(c.cz-cz)),base=world.base??world,authored=constructionAtSurface(world);
+ const single=pair.length===1; if(!authored||pair[0].section!==0||(!single&&(pair[1].section!==1||pair[0].cx!==pair[1].cx||pair[0].cz!==pair[1].cz))||pair.some(c=>ring(c)!==3||c.key!==runtimeMeshKey(c.cx,c.cz,c.section)||wanted.has(c.key)||chunks.has(c.key)||outside(planes,upperBounds(c))||!Array.isArray(c.at)||c.at.length!==3||!world.manual14Layer?.get?.(c.at)?.shape?.collisionBoxes?.length||runtimeSectionForY(c.at[1])!==c.section||Math.floor(c.at[0]/16)!==c.cx||Math.floor(c.at[2]/16)!==c.cz))return null;
+  if(!authored(pair[0])||!single&&(!upperOccupancy(world,pair[1].key,{natural:false})||[...wanted].filter(k=>k.startsWith('sky:')).length>=upperCapacity))return null;
+ if(single){const a=pair[0],h=a.confirmed;if(!Array.isArray(h)||h.length!==2||h.some(v=>v.key!==a.key||v.section!==0||v.cx!==a.cx||v.cz!==a.cz||!Array.isArray(v.at)||v.at.length!==3||!v.at.every(Number.isSafeInteger)||runtimeSectionForY(v.at[1])!==0||Math.floor(v.at[0]/16)!==a.cx||Math.floor(v.at[2]/16)!==a.cz||!world.manual14Layer?.get?.(v.at)?.shape?.collisionBoxes?.length||!Array.isArray(v.ray)||v.ray.length!==2||!v.ray.every(Number.isFinite)||!Number.isFinite(v.distance)||v.distance<=0||v.distance>56)||h[0].at.every((v,i)=>v===h[1].at[i])||h[0].ray.every((v,i)=>v===h[1].ray[i]))return null;}
+ const protectedBody=new Set(physicalBodyRegions(player).map(c=>c.key)),isOutside=b=>Array.isArray(b)&&b.length===6&&b.every(Number.isFinite)&&outside(planes,b),donors=[];
+ for(const [key,gpu] of chunks){if(!wanted.has(key)||gpu.section!==0||protectedBody.has(key)||!/^[-]?\d+,[-]?\d+$/.test(key)||!Number.isInteger(gpu.count)||gpu.count<0||gpu.waterCount!==0||gpu.water?.count>0||gpu.indexedWater||gpu.waterIndexCount>0)continue;
+  const [x,z]=key.split(',').map(Number),c={cx:x,cz:z,section:0},b=upperBounds(c);if(ring(c)!==2||authored(c)||!isOutside([b[0]-1,b[1]-1,b[2]-1,b[3]+1,b[4]+1,b[5]+1]))continue;
+  if(Array.from({length:UPPER_SECTION_COUNT},(_,i)=>runtimeMeshKey(x,z,i+1)).some(k=>upperOccupancy(world,k,{natural:false})||base.surfaceApproachUpperOccupied?.(k)===true||base.surfaceFrostboundCrownOccupied?.(k)===true))continue;
+  if((gpu.count||gpu.styledOpaque)&&!isOutside(gpu.visualBounds)||gpu.packedOpaque&&!isOutside(gpu.packedOpaque.bounds)||gpu.instancedRoof&&!isOutside(gpu.instancedRoof.bounds)||gpu.brickRoof&&!isOutside(gpu.brickRoof.bounds))continue;
+  donors.push({key,distance:(x-cx)**2+(z-cz)**2});
+ }
+ donors.sort((a,b)=>b.distance-a.distance||a.key.localeCompare(b.key));if(donors.length<pair.length)return null;
+ return pair.map((next,i)=>({retire:donors[i].key,next}));
+}
 // Change only the order of already wanted, retry-ready work. Unknown,
 // visible, authored, body, inner and wet owners remain ahead of a roof.
 export function pickVisibleAuthoredUpperQueue(world,queue,planes,player,wanted,body,ready){
@@ -320,3 +351,6 @@ export function pickVisibleAuthoredUpperQueue(world,queue,planes,player,wanted,b
  }
  return first;
 }
+
+
+

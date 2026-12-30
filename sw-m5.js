@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261230-alpha-mining341-765';
-const ASSET_RELEASE='20261230-alpha-mining341-765';
+const CACHE_NAME=CACHE_PREFIX+'20261230-alpha-civ-local-renderer-v2';
+const ASSET_RELEASE='20261230-alpha-civ-local-renderer-v2';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b.json.gz",
@@ -2213,6 +2213,8 @@ const SOURCE_ASSETS=[
   "./src/floating-islands/sky-source-mesh.mjs",
   "./src/world-height.mjs",
   "./src/world-height-stream.mjs",
+  "./src/near-natural-ground-demand.mjs",
+  "./src/surface-aperture-demand.mjs",
   "./src/world-height-budget.mjs",
   "./src/world-height-mesh-pages.mjs",
   "./src/world-height-natural-contract.mjs",

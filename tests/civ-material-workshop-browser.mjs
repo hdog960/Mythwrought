@@ -1,3 +1,6 @@
+import{aimPrestigeWorldPoint,captureFreshMaterialPosting,measuredNaturalMaterialPostingBudget}from './helpers/civ-prestige-camera-readiness-DOT.mjs';
+import{awaitPlannedStockCameraLayout}from './helpers/civ-prestige-planned-camera-layout-DOT.mjs';
+import{bufferDimensions}from '../src/render-budget.mjs';
 const __prestigeInstalledDependency=ordinaryTheaterBrowserDependency({requireFromLauncher:exactRunnerRequire(import.meta.url)});
 import { createRequire as exactRunnerRequire } from 'node:module';
 // Run from a sealed candidate checkout. Never modifies a catalog or grants a production admission.
@@ -126,7 +129,7 @@ const { station, publicCell } = plan;
 const interiorIdentity={manifestSha256,pairSha256,nativeSha256},warmTarget=[station[0],station[1]+1.3,station[2]];
 let warmPreflight=plan.strictWarm?rememberMaterialInteriorPreflight(interiorScope,interiorIdentity,plan.strictWarm):null;
 async function materialTiming(label){const sample=await page.evaluate(({job,site})=>{const t=window.__mythwroughtTest,w=t.ordinaryVillageWorkday(job,site),s=t.ordinaryVillageAcceptance(site);return{browserMs:performance.now(),cycle:w?.completedCycles??null,intent:w?.intent??null,tradeAvailable:s?.tradeAvailable??null};},{job:occupation,site:scope.site});(report.materialTiming??=[]).push({label,hostMs:performance.now()-began,...sample});}
-async function drawingAspect(){const d=await page.locator('#scene').evaluate(c=>({width:c.width,height:c.height}));assert(Number.isSafeInteger(d.width)&&Number.isSafeInteger(d.height)&&d.width>0&&d.height>0);return d.width/d.height;}
+async function drawingAspect(){if(!fullExterior){const d=await page.locator('#scene').evaluate(c=>({width:c.width,height:c.height}));assert(Number.isSafeInteger(d.width)&&Number.isSafeInteger(d.height)&&d.width>0&&d.height>0);return d.width/d.height;}const client={width:MATERIAL_EXTERIOR_CANVAS.width,height:MATERIAL_EXTERIOR_CANVAS.height},viewport={...MATERIAL_EXTERIOR_VIEWPORT},renderPreset='economy',d=bufferDimensions(client.width,client.height,renderPreset,1),planned={width:d.width,height:d.height,client,viewport,renderPreset};const stable=await awaitPlannedStockCameraLayout(page,planned,{record:async trace=>{(report.roleLayoutChecks??=[]).push(trace);}});return stable.measured.witness.camera.aspect;}
 async function prepareWarmInteriorBeforeServing(){
  const aspect=await drawingAspect();
  if(reuseMaterialInteriorPreflight(warmPreflight,interiorScope,interiorIdentity,{target:warmTarget,aspect}))return;
@@ -243,7 +246,7 @@ async function stand([x, y, z]) {
       Math.abs(p.feet - y) <= .025 && p;
   }, [x, y, z], 30000);
 }
-const aim = point => page.evaluate(p => window.__mythwroughtTest.aimAtStagedPoint(...p), point);
+const aim = point => aimPrestigeWorldPoint(page,point);
 const picture = async file => sha(await page.screenshot({ path: out(file) }));
 async function exterior() {
   await page.evaluate(() => window.__mythwroughtTest.startCivVisualWitness());
@@ -298,7 +301,7 @@ async function workerPicture(file,target=warmTarget,restoredActor=null) {
   }
   const seat=rayProof.seat;await stand(seat);
   const verifyActorLineOfSight=samples=>inspectSavedVillageStage(paving,world=>({...verifyMaterialActorLineOfSight(world,samples),actualTargets:samples.map(s=>deriveMaterialInteriorRayProof(world,interiorScope,{seat,target:[s.position[0],s.position[1]+1.3,s.position[2]],aspect}))}),{allowCompactPack1:true,resolveManual14Source:source=>resolveOriginalManual14Construction(catalog,source)});
-  const proof=await captureStrictMaterialInterior(page,{scope:interiorScope,rayProof,target,seat,output:out(file),deadlineMs:30000,...(actorWitness?{actorWitness,verifyActorLineOfSight}:{})});
+  const capture=({deadlineMs=30000,awaitActorReady}={})=>captureStrictMaterialInterior(page,{scope:interiorScope,rayProof,target,seat,output:out(file),deadlineMs,...(actorWitness?{actorWitness,verifyActorLineOfSight,awaitActorReady}:{})});let proof;if(actorWitness){const budget=report.warmMeasuredNaturalCycle;assert(budget?.budgetMs);const scheduled=await captureFreshMaterialPosting({witness:actorWitness,budget,readWorker:()=>page.evaluate(({job,site})=>window.__mythwroughtTest.ordinaryVillageWorkday(job,site),{job:occupation,site:scope.site}),capture,preserveRefusal:async refused=>{await writeFile(out('cold-worker-natural-refusal-'+refused.attempt+'.json'),JSON.stringify(refused,null,2)+'\n',{flag:'wx'});}});proof=scheduled.proof;report.coldNaturalPosting=scheduled.posting;report.coldCaptureSchedule={mode:scheduled.mode,attempts:scheduled.attempts};}else proof=await capture();
   const witnessFile=file.replace(/\.png$/,'-strict-interior.json'),raw=JSON.stringify({rayProof,capture:proof},null,2)+'\n';
   await writeFile(out(witnessFile),raw,{flag:'wx'});
   report.strictInterior??={};report.strictInterior[file]={witnessFile,witnessSha256:sha(raw),imageSha256:proof.imageSha256,ready:proof.ready,rootDirectReviewPending:true};
@@ -388,6 +391,7 @@ try {
   await boot();
   report.preset = await page.locator('#renderPreset').inputValue();
   assert.equal(report.preset, 'economy');
+  await page.evaluate(({site,job,id})=>{globalThis.workshopObservations=[];const sample=()=>{const t=window.__mythwroughtTest,w=t?.ordinaryVillageWorkday(job,site);if(w?.id!==id||!w.actor?.grounded)return;const h=globalThis.workshopObservations;if(h.length<80&&(!h.length||h.at(-1).w.intent!==w.intent||h.at(-1).w.completedCycles!==w.completedCycles))h.push({w,available:t.ordinaryVillageAcceptance(site).tradeAvailable,ms:performance.now()});};sample();globalThis.materialNaturalWarmObserver=setInterval(sample,100);},{site:scope.site,job:occupation,id:workerId});
   report.warmOwners = await owners();
   const before = await ledger();
   assert.deepEqual([outcomes(before, 'restock'), outcomes(before, 'action')], [[], []]);
@@ -407,6 +411,7 @@ try {
   await prepareWarmInteriorBeforeServing();
   await materialTiming('warm-serving-wait-start');
   report.warm = { serving: await serving(1), startedMs: custody.data.launches[0].startedMs };
+  const measured=()=>measuredNaturalMaterialPostingBudget(report.warm.serving.history,{workerId,posting:row.intents.rest[0],route:plan.route});try{report.warmMeasuredNaturalCycle=measured();}catch(e){if(!String(e.message).includes('No measured natural full workday'))throw e;report.warm.serving=await serving(report.warm.serving.w.completedCycles+1);report.warmMeasuredNaturalCycle=measured();}await page.evaluate(()=>clearInterval(globalThis.materialNaturalWarmObserver));
   await materialTiming('warm-serving-observed');
   report.workerSha256 = await workerPicture('worker.png');
   await note('The registered worker completed a material workday and staffed the counter');

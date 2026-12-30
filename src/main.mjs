@@ -36,7 +36,9 @@ import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
 import {extendedIslandView,planVeilreachFlightStream,planVeilreachRetirement,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
 import {createVeilreachNearbyTerrain} from './veilreach/nearby-terrain.mjs';
 import {createMiningTrace} from './mining-trace.mjs';
-import {createMobSourceRevision,markMobSourceMutation,publishMobSceneryCollision,retireMobSceneryCollision} from './mobs/source-edit-epoch.mjs';
+import {createSurfaceApertureDemand} from './surface-aperture-demand.mjs';
+import {createNearNaturalDemand} from './near-natural-ground-demand.mjs';
+import {createMobSourceRevision,createShelterSourceRevision,markMobSourceMutation,publishMobSceneryCollision,retireMobSceneryCollision} from './mobs/source-edit-epoch.mjs';
 import {openStockCoppermarketShelter} from './civilization/ordinary-coppermarket-shelter.mjs';
 import {buttonMushroomInstancePrefix,buttonMushroomScene,hasButtonMushroomForaging} from './age-of-harvest/button-mushroom-sites.mjs';
 import {buildCreativeCatalog} from './creative-integration/creative-catalog.mjs';
@@ -62,7 +64,7 @@ import {enableOrdinarySettlementSlot, readOrdinarySettlementIndex, describeOrdin
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeSectionBounds,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
 import {openAdmittedInstitutionStream,admittedGroundOverlayContext} from './civilization/admitted-institution-stream-priority.mjs';
 import {createAtomicSourceOverlayRenderer} from './civilization/atomic-source-overlay-renderer.mjs';
-import {planHeightStream,needsNormalStockSelectionWitnessRefresh,surfaceTurnExchange,surfaceGroundTurnExchange,surfaceGroundPrioritySignature,surfaceVisiblePrioritySignature,pickVisibleAuthoredUpperQueue} from './world-height-stream.mjs';
+import {planHeightStream,needsNormalStockSelectionWitnessRefresh,surfaceTurnExchange,surfaceGroundTurnExchange,surfaceAperturePairExchange,surfaceNaturalGroundTurnExchange,surfaceGroundPrioritySignature,surfaceVisiblePrioritySignature,pickVisibleAuthoredUpperQueue} from './world-height-stream.mjs';
 import {UPPER_GPU_OWNERS,SURFACE_CONSTRUCTION_GPU_OWNERS,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder,terrainGpuChunkBytes,hasSharedGroundStyleIndex} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
 import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER,refineTwilightShader} from './sky.mjs';
@@ -6486,6 +6488,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   });
   let veilreachStreamStats=null;
   const surfaceCandidates=[],surfaceGroundCandidates=[];
+  let apertureActive=null;
+  const apertureDemand=createSurfaceApertureDemand({raycast:(w,e,d,r)=>raycast(w,e,d,r,{includeNaturalPack2Water:true}),
+    regionAt:(x,y,z)=>{const section=runtimeSectionForY(y);if(section!==0&&section!==1)return null;const cx=chunkCoord(x),cz=chunkCoord(z);return {cx,cz,section,key:runtimeMeshKey(cx,cz,section)};},
+    profile:w=>isWorldAscensionGenerator(w.base?.generationProfile?.generator),readRevision:createShelterSourceRevision});
+  const nearNaturalDemand=createNearNaturalDemand({raycast:(w,e,d,r)=>raycast(w,e,d,r,{includeNaturalPack2Water:true}),
+    regionAt:(x,y,z)=>{const section=runtimeSectionForY(y);if(section!==0)return null;const cx=chunkCoord(x),cz=chunkCoord(z);return {cx,cz,section,key:runtimeMeshKey(cx,cz,section)};},
+    profile:w=>isWorldAscensionGenerator(w.base?.generationProfile?.generator),readRevision:createShelterSourceRevision,
+    naturalAt:(w,at)=>{const key=at.join(','),base=w.base;if(typeof base?.get!=='function'||!w.edits?.has||!w.pack2Cells?.has||w.edits.has(key)||base.edits?.has?.(key)||w.pack2Cells.has(key)||w.pack3Runtime?.get?.(at)||w.manual14Layer?.get?.(at)||w.pack5Layer?.count?.()>0||base.authoredTerrain?.get?.(...at)!==undefined||base.surfaceLandmarkReserved?.(...at)!==false||base.shatteredPeaksDiscoveryReserves?.(...at)===true||base.naturalUnderworldCutAt?.(...at)===true)return null;return base.get(...at);}});
   let surfacePriorityCenter='',surfacePriorityAttempts=new Set();
   function stream(planes,camera){return traceMeasure?traceMeasure('stream',()=>streamOriginal(planes,camera)):streamOriginal(planes,camera);}
   function stopWholePreview(reason=null){
@@ -6528,7 +6538,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const priorityKeys=prioritySignature?prioritySignature.split(';'):[];
     const priorityRefresh=priorityKeys.some(key=>!surfacePriorityAttempts.has(key));
     if(priorityRefresh)for(const key of priorityKeys)surfacePriorityAttempts.add(key);
-    if(center!==lastStreamingCenter||islandRangeChanged||priorityRefresh){
+    const apertureRestore=apertureActive&&(!camera||!planes||apertureActive.world!==world||apertureActive.revision()!==apertureActive.rev||!player.onGround||g2Active()||graphicsLost||wholePreview||temporalSlot||Math.hypot(player.vX,player.vZ)>.001||Math.hypot(...camera.eye.map((v,i)=>v-apertureActive.eye[i]))>.35||camera.forward.reduce((sum,v,i)=>sum+v*apertureActive.forward[i],0)<.9968||camera.aspect!==apertureActive.aspect||apertureActive.retired.some(b=>!veilreachOutsideSideFrustum(planes,b)));
+    if(center!==lastStreamingCenter||islandRangeChanged||priorityRefresh||apertureRestore){
+      if(apertureActive){apertureActive=null;apertureDemand.reset();nearNaturalDemand.reset();}
       if(center!==lastStreamingCenter)meshCadence.resetCooldown();
       lastStreamingCenter=center;
       islandRangeChanged=false;
@@ -6558,9 +6570,19 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(!chunks.has(k)&&!pending.has(k))
           pending.set(k,[c.cx,c.cz,c.section]);
       }
-    }else if(!wholePreview&&(surfaceCandidates.length||surfaceGroundCandidates.length)&&!pending.size){
+    }else if(!wholePreview&&!pending.size&&(surfaceCandidates.length||surfaceGroundCandidates.length||player.onGround)){
       const swap=surfaceTurnExchange(surfaceCandidates,planes,player,chunks)??
         surfaceGroundTurnExchange(world,surfaceGroundCandidates,planes,player,chunks,wanted);
+      const localEnabled=!swap&&!g2Active()&&!graphicsLost&&!temporalSlot&&wanted.size===25&&surfaceGroundCandidates.length>0;
+      const priorDonated=apertureActive?.retiredOwners??0;
+      const pair=localEnabled&&priorDonated===0?apertureDemand.next(world,player,camera,wanted):null;
+      const aperture=pair?surfaceAperturePairExchange(world,planes,player,chunks,wanted,pair,upperOwnerCapacity):null;
+      if(pair&&!aperture)apertureDemand.rejected();
+      const near=localEnabled&&!pair&&!aperture&&apertureDemand.status().complete&&priorDonated<3?surfaceNaturalGroundTurnExchange(world,planes,camera,player,chunks,wanted,nearNaturalDemand):null;
+      const local=aperture??(near?[near]:null);
+      if(local){const revision=createShelterSourceRevision(world),retired=local.flatMap(({retire})=>{const [x,z]=retire.split(',').map(Number),gpu=chunks.get(retire),{minY,maxY}=runtimeSectionBounds(0);return [[x*16-1,minY-1,z*16-1,x*16+17,maxY+2,z*16+17],gpu.visualBounds,gpu.packedOpaque?.bounds,gpu.instancedRoof?.bounds,gpu.brickRoof?.bounds].filter(Boolean);});
+        apertureActive=apertureActive?{...apertureActive,retired:[...apertureActive.retired,...retired],retiredOwners:priorDonated+local.length}:{world,revision,rev:revision(),retired,retiredOwners:local.length,eye:[...camera.eye],forward:[...camera.forward],aspect:camera.aspect};
+        for(const {retire,next} of local){deleteChunkBuffers(chunks.get(retire));chunks.delete(retire);wanted.delete(retire);wanted.add(next.key);pending.set(next.key,[next.cx,next.cz,next.section]);}gpuRetry.keepOnly(wanted);normalStockHeightSelection=null;if(aperture)apertureDemand.accepted();}
       if(swap){
         // Normal surface eviction before allocation. Keep the same mesh cadence,
         // retry, validation and upload paths; never exceed the admitted owner capacity.
@@ -10102,3 +10124,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         document.getElementById('capturePanel').hidden});
   }
 }
+
+
+
+
+
