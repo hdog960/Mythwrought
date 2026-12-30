@@ -1,0 +1,200 @@
+{
+  "renderer": {
+    "adapter": {
+      "vendorId": 32902,
+      "deviceId": 39520,
+      "deviceString": "Intel(R) UHD Graphics",
+      "driverVendor": "Intel",
+      "driverVersion": "30.0.101.1340"
+    },
+    "raw": {
+      "existingWebgl2": true,
+      "debugInfo": true,
+      "contextLost": false,
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "attributes": {
+        "alpha": false,
+        "antialias": false,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": false,
+        "xrCompatible": false
+      },
+      "viewport": [
+        1252,
+        595
+      ]
+    },
+    "browserGpu": {
+      "available": true,
+      "devices": [
+        {
+          "vendorId": 32902,
+          "deviceId": 39520,
+          "vendorString": "",
+          "deviceString": "Intel(R) UHD Graphics",
+          "driverVendor": "Intel",
+          "driverVersion": "30.0.101.1340"
+        },
+        {
+          "vendorId": 4318,
+          "deviceId": 9372,
+          "vendorString": "",
+          "deviceString": "NVIDIA GeForce RTX 3080 Laptop GPU",
+          "driverVendor": "NVIDIA",
+          "driverVersion": "32.0.15.6636"
+        },
+        {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendorString": "",
+          "deviceString": "Microsoft Basic Render Driver",
+          "driverVendor": "Microsoft",
+          "driverVersion": "10.0.26100.10248"
+        }
+      ],
+      "aux": {
+        "glRenderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11-30.0.101.1340)",
+        "glVendor": "Google Inc. (Intel)",
+        "glImplementationParts": "(gl=egl-angle,angle=d3d11)",
+        "passthroughCmdDecoder": true
+      },
+      "features": {
+        "webgl": "enabled",
+        "gpu_compositing": "enabled",
+        "rasterization": "enabled"
+      }
+    },
+    "route": "strict same Intel PCI8086:9A60 D3D11 hardware"
+  },
+  "ordinary": {
+    "raw": {
+      "samples": [
+        {
+          "ms": 1001.7000000476837,
+          "frames": 61,
+          "fps": 60.89647598791677
+        },
+        {
+          "ms": 999.9000000000015,
+          "frames": 60,
+          "fps": 60.00600060005992
+        },
+        {
+          "ms": 999.8999999999978,
+          "frames": 60,
+          "fps": 60.00600060006014
+        },
+        {
+          "ms": 1000.1000000000022,
+          "frames": 60,
+          "fps": 59.99400059993987
+        },
+        {
+          "ms": 1000.0999999999985,
+          "frames": 60,
+          "fps": 59.994000599940094
+        },
+        {
+          "ms": 999.9000000000015,
+          "frames": 60,
+          "fps": 60.00600060005992
+        },
+        {
+          "ms": 1000,
+          "frames": 60,
+          "fps": 60
+        },
+        {
+          "ms": 1000,
+          "frames": 60,
+          "fps": 60
+        },
+        {
+          "ms": 1000,
+          "frames": 60,
+          "fps": 60
+        },
+        {
+          "ms": 1000,
+          "frames": 60,
+          "fps": 60
+        }
+      ],
+      "actualRenderedFrames": 601,
+      "wallMs": 10001.600000047685
+    },
+    "fps": 60.09038553802738,
+    "minFps": 59.99400059993987,
+    "everySecond45": true,
+    "scope": "stock game-loop frames; not hardware display presentation"
+  },
+  "witnessed": {
+    "raw": {
+      "samples": [
+        {
+          "ms": 1000.0000000238433,
+          "frames": 61,
+          "fps": 60.999999998545555
+        },
+        {
+          "ms": 1000,
+          "frames": 60,
+          "fps": 60
+        },
+        {
+          "ms": 1000,
+          "frames": 60,
+          "fps": 60
+        },
+        {
+          "ms": 1000.0999999999985,
+          "frames": 60,
+          "fps": 59.994000599940094
+        },
+        {
+          "ms": 1000,
+          "frames": 60,
+          "fps": 60
+        },
+        {
+          "ms": 999.9000000000015,
+          "frames": 60,
+          "fps": 60.00600060005992
+        },
+        {
+          "ms": 1000.0999999999985,
+          "frames": 60,
+          "fps": 59.994000599940094
+        },
+        {
+          "ms": 999.9000000000015,
+          "frames": 60,
+          "fps": 60.00600060005992
+        },
+        {
+          "ms": 1016.6999999999971,
+          "frames": 61,
+          "fps": 59.99803285138209
+        },
+        {
+          "ms": 983.5,
+          "frames": 59,
+          "fps": 59.98983223182511
+        }
+      ],
+      "actualRenderedFrames": 601,
+      "wallMs": 10000.20000002384
+    },
+    "fps": 60.098798023896244,
+    "minFps": 59.98983223182511,
+    "everySecond45": true,
+    "scope": "stock game-loop frames; not hardware display presentation"
+  },
+  "benchmarkLeg": "stock"
+}

@@ -1,0 +1,74 @@
+{
+  "raw": {
+    "existingWebgl2": true,
+    "debugInfo": true,
+    "contextLost": false,
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "attributes": {
+      "alpha": false,
+      "antialias": false,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "viewport": [
+      1252,
+      595
+    ]
+  },
+  "browserGpu": {
+    "available": true,
+    "devices": [
+      {
+        "vendorId": 32902,
+        "deviceId": 39520,
+        "vendorString": "",
+        "deviceString": "Intel(R) UHD Graphics",
+        "driverVendor": "Intel",
+        "driverVersion": "30.0.101.1340"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 9372,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 3080 Laptop GPU",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.15.6636"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "Microsoft",
+        "driverVersion": "10.0.26100.10248"
+      }
+    ],
+    "aux": {
+      "glRenderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11-30.0.101.1340)",
+      "glVendor": "Google Inc. (Intel)",
+      "glImplementationParts": "(gl=egl-angle,angle=d3d11)",
+      "passthroughCmdDecoder": true
+    },
+    "features": {
+      "webgl": "enabled",
+      "gpu_compositing": "enabled",
+      "rasterization": "enabled"
+    }
+  },
+  "flags": [
+    "--enable-gpu",
+    "--use-gl=angle",
+    "--use-angle=d3d11",
+    "--disable-software-rasterizer",
+    "--disable-crash-reporter"
+  ],
+  "authority": false,
+  "validatedBeforeReceipt": false
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "mythwrought.mining332-retained-front-only-supplement.v1",
+  "leg": "patch",
+  "frontOnly": true,
+  "benchmarkOnly": false,
+  "frontPlanSha256": "8c630cc1a2001b9b601f94f76bd59210655f37b51704e44fe0e9621b8df692cf",
+  "priorFarFrontSha256": "88b01af66f12b0574603216bd67922ce5e23aad920d1adf46d18cf8599c71c3e",
+  "cleanPerformanceSha256": "9e665eb5af5f9ebcba3e22f070564196d90a2b18180c6a4cbe81b8c7fe3c2d8d",
+  "queueRevision": 1646,
+  "canonicalHead": "8eec66def217d7d4bc16dedae1364f6a4c88f6a7",
+  "authority": false,
+  "admitted": false,
+  "sourceCredit": false,
+  "visualOnly": true,
+  "workdayReplayed": false,
+  "saveInvoked": false,
+  "tradeInvoked": false,
+  "placementInvoked": false,
+  "scope": {
+    "site": "civ:surface-v1:27194:1:0",
+    "seed": 27194,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:mining-workshop:mountain:medium:1",
+    "sourceVersion": "c096f9c8f6a25831f7bd11294c2ec9fc1c81d2ff80cb97cc2ca44b5d7c1ce18c",
+    "origin": [
+      992,
+      13,
+      253
+    ],
+    "turns": 0
+  },
+  "manifestSha256": "c0c45c9ee143464dd0a137a989c872d02b3dbde1934631753e1c4c06e5c058d9",
+  "nativeSha256": "e9818c2e3bdb19977b86bc8ac920acb634240731dfac3c8e032b76383e050404",
+  "pairSha256": "53b002db4241f5a43e36ee20a016e60bc77c6e108ec00581f99227ed671e4adb",
+  "originalReportSha256": "0d0c4f3502ed429483cfcdf5fe70d673f2d515563e3a4618d4001a6eb854e1b1",
+  "profileProofSha256": "f347e2f64c852a0a5b129926048817fea15b6f333011a774c49bad0cf4bc9840",
+  "planSha256": "6d7f50dff9a77a11d079e8b5133c47a030f3c1df843115d4b415b725e76f74c0",
+  "goSha256": "7360988915d6de11a5d166b54012d25ad19a6676f31452cf0dae0986c04e00b5",
+  "ready": false,
+  "errors": [],
+  "navigation": [
+    {
+      "label": "patch-update",
+      "startedMs": 1798653015376,
+      "requests": [
+        {
+          "requestId": "FEE1DB68CB4424EEF23A3D1AF6E7CB34",
+          "url": "http://127.0.0.1:51322/preboot?mw-refresh=1&renderer-review=1&nonce=7cdae0150ee9977787b14f2cba75f84a73d08df2eecdbc83",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "FEE1DB68CB4424EEF23A3D1AF6E7CB34",
+          "url": "http://127.0.0.1:51322/preboot?mw-refresh=1&renderer-review=1&nonce=7cdae0150ee9977787b14f2cba75f84a73d08df2eecdbc83",
+          "status": 200,
+          "serviceWorker": true
+        }
+      ],
+      "visits": [
+        "http://127.0.0.1:51322/preboot?mw-refresh=1&renderer-review=1&nonce=7cdae0150ee9977787b14f2cba75f84a73d08df2eecdbc83"
+      ]
+    }
+  ],
+  "phases": {},
+  "networkPreboot": {
+    "method": "GET",
+    "url": "http://127.0.0.1:51322/preboot?mw-refresh=1&renderer-review=1&nonce=7cdae0150ee9977787b14f2cba75f84a73d08df2eecdbc83",
+    "startedMs": 1798653015391,
+    "expectedStatus": 200,
+    "bodySha256": "6c284d10d42ffd0b6510ddb36a7d256bdda5a3a565834fc15e605df1edac2b40",
+    "nonce": "7cdae0150ee9977787b14f2cba75f84a73d08df2eecdbc83",
+    "status": 200,
+    "finishedMs": 1798653015393
+  },
+  "networkPrebootReceipt": {
+    "method": "GET",
+    "url": "http://127.0.0.1:51322/preboot?mw-refresh=1&renderer-review=1&nonce=7cdae0150ee9977787b14f2cba75f84a73d08df2eecdbc83",
+    "startedMs": 1798653015391,
+    "expectedStatus": 200,
+    "bodySha256": "6c284d10d42ffd0b6510ddb36a7d256bdda5a3a565834fc15e605df1edac2b40",
+    "nonce": "7cdae0150ee9977787b14f2cba75f84a73d08df2eecdbc83",
+    "status": 200,
+    "finishedMs": 1798653015393,
+    "playwrightFromServiceWorker": true,
+    "responseBodySha256": "6c284d10d42ffd0b6510ddb36a7d256bdda5a3a565834fc15e605df1edac2b40",
+    "exactFreshNetworkMarker": true
+  },
+  "failure": "page.evaluate: Error: Patched shell did not activate normally\n    at eval (eval at evaluate (:370:30), <anonymous>:1:927)\n    at async <anonymous>:396:30\n    at installUpdate (D:\\MW-CIV-Shalewick-Hardware-Benchmark-Private\\stage-patch\\tests\\civ-mining332-front-close-intel-DOT.mjs:11:800)\n    at async file:///D:/MW-CIV-Shalewick-Hardware-Benchmark-Private/stage-patch/tests/civ-mining332-front-close-intel-DOT.mjs:22:34",
+  "wallSeconds": 152.97816470000004
+}

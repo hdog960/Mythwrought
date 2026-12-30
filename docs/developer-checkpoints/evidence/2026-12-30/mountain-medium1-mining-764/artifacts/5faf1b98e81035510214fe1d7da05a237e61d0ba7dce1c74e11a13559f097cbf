@@ -1,0 +1,74 @@
+{
+  "authority": false,
+  "visualOnly": true,
+  "source": "c096f9c8f6a25831f7bd11294c2ec9fc1c81d2ff80cb97cc2ca44b5d7c1ce18c",
+  "site": "civ:surface-v1:27194:1:0",
+  "revision": 1646,
+  "head": "8eec66def217d7d4bc16dedae1364f6a4c88f6a7",
+  "report": "f0a05f32b91c9e31d8f1afacc7f7bd92c0587d138d29b6de72edcfc917642fde",
+  "role": "0d0c4f3502ed429483cfcdf5fe70d673f2d515563e3a4618d4001a6eb854e1b1",
+  "plan": "8c630cc1a2001b9b601f94f76bd59210655f37b51704e44fe0e9621b8df692cf",
+  "priorFarFrontRetained": "88b01af66f12b0574603216bd67922ce5e23aad920d1adf46d18cf8599c71c3e",
+  "actualRequiredOwners": 12,
+  "oppositeWallDrawn": true,
+  "sourceAndLedgerUnchanged": true,
+  "noRoleReplay": true,
+  "summaries": [
+    {
+      "phase": "warm",
+      "image": "d005b8816d3073c9d0e5cdba7a13ebe3b5a1f71d407b8f052a91e8c9ec447915",
+      "witness": "8fb30de94e50ae2942e566027317639c56fe6217a6dd069322949f1e621c886d",
+      "firstFrame": 127,
+      "lastFrame": 152,
+      "required": [
+        "62,15",
+        "62,17",
+        "63,15",
+        "63,16",
+        "63,17",
+        "64,15",
+        "64,16",
+        "sky:62,16,0",
+        "sky:62,17,0",
+        "sky:63,15,0",
+        "sky:63,16,0",
+        "sky:63,17,0"
+      ]
+    },
+    {
+      "phase": "cold",
+      "image": "2099ce60ff77ccdb1cb5bb26703920dbad5d38f1e064ba339855b9fd35861f45",
+      "witness": "c1b2b5f878e12f079ac5a79c52375e9b445172a8b32211a32b1ab6bb3f0917af",
+      "firstFrame": 131,
+      "lastFrame": 158,
+      "required": [
+        "62,15",
+        "62,17",
+        "63,15",
+        "63,16",
+        "63,17",
+        "64,15",
+        "64,16",
+        "sky:62,16,0",
+        "sky:62,17,0",
+        "sky:63,15,0",
+        "sky:63,16,0",
+        "sky:63,17,0"
+      ]
+    }
+  ],
+  "artifactPins": {
+    "renderer-front-close-report.json": "f0a05f32b91c9e31d8f1afacc7f7bd92c0587d138d29b6de72edcfc917642fde",
+    "renderer-front-close-plan.json": "8c630cc1a2001b9b601f94f76bd59210655f37b51704e44fe0e9621b8df692cf",
+    "renderer-front-close-prior-far-rays.json": "88b01af66f12b0574603216bd67922ce5e23aad920d1adf46d18cf8599c71c3e",
+    "renderer-front-close-profile-proof.json": "bb7f4a05ce02946358e43b15ba4b3e698b1d9fe9b3e93280263672ae3d241222",
+    "renderer-front-close-copy-receipt.json": "639c816acaa56b0cad59719dce98b3971fc5c636ef614c4d36c93b311074a63b",
+    "renderer-front-close-go-safe.json": "967b61174ca9147feb9fee28933ec00a1548bb2ba914dd998949fc6ff290a95d",
+    "renderer-front-close-failed-update.json": "73c7d40f1a6a3177e361e1691f88ac2591b3835983e23f9df7c41bd73113662a",
+    "renderer-front-close-prior-clean-profile-proof.json": "102a042b88e07b6e649b377b044d369d23935b61d2aa3ce45c50c7da2721864d",
+    "renderer-front-close-warm.png": "d005b8816d3073c9d0e5cdba7a13ebe3b5a1f71d407b8f052a91e8c9ec447915",
+    "renderer-front-close-cold.png": "2099ce60ff77ccdb1cb5bb26703920dbad5d38f1e064ba339855b9fd35861f45",
+    "renderer-front-close-warm-witness.json": "8fb30de94e50ae2942e566027317639c56fe6217a6dd069322949f1e621c886d",
+    "renderer-front-close-cold-witness.json": "c1b2b5f878e12f079ac5a79c52375e9b445172a8b32211a32b1ab6bb3f0917af"
+  }
+}

@@ -164,8 +164,42 @@ export function planHeightStream(world,player,legacy,surfaceCandidates,planes=nu
  // A dense authored structure can require one more ground section even after
  // the roof-aware shortlist. Keep the near-body terrain and every prior owner;
  // only add a bounded actual authored ground/roof pair, never natural extras.
- if(stockSelectionEvidence)baseOwners=chosen.map(c=>runtimeMeshKey(c.cx,c.cz,c.section));
  const visibleHighPairs=approach&&!moreSurfaceOwners&&player.onGround===true;
+ // On a high grounded surface landing, an empty upper prefetch placeholder has
+ // no physical mesh to preserve. Keep the original paired allowance and all
+ // previously chosen real/body owners: if its visible authored ground overflow
+ // is beyond that allowance, substitute only proven-empty near upper slots.
+ // The stock cap remains 25 base + at most 3 pairs; never evict occupied land.
+ if(approach&&chosen.length===25&&(moreSurfaceOwners||visibleHighPairs)){
+  const occupied=constructionAtSurface(world,visibleHighPairs,visibleHighPairs),physical=constructionAtSurface(world,true);
+  // Same original eligibility/order as the paired-extra block below. The first
+  // three retain their existing allowance; only excess visible positive ground
+  // may borrow a known empty upper slot, in deterministic native ground order.
+  if(occupied&&physical){
+   const tail=ground.filter(c=>{const k=runtimeMeshKey(c.cx,c.cz,0),above=runtimeMeshKey(c.cx,c.cz,1);return !keys.has(k)&&occupied(c)&&keys.has(above)&&upperOccupancy(world,above,{natural:false})&&(!visibleHighPairs||(!outside(planes,upperBounds(c))&&!outside(planes,upperBounds({...c,section:1}))));});
+   const overflow=tail.slice(3).filter(c=>physical(c)&&!outside(planes,upperBounds(c))&&!outside(planes,upperBounds({...c,section:1})));
+   // Empty occupied=false rows entered only as near/required prefetch. Require
+   // the near window so the original occupancy calculation included natural
+   // terrain, and explicitly refuse protected body, authored or landmark keys.
+   const empty=[];
+   for(let i=chosen.length-1;i>=0;i--){const c=chosen[i],k=runtimeMeshKey(c.cx,c.cz,c.section);if(c.section<=0||c.required||c.occupied||body.has(k)||Math.max(Math.abs(c.cx-cx),Math.abs(c.cz-cz))>1||Math.abs(c.section-active)>1)continue;if(upperOccupancy(world,k,{natural:true})||base.surfaceApproachUpperOccupied?.(k)===true||base.surfaceFrostboundCrownOccupied?.(k)===true)continue;empty.push(i);}
+   const borrow=c=>{const i=empty.shift();if(i===undefined)return false;const prior=chosen[i],old=runtimeMeshKey(prior.cx,prior.cz,prior.section),key=runtimeMeshKey(c.cx,c.cz,0);keys.delete(old);chosen[i]=c;keys.add(key);return true;};
+   for(const c of overflow)if(!borrow(c))break;
+   // A high grounded view of real authored construction can otherwise lose
+   // ordinary adjacent land behind the existing dense upper shortlist. First
+   // preserve the authored-pair overflow policy above. Never retire an occupied
+   // upper section, physical/body owner, or increase the 25+3 allocation.
+   // Borrow only for stock nearby ground already eligible in the legacy window;
+   // exclude every authored/edited ground owner and every pending pair so no
+   // unrelated layout or authored pair is displaced by ordinary terrain.
+   const allAuthored=constructionAtSurface(world);
+   if(!overflow.length&&visibleHighPairs&&allAuthored&&tail.length>=2&&tail.some(c=>physical(c)&&!outside(planes,upperBounds(c)))){
+    const pendingPairs=new Set(tail.map(c=>runtimeMeshKey(c.cx,c.cz,0)));
+    for(const c of ground){const k=runtimeMeshKey(c.cx,c.cz,0);if(keys.has(k)||pendingPairs.has(k)||allAuthored(c)||Math.max(Math.abs(c.cx-cx),Math.abs(c.cz-cz))!==2||!tail.some(pair=>Math.max(Math.abs(pair.cx-c.cx),Math.abs(pair.cz-c.cz))<=2)||outside(planes,upperBounds(c)))continue;if(!borrow(c))break;}
+   }
+  }
+ }
+ if(stockSelectionEvidence)baseOwners=chosen.map(c=>runtimeMeshKey(c.cx,c.cz,c.section));
  if((moreSurfaceOwners||visibleHighPairs)&&active===0&&chosen.length===25){
   const occupied=constructionAtSurface(world,visibleHighPairs,visibleHighPairs);
   if(occupied)for(const c of ground){
