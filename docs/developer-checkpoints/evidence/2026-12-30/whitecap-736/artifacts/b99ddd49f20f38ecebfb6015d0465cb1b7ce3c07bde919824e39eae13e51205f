@@ -1,0 +1,267 @@
+{
+  "schema": "mythwrought.independent-whitecap-site.v1",
+  "source": "r2:potion-shop:snow:small:01",
+  "version": "fd5b68dd0372e589f131829f1e9e34cef2a9d1b1f485084cb0fcbc3ecc820720",
+  "scope": {
+    "site": "civ:surface-v1:27379:21:-16",
+    "seed": 27379,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "reportSha256": "cd700499c4358eadea95cdf5cef1e3592823e8e119bf06671876df34ed176fd7",
+  "site": {
+    "schema": "mythwrought.production-qualification-receipt.v1",
+    "kind": "site",
+    "subject": {
+      "canonicalId": "r2:potion-shop:snow:small:01",
+      "sourceVersion": "fd5b68dd0372e589f131829f1e9e34cef2a9d1b1f485084cb0fcbc3ecc820720",
+      "role": "shopkeeper",
+      "placementContractSha256": "d53817aa60b4c73a9023bc0c8dccef41b46c669683117638e02260c2009218d8",
+      "prefabDependenciesSha256": "f9bb8039a84cdeeb04350514d9e0d4fb5f7296e7ef0cabe06c25313315bc53d8"
+    },
+    "scope": {
+      "site": "civ:surface-v1:27379:21:-16",
+      "seed": 27379,
+      "generator": "mythwrought-world-ascension-v120",
+      "origin": [
+        16512,
+        11,
+        -11887
+      ],
+      "turns": 0,
+      "classification": "village",
+      "biome": "snow",
+      "placementAuthority": "ordinary",
+      "servicePath": "ordinary",
+      "placementSha256": "ee862df1cdd96d20ad6c48cb178c05d9e21f9bb783a661c9d652bcf5978bf995",
+      "pavingSha256": "dad7c4e10510d8d1a07c43b6035621cfaae1eab9ae0e1cf6cda893b7fb578687",
+      "baselineSha256": "9683ec61dfd90e839b4bfd6945fd25ec90c9f51be19a9bc99b3a0024dd6cf8b5",
+      "runtimeDependenciesSha256": "f9bb8039a84cdeeb04350514d9e0d4fb5f7296e7ef0cabe06c25313315bc53d8"
+    },
+    "evidence": {
+      "bearing": {
+        "assertion": "bearing",
+        "artifactSha256": "09b269928d8507ebbc8b7d85f62536986ca98fd999f292e01c53f7403aacdb83"
+      },
+      "road": {
+        "assertion": "road",
+        "artifactSha256": "09b269928d8507ebbc8b7d85f62536986ca98fd999f292e01c53f7403aacdb83"
+      },
+      "gameplay": {
+        "assertion": "gameplay",
+        "artifactSha256": "cd700499c4358eadea95cdf5cef1e3592823e8e119bf06671876df34ed176fd7"
+      },
+      "settingsSave": {
+        "assertion": "settingsSave",
+        "artifactSha256": "cd700499c4358eadea95cdf5cef1e3592823e8e119bf06671876df34ed176fd7"
+      },
+      "offlineRecovery": {
+        "assertion": "offlineRecovery",
+        "artifactSha256": "cd700499c4358eadea95cdf5cef1e3592823e8e119bf06671876df34ed176fd7"
+      }
+    }
+  },
+  "artifact": {
+    "site": "civ:surface-v1:27379:21:-16",
+    "pairSha256": "bce43eff2cd29118830ff97cf7187241ac8ee1bb1e67eca9a97d7187620bb65a",
+    "ledgerSha256": "08e3737bf9b6fc9e13af4d74f8a4a1840eb45d9c15f7d2d62d861b5e29133dcb",
+    "workdaysSha256": "5011aadea7c8ed52580ffa185e8609c5c420fd53dccf8826d93864154bac803e",
+    "coldAuditSha256": "82db3bf7702b4359cc5b699e34e4039168c51a8fd7f72305772f84b041153d71",
+    "frontSha256": "4b5b93afc13fd7eda65e6809f8859f47b21f98ee5efa147e7b01ff0b73666a51",
+    "counterSha256": "a02274d1186d778c043a16b988f5736cbec1bb13c9b5f738ac1738cf0fc51c41",
+    "coldCounterSha256": "5d82460b6e1b103302e8ef021e1f04539b040a275c48564efe701a6682ed4117",
+    "visualReportSha256": "d656e719e1569bdf16e30784d1198fb43e8df2cebe2f7f4000c2636f70092426",
+    "coldVisualReportSha256": "552dbd3938187b2c997c3a105fe5b10bbf5d1f95a107e569d1eb38b4570c0666"
+  },
+  "typedRole": [
+    "cd700499c4358eadea95cdf5cef1e3592823e8e119bf06671876df34ed176fd7",
+    "08e3737bf9b6fc9e13af4d74f8a4a1840eb45d9c15f7d2d62d861b5e29133dcb",
+    "5011aadea7c8ed52580ffa185e8609c5c420fd53dccf8826d93864154bac803e",
+    "82db3bf7702b4359cc5b699e34e4039168c51a8fd7f72305772f84b041153d71"
+  ],
+  "currentOwner": {
+    "schema": "mythwrought.receiver-current-footprint-discriminator.v1",
+    "authority": false,
+    "mode": "retained-first-site",
+    "currentSiteClear": true,
+    "historicalRolePreserved": false,
+    "newEligibility": false,
+    "readyForExistingTypedSecondSiteGate": false,
+    "needsReplacement": false,
+    "historicalConflictOnly": false,
+    "reason": "geometry-clear",
+    "foreignColumns": [],
+    "unresolvedColumns": [],
+    "review": {
+      "queueRevision": 1559,
+      "snapshotSha256": "6f73ab6950771fec0eb124a16e2f0eb1a6e4f3e8f7696ede017f08c76c458720",
+      "archiveSha256": "31d0db079df97809964b09216346734ea4f109b8ff1c3c688b609cb0504b6c4e",
+      "geometrySha256": "faba18301598efa2f8590ae5be14504e4e46493397d5c830d2e4ad5b2610ef0f",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "exactSelfExcluded": true,
+    "coverageComplete": true,
+    "uncoveredOwnColumns": [],
+    "scopeSha256": "f1e0f1da4013b6cde7d1e26905661238575f5497f97d4b3fb6afe2476aaa9860",
+    "source": "r2:potion-shop:snow:small:01",
+    "version": "fd5b68dd0372e589f131829f1e9e34cef2a9d1b1f485084cb0fcbc3ecc820720"
+  },
+  "files": {
+    "cold-actor-actual.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/cold-actor-actual.json",
+      "sha256": "5b078d99f0b89929ee0532d71011672742e55e515337ea4ea3dde32918f5b1b9"
+    },
+    "cold-actor.png": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/cold-actor.png",
+      "sha256": "e394fa096aba169bf29c4e0b53e063db72ff1c348b9581008f4f31ecc6c76155"
+    },
+    "cold-audit.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/cold-audit.json",
+      "sha256": "82db3bf7702b4359cc5b699e34e4039168c51a8fd7f72305772f84b041153d71"
+    },
+    "cold-counter.png": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/cold-counter.png",
+      "sha256": "5d82460b6e1b103302e8ef021e1f04539b040a275c48564efe701a6682ed4117"
+    },
+    "cold-source-exterior-0.png": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/cold-source-exterior-0.png",
+      "sha256": "7852d87cdb3288bf50d2b070348082fc71ad53e585871171251276abe35bb3a1"
+    },
+    "cold-source-exterior-1.png": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/cold-source-exterior-1.png",
+      "sha256": "28be33f8184317ddad932e010bfebe2772e96fe6f411eb888800c74584bf778f"
+    },
+    "cold-source-visual-report.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/cold-source-visual-report.json",
+      "sha256": "552dbd3938187b2c997c3a105fe5b10bbf5d1f95a107e569d1eb38b4570c0666"
+    },
+    "counter.png": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/counter.png",
+      "sha256": "a02274d1186d778c043a16b988f5736cbec1bb13c9b5f738ac1738cf0fc51c41"
+    },
+    "front.png": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/front.png",
+      "sha256": "4b5b93afc13fd7eda65e6809f8859f47b21f98ee5efa147e7b01ff0b73666a51"
+    },
+    "job-ready-receipt.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/job-ready-receipt.json",
+      "sha256": "9eedd6ecd6988c7a51311e98eb898e77a9afd53ac1a0dcf2e7afb0f0953483c5"
+    },
+    "ledger.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/ledger.json",
+      "sha256": "08e3737bf9b6fc9e13af4d74f8a4a1840eb45d9c15f7d2d62d861b5e29133dcb"
+    },
+    "prior-ledger.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/prior-ledger.json",
+      "sha256": "2879b875e01d1e87a40bac5b1fe5c1029bdd408a45ad1417cffa1edc55e8b7a6"
+    },
+    "prior-workday.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/prior-workday.json",
+      "sha256": "13b95fd4e182012180c8e5204e42c1fc1fb6233e870daa05c0295fd0b9b1642a"
+    },
+    "report.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/report.json",
+      "sha256": "cd700499c4358eadea95cdf5cef1e3592823e8e119bf06671876df34ed176fd7"
+    },
+    "source-exterior-0.png": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/source-exterior-0.png",
+      "sha256": "fbbffdac081e4b63bf7e28eae7a7828497da817b323edfba3afc90f9f09ae1f3"
+    },
+    "source-exterior-1.png": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/source-exterior-1.png",
+      "sha256": "708165d516aa0e762d63bc256a814a5d0b83e9f083a981402c00dc51d02cfe0f"
+    },
+    "source-visual-report.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/source-visual-report.json",
+      "sha256": "d656e719e1569bdf16e30784d1198fb43e8df2cebe2f7f4000c2636f70092426"
+    },
+    "warm-actor-actual.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/warm-actor-actual.json",
+      "sha256": "9c2b55a79f85d8dfc675bf35e45525423580fdaf29e962172af9baf45728adba"
+    },
+    "warm-actor.png": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/warm-actor.png",
+      "sha256": "34560e92c62153c502806d819c645a7333b5e3cd93f30778e36ed7889df426a2"
+    },
+    "workdays.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/actual-B-q1559-whitecap-v4/workdays.json",
+      "sha256": "5011aadea7c8ed52580ffa185e8609c5c420fd53dccf8826d93864154bac803e"
+    },
+    "pair.json": {
+      "path": "D:\\MW-CIV-Whitecap-q1552-Private/native-B-q1558-whitecap-hill/native-report.json.r2-potion-shop-snow-small-01.general-store.json",
+      "sha256": "bce43eff2cd29118830ff97cf7187241ac8ee1bb1e67eca9a97d7187620bb65a"
+    },
+    "native.json": {
+      "path": "D:\\MW-CIV-Whitecap-q1552-Private/native-B-q1558-whitecap-hill/native-report.json",
+      "sha256": "09b269928d8507ebbc8b7d85f62536986ca98fd999f292e01c53f7403aacdb83"
+    },
+    "original-source.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/original.json",
+      "sha256": "fd5b68dd0372e589f131829f1e9e34cef2a9d1b1f485084cb0fcbc3ecc820720"
+    },
+    "private-manifest.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/stage-q1558-whitecap-installed/nonblock-stage-assets.json",
+      "sha256": "f9bb8039a84cdeeb04350514d9e0d4fb5f7296e7ef0cabe06c25313315bc53d8"
+    },
+    "runner-v4.mjs": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/stage-q1558-whitecap-installed/tests/civ-whitecap-strict-shop-v4-DOT.mjs",
+      "sha256": "6157b371670b98d619c1dd0b30bccaf8ecd4aac7596bfb3d21c56964f4a54cca"
+    },
+    "full-owner-plan.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/whitecap-full-B-q1558.json",
+      "sha256": "dc91a1c76e960f04f00dfff439164d951bf613840b77e16e82d55efee9ca63bd"
+    },
+    "camera-plan.json": {
+      "path": "D:\\MW-CIV-Whitecap-q1552-Private/whitecap-input-B-q1558/whole-exterior-plan.json",
+      "sha256": "ceb3db6ea0fc141c6a2084cc46b71c98899b5588fd30db957342df04e773d2fa"
+    },
+    "physical-roof.json": {
+      "path": "D:\\MW-CIV-Whitecap-q1552-Private/whitecap-input-B-q1558/approved-roof-native-readback.json",
+      "sha256": "f3edf8cb4cc0fd4bb4a02833c270f1ec647cab0a93febb88c40f538c06576904"
+    },
+    "installed-closure-v4.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/installed-stage-closure-v4-q1559.json",
+      "sha256": "d49294e8835a69c0deca59db85b0e336e3efd91e0197fd19cbe6b1ed9c01a82b"
+    },
+    "reservation.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/ROOT-reservation-1559.json",
+      "sha256": "c6cfd34efdf7dd120940c71390f0e6abff40246048a95f5ab175f033c52fb6a4"
+    },
+    "root-go.json": {
+      "path": "D:/MW-CIV-Whitecap-q1552-Private/ROOT-GO-B-q1559-whitecap-v4-2319.json",
+      "sha256": "f81657d9a37b69f94e59540b0cb44587ab92808a1e4d4cf5bb2fb482aef93c7d"
+    }
+  },
+  "images": [
+    {
+      "name": "source-exterior-0.png",
+      "sha256": "fbbffdac081e4b63bf7e28eae7a7828497da817b323edfba3afc90f9f09ae1f3"
+    },
+    {
+      "name": "source-exterior-1.png",
+      "sha256": "708165d516aa0e762d63bc256a814a5d0b83e9f083a981402c00dc51d02cfe0f"
+    },
+    {
+      "name": "cold-source-exterior-0.png",
+      "sha256": "7852d87cdb3288bf50d2b070348082fc71ad53e585871171251276abe35bb3a1"
+    },
+    {
+      "name": "cold-source-exterior-1.png",
+      "sha256": "28be33f8184317ddad932e010bfebe2772e96fe6f411eb888800c74584bf778f"
+    },
+    {
+      "name": "warm-actor.png",
+      "sha256": "34560e92c62153c502806d819c645a7333b5e3cd93f30778e36ed7889df426a2"
+    },
+    {
+      "name": "cold-actor.png",
+      "sha256": "e394fa096aba169bf29c4e0b53e063db72ff1c348b9581008f4f31ecc6c76155"
+    }
+  ],
+  "authority": false
+}
