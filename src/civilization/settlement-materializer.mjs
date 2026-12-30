@@ -266,6 +266,8 @@ export function originalModuleStaticPlacements(blueprint, sourceVersion) {
   }));
   if (blueprint.type === 'armorer' && blueprint.variant === 1)
     return bindArmorerBearings(blueprint, sourceVersion, staticPlacements);
+  const overlaySource=miningInsetPilots.find(p=>p.authoredFloorOverlayFingerprint&&p.sourceVersion===sourceVersion);
+  if(overlaySource&&overlaySource.producerId!==blueprint.id)throw Error('Wrong exact authored mining floor overlay source');
   if(miningInsetPilots.some(p=>p.sourceVersion===sourceVersion&&p.producerId===blueprint.id))return bindInsetMasonPilot(blueprint,sourceVersion,staticPlacements);
   if (staticPlacements.some(p=>p.variant==='inset-stone-bearing-v1')&&!isAlternateMasonId(blueprint.id)) throw Error('Unregistered inset masonry source');
   if (isAlternateMasonId(blueprint.id)) return bindMasonBearings(blueprint, sourceVersion, staticPlacements);
