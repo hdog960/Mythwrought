@@ -30,7 +30,7 @@ for (const [canonicalId, version, producerId = canonicalId] of [
 export const masonAliases = Object.freeze([...byProducer]
   .filter(([producerId, pin]) => producerId !== pin.canonicalId)
   .map(([producerId, { canonicalId, version }]) =>
-    Object.freeze({ canonicalId, sourceVersion: version, producerId })).concat(Object.freeze({canonicalId:inset.canonicalId,sourceVersion:inset.sourceVersion,producerId:inset.producerId}),Object.freeze({canonicalId:mountainInset.canonicalId,sourceVersion:mountainInset.sourceVersion,producerId:mountainInset.producerId})));
+    Object.freeze({ canonicalId, sourceVersion: version, producerId })).concat(Object.freeze({canonicalId:inset.canonicalId,sourceVersion:inset.sourceVersion,producerId:inset.producerId}),Object.freeze({canonicalId:mountainInset.canonicalId,sourceVersion:mountainInset.sourceVersion,producerId:mountainInset.producerId}),...masonStockThree.filter(p=>p.canonicalId!==p.producerId).map(p=>Object.freeze({canonicalId:p.canonicalId,sourceVersion:p.sourceVersion,producerId:p.producerId}))));
 
 export const isAlternateMasonId = id => canonicalIds.has(id) || byProducer.has(id);
 
