@@ -1,0 +1,32 @@
+{
+  "schema": "mythwrought.stock-shop-prefilter-private-test-receipt.v1",
+  "authority": false,
+  "noNativeReplay": true,
+  "noNewLotSearch": true,
+  "noGPU": true,
+  "fixtureSource": "b4451cfa2ccaaee37b9835bfd9c8d215341c7fa2cd3c8ec03c010ed73baf8ea1",
+  "fixtureContract": "92ab0b5d1248d78007c49e42e5d41f24033272402c076abc843f339e51cb6337",
+  "fixtureHistoricalPair": "ac360d140149592128591cf4ec074f54d4110e79169f0f9465653a73e723bf19",
+  "nativeRefusedReportSha256": "3dfb5db8595c0d0c075874a7e4de0c579e8a95eb6d27dcd3aac209394b1fda6b",
+  "archivedRank2Refusal": {
+    "origin": [
+      -5730,
+      8,
+      -2006
+    ],
+    "reason": "unprotected:-356,-124",
+    "allTenAsideOptionsRefused": true
+  },
+  "testSha256": "a9b51909796501cac35cf1aece1e1f32be21f225b4ebe7b535c638e9a3413f97",
+  "testsRun": 4,
+  "passes": 4,
+  "failures": 0,
+  "skipped": 0,
+  "observedElapsedMs": 16293.9427,
+  "stockHistoricalA": {
+    "roleRoute": 43,
+    "legalAsidePaths": 7,
+    "authority": false
+  },
+  "existingRankParityHarness": "migrated to exact stock negative screen; syntax checked only, no new lot scan authorized"
+}

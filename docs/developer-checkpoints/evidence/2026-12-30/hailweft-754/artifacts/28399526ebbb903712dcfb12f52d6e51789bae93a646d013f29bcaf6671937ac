@@ -1,0 +1,37 @@
+{
+  "base": "3226702aa60083ebd173919c73831dfbddb4ff09",
+  "authority": false,
+  "developerOnly": true,
+  "files": [
+    {
+      "path": "tools/civilization/rank-ordinary-hill-parcels.mjs",
+      "oldSha256": "1671c77c0fa76b434e887eacabc8f5d1dbc0ad94e86a997b9c47d0a846935c20",
+      "newSha256": "12973f7e33681480ac7158258a9b6aa530a12473cc52911e2eb4bba7b88d3788"
+    },
+    {
+      "path": "tools/civilization/stock-shop-preflight.mjs",
+      "oldSha256": null,
+      "newSha256": "06967936b9688778ba3bf64361f150a86376dc683d6bfb9f56646104377aead0"
+    },
+    {
+      "path": "tools/civilization/check-native-lot-shortlist.mjs",
+      "oldSha256": "2306e60d55a88afa5bfb19cb4a631b95f3f100bec376a2d831c00679e31706e9",
+      "newSha256": "1fd5bf9bf5476a1563d5c60fd1decd602f92a6a5d16cd5e9e16a3e199cf3d37e"
+    },
+    {
+      "path": "tests/civ-stock-shop-preflight.test.mjs",
+      "oldSha256": null,
+      "newSha256": "a9b51909796501cac35cf1aece1e1f32be21f225b4ebe7b535c638e9a3413f97"
+    },
+    {
+      "path": "tests/fixtures/snowbobbin-stock-placement.json",
+      "oldSha256": null,
+      "newSha256": "92ab0b5d1248d78007c49e42e5d41f24033272402c076abc843f339e51cb6337"
+    }
+  ],
+  "measuredActualProofSha256": "3d453325e27ba4282ccc8cea3c16c6c4b15b5da8381be1af8447e2ce4fee5089",
+  "noRuntimeOrAuthorityChanges": true,
+  "stockNativeRankAndRankParcelsByteIdentical": true,
+  "productionCacheUnchanged": true,
+  "notes": "Mandatory source-bound stock observer screen for reviewed ordinary shop developer shortlist; explicit separate butcher/bakery exclusion. Existing stock rankOrdinaryHillParcels and rankParcels unchanged. Require actual closed dry mounted seat proof before candidate GO. No new lot or native launch."
+}

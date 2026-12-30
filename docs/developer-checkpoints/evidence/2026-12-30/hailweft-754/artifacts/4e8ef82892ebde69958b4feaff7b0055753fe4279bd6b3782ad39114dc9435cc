@@ -1,0 +1,86 @@
+{
+  "authority": false,
+  "rootReceiptSha256": "198f896684b7a65f6eb4c3e17ac661c36aa5096dc0058fe8334d5b4005585290",
+  "reportSha256": "9cb1fd0b967cf5a73e19e036ec2d5f8f64918d8de32e16aa3983708f07ae27c9",
+  "closureSha256": "967cf4a8765721374abccf4aca657046b0b9afecaa362efd6ee43e935f74f48a",
+  "postClosurePinsExact": 128,
+  "preLaunchClosureComparedByRootWrapper": true,
+  "activeDevVerifierTemporarilyEditedAndRestored": true,
+  "continuousDiskUnchangedClaim": false,
+  "stockStaticImportBeforeProfileCreated": true,
+  "ownerPinsUnchanged": true,
+  "actualRoleCredit": false,
+  "actualSaveCredit": false,
+  "actualVisualCredit": false,
+  "fault": {
+    "key": "-215,217",
+    "attempt": 19,
+    "until": 138559,
+    "reason": "Insufficient staging space for indexed terrain style texture"
+  },
+  "witness": {
+    "frame": 6925,
+    "missing": [],
+    "pending": [],
+    "faults": [
+      {
+        "key": "-215,217",
+        "attempt": 19,
+        "until": 138559,
+        "reason": "Insufficient staging space for indexed terrain style texture"
+      }
+    ],
+    "pose": {
+      "x": -3451.5,
+      "z": 3448.5,
+      "feet": 11.001469247000001,
+      "yaw": 0,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "pack5Pending": 0,
+    "ready": false,
+    "n": 0,
+    "reason": "graphics",
+    "drawnInView": 7
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: The shop front never finished drawing: {\"frame\":6925,\"missing\":[],\"pending\":[],\"faults\":[{\"key\":\"-215,217\",\"attempt\":19,\"until\":138559,\"reason\":\"Insufficient staging space for indexed terrain style texture\"}],\"pose\":{\"x\":-3451.5,\"z\":3448.5,\"feet\":11.001469247000001,\"yaw\":0,\"seed\":1417612859,\"creative\":false,\"onGround\":true},\"pack5Pending\":0,\"ready\":false,\"n\":0,\"reason\":\"graphics\",\"drawnInView\":7}\n    at shopFront (file:///D:/MW-CIV-Hailweft-Independent-q1601/installed-private-q1611/tests/civ-hailweft-exact-broad-browser.mjs:379:10)\n    at async file:///D:/MW-CIV-Hailweft-Independent-q1601/installed-private-q1611/tests/civ-hailweft-exact-broad-browser.mjs:394:3",
+  "failureState": {
+    "pose": {
+      "x": -3451.5,
+      "z": 3448.5,
+      "feet": 11.001469247000001,
+      "yaw": 0,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "clerk": {
+      "id": "civ:surface-v1:1417612859:-5:4:hailweft:tailor",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-tailor-counter",
+      "restored": false,
+      "completedCycles": 3,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          -3451.500000674301,
+          14,
+          3472.5838005103014
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "status": "Chunk GPU upload deferred safely; retry scheduled",
+    "dialog": ""
+  },
+  "wallSeconds": 147.018,
+  "rawImages": {
+    "front": "08c861aefe03513ad101c20eaa1c2169915cbf5d1c3621e8317b1f9f60f6a60c",
+    "failure": "3209bac6d448311ce89d0e546660b8a3b3be28061c0a63181add411277bff2ee"
+  },
+  "warmLaunchClosedMsRecorded": null
+}

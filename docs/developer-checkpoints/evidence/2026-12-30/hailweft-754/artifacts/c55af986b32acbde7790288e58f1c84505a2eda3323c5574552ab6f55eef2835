@@ -1,0 +1,62 @@
+{
+  "schema": "mythwrought.dev-mounted-source-style-preflight-release.v1",
+  "head": "3226702aa60083ebd173919c73831dfbddb4ff09",
+  "revision": 1611,
+  "authority": false,
+  "runtimeChanges": false,
+  "runtimeCapChanges": false,
+  "manifestChanges": false,
+  "nativeGateScope": "exact source hash, turn-zero native voxel merchant with Pack3 roof, actual mounted world before accepted placement",
+  "files": [
+    {
+      "path": "tools/civilization/dev-mounted-source-style-preflight.mjs",
+      "from": "D:\\MW-CIV-Hailweft-Independent-q1601/style-release-stage-q1611/tools/civilization/dev-mounted-source-style-preflight.mjs",
+      "previousSha256": null,
+      "sha256": "00cd4bc3a2e0393e6f84e83779ccd880623eee8d7e0bf53d4b9d523eaed4217a"
+    },
+    {
+      "path": "tests/civ-mounted-source-style-preflight.test.mjs",
+      "from": "D:\\MW-CIV-Hailweft-Independent-q1601/style-release-stage-q1611/tests/civ-mounted-source-style-preflight.test.mjs",
+      "previousSha256": null,
+      "sha256": "f35a65cf9f13fa9d8090c24d6693dce295eadca3d677f0d560616b71e24a1455"
+    },
+    {
+      "path": "tools/civilization/audit-original-city-service-terrain.mjs",
+      "from": "D:\\MW-CIV-Hailweft-Independent-q1601/style-release-stage-q1611/tools/civilization/audit-original-city-service-terrain.mjs",
+      "previousSha256": "bd7b4fa6de1e5138dd6d8b023f50bb0e059a65db3c0244e84678585291624e2b",
+      "sha256": "dbd33c04b2547573af4615c717640d0430e475f96109a4361f26b932396d818a"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "D:\\MW-CIV-Hailweft-Independent-q1601/style-release-regression-q1611.txt",
+      "sha256": "e9dd389233fa32126b0a1c5fd971d91a634b59878b294a26b2f4f1f693862a75"
+    },
+    {
+      "path": "D:\\MW-CIV-Hailweft-Independent-q1601/hailweft-stock-style-screen-regression-v2-q1611.json",
+      "sha256": "60e723f5e1a9e4bece5337439c3f27adc6bfaa00d2c4797411cebb1db4e417ad"
+    },
+    {
+      "path": "D:\\MW-CIV-Hailweft-Independent-q1601/actual-B-alt-owner-broad-q1611.json",
+      "sha256": "e365b3c30ff865bbd27a7b4ef364092f3316cf681f98af3d862f0123515bea18"
+    },
+    {
+      "path": "D:\\MW-CIV-Hailweft-Independent-q1601/hailweft-B-actual-style-overflow-cpu-q1611.json",
+      "sha256": "abc6533bd0076d6e7c7411af19c65c7e1be4297bda6a6f651ad51b220a41ca47"
+    },
+    {
+      "path": "D:\\MW-CIV-Hailweft-Independent-q1601/hailweft-B-placement-style-overflow-cpu-q1611.json",
+      "sha256": "a8212794b99cb78b19f0b35e2cb69c0123d7328dc5aa02e97c0cabf72104a662"
+    }
+  ],
+  "fixtureArchivePrefix": "docs/developer-checkpoints/evidence/2026-12-30/hailweft-754/artifacts/",
+  "fixturePins": [
+    "2508cea7ccd6d1c4905e0b910a4a9da1d1ef5aa7db10f50b421bde8da3bd6a63",
+    "62ffcdcaa24588bfddadd89337341486756b545f656aeb8dfafb1684021544b1",
+    "4fa1828f3677ef0e1b521d9787c2d3cdd005dd468fd255a8d835815f963832b1",
+    "a1542822d9a5da909f768e0e50e7cb6ee681c569bbe5ec67135bc5f4eb589699"
+  ],
+  "regression": "three exact actual mounted pairs: A positive; refused historical B exact -215,217 arena overflow negative; alternative B positive. Before/after world save unchanged; wrong payload refuses.",
+  "testCommand": "node --test tests/civ-mounted-source-style-preflight.test.mjs",
+  "ready": true
+}

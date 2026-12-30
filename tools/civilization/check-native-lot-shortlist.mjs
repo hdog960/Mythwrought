@@ -1,4 +1,5 @@
 import {rankOrdinaryHillParcels,rankNativeLotShortlist} from './rank-ordinary-hill-parcels.mjs';
+import {prepareStockShopPreflight,registeredShopNeedsStockPreflight} from './stock-shop-preflight.mjs';
 import {chooseInstitutionHillBase} from '../../src/civilization/institution-hill-base-pick.mjs';
 
 import assert from 'node:assert/strict';
@@ -23,7 +24,7 @@ const pair=JSON.parse(bytes);
 const {sources,inherited}=await openPinnedBuilderSources(builder);
 const {createTradeFixtureContract}=await import(pathToFileURL(resolve(builder,'tools/building-pool/fixture-placement-contracts.mjs')));
 const {createPlacementContract}=await import(pathToFileURL(resolve(builder,'src/building-pool/unified/placement.mjs')));
-const rows=[];
+const rows=[],sourcePreflights=[];
 for(const key of ['rimebarrow','winterthread','ironrime']){
   const source=generalStoreSources.find(s=>s.key===key);
   const {canonicalId,sourceVersion}=source;
@@ -34,6 +35,7 @@ for(const key of ['rimebarrow','winterthread','ironrime']){
   const contract=await reviewedGeneralStorePlacement(blueprint,sourceVersion,stock,createPlacementContract);
   assert.equal(digest(JSON.stringify(contract)),source.placementSha256);
   rows.push({source,contract});
+  if(registeredShopNeedsStockPreflight(source))sourcePreflights.push(await prepareStockShopPreflight({source,contract,blueprint}));
 }
 // Full road including the two approach endpoints in #557 second-root-owner.json.
 const geometry=nativeOwnerGeometry(pair,rows[0].contract,[[-1152,8,279],[-1153,8,279],[-1154,8,279],[-1151,9,279],[-1155,9,279]]);
@@ -63,7 +65,7 @@ const snapshotBytes=Buffer.from(JSON.stringify(snapshot)),archiveBytes=Buffer.fr
 const live={queueRevision,snapshotBytes,archiveBytes,held:[]};
 const owners=createPrestigeOwnerIndex({ownerSnapshot:snapshot,queueRevision}).forSeed(seed);
 const center=[geometry.origin[0]+17,geometry.origin[2]+18],reach=106;
-const options={region,reach,center,owners,readLive:()=>live,deadline:t0+90000};
+const options={region,reach,center,owners,readLive:()=>live,deadline:t0+90000,sourcePreflights};
 
 const begin=performance.now();
 const batch=rankNativeLotShortlist(world,rows,options);
@@ -78,7 +80,7 @@ for(const [i,{source:s,contract:c}] of rows.entries()){
   let step;
   do {step=scan.next();} while(!step.done);
   const single=rankOrdinaryHillParcels(world,site,c,step.value,{owners,queueRevision,
-    isReserved:(x,z)=>!settlementRegionContains(...region,x,z),current:()=>performance.now()<options.deadline});
+    isReserved:(x,z)=>!settlementRegionContains(...region,x,z),current:()=>performance.now()<options.deadline,screenPose:sourcePreflights.find(p=>p.source===s.canonicalId)?.screenPose});
   const {canonicalId,sourceVersion,placementSha256,poses,...rest}=batch.results[i];
   console.log(canonicalId,c.dimensions,'poses',poses.length,'candidates',rest.candidates,rest.refusals,
     'first',poses[0]?.origin,poses[0]?.offset);
@@ -109,11 +111,11 @@ refuse({readLive:()=>({...live,held:[{bounds:[4,4,3,3]}]})},/Invalid reserved/);
 refuse({deadline:0},/deadline/);
 const wrong=structuredClone(rows);
 wrong[1].contract.dimensions[0]++;
-refuse({},/Changed placement/,wrong);
+refuse({},/Changed placement|Changed stock preflight binding/,wrong);
 for(const changed of [{settlement:'town'},{biome:'desert'}]){
   const other=structuredClone(rows);
   Object.assign(other[1].source,changed);
-  refuse({},/Different native/,other);
+  refuse({},/Different native|Changed stock preflight class/,other);
 }
 let reads=0;
 refuse({reach:32,readLive:()=>++reads===rows.length+2?

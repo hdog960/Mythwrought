@@ -8,6 +8,7 @@ import {orientFoundationContact,scanVillageBearingTerrain} from '../../src/civil
 import {discoverProceduralSettlementSite,readSettlementPlotBearing,settlementRegionContains,settlementBiomeAt} from '../../src/civilization/site-discovery.mjs';
 import {WORLD_MAX_Y} from '../../src/depth.mjs';
 import {indexHillLandmarks} from './clear-hill-centers.mjs';
+import {bindStockShopPreflights} from './stock-shop-preflight.mjs';
 
 const directions = ['north','east','south','west'];
 const vectors = [[0,-1],[1,0],[0,1],[-1,0]];
@@ -55,7 +56,7 @@ export function rankOrdinaryHillParcels(world,site,contract,terrain,options={}) 
 // readLive must reread the current queue revision, both owner files and
 // reserved-lots list. Never retain a mask, a pose or a refusal across batches.
 export function rankNativeLotShortlist(world, originals, {
-  region, alternate=0, reach, center, owners, readLive, deadline, limit=12,
+  region, alternate=0, reach, center, owners, readLive, deadline, limit=12, sourcePreflights,
 }) {
   const started=performance.now(), seed=world.seed;
   assert(Number.isFinite(deadline)&&deadline>started&&deadline<=started+90000,'Expired or invalid native deadline');
@@ -64,6 +65,7 @@ export function rankNativeLotShortlist(world, originals, {
   assert(originals.length>0&&originals.length<=8&&
     new Set(originals.map(r=>r.source.canonicalId)).size===originals.length,'Expected distinct originals');
   const rows=structuredClone(originals), [rx,rz]=region;
+  const stockPreflights=bindStockShopPreflights(rows,sourcePreflights);
   const {queueRevision,snapshotSha256,archiveSha256}=owners.stamp;
   ownerMask(seed,{owners,queueRevision});
   const revision=createMobSourceRevision(world), epoch=revision();
@@ -101,7 +103,8 @@ export function rankNativeLotShortlist(world, originals, {
   const tables=new Map(), results=[];
   for(const {source,contract} of rows){
     check();
-    const ranked=rankParcels(world,site,contract,step.value,{current,owners,queueRevision,isReserved,limit},tables);
+    const screenPose=stockPreflights.get(source.canonicalId)?.screenPose;
+    const ranked=rankParcels(world,site,contract,step.value,{current,owners,queueRevision,isReserved,limit,screenPose},tables);
     assert(ranked&&current(),'Incomplete parcel or landmark survey');
     results.push({canonicalId:source.canonicalId,sourceVersion:source.sourceVersion,
       placementSha256:source.placementSha256,...ranked});

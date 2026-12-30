@@ -1,0 +1,152 @@
+{
+  "head": "39fa68b46bffa745ecbd56358aca89ddfa66cdd8",
+  "id": "r2:tailor:snow:medium:02",
+  "version": "6d641e3f97c86f82476407145577ea8234e4a76e32496ba1021b12e3fdd7bca6",
+  "source": "docs/developer-checkpoints/evidence/2026-12-25/claude-eight-tailors/hailweft-job-ready/original-source.json",
+  "registryContract": "23867a9f795a49155157d87877405517f101fe14544e2b026a5a59e426687a00",
+  "payload": "6d641e3f97c86f82476407145577ea8234e4a76e32496ba1021b12e3fdd7bca6",
+  "variantCount": 0,
+  "roofCells": 1589,
+  "rooted": 0,
+  "unsupported": 1589,
+  "unresolved": 0,
+  "reason": "unsupported-physical-roof",
+  "authority": false,
+  "sample": [
+    {
+      "at": [
+        11,
+        7,
+        0
+      ],
+      "material": "pack3:025",
+      "reason": "no-foundation-connected-physical-contact",
+      "verticalGap": 0.19999999999999996,
+      "neighbors": [
+        {
+          "at": [
+            12,
+            7,
+            0
+          ],
+          "material": "pack3:025",
+          "physicalContact": true
+        },
+        {
+          "at": [
+            11,
+            6,
+            0
+          ],
+          "material": "pack2:015",
+          "physicalContact": false
+        },
+        {
+          "at": [
+            11,
+            7,
+            1
+          ],
+          "material": "pack3:025",
+          "physicalContact": true
+        }
+      ]
+    },
+    {
+      "at": [
+        12,
+        7,
+        0
+      ],
+      "material": "pack3:025",
+      "reason": "no-foundation-connected-physical-contact",
+      "verticalGap": 0.19999999999999996,
+      "neighbors": [
+        {
+          "at": [
+            13,
+            7,
+            0
+          ],
+          "material": "pack3:025",
+          "physicalContact": true
+        },
+        {
+          "at": [
+            11,
+            7,
+            0
+          ],
+          "material": "pack3:025",
+          "physicalContact": true
+        },
+        {
+          "at": [
+            12,
+            6,
+            0
+          ],
+          "material": "pack2:015",
+          "physicalContact": false
+        },
+        {
+          "at": [
+            12,
+            7,
+            1
+          ],
+          "material": "pack3:025",
+          "physicalContact": true
+        }
+      ]
+    },
+    {
+      "at": [
+        13,
+        7,
+        0
+      ],
+      "material": "pack3:025",
+      "reason": "no-foundation-connected-physical-contact",
+      "verticalGap": 0.19999999999999996,
+      "neighbors": [
+        {
+          "at": [
+            14,
+            7,
+            0
+          ],
+          "material": "pack3:025",
+          "physicalContact": true
+        },
+        {
+          "at": [
+            12,
+            7,
+            0
+          ],
+          "material": "pack3:025",
+          "physicalContact": true
+        },
+        {
+          "at": [
+            13,
+            6,
+            0
+          ],
+          "material": "pack2:015",
+          "physicalContact": false
+        },
+        {
+          "at": [
+            13,
+            7,
+            1
+          ],
+          "material": "pack3:025",
+          "physicalContact": true
+        }
+      ]
+    }
+  ]
+}

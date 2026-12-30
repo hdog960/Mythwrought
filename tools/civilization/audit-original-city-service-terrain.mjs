@@ -60,6 +60,7 @@ import {WORLD_MAX_Y} from '../../src/depth.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import {inspectAuthoredRoofContact} from './prestige-authored-roof-contact.mjs';
+import{inspectMountedSourceStyleOwners}from'./dev-mounted-source-style-preflight.mjs';
 import{insetMasonPilots,insetDesertPilot,insetMountainPilot}from'../../src/civilization/inset-mason-pilot.mjs';
 import{deriveInsetMasonPilot,deriveInsetDesertPilot,deriveInsetMountainPilot}from'./inset-mason-pilot-source.mjs';
 import {inspectAuthoredArmorerModuleRoofContact} from './prestige-module-roof-contact.mjs';
@@ -1702,6 +1703,8 @@ for (const canonicalId of ids) {
       const { world: cold } = readback.reopened;
       const { expandedManual14Store } = readback;
       mountSettlementConstruction(cold, readback.storage, { allowCompactPack1: readback.allowCompactPack1, expandedManual14Store });
+      // Developer-only mounted source-owner compositor. This exact turn-zero voxel merchant lane uses no wider runtime budget.
+      if(general&&plan.turns===0&&Array.isArray(blueprint.voxels)&&blueprint.voxels.some(v=>v.kind==='roof'&&v.material?.startsWith('pack3:'))&&createHash('sha256').update(JSON.stringify(blueprint)).digest('hex')===sourceVersion){const style=inspectMountedSourceStyleOwners(cold,blueprint,{canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns});assert(style.ready,JSON.stringify({reason:'stock-mounted-source-style-preflight-hold',refusals:style.results.filter(r=>!r.ok)}));}
       const capturedApproach = capturePublicApproach ? captureCityAuditEntranceCourse({ enabled: true,
         scope: { site: site.id, seed, generator }, classification, placement: stage.record, readback, candidate, contract }) : undefined;
       const publicApproach = capturePublicApproach ? Boolean(capturedApproach) : hasWalkableSettlementEntrance(cold, candidate);
