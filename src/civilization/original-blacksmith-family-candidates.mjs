@@ -1,3 +1,4 @@
+import {practicalForgePin} from './practical-forge-bearing-pins.mjs';
 import {laterLayoutForgeCandidates} from './original-blacksmith-later-layout-candidates.mjs';
 import {secondLayoutForgeCandidates} from './original-blacksmith-second-layout-candidates.mjs';
 /* Source-specific approval Hunter Dec 26 20:28:59 UTC, five requested. Three stone and two native-verified wood-deck fixture variants; job eligibility still requires real site proof. */
@@ -120,7 +121,7 @@ export const familyForgeCandidates=Object.freeze([
   "placementContractSha256": "269364c9a21c43cb3051773fdc886cce15edcf01da7915aa1b78552e9f6cd71b",
   "stockPolicyRevision": "adventure:ad6:mountain-blacksmith-large1-workday-v1"
 }
-].map(row=>Object.freeze({...row,entrance:Object.freeze(row.entrance)})));
+].map(row=>{const p=practicalForgePin(row.canonicalId);if(!p||row.sourceVersion===p.sourceVersion)return Object.freeze({...row,entrance:Object.freeze(row.entrance)});if(row.sourceVersion!==p.previous||row.placementContractSha256!==p.oldContract||p.historicalRole?.sourceVersion!==row.sourceVersion)throw Error('Wrong practical generic forge predecessor');return Object.freeze({...p.newRole,entrance:Object.freeze(p.newRole.entrance)});}));
 export const familyForgeForId=id=>familyForgeCandidates.find(r=>r.canonicalId===id);
 export const familyForgeForProducer=(producerId,sourceVersion)=>familyForgeCandidates.find(r=>r.producerId===producerId&&r.sourceVersion===sourceVersion);
 export const familyForgeStockPolicy=id=>familyForgeForId(id)?.stockPolicyRevision;

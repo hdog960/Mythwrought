@@ -439,7 +439,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     if(plant)return {boxes:plant.boxes};
     if(isBiome130BlockId(id)){
       const source=biome130Block(id,world.rotationAt?.(x,y,z)??0);
-      return {boxes:source.boxes};
+      const parts=fit.biomeParts(world,[x,y,z]);return {boxes:parts?.length?[...source.boxes,...parts.map(p=>p.box)]:source.boxes};
     }
     if(isPack2LiveId(id)){
       const state=world.getPack2State?.(x,y,z);

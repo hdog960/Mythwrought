@@ -354,7 +354,7 @@ export function createManual14SectionView(world,{directory,readRows,readRow,read
   return boxes.length?{boxes}:null;
  }
  return Object.freeze({world,allowCompactPack1,get,readShape,entries,entriesInSection,size:()=>count,
-  upperRevision:generation,upperOccupied:key=>upper.has(key)||[...fit.worldCells(world,'pack3:'),...fit.worldCells(world,'local:')].some(at=>{const [cx,cz,section]=manual14ChunkKey(at).split(',').map(Number);return runtimeMeshKey(cx,cz,section)===key;}),
+  upperRevision:generation,upperOccupied:key=>upper.has(key)||[...fit.worldCells(world,'pack3:'),...fit.worldCells(world,'local:'),...fit.worldCells(world,'biome130:')].some(at=>{const [cx,cz,section]=manual14ChunkKey(at).split(',').map(Number);return runtimeMeshKey(cx,cz,section)===key;}),
   supportsLegacyCell(at){
    if(!bounded(at))throw TypeError('Invalid backing query');
    return backing.has(key(at));

@@ -282,7 +282,7 @@ export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VE
  const compiled=sectionGeometry(entries,maxVertices,layer.allowCompactPack1===true,section);
  // The stock Pack3 owner keeps its original roof instancing/indexing. Only authenticated source-local roof bearing pads use this additive opaque stream.
  const inSection=([x,y,z])=>x>=worldX&&x<worldX+CHUNK_SIZE&&z>=worldZ&&z<worldZ+CHUNK_SIZE&&y>=minY&&y<=maxY;
- const extra=[...fittedBearingRuntime.roofRows(layer.world,inSection),...fittedBearingRuntime.worldCells(layer.world,'local:').filter(inSection).map(at=>({at,parts:fittedBearingRuntime.emptyParts(layer.world,at)}))];
+ const extra=[...fittedBearingRuntime.roofRows(layer.world,inSection),...fittedBearingRuntime.worldCells(layer.world,'local:').filter(inSection).map(at=>({at,parts:fittedBearingRuntime.emptyParts(layer.world,at)})),...fittedBearingRuntime.worldCells(layer.world,'biome130:').filter(inSection).map(at=>({at,parts:fittedBearingRuntime.biomeParts(layer.world,at)}))];
  const extraVertices=extra.reduce((n,r)=>n+r.parts.length*36,0);
  if(compiled.vertices+extraVertices>maxVertices)throw new Manual14ChunkBudgetExceeded([cx,cz,section].join(','));
  if(compiled.vertices>maxVertices)throw RangeError('Manual 1/4 chunk exceeds bounded iPhone triangle budget');

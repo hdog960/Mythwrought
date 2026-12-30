@@ -1,5 +1,6 @@
+import {practicalForgePin} from './practical-forge-bearing-pins.mjs';
 // Exact owner-approved inactive second-layout smiths; no pool credit without installed proof.
-export const secondLayoutForgeCandidates=Object.freeze([
+export const historicalSecondLayoutForgeCandidates=Object.freeze([
   {
     "canonicalId": "r3a:blacksmith:temperate:small:2",
     "producerId": "r3a:blacksmith:temperate:small:2",
@@ -226,3 +227,5 @@ export const secondLayoutForgeCandidates=Object.freeze([
   }
 ].map(row=>Object.freeze({...row,entrance:Object.freeze(row.entrance),anvil:Object.freeze(row.anvil),hearth:Object.freeze(row.hearth)})));
 
+
+export const secondLayoutForgeCandidates=Object.freeze(historicalSecondLayoutForgeCandidates.map(r=>{const p=practicalForgePin(r.canonicalId);if(!p)return r;if(r.sourceVersion!==p.previous||r.placementContractSha256!==p.oldContract||r.fingerprint!==p.historicalFingerprint)throw Error('Wrong practical cold-second predecessor');return Object.freeze({...p.newRole});}));

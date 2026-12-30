@@ -412,7 +412,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
     if (section === 0) surfaceOwners.add(runtimeMeshKey(cx, cz, section));
   }
   function validateUpperFurnishings(ownedFinalLimit, nativeUpperGroup) {
-    for(const at of practicalFit.worldCells(world,'local:'))registerUpperTradeCell(...at);
+    for(const at of [...practicalFit.worldCells(world,'local:'),...practicalFit.worldCells(world,'biome130:')])registerUpperTradeCell(...at);
     for(const source of manual14.snapshot().sources??[]){const p=practicalFit.candidate(source);if(!p?.roofHosts)continue;if(!practicalFit.source(source)||!pack3?.runtime)throw Error('Wrong practical forge physical roof owner');const roof=p.roofHosts.map(r=>{const at=r.at.map((v,i)=>v+source.origin[i]),actual=pack3.runtime.get(at);if(actual?.asset!==r.asset||actual.yaw!==r.yaw)throw Error('Missing exact practical forge roof '+at);return{at};});registerRoofPlacements(roof);}
     const measured = [];
     for (const key of new Set([...upperFurnitureOwners, ...upperFittingOwners, ...upperTradeOwners, ...surfaceOwners, ...roofOwners, ...(nativeUpperGroup?.keys??[])])) {

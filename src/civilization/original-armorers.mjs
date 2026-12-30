@@ -1,3 +1,4 @@
+import {practicalForgePin} from './practical-forge-bearing-pins.mjs';
 import{approvedArmorerRoofSuccessors}from'./armorer-roof-successors.mjs';
 import { PAIRED_STONE_SLAB } from '../block-packs/pack-1/stone-shapes.mjs';
 import { saveFingerprint } from '../persistence.mjs';
@@ -295,8 +296,9 @@ function bind(row) {
 
 const frozenArmorers=[...originals,...stoneOriginals];
 const successorArmorers=approvedArmorerRoofSuccessors.map(s=>{const base=frozenArmorers.find(r=>r.canonicalId===s.canonicalId&&r.sourceVersion===s.predecessor&&r.placementContractSha256===s.predecessorContractSha256&&(r.producerId??r.canonicalId)===s.producerId);if(!base||Boolean(base.fingerprint)!==Boolean(s.fingerprint))throw Error('Unverified exact armorer successor registry lineage');return {...base,sourceVersion:s.sourceVersion,placementContractSha256:s.placementContractSha256,...(base.fingerprint&&{fingerprint:s.fingerprint})};});
-export const armorerReceivers=Object.freeze([...frozenArmorers,...successorArmorers].map(bind));
-export const armorers=Object.freeze(frozenArmorers.map(r=>armorerReceivers.find(q=>q.canonicalId===r.canonicalId&&q.sourceVersion===(approvedArmorerRoofSuccessors.find(s=>s.canonicalId===r.canonicalId)?.sourceVersion??r.sourceVersion))));
+const fittedArmorers=frozenArmorers.flatMap(row=>{const p=practicalForgePin(row.canonicalId);if(!p)return [];if(row.canonicalId!=='r3:armorer:snow:large:2'||row.sourceVersion!==p.previous||row.placementContractSha256!==p.oldContract||(row.producerId??row.canonicalId)!==p.producerId||p.biome!=='snow'||p.classification!=='town'||p.newRole.priorRoleCredit!==false||p.newRole.priorPlacementCredit!==false)throw Error('Wrong exact fitted armorer predecessor');const prior=bind(row);if(JSON.stringify({...prior,sourceVersion:p.sourceVersion,placementContractSha256:p.placementContractSha256,fingerprint:p.sourceFingerprint,priorRoleCredit:false,priorPlacementCredit:false})!==JSON.stringify(p.newRole))throw Error('Wrong exact fitted armorer role');return [{...row,sourceVersion:p.sourceVersion,placementContractSha256:p.placementContractSha256,fingerprint:p.sourceFingerprint,priorRoleCredit:false,priorPlacementCredit:false}];});
+export const armorerReceivers=Object.freeze([...frozenArmorers,...successorArmorers,...fittedArmorers].map(bind));
+export const armorers=Object.freeze(frozenArmorers.map(r=>armorerReceivers.find(q=>q.canonicalId===r.canonicalId&&q.sourceVersion===(practicalForgePin(r.canonicalId)?.sourceVersion??approvedArmorerRoofSuccessors.find(s=>s.canonicalId===r.canonicalId)?.sourceVersion??r.sourceVersion))));
 export const armorerForPlot = plot => plot?.turns === 0 ? armorerReceivers.find(r =>
   r.canonicalId === plot.canonicalId && r.sourceVersion === plot.sourceVersion) : undefined;
 

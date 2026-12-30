@@ -21,13 +21,14 @@ export function createFittedBearingRuntime(profiles){
  function pack2Parts(state,cell){const row=states.get(state);if(!row)return null;if(key(cell)!==key(row.at))throw Error('Foreign fitted Pack2 cell');return recheck(row);}
  function roofRows(world,filter=()=>true){return [...(worlds.get(world)?.rows.values()??[])].filter(r=>r.site.stock.asset.startsWith('pack3:')&&filter(r.at)).map(r=>({at:r.at,parts:recheck(r)}));}
  function worldCells(world,prefix){return [...(worlds.get(world)?.rows.values()??[])].filter(r=>r.site.stock.asset.startsWith(prefix)).map(r=>r.at);}
+ function biomeParts(world,cell){const row=worlds.get(world)?.rows.get(key(cell));return row?.site.stock.asset.startsWith("biome130:")?recheck(row):null;}
  function emptyParts(world,cell){const row=worlds.get(world)?.rows.get(key(cell));return row?.site.stock.asset==='local:oak'?recheck(row):null;}
  function worldParts(world,cell,asset){const row=worlds.get(world)?.rows.get(key(cell));if(!row)return null;if(row.site.stock.asset!==asset)throw Error('Foreign fitted stock asset');return recheck(row);}
  function reserved(world,x,y,z){const owner=worlds.get(world);return Boolean(owner&&owner.protected.has(key(local(owner.source,[x,y,z]))));}
  function protect(s,a){const p=candidate(s);return Boolean(p&&source(s)&&protectedCells.get(p).has(key(local(s,a))));}
  // Existing authored mesh is never replaced; material tint is recorded per exact fitted part.
  function appendPacked(stock,parts,cell,materialTag=21){if(!parts?.length)return stock;const out=new Float32Array(stock.length+parts.length*36*9);out.set(stock);let k=stock.length;for(const {box:b,tint}of parts)for(const [axis,face]of [[0,[0,4,6,2]],[0,[1,3,7,5]],[1,[0,1,5,4]],[1,[2,6,7,3]],[2,[0,2,3,1]],[2,[4,5,7,6]]]){const shade=axis===1?(face[0]===0?.69:1.07):axis===0?.86:.94;for(const i of [0,1,2,0,2,3]){const a=[0,1,2].map(j=>b[j+3*((face[i]>>j)&1)]);out.set([...a.map((n,j)=>cell[j]+n),...tint.map(v=>v*shade),a[0],a[2],materialTag],k);k+=9;}}return out;}
- return freeze({profiles:list,candidate,plan,source,sourceDraft,bindRole,bindBlueprint,fittedManualRow,markView,mountWorld,pack2Parts,emptyParts,worldParts,worldCells,roofRows,reserved,protect,appendPacked});
+ return freeze({profiles:list,candidate,plan,source,sourceDraft,bindRole,bindBlueprint,fittedManualRow,markView,mountWorld,pack2Parts,emptyParts,biomeParts,worldParts,worldCells,roofRows,reserved,protect,appendPacked});
 }
 export const fittedBearingRuntime=createFittedBearingRuntime([...yardLocalProfiles,...greenhouseLocalProfiles,...tradeLocalProfiles,...practicalForgeProfiles]);
 

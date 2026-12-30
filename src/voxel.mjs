@@ -625,8 +625,7 @@ export function raycast(world,eye,direction,maxDistance=7,{includeNaturalPack2Wa
       if(id===BLOCK.AIR||id===76)return null;
       if(isPack2LiveId(id))
         {const state=world.getPack2State(x,y,z),boxes=pack2ShapeOf(id,state).boxes,parts=fit.pack2Parts(state,[x,y,z]);return {boxes:parts?.length?[...boxes,...parts.map(p=>p.box)]:boxes};}
-      if(isPhysicalShape(id))
-        return {boxes:physicalShape(id,world.rotationAt?.(x,y,z)??0).boxes};
+      if(isPhysicalShape(id)){const boxes=physicalShape(id,world.rotationAt?.(x,y,z)??0).boxes,parts=isBiome130BlockId(id)?fit.biomeParts(world,[x,y,z]):null;return {boxes:parts?.length?[...boxes,...parts.map(p=>p.box)]:boxes};}
       return FULL_CUBE;
     },maxDistance);
     let nearestWater=null;
@@ -735,7 +734,7 @@ export function collides(world,x,feet,z){
           if(!isPhysicalShape(id))return true;
           const asset=physicalShape(id,world.rotationAt?.(bx,by,bz)??0);
           if(!asset.solid)continue;
-          for(const box of asset.boxes){
+          for(const box of (isBiome130BlockId(id)?[...asset.boxes,...(fit.biomeParts(world,[bx,by,bz])??[]).map(p=>p.box)]:asset.boxes)){
             if(x+BODY_RADIUS>bx+box[0]+e&&x-BODY_RADIUS<bx+box[3]-e&&
                feet+BODY_HEIGHT>by+box[1]+e&&feet<by+box[4]-e&&
                z+BODY_RADIUS>bz+box[2]+e&&z-BODY_RADIUS<bz+box[5]-e)return true;

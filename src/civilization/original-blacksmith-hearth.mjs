@@ -1,3 +1,6 @@
+import {historicalSecondLayoutForgeCandidates} from './original-blacksmith-second-layout-candidates.mjs';
+import {practicalForgePin} from './practical-forge-bearing-pins.mjs';
+import {saveFingerprint} from '../persistence.mjs';
 import {historicalLaterLayoutForgeCandidates} from './original-blacksmith-later-layout-candidates.mjs';
 import {bindInactiveSecondForge} from './original-blacksmith-second-layout.mjs';
 import { OPEN_FLUE_MASONRY } from '../block-packs/pack-4/hearth-civic.mjs';
@@ -32,8 +35,9 @@ export const hasOriginalBlacksmithHearth = (id, version) => originalHearths.get(
 
 /** Reuse the original Builder hearth and bind the declared anvil to its stone deck. */
 export function originalBlacksmithHearthPlacements(blueprint, sourceVersion, placements) {
-  const registeredFamily=familyForgeForProducer(blueprint.id,sourceVersion)??historicalLaterLayoutForgeCandidates.find(r=>r.producerId===blueprint.id&&r.sourceVersion===sourceVersion); if(registeredFamily?.layout?.startsWith('cold-'))return bindInactiveSecondForge(blueprint,sourceVersion,placements);
-  if (!hasOriginalBlacksmithHearth(registeredFamily?.canonicalId??blueprint.id, sourceVersion)) return placements;
+  const practical=practicalForgePin(blueprint.id),historicalGeneric=practical?.historicalRole&&!practical.historicalRole.layout&&sourceVersion===practical.previous?practical:null;if(historicalGeneric&&saveFingerprint(JSON.stringify(blueprint))!==historicalGeneric.historicalFingerprint)throw Error('Wrong exact historical generic forge source');
+  const registeredFamily=familyForgeForProducer(blueprint.id,sourceVersion)??[...historicalLaterLayoutForgeCandidates,...historicalSecondLayoutForgeCandidates].find(r=>r.producerId===blueprint.id&&r.sourceVersion===sourceVersion)??historicalGeneric?.historicalRole; if(registeredFamily?.layout?.startsWith('cold-'))return bindInactiveSecondForge(blueprint,sourceVersion,placements);
+  if (!historicalGeneric&&!hasOriginalBlacksmithHearth(registeredFamily?.canonicalId??blueprint.id, sourceVersion)) return placements;
   const hearths = placements.filter(row => row.asset === fireplace);
   const courses = placements.filter(row => row.asset === chimney);
   if (hearths.length !== 1 || courses.length !== 3) throw Error('Original forge hearth or courses changed');

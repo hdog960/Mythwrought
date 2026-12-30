@@ -6,7 +6,7 @@ import { isAlternateMasonId, masonCanonicalId } from './stonemason-identities.mj
 
 /** Construct the original default-facing footprint from a Builder module plan. */
 export function originalModulePlacement(blueprint, sourceVersion, surfaceKind) {
-  const historicalPractical=practicalForgeProfiles.find(p=>p.producerId===blueprint.id&&p.previous===sourceVersion);
+  const historicalPractical=practicalForgeProfiles.find(p=>p.newRole?.layout?.startsWith('cold-')&&p.producerId!==p.canonicalId&&p.producerId===blueprint.id&&p.previous===sourceVersion);
   const historical=historicalPractical?inactiveSecondForgeSource(blueprint,sourceVersion):null;
   if(historicalPractical&&historical?.canonicalId!==historicalPractical.canonicalId)throw Error('Wrong historical practical forge source');
   let canonicalId = workshopForProducer(blueprint.id, sourceVersion)?.canonicalId ?? historical?.canonicalId ?? blueprint.id;

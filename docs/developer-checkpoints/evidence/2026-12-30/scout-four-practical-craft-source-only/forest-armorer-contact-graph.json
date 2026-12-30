@@ -1,0 +1,513 @@
+{
+  "head": "1a26ebb69cc35774e57794b47adb1bdb9068ab19",
+  "revision": 1673,
+  "authority": false,
+  "results": [
+    {
+      "id": "r3a:blacksmith:enchanted-forest:large:4",
+      "producerId": "r3a:blacksmith:enchanted-forest:large:4",
+      "predecessor": "667df3bfb9092f59550bdf9c0e1bd3cca4724b6b40d159109f3b70e9b88573d6",
+      "source": "847a3338e9b6101661e5d38beaa5fc6a7a230c764d56cbc90c47680f7ebcfb4f",
+      "contract": "fa8fddf2fe5b6d16dfb08b67081226f7d9b06cdfc364b30a3bdfb2b3791890bd",
+      "stockRows": 6714,
+      "manualRows": 4515,
+      "originalSourceUnchanged": true,
+      "originalRole": {
+        "canonicalId": "r3a:blacksmith:enchanted-forest:large:4",
+        "producerId": "r3a:blacksmith:enchanted-forest:large:4",
+        "sourceVersion": "667df3bfb9092f59550bdf9c0e1bd3cca4724b6b40d159109f3b70e9b88573d6",
+        "biome": "enchanted-forest",
+        "size": "large",
+        "classification": "town",
+        "turns": 0,
+        "entrance": [
+          20,
+          2,
+          41
+        ],
+        "placementContractSha256": "c66176b6a6d95e004e20dd1be0fe74af54fde680b4dae5b3eed29cb888e71999",
+        "layout": "cold-fourth",
+        "fingerprint": "e5134633",
+        "anvil": [
+          37,
+          2,
+          35
+        ],
+        "hearth": [
+          3,
+          2,
+          14
+        ],
+        "anvilName": "cold hammer anvil",
+        "hearthName": "cold hearth, unpowered hollow chimney",
+        "workSpace": "front",
+        "stockSpace": "rear",
+        "anvilSpace": "east-bay",
+        "stockPolicyRevision": "adventure:ad6:enchanted-forest-blacksmith-large4-workday-v1"
+      },
+      "seatAt": [
+        37,
+        2,
+        35
+      ],
+      "seatShape": [
+        0.33,
+        0,
+        0.21,
+        0.67,
+        0.07,
+        0.79
+      ],
+      "seatContactArea": 0.1972,
+      "contact": [
+        {
+          "stock": {
+            "parts": 19926,
+            "rooted": 3036,
+            "missing": 16890
+          },
+          "candidate": {
+            "parts": 21461,
+            "rooted": 21461,
+            "missing": 0
+          }
+        },
+        {
+          "stock": {
+            "parts": 19910,
+            "rooted": 3036,
+            "missing": 16874
+          },
+          "candidate": {
+            "parts": 21445,
+            "rooted": 21445,
+            "missing": 0
+          }
+        }
+      ],
+      "fixtureOriginalVisible": 24,
+      "fixtureOriginalCollision": 24,
+      "extraCells": 267,
+      "mounts": 922,
+      "parts": 1535,
+      "archiveSyntheticHost": true,
+      "authority": false,
+      "worldMounted": false
+    },
+    {
+      "id": "r3:armorer:snow:large:2",
+      "producerId": "r3a:armorer:snow:large:2",
+      "predecessor": "606e10e440b626f7f0aaa39172d51a912664f73ab73b3122e9621406afd5d34c",
+      "source": "ca13104f75ecfea8f65b541de0b25f88721041b51154b7be067a724e1635898f",
+      "contract": "b62ff1e7ec8158429943bec9e11864e7c5328f3061bf69282e35bbad8ef743c5",
+      "stockRows": 6007,
+      "manualRows": 1571,
+      "originalSourceUnchanged": true,
+      "originalRole": {
+        "canonicalId": "r3:armorer:snow:large:2",
+        "producerId": "r3a:armorer:snow:large:2",
+        "sourceVersion": "606e10e440b626f7f0aaa39172d51a912664f73ab73b3122e9621406afd5d34c",
+        "placementContractSha256": "a19ab3d9d4d8ba0e0fbc2caa0846b844923debbdfa65e51655f0a2b057569cc8",
+        "dimensions": [
+          40,
+          27,
+          39
+        ],
+        "gate": [
+          19,
+          2,
+          38
+        ],
+        "anvil": [
+          8,
+          2,
+          32
+        ],
+        "stock": [
+          31,
+          2,
+          5
+        ],
+        "publicCell": [
+          8,
+          2,
+          30
+        ],
+        "corners": [
+          [
+            31,
+            4
+          ],
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            31
+          ],
+          [
+            8,
+            31
+          ]
+        ],
+        "biome": "snow",
+        "size": "large",
+        "key": "r3-armorer-snow-large-2",
+        "occupation": "armorer",
+        "classification": "town",
+        "turns": 0,
+        "extents": {
+          "x": 40,
+          "z": 39
+        },
+        "building": "Armorer",
+        "displayName": "Armorer",
+        "floor": 59,
+        "registryGeneration": "civ-r3-armorer-snow-large-2-worker-v1",
+        "itemId": "artifice:material:stone-grit",
+        "recipeId": "artifice:recipe:stone-grit",
+        "stockPolicyRevision": "adventure:ad6:r3-armorer-snow-large-2-workday-v1",
+        "fixtures": [
+          {
+            "at": [
+              8,
+              2,
+              32
+            ],
+            "asset": "pack5:088",
+            "variant": "blackiron-horn",
+            "orientation": 0
+          },
+          {
+            "at": [
+              31,
+              2,
+              5
+            ],
+            "asset": "pack4:057",
+            "numericId": 170,
+            "orientation": 0,
+            "variant": null
+          }
+        ],
+        "route": [
+          [
+            31,
+            2,
+            4
+          ],
+          [
+            30,
+            2,
+            4
+          ],
+          [
+            29,
+            2,
+            4
+          ],
+          [
+            28,
+            2,
+            4
+          ],
+          [
+            27,
+            2,
+            4
+          ],
+          [
+            26,
+            2,
+            4
+          ],
+          [
+            25,
+            2,
+            4
+          ],
+          [
+            24,
+            2,
+            4
+          ],
+          [
+            23,
+            2,
+            4
+          ],
+          [
+            22,
+            2,
+            4
+          ],
+          [
+            21,
+            2,
+            4
+          ],
+          [
+            20,
+            2,
+            4
+          ],
+          [
+            19,
+            2,
+            4
+          ],
+          [
+            19,
+            2,
+            5
+          ],
+          [
+            19,
+            2,
+            6
+          ],
+          [
+            19,
+            2,
+            7
+          ],
+          [
+            19,
+            2,
+            8
+          ],
+          [
+            19,
+            2,
+            9
+          ],
+          [
+            19,
+            2,
+            10
+          ],
+          [
+            19,
+            2,
+            11
+          ],
+          [
+            19,
+            2,
+            12
+          ],
+          [
+            19,
+            2,
+            13
+          ],
+          [
+            19,
+            2,
+            14
+          ],
+          [
+            19,
+            2,
+            15
+          ],
+          [
+            19,
+            2,
+            16
+          ],
+          [
+            19,
+            2,
+            17
+          ],
+          [
+            19,
+            2,
+            18
+          ],
+          [
+            19,
+            2,
+            19
+          ],
+          [
+            19,
+            2,
+            20
+          ],
+          [
+            19,
+            2,
+            21
+          ],
+          [
+            19,
+            2,
+            22
+          ],
+          [
+            19,
+            2,
+            23
+          ],
+          [
+            19,
+            2,
+            24
+          ],
+          [
+            19,
+            2,
+            25
+          ],
+          [
+            19,
+            2,
+            26
+          ],
+          [
+            19,
+            2,
+            27
+          ],
+          [
+            19,
+            2,
+            28
+          ],
+          [
+            19,
+            2,
+            29
+          ],
+          [
+            19,
+            2,
+            30
+          ],
+          [
+            19,
+            2,
+            31
+          ],
+          [
+            18,
+            2,
+            31
+          ],
+          [
+            17,
+            2,
+            31
+          ],
+          [
+            16,
+            2,
+            31
+          ],
+          [
+            15,
+            2,
+            31
+          ],
+          [
+            14,
+            2,
+            31
+          ],
+          [
+            13,
+            2,
+            31
+          ],
+          [
+            12,
+            2,
+            31
+          ],
+          [
+            11,
+            2,
+            31
+          ],
+          [
+            10,
+            2,
+            31
+          ],
+          [
+            9,
+            2,
+            31
+          ],
+          [
+            8,
+            2,
+            31
+          ]
+        ],
+        "publicShift": 0,
+        "intents": {
+          "travel": [
+            "carry-material-to-anvil",
+            "return-to-harness-stock"
+          ],
+          "rest": [
+            "prepare-abrasive-for-plate-shaping",
+            "collect-harness-stock"
+          ]
+        }
+      },
+      "seatAt": [
+        8,
+        2,
+        32
+      ],
+      "seatShape": [
+        0.33,
+        0,
+        0.21,
+        0.67,
+        0.07,
+        0.79
+      ],
+      "seatContactArea": 0.1972,
+      "contact": [
+        {
+          "stock": {
+            "parts": 15093,
+            "rooted": 7643,
+            "missing": 7450
+          },
+          "candidate": {
+            "parts": 15553,
+            "rooted": 15553,
+            "missing": 0
+          }
+        },
+        {
+          "stock": {
+            "parts": 15085,
+            "rooted": 7635,
+            "missing": 7450
+          },
+          "candidate": {
+            "parts": 15545,
+            "rooted": 15545,
+            "missing": 0
+          }
+        }
+      ],
+      "fixtureOriginalVisible": 24,
+      "fixtureOriginalCollision": 24,
+      "extraCells": 135,
+      "mounts": 282,
+      "parts": 460,
+      "archiveSyntheticHost": true,
+      "authority": false,
+      "worldMounted": false
+    }
+  ]
+}
