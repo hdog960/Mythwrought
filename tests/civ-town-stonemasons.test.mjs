@@ -12,7 +12,7 @@ import { allowsNewAlphaBuilding } from '../src/civilization/alpha-building-scope
 import { PAIRED_STONE_SLAB } from '../src/block-packs/pack-1/stone-shapes.mjs';
 import { resolveHearthCell } from '../src/civilization/hearth-materializer.mjs';
 import { isAlternateMasonId } from '../src/civilization/stonemason-identities.mjs';
-import { authorizeOrdinaryInstitutionHill } from '../src/civilization/ordinary-theater-hill.mjs';
+import { authorizeOrdinaryInstitutionHill, exactTownMasonHill } from '../src/civilization/ordinary-theater-hill.mjs';
 import { originalModulePlacement } from '../src/civilization/original-module-placement-contract.mjs';
 import { originalModuleStaticPlacements } from '../src/civilization/settlement-materializer.mjs';
 import { stonemasons, stonemasonForPlot } from '../src/civilization/original-stonemasons.mjs';
@@ -83,14 +83,21 @@ test('authored benches, finishing fixtures and aisle are unchanged', { skip: !pr
   const { createPlacementContract } = await import(pathToFileURL(resolve(process.env.BUILDER, 'src/building-pool/unified/placement.mjs')));
   const { inherited } = await openPinnedBuilderSources(process.env.BUILDER);
   for (const row of stonemasons.filter(row => !isAlternateMasonId(row.canonicalId))) {
-    const original = await inherited.inspectBlueprint(row.canonicalId, row.sourceVersion);
+    const { exactWorkshop } = await import('../src/civilization/exact-workshop-lineage.mjs');
+    const { deriveWorkshop } = await import('../tools/civilization/exact-workshop.mjs');
+    const repair = exactWorkshop(row.canonicalId);
+    const frozen = repair ? (await inherited.inspectPlacementSource(row.canonicalId, repair.old)).blueprint : await inherited.inspectBlueprint(row.canonicalId, row.sourceVersion);
+    if (repair) assert.equal(hash(frozen), repair.old);
+    const original = repair ? deriveWorkshop(row.canonicalId, frozen) : frozen;
     assert.equal(hash(original), row.sourceVersion);
     const placement = createPlacementContract(originalModulePlacement(original, row.sourceVersion, row.biome));
     assert.equal(hash(placement), row.placementContractSha256);
     const site = { classification: 'town', biome: row.biome };
-    const large = row.canonicalId.endsWith(':large:1');
-    assert.equal(Boolean(await authorizeOrdinaryInstitutionHill(site, original, placement)), large);
-    if (large) {
+    // Every exact registered current Town workshop is source-authenticated.
+    assert.equal(Boolean(await authorizeOrdinaryInstitutionHill(site, original, placement)), true);
+    assert.equal(exactTownMasonHill(site, { canonicalId: row.canonicalId, sourceVersion: row.sourceVersion, origin: [0, 2, 0], turns: 0 }), true);
+    assert.equal(exactTownMasonHill(site, { canonicalId: row.canonicalId, sourceVersion: row.sourceVersion, origin: [0, 2, 0], turns: 1 }), false);
+    {
       assert.equal(await authorizeOrdinaryInstitutionHill({ ...site, classification: 'city' }, original, placement), null);
       assert.equal(await authorizeOrdinaryInstitutionHill(site, { ...original, modules: [] }, placement), null);
       assert.equal(await authorizeOrdinaryInstitutionHill(site, original, { ...placement, dimensions: [1, 1, 1] }), null);

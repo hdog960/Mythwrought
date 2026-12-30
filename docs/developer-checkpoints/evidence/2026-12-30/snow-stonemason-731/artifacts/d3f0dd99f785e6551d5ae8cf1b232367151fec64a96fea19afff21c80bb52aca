@@ -1,0 +1,80 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:stonemason:snow:small:1",
+  "version": "86cab3de4becfb1fedab41d0fcb37c8603ddfe82ad19f8df205f664135420fe6",
+  "role": "stonemason",
+  "workerId": "civ:surface-v1:167826651:11:12:snow-stonemason-small-1:stonemason",
+  "source": {
+    "path": "docs/developer-checkpoints/evidence/2026-12-29/scout-workshops-320/r3a-stonemason-snow-small-1/repaired-source.json"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "395cc5f603e50b0218eebd83045071c27af2f142e7eb33d111b8fe4c697966f2",
+  "scope": {
+    "site": "civ:surface-v1:167826651:11:12",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    8766,
+    9,
+    9557
+  ],
+  "settlement": "Rimeford",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        6
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        8772,
+        11,
+        9563
+      ]
+    },
+    {
+      "at": [
+        16,
+        2,
+        20
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        8782,
+        11,
+        9577
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:snow:small:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "fa273138e0b781972359316b94d26c5bd7c1c680a3f9ffee1ab10e0eee0829a1",
+  "nativeSha256": "6975b8e894eb2c04ed4b53d1bb50a4390c8fbcc0d60e7c95f750cd827f490b9f",
+  "nativePairSha256": "1868c1b0fab1675144286ef9c0c24034a1ac422383b8dc3c33f96caebe96b47b",
+  "manifestSha256": "476460e57bd8e4cc7010a6b052d6e61169a33715cd30961605042806b7ea9a00"
+}

@@ -1,4 +1,3 @@
-import { isAlternateMasonId } from './stonemason-identities.mjs';
 import { stonemasons } from './original-stonemasons.mjs';
 import {isRegisteredTownPetShop} from './original-pet-shops.mjs';
 import {originalVillagePublicans} from './original-village-publicans.mjs';
@@ -68,11 +67,12 @@ export const supportsOrdinaryInstitutionHillBiome=biome=>['desert','enchanted-fo
 // Town hill preparation uses the same source-bound, single-site terrain contract.
 // Exact Alpha large institutions and the authenticated Desert Town school are allowed; no City or unrelated source.
 // Pinned Town workshops use the same native craft verification as registered yards.
-export function exactTownMasonHill(site, contract) {
-  return site?.classification === 'town' && stonemasons.some(row =>
-    row.canonicalId === contract?.canonicalId && row.sourceVersion === contract.sourceVersion &&
-    row.biome === site.biome && (row.canonicalId.endsWith(':large:1') || isAlternateMasonId(row.canonicalId)));
+// Family authority comes from immutable exact worker registry, never the source's ID suffix.
+export function registeredTownMasonHillPolicy(site,contract){
+ return site?.classification==='town'&&contract&&(Object.hasOwn(contract,'orientations')?js(contract.orientations)==='[0]':contract.turns===0)&&allowsNewAlphaBuilding(contract)?
+ stonemasons.find(row=>row.classification==='town'&&row.turns===0&&row.canonicalId===contract.canonicalId&&row.sourceVersion===contract.sourceVersion&&row.biome===site.biome&&/^[a-f0-9]{64}$/.test(row.placementContractSha256??''))??null:null;
 }
+export function exactTownMasonHill(site,contract){return Boolean(registeredTownMasonHillPolicy(site,contract));}
 // Exact registered Town forge eligibility only; no terrain or protection policy changes.
 export function registeredTownForgeHillPolicy(site,contract){
  if(site?.classification!=='town'||!contract||(Object.hasOwn(contract,'orientations')?js(contract.orientations)!=='[0]':contract.turns!==0)||!allowsNewAlphaBuilding(contract))return null;
@@ -440,6 +440,12 @@ export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
       r.classification === site.classification && r.canonicalId === contract.canonicalId &&
       r.sourceVersion === contract.sourceVersion && r.biome === site.biome);
   const barracks=site.classification==='village'&&allowsNewAlphaBuilding(contract)&&smallBarracksSource(source.id,contract.sourceVersion,site.biome);
+   const workshopFamily=[...stonemasons,...materialWorkshops].find(r=>r.canonicalId===contract.canonicalId);
+   if(workshopFamily){
+    const registered=[...stonemasons,...materialWorkshops].find(r=>r.canonicalId===contract.canonicalId&&r.sourceVersion===contract.sourceVersion&&r.classification===site.classification&&r.biome===site.biome&&r.turns===0);
+    const digest=async text=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(!registered||!allowsNewAlphaBuilding(contract)||js(contract.orientations)!=='[0]'||!matchesModuleProducer(contract,source.id)||source.type!==registered.occupation||await digest(serialized)!==registered.sourceVersion||await digest(expectedContract)!==registered.placementContractSha256)return null;
+   }
   const mason=source.type==='stonemason' && exactTownMasonHill(site,contract) &&
     matchesModuleProducer(contract,source.id) && allowsNewAlphaBuilding(contract);
   const original=mason||gate||lookout||craft||barracks?originalModulePlacement(source,contract.sourceVersion,site.biome):originalInstitutionPlacement(source,contract.sourceVersion).placement;

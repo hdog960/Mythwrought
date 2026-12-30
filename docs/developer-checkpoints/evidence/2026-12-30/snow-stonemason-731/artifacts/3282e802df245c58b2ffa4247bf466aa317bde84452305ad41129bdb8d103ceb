@@ -1,0 +1,96 @@
+{
+  "schema": "mythwrought.business-pool05-stonemason.v1",
+  "id": "r3a:stonemason:snow:small:1",
+  "version": "2f3c8564ca93a36b8db1370fe94a955925da8bed6d8960fb324c646f2c5d7177",
+  "role": "stonemason",
+  "worker": "civ:surface-v1:2131249359:9:-4:snow-stonemason-small-1:stonemason",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:9:-4",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120",
+    "name": "Icebridge",
+    "origin": [
+      7410,
+      12,
+      -2693
+    ],
+    "turns": 0,
+    "classification": "town"
+  },
+  "fixtures": [
+    {
+      "name": "primary stonemason preparation bench",
+      "position": [
+        6,
+        2,
+        6
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    },
+    {
+      "name": "icegranite-carving-shelter stock marker",
+      "position": [
+        16,
+        2,
+        20
+      ],
+      "assetRef": "pack1:007",
+      "active": false,
+      "requiresPhysicalFit": true,
+      "noInteractiveCrafting": true
+    }
+  ],
+  "stock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:snow:small:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "side": "buy",
+      "quantity": 1,
+      "totalUnits": 120,
+      "itemId": "artifice:material:stone-grit"
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "totalUnits": 80,
+      "itemId": "artifice:material:stone-grit"
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 3,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "cataloged": false,
+  "reportSha256": "a444245ddda63d2cdf371aa2d4f2a07c92101e005e7d185d1df59807a670f06b",
+  "nativePairSha256": "eb13f8a7cf5eb6caa2c6b361689f68c5c2707080035b0531c6c6e8a87bf91477",
+  "manifestSha256": "36ef4a3c1003790703cbaee7ec4d4413bff69adba73e84b533c19bd5a9757b3e",
+  "nativeReportSha256": "894a2bb8abd3c17021680f72d659176d37cec73c1e655e9e2f61c47a417814b7",
+  "workdaySha256": "87e0d0fce440ee49b987956d88268a5e58d87d0282bfb0f4c169e2563661907b",
+  "ledgerSha256": "7c484093d70a9489a77e5dbd9bf76f322f6cfdbc27625c5d02a9440110009341",
+  "verificationSha256": "f41b8c590af7ad450d71dd1f6b22bc15deffaec5461fe055478485b179aeaf1d",
+  "runnerSha256": "2391e0027a925565572ccdd10a5a9c91558d3e5bb6232548de3e7f2fea1b41cc"
+}

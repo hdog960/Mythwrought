@@ -1,0 +1,64 @@
+import assert from'node:assert/strict';
+import {createHash} from'node:crypto';
+import {readFileSync,writeFileSync} from'node:fs';
+import {pathToFileURL} from'node:url';
+import {stonemasons} from'../../src/civilization/original-stonemasons.mjs';
+import {originalModuleStaticPlacements} from'../../src/civilization/settlement-materializer.mjs';
+import {resolveOriginalManual14Construction} from'../../src/civilization/manual14-expanded-world.mjs';
+import {openOrdinaryDesertProduction} from'../../src/civilization/ordinary-desert-production.mjs';
+import {verifyStonemasonNative} from'./stonemason-native-exact.mjs';
+import {inspectSavedVillageStage} from'./village-plot-replay.mjs';
+import {sourceOwnerKeys} from'../../tests/helpers/civ-prestige-visual-views.mjs';
+import {materialBalancedShellPlan,balancedShellSight,validateMaterialShellFramingPlan,assertFreshMaterialComposition} from'./material-balanced-shell-plan.mjs';
+import {validateShopWarmExteriorSeats,captureShopWarmExterior} from'./shop-warm-exterior-plan.mjs';
+import{projectSourceEnvelopeBounds,requireFullSourceEnvelope}from'./source-composition-screen.mjs';
+const sha=b=>createHash('sha256').update(b).digest('hex'),hash=v=>sha(JSON.stringify(v)),hex=/^[a-f0-9]{64}$/,vec=(v,int=false)=>Array.isArray(v)&&v.length===3&&v.every(int?Number.isSafeInteger:Number.isFinite);
+export const MATERIAL_EXTERIOR_VIEWPORT=Object.freeze({width:932,height:520});
+export const MATERIAL_EXTERIOR_CANVAS=Object.freeze({width:596,height:459,aspect:774/596});
+export function validateMaterialExteriorCanvas(actual,plan){
+ assert.deepEqual([actual.width,actual.height],[MATERIAL_EXTERIOR_CANVAS.width,MATERIAL_EXTERIOR_CANVAS.height],'Actual stock scene dimensions differ from sealed exterior plan');
+ assert.equal(actual.aspect,plan.aspect,'Actual renderer aspect differs from sealed exterior plan');return true;
+}
+export function materialExteriorIdentity({scope,plot,blueprint,manifestSha256,pairSha256,nativeReportSha256}){
+ const row=stonemasons.find(s=>s.canonicalId===plot.canonicalId&&s.sourceVersion===plot.sourceVersion);
+ assert(row&&plot.turns===0,'Unregistered exact material-workshop source');
+ assert.equal(blueprint.id,row.producerId??row.canonicalId);assert.equal(hash(blueprint),plot.sourceVersion,'Workshop source payload changed');
+ for(const v of [manifestSha256,pairSha256,nativeReportSha256,plot.sourceVersion])assert.match(v,hex);
+ return {scope,plot,sourceVersion:plot.sourceVersion,sourcePayloadSha256:plot.sourceVersion,manifestSha256,pairSha256,nativeReportSha256};
+}
+export function validateMaterialWarmExteriorPlan(plan,input,{fresh=false}={}){
+ const {scope,plot,blueprint}=input,actual=materialExteriorIdentity(input),row=stonemasons.find(s=>s.canonicalId===plot.canonicalId&&s.sourceVersion===plot.sourceVersion);
+ assert.equal(plan.schema,'mythwrought.material-workshop-warm-exterior-plan.v1');
+ for(const [k,v]of Object.entries(actual))assert.deepEqual(plan[k],v,'Exterior plan identity or seal changed: '+k);
+ assert.equal(plan.aspect,MATERIAL_EXTERIOR_CANVAS.aspect);assert.deepEqual(plan.viewport,MATERIAL_EXTERIOR_VIEWPORT);assert.deepEqual(plan.canvas,MATERIAL_EXTERIOR_CANVAS);assert(['strict','complete-union'].includes(plan.coverageMode));
+ const [x,y,z]=plot.origin,rows=originalModuleStaticPlacements(blueprint,plot.sourceVersion).map(p=>({...p,at:p.at.map((n,i)=>n+plot.origin[i])})),owners=sourceOwnerKeys(rows),covered=new Set(),labels=new Set();
+ assert.deepEqual(plan.owners,owners);assert.deepEqual(plan.uncovered,[]);assert(plan.views?.length>0&&plan.views.length<=6);
+ for(const v of plan.views){assert(typeof v.label==='string'&&v.label&&!labels.has(v.label)&&vec(v.seat,true)&&vec(v.target));labels.add(v.label);assert(v.seat[0]<x||v.seat[0]>=x+row.extents.x||v.seat[2]<z||v.seat[2]>=z+row.extents.z,'Exterior seat inside exact source');assert(v.countable?.length>0&&new Set(v.countable).size===v.countable.length&&v.countable.every(k=>owners.includes(k)));for(const k of v.countable)covered.add(k);}
+ assert(owners.every(k=>covered.has(k)),'Incomplete predicted source owner union');validateMaterialShellFramingPlan(plan);if(fresh)assertFreshMaterialComposition(plan);return {plan,rows,owners};
+}
+export async function prepareMaterialWarmExteriorPlan(sourceBytes,pairBytes,nativeBytes,manifestBytes,{catalog}={}){
+ const blueprint=JSON.parse(sourceBytes),manifest=JSON.parse(manifestBytes),{paving}=JSON.parse(pairBytes),{scope,plot,nativeSha256,pairSha256}=verifyStonemasonNative(nativeBytes,pairBytes);assert(manifest.assets['./']&&sha(sourceBytes)===plot.sourceVersion);
+ const row=stonemasons.find(s=>s.canonicalId===plot.canonicalId&&s.sourceVersion===plot.sourceVersion),input={scope,plot,blueprint,manifestSha256:sha(manifestBytes),pairSha256,nativeReportSha256:nativeSha256},identity=materialExteriorIdentity(input),aspect=MATERIAL_EXTERIOR_CANVAS.aspect;
+ assert(catalog&&typeof catalog.get==='function','Exact staged catalog resolver required');
+ const mounted=catalog.get(plot.canonicalId);assert.equal(mounted?.sourceVersion,plot.sourceVersion);assert.equal(hash(mounted.placement),row.placementContractSha256);
+ const rows=originalModuleStaticPlacements(blueprint,plot.sourceVersion).map(p=>({...p,at:p.at.map((n,i)=>n+plot.origin[i])})),span=Math.max(row.extents.x,row.extents.z);
+ return inspectSavedVillageStage(paving,world=>{
+  const chosen=materialBalancedShellPlan(world,rows,{plot,aspect});
+  const plan={schema:'mythwrought.material-workshop-warm-exterior-plan.v1',...identity,aspect,viewport:MATERIAL_EXTERIOR_VIEWPORT,canvas:MATERIAL_EXTERIOR_CANVAS,...chosen},checked=validateMaterialWarmExteriorPlan(plan,input,{fresh:true});validateShopWarmExteriorSeats(world,checked);return plan;
+ },{allowCompactPack1:true,resolveManual14Source:source=>resolveOriginalManual14Construction(catalog,source)});
+}
+export async function assertMaterialExteriorLiveCanvas(page,plan){
+ const actual=await page.evaluate(()=>{const canvas=document.querySelector('#scene'),rect=canvas.getBoundingClientRect();return {width:Math.round(rect.width),height:Math.round(rect.height),aspect:canvas.width/canvas.height};});
+ return validateMaterialExteriorCanvas(actual,plan);
+}
+export async function captureMaterialWarmExterior(page,checked,identity,io){
+ assertFreshMaterialComposition(checked.plan);await assertMaterialExteriorLiveCanvas(page,checked.plan);
+ const actual=await captureShopWarmExterior(page,checked,identity,io);
+ for(const c of actual.receipt.visualUnion.captured){assert.equal(c.frame.camera.aspect,checked.plan.aspect,'Actual stock camera aspect differs from sealed exterior plan');const v=checked.plan.views.find(v=>v.label===c.label);assert(v,'Actual visual view outside sealed plan');if(!v.kind)requireFullSourceEnvelope({compositionEnvelope:projectSourceEnvelopeBounds(checked.rows,c.frame.camera)});}
+ return actual;
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const [stage,s,p,n,m,out]=process.argv.slice(2);assert(out,'STAGE SOURCE PAIR NATIVE MANIFEST OUTPUT');const base=new URL('http://localhost/assets/civilization/'),{openOrdinaryDesertProduction:openStaged}=await import(pathToFileURL(stage+'/src/civilization/ordinary-desert-production.mjs').href),{catalog}=await openStaged({assets:base,fetcher:async url=>new Response(readFileSync(stage+'/assets/civilization/'+new URL(url).pathname.slice(base.pathname.length)))}),started=performance.now(),plan=await prepareMaterialWarmExteriorPlan(...[s,p,n,m].map(x=>readFileSync(x)),{catalog});writeFileSync(out,JSON.stringify(plan,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({owners:plan.owners.length,views:plan.views.length,coverageMode:plan.coverageMode,elapsedMs:performance.now()-started,uncovered:plan.uncovered}));
+}
+
+
