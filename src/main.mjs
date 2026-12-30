@@ -7294,7 +7294,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(pack5Gpu){
         // At most one <=384 KiB page upload per refresh. Progress pending
         // rooms every third frame; fully resident scenes retain 20-frame scans.
-        if(frame%20===0||frame===1||
+        if(pack5Gpu.refreshView)pack5Gpu.refreshView(veilreachCamera);
+        else if(frame%20===0||frame===1||
            (pack5Gpu.stats().pendingPages>0&&frame%3===0))
           pack5Gpu.refresh(eye());
         canvas.dataset.pack5MeshVertices=String(
@@ -8000,9 +8001,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
       const bricks=constructionLease()?.barracksBrickBinding?.(requestedWorld,candidate.layer);
       const stream=bricks?await import('./civilization/barracks-brick-stream.mjs'):null;
+      const desert=await import('./civilization/desert-stream.mjs');
       if(world!==requestedWorld)return false;
+      const ordinary=()=>createPack5GpuStream(gl,candidate.layer,{includeRecord:row=>row.anchor[1]<20,selectPartition});
+      const manualCandidate=candidate.restoredManual14?.layer??requestedWorld.manual14Layer;
       const renderer=bricks?stream.createBarracksBrickStream(gl,candidate.layer,bricks,brickRoofForUpload):
-        createPack5GpuStream(gl,candidate.layer,{includeRecord:row=>row.anchor[1]<20,selectPartition});
+        desert.desertStream(gl,requestedWorld,manualCandidate,candidate.layer,brickRoofForUpload,ordinary,createShelterSourceRevision(requestedWorld));
       if(world!==requestedWorld){renderer.dispose();return false;}
       // Stage standalone furniture before publishing or rebuilding any combined terrain.
       try{renderer.refresh(eye());}

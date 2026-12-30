@@ -1,0 +1,175 @@
+{
+  "schema": "mythwrought.dot-verified-job-ready.v1",
+  "id": "r3:lumberyard:desert:large:4",
+  "version": "63584def5a15c7cf37bbfe5636cf88083514299107a5ff0f588dfba04178f7b1",
+  "source": {
+    "path": "src/building-pool/roadmap-3b/m2-variant4-first.mjs",
+    "blob": "136a0085c9427f11f2af300a631fb26fe2e01b30"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "8bec2d0859401663420b13e469f589cb6958f6374fa651a36234ca55fde2cc7f",
+  "role": "lumber-worker",
+  "workerId": "civ:surface-v1:27193:-2:-6:desert-lumberyard-large-4:lumber-worker",
+  "settlement": "Coppermarket",
+  "classification": "town",
+  "scope": {
+    "site": "civ:surface-v1:27193:-2:-6",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v120",
+    "classification": "town",
+    "biome": "desert",
+    "origin": [
+      -1197,
+      9,
+      -4175
+    ],
+    "turns": 0,
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "placementSha256": "07a7716ad6a2a1bbc921b3836d2c5c22a485bde53582db70e34e4bf00fd72127",
+    "pavingSha256": "10af7fe75ab684e45213ff33d53f6ecad296b61acc4ac028f2e737ca759fbef4",
+    "runtimeDependenciesSha256": "6015d675cf5cdaf9298f5d6aeeec1819c43a9412504a8ebf2352b740905008cb"
+  },
+  "origin": [
+    -1197,
+    9,
+    -4175
+  ],
+  "turns": 0,
+  "fixtures": [
+    {
+      "at": [
+        14,
+        2,
+        13
+      ],
+      "block": 4,
+      "asset": "builtin:wood",
+      "module": "oasis hardwood cuttings-01",
+      "authoredRole": "oasis hardwood cuttings",
+      "point": [
+        -1183,
+        11,
+        -4162
+      ]
+    },
+    {
+      "at": [
+        18,
+        2,
+        33
+      ],
+      "numericId": 170,
+      "orientation": 0,
+      "asset": "pack4:057",
+      "module": "caravan timber crates-01",
+      "authoredRole": "caravan timber crates",
+      "point": [
+        -1179,
+        11,
+        -4142
+      ]
+    }
+  ],
+  "intents": {
+    "travel": [
+      "carry-timber-to-freight",
+      "return-to-log-racks"
+    ],
+    "rest": [
+      "load-freight-stock",
+      "sort-log-racks"
+    ]
+  },
+  "publicCell": [
+    -1178,
+    10.5,
+    -4141
+  ],
+  "walkedIn": 41,
+  "completedCycles": 2,
+  "delivered": 2,
+  "stockPolicy": "adventure:ad6:desert-lumberyard-large-4-workday-v1",
+  "stockItem": "artifice:material:splitwood-slat",
+  "buyUnits": 120,
+  "sellUnits": 80,
+  "savedStock": 2,
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 2,
+    "revision": 4,
+    "lastSupplyCycle": 2
+  },
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "offlineLedger": true,
+  "offlineWorkday": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "verifiedFunctional": true,
+  "admitted": false,
+  "reportSha256": "752573466476b8d4d8aa4cab80d69521c242c84441a8ae6ea7cdeeda698d451b",
+  "nativePairSha256": "a8aae56f9739427e86e7ad348d63855d078724a2578f1355e9df72c2633049c8",
+  "manifestSha256": "6015d675cf5cdaf9298f5d6aeeec1819c43a9412504a8ebf2352b740905008cb",
+  "nativeSha256": "607ac1b8c20d50fea44250b9ce1a4d905fe8a1eba129f2cd4f9f4468dfc09ca4",
+  "artifacts": {
+    "yardRegistry": "39b175679e4cd43e67d2bef2c140e234b5b8eb383d18f914f0d7ddf5b2411b9d",
+    "stockRegistry": "dc502969fe75a97198330e4793681559b8102be3dca277a4edc947a1ed6f5fe1",
+    "materializer": "1b1b7a083f335649cfa32da4395e13822fc519d5285f22d3d6501fdb4421b613",
+    "report": "752573466476b8d4d8aa4cab80d69521c242c84441a8ae6ea7cdeeda698d451b",
+    "native": "607ac1b8c20d50fea44250b9ce1a4d905fe8a1eba129f2cd4f9f4468dfc09ca4",
+    "pair": "a8aae56f9739427e86e7ad348d63855d078724a2578f1355e9df72c2633049c8",
+    "manifest": "6015d675cf5cdaf9298f5d6aeeec1819c43a9412504a8ebf2352b740905008cb",
+    "witness": "11c64878a9bc8434a1d1738ff76419a2872d05da1e802d599522564547724370",
+    "ledger": "59292eb31154f9e87d76dada65dc82a3ac422d11029f793b8c2f34386e1e4d64",
+    "workday": "0fbd919d2dde76a9afa4b7aa46ae2fb12c4ad271bcaeb6e6c82f710975ef8277",
+    "coldAudit": "de4c2de55a595ff9932473d0f805829c1421e855d94a6e58bc20cc96cfd13c8a",
+    "front": "bcf04f5e319d873c526e770717b208c9557112d80bfbd0acc3ba5e1351fd27d4",
+    "worker": "e27aebf1311aca7f792f897aac0ca391a5f9bed719aa71fb14f9bfe8777aebba",
+    "coldWorker": "35dc2968bc7cf1ce24c390b4f118333f4e2850f668a2397ace4508ba294c6541",
+    "quote": "b86b8471dc31f91403d98bd33e06474606b00b3ab63e5f54cc95976379466400",
+    "trade": "a62ef950b8031f9e45ce97bba8fd46f9bc99091b9fa9d8a34cda32b85ec33e61",
+    "settings": "ac787512f9538cccbf6ecea03f43916b9295b5a5c7c6b6d600a102de85343b23",
+    "source": "63584def5a15c7cf37bbfe5636cf88083514299107a5ff0f588dfba04178f7b1",
+    "service": "4271d73297a03a1a355495214fc531bd82bdcae69aa86484ea337e0a09c43345",
+    "runner": "873d9f864b2c9592ebb63316458987d50b59a587b04f80c8f5ad1793a000fdff",
+    "decision": "65ee33b1bfc093ab18cde0da8f88abd75d7a5e4cad62e64080f5f525e7599a38"
+  },
+  "workerFree": false,
+  "exteriorReviewPending": true,
+  "secondSiteRequired": true,
+  "independentPixelCredit": false,
+  "independentGizmoCredit": false,
+  "verifiedOnPrivateMergedReceiver": true,
+  "currentOwnerReviewRevision": 1181,
+  "originalReceiptSha256": "94962084b50a798ab1eb77e2c1bce26b968c44a3b88a1b1700c718d401a36ec5",
+  "rootDirectRoleVisualReview": true,
+  "coldGeometryBanksFullyObserved": false,
+  "artifactFiles": {
+    "actual-runner.mjs": "873d9f864b2c9592ebb63316458987d50b59a587b04f80c8f5ad1793a000fdff",
+    "cold-audit.json": "de4c2de55a595ff9932473d0f805829c1421e855d94a6e58bc20cc96cfd13c8a",
+    "cold-worker.png": "35dc2968bc7cf1ce24c390b4f118333f4e2850f668a2397ace4508ba294c6541",
+    "current-owner-review.json": "1d74d296923457f8037fa1340152d201faf5dda3e252a78d403f69cc938f5aee",
+    "decision.json": "65ee33b1bfc093ab18cde0da8f88abd75d7a5e4cad62e64080f5f525e7599a38",
+    "front.png": "bcf04f5e319d873c526e770717b208c9557112d80bfbd0acc3ba5e1351fd27d4",
+    "installed-commerce.mjs": "dc502969fe75a97198330e4793681559b8102be3dca277a4edc947a1ed6f5fe1",
+    "installed-materializer.mjs": "1b1b7a083f335649cfa32da4395e13822fc519d5285f22d3d6501fdb4421b613",
+    "installed-yards.mjs": "39b175679e4cd43e67d2bef2c140e234b5b8eb383d18f914f0d7ddf5b2411b9d",
+    "ledger.json": "59292eb31154f9e87d76dada65dc82a3ac422d11029f793b8c2f34386e1e4d64",
+    "native.json": "607ac1b8c20d50fea44250b9ce1a4d905fe8a1eba129f2cd4f9f4468dfc09ca4",
+    "original-job-ready-receipt.json": "94962084b50a798ab1eb77e2c1bce26b968c44a3b88a1b1700c718d401a36ec5",
+    "original-source.json": "63584def5a15c7cf37bbfe5636cf88083514299107a5ff0f588dfba04178f7b1",
+    "pair.json": "a8aae56f9739427e86e7ad348d63855d078724a2578f1355e9df72c2633049c8",
+    "private-manifest.json": "6015d675cf5cdaf9298f5d6aeeec1819c43a9412504a8ebf2352b740905008cb",
+    "quote.png": "b86b8471dc31f91403d98bd33e06474606b00b3ab63e5f54cc95976379466400",
+    "report.json": "752573466476b8d4d8aa4cab80d69521c242c84441a8ae6ea7cdeeda698d451b",
+    "service.json.gz": "4271d73297a03a1a355495214fc531bd82bdcae69aa86484ea337e0a09c43345",
+    "settings-save.png": "ac787512f9538cccbf6ecea03f43916b9295b5a5c7c6b6d600a102de85343b23",
+    "trade.png": "a62ef950b8031f9e45ce97bba8fd46f9bc99091b9fa9d8a34cda32b85ec33e61",
+    "witness.json": "11c64878a9bc8434a1d1738ff76419a2872d05da1e802d599522564547724370",
+    "workday.json": "0fbd919d2dde76a9afa4b7aa46ae2fb12c4ad271bcaeb6e6c82f710975ef8277",
+    "worker.png": "e27aebf1311aca7f792f897aac0ca391a5f9bed719aa71fb14f9bfe8777aebba"
+  }
+}

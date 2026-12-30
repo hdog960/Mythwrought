@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261230-alpha-scout-sparse331-source-only-766';
-const ASSET_RELEASE='20261230-alpha-scout-sparse331-source-only-766';
+const CACHE_NAME=CACHE_PREFIX+'20261230-alpha-scout-desert-large4-stream-source-only-766';
+const ASSET_RELEASE='20261230-alpha-scout-desert-large4-stream-source-only-766';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b.json.gz",
@@ -212,6 +212,10 @@ const SOURCE_ASSETS=[
   "./src/civilization/ordinary-village-butcher.mjs",
   "./src/civilization/stonemason-identities.mjs",
   "./src/civilization/inset-mason-pilot.mjs",
+  "./src/civilization/desert-owner-lease.mjs",
+  "./src/civilization/desert-stream.mjs",
+  "./src/civilization/desert-view.mjs",
+  "./src/pack5-integration/seated-stock-descriptor.mjs",
   "./src/civilization/watchtower165-bearing-pins.mjs",
   "./src/civilization/watchtower418-bearing-pins.mjs",
   "./src/civilization/practical-forge-bearing-pins.mjs",

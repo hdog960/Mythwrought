@@ -1,3 +1,4 @@
+import {adaptSeatedPack5Descriptor} from './seated-stock-descriptor.mjs';
 import {fittedBearingRuntime as fitted} from '../civilization/fitted-bearing-runtime.mjs';
 import {graniteglowFixtureParts,graniteglowFixtureRows,graniteglowReserved} from '../civilization/graniteglow-seat-source.mjs';
 import {moonwovenJoint,towerStructure} from './moonwoven-tower.mjs';
@@ -29,7 +30,7 @@ const worldBox=(box,cell)=>box.map((v,i)=>v+cell[i%3]);
 const pack2PlankId=59;
 const fullCell=[0,0,0,1,1,1];
 const fullCollision=boxes=>boxes.some(box=>box.length===fullCell.length&&box.every((value,index)=>value===fullCell[index]));
-function seatedDescriptor(world,cell,record,descriptor){const kind=fitted.seat(world,cell,record.symbolicId);if(!kind)return descriptor;if(record.rotation!==0||record.anchor.some((v,i)=>v!==cell[i])||descriptor.parts.length!==1)throw Error('Wrong seated Pack5 fixture owner');const p=descriptor.parts[0];const adapt=(boxes)=>boxes.map((b,i)=>{const a=[...b];if(kind==='desk'){if(i===6){if(a[1]!==.838)throw Error('Changed desk tabletop');a[1]=.835;}if(i>=7&&i<=12){if(a[1]!==.858)throw Error('Changed desk grid');a[1]=.857;}}else if(i>=18){let n=0;if(a[0]===0&&a[3]===.019){a[3]=.09;n++}if(a[3]===1&&a[0]===.981){a[0]=.91;n++}if(a[2]===0&&a[5]===.019){a[5]=.09;n++}if(n!==1)throw Error('Changed kiln return geometry');}return a;});if(kind==='desk'&&(record.symbolicId!=='pack5:091'||record.variant!=='cartographers-oak-desk'||p.boxes.length!==19||p.collisionBoxes.length!==19)||kind==='brick'&&(record.symbolicId!=='pack5:080'||record.variant!=='hearth-running-bond'||p.boxes.length!==42||p.collisionBoxes.length!==1))throw Error('Wrong seated stock descriptor');const boxes=adapt(p.boxes),change=(a,i)=>({...a,box:boxes[i]});return {...descriptor,parts:[{...p,boxes,collisionBoxes:kind==='desk'?adapt(p.collisionBoxes):p.collisionBoxes}],art:kind==='desk'?descriptor.art.map(a=>({...a,details:a.details.map(change)})):descriptor.art.map(change)};}
+function seatedDescriptor(world,cell,record,descriptor){const kind=fitted.seat(world,cell,record.symbolicId);if(!kind)return descriptor;if(record.rotation!==0||record.anchor.some((v,i)=>v!==cell[i])||descriptor.parts.length!==1)throw Error('Wrong seated Pack5 fixture owner');return adaptSeatedPack5Descriptor(record,descriptor,kind);}
 export const PACK5_FIRED_BRICK='pack5:080';
 function firedBrickBackingAt(fixture,cell){
   const record=fixture.cell(cell);
@@ -95,7 +96,8 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
   // Invalidate before an upper callback can observe a mutation, and again if
   // it rolls back. Restore callbacks still see the old fixture until its swap.
   let backingCells=null, mounting=null;
-  const fixtureChanged=()=>{backingCells=null;markMobSourceMutation(world);};
+  let desertRevision=0;
+  const fixtureChanged=()=>{backingCells=null;desertRevision++;markMobSourceMutation(world);};
   const upperEnabled=typeof upperRebuild==='function';
   const withinHost=cell=>validCell(cell)&&cell[1]>=WORLD_MIN_Y&&cell[1]<=(upperEnabled?PHYSICAL_MAX_Y:WORLD_MAX_Y);
   function publishUpper(next,affected=new Set([...upperIndex.keys(),...next.keys()])){
@@ -153,7 +155,9 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     // Cross the new upper-section seams, but retain the separate historical
     // surface renderer: no mixed legacy/upper instance is admitted yet.
     if(parts.some(p=>(p.cell[1]>=UPPER_MIN_Y)!==(anchor[1]>=UPPER_MIN_Y)))return {ok:false,reason:'Pack5 instance crosses legacy renderer boundary'};
-    if(parts.some(p=>fitted.reserved(world,...p.cell)||!withinHost(p.cell)||world.ownsForgottenDepthsConstructionCell?.(...p.cell)||world.get(...p.cell)!==BLOCK.AIR||
+    const oldOwner=fitted.desertOwner(world);
+    const exactRestoringOwner=into!==fixture&&oldOwner&&id==='pack5:080'&&variant==='hearth-running-bond'&&rotation===0&&parts.length===1&&parts[0].cell.every((v,i)=>v===anchor[i])&&fitted.seat(world,anchor,id)==='brick';
+    if(parts.some(p=>(fitted.reserved(world,...p.cell)&&!exactRestoringOwner)||!withinHost(p.cell)||world.ownsForgottenDepthsConstructionCell?.(...p.cell)||world.get(...p.cell)!==BLOCK.AIR||
       world.manual14Layer?.get?.(p.cell)||world.pack3Runtime?.get?.(p.cell)))
       return {ok:false,reason:'Legacy or cross-pack physical cell occupied or outside editable bounds'};
     if(playerBox&&parts.some(p=>p.collisionBoxes.some(b=>overlap(worldBox(b,p.cell),playerBox))))
@@ -170,6 +174,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
   const api={
     catalog:PACK5_BUILDER_CATALOG,
     get seed(){return seed;},
+    get desertRevision(){return desertRevision;},
     count(){return fixture.count();},
     list(){return readRows();},
     towerBearing(cell){return structures.get(fixture)?.walls.has(cellKey(cell))??false;},
@@ -342,6 +347,8 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
          snapshot.format!==PACK5_BUILDER_SIDECAR||snapshot.seed!==seed||
          !Array.isArray(snapshot.entries)||snapshot.entries.length>PACK5_BUILDER_MAX_INSTANCES)
         throw Error('Invalid or cross-seed Pack 5 builder sidecar');
+      const desert=fitted.desertOwner(world);
+      if(desert){const rows=new Map(snapshot.entries.map(row=>[row.slice(0,3).join(','),row]));if(rows.size!==snapshot.entries.length||desert.cells.some(a=>{const r=rows.get(a.join(','));return !r||r[3]!=='pack5:080'||r[4]!==0||r[5]!=='hearth-running-bond';}))throw Error('Exact Desert saved source rows required');}
       const replacement=makePack5Fixture(PACK5_BUILDER_FAMILIES);
       function placeRow(row){
         if(!Array.isArray(row)||(row.length!==5&&row.length!==6))

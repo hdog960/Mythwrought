@@ -1,0 +1,99 @@
+{
+  "schema": "mythwrought.desert-large4-stock-controlled-source-only.v1",
+  "authority": false,
+  "sourceOnly": true,
+  "ordinaryNative": false,
+  "ordinarySitesVerified": 0,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "source": "608ae53e00c1d71587e7441e7e2ea9919d911070cfcb9bb0894d78187aa55520",
+  "contract": "2e4c106d48e9a938b00cecf42ec0abe848fc73760768403b9762d35e42ff44f7",
+  "previous": "63584def5a15c7cf37bbfe5636cf88083514299107a5ff0f588dfba04178f7b1",
+  "controlledHost": true,
+  "sourceRows": 10346,
+  "manualRows": 3797,
+  "stockProtectedSeats": 3814,
+  "sourceRoleRoute": 55,
+  "actualBusinessWarmColdReadbackVerified": true,
+  "warm": {
+    "worker": 55,
+    "publicCell": [
+      19,
+      1.5,
+      34
+    ],
+    "fixtures": [
+      {
+        "at": [
+          14,
+          2,
+          13
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          18,
+          2,
+          33
+        ],
+        "numericId": 170,
+        "orientation": 0
+      }
+    ],
+    "parts": 1374,
+    "vertices": 438132,
+    "rays": 1374,
+    "meshParts": 1374,
+    "seatedCells": 3814,
+    "seatDigest": "849e3c47911a0b641bcf0300837b85d4290d860a7d20cfc082eec3cd1f76b9f6",
+    "route": 1868,
+    "routeHash": "1823e830379b42edea13c9d63bd322c01f84c6afecc22d1bc090e4ff1e3a4b39"
+  },
+  "cold": {
+    "worker": 55,
+    "publicCell": [
+      19,
+      1.5,
+      34
+    ],
+    "fixtures": [
+      {
+        "at": [
+          14,
+          2,
+          13
+        ],
+        "block": 4
+      },
+      {
+        "at": [
+          18,
+          2,
+          33
+        ],
+        "numericId": 170,
+        "orientation": 0
+      }
+    ],
+    "parts": 1374,
+    "vertices": 438132,
+    "rays": 1374,
+    "meshParts": 1374,
+    "seatedCells": 3814,
+    "seatDigest": "849e3c47911a0b641bcf0300837b85d4290d860a7d20cfc082eec3cd1f76b9f6",
+    "route": 1868,
+    "routeHash": "1823e830379b42edea13c9d63bd322c01f84c6afecc22d1bc090e4ff1e3a4b39"
+  },
+  "rollbackVerified": true,
+  "actualProductionAdapterVerified": true,
+  "actualStockCpuSubmission": true,
+  "actualGPU": false,
+  "laterOrdinaryNativeAndRealGpuRequired": true,
+  "custody": {
+    "historicalPairSha": "a8aae56f9739427e86e7ad348d63855d078724a2578f1355e9df72c2633049c8",
+    "productionLifecycleSha": "5b8a3bf10db389d7f85874adc05bbe6d33831e0040736276bdd830f865e72674",
+    "stockSubmitSha": "b32c21f44de93212c8a1338f4685fbea8b41b0ad50e682659f713ffcec44be4b",
+    "businessWarmColdSha": "709bbb7e77978ac3f7cf9d9f4511a0e8b35178736e0737df3a570be913d0f285"
+  }
+}
