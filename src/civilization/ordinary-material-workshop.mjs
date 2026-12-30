@@ -61,5 +61,8 @@ export async function openMaterialWorkshop(ports, receipts, { roads, catalog }, 
       stockPolicyRevision: row.stockPolicyRevision, stockCapacity: production.capacity, stock: 0,
     },
   });
-  return venue && isCurrent() ? { ...worker, venue } : null;
+  // A restored workshop worker can stand across the separate floor residency boundary.
+  // Retain the stock route/grounding checks, waiting only for its own support section.
+  const citizen = Object.freeze({ ...worker.citizen, waitForResidentFloor: true });
+  return venue && isCurrent() ? { ...worker, citizen, venue } : null;
 }

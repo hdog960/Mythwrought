@@ -27,6 +27,7 @@ const forestFiberBarnId='r1:farm-barn:enchanted-forest:large:001';
 const fernharvestId='r1:farm-barn:enchanted-forest:large:003',approvedFernharvestRows=new WeakSet();
 const approvedForestFiberBarnRows=new WeakSet();
 const winterbrookHoarhollowId='r3a:mining-workshop:snow:small:2',approvedWinterbrookHoarhollowRows=new WeakSet();
+const reviewedMountainCarpenterId='r3a:carpenter:mountain:small:1',approvedMountainCarpenterRows=new WeakSet();
 const reviewedForestCarpenterId='r3a:carpenter:enchanted-forest:small:1',approvedForestCarpenterRows=new WeakSet();
 const reviewedTemperateStonemasonId='r3a:stonemason:temperate:small:1',approvedTemperateStonemasonRows=new WeakSet();
 const reviewedSnowStonemasonId='r3a:stonemason:snow:small:1',approvedSnowStonemasonRows=new WeakSet();
@@ -169,6 +170,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedMosswhorlRows.has(entry),'Mosswhorl requires typed actual two-site seed sorting and exterior review');
   for(const entry of entries)if(entry.canonicalId===glimmerrootId&&!candidateOnly)
     assert.ok(approvedGlimmerrootRows.has(entry),'Glimmerroot requires typed actual two-site inventory inspection and exterior review');
+  for(const entry of entries)if(entry.canonicalId===reviewedMountainCarpenterId&&entry.sourceVersion==='5c5d374b848849b78ff21c112bbd739ebfd949df57b93131e45d4465da9c383d'&&!candidateOnly)
+    assert.ok(approvedMountainCarpenterRows.has(entry),'Mountain carpenter needs exact two-site actual typed role and both warm/cold visual review');
   for(const entry of entries)if(entry.canonicalId===reviewedForestCarpenterId&&entry.sourceVersion==='37b141a32794e3e0e51195ba804f31fc94144146d350800188db92d020cfe4c5'&&!candidateOnly)
     assert.ok(approvedForestCarpenterRows.has(entry),'Forest carpenter needs exact two-site actual typed role and both warm/cold visual review');
   for(const entry of entries)if(entry.canonicalId===reviewedTemperateStonemasonId&&entry.sourceVersion==='343dca485c8474f251668ca7fdf676f8522c7538f0472073fb5807483ea29598'&&!candidateOnly)
@@ -675,6 +678,11 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
         const pins=await verifyReviewedWinterbrookHoarhollow({entry,prefab,sites,artifacts:review.reviewedWinterbrookHoarhollowArtifacts,readArtifact:review.readStaffedArtifact});
         recordRole(row,pins);approvedWinterbrookHoarhollowRows.add(row);
       }
+    if(entry.canonicalId===reviewedMountainCarpenterId&&entry.sourceVersion==='5c5d374b848849b78ff21c112bbd739ebfd949df57b93131e45d4465da9c383d'){
+      assert(!result.alphaSingleSitePolicySha256&&sites.length===2&&!materialCohortSites.length);
+      const {verifyReviewedMountainCarpenter}=await import('./reviewed-mountain-carpenter-direct.mjs');
+      const pins=await verifyReviewedMountainCarpenter({entry,sites,artifacts:review.reviewedMountainCarpenterArtifacts,readArtifact:review.readStaffedArtifact});recordRole(row,pins);approvedMountainCarpenterRows.add(row);row.functional='sha256:'+sites[0].evidence.gameplay.artifactSha256+'#'+entry.canonicalId;
+    }
     if(entry.canonicalId===reviewedForestCarpenterId&&entry.sourceVersion==='37b141a32794e3e0e51195ba804f31fc94144146d350800188db92d020cfe4c5'){
       assert(!result.alphaSingleSitePolicySha256&&sites.length===2&&!materialCohortSites.length);
       const {verifyReviewedForestCarpenter}=await import('./reviewed-forest-carpenter-direct.mjs');
