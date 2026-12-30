@@ -1,0 +1,112 @@
+{
+  "head": "1a26ebb69cc35774e57794b47adb1bdb9068ab19",
+  "revision": 1673,
+  "base": [
+    {
+      "path": "index.html",
+      "sha256": "369488a0cce3ca358eb316aae588b1494e33efdf5dae9bb692089f2d66abb344"
+    },
+    {
+      "path": "nonblock-stage-assets.json",
+      "sha256": "f4f8027d1aa5d4fb635aaa00fa9f3ca1e22d45f25ffa4457486d7f21808db506"
+    },
+    {
+      "path": "recover.html",
+      "sha256": "7fe210cdfa64c42a3863c669c356d27551c6022e4001cc5bd8c42d8f127cb76b"
+    },
+    {
+      "path": "src/app-update.mjs",
+      "sha256": "09837505227207e5ccfa40a04afff5505f2e73dcbafb907c6c62545e39192a35"
+    },
+    {
+      "path": "src/builder-assets/manual14-layer.mjs",
+      "sha256": "6a3343218c6b23e93af1d86ec49906e074108cfa1f1692cb05d4def0c00af7c3"
+    },
+    {
+      "path": "src/builder-assets/manual14-mesh.mjs",
+      "sha256": "02be7bcd8aba1ba4ceb0dda3a98d4b22d4fd145dce9db238130a70034c3b49c0"
+    },
+    {
+      "path": "src/civilization/fitted-bearing-runtime.mjs",
+      "sha256": "f60a609891d1da7f341463cc69d2719bbeeda74b197e7068df0e489e551e61e0"
+    },
+    {
+      "path": "src/civilization/fitted-yard-source.mjs",
+      "sha256": "9f8d6ada3182fa61cb258791cf7cc2408c877c9dfa0cef795512d769aa918041"
+    },
+    {
+      "path": "src/civilization/mason-stock-three-lineage.mjs",
+      "sha256": "ff312f1f457fb576301d45ec365450cd5ec4c4b2d7ebd6cc9f127fba15788d37"
+    },
+    {
+      "path": "src/civilization/original-blacksmith-hearth.mjs",
+      "sha256": "fe7cf59d836b6edbc4bd0efb8a8fbcf525cbdba169b17a6e4f37d564ba4f46fb"
+    },
+    {
+      "path": "src/civilization/original-blacksmith-later-layout-candidates.mjs",
+      "sha256": "3d8caf200f0cde1322fa2ae92809e1271f1c30f505b5c4577268a5f9012f29d8"
+    },
+    {
+      "path": "src/civilization/original-blacksmith-second-layout.mjs",
+      "sha256": "75f9f3ffc26ebe31938a0cb35c5532edc9c3e68f61bb18472e274fdc6c6980ce"
+    },
+    {
+      "path": "src/civilization/original-module-placement-contract.mjs",
+      "sha256": "7b1086906fffa80b5e20e120f426b1a39d673546876e1ed55e00549268067c94"
+    },
+    {
+      "path": "src/civilization/practical-forge-bearing-pins.mjs",
+      "sha256": "4086b1ca153e88af9162a79592fb7b349b831bf04dbabeaf19be6d0a9838ca75"
+    },
+    {
+      "path": "src/civilization/settlement-materializer.mjs",
+      "sha256": "fc4d8cc4e36e32e403225a1cca1a83f02cb24b9124622db19812213d4cb95509"
+    },
+    {
+      "path": "src/pack5-integration/construction-layer.mjs",
+      "sha256": "8570a326cb3c4b962f27fc33502f4908a155d75af2bd7cb8e5db51c0c6c69fb3"
+    },
+    {
+      "path": "sw-m5.js",
+      "sha256": "40df4f8d5a8bcffb64aa5b9f6499f657cf8fead272d516dbf3a04d0155d7d1e9"
+    },
+    {
+      "path": "sw-nonblock-stage.js",
+      "sha256": "19dcc21f05c07061d0faab04e38ae28bc25869420b42f438ffaf5a7a29624ca7"
+    },
+    {
+      "path": "tools/civilization/pending-mason-stock-three.mjs",
+      "sha256": "989abb2c960ebe05b7f1ccea9f6af7788df20df74677d53b88860bf8a1ccc553"
+    },
+    {
+      "path": "tools/civilization/pending-prestige-source.mjs",
+      "sha256": "39602e5fdd7993dbec574e5f1d3df6745eac5557619498d20a0e4e5f8585f156"
+    }
+  ],
+  "overlay": {
+    "path": "src/civilization/yard-local-bearing-pins-v2.mjs",
+    "old": "b4d1b5bff0a965c5dc886937259caf3c89f96845877aaa934aed6828532e5443",
+    "new": "425e250178443bf915f67b55cd8081fb2fa2a22e92a085be6bfd2f647c91b7dd"
+  },
+  "runner": "test-forest-phase-optimal-q1673.mjs",
+  "runnerSha256": "1791c4a1dd13f9fba48bdc29cdd0b5f505cb3d14324c499a1e13903314e70b6b",
+  "exactProfile": "217e0a12e0004e5569715b69fc401f8317ac29f5165b34d498af08db5d63e383",
+  "phaseCandidates": [
+    [
+      469,
+      16,
+      471
+    ],
+    [
+      469,
+      16,
+      472
+    ],
+    [
+      470,
+      16,
+      467
+    ]
+  ],
+  "scope": "private only; same actual mount warm/cold rollback/ray mesh; CPU only once root GO"
+}
