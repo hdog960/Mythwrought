@@ -1,0 +1,91 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "id": "r4:castle-palace:temperate:large:02",
+  "source": "1b7807c36724c259a14004aebc5cdba80686724d6a23b9b63fbc7b73b1f58f7f",
+  "old": "c04769b846395f75667f6486758c0bb0008c87678db0837b78484de4c94c8512",
+  "stockRowsSha256": "2f4431307f6b4723f58871b685dbf6abd9b31f9f3f3eb6d0cc324f1c51d65efe",
+  "before": [
+    {
+      "field": "visible",
+      "parts": 63335,
+      "rooted": 63290,
+      "roofCells": 5759,
+      "rootedRoof": 5759,
+      "fixtures": 11,
+      "rootedFixtures": 0,
+      "contacts": 81417,
+      "missing": {
+        "pack4:030": {
+          "parts": 30,
+          "example": [
+            49,
+            2,
+            7
+          ]
+        },
+        "pack2:015": {
+          "parts": 15,
+          "example": [
+            58,
+            1,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "field": "collision",
+      "parts": 63335,
+      "rooted": 63290,
+      "roofCells": 5759,
+      "rootedRoof": 5759,
+      "fixtures": 11,
+      "rootedFixtures": 0,
+      "contacts": 81417,
+      "missing": {
+        "pack4:030": {
+          "parts": 30,
+          "example": [
+            49,
+            2,
+            7
+          ]
+        },
+        "pack2:015": {
+          "parts": 15,
+          "example": [
+            58,
+            1,
+            13
+          ]
+        }
+      }
+    }
+  ],
+  "after": [
+    {
+      "field": "visible",
+      "parts": 63369,
+      "rooted": 63369,
+      "roofCells": 5759,
+      "rootedRoof": 5759,
+      "fixtures": 11,
+      "rootedFixtures": 11,
+      "contacts": 81581,
+      "missing": {}
+    },
+    {
+      "field": "collision",
+      "parts": 63369,
+      "rooted": 63369,
+      "roofCells": 5759,
+      "rootedRoof": 5759,
+      "fixtures": 11,
+      "rootedFixtures": 11,
+      "contacts": 81581,
+      "missing": {}
+    }
+  ],
+  "allRooted": true
+}
