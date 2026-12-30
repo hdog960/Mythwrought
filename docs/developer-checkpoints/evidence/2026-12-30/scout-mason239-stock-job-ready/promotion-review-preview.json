@@ -1,0 +1,164 @@
+{
+  "schema": "mythwrought.stock-mason239-one-site-promotion-review.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "source": "r3a:stonemason:snow:medium:2",
+  "version": "93fd105933a5a94a098c252601ef4b912539a0add8c194f32e2c28ba3d236586",
+  "site": "civ:surface-v1:2131249359:30:-32",
+  "verified": {
+    "ready": true,
+    "authority": false,
+    "leg": "A",
+    "site": "civ:surface-v1:2131249359:30:-32",
+    "reportSha256": "267b0e53cf102d3019beb1bef68cdb3d4ceb5b914f6e2ef7e05eca0c0defcd87",
+    "ledger": "65c0c58ac30d755b673ec7d82058bc4764159a7386752f59f475cd67596035ef",
+    "workday": "be8736fdb300e65dc5059387054d184f430b1e3b55d6cbf879817da67b65c1ef",
+    "role": "stonemason",
+    "route": 29,
+    "roof": 1205,
+    "owners": 24,
+    "supplementSha256": "541d4dd8757a95984c778e00b3a44d7877d69209f2a3e1ad0013785d2b1135d0",
+    "supplementColdFrontSha256": "d5f539fedba83b91f858731a38cebcfc6e3df0ee5c114c9dc0564a1107b04d60",
+    "originalHeld": true,
+    "qualityChecksPreserved": true,
+    "pins": {
+      "source-visual-report.json": "7453892932fcc62e61e09fd8549229639b478707166b9729a1943cd083cdb784",
+      "source-layout.json": "3d4fc2b3ba6ae1272b541beccd80f0de7a1cafc8b8f7ad47e88a4829c6b2edeb",
+      "worker-strict-interior.json": "4255b0e1935bd4653c0e16fea0d4061fa4c1f16e8eb72d4418f8ca58a22043c1",
+      "cold-source-visual-report.json": "f94e30bcc1039f4900b88c6a3b69600577fb21c2b1426d63aa802e64bb326749",
+      "cold-source-layout.json": "1463d463377925b25e86abbd2c1f3ab8a03f3bc28ee8165339344d78c5a73cdd",
+      "cold-worker-strict-interior.json": "064bcc17b80c42d1b807a564d7832f0546edff4626659fc35214519a49d2d175"
+    },
+    "images": [
+      {
+        "name": "source-exterior-0.png",
+        "sha256": "9381d81a10b89497d3fd3d8b59ae84d12ca7a6380b227c81f7989e2b70be0df5"
+      },
+      {
+        "name": "source-exterior-1.png",
+        "sha256": "6eecbc1c4fe9877e00d20329589f3797a5b3558019ffe7e41fceb23aeafb8d0f"
+      },
+      {
+        "name": "worker.png",
+        "sha256": "1bc136f2b92faa0189b6f2cceecb4cc92710941fd0d4d33aba5ceb82c7409bca"
+      },
+      {
+        "name": "cold-source-exterior-0.png",
+        "sha256": "6912dd5eeb496e0b25394b4a836f3c090dca40fb9bc3a44e7117b37dbd082e44"
+      },
+      {
+        "name": "cold-source-exterior-1.png",
+        "sha256": "513a79e227e7e51242d99919955edfe7563848b26f026b8afbf1db0308c48013"
+      },
+      {
+        "name": "cold-worker.png",
+        "sha256": "9c4710508c304256ad04128eab23310627132b43ade8f535279c036c055d517b"
+      },
+      {
+        "name": "front.png",
+        "sha256": "a01513d201c3aad0f158e7b2c96047de0e6cf19ff5b1d614efbc24a30cd009ed"
+      },
+      {
+        "name": "quote.png",
+        "sha256": "7b561129d3f7e5a6fd39b01d853ac625853f1fa930f4b551935dac68b1303a6c"
+      },
+      {
+        "name": "trade.png",
+        "sha256": "6c07f8b3cfe8d46bfd046600b542e9d3ac903aa01d955d223f939b5af312d36d"
+      },
+      {
+        "name": "settings-save.png",
+        "sha256": "2e98b2ff72db49fb6ea5027030c184d79a05fec8375dd975d6dc46e7a3a66dd4"
+      }
+    ],
+    "verifierSha256": "c98d9b36bb19858221819ea850d7867a116243298492473371e0ca8164ccfbbf",
+    "actualExitCode": 0
+  },
+  "files": {
+    "actual-native-verifier.mjs": "bf04f6ee315fa6be3e1226d4e06b0e0fa20e7049750ff9384153dd04f8db91f7",
+    "actual-runner.mjs": "98e432ef33a7cb39f435e5c94cd91b3b4a19d887be1b1169cf82cbaa2eb0c135",
+    "base-manifest.json": "8ff030fad33c1b112ebf7c5712388deee944a8c0b9e39fb28987276c14dc4798",
+    "closed-profile-proof-239-A-q1653-v2.json": "96fa716e2c1c60fb72d0bbf02144b29092ed3287d91fb171252cb3cf325315bd",
+    "cold-audit-original-held-239-A-q1653-v2.json": "d8ac1c27960f2f4037fa60efe58bd014b4b2af15d7bb676dfefb13f8f8ce437c",
+    "cold-front-layout.json": "d60e4d8aa48a67a32c3409d54cf9582bab23aea9efc1f9808332ba1d3e2c311d",
+    "cold-front-only-live-receipt-A-q1653-v2.json": "6cfa87781c35c6fc6c05ae09c9073ff775a4d2b93207c4a382b53bd592c2ef6a",
+    "cold-front-only-runner.mjs": "f4e004333092658e87f19f0f6bd129a45ac41d49e927fbe4bd3bad160d9df074",
+    "cold-front-supplement-report.json": "541d4dd8757a95984c778e00b3a44d7877d69209f2a3e1ad0013785d2b1135d0",
+    "cold-front-v1-live-receipt.json": "a97dadddf7fced7bd264549aba6b00f620e3ec0767a1171e4f4286d578444bf4",
+    "cold-front-v1-original-refusal.json": "cacf24d8e6720315ec76bbb9b486567973f006636fb9d65ea3261ea036c41c03",
+    "cold-front-witness.json": "95df04aee3f5de270fb6d9bd33b5aa850cf7e04a5ddda49d9fac67b25d5e7ed2",
+    "cold-front.png": "d5f539fedba83b91f858731a38cebcfc6e3df0ee5c114c9dc0564a1107b04d60",
+    "cold-source-exterior-0.png": "6912dd5eeb496e0b25394b4a836f3c090dca40fb9bc3a44e7117b37dbd082e44",
+    "cold-source-exterior-1.png": "513a79e227e7e51242d99919955edfe7563848b26f026b8afbf1db0308c48013",
+    "cold-source-layout.json": "1463d463377925b25e86abbd2c1f3ab8a03f3bc28ee8165339344d78c5a73cdd",
+    "cold-source-visual-report.json": "f94e30bcc1039f4900b88c6a3b69600577fb21c2b1426d63aa802e64bb326749",
+    "cold-worker-strict-interior.json": "064bcc17b80c42d1b807a564d7832f0546edff4626659fc35214519a49d2d175",
+    "cold-worker.png": "9c4710508c304256ad04128eab23310627132b43ade8f535279c036c055d517b",
+    "contract.json": "44e11d531d089d1a6b981cb9cfc9231206b5161499620845f5b9f9c548ae1863",
+    "failure.png": "79b35706c0e06b9c62f9b225b9f7ef593c1e08ff247b93f7dacc757bf10575b7",
+    "final-natural-workday.json": "bd73599dd0a20a0f8bd778de2fb2d257419907c213ad517d74416bf2bc6d3e3a",
+    "front-witness.json": "f04bf6c90a5741554b88f1f4253c19e223e05231886384342c0bd75ff28d51a9",
+    "front.png": "a01513d201c3aad0f158e7b2c96047de0e6cf19ff5b1d614efbc24a30cd009ed",
+    "full-owner239-A-q1652-installed.json": "f5bce3936db96ad37a2d01b64b909ab0d95aba99f7904a07460d2bdac0f463e6",
+    "independent-239-actual-bearing-q1651.json": "2eb7f07f3bdb38091627fdd4eb59a42d5bcc41a7f10a4ebe1f710763f4ca467a",
+    "independent-A-composite-239-q1653.json": "4388325874f83738e2533c195fe8d4de93f2c8b0e0dd0298469d8ce749421659",
+    "independent-actual-review.json": "4388325874f83738e2533c195fe8d4de93f2c8b0e0dd0298469d8ce749421659",
+    "independent-actual-verifier.mjs": "c98d9b36bb19858221819ea850d7867a116243298492473371e0ca8164ccfbbf",
+    "initial-natural-workday.json": "bd73599dd0a20a0f8bd778de2fb2d257419907c213ad517d74416bf2bc6d3e3a",
+    "job-ready-receipt.json": "6b1e7a0ae37f96208231cb5367b83a544045f1c21436e48383120e923aad9db6",
+    "ledger.json": "65c0c58ac30d755b673ec7d82058bc4764159a7386752f59f475cd67596035ef",
+    "native.json": "5573f334f21238e020df99a52febefb18a04b3dabef3b1f58b17e5ff508cbc78",
+    "natural-workday-regression.test.mjs": "674cbaf9141ac33df055bf330a2d304acddf664dfea0c58525ac637357fb4d88",
+    "natural-workday-validator.mjs": "bd7714f5606c5199c64c40884543a491e2ff7b4a7e451c2f45d53da50e576737",
+    "original-239-v7-closed-profile-proof-q1653.json": "31ebf6ad3208373cdfed62c8b5a0652cf08ec8bd00c97906e9a9c17410d5339f",
+    "original-source.json": "93fd105933a5a94a098c252601ef4b912539a0add8c194f32e2c28ba3d236586",
+    "pair.json": "ee202352ace60ecfe4eb8c881c214768e6ba3e6e99866d0a8769f507ca632456",
+    "planned-camera-layout-helper.mjs": "a5dd8abfc9122d5865225ebc7383068bfad7dafd27f00e7458b893ca8df58ab5",
+    "planned-camera-layout-regression.test.mjs": "5b034267473fc145834094ce59606095f0ad73be63f39c4df31a917797da1ab0",
+    "private-app-update.mjs": "a60a3d345d5943dc8d061d9a23c6451016c5a6feefa40679fcfe50607bc2f1fe",
+    "private-manifest.json": "028bebafdbd18ac37586a871e66e6885da98a00208a0cc0c81eff434b80490d5",
+    "quote.png": "7b561129d3f7e5a6fd39b01d853ac625853f1fa930f4b551935dac68b1303a6c",
+    "report.json": "267b0e53cf102d3019beb1bef68cdb3d4ceb5b914f6e2ef7e05eca0c0defcd87",
+    "road-to-beta-render-observation.json": "b7ba004d0cccb177af6c052b622e5bca2ba6d54a76e476016d5dad0e87ab25ed",
+    "root-direct-review.json": "88cf9c973d0f620ee9cc90b057991418c03d1e173a807f46a75ba3c1717ff569",
+    "root-live-go-cold-front-v2.json": "458a17b509512af59442c0e84f95a927d8e3207a6f6aa8448ccb09374a64f75b",
+    "root-live-go-original.json": "c4fcb8b472ca69e8d17eb2d2cfe3ca639e76c15516d99e78886efc67318920d3",
+    "root-live-original-receipt.json": "dc65d67aed8b5986f651332a752da30014490c61b70d566a484c56431a046199",
+    "service.json.gz": "cdd3fb9bb05e965d17072fd98d90f38e53589f7f6b34df5d1fa629c9eb7e400c",
+    "settings-save.png": "2e98b2ff72db49fb6ea5027030c184d79a05fec8375dd975d6dc46e7a3a66dd4",
+    "source-exterior-0.png": "9381d81a10b89497d3fd3d8b59ae84d12ca7a6380b227c81f7989e2b70be0df5",
+    "source-exterior-1.png": "6eecbc1c4fe9877e00d20329589f3797a5b3558019ffe7e41fceb23aeafb8d0f",
+    "source-exterior-plan.json": "c16d223650ce20085c7fa5eff6935e0f63a6afa0cf374f2ba48990177f2b3242",
+    "source-layout.json": "3d4fc2b3ba6ae1272b541beccd80f0de7a1cafc8b8f7ad47e88a4829c6b2edeb",
+    "source-visual-report.json": "7453892932fcc62e61e09fd8549229639b478707166b9729a1943cd083cdb784",
+    "stock-cold-front-ray-239-A-q1653-v2.json": "a201198643646fa36f10bf666faa6363ac8b583de03f39c6632d671585f4b74a",
+    "stock-shape-ray-239-A-q1653.json": "bab857f81950344d11c30086e8f54e96f5f4ce9df0018fce28ac73b29f8217db",
+    "stock-source-239-roof-contact-q1653.json": "b0609fe6c4420f862eaf4c6a06f823ee34745e684e132f56cc24d90961b15f2d",
+    "trade.png": "6c07f8b3cfe8d46bfd046600b542e9d3ac903aa01d955d223f939b5af312d36d",
+    "witness.json": "162a0273ecaeb46ce608eca86a51ca4bf79cba20fd4d69131c3db76b1c42f77b",
+    "workday.json": "be8736fdb300e65dc5059387054d184f430b1e3b55d6cbf879817da67b65c1ef",
+    "worker-strict-interior.json": "4255b0e1935bd4653c0e16fea0d4061fa4c1f16e8eb72d4418f8ca58a22043c1",
+    "worker.png": "1bc136f2b92faa0189b6f2cceecb4cc92710941fd0d4d33aba5ceb82c7409bca"
+  },
+  "roleEvidenceFresh": true,
+  "rootVisualReviewPending": false,
+  "roadToBetaObservationSha256": "b7ba004d0cccb177af6c052b622e5bca2ba6d54a76e476016d5dad0e87ab25ed",
+  "currentReviewRevision": 1653,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "officialCatalogIncrement": 0,
+  "queueRevisionAtRun": 1653,
+  "historicalPredecessor": "e4555bea6afbe8c1a6767179ea37ac2c36b5c01727750701cfe5bba5799ff655",
+  "unlimitedDrawClaim": false,
+  "requireExactCloseFrontAtB": true,
+  "compositeClosure": {
+    "rawOriginalReportSha256": "267b0e53cf102d3019beb1bef68cdb3d4ceb5b914f6e2ef7e05eca0c0defcd87",
+    "coldVisualSupplementSha256": "541d4dd8757a95984c778e00b3a44d7877d69209f2a3e1ad0013785d2b1135d0",
+    "independentCompositeSha256": "4388325874f83738e2533c195fe8d4de93f2c8b0e0dd0298469d8ce749421659",
+    "rootDirectSha256": "88cf9c973d0f620ee9cc90b057991418c03d1e173a807f46a75ba3c1717ff569",
+    "originalReportNotRewritten": true,
+    "originalWarmColdRolePreserved": true,
+    "visualOnlySupplement": true,
+    "firstSiteOnly": true
+  }
+}

@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';
+import {awaitOwnedCanvasLayout} from './civ-shop-owned-canvas-readiness.mjs';
+// Exact camera plan, not a transient DOM width immediately after changing viewport/preset.
+// This is a developer-only capture helper. It never changes the plan or tolerance.
+export function verifyPlannedStockCameraLayout(planned,measured){assert(Number.isSafeInteger(planned?.width)&&planned.width>0&&Number.isSafeInteger(planned?.height)&&planned.height>0);assert.deepEqual(measured.drawing,{width:planned.width,height:planned.height});assert.equal(measured.witness.camera.aspect,planned.width/planned.height);if(planned.renderPreset)assert.equal(measured.renderPreset,planned.renderPreset);return measured;}
+export async function awaitPlannedStockCameraLayout(page,planned,options={}){assert(Number.isSafeInteger(planned?.width)&&planned.width>0&&Number.isSafeInteger(planned?.height)&&planned.height>0);const stable=await awaitOwnedCanvasLayout(page,{width:planned.width,height:planned.height},options);verifyPlannedStockCameraLayout(planned,stable.measured);return stable;}

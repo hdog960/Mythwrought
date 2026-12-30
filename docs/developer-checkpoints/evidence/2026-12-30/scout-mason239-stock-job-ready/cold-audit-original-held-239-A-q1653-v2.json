@@ -1,0 +1,58 @@
+{
+  "schema": "mythwrought.independent-failed-run-closed-profile-audit.v1",
+  "authority": false,
+  "originalReportSha256": "267b0e53cf102d3019beb1bef68cdb3d4ceb5b914f6e2ef7e05eca0c0defcd87",
+  "originalGoSha256": "c4fcb8b472ca69e8d17eb2d2cfe3ca639e76c15516d99e78886efc67318920d3",
+  "documentHistory": {
+    "sha256": "efda2d3d02da1e32b5247cb711b603c8e1bd7195f9e60be67d247ec1284b7289",
+    "rows": [
+      {
+        "id": 1,
+        "url": "http://127.0.0.1:57392/preboot",
+        "visitUs": 1798656204342873,
+        "core": 1
+      },
+      {
+        "id": 2,
+        "url": "http://127.0.0.1:57392/?alpha-preview",
+        "visitUs": 1798656221821035,
+        "core": 1
+      },
+      {
+        "id": 3,
+        "url": "http://127.0.0.1:57392/?alpha-preview",
+        "visitUs": 1798656332962812,
+        "core": 1
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "name": "Session_13443129806616747",
+      "bytes": 22762,
+      "sha256": "230ab8afc2a4910f8bc7bcaddd12038453eaeff7bbf6794424eff8b6431469f1",
+      "createdMs": 1798656206612.027,
+      "modifiedMs": 1798656329702.0737,
+      "visits": [
+        "http://127.0.0.1:57392/preboot",
+        "http://127.0.0.1:57392/?alpha-preview"
+      ]
+    },
+    {
+      "name": "Session_13443129935243787",
+      "bytes": 20096,
+      "sha256": "b6ea698198207d13382ae6b7f4a0fccdeb19017f4a3dea79f306f1d116706c04",
+      "createdMs": 1798656335243.9453,
+      "modifiedMs": 1798656429022.285,
+      "visits": [
+        "http://127.0.0.1:57392/?alpha-preview"
+      ]
+    }
+  ],
+  "originalColdCloseWasNotRecorded": true,
+  "stoppedOriginObserved": true,
+  "source": "r3a:stonemason:snow:medium:2",
+  "site": "civ:surface-v1:2131249359:30:-32",
+  "version": "93fd105933a5a94a098c252601ef4b912539a0add8c194f32e2c28ba3d236586",
+  "independentProfileProofSha256": "31ebf6ad3208373cdfed62c8b5a0652cf08ec8bd00c97906e9a9c17410d5339f"
+}

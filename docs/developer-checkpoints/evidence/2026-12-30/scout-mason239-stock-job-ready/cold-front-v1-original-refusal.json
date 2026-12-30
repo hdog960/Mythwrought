@@ -1,0 +1,36 @@
+{
+  "schema": "mythwrought.material-cold-front-only-supplement.v1",
+  "authority": false,
+  "admitted": false,
+  "visualOnly": true,
+  "workdayReplayed": false,
+  "saveInvoked": false,
+  "tradeInvoked": false,
+  "placementInvoked": false,
+  "source": "r3a:stonemason:snow:medium:2",
+  "version": "93fd105933a5a94a098c252601ef4b912539a0add8c194f32e2c28ba3d236586",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:30:-32",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:stonemason:snow:medium:2",
+    "sourceVersion": "93fd105933a5a94a098c252601ef4b912539a0add8c194f32e2c28ba3d236586",
+    "origin": [
+      23421,
+      10,
+      -24144
+    ],
+    "turns": 0
+  },
+  "manifestSha256": "028bebafdbd18ac37586a871e66e6885da98a00208a0cc0c81eff434b80490d5",
+  "nativeSha256": "5573f334f21238e020df99a52febefb18a04b3dabef3b1f58b17e5ff508cbc78",
+  "pairSha256": "ee202352ace60ecfe4eb8c881c214768e6ba3e6e99866d0a8769f507ca632456",
+  "originalReportSha256": "267b0e53cf102d3019beb1bef68cdb3d4ceb5b914f6e2ef7e05eca0c0defcd87",
+  "profileProofSha256": "d3c9157dcb18d0c4e795c1034b2bff6286562cdac4df18b4b516c589fe5c834c",
+  "fullProofSha256": "f5bce3936db96ad37a2d01b64b909ab0d95aba99f7904a07460d2bdac0f463e6",
+  "ready": false,
+  "errors": [],
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ '{\"payload\":\"{\\\\\"version\\\\\":1,\\\\\"id\\\\\":\\\\\"civ:surface-v1:2131249359:30:-32:snow-stonemason-medium-2:stonemason\\\\\",\\\\\"placement\\\\\":\\\\\"c0a4a5511c0ac6228dbad2092cc3ee293b28d021de6709b4650cb7885d1038b4\\\\\",\\\\\"movement\\\\\":{\\\\\"shift\\\\\":0,\\\\\"waypoint\\\\\":2,\\\\\"wait\\\\\":0,\\\\\"position\\\\\":[23452.601837150796,11.5,-24109.488358363647],\\\\\"completedCycles\\\\\":3}}\",\"checksum\":\"6289cfd4\"}'\n- '{\"payload\":\"{\\\\\"version\\\\\":1,\\\\\"id\\\\\":\\\\\"civ:surface-v1:2131249359:30:-32:snow-stonemason-medium-2:stonemason\\\\\",\\\\\"placement\\\\\":\\\\\"c0a4a5511c0ac6228dbad2092cc3ee293b28d021de6709b4650cb7885d1038b4\\\\\",\\\\\"movement\\\\\":{\\\\\"shift\\\\\":0,\\\\\"waypoint\\\\\":27,\\\\\"wait\\\\\":4.95,\\\\\"position\\\\\":[23427.584643753104,11.5,-24109.499999999996],\\\\\"completedCycles\\\\\":1}}\",\"checksum\":\"671e115b\"}'\n\n    at file:///D:/MW-MasonTown235239-Pixel-Private-q1648/stage-installed239-A-q1652/tests/civ-snow-mason-medium2-cold-front-only-DOT.mjs:5:1194"
+}
