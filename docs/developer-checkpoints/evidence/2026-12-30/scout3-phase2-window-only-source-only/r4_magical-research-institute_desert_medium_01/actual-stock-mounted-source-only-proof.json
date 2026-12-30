@@ -1,0 +1,44 @@
+{
+  "schema": "mythwrought.scout3-window-current-stock-source-only.v1",
+  "authority": false,
+  "sourceOnly": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "ordinaryNative": false,
+  "actualOrdinaryPlacement": false,
+  "actualGPU": false,
+  "head": "aaf5b98104aa73913eb5ed484c870c55ba934e1b",
+  "source": "79b446832ace25662bd15aa2a60c18384c5fb96888c0b76a5024981fc28a1d74",
+  "contract": "ca94ab1723120eb5241c73f252ef13402014cc6aab2e96d97d42348f0bc8cd69",
+  "classification": "village",
+  "biome": "desert",
+  "predecessor": "983f9823c25400f8401fd0b02e8f011912e693dd271d41128f895568babfbe26",
+  "predecessorPayload": "983f9823c25400f8401fd0b02e8f011912e693dd271d41128f895568babfbe26",
+  "realControlledStockWarm": true,
+  "realControlledStockCold": true,
+  "completeStockRenderSections": 25,
+  "windows": 45,
+  "actualFullShapeGraphRooted": true,
+  "actualRendererCapsIntact": true,
+  "archivedWholeRenderAndCollisionByteMatch": true,
+  "actualWarmFaultRollback": true,
+  "actualColdRollbackAndProtectedEdit": true,
+  "exactSourceRoutesPreserved": true,
+  "actualCurrentControlOrigin": [
+    0,
+    20,
+    0
+  ],
+  "proofFiles": {
+    "warm": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_desert_medium_01/current-actual-stock-warm.json",
+    "cold": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_desert_medium_01/current-actual-stock-cold-rollback.json",
+    "graph": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_desert_medium_01/current-actual-stock-contact-graph.json",
+    "route": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_desert_medium_01/exact-source-route-proof.json"
+  },
+  "proofHashes": {
+    "warm": "0238b3bafe348f89af11b98827c32d72bbd662469a4b49221572f9965fde89a8",
+    "cold": "c99fab3b0fbee3023794a01c499244834a0993abf3e1336a41bd7584ac8a3a33",
+    "graph": "de0c04ed0dc6b27711c8cb837c3b7bf9a154e125a06bfe87ad09c3931644533b",
+    "route": "8745d482f50f5c2de93fafda5e1d533312dd2f6b4014de09334a290c1ab53024"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "mythwrought.scout3-window-current-stock-source-only.v1",
+  "authority": false,
+  "sourceOnly": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "ordinaryNative": false,
+  "actualOrdinaryPlacement": false,
+  "actualGPU": false,
+  "head": "aaf5b98104aa73913eb5ed484c870c55ba934e1b",
+  "source": "5b154665d4a142017f4cc4725145db7ff34901d1b147fe22942b2ffab0088ac4",
+  "contract": "48193ac7d409f81f3c038229cc0a3eab0132526d90d578732b2d63c5cdfeb3f2",
+  "classification": "village",
+  "biome": "mountain",
+  "predecessor": "c4c38e7a7c44e69d6564a6f63b12a655aca17f0a0a79fffe2026e2389d0d43e1",
+  "predecessorPayload": "c4c38e7a7c44e69d6564a6f63b12a655aca17f0a0a79fffe2026e2389d0d43e1",
+  "realControlledStockWarm": true,
+  "realControlledStockCold": true,
+  "completeStockRenderSections": 22,
+  "windows": 55,
+  "actualFullShapeGraphRooted": true,
+  "actualRendererCapsIntact": true,
+  "archivedWholeRenderAndCollisionByteMatch": true,
+  "actualWarmFaultRollback": true,
+  "actualColdRollbackAndProtectedEdit": true,
+  "exactSourceRoutesPreserved": true,
+  "actualCurrentControlOrigin": [
+    0,
+    20,
+    0
+  ],
+  "proofFiles": {
+    "warm": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_mountain_medium_03/current-actual-stock-warm.json",
+    "cold": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_mountain_medium_03/current-actual-stock-cold-rollback.json",
+    "graph": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_mountain_medium_03/current-actual-stock-contact-graph.json",
+    "route": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_mountain_medium_03/exact-source-route-proof.json"
+  },
+  "proofHashes": {
+    "warm": "2f9602b29c7459b90af08030bcd0869f86aa994a7b1464fa674f3b3f90276097",
+    "cold": "dfd426d2edc3186def93ce769341c20ec2afa6579b24651e06cbf9743604a065",
+    "graph": "4a92ccc6dd220b81918ad9d5daf46f3c9bfff82701479370d4abbde6b93f4bed",
+    "route": "f7551543177894e92ebbd50f6bd0015aee8d5f0d1fcc04c62501880f2ae217d8"
+  }
+}

@@ -1,3 +1,4 @@
+import {scout3WindowProfiles} from './scout3-window.mjs';
 import {graniteglowProfile,markGraniteglowView} from './graniteglow-seat-source.mjs';
 import {fittedYardProfiles} from './fitted-yard-source.mjs';
 import {fittedBearingRuntime} from './fitted-bearing-runtime.mjs';
@@ -10,6 +11,7 @@ import * as C from './cragfork-sill-source.mjs';
 import {markArchiveVerifiedView,reservedArchiveFixture,archiveFeet,appendArchiveFeet} from './archive518-fixture-runtime.mjs';
 import {markHallVerifiedView,reservedHallFixture,hallFeet} from './hall189-fixture-runtime.mjs';
 const reg=Object.freeze([
+ ...scout3WindowProfiles,
  ...carpenterProfiles,graniteglowProfile,
  ...fittedYardProfiles,
  Object.freeze({candidate:A.archiveCandidate,plan:A.archivePlan,source:A.archiveSource,recipe:A.archiveRecipeSha,rows:A.archiveManualRows,biome:'desert',site:'village',bind:A.bindArchiveBlueprint,resolve:A.resolveArchiveSource,window:A.archiveWindowRow,mount:A.mountArchiveWindow,protect:A.archiveProtectedManual,fixture:A.mountArchiveFixtures}),

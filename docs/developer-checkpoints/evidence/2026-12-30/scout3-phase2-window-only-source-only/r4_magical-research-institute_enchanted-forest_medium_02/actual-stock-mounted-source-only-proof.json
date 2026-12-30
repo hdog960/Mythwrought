@@ -1,0 +1,44 @@
+{
+  "schema": "mythwrought.scout3-window-current-stock-source-only.v1",
+  "authority": false,
+  "sourceOnly": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "ordinaryNative": false,
+  "actualOrdinaryPlacement": false,
+  "actualGPU": false,
+  "head": "aaf5b98104aa73913eb5ed484c870c55ba934e1b",
+  "source": "ddeb9af4db4893617bc070a5f3dd758709817523cc3e40925ec149d0bdb4fe82",
+  "contract": "8d4dfa2708bb7c5e7bf6bcc10e72728d906d481c1c0cfa288d120998d592b0c3",
+  "classification": "village",
+  "biome": "enchanted-forest",
+  "predecessor": "99735dfed076351436cd5d725e9e7712848e8f522f85f947f420dca1c9a02ab8",
+  "predecessorPayload": "99735dfed076351436cd5d725e9e7712848e8f522f85f947f420dca1c9a02ab8",
+  "realControlledStockWarm": true,
+  "realControlledStockCold": true,
+  "completeStockRenderSections": 25,
+  "windows": 58,
+  "actualFullShapeGraphRooted": true,
+  "actualRendererCapsIntact": true,
+  "archivedWholeRenderAndCollisionByteMatch": true,
+  "actualWarmFaultRollback": true,
+  "actualColdRollbackAndProtectedEdit": true,
+  "exactSourceRoutesPreserved": true,
+  "actualCurrentControlOrigin": [
+    0,
+    20,
+    0
+  ],
+  "proofFiles": {
+    "warm": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_enchanted-forest_medium_02/current-actual-stock-warm.json",
+    "cold": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_enchanted-forest_medium_02/current-actual-stock-cold-rollback.json",
+    "graph": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_enchanted-forest_medium_02/current-actual-stock-contact-graph.json",
+    "route": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_enchanted-forest_medium_02/exact-source-route-proof.json"
+  },
+  "proofHashes": {
+    "warm": "f2d3bb9b4f50365b1d6b6da98d7af4d3abe35a36cf2cf33cefd365710ef01d73",
+    "cold": "3c407175a2bbe72e42b6a6a5f1c0b9fe502699426c052b069997895d246f9187",
+    "graph": "dfbf75bd889f8f9743f48634ba180bbc057518a96cd89d1eddd968a8a6e6d9ba",
+    "route": "edd10003c42e070e849382f74889dcc4845595af3c3ee0cd0a2f9346a0809d81"
+  }
+}

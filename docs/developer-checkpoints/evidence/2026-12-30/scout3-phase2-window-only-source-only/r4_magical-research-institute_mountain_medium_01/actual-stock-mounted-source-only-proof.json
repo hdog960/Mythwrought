@@ -1,0 +1,44 @@
+{
+  "schema": "mythwrought.scout3-window-current-stock-source-only.v1",
+  "authority": false,
+  "sourceOnly": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "ordinaryNative": false,
+  "actualOrdinaryPlacement": false,
+  "actualGPU": false,
+  "head": "aaf5b98104aa73913eb5ed484c870c55ba934e1b",
+  "source": "f1a665ad638cd436f430cdb1f2826750a74825748ce75a087a550f5593c62091",
+  "contract": "2f37654a677d5aba663a606a3ae8a7dafee92da517b419f7927cb36604c0589e",
+  "classification": "village",
+  "biome": "mountain",
+  "predecessor": "d52812f2440d6254a37d28de88a25f350a31724e5c1cb7cae648edb84b341bdb",
+  "predecessorPayload": "d52812f2440d6254a37d28de88a25f350a31724e5c1cb7cae648edb84b341bdb",
+  "realControlledStockWarm": true,
+  "realControlledStockCold": true,
+  "completeStockRenderSections": 25,
+  "windows": 54,
+  "actualFullShapeGraphRooted": true,
+  "actualRendererCapsIntact": true,
+  "archivedWholeRenderAndCollisionByteMatch": true,
+  "actualWarmFaultRollback": true,
+  "actualColdRollbackAndProtectedEdit": true,
+  "exactSourceRoutesPreserved": true,
+  "actualCurrentControlOrigin": [
+    0,
+    20,
+    0
+  ],
+  "proofFiles": {
+    "warm": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_mountain_medium_01/current-actual-stock-warm.json",
+    "cold": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_mountain_medium_01/current-actual-stock-cold-rollback.json",
+    "graph": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_mountain_medium_01/current-actual-stock-contact-graph.json",
+    "route": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_mountain_medium_01/exact-source-route-proof.json"
+  },
+  "proofHashes": {
+    "warm": "db63f06b8d8f0203e5e8cdcec3506fdd1504a3a1772e92a056526af60e1845dc",
+    "cold": "20c090109a600044da5938edf35ac12665db955eaffac38af0e21a6153c34232",
+    "graph": "07570cb34e13d3bf70a506f881b7ecf51cfbdb7eb8d782140d2eadff02aa83ec",
+    "route": "e7683485d46f14fce0a4bcc83a90f092c347e2dcba25da32e8fb8cdf37c39da8"
+  }
+}

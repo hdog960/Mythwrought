@@ -1,0 +1,44 @@
+{
+  "schema": "mythwrought.scout3-window-current-stock-source-only.v1",
+  "authority": false,
+  "sourceOnly": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "ordinaryNative": false,
+  "actualOrdinaryPlacement": false,
+  "actualGPU": false,
+  "head": "aaf5b98104aa73913eb5ed484c870c55ba934e1b",
+  "source": "c4fcc28d7f680f909066db4225fac1cdd75991fab50a237dc89b8c06bc956b86",
+  "contract": "764279b519411a2e5b116d4e9a384e9d5fef49539ed26c6e111dd2cf410d1803",
+  "classification": "village",
+  "biome": "temperate",
+  "predecessor": "18d99285fb1186a552260531da275614236ab9eeae261e5138702c4fd05af60c",
+  "predecessorPayload": "ffce65fff53732f2f283ac606a1d0e69066bd55292c96a752f13867f4bc35b4b",
+  "realControlledStockWarm": true,
+  "realControlledStockCold": true,
+  "completeStockRenderSections": 16,
+  "windows": 38,
+  "actualFullShapeGraphRooted": true,
+  "actualRendererCapsIntact": true,
+  "archivedWholeRenderAndCollisionByteMatch": true,
+  "actualWarmFaultRollback": true,
+  "actualColdRollbackAndProtectedEdit": true,
+  "exactSourceRoutesPreserved": true,
+  "actualCurrentControlOrigin": [
+    0,
+    20,
+    0
+  ],
+  "proofFiles": {
+    "warm": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_temperate_small_01/current-actual-stock-warm.json",
+    "cold": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_temperate_small_01/current-actual-stock-cold-rollback.json",
+    "graph": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_temperate_small_01/current-actual-stock-contact-graph.json",
+    "route": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_temperate_small_01/exact-source-route-proof.json"
+  },
+  "proofHashes": {
+    "warm": "ba7df1b1b1716ac66f7c9ba0ac58e2d283bd9ca7dfe0c6189ff00ab96c3b8a82",
+    "cold": "750cf6f74a886cc9d8bac3ae7f7ad8cd1ccc529088bb7597937bf78e035a15cb",
+    "graph": "f15e99e2e32736f5c4dbf78d43a0430358bbc50aef259ccdfeef2ecaf9b685d2",
+    "route": "d93952973c913279ed552c8520fcedf38f5e7dd8f59fb28c144db122d67145f8"
+  }
+}

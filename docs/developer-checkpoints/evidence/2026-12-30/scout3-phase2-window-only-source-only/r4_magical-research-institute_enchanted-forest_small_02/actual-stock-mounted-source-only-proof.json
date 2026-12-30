@@ -1,0 +1,44 @@
+{
+  "schema": "mythwrought.scout3-window-current-stock-source-only.v1",
+  "authority": false,
+  "sourceOnly": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "ordinaryNative": false,
+  "actualOrdinaryPlacement": false,
+  "actualGPU": false,
+  "head": "aaf5b98104aa73913eb5ed484c870c55ba934e1b",
+  "source": "67d88ce92c7f85b94991c75d3ccad02f4f012381c5c9adca783e4d75041554c2",
+  "contract": "7b81bd50c192655d2e2f1e4335667bc11185fd9c1c86d13318a7931768e26dd3",
+  "classification": "village",
+  "biome": "enchanted-forest",
+  "predecessor": "eedc06ecc7efa8602729615daacab59b7a6d0006837745569eb3d13be58a8f80",
+  "predecessorPayload": "eedc06ecc7efa8602729615daacab59b7a6d0006837745569eb3d13be58a8f80",
+  "realControlledStockWarm": true,
+  "realControlledStockCold": true,
+  "completeStockRenderSections": 23,
+  "windows": 64,
+  "actualFullShapeGraphRooted": true,
+  "actualRendererCapsIntact": true,
+  "archivedWholeRenderAndCollisionByteMatch": true,
+  "actualWarmFaultRollback": true,
+  "actualColdRollbackAndProtectedEdit": true,
+  "exactSourceRoutesPreserved": true,
+  "actualCurrentControlOrigin": [
+    0,
+    20,
+    0
+  ],
+  "proofFiles": {
+    "warm": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_enchanted-forest_small_02/current-actual-stock-warm.json",
+    "cold": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_enchanted-forest_small_02/current-actual-stock-cold-rollback.json",
+    "graph": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_enchanted-forest_small_02/current-actual-stock-contact-graph.json",
+    "route": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_enchanted-forest_small_02/exact-source-route-proof.json"
+  },
+  "proofHashes": {
+    "warm": "83fe375e7c7323af67397e8b98057ca3b1fbe934c771e5df7f454a88caca76fe",
+    "cold": "b4dc88ad6d5b3085b40c03f8406148644ebba56efb797e5fc91e4eecce88f5f5",
+    "graph": "624d8350de6f92cdfb55c8d8b1a665c627f6384d5bbb9a8846077362e9b0e43e",
+    "route": "21a273de9490a29a9af23efe6eba3b2e4f7bb023585f21293bbf78c29b336da4"
+  }
+}

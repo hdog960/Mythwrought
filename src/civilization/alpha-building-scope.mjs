@@ -1,3 +1,4 @@
+import {scout3WindowPins} from './scout3-window-pins.mjs';
 import {fittedBearingRuntime as fitted} from './fitted-bearing-runtime.mjs';
 import {exactCarpenterSeat} from './carpenter-seat-pins.mjs';
 import {exactSourceLocalLineage} from './exact-source-local-three-lineage.mjs';
@@ -28,6 +29,7 @@ export function frozenAlphaBuildingDisposition(canonicalId, sourceVersion) {
 }
 
 export function alphaBuildingDisposition(canonicalId, sourceVersion) {
+  const scout3= scout3WindowPins.find(p=>p.id===canonicalId);if(scout3)return sourceVersion===scout3.version&&frozenAlphaBuildingDisposition(canonicalId,scout3.previous)==='alpha'?'alpha':undefined;
   if(canonicalId==="r2:magic-shop:mountain:small:02")return sourceVersion==="f2927c65c2a19fe810cc25baeed2643e78e99e034343b109b8444dc90351a910"&&frozenAlphaBuildingDisposition(canonicalId,"b96fbbc7efaed818a93b18d80a609dcb167d46ca3e6de0871e3d502f5373ea48")==="alpha"?"alpha":undefined;
   const fit=fitted.profiles.find(p=>p.canonicalId===canonicalId);if(fit)return sourceVersion===fit.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,fit.previous)==='alpha'?'alpha':undefined;
   const carpenter=exactCarpenterSeat(canonicalId);if(carpenter)return sourceVersion===carpenter.sourceVersion&&frozenAlphaBuildingDisposition(canonicalId,carpenter.previous)==='alpha'?'alpha':undefined;

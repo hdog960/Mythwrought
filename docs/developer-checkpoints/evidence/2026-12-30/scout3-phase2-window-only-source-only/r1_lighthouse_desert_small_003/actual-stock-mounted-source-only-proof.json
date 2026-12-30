@@ -1,0 +1,44 @@
+{
+  "schema": "mythwrought.scout3-window-current-stock-source-only.v1",
+  "authority": false,
+  "sourceOnly": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "ordinaryNative": false,
+  "actualOrdinaryPlacement": false,
+  "actualGPU": false,
+  "head": "aaf5b98104aa73913eb5ed484c870c55ba934e1b",
+  "source": "8b9613a12e631669496f47b9402cb3d8360ccd4e37d7891a2c929981df56637d",
+  "contract": "a5b14ce6466c0a7ab305a1c93802923606a3fe9150ac4180346dfeba233cc5cb",
+  "classification": "village",
+  "biome": "desert",
+  "predecessor": "eeff805dbd8e8f5aae97d54df1eb6dfccf30e33d336e7411cea34391dcdac682",
+  "predecessorPayload": "eeff805dbd8e8f5aae97d54df1eb6dfccf30e33d336e7411cea34391dcdac682",
+  "realControlledStockWarm": true,
+  "realControlledStockCold": true,
+  "completeStockRenderSections": 8,
+  "windows": 24,
+  "actualFullShapeGraphRooted": true,
+  "actualRendererCapsIntact": true,
+  "archivedWholeRenderAndCollisionByteMatch": true,
+  "actualWarmFaultRollback": true,
+  "actualColdRollbackAndProtectedEdit": true,
+  "exactSourceRoutesPreserved": true,
+  "actualCurrentControlOrigin": [
+    0,
+    20,
+    0
+  ],
+  "proofFiles": {
+    "warm": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r1_lighthouse_desert_small_003/current-actual-stock-warm.json",
+    "cold": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r1_lighthouse_desert_small_003/current-actual-stock-cold-rollback.json",
+    "graph": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r1_lighthouse_desert_small_003/current-actual-stock-contact-graph.json",
+    "route": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r1_lighthouse_desert_small_003/exact-source-route-proof.json"
+  },
+  "proofHashes": {
+    "warm": "0b912949879b9f639de7dd421eee2f5fdb8beecabff60d8f74d4550d05235f52",
+    "cold": "e23fdc84e8abc1e2e70de80f059ff35caddf223a80e1e4d1294184daef3ee3ea",
+    "graph": "edb0292973285384dba2ac595b7ef18cccc6c52ae7047df0306ecacd49d48b53",
+    "route": "ef0ae3e97f7aa06b5b417664064ebb8483ad843eea6da6ea3f9e3a68cc9642fd"
+  }
+}
