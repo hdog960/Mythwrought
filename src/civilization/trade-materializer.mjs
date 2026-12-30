@@ -1,3 +1,4 @@
+import {fittedBearingRuntime} from './fitted-bearing-runtime.mjs';
 import { villageBakeryForPlot } from './original-village-bakeries.mjs';
 import { bankLanternSupport, bankStructuralChoices, requiresBankLanternSupport } from './bank-lantern-support.mjs';
 import { bankFixtureVariant, bankSource, bankVault, readBankDoors, readBankFixtures } from './bank-source.mjs';
@@ -145,9 +146,13 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
       plan.entrances[index].facing === facing && orient(at).every((n, axis) => plan.entrances[index].at[axis] === n)),
     'Changed paired bakery thresholds');
   }
-  const choices = bank ? bankChoices : bakery ? bakingFixtures : general?general.choices:blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
+  const pinned = fittedBearingRuntime.candidate(plan);
+  const selected = pinned?.profile.scout4Choices;
+  if (selected) requirePlacement(fittedBearingRuntime.plan(plan) && blueprint.id === pinned.producerId &&
+    JSON.stringify(blueprint.localBearings) === JSON.stringify(pinned.profile), 'Wrong fitted shop');
+  const choices = selected ?? (bank ? bankChoices : bakery ? bakingFixtures : general?general.choices:blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
     blueprint.category === 'market-square' ? readOriginalMarketFixtures(blueprint, cell => cell.physicalVariant === undefined) :
-    blueprint.category === 'theater' ? readPreparedInactiveTheaterFixtures(blueprint, plan.sourceVersion) : null;
+    blueprint.category === 'theater' ? readPreparedInactiveTheaterFixtures(blueprint, plan.sourceVersion) : null);
   const fixtureChoices = [...(choices ?? []), ...bankWalls, ...(stageStairs ?? [])];
   const fixtures = new Map(fixtureChoices.map(choice => [choice.at.join(','), choice]));
   if (bankWalls.length) requirePlacement(fixtures.size === fixtureChoices.length, 'Overlapping bank wall or fixture');
