@@ -1,0 +1,250 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:-1:-3",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      -323,
+      13,
+      -1858
+    ],
+    "radius": 16,
+    "minY": 8,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 32,
+  "terrainCenter": [
+    -294,
+    -1832
+  ],
+  "villageModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3a:carpenter:desert:small:1",
+      "sourceVersion": "f83346395fb713b982ff837c8762edd1c74194409a9fa71435ac52ca5392fa8f",
+      "role": "craft",
+      "state": "native-placement",
+      "centers": 10,
+      "attempts": 2063,
+      "indexedRefusals": 1242,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "foundation-depth": 675,
+        "plot-surface": 533,
+        "unconnected-plot": 3,
+        "surface-rise": 36,
+        "road": 20,
+        "plot-reserved": 796
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            -316,
+            9,
+            -1837
+          ],
+          "turns": 0,
+          "type": "Error",
+          "reason": "Indexed upper terrain exceeds the staging budget",
+          "sectionKey": "-19,-114",
+          "stack": "Error: Indexed upper terrain exceeds the staging budget\n    at Object.validateUpperFurnishings (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/src/civilization/settlement-materializer.mjs:440:23)\n    at place (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/src/civilization/settlement-materializer.mjs:853:12)\n    at saveNative (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/src/civilization/settlement-materializer.mjs:867:5)\n    at stage (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/src/civilization/settlement-materializer.mjs:901:22)\n    at Object.stageForWorld (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/src/civilization/settlement-materializer.mjs:1046:12)\n    at file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/tools/civilization/audit-original-city-service-terrain.mjs:1694:34",
+          "renderBudget": {
+            "phase": "indexed-staging",
+            "bytes": 3717790,
+            "cap": 2097152,
+            "subphase": "roof-instance-staging"
+          },
+          "causeStack": "RangeError: Indexed upper terrain exceeds the staging budget\n    at requireUpperStaging (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/src/terrain-mesh-composition.mjs:14:17)\n    at requireRoofInstanceStaging (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/src/terrain-mesh-composition.mjs:246:5)\n    at Object.compactChunkMesh (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/src/builder-assets/pack3-runtime.mjs:548:47)\n    at composeTerrainMesh (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/src/terrain-mesh-composition.mjs:226:59)\n    at Object.validateUpperFurnishings (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/src/civilization/settlement-materializer.mjs:427:90)\n    at place (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/src/civilization/settlement-materializer.mjs:853:12)\n    at saveNative (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/src/civilization/settlement-materializer.mjs:867:5)\n    at stage (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/src/civilization/settlement-materializer.mjs:901:22)\n    at Object.stageForWorld (file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/src/civilization/settlement-materializer.mjs:1046:12)\n    at file:///D:/MW-CIV-Scout-302-305-Typed-q1561/sealed-source-stage-738-private/tools/civilization/audit-original-city-service-terrain.mjs:1694:34"
+        }
+      ],
+      "accepted": {
+        "origin": [
+          -316,
+          9,
+          -1838
+        ],
+        "turns": 0,
+        "foundations": 1259,
+        "stageSha256": "a6f692d89d0924a7c0a6d68de31862f738b68a31161aad44b6b3669c0ebf5897",
+        "mountedEntrances": [
+          {
+            "at": [
+              -306,
+              11,
+              -1812
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "workzone-0",
+              "accessNode": "zone-0"
+            },
+            {
+              "id": "workzone-1",
+              "accessNode": "zone-1"
+            },
+            {
+              "id": "workzone-2",
+              "accessNode": "zone-2"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "zone-0",
+              "positions": 21,
+              "movementTicks": [
+                284,
+                284
+              ]
+            },
+            {
+              "from": "zone-0",
+              "to": "zone-1",
+              "positions": 8,
+              "movementTicks": [
+                101,
+                101
+              ]
+            },
+            {
+              "from": "zone-1",
+              "to": "zone-2",
+              "positions": 8,
+              "movementTicks": [
+                101,
+                101
+              ]
+            }
+          ]
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:167826651:-1:-3",
+            "seed": 167826651,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r3a:carpenter:desert:small:1",
+            "sourceVersion": "f83346395fb713b982ff837c8762edd1c74194409a9fa71435ac52ca5392fa8f",
+            "origin": [
+              -316,
+              9,
+              -1838
+            ],
+            "turns": 0
+          },
+          "contractSha256": "b3973d51a26067c591020ff3536f6e3c98feba81ca055d5c0a57ff44c340cdca",
+          "placementSha256": "a6f692d89d0924a7c0a6d68de31862f738b68a31161aad44b6b3669c0ebf5897",
+          "mountedImageSha256": "d304ca02a813ab1970175607d1e17f4ffa09005f76cbcd632a3c83c087e4a6e8",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -306,
+                11,
+                -1812
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -306,
+              "feet": 9,
+              "z": -1807
+            },
+            "approachRoadEnd": {
+              "x": -306,
+              "feet": 9,
+              "z": -1807
+            },
+            "course": [
+              {
+                "x": -306,
+                "feet": 9,
+                "z": -1807
+              },
+              {
+                "x": -305.9,
+                "feet": 9,
+                "z": -1807
+              },
+              {
+                "x": -305.9,
+                "feet": 9,
+                "z": -1808
+              },
+              {
+                "x": -305.9,
+                "feet": 9,
+                "z": -1809
+              },
+              {
+                "x": -305.9,
+                "feet": 9,
+                "z": -1810
+              },
+              {
+                "x": -305.9,
+                "feet": 10,
+                "z": -1811
+              },
+              {
+                "x": -305.9,
+                "feet": 11,
+                "z": -1812
+              },
+              {
+                "x": -306,
+                "feet": 11,
+                "z": -1813
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 125,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "00fef776697b51110ce9c1d0e7299c04a66d1e486a495e470af70dac98e34e88"
+        },
+        "pavedStageSha256": "00fef776697b51110ce9c1d0e7299c04a66d1e486a495e470af70dac98e34e88"
+      }
+    }
+  ],
+  "worldMilliseconds": 8777,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 13329
+}
