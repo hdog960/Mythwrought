@@ -1,3 +1,4 @@
+import {carpenterFeet} from './civilization/carpenter-seat-source.mjs';
 import {sourceLocalFeet,appendSourceLocalFeet} from './civilization/combined-source-local-fixtures.mjs';
 // Mythwrought Gate A — creator-approved Block Pack 2 physical geometry adapter.
 // These 18 candidate sources are unchanged; this module is opt-in by the live
@@ -95,7 +96,8 @@ function boxRay(box,eye,dir,cell,limit){
 export function pack2RayHit(id,state,eye,dir,cell,limit){
   if(id===WATER_CANDIDATE_ID)return waterRaycast(state,eye,dir,cell,limit);
   const shape=pack2ShapeOf(id,state);let best=null;
-  for(const box of shape.boxes){
+  const seats=id===61?carpenterFeet(state,cell):null;
+  for(const box of seats?shape.boxes.concat(seats):shape.boxes){
     const hit=boxRay(box,eye,dir,cell,limit);
     if(hit&&(!best||hit.distance<best.distance))best=hit;
   }

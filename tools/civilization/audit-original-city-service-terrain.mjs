@@ -1,3 +1,5 @@
+import {exactCarpenterSeat} from '../../src/civilization/carpenter-seat-pins.mjs';
+import {deriveCarpenterSeatSource,requireCarpenterSeatSuccessor} from './pending-carpenter-seat-source.mjs';
 import {isRegisteredTownPetShop} from '../../src/civilization/original-pet-shops.mjs';
 import { chunkCoord, chunkWindow } from '../../src/voxel.mjs';
 import {rebindMountedMerchantGrade} from './mounted-merchant-grade-rebind.mjs';
@@ -887,8 +889,9 @@ for (const canonicalId of ids) {
   const exactTownArmorer = townModuleProbe && entry?.category === 'armorer' && requestedTurn === 0 &&
     armorers.some(row => row.canonicalId === canonicalId && row.sourceVersion === (approvedArmorerRoofSuccessor(canonicalId)?.sourceVersion??source?.version) &&
       row.biome === site.biome && row.classification === classification);
+  const carpenterRepair=exactCarpenterSeat(canonicalId);
   const stockWorkshop=exactStockWorkshop(canonicalId);
-  const exactVillageCraft=exactTownArmorer || exactTownMason || moduleProbe&&['blacksmith','lumberyard','carpenter','mining-workshop'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,stockWorkshop?.next??source?.version??null,site.biome,classification);
+  const exactVillageCraft=exactTownArmorer || exactTownMason || moduleProbe&&['blacksmith','lumberyard','carpenter','mining-workshop'].includes(entry?.category)&&requestedTurn===0&&registeredVillageCraft(canonicalId,carpenterRepair?.sourceVersion??stockWorkshop?.next??source?.version??null,site.biome,classification);
   const bank = bankProbe && bankClerkSources.find(b => b.canonicalId === canonicalId && b.sourceVersion === source?.version);
   const barracksRepair=barracksStockAlcoveSource(canonicalId);if(barracksRepair)assert.deepEqual([source?.version,entry?.sourceVersion],[barracksRepair.predecessor,barracksRepair.predecessor]);
   const exactBarracks=villageModuleProbe&&entry?.category==='barracks'&&requestedTurn===0&&smallBarracksSource(canonicalId,barracksRepair?.sourceVersion??source?.version??null,site.biome);
@@ -911,11 +914,12 @@ for (const canonicalId of ids) {
   const bakeryRepair=bakerySource&&approvedMediumBakerySuccessor(canonicalId);
   if(bakeryRepair)assert.deepEqual([entry.sourceVersion,source.version,bakerySource.sourceVersion],[bakeryRepair.predecessor,bakeryRepair.predecessor,bakeryRepair.sourceVersion]);
   const armorerRepair=approvedArmorerRoofSuccessor(canonicalId);if(armorerRepair)assert.deepEqual([entry.sourceVersion,source.version,exactTownArmorer],[armorerRepair.predecessor,armorerRepair.predecessor,true]);
+  if(carpenterRepair)assert.deepEqual([entry.sourceVersion,source.version,exactVillageCraft],[carpenterRepair.previous,carpenterRepair.previous,true]);
   if(stockWorkshop)assert.deepEqual([entry.sourceVersion,source.version,exactVillageCraft],[stockWorkshop.old,stockWorkshop.old,true]);
   if(insetRepair)assert.deepEqual([entry.sourceVersion,source.version,exactTownMason],[inset.previous,inset.previous,true]);
-  const sourceVersion=barracksRepair?barracksRepair.sourceVersion:insetRepair?inset.sourceVersion:stockWorkshop?.next??armorerRepair?.sourceVersion??repaired?.sourceVersion??(bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion);
+  const sourceVersion=carpenterRepair?carpenterRepair.sourceVersion:barracksRepair?barracksRepair.sourceVersion:insetRepair?inset.sourceVersion:stockWorkshop?.next??armorerRepair?.sourceVersion??repaired?.sourceVersion??(bakeryRepair?bakeryRepair.sourceVersion:entry.sourceVersion);
   const { blueprint: frozenBlueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, geometryDirectory, loadPinnedTransfer);
-  const authoredBlueprint=barracksRepair?deriveBarracksStockAlcove(frozenBlueprint):insetRepair?(inset===insetMountainPilot?deriveInsetMountainPilot(frozenBlueprint) :inset===insetDesertPilot?deriveInsetDesertPilot(frozenBlueprint):masonStockThreeSource(canonicalId)?deriveMasonStockThree(frozenBlueprint):deriveInsetMasonPilot(frozenBlueprint)):stockWorkshop?deriveStockWorkshop(canonicalId,frozenBlueprint):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,frozenBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
+  const authoredBlueprint=carpenterRepair?deriveCarpenterSeatSource(canonicalId,frozenBlueprint):barracksRepair?deriveBarracksStockAlcove(frozenBlueprint):insetRepair?(inset===insetMountainPilot?deriveInsetMountainPilot(frozenBlueprint) :inset===insetDesertPilot?deriveInsetDesertPilot(frozenBlueprint):masonStockThreeSource(canonicalId)?deriveMasonStockThree(frozenBlueprint):deriveInsetMasonPilot(frozenBlueprint)):stockWorkshop?deriveStockWorkshop(canonicalId,frozenBlueprint):armorerRepair?deriveApprovedArmorerRoofSuccessor(canonicalId,frozenBlueprint):repaired?deriveApprovedSaffronRiverbendSuccessor(frozenBlueprint):bakeryRepair?deriveApprovedMediumBakerySuccessor(frozenBlueprint):frozenBlueprint;
   archiveReads += Number(archiveRead);
   transferReads += Number(!archiveRead);
   const producerId = authoredBlueprint.id;
@@ -1027,6 +1031,7 @@ for (const canonicalId of ids) {
         continue;
       }
       contract = createPlacementContract(originalModulePlacement(blueprint, sourceVersion, site.biome));
+      if(carpenterRepair)requireCarpenterSeatSuccessor(canonicalId,blueprint,contract);
       if(stockWorkshop)requireStockWorkshopSuccessor(canonicalId,blueprint,contract);
     } else if (authoredTrade) {
       contract = authoredTrade.contract;

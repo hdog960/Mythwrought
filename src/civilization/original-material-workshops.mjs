@@ -1,3 +1,4 @@
+import {bindCarpenterSeatRole} from './carpenter-seat-pins.mjs';
 // Frozen Builder modules. All points are local x,z on the original single-level floor.
 // The two physical fixtures are listed in workday order. Equipment stays passive.
 // Only a mounted, paved and catalog-authorized plot may register a worker.
@@ -538,7 +539,7 @@ function bind({ canonicalId, producerId, sourceVersion, placementContractSha256,
 import {bindStockWorkshopRole} from './exact-stock-workshop-lineage.mjs';
 import{bindMiningInsetRole}from'./mining-inset-source-lineage.mjs';
 export const historicalMaterialWorkshops = Object.freeze(originals.map(bind));
-export const materialWorkshops = Object.freeze(historicalMaterialWorkshops.map(r=>bindMiningInsetRole(bindStockWorkshopRole(r))));
+export const materialWorkshops = Object.freeze(historicalMaterialWorkshops.map(r=>bindCarpenterSeatRole(bindMiningInsetRole(bindStockWorkshopRole(r)))));
 export const materialWorkshopForPlot = plot => plot?.turns === 0 ? materialWorkshops.find(row =>
   row.canonicalId === plot.canonicalId && row.sourceVersion === plot.sourceVersion) : undefined;
 
