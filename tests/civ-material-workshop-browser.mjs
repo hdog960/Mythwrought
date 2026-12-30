@@ -456,6 +456,8 @@ try {
   const [x, y, z] = again.w.actor.position;
   report.coldWorkerSha256 = await workerPicture('cold-worker.png',[x,y+1.3,z],again.w);
   assert.equal(await ledger(), savedLedger);
+  assert(fullExterior,'Catalog second-site complete cold exterior plan required');
+  {const heldBefore=await owners(),beforeVisual=await ledger();assert.deepEqual(heldBefore,report.coldOwners);assert.equal(beforeVisual,savedLedger);const visual=await captureMaterialWarmExterior(page,fullExterior,exteriorIdentity,{file:n=>out('cold-'+n),writeFile});assert.deepEqual(await owners(),heldBefore);assert.equal(await ledger(),beforeVisual);report.coldSourceVisualReportSha256=visual.sha256;await note('Captured complete exact exterior during original closed-origin offline recovery');}
   const { glError, contextLost } = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
   assert.deepEqual([glError, contextLost, report.errors], [0, false, []]);
   report.cold = { restored: again.w, customer: again.p, observation: again, fromServiceWorker: true, exactLedger: true, exactWorkday: true,
