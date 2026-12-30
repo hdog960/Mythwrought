@@ -1,5 +1,6 @@
+import {practicalForgePin} from './practical-forge-bearing-pins.mjs';
 // Exact owner-approved later-layout candidate.
-export const laterLayoutForgeCandidates=Object.freeze([
+export const historicalLaterLayoutForgeCandidates=Object.freeze([
   {
     "canonicalId": "r3:blacksmith:enchanted-forest:small:3",
     "producerId": "r3a:blacksmith:enchanted-forest:small:3",
@@ -232,3 +233,5 @@ export const laterLayoutForgeCandidates=Object.freeze([
     "stockPolicyRevision": "adventure:ad6:mountain-blacksmith-medium5-workday-v1"
   }
 ].map(row=>Object.freeze({...row,entrance:Object.freeze(row.entrance)})));
+
+export const laterLayoutForgeCandidates=Object.freeze(historicalLaterLayoutForgeCandidates.map(r=>{const p=practicalForgePin(r.canonicalId);if(!p)return r;if(r.sourceVersion!==p.previous||r.placementContractSha256!==p.oldContract||r.fingerprint!==p.historicalFingerprint)throw Error('Wrong practical forge predecessor');return Object.freeze({...p.newRole});}));

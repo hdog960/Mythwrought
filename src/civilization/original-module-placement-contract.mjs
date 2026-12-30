@@ -1,10 +1,15 @@
+import {practicalForgeProfiles} from './practical-forge-bearing-pins.mjs';
+import {inactiveSecondForgeSource} from './original-blacksmith-second-layout.mjs';
 import { armorerReceivers } from './original-armorers.mjs';
 import { workshopForProducer } from './original-material-workshops.mjs';
 import { isAlternateMasonId, masonCanonicalId } from './stonemason-identities.mjs';
 
 /** Construct the original default-facing footprint from a Builder module plan. */
 export function originalModulePlacement(blueprint, sourceVersion, surfaceKind) {
-  let canonicalId = workshopForProducer(blueprint.id, sourceVersion)?.canonicalId ?? blueprint.id;
+  const historicalPractical=practicalForgeProfiles.find(p=>p.producerId===blueprint.id&&p.previous===sourceVersion);
+  const historical=historicalPractical?inactiveSecondForgeSource(blueprint,sourceVersion):null;
+  if(historicalPractical&&historical?.canonicalId!==historicalPractical.canonicalId)throw Error('Wrong historical practical forge source');
+  let canonicalId = workshopForProducer(blueprint.id, sourceVersion)?.canonicalId ?? historical?.canonicalId ?? blueprint.id;
   const armorerFamily=armorerReceivers.filter(r=>r.canonicalId===blueprint.id||r.producerId===blueprint.id);
   const armorer=armorerFamily.find(r=>r.sourceVersion===sourceVersion);
   if (armorerFamily.length) {

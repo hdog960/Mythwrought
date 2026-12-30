@@ -152,7 +152,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     // Cross the new upper-section seams, but retain the separate historical
     // surface renderer: no mixed legacy/upper instance is admitted yet.
     if(parts.some(p=>(p.cell[1]>=UPPER_MIN_Y)!==(anchor[1]>=UPPER_MIN_Y)))return {ok:false,reason:'Pack5 instance crosses legacy renderer boundary'};
-    if(parts.some(p=>!withinHost(p.cell)||world.ownsForgottenDepthsConstructionCell?.(...p.cell)||world.get(...p.cell)!==BLOCK.AIR||
+    if(parts.some(p=>fitted.reserved(world,...p.cell)||!withinHost(p.cell)||world.ownsForgottenDepthsConstructionCell?.(...p.cell)||world.get(...p.cell)!==BLOCK.AIR||
       world.manual14Layer?.get?.(p.cell)||world.pack3Runtime?.get?.(p.cell)))
       return {ok:false,reason:'Legacy or cross-pack physical cell occupied or outside editable bounds'};
     if(playerBox&&parts.some(p=>p.collisionBoxes.some(b=>overlap(worldBox(b,p.cell),playerBox))))

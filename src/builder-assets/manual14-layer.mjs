@@ -348,12 +348,13 @@ export function createManual14SectionView(world,{directory,readRows,readRow,read
  }
  function readShape(x,y,z,kind='selection'){
   const row=get([x,y,z]);
-  if(!row)return null;
-  const boxes=kind==='collision'?row.shape.collisionBoxes:row.shape.selectionBoxes;
+  const empty=!row?fit.emptyParts(world,[x,y,z]):null;
+  if(!row&&!empty)return null;
+  const boxes=row?(kind==='collision'?row.shape.collisionBoxes:row.shape.selectionBoxes):empty.map(p=>p.box);
   return boxes.length?{boxes}:null;
  }
  return Object.freeze({world,allowCompactPack1,get,readShape,entries,entriesInSection,size:()=>count,
-  upperRevision:generation,upperOccupied:key=>upper.has(key)||fit.worldCells(world,'pack3:').some(at=>{const [cx,cz,section]=manual14ChunkKey(at).split(',').map(Number);return runtimeMeshKey(cx,cz,section)===key;}),
+  upperRevision:generation,upperOccupied:key=>upper.has(key)||[...fit.worldCells(world,'pack3:'),...fit.worldCells(world,'local:')].some(at=>{const [cx,cz,section]=manual14ChunkKey(at).split(',').map(Number);return runtimeMeshKey(cx,cz,section)===key;}),
   supportsLegacyCell(at){
    if(!bounded(at))throw TypeError('Invalid backing query');
    return backing.has(key(at));
