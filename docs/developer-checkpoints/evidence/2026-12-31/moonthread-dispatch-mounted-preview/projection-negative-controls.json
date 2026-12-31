@@ -1,0 +1,76 @@
+{
+  "authority": false,
+  "head": "25fddd128796d6ba060ef5d11dda042cb159007e",
+  "rule": {
+    "id": "r2:tailor:enchanted-forest:medium:01",
+    "version": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+    "contract": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c",
+    "bearing": "e9009971860c824176e4b29481b9186d1bc5af64bf3a5bb9c9ff2c065725cb33",
+    "stockFlag": "exactMoonthreadFittedRole",
+    "rowCount": 2249,
+    "asset": "pack4:061",
+    "role": "shop-banner",
+    "old": [
+      20,
+      2,
+      3
+    ],
+    "mounted": [
+      20,
+      6,
+      3
+    ],
+    "host": [
+      20,
+      7,
+      3
+    ],
+    "hostAsset": "pack3:026",
+    "hostDelta": 1,
+    "hostKind": "roof",
+    "choiceUse": "shop-banner"
+  },
+  "stockSourceVersion": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+  "contract": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c",
+  "roleEvidenceSha256": "a96cb41277a86709c015b1c44f9917f007d7d7f41f9b626de9c18dc322660caa",
+  "mappedCells": 2249,
+  "changedCells": 1,
+  "sites": [
+    {
+      "seed": 483343,
+      "origin": [
+        15051,
+        8,
+        127917
+      ],
+      "allPhysicalOwnerKeysPreserved": true
+    },
+    {
+      "seed": 449173,
+      "origin": [
+        50416,
+        10,
+        47368
+      ],
+      "allPhysicalOwnerKeysPreserved": true
+    }
+  ],
+  "negative": [
+    "wrong-bearing",
+    "wrong-asset",
+    "wrong-role",
+    "wrong-choice-use",
+    "wrong-roof-kind",
+    "wrong-mount",
+    "wrong-host",
+    "missing-host",
+    "occupied-target",
+    "duplicate-choice",
+    "foreign-id",
+    "foreign-version"
+  ],
+  "existingSundriedUnchanged": true,
+  "actualOldEmptyBannerHostReadbackRequired": true,
+  "proposalPath": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659\\stage-q1665/src/civilization/original-general-store-moonthread-proposal-q1762.mjs",
+  "proposalSha256": "6ed881db016d40eeeebe6bd3951a3b6618e4d8f88f18d5ee5cf2fb6d9753ea70"
+}
