@@ -1,0 +1,36 @@
+{
+  "authority": false,
+  "source": "85d751edbc5a7060ee58b817e6634571c8557bd36a190ec25df835bf79cef39f",
+  "site": "civ:surface-v1:85739:22:-17",
+  "reportSha256": "d78f27b77f1617ae1b1970cab44019c11d0322830a0950accc24ea586315e147",
+  "allExactShellCells": 2375,
+  "exactRoofCells": 956,
+  "warmBeforeAfterColdBeforeAfterEqual": true,
+  "actualCompletePhysicalReadback": true,
+  "phases": [
+    {
+      "name": "worker",
+      "actualWitnessSha256": "dfc1b99397201dd5fb5b64aea051a58f96a3a369dc9406c16b1bad41a8cb8430",
+      "physicalSha256": "7c3a2d4d6deed201e0bad136f6a8177258054ce0b16b5d8d29a33eacbf1008e7",
+      "counts": {
+        "wall/pack2:013/59": 1348,
+        "entry-frame/pack1:010/18": 12,
+        "roof/pack3:023/109": 956,
+        "support-pier/pack1:010/18": 59
+      },
+      "all2375Exact": true
+    },
+    {
+      "name": "cold-worker",
+      "actualWitnessSha256": "ba284cfc3c7fa0779f141615a1f7cc8e2e398005b19ff1c8cad9d1dd09b4c02c",
+      "physicalSha256": "7c3a2d4d6deed201e0bad136f6a8177258054ce0b16b5d8d29a33eacbf1008e7",
+      "counts": {
+        "wall/pack2:013/59": 1348,
+        "entry-frame/pack1:010/18": 12,
+        "roof/pack3:023/109": 956,
+        "support-pier/pack1:010/18": 59
+      },
+      "all2375Exact": true
+    }
+  ]
+}

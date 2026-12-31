@@ -1,0 +1,193 @@
+{
+  "authoredOpeningAuditSha256": "e7464ff76e95e1928b6944fe586a4446f31f63484e77f0e50ca361c1de00f139",
+  "authority": false,
+  "candidateOnly": true,
+  "strictDenseCertified": false,
+  "rawExitCode": 0,
+  "rawVerified": true,
+  "rawReportSha256": "a431fd83341e05a59170470477e6da8733a811ed5de8198e304e4c5c0d4dbd05",
+  "reason": "Practical Carpenter actual stock views, exact named semantic gates12, no strict dense claimed.",
+  "namedHealthGateVerified": true,
+  "healthFiles": [
+    {
+      "label": "warm-union-complementary@2004,11,12047-before",
+      "sha256": "c5e1de50fb328560fcd1bbb494a65098bc993d3bbac2c58fbb9a7a1ab152b9db"
+    },
+    {
+      "label": "warm-union-complementary@2004,11,12047-after",
+      "sha256": "5f3605e97e47c29edc8ef2df79dd341fa4347805aa929404b080c57e5b81a3ab"
+    },
+    {
+      "label": "warm-union-complementary@1994,11,12001-before",
+      "sha256": "2543ded1c729b27968bc091470c518b4bba5482937d456c64d7c1e387bb14651"
+    },
+    {
+      "label": "warm-union-complementary@1994,11,12001-after",
+      "sha256": "4c25eea334c910b9a5060d321226cebac10ec1ed45a496446dff44035292c31b"
+    },
+    {
+      "label": "signed-street-front",
+      "sha256": "d7da679ca480a20de88b7352fdd185a45ee2ec6f258b10aeea3076d3066eca80"
+    },
+    {
+      "label": "warm-counter-before-service",
+      "sha256": "4b0653721a950660ca7bc6303b42d4fe9f046a5b6ca558c5eba6e0dfd343d1c9"
+    },
+    {
+      "label": "warm-after-trade",
+      "sha256": "40006b47c76797033441e1e513a483325b3ad28e6b255a7feb0bcc916a7fb614"
+    },
+    {
+      "label": "cold-counter-restored",
+      "sha256": "351b3ab1ef9758783aa548ea902b4f025f555d75ccc33c658555b9f51bc7b0bb"
+    },
+    {
+      "label": "cold-union-complementary@2004,11,12047-before",
+      "sha256": "5167c89b27ded37abd51027262719e9b191b5390fe50b77791db59e20537a49d"
+    },
+    {
+      "label": "cold-union-complementary@2004,11,12047-after",
+      "sha256": "abc83795cf02f3dbfd7f9efbd16b53572a0ca8f7cc5bc860ee23ad51576dda58"
+    },
+    {
+      "label": "cold-union-complementary@1994,11,12001-before",
+      "sha256": "7e2e564f42ac488dbc370024c4cd7f5409ca7b327658657cdf8f68586e17f8be"
+    },
+    {
+      "label": "cold-union-complementary@1994,11,12001-after",
+      "sha256": "5e2de84240fc7d30eef722e051ae03317195dbc669a93bc3f7c34a4048fd8c68"
+    }
+  ],
+  "controls": [
+    "missing",
+    "duplicate",
+    "wrong-label",
+    "health99",
+    "noncanonical",
+    "not-ready"
+  ],
+  "sourceCellCount": 4879,
+  "roofCells": 956,
+  "allRoofConnectedToAuthoredFoundation": true,
+  "foundation": 1028,
+  "physicalOwnerColumnCount": 1304,
+  "warmColdOwnerBankEquality": true,
+  "actual": [
+    {
+      "phase": "warm",
+      "report": "1a891207256bfac8115e11d71e1ba65bcc3d6d63d08d26606af371bffa8a4890",
+      "verification": "66d598473727c308a094ce99e41637e13c5dd1378fcd04ea5f473cf81ff66b03",
+      "owners": [
+        "125,750",
+        "125,751",
+        "125,752",
+        "126,750",
+        "126,751",
+        "126,752",
+        "127,750",
+        "127,751",
+        "127,752",
+        "sky:125,750,0",
+        "sky:125,751,0",
+        "sky:125,752,0",
+        "sky:126,750,0",
+        "sky:126,751,0",
+        "sky:126,752,0",
+        "sky:127,750,0",
+        "sky:127,751,0",
+        "sky:127,752,0"
+      ],
+      "images": [
+        {
+          "name": "source-exterior-0.png",
+          "sha256": "8da0c0ae29892cea578827d7c5a7008f227a76723a323019180bd849ab881e63"
+        },
+        {
+          "name": "source-exterior-1.png",
+          "sha256": "eecee49551573683019688e334aa42125c8f169d81b0d757f29b81b73ab5a3d7"
+        }
+      ],
+      "frames": [
+        [
+          115,
+          127,
+          137,
+          147
+        ],
+        [
+          162,
+          172,
+          182,
+          192
+        ]
+      ]
+    },
+    {
+      "phase": "cold",
+      "report": "3862caa5e87e5f724e2735140e1778e9924d6d45a4c24bb3bf921e8081de1e46",
+      "verification": "6d9facb5d8091708ce1966dedf37c69d2037bdf41c1a7f9c86322d24da2e45b0",
+      "owners": [
+        "125,750",
+        "125,751",
+        "125,752",
+        "126,750",
+        "126,751",
+        "126,752",
+        "127,750",
+        "127,751",
+        "127,752",
+        "sky:125,750,0",
+        "sky:125,751,0",
+        "sky:125,752,0",
+        "sky:126,750,0",
+        "sky:126,751,0",
+        "sky:126,752,0",
+        "sky:127,750,0",
+        "sky:127,751,0",
+        "sky:127,752,0"
+      ],
+      "images": [
+        {
+          "name": "source-exterior-0.png",
+          "sha256": "cb590bcd95281eaa116814d653749709f5ebf0545b4f93a51f10ead0e0c374ed"
+        },
+        {
+          "name": "source-exterior-1.png",
+          "sha256": "adb547d522ea7d9061b5563efc662ae5423ee42c48e1670f47f37ffbdf33b282"
+        }
+      ],
+      "frames": [
+        [
+          3059,
+          3070,
+          3080,
+          3090
+        ],
+        [
+          3113,
+          3123,
+          3134,
+          3143
+        ]
+      ]
+    }
+  ],
+  "actor": [
+    {
+      "phase": "worker",
+      "sha256": "f3a656c8e602b6611d85f16805c98e665daa8373578e3e17e53dd6a3d75b4ffc",
+      "witnessSha256": "ddf6670a826aa452964460dffbad9cefe37029570f8b528d2352925dd73c9847"
+    },
+    {
+      "phase": "cold-worker",
+      "sha256": "7d1ea7f51e49b34a423aa7109eddfa79f0251b4fbc56bf15038a6c63952021d6",
+      "witnessSha256": "ff70b32f30ca26f1839526865e04271b5e295ab059de1cc40bd6abf7b1d83e89"
+    }
+  ],
+  "trade": true,
+  "restock": true,
+  "save": true,
+  "offlineCold": true,
+  "rootVisualReviewRequired": true,
+  "wallSeconds": 173.16
+}

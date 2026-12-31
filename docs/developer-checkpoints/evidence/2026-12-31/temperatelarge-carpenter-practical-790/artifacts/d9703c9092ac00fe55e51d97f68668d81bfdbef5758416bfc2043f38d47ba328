@@ -1,0 +1,358 @@
+{
+  "visualLane": "mythwrought.material-installed-render-practical-private.v1",
+  "nativeVisualProvenanceSha256": "e67481219492b2364eb954a4bb656af5e12c96392b3bbd4b188545be937e3d18",
+  "priorNativeStrictPassed": false,
+  "priorNativeStrictFailurePreserved": true,
+  "priorNativeStrictNotRun": false,
+  "strictDenseCertified": false,
+  "schema": "mythwrought.material-workshop-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:85739:22:-17",
+    "seed": 85739,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:carpenter:temperate:large:1",
+    "sourceVersion": "85d751edbc5a7060ee58b817e6634571c8557bd36a190ec25df835bf79cef39f",
+    "origin": [
+      17338,
+      10,
+      -12811
+    ],
+    "turns": 0
+  },
+  "name": "Meadowbridge",
+  "expected": [
+    "291016e095db3d560b74656957dbb921513c8761a8535d77f72dcb4bcb8a2042",
+    "9c7c596ba28a66473141ec6a706714e4ea096162ead075dd76b4e4bb461d6dfa"
+  ],
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:85739:22:-17:r3a-carpenter-temperate-large-1:carpenter",
+  "displayName": "Carpenter",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        5
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        17344,
+        12,
+        -12806
+      ]
+    },
+    {
+      "at": [
+        25,
+        2,
+        26
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        17363,
+        12,
+        -12785
+      ]
+    }
+  ],
+  "supply": {
+    "canonicalId": "r3a:carpenter:temperate:large:1",
+    "itemId": "artifice:material:splitwood-slat",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:splitwood-slat",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:splitwood-slat",
+          "quantity": 1
+        }
+      ],
+      "durationTicks": 9,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "capacity": 8,
+    "foundingLots": 8
+  },
+  "pairSha256": "d5cc261845fe884d3845dd9c6fe43fb3a669f5b6384f8206c89cb8309700ed83",
+  "nativeSha256": "8e7d12c7dfcad31d2ea148a254cd6560c3290b23e49229bb09af19b7e3ff1c97",
+  "manifestSha256": "a24ea3b120c24e970d8075395fea74e209069b9c5133a1cb1090be6d064e5f3e",
+  "runnerSha256": "b9ec65cbd26143a83db6d40dbbc997dbd3a850117767ab961633a421deb626a3",
+  "browser": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "node": "v26.15.0",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "verified": false,
+  "steps": [
+    {
+      "message": "Installed exact workshop, road and owner banks with no prior deliveries or trades",
+      "seconds": 19.7
+    }
+  ],
+  "errors": [],
+  "trades": [],
+  "healthStatic": {
+    "ready": true,
+    "state": "canonical-health-wiring-and-native-scope-ready",
+    "registration": {
+      "mode": "staffed",
+      "source": "r3a:carpenter:temperate:large:1",
+      "version": "85d751edbc5a7060ee58b817e6634571c8557bd36a190ec25df835bf79cef39f",
+      "occupation": "carpenter",
+      "workerKey": "r3a-carpenter-temperate-large-1",
+      "contractSha256": "4b57885eecff5ae3e1a38add94751c6c23033645deb37ed60ba71dc6c219b125"
+    },
+    "binding": {
+      "scope": {
+        "worldId": "world:85739",
+        "profileId": "mythwrought-world-ascension-v120",
+        "generation": "civ:ordinary-single-shop-player-health"
+      },
+      "site": "civ:surface-v1:85739:22:-17",
+      "source": "r3a:carpenter:temperate:large:1",
+      "sourceVersion": "85d751edbc5a7060ee58b817e6634571c8557bd36a190ec25df835bf79cef39f",
+      "placementSha256": "291016e095db3d560b74656957dbb921513c8761a8535d77f72dcb4bcb8a2042",
+      "pavedStageSha256": "9c7c596ba28a66473141ec6a706714e4ea096162ead075dd76b4e4bb461d6dfa",
+      "workerId": "civ:surface-v1:85739:22:-17:r3a-carpenter-temperate-large-1:carpenter"
+    },
+    "authority": false,
+    "actualHealth": false,
+    "restore": "runtime-only-not-proven",
+    "source": "r3a:carpenter:temperate:large:1",
+    "version": "85d751edbc5a7060ee58b817e6634571c8557bd36a190ec25df835bf79cef39f",
+    "placementContractSha256": "4b57885eecff5ae3e1a38add94751c6c23033645deb37ed60ba71dc6c219b125",
+    "manifestSha256": "a24ea3b120c24e970d8075395fea74e209069b9c5133a1cb1090be6d064e5f3e",
+    "pairSha256": "d5cc261845fe884d3845dd9c6fe43fb3a669f5b6384f8206c89cb8309700ed83",
+    "nativeSha256": "8e7d12c7dfcad31d2ea148a254cd6560c3290b23e49229bb09af19b7e3ff1c97",
+    "classification": "town"
+  },
+  "health": [],
+  "ownerReceiptSha256": "8c7ca3476b09e76b78fdec1ecbf6740e6d7729ad292aa4c3354c3db02e37918c",
+  "cameraSha256": "8c57417a43962432ce8f3340cb7e3148b5452028a4cff0a6520e080d22431f28",
+  "shellAttempts": [
+    {
+      "profileId": "mw-NfKX36",
+      "shellRequests": 2413,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261231-alpha-paid-carpenter-stock-private-q1882",
+      "verified": 2414,
+      "elapsedMs": 6063
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:54047",
+    "profileAbsentMs": 1798749746988,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798749747338,
+        "requests": [
+          {
+            "requestId": "83864C50B715F41669CF3BA9BFFEA796",
+            "method": "GET",
+            "url": "http://127.0.0.1:54047/preboot",
+            "ms": 1798749747347
+          },
+          {
+            "requestId": "E430CF06A9B06C0EB5A47808C2B2F82A",
+            "method": "GET",
+            "url": "http://127.0.0.1:54047/?alpha-preview",
+            "ms": 1798749759272
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "83864C50B715F41669CF3BA9BFFEA796",
+            "url": "http://127.0.0.1:54047/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798749747352
+          },
+          {
+            "requestId": "E430CF06A9B06C0EB5A47808C2B2F82A",
+            "url": "http://127.0.0.1:54047/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798749759274
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:54047/preboot",
+            "ms": 1798749747354
+          },
+          {
+            "url": "http://127.0.0.1:54047/?alpha-preview",
+            "ms": 1798749759277
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:54047/preboot",
+            "ms": 1798749747342
+          },
+          {
+            "url": "http://127.0.0.1:54047/?alpha-preview",
+            "ms": 1798749759267
+          }
+        ]
+      }
+    ]
+  },
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:85739:22:-17",
+      "seed": 85739,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "291016e095db3d560b74656957dbb921513c8761a8535d77f72dcb4bcb8a2042",
+      "pavedStageSha256": "9c7c596ba28a66473141ec6a706714e4ea096162ead075dd76b4e4bb461d6dfa"
+    }
+  ],
+  "preset": "economy",
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "291016e095db3d560b74656957dbb921513c8761a8535d77f72dcb4bcb8a2042",
+      "pavedStageSha256": "9c7c596ba28a66473141ec6a706714e4ea096162ead075dd76b4e4bb461d6dfa",
+      "plots": [
+        {
+          "canonicalId": "r3a:carpenter:temperate:large:1",
+          "sourceVersion": "85d751edbc5a7060ee58b817e6634571c8557bd36a190ec25df835bf79cef39f",
+          "origin": [
+            17338,
+            10,
+            -12811
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "bf511bde0d58730fe2874d4cc5adc4fbfc6ff3daee3834b4afd28c671726226d",
+      "profile": "d4d2b63a9d33e36e364459fd399e893266e5f66b6118fa4b627481b068950a4f",
+      "pack2": "3c5d72c422998b6900893926c99e93bf99f47bcb25a7344f1b3759124ada260d",
+      "manual14": "44537e717c9332ab4be1d574a52b5283ced8de5bfa21012ae864a06e0ee621dd",
+      "pack5": "6a0870e43009dc835cb2017eaa000b3d00ec3381d9ae4c94820e251159c7eca3",
+      "pack3": "7a0b9415c4244f5408c9dc2a7088d9fe09337cf0b2667d295104dee75a8a86a4"
+    },
+    "road": [
+      71,
+      71,
+      71
+    ]
+  },
+  "frontage": {
+    "point": [
+      17354,
+      9,
+      -12767
+    ],
+    "target": [
+      17355,
+      14.5,
+      -12779.5
+    ],
+    "witness": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "1083,-799",
+        "1083,-800",
+        "1084,-799",
+        "1084,-800",
+        "1085,-799",
+        "1085,-800",
+        "sky:1083,-799,0",
+        "sky:1083,-800,0",
+        "sky:1084,-799,0",
+        "sky:1084,-800,0",
+        "sky:1085,-799,0",
+        "sky:1085,-800,0"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 5.551115123125783e-17
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 96
+    },
+    "consecutive": 4,
+    "sha256": "174917ae223f8396e3b2119776f30963466b3c19a076c9a80d1837a70f435607"
+  },
+  "failure": "Error: ENOENT: no such file or directory, open 'D:\\MW-CIV-TemperateLarge1-Carpenter-Pixel-Private-q1870\\A-practical-installed-q1883\\health-warm-union-mounted-ground-17375,9,-12769\\0.41-before.json'",
+  "failureState": {
+    "pose": {
+      "x": 17354.5,
+      "z": -12766.5,
+      "feet": 9.001865951000001,
+      "yaw": 3.1031500635686053,
+      "seed": 85739,
+      "creative": false,
+      "onGround": true
+    },
+    "worker": {
+      "id": "civ:surface-v1:85739:22:-17:r3a-carpenter-temperate-large-1:carpenter",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "carry-splitwood-slats",
+      "restored": false,
+      "completedCycles": 0
+    },
+    "observed": [],
+    "venue": {
+      "site": {
+        "site": "civ:surface-v1:85739:22:-17",
+        "seed": 85739,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Meadowbridge",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:85739:22:-17:r3a-carpenter-temperate-large-1:carpenter"
+      ],
+      "tradeAvailable": false
+    },
+    "status": "3D pixel workload: Economy — smallest GPU pixel budget"
+  },
+  "wallSeconds": 25.909
+}

@@ -1,0 +1,242 @@
+{
+  "authority": false,
+  "candidateOnly": true,
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "productionQualified": false,
+  "actualInstalled": false,
+  "admitted": false,
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 85739,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:85739:22:-17",
+    "classification": "town",
+    "biome": "temperate",
+    "center": [
+      17349,
+      6,
+      -12722
+    ],
+    "radius": 30,
+    "minY": 4,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1
+    ],
+    "waterSamples": 0
+  },
+  "townModuleProbe": true,
+  "requestedTurn": 0,
+  "results": [
+    {
+      "canonicalId": "r3a:carpenter:temperate:large:1",
+      "sourceVersion": "85d751edbc5a7060ee58b817e6634571c8557bd36a190ec25df835bf79cef39f",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          17338,
+          10,
+          -12811
+        ],
+        "turns": 0,
+        "stageSha256": "291016e095db3d560b74656957dbb921513c8761a8535d77f72dcb4bcb8a2042",
+        "pavedStageSha256": "9c7c596ba28a66473141ec6a706714e4ea096162ead075dd76b4e4bb461d6dfa",
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "seed": 85739,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:85739:22:-17"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r3a:carpenter:temperate:large:1",
+            "sourceVersion": "85d751edbc5a7060ee58b817e6634571c8557bd36a190ec25df835bf79cef39f",
+            "origin": [
+              17338,
+              10,
+              -12811
+            ],
+            "turns": 0
+          },
+          "contractSha256": "4b57885eecff5ae3e1a38add94751c6c23033645deb37ed60ba71dc6c219b125",
+          "placementSha256": "291016e095db3d560b74656957dbb921513c8761a8535d77f72dcb4bcb8a2042",
+          "mountedImageSha256": "13f257b6123a87e7250d9375e045e6e3155ae5f112ad8efe019df5cdb4c0965f",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                17354,
+                12,
+                -12780
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 17354,
+              "feet": 9,
+              "z": -12775
+            },
+            "approachRoadEnd": {
+              "x": 17354,
+              "feet": 9,
+              "z": -12775
+            },
+            "course": [
+              {
+                "x": 17354,
+                "feet": 9,
+                "z": -12775
+              },
+              {
+                "x": 17354.1,
+                "feet": 9,
+                "z": -12775
+              },
+              {
+                "x": 17354.1,
+                "feet": 9,
+                "z": -12776
+              },
+              {
+                "x": 17354.1,
+                "feet": 9,
+                "z": -12777
+              },
+              {
+                "x": 17354.1,
+                "feet": 10,
+                "z": -12778
+              },
+              {
+                "x": 17354.1,
+                "feet": 11,
+                "z": -12779
+              },
+              {
+                "x": 17354.1,
+                "feet": 12,
+                "z": -12780
+              },
+              {
+                "x": 17354,
+                "feet": 12,
+                "z": -12781
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 144,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "9c7c596ba28a66473141ec6a706714e4ea096162ead075dd76b4e4bb461d6dfa"
+        },
+        "mountedEntrances": [
+          {
+            "at": [
+              17354,
+              12,
+              -12780
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "workzone-0",
+              "accessNode": "zone-0"
+            },
+            {
+              "id": "workzone-1",
+              "accessNode": "zone-1"
+            },
+            {
+              "id": "workzone-2",
+              "accessNode": "zone-2"
+            },
+            {
+              "id": "workzone-3",
+              "accessNode": "zone-3"
+            },
+            {
+              "id": "workzone-4",
+              "accessNode": "zone-4"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "zone-0",
+              "positions": 27,
+              "movementTicks": [
+                369,
+                369
+              ]
+            },
+            {
+              "from": "zone-0",
+              "to": "zone-1",
+              "positions": 6,
+              "movementTicks": [
+                72,
+                72
+              ]
+            },
+            {
+              "from": "zone-1",
+              "to": "zone-2",
+              "positions": 7,
+              "movementTicks": [
+                87,
+                87
+              ]
+            },
+            {
+              "from": "zone-2",
+              "to": "zone-3",
+              "positions": 6,
+              "movementTicks": [
+                72,
+                72
+              ]
+            },
+            {
+              "from": "zone-3",
+              "to": "zone-4",
+              "positions": 6,
+              "movementTicks": [
+                72,
+                72
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "underlyingActualReport": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/q1871-temperatelarge-carpenter-exact-actual-85739-front-geometry-camera-actual.json",
+  "underlyingActualSha256": "e67481219492b2364eb954a4bb656af5e12c96392b3bbd4b188545be937e3d18",
+  "actualRoleReceipt": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/q1871-temperatelarge-carpenter-exact-actual-85739-exact-role.json",
+  "actualRoleReceiptSha256": "8d03b3de3ad7f602a92298d7247469adc7fa913020ae14419601a47abcedc133",
+  "typedAdapterOnly": true,
+  "visualLane": "installed-render-complete-union-practical",
+  "strictDenseCertified": false,
+  "priorNativeStrictFailurePreserved": true,
+  "priorNativeStrictNotRun": false
+}

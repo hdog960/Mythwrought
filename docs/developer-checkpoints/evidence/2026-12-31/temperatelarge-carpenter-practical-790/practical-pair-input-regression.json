@@ -1,0 +1,78 @@
+{
+  "authority": false,
+  "actualHealthNotRun": true,
+  "results": [
+    {
+      "side": "A",
+      "rawOpticsSha256": "e67481219492b2364eb954a4bb656af5e12c96392b3bbd4b188545be937e3d18",
+      "stockReceiverProof": "8c57417a43962432ce8f3340cb7e3148b5452028a4cff0a6520e080d22431f28",
+      "strictStatus": "refused-retained-not-relabelled",
+      "tests": [
+        "near identical view angle rejected",
+        "wrong source",
+        "changed raw bytes",
+        "missing owner",
+        "wrong role pin",
+        "false prior strict status",
+        "wrong view",
+        "missing",
+        "duplicate",
+        "wrong label",
+        "health99",
+        "noncanonical",
+        "not-ready",
+        "not-observed"
+      ],
+      "namedExpectedHealth": [
+        "warm-union-mounted-ground-17375,9,-12769/0.41-before",
+        "warm-union-mounted-ground-17375,9,-12769/0.41-after",
+        "warm-union-mounted-ground-17336,9,-12769/0.58-before",
+        "warm-union-mounted-ground-17336,9,-12769/0.58-after",
+        "signed-street-front",
+        "warm-counter-before-service",
+        "warm-after-trade",
+        "cold-counter-restored",
+        "cold-union-mounted-ground-17375,9,-12769/0.41-before",
+        "cold-union-mounted-ground-17375,9,-12769/0.41-after",
+        "cold-union-mounted-ground-17336,9,-12769/0.58-before",
+        "cold-union-mounted-ground-17336,9,-12769/0.58-after"
+      ]
+    },
+    {
+      "side": "B",
+      "rawOpticsSha256": "af0f0a045cdce435843b27aa3f8aa77065d99296893b98f4edf677a554e0fc25",
+      "stockReceiverProof": "4c53bead853bc5c68d1524725f37873b8632671fe009731e1090217a04eb13a2",
+      "strictStatus": "not-run-no-strict-credit",
+      "tests": [
+        "near identical view angle rejected",
+        "wrong source",
+        "changed raw bytes",
+        "missing owner",
+        "wrong role pin",
+        "false prior strict status",
+        "wrong view",
+        "missing",
+        "duplicate",
+        "wrong label",
+        "health99",
+        "noncanonical",
+        "not-ready",
+        "not-observed"
+      ],
+      "namedExpectedHealth": [
+        "warm-union-complementary@2004,11,12047-before",
+        "warm-union-complementary@2004,11,12047-after",
+        "warm-union-complementary@1994,11,12001-before",
+        "warm-union-complementary@1994,11,12001-after",
+        "signed-street-front",
+        "warm-counter-before-service",
+        "warm-after-trade",
+        "cold-counter-restored",
+        "cold-union-complementary@2004,11,12047-before",
+        "cold-union-complementary@2004,11,12047-after",
+        "cold-union-complementary@1994,11,12001-before",
+        "cold-union-complementary@1994,11,12001-after"
+      ]
+    }
+  ]
+}

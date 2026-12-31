@@ -1,0 +1,2399 @@
+{
+  "authority": false,
+  "source": "85d751edbc5a7060ee58b817e6634571c8557bd36a190ec25df835bf79cef39f",
+  "scope": {
+    "canonicalId": "r3a:carpenter:temperate:large:1",
+    "sourceVersion": "85d751edbc5a7060ee58b817e6634571c8557bd36a190ec25df835bf79cef39f",
+    "origin": [
+      2005,
+      12,
+      12001
+    ],
+    "turns": 0
+  },
+  "views": [
+    {
+      "label": "complementary@2004,11,12047",
+      "seat": [
+        2004,
+        11,
+        12047
+      ],
+      "target": [
+        2022,
+        19.5,
+        12017
+      ],
+      "countable": [
+        "125,750",
+        "125,751",
+        "125,752",
+        "126,750",
+        "126,751",
+        "126,752",
+        "127,750",
+        "127,751",
+        "127,752",
+        "sky:125,750,0",
+        "sky:125,751,0",
+        "sky:125,752,0",
+        "sky:126,750,0",
+        "sky:126,751,0",
+        "sky:126,752,0",
+        "sky:127,750,0",
+        "sky:127,751,0",
+        "sky:127,752,0"
+      ],
+      "visible": [
+        "125,750",
+        "125,751",
+        "125,752",
+        "126,750",
+        "126,751",
+        "126,752",
+        "127,750",
+        "127,751",
+        "127,752",
+        "sky:125,750,0",
+        "sky:125,751,0",
+        "sky:125,752,0",
+        "sky:126,750,0",
+        "sky:126,751,0",
+        "sky:126,752,0",
+        "sky:127,750,0",
+        "sky:127,751,0",
+        "sky:127,752,0"
+      ],
+      "ineligible": [],
+      "sight": {
+        "hits": 23,
+        "blocked": 0,
+        "misses": 0,
+        "bins": 23,
+        "ratio": 1,
+        "occupancy": 0.21465344492270258,
+        "bounds": [
+          -0.36362752952763633,
+          0.4908179266274206,
+          -0.2780020414907779,
+          0.7268763547903734
+        ],
+        "behind": 0
+      },
+      "gap": 12,
+      "angle": 8,
+      "compositionEnvelope": {
+        "bounds": [
+          -0.37409731977376065,
+          0.5108684729703059,
+          -0.33462461061604915,
+          0.8129289123836699
+        ],
+        "behind": 0,
+        "corners": 39032
+      }
+    },
+    {
+      "label": "complementary@1994,11,12001",
+      "seat": [
+        1994,
+        11,
+        12001
+      ],
+      "target": [
+        2022,
+        23.5,
+        12017
+      ],
+      "countable": [
+        "125,750",
+        "125,751",
+        "125,752",
+        "126,750",
+        "126,751",
+        "126,752",
+        "sky:125,750,0",
+        "sky:125,751,0",
+        "sky:125,752,0",
+        "sky:126,750,0",
+        "sky:126,751,0",
+        "sky:126,752,0"
+      ],
+      "visible": [
+        "125,750",
+        "125,751",
+        "125,752",
+        "126,750",
+        "126,751",
+        "126,752",
+        "127,750",
+        "127,751",
+        "127,752",
+        "sky:125,750,0",
+        "sky:125,751,0",
+        "sky:125,752,0",
+        "sky:126,750,0",
+        "sky:126,751,0",
+        "sky:126,752,0",
+        "sky:127,750,0",
+        "sky:127,751,0",
+        "sky:127,752,0"
+      ],
+      "ineligible": [
+        "127,750",
+        "127,751",
+        "127,752",
+        "sky:127,750,0",
+        "sky:127,751,0",
+        "sky:127,752,0"
+      ],
+      "sight": {
+        "hits": 21,
+        "blocked": 0,
+        "misses": 0,
+        "bins": 21,
+        "ratio": 1,
+        "occupancy": 0.29487460876357824,
+        "bounds": [
+          -0.39104179215547363,
+          0.603486561631794,
+          -0.4866731579038065,
+          0.6993145824785163
+        ],
+        "behind": 0
+      },
+      "gap": 8,
+      "angle": 14,
+      "compositionEnvelope": {
+        "bounds": [
+          -0.444521163625892,
+          0.6317739174880003,
+          -0.5761487713633519,
+          0.8085969712565445
+        ],
+        "behind": 0,
+        "corners": 39032
+      }
+    }
+  ],
+  "images": [
+    {
+      "imagePath": "warm-union/source-exterior-0.png",
+      "sha256": "8da0c0ae29892cea578827d7c5a7008f227a76723a323019180bd849ab881e63"
+    },
+    {
+      "imagePath": "warm-union/source-exterior-1.png",
+      "sha256": "eecee49551573683019688e334aa42125c8f169d81b0d757f29b81b73ab5a3d7"
+    },
+    {
+      "imagePath": "front.png",
+      "sha256": "355eea55b398cba9c32591ad3e49e5573b5bdb148e1f5274c8edf2a047c8880f"
+    },
+    {
+      "imagePath": "entrance-front-0.png",
+      "sha256": "e6aecf40de2c704f879d5d2bbc7aed2a7f5f89075471d63a934476ff8f2933d2"
+    }
+  ],
+  "imagePath": "warm-union/source-exterior-1.png",
+  "imageSha256": "eecee49551573683019688e334aa42125c8f169d81b0d757f29b81b73ab5a3d7",
+  "authoredOpeningEmptyCells": [
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        2,
+        10
+      ],
+      "world": [
+        2005,
+        14,
+        12011
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        2,
+        11
+      ],
+      "world": [
+        2005,
+        14,
+        12012
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        2,
+        12
+      ],
+      "world": [
+        2005,
+        14,
+        12013
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        2,
+        13
+      ],
+      "world": [
+        2005,
+        14,
+        12014
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        2,
+        14
+      ],
+      "world": [
+        2005,
+        14,
+        12015
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        2,
+        15
+      ],
+      "world": [
+        2005,
+        14,
+        12016
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        2,
+        16
+      ],
+      "world": [
+        2005,
+        14,
+        12017
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        2,
+        17
+      ],
+      "world": [
+        2005,
+        14,
+        12018
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        2,
+        18
+      ],
+      "world": [
+        2005,
+        14,
+        12019
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        2,
+        19
+      ],
+      "world": [
+        2005,
+        14,
+        12020
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        2,
+        20
+      ],
+      "world": [
+        2005,
+        14,
+        12021
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        2,
+        21
+      ],
+      "world": [
+        2005,
+        14,
+        12022
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        3,
+        10
+      ],
+      "world": [
+        2005,
+        15,
+        12011
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        3,
+        11
+      ],
+      "world": [
+        2005,
+        15,
+        12012
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        3,
+        12
+      ],
+      "world": [
+        2005,
+        15,
+        12013
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        3,
+        13
+      ],
+      "world": [
+        2005,
+        15,
+        12014
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        3,
+        14
+      ],
+      "world": [
+        2005,
+        15,
+        12015
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        3,
+        15
+      ],
+      "world": [
+        2005,
+        15,
+        12016
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        3,
+        16
+      ],
+      "world": [
+        2005,
+        15,
+        12017
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        3,
+        17
+      ],
+      "world": [
+        2005,
+        15,
+        12018
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        3,
+        18
+      ],
+      "world": [
+        2005,
+        15,
+        12019
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        3,
+        19
+      ],
+      "world": [
+        2005,
+        15,
+        12020
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        3,
+        20
+      ],
+      "world": [
+        2005,
+        15,
+        12021
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        3,
+        21
+      ],
+      "world": [
+        2005,
+        15,
+        12022
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        4,
+        10
+      ],
+      "world": [
+        2005,
+        16,
+        12011
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        4,
+        11
+      ],
+      "world": [
+        2005,
+        16,
+        12012
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        4,
+        12
+      ],
+      "world": [
+        2005,
+        16,
+        12013
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        4,
+        13
+      ],
+      "world": [
+        2005,
+        16,
+        12014
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        4,
+        14
+      ],
+      "world": [
+        2005,
+        16,
+        12015
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        4,
+        15
+      ],
+      "world": [
+        2005,
+        16,
+        12016
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        4,
+        16
+      ],
+      "world": [
+        2005,
+        16,
+        12017
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        4,
+        17
+      ],
+      "world": [
+        2005,
+        16,
+        12018
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        4,
+        18
+      ],
+      "world": [
+        2005,
+        16,
+        12019
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        4,
+        19
+      ],
+      "world": [
+        2005,
+        16,
+        12020
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        4,
+        20
+      ],
+      "world": [
+        2005,
+        16,
+        12021
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        4,
+        21
+      ],
+      "world": [
+        2005,
+        16,
+        12022
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        5,
+        10
+      ],
+      "world": [
+        2005,
+        17,
+        12011
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        5,
+        11
+      ],
+      "world": [
+        2005,
+        17,
+        12012
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        5,
+        12
+      ],
+      "world": [
+        2005,
+        17,
+        12013
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        5,
+        13
+      ],
+      "world": [
+        2005,
+        17,
+        12014
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        5,
+        14
+      ],
+      "world": [
+        2005,
+        17,
+        12015
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        5,
+        15
+      ],
+      "world": [
+        2005,
+        17,
+        12016
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        5,
+        16
+      ],
+      "world": [
+        2005,
+        17,
+        12017
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        5,
+        17
+      ],
+      "world": [
+        2005,
+        17,
+        12018
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        5,
+        18
+      ],
+      "world": [
+        2005,
+        17,
+        12019
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        5,
+        19
+      ],
+      "world": [
+        2005,
+        17,
+        12020
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        5,
+        20
+      ],
+      "world": [
+        2005,
+        17,
+        12021
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        5,
+        21
+      ],
+      "world": [
+        2005,
+        17,
+        12022
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        6,
+        10
+      ],
+      "world": [
+        2005,
+        18,
+        12011
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        6,
+        11
+      ],
+      "world": [
+        2005,
+        18,
+        12012
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        6,
+        12
+      ],
+      "world": [
+        2005,
+        18,
+        12013
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        6,
+        13
+      ],
+      "world": [
+        2005,
+        18,
+        12014
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        6,
+        14
+      ],
+      "world": [
+        2005,
+        18,
+        12015
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        6,
+        15
+      ],
+      "world": [
+        2005,
+        18,
+        12016
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        6,
+        16
+      ],
+      "world": [
+        2005,
+        18,
+        12017
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        6,
+        17
+      ],
+      "world": [
+        2005,
+        18,
+        12018
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        6,
+        18
+      ],
+      "world": [
+        2005,
+        18,
+        12019
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        6,
+        19
+      ],
+      "world": [
+        2005,
+        18,
+        12020
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        6,
+        20
+      ],
+      "world": [
+        2005,
+        18,
+        12021
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        6,
+        21
+      ],
+      "world": [
+        2005,
+        18,
+        12022
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        7,
+        10
+      ],
+      "world": [
+        2005,
+        19,
+        12011
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        7,
+        11
+      ],
+      "world": [
+        2005,
+        19,
+        12012
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        7,
+        12
+      ],
+      "world": [
+        2005,
+        19,
+        12013
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        7,
+        13
+      ],
+      "world": [
+        2005,
+        19,
+        12014
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        7,
+        14
+      ],
+      "world": [
+        2005,
+        19,
+        12015
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        7,
+        15
+      ],
+      "world": [
+        2005,
+        19,
+        12016
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        7,
+        16
+      ],
+      "world": [
+        2005,
+        19,
+        12017
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        7,
+        17
+      ],
+      "world": [
+        2005,
+        19,
+        12018
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        7,
+        18
+      ],
+      "world": [
+        2005,
+        19,
+        12019
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        7,
+        19
+      ],
+      "world": [
+        2005,
+        19,
+        12020
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        7,
+        20
+      ],
+      "world": [
+        2005,
+        19,
+        12021
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        7,
+        21
+      ],
+      "world": [
+        2005,
+        19,
+        12022
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        8,
+        10
+      ],
+      "world": [
+        2005,
+        20,
+        12011
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        8,
+        11
+      ],
+      "world": [
+        2005,
+        20,
+        12012
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        8,
+        12
+      ],
+      "world": [
+        2005,
+        20,
+        12013
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        8,
+        13
+      ],
+      "world": [
+        2005,
+        20,
+        12014
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        8,
+        14
+      ],
+      "world": [
+        2005,
+        20,
+        12015
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        8,
+        15
+      ],
+      "world": [
+        2005,
+        20,
+        12016
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        8,
+        16
+      ],
+      "world": [
+        2005,
+        20,
+        12017
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        8,
+        17
+      ],
+      "world": [
+        2005,
+        20,
+        12018
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        8,
+        18
+      ],
+      "world": [
+        2005,
+        20,
+        12019
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        8,
+        19
+      ],
+      "world": [
+        2005,
+        20,
+        12020
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        8,
+        20
+      ],
+      "world": [
+        2005,
+        20,
+        12021
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        8,
+        21
+      ],
+      "world": [
+        2005,
+        20,
+        12022
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        9,
+        10
+      ],
+      "world": [
+        2005,
+        21,
+        12011
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        9,
+        11
+      ],
+      "world": [
+        2005,
+        21,
+        12012
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        9,
+        12
+      ],
+      "world": [
+        2005,
+        21,
+        12013
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        9,
+        13
+      ],
+      "world": [
+        2005,
+        21,
+        12014
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        9,
+        14
+      ],
+      "world": [
+        2005,
+        21,
+        12015
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        9,
+        15
+      ],
+      "world": [
+        2005,
+        21,
+        12016
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        9,
+        16
+      ],
+      "world": [
+        2005,
+        21,
+        12017
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        9,
+        17
+      ],
+      "world": [
+        2005,
+        21,
+        12018
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        9,
+        18
+      ],
+      "world": [
+        2005,
+        21,
+        12019
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        9,
+        19
+      ],
+      "world": [
+        2005,
+        21,
+        12020
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        9,
+        20
+      ],
+      "world": [
+        2005,
+        21,
+        12021
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        9,
+        21
+      ],
+      "world": [
+        2005,
+        21,
+        12022
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        10,
+        10
+      ],
+      "world": [
+        2005,
+        22,
+        12011
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        10,
+        11
+      ],
+      "world": [
+        2005,
+        22,
+        12012
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        10,
+        12
+      ],
+      "world": [
+        2005,
+        22,
+        12013
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        10,
+        13
+      ],
+      "world": [
+        2005,
+        22,
+        12014
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        10,
+        14
+      ],
+      "world": [
+        2005,
+        22,
+        12015
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        10,
+        15
+      ],
+      "world": [
+        2005,
+        22,
+        12016
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        10,
+        16
+      ],
+      "world": [
+        2005,
+        22,
+        12017
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        10,
+        17
+      ],
+      "world": [
+        2005,
+        22,
+        12018
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        10,
+        18
+      ],
+      "world": [
+        2005,
+        22,
+        12019
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        10,
+        19
+      ],
+      "world": [
+        2005,
+        22,
+        12020
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        10,
+        20
+      ],
+      "world": [
+        2005,
+        22,
+        12021
+      ]
+    },
+    {
+      "opening": "west large authored absent wall rectangle",
+      "local": [
+        0,
+        10,
+        21
+      ],
+      "world": [
+        2005,
+        22,
+        12022
+      ]
+    },
+    {
+      "opening": "west second authored absent wall rectangle",
+      "local": [
+        0,
+        2,
+        23
+      ],
+      "world": [
+        2005,
+        14,
+        12024
+      ]
+    },
+    {
+      "opening": "west second authored absent wall rectangle",
+      "local": [
+        0,
+        2,
+        24
+      ],
+      "world": [
+        2005,
+        14,
+        12025
+      ]
+    },
+    {
+      "opening": "west second authored absent wall rectangle",
+      "local": [
+        0,
+        2,
+        25
+      ],
+      "world": [
+        2005,
+        14,
+        12026
+      ]
+    },
+    {
+      "opening": "west second authored absent wall rectangle",
+      "local": [
+        0,
+        3,
+        23
+      ],
+      "world": [
+        2005,
+        15,
+        12024
+      ]
+    },
+    {
+      "opening": "west second authored absent wall rectangle",
+      "local": [
+        0,
+        3,
+        24
+      ],
+      "world": [
+        2005,
+        15,
+        12025
+      ]
+    },
+    {
+      "opening": "west second authored absent wall rectangle",
+      "local": [
+        0,
+        3,
+        25
+      ],
+      "world": [
+        2005,
+        15,
+        12026
+      ]
+    },
+    {
+      "opening": "west second authored absent wall rectangle",
+      "local": [
+        0,
+        4,
+        23
+      ],
+      "world": [
+        2005,
+        16,
+        12024
+      ]
+    },
+    {
+      "opening": "west second authored absent wall rectangle",
+      "local": [
+        0,
+        4,
+        24
+      ],
+      "world": [
+        2005,
+        16,
+        12025
+      ]
+    },
+    {
+      "opening": "west second authored absent wall rectangle",
+      "local": [
+        0,
+        4,
+        25
+      ],
+      "world": [
+        2005,
+        16,
+        12026
+      ]
+    },
+    {
+      "opening": "west second authored absent wall rectangle",
+      "local": [
+        0,
+        5,
+        23
+      ],
+      "world": [
+        2005,
+        17,
+        12024
+      ]
+    },
+    {
+      "opening": "west second authored absent wall rectangle",
+      "local": [
+        0,
+        5,
+        24
+      ],
+      "world": [
+        2005,
+        17,
+        12025
+      ]
+    },
+    {
+      "opening": "west second authored absent wall rectangle",
+      "local": [
+        0,
+        5,
+        25
+      ],
+      "world": [
+        2005,
+        17,
+        12026
+      ]
+    },
+    {
+      "opening": "east authored 4x2 opening",
+      "local": [
+        33,
+        4,
+        21
+      ],
+      "world": [
+        2038,
+        16,
+        12022
+      ]
+    },
+    {
+      "opening": "east authored 4x2 opening",
+      "local": [
+        33,
+        4,
+        22
+      ],
+      "world": [
+        2038,
+        16,
+        12023
+      ]
+    },
+    {
+      "opening": "east authored 4x2 opening",
+      "local": [
+        33,
+        4,
+        23
+      ],
+      "world": [
+        2038,
+        16,
+        12024
+      ]
+    },
+    {
+      "opening": "east authored 4x2 opening",
+      "local": [
+        33,
+        4,
+        24
+      ],
+      "world": [
+        2038,
+        16,
+        12025
+      ]
+    },
+    {
+      "opening": "east authored 4x2 opening",
+      "local": [
+        33,
+        5,
+        21
+      ],
+      "world": [
+        2038,
+        17,
+        12022
+      ]
+    },
+    {
+      "opening": "east authored 4x2 opening",
+      "local": [
+        33,
+        5,
+        22
+      ],
+      "world": [
+        2038,
+        17,
+        12023
+      ]
+    },
+    {
+      "opening": "east authored 4x2 opening",
+      "local": [
+        33,
+        5,
+        23
+      ],
+      "world": [
+        2038,
+        17,
+        12024
+      ]
+    },
+    {
+      "opening": "east authored 4x2 opening",
+      "local": [
+        33,
+        5,
+        24
+      ],
+      "world": [
+        2038,
+        17,
+        12025
+      ]
+    },
+    {
+      "opening": "south exact authored doorway",
+      "local": [
+        16,
+        2,
+        31
+      ],
+      "world": [
+        2021,
+        14,
+        12032
+      ]
+    },
+    {
+      "opening": "south exact authored doorway",
+      "local": [
+        17,
+        2,
+        31
+      ],
+      "world": [
+        2022,
+        14,
+        12032
+      ]
+    },
+    {
+      "opening": "south exact authored doorway",
+      "local": [
+        16,
+        3,
+        31
+      ],
+      "world": [
+        2021,
+        15,
+        12032
+      ]
+    },
+    {
+      "opening": "south exact authored doorway",
+      "local": [
+        17,
+        3,
+        31
+      ],
+      "world": [
+        2022,
+        15,
+        12032
+      ]
+    },
+    {
+      "opening": "south exact authored doorway",
+      "local": [
+        16,
+        4,
+        31
+      ],
+      "world": [
+        2021,
+        16,
+        12032
+      ]
+    },
+    {
+      "opening": "south exact authored doorway",
+      "local": [
+        17,
+        4,
+        31
+      ],
+      "world": [
+        2022,
+        16,
+        12032
+      ]
+    }
+  ],
+  "border": [
+    {
+      "local": [
+        0,
+        2,
+        9
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        2,
+        22
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        3,
+        9
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        3,
+        22
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        4,
+        9
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        4,
+        22
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        5,
+        9
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        5,
+        22
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        6,
+        9
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        6,
+        22
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        7,
+        9
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        7,
+        22
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        8,
+        9
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        8,
+        22
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        9,
+        9
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        9,
+        22
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        10,
+        9
+      ],
+      "role": "roof",
+      "asset": "pack3:023"
+    },
+    {
+      "local": [
+        0,
+        10,
+        22
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        1,
+        23
+      ],
+      "role": "floor",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        1,
+        24
+      ],
+      "role": "floor",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        1,
+        25
+      ],
+      "role": "floor",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        2,
+        26
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        3,
+        26
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        4,
+        26
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        6,
+        23
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        6,
+        24
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        6,
+        25
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        0,
+        5,
+        26
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        33,
+        3,
+        21
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        33,
+        4,
+        20
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        33,
+        3,
+        22
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        33,
+        3,
+        23
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        33,
+        3,
+        24
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        33,
+        4,
+        25
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        33,
+        6,
+        21
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        33,
+        5,
+        20
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        33,
+        6,
+        22
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        33,
+        6,
+        23
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        33,
+        6,
+        24
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        33,
+        5,
+        25
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        16,
+        1,
+        31
+      ],
+      "role": "floor",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        15,
+        2,
+        31
+      ],
+      "role": "entry-frame",
+      "asset": "pack1:010"
+    },
+    {
+      "local": [
+        17,
+        1,
+        31
+      ],
+      "role": "floor",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        18,
+        2,
+        31
+      ],
+      "role": "entry-frame",
+      "asset": "pack1:010"
+    },
+    {
+      "local": [
+        15,
+        3,
+        31
+      ],
+      "role": "entry-frame",
+      "asset": "pack1:010"
+    },
+    {
+      "local": [
+        18,
+        3,
+        31
+      ],
+      "role": "entry-frame",
+      "asset": "pack1:010"
+    },
+    {
+      "local": [
+        16,
+        5,
+        31
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        15,
+        4,
+        31
+      ],
+      "role": "entry-frame",
+      "asset": "pack1:010"
+    },
+    {
+      "local": [
+        17,
+        5,
+        31
+      ],
+      "role": "wall",
+      "asset": "pack2:013"
+    },
+    {
+      "local": [
+        18,
+        4,
+        31
+      ],
+      "role": "entry-frame",
+      "asset": "pack1:010"
+    }
+  ],
+  "sourceGeometryParity": true,
+  "notRendererMissing": true,
+  "actualScreenshotDirectRootReviewPending": true,
+  "notWeatherproofClaim": true
+}

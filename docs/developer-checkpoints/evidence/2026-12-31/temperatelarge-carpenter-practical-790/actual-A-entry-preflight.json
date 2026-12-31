@@ -1,0 +1,332 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:85739:22:-17",
+    "seed": 85739,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:carpenter:temperate:large:1",
+    "sourceVersion": "85d751edbc5a7060ee58b817e6634571c8557bd36a190ec25df835bf79cef39f",
+    "origin": [
+      17338,
+      10,
+      -12811
+    ],
+    "turns": 0
+  },
+  "name": "Meadowbridge",
+  "role": "carpenter",
+  "workerId": "civ:surface-v1:85739:22:-17:r3a-carpenter-temperate-large-1:carpenter",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        5
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        17344,
+        12,
+        -12806
+      ]
+    },
+    {
+      "at": [
+        25,
+        2,
+        26
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        17363,
+        12,
+        -12785
+      ]
+    }
+  ],
+  "route": {
+    "route": [
+      [
+        17345.5,
+        12,
+        -12805.5
+      ],
+      [
+        17346.5,
+        12,
+        -12805.5
+      ],
+      [
+        17347.5,
+        12,
+        -12805.5
+      ],
+      [
+        17348.5,
+        12,
+        -12805.5
+      ],
+      [
+        17349.5,
+        12,
+        -12805.5
+      ],
+      [
+        17350.5,
+        12,
+        -12805.5
+      ],
+      [
+        17351.5,
+        12,
+        -12805.5
+      ],
+      [
+        17352.5,
+        12,
+        -12805.5
+      ],
+      [
+        17353.5,
+        12,
+        -12805.5
+      ],
+      [
+        17354.5,
+        12,
+        -12805.5
+      ],
+      [
+        17355.5,
+        12,
+        -12805.5
+      ],
+      [
+        17355.5,
+        12,
+        -12804.5
+      ],
+      [
+        17355.5,
+        12,
+        -12803.5
+      ],
+      [
+        17355.5,
+        12,
+        -12802.5
+      ],
+      [
+        17355.5,
+        12,
+        -12801.5
+      ],
+      [
+        17355.5,
+        12,
+        -12800.5
+      ],
+      [
+        17355.5,
+        12,
+        -12799.5
+      ],
+      [
+        17355.5,
+        12,
+        -12798.5
+      ],
+      [
+        17355.5,
+        12,
+        -12797.5
+      ],
+      [
+        17355.5,
+        12,
+        -12796.5
+      ],
+      [
+        17355.5,
+        12,
+        -12795.5
+      ],
+      [
+        17355.5,
+        12,
+        -12794.5
+      ],
+      [
+        17355.5,
+        12,
+        -12793.5
+      ],
+      [
+        17355.5,
+        12,
+        -12792.5
+      ],
+      [
+        17355.5,
+        12,
+        -12791.5
+      ],
+      [
+        17355.5,
+        12,
+        -12790.5
+      ],
+      [
+        17355.5,
+        12,
+        -12789.5
+      ],
+      [
+        17355.5,
+        12,
+        -12788.5
+      ],
+      [
+        17355.5,
+        12,
+        -12787.5
+      ],
+      [
+        17355.5,
+        12,
+        -12786.5
+      ],
+      [
+        17355.5,
+        12,
+        -12785.5
+      ],
+      [
+        17356.5,
+        12,
+        -12785.5
+      ],
+      [
+        17357.5,
+        12,
+        -12785.5
+      ],
+      [
+        17358.5,
+        12,
+        -12785.5
+      ],
+      [
+        17359.5,
+        12,
+        -12785.5
+      ],
+      [
+        17360.5,
+        12,
+        -12785.5
+      ],
+      [
+        17361.5,
+        12,
+        -12785.5
+      ],
+      [
+        17362.5,
+        12,
+        -12785.5
+      ],
+      [
+        17362.5,
+        12,
+        -12784.5
+      ]
+    ],
+    "publicCell": [
+      17362,
+      12,
+      -12784
+    ]
+  },
+  "customerWalk": [
+    [
+      17362.5,
+      12,
+      -12781.5
+    ],
+    [
+      17362.5,
+      12,
+      -12782.5
+    ],
+    [
+      17362.5,
+      12,
+      -12783.5
+    ]
+  ],
+  "placementContractSha256": "4b57885eecff5ae3e1a38add94751c6c23033645deb37ed60ba71dc6c219b125",
+  "supply": {
+    "canonicalId": "r3a:carpenter:temperate:large:1",
+    "itemId": "artifice:material:splitwood-slat",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:splitwood-slat",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:dry-twig",
+          "quantity": 2
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:splitwood-slat",
+          "quantity": 1
+        }
+      ],
+      "durationTicks": 9,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "capacity": 8,
+    "foundingLots": 8
+  },
+  "browserDependencies": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "qualificationRequired": true,
+  "exterior": {
+    "owners": 18,
+    "views": 2,
+    "canvas": {
+      "width": 1252,
+      "height": 595,
+      "aspect": 2.104201680672269
+    },
+    "aspect": 2.104201680672269
+  },
+  "installed": false,
+  "actualEntryPreflight": true,
+  "authority": false,
+  "actualInstalled": false,
+  "proposalSchema": "mythwrought.material-installed-render-practical-private.v1",
+  "strictDenseCertified": false,
+  "ownerReceiptSha256": "8c7ca3476b09e76b78fdec1ecbf6740e6d7729ad292aa4c3354c3db02e37918c",
+  "configSha256": "d4e24828637f10b312de06252dc28c56eea5a4b06aa5e4ec3588999891ab9326"
+}
