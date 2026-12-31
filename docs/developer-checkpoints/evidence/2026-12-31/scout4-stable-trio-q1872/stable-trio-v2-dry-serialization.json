@@ -1,0 +1,84 @@
+{
+  "authority": false,
+  "syntheticOnly": true,
+  "runnerSha": "e4f27bb5ff609557e957973530e98add2cbeb9ab5c8795c5890e2b75677d388c",
+  "serializationExpressions": [
+    {
+      "expression": "{authority:false,sourceOnly:true,head,revision:rev,id,origin,checked:pos.size,privateNaturalClearCount:air.length,blocked}",
+      "keys": [
+        "authority",
+        "sourceOnly",
+        "head",
+        "revision",
+        "id",
+        "origin",
+        "checked",
+        "privateNaturalClearCount",
+        "blocked"
+      ],
+      "pass": true
+    },
+    {
+      "expression": "{authority:false,sourceOnly:true,head,revision:rev,id,source,pins,saved:storage.snapshot(),baseline}",
+      "keys": [
+        "authority",
+        "sourceOnly",
+        "head",
+        "revision",
+        "id",
+        "source",
+        "pins",
+        "saved",
+        "baseline"
+      ],
+      "pass": true
+    },
+    {
+      "expression": "{authority:false,head,revision:rev,pins,source,observed,saved:storage.snapshot()}",
+      "keys": [
+        "authority",
+        "head",
+        "revision",
+        "pins",
+        "source",
+        "observed",
+        "saved"
+      ],
+      "pass": true
+    },
+    {
+      "expression": "{authority:false,head,revision:rev,pins,sourceOnly:true,source,observed,independentCold:true,warmColdExact:true,baselineRestored:true,noRoleCredit:true,noPlacementCredit:true}",
+      "keys": [
+        "authority",
+        "head",
+        "revision",
+        "pins",
+        "sourceOnly",
+        "source",
+        "observed",
+        "independentCold",
+        "warmColdExact",
+        "baselineRestored",
+        "noRoleCredit",
+        "noPlacementCredit"
+      ],
+      "pass": true
+    },
+    {
+      "expression": "{authority:false,head,revision:rev,pins,sourceOnly:true,mode,actualCurrentAbi:true,results,elapsedMs:Date.now()-start}",
+      "keys": [
+        "authority",
+        "head",
+        "revision",
+        "pins",
+        "sourceOnly",
+        "mode",
+        "actualCurrentAbi",
+        "results",
+        "elapsedMs"
+      ],
+      "pass": true
+    }
+  ],
+  "undefinedPinsNegative": true
+}

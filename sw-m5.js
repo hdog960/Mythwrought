@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-scout3-magic-trio-source-q1872';
-const ASSET_RELEASE='20261231-alpha-scout3-magic-trio-source-q1872';
+const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-scout4-stable-trio-source-q1873';
+const ASSET_RELEASE='20261231-alpha-scout4-stable-trio-source-q1873';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b.json.gz",
@@ -212,6 +212,9 @@ const SOURCE_ASSETS=[
   "./src/civilization/ordinary-village-butcher.mjs",
   "./src/civilization/stonemason-identities.mjs",
   "./src/civilization/inset-mason-pilot.mjs",
+  "./src/civilization/scout4-source-details/r1-stable-desert-large-001-061e649f326b.mjs",
+  "./src/civilization/scout4-source-details/r1-stable-mountain-large-001-31133a6ac454.mjs",
+  "./src/civilization/scout4-source-details/r1-stable-temperate-large-001-5d16289db6b5.mjs",
   "./src/civilization/mossbound-detail.mjs",
   "./src/civilization/mossbound-pin.mjs",
   "./src/civilization/hearthscript19-detail.mjs",
