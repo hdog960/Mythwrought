@@ -116,6 +116,7 @@ const passiveLodgeHealthSources=Object.freeze([
  ['r1:harbor-office:enchanted-forest:medium:003','674e258b7aee9ccc647c90802c4f54ece754379bcbb573860b6beacfad8e3788','enchanted-forest','180248387d18a46a4364ad1b637880cda6aa6dbd5d4f682c04faa6f6730b4cec','village'],
  ['r1:harbor-office:mountain:large:001','17ddc7d4f248c4259636c3b1a9f5dc4061544898f76b714a9920b1b41bdb81cf','mountain','33ca792a19190826a171b89d5bb4129befec73998ddf06cb91b3a54aebbdcb0f','town'],
  ['r1:harbor-office:desert:large:002','f408da5df320b6024165547fabcbc4e62dd72f474ae84deaeef058fc127009c7','desert','08dc7e991785aea88eeaff4f7f396919e4c5d9b629b3541c74234929b8ee15a9','town'],
+ ['r1:harbor-office:temperate:small:001','265a0407bda3869528089594e0d3d8f9df0231206778c5b0dde8d8a710aaa07d','temperate','3e817c599330f97236bc290f40ba458c2b9692b9ad091c132df52fc79323fb31','village'],
  ['r1:fishing-lodge:enchanted-forest:medium:003','5b139a7c055e20c24a1312599bfec7996fff1ef344eba1a01e9e230453c1421c','enchanted-forest','f389ededa474b915cd4813b636d02ea6985493dbf08a87f88680721a6b8f6d90','village'],
 ].map(Object.freeze));
 export function ordinaryPassiveLodgeHealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost,verifiedPlacement}){

@@ -1,0 +1,94 @@
+{
+  "schema": "mythwrought.gizmo-controlled-stock-merchant-intrinsic-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "id": "r2:pet-shop:desert:small:01",
+  "version": "e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0",
+  "contract": "4cc4b4c8931d3a3b75be5cc4296c8a7fc2325b226bbcf64f75eb9e22476cfe1b",
+  "sourceProofSha256": "ee243a1e01ccf31c6d666f048dc91aa98feb5b9094cc94a9624a1451fe99c0d1",
+  "classification": "village",
+  "role": "pet-shop",
+  "occupation": "shopkeeper",
+  "workerFree": false,
+  "genuineIntrinsicRoleBehavior": true,
+  "actualControlledMountedWorker": true,
+  "actualPaidStockTransaction": true,
+  "actualCompletedShiftRestock": true,
+  "actualControlledColdRecovery": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "normalBrowserSave": false,
+  "modelIndependentCredit": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "sourcePreserved": true,
+  "noAnimalSalesOrAdoption": true,
+  "sourceProof": {
+    "rawBank": "a950fde67d2eb4d7cbeb4e68cc7b47dcea2ee0620311f9a75af61320e04e8e94",
+    "rawWarmCold": "0b0e8be9b54113fe768ddffd1a05a326529dc33d95323cb5f9cc60ccbaf84395",
+    "originalSavedBank": "bc27b4c4e656d2bb69c54cdcc93e96aa2813fabedac654e735e4e10497f8f5b6",
+    "originalBeforeBank": "466924a0bb88308529a7c77a319a185b7244c0064aef50a01ac51ba379d5ccea"
+  },
+  "terms": {
+    "itemId": "artifice:material:livestock-feed",
+    "buy": 120,
+    "sell": 80,
+    "capacity": 8,
+    "dailyTopUp": false,
+    "finiteOnePerCompletedCycle": true
+  },
+  "route": {
+    "points": 24,
+    "fixtures": 21,
+    "actualFirstCycle": 1,
+    "actualSecondCycle": 2,
+    "authoredDoorHalves": 16,
+    "manualRows": 1851
+  },
+  "stockActualRoleOverlay": true,
+  "syntheticNamespaceOnly": true,
+  "controlledActualNoRoad": true,
+  "earnings": [
+    {
+      "side": "buy",
+      "units": 120,
+      "committed": true
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "committed": true
+    },
+    {
+      "side": "buy",
+      "units": 120,
+      "committed": true
+    }
+  ],
+  "restocks": [
+    {
+      "cycle": 1,
+      "quantity": 1
+    },
+    {
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "exactLedgerSha256": "24ecdfffd6ddf9009e8a90463b79150fa61f75d59bc31f4ff1ec262241343d14",
+  "rawFiles": {
+    "prepared-role.json": "2950f6ca30b93ed080c7cc6a6e01b83c89eb532fa3b6618d279377d6f3131b8c",
+    "source-role-draft.json": "797247503a1351e2758efb48b7db02a2e895ba62f2712dd3db0387c9e4c61ffc",
+    "retained-source-only-bank.packet.json": "a950fde67d2eb4d7cbeb4e68cc7b47dcea2ee0620311f9a75af61320e04e8e94",
+    "exact-q1720-source-rebind.json": "0b20d83fffd569787390ac62f0e00b659985708bf1e130c5b3a113f31bc99629",
+    "dunepip-stock-role-overlay-proof-q1719.json": "91c4bc5519e5d92c6b0d79beeb0b5f5d5e13b2ca8e45c2d3130e95c6b406e41f",
+    "dunepip-mounted-role-warm-proof-v2-q1719.json": "4665745978be92b88715b9538b69f312b9c90f7ada44eeb246213124c3f14fbd",
+    "dunepip-mounted-role-warm-bank-v2-q1719.json": "0c3a4c6e7a3c59497c9bef11b9f4b67541e28a82f56fad94eabf13c47f2e790e",
+    "dunepip-controlled-commerce-warm-proof.json": "cdca133d6ad2418014847d08ed7682acdc0cf3219944c068c12993ab677bd19a",
+    "dunepip-controlled-commerce-ledger.json": "24ecdfffd6ddf9009e8a90463b79150fa61f75d59bc31f4ff1ec262241343d14",
+    "dunepip-controlled-commerce-db.json": "10aa3da07664e25a69f2cd590ef7b771f778907a6d99cae4ee7f47fc44c2334a",
+    "dunepip-controlled-commerce-world-bank.json": "f24ee2b5de20b329ba08022cb7328d310dda91d5fb6d4b5347fe7e7a4eb878b8",
+    "dunepip-controlled-commerce-cold-proof.json": "4629debddc8fa011f649a4c06b9752a81c3a90ca085f1619116e4c371a4a4aa8"
+  },
+  "priorEvidencePreserved": true
+}

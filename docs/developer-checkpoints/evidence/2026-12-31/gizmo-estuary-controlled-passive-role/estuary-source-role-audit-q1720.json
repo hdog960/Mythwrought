@@ -1,0 +1,713 @@
+{
+  "authority": false,
+  "head": "733a7404405353fcb62b4e0b04748dc8669fbbac",
+  "id": "r1:harbor-office:temperate:small:001",
+  "version": "265a0407bda3869528089594e0d3d8f9df0231206778c5b0dde8d8a710aaa07d",
+  "contract": "3e817c599330f97236bc290f40ba458c2b9692b9ad091c132df52fc79323fb31",
+  "sourceProofSha256": "2cf2f24911d7ffc7eb15c5134dcf4146f6c5d3b06a14e141ca9cd3ee38371b3e",
+  "sourceReceipt": "05002067fd15600bc4c6b968835814e8a9025457",
+  "classification": "village",
+  "author": {
+    "categoryFunction": "public permit lobby, physical chart room and lockable records zone",
+    "economy": false,
+    "navigationSimulation": false,
+    "approved": false,
+    "authoring": "fixed integer-coordinate structural program"
+  },
+  "fixtures": [
+    {
+      "at": [
+        4,
+        1,
+        5
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "public-counter",
+      "operational": false
+    },
+    {
+      "at": [
+        5,
+        1,
+        5
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "public-counter",
+      "operational": false
+    },
+    {
+      "at": [
+        11,
+        1,
+        5
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "customs-desk",
+      "operational": false
+    },
+    {
+      "at": [
+        4,
+        1,
+        12
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "chart-table",
+      "operational": false
+    },
+    {
+      "at": [
+        4,
+        1,
+        13
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "chart-table",
+      "operational": false
+    },
+    {
+      "at": [
+        12,
+        1,
+        12
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "records-cabinet",
+      "operational": false
+    },
+    {
+      "at": [
+        12,
+        1,
+        13
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "records-cabinet",
+      "operational": false
+    }
+  ],
+  "rooms": [
+    [
+      "public-permit-lobby",
+      [
+        3,
+        1,
+        5
+      ]
+    ],
+    [
+      "charts-and-navigation",
+      [
+        5,
+        1,
+        12
+      ]
+    ],
+    [
+      "ledger-office",
+      [
+        13,
+        1,
+        12
+      ]
+    ]
+  ],
+  "portals": [
+    {
+      "from": "outside",
+      "to": "public-permit-lobby",
+      "at": [
+        8,
+        1,
+        1
+      ],
+      "passable": true,
+      "opening": "passage"
+    },
+    {
+      "from": "public-permit-lobby",
+      "to": "charts-and-navigation",
+      "at": [
+        4,
+        1,
+        9
+      ],
+      "passable": true,
+      "opening": "passage"
+    },
+    {
+      "from": "public-permit-lobby",
+      "to": "ledger-office",
+      "at": [
+        12,
+        1,
+        9
+      ],
+      "passable": true,
+      "opening": "passage"
+    },
+    {
+      "from": "charts-and-navigation",
+      "to": "ledger-office",
+      "at": [
+        8,
+        1,
+        12
+      ],
+      "passable": true,
+      "opening": "passage"
+    }
+  ],
+  "rows": 874,
+  "walkable": 212,
+  "rayMeshes": 24,
+  "actualWarm": "2762f9f378b0d616ba749176235317423d06ea169ea387ad6521897006d00d85",
+  "actualCold": "a5efd9572a475caf3fc794ab9518f922df0c46cdc67b8bebe9754ba652532ec3",
+  "actualRollback": "8b2ac27804a9e33761e34bc714a2465f53762e01cf5ced168dc9c7ca2d8c48d5",
+  "actualGeometry": "1de5e9d247041c53d15b2ef511dcc7ae2d8b7135b1c3c9680bbbc5ae2fee3afd",
+  "actualGuard": "2ae0671ffaa23e15f5e171b07c0370001ce653574034b0b720ef4c50ab2061f8",
+  "producer": "35503c4ecbfd68407c4d876bed360d87c4e89c288c3f363a1a4ba78d65313c1d",
+  "retainedWarm": [
+    {
+      "t": [
+        8,
+        1,
+        1
+      ],
+      "points": 1,
+      "fw": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        4,
+        1,
+        9
+      ],
+      "points": 13,
+      "fw": {
+        "ok": true,
+        "frames": 178,
+        "reached": 13,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 178,
+        "reached": 13,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        12,
+        1,
+        9
+      ],
+      "points": 13,
+      "fw": {
+        "ok": true,
+        "frames": 176,
+        "reached": 13,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 176,
+        "reached": 13,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        8,
+        1,
+        12
+      ],
+      "points": 20,
+      "fw": {
+        "ok": true,
+        "frames": 280,
+        "reached": 20,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 280,
+        "reached": 20,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        3,
+        1,
+        5
+      ],
+      "points": 10,
+      "fw": {
+        "ok": true,
+        "frames": 133,
+        "reached": 10,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 133,
+        "reached": 10,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        6,
+        1,
+        5
+      ],
+      "points": 7,
+      "fw": {
+        "ok": true,
+        "frames": 90,
+        "reached": 7,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 90,
+        "reached": 7,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        12,
+        1,
+        5
+      ],
+      "points": 9,
+      "fw": {
+        "ok": true,
+        "frames": 119,
+        "reached": 9,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 118,
+        "reached": 9,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        5,
+        1,
+        12
+      ],
+      "points": 17,
+      "fw": {
+        "ok": true,
+        "frames": 238,
+        "reached": 17,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 239,
+        "reached": 17,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        5,
+        1,
+        13
+      ],
+      "points": 18,
+      "fw": {
+        "ok": true,
+        "frames": 253,
+        "reached": 18,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 253,
+        "reached": 18,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        13,
+        1,
+        12
+      ],
+      "points": 17,
+      "fw": {
+        "ok": true,
+        "frames": 236,
+        "reached": 17,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 235,
+        "reached": 17,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        13,
+        1,
+        13
+      ],
+      "points": 18,
+      "fw": {
+        "ok": true,
+        "frames": 251,
+        "reached": 18,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 249,
+        "reached": 18,
+        "reason": null
+      }
+    }
+  ],
+  "retainedCold": [
+    {
+      "t": [
+        8,
+        1,
+        1
+      ],
+      "points": 1,
+      "fw": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        4,
+        1,
+        9
+      ],
+      "points": 13,
+      "fw": {
+        "ok": true,
+        "frames": 178,
+        "reached": 13,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 178,
+        "reached": 13,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        12,
+        1,
+        9
+      ],
+      "points": 13,
+      "fw": {
+        "ok": true,
+        "frames": 176,
+        "reached": 13,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 176,
+        "reached": 13,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        8,
+        1,
+        12
+      ],
+      "points": 20,
+      "fw": {
+        "ok": true,
+        "frames": 280,
+        "reached": 20,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 280,
+        "reached": 20,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        3,
+        1,
+        5
+      ],
+      "points": 10,
+      "fw": {
+        "ok": true,
+        "frames": 133,
+        "reached": 10,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 133,
+        "reached": 10,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        6,
+        1,
+        5
+      ],
+      "points": 7,
+      "fw": {
+        "ok": true,
+        "frames": 90,
+        "reached": 7,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 90,
+        "reached": 7,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        12,
+        1,
+        5
+      ],
+      "points": 9,
+      "fw": {
+        "ok": true,
+        "frames": 119,
+        "reached": 9,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 118,
+        "reached": 9,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        5,
+        1,
+        12
+      ],
+      "points": 17,
+      "fw": {
+        "ok": true,
+        "frames": 238,
+        "reached": 17,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 239,
+        "reached": 17,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        5,
+        1,
+        13
+      ],
+      "points": 18,
+      "fw": {
+        "ok": true,
+        "frames": 253,
+        "reached": 18,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 253,
+        "reached": 18,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        13,
+        1,
+        12
+      ],
+      "points": 17,
+      "fw": {
+        "ok": true,
+        "frames": 236,
+        "reached": 17,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 235,
+        "reached": 17,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        13,
+        1,
+        13
+      ],
+      "points": 18,
+      "fw": {
+        "ok": true,
+        "frames": 251,
+        "reached": 18,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 249,
+        "reached": 18,
+        "reason": null
+      }
+    }
+  ],
+  "saved": "87160f4799e445f42120e4adeefb69dc506929a55b80797615299c4f11198152",
+  "rolledBack": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+  "archiveBytesExactFirstIncorporation": true,
+  "sourceOnly": true,
+  "controlled": true,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "modelIndependentCredit": false
+}

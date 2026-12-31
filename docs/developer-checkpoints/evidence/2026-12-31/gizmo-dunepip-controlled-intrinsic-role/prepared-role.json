@@ -1,0 +1,1034 @@
+{
+  "authority": false,
+  "map": [
+    {
+      "path": "src/civilization/original-pet-shops.mjs",
+      "pre": "b6c7d9f6a115e1744c400d5086367f3e4aa3e819f025b61b119e4a84c048dcb9",
+      "sha256": "7e0c629dc91e0e5ae98c9b6fa29d8575634472882e5def207ec13a1828838c80"
+    }
+  ],
+  "role": {
+    "canonicalId": "r2:pet-shop:desert:small:01",
+    "sourceVersion": "e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0",
+    "choices": [
+      {
+        "at": [
+          12,
+          2,
+          11
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 0,
+        "authoredUse": "sales-floor"
+      },
+      {
+        "at": [
+          10,
+          2,
+          25
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0,
+        "authoredUse": "service-counter"
+      }
+    ],
+    "skip": [],
+    "moves": [],
+    "supports": [],
+    "doors": [
+      {
+        "at": [
+          4,
+          2,
+          10
+        ],
+        "facing": "west",
+        "external": true
+      },
+      {
+        "at": [
+          4,
+          2,
+          11
+        ],
+        "facing": "west",
+        "external": true
+      },
+      {
+        "at": [
+          10,
+          2,
+          18
+        ],
+        "facing": "south",
+        "external": false
+      },
+      {
+        "at": [
+          11,
+          2,
+          18
+        ],
+        "facing": "south",
+        "external": false
+      },
+      {
+        "at": [
+          20,
+          2,
+          13
+        ],
+        "facing": "east",
+        "external": false
+      },
+      {
+        "at": [
+          20,
+          2,
+          14
+        ],
+        "facing": "east",
+        "external": false
+      },
+      {
+        "at": [
+          17,
+          2,
+          29
+        ],
+        "facing": "east",
+        "external": false
+      },
+      {
+        "at": [
+          17,
+          2,
+          30
+        ],
+        "facing": "east",
+        "external": false
+      }
+    ],
+    "role": {
+      "key": "dunepip",
+      "canonicalId": "r2:pet-shop:desert:small:01",
+      "category": "pet-shop",
+      "sourceVersion": "e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0",
+      "payloadSha256": "e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0",
+      "biome": "desert",
+      "size": "small",
+      "placementSha256": "4cc4b4c8931d3a3b75be5cc4296c8a7fc2325b226bbcf64f75eb9e22476cfe1b",
+      "building": "Dunepip Split-Paddock Supply Hall",
+      "extents": {
+        "x": 43,
+        "y": 8,
+        "z": 45
+      },
+      "contractDimensions": [
+        43,
+        8,
+        45
+      ],
+      "frontWing": "west",
+      "counterVariant": "ledger-service",
+      "stockPolicyRevision": "adventure:ad6:dunepip-feed-v1",
+      "itemId": "artifice:material:livestock-feed",
+      "occupation": "shopkeeper",
+      "finiteDelivery": true,
+      "dailyTopUp": false,
+      "floor": 59,
+      "floorSymbol": "pack2:013",
+      "publicCell": [
+        10,
+        2,
+        26
+      ],
+      "route": [
+        [
+          25,
+          2,
+          32
+        ],
+        [
+          25,
+          2,
+          31
+        ],
+        [
+          25,
+          2,
+          30
+        ],
+        [
+          24,
+          2,
+          30
+        ],
+        [
+          23,
+          2,
+          30
+        ],
+        [
+          22,
+          2,
+          30
+        ],
+        [
+          21,
+          2,
+          30
+        ],
+        [
+          20,
+          2,
+          30
+        ],
+        [
+          19,
+          2,
+          30
+        ],
+        [
+          19,
+          2,
+          29
+        ],
+        [
+          18,
+          2,
+          29
+        ],
+        [
+          17,
+          2,
+          29
+        ],
+        [
+          16,
+          2,
+          29
+        ],
+        [
+          15,
+          2,
+          29
+        ],
+        [
+          15,
+          2,
+          28
+        ],
+        [
+          15,
+          2,
+          27
+        ],
+        [
+          15,
+          2,
+          26
+        ],
+        [
+          15,
+          2,
+          25
+        ],
+        [
+          15,
+          2,
+          24
+        ],
+        [
+          14,
+          2,
+          24
+        ],
+        [
+          13,
+          2,
+          24
+        ],
+        [
+          12,
+          2,
+          24
+        ],
+        [
+          11,
+          2,
+          24
+        ],
+        [
+          10,
+          2,
+          24
+        ]
+      ],
+      "counters": 1,
+      "stacks": 0,
+      "mixedStacks": 0,
+      "singleShelves": 1,
+      "plaster": 0,
+      "workstations": [
+        {
+          "at": [
+            30,
+            2,
+            15
+          ],
+          "asset": "pack4:057",
+          "role": "empty-animal-display"
+        },
+        {
+          "at": [
+            25,
+            2,
+            33
+          ],
+          "asset": "pack4:057",
+          "role": "storage"
+        }
+      ],
+      "lanternAsset": "pack4:035",
+      "lanternMoves": [],
+      "lanternSupports": [],
+      "lanternRetained": [
+        [
+          16,
+          2,
+          14
+        ]
+      ],
+      "paired": {
+        "entrances": [
+          {
+            "at": [
+              4,
+              2,
+              10
+            ],
+            "facing": "west",
+            "road": true
+          },
+          {
+            "at": [
+              4,
+              2,
+              11
+            ],
+            "facing": "west",
+            "road": true
+          }
+        ],
+        "corridors": [
+          {
+            "entry": [
+              4,
+              2,
+              10
+            ],
+            "facing": "west",
+            "clearSourceColumns": [
+              [
+                0,
+                10
+              ],
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                3,
+                10
+              ]
+            ],
+            "boundaryExit": [
+              -1,
+              10
+            ]
+          },
+          {
+            "entry": [
+              4,
+              2,
+              11
+            ],
+            "facing": "west",
+            "clearSourceColumns": [
+              [
+                0,
+                11
+              ],
+              [
+                1,
+                11
+              ],
+              [
+                2,
+                11
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "boundaryExit": [
+              -1,
+              11
+            ]
+          }
+        ],
+        "publicCourses": [
+          {
+            "entry": [
+              4,
+              2,
+              10
+            ],
+            "facing": "west",
+            "route": [
+              [
+                4,
+                2,
+                10
+              ],
+              [
+                5,
+                2,
+                10
+              ],
+              [
+                6,
+                2,
+                10
+              ],
+              [
+                7,
+                2,
+                10
+              ],
+              [
+                8,
+                2,
+                10
+              ],
+              [
+                9,
+                2,
+                10
+              ],
+              [
+                10,
+                2,
+                10
+              ],
+              [
+                10,
+                2,
+                11
+              ],
+              [
+                10,
+                2,
+                12
+              ],
+              [
+                10,
+                2,
+                13
+              ],
+              [
+                10,
+                2,
+                14
+              ],
+              [
+                10,
+                2,
+                15
+              ],
+              [
+                10,
+                2,
+                16
+              ],
+              [
+                10,
+                2,
+                17
+              ],
+              [
+                10,
+                2,
+                18
+              ],
+              [
+                10,
+                2,
+                19
+              ],
+              [
+                10,
+                2,
+                20
+              ],
+              [
+                9,
+                2,
+                20
+              ],
+              [
+                9,
+                2,
+                21
+              ],
+              [
+                9,
+                2,
+                22
+              ],
+              [
+                9,
+                2,
+                23
+              ],
+              [
+                9,
+                2,
+                24
+              ],
+              [
+                9,
+                2,
+                25
+              ],
+              [
+                9,
+                2,
+                26
+              ],
+              [
+                10,
+                2,
+                26
+              ]
+            ]
+          },
+          {
+            "entry": [
+              4,
+              2,
+              11
+            ],
+            "facing": "west",
+            "route": [
+              [
+                4,
+                2,
+                11
+              ],
+              [
+                5,
+                2,
+                11
+              ],
+              [
+                6,
+                2,
+                11
+              ],
+              [
+                7,
+                2,
+                11
+              ],
+              [
+                8,
+                2,
+                11
+              ],
+              [
+                9,
+                2,
+                11
+              ],
+              [
+                10,
+                2,
+                11
+              ],
+              [
+                10,
+                2,
+                12
+              ],
+              [
+                10,
+                2,
+                13
+              ],
+              [
+                10,
+                2,
+                14
+              ],
+              [
+                10,
+                2,
+                15
+              ],
+              [
+                10,
+                2,
+                16
+              ],
+              [
+                10,
+                2,
+                17
+              ],
+              [
+                10,
+                2,
+                18
+              ],
+              [
+                10,
+                2,
+                19
+              ],
+              [
+                10,
+                2,
+                20
+              ],
+              [
+                9,
+                2,
+                20
+              ],
+              [
+                9,
+                2,
+                21
+              ],
+              [
+                9,
+                2,
+                22
+              ],
+              [
+                9,
+                2,
+                23
+              ],
+              [
+                9,
+                2,
+                24
+              ],
+              [
+                9,
+                2,
+                25
+              ],
+              [
+                9,
+                2,
+                26
+              ],
+              [
+                10,
+                2,
+                26
+              ]
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "at": [
+              12,
+              2,
+              11
+            ],
+            "asset": "pack5:087",
+            "variant": "stepped-market-tray",
+            "orientation": 0,
+            "authoredUse": "sales-floor"
+          },
+          {
+            "at": [
+              10,
+              2,
+              25
+            ],
+            "asset": "pack5:086",
+            "variant": "ledger-service",
+            "orientation": 0,
+            "authoredUse": "service-counter"
+          }
+        ],
+        "doors": [
+          {
+            "at": [
+              4,
+              2,
+              10
+            ],
+            "facing": "west",
+            "external": true
+          },
+          {
+            "at": [
+              4,
+              2,
+              11
+            ],
+            "facing": "west",
+            "external": true
+          },
+          {
+            "at": [
+              10,
+              2,
+              18
+            ],
+            "facing": "south",
+            "external": false
+          },
+          {
+            "at": [
+              11,
+              2,
+              18
+            ],
+            "facing": "south",
+            "external": false
+          },
+          {
+            "at": [
+              20,
+              2,
+              13
+            ],
+            "facing": "east",
+            "external": false
+          },
+          {
+            "at": [
+              20,
+              2,
+              14
+            ],
+            "facing": "east",
+            "external": false
+          },
+          {
+            "at": [
+              17,
+              2,
+              29
+            ],
+            "facing": "east",
+            "external": false
+          },
+          {
+            "at": [
+              17,
+              2,
+              30
+            ],
+            "facing": "east",
+            "external": false
+          }
+        ]
+      },
+      "turns": 0,
+      "displayName": "Store Clerk",
+      "appearance": "aw:seed-trader",
+      "registryGeneration": "civ-dunepip-clerk-v1",
+      "publicShift": 0,
+      "fixtures": [
+        {
+          "at": [
+            12,
+            2,
+            11
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 0,
+          "authoredUse": "sales-floor"
+        },
+        {
+          "at": [
+            10,
+            2,
+            25
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 0,
+          "authoredUse": "service-counter"
+        },
+        {
+          "at": [
+            30,
+            2,
+            15
+          ],
+          "asset": "pack4:057",
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            25,
+            2,
+            33
+          ],
+          "asset": "pack4:057",
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            16,
+            2,
+            14
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            4,
+            2,
+            10
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 3,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            4,
+            3,
+            10
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 3,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            4,
+            2,
+            11
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 3,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            4,
+            3,
+            11
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 3,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            10,
+            2,
+            18
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 2,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            10,
+            3,
+            18
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 2,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            11,
+            2,
+            18
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 2,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            11,
+            3,
+            18
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 2,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            20,
+            2,
+            13
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 1,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            20,
+            3,
+            13
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 1,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            20,
+            2,
+            14
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 1,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            20,
+            3,
+            14
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 1,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            17,
+            2,
+            29
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 1,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            17,
+            3,
+            29
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 1,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            17,
+            2,
+            30
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 1,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            17,
+            3,
+            30
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 1,
+          "pack2": true,
+          "open": true
+        }
+      ],
+      "intents": {
+        "travel": [
+          "walk-to-sales-counter",
+          "return-to-stockroom"
+        ],
+        "rest": [
+          "staff-sales-counter",
+          "restock-original-shelves"
+        ]
+      }
+    },
+    "authority": false
+  },
+  "ware": {
+    "canonicalId": "r2:pet-shop:desert:small:01",
+    "policy": "adventure:ad6:dunepip-feed-v1",
+    "item": {
+      "id": "artifice:material:livestock-feed",
+      "name": "Livestock Feed",
+      "stackMax": 32
+    },
+    "capacity": 8
+  },
+  "terms": {
+    "canonicalId": "r2:pet-shop:desert:small:01",
+    "itemId": "artifice:material:livestock-feed",
+    "capacity": 8
+  },
+  "scope": "intrinsic controlled role preparation only, no actual job/trade yet"
+}

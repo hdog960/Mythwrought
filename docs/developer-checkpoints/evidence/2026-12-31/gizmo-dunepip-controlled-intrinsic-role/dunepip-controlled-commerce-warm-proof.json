@@ -1,0 +1,137 @@
+{
+  "sourceVersion": "e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0",
+  "contractSha256": "4cc4b4c8931d3a3b75be5cc4296c8a7fc2325b226bbcf64f75eb9e22476cfe1b",
+  "sourceBankSha256": "a950fde67d2eb4d7cbeb4e68cc7b47dcea2ee0620311f9a75af61320e04e8e94",
+  "origin": [
+    0,
+    16,
+    0
+  ],
+  "refusals": [],
+  "routeReady": true,
+  "controlledOnly": true,
+  "noOrdinaryNativeSite": true,
+  "noCatalogCredit": true,
+  "controlledTransactionOnly": true,
+  "syntheticNamespaceOnly": true,
+  "controlledSourceWitnessSha256": "4665745978be92b88715b9538b69f312b9c90f7ada44eeb246213124c3f14fbd",
+  "noRoadReceipt": true,
+  "noNaturalAuthority": true,
+  "normalBrowserSave": false,
+  "sourcePlacementReference": "{\"site\":\"civ:surface-v1:1417612859:999998:999998\",\"seed\":1417612859,\"generator\":\"mythwrought-world-ascension-v120\",\"digest\":\"4665745978be92b88715b9538b69f312b9c90f7ada44eeb246213124c3f14fbd\"}",
+  "first": {
+    "id": "controlled-dunepip:e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0",
+    "registrationRevision": 1,
+    "placementRevision": 0,
+    "intent": "staff-sales-counter",
+    "restored": true,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        10.58363316305101,
+        18,
+        24.50000045380484
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "second": {
+    "id": "controlled-dunepip:e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0",
+    "registrationRevision": 1,
+    "placementRevision": 0,
+    "intent": "staff-sales-counter",
+    "restored": true,
+    "completedCycles": 2,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        10.58363316305101,
+        18,
+        24.50000045380484
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "firstCycle": 1,
+  "secondCycle": 2,
+  "tick": 945,
+  "terms": {
+    "itemId": "artifice:material:livestock-feed",
+    "currencyRef": "adventure:coin",
+    "currencyLabel": "coins",
+    "catalogRevision": "civ:dunepip:wares-v1",
+    "valuationRevision": "adventure:ad5:dunepip-v1",
+    "stockPolicyRevision": "adventure:ad6:dunepip-feed-v1",
+    "stockCapacity": 8,
+    "stock": 0,
+    "items": 0,
+    "playerFunds": 1000,
+    "merchantFunds": 1000,
+    "baseUnits": 100,
+    "regionBps": 10000,
+    "rarityBps": 10000,
+    "conditionBps": 10000,
+    "merchantId": "r2:pet-shop:desert:small:01",
+    "placementVersion": "e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0"
+  },
+  "trades": [
+    {
+      "offerId": "buy",
+      "quote": {
+        "ok": true,
+        "quoteId": "98fb89a9-19a5-4960-8e5c-afbc8d7b35bb",
+        "totalUnits": 120,
+        "currencyLabel": "coins"
+      },
+      "paid": {
+        "committed": true
+      }
+    },
+    {
+      "offerId": "sell",
+      "quote": {
+        "ok": true,
+        "quoteId": "6e8507e3-bddc-4ea0-9e08-66377204f203",
+        "totalUnits": 80,
+        "currencyLabel": "coins"
+      },
+      "paid": {
+        "committed": true
+      }
+    },
+    {
+      "offerId": "buy",
+      "quote": {
+        "ok": true,
+        "quoteId": "3a2d661b-2214-4e9c-ae74-e8cac527cfa1",
+        "totalUnits": 120,
+        "currencyLabel": "coins"
+      },
+      "paid": {
+        "committed": true
+      }
+    }
+  ],
+  "restocks": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:pet-shop:desert:small:01",
+      "itemId": "artifice:material:livestock-feed",
+      "cycle": 1,
+      "quantity": 1
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r2:pet-shop:desert:small:01",
+      "itemId": "artifice:material:livestock-feed",
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "finalLedgerSha256": "24ecdfffd6ddf9009e8a90463b79150fa61f75d59bc31f4ff1ec262241343d14",
+  "workdaySave": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"controlled-dunepip:e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0\\\",\\\"placement\\\":\\\"e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":0,\\\"wait\\\":0,\\\"position\\\":[25.499080483301935,18,32.41257701804922],\\\"completedCycles\\\":2}}\",\"checksum\":\"4d253f13\"}",
+  "actualTrade": true
+}
