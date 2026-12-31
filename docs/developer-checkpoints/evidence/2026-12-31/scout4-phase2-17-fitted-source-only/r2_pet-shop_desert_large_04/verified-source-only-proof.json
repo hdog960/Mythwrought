@@ -1,0 +1,61 @@
+{
+  "schema": "mythwrought.scout4-17-source-only-verified.v1",
+  "source": "c3cc3ac9ab7fede71b7384027753e260bc3fd9618af0bc66fc705a65267b948c",
+  "previous": "9e66402649a4109827b20ce0eac3d15beee343967ec572690c595ecabf3c51fc",
+  "contract": "dd0ffe5847e4eaea03ba742e642c163c7a2d1ac70229a3ceac94511922c7345b",
+  "classification": "town",
+  "biome": "desert",
+  "sourceOnly": true,
+  "authority": false,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "archive": "scout4-q1687",
+  "actualReport": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r2_pet-shop_desert_large_04/actual-business-stock-warm-cold.json",
+  "actualReportSha256": "f6033ae9ec166e6e2ec46323aba2e19cdfcc8a46dad618753b6b108bcfd809df",
+  "actualPacketSha256": "55f1c1e931d90ead4e5432c3c0ff2e230ebc69f508b1d9acef5f5277a839ee01",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r2_pet-shop_desert_large_04/actual-stock-geometry-graph.json",
+  "geometrySha256": "39fe6cbaf78867b57e806e4cba6e3e90970f0b3d31add5beaf56399d393d06dd",
+  "controls": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r2_pet-shop_desert_large_04/actual-binding-controls.json",
+  "controlsSha256": "ec7bd5919431307e629b84dd5a303fa4962e71072119337452df1abf7bd6b185",
+  "independentCurrentReadback": {
+    "id": "r2:pet-shop:desert:large:04",
+    "source": "c3cc3ac9ab7fede71b7384027753e260bc3fd9618af0bc66fc705a65267b948c",
+    "exactStockRows": 13080,
+    "exactManualRows": 2813,
+    "pane": 58,
+    "other": 3,
+    "end": 1,
+    "parts": 265,
+    "stockBinder": true,
+    "negative": 7
+  },
+  "rawWarmColdAndRollback": {
+    "warm": "735e28ccff073e325f8ee727f538f04910d2e6607ffdd27ccd82c1a5c0e8151d",
+    "cold": "735e28ccff073e325f8ee727f538f04910d2e6607ffdd27ccd82c1a5c0e8151d",
+    "baseline": "4785790a655700d464fde27ebd1d8e1be435a47d3f1a63bd06d14d9d95816271",
+    "rollback": "4785790a655700d464fde27ebd1d8e1be435a47d3f1a63bd06d14d9d95816271",
+    "saved": "f4938943423c4c5c3c01733bf96ccfc77e12887d64b3c6b45cd7dff508d86636"
+  },
+  "privateScratchOnlyNaturalLeafClear": 43,
+  "controlledOrigin": [
+    0,
+    16,
+    0
+  ],
+  "priorCapRefusals": [],
+  "historicalLegacyBacklogUnchanged": null,
+  "freshRepresentative": {
+    "report": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r2_pet-shop_desert_large_04/fresh-stock-representative-cold-rollback.json",
+    "reportSha256": "100ad80b9b9f8a0e6c1e139307ad81d66616a44668b39289442c9a4558a013c9",
+    "warmPacketSha256": "213a21a8720b64914eb85b41edcb096038b4d80724bc43a1fe4e81ebc3633cb5",
+    "physicalColdAndRollbackCompleted": true,
+    "terminalAuthorityPinChanged": false
+  },
+  "representativeSuiteSha256": "7ae09a9b9480a20c3b7379765856bd9bcd278b4695193440fe73020ee282f4e3",
+  "noActualTerrainEdits": true,
+  "priorProofHead": "8855ed6555f503ad94a0d1b05c6eebb70d457bf0",
+  "currentRebindHead": "c4475268ea50e77549f885537bebd36f77256b89"
+}

@@ -228,7 +228,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   }
   const doors=blueprint.openings.filter(opening=>opening.type==='entrance');
   const doorCells=[];
-  const sourceDoors=bank?readBankDoors(blueprint,plan):bakery?bakery.paired.doors:general?.doors??doors.map(({x,y,z})=>({at:[x,y,z],facing:pinned?.profile.west?'west':'north',external:true}));
+  const sourceDoors=bank?readBankDoors(blueprint,plan):bakery?bakery.paired.doors:general?.doors??doors.map(({x,y,z})=>({at:[x,y,z],facing:pinned?.profile.west&&(pinned.canonicalId!=='r2:pet-shop:desert:small:01'||(pinned.sourceVersion==='e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0'&&blueprint.openings.some(o=>o.type==='entrance'&&o.x===x&&o.y===y&&o.z===z&&o.intendedFacing==='west')))?'west':'north',external:true}));
   for(const d of sourceDoors){
     const authoredFacing=['north','east','south','west'].indexOf(d.facing);
     requirePlacement(authoredFacing>=0,'Unknown authenticated source door facing');

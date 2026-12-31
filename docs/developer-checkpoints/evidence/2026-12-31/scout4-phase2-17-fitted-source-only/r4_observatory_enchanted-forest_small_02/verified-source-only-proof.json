@@ -1,0 +1,61 @@
+{
+  "schema": "mythwrought.scout4-17-source-only-verified.v1",
+  "source": "7dbbbf525b2e1777340d837e074404bebbddc3f96ae081031ccef18ea447ad4a",
+  "previous": "91c4a5a22313ae6cb382fbf00424294c193d67b4b951095798c6eca5e36de8ef",
+  "contract": "27742c4dc3fc68efaf80b0d093b189cf88b008df1bf1938e0436eb5b51ca739e",
+  "classification": "village",
+  "biome": "enchanted-forest",
+  "sourceOnly": true,
+  "authority": false,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "archive": "scout4-q1687",
+  "actualReport": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r4_observatory_enchanted-forest_small_02/actual-business-stock-warm-cold.json",
+  "actualReportSha256": "2bdb46d5eb7eac6317aef6cbd4e8ba5b18b0257a602963d847dd56ddf4619adb",
+  "actualPacketSha256": "68ca68cbce2636ee075b509885eea18576ae8bc66e173ec1d156a65406d52ed3",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r4_observatory_enchanted-forest_small_02/actual-stock-geometry-graph.json",
+  "geometrySha256": "dbaae564e79b6053e37dca6d7216fe6dc4b28ba7f471df3ee0c8fad28b56c055",
+  "controls": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r4_observatory_enchanted-forest_small_02/actual-binding-controls.json",
+  "controlsSha256": "2c7da44076f6d7521f74fca90b9ac4ccc1d87d1297b30c034663c79a3d65cb14",
+  "independentCurrentReadback": {
+    "id": "r4:observatory:enchanted-forest:small:02",
+    "source": "7dbbbf525b2e1777340d837e074404bebbddc3f96ae081031ccef18ea447ad4a",
+    "exactStockRows": 21462,
+    "exactManualRows": 3202,
+    "pane": 6,
+    "other": 5,
+    "end": 0,
+    "parts": 34,
+    "stockBinder": true,
+    "negative": 7
+  },
+  "rawWarmColdAndRollback": {
+    "warm": "ff9d4e2ce71f322feb12b543c5de590236c0409c704dbe973356840e899179c5",
+    "cold": "ff9d4e2ce71f322feb12b543c5de590236c0409c704dbe973356840e899179c5",
+    "baseline": "a60dd2ff479d37a5bb30ed79fe4815e5c199073d5ce5783c854c4e252d1bf650",
+    "rollback": "a60dd2ff479d37a5bb30ed79fe4815e5c199073d5ce5783c854c4e252d1bf650",
+    "saved": "0ea0cf9eaf4ad7fd03b058c96c766c6e810fc7b27e3652066b2875a6d74ce308"
+  },
+  "privateScratchOnlyNaturalLeafClear": 84,
+  "controlledOrigin": [
+    0,
+    17,
+    0
+  ],
+  "priorCapRefusals": [],
+  "historicalLegacyBacklogUnchanged": null,
+  "freshRepresentative": {
+    "report": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r4_observatory_enchanted-forest_small_02/fresh-stock-representative-cold-rollback.json",
+    "reportSha256": "2c858ae5c83f16bf14b34945ae086ec7c824f5cd9009660c0e382a3d99db3185",
+    "warmPacketSha256": "f578a2c76aca6e26e76c28f13651d1abc2f25cdd801a12817ef2aed21b7febd9",
+    "physicalColdAndRollbackCompleted": true,
+    "terminalAuthorityPinChanged": false
+  },
+  "representativeSuiteSha256": "7ae09a9b9480a20c3b7379765856bd9bcd278b4695193440fe73020ee282f4e3",
+  "noActualTerrainEdits": true,
+  "priorProofHead": "8855ed6555f503ad94a0d1b05c6eebb70d457bf0",
+  "currentRebindHead": "c4475268ea50e77549f885537bebd36f77256b89"
+}

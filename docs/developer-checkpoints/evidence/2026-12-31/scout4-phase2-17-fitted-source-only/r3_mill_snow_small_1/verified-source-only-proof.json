@@ -1,0 +1,61 @@
+{
+  "schema": "mythwrought.scout4-17-source-only-verified.v1",
+  "source": "69fb5e635f4512ac96b6c7d70f5c03f03b27c3863779428da403dd821b047637",
+  "previous": "1af9a2affc93a647fe4b1f6266b31990795b1c0054675ffb1a491a96c4f63ba9",
+  "contract": "431478bc2280d4065498eb0c5c0a754626f03a70497d0011c8a73613d9740f0e",
+  "classification": "village",
+  "biome": "snow",
+  "sourceOnly": true,
+  "authority": false,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "archive": "scout4-q1691",
+  "actualReport": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r3_mill_snow_small_1/actual-business-stock-warm-cold.json",
+  "actualReportSha256": "cc739281fefa9afbbdab7c115970d9ce03ee128eb961feb31680f954e448364f",
+  "actualPacketSha256": "99de38567fa1b15463c70d64e743445309d42d0ebf5b4882a5aa7ba2ac7de0a8",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r3_mill_snow_small_1/actual-stock-geometry-graph.json",
+  "geometrySha256": "2aa8c20c5d00dcb0e0a7b09463f331bf2ce54f3fe7f64f648b18f04bc0c76347",
+  "controls": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r3_mill_snow_small_1/actual-binding-controls.json",
+  "controlsSha256": "ccbd229775322dc5de708131bfe000152b0f6b3861ac860fab975dce5d5f6db5",
+  "independentCurrentReadback": {
+    "id": "r3:mill:snow:small:1",
+    "source": "69fb5e635f4512ac96b6c7d70f5c03f03b27c3863779428da403dd821b047637",
+    "exactStockRows": 4548,
+    "exactManualRows": 1508,
+    "pane": 0,
+    "other": 292,
+    "end": 0,
+    "parts": 826,
+    "stockBinder": true,
+    "negative": 7
+  },
+  "rawWarmColdAndRollback": {
+    "warm": "b3a4cc55214e744f59e56d60d1b245c10526458cd53ed3eabe197e0a184d15ef",
+    "cold": "b3a4cc55214e744f59e56d60d1b245c10526458cd53ed3eabe197e0a184d15ef",
+    "baseline": "7698faeba2e2737e5e09bfaa7099c486658e49231ac37d8bb44acf3485006ef4",
+    "rollback": "7698faeba2e2737e5e09bfaa7099c486658e49231ac37d8bb44acf3485006ef4",
+    "saved": "3a209d8359cbdd61e3a9361ca81dbaa351537f0c315380878af86e1db533681e"
+  },
+  "privateScratchOnlyNaturalLeafClear": 0,
+  "controlledOrigin": [
+    0,
+    208,
+    0
+  ],
+  "priorCapRefusals": [],
+  "historicalLegacyBacklogUnchanged": null,
+  "freshRepresentative": {
+    "report": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r3_mill_snow_small_1/fresh-stock-representative-cold-rollback.json",
+    "reportSha256": "19e611c4e74cf9f742a8978b61e5bda7f3666782ce5bad814f4d0aa4bac97711",
+    "warmPacketSha256": "eef49ae3a5bce48c13dc04d7ed11b9c341682d5b672702abbc2bb0080bc1ce92",
+    "physicalColdAndRollbackCompleted": true,
+    "terminalAuthorityPinChanged": false
+  },
+  "representativeSuiteSha256": "7ae09a9b9480a20c3b7379765856bd9bcd278b4695193440fe73020ee282f4e3",
+  "noActualTerrainEdits": true,
+  "priorProofHead": "c3791af04fec935ccbd21c24a94f830b7518d3d9",
+  "currentRebindHead": "c4475268ea50e77549f885537bebd36f77256b89"
+}

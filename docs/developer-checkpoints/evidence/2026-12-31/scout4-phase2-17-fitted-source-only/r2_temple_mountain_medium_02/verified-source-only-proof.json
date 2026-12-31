@@ -1,0 +1,67 @@
+{
+  "schema": "mythwrought.scout4-17-source-only-verified.v1",
+  "source": "07fe93007e885283a450aa214120f4a421aff2cacb8d620145a8eaca4074a95a",
+  "previous": "766d57c3e4a83dc51b758b8cc597120d8000c795331461af118f866c748a2349",
+  "contract": "359787bb0fdc022af9c82027fb4c7ac635850f01da8e387c5d7534ea3b7ade9a",
+  "classification": "village",
+  "biome": "mountain",
+  "sourceOnly": true,
+  "authority": false,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "archive": "scout4-q1691",
+  "actualReport": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r2_temple_mountain_medium_02/actual-business-stock-warm-cold.json",
+  "actualReportSha256": "0d2de812d537cbd347300b7ac825344a41fa52f4260a5d172bc5eeee74cfdb45",
+  "actualPacketSha256": "896d6de6e4556f42e577a381868655d34acf54aa84c24179661584153f176810",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r2_temple_mountain_medium_02/actual-stock-geometry-graph.json",
+  "geometrySha256": "9b6fc382e333a174757a10ac9ddd86533876e902645e1a854c4ebfa7d2fad538",
+  "controls": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r2_temple_mountain_medium_02/actual-binding-controls.json",
+  "controlsSha256": "0ba24b1b8488be37c8cf6d2038499a5de80db4199c2eb5c77ea442911cebcbaf",
+  "independentCurrentReadback": {
+    "id": "r2:temple:mountain:medium:02",
+    "source": "07fe93007e885283a450aa214120f4a421aff2cacb8d620145a8eaca4074a95a",
+    "exactStockRows": 3691,
+    "exactManualRows": 1900,
+    "pane": 6,
+    "other": 922,
+    "end": 0,
+    "parts": 1826,
+    "stockBinder": true,
+    "negative": 7
+  },
+  "rawWarmColdAndRollback": {
+    "warm": "1ddd20cb5c1ff2922bda0b6fd08d6eb1dd81a029bd2e9e088e2df6ff62be3f2b",
+    "cold": "1ddd20cb5c1ff2922bda0b6fd08d6eb1dd81a029bd2e9e088e2df6ff62be3f2b",
+    "baseline": "2ad7c55cd53d64f18e760b41cc00f494fe99f60c207987c55bbbd2b36fbb11d6",
+    "rollback": "2ad7c55cd53d64f18e760b41cc00f494fe99f60c207987c55bbbd2b36fbb11d6",
+    "saved": "2425793b39f0bd8e393a7e2c8ff814b253419a6de42a64e968e7359157b9ac40"
+  },
+  "privateScratchOnlyNaturalLeafClear": 6,
+  "controlledOrigin": [
+    0,
+    16,
+    0
+  ],
+  "priorCapRefusals": [],
+  "historicalLegacyBacklogUnchanged": {
+    "id": "r2:temple:mountain:medium:02",
+    "version": "766d57c3e4a83dc51b758b8cc597120d8000c795331461af118f866c748a2349",
+    "eligibility": "worker-free",
+    "stage": "eligibility-candidate",
+    "reason": "requires-different-entrance-receiver"
+  },
+  "freshRepresentative": {
+    "report": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r2_temple_mountain_medium_02/fresh-stock-representative-cold-rollback.json",
+    "reportSha256": "866132860dd2616809f9b9cd32bdecf639bb1d2b7817a839c9b5956d1a5d5b40",
+    "warmPacketSha256": "a0074083612ae870471b22640a742539060a5578337f20d75b77d17f27dd99fa",
+    "physicalColdAndRollbackCompleted": true,
+    "terminalAuthorityPinChanged": true
+  },
+  "representativeSuiteSha256": "7ae09a9b9480a20c3b7379765856bd9bcd278b4695193440fe73020ee282f4e3",
+  "noActualTerrainEdits": true,
+  "priorProofHead": "c3791af04fec935ccbd21c24a94f830b7518d3d9",
+  "currentRebindHead": "c4475268ea50e77549f885537bebd36f77256b89"
+}

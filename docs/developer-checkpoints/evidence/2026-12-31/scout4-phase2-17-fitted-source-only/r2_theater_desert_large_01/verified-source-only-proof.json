@@ -1,0 +1,61 @@
+{
+  "schema": "mythwrought.scout4-17-source-only-verified.v1",
+  "source": "e24deadf3266869bc2c93a522db5923c11c509b77fc75c8313febf16eb8e99fc",
+  "previous": "cbe0f8b9fc3ed493c2a33b4f7bd3a7b1a2383e50cf5482f083082a554ac042c3",
+  "contract": "cb0f9b80b55a67ae2c8de562ea5d8d2d0ae1ef5a0d24947f118ce163f358f9cd",
+  "classification": "town",
+  "biome": "desert",
+  "sourceOnly": true,
+  "authority": false,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "archive": "scout4-q1691",
+  "actualReport": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r2_theater_desert_large_01/actual-business-stock-warm-cold.json",
+  "actualReportSha256": "b4c382bc54ceed31a95b9e30d6666b9df91fe098e911c6c6f8109b9acb2b2938",
+  "actualPacketSha256": "a819563873ba1dca208dcb25054eea6aab8fbab52048b89dca2251dde3643320",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r2_theater_desert_large_01/actual-stock-geometry-graph.json",
+  "geometrySha256": "7aec55fbf274f2eb1aef828babcdce420b7c2e0bbd09b2c1cc479ba33948f8d6",
+  "controls": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r2_theater_desert_large_01/actual-binding-controls.json",
+  "controlsSha256": "8d22c5841452ae41d8ecec92ecd78c643aeb747dff999dabe82c639c85ff0ee4",
+  "independentCurrentReadback": {
+    "id": "r2:theater:desert:large:01",
+    "source": "e24deadf3266869bc2c93a522db5923c11c509b77fc75c8313febf16eb8e99fc",
+    "exactStockRows": 6022,
+    "exactManualRows": 2008,
+    "pane": 6,
+    "other": 1033,
+    "end": 0,
+    "parts": 2046,
+    "stockBinder": true,
+    "negative": 7
+  },
+  "rawWarmColdAndRollback": {
+    "warm": "edec44d260290bb2044b7fe94c2e9d5f218c475bdce36c86cd4fbff5c58b2c0f",
+    "cold": "edec44d260290bb2044b7fe94c2e9d5f218c475bdce36c86cd4fbff5c58b2c0f",
+    "baseline": "e506c112fddd94b2e97c49ac245ab0691b55b356f6c49c6253661109519b84ad",
+    "rollback": "e506c112fddd94b2e97c49ac245ab0691b55b356f6c49c6253661109519b84ad",
+    "saved": "39443754d5a98211367a4adc5d59013fbcf9eba4a86554eec6e5a06251cf1d79"
+  },
+  "privateScratchOnlyNaturalLeafClear": 55,
+  "controlledOrigin": [
+    0,
+    16,
+    0
+  ],
+  "priorCapRefusals": [],
+  "historicalLegacyBacklogUnchanged": null,
+  "freshRepresentative": {
+    "report": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r2_theater_desert_large_01/fresh-stock-representative-cold-rollback.json",
+    "reportSha256": "5bc00a999703253caec6f4fb34acf8319f05a2232f4775d6358f69b172ac20aa",
+    "warmPacketSha256": "1b2f6f10b9a1bd1d2b9563bbdcbbd5365ef0264955344f420ed3eccddb1b57d6",
+    "physicalColdAndRollbackCompleted": true,
+    "terminalAuthorityPinChanged": false
+  },
+  "representativeSuiteSha256": "7ae09a9b9480a20c3b7379765856bd9bcd278b4695193440fe73020ee282f4e3",
+  "noActualTerrainEdits": true,
+  "priorProofHead": "c3791af04fec935ccbd21c24a94f830b7518d3d9",
+  "currentRebindHead": "c4475268ea50e77549f885537bebd36f77256b89"
+}

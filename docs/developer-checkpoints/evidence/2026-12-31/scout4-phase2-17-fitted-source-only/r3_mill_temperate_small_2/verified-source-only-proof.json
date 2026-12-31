@@ -1,0 +1,126 @@
+{
+  "schema": "mythwrought.scout4-17-source-only-verified.v1",
+  "source": "5e6a019c7c8fc2891e6633cdddf4391d5d8c01aed62054edd9809162123d729a",
+  "previous": "360e25f66bbd5abbdb5d0e81df3b8b4d8d4670e08a0d2dd23aeb1f5fb151c7e8",
+  "contract": "cddb4e59f1dd7ba8601f16e492ef55131756b9fca0aa5e5a1fd809f4bf69718c",
+  "classification": "village",
+  "biome": "temperate",
+  "sourceOnly": true,
+  "authority": false,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "archive": "scout4-q1691",
+  "actualReport": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r3_mill_temperate_small_2/actual-business-stock-warm-cold.json",
+  "actualReportSha256": "cc162e168132edbcaeba20e3bbe463906610dec863ee7800e6ba26767db91b69",
+  "actualPacketSha256": "70fc166adfa6c741f665bc6aec8649092802cf5d0852fa42a5f38cd52d7515ba",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r3_mill_temperate_small_2/actual-stock-geometry-graph.json",
+  "geometrySha256": "047cf1986762093db438d477b18cd1935fb7865baac1b7d8bc04bc8882b86342",
+  "controls": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-17-fitted-source-only/r3_mill_temperate_small_2/actual-binding-controls.json",
+  "controlsSha256": "a915bb5427d8d6f1e6b6839558dda5e547c4ff452f5f38b85e186cbdc9b22b11",
+  "independentCurrentReadback": {
+    "id": "r3:mill:temperate:small:2",
+    "source": "5e6a019c7c8fc2891e6633cdddf4391d5d8c01aed62054edd9809162123d729a",
+    "exactStockRows": 2387,
+    "exactManualRows": 157,
+    "pane": 0,
+    "other": 1013,
+    "end": 0,
+    "parts": 1892,
+    "stockBinder": true,
+    "negative": 7
+  },
+  "rawWarmColdAndRollback": {
+    "warm": "4f11533e15a9d19d919c6b9af92c555772b5f5c0885afc6d4fcee85cf0c7076e",
+    "cold": "4f11533e15a9d19d919c6b9af92c555772b5f5c0885afc6d4fcee85cf0c7076e",
+    "baseline": "7698faeba2e2737e5e09bfaa7099c486658e49231ac37d8bb44acf3485006ef4",
+    "rollback": "7698faeba2e2737e5e09bfaa7099c486658e49231ac37d8bb44acf3485006ef4",
+    "saved": "28f3945b84bdfb2707c608f746a06dc122d3eed477b48386b094e02c955e28c4"
+  },
+  "privateScratchOnlyNaturalLeafClear": 0,
+  "controlledOrigin": [
+    10,
+    16,
+    8
+  ],
+  "priorCapRefusals": [
+    {
+      "id": "r3:mill:temperate:small:2",
+      "trial": 1,
+      "origin": [
+        8,
+        208,
+        8
+      ],
+      "wallBearing": "paired end",
+      "section": "sky:0,0,11",
+      "bytes": 1160784,
+      "cap": 884736,
+      "log": "audit/test1.log"
+    },
+    {
+      "id": "r3:mill:temperate:small:2",
+      "trial": 2,
+      "origin": [
+        0,
+        20,
+        0
+      ],
+      "wallBearing": "paired end",
+      "section": "sky:1,0,0",
+      "bytes": 2363044,
+      "cap": 2097152,
+      "log": "audit/test2.log"
+    },
+    {
+      "id": "r3:mill:temperate:small:2",
+      "trial": 3,
+      "origin": [
+        8,
+        207,
+        4
+      ],
+      "wallBearing": "paired end",
+      "section": "sky:0,0,11",
+      "bytes": 2794944,
+      "cap": 884736,
+      "log": "audit/test3.log"
+    },
+    {
+      "id": "r3:mill:temperate:small:2",
+      "trial": 4,
+      "origin": [
+        0,
+        20,
+        0
+      ],
+      "wallBearing": "central",
+      "section": "sky:1,0,0",
+      "bytes": 2161492,
+      "cap": 2097152,
+      "log": "audit/test4.log"
+    },
+    {
+      "id": "r3:mill:temperate:small:2",
+      "trial": 5,
+      "origin": [
+        0,
+        16,
+        0
+      ],
+      "wallBearing": "central",
+      "section": "sky:0,0,0",
+      "bytes": 2398320,
+      "cap": 2097152,
+      "log": "audit/test5.log"
+    }
+  ],
+  "historicalLegacyBacklogUnchanged": null,
+  "freshRepresentative": null,
+  "representativeSuiteSha256": "7ae09a9b9480a20c3b7379765856bd9bcd278b4695193440fe73020ee282f4e3",
+  "noActualTerrainEdits": true,
+  "priorProofHead": "c3791af04fec935ccbd21c24a94f830b7518d3d9",
+  "currentRebindHead": "c4475268ea50e77549f885537bebd36f77256b89"
+}
