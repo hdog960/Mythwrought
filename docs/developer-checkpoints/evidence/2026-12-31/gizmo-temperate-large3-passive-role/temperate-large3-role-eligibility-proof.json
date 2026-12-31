@@ -1,0 +1,1259 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "b41f57dd826e0302c39a4edb72a4a65afdc84cdc",
+  "revision": 1815,
+  "id": "r4:magical-research-institute:temperate:large:03",
+  "version": "a66f4fa84092c251b01e02238c6962768b8cf1184ad508f03ab1667c95430d98",
+  "contract": "330a768c8a3b480b6cbae1fd525a28490680332a5b83f386a549be66dc1a846c",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "0d488348bf18224a805b41e82fe6982da2d66fcd5cd89cddc380b1ee3a134e44",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "town",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:temperate:large:03",
+    "sourceVersion": "a66f4fa84092c251b01e02238c6962768b8cf1184ad508f03ab1667c95430d98",
+    "contract": "330a768c8a3b480b6cbae1fd525a28490680332a5b83f386a549be66dc1a846c",
+    "classification": "town",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "e357fc345c09d333fe97abccf11cfe9bec65f96c097001885f70e1d55ea5da21"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          25,
+          2,
+          29
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          65,
+          2,
+          55
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          25,
+          2,
+          29
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          65,
+          2,
+          55
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          25,
+          22,
+          29
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            25,
+            21,
+            29
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          65,
+          22,
+          55
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            65,
+            21,
+            55
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          34,
+          2,
+          17
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 566,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 566,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          70,
+          2,
+          73
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1209,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1219,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          57,
+          2,
+          7
+        ],
+        "points": 7,
+        "fw": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        }
+      },
+      {
+        "id": "optics-laboratory-3",
+        "t": [
+          80,
+          2,
+          17
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 572,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "natural-philosophy-4",
+        "t": [
+          12,
+          2,
+          33
+        ],
+        "points": 78,
+        "fw": {
+          "ok": true,
+          "frames": 1109,
+          "reached": 78,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1110,
+          "reached": 78,
+          "reason": null
+        }
+      },
+      {
+        "id": "botanical-chemistry-5",
+        "t": [
+          100,
+          2,
+          38
+        ],
+        "points": 81,
+        "fw": {
+          "ok": true,
+          "frames": 1149,
+          "reached": 81,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1158,
+          "reached": 81,
+          "reason": null
+        }
+      },
+      {
+        "id": "meridian-gallery-6",
+        "t": [
+          57,
+          2,
+          34
+        ],
+        "points": 34,
+        "fw": {
+          "ok": true,
+          "frames": 468,
+          "reached": 34,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 468,
+          "reached": 34,
+          "reason": null
+        }
+      },
+      {
+        "id": "specimen-analysis-7",
+        "t": [
+          42,
+          2,
+          55
+        ],
+        "points": 70,
+        "fw": {
+          "ok": true,
+          "frames": 990,
+          "reached": 70,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 989,
+          "reached": 70,
+          "reason": null
+        }
+      },
+      {
+        "id": "archive-hall-8",
+        "t": [
+          74,
+          2,
+          55
+        ],
+        "points": 72,
+        "fw": {
+          "ok": true,
+          "frames": 1015,
+          "reached": 72,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1024,
+          "reached": 72,
+          "reason": null
+        }
+      },
+      {
+        "id": "experimental-observatory-9",
+        "t": [
+          47,
+          2,
+          77
+        ],
+        "points": 87,
+        "fw": {
+          "ok": true,
+          "frames": 1230,
+          "reached": 87,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1230,
+          "reached": 87,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:57,2,1",
+        "t": [
+          57,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:57,2,30",
+        "t": [
+          57,
+          2,
+          30
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 411,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 411,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:35,2,55",
+        "t": [
+          35,
+          2,
+          55
+        ],
+        "points": 77,
+        "fw": {
+          "ok": true,
+          "frames": 1092,
+          "reached": 77,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1092,
+          "reached": 77,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:79,2,55",
+        "t": [
+          79,
+          2,
+          55
+        ],
+        "points": 77,
+        "fw": {
+          "ok": true,
+          "frames": 1089,
+          "reached": 77,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1099,
+          "reached": 77,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:71,2,65",
+        "t": [
+          71,
+          2,
+          65
+        ],
+        "points": 79,
+        "fw": {
+          "ok": true,
+          "frames": 1114,
+          "reached": 79,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1124,
+          "reached": 79,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          24,
+          2,
+          29
+        ],
+        "points": 62,
+        "fw": {
+          "ok": true,
+          "frames": 876,
+          "reached": 62,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 876,
+          "reached": 62,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          66,
+          2,
+          55
+        ],
+        "points": 64,
+        "fw": {
+          "ok": true,
+          "frames": 903,
+          "reached": 64,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 911,
+          "reached": 64,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "c93fa9e6cf33c37423d02fc528708743063d3a6e3f4ce78e8117c89fefae2b2c",
+      "cold": "d98fcfa7d0efdb4686a5064830bb5845272f21bf9c09833ea25625466fd28856",
+      "graph": "5994f31ac79b4da971aafea5467fe6d74e89e6977ed0997ffcd05b69fec81ec3",
+      "route": "dcdf230a3ad06bf824cb21a3b16993b0e1c04edb51502a55997ee0fb72e92dd7"
+    },
+    "sourceBankSha256": "e34704ea5348dcd0112ce4cc25541a5407140764d058cf9e77732455440b5fa1",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "7f7d01bc950c1652aa77debd1aec63c63807322be8e1813175de6dd0a4c46ea8",
+    "newColdSha256": "92d87eec1d8b711194b6b487954959a1c2c78dc6560f2b2bde80789cf7df45fb",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          34,
+          2,
+          17
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 566,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 566,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          70,
+          2,
+          73
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1209,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1219,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          57,
+          2,
+          7
+        ],
+        "points": 7,
+        "fw": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        }
+      },
+      {
+        "id": "optics-laboratory-3",
+        "t": [
+          80,
+          2,
+          17
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 572,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "natural-philosophy-4",
+        "t": [
+          12,
+          2,
+          33
+        ],
+        "points": 78,
+        "fw": {
+          "ok": true,
+          "frames": 1109,
+          "reached": 78,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1110,
+          "reached": 78,
+          "reason": null
+        }
+      },
+      {
+        "id": "botanical-chemistry-5",
+        "t": [
+          100,
+          2,
+          38
+        ],
+        "points": 81,
+        "fw": {
+          "ok": true,
+          "frames": 1149,
+          "reached": 81,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1158,
+          "reached": 81,
+          "reason": null
+        }
+      },
+      {
+        "id": "meridian-gallery-6",
+        "t": [
+          57,
+          2,
+          34
+        ],
+        "points": 34,
+        "fw": {
+          "ok": true,
+          "frames": 468,
+          "reached": 34,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 468,
+          "reached": 34,
+          "reason": null
+        }
+      },
+      {
+        "id": "specimen-analysis-7",
+        "t": [
+          42,
+          2,
+          55
+        ],
+        "points": 70,
+        "fw": {
+          "ok": true,
+          "frames": 990,
+          "reached": 70,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 989,
+          "reached": 70,
+          "reason": null
+        }
+      },
+      {
+        "id": "archive-hall-8",
+        "t": [
+          74,
+          2,
+          55
+        ],
+        "points": 72,
+        "fw": {
+          "ok": true,
+          "frames": 1015,
+          "reached": 72,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1024,
+          "reached": 72,
+          "reason": null
+        }
+      },
+      {
+        "id": "experimental-observatory-9",
+        "t": [
+          47,
+          2,
+          77
+        ],
+        "points": 87,
+        "fw": {
+          "ok": true,
+          "frames": 1230,
+          "reached": 87,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1230,
+          "reached": 87,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:57,2,1",
+        "t": [
+          57,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:57,2,30",
+        "t": [
+          57,
+          2,
+          30
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 411,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 411,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:35,2,55",
+        "t": [
+          35,
+          2,
+          55
+        ],
+        "points": 77,
+        "fw": {
+          "ok": true,
+          "frames": 1092,
+          "reached": 77,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1092,
+          "reached": 77,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:79,2,55",
+        "t": [
+          79,
+          2,
+          55
+        ],
+        "points": 77,
+        "fw": {
+          "ok": true,
+          "frames": 1089,
+          "reached": 77,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1099,
+          "reached": 77,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:71,2,65",
+        "t": [
+          71,
+          2,
+          65
+        ],
+        "points": 79,
+        "fw": {
+          "ok": true,
+          "frames": 1114,
+          "reached": 79,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1124,
+          "reached": 79,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          24,
+          2,
+          29
+        ],
+        "points": 62,
+        "fw": {
+          "ok": true,
+          "frames": 876,
+          "reached": 62,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 876,
+          "reached": 62,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          66,
+          2,
+          55
+        ],
+        "points": 64,
+        "fw": {
+          "ok": true,
+          "frames": 903,
+          "reached": 64,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 911,
+          "reached": 64,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          34,
+          2,
+          17
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 566,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 566,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          70,
+          2,
+          73
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1209,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1219,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          57,
+          2,
+          7
+        ],
+        "points": 7,
+        "fw": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        }
+      },
+      {
+        "id": "optics-laboratory-3",
+        "t": [
+          80,
+          2,
+          17
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 572,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "natural-philosophy-4",
+        "t": [
+          12,
+          2,
+          33
+        ],
+        "points": 78,
+        "fw": {
+          "ok": true,
+          "frames": 1109,
+          "reached": 78,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1110,
+          "reached": 78,
+          "reason": null
+        }
+      },
+      {
+        "id": "botanical-chemistry-5",
+        "t": [
+          100,
+          2,
+          38
+        ],
+        "points": 81,
+        "fw": {
+          "ok": true,
+          "frames": 1149,
+          "reached": 81,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1158,
+          "reached": 81,
+          "reason": null
+        }
+      },
+      {
+        "id": "meridian-gallery-6",
+        "t": [
+          57,
+          2,
+          34
+        ],
+        "points": 34,
+        "fw": {
+          "ok": true,
+          "frames": 468,
+          "reached": 34,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 468,
+          "reached": 34,
+          "reason": null
+        }
+      },
+      {
+        "id": "specimen-analysis-7",
+        "t": [
+          42,
+          2,
+          55
+        ],
+        "points": 70,
+        "fw": {
+          "ok": true,
+          "frames": 990,
+          "reached": 70,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 989,
+          "reached": 70,
+          "reason": null
+        }
+      },
+      {
+        "id": "archive-hall-8",
+        "t": [
+          74,
+          2,
+          55
+        ],
+        "points": 72,
+        "fw": {
+          "ok": true,
+          "frames": 1015,
+          "reached": 72,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1024,
+          "reached": 72,
+          "reason": null
+        }
+      },
+      {
+        "id": "experimental-observatory-9",
+        "t": [
+          47,
+          2,
+          77
+        ],
+        "points": 87,
+        "fw": {
+          "ok": true,
+          "frames": 1230,
+          "reached": 87,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1230,
+          "reached": 87,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:57,2,1",
+        "t": [
+          57,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:57,2,30",
+        "t": [
+          57,
+          2,
+          30
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 411,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 411,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:35,2,55",
+        "t": [
+          35,
+          2,
+          55
+        ],
+        "points": 77,
+        "fw": {
+          "ok": true,
+          "frames": 1092,
+          "reached": 77,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1092,
+          "reached": 77,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:79,2,55",
+        "t": [
+          79,
+          2,
+          55
+        ],
+        "points": 77,
+        "fw": {
+          "ok": true,
+          "frames": 1089,
+          "reached": 77,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1099,
+          "reached": 77,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:71,2,65",
+        "t": [
+          71,
+          2,
+          65
+        ],
+        "points": 79,
+        "fw": {
+          "ok": true,
+          "frames": 1114,
+          "reached": 79,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1124,
+          "reached": 79,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          24,
+          2,
+          29
+        ],
+        "points": 62,
+        "fw": {
+          "ok": true,
+          "frames": 876,
+          "reached": 62,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 876,
+          "reached": 62,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          66,
+          2,
+          55
+        ],
+        "points": 64,
+        "fw": {
+          "ok": true,
+          "frames": 903,
+          "reached": 64,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 911,
+          "reached": 64,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 30976,
+    "actualSeconds": {
+      "warm": 4.0890452,
+      "cold": 3.8410824,
+      "total": 7.9301276000000005
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}

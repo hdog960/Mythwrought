@@ -1,0 +1,1070 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "b41f57dd826e0302c39a4edb72a4a65afdc84cdc",
+  "revision": 1815,
+  "id": "r4:magical-research-institute:snow:large:02",
+  "version": "82946f46be21107d405f788ce6905f81564e806b08c8002839c27459076e6811",
+  "contract": "7c38bcdd3aae4bfd0a2c938f26aac8b5eddffda8d66dce1c4f3c351fcfa1ab44",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "6bbc14bf9b668bcb6beff8c4da34e8adac6a8de659edaa257cbab243db39b60c",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "town",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:snow:large:02",
+    "sourceVersion": "82946f46be21107d405f788ce6905f81564e806b08c8002839c27459076e6811",
+    "contract": "7c38bcdd3aae4bfd0a2c938f26aac8b5eddffda8d66dce1c4f3c351fcfa1ab44",
+    "classification": "town",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "e357fc345c09d333fe97abccf11cfe9bec65f96c097001885f70e1d55ea5da21"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          46,
+          2,
+          45
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          56,
+          2,
+          80
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          46,
+          2,
+          45
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          56,
+          2,
+          80
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          46,
+          22,
+          45
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            46,
+            21,
+            45
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          56,
+          22,
+          80
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            56,
+            21,
+            80
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          22,
+          2,
+          28
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 732,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 732,
+          "reached": 52,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          82,
+          2,
+          21
+        ],
+        "points": 57,
+        "fw": {
+          "ok": true,
+          "frames": 804,
+          "reached": 57,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 815,
+          "reached": 57,
+          "reason": null
+        }
+      },
+      {
+        "id": "icegate-signal-interferometer-2",
+        "t": [
+          22,
+          2,
+          88
+        ],
+        "points": 112,
+        "fw": {
+          "ok": true,
+          "frames": 1587,
+          "reached": 112,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1588,
+          "reached": 112,
+          "reason": null
+        }
+      },
+      {
+        "id": "frostwave-crystal-oscillator-3",
+        "t": [
+          83,
+          2,
+          90
+        ],
+        "points": 127,
+        "fw": {
+          "ok": true,
+          "frames": 1796,
+          "reached": 127,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1808,
+          "reached": 127,
+          "reason": null
+        }
+      },
+      {
+        "id": "cold-aether-isotope-study-4",
+        "t": [
+          47,
+          2,
+          9
+        ],
+        "points": 10,
+        "fw": {
+          "ok": true,
+          "frames": 132,
+          "reached": 10,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 143,
+          "reached": 10,
+          "reason": null
+        }
+      },
+      {
+        "id": "harmonics-isolation-platform-5",
+        "t": [
+          50,
+          2,
+          55
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 823,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 834,
+          "reached": 59,
+          "reason": null
+        }
+      },
+      {
+        "id": "winter-night-radiometry-6",
+        "t": [
+          50,
+          2,
+          107
+        ],
+        "points": 111,
+        "fw": {
+          "ok": true,
+          "frames": 1557,
+          "reached": 111,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1568,
+          "reached": 111,
+          "reason": null
+        }
+      },
+      {
+        "id": "magnetic-glacier-logs-7",
+        "t": [
+          11,
+          2,
+          55
+        ],
+        "points": 90,
+        "fw": {
+          "ok": true,
+          "frames": 1270,
+          "reached": 90,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1268,
+          "reached": 90,
+          "reason": null
+        }
+      },
+      {
+        "id": "polar-chime-physics-8",
+        "t": [
+          99,
+          2,
+          58
+        ],
+        "points": 137,
+        "fw": {
+          "ok": true,
+          "frames": 1941,
+          "reached": 137,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1952,
+          "reached": 137,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:46,2,1",
+        "t": [
+          46,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:39,2,24",
+        "t": [
+          39,
+          2,
+          24
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 434,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 434,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:55,2,86",
+        "t": [
+          55,
+          2,
+          86
+        ],
+        "points": 95,
+        "fw": {
+          "ok": true,
+          "frames": 1335,
+          "reached": 95,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1347,
+          "reached": 95,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          47,
+          2,
+          45
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 640,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 651,
+          "reached": 46,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          57,
+          2,
+          80
+        ],
+        "points": 91,
+        "fw": {
+          "ok": true,
+          "frames": 1283,
+          "reached": 91,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1295,
+          "reached": 91,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "b847f8ec1b50f5f2570785f3b8e0b77ce5d89df7a860550a56ec59478fe44438",
+      "cold": "40849523d79b62c3f6fd9da4a9a9951a7cb36d5a5223613983602cd84d8be0d2",
+      "graph": "356a5d1981d4a8ca56f99af546205d94246d4717463949f9f178500199fcc4eb",
+      "route": "4df3f2bdc9283dc3a7186a94acca129598d524c3aa0a870fceea95810e60244f"
+    },
+    "sourceBankSha256": "f213ee0ebbedef043328d913b878bdbdca20ae75a3c4b04f0f4b84e088069cea",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "7ffab2c4c59621fbb571142dedfab8099ef4573d81ca92e2e26b6cb86cb3131f",
+    "newColdSha256": "b0f775414e0721d76104fcf8a39109d22bca6df6f45ed6bbf09e52c4e2fa5b9c",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          22,
+          2,
+          28
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 732,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 732,
+          "reached": 52,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          82,
+          2,
+          21
+        ],
+        "points": 57,
+        "fw": {
+          "ok": true,
+          "frames": 804,
+          "reached": 57,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 815,
+          "reached": 57,
+          "reason": null
+        }
+      },
+      {
+        "id": "icegate-signal-interferometer-2",
+        "t": [
+          22,
+          2,
+          88
+        ],
+        "points": 112,
+        "fw": {
+          "ok": true,
+          "frames": 1587,
+          "reached": 112,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1588,
+          "reached": 112,
+          "reason": null
+        }
+      },
+      {
+        "id": "frostwave-crystal-oscillator-3",
+        "t": [
+          83,
+          2,
+          90
+        ],
+        "points": 127,
+        "fw": {
+          "ok": true,
+          "frames": 1796,
+          "reached": 127,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1808,
+          "reached": 127,
+          "reason": null
+        }
+      },
+      {
+        "id": "cold-aether-isotope-study-4",
+        "t": [
+          47,
+          2,
+          9
+        ],
+        "points": 10,
+        "fw": {
+          "ok": true,
+          "frames": 132,
+          "reached": 10,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 143,
+          "reached": 10,
+          "reason": null
+        }
+      },
+      {
+        "id": "harmonics-isolation-platform-5",
+        "t": [
+          50,
+          2,
+          55
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 823,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 834,
+          "reached": 59,
+          "reason": null
+        }
+      },
+      {
+        "id": "winter-night-radiometry-6",
+        "t": [
+          50,
+          2,
+          107
+        ],
+        "points": 111,
+        "fw": {
+          "ok": true,
+          "frames": 1557,
+          "reached": 111,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1568,
+          "reached": 111,
+          "reason": null
+        }
+      },
+      {
+        "id": "magnetic-glacier-logs-7",
+        "t": [
+          11,
+          2,
+          55
+        ],
+        "points": 90,
+        "fw": {
+          "ok": true,
+          "frames": 1270,
+          "reached": 90,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1268,
+          "reached": 90,
+          "reason": null
+        }
+      },
+      {
+        "id": "polar-chime-physics-8",
+        "t": [
+          99,
+          2,
+          58
+        ],
+        "points": 137,
+        "fw": {
+          "ok": true,
+          "frames": 1941,
+          "reached": 137,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1952,
+          "reached": 137,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:46,2,1",
+        "t": [
+          46,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:39,2,24",
+        "t": [
+          39,
+          2,
+          24
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 434,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 434,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:55,2,86",
+        "t": [
+          55,
+          2,
+          86
+        ],
+        "points": 95,
+        "fw": {
+          "ok": true,
+          "frames": 1335,
+          "reached": 95,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1347,
+          "reached": 95,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          47,
+          2,
+          45
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 640,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 651,
+          "reached": 46,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          57,
+          2,
+          80
+        ],
+        "points": 91,
+        "fw": {
+          "ok": true,
+          "frames": 1283,
+          "reached": 91,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1295,
+          "reached": 91,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          22,
+          2,
+          28
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 732,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 732,
+          "reached": 52,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          82,
+          2,
+          21
+        ],
+        "points": 57,
+        "fw": {
+          "ok": true,
+          "frames": 804,
+          "reached": 57,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 815,
+          "reached": 57,
+          "reason": null
+        }
+      },
+      {
+        "id": "icegate-signal-interferometer-2",
+        "t": [
+          22,
+          2,
+          88
+        ],
+        "points": 112,
+        "fw": {
+          "ok": true,
+          "frames": 1587,
+          "reached": 112,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1588,
+          "reached": 112,
+          "reason": null
+        }
+      },
+      {
+        "id": "frostwave-crystal-oscillator-3",
+        "t": [
+          83,
+          2,
+          90
+        ],
+        "points": 127,
+        "fw": {
+          "ok": true,
+          "frames": 1796,
+          "reached": 127,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1808,
+          "reached": 127,
+          "reason": null
+        }
+      },
+      {
+        "id": "cold-aether-isotope-study-4",
+        "t": [
+          47,
+          2,
+          9
+        ],
+        "points": 10,
+        "fw": {
+          "ok": true,
+          "frames": 132,
+          "reached": 10,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 143,
+          "reached": 10,
+          "reason": null
+        }
+      },
+      {
+        "id": "harmonics-isolation-platform-5",
+        "t": [
+          50,
+          2,
+          55
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 823,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 834,
+          "reached": 59,
+          "reason": null
+        }
+      },
+      {
+        "id": "winter-night-radiometry-6",
+        "t": [
+          50,
+          2,
+          107
+        ],
+        "points": 111,
+        "fw": {
+          "ok": true,
+          "frames": 1557,
+          "reached": 111,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1568,
+          "reached": 111,
+          "reason": null
+        }
+      },
+      {
+        "id": "magnetic-glacier-logs-7",
+        "t": [
+          11,
+          2,
+          55
+        ],
+        "points": 90,
+        "fw": {
+          "ok": true,
+          "frames": 1270,
+          "reached": 90,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1268,
+          "reached": 90,
+          "reason": null
+        }
+      },
+      {
+        "id": "polar-chime-physics-8",
+        "t": [
+          99,
+          2,
+          58
+        ],
+        "points": 137,
+        "fw": {
+          "ok": true,
+          "frames": 1941,
+          "reached": 137,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1952,
+          "reached": 137,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:46,2,1",
+        "t": [
+          46,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:39,2,24",
+        "t": [
+          39,
+          2,
+          24
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 434,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 434,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:55,2,86",
+        "t": [
+          55,
+          2,
+          86
+        ],
+        "points": 95,
+        "fw": {
+          "ok": true,
+          "frames": 1335,
+          "reached": 95,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1347,
+          "reached": 95,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          47,
+          2,
+          45
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 640,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 651,
+          "reached": 46,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          57,
+          2,
+          80
+        ],
+        "points": 91,
+        "fw": {
+          "ok": true,
+          "frames": 1283,
+          "reached": 91,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1295,
+          "reached": 91,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 32160,
+    "actualSeconds": {
+      "warm": 3.7029706,
+      "cold": 3.6983902,
+      "total": 7.4013608
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}

@@ -1,0 +1,1259 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "b41f57dd826e0302c39a4edb72a4a65afdc84cdc",
+  "revision": 1815,
+  "id": "r4:magical-research-institute:enchanted-forest:large:03",
+  "version": "cfe33617283451710d5989e76770a5b21a9ad1ba1fcfdc0a0855d151185e531a",
+  "contract": "916c08a06cacfe45d13a60a102cc2e2a5bf63f33b5f79d2a3e9879cd1c661aac",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "45ca8cbcce1faec2ab74ae0b910688165cc6c5c237ac1e4d8d9e3dbf8ed303da",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "town",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:enchanted-forest:large:03",
+    "sourceVersion": "cfe33617283451710d5989e76770a5b21a9ad1ba1fcfdc0a0855d151185e531a",
+    "contract": "916c08a06cacfe45d13a60a102cc2e2a5bf63f33b5f79d2a3e9879cd1c661aac",
+    "classification": "town",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "e357fc345c09d333fe97abccf11cfe9bec65f96c097001885f70e1d55ea5da21"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          15,
+          2,
+          29
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          65,
+          2,
+          55
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          15,
+          2,
+          29
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          65,
+          2,
+          55
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          15,
+          22,
+          29
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            15,
+            21,
+            29
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          65,
+          22,
+          55
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            65,
+            21,
+            55
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          31,
+          2,
+          20
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 567,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 567,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          68,
+          2,
+          61
+        ],
+        "points": 78,
+        "fw": {
+          "ok": true,
+          "frames": 1104,
+          "reached": 78,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1113,
+          "reached": 78,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          51,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "moonlight-lab-3",
+        "t": [
+          64,
+          2,
+          20
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 464,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 475,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "id": "botanical-research-4",
+        "t": [
+          20,
+          2,
+          35
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 938,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 938,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "id": "specimen-vault-5",
+        "t": [
+          83,
+          2,
+          35
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 943,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 954,
+          "reached": 67,
+          "reason": null
+        }
+      },
+      {
+        "id": "field-mapping-6",
+        "t": [
+          38,
+          2,
+          40
+        ],
+        "points": 53,
+        "fw": {
+          "ok": true,
+          "frames": 751,
+          "reached": 53,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 750,
+          "reached": 53,
+          "reason": null
+        }
+      },
+      {
+        "id": "rune-analysis-7",
+        "t": [
+          67,
+          2,
+          40
+        ],
+        "points": 56,
+        "fw": {
+          "ok": true,
+          "frames": 788,
+          "reached": 56,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 798,
+          "reached": 56,
+          "reason": null
+        }
+      },
+      {
+        "id": "spore-library-8",
+        "t": [
+          33,
+          2,
+          61
+        ],
+        "points": 79,
+        "fw": {
+          "ok": true,
+          "frames": 1117,
+          "reached": 79,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1117,
+          "reached": 79,
+          "reason": null
+        }
+      },
+      {
+        "id": "astral-survey-9",
+        "t": [
+          51,
+          2,
+          75
+        ],
+        "points": 75,
+        "fw": {
+          "ok": true,
+          "frames": 1047,
+          "reached": 75,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1047,
+          "reached": 75,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:51,2,1",
+        "t": [
+          51,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:51,2,30",
+        "t": [
+          51,
+          2,
+          30
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 411,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 411,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:51,2,50",
+        "t": [
+          51,
+          2,
+          50
+        ],
+        "points": 50,
+        "fw": {
+          "ok": true,
+          "frames": 694,
+          "reached": 50,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 694,
+          "reached": 50,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:30,2,20",
+        "t": [
+          30,
+          2,
+          20
+        ],
+        "points": 41,
+        "fw": {
+          "ok": true,
+          "frames": 583,
+          "reached": 41,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 583,
+          "reached": 41,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:73,2,61",
+        "t": [
+          73,
+          2,
+          61
+        ],
+        "points": 83,
+        "fw": {
+          "ok": true,
+          "frames": 1177,
+          "reached": 83,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1188,
+          "reached": 83,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          16,
+          2,
+          29
+        ],
+        "points": 64,
+        "fw": {
+          "ok": true,
+          "frames": 910,
+          "reached": 64,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 910,
+          "reached": 64,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          66,
+          2,
+          55
+        ],
+        "points": 72,
+        "fw": {
+          "ok": true,
+          "frames": 1018,
+          "reached": 72,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1029,
+          "reached": 72,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "ddb1a85283c97b4990bf9dfe994a670c8835862b882adb15ee8243c899a97b56",
+      "cold": "f2ec04864a7ebf128b42c37ac89d277ace911a654856a5e00d5055a90aa03bc2",
+      "graph": "464d5819de3cf3a383a63604a0d33b970d54f782d38dd873c78d462190d376de",
+      "route": "dedf43d36b33b3005b5216a0ec78a5db3e53e69d79ccd706e93d8682bc5aa9e0"
+    },
+    "sourceBankSha256": "3b2618513806e406b34d532f59912ae985635fa40afc35fef8f652e6c7968396",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "674a5cbfbbd2a99ec7281662369709becf1aec39ce8918a46a028c9a6f3d910f",
+    "newColdSha256": "9af2f1d76edc027865964502f60781c16100f5d493a58b829798dcf6a188ead2",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          31,
+          2,
+          20
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 567,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 567,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          68,
+          2,
+          61
+        ],
+        "points": 78,
+        "fw": {
+          "ok": true,
+          "frames": 1104,
+          "reached": 78,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1113,
+          "reached": 78,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          51,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "moonlight-lab-3",
+        "t": [
+          64,
+          2,
+          20
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 464,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 475,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "id": "botanical-research-4",
+        "t": [
+          20,
+          2,
+          35
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 938,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 938,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "id": "specimen-vault-5",
+        "t": [
+          83,
+          2,
+          35
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 943,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 954,
+          "reached": 67,
+          "reason": null
+        }
+      },
+      {
+        "id": "field-mapping-6",
+        "t": [
+          38,
+          2,
+          40
+        ],
+        "points": 53,
+        "fw": {
+          "ok": true,
+          "frames": 751,
+          "reached": 53,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 750,
+          "reached": 53,
+          "reason": null
+        }
+      },
+      {
+        "id": "rune-analysis-7",
+        "t": [
+          67,
+          2,
+          40
+        ],
+        "points": 56,
+        "fw": {
+          "ok": true,
+          "frames": 788,
+          "reached": 56,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 798,
+          "reached": 56,
+          "reason": null
+        }
+      },
+      {
+        "id": "spore-library-8",
+        "t": [
+          33,
+          2,
+          61
+        ],
+        "points": 79,
+        "fw": {
+          "ok": true,
+          "frames": 1117,
+          "reached": 79,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1117,
+          "reached": 79,
+          "reason": null
+        }
+      },
+      {
+        "id": "astral-survey-9",
+        "t": [
+          51,
+          2,
+          75
+        ],
+        "points": 75,
+        "fw": {
+          "ok": true,
+          "frames": 1047,
+          "reached": 75,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1047,
+          "reached": 75,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:51,2,1",
+        "t": [
+          51,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:51,2,30",
+        "t": [
+          51,
+          2,
+          30
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 411,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 411,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:51,2,50",
+        "t": [
+          51,
+          2,
+          50
+        ],
+        "points": 50,
+        "fw": {
+          "ok": true,
+          "frames": 694,
+          "reached": 50,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 694,
+          "reached": 50,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:30,2,20",
+        "t": [
+          30,
+          2,
+          20
+        ],
+        "points": 41,
+        "fw": {
+          "ok": true,
+          "frames": 583,
+          "reached": 41,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 583,
+          "reached": 41,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:73,2,61",
+        "t": [
+          73,
+          2,
+          61
+        ],
+        "points": 83,
+        "fw": {
+          "ok": true,
+          "frames": 1177,
+          "reached": 83,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1188,
+          "reached": 83,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          16,
+          2,
+          29
+        ],
+        "points": 64,
+        "fw": {
+          "ok": true,
+          "frames": 910,
+          "reached": 64,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 910,
+          "reached": 64,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          66,
+          2,
+          55
+        ],
+        "points": 72,
+        "fw": {
+          "ok": true,
+          "frames": 1018,
+          "reached": 72,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1029,
+          "reached": 72,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          31,
+          2,
+          20
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 567,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 567,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          68,
+          2,
+          61
+        ],
+        "points": 78,
+        "fw": {
+          "ok": true,
+          "frames": 1104,
+          "reached": 78,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1113,
+          "reached": 78,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          51,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "moonlight-lab-3",
+        "t": [
+          64,
+          2,
+          20
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 464,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 475,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "id": "botanical-research-4",
+        "t": [
+          20,
+          2,
+          35
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 938,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 938,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "id": "specimen-vault-5",
+        "t": [
+          83,
+          2,
+          35
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 943,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 954,
+          "reached": 67,
+          "reason": null
+        }
+      },
+      {
+        "id": "field-mapping-6",
+        "t": [
+          38,
+          2,
+          40
+        ],
+        "points": 53,
+        "fw": {
+          "ok": true,
+          "frames": 751,
+          "reached": 53,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 750,
+          "reached": 53,
+          "reason": null
+        }
+      },
+      {
+        "id": "rune-analysis-7",
+        "t": [
+          67,
+          2,
+          40
+        ],
+        "points": 56,
+        "fw": {
+          "ok": true,
+          "frames": 788,
+          "reached": 56,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 798,
+          "reached": 56,
+          "reason": null
+        }
+      },
+      {
+        "id": "spore-library-8",
+        "t": [
+          33,
+          2,
+          61
+        ],
+        "points": 79,
+        "fw": {
+          "ok": true,
+          "frames": 1117,
+          "reached": 79,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1117,
+          "reached": 79,
+          "reason": null
+        }
+      },
+      {
+        "id": "astral-survey-9",
+        "t": [
+          51,
+          2,
+          75
+        ],
+        "points": 75,
+        "fw": {
+          "ok": true,
+          "frames": 1047,
+          "reached": 75,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1047,
+          "reached": 75,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:51,2,1",
+        "t": [
+          51,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:51,2,30",
+        "t": [
+          51,
+          2,
+          30
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 411,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 411,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:51,2,50",
+        "t": [
+          51,
+          2,
+          50
+        ],
+        "points": 50,
+        "fw": {
+          "ok": true,
+          "frames": 694,
+          "reached": 50,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 694,
+          "reached": 50,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:30,2,20",
+        "t": [
+          30,
+          2,
+          20
+        ],
+        "points": 41,
+        "fw": {
+          "ok": true,
+          "frames": 583,
+          "reached": 41,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 583,
+          "reached": 41,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:73,2,61",
+        "t": [
+          73,
+          2,
+          61
+        ],
+        "points": 83,
+        "fw": {
+          "ok": true,
+          "frames": 1177,
+          "reached": 83,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1188,
+          "reached": 83,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          16,
+          2,
+          29
+        ],
+        "points": 64,
+        "fw": {
+          "ok": true,
+          "frames": 910,
+          "reached": 64,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 910,
+          "reached": 64,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          66,
+          2,
+          55
+        ],
+        "points": 72,
+        "fw": {
+          "ok": true,
+          "frames": 1018,
+          "reached": 72,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1029,
+          "reached": 72,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 28128,
+    "actualSeconds": {
+      "warm": 3.4482341,
+      "cold": 3.6361852,
+      "total": 7.0844193
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}

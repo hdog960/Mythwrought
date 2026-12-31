@@ -1,0 +1,1070 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "b41f57dd826e0302c39a4edb72a4a65afdc84cdc",
+  "revision": 1815,
+  "id": "r4:magical-research-institute:mountain:large:02",
+  "version": "99289944ba44d2c58b7848d57f902b476ef572838e8e6aec2f0d8c1f6df5d045",
+  "contract": "5fb32cab72b57a26b4b85a95e8b6ece226f583ef926f74f8637a3b0cc4208348",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "cad1167532227a72331edb790e39ed110190c82eed4532665a976a51f5ddcf64",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "town",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:mountain:large:02",
+    "sourceVersion": "99289944ba44d2c58b7848d57f902b476ef572838e8e6aec2f0d8c1f6df5d045",
+    "contract": "5fb32cab72b57a26b4b85a95e8b6ece226f583ef926f74f8637a3b0cc4208348",
+    "classification": "town",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "e357fc345c09d333fe97abccf11cfe9bec65f96c097001885f70e1d55ea5da21"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          42,
+          2,
+          42
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          70,
+          2,
+          74
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          42,
+          2,
+          42
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          70,
+          2,
+          74
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          42,
+          22,
+          42
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            42,
+            21,
+            42
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          70,
+          22,
+          74
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            70,
+            21,
+            74
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          23,
+          2,
+          24
+        ],
+        "points": 58,
+        "fw": {
+          "ok": true,
+          "frames": 815,
+          "reached": 58,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 815,
+          "reached": 58,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          94,
+          2,
+          24
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 859,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 870,
+          "reached": 61,
+          "reason": null
+        }
+      },
+      {
+        "id": "storm-wave-analysis-2",
+        "t": [
+          23,
+          2,
+          84
+        ],
+        "points": 118,
+        "fw": {
+          "ok": true,
+          "frames": 1672,
+          "reached": 118,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1671,
+          "reached": 118,
+          "reason": null
+        }
+      },
+      {
+        "id": "lightning-flux-generator-3",
+        "t": [
+          91,
+          2,
+          84
+        ],
+        "points": 118,
+        "fw": {
+          "ok": true,
+          "frames": 1671,
+          "reached": 118,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1682,
+          "reached": 118,
+          "reason": null
+        }
+      },
+      {
+        "id": "high-ridge-survey-4",
+        "t": [
+          57,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "aether-pulse-observatory-5",
+        "t": [
+          56,
+          2,
+          52
+        ],
+        "points": 53,
+        "fw": {
+          "ok": true,
+          "frames": 742,
+          "reached": 53,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 743,
+          "reached": 53,
+          "reason": null
+        }
+      },
+      {
+        "id": "crystal-grid-library-6",
+        "t": [
+          55,
+          2,
+          99
+        ],
+        "points": 101,
+        "fw": {
+          "ok": true,
+          "frames": 1419,
+          "reached": 101,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1419,
+          "reached": 101,
+          "reason": null
+        }
+      },
+      {
+        "id": "cliffside-cable-calibration-7",
+        "t": [
+          14,
+          2,
+          52
+        ],
+        "points": 95,
+        "fw": {
+          "ok": true,
+          "frames": 1339,
+          "reached": 95,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1339,
+          "reached": 95,
+          "reason": null
+        }
+      },
+      {
+        "id": "arc-resonance-safety-station-8",
+        "t": [
+          108,
+          2,
+          54
+        ],
+        "points": 129,
+        "fw": {
+          "ok": true,
+          "frames": 1826,
+          "reached": 129,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1837,
+          "reached": 129,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:57,2,1",
+        "t": [
+          57,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:48,2,24",
+        "t": [
+          48,
+          2,
+          24
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 462,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 462,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:63,2,82",
+        "t": [
+          63,
+          2,
+          82
+        ],
+        "points": 88,
+        "fw": {
+          "ok": true,
+          "frames": 1236,
+          "reached": 88,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1246,
+          "reached": 88,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          43,
+          2,
+          42
+        ],
+        "points": 56,
+        "fw": {
+          "ok": true,
+          "frames": 789,
+          "reached": 56,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 789,
+          "reached": 56,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          71,
+          2,
+          74
+        ],
+        "points": 88,
+        "fw": {
+          "ok": true,
+          "frames": 1240,
+          "reached": 88,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1251,
+          "reached": 88,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "4cf41532c1f988bec3454c8c6f620066ce8a664f96b36abbf991366a9f91baea",
+      "cold": "22454acd563fd60820222a9f4905493eb5a2115ba94879b35117490340193d05",
+      "graph": "cf5e4fb45fa548f0aa462bd017ed8260cb46efc96e2f66a856d24eea15fa53cc",
+      "route": "454995c3b718b0e1ce75838c7d787946006c7170ed916f18e2c4e74885ea49eb"
+    },
+    "sourceBankSha256": "109909b69b40131a96edb51e97f9a346e5bd905a754e4c20f456b351b7ddeed1",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "8e94c59ea1cfd14d651532f5f009796c44d9f5b471733a5d1793afb9e19fcfcb",
+    "newColdSha256": "ba94a737147e259bc1c3cc1f0d151750d3350c80c97b874888d9c3d339933ee6",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          23,
+          2,
+          24
+        ],
+        "points": 58,
+        "fw": {
+          "ok": true,
+          "frames": 815,
+          "reached": 58,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 815,
+          "reached": 58,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          94,
+          2,
+          24
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 859,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 870,
+          "reached": 61,
+          "reason": null
+        }
+      },
+      {
+        "id": "storm-wave-analysis-2",
+        "t": [
+          23,
+          2,
+          84
+        ],
+        "points": 118,
+        "fw": {
+          "ok": true,
+          "frames": 1672,
+          "reached": 118,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1671,
+          "reached": 118,
+          "reason": null
+        }
+      },
+      {
+        "id": "lightning-flux-generator-3",
+        "t": [
+          91,
+          2,
+          84
+        ],
+        "points": 118,
+        "fw": {
+          "ok": true,
+          "frames": 1671,
+          "reached": 118,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1682,
+          "reached": 118,
+          "reason": null
+        }
+      },
+      {
+        "id": "high-ridge-survey-4",
+        "t": [
+          57,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "aether-pulse-observatory-5",
+        "t": [
+          56,
+          2,
+          52
+        ],
+        "points": 53,
+        "fw": {
+          "ok": true,
+          "frames": 742,
+          "reached": 53,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 743,
+          "reached": 53,
+          "reason": null
+        }
+      },
+      {
+        "id": "crystal-grid-library-6",
+        "t": [
+          55,
+          2,
+          99
+        ],
+        "points": 101,
+        "fw": {
+          "ok": true,
+          "frames": 1419,
+          "reached": 101,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1419,
+          "reached": 101,
+          "reason": null
+        }
+      },
+      {
+        "id": "cliffside-cable-calibration-7",
+        "t": [
+          14,
+          2,
+          52
+        ],
+        "points": 95,
+        "fw": {
+          "ok": true,
+          "frames": 1339,
+          "reached": 95,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1339,
+          "reached": 95,
+          "reason": null
+        }
+      },
+      {
+        "id": "arc-resonance-safety-station-8",
+        "t": [
+          108,
+          2,
+          54
+        ],
+        "points": 129,
+        "fw": {
+          "ok": true,
+          "frames": 1826,
+          "reached": 129,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1837,
+          "reached": 129,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:57,2,1",
+        "t": [
+          57,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:48,2,24",
+        "t": [
+          48,
+          2,
+          24
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 462,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 462,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:63,2,82",
+        "t": [
+          63,
+          2,
+          82
+        ],
+        "points": 88,
+        "fw": {
+          "ok": true,
+          "frames": 1236,
+          "reached": 88,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1246,
+          "reached": 88,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          43,
+          2,
+          42
+        ],
+        "points": 56,
+        "fw": {
+          "ok": true,
+          "frames": 789,
+          "reached": 56,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 789,
+          "reached": 56,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          71,
+          2,
+          74
+        ],
+        "points": 88,
+        "fw": {
+          "ok": true,
+          "frames": 1240,
+          "reached": 88,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1251,
+          "reached": 88,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          23,
+          2,
+          24
+        ],
+        "points": 58,
+        "fw": {
+          "ok": true,
+          "frames": 815,
+          "reached": 58,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 815,
+          "reached": 58,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          94,
+          2,
+          24
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 859,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 870,
+          "reached": 61,
+          "reason": null
+        }
+      },
+      {
+        "id": "storm-wave-analysis-2",
+        "t": [
+          23,
+          2,
+          84
+        ],
+        "points": 118,
+        "fw": {
+          "ok": true,
+          "frames": 1672,
+          "reached": 118,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1671,
+          "reached": 118,
+          "reason": null
+        }
+      },
+      {
+        "id": "lightning-flux-generator-3",
+        "t": [
+          91,
+          2,
+          84
+        ],
+        "points": 118,
+        "fw": {
+          "ok": true,
+          "frames": 1671,
+          "reached": 118,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1682,
+          "reached": 118,
+          "reason": null
+        }
+      },
+      {
+        "id": "high-ridge-survey-4",
+        "t": [
+          57,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "aether-pulse-observatory-5",
+        "t": [
+          56,
+          2,
+          52
+        ],
+        "points": 53,
+        "fw": {
+          "ok": true,
+          "frames": 742,
+          "reached": 53,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 743,
+          "reached": 53,
+          "reason": null
+        }
+      },
+      {
+        "id": "crystal-grid-library-6",
+        "t": [
+          55,
+          2,
+          99
+        ],
+        "points": 101,
+        "fw": {
+          "ok": true,
+          "frames": 1419,
+          "reached": 101,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1419,
+          "reached": 101,
+          "reason": null
+        }
+      },
+      {
+        "id": "cliffside-cable-calibration-7",
+        "t": [
+          14,
+          2,
+          52
+        ],
+        "points": 95,
+        "fw": {
+          "ok": true,
+          "frames": 1339,
+          "reached": 95,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1339,
+          "reached": 95,
+          "reason": null
+        }
+      },
+      {
+        "id": "arc-resonance-safety-station-8",
+        "t": [
+          108,
+          2,
+          54
+        ],
+        "points": 129,
+        "fw": {
+          "ok": true,
+          "frames": 1826,
+          "reached": 129,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1837,
+          "reached": 129,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:57,2,1",
+        "t": [
+          57,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:48,2,24",
+        "t": [
+          48,
+          2,
+          24
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 462,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 462,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:63,2,82",
+        "t": [
+          63,
+          2,
+          82
+        ],
+        "points": 88,
+        "fw": {
+          "ok": true,
+          "frames": 1236,
+          "reached": 88,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1246,
+          "reached": 88,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          43,
+          2,
+          42
+        ],
+        "points": 56,
+        "fw": {
+          "ok": true,
+          "frames": 789,
+          "reached": 56,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 789,
+          "reached": 56,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          71,
+          2,
+          74
+        ],
+        "points": 88,
+        "fw": {
+          "ok": true,
+          "frames": 1240,
+          "reached": 88,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1251,
+          "reached": 88,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 31808,
+    "actualSeconds": {
+      "warm": 4.2880102,
+      "cold": 4.3942201,
+      "total": 8.6822303
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}

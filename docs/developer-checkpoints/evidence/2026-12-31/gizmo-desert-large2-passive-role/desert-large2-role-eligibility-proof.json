@@ -1,0 +1,1070 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "b41f57dd826e0302c39a4edb72a4a65afdc84cdc",
+  "revision": 1815,
+  "id": "r4:magical-research-institute:desert:large:02",
+  "version": "786e0251230e14667749e6c49026e2b4e05a1ec20aae1384720548c07bb0b0d5",
+  "contract": "9f7f97d7cc4e5cc698f6709cec1c2b0dcb7fd517290b464db63a84ae386dbc3a",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "49a0f00ff55c1d8132b3f3df6e9321b20a65963ed6d75df9789c78b6fee52f9a",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "town",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:desert:large:02",
+    "sourceVersion": "786e0251230e14667749e6c49026e2b4e05a1ec20aae1384720548c07bb0b0d5",
+    "contract": "9f7f97d7cc4e5cc698f6709cec1c2b0dcb7fd517290b464db63a84ae386dbc3a",
+    "classification": "town",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "e357fc345c09d333fe97abccf11cfe9bec65f96c097001885f70e1d55ea5da21"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          26,
+          2,
+          44
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          104,
+          2,
+          74
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          26,
+          2,
+          44
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          104,
+          2,
+          74
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          26,
+          22,
+          44
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            26,
+            21,
+            44
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          104,
+          22,
+          74
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            104,
+            21,
+            74
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          23,
+          2,
+          20
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 650,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 650,
+          "reached": 46,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          92,
+          2,
+          33
+        ],
+        "points": 76,
+        "fw": {
+          "ok": true,
+          "frames": 1071,
+          "reached": 76,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1084,
+          "reached": 76,
+          "reason": null
+        }
+      },
+      {
+        "id": "heat-pulse-acoustics-2",
+        "t": [
+          23,
+          2,
+          81
+        ],
+        "points": 107,
+        "fw": {
+          "ok": true,
+          "frames": 1512,
+          "reached": 107,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1511,
+          "reached": 107,
+          "reason": null
+        }
+      },
+      {
+        "id": "desert-mana-distillation-3",
+        "t": [
+          88,
+          2,
+          84
+        ],
+        "points": 123,
+        "fw": {
+          "ok": true,
+          "frames": 1743,
+          "reached": 123,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1756,
+          "reached": 123,
+          "reason": null
+        }
+      },
+      {
+        "id": "sunscar-resonance-mainframe-4",
+        "t": [
+          49,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "glass-crucible-array-5",
+        "t": [
+          50,
+          2,
+          55
+        ],
+        "points": 56,
+        "fw": {
+          "ok": true,
+          "frames": 782,
+          "reached": 56,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 792,
+          "reached": 56,
+          "reason": null
+        }
+      },
+      {
+        "id": "ancient-geomantic-log-6",
+        "t": [
+          52,
+          2,
+          97
+        ],
+        "points": 100,
+        "fw": {
+          "ok": true,
+          "frames": 1402,
+          "reached": 100,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1413,
+          "reached": 100,
+          "reason": null
+        }
+      },
+      {
+        "id": "storm-sand-catalysis-7",
+        "t": [
+          10,
+          2,
+          47
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1223,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1222,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "sunshield-cooling-station-8",
+        "t": [
+          103,
+          2,
+          60
+        ],
+        "points": 114,
+        "fw": {
+          "ok": true,
+          "frames": 1620,
+          "reached": 114,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1632,
+          "reached": 114,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:49,2,1",
+        "t": [
+          49,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:43,2,22",
+        "t": [
+          43,
+          2,
+          22
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:57,2,75",
+        "t": [
+          57,
+          2,
+          75
+        ],
+        "points": 83,
+        "fw": {
+          "ok": true,
+          "frames": 1166,
+          "reached": 83,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1175,
+          "reached": 83,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          27,
+          2,
+          44
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 933,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 933,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          105,
+          2,
+          74
+        ],
+        "points": 130,
+        "fw": {
+          "ok": true,
+          "frames": 1834,
+          "reached": 130,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1843,
+          "reached": 130,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "bd2c1e69f1dfbdbf700a31c304446a4bd0df460f307e3422e77d284dac45d1ce",
+      "cold": "59233eacac18316451b8f65cbf8be18820aa66c2cf03624d2d906038f661ca45",
+      "graph": "f7f59437d493bd2ac111e747e708cf3822511925200ab08929e25368037ac403",
+      "route": "c850bfdcdac12e551699835a27e3be63cbc350c22be0c5a0728ef789498d6a89"
+    },
+    "sourceBankSha256": "e8a1c94a481a6570f8bfc268a3403792d2f44533880c9ffeb873f0e457cf3066",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "ae722c5a798855b0dff632c564502e936fe7947a00abbe3d3fd43b5cc126c189",
+    "newColdSha256": "cc66ad08e829c06f145fc16adb04f626fd5073a38aaa2f8aee9a8ac2e3395b1a",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          23,
+          2,
+          20
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 650,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 650,
+          "reached": 46,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          92,
+          2,
+          33
+        ],
+        "points": 76,
+        "fw": {
+          "ok": true,
+          "frames": 1071,
+          "reached": 76,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1084,
+          "reached": 76,
+          "reason": null
+        }
+      },
+      {
+        "id": "heat-pulse-acoustics-2",
+        "t": [
+          23,
+          2,
+          81
+        ],
+        "points": 107,
+        "fw": {
+          "ok": true,
+          "frames": 1512,
+          "reached": 107,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1511,
+          "reached": 107,
+          "reason": null
+        }
+      },
+      {
+        "id": "desert-mana-distillation-3",
+        "t": [
+          88,
+          2,
+          84
+        ],
+        "points": 123,
+        "fw": {
+          "ok": true,
+          "frames": 1743,
+          "reached": 123,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1756,
+          "reached": 123,
+          "reason": null
+        }
+      },
+      {
+        "id": "sunscar-resonance-mainframe-4",
+        "t": [
+          49,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "glass-crucible-array-5",
+        "t": [
+          50,
+          2,
+          55
+        ],
+        "points": 56,
+        "fw": {
+          "ok": true,
+          "frames": 782,
+          "reached": 56,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 792,
+          "reached": 56,
+          "reason": null
+        }
+      },
+      {
+        "id": "ancient-geomantic-log-6",
+        "t": [
+          52,
+          2,
+          97
+        ],
+        "points": 100,
+        "fw": {
+          "ok": true,
+          "frames": 1402,
+          "reached": 100,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1413,
+          "reached": 100,
+          "reason": null
+        }
+      },
+      {
+        "id": "storm-sand-catalysis-7",
+        "t": [
+          10,
+          2,
+          47
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1223,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1222,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "sunshield-cooling-station-8",
+        "t": [
+          103,
+          2,
+          60
+        ],
+        "points": 114,
+        "fw": {
+          "ok": true,
+          "frames": 1620,
+          "reached": 114,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1632,
+          "reached": 114,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:49,2,1",
+        "t": [
+          49,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:43,2,22",
+        "t": [
+          43,
+          2,
+          22
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:57,2,75",
+        "t": [
+          57,
+          2,
+          75
+        ],
+        "points": 83,
+        "fw": {
+          "ok": true,
+          "frames": 1166,
+          "reached": 83,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1175,
+          "reached": 83,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          27,
+          2,
+          44
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 933,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 933,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          105,
+          2,
+          74
+        ],
+        "points": 130,
+        "fw": {
+          "ok": true,
+          "frames": 1834,
+          "reached": 130,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1843,
+          "reached": 130,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          23,
+          2,
+          20
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 650,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 650,
+          "reached": 46,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          92,
+          2,
+          33
+        ],
+        "points": 76,
+        "fw": {
+          "ok": true,
+          "frames": 1071,
+          "reached": 76,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1084,
+          "reached": 76,
+          "reason": null
+        }
+      },
+      {
+        "id": "heat-pulse-acoustics-2",
+        "t": [
+          23,
+          2,
+          81
+        ],
+        "points": 107,
+        "fw": {
+          "ok": true,
+          "frames": 1512,
+          "reached": 107,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1511,
+          "reached": 107,
+          "reason": null
+        }
+      },
+      {
+        "id": "desert-mana-distillation-3",
+        "t": [
+          88,
+          2,
+          84
+        ],
+        "points": 123,
+        "fw": {
+          "ok": true,
+          "frames": 1743,
+          "reached": 123,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1756,
+          "reached": 123,
+          "reason": null
+        }
+      },
+      {
+        "id": "sunscar-resonance-mainframe-4",
+        "t": [
+          49,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "glass-crucible-array-5",
+        "t": [
+          50,
+          2,
+          55
+        ],
+        "points": 56,
+        "fw": {
+          "ok": true,
+          "frames": 782,
+          "reached": 56,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 792,
+          "reached": 56,
+          "reason": null
+        }
+      },
+      {
+        "id": "ancient-geomantic-log-6",
+        "t": [
+          52,
+          2,
+          97
+        ],
+        "points": 100,
+        "fw": {
+          "ok": true,
+          "frames": 1402,
+          "reached": 100,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1413,
+          "reached": 100,
+          "reason": null
+        }
+      },
+      {
+        "id": "storm-sand-catalysis-7",
+        "t": [
+          10,
+          2,
+          47
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1223,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1222,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "sunshield-cooling-station-8",
+        "t": [
+          103,
+          2,
+          60
+        ],
+        "points": 114,
+        "fw": {
+          "ok": true,
+          "frames": 1620,
+          "reached": 114,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1632,
+          "reached": 114,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:49,2,1",
+        "t": [
+          49,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:43,2,22",
+        "t": [
+          43,
+          2,
+          22
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:57,2,75",
+        "t": [
+          57,
+          2,
+          75
+        ],
+        "points": 83,
+        "fw": {
+          "ok": true,
+          "frames": 1166,
+          "reached": 83,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1175,
+          "reached": 83,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          27,
+          2,
+          44
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 933,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 933,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          105,
+          2,
+          74
+        ],
+        "points": 130,
+        "fw": {
+          "ok": true,
+          "frames": 1834,
+          "reached": 130,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1843,
+          "reached": 130,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 32352,
+    "actualSeconds": {
+      "warm": 4.4830508,
+      "cold": 4.3883549,
+      "total": 8.8714057
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}

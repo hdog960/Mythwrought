@@ -1,0 +1,1007 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "b41f57dd826e0302c39a4edb72a4a65afdc84cdc",
+  "revision": 1815,
+  "id": "r4:magical-research-institute:snow:large:01",
+  "version": "cc317984b1a958289fa518608203bfbe737f0f6cee778d135646b697e037be8f",
+  "contract": "c500b4a8259e6c4df8ede881aff6fe52c58dc200d7f8bbd152b51cc2c15357dd",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "01e9d6dcf467754c69248d88c563efc652e113acaabae722b561762255c9a8e8",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "town",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:snow:large:01",
+    "sourceVersion": "cc317984b1a958289fa518608203bfbe737f0f6cee778d135646b697e037be8f",
+    "contract": "c500b4a8259e6c4df8ede881aff6fe52c58dc200d7f8bbd152b51cc2c15357dd",
+    "classification": "town",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "e357fc345c09d333fe97abccf11cfe9bec65f96c097001885f70e1d55ea5da21"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          68,
+          2,
+          37
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          41,
+          2,
+          62
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          68,
+          2,
+          37
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          41,
+          2,
+          62
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          68,
+          22,
+          37
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            68,
+            21,
+            37
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          41,
+          22,
+          62
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            41,
+            21,
+            62
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          21,
+          2,
+          20
+        ],
+        "points": 47,
+        "fw": {
+          "ok": true,
+          "frames": 661,
+          "reached": 47,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 661,
+          "reached": 47,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          77,
+          2,
+          21
+        ],
+        "points": 50,
+        "fw": {
+          "ok": true,
+          "frames": 704,
+          "reached": 50,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 713,
+          "reached": 50,
+          "reason": null
+        }
+      },
+      {
+        "id": "polar-harmonics-array-2",
+        "t": [
+          20,
+          2,
+          67
+        ],
+        "points": 95,
+        "fw": {
+          "ok": true,
+          "frames": 1349,
+          "reached": 95,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1348,
+          "reached": 95,
+          "reason": null
+        }
+      },
+      {
+        "id": "northern-phase-vault-3",
+        "t": [
+          75,
+          2,
+          67
+        ],
+        "points": 94,
+        "fw": {
+          "ok": true,
+          "frames": 1326,
+          "reached": 94,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1333,
+          "reached": 94,
+          "reason": null
+        }
+      },
+      {
+        "id": "entrance-antifrost-lock-4",
+        "t": [
+          48,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "prismatic-spectrograph-5",
+        "t": [
+          48,
+          2,
+          43
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 595,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 595,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "id": "magnetite-refraction-gallery-6",
+        "t": [
+          47,
+          2,
+          83
+        ],
+        "points": 84,
+        "fw": {
+          "ok": true,
+          "frames": 1180,
+          "reached": 84,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1178,
+          "reached": 84,
+          "reason": null
+        }
+      },
+      {
+        "id": "aurora-condensation-bay-7",
+        "t": [
+          14,
+          2,
+          41
+        ],
+        "points": 75,
+        "fw": {
+          "ok": true,
+          "frames": 1067,
+          "reached": 75,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1067,
+          "reached": 75,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:48,2,1",
+        "t": [
+          48,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:43,2,20",
+        "t": [
+          43,
+          2,
+          20
+        ],
+        "points": 25,
+        "fw": {
+          "ok": true,
+          "frames": 350,
+          "reached": 25,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 350,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:54,2,66",
+        "t": [
+          54,
+          2,
+          66
+        ],
+        "points": 72,
+        "fw": {
+          "ok": true,
+          "frames": 1010,
+          "reached": 72,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1019,
+          "reached": 72,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          69,
+          2,
+          37
+        ],
+        "points": 58,
+        "fw": {
+          "ok": true,
+          "frames": 817,
+          "reached": 58,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 826,
+          "reached": 58,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          42,
+          2,
+          62
+        ],
+        "points": 68,
+        "fw": {
+          "ok": true,
+          "frames": 958,
+          "reached": 68,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 966,
+          "reached": 68,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "6e680febf50593db7ee2ae85f9d9b7948df6789e5262b310d58ceaae2303799e",
+      "cold": "15b3ba646da000a829905291de8f3ac4b9dd3c782a04ff57c1d79d9c347092cd",
+      "graph": "66a7250db202f8e4a5e8a5c40802e855b47549e9fc82b0041d23267a3313c64d",
+      "route": "61bfdf68f38d03648a375d72e5500f6a99e0033f8a1131bbe4c4fda0bc661c6d"
+    },
+    "sourceBankSha256": "b6a0103a8318af122767f3f5aa1febf9aa352585f87360afc427d8485f45009e",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "08b335deab21e2a99649fe7199a8035b7aa9e58ee6873e62e088946f7bc25988",
+    "newColdSha256": "63ab38bddaf13640187adcf9790f5949c5246f6b18654057cab73e9674d698e9",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          21,
+          2,
+          20
+        ],
+        "points": 47,
+        "fw": {
+          "ok": true,
+          "frames": 661,
+          "reached": 47,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 661,
+          "reached": 47,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          77,
+          2,
+          21
+        ],
+        "points": 50,
+        "fw": {
+          "ok": true,
+          "frames": 704,
+          "reached": 50,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 713,
+          "reached": 50,
+          "reason": null
+        }
+      },
+      {
+        "id": "polar-harmonics-array-2",
+        "t": [
+          20,
+          2,
+          67
+        ],
+        "points": 95,
+        "fw": {
+          "ok": true,
+          "frames": 1349,
+          "reached": 95,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1348,
+          "reached": 95,
+          "reason": null
+        }
+      },
+      {
+        "id": "northern-phase-vault-3",
+        "t": [
+          75,
+          2,
+          67
+        ],
+        "points": 94,
+        "fw": {
+          "ok": true,
+          "frames": 1326,
+          "reached": 94,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1333,
+          "reached": 94,
+          "reason": null
+        }
+      },
+      {
+        "id": "entrance-antifrost-lock-4",
+        "t": [
+          48,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "prismatic-spectrograph-5",
+        "t": [
+          48,
+          2,
+          43
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 595,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 595,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "id": "magnetite-refraction-gallery-6",
+        "t": [
+          47,
+          2,
+          83
+        ],
+        "points": 84,
+        "fw": {
+          "ok": true,
+          "frames": 1180,
+          "reached": 84,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1178,
+          "reached": 84,
+          "reason": null
+        }
+      },
+      {
+        "id": "aurora-condensation-bay-7",
+        "t": [
+          14,
+          2,
+          41
+        ],
+        "points": 75,
+        "fw": {
+          "ok": true,
+          "frames": 1067,
+          "reached": 75,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1067,
+          "reached": 75,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:48,2,1",
+        "t": [
+          48,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:43,2,20",
+        "t": [
+          43,
+          2,
+          20
+        ],
+        "points": 25,
+        "fw": {
+          "ok": true,
+          "frames": 350,
+          "reached": 25,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 350,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:54,2,66",
+        "t": [
+          54,
+          2,
+          66
+        ],
+        "points": 72,
+        "fw": {
+          "ok": true,
+          "frames": 1010,
+          "reached": 72,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1019,
+          "reached": 72,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          69,
+          2,
+          37
+        ],
+        "points": 58,
+        "fw": {
+          "ok": true,
+          "frames": 817,
+          "reached": 58,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 826,
+          "reached": 58,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          42,
+          2,
+          62
+        ],
+        "points": 68,
+        "fw": {
+          "ok": true,
+          "frames": 958,
+          "reached": 68,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 966,
+          "reached": 68,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          21,
+          2,
+          20
+        ],
+        "points": 47,
+        "fw": {
+          "ok": true,
+          "frames": 661,
+          "reached": 47,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 661,
+          "reached": 47,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          77,
+          2,
+          21
+        ],
+        "points": 50,
+        "fw": {
+          "ok": true,
+          "frames": 704,
+          "reached": 50,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 713,
+          "reached": 50,
+          "reason": null
+        }
+      },
+      {
+        "id": "polar-harmonics-array-2",
+        "t": [
+          20,
+          2,
+          67
+        ],
+        "points": 95,
+        "fw": {
+          "ok": true,
+          "frames": 1349,
+          "reached": 95,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1348,
+          "reached": 95,
+          "reason": null
+        }
+      },
+      {
+        "id": "northern-phase-vault-3",
+        "t": [
+          75,
+          2,
+          67
+        ],
+        "points": 94,
+        "fw": {
+          "ok": true,
+          "frames": 1326,
+          "reached": 94,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1333,
+          "reached": 94,
+          "reason": null
+        }
+      },
+      {
+        "id": "entrance-antifrost-lock-4",
+        "t": [
+          48,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "prismatic-spectrograph-5",
+        "t": [
+          48,
+          2,
+          43
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 595,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 595,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "id": "magnetite-refraction-gallery-6",
+        "t": [
+          47,
+          2,
+          83
+        ],
+        "points": 84,
+        "fw": {
+          "ok": true,
+          "frames": 1180,
+          "reached": 84,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1178,
+          "reached": 84,
+          "reason": null
+        }
+      },
+      {
+        "id": "aurora-condensation-bay-7",
+        "t": [
+          14,
+          2,
+          41
+        ],
+        "points": 75,
+        "fw": {
+          "ok": true,
+          "frames": 1067,
+          "reached": 75,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1067,
+          "reached": 75,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:48,2,1",
+        "t": [
+          48,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:43,2,20",
+        "t": [
+          43,
+          2,
+          20
+        ],
+        "points": 25,
+        "fw": {
+          "ok": true,
+          "frames": 350,
+          "reached": 25,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 350,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:54,2,66",
+        "t": [
+          54,
+          2,
+          66
+        ],
+        "points": 72,
+        "fw": {
+          "ok": true,
+          "frames": 1010,
+          "reached": 72,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1019,
+          "reached": 72,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          69,
+          2,
+          37
+        ],
+        "points": 58,
+        "fw": {
+          "ok": true,
+          "frames": 817,
+          "reached": 58,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 826,
+          "reached": 58,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          42,
+          2,
+          62
+        ],
+        "points": 68,
+        "fw": {
+          "ok": true,
+          "frames": 958,
+          "reached": 68,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 966,
+          "reached": 68,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 22656,
+    "actualSeconds": {
+      "warm": 3.6890988,
+      "cold": 3.6099699,
+      "total": 7.299068699999999
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
