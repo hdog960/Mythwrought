@@ -1,0 +1,881 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "5ecd9054ef38ef9138e3d01215dff3296bced3a3",
+  "revision": 1806,
+  "id": "r4:magical-research-institute:enchanted-forest:medium:02",
+  "version": "ddeb9af4db4893617bc070a5f3dd758709817523cc3e40925ec149d0bdb4fe82",
+  "contract": "8d4dfa2708bb7c5e7bf6bcc10e72728d906d481c1c0cfa288d120998d592b0c3",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "ec5a4130a620a36f1dcf141751714e432d60b5195adbdd0eb6ad85e1cb393f60",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:enchanted-forest:medium:02",
+    "sourceVersion": "ddeb9af4db4893617bc070a5f3dd758709817523cc3e40925ec149d0bdb4fe82",
+    "contract": "8d4dfa2708bb7c5e7bf6bcc10e72728d906d481c1c0cfa288d120998d592b0c3",
+    "classification": "village",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "bec8d82b84698e833fe78cf93859666095e96ec4d64d93e8d89ea1e5254e13dd"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          42,
+          2,
+          30
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          29,
+          2,
+          47
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          42,
+          2,
+          30
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          29,
+          2,
+          47
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          42,
+          22,
+          30
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            42,
+            21,
+            30
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          29,
+          22,
+          47
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            29,
+            21,
+            47
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          18,
+          2,
+          20
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 528,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 526,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          54,
+          2,
+          20
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 549,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 560,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "fungal-biolumen-laboratory-2",
+        "t": [
+          18,
+          2,
+          55
+        ],
+        "points": 72,
+        "fw": {
+          "ok": true,
+          "frames": 1033,
+          "reached": 72,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1032,
+          "reached": 72,
+          "reason": null
+        }
+      },
+      {
+        "id": "moonstone-preservation-vault-3",
+        "t": [
+          55,
+          2,
+          55
+        ],
+        "points": 81,
+        "fw": {
+          "ok": true,
+          "frames": 1160,
+          "reached": 81,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1172,
+          "reached": 81,
+          "reason": null
+        }
+      },
+      {
+        "id": "amber-resin-gallery-4",
+        "t": [
+          35,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "forest-symbiosis-workroom-5",
+        "t": [
+          35,
+          2,
+          38
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 524,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 524,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "canopy-mapping-atelier-6",
+        "t": [
+          35,
+          2,
+          59
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:35,2,1",
+        "t": [
+          35,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:30,2,20",
+        "t": [
+          30,
+          2,
+          20
+        ],
+        "points": 25,
+        "fw": {
+          "ok": true,
+          "frames": 358,
+          "reached": 25,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 358,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          43,
+          2,
+          30
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 546,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          30,
+          2,
+          47
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 740,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 740,
+          "reached": 52,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "f2d3bb9b4f50365b1d6b6da98d7af4d3abe35a36cf2cf33cefd365710ef01d73",
+      "cold": "3c407175a2bbe72e42b6a6a5f1c0b9fe502699426c052b069997895d246f9187",
+      "graph": "dfbf75bd889f8f9743f48634ba180bbc057518a96cd89d1eddd968a8a6e6d9ba",
+      "route": "edd10003c42e070e849382f74889dcc4845595af3c3ee0cd0a2f9346a0809d81"
+    },
+    "sourceBankSha256": "15264bb95ae079589a0206111ac4617ec5964c4fa44a7007138f654aa293cdd4",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "a9f1cdcdade63cd89f5ff144ec4b6c96a7fcab5b8a64137b32a68dec097114fd",
+    "newColdSha256": "f73f659ea4b32893720b80e286e3a309c3f2f37e6108b5c93aa75a9a492d1dde",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          18,
+          2,
+          20
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 528,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 526,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          54,
+          2,
+          20
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 549,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 560,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "fungal-biolumen-laboratory-2",
+        "t": [
+          18,
+          2,
+          55
+        ],
+        "points": 72,
+        "fw": {
+          "ok": true,
+          "frames": 1033,
+          "reached": 72,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1032,
+          "reached": 72,
+          "reason": null
+        }
+      },
+      {
+        "id": "moonstone-preservation-vault-3",
+        "t": [
+          55,
+          2,
+          55
+        ],
+        "points": 81,
+        "fw": {
+          "ok": true,
+          "frames": 1160,
+          "reached": 81,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1172,
+          "reached": 81,
+          "reason": null
+        }
+      },
+      {
+        "id": "amber-resin-gallery-4",
+        "t": [
+          35,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "forest-symbiosis-workroom-5",
+        "t": [
+          35,
+          2,
+          38
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 524,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 524,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "canopy-mapping-atelier-6",
+        "t": [
+          35,
+          2,
+          59
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:35,2,1",
+        "t": [
+          35,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:30,2,20",
+        "t": [
+          30,
+          2,
+          20
+        ],
+        "points": 25,
+        "fw": {
+          "ok": true,
+          "frames": 358,
+          "reached": 25,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 358,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          43,
+          2,
+          30
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 546,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          30,
+          2,
+          47
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 740,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 740,
+          "reached": 52,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          18,
+          2,
+          20
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 528,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 526,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          54,
+          2,
+          20
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 549,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 560,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "fungal-biolumen-laboratory-2",
+        "t": [
+          18,
+          2,
+          55
+        ],
+        "points": 72,
+        "fw": {
+          "ok": true,
+          "frames": 1033,
+          "reached": 72,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1032,
+          "reached": 72,
+          "reason": null
+        }
+      },
+      {
+        "id": "moonstone-preservation-vault-3",
+        "t": [
+          55,
+          2,
+          55
+        ],
+        "points": 81,
+        "fw": {
+          "ok": true,
+          "frames": 1160,
+          "reached": 81,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1172,
+          "reached": 81,
+          "reason": null
+        }
+      },
+      {
+        "id": "amber-resin-gallery-4",
+        "t": [
+          35,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "forest-symbiosis-workroom-5",
+        "t": [
+          35,
+          2,
+          38
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 524,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 524,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "canopy-mapping-atelier-6",
+        "t": [
+          35,
+          2,
+          59
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:35,2,1",
+        "t": [
+          35,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:30,2,20",
+        "t": [
+          30,
+          2,
+          20
+        ],
+        "points": 25,
+        "fw": {
+          "ok": true,
+          "frames": 358,
+          "reached": 25,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 358,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          43,
+          2,
+          30
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 546,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          30,
+          2,
+          47
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 740,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 740,
+          "reached": 52,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 14048,
+    "actualSeconds": {
+      "warm": 3.1133816,
+      "cold": 3.0543816,
+      "total": 6.1677632
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
