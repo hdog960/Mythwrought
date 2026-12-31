@@ -1,0 +1,118 @@
+{
+  "authority": false,
+  "controlledDiagnosticOnly": true,
+  "sourceVersion": "4bd45bc0ccf46bd2a9f6f9fe98edaa1deebd70eecae88e2a86dba81c78c8fb8b",
+  "sourceBankSha256": "6250f87a46247d706dd66c6ec02ae01abfc5e37a18f3e4a56501bb779199135b",
+  "exactRoofOwner": 7511,
+  "roleCredit": 0,
+  "noActorTradeOrGeometryReplay": true,
+  "course": [
+    [
+      -18.4,
+      6,
+      -8.5
+    ],
+    [
+      -18.4,
+      6,
+      -6.5
+    ],
+    [
+      -18.4,
+      6,
+      -5.5
+    ],
+    [
+      -18.4,
+      6,
+      -4.5
+    ],
+    [
+      -18.4,
+      6,
+      -3.5
+    ],
+    [
+      -17.5,
+      6,
+      -3.5
+    ],
+    [
+      -16.5,
+      6,
+      -3.5
+    ],
+    [
+      -15.5,
+      6,
+      -3.5
+    ],
+    [
+      -15.5,
+      6,
+      -2.5
+    ],
+    [
+      -15.5,
+      6,
+      -1.5
+    ],
+    [
+      -15.5,
+      6,
+      -0.5
+    ],
+    [
+      -15.5,
+      6,
+      0.5
+    ],
+    [
+      -14.5,
+      6,
+      0.5
+    ]
+  ],
+  "testedSamples": 850,
+  "failures": [],
+  "actualPhysics": [
+    {
+      "direction": "forward",
+      "frames": 190,
+      "points": 13,
+      "player": {
+        "x": -14.592767734642159,
+        "feet": 6,
+        "z": 0.5324757753800662,
+        "yaw": 1.86667299295163,
+        "pitch": 0,
+        "vX": 4.081644683904639,
+        "vZ": -1.0115088211863903,
+        "vY": 0,
+        "onGround": true,
+        "coyote": 0.09,
+        "jumpBuffer": 0
+      }
+    },
+    {
+      "direction": "reverse",
+      "frames": 193,
+      "points": 13,
+      "player": {
+        "x": -18.40000138401407,
+        "feet": 6,
+        "z": -8.441735924514324,
+        "yaw": 3.1415595920056365,
+        "pitch": 0,
+        "vX": 0.0001705686227797971,
+        "vZ": -4.24999998146062,
+        "vY": 0,
+        "onGround": true,
+        "coyote": 0.09,
+        "jumpBuffer": 0
+      }
+    }
+  ],
+  "physicsFailures": [],
+  "actualPhysicalForwardAndReturn": true
+}

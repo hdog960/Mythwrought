@@ -1,0 +1,118 @@
+{
+  "schema": "mythwrought.gizmo-controlled-stock-merchant-intrinsic-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "0c63778750b6470ea0c80125a463d347ef0027d9",
+  "revision": 1747,
+  "id": "r2:pet-shop:temperate:small:05",
+  "version": "4bd45bc0ccf46bd2a9f6f9fe98edaa1deebd70eecae88e2a86dba81c78c8fb8b",
+  "contract": "65e397391bbe06783ffa2bd834ddd2801e6b0418e905998deb137ebe9f04e52f",
+  "sourceReceipt": "a0ece693a4d21783204d2c1768c7e483811f662a",
+  "sourceProofSha256": "560a1938278a81fe7d2d497f5a3da85624306aa44fa168d744a2d39fcfadf490",
+  "role": "pet-shop",
+  "occupation": "shopkeeper",
+  "classification": "village",
+  "workerFree": false,
+  "genuineIntrinsicRoleBehavior": true,
+  "actualControlledMountedWorker": true,
+  "actualPaidStockTransaction": true,
+  "actualCompletedShiftRestock": true,
+  "actualControlledColdRecovery": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "normalBrowserSave": false,
+  "modelIndependentCredit": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "sourcePreserved": true,
+  "sourceGeometryUnchanged": true,
+  "sourceIndexedWarmColdPreviouslyVerified": true,
+  "exactSourceBankReopened": true,
+  "authorFittedLanternAndFixturesPreserved": true,
+  "noCraftingOrMagicOrHeatClaim": true,
+  "stockActualRoleOverlay": false,
+  "syntheticNamespaceOnly": true,
+  "terms": {
+    "itemId": "artifice:material:livestock-feed",
+    "buy": 120,
+    "sell": 80,
+    "capacity": 8,
+    "dailyTopUp": false
+  },
+  "route": {
+    "points": 40,
+    "fixtures": 9,
+    "actualFirstCycle": 1,
+    "actualSecondCycle": 2,
+    "authoredDoorHalves": 4,
+    "manualRows": 4035,
+    "indexedRows": 3
+  },
+  "earnings": [
+    {
+      "side": "buy",
+      "units": 120,
+      "committed": true
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "committed": true
+    },
+    {
+      "side": "buy",
+      "units": 120,
+      "committed": true
+    }
+  ],
+  "restocks": [
+    {
+      "cycle": 1,
+      "quantity": 1
+    },
+    {
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "exactLedgerSha256": "cf922b09d1a9a247f8cade13a1cd6d322334077d75c944569d416d8dfa530ab0",
+  "actualSeconds": {
+    "warm": 12.2312403,
+    "cold": 11.4157879,
+    "total": 23.6470282
+  },
+  "rawFiles": {
+    "exact-receiver-preflight.json": "1d54e0135598c54f7b8766cab872322eebf81062813a517327937360e12d63c1",
+    "pet-shop-controlled-bank.packet": "6250f87a46247d706dd66c6ec02ae01abfc5e37a18f3e4a56501bb779199135b",
+    "whistlemere-actual-warm.json": "a011c15e09d9e7b0fa2c58f2ef96427b8231f7ce1b62fcf9f777601ad9119b30",
+    "whistlemere-actual-cold.json": "306eff678602b94c982045ec665a97578c1acf95d20614f8e505459c40d05cc2",
+    "whistlemere-actual-ledger.json": "cf922b09d1a9a247f8cade13a1cd6d322334077d75c944569d416d8dfa530ab0",
+    "whistlemere-actual-db.json": "077e7ec893ce50b0a1708403a162212f310f26c05bbfc3efab1368000c49e683",
+    "whistlemere-actual-world.json": "1173aae80661755dc5d7ed4f50ddbe65012aa1d65b41bbb74d21f71a8ee6f2ae",
+    "whistlemere-customer-diagnostic-q1747.json": "352201b6eb56c8fca292a048706c9ccf57a9e95b61a9188f2433ebd93e7547d6",
+    "failed-whistlemere-warm-01.json": "5fc63eb25a76fccb90fafb825f0d0715b5bdfd0679493b5f6ba1d54470865136",
+    "failed-whistlemere-warm-02.json": "ee022d0b5d2ed7d2562519e61c0617a8511ba8726dc3f63ff84a1cf9556196e5"
+  },
+  "actualCustomerRoundtrip": true,
+  "actualCustomerRoundtripSha256": "352201b6eb56c8fca292a048706c9ccf57a9e95b61a9188f2433ebd93e7547d6",
+  "customerSamples": 850,
+  "customerForwardFrames": 190,
+  "customerReturnFrames": 193,
+  "negativeControls": {
+    "duplicateLedgerUnchanged": true,
+    "wrongSource": {
+      "ok": false,
+      "state": "merchant-unavailable"
+    },
+    "insufficient": {
+      "ok": false,
+      "reason": "insufficient-stock"
+    },
+    "duplicate": {
+      "definitiveDenial": true
+    }
+  },
+  "noAnimalSales": true,
+  "finiteDelivery": true,
+  "priorEvidencePreserved": true
+}
