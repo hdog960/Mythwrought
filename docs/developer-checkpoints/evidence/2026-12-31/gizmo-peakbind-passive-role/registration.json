@@ -1,0 +1,349 @@
+{
+  "authority": false,
+  "head": "c854a2ec23695a6d9a1a8928b50a5a6986024613",
+  "revision": 1819,
+  "row": {
+    "key": "peakbind",
+    "canonicalId": "r1:lighthouse:mountain:large:002",
+    "sourceVersion": "eb1ec5c14346c63612681a72e67778658d4abfa9cfeeb97d038f63ebb3d9c9ea",
+    "placementContractSha256": "0ccc7209af455d8f4755f24d807cd735fd41d32ad8232cb04e48de008096c446",
+    "sourceCategory": "lighthouse",
+    "entrance": [
+      9,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "pack1:006"
+    ],
+    "fixtures": [
+      [
+        "silent-mountain-signal",
+        [
+          9,
+          1,
+          7
+        ]
+      ],
+      [
+        "keeper-ledger-arch",
+        [
+          22,
+          1,
+          15
+        ]
+      ],
+      [
+        "unlit-stone-compass",
+        [
+          35,
+          1,
+          16
+        ]
+      ],
+      [
+        "cliff-route-book",
+        [
+          34,
+          1,
+          29
+        ]
+      ],
+      [
+        "cairn-statute-shelf",
+        [
+          5,
+          1,
+          29
+        ]
+      ],
+      [
+        "ridge-survey-table",
+        [
+          19,
+          1,
+          37
+        ]
+      ],
+      [
+        "mountain-quarry-trim-sample",
+        [
+          27,
+          1,
+          16
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "grand-rock-beacon-base",
+        [
+          10,
+          1,
+          7
+        ]
+      ],
+      [
+        "east-keeper-cross-vault",
+        [
+          23,
+          1,
+          15
+        ]
+      ],
+      [
+        "deep-right-gorge-archive",
+        [
+          35,
+          1,
+          29
+        ]
+      ],
+      [
+        "west-cliff-supply-porch",
+        [
+          6,
+          1,
+          29
+        ]
+      ],
+      [
+        "south-mountain-records",
+        [
+          20,
+          1,
+          37
+        ]
+      ]
+    ],
+    "exactEntrances": [
+      [
+        9,
+        1,
+        1
+      ]
+    ],
+    "exactMasonryPassiveEvidence": {
+      "author": {
+        "program": "independently second-variant grand mountain single-crown beacon, two-tier stone plinth, deep off-axis keeper halls, real sky-cut cliff yards and no upper access",
+        "designMethod": "fixed coordinate authored floorplan and silhouette",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+        "roofBearingApproval": false,
+        "physicalPackWindowABI": "unresolved pack4:030",
+        "sourceAuthor": "Builder 1B M2L second-variant XYZ blueprint",
+        "worldInteractionsEnabled": false,
+        "fishHarvestEnabled": false,
+        "actualPlantGrowth": false,
+        "customsEconomy": false,
+        "signalLightEnabled": false,
+        "upperTowerAccess": false,
+        "fullPhysicalPackABIApproved": false,
+        "certifiedLoadPath": false,
+        "sourceMaterialDependenciesUnresolved": true,
+        "creatorArtApproved": false
+      },
+      "exhibits": [
+        {
+          "at": [
+            9,
+            1,
+            7
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "silent-mountain-signal",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            22,
+            1,
+            15
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "keeper-ledger-arch",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            35,
+            1,
+            16
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "unlit-stone-compass",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            34,
+            1,
+            29
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "cliff-route-book",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            5,
+            1,
+            29
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "cairn-statute-shelf",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            19,
+            1,
+            37
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "ridge-survey-table",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            27,
+            1,
+            16
+          ],
+          "role": "furnishing",
+          "asset": "pack1:006",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack1:006 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+          },
+          "purpose": "mountain-quarry-trim-sample",
+          "fullPhysicalBoundsApproved": false,
+          "orientationABIApproved": false
+        }
+      ],
+      "mode": "explicit-inactive-world-static-wood-and-masonry-sample",
+      "sample": {
+        "at": [
+          27,
+          1,
+          16
+        ],
+        "asset": "pack1:006",
+        "purpose": "mountain-quarry-trim-sample",
+        "orientation": "north",
+        "stockIdentity": "Carved decorative stone",
+        "numericId": 14
+      }
+    }
+  },
+  "code": [
+    {
+      "path": "tools/civilization/approved-visitor-lodges.mjs",
+      "source": "D:\\MW-CIV-MasonryPassive-Batch-q1818/stage-q1819/tools/civilization/approved-visitor-lodges.mjs",
+      "previousSha256": "00db2b58f7ea7a9c8eb88932063693e59095aada9143c75b45253062d5dea2f3",
+      "sha256": "5c381ce0f5b00ea98491a39cfbc58b865db25ea83e116ec1fc4b66eb4792bf74"
+    },
+    {
+      "path": "src/civilization/ordinary-single-shop-health.mjs",
+      "source": "D:\\MW-CIV-MasonryPassive-Batch-q1818/stage-q1819/src/civilization/ordinary-single-shop-health.mjs",
+      "previousSha256": "5d96cd792afe208330cc701338605428621134c52634a1103c854e55ca9eac66",
+      "sha256": "d717f5730f60d9e6775e200a051bb0950e6bacadc7d14b106dcd0eed50ea7ee1"
+    }
+  ],
+  "priorPins": [
+    "8b7483bbd0ba24298295d0205bb3c4a52a8adc94f5e844c36664e959f718fd0c",
+    "a48ed7a856f8557a2dde525f05dc0f4154f5283155d5d6abb0f2096a5bd56674",
+    "95cfd7416833b27d02df61f1a71d9f9ac3d4775491549550d961f926f9acb0c0",
+    "4ebb30fa6fe5062ca0816e055f59b8541cb3dde1185906b27cbdea9516d512c0",
+    "81e1ed59f40550428e01e3d91d230160a87c5fb0e5f61ecf0dffe0700287b074"
+  ],
+  "priorOperationalPin": "1f1e9ed28db6874a4a9ce18eca3873c338063acdf47095c6c7723aa1ea63bb47"
+}

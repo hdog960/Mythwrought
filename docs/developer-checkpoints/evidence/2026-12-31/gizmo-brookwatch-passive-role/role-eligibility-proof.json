@@ -1,0 +1,1462 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "c854a2ec23695a6d9a1a8928b50a5a6986024613",
+  "revision": 1819,
+  "id": "r1:lighthouse:temperate:small:001",
+  "version": "6c4f573da6bf86d8b76bd08704cc50c7b0252f6ee51fbb2122b76f4b264100f1",
+  "contract": "761934b92f21206ccd28fef2059f20812f7637dacc7f5a318f80d1647d25eaa9",
+  "sourceReceipt": "05002067fd15600bc4c6b968835814e8a9025457",
+  "sourceProofSha256": "922e8dafd99d485a4e78efd8a0db4b2611d2a0e7b12024f370f260361de1bfb0",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "lighthouse",
+  "exactRegistration": {
+    "key": "brookwatch",
+    "canonicalId": "r1:lighthouse:temperate:small:001",
+    "sourceVersion": "6c4f573da6bf86d8b76bd08704cc50c7b0252f6ee51fbb2122b76f4b264100f1",
+    "placementContractSha256": "761934b92f21206ccd28fef2059f20812f7637dacc7f5a318f80d1647d25eaa9",
+    "sourceCategory": "lighthouse",
+    "entrance": [
+      6,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood"
+    ],
+    "fixtures": [
+      [
+        "empty-keeper-signal-stand",
+        [
+          6,
+          1,
+          5
+        ]
+      ],
+      [
+        "dry-navigation-map",
+        [
+          15,
+          1,
+          13
+        ]
+      ],
+      [
+        "rope-coil-no-crafting",
+        [
+          20,
+          1,
+          16
+        ]
+      ],
+      [
+        "ledger-shelf",
+        [
+          17,
+          1,
+          24
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "faceted-lantern-ground-foyer",
+        [
+          7,
+          1,
+          5
+        ]
+      ],
+      [
+        "right-angle-keeper-chamber",
+        [
+          16,
+          1,
+          13
+        ]
+      ],
+      [
+        "rear-coastal-flag-store",
+        [
+          18,
+          1,
+          24
+        ]
+      ]
+    ],
+    "exactEntrances": [
+      [
+        6,
+        1,
+        1
+      ],
+      [
+        17,
+        1,
+        9
+      ]
+    ],
+    "exactMasonryPassiveEvidence": {
+      "author": {
+        "program": "compact temperate lighthouse with physically bevelled octagonal broad base, raised exterior crenels, much narrower timber lantern ring, pointed rose crystal finial and asymmetric rear keeper house",
+        "designMethod": "fixed coordinate authored floorplan and silhouette",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+        "roofBearingApproval": false,
+        "physicalPackWindowABI": "unresolved pack4:030",
+        "activeLight": false,
+        "upperAccessApproved": false,
+        "roofLoadCertified": false
+      },
+      "exhibits": [
+        {
+          "at": [
+            6,
+            1,
+            5
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "empty-keeper-signal-stand",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            15,
+            1,
+            13
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "dry-navigation-map",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            20,
+            1,
+            16
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "rope-coil-no-crafting",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            17,
+            1,
+            24
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "ledger-shelf",
+          "workingMechanics": false
+        }
+      ],
+      "mode": "explicit-inactive-ground-decoration-only",
+      "decorations": [
+        {
+          "at": [
+            2,
+            18,
+            3
+          ],
+          "role": "decoration",
+          "asset": "live:wood",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-battlement",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            2,
+            18,
+            6
+          ],
+          "role": "decoration",
+          "asset": "live:wood",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-battlement",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            2,
+            18,
+            9
+          ],
+          "role": "decoration",
+          "asset": "live:wood",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-battlement",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            2,
+            18,
+            12
+          ],
+          "role": "decoration",
+          "asset": "live:wood",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-battlement",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            4,
+            18,
+            2
+          ],
+          "role": "decoration",
+          "asset": "live:wood",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-battlement",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            5,
+            18,
+            13
+          ],
+          "role": "decoration",
+          "asset": "live:wood",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-battlement",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            7,
+            18,
+            2
+          ],
+          "role": "decoration",
+          "asset": "live:wood",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-battlement",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            8,
+            18,
+            13
+          ],
+          "role": "decoration",
+          "asset": "live:wood",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-battlement",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            10,
+            18,
+            3
+          ],
+          "role": "decoration",
+          "asset": "live:wood",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-battlement",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            10,
+            18,
+            6
+          ],
+          "role": "decoration",
+          "asset": "live:wood",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-battlement",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            10,
+            18,
+            9
+          ],
+          "role": "decoration",
+          "asset": "live:wood",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-battlement",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            10,
+            18,
+            12
+          ],
+          "role": "decoration",
+          "asset": "live:wood",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-battlement",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            4,
+            23,
+            5
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-rosegold-mooring-crown",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            4,
+            23,
+            7
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-rosegold-mooring-crown",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            4,
+            23,
+            9
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-rosegold-mooring-crown",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            5,
+            23,
+            5
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-rosegold-mooring-crown",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            6,
+            23,
+            5
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-rosegold-mooring-crown",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            7,
+            23,
+            5
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-rosegold-mooring-crown",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            8,
+            23,
+            5
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-rosegold-mooring-crown",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            8,
+            23,
+            7
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-rosegold-mooring-crown",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            8,
+            23,
+            9
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-rosegold-mooring-crown",
+          "upperDeckSafe": false
+        },
+        {
+          "at": [
+            6,
+            23,
+            7
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-unlit-signalfire",
+          "beaconOperational": false
+        },
+        {
+          "at": [
+            6,
+            24,
+            7
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-unlit-signalfire",
+          "beaconOperational": false
+        },
+        {
+          "at": [
+            6,
+            25,
+            7
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "brookwatch-unlit-signalfire",
+          "beaconOperational": false
+        }
+      ]
+    }
+  },
+  "roleRegistrationFiles": [
+    {
+      "path": "tools/civilization/approved-visitor-lodges.mjs",
+      "previousSha256": "00db2b58f7ea7a9c8eb88932063693e59095aada9143c75b45253062d5dea2f3",
+      "sha256": "5c381ce0f5b00ea98491a39cfbc58b865db25ea83e116ec1fc4b66eb4792bf74"
+    },
+    {
+      "path": "src/civilization/ordinary-single-shop-health.mjs",
+      "previousSha256": "5d96cd792afe208330cc701338605428621134c52634a1103c854e55ca9eac66",
+      "sha256": "d717f5730f60d9e6775e200a051bb0950e6bacadc7d14b106dcd0eed50ea7ee1"
+    }
+  ],
+  "sourceEvidence": {
+    "authorProgram": {
+      "program": "compact temperate lighthouse with physically bevelled octagonal broad base, raised exterior crenels, much narrower timber lantern ring, pointed rose crystal finial and asymmetric rear keeper house",
+      "designMethod": "fixed coordinate authored floorplan and silhouette",
+      "structuralApproval": false,
+      "weatherproofApproval": false,
+      "creatorApproval": false,
+      "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+      "roofBearingApproval": false,
+      "physicalPackWindowABI": "unresolved pack4:030",
+      "activeLight": false,
+      "upperAccessApproved": false,
+      "roofLoadCertified": false
+    },
+    "actualStockExhibits": [
+      {
+        "at": [
+          86,
+          13,
+          85
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "purpose": "empty-keeper-signal-stand",
+        "active": false
+      },
+      {
+        "at": [
+          95,
+          13,
+          93
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "purpose": "dry-navigation-map",
+        "active": false
+      },
+      {
+        "at": [
+          100,
+          13,
+          96
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "purpose": "rope-coil-no-crafting",
+        "active": false
+      },
+      {
+        "at": [
+          97,
+          13,
+          104
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "purpose": "ledger-shelf",
+        "active": false
+      }
+    ],
+    "stockSampleResolvedRow": null,
+    "stockSampleDefinition": null,
+    "decorationReadback": [
+      {
+        "at": [
+          82,
+          30,
+          83
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "active": false
+      },
+      {
+        "at": [
+          82,
+          30,
+          86
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "active": false
+      },
+      {
+        "at": [
+          82,
+          30,
+          89
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "active": false
+      },
+      {
+        "at": [
+          82,
+          30,
+          92
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "active": false
+      },
+      {
+        "at": [
+          84,
+          30,
+          82
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "active": false
+      },
+      {
+        "at": [
+          85,
+          30,
+          93
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "active": false
+      },
+      {
+        "at": [
+          87,
+          30,
+          82
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "active": false
+      },
+      {
+        "at": [
+          88,
+          30,
+          93
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "active": false
+      },
+      {
+        "at": [
+          90,
+          30,
+          83
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "active": false
+      },
+      {
+        "at": [
+          90,
+          30,
+          86
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "active": false
+      },
+      {
+        "at": [
+          90,
+          30,
+          89
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "active": false
+      },
+      {
+        "at": [
+          90,
+          30,
+          92
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "active": false
+      },
+      {
+        "at": [
+          84,
+          35,
+          85
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "active": false
+      },
+      {
+        "at": [
+          84,
+          35,
+          87
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "active": false
+      },
+      {
+        "at": [
+          84,
+          35,
+          89
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "active": false
+      },
+      {
+        "at": [
+          85,
+          35,
+          85
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "active": false
+      },
+      {
+        "at": [
+          86,
+          35,
+          85
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "active": false
+      },
+      {
+        "at": [
+          87,
+          35,
+          85
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "active": false
+      },
+      {
+        "at": [
+          88,
+          35,
+          85
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "active": false
+      },
+      {
+        "at": [
+          88,
+          35,
+          87
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "active": false
+      },
+      {
+        "at": [
+          88,
+          35,
+          89
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "active": false
+      },
+      {
+        "at": [
+          86,
+          35,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "active": false
+      },
+      {
+        "at": [
+          86,
+          36,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "active": false
+      },
+      {
+        "at": [
+          86,
+          37,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "active": false
+      }
+    ],
+    "strictRooms": [
+      [
+        "faceted-lantern-ground-foyer",
+        [
+          7,
+          1,
+          5
+        ]
+      ],
+      [
+        "right-angle-keeper-chamber",
+        [
+          16,
+          1,
+          13
+        ]
+      ],
+      [
+        "rear-coastal-flag-store",
+        [
+          18,
+          1,
+          24
+        ]
+      ]
+    ],
+    "noInventedSimulation": true
+  },
+  "exactRetainedControlledActual": {
+    "warm": [
+      {
+        "t": [
+          6,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          11,
+          1,
+          11
+        ],
+        "points": 16,
+        "fw": {
+          "ok": true,
+          "frames": 224,
+          "reached": 16,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 223,
+          "reached": 16,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          17,
+          1,
+          9
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 313,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 312,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          18,
+          1,
+          19
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 440,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 439,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          7,
+          1,
+          5
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 75,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 74,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          16,
+          1,
+          13
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 327,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 326,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          21,
+          1,
+          16
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 440,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 439,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          18,
+          1,
+          24
+        ],
+        "points": 36,
+        "fw": {
+          "ok": true,
+          "frames": 511,
+          "reached": 36,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 509,
+          "reached": 36,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "t": [
+          6,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          11,
+          1,
+          11
+        ],
+        "points": 16,
+        "fw": {
+          "ok": true,
+          "frames": 224,
+          "reached": 16,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 223,
+          "reached": 16,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          17,
+          1,
+          9
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 313,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 312,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          18,
+          1,
+          19
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 440,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 439,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          7,
+          1,
+          5
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 75,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 74,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          16,
+          1,
+          13
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 327,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 326,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          21,
+          1,
+          16
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 440,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 439,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          18,
+          1,
+          24
+        ],
+        "points": 36,
+        "fw": {
+          "ok": true,
+          "frames": 511,
+          "reached": 36,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 509,
+          "reached": 36,
+          "reason": null
+        }
+      }
+    ],
+    "roomSupplement": [],
+    "samplesPerProcess": 0,
+    "fixtureSupplementWarm": "489982326ed3bfa0b59b3c9690c0a1ebdb2a91f7f501974ba65f7ef1c2e0390d",
+    "fixtureSupplementCold": "62d2ea743a91306fd89175590d71b2888ff2e55f68e46d847d17e1c5a84a1178",
+    "exactBankUnchanged": true,
+    "separateProcessCold": true,
+    "actualSeconds": [
+      6.3222294,
+      6.3480744
+    ],
+    "noRouteReplay": true,
+    "retainedSourceBank": "ca1448bfbecfd528644161d0a7264b72bb65b810a694192e0cafa189cb87eb16"
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
