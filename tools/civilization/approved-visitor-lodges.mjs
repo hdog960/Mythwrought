@@ -75,6 +75,7 @@ export const approvedVisitorLodges=frozen([
       ['rear protected stores',[9, 1, 41]],
     ],
   },
+  {"key":"cliffnet","canonicalId":"r1:fishing-lodge:mountain:medium:002","sourceVersion":"296ef29fc72ed3214138701ec75fa3bd687bb0aa798348580b23a4e0e1d7ed96","placementContractSha256":"dd74683ca5f4868d752b3d27c12ba9c3c6810994cfabcecfeca75005c12b564c","entrance":[23,1,1],"fixtureAssets":["pack4:059","pack4:058","pack4:059","pack4:057","pack4:059","pack4:056","pack4:057","pack4:056","pack4:057"],"fixtures":[["weighing and packing ledger",[23,1,5]],["driver waiting bench",[28,1,10]],["packing table",[16,1,16]],["dry packaging",[12,1,19]],["net repairs",[5,1,18]],["net store barrel",[5,1,23]],["chilled catch crate",[27,1,20]],["cold room barrel",[31,1,24]],["staged load bin",[16,1,26]]],"rooms":[["office",[24,1,5]],["packing",[17,1,16]],["net-room",[6,1,18]],["cold-room",[28,1,20]],["platform",[17,1,26]]]},
 ]);
 
 export function approvedVisitorLodge(id,version){
@@ -89,7 +90,8 @@ export function requireVisitorLodge(source,contractOrDigest){
   assert(source.category==='fishing-lodge' && source.worldPlacement===false && source.liveIntegration===false);
   assert(source.placements.every(c=>!c.operational&&!c.workingMechanics),'Functional source needs a service receiver');
   const exhibits=source.placements.filter(p=>p.role==='furnishing');
-  assert(exhibits.every(c=>c.asset===row.fixtureAsset && c.workingMechanics===false));
+  if(row.key==='cliffnet'){assert.deepEqual(exhibits.map(c=>c.asset),row.fixtureAssets,'Exact Cliffnet exhibit asset mismatch');assert(exhibits.every(c=>c.workingMechanics===false));}
+  else assert(exhibits.every(c=>c.asset===row.fixtureAsset && c.workingMechanics===false));
   assert.deepEqual(exhibits.map(p=>[p.purpose,p.at]),row.fixtures,'Visitor lodge furnishings differ');
   const walkable=new Set(source.walkable.map(p=>p.join()));
   const entrances=source.portals.filter(p=>p.from==='outside');

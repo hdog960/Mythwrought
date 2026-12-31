@@ -105,6 +105,7 @@ const passiveLodgeHealthSources=Object.freeze([
  ['r1:fishing-lodge:enchanted-forest:medium:001','391854791d0bedd531979153ebff2cae4f44e2a3687a7eed650586b19674559a','enchanted-forest','f641091981338cc2d3ae9a9790a1fa4648180dd2fcca7512c077f4afd98278b3'],
  ['r1:fishing-lodge:mountain:medium:001','025c51fdbe9e158c25198f82e66b3f96b2126b0d9cc227e30b282fd586e91209','mountain'],
  ['r1:fishing-lodge:snow:small:004','f60a2b13b8f6b59f996b93ad8e281ac0edc7544ba8e5f6812b1f906f1aab00ad','snow'],
+ ['r1:fishing-lodge:mountain:medium:002','296ef29fc72ed3214138701ec75fa3bd687bb0aa798348580b23a4e0e1d7ed96','mountain','dd74683ca5f4868d752b3d27c12ba9c3c6810994cfabcecfeca75005c12b564c'],
 ].map(Object.freeze));
 export function ordinaryPassiveLodgeHealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost,verifiedPlacement}){
  if(verifiedPlacement!==true||!ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,indexSites,competingHost}))return null;
