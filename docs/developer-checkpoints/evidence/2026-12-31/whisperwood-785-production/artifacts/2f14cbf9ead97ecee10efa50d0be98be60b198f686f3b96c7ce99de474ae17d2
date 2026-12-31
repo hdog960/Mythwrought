@@ -1,0 +1,1088 @@
+{
+  "authority": false,
+  "head": "f08197bea75a01131056d474b546aff725bf8376",
+  "revision": 1855,
+  "source": {
+    "id": "r2:magic-shop:enchanted-forest:medium:01",
+    "version": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+    "contract": "d4957b86ccfaaa634afa891b067cefc022247a43cf1e8cb33ab38e447f3627fc"
+  },
+  "scope": {
+    "seed": 811921,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:811921:-107:174"
+  },
+  "role": {
+    "contract": {
+      "key": "whisperwood",
+      "canonicalId": "r2:magic-shop:enchanted-forest:medium:01",
+      "category": "magic-shop",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "sourceVersion": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+      "placementSha256": "d4957b86ccfaaa634afa891b067cefc022247a43cf1e8cb33ab38e447f3627fc",
+      "building": "Whisperwood Curios and Sealed Relics",
+      "extents": {
+        "x": 19,
+        "y": 13,
+        "z": 18
+      },
+      "counterVariant": "festival-fascia",
+      "publicCell": [
+        13,
+        2,
+        2
+      ],
+      "route": [
+        [
+          15,
+          2,
+          13
+        ],
+        [
+          14,
+          2,
+          13
+        ],
+        [
+          13,
+          2,
+          13
+        ],
+        [
+          12,
+          2,
+          13
+        ],
+        [
+          11,
+          2,
+          13
+        ],
+        [
+          10,
+          2,
+          13
+        ],
+        [
+          10,
+          2,
+          12
+        ],
+        [
+          10,
+          2,
+          11
+        ],
+        [
+          10,
+          2,
+          10
+        ],
+        [
+          10,
+          2,
+          9
+        ],
+        [
+          10,
+          2,
+          8
+        ],
+        [
+          10,
+          2,
+          7
+        ],
+        [
+          10,
+          2,
+          6
+        ],
+        [
+          10,
+          2,
+          5
+        ],
+        [
+          10,
+          2,
+          4
+        ],
+        [
+          11,
+          2,
+          4
+        ],
+        [
+          12,
+          2,
+          4
+        ],
+        [
+          13,
+          2,
+          4
+        ]
+      ],
+      "entrance": [
+        9,
+        2,
+        0
+      ],
+      "customerCourse": [
+        [
+          9,
+          2,
+          1
+        ],
+        [
+          9,
+          2,
+          2
+        ],
+        [
+          10,
+          2,
+          2
+        ],
+        [
+          11,
+          2,
+          2
+        ],
+        [
+          12,
+          2,
+          2
+        ],
+        [
+          13,
+          2,
+          2
+        ]
+      ],
+      "counters": 1,
+      "stacks": 0,
+      "mixedStacks": 0,
+      "singleShelves": 0,
+      "plaster": 479,
+      "floor": 59,
+      "floorSymbol": "pack2:013",
+      "lanternAsset": "pack4:035",
+      "lanternMoves": [
+        [
+          9,
+          8,
+          3
+        ]
+      ],
+      "lanternSupports": [],
+      "workstations": [
+        {
+          "at": [
+            15,
+            2,
+            14
+          ],
+          "asset": "pack4:057",
+          "role": "sealed-crate"
+        }
+      ],
+      "arcaneFixtures": [
+        {
+          "at": [
+            8,
+            2,
+            5
+          ],
+          "asset": "pack5:093",
+          "variant": "sunspire-reliquary-plinth",
+          "orientation": 0,
+          "authoredUse": "unpowered-display-plinth"
+        },
+        {
+          "at": [
+            11,
+            2,
+            6
+          ],
+          "asset": "pack5:093",
+          "variant": "sunspire-reliquary-plinth",
+          "orientation": 0,
+          "authoredUse": "unpowered-display-plinth"
+        },
+        {
+          "at": [
+            3,
+            2,
+            8
+          ],
+          "asset": "pack5:091",
+          "variant": "cartographers-oak-desk",
+          "orientation": 0,
+          "authoredUse": "secure-table"
+        },
+        {
+          "at": [
+            8,
+            2,
+            9
+          ],
+          "asset": "pack5:093",
+          "variant": "sunspire-reliquary-plinth",
+          "orientation": 0,
+          "authoredUse": "unpowered-display-plinth"
+        },
+        {
+          "at": [
+            13,
+            2,
+            10
+          ],
+          "asset": "pack5:093",
+          "variant": "sunspire-reliquary-plinth",
+          "orientation": 0,
+          "authoredUse": "unpowered-display-plinth"
+        }
+      ],
+      "numericCrate": [
+        15,
+        2,
+        14
+      ],
+      "itemId": "artifice:material:frontier-cliff-light-dust",
+      "stockPolicyRevision": "adventure:ad6:whisperwood-daily-v1",
+      "dailyTopUp": true,
+      "turns": 0,
+      "displayName": "Store Clerk",
+      "occupation": "shopkeeper",
+      "appearance": "aw:seed-trader",
+      "registryGeneration": "civ-whisperwood-clerk-v1",
+      "publicShift": 0,
+      "fixtures": [
+        {
+          "at": [
+            8,
+            2,
+            5
+          ],
+          "asset": "pack5:093",
+          "variant": "sunspire-reliquary-plinth",
+          "orientation": 0,
+          "authoredUse": "unpowered-display-plinth"
+        },
+        {
+          "at": [
+            11,
+            2,
+            6
+          ],
+          "asset": "pack5:093",
+          "variant": "sunspire-reliquary-plinth",
+          "orientation": 0,
+          "authoredUse": "unpowered-display-plinth"
+        },
+        {
+          "at": [
+            3,
+            2,
+            8
+          ],
+          "asset": "pack5:091",
+          "variant": "cartographers-oak-desk",
+          "orientation": 0,
+          "authoredUse": "secure-table"
+        },
+        {
+          "at": [
+            8,
+            2,
+            9
+          ],
+          "asset": "pack5:093",
+          "variant": "sunspire-reliquary-plinth",
+          "orientation": 0,
+          "authoredUse": "unpowered-display-plinth"
+        },
+        {
+          "at": [
+            13,
+            2,
+            10
+          ],
+          "asset": "pack5:093",
+          "variant": "sunspire-reliquary-plinth",
+          "orientation": 0,
+          "authoredUse": "unpowered-display-plinth"
+        },
+        {
+          "at": [
+            13,
+            2,
+            3
+          ],
+          "asset": "pack5:086",
+          "variant": "festival-fascia",
+          "orientation": 2,
+          "authoredUse": "service-counter"
+        },
+        {
+          "at": [
+            15,
+            2,
+            14
+          ],
+          "asset": "pack4:057",
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            9,
+            2,
+            3
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        }
+      ],
+      "intents": {
+        "travel": [
+          "walk-to-sales-counter",
+          "return-to-stockroom"
+        ],
+        "rest": [
+          "staff-sales-counter",
+          "restock-original-shelves"
+        ]
+      }
+    },
+    "route": [
+      [
+        -81939.5,
+        11,
+        133889.5
+      ],
+      [
+        -81940.5,
+        11,
+        133889.5
+      ],
+      [
+        -81941.5,
+        11,
+        133889.5
+      ],
+      [
+        -81942.5,
+        11,
+        133889.5
+      ],
+      [
+        -81943.5,
+        11,
+        133889.5
+      ],
+      [
+        -81944.5,
+        11,
+        133889.5
+      ],
+      [
+        -81944.5,
+        11,
+        133888.5
+      ],
+      [
+        -81944.5,
+        11,
+        133887.5
+      ],
+      [
+        -81944.5,
+        11,
+        133886.5
+      ],
+      [
+        -81944.5,
+        11,
+        133885.5
+      ],
+      [
+        -81944.5,
+        11,
+        133884.5
+      ],
+      [
+        -81944.5,
+        11,
+        133883.5
+      ],
+      [
+        -81944.5,
+        11,
+        133882.5
+      ],
+      [
+        -81944.5,
+        11,
+        133881.5
+      ],
+      [
+        -81944.5,
+        11,
+        133880.5
+      ],
+      [
+        -81943.5,
+        11,
+        133880.5
+      ],
+      [
+        -81942.5,
+        11,
+        133880.5
+      ],
+      [
+        -81941.5,
+        11,
+        133880.5
+      ]
+    ],
+    "publicCell": [
+      -81942,
+      11,
+      133878
+    ]
+  },
+  "interiors": {
+    "nativeWorkday": {
+      "contract": {
+        "key": "whisperwood",
+        "canonicalId": "r2:magic-shop:enchanted-forest:medium:01",
+        "category": "magic-shop",
+        "biome": "enchanted-forest",
+        "size": "medium",
+        "sourceVersion": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+        "placementSha256": "d4957b86ccfaaa634afa891b067cefc022247a43cf1e8cb33ab38e447f3627fc",
+        "building": "Whisperwood Curios and Sealed Relics",
+        "extents": {
+          "x": 19,
+          "y": 13,
+          "z": 18
+        },
+        "counterVariant": "festival-fascia",
+        "publicCell": [
+          13,
+          2,
+          2
+        ],
+        "route": [
+          [
+            15,
+            2,
+            13
+          ],
+          [
+            14,
+            2,
+            13
+          ],
+          [
+            13,
+            2,
+            13
+          ],
+          [
+            12,
+            2,
+            13
+          ],
+          [
+            11,
+            2,
+            13
+          ],
+          [
+            10,
+            2,
+            13
+          ],
+          [
+            10,
+            2,
+            12
+          ],
+          [
+            10,
+            2,
+            11
+          ],
+          [
+            10,
+            2,
+            10
+          ],
+          [
+            10,
+            2,
+            9
+          ],
+          [
+            10,
+            2,
+            8
+          ],
+          [
+            10,
+            2,
+            7
+          ],
+          [
+            10,
+            2,
+            6
+          ],
+          [
+            10,
+            2,
+            5
+          ],
+          [
+            10,
+            2,
+            4
+          ],
+          [
+            11,
+            2,
+            4
+          ],
+          [
+            12,
+            2,
+            4
+          ],
+          [
+            13,
+            2,
+            4
+          ]
+        ],
+        "entrance": [
+          9,
+          2,
+          0
+        ],
+        "customerCourse": [
+          [
+            9,
+            2,
+            1
+          ],
+          [
+            9,
+            2,
+            2
+          ],
+          [
+            10,
+            2,
+            2
+          ],
+          [
+            11,
+            2,
+            2
+          ],
+          [
+            12,
+            2,
+            2
+          ],
+          [
+            13,
+            2,
+            2
+          ]
+        ],
+        "counters": 1,
+        "stacks": 0,
+        "mixedStacks": 0,
+        "singleShelves": 0,
+        "plaster": 479,
+        "floor": 59,
+        "floorSymbol": "pack2:013",
+        "lanternAsset": "pack4:035",
+        "lanternMoves": [
+          [
+            9,
+            8,
+            3
+          ]
+        ],
+        "lanternSupports": [],
+        "workstations": [
+          {
+            "at": [
+              15,
+              2,
+              14
+            ],
+            "asset": "pack4:057",
+            "role": "sealed-crate"
+          }
+        ],
+        "arcaneFixtures": [
+          {
+            "at": [
+              8,
+              2,
+              5
+            ],
+            "asset": "pack5:093",
+            "variant": "sunspire-reliquary-plinth",
+            "orientation": 0,
+            "authoredUse": "unpowered-display-plinth"
+          },
+          {
+            "at": [
+              11,
+              2,
+              6
+            ],
+            "asset": "pack5:093",
+            "variant": "sunspire-reliquary-plinth",
+            "orientation": 0,
+            "authoredUse": "unpowered-display-plinth"
+          },
+          {
+            "at": [
+              3,
+              2,
+              8
+            ],
+            "asset": "pack5:091",
+            "variant": "cartographers-oak-desk",
+            "orientation": 0,
+            "authoredUse": "secure-table"
+          },
+          {
+            "at": [
+              8,
+              2,
+              9
+            ],
+            "asset": "pack5:093",
+            "variant": "sunspire-reliquary-plinth",
+            "orientation": 0,
+            "authoredUse": "unpowered-display-plinth"
+          },
+          {
+            "at": [
+              13,
+              2,
+              10
+            ],
+            "asset": "pack5:093",
+            "variant": "sunspire-reliquary-plinth",
+            "orientation": 0,
+            "authoredUse": "unpowered-display-plinth"
+          }
+        ],
+        "numericCrate": [
+          15,
+          2,
+          14
+        ],
+        "itemId": "artifice:material:frontier-cliff-light-dust",
+        "stockPolicyRevision": "adventure:ad6:whisperwood-daily-v1",
+        "dailyTopUp": true,
+        "turns": 0,
+        "displayName": "Store Clerk",
+        "occupation": "shopkeeper",
+        "appearance": "aw:seed-trader",
+        "registryGeneration": "civ-whisperwood-clerk-v1",
+        "publicShift": 0,
+        "fixtures": [
+          {
+            "at": [
+              8,
+              2,
+              5
+            ],
+            "asset": "pack5:093",
+            "variant": "sunspire-reliquary-plinth",
+            "orientation": 0,
+            "authoredUse": "unpowered-display-plinth"
+          },
+          {
+            "at": [
+              11,
+              2,
+              6
+            ],
+            "asset": "pack5:093",
+            "variant": "sunspire-reliquary-plinth",
+            "orientation": 0,
+            "authoredUse": "unpowered-display-plinth"
+          },
+          {
+            "at": [
+              3,
+              2,
+              8
+            ],
+            "asset": "pack5:091",
+            "variant": "cartographers-oak-desk",
+            "orientation": 0,
+            "authoredUse": "secure-table"
+          },
+          {
+            "at": [
+              8,
+              2,
+              9
+            ],
+            "asset": "pack5:093",
+            "variant": "sunspire-reliquary-plinth",
+            "orientation": 0,
+            "authoredUse": "unpowered-display-plinth"
+          },
+          {
+            "at": [
+              13,
+              2,
+              10
+            ],
+            "asset": "pack5:093",
+            "variant": "sunspire-reliquary-plinth",
+            "orientation": 0,
+            "authoredUse": "unpowered-display-plinth"
+          },
+          {
+            "at": [
+              13,
+              2,
+              3
+            ],
+            "asset": "pack5:086",
+            "variant": "festival-fascia",
+            "orientation": 2,
+            "authoredUse": "service-counter"
+          },
+          {
+            "at": [
+              15,
+              2,
+              14
+            ],
+            "asset": "pack4:057",
+            "numericId": 170,
+            "orientation": 0
+          },
+          {
+            "at": [
+              9,
+              2,
+              3
+            ],
+            "asset": "pack4:035",
+            "numericId": 165,
+            "orientation": 0
+          }
+        ],
+        "intents": {
+          "travel": [
+            "walk-to-sales-counter",
+            "return-to-stockroom"
+          ],
+          "rest": [
+            "staff-sales-counter",
+            "restock-original-shelves"
+          ]
+        }
+      },
+      "route": [
+        [
+          -81939.5,
+          11,
+          133889.5
+        ],
+        [
+          -81940.5,
+          11,
+          133889.5
+        ],
+        [
+          -81941.5,
+          11,
+          133889.5
+        ],
+        [
+          -81942.5,
+          11,
+          133889.5
+        ],
+        [
+          -81943.5,
+          11,
+          133889.5
+        ],
+        [
+          -81944.5,
+          11,
+          133889.5
+        ],
+        [
+          -81944.5,
+          11,
+          133888.5
+        ],
+        [
+          -81944.5,
+          11,
+          133887.5
+        ],
+        [
+          -81944.5,
+          11,
+          133886.5
+        ],
+        [
+          -81944.5,
+          11,
+          133885.5
+        ],
+        [
+          -81944.5,
+          11,
+          133884.5
+        ],
+        [
+          -81944.5,
+          11,
+          133883.5
+        ],
+        [
+          -81944.5,
+          11,
+          133882.5
+        ],
+        [
+          -81944.5,
+          11,
+          133881.5
+        ],
+        [
+          -81944.5,
+          11,
+          133880.5
+        ],
+        [
+          -81943.5,
+          11,
+          133880.5
+        ],
+        [
+          -81942.5,
+          11,
+          133880.5
+        ],
+        [
+          -81941.5,
+          11,
+          133880.5
+        ]
+      ],
+      "publicCell": [
+        -81942,
+        11,
+        133878
+      ]
+    },
+    "pairedPublicCourses": [],
+    "mountedEntranceCourses": [
+      {
+        "entrance": {
+          "index": 0,
+          "at": [
+            -81946,
+            11,
+            133876
+          ],
+          "facing": "north"
+        },
+        "offset": 0.1,
+        "roadStart": {
+          "x": -81946,
+          "feet": 10,
+          "z": 133871
+        },
+        "approachRoadEnd": {
+          "x": -81946,
+          "feet": 10,
+          "z": 133871
+        },
+        "course": [
+          {
+            "x": -81946,
+            "feet": 10,
+            "z": 133871
+          },
+          {
+            "x": -81945.9,
+            "feet": 10,
+            "z": 133871
+          },
+          {
+            "x": -81945.9,
+            "feet": 10,
+            "z": 133872
+          },
+          {
+            "x": -81945.9,
+            "feet": 10,
+            "z": 133873
+          },
+          {
+            "x": -81945.9,
+            "feet": 10,
+            "z": 133874
+          },
+          {
+            "x": -81945.9,
+            "feet": 10,
+            "z": 133875
+          },
+          {
+            "x": -81945.9,
+            "feet": 11,
+            "z": 133876
+          },
+          {
+            "x": -81946,
+            "feet": 11,
+            "z": 133877
+          }
+        ],
+        "forward": {
+          "ok": true,
+          "frames": 88,
+          "reached": 8,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 110,
+          "reached": 8,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "entry": {
+    "kind": "candidate-only-stock-native-entrance-course",
+    "version": 1,
+    "scope": {
+      "seed": 811921,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": "civ:surface-v1:811921:-107:174"
+    },
+    "classification": "village",
+    "plot": {
+      "canonicalId": "r2:magic-shop:enchanted-forest:medium:01",
+      "sourceVersion": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+      "origin": [
+        -81955,
+        9,
+        133876
+      ],
+      "turns": 0
+    },
+    "contractSha256": "d4957b86ccfaaa634afa891b067cefc022247a43cf1e8cb33ab38e447f3627fc",
+    "placementSha256": "71e522440ba6426d3b2fb35e5567afe7e033bb9b67dd51d420d21c2fb5208a5e",
+    "mountedImageSha256": "7526f55b19048230824413c4abe76aea52d96ae67bf301aa2ad3270db0c4c497",
+    "walkedStage": "placement",
+    "winner": {
+      "entrance": {
+        "index": 0,
+        "at": [
+          -81946,
+          11,
+          133876
+        ],
+        "facing": "north"
+      },
+      "offset": 0.1,
+      "roadStart": {
+        "x": -81946,
+        "feet": 10,
+        "z": 133871
+      },
+      "approachRoadEnd": {
+        "x": -81946,
+        "feet": 10,
+        "z": 133871
+      },
+      "course": [
+        {
+          "x": -81946,
+          "feet": 10,
+          "z": 133871
+        },
+        {
+          "x": -81945.9,
+          "feet": 10,
+          "z": 133871
+        },
+        {
+          "x": -81945.9,
+          "feet": 10,
+          "z": 133872
+        },
+        {
+          "x": -81945.9,
+          "feet": 10,
+          "z": 133873
+        },
+        {
+          "x": -81945.9,
+          "feet": 10,
+          "z": 133874
+        },
+        {
+          "x": -81945.9,
+          "feet": 10,
+          "z": 133875
+        },
+        {
+          "x": -81945.9,
+          "feet": 11,
+          "z": 133876
+        },
+        {
+          "x": -81946,
+          "feet": 11,
+          "z": 133877
+        }
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 88,
+        "reached": 8,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 110,
+        "reached": 8,
+        "reason": null
+      }
+    }
+  },
+  "bankPath": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/q1855-whisperwood-exact-actual-811921-exact-native-bank.json",
+  "bankPin": "1562242a000fa4100c74f5ba8daa2e949d1f2f3b0656738acb519c1d28679223"
+}

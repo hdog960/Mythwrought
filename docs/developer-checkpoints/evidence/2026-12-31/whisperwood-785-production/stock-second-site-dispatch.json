@@ -1,0 +1,1890 @@
+{
+  "authority": false,
+  "spec": {
+    "schema": "mythwrought.catalog-second-site-dispatch.v1",
+    "purpose": "catalog-second-site",
+    "family": "reviewed-general-store-job-v1",
+    "canonicalRoot": "D:/MW-CIV-Root-q1447-Canonical",
+    "files": {
+      "queue": "C:/Users/Hunter/Documents/Codex/Mythwrought-Catalog-Queue.json",
+      "claims": "D:/Mythwrought-Local-Workforce-DOT/mythwrought-claims-rev1857.json",
+      "owners": "D:/Mythwrought-Local-Workforce-DOT/owner-pairs-rev1857.json"
+    },
+    "expected": {
+      "head": "be4490b6c5e240d377bf116f3eaadfd887fcc28a",
+      "revision": 1857,
+      "queueSha256": "53fda5dac37095e6454b8bcf07e7a1d97be53015cbb0cb4c6a8a89b9b216b2e9",
+      "claimsSha256": "6cfa8630678be35979ab1f73619f55604003310e3c361d0b9da9c78026ca1d77",
+      "ownerSha256": "b9e5ab0c4c0b9296c6e1b285c985548e10f095d2cc9f36835edd940f8af5109c",
+      "id": "r2:magic-shop:enchanted-forest:medium:01",
+      "version": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+      "contractSha256": "d4957b86ccfaaa634afa891b067cefc022247a43cf1e8cb33ab38e447f3627fc",
+      "site": "civ:surface-v1:41928:-199:-475",
+      "seed": 41928,
+      "origin": [
+        -152509,
+        9,
+        -364290
+      ],
+      "turns": 0,
+      "receiptPath": "docs/developer-checkpoints/evidence/2026-12-31/whisperwood-retained-A-q1856/receipt.json",
+      "receiptSha256": "ec0db743072fafd66eb13367b3e9e64a3094430ff477c3d814605cc828a7eab8",
+      "reportPath": "docs/developer-checkpoints/evidence/2026-12-31/whisperwood-retained-A-q1856/report.json",
+      "reportSha256": "b2a73906f652ba298aa39f375770e7c7dce8c36289be5940eb7547df878908ce",
+      "pairPath": "docs/developer-checkpoints/evidence/2026-12-31/whisperwood-retained-A-q1856/native-pair.json",
+      "pairSha256": "0aa31c2e639af6a8a45f281ba0a48c767c29a5d329dcc017cdf02b6458f106ac"
+    },
+    "contract": {
+      "canonicalId": "r2:magic-shop:enchanted-forest:medium:01",
+      "sourceVersion": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+      "dimensions": [
+        19,
+        13,
+        18
+      ],
+      "foundations": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          17,
+          0
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          17,
+          2
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          17,
+          4
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          16,
+          5
+        ],
+        [
+          17,
+          5
+        ],
+        [
+          18,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          17,
+          6
+        ],
+        [
+          18,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          16,
+          7
+        ],
+        [
+          17,
+          7
+        ],
+        [
+          18,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          15,
+          8
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          17,
+          8
+        ],
+        [
+          18,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          16,
+          9
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          18,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          16,
+          10
+        ],
+        [
+          17,
+          10
+        ],
+        [
+          18,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          18,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          13
+        ],
+        [
+          18,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          17,
+          14
+        ],
+        [
+          18,
+          14
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          3,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          3,
+          17
+        ],
+        [
+          4,
+          17
+        ],
+        [
+          5,
+          17
+        ],
+        [
+          6,
+          17
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          17
+        ]
+      ],
+      "entrances": [
+        {
+          "at": [
+            9,
+            2,
+            0
+          ],
+          "facing": "north",
+          "road": true
+        }
+      ],
+      "orientations": [
+        0
+      ],
+      "surfaceKinds": [
+        "enchanted"
+      ],
+      "setbacks": 1,
+      "maxFoundationDepth": 4,
+      "maxFoundationCells": 1368,
+      "maxSurfaceRise": 4
+    },
+    "target": {
+      "id": "r2:magic-shop:enchanted-forest:medium:01",
+      "version": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+      "site": "civ:surface-v1:811921:-107:174",
+      "seed": 811921,
+      "region": [
+        -107,
+        174
+      ],
+      "pairSha256": "1e02d7436b816e63025958ba86d28d57abef6de0beb6f59749fcb583f8d91275"
+    },
+    "artifacts": {
+      "source": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/whisperwood-retained-A-q1856/original.json",
+        "sha256": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c"
+      },
+      "native": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/whisperwood-retained-A-q1856/native-report.json",
+        "sha256": "a070a814fec98a32f451c4f8ab267bc7e52047cf7095f3ab3323178196e0ba44"
+      },
+      "manifest": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/whisperwood-retained-A-q1856/private-manifest.json",
+        "sha256": "ba116f2850e69806cbe485565e4ac28bea55a2a9db1ea1f329490f42fc1be1c0"
+      },
+      "ledger": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/whisperwood-retained-A-q1856/ledger.json",
+        "sha256": "7bbd2af279aed0661f20d9151b249704df9fd7ac4aa9bf2b6370ea717664c6da"
+      },
+      "workdays": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/whisperwood-retained-A-q1856/workdays.json",
+        "sha256": "16585c4607e94c5b4044447616cc482060ea32cf94486c674ea3c0768cf29012"
+      },
+      "coldAudit": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/whisperwood-retained-A-q1856/cold-audit.json",
+        "sha256": "02a2b3eec8cc969a957e5eb01b35202f082418bd53f5979c171d3b764d7b648b"
+      },
+      "front": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/whisperwood-retained-A-q1856/front.png",
+        "sha256": "da2cd8e18c62b9f4d38092c1018d0ae2fbb36ee9bf2d1c8a804c3b9f277c5b00"
+      },
+      "counter": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/whisperwood-retained-A-q1856/counter.png",
+        "sha256": "864b4d60f43c60a2322dd749f83e1b9535f39e7fac3de75cb4eb77a62b346b72"
+      },
+      "coldCounter": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/whisperwood-retained-A-q1856/cold-counter.png",
+        "sha256": "a160102072ebdaceb459627dec704476c76e25a4c271391e28775550082e38dc"
+      }
+    },
+    "launch": {
+      "kind": "installed",
+      "configPath": "D:/MW-CIV-Whisperwood-Pixel-Private-q1854/site-811921-q1855/config-q1856.json",
+      "configFileSha256": "95410f7d8c1c6ac693f11da20845e4558178d24b2128e2b832fd02c4b05a86d3",
+      "configSha256": "8e3d9e4d5185c9ecaaf8b30bc4977f275b3efec5b8d90e0bb1c3cd46951d4154",
+      "args": [
+        "ba116f2850e69806cbe485565e4ac28bea55a2a9db1ea1f329490f42fc1be1c0",
+        "D:\\MW-CIV-Whisperwood-Pixel-Private-q1854/site-811921-q1855/pair.json",
+        "D:\\MW-CIV-Whisperwood-Pixel-Private-q1854/site-811921-q1855/native.json",
+        "D:/MW-CIV-Whisperwood-Pixel-Private-q1854/B-installed-q1857",
+        "--exterior-plan=D:\\MW-CIV-Whisperwood-Pixel-Private-q1854/site-811921-q1855/whole-camera.json",
+        "--exact-identity=D:/MW-CIV-Whisperwood-Pixel-Private-q1854/site-811921-q1855/exact-identity.json#31d06da64ac57ae92a9ed070cce20559b4e57b3cba5f00cb20700a464bcc0921"
+      ],
+      "targetBindingPath": "D:/MW-CIV-Whisperwood-Pixel-Private-q1854/site-811921-q1855/exact-B-target-binding-q1857.json",
+      "targetBindingSha256": "a1bf4a79c04942b42f358832e2f96ac4ef48c3baa690813374e0034865ca6947"
+    }
+  },
+  "gate": {
+    "schema": "mythwrought.retained-first-site-dispatch-gate.v1",
+    "historicalRoleVerified": true,
+    "currentLawfulSite": true,
+    "readyForIndependentSecondSite": true,
+    "reason": "verified-current-positive-first-site",
+    "geometry": {
+      "owner": "r2:magic-shop:enchanted-forest:medium:01",
+      "version": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+      "seed": 41928,
+      "site": "civ:surface-v1:41928:-199:-475",
+      "origin": [
+        -152509,
+        9,
+        -364290
+      ],
+      "turns": 0,
+      "dimensions": [
+        19,
+        13,
+        18
+      ],
+      "road": [
+        [
+          -152500,
+          6,
+          -364296
+        ],
+        [
+          -152500,
+          6,
+          -364297
+        ],
+        [
+          -152500,
+          6,
+          -364298
+        ]
+      ],
+      "placementSha256": "6dd156efbc51c4dbcd1968c41105c849e2763966f212742aae127641649dd314",
+      "pavingSha256": "53be4edc11107eeb6ca044d9b0ede06df2e29a9a7151ad2647a4081d5bcd51c0"
+    },
+    "review": {
+      "queueRevision": 1857,
+      "snapshotSha256": "6cfa8630678be35979ab1f73619f55604003310e3c361d0b9da9c78026ca1d77",
+      "archiveSha256": "b9e5ab0c4c0b9296c6e1b285c985548e10f095d2cc9f36835edd940f8af5109c",
+      "geometrySha256": "18984bd99a7062c2fd3f1b4701d969d2d3cdb5b7a136c973718d4181ee262aa6",
+      "state": "owner-overlap",
+      "advanced": false,
+      "conflicts": [
+        {
+          "owner": "r2:magic-shop:enchanted-forest:medium:01",
+          "version": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+          "origin": [
+            -152509,
+            9,
+            -364290
+          ],
+          "turns": 0,
+          "pairSha256": "0aa31c2e639af6a8a45f281ba0a48c767c29a5d329dcc017cdf02b6458f106ac",
+          "reason": "road-road",
+          "at": [
+            -152500,
+            6,
+            -364296
+          ]
+        },
+        {
+          "owner": "r2:magic-shop:enchanted-forest:medium:01",
+          "version": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+          "origin": [
+            -152509,
+            9,
+            -364290
+          ],
+          "turns": 0,
+          "pairSha256": "0aa31c2e639af6a8a45f281ba0a48c767c29a5d329dcc017cdf02b6458f106ac",
+          "reason": "plot-plot"
+        }
+      ],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "foreign": [],
+    "exactOwner": false,
+    "exactReservation": true,
+    "uncovered": [],
+    "expected": {
+      "head": "be4490b6c5e240d377bf116f3eaadfd887fcc28a",
+      "revision": 1857,
+      "queueSha256": "53fda5dac37095e6454b8bcf07e7a1d97be53015cbb0cb4c6a8a89b9b216b2e9",
+      "claimsSha256": "6cfa8630678be35979ab1f73619f55604003310e3c361d0b9da9c78026ca1d77",
+      "ownerSha256": "b9e5ab0c4c0b9296c6e1b285c985548e10f095d2cc9f36835edd940f8af5109c",
+      "id": "r2:magic-shop:enchanted-forest:medium:01",
+      "version": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+      "contractSha256": "d4957b86ccfaaa634afa891b067cefc022247a43cf1e8cb33ab38e447f3627fc",
+      "site": "civ:surface-v1:41928:-199:-475",
+      "seed": 41928,
+      "origin": [
+        -152509,
+        9,
+        -364290
+      ],
+      "turns": 0,
+      "receiptPath": "docs/developer-checkpoints/evidence/2026-12-31/whisperwood-retained-A-q1856/receipt.json",
+      "receiptSha256": "ec0db743072fafd66eb13367b3e9e64a3094430ff477c3d814605cc828a7eab8",
+      "reportPath": "docs/developer-checkpoints/evidence/2026-12-31/whisperwood-retained-A-q1856/report.json",
+      "reportSha256": "b2a73906f652ba298aa39f375770e7c7dce8c36289be5940eb7547df878908ce",
+      "pairPath": "docs/developer-checkpoints/evidence/2026-12-31/whisperwood-retained-A-q1856/native-pair.json",
+      "pairSha256": "0aa31c2e639af6a8a45f281ba0a48c767c29a5d329dcc017cdf02b6458f106ac"
+    },
+    "grantsPlacementAuthority": false,
+    "admitted": false
+  },
+  "checked": {
+    "stage": "D:\\MW-CIV-Whisperwood-Pixel-Private-q1854\\stage",
+    "runner": "tests/civ-reviewed-single-arcane-paid-whole-front-DOT.mjs",
+    "runnerSha256": "350f4d919cd3bccd5c03d36f07ad179fc037d077023ebe3b05f7502564caca07",
+    "manifestSha256": "ba116f2850e69806cbe485565e4ac28bea55a2a9db1ea1f329490f42fc1be1c0",
+    "consumers": {
+      "playwright": [
+        "tests/civ-reviewed-single-arcane-paid-whole-front-DOT.mjs"
+      ]
+    },
+    "pins": {
+      "tests/civ-reviewed-single-arcane-paid-whole-front-DOT.mjs": "350f4d919cd3bccd5c03d36f07ad179fc037d077023ebe3b05f7502564caca07",
+      "tools/civilization/verify-reviewed-arcane-front-geometry-DOT.mjs": "eb249007dd37b7d444653be23164acf108fe1c94686043dfe10cd9ed15213adf",
+      "tools/civilization/prestige-source-front-geometry-numeric-crate-private-DOT.mjs": "d8150c931d4a04cbd34d668f518634bc940c9d1f0cc11cb3e8d244dfe09384bd",
+      "tools/civilization/prestige-reviewed-trade-physical-projection.mjs": "0e481e93760eb8df88126bdf3641cb7278817b1445e893147e12b996f32cb081",
+      "src/civilization/original-general-store.mjs": "6ed881db016d40eeeebe6bd3951a3b6618e4d8f88f18d5ee5cf2fb6d9753ea70",
+      "src/civilization/prestige-whole-source-preview.mjs": "d0cda8eeaa37e63746456d00b6b5723e01bc107aa16afd7b615cabfe815c6cb6",
+      "src/civilization/trade-materializer.mjs": "3ac7f697e443e80252fb07b5b20a6d27eecba560e5ee0eef213100f19de73328",
+      "src/voxel-shape-interactions.mjs": "ed48740f8feec2cb329b917b4033b5115ea541593bc2b5f84fe9e703eefde4b9",
+      "tools/civilization/prestige-geometry-front-dense-bins.mjs": "fc4edcec4a934cedb84464f1695726347fe8ea70e0c0a9c9feac8ad5b2e9285d",
+      "tools/civilization/prestige-source-front-geometry.mjs": "7c06e76b3cb6c5c156dde9f3afc3731b1c6e3946fbc3d7164aac528b96cdacb1",
+      "src/builder-assets/pack3-runtime.mjs": "022382747e34255bf6a3df25c9a1011e123c189f6a2296d3abc215899f753398",
+      "tools/civilization/prestige-authored-roof-same-bin-probe.mjs": "d7644f7e1de2a9b41e67373a722d2d0b7eb4b414755586933098ce5e5440ca80",
+      "tools/civilization/prestige-dense-whole-silhouette.mjs": "3791c06fc414d2e46b983f55b07553ba887fdb386f900671542e6e182345b2d3",
+      "tools/civilization/prestige-foreground-clear-exterior.mjs": "0a0584ce02f8e1fce9021d7aabba6fd5d1d9f8322cf85fc8495ed2c3c31d9405",
+      "src/voxel.mjs": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085",
+      "src/world-height.mjs": "b8695447c4a642968415acf17c482bd154e885ea0d3e4daac1b355c58eb8ecae",
+      "tests/helpers/civ-prestige-visual-views.mjs": "eb0429d034befd10b623a6201d9ef41549d7416f0855388f4909b1e840ee6933",
+      "src/world-height-stream.mjs": "68709ebe1ac283f2eca0bf9a7524cbdbcc9203fb6a6c77feb3c1c0c18c62221b",
+      "src/depth.mjs": "b47d956c98e848f4e954b411ff0136a6d1df87d0107e2f1b1e78cd9eadc069f1",
+      "src/camera.mjs": "8e4e17d0185cd0bbd72c66e42a6eb543dee872eeb53feb9f71a3c74224f001ce",
+      "src/veilreach/native-volume-appearance.mjs": "03436ee515a98f316eb1c8a856b97d27deead0bdc1fefcd8bd84e22b1141b900",
+      "src/veilreach/native-volume-frustum.mjs": "936d20229c0d5072b4eb5f891be2a35cf7064ccf1ff84411616d7dfd440a4a14",
+      "tests/helpers/civ-prestige-visual-handoff.mjs": "faaca1c9168952720f248326e174646037dc7ee250237e1c93c971c28cb29f6f",
+      "src/prestige-transparent-owner-witness.mjs": "baba8981703fec9376acc1f686a35e6580ed91d749d6b9106eab0217cc3d1854",
+      "tests/helpers/civ-prestige-visual-progress.mjs": "b8d166d4bfd749fcfbd571190e2f9faa1f85a9ec928a1f86aff56a38f50c39d8",
+      "tools/civilization/material-balanced-shell-plan.mjs": "4d754ba0081494ee8868eb3819f6c56e739c2fe320b2b8bcc42ecee26b780706",
+      "tools/civilization/shop-warm-exterior-plan.mjs": "3ef1a3c9aee53abcb04bbea505af63ae515d6ba495c47f0e1f88ecbbcca5e3c1",
+      "tests/helpers/civ-stock-near-terrain-readiness.mjs": "91129af44197ea9348204176bb54ed04274b9fdfc4f39ff0ce0caff9c470b156",
+      "tests/helpers/civ-prestige-settled-camera.mjs": "835d6b34f57dac76e2495dc90d2c591edb4e7868819a93a005f684965357a63c",
+      "tests/helpers/civ-prestige-camera-readiness-DOT.mjs": "a1b25893953e289bb5308c50e13184af0d3e995f2f3510ab9349cb15f8076e44",
+      "tools/civilization/source-composition-screen.mjs": "76229ca250385cbd8789eb9c5142f5527c315b356105b7526797bc90ad2fadd3",
+      "tools/civilization/prestige-authenticated-mounted-trade-optics.mjs": "5aef227fd27387e30165cd916c27d179827c0a5ac90174bc1b3d890640542d61",
+      "src/civilization/placement-stage.mjs": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde",
+      "src/civilization/placement-save-repair.mjs": "170bbca28b1c972a51333674f2b6ca2e3e9ef489ba3e80c09b6a76119380ee16",
+      "tools/civilization/prestige-owner-claims.mjs": "8f152ed1384f8091c753069327f5c65725df31a33eebd9cd1277c396e77e354f",
+      "src/civilization/site-discovery.mjs": "3efc50bd715ce2b6691a5e7c013ab52470518db4eddbb13cffa071ad9e1085e9",
+      "tools/civilization/prestige-authored-mounted-trade-door-projection.mjs": "8518110f80d0f5001a9e59891b2e8eaf8df005a1b9eea8e644ff6be83cbd02f5",
+      "src/builder-assets/manual-five-pack.mjs": "9ae86814c8f0eaea07b141820d4fccd7a457865921b277ffafa9e322b6e1f9cc",
+      "tools/civilization/prestige-dense-whole-silhouette-exact-roof.mjs": "775ffc3bcdc6b140f1e602c01792127c35d6c2790b7e564d0f0ba61de6d1dd4b",
+      "src/physics.mjs": "bdfd703f1aadf19fba9d55c8d5d1082d8d453d09c0f5d8d7dc0f06bf2d1c27e0",
+      "tests/helpers/civ-exact-grounded-seat-settle-DOT.mjs": "3f916b9bd5c29f9de7cd666e65aa0388f4e8cd837548c3b1e309a96a8395e866",
+      "tests/helpers/civ-material-actor-only-capture.mjs": "5fa9bcc4f02a1a23ba9c040870d4e909d3d2d13e7840079622b90fcc20947b81",
+      "tests/helpers/civ-owned-canvas-raster.mjs": "44cb1b7d706888b4f72cf55ee7af0efa3eaca5c10a7d1a54345b1b1ccc8b5032",
+      "src/render-budget.mjs": "2da16f5acfddb3e6d1989b337c5b80ae40987336be2f3cff680cd038400218b3",
+      "tests/helpers/civ-material-actor-visibility.mjs": "5e78f69aa9609a97c7dae5a5ea34836caf026b85cdc949404d5b4a87f4a46c2e",
+      "tests/helpers/civ-exact-reviewed-arcane-fixtures-DOT.mjs": "3b94d76802efa1bcdd1363bd6f08d3aa22a584ae4f460a5924805626e42bfde9",
+      "src/block-packs/pack-5/fixture.mjs": "81a85b43481abefb6f2257126880360c78ea633189c7e81d0ed0b7ab69272f81",
+      "src/pack5-integration/catalog.mjs": "07deca92fca7c1a56b6d12549cd9272215af2b46d7f3f167754b221cc44387ce",
+      "tests/helpers/civ-exact-dispatch-identity.mjs": "12288f1273b7ff0e90851e78aba0fe5b8d6fb520a7f6fbb36c81d20a328d1bca",
+      "tools/civilization/ordinary-theater-browser-dependency.mjs": "1c4dd6e7971b264d95dddb653ca59fb8201bf85c3553be2edc2ecef26fe4bce8",
+      "tools/civilization/shop-whole-exterior-reviewed-arcane-DOT.mjs": "7d1c2c469a742fdc2ec2aeda38357ecf7411bfe6d992ab1a692ed8fc8da0c3ff",
+      "tests/helpers/civ-shop-whole-preview.mjs": "67c5e9c8a3ac4a8a9c24d2abc32060a47b5fd736bc88576c54c3e315ef6ac082",
+      "tests/helpers/civ-shop-whole-preview-restore.mjs": "bcb97816765175a5da59d9cd724e465863af233f7537bc253ea6cd3aba535fb4",
+      "tests/helpers/civ-bank-atomic-proof.mjs": "0f047db42f6cc47b988722805c0bc8725e1986d17be20ba9ed8a003e7cad7c93",
+      "tests/helpers/civ-bank-witness-baseline.mjs": "098c663e981b0e6189edd0f1f6069c7a952f288b5da30d7d32d1b25ded5d5af7",
+      "tests/helpers/civ-preview-manifest-boundary.mjs": "a60d707eed65e1fb4ae02cb33585ef51be20e128e1ffe92be11fe31d975e5f46",
+      "tests/helpers/civ-shop-owned-canvas-readiness.mjs": "1aa525e6702b0805f153cbf5994caf6a51f18fcf612c89cb9c6a1a1ddb0d2ca4",
+      "tools/civilization/workday-observer.mjs": "bb3e749bb4defc616d7641f3470c0e3d577a1a11703016b1c554123c57176aa8",
+      "src/civilization/desert-village-workplaces.mjs": "95a9fc6b1ffccd249f9c5c788bc5698f60b94ef7af93ae13bb0cb85a4582d76b",
+      "src/world-ascension/aetherwilds-workplace-actors.mjs": "6d7d39fc0cddcbbb4bd55b63149a4a50fdce967e7bbb071ca4de3ec60a2f0c4d",
+      "src/persistence.mjs": "2c967bab8d2e86b5874d6077c0bc88755b5046baef0709377d443628a5d5578e",
+      "src/civilization/original-shop-wares.mjs": "6ba8ed42295e3a30bb30ad7a50e32eda3a6eca32aff68d126a606c687e218f11",
+      "src/civilization/ordinary-desert-production.mjs": "9fcc130449d89dc8f52dc2ba3784d065831254d465e7ca1074fd6091d679be2f",
+      "tools/civilization/reviewed-shop-site.mjs": "6d15ebf8b680bd7730451cebc4fabc193faf29fb11f3f6dbb39bacb8140f2ce4",
+      "src/civilization/original-pet-shops.mjs": "4e6331cd031183654354140cd3609b54d20d5824d01e728b0b7d5f459676a9d4",
+      "tools/civilization/reviewed-shop-site-exact-select.mjs": "d159c0dd7a8dd2696f8201be36483f9fb0670686ce7a5446f120de64f5dc641f",
+      "tools/civilization/open-exact-reviewed-arcane-world-DOT.mjs": "396eb63853ddbbff9b42407032b7053aa1dc1f876af7d1dad4a3abee4947421b",
+      "tools/civilization/open-staged-shop-world.mjs": "ff3bc6ef7755206a9dbd1e1a89055501800480bf553f46623deef1a5f7ecd85a",
+      "src/builder-assets/manual14-expanded-store.mjs": "e1f0ff5f61ff7674f5c9e1eff9ff75c878b66a43a94dce996f4b3e06f4de3f0a",
+      "src/civilization/manual14-construction-world-storage.mjs": "6b18b270e4d347ab724881d400c36db750cd8760d9a2e971e00f74d89d0d71f1",
+      "src/civilization/settlement-materializer.mjs": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16",
+      "src/manual-biomes/m2-runtime-bridge.mjs": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf",
+      "src/civilization/manual14-expanded-world.mjs": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b",
+      "src/civilization/settlement-identity.mjs": "41d9a49aefe827295c6e9bd2dfd66a4bdef86ed8da1da99676180a554ac259b9",
+      "src/civilization/village-connection.mjs": "298e6d6a6ff4ee860dc6160e613e396f52046b8aa7c461d4622e1d8a75d46260",
+      "src/manual-biomes/mountain-v8-isolated-storage.mjs": "faa3c54207803a60d2f2c9fb85199565468fb63b27b392804047cbe83a7d5fe0",
+      "tools/civilization/reviewed-general-store.mjs": "8cc4a0c03d9c90159aa137f5ee0f68a638a7d8f89cd9ad897b6b4bf894cb88c1",
+      "tools/civilization/reviewed-general-store-native-paired-course.mjs": "a0d1a9ea5991197054a31322749239c3ee9a14f28f12a78aa8c40d3dbd63772a",
+      "tests/helpers/civ-prestige-known-cold-custody.mjs": "250185d0cda62b64739d8b7edac8610a998ed4b2e9757f75504eadf04372a57b",
+      "tests/helpers/civ-prestige-cold-custody.mjs": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+      "tests/civ-prestige-initial-road-browser.mjs": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+      "tests/helpers/civ-prestige-cold-custody-observed.mjs": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+      "tests/helpers/historical-lane02-07/helpers/civ-prestige-cold-custody.mjs": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+      "tests/helpers/historical-lane02-07/civ-prestige-initial-road-browser.mjs": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+      "tools/civilization/reviewed-tailor.mjs": "26f18a14c5faea90da82ecf3e898bb0d36527044a313c17e34a96e211817341a",
+      "src/age-of-discovery/commerce-settlement.mjs": "4ca6cd9326294951693e0d80abed7fe023ef218bde0c6c0834f156e0a5dddec0",
+      "src/civilization/workplace-citizen.mjs": "21a5bf72745f8d87ad8901b3db1124e4f85502c7e60ad494724904146e363150",
+      "tools/civilization/reviewed-sundried-paired-actual.mjs": "e7f64aff5d7a50256bc92cc28403ef0bc59ab4d609d9d19990ff1a4d7050e8dc",
+      "tools/civilization/reviewed-sundried-composite-job.mjs": "2ef414f2c139718982646dbf96c4312c0350be620cb908e45dbce23a63019a66",
+      "tools/civilization/reviewed-mossvial-retained-visuals.mjs": "9542ca678ce23d54e7b4dc39f2a081c720d18c973b996cae626af5d51ad7b449",
+      "tools/civilization/village-plot-replay.mjs": "0471a5cd2b935c5a15e7565e47dd67af015168af75344fb4ec4d1279ca289fc7",
+      "src/block-packs/pack-2/water.mjs": "3646a7034254f1ea520d47122230cfcda1cf8954c98f94bf2d39754377bf5508",
+      "src/builder-assets/manual14-layer.mjs": "75bbb04a4634aa36eb6cdae6f0ebc289feff34e1012c6ed31a83a2cfeeee768d",
+      "src/builder-assets/manual14-mesh.mjs": "7f3a56a0e2206b3899cd9787eae88737aeaa18b95d8902fea5117a5f4edd0984",
+      "src/builder-assets/pack3-live.mjs": "5ad73588933c0b8092c1f5dd62bd389c35bbe77d6e39cdd10d6830485855d9d1",
+      "src/civilization/hearth-materializer.mjs": "95ebd298a91c7d8c84ff705462124c3b7b4d45a0e31dd554d89a58924599f0c7",
+      "src/indexed-terrain-geometry.mjs": "fbba4de744a828f559cd4fb94f7aeadbb83c3ac6aed5ddbe92878b47b3e6836e",
+      "src/civilization/cohort-placement.mjs": "c5a0dcf0985084b6a7726d7b91a559b49afd40411196e77c2c9882e8af830979",
+      "src/civilization/combined-settlement-region.mjs": "1c08296bb4403ecccfaecea0a3284b896a2b8a65463d1917ef660de7a7985c13",
+      "src/civilization/placement-recovery.mjs": "29926cde3cc0fc3c20043036aa2109901dedc72d6ca6861214287dd6bc888223",
+      "src/civilization/placement-owner.mjs": "ae57b99ca3cfd0a4f11e6d23a7d5f44a48efba880ba0644f95cdf87b8c51e76a",
+      "src/civilization/road-placement.mjs": "67c5bf7e7e3cfc0b308d754024d30c0521b0479088cdb08d3ad16cdc48e260fb",
+      "src/civilization/village-road.mjs": "7b777d2fe7e05fbb005ccd1d35f3920c4aa50326325b7640b71795d8e8f43784",
+      "src/civilization/village-plot.mjs": "b8565a388532c9a2e5ba91209829ffa38922910c6c8b235b669a11f4b2c97401",
+      "src/civilization/redwash-counter.mjs": "d64c47ce41236062debb326169582978f08253b2348454218ecf84373570131d",
+      "src/civilization/oasis-shore-access.mjs": "2f42eef7f024633beac6f0b865cb3d9b4d0a67383550e27041e445d14d0509ec",
+      "src/living-underworld/retained-switchback-descent-route.mjs": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3",
+      "src/environment-ground.mjs": "393762e80fe37870f6a54f899231e575d2f2bf7e2d41dbc46ad1065f73a40678",
+      "src/manual-biomes/profile-world.mjs": "dd9c57f880f6f2c5dddcd1b80a513954c6efea380cff95923d52e07cf0077c47",
+      "src/manual-biomes/mountain-v8-new-world-admission.mjs": "33c2f6a8876c6cb68e40b01553ea4d25e7889741f4ef41e518158cd0d89cebe6",
+      "src/pack2-world.mjs": "967fb30b00ea723afa477a10e4bd934215e60fa62f2ed8726bb923ca5c6be3c2",
+      "src/pack2-integration.mjs": "d1a1518eef46a906254ac2917925902f295eb40790d3650410a71dba142e4308",
+      "src/pack5-integration/live-adapter.mjs": "4dcf0b3f4b4b8fa660a2259e45663caf004cc729e82f8e62d725d48ed07fbefa",
+      "src/pack5-integration/sidecar-storage.mjs": "170467398bac840f82067ec620ac67160fe86a82912f59a53c7b933e67562e08",
+      "src/seeds.mjs": "524aadad152dc4f7ba3a1d59488c021a2119f22b0bcaa69296abb1e35db13925",
+      "src/world-height-budget.mjs": "592d107946e274a32870fe8a74a67e8704bd53c4595a169a09693896e9edc80a",
+      "tools/civilization/village-oasis-survey.mjs": "642ab319a8289fd5cf68b3c38eaa3aa21427912bc47cd2e7d7ed553b6683a7a8",
+      "src/civilization/settlement-oasis-access.mjs": "b2271955c83d9c3f100aae8d137ff0acb0d09ae9a3fe6a76b96f5a51c363f2e7",
+      "tools/civilization/mounted-hearth-access.mjs": "e8475d5f4b9cdcaa931573cfc9c83e1bb3ecb933ae9eac3d5c4b7bf7390fcb74",
+      "tools/civilization/reviewed-frostmist-visuals.mjs": "bee4d8977ceeddda51bb0243f67061ac95d70d0fd744b4b74d876c0028279a0d",
+      "tools/civilization/reviewed-alderstar-visuals.mjs": "46d7b190be39447daf56075de44be43926dc16204d45d22d148865e2fcb6001d",
+      "tools/civilization/reviewed-granitevial-visuals.mjs": "ddaf2704692ebff73808045427de356d2bee7faa824efd5478e73620a699c628",
+      "tools/civilization/reviewed-rimstitch-visuals.mjs": "a5e08ae7c365ac16b6673258e92799bd5018b1e1317e5e79bb247be27197b7cd",
+      "tools/civilization/reviewed-cliffseam-visuals.mjs": "7681f14b9d9abbaa90831c4b76fe1a0acc742d1ed4ca5b608b7fbe1f4970171d",
+      "tools/civilization/reviewed-larkspindle-visuals.mjs": "72a145fe333379a04c4dfeefe232203bf65d7f2c7d85a10f34ae1269238e12fe",
+      "tools/civilization/reviewed-starfrost-visuals.mjs": "bf6d603a682985499ceafa1d561f61be063f551a8f93de44db9fce8f4754aa0b",
+      "tools/civilization/shop-whole-exterior-plan.mjs": "12f9defb7b814f32b940b5fb6ef721ca8cfb4d0f0d07f37aab5e413b35687197",
+      "tools/civilization/reviewed-starling-visuals.mjs": "c79108bb23dd5a7b43338f8b3eafb0c54652e61d34bd5c5678a2f5c24b111b19",
+      "tools/civilization/reviewed-moonspindle-visuals.mjs": "c69b43ab9aaf53eb2cd256c46f4820b202d1ee333d57b333c74b51df4114f6df",
+      "tools/civilization/reviewed-mintglass-visuals.mjs": "5f66cf4980601abdf5bd373cf0d29d42ef4fd0dfcef1f789559bb31e8f488a3b",
+      "tools/civilization/reviewed-amberstill-visuals.mjs": "e3ffca4b0e913e5d07f8d28128cfc9525776ba91a16122ccf0e215849f3150ad",
+      "tools/civilization/reviewed-frostglass-repair158.mjs": "f1bdaef5d93e6fe0456582fadbcadabdb9d8838d1485aaa80fc08bd723ee1e53",
+      "tools/civilization/pending-frostglass-roof-successor.mjs": "c7649a62bc72bc1fb1361b18d5944992a492318f40a0d4eeb6a2ecbfd1689bfc",
+      "tools/civilization/reviewed-sandglass-envelope-visuals.mjs": "5729d3dc729ebdf5ce2c5f5c7d03f5afc1172567cc3c4410846c8ebba94d5023",
+      "tools/civilization/reviewed-whitecap-strict-visuals.mjs": "58ec870794a87a59cc60f4dd72a5bb97af336e5a6d21e503720311fc467d3d47",
+      "tools/civilization/reviewed-willowmere-strict-visuals.mjs": "cb5fb99feb7162bd7c8ceca5122fe37df16bae62eaa33fb2b113a64cf863b00c",
+      "tools/civilization/prestige-catalog-seed-plan.mjs": "4eee483c492fa7b58a0eed4baa3c0c69b8014f7e67ec235d758f26f76a5dd180",
+      "tools/civilization/reviewed-starbark-strict-visuals.mjs": "6957d6b2b9178878f2978424af4e483339f3f1698be71c298af9b77dd5d38a68",
+      "tools/civilization/reviewed-saffron-strict-visuals.mjs": "16b58fc2c4a994272ab79f4414df4ed6864b4d9264d35cf2a314e93790c56720",
+      "tools/civilization/reviewed-thistleford-strict-visuals.mjs": "0b08c493f16eeb4d71948a2dbd16b6c7ddc9c5e31f5a25d0b47c78c27bb5a857",
+      "tools/civilization/reviewed-thornweave-direct.mjs": "d277c77e62fda15dc7fe6aa21849121a5e4b86b1f8107cd6b1fb54fc2b32c712",
+      "tools/civilization/reviewed-hailweft-direct.mjs": "b217c2dee45d97a77eb3159caa775420a2a08d33be5c78f999a77fc39fa0f407",
+      "tests/helpers/civ-embassy-strict-exterior.mjs": "de9d5ce86c7cf253cb6136417516964a5e748dae109fd92a224986d508ff8692",
+      "tests/helpers/civ-qualification-owned-canvas-mode.mjs": "08e2d363f1e892699910aa7932a505069d5b88c0cc60afeb530c570bab2b5750",
+      "src/civilization/original-institution.mjs": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc",
+      "src/builder-assets/pack3.mjs": "87cfaae3f2ca7c3d47cde94fe6b86e094fa778bcf4f6f80bbad715076eca1d0f",
+      "tests/helpers/aetherwilds-stock-walk.mjs": "294840f67e0583eef28841285b86124d9cb9f9d057a707312093ab40c3e7dfec",
+      "tests/helpers/civ-resident-source-inventory.mjs": "dda810f28ef4baac36af6bb3cbfb101f3f3f68e5b0c4bf8561dd62b0d15bf11c",
+      "tools/civilization/cold-authoritative-health.mjs": "971b29fcb020a0f8155dcff00e09de695163a2025f3dcf630ab8fd4e43084352",
+      "tools/civilization/shop-survival.mjs": "d105d6a18287341fb670204fb4ad974a5d4ad6106ba25ed1997f4cb3b89eced9",
+      "src/mobs/species.mjs": "392b24b8300ab1af22e67f0217d58b9c1279edbf3b0c7881f7695f37c011a5a7",
+      "tools/civilization/single-shop-health-capability.mjs": "ec690b02d7e7b66fbdb0a2e2cf3c96c02aa8063c94bc238558c85ecaad18de9d",
+      "tests/helpers/civ-ordinary-service-ledger.mjs": "51f2c0e2099bec3cb85396b0cddc6bd7e8c9f5318566be08bc7e373af5b502cf",
+      "src/civilization/service-placement.mjs": "09a5c342d0e9e4d1a65a1c3ada943ba0865837588dc5e3abf0310b00b08d3440",
+      "src/age-of-integration/gameplay-transactions.mjs": "448f308895ede6b672b031b5445ffbe8869cf916f6bee1aa68d5133639fa30e2",
+      "tests/helpers/civ-reviewed-offline-stage.mjs": "cdd34f5a694e95d9f001008e9f137b24f9c8f394094efc1f1dd8dc433a84d6bd",
+      "src/civilization/ordinary-settlement-index.mjs": "9e4ba32390053c520554ffde4da1393852e258d0d1ae023c265ad28c82038616"
+    },
+    "shell": {
+      "version": "20261231-v1855902",
+      "release": "20261231-alpha-paid-whisperwood-stock-private-q1855",
+      "modulePins": 1358,
+      "assets": 2403
+    },
+    "profile": {
+      "root": "C:\\Users\\Hunter\\AppData\\Local\\Temp",
+      "length": 46
+    },
+    "catalogSeedPlan": {
+      "schema": "mythwrought.catalog-seed-plan-preflight.v1",
+      "authority": false,
+      "ready": true,
+      "purpose": "two-world-catalog",
+      "source": {
+        "id": "r2:magic-shop:enchanted-forest:medium:01",
+        "version": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+        "contractSha256": "d4957b86ccfaaa634afa891b067cefc022247a43cf1e8cb33ab38e447f3627fc"
+      },
+      "sites": [
+        {
+          "id": "r2:magic-shop:enchanted-forest:medium:01",
+          "version": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+          "contractSha256": "d4957b86ccfaaa634afa891b067cefc022247a43cf1e8cb33ab38e447f3627fc",
+          "seed": 41928,
+          "region": [
+            -199,
+            -475
+          ],
+          "site": "civ:surface-v1:41928:-199:-475"
+        },
+        {
+          "id": "r2:magic-shop:enchanted-forest:medium:01",
+          "version": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+          "contractSha256": "d4957b86ccfaaa634afa891b067cefc022247a43cf1e8cb33ab38e447f3627fc",
+          "seed": 811921,
+          "region": [
+            -107,
+            174
+          ],
+          "site": "civ:surface-v1:811921:-107:174"
+        }
+      ],
+      "planSha256": "daddc4780cf211885f7f9845ad9ce39f7c4ac46b2a35610ba04c6ab21305ea38",
+      "nativeSha256": "facb544fc800e901a3b574f0e8e5b7475a65f28b5ed7cb803acc8706eda7f6be",
+      "target": {
+        "id": "r2:magic-shop:enchanted-forest:medium:01",
+        "version": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+        "contractSha256": "d4957b86ccfaaa634afa891b067cefc022247a43cf1e8cb33ab38e447f3627fc",
+        "seed": 811921,
+        "region": [
+          -107,
+          174
+        ],
+        "site": "civ:surface-v1:811921:-107:174"
+      }
+    },
+    "playerHealthPreflight": {
+      "ready": true,
+      "state": "canonical-health-wiring-and-native-scope-ready",
+      "registration": {
+        "mode": "staffed",
+        "source": "r2:magic-shop:enchanted-forest:medium:01",
+        "version": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+        "occupation": "shopkeeper",
+        "workerKey": "whisperwood",
+        "contractSha256": null
+      },
+      "binding": {
+        "scope": {
+          "worldId": "world:811921",
+          "profileId": "mythwrought-world-ascension-v120",
+          "generation": "civ:ordinary-single-shop-player-health"
+        },
+        "site": "civ:surface-v1:811921:-107:174",
+        "source": "r2:magic-shop:enchanted-forest:medium:01",
+        "sourceVersion": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+        "placementSha256": "71e522440ba6426d3b2fb35e5567afe7e033bb9b67dd51d420d21c2fb5208a5e",
+        "pavedStageSha256": "938c6232cd305d8b2898f54ee7ca71ce863d8d74674494ca166a56deb32e38fd",
+        "workerId": "civ:surface-v1:811921:-107:174:whisperwood:shopkeeper"
+      },
+      "authority": false,
+      "actualHealth": false,
+      "restore": "runtime-only-not-proven",
+      "source": "r2:magic-shop:enchanted-forest:medium:01",
+      "version": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+      "placementContractSha256": "d4957b86ccfaaa634afa891b067cefc022247a43cf1e8cb33ab38e447f3627fc",
+      "manifestSha256": "ba116f2850e69806cbe485565e4ac28bea55a2a9db1ea1f329490f42fc1be1c0",
+      "pairSha256": "1e02d7436b816e63025958ba86d28d57abef6de0beb6f59749fcb583f8d91275",
+      "nativeSha256": "facb544fc800e901a3b574f0e8e5b7475a65f28b5ed7cb803acc8706eda7f6be",
+      "classification": "village"
+    },
+    "dependencies": {
+      "modules": "D:\\Mythwrought-Local-Workforce-DOT\\shared-playwright-deps\\node_modules",
+      "chromium": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "playwright": "1.64.1",
+      "chromiumVersion": "159.0.8154.113",
+      "node": "v26.15.0"
+    },
+    "ready": true
+  }
+}
