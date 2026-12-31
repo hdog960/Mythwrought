@@ -3,10 +3,14 @@ import {createHash} from'node:crypto';
 import {readFileSync,writeFileSync} from'node:fs';
 import {pathToFileURL} from'node:url';
 import {materialWorkshops} from'../../src/civilization/original-material-workshops.mjs';
+import {stonemasons} from'../../src/civilization/original-stonemasons.mjs';
 import {originalModuleStaticPlacements} from'../../src/civilization/settlement-materializer.mjs';
 import {resolveOriginalManual14Construction} from'../../src/civilization/manual14-expanded-world.mjs';
 import {openOrdinaryDesertProduction} from'../../src/civilization/ordinary-desert-production.mjs';
 import {verifyMaterialWorkshopNative} from'./material-workshop-native.mjs';
+import {verifyStonemasonNative} from'./stonemason-native-exact.mjs';
+function exactMaterialExteriorRole(plot){const rows=[...materialWorkshops,...stonemasons].filter(s=>s.canonicalId===plot.canonicalId&&s.sourceVersion===plot.sourceVersion);assert.equal(rows.length,1,'Unregistered or ambiguous exact material-workshop source');return rows[0];}
+function exactNativeFamily(nativeBytes,pairBytes){const n=JSON.parse(nativeBytes);assert.equal(n.results?.length,1);const r=n.results[0],row=exactMaterialExteriorRole({canonicalId:r.canonicalId,sourceVersion:r.sourceVersion});return stonemasons.includes(row)?verifyStonemasonNative(nativeBytes,pairBytes):verifyMaterialWorkshopNative(nativeBytes,pairBytes);}
 import {inspectSavedVillageStage} from'./village-plot-replay.mjs';
 import {sourceOwnerKeys} from'../../tests/helpers/civ-prestige-visual-views.mjs';
 import {materialBalancedShellPlan,balancedShellSight,validateMaterialShellFramingPlan,assertFreshMaterialComposition} from'./material-balanced-shell-plan.mjs';
@@ -25,14 +29,14 @@ export function validateMaterialExteriorCanvas(actual,plan){
  assert.equal(actual.aspect,plan.aspect,'Actual renderer aspect differs from sealed exterior plan');return true;
 }
 export function materialExteriorIdentity({scope,plot,blueprint,manifestSha256,pairSha256,nativeReportSha256}){
- const row=materialWorkshops.find(s=>s.canonicalId===plot.canonicalId&&s.sourceVersion===plot.sourceVersion);
+ const row=exactMaterialExteriorRole(plot);
  assert(row&&plot.turns===0,'Unregistered exact material-workshop source');
  assert.equal(blueprint.id,row.producerId??row.canonicalId);assert.equal(hash(blueprint),plot.sourceVersion,'Workshop source payload changed');
  for(const v of [manifestSha256,pairSha256,nativeReportSha256,plot.sourceVersion])assert.match(v,hex);
  return {scope,plot,sourceVersion:plot.sourceVersion,sourcePayloadSha256:plot.sourceVersion,manifestSha256,pairSha256,nativeReportSha256};
 }
 export function validateMaterialWarmExteriorPlan(plan,input,{fresh=false}={}){
- const {scope,plot,blueprint}=input,actual=materialExteriorIdentity(input),row=materialWorkshops.find(s=>s.canonicalId===plot.canonicalId&&s.sourceVersion===plot.sourceVersion);
+ const {scope,plot,blueprint}=input,actual=materialExteriorIdentity(input),row=exactMaterialExteriorRole(plot);
  assert.equal(plan.schema,'mythwrought.material-workshop-warm-exterior-plan.v1');
  for(const [k,v]of Object.entries(actual))assert.deepEqual(plan[k],v,'Exterior plan identity or seal changed: '+k);
  const wide=plan.canvasMode==="balanced-wide-v1";assert.equal(plan.aspect,(wide?MATERIAL_WIDE_CANVAS:MATERIAL_EXTERIOR_CANVAS).aspect);assert.deepEqual(plan.viewport,wide?MATERIAL_WIDE_VIEWPORT:MATERIAL_EXTERIOR_VIEWPORT);assert.deepEqual(plan.canvas,wide?MATERIAL_WIDE_CANVAS:MATERIAL_EXTERIOR_CANVAS);assert(['strict','complete-union'].includes(plan.coverageMode));
@@ -42,8 +46,8 @@ export function validateMaterialWarmExteriorPlan(plan,input,{fresh=false}={}){
  assert(owners.every(k=>covered.has(k)),'Incomplete predicted source owner union');validateMaterialShellFramingPlan(plan);if(fresh)assertFreshMaterialComposition(plan);return {plan,rows,owners};
 }
 export async function prepareMaterialWarmExteriorPlan(sourceBytes,pairBytes,nativeBytes,manifestBytes,{catalog}={}){
- const blueprint=JSON.parse(sourceBytes),manifest=JSON.parse(manifestBytes),{paving}=JSON.parse(pairBytes),{scope,plot,nativeSha256,pairSha256}=verifyMaterialWorkshopNative(nativeBytes,pairBytes);assert(manifest.assets['./']&&sha(sourceBytes)===plot.sourceVersion);
- const row=materialWorkshops.find(s=>s.canonicalId===plot.canonicalId&&s.sourceVersion===plot.sourceVersion),input={scope,plot,blueprint,manifestSha256:sha(manifestBytes),pairSha256,nativeReportSha256:nativeSha256},identity=materialExteriorIdentity(input),aspect=MATERIAL_EXTERIOR_CANVAS.aspect;
+ const blueprint=JSON.parse(sourceBytes),manifest=JSON.parse(manifestBytes),{paving}=JSON.parse(pairBytes),{scope,plot,nativeSha256,pairSha256}=exactNativeFamily(nativeBytes,pairBytes);assert(manifest.assets['./']&&sha(sourceBytes)===plot.sourceVersion);
+ const row=exactMaterialExteriorRole(plot),input={scope,plot,blueprint,manifestSha256:sha(manifestBytes),pairSha256,nativeReportSha256:nativeSha256},identity=materialExteriorIdentity(input),aspect=MATERIAL_EXTERIOR_CANVAS.aspect;
  assert(catalog&&typeof catalog.get==='function','Exact staged catalog resolver required');
  const mounted=catalog.get(plot.canonicalId);assert.equal(mounted?.sourceVersion,plot.sourceVersion);assert.equal(hash(mounted.placement),row.placementContractSha256);
  const rows=originalModuleStaticPlacements(blueprint,plot.sourceVersion).map(p=>({...p,at:p.at.map((n,i)=>n+plot.origin[i])})),span=Math.max(row.extents.x,row.extents.z);

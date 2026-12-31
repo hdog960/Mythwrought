@@ -1,0 +1,286 @@
+{
+  "authority": false,
+  "exactHistoricalFamilyPass": true,
+  "result": {
+    "id": "r3a:stonemason:enchanted-forest:small:1",
+    "version": "0824599ea468662c1dd2da3fdbf6cfdef03d0bb92d56a6454a1840be5444055e",
+    "site": "civ:surface-v1:96341:162:215",
+    "seed": 96341,
+    "origin": [
+      124635,
+      11,
+      165482
+    ],
+    "reportSha256": "3f6b6412b49fdfa3f544e27082861c7c2cb29323f680628ae08de1dd733e81c9",
+    "pairSha256": "ff8919adcda6749786ff98800dca491b4028f75d0db59849040a457709f919a1",
+    "verifiedFunctional": true,
+    "admitted": false,
+    "rolePins": [
+      "3f6b6412b49fdfa3f544e27082861c7c2cb29323f680628ae08de1dd733e81c9",
+      "ff8919adcda6749786ff98800dca491b4028f75d0db59849040a457709f919a1",
+      "670c6a05e6243f01c6110dda21de7243699c6df48101c6eb58930ee7fac15254",
+      "b3a0a9205a208b6f1b71aa6014dfd6b1463056dea3fb0225e7ecef53b90f3c71"
+    ]
+  },
+  "negatives": [
+    "wrong-seed",
+    "wrong-source",
+    "changed-actual-role",
+    "wrong-physical-shell"
+  ],
+  "archivePrefix": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/",
+  "expected": {
+    "head": "94ae927e84223ea43a9eba0d6ad23f9737284853",
+    "id": "r3a:stonemason:enchanted-forest:small:1",
+    "version": "0824599ea468662c1dd2da3fdbf6cfdef03d0bb92d56a6454a1840be5444055e",
+    "contractSha256": "407d02480decd9ac55e74da72b810007e1029b78d6e4403001b2ae0a457a656e",
+    "site": "civ:surface-v1:96341:162:215",
+    "seed": 96341,
+    "origin": [
+      124635,
+      11,
+      165482
+    ],
+    "turns": 0,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/job-ready-receipt.json",
+    "reportPath": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/report.json",
+    "pairPath": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/pair.json",
+    "receiptSha256": "63f85a2c3da132eae521607217ad16fd7fac483dad361c8b96bad341ccb312ed",
+    "reportSha256": "3f6b6412b49fdfa3f544e27082861c7c2cb29323f680628ae08de1dd733e81c9",
+    "pairSha256": "ff8919adcda6749786ff98800dca491b4028f75d0db59849040a457709f919a1"
+  },
+  "artifacts": {
+    "actual-bank.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/actual-bank.json",
+      "sha256": "4566709f4320f5593d5e4f6d0a6b5f7a6e5e627a0d74707323b6e360ca78ada8"
+    },
+    "actual-native.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/actual-native.json",
+      "sha256": "4d986f5e32345e0d8d5c86e417560e83efd21f0a0993eee8212481a5449e377a"
+    },
+    "actual-role.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/actual-role.json",
+      "sha256": "0057036191d2b1ddf0d478d96363e4efc1f4cf193b9541e4ed3df3664cf07f78"
+    },
+    "actual-runner.mjs": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/actual-runner.mjs",
+      "sha256": "656fc5c54d941341c71e4f25035752e26e7fd3ce29724a7eb866f0e20a8e26e6"
+    },
+    "camera.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/camera.json",
+      "sha256": "2b10d4a77eef8862bb196e29fb64835702aa462620e53b2b8bd41309f1ae46ce"
+    },
+    "canonical-app-update.mjs": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/canonical-app-update.mjs",
+      "sha256": "0249b78686f8ea184e4d46d14f4b9f0e75902d8986d9c7744eafd847ac256f8c"
+    },
+    "canonical-manifest.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/canonical-manifest.json",
+      "sha256": "fef76dd3566b8800e5f9f51c349b6a2a83c5c65f8228f4f99fca541b68ba785b"
+    },
+    "cold-audit.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/cold-audit.json",
+      "sha256": "7dc80428dc31861c8f75ded923e487734e74683268de73cd63db874eee5eaf8f"
+    },
+    "cold-source-layout.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/cold-source-layout.json",
+      "sha256": "5b74a740f634b35200548aca4d003ca765d838c1afa80574e1fd776b013a85f7"
+    },
+    "cold-source-visual-report.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/cold-source-visual-report.json",
+      "sha256": "2ae9e8218bddbfc84a93b9d7cba1eb33d6f09046f45d3527ddb81c7f778564e5"
+    },
+    "cold-whole-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/cold-whole-0.png",
+      "sha256": "a650b8657de684fb1857c2a3ff5a58619b54bf03dd18821343ab4af7db1d64d4"
+    },
+    "cold-whole-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/cold-whole-1.png",
+      "sha256": "87c382aef2eaf1f219372ea0391a0b8d85fdf489cce967bbdf1f44822c4c4818"
+    },
+    "cold-worker-strict-interior.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/cold-worker-strict-interior.json",
+      "sha256": "cddf3e998f2001784e7bbff4bea139cbf2ddd435aec0e9e3482ea7d297e3bd0e"
+    },
+    "cold-worker.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/cold-worker.png",
+      "sha256": "8afa87b951b830b8b9133d48ecc43a94bd37d9a5278365130e1de7c1ab2e9894"
+    },
+    "contract.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/contract.json",
+      "sha256": "407d02480decd9ac55e74da72b810007e1029b78d6e4403001b2ae0a457a656e"
+    },
+    "entrance-front-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/entrance-front-0.png",
+      "sha256": "9900ec38b1f9525354009bc378be827f072c7c13ec924228e76c5f359907962e"
+    },
+    "entry-correction.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/entry-correction.json",
+      "sha256": "08610291680a050899475dc4ec4ae8ec5aa0a742183736f0ca4556799a85be62"
+    },
+    "front.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/front.png",
+      "sha256": "758a19186f6dc4cdf04865f5243e256c9c10a26e9fed377051e78d44b2774a0c"
+    },
+    "health-cold-counter-restored.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-cold-counter-restored.json",
+      "sha256": "f6a5773c92380a52f6bf4df5eb18214704f45f40ad60e0f13655e0575feb7f20"
+    },
+    "health-cold-view-after-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-cold-view-after-0.json",
+      "sha256": "0af264364ffbe2d5b36e5c327336ac75301895b3243a4227b3264e83e49769a1"
+    },
+    "health-cold-view-after-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-cold-view-after-1.json",
+      "sha256": "1bb960103ccc6ec63b2052acc8896b5d8411618b41189200a02417127d74d588"
+    },
+    "health-cold-view-before-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-cold-view-before-0.json",
+      "sha256": "5b8b3cfa4d9ec2c00c3a2ce127b7021821c3c314a69891bdadba93d96b7b4924"
+    },
+    "health-cold-view-before-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-cold-view-before-1.json",
+      "sha256": "38838dd865c5a4203d649c1f322820b3ac168a59eef64a21d2c5c5be0fdffbf8"
+    },
+    "health-cold-view-ready-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-cold-view-ready-0.json",
+      "sha256": "19bb45c4fc41417ab3dcbfa901aa46d48d5e793fd18257225cc8c70990cd2b11"
+    },
+    "health-cold-view-ready-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-cold-view-ready-1.json",
+      "sha256": "27b5ec30a2d169961d1fbc047ae57c6f37fbc6502e61602bf7ab81c7a9e06a6f"
+    },
+    "health-plan.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-plan.json",
+      "sha256": "5bead5c7556cb032de67d8d67b0d38fbba6412f3557c79174bb5256c63cc17ba"
+    },
+    "health-signed-street-front.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-signed-street-front.json",
+      "sha256": "940ad4637c952ae2b5b74a106f496466b4d7ecbfcbaab93d5c24314961c10017"
+    },
+    "health-static.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-static.json",
+      "sha256": "6d8fd6ba3f3c6decb76f1f2e343d1d3d1305f0f0be4b84a12d5cdf717a594d53"
+    },
+    "health-warm-after-trade.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-warm-after-trade.json",
+      "sha256": "a8bb5922432043e115609e167dbf2948bb5a7fcfb666d2546e1575fab265c04d"
+    },
+    "health-warm-counter-before-service.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-warm-counter-before-service.json",
+      "sha256": "b4aa0b67ee2dc8b5041145d10a037e22123823390ddc8a577e5a70727611ac49"
+    },
+    "health-warm-view-after-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-warm-view-after-0.json",
+      "sha256": "4cdc96554b4cce6e026cb83cea4019b5930e0c7ec615fc9debc5039bdf76f4d3"
+    },
+    "health-warm-view-after-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-warm-view-after-1.json",
+      "sha256": "f9d2137b66112afa839ab48b673384cba1c5093e2796e54fb4523e43aae102da"
+    },
+    "health-warm-view-before-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-warm-view-before-0.json",
+      "sha256": "37ebe8e696716f5d1c255598bb6096764245c10d496f494480c898e51c9966b1"
+    },
+    "health-warm-view-before-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-warm-view-before-1.json",
+      "sha256": "1b0d0fdf4e175596b63b9d3d2e9a3ab188946199d2e1549321f58abfd7fa04c1"
+    },
+    "health-warm-view-ready-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-warm-view-ready-0.json",
+      "sha256": "393846ec4d04f6f9d73b77d15fa03f4d6b2d0e34a070d69f19fa62db571152fc"
+    },
+    "health-warm-view-ready-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/health-warm-view-ready-1.json",
+      "sha256": "f748f74b5a02e0c24f4f1b48309eb353f28c74aa67d84f79856adec4bb9936c0"
+    },
+    "ledger.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/ledger.json",
+      "sha256": "fcd7004edbaf58d21bbc4b1976887c18f83b92221e918183ccb2e5c863bc7688"
+    },
+    "native.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/native.json",
+      "sha256": "f23e2b841dadbb22307007db3211882955a058cb7b1e37def826cd696007562c"
+    },
+    "original-source.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/original-source.json",
+      "sha256": "0824599ea468662c1dd2da3fdbf6cfdef03d0bb92d56a6454a1840be5444055e"
+    },
+    "physical-shell-audit.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/physical-shell-audit.json",
+      "sha256": "8f3b2dc6a1051d927b86066d6f5ffbdb2aa57c9025881d328eae5c47a71b10e4"
+    },
+    "private-app-update.mjs": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/private-app-update.mjs",
+      "sha256": "231431b2dc32f964c233a39795cc630be169b8608bf31ac91903bcadd1c03830"
+    },
+    "private-manifest.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/private-manifest.json",
+      "sha256": "670c6a05e6243f01c6110dda21de7243699c6df48101c6eb58930ee7fac15254"
+    },
+    "quote.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/quote.png",
+      "sha256": "5f63f2cec5d7ac8b292138a10198dadb265e8fc51e5c342e2b98f0aba1f90546"
+    },
+    "reservation.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/reservation.json",
+      "sha256": "9d346cb5cae1fbe1a2b6ddb761fd479008594d8bf273b60a11d21973657d7f8c"
+    },
+    "ROOT-direct-review.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/ROOT-direct-review.json",
+      "sha256": "b3a0a9205a208b6f1b71aa6014dfd6b1463056dea3fb0225e7ecef53b90f3c71"
+    },
+    "service.json.gz": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/service.json.gz",
+      "sha256": "fcf3847247fbcd7c7efcb045e312f2b360139a908487e1c85908c5e4f2d6f755"
+    },
+    "settings-save.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/settings-save.png",
+      "sha256": "b9a4e836ef21b3a7cef0f93d7e8b07b89b78c2d4c2926fa1444c1e11a2a4aaa9"
+    },
+    "source-audit.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/source-audit.json",
+      "sha256": "f2bdad4d1febbf48ba07dbc9db439771ca5b8d89d2543f1db731d61df1f68a81"
+    },
+    "source-only-proof.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/source-only-proof.json",
+      "sha256": "611e7bd0428112f879e936be6d802e52ded8bf76a0ceef90e7cc688e1c0ffaa1"
+    },
+    "trade.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/trade.png",
+      "sha256": "cd8b61124b015ae6722843b4156aec6d76ffce362118b67fb7afd3127885b3e6"
+    },
+    "warm-source-layout.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/warm-source-layout.json",
+      "sha256": "824b9c04064d4e5b2edbbd61cbd66237b2e2875c19c5c844ee00f88ae4b4bba7"
+    },
+    "warm-source-visual-report.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/warm-source-visual-report.json",
+      "sha256": "4051640d11042b9d0db31d1c5dc5feebf61261cb897aa5000ea6bd6caae87917"
+    },
+    "warm-whole-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/warm-whole-0.png",
+      "sha256": "eaff294ccde8fd201db739a29fa060ae8d20e070fb0d4e9718f4eba5c9a990f7"
+    },
+    "warm-whole-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/warm-whole-1.png",
+      "sha256": "30aa369ef1a0753feaf5ddf1b3d3d6b4edc227bbe98706608887acdf299adc58"
+    },
+    "witness.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/witness.json",
+      "sha256": "02ea4c6c4fe81a35ab051a7780edc8345a4dc9a33d3f710a37e8d012c8a83924"
+    },
+    "workday.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/workday.json",
+      "sha256": "3ff8f61b721fda89b0bd49468fea9a699df13bf7d91aa2f922635879cc141caf"
+    },
+    "worker-strict-interior.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/worker-strict-interior.json",
+      "sha256": "fb1eb300d8133a2ad58dd012cd1fbb6783e9d3c82593b55b8aae4020af425211"
+    },
+    "worker.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-small1-mason-A-live-retained/worker.png",
+      "sha256": "f2fa55ce20b7a71b98e36585c3cd3ea48949809a62a81ee39dc1916b81a9ca05"
+    }
+  }
+}

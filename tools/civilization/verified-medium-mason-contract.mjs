@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {stonemasonForPlot} from '../../src/civilization/original-stonemasons.mjs';
+import {resolveManualFivePackAsset} from '../../src/builder-assets/manual-five-pack.mjs';
 // A known-source contract is not a source admission or a replacement for raw source/witness verification.
 // Keep medium cases explicitly pinned; other sizes retain the existing small-fixture policy.
 const known=new Map([
@@ -23,6 +26,16 @@ const desertLarge=Object.freeze({id:'r3a:stonemason:desert:large:1',version:'5f9
 const snowLarge=Object.freeze({id:'r3a:stonemason:snow:large:1',version:'be588d6e733301204942767d7b404c141309ea189dd05efe36934dba25d949c3',contract:'9c30ecfbe86be6277e1e570b4733ca886e86f713080ad42e3844f4ecc89f6919',biome:'snow',route:45,fixtures:Object.freeze([{at:Object.freeze([6,2,5]),numericId:15,asset:'pack1:007'},{at:Object.freeze([28,2,29]),numericId:15,asset:'pack1:007'}].map(Object.freeze))});
 const temperateLarge=Object.freeze({id:'r3a:stonemason:temperate:large:1',version:'d07c250a95fa40f0ea6476a8208573f873e5bd684c1628e6aa10c7b67bb3cfeb',contract:'d86005e5d787d80daae9ddb421985f556fb9355bf993195ddef41945cb301928',biome:'temperate',route:44,fixtures:Object.freeze([{at:Object.freeze([6,2,6]),numericId:15,asset:'pack1:007'},{at:Object.freeze([26,2,31]),numericId:15,asset:'pack1:007'}].map(Object.freeze))});
 export function verifiedRegisteredMasonShape(row,blueprint){
+ if(row?.sourceLineage==='stock-preserving-overhead-capital-successor'){
+  const registered=stonemasonForPlot({canonicalId:row.canonicalId,sourceVersion:row.sourceVersion,turns:0});
+  assert.deepEqual(row,registered);assert.equal(row.priorRoleCredit,false);assert.equal(row.priorPlacementCredit,false);
+  assert.equal(createHash('sha256').update(JSON.stringify(blueprint)).digest('hex'),row.sourceVersion);
+  assert.deepEqual([blueprint.id,blueprint.type,blueprint.biome,blueprint.size],[row.producerId??row.canonicalId,'stonemason',row.biome,row.canonicalId.split(':')[3]]);
+  const cells=blueprint.modules.flatMap(m=>m.cells),fixtureAssets={};
+  assert(row.fixtures.length>0);
+  for(const f of row.fixtures){const selected=cells.filter(c=>c.slice(0,3).join()===f.at.join());assert.equal(selected.length,1);const c=selected[0];assert(c[4]?.orientation==='north'&&Object.keys(c[4].state??{}).length===0&&f.orientation===0&&f.variant==='lower');const actual=resolveManualFivePackAsset(c[3],{orientation:f.orientation,variant:f.variant});assert.equal(actual.numericId,f.numericId);fixtureAssets[f.at.join()]=Object.freeze({numericId:f.numericId,asset:c[3]});}
+  return Object.freeze({size:blueprint.size,route:row.route.length,fixtureKeys:Object.freeze(Object.keys(fixtureAssets)),fixtureAssets:Object.freeze(fixtureAssets)});
+ }
  const large=[desertLarge,snowLarge,temperateLarge].find(x=>x.id===row?.canonicalId);
  if(!large){const m=verifiedMediumMasonContract(row,blueprint);return m&&Object.freeze({...m,fixtureAssets:Object.freeze(Object.fromEntries(m.fixtureKeys.map(k=>[k,Object.freeze({numericId:15,asset:'pack1:007'})]))) });}
  assert.deepEqual([row.sourceVersion,row.placementContractSha256,row.biome,row.occupation,row.classification,row.turns],[large.version,large.contract,large.biome,'stonemason','town',0]);

@@ -1,0 +1,30 @@
+{
+  "authority": false,
+  "source": "0824599ea468662c1dd2da3fdbf6cfdef03d0bb92d56a6454a1840be5444055e",
+  "site": "civ:surface-v1:96341:162:215",
+  "reportSha256": "3f6b6412b49fdfa3f544e27082861c7c2cb29323f680628ae08de1dd733e81c9",
+  "allExactActualShellCells": 1533,
+  "counts": {
+    "wall": 880,
+    "entry-frame": 12,
+    "roof": 552,
+    "support-pier": 89
+  },
+  "variants": {
+    "pack1:002:lower": 880
+  },
+  "actualWarmColdIdentical": true,
+  "physicalSourceAssetCoordinatesExact": true,
+  "authoredOpening": {
+    "kind": "entrance",
+    "x": 10,
+    "y": 2,
+    "z": 28,
+    "width": 2,
+    "height": 3,
+    "facing": "south"
+  },
+  "authoredEntranceAirCells": 6,
+  "realCustomerWalk": 3,
+  "wallGapExplanation": "Original authored South upper fascia local x6..16,y9..10,z28 intentionally has no cells. South entrance x10..11,y2..4,z28 is intentionally air; physical source readbacks verify all authored wall and roof rows. Not a weatherproof or aesthetic certification."
+}

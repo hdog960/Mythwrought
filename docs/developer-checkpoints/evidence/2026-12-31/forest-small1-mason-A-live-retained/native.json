@@ -1,0 +1,215 @@
+{
+  "authority": false,
+  "candidateOnly": true,
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "productionQualified": false,
+  "actualInstalled": false,
+  "admitted": false,
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 96341,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:96341:162:215",
+    "classification": "town",
+    "biome": "enchanted-forest",
+    "center": [
+      124717,
+      11,
+      165465
+    ],
+    "radius": 30,
+    "minY": 4,
+    "maxY": 10,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      1,
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "townModuleProbe": true,
+  "requestedTurn": 0,
+  "results": [
+    {
+      "canonicalId": "r3a:stonemason:enchanted-forest:small:1",
+      "sourceVersion": "0824599ea468662c1dd2da3fdbf6cfdef03d0bb92d56a6454a1840be5444055e",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          124635,
+          11,
+          165482
+        ],
+        "turns": 0,
+        "stageSha256": "d3b5213973a06b6c0ad3ca29e71d06ab02fc21ad6e020e7894a768076229d9d7",
+        "pavedStageSha256": "8c528a348238631f841defa31f40e1c162de5447d3edcad71eec2d79cd2ac28d",
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "seed": 96341,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:96341:162:215"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r3a:stonemason:enchanted-forest:small:1",
+            "sourceVersion": "0824599ea468662c1dd2da3fdbf6cfdef03d0bb92d56a6454a1840be5444055e",
+            "origin": [
+              124635,
+              11,
+              165482
+            ],
+            "turns": 0
+          },
+          "contractSha256": "407d02480decd9ac55e74da72b810007e1029b78d6e4403001b2ae0a457a656e",
+          "placementSha256": "d3b5213973a06b6c0ad3ca29e71d06ab02fc21ad6e020e7894a768076229d9d7",
+          "mountedImageSha256": "1e398a57edae6833c8ccdbaddffcf51cbb89192e710cd7b1368ef21d7e65d9cc",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                124645,
+                13,
+                165510
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 124645,
+              "feet": 11,
+              "z": 165515
+            },
+            "approachRoadEnd": {
+              "x": 124645,
+              "feet": 11,
+              "z": 165515
+            },
+            "course": [
+              {
+                "x": 124645,
+                "feet": 11,
+                "z": 165515
+              },
+              {
+                "x": 124645.1,
+                "feet": 11,
+                "z": 165515
+              },
+              {
+                "x": 124645.1,
+                "feet": 11,
+                "z": 165514
+              },
+              {
+                "x": 124645.1,
+                "feet": 11,
+                "z": 165513
+              },
+              {
+                "x": 124645.1,
+                "feet": 11,
+                "z": 165512
+              },
+              {
+                "x": 124645.1,
+                "feet": 12,
+                "z": 165511
+              },
+              {
+                "x": 124645.1,
+                "feet": 13,
+                "z": 165510
+              },
+              {
+                "x": 124645,
+                "feet": 13,
+                "z": 165509
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 125,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "8c528a348238631f841defa31f40e1c162de5447d3edcad71eec2d79cd2ac28d"
+        },
+        "mountedEntrances": [
+          {
+            "at": [
+              124645,
+              13,
+              165510
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "workzone-0",
+              "accessNode": "zone-0"
+            },
+            {
+              "id": "workzone-1",
+              "accessNode": "zone-1"
+            },
+            {
+              "id": "workzone-2",
+              "accessNode": "zone-2"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "zone-0",
+              "positions": 22,
+              "movementTicks": [
+                298,
+                298
+              ]
+            },
+            {
+              "from": "zone-0",
+              "to": "zone-1",
+              "positions": 8,
+              "movementTicks": [
+                101,
+                101
+              ]
+            },
+            {
+              "from": "zone-1",
+              "to": "zone-2",
+              "positions": 8,
+              "movementTicks": [
+                101,
+                101
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "underlyingActualReport": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1865-forestsmall-mason-exact-actual-96341-front-geometry-camera-actual.json",
+  "underlyingActualSha256": "4d986f5e32345e0d8d5c86e417560e83efd21f0a0993eee8212481a5449e377a",
+  "actualRoleReceipt": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/q1865-forestsmall-mason-exact-actual-96341-exact-role.json",
+  "actualRoleReceiptSha256": "0057036191d2b1ddf0d478d96363e4efc1f4cf193b9541e4ed3df3664cf07f78",
+  "typedAdapterOnly": true
+}
