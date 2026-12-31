@@ -1,0 +1,196 @@
+{
+  "authority": false,
+  "actual": false,
+  "head": "2df712cf200a765f6b312f25cd161e1af1604ce6",
+  "rev": 1761,
+  "archiveSha256": "21965856b2e9210380d70aa76a987d212b0ddbbebb710b192a180e1af1030719",
+  "sourceOnly": true,
+  "results": [
+    {
+      "i": "41",
+      "id": "r4:arcane-academy:snow:medium:02",
+      "previous": "e85e895594db4b6eb28ea059baf3176e83ae2c0372c448528686ece995d32044",
+      "source": "a67a4bfe817b87411cfed06c23509a0db90259be160164d010388ea882ada0c3",
+      "contract": "0f7f52950aaf117744a081f8134a1f480935a31b561bc7be25017e4213606701",
+      "rows": 9995,
+      "manual": 50,
+      "rotations": 0,
+      "sealedWindows": 48,
+      "archivedSummaryWarmCold": true,
+      "actualRawBankUnavailable": true,
+      "originalAllCellsUnchanged": true,
+      "doors": 4,
+      "archivedRoutes": [
+        [
+          [
+            15,
+            2,
+            29
+          ],
+          [
+            [
+              14,
+              2,
+              29
+            ],
+            [
+              16,
+              2,
+              29
+            ],
+            [
+              15,
+              2,
+              28
+            ],
+            [
+              15,
+              2,
+              30
+            ]
+          ]
+        ],
+        [
+          [
+            23,
+            2,
+            51
+          ],
+          [
+            [
+              22,
+              2,
+              51
+            ],
+            [
+              24,
+              2,
+              51
+            ],
+            [
+              23,
+              2,
+              50
+            ],
+            [
+              23,
+              2,
+              52
+            ]
+          ]
+        ]
+      ],
+      "archivedReachable": 2138,
+      "stockOrigin": [
+        128,
+        28,
+        128
+      ],
+      "sourceOnly": true,
+      "roleCredit": 0,
+      "catalogCredit": 0
+    }
+  ],
+  "files": {
+    "src/civilization/scout1-academy-details/r4-arcane-academy-snow-small-03-1909a6b8ad6c.mjs": {
+      "digest": "6975896fe107582cdc7ab703466446e5a566868f787590a408caca0c47d9a3ff",
+      "previousSha": null
+    },
+    "src/civilization/scout1-academy-details/r4-arcane-academy-snow-medium-02-a67a4bfe817b.mjs": {
+      "digest": "2ba56028f73cf3d61bac2a450a3bd8662d9085c3fb326aad9923e6670bc89118",
+      "previousSha": null
+    },
+    "src/civilization/scout1-academy-details/r4-arcane-academy-enchanted-forest-medium-01-83eb8ae46960.mjs": {
+      "digest": "7c62ff14f5c870b262bd3444041e5834ba274bfeaee3853cfbe970cc654e1d87",
+      "previousSha": null
+    },
+    "src/civilization/scout1-academy-private-pins.mjs": {
+      "digest": "ffaf39c9584307a4ca9269a5dddd2a3b49792b5d1b2079c76ab7b7e61d17f0d2",
+      "previousSha": null
+    },
+    "src/civilization/fitted-bearing-runtime.mjs": {
+      "digest": "db255874e42ed31da586a0d9d28a6a02cd3d468f11fa5b62ddd7e369314feaaa",
+      "previousSha": "0696be116da9719e24ac96800a74476c6973f779d816ab142454c140a86f7f8f"
+    },
+    "src/civilization/fitted-yard-source.mjs": {
+      "digest": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1",
+      "previousSha": "27265b248a0a75d35986a3d387a5cbe27c0dc327efa00b17d198dd33dff494cf"
+    }
+  },
+  "transport": {
+    "archive-institution-profiles.mjs": {
+      "archiveSha256": "4e286848779790d1a35f65ab210ef504293122a1481c83235d9564218fa9019c"
+    },
+    "receipt.json": {
+      "archiveSha256": "84e016907c64077c35ad80ede6ba46cb8d6df49e872183fb1f45b574d9efb2ed"
+    },
+    "test.mjs": {
+      "archiveSha256": "829de363a005a392fa216fd5d140eecb5b1afa5f1655b07474f1fe00d20653d9"
+    },
+    "input/24/before.json": {
+      "archiveSha256": "254137c6a3a773242f0f82a4abf309b0680bebb79f21ef95c6f20204e242afb3"
+    },
+    "input/24/after.json": {
+      "archiveSha256": "1909a6b8ad6cba2a7a35ecd21cb14705e7e5e3d0a5ed3cb25ac0a000e56c4643"
+    },
+    "input/24/contract.json": {
+      "archiveSha256": "bf257630f0351f3f4b027dd7e37be68ce0861ef9afcddc4d1f26854219c65ef7"
+    },
+    "input/24/oldContract.json": {
+      "archiveSha256": "06e810ad83ea46e4912e357bcb69675bb63f7fc83d2396640610995aba6c3d96"
+    },
+    "input/24/rows.json": {
+      "archiveSha256": "5f60e1c31e0694c7028f07525820a6ef215409da4f6148f2b331eb7a7a1ddad4"
+    },
+    "input/24/classes.json": {
+      "archiveSha256": "e47ac4928eae512a4e7b4e0b15d742f2ce27cb1612d2ec10e1ea36a98a85afdf"
+    },
+    "input/24/edges.json": {
+      "archiveSha256": "7644ed84edbb3abf7538274b7089a4087fbf46e44406b56aa781a8140ae739cf"
+    },
+    "input/41/before.json": {
+      "archiveSha256": "e85e895594db4b6eb28ea059baf3176e83ae2c0372c448528686ece995d32044"
+    },
+    "input/41/after.json": {
+      "archiveSha256": "a67a4bfe817b87411cfed06c23509a0db90259be160164d010388ea882ada0c3"
+    },
+    "input/41/contract.json": {
+      "archiveSha256": "0f7f52950aaf117744a081f8134a1f480935a31b561bc7be25017e4213606701"
+    },
+    "input/41/oldContract.json": {
+      "archiveSha256": "424d8c2ef342004098e82f63b875f2e3bd23938d8dea2f6a12db00016e2c43f1"
+    },
+    "input/41/rows.json": {
+      "archiveSha256": "25b9c96928b04764c1474dd495f4cf24e9ba88cc66af49aa162c997d1b3cf07d"
+    },
+    "input/41/classes.json": {
+      "archiveSha256": "93ee9f4bcc0e09073c4e9a17544c0a800fcf1ce764cb0b37d7f52505a835a701"
+    },
+    "input/41/edges.json": {
+      "archiveSha256": "7f7690c93e1e9a14ef88ec3e59475b007c33cc77ab3662d1b24f8cadb5884b5e"
+    },
+    "input/42/before.json": {
+      "archiveSha256": "73294b18f17ff154cfb4f07436d0563c2309697a1a802ac331b0b0187ddd16ea"
+    },
+    "input/42/after.json": {
+      "archiveSha256": "83eb8ae46960c4728c94da177f56de936436579ea2ec0cc897efad5a319b4f12"
+    },
+    "input/42/contract.json": {
+      "archiveSha256": "009decfe5664912ca8bbb02f93ceb32965c7312913fee41bc0edbafaa6941eba"
+    },
+    "input/42/oldContract.json": {
+      "archiveSha256": "81bd68cb9acd7b7d84391368d62199ef2feeb6bb42653f3e310f8fc755e45df4"
+    },
+    "input/42/rows.json": {
+      "archiveSha256": "e3057f829c95fb9803dbdef29b53e9dd7069dbf97514dd521b6b971a2a93092e"
+    },
+    "input/42/classes.json": {
+      "archiveSha256": "93ee9f4bcc0e09073c4e9a17544c0a800fcf1ce764cb0b37d7f52505a835a701"
+    },
+    "input/42/edges.json": {
+      "archiveSha256": "562f968533975555484daa8863c4fdbbda05973e5a2ed6ec5f70070a92699bb9"
+    }
+  },
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false
+}
