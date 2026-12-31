@@ -1,0 +1,1591 @@
+{
+  "schema": "mythwrought.material-actor-only-actual.v1",
+  "authority": false,
+  "wholeExterior": false,
+  "structuralCredit": false,
+  "rootDirectReviewPending": true,
+  "actorWitness": {
+    "site": "civ:surface-v1:27194:3:1",
+    "occupation": "bank",
+    "workerId": "civ:surface-v1:27194:3:1:bank:clerk",
+    "actorId": "mob-kze-1",
+    "restored": false,
+    "registrationRevision": 1,
+    "placementRevision": 1
+  },
+  "seat": [
+    2604,
+    10,
+    1125
+  ],
+  "ready": true,
+  "stable": [
+    {
+      "actor": {
+        "frame": 2129,
+        "camera": {
+          "eye": [
+            2604.5,
+            11.551898536,
+            1125.5
+          ],
+          "forward": [
+            0.9467949551918063,
+            -0.3218374011960422,
+            -0.000003837085975912749
+          ],
+          "right": [
+            0.0000040527106263508796,
+            0,
+            0.9999999999917878
+          ],
+          "up": [
+            0.3218374011933992,
+            0.9467949551995816,
+            -0.0000013043138557843516
+          ],
+          "aspect": 1.2986577181208054,
+          "tan": 0.7265425280053609
+        },
+        "position": [
+          2606.594293391596,
+          10,
+          1125.499991512435
+        ],
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "workerId": "civ:surface-v1:27194:3:1:bank:clerk",
+        "actorId": "mob-kze-1",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "restored": false,
+        "projection": {
+          "bounds": {
+            "minX": -0.35452973762590706,
+            "maxX": 0.3545277741232717,
+            "minY": -0.6606809052585009,
+            "maxY": 0.6346908484093969
+          },
+          "points": [
+            [
+              -0.2564794445259496,
+              -0.6606788094245173,
+              2.024834509785446
+            ],
+            [
+              -0.35452973762590706,
+              0.6346904201524837,
+              1.464837431704333
+            ],
+            [
+              0.25647784196848566,
+              -0.6606809052585009,
+              2.02483074944119
+            ],
+            [
+              0.3545277741232717,
+              0.6346908484093969,
+              1.4648336713600765
+            ],
+            [
+              -0.17588151610800917,
+              -0.3060437787801387,
+              2.952693565873003
+            ],
+            [
+              -0.2170455900352695,
+              0.5699970926815182,
+              2.3926964877918895
+            ],
+            [
+              0.17588316570007845,
+              -0.3060447643761501,
+              2.952689805528747
+            ],
+            [
+              0.2170476903988964,
+              0.5699972531935469,
+              2.3926927274476335
+            ]
+          ]
+        }
+      },
+      "actual": {
+        "frame": 2129,
+        "renderedFrame": 2129,
+        "visible": true,
+        "total": 1,
+        "drawn": 1,
+        "drawCalls": 1,
+        "glError": 0,
+        "contextLost": false,
+        "worker": {
+          "id": "civ:surface-v1:27194:3:1:bank:clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-ledger",
+          "restored": false,
+          "actor": {
+            "id": "mob-kze-1",
+            "position": [
+              2606.594293391596,
+              10,
+              1125.499991512435
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "tracked": {
+          "id": "mob-kze-1",
+          "position": [
+            2606.594293391596,
+            10,
+            1125.499991512435
+          ],
+          "speciesId": "civ:surface-v1:27194:3:1:bank:clerk",
+          "body": {
+            "radius": 0.29,
+            "height": 1.68,
+            "collision": "aabb"
+          },
+          "state": "idle"
+        }
+      }
+    },
+    {
+      "actor": {
+        "frame": 2130,
+        "camera": {
+          "eye": [
+            2604.5,
+            11.551898536,
+            1125.5
+          ],
+          "forward": [
+            0.9467949551918063,
+            -0.3218374011960422,
+            -0.000003837085975912749
+          ],
+          "right": [
+            0.0000040527106263508796,
+            0,
+            0.9999999999917878
+          ],
+          "up": [
+            0.3218374011933992,
+            0.9467949551995816,
+            -0.0000013043138557843516
+          ],
+          "aspect": 1.2986577181208054,
+          "tan": 0.7265425280053609
+        },
+        "position": [
+          2606.594293391596,
+          10,
+          1125.499991512435
+        ],
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "workerId": "civ:surface-v1:27194:3:1:bank:clerk",
+        "actorId": "mob-kze-1",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "restored": false,
+        "projection": {
+          "bounds": {
+            "minX": -0.35452973762590706,
+            "maxX": 0.3545277741232717,
+            "minY": -0.6606809052585009,
+            "maxY": 0.6346908484093969
+          },
+          "points": [
+            [
+              -0.2564794445259496,
+              -0.6606788094245173,
+              2.024834509785446
+            ],
+            [
+              -0.35452973762590706,
+              0.6346904201524837,
+              1.464837431704333
+            ],
+            [
+              0.25647784196848566,
+              -0.6606809052585009,
+              2.02483074944119
+            ],
+            [
+              0.3545277741232717,
+              0.6346908484093969,
+              1.4648336713600765
+            ],
+            [
+              -0.17588151610800917,
+              -0.3060437787801387,
+              2.952693565873003
+            ],
+            [
+              -0.2170455900352695,
+              0.5699970926815182,
+              2.3926964877918895
+            ],
+            [
+              0.17588316570007845,
+              -0.3060447643761501,
+              2.952689805528747
+            ],
+            [
+              0.2170476903988964,
+              0.5699972531935469,
+              2.3926927274476335
+            ]
+          ]
+        }
+      },
+      "actual": {
+        "frame": 2130,
+        "renderedFrame": 2130,
+        "visible": true,
+        "total": 1,
+        "drawn": 1,
+        "drawCalls": 1,
+        "glError": 0,
+        "contextLost": false,
+        "worker": {
+          "id": "civ:surface-v1:27194:3:1:bank:clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-ledger",
+          "restored": false,
+          "actor": {
+            "id": "mob-kze-1",
+            "position": [
+              2606.594293391596,
+              10,
+              1125.499991512435
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "tracked": {
+          "id": "mob-kze-1",
+          "position": [
+            2606.594293391596,
+            10,
+            1125.499991512435
+          ],
+          "speciesId": "civ:surface-v1:27194:3:1:bank:clerk",
+          "body": {
+            "radius": 0.29,
+            "height": 1.68,
+            "collision": "aabb"
+          },
+          "state": "idle"
+        }
+      }
+    },
+    {
+      "actor": {
+        "frame": 2131,
+        "camera": {
+          "eye": [
+            2604.5,
+            11.551898536,
+            1125.5
+          ],
+          "forward": [
+            0.9467949551918063,
+            -0.3218374011960422,
+            -0.000003837085975912749
+          ],
+          "right": [
+            0.0000040527106263508796,
+            0,
+            0.9999999999917878
+          ],
+          "up": [
+            0.3218374011933992,
+            0.9467949551995816,
+            -0.0000013043138557843516
+          ],
+          "aspect": 1.2986577181208054,
+          "tan": 0.7265425280053609
+        },
+        "position": [
+          2606.594293391596,
+          10,
+          1125.499991512435
+        ],
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "workerId": "civ:surface-v1:27194:3:1:bank:clerk",
+        "actorId": "mob-kze-1",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "restored": false,
+        "projection": {
+          "bounds": {
+            "minX": -0.35452973762590706,
+            "maxX": 0.3545277741232717,
+            "minY": -0.6606809052585009,
+            "maxY": 0.6346908484093969
+          },
+          "points": [
+            [
+              -0.2564794445259496,
+              -0.6606788094245173,
+              2.024834509785446
+            ],
+            [
+              -0.35452973762590706,
+              0.6346904201524837,
+              1.464837431704333
+            ],
+            [
+              0.25647784196848566,
+              -0.6606809052585009,
+              2.02483074944119
+            ],
+            [
+              0.3545277741232717,
+              0.6346908484093969,
+              1.4648336713600765
+            ],
+            [
+              -0.17588151610800917,
+              -0.3060437787801387,
+              2.952693565873003
+            ],
+            [
+              -0.2170455900352695,
+              0.5699970926815182,
+              2.3926964877918895
+            ],
+            [
+              0.17588316570007845,
+              -0.3060447643761501,
+              2.952689805528747
+            ],
+            [
+              0.2170476903988964,
+              0.5699972531935469,
+              2.3926927274476335
+            ]
+          ]
+        }
+      },
+      "actual": {
+        "frame": 2131,
+        "renderedFrame": 2131,
+        "visible": true,
+        "total": 1,
+        "drawn": 1,
+        "drawCalls": 1,
+        "glError": 0,
+        "contextLost": false,
+        "worker": {
+          "id": "civ:surface-v1:27194:3:1:bank:clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-ledger",
+          "restored": false,
+          "actor": {
+            "id": "mob-kze-1",
+            "position": [
+              2606.594293391596,
+              10,
+              1125.499991512435
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "tracked": {
+          "id": "mob-kze-1",
+          "position": [
+            2606.594293391596,
+            10,
+            1125.499991512435
+          ],
+          "speciesId": "civ:surface-v1:27194:3:1:bank:clerk",
+          "body": {
+            "radius": 0.29,
+            "height": 1.68,
+            "collision": "aabb"
+          },
+          "state": "idle"
+        }
+      }
+    },
+    {
+      "actor": {
+        "frame": 2132,
+        "camera": {
+          "eye": [
+            2604.5,
+            11.551898536,
+            1125.5
+          ],
+          "forward": [
+            0.9467949551918063,
+            -0.3218374011960422,
+            -0.000003837085975912749
+          ],
+          "right": [
+            0.0000040527106263508796,
+            0,
+            0.9999999999917878
+          ],
+          "up": [
+            0.3218374011933992,
+            0.9467949551995816,
+            -0.0000013043138557843516
+          ],
+          "aspect": 1.2986577181208054,
+          "tan": 0.7265425280053609
+        },
+        "position": [
+          2606.594293391596,
+          10,
+          1125.499991512435
+        ],
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "workerId": "civ:surface-v1:27194:3:1:bank:clerk",
+        "actorId": "mob-kze-1",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "restored": false,
+        "projection": {
+          "bounds": {
+            "minX": -0.35452973762590706,
+            "maxX": 0.3545277741232717,
+            "minY": -0.6606809052585009,
+            "maxY": 0.6346908484093969
+          },
+          "points": [
+            [
+              -0.2564794445259496,
+              -0.6606788094245173,
+              2.024834509785446
+            ],
+            [
+              -0.35452973762590706,
+              0.6346904201524837,
+              1.464837431704333
+            ],
+            [
+              0.25647784196848566,
+              -0.6606809052585009,
+              2.02483074944119
+            ],
+            [
+              0.3545277741232717,
+              0.6346908484093969,
+              1.4648336713600765
+            ],
+            [
+              -0.17588151610800917,
+              -0.3060437787801387,
+              2.952693565873003
+            ],
+            [
+              -0.2170455900352695,
+              0.5699970926815182,
+              2.3926964877918895
+            ],
+            [
+              0.17588316570007845,
+              -0.3060447643761501,
+              2.952689805528747
+            ],
+            [
+              0.2170476903988964,
+              0.5699972531935469,
+              2.3926927274476335
+            ]
+          ]
+        }
+      },
+      "actual": {
+        "frame": 2132,
+        "renderedFrame": 2132,
+        "visible": true,
+        "total": 1,
+        "drawn": 1,
+        "drawCalls": 1,
+        "glError": 0,
+        "contextLost": false,
+        "worker": {
+          "id": "civ:surface-v1:27194:3:1:bank:clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-ledger",
+          "restored": false,
+          "actor": {
+            "id": "mob-kze-1",
+            "position": [
+              2606.594293391596,
+              10,
+              1125.499991512435
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "tracked": {
+          "id": "mob-kze-1",
+          "position": [
+            2606.594293391596,
+            10,
+            1125.499991512435
+          ],
+          "speciesId": "civ:surface-v1:27194:3:1:bank:clerk",
+          "body": {
+            "radius": 0.29,
+            "height": 1.68,
+            "collision": "aabb"
+          },
+          "state": "idle"
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "frame": 2129,
+      "ready": true
+    },
+    {
+      "frame": 2130,
+      "ready": true
+    },
+    {
+      "frame": 2131,
+      "ready": true
+    },
+    {
+      "frame": 2132,
+      "ready": true
+    }
+  ],
+  "priorFrame": 0,
+  "imageSha256": "53a71dc64a1d00f25a2df60530b6e36b08ddf5a26efb12a851d9cee192c37cc2",
+  "beforeCanvas": {
+    "identity": {
+      "id": "scene",
+      "tag": "CANVAS",
+      "connected": true
+    },
+    "rect": {
+      "x": 168,
+      "y": 33,
+      "width": 596,
+      "height": 459
+    },
+    "client": {
+      "width": 596,
+      "height": 459
+    },
+    "drawing": {
+      "width": 387,
+      "height": 298
+    },
+    "dpr": 1,
+    "renderPreset": "economy",
+    "renderScale": 0.65,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "viewport": {
+      "width": 932,
+      "height": 520,
+      "visualScale": 1,
+      "visualOffsetX": 0,
+      "visualOffsetY": 0
+    },
+    "border": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "padding": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "transform": "none",
+    "renderedFrame": 2138,
+    "witness": {
+      "frame": 2138,
+      "camera": {
+        "eye": [
+          2604.5,
+          11.551898536,
+          1125.5
+        ],
+        "forward": [
+          0.9467949551918063,
+          -0.3218374011960422,
+          -0.000003837085975912749
+        ],
+        "right": [
+          0.0000040527106263508796,
+          0,
+          0.9999999999917878
+        ],
+        "up": [
+          0.3218374011933992,
+          0.9467949551995816,
+          -0.0000013043138557843516
+        ],
+        "aspect": 1.2986577181208054,
+        "tan": 0.7265425280053609
+      },
+      "pose": {
+        "x": 2604.5,
+        "z": 1125.5,
+        "feet": 10.001898535999999,
+        "onGround": true,
+        "creative": false,
+        "seed": 27194
+      },
+      "yaw": 1.570800379505523,
+      "pitch": -0.3276695026011606,
+      "wanted": [
+        "162,70",
+        "162,69",
+        "161,70",
+        "163,70",
+        "162,71",
+        "161,69",
+        "163,69",
+        "161,71",
+        "163,71",
+        "sky:162,70,0",
+        "sky:163,70,0",
+        "sky:163,71,0",
+        "162,68",
+        "160,70",
+        "164,70",
+        "162,72",
+        "161,68",
+        "163,68",
+        "160,69",
+        "164,69",
+        "160,71",
+        "164,71",
+        "161,72",
+        "163,72",
+        "160,68"
+      ],
+      "resident": [
+        "163,70",
+        "162,70",
+        "164,70",
+        "163,69",
+        "162,69",
+        "164,69",
+        "161,69",
+        "sky:163,70,0",
+        "sky:162,70,0",
+        "162,68",
+        "161,68",
+        "163,68",
+        "163,71",
+        "162,71",
+        "164,71",
+        "161,70",
+        "163,72",
+        "161,71",
+        "162,72",
+        "sky:163,71,0",
+        "160,70",
+        "160,69",
+        "160,71",
+        "161,72",
+        "160,68"
+      ],
+      "pending": [],
+      "drawn": [
+        "163,70",
+        "162,70",
+        "164,70",
+        "163,69",
+        "162,69",
+        "164,69",
+        "sky:163,70,0",
+        "163,68",
+        "163,71",
+        "162,71",
+        "164,71",
+        "163,72"
+      ],
+      "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+      },
+      "transparentDrawn": [],
+      "transparentDrawFaults": [],
+      "normalStockHeightSelection": null,
+      "pack5Drawn": [
+        "2606,10,1126/pack5:091/0/cartographers-oak-desk",
+        "2615,10,1121/pack5:086/0/ledger-service",
+        "2614,10,1131/pack5:094/0/citadel-ironbound-leaves",
+        "2617,10,1134/pack5:093/0/sunspire-reliquary-plinth",
+        "2619,10,1123/pack5:086/0/ledger-service"
+      ],
+      "pack5Renderer": {
+        "brickInstancedAnchors": 0,
+        "brickInstancedDrawn": false,
+        "brickInstancedBytes": 0
+      },
+      "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+      }
+    },
+    "actorSample": {
+      "frame": 2138,
+      "renderedFrame": 2138,
+      "visible": true,
+      "total": 1,
+      "drawn": 1,
+      "drawCalls": 1,
+      "glError": 0,
+      "contextLost": false,
+      "worker": {
+        "id": "civ:surface-v1:27194:3:1:bank:clerk",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-ledger",
+        "restored": false,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            2606.594293391596,
+            10,
+            1125.499991512435
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "tracked": {
+        "id": "mob-kze-1",
+        "position": [
+          2606.594293391596,
+          10,
+          1125.499991512435
+        ],
+        "speciesId": "civ:surface-v1:27194:3:1:bank:clerk",
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "state": "idle"
+      }
+    },
+    "previewStatus": {
+      "active": false,
+      "failure": null
+    },
+    "faults": [],
+    "pack5Pending": 0
+  },
+  "afterCanvas": {
+    "identity": {
+      "id": "scene",
+      "tag": "CANVAS",
+      "connected": true
+    },
+    "rect": {
+      "x": 168,
+      "y": 33,
+      "width": 596,
+      "height": 459
+    },
+    "client": {
+      "width": 596,
+      "height": 459
+    },
+    "drawing": {
+      "width": 387,
+      "height": 298
+    },
+    "dpr": 1,
+    "renderPreset": "economy",
+    "renderScale": 0.65,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "viewport": {
+      "width": 932,
+      "height": 520,
+      "visualScale": 1,
+      "visualOffsetX": 0,
+      "visualOffsetY": 0
+    },
+    "border": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "padding": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "transform": "none",
+    "renderedFrame": 2144,
+    "witness": {
+      "frame": 2144,
+      "camera": {
+        "eye": [
+          2604.5,
+          11.551898536,
+          1125.5
+        ],
+        "forward": [
+          0.9467949551918063,
+          -0.3218374011960422,
+          -0.000003837085975912749
+        ],
+        "right": [
+          0.0000040527106263508796,
+          0,
+          0.9999999999917878
+        ],
+        "up": [
+          0.3218374011933992,
+          0.9467949551995816,
+          -0.0000013043138557843516
+        ],
+        "aspect": 1.2986577181208054,
+        "tan": 0.7265425280053609
+      },
+      "pose": {
+        "x": 2604.5,
+        "z": 1125.5,
+        "feet": 10.001898535999999,
+        "onGround": true,
+        "creative": false,
+        "seed": 27194
+      },
+      "yaw": 1.570800379505523,
+      "pitch": -0.3276695026011606,
+      "wanted": [
+        "162,70",
+        "162,69",
+        "161,70",
+        "163,70",
+        "162,71",
+        "161,69",
+        "163,69",
+        "161,71",
+        "163,71",
+        "sky:162,70,0",
+        "sky:163,70,0",
+        "sky:163,71,0",
+        "162,68",
+        "160,70",
+        "164,70",
+        "162,72",
+        "161,68",
+        "163,68",
+        "160,69",
+        "164,69",
+        "160,71",
+        "164,71",
+        "161,72",
+        "163,72",
+        "160,68"
+      ],
+      "resident": [
+        "163,70",
+        "162,70",
+        "164,70",
+        "163,69",
+        "162,69",
+        "164,69",
+        "161,69",
+        "sky:163,70,0",
+        "sky:162,70,0",
+        "162,68",
+        "161,68",
+        "163,68",
+        "163,71",
+        "162,71",
+        "164,71",
+        "161,70",
+        "163,72",
+        "161,71",
+        "162,72",
+        "sky:163,71,0",
+        "160,70",
+        "160,69",
+        "160,71",
+        "161,72",
+        "160,68"
+      ],
+      "pending": [],
+      "drawn": [
+        "163,70",
+        "162,70",
+        "164,70",
+        "163,69",
+        "162,69",
+        "164,69",
+        "sky:163,70,0",
+        "163,68",
+        "163,71",
+        "162,71",
+        "164,71",
+        "163,72"
+      ],
+      "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+      },
+      "transparentDrawn": [],
+      "transparentDrawFaults": [],
+      "normalStockHeightSelection": null,
+      "pack5Drawn": [
+        "2606,10,1126/pack5:091/0/cartographers-oak-desk",
+        "2615,10,1121/pack5:086/0/ledger-service",
+        "2614,10,1131/pack5:094/0/citadel-ironbound-leaves",
+        "2619,10,1123/pack5:086/0/ledger-service",
+        "2617,10,1134/pack5:093/0/sunspire-reliquary-plinth"
+      ],
+      "pack5Renderer": {
+        "brickInstancedAnchors": 0,
+        "brickInstancedDrawn": false,
+        "brickInstancedBytes": 0
+      },
+      "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+      }
+    },
+    "actorSample": {
+      "frame": 2144,
+      "renderedFrame": 2144,
+      "visible": true,
+      "total": 1,
+      "drawn": 1,
+      "drawCalls": 1,
+      "glError": 0,
+      "contextLost": false,
+      "worker": {
+        "id": "civ:surface-v1:27194:3:1:bank:clerk",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-ledger",
+        "restored": false,
+        "actor": {
+          "id": "mob-kze-1",
+          "position": [
+            2606.594293391596,
+            10,
+            1125.499991512435
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "tracked": {
+        "id": "mob-kze-1",
+        "position": [
+          2606.594293391596,
+          10,
+          1125.499991512435
+        ],
+        "speciesId": "civ:surface-v1:27194:3:1:bank:clerk",
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "state": "idle"
+      }
+    },
+    "previewStatus": {
+      "active": false,
+      "failure": null
+    },
+    "faults": [],
+    "pack5Pending": 0
+  },
+  "beforeActor": {
+    "frame": 2138,
+    "camera": {
+      "eye": [
+        2604.5,
+        11.551898536,
+        1125.5
+      ],
+      "forward": [
+        0.9467949551918063,
+        -0.3218374011960422,
+        -0.000003837085975912749
+      ],
+      "right": [
+        0.0000040527106263508796,
+        0,
+        0.9999999999917878
+      ],
+      "up": [
+        0.3218374011933992,
+        0.9467949551995816,
+        -0.0000013043138557843516
+      ],
+      "aspect": 1.2986577181208054,
+      "tan": 0.7265425280053609
+    },
+    "position": [
+      2606.594293391596,
+      10,
+      1125.499991512435
+    ],
+    "body": {
+      "radius": 0.29,
+      "height": 1.68,
+      "collision": "aabb"
+    },
+    "workerId": "civ:surface-v1:27194:3:1:bank:clerk",
+    "actorId": "mob-kze-1",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "restored": false,
+    "projection": {
+      "bounds": {
+        "minX": -0.35452973762590706,
+        "maxX": 0.3545277741232717,
+        "minY": -0.6606809052585009,
+        "maxY": 0.6346908484093969
+      },
+      "points": [
+        [
+          -0.2564794445259496,
+          -0.6606788094245173,
+          2.024834509785446
+        ],
+        [
+          -0.35452973762590706,
+          0.6346904201524837,
+          1.464837431704333
+        ],
+        [
+          0.25647784196848566,
+          -0.6606809052585009,
+          2.02483074944119
+        ],
+        [
+          0.3545277741232717,
+          0.6346908484093969,
+          1.4648336713600765
+        ],
+        [
+          -0.17588151610800917,
+          -0.3060437787801387,
+          2.952693565873003
+        ],
+        [
+          -0.2170455900352695,
+          0.5699970926815182,
+          2.3926964877918895
+        ],
+        [
+          0.17588316570007845,
+          -0.3060447643761501,
+          2.952689805528747
+        ],
+        [
+          0.2170476903988964,
+          0.5699972531935469,
+          2.3926927274476335
+        ]
+      ]
+    }
+  },
+  "afterActor": {
+    "frame": 2144,
+    "camera": {
+      "eye": [
+        2604.5,
+        11.551898536,
+        1125.5
+      ],
+      "forward": [
+        0.9467949551918063,
+        -0.3218374011960422,
+        -0.000003837085975912749
+      ],
+      "right": [
+        0.0000040527106263508796,
+        0,
+        0.9999999999917878
+      ],
+      "up": [
+        0.3218374011933992,
+        0.9467949551995816,
+        -0.0000013043138557843516
+      ],
+      "aspect": 1.2986577181208054,
+      "tan": 0.7265425280053609
+    },
+    "position": [
+      2606.594293391596,
+      10,
+      1125.499991512435
+    ],
+    "body": {
+      "radius": 0.29,
+      "height": 1.68,
+      "collision": "aabb"
+    },
+    "workerId": "civ:surface-v1:27194:3:1:bank:clerk",
+    "actorId": "mob-kze-1",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "restored": false,
+    "projection": {
+      "bounds": {
+        "minX": -0.35452973762590706,
+        "maxX": 0.3545277741232717,
+        "minY": -0.6606809052585009,
+        "maxY": 0.6346908484093969
+      },
+      "points": [
+        [
+          -0.2564794445259496,
+          -0.6606788094245173,
+          2.024834509785446
+        ],
+        [
+          -0.35452973762590706,
+          0.6346904201524837,
+          1.464837431704333
+        ],
+        [
+          0.25647784196848566,
+          -0.6606809052585009,
+          2.02483074944119
+        ],
+        [
+          0.3545277741232717,
+          0.6346908484093969,
+          1.4648336713600765
+        ],
+        [
+          -0.17588151610800917,
+          -0.3060437787801387,
+          2.952693565873003
+        ],
+        [
+          -0.2170455900352695,
+          0.5699970926815182,
+          2.3926964877918895
+        ],
+        [
+          0.17588316570007845,
+          -0.3060447643761501,
+          2.952689805528747
+        ],
+        [
+          0.2170476903988964,
+          0.5699972531935469,
+          2.3926927274476335
+        ]
+      ]
+    }
+  },
+  "beforeLocator": {
+    "x": 168,
+    "y": 33,
+    "width": 596,
+    "height": 459
+  },
+  "afterLocator": {
+    "x": 168,
+    "y": 33,
+    "width": 596,
+    "height": 459
+  },
+  "raster": {
+    "scale": "css",
+    "drawing": {
+      "width": 387,
+      "height": 298
+    },
+    "dpr": 1,
+    "client": {
+      "width": 596,
+      "height": 459
+    },
+    "rect": {
+      "x": 168,
+      "y": 33,
+      "width": 596,
+      "height": 459
+    },
+    "expectedRaster": {
+      "x": 168,
+      "y": 33,
+      "width": 596,
+      "height": 459
+    },
+    "image": {
+      "width": 596,
+      "height": 459
+    },
+    "preFrame": 2138,
+    "postFrame": 2144
+  },
+  "optical": {
+    "authority": false,
+    "actualDrawProved": false,
+    "clear": true,
+    "frames": [
+      {
+        "frame": 2129,
+        "actorId": "mob-kze-1",
+        "position": [
+          2606.594293391596,
+          10,
+          1125.499991512435
+        ],
+        "rays": [
+          {
+            "target": [
+              2606.594293391596,
+              11.47,
+              1125.499991512435
+            ],
+            "distance": 2.095894124318486,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.594293391596,
+              11.11,
+              1125.499991512435
+            ],
+            "distance": 2.1404062993442983,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.5942928647432,
+              11.16,
+              1125.369991512436
+            ],
+            "distance": 2.134607521928112,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.5942939184483,
+              11.16,
+              1125.629991512434
+            ],
+            "distance": 2.134607521928434,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      },
+      {
+        "frame": 2130,
+        "actorId": "mob-kze-1",
+        "position": [
+          2606.594293391596,
+          10,
+          1125.499991512435
+        ],
+        "rays": [
+          {
+            "target": [
+              2606.594293391596,
+              11.47,
+              1125.499991512435
+            ],
+            "distance": 2.095894124318486,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.594293391596,
+              11.11,
+              1125.499991512435
+            ],
+            "distance": 2.1404062993442983,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.5942928647432,
+              11.16,
+              1125.369991512436
+            ],
+            "distance": 2.134607521928112,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.5942939184483,
+              11.16,
+              1125.629991512434
+            ],
+            "distance": 2.134607521928434,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      },
+      {
+        "frame": 2131,
+        "actorId": "mob-kze-1",
+        "position": [
+          2606.594293391596,
+          10,
+          1125.499991512435
+        ],
+        "rays": [
+          {
+            "target": [
+              2606.594293391596,
+              11.47,
+              1125.499991512435
+            ],
+            "distance": 2.095894124318486,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.594293391596,
+              11.11,
+              1125.499991512435
+            ],
+            "distance": 2.1404062993442983,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.5942928647432,
+              11.16,
+              1125.369991512436
+            ],
+            "distance": 2.134607521928112,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.5942939184483,
+              11.16,
+              1125.629991512434
+            ],
+            "distance": 2.134607521928434,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      },
+      {
+        "frame": 2132,
+        "actorId": "mob-kze-1",
+        "position": [
+          2606.594293391596,
+          10,
+          1125.499991512435
+        ],
+        "rays": [
+          {
+            "target": [
+              2606.594293391596,
+              11.47,
+              1125.499991512435
+            ],
+            "distance": 2.095894124318486,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.594293391596,
+              11.11,
+              1125.499991512435
+            ],
+            "distance": 2.1404062993442983,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.5942928647432,
+              11.16,
+              1125.369991512436
+            ],
+            "distance": 2.134607521928112,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.5942939184483,
+              11.16,
+              1125.629991512434
+            ],
+            "distance": 2.134607521928434,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      },
+      {
+        "frame": 2138,
+        "actorId": "mob-kze-1",
+        "position": [
+          2606.594293391596,
+          10,
+          1125.499991512435
+        ],
+        "rays": [
+          {
+            "target": [
+              2606.594293391596,
+              11.47,
+              1125.499991512435
+            ],
+            "distance": 2.095894124318486,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.594293391596,
+              11.11,
+              1125.499991512435
+            ],
+            "distance": 2.1404062993442983,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.5942928647432,
+              11.16,
+              1125.369991512436
+            ],
+            "distance": 2.134607521928112,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.5942939184483,
+              11.16,
+              1125.629991512434
+            ],
+            "distance": 2.134607521928434,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      },
+      {
+        "frame": 2144,
+        "actorId": "mob-kze-1",
+        "position": [
+          2606.594293391596,
+          10,
+          1125.499991512435
+        ],
+        "rays": [
+          {
+            "target": [
+              2606.594293391596,
+              11.47,
+              1125.499991512435
+            ],
+            "distance": 2.095894124318486,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.594293391596,
+              11.11,
+              1125.499991512435
+            ],
+            "distance": 2.1404062993442983,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.5942928647432,
+              11.16,
+              1125.369991512436
+            ],
+            "distance": 2.134607521928112,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              2606.5942939184483,
+              11.16,
+              1125.629991512434
+            ],
+            "distance": 2.134607521928434,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      }
+    ]
+  }
+}

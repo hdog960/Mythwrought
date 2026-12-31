@@ -1,0 +1,92 @@
+{
+  "schema": "mythwrought.root-bank-installed-authorization.v1",
+  "signer": "Root",
+  "decision": "GO",
+  "authorized": true,
+  "publicationAuthorized": false,
+  "leg": "A",
+  "source": "r2:bank:snow:medium:01",
+  "version": "53820e0a9a6042283b2e88513e1532b7da57e4dc600c226a5c03ad3c91ea4275",
+  "queueRevision": 1701,
+  "canonicalHead": "304bd8af285a8e73e9ab4fd478c2abff629d08d9",
+  "queueSha256": "a5db98a39b66c7179f2ba7e56d13563729ecc445cab8c1b9efe915a0409aa27f",
+  "poolSha256": "b9e2cc010bec69e63eb3db10e29d70b06eb16fd1d30807d2e15e715a6be50ee1",
+  "claimsSha256": "e76a087f797620cab207b1b9cce3d60db9aa6dcce0f34b43ad5be7131cb8beb2",
+  "ownerArchiveSha256": "7f2d15aa3788d0abffc8f64658737084623c535dc7218b5cc747aa20d3dc9374",
+  "operationalSha256": "7c9264e913fcbff3a1ca434e2952b58441d32dd51d39992a2b60b8544b404cf0",
+  "sites": [
+    {
+      "site": "civ:surface-v1:41928:-8:2",
+      "canonicalId": "r2:bank:snow:medium:01",
+      "sourceVersion": "53820e0a9a6042283b2e88513e1532b7da57e4dc600c226a5c03ad3c91ea4275",
+      "pairSha256": "46ab90901fe6eee3e93cfa87f2d3fe568e464bf9d5d84a1bd0c49773ec0a157f",
+      "nativeSha256": "4ae027a8f44cccebe4afbfddb605e14abe7dde0a468fd243778b4bd6dfbe6adb",
+      "cameraSha256": "651cde7e1a7b34e1fef3bea006f212dd60648e1510819e7a0efda52813b4a8af",
+      "nearPlanSha256": "03ed6e2b4cfc1289d0f04efe0aceab0c0f1427240514d59a83f514c1af33aac1",
+      "manifestSha256": "ef2fe3def88c18552c3fcebca3d0a54e24ae30ca9980fb9abc50b9f941306aab",
+      "visualOnly": false
+    }
+  ],
+  "configSha256": "fd516aa707ef20d05860e8b452c20fcf123aa55b4a1b3441724951b92ac7e053",
+  "argsSha256": "dd12b15d5d78ba748edf7df981c922ecb9e2eb880a7210189833aef3f0d3e593",
+  "reservationSha256": "8cc7d33cb419423c423546341165dd3fef43ac7c60014b4b45500171e7915282",
+  "proofPins": [
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/installed-preflight-snow-medium01-A-q1701-v9.json",
+      "sha256": "000eaac558c2c78780b952ed154121a2a5b571e7b8230c3aa9d0f1ae560bffe5"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/snow-medium01-full-A-q1700.json",
+      "sha256": "3fcc34e77a7c293c1887fb8744b384da6415c597b92b66f081713f6e1d33cd7d"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/ROOT-reservation-1701.json",
+      "sha256": "c64dfd2625628651556eb4da78fe784a32a86c9f4dbe092e3bf3fe81a02478a4"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/snow-medium01-foreground-q1700.json",
+      "sha256": "8c8e2801639983c58bcac58ea9453c87cbe96835d0cb12e5b6ca8e626dcbd22c"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/inputs-A-snow-medium01-q1701-v9/exterior-plan.json",
+      "sha256": "651cde7e1a7b34e1fef3bea006f212dd60648e1510819e7a0efda52813b4a8af"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/inputs-A-snow-medium01-q1701-v9/native-report.json",
+      "sha256": "4ae027a8f44cccebe4afbfddb605e14abe7dde0a468fd243778b4bd6dfbe6adb"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/inputs-A-snow-medium01-q1701-v9/native-pair.json",
+      "sha256": "46ab90901fe6eee3e93cfa87f2d3fe568e464bf9d5d84a1bd0c49773ec0a157f"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/inputs-A-snow-medium01-q1701-v9/original.json",
+      "sha256": "53820e0a9a6042283b2e88513e1532b7da57e4dc600c226a5c03ad3c91ea4275"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/health-plan-snow-medium01-A-q1701.json",
+      "sha256": "a88aa06bf695461fae7e30079b6d5d5302b501df58559d0777f01a37d83bb57b"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/inputs-A-snow-medium01-q1701-v9/near-terrain-plan.json",
+      "sha256": "03ed6e2b4cfc1289d0f04efe0aceab0c0f1427240514d59a83f514c1af33aac1"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/snow-medium01-near-plan-q1700.json",
+      "sha256": "6cf1d8080ea4873052535c5b7e1d4a9948d60efc30cab767452c918143a54fda"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/stage-receipt-snow-medium01-A-q1701.json",
+      "sha256": "fca650853d7d36ed6c307248d84c4dcbd76474d856ab32946aefc4ee143109e2"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/installed-closure-A-snow-medium01-q1701-v9.json",
+      "sha256": "2a745db90e1a7d8671e2d55f1856394831ff17e1fb3152a0c779bf325376f111"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659\\root-dispatch-snow-medium01-A-q1701-v9.mjs",
+      "sha256": "326d18c97ad2c760af8ba418a8de02ad95d54a6caefc548c21d1eaabab432c51"
+    }
+  ],
+  "expiresUtc": "2026-12-31T01:44:41.0777513Z"
+}

@@ -1,0 +1,236 @@
+{
+  "authority": false,
+  "admitted": false,
+  "secondSiteOnly": true,
+  "receipt": {
+    "schema": "mythwrought.ledger-clerk-job-ready.v1",
+    "id": "r2:bank:snow:medium:01",
+    "version": "53820e0a9a6042283b2e88513e1532b7da57e4dc600c226a5c03ad3c91ea4275",
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "verifiedFunctional": true,
+    "cataloged": false,
+    "role": "clerk",
+    "workerId": "civ:surface-v1:27194:3:1:bank:clerk",
+    "service": "Check the bank ledger",
+    "scope": {
+      "site": "civ:surface-v1:27194:3:1",
+      "seed": 27194,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "settlement": {
+      "id": "civ:surface-v1:27194:3:1",
+      "biome": "snow",
+      "classification": "village",
+      "name": "Rimefield"
+    },
+    "origin": [
+      2603,
+      8,
+      1117
+    ],
+    "turns": 0,
+    "routeStops": 17,
+    "fixtures": [
+      {
+        "at": [
+          2615,
+          10,
+          1121
+        ],
+        "numericId": 216,
+        "orientation": 0,
+        "variant": "ledger-service",
+        "pack5": "pack5:086"
+      },
+      {
+        "at": [
+          2619,
+          10,
+          1123
+        ],
+        "numericId": 216,
+        "orientation": 0,
+        "variant": "ledger-service",
+        "pack5": "pack5:086"
+      },
+      {
+        "at": [
+          2606,
+          10,
+          1126
+        ],
+        "numericId": 221,
+        "orientation": 0,
+        "variant": "cartographers-oak-desk",
+        "pack5": "pack5:091"
+      },
+      {
+        "at": [
+          2608,
+          10,
+          1134
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          2617,
+          10,
+          1134
+        ],
+        "numericId": 223,
+        "orientation": 0,
+        "variant": "sunspire-reliquary-plinth",
+        "pack5": "pack5:093"
+      },
+      {
+        "at": [
+          2613,
+          16,
+          1120
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          2614,
+          10,
+          1131
+        ],
+        "numericId": 224,
+        "orientation": 0,
+        "variant": "citadel-ironbound-leaves",
+        "pack5": "pack5:094"
+      },
+      {
+        "at": [
+          2613,
+          10,
+          1117
+        ],
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          2613,
+          11,
+          1117
+        ],
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      }
+    ],
+    "settingsSave": "World edits verified and saved",
+    "originClosed": "ECONNREFUSED",
+    "reportSha256": "c0e91e50f1bea18340b9790ebbfaabb58f4808823e835dcbaad6036a98b0625d",
+    "nativePairSha256": "0df5cb79ca9d82e42430134bc44b77dc36970f981296ddba4ac9834c878a5046",
+    "nativeReportSha256": "6318588cacb66438ef6cafa15aac20b25393c26128f1b3961aa72a137c809c5f",
+    "manifestSha256": "ef2fe3def88c18552c3fcebca3d0a54e24ae30ca9980fb9abc50b9f941306aab",
+    "runnerSha256": "b347978dd357c608bb1c99a38c97b3a545e3d1f332c5708a1362f254cf715865",
+    "placementContractSha256": "fea1efb6f76abbc011cf34573f7a6af96668cde05632f1496d44313442896ecf",
+    "placementSha256": "41099c21fbb77ab7f2e47082bd098443a8e74de51aa2f9d95016316edba8cd3c",
+    "pavingSha256": "262e69124ccdeb817ba280720fb0e903ad2d46be6cfddb1b7a5ceeca9031fe58",
+    "ledgerSha256": "a7950aef6aedb2c0e1f0a22a304aa6728b436b4fcebb3cd604d6ab5f5d08c839",
+    "workdaySha256": "7b6198c41a1984f627b4bc25bb0067e1da81c8df79fa4181933be2603492872e",
+    "coldAuditSha256": "3a3e7bb53ba07595b3389232da6b22ef82e0f79e9f915f1a0eef58d138c49c0d",
+    "screenshots": {
+      "front": "f54308c2ace4fbc3f2dfc684740dedcd67a76ec1f83d179c2317113277ca1577",
+      "interior": "087737b669bd95c419e6f0b68756994d13ee5761348007b621f31d0a7f86a47a",
+      "journal": "54b95eef552a36c378d389c93f804acc78ec959b19804cd06194dcdcbf9c38ab",
+      "settings-save": "49268f876a32b287a90f62aca7abee5ab7013474e0baed120e7e089a924be791",
+      "cold-front": "641703133d8649f799ce36f577699cf2445b5197245e923a7edf2374fa55114d",
+      "cold-clerk": "a3e5a5d8aaa2e7003e7ffc69bcae5c6fdbdb2bb01c51a0d46065a55e0de1d9a9"
+    }
+  },
+  "near": [
+    {
+      "phase": "warm",
+      "label": "foreground-clear@2610,11,1147/0.5",
+      "required": [
+        "161,70",
+        "162,70",
+        "162,71",
+        "163,71"
+      ],
+      "frames": [
+        145,
+        156,
+        166,
+        176
+      ],
+      "before": 176,
+      "after": 188,
+      "imageSha256": "90e8d37bfeead037bec28bd91f5eb230f0c97244969f3241feadffe9b0a75607"
+    },
+    {
+      "phase": "warm",
+      "label": "foreground-clear@2592,7,1127/0.58",
+      "required": [
+        "162,69",
+        "162,70",
+        "162,71",
+        "163,71",
+        "163,72"
+      ],
+      "frames": [
+        192,
+        199,
+        205,
+        215
+      ],
+      "before": 215,
+      "after": 227,
+      "imageSha256": "fafc7b3aa01a388af81e7e324a60e0a28d0b6d1be01e1786ea7d06d66d368d46"
+    },
+    {
+      "phase": "cold",
+      "label": "foreground-clear@2610,11,1147/0.5",
+      "required": [
+        "161,70",
+        "162,70",
+        "162,71",
+        "163,71"
+      ],
+      "frames": [
+        214,
+        221,
+        228,
+        239
+      ],
+      "before": 240,
+      "after": 255,
+      "imageSha256": "fe7cbe41b8051f33448c55fb0d7be7e7ad0dd85902928acd14d1ea94554c7fb8"
+    },
+    {
+      "phase": "cold",
+      "label": "foreground-clear@2592,7,1127/0.58",
+      "required": [
+        "162,69",
+        "162,70",
+        "162,71",
+        "163,71",
+        "163,72"
+      ],
+      "frames": [
+        259,
+        266,
+        274,
+        285
+      ],
+      "before": 285,
+      "after": 296,
+      "imageSha256": "e73878ff88493b11c904f5f6d5ef0d427de17606b18ab710ac4415e36c12c2f5"
+    }
+  ],
+  "sourceVisualOwners": 9,
+  "allNearCaptureStable": true,
+  "nearPlanSha256": "8646c43e1af4770a850adb516ebf7187151afb3ddfca44b1bc1125b624952a93"
+}

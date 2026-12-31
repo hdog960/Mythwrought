@@ -1,0 +1,232 @@
+{
+  "authority": false,
+  "admitted": false,
+  "firstSiteOnly": true,
+  "receipt": {
+    "schema": "mythwrought.ledger-clerk-job-ready.v1",
+    "id": "r2:bank:snow:medium:01",
+    "version": "53820e0a9a6042283b2e88513e1532b7da57e4dc600c226a5c03ad3c91ea4275",
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "verifiedFunctional": true,
+    "cataloged": false,
+    "role": "clerk",
+    "workerId": "civ:surface-v1:41928:-8:2:bank:clerk",
+    "service": "Check the bank ledger",
+    "scope": {
+      "site": "civ:surface-v1:41928:-8:2",
+      "seed": 41928,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "settlement": {
+      "id": "civ:surface-v1:41928:-8:2",
+      "biome": "snow",
+      "classification": "village",
+      "name": "Birchgrove"
+    },
+    "origin": [
+      -5724,
+      11,
+      1838
+    ],
+    "turns": 0,
+    "routeStops": 17,
+    "fixtures": [
+      {
+        "at": [
+          -5712,
+          13,
+          1842
+        ],
+        "numericId": 216,
+        "orientation": 0,
+        "variant": "ledger-service",
+        "pack5": "pack5:086"
+      },
+      {
+        "at": [
+          -5708,
+          13,
+          1844
+        ],
+        "numericId": 216,
+        "orientation": 0,
+        "variant": "ledger-service",
+        "pack5": "pack5:086"
+      },
+      {
+        "at": [
+          -5721,
+          13,
+          1847
+        ],
+        "numericId": 221,
+        "orientation": 0,
+        "variant": "cartographers-oak-desk",
+        "pack5": "pack5:091"
+      },
+      {
+        "at": [
+          -5719,
+          13,
+          1855
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -5710,
+          13,
+          1855
+        ],
+        "numericId": 223,
+        "orientation": 0,
+        "variant": "sunspire-reliquary-plinth",
+        "pack5": "pack5:093"
+      },
+      {
+        "at": [
+          -5714,
+          19,
+          1841
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -5713,
+          13,
+          1852
+        ],
+        "numericId": 224,
+        "orientation": 0,
+        "variant": "citadel-ironbound-leaves",
+        "pack5": "pack5:094"
+      },
+      {
+        "at": [
+          -5714,
+          13,
+          1838
+        ],
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          -5714,
+          14,
+          1838
+        ],
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      }
+    ],
+    "settingsSave": "World edits verified and saved",
+    "originClosed": "ECONNREFUSED",
+    "reportSha256": "cde9f28ff618967d2edcf96f06f2fc6d8b33ee3453e30adc67b391b8fc29aa43",
+    "nativePairSha256": "46ab90901fe6eee3e93cfa87f2d3fe568e464bf9d5d84a1bd0c49773ec0a157f",
+    "nativeReportSha256": "4ae027a8f44cccebe4afbfddb605e14abe7dde0a468fd243778b4bd6dfbe6adb",
+    "manifestSha256": "ef2fe3def88c18552c3fcebca3d0a54e24ae30ca9980fb9abc50b9f941306aab",
+    "runnerSha256": "2ec42b47970a38b675235757d93dd75173484d841b23ceb94d2a7ea97cbedfd7",
+    "placementContractSha256": "fea1efb6f76abbc011cf34573f7a6af96668cde05632f1496d44313442896ecf",
+    "placementSha256": "fb83b0049624fc46435d0f850b537e9dbd42aa09bc5e554f9ea46914c982c982",
+    "pavingSha256": "25946bc0bcdb912c8ef91c209bc49beb30a222d596706f4fbdac17018b795f7d",
+    "ledgerSha256": "ff19fe10fd57e6e150a09c1c34a6ede814bec59d76527607549dc73efc5ed75f",
+    "workdaySha256": "c62b5adb965391235bcfb3eb55a4db94e9bbdbcae4a4b90bb802937306b46239",
+    "coldAuditSha256": "1b3da3c30c1daa2a7afad9c43835f0f1d4790d2b4c329d3e13813a45766eb409",
+    "screenshots": {
+      "front": "3a35b085e8838b0fc8691a3df1ad186bd250d291955119eadbb06cced7468520",
+      "interior": "fd67fa937893db2583365e0f1cab8b2c13ba7841f89b266bf2ccbce416f70c1f",
+      "journal": "c6d436a7b4371f5fb4b03d6bf4058df78acb23b06b17567282db74c7e6db142e",
+      "settings-save": "f37d83fa46e3c9d0c685812e443b557f2a2cecf579fcc3033b0f722e72ce420a",
+      "cold-front": "8a38029162e342f24e362dfa9828eb65379687ab9095e8702d8130fca99610ed",
+      "cold-clerk": "bc8e01144e30a6bbf641677305413bef2eadaaffa8ec8370e620c544c96d2842"
+    }
+  },
+  "near": [
+    {
+      "phase": "warm",
+      "label": "foreground-clear@-5711,11,1868/0.58",
+      "required": [
+        "-357,116",
+        "-358,116",
+        "-359,115"
+      ],
+      "frames": [
+        135,
+        143,
+        153,
+        162
+      ],
+      "before": 163,
+      "after": 176,
+      "imageSha256": "a1b39e65431ece5593b6c1cbcd9688d0bf3f4d0dfa4002f4ad927fba66331f30"
+    },
+    {
+      "phase": "warm",
+      "label": "foreground-clear@-5693,8,1851/0.5",
+      "required": [
+        "-356,115",
+        "-357,114",
+        "-357,115",
+        "-357,116"
+      ],
+      "frames": [
+        184,
+        190,
+        197,
+        208
+      ],
+      "before": 209,
+      "after": 221,
+      "imageSha256": "9cb52e2fd90173fa6dbd216b7e956b369aa7f4e74cf7b469344f3bd08608cd02"
+    },
+    {
+      "phase": "cold",
+      "label": "foreground-clear@-5711,11,1868/0.58",
+      "required": [
+        "-357,116",
+        "-358,116",
+        "-359,115"
+      ],
+      "frames": [
+        224,
+        229,
+        235,
+        247
+      ],
+      "before": 247,
+      "after": 260,
+      "imageSha256": "faae61f2cd36e4804db5b43ffc221b331ac436c2a707a86ce06e851044c8cc56"
+    },
+    {
+      "phase": "cold",
+      "label": "foreground-clear@-5693,8,1851/0.5",
+      "required": [
+        "-356,115",
+        "-357,114",
+        "-357,115",
+        "-357,116"
+      ],
+      "frames": [
+        270,
+        277,
+        284,
+        294
+      ],
+      "before": 295,
+      "after": 304,
+      "imageSha256": "f57321fde1057ccbe4afadb3078130b2ca1688ec349a567c9c415e868678ac66"
+    }
+  ],
+  "sourceVisualOwners": 12,
+  "allNearCaptureStable": true,
+  "nearPlanSha256": "03ed6e2b4cfc1289d0f04efe0aceab0c0f1427240514d59a83f514c1af33aac1"
+}
