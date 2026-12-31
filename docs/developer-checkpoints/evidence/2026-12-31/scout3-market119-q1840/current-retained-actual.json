@@ -1,0 +1,941 @@
+{
+  "authority": false,
+  "head": "18b73ff099ac148c648994de5003bc827f49de9e",
+  "revision": 1840,
+  "pins": [
+    "ae53bb8a60a9e525a9bf9fb4e2fe2d0d390f2735359d11afe391baa87289c1ef",
+    "730d506763c1d05ba68b71b64bc77e875376238fd4cd497f8ea01f6b190fcaa3",
+    "b1aed5dcaa5a9c7fbdc6f0618a209c4b2b4becf15988d2c2c1773609df7b4299",
+    "aea1710375b83ca0061aebc90e9e668c839637967bebd7007f65d1c92dbde1dd",
+    "c10ed0752e3560b9d48be3401a6f94598d0b4fe4467729035d710622451bbf1f",
+    "909f53dcd88038ab9ea35a6b1bfd2c42a361fbdf77e1ead8bfa31b9bcdc78b72"
+  ],
+  "sourceOnly": true,
+  "ordinaryNative": false,
+  "actualOrdinaryPlacement": false,
+  "source": "r2:market-square:enchanted-forest:small:03",
+  "version": "b51028c9ffc4b9bc65ebea87a6008446bb6f00e38e5dcaec4b42b88748c210a7",
+  "contract": "f775947e78b4a14e61ccee9506b7cb07202709674785e3af1f4e84facd9511d3",
+  "controlClass": "village",
+  "actualHistoricalPrivateControlOrigin": [
+    0,
+    20,
+    0
+  ],
+  "archivedWarmColdSeparatePids": [
+    5578,
+    5645
+  ],
+  "actualCurrentColdReopen": {
+    "origin": [
+      0,
+      20,
+      0
+    ],
+    "rows": 32,
+    "windows": 20,
+    "meshDigest": "b1e1bc15a0f8b769532a2bf782302be6290969e387e2f0672a9068e69a10ce52",
+    "sourceRef": {
+      "canonicalId": "r2:market-square:enchanted-forest:small:03",
+      "sourceVersion": "b51028c9ffc4b9bc65ebea87a6008446bb6f00e38e5dcaec4b42b88748c210a7",
+      "recipeSha256": "2d3fb37c0c2944b076e956e054f35ea7984b823fa9410d95552a498f82bf50e9",
+      "rowsSha256": "3ee8acf3ae002124a98884a37880483615fa829924cb80ec16fe9e76c38b71d2",
+      "origin": [
+        0,
+        20,
+        0
+      ],
+      "turns": 0,
+      "count": 32
+    },
+    "protectedEditRejected": true,
+    "wrongSourceContractAndTurnRejected": true,
+    "allStockPanedRailsMatchArchivedGuard": true,
+    "legChecks": [
+      {
+        "at": [
+          7,
+          2,
+          7
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0,
+        "contacts": 4,
+        "probes": [
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          }
+        ]
+      },
+      {
+        "at": [
+          13,
+          2,
+          14
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 0,
+        "contacts": 4,
+        "probes": [
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          }
+        ]
+      },
+      {
+        "at": [
+          23,
+          2,
+          15
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 0,
+        "contacts": 4,
+        "probes": [
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          }
+        ]
+      },
+      {
+        "at": [
+          30,
+          2,
+          17
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0,
+        "contacts": 4,
+        "probes": [
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          }
+        ]
+      },
+      {
+        "at": [
+          5,
+          2,
+          20
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0,
+        "contacts": 4,
+        "probes": [
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          }
+        ]
+      },
+      {
+        "at": [
+          32,
+          2,
+          21
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 0,
+        "contacts": 4,
+        "probes": [
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          }
+        ]
+      },
+      {
+        "at": [
+          7,
+          2,
+          25
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 0,
+        "contacts": 4,
+        "probes": [
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          }
+        ]
+      }
+    ],
+    "actualLegContacts": 28,
+    "doorProofs": [
+      {
+        "at": [
+          10,
+          2,
+          1
+        ],
+        "offset": [
+          0.1,
+          0
+        ],
+        "closedBlocks": true,
+        "openReopenSupported": true,
+        "stockStatesRestored": true
+      },
+      {
+        "at": [
+          11,
+          2,
+          1
+        ],
+        "offset": [
+          0.1,
+          0
+        ],
+        "closedBlocks": true,
+        "openReopenSupported": true,
+        "stockStatesRestored": true
+      }
+    ],
+    "routeProofs": [
+      {
+        "kind": "authored portal",
+        "t": [
+          10,
+          2,
+          12
+        ],
+        "points": 12,
+        "fw": {
+          "ok": true,
+          "frames": 157,
+          "reached": 12,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 157,
+          "reached": 12,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          11,
+          2,
+          12
+        ],
+        "points": 13,
+        "fw": {
+          "ok": true,
+          "frames": 176,
+          "reached": 13,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 185,
+          "reached": 13,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          11,
+          2,
+          20
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 323,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 332,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          11,
+          2,
+          21
+        ],
+        "points": 24,
+        "fw": {
+          "ok": true,
+          "frames": 339,
+          "reached": 24,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 348,
+          "reached": 24,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          26,
+          2,
+          18
+        ],
+        "points": 34,
+        "fw": {
+          "ok": true,
+          "frames": 480,
+          "reached": 34,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 490,
+          "reached": 34,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          26,
+          2,
+          19
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 496,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 506,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          17,
+          2,
+          24
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 438,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 447,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          18,
+          2,
+          24
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 452,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 461,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          20,
+          2,
+          24
+        ],
+        "points": 34,
+        "fw": {
+          "ok": true,
+          "frames": 482,
+          "reached": 34,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 492,
+          "reached": 34,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          21,
+          2,
+          24
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 493,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 501,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          10,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          11,
+          2,
+          1
+        ],
+        "points": 4,
+        "fw": {
+          "ok": true,
+          "frames": 48,
+          "reached": 4,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 58,
+          "reached": 4,
+          "reason": null
+        }
+      },
+      {
+        "kind": "North arrival arcade",
+        "t": [
+          12,
+          2,
+          8
+        ],
+        "points": 10,
+        "fw": {
+          "ok": true,
+          "frames": 137,
+          "reached": 10,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 147,
+          "reached": 10,
+          "reason": null
+        }
+      },
+      {
+        "kind": "Open moss court",
+        "t": [
+          18,
+          2,
+          18
+        ],
+        "points": 26,
+        "fw": {
+          "ok": true,
+          "frames": 367,
+          "reached": 26,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 376,
+          "reached": 26,
+          "reason": null
+        }
+      },
+      {
+        "kind": "West covered stands",
+        "t": [
+          6,
+          2,
+          22
+        ],
+        "points": 26,
+        "fw": {
+          "ok": true,
+          "frames": 370,
+          "reached": 26,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 370,
+          "reached": 26,
+          "reason": null
+        }
+      },
+      {
+        "kind": "East covered stands",
+        "t": [
+          31,
+          2,
+          20
+        ],
+        "points": 41,
+        "fw": {
+          "ok": true,
+          "frames": 581,
+          "reached": 41,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 590,
+          "reached": 41,
+          "reason": null
+        }
+      },
+      {
+        "kind": "South stocking shed",
+        "t": [
+          19,
+          2,
+          28
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 527,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 535,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture:7,2,7",
+        "t": [
+          8,
+          2,
+          7
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 121,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 120,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture:13,2,14",
+        "t": [
+          14,
+          2,
+          14
+        ],
+        "points": 20,
+        "fw": {
+          "ok": true,
+          "frames": 282,
+          "reached": 20,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 291,
+          "reached": 20,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture:23,2,15",
+        "t": [
+          24,
+          2,
+          15
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 408,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 417,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture:30,2,17",
+        "t": [
+          31,
+          2,
+          17
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 539,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 547,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture:5,2,20",
+        "t": [
+          6,
+          2,
+          20
+        ],
+        "points": 24,
+        "fw": {
+          "ok": true,
+          "frames": 342,
+          "reached": 24,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 342,
+          "reached": 24,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture:32,2,21",
+        "t": [
+          33,
+          2,
+          21
+        ],
+        "points": 44,
+        "fw": {
+          "ok": true,
+          "frames": 631,
+          "reached": 44,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 640,
+          "reached": 44,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture:7,2,25",
+        "t": [
+          8,
+          2,
+          25
+        ],
+        "points": 27,
+        "fw": {
+          "ok": true,
+          "frames": 376,
+          "reached": 27,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 377,
+          "reached": 27,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room:North arrival arcade",
+        "t": [
+          10,
+          2,
+          3
+        ],
+        "points": 3,
+        "fw": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room:Open moss court",
+        "t": [
+          13,
+          2,
+          15
+        ],
+        "points": 18,
+        "fw": {
+          "ok": true,
+          "frames": 252,
+          "reached": 18,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 261,
+          "reached": 18,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room:West covered stands",
+        "t": [
+          9,
+          2,
+          18
+        ],
+        "points": 19,
+        "fw": {
+          "ok": true,
+          "frames": 260,
+          "reached": 19,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 260,
+          "reached": 19,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room:East covered stands",
+        "t": [
+          28,
+          2,
+          15
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 463,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 473,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room:South stocking shed",
+        "t": [
+          14,
+          2,
+          26
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 451,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 453,
+          "reached": 32,
+          "reason": null
+        }
+      }
+    ],
+    "openCourtyardRetained": [
+      15,
+      13,
+      23,
+      21
+    ]
+  },
+  "actualCurrentRestoredOriginal": {
+    "empty": true,
+    "rawDigest": "b5f09a20bef4a985cf6c9b9f61975568efa81d015161ff0ccc821be9b7570c98"
+  },
+  "oldRoleNotTransferred": true
+}

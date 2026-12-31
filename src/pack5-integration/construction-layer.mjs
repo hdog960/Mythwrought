@@ -1,3 +1,4 @@
+import {fitExactMarketLegs} from '../civilization/scout3-market-existing-legs.mjs';
 import {adaptSeatedPack5Descriptor} from './seated-stock-descriptor.mjs';
 import {fittedBearingRuntime as fitted} from '../civilization/fitted-bearing-runtime.mjs';
 import {graniteglowFixtureParts,graniteglowFixtureRows,graniteglowReserved} from '../civilization/graniteglow-seat-source.mjs';
@@ -30,7 +31,7 @@ const worldBox=(box,cell)=>box.map((v,i)=>v+cell[i%3]);
 const pack2PlankId=59;
 const fullCell=[0,0,0,1,1,1];
 const fullCollision=boxes=>boxes.some(box=>box.length===fullCell.length&&box.every((value,index)=>value===fullCell[index]));
-function seatedDescriptor(world,cell,record,descriptor){const kind=fitted.seat(world,cell,record.symbolicId);if(!kind)return descriptor;if(record.rotation!==0||record.anchor.some((v,i)=>v!==cell[i])||descriptor.parts.length!==1)throw Error('Wrong seated Pack5 fixture owner');return adaptSeatedPack5Descriptor(record,descriptor,kind);}
+function seatedDescriptor(world,cell,record,descriptor){const kind=fitted.seat(world,cell,record.symbolicId);if(!kind)return fitExactMarketLegs(world,record.anchor,record.rotation,descriptor);if(record.rotation!==0||record.anchor.some((v,i)=>v!==cell[i])||descriptor.parts.length!==1)throw Error('Wrong seated Pack5 fixture owner');return adaptSeatedPack5Descriptor(record,descriptor,kind);}
 export const PACK5_FIRED_BRICK='pack5:080';
 function firedBrickBackingAt(fixture,cell){
   const record=fixture.cell(cell);
@@ -91,7 +92,8 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
   if(!world||typeof world.get!=='function'||!Number.isSafeInteger(world.seed))
     throw Error('Builder layer requires a seeded, readable voxel world');
   const seed=world.seed;
-  let fixture=makePack5Fixture(PACK5_BUILDER_FAMILIES),upperIndex=new Pack5UpperIndex(),upperRevision=0;
+  const fitMarketLeg=(a,r,d)=>fitExactMarketLegs(world,a,r,d);
+  let fixture=makePack5Fixture(PACK5_BUILDER_FAMILIES,fitMarketLeg),upperIndex=new Pack5UpperIndex(),upperRevision=0;
   // Lazily project exactly the backing cells of the currently visible fixture.
   // Invalidate before an upper callback can observe a mutation, and again if
   // it rolls back. Restore callbacks still see the old fixture until its swap.
@@ -204,7 +206,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
       const result=attempt(fixture,id,anchor,rotation,variant,playerBox);
       if(result.ok)fixtureChanged();
       if(result.ok&&anchor[1]>=UPPER_MIN_Y){
-        try{const record=fixture.cell(anchor);const update=upperIndex.withAdded([...record.anchor,record.symbolicId,record.rotation,record.variant]);publishUpper(update.index,update.affected);}
+        try{const record=fixture.cell(anchor);const update=upperIndex.withAdded([...record.anchor,record.symbolicId,record.rotation,record.variant],null,fitMarketLeg);publishUpper(update.index,update.affected);}
         catch(error){fixture.remove(anchor);fixtureChanged();return {ok:false,reason:String(error.message||error)};}
       }
       return result;
@@ -364,7 +366,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
       if(mountedSundried&&JSON.stringify(snapshot)!==JSON.stringify(world.pack5Layer.snapshot()))throw Error('Exact authenticated Sundried saved source rows required');
       const desert=fitted.desertOwner(world);
       if(desert){const rows=new Map(snapshot.entries.map(row=>[row.slice(0,3).join(','),row]));if(rows.size!==snapshot.entries.length||desert.cells.some(a=>{const r=rows.get(a.join(','));return !r||r[3]!=='pack5:080'||r[4]!==0||r[5]!=='hearth-running-bond';}))throw Error('Exact Desert saved source rows required');}
-      const replacement=makePack5Fixture(PACK5_BUILDER_FAMILIES);
+      const replacement=makePack5Fixture(PACK5_BUILDER_FAMILIES,fitMarketLeg);
       function placeRow(row){
         if(!Array.isArray(row)||(row.length!==5&&row.length!==6))
           throw Error('Invalid Pack 5 builder sidecar row');
@@ -396,7 +398,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
         for(const row of readRows())if((row.symbolicId===PACK5_FIRED_BRICK||isSandstoneFloor(row.symbolicId,row.variant))&&
           world.manual14Layer?.supportsLegacyCell?.(row.anchor)&&!firedBrickBackingAt(replacement,row.anchor)&&!structuralFloorBackingAt(replacement,world,row.anchor))
           throw Error('The saved masonry supports a mounted Pack 1/4 object');
-        if(upperEnabled)publishUpper(buildPack5UpperSections(replacement.snapshot().entries,structure?.upper));
+        if(upperEnabled)publishUpper(buildPack5UpperSections(replacement.snapshot().entries,structure?.upper,fitMarketLeg));
         fixture=replacement;
         fixtureChanged();
         return restoredManual14??true;

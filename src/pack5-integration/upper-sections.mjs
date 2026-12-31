@@ -11,14 +11,14 @@ import {isExactPack5BrickRow,isExactTemplateRow,planExactPack5BrickRoof} from '.
 const composedCache=new WeakMap();
 const EMPTY=new Float32Array();
 const key=(x,y,z)=>runtimeMeshKey(Math.floor(x/16),Math.floor(z/16),runtimeSectionForY(y));
-export function pack5UpperRecord(row){
+export function pack5UpperRecord(row,fit=null){
  const [x,y,z,id,rotation,variant=null]=row;
  if(y<UPPER_MIN_Y)return null;
  const {descriptor,mesh}=resolvePack5BuilderAsset(id,variant);
  const cells=orientedParts(descriptor,rotation).map(p=>p.cell.map((v,i)=>v+[x,y,z][i]));
  if(cells.some(c=>c[1]<UPPER_MIN_Y||c[1]>PHYSICAL_MAX_Y))throw Error('Pack5 upper footprint outside physical height');
  const min=[0,1,2].map(i=>Math.min(...cells.map(c=>c[i]))),max=[0,1,2].map(i=>Math.max(...cells.map(c=>c[i])));
- const source=mesh(descriptor,{rotation}),positions=new Float32Array(source.positions.length);
+ const source=mesh(fit?fit(row.slice(0,3),rotation,descriptor):descriptor,{rotation}),positions=new Float32Array(source.positions.length);
  for(let i=0;i<positions.length;i++)positions[i]=source.positions[i]+[x,y,z][i%3];
  const packed=pack5TerrainVertices({...source,positions}),owners=new Map();
  for(const c of cells)owners.set(key(...c),[]);
@@ -57,17 +57,17 @@ export class Pack5UpperIndex {
       throw Error('Pack5 upper composed geometry budget exceeded');
   }
   const out=new Float32Array(brickRoof?bucket.denseFloats:bucket.floats);let at=0;
-  for(const {row,length,template} of rows){
+  for(const {row,length,template,fit} of rows){
    if(brickRoof&&template)continue;
-   const m=pack5UpperRecord(row)?.get(k);
+   const m=pack5UpperRecord(row,fit)?.get(k);
    if(!m||m.length!==length)throw Error('Pack5 source geometry changed after indexing');
    out.set(m,at);at+=m.length;
   }
   const packet=Object.freeze({dense:out,brickRoof});composedCache.set(bucket,packet);return packet;
  }
  *values(){for(const k of this.keys())yield this.get(k);}
- withAdded(row,deck=null){
-  const k=rowKey(row),record=pack5UpperRecord(row);
+ withAdded(row,deck=null,fit=null){
+  const k=rowKey(row),record=pack5UpperRecord(row,fit);
   if(!record)return {index:this,affected:new Set()};
   if(this.#rows.has(k)||this.#rows.size>=4096)throw Error('Pack5 upper index row budget');
   const owners=new Map(this.#owners),rows=new Map(this.#rows),affected=new Set(record.keys()),frozen=Object.freeze([...row]);
@@ -75,7 +75,7 @@ export class Pack5UpperIndex {
    const previous=owners.get(owner),entries=new Map(previous?.entries),floats=(previous?.floats??0)+m.length;
    const brick=isExactPack5BrickRow(row)||Boolean(deck?.has(k)&&isExactTemplateRow(row)), denseFloats=(previous?.denseFloats??0)+(brick?0:m.length);
    if(denseFloats*4>UPPER_SECTION_BYTES)throw Error('Pack5 upper section geometry budget exceeded');
-   entries.set(k,{row:frozen,length:m.length,template:brick});
+   entries.set(k,{row:frozen,length:m.length,template:brick,fit});
    // The ordinary raw cap still governs materialized raw buffers. For exact
    // roofs beyond it, never construct that counterfactual buffer: prove the
    // bounded template+anchors at the crossing and account for each addition.
@@ -115,10 +115,10 @@ export class Pack5UpperIndex {
   rows.delete(k);return {index:new Pack5UpperIndex(owners,rows),affected:new Set(affected)};
  }
 }
-export function buildPack5UpperSections(rows,deck=null){
+export function buildPack5UpperSections(rows,deck=null,fit=null){
  if(!Array.isArray(rows)||rows.length>4096)throw Error('Pack5 upper row budget');
  let index=new Pack5UpperIndex();
- for(const row of rows)index=index.withAdded(row,deck).index;
+ for(const row of rows)index=index.withAdded(row,deck,fit).index;
  return index;
 }
 export function pack5UpperMesh(index,key){return index.get(key)??EMPTY;}

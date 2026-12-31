@@ -85,7 +85,7 @@ function rayBox(origin,direction,box){
   }
   return hi<0?null:Math.max(0,lo);
 }
-export function makePack5Fixture(descriptors=[]){
+export function makePack5Fixture(descriptors=[],fit=null){
   const registry=new Map(),placed=new Map(),occupied=new Map(),supports=new Set();
   for(const d of descriptors){validatePhysicalDescriptor(d);if(registry.has(d.symbolicId))throw Error('Duplicate symbolic ID');registry.set(d.symbolicId,d);}
   const resolve=(id,variant)=>{
@@ -98,7 +98,7 @@ export function makePack5Fixture(descriptors=[]){
   };
   const plan=(id,anchor,rotation=0,variant=null)=>{
     if(!integer3(anchor)||!Number.isInteger(rotation)||rotation<0||rotation>3)throw Error('Invalid placement');
-    return orientedParts(resolve(id,variant),rotation).map(p=>({cell:p.cell.map((v,i)=>v+anchor[i]),boxes:p.boxes,collisionBoxes:p.collisionBoxes}));
+    return orientedParts(fit?fit(anchor,rotation,resolve(id,variant)):resolve(id,variant),rotation).map(p=>({cell:p.cell.map((v,i)=>v+anchor[i]),boxes:p.boxes,collisionBoxes:p.collisionBoxes}));
   };
   const requiredSupport=(d,a,rotation)=>{
     if(d.attachment==='none')return null;

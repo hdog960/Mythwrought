@@ -1,0 +1,231 @@
+{
+  "authority": false,
+  "head": "b6c727c13e5f26a673b91165bea1d1199a6e64e4",
+  "revision": 1833,
+  "sourceOnly": true,
+  "noOrdinarySite": true,
+  "source": {
+    "id": "r2:market-square:enchanted-forest:small:03",
+    "prior": "541ed1eab60457798e67aaf09781937bd0f6f2787623cc12618181cbe992a077",
+    "version": "b51028c9ffc4b9bc65ebea87a6008446bb6f00e38e5dcaec4b42b88748c210a7",
+    "contract": "f775947e78b4a14e61ccee9506b7cb07202709674785e3af1f4e84facd9511d3",
+    "recipe": "2d3fb37c0c2944b076e956e054f35ea7984b823fa9410d95552a498f82bf50e9",
+    "siteBasis": "detached-source-control-stock-size-eligible-not-placement-entitlement",
+    "sourceControlClass": "village",
+    "count": 32,
+    "windows": 20,
+    "legs": 7
+  },
+  "archive": {
+    "intake": "12235c3d805012f9a338a6ed41229c90a80aa16abb94d1f20d5d49bda9aa6893",
+    "warm": "6cf6ec85f2bef13565a0051d9c74c37f673c65c88d737ab1453e20e3fdd5315a",
+    "cold": "f6293392285dc88292635b6e42e1aa430fd5fb504bdd9a3496e11ab56f6b2c68",
+    "structure": "0fb24e68868018efae3b5ca240167419bafaa686fc03fee352d882955f42b4b5"
+  },
+  "originalSourceUnchanged": true,
+  "exactCurrentStockReceiver": 32,
+  "physicalLegGeometry": [
+    {
+      "at": [
+        135,
+        30,
+        135
+      ],
+      "l": {
+        "at": [
+          7,
+          2,
+          7
+        ],
+        "asset": "pack5:086",
+        "orientation": 0,
+        "variant": "ledger-service",
+        "floor": "live:wood",
+        "drop": 0.04
+      },
+      "contacts": 4,
+      "stockFacesPreserved": true,
+      "fixtureSaveBytesSame": true,
+      "warmColdCollisionAndRay": true
+    },
+    {
+      "at": [
+        141,
+        30,
+        142
+      ],
+      "l": {
+        "at": [
+          13,
+          2,
+          14
+        ],
+        "asset": "pack5:087",
+        "orientation": 0,
+        "variant": "stepped-market-tray",
+        "floor": "live:wood",
+        "drop": 0.025
+      },
+      "contacts": 4,
+      "stockFacesPreserved": true,
+      "fixtureSaveBytesSame": true,
+      "warmColdCollisionAndRay": true
+    },
+    {
+      "at": [
+        151,
+        30,
+        143
+      ],
+      "l": {
+        "at": [
+          23,
+          2,
+          15
+        ],
+        "asset": "pack5:087",
+        "orientation": 0,
+        "variant": "stepped-market-tray",
+        "floor": "live:wood",
+        "drop": 0.025
+      },
+      "contacts": 4,
+      "stockFacesPreserved": true,
+      "fixtureSaveBytesSame": true,
+      "warmColdCollisionAndRay": true
+    },
+    {
+      "at": [
+        158,
+        30,
+        145
+      ],
+      "l": {
+        "at": [
+          30,
+          2,
+          17
+        ],
+        "asset": "pack5:086",
+        "orientation": 0,
+        "variant": "ledger-service",
+        "floor": "live:wood",
+        "drop": 0.04
+      },
+      "contacts": 4,
+      "stockFacesPreserved": true,
+      "fixtureSaveBytesSame": true,
+      "warmColdCollisionAndRay": true
+    },
+    {
+      "at": [
+        133,
+        30,
+        148
+      ],
+      "l": {
+        "at": [
+          5,
+          2,
+          20
+        ],
+        "asset": "pack5:086",
+        "orientation": 0,
+        "variant": "ledger-service",
+        "floor": "live:wood",
+        "drop": 0.04
+      },
+      "contacts": 4,
+      "stockFacesPreserved": true,
+      "fixtureSaveBytesSame": true,
+      "warmColdCollisionAndRay": true
+    },
+    {
+      "at": [
+        160,
+        30,
+        149
+      ],
+      "l": {
+        "at": [
+          32,
+          2,
+          21
+        ],
+        "asset": "pack5:087",
+        "orientation": 0,
+        "variant": "stepped-market-tray",
+        "floor": "live:wood",
+        "drop": 0.025
+      },
+      "contacts": 4,
+      "stockFacesPreserved": true,
+      "fixtureSaveBytesSame": true,
+      "warmColdCollisionAndRay": true
+    },
+    {
+      "at": [
+        135,
+        30,
+        153
+      ],
+      "l": {
+        "at": [
+          7,
+          2,
+          25
+        ],
+        "asset": "pack5:087",
+        "orientation": 0,
+        "variant": "stepped-market-tray",
+        "floor": "live:wood",
+        "drop": 0.025
+      },
+      "contacts": 4,
+      "stockFacesPreserved": true,
+      "fixtureSaveBytesSame": true,
+      "warmColdCollisionAndRay": true
+    }
+  ],
+  "staticUpperMesh": true,
+  "negativeOwnerChecks": 7,
+  "actualWarmColdStillRequired": true,
+  "files": [
+    {
+      "path": "src/civilization/scout3-window-pins.mjs",
+      "source": "D:\\MW-CIV-Scout-Forest-Cohorts-q1832/market119-portable/src/civilization/scout3-window-pins.mjs",
+      "previousSha256": "f20614892a392fc7b801ac9bf4491f2066e891990166b7b2fbb7fa59a44a236e",
+      "sha256": "2bcacd63a2b9e6b74825662801aabee3ea16d63b3f3b1a44462d59e63f8605bc"
+    },
+    {
+      "path": "src/civilization/scout3-market-existing-legs.mjs",
+      "source": "D:\\MW-CIV-Scout-Forest-Cohorts-q1832/market119-portable/src/civilization/scout3-market-existing-legs.mjs",
+      "previousSha256": null,
+      "sha256": "69be316b96b5abb2a291befcf077836f509a81400c97ed1decaa3839861aa672"
+    },
+    {
+      "path": "src/civilization/combined-source-local-registry.mjs",
+      "source": "D:\\MW-CIV-Scout-Forest-Cohorts-q1832/market119-portable/src/civilization/combined-source-local-registry.mjs",
+      "previousSha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2",
+      "sha256": "78ec708857a3c9d5e403b0b007acfcc1008f924020a55d33d51d7299e1b6cd28"
+    },
+    {
+      "path": "src/block-packs/pack-5/fixture.mjs",
+      "source": "D:\\MW-CIV-Scout-Forest-Cohorts-q1832/market119-portable/src/block-packs/pack-5/fixture.mjs",
+      "previousSha256": "c7575e78ef01360f878ee905a7f0a2415ec78bc713d57c3682052466058786e4",
+      "sha256": "81a85b43481abefb6f2257126880360c78ea633189c7e81d0ed0b7ab69272f81"
+    },
+    {
+      "path": "src/pack5-integration/construction-layer.mjs",
+      "source": "D:\\MW-CIV-Scout-Forest-Cohorts-q1832/market119-portable/src/pack5-integration/construction-layer.mjs",
+      "previousSha256": "efc6e2e7486978823b597c719fa61f538be3b1dde3f6c025afcbfcc6c03b54bd",
+      "sha256": "a33fc10a79d2bbc0a2b3833e9c21e32733a8062b21d6fc622f2d4789bffbf117"
+    },
+    {
+      "path": "src/pack5-integration/upper-sections.mjs",
+      "source": "D:\\MW-CIV-Scout-Forest-Cohorts-q1832/market119-portable/src/pack5-integration/upper-sections.mjs",
+      "previousSha256": "28e63f5c0a92eda31b95db90e0ba2b90431a56fdcd21f82bd1d63863181b23c8",
+      "sha256": "398b7cdefde7797437fde3b43ecbd5fe111ed0a5250ca853e000087bc4b81c1a"
+    }
+  ]
+}
