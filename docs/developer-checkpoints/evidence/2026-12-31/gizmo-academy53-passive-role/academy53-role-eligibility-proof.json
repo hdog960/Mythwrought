@@ -1,0 +1,639 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "f60855fc5f3ae67f523ccb2763f214a426c2dec5",
+  "revision": 1791,
+  "id": "r4:arcane-academy:enchanted-forest:small:02",
+  "version": "695c1b94caac5abb506f7e916e261d28a44797ad1f342d9f5755b671b911dedd",
+  "contract": "990eb6d7b01a0553530a4612584888df31882d4fd82f0636a4b8788bff839679",
+  "sourceReceipt": "f60855fc5f3ae67f523ccb2763f214a426c2dec5",
+  "sourceProofSha256": "e53f7b870b0e9edd25a07b30ae41d0167be3498f13c59059cbbf67782b4f5061",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "arcane-academy",
+  "exactRegistration": {
+    "id": "r4:arcane-academy:enchanted-forest:small:02",
+    "sourceVersion": "695c1b94caac5abb506f7e916e261d28a44797ad1f342d9f5755b671b911dedd",
+    "contract": "990eb6d7b01a0553530a4612584888df31882d4fd82f0636a4b8788bff839679",
+    "classification": "village",
+    "sourceCategory": "arcane-academy",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "b7dd858c1a6b0296d8019587789496686dfd92bf1c509c876dfd94119cc454b5"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/scout1-academy-private-pins.mjs",
+        "sha256": "644d2e285ce83b293d435168fdd81e0857d74a76b0791d2996db0045a6a5f953"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          61,
+          2,
+          23
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          52,
+          2,
+          43
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          61,
+          2,
+          23
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          52,
+          2,
+          43
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          189,
+          30,
+          151
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            189,
+            29,
+            151
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          180,
+          30,
+          171
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            180,
+            29,
+            171
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          16,
+          2,
+          20
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 551,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 551,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          55,
+          2,
+          46
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 938,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 948,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "id": "three-moon-map-lab-2",
+        "t": [
+          35,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "rootweave-library-3",
+        "t": [
+          19,
+          2,
+          58
+        ],
+        "points": 74,
+        "fw": {
+          "ok": true,
+          "frames": 1046,
+          "reached": 74,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1046,
+          "reached": 74,
+          "reason": null
+        }
+      },
+      {
+        "id": "lumenbough-observatory-4",
+        "t": [
+          54,
+          2,
+          17
+        ],
+        "points": 36,
+        "fw": {
+          "ok": true,
+          "frames": 507,
+          "reached": 36,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 516,
+          "reached": 36,
+          "reason": null
+        }
+      },
+      {
+        "id": "forest-lullaby-chamber-5",
+        "t": [
+          35,
+          2,
+          54
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 750,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 750,
+          "reached": 54,
+          "reason": null
+        }
+      }
+    ],
+    "retainedExactDoorAndFixtureRoutes": [
+      {
+        "t": [
+          35,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          27,
+          2,
+          18
+        ],
+        "points": 26,
+        "fw": {
+          "ok": true,
+          "frames": 363,
+          "reached": 26,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 363,
+          "reached": 26,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          62,
+          2,
+          23
+        ],
+        "points": 50,
+        "fw": {
+          "ok": true,
+          "frames": 704,
+          "reached": 50,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 713,
+          "reached": 50,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          53,
+          2,
+          43
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 867,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 877,
+          "reached": 61,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "sourceWarmSha256": "7a6211b49d546a1fc7f27f9f238c0bba6d3c715416e3817945c421078c05e992",
+    "sourceColdSha256": "2ebc82dfe3798329cc0db02e291faf324adb6dd7d7c0c4080d2029dfdefc8548",
+    "sourceWarmPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-forest-academy53-source-only/actual-warm-bank.json",
+    "sourceColdPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-forest-academy53-source-only/independent-current-completed.json",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "4acd3479fda587c01c66dd891b19df50bd94ddb00b78351f4716fb4185e74135",
+    "newColdSha256": "7232766b312099c6b15bd678d1c7693a9ee15f905dbaaf4ee444fa715de31b9e",
+    "warm": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          16,
+          2,
+          20
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 551,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 551,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          55,
+          2,
+          46
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 938,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 948,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "id": "three-moon-map-lab-2",
+        "t": [
+          35,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "rootweave-library-3",
+        "t": [
+          19,
+          2,
+          58
+        ],
+        "points": 74,
+        "fw": {
+          "ok": true,
+          "frames": 1046,
+          "reached": 74,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1046,
+          "reached": 74,
+          "reason": null
+        }
+      },
+      {
+        "id": "lumenbough-observatory-4",
+        "t": [
+          54,
+          2,
+          17
+        ],
+        "points": 36,
+        "fw": {
+          "ok": true,
+          "frames": 507,
+          "reached": 36,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 516,
+          "reached": 36,
+          "reason": null
+        }
+      },
+      {
+        "id": "forest-lullaby-chamber-5",
+        "t": [
+          35,
+          2,
+          54
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 750,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 750,
+          "reached": 54,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          16,
+          2,
+          20
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 551,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 551,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          55,
+          2,
+          46
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 938,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 948,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "id": "three-moon-map-lab-2",
+        "t": [
+          35,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "rootweave-library-3",
+        "t": [
+          19,
+          2,
+          58
+        ],
+        "points": 74,
+        "fw": {
+          "ok": true,
+          "frames": 1046,
+          "reached": 74,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1046,
+          "reached": 74,
+          "reason": null
+        }
+      },
+      {
+        "id": "lumenbough-observatory-4",
+        "t": [
+          54,
+          2,
+          17
+        ],
+        "points": 36,
+        "fw": {
+          "ok": true,
+          "frames": 507,
+          "reached": 36,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 516,
+          "reached": 36,
+          "reason": null
+        }
+      },
+      {
+        "id": "forest-lullaby-chamber-5",
+        "t": [
+          35,
+          2,
+          54
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 750,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 750,
+          "reached": 54,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 8704,
+    "actualSeconds": {
+      "warm": 10.6274645,
+      "cold": 11.0157852,
+      "total": 21.6432497
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
