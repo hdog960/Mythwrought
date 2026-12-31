@@ -1,0 +1,94 @@
+{
+  "head": "25aec65bec20c2b855ca07ce1e29cf118244f303",
+  "rev": 1732,
+  "authority": false,
+  "results": [
+    {
+      "id": "r2:pet-shop:temperate:small:05",
+      "neg": [],
+      "source": "4bd45bc0ccf46bd2a9f6f9fe98edaa1deebd70eecae88e2a86dba81c78c8fb8b",
+      "prior": "7bcabd0eea71b0cd69e7d624a22125f7de12132f0ca4883a77e56e4801af42ae",
+      "archiveSha": "1cb3d0aa9a299293f1b19dc90c1eb951ddab05e835bfc519cd0802f5d99090dc",
+      "archiveFiles": 61,
+      "rawPacketSha": "6250f87a46247d706dd66c6ec02ae01abfc5e37a18f3e4a56501bb779199135b",
+      "rawResultSha": "a7fab824b37a3254cbd3044ef6294166b7d53d7b7484ecac927168ea6074c2e5",
+      "sections": 22,
+      "peakStockSectionBytes": 919688,
+      "pack5Bytes": 128304,
+      "walkable": 1352,
+      "samples": 22967,
+      "fixtures": {
+        "mounted": {
+          "visibleBoxes": 73895,
+          "collisionBoxes": 73845
+        },
+        "core": {
+          "visibleBoxes": 73544,
+          "collisionBoxes": 73544
+        }
+      },
+      "doors": 2,
+      "negativeTests": 23,
+      "regressions": 35,
+      "scope": "same-room floor-only noninteractive fixture reseat, all original voxels unchanged; detached source-only, no native/site/role"
+    },
+    {
+      "id": "r2:potion-shop:temperate:small:01",
+      "neg": [],
+      "source": "2ad1201ead0bf8dc065459703a909eeaf70393249d0709b250b4bfe7bad10ecc",
+      "prior": "fc39da2608ce50c32c5ec2997ee1f43749fc4568f8971dcb6d59c5187947e8ae",
+      "archiveSha": "1cb3d0aa9a299293f1b19dc90c1eb951ddab05e835bfc519cd0802f5d99090dc",
+      "archiveFiles": 61,
+      "rawPacketSha": "398221a40707a118697fcb960496ebccd16e0ffdcf8cc20408f563196fdf274d",
+      "rawResultSha": "75fa7f15c2889118bbd6be69b118b3ed7f484fb4f64a7425cddb956f0c08dd73",
+      "sections": 28,
+      "peakStockSectionBytes": 873036,
+      "pack5Bytes": 151632,
+      "walkable": 1820,
+      "samples": 30923,
+      "fixtures": {
+        "mounted": {
+          "visibleBoxes": 95735,
+          "collisionBoxes": 95690
+        },
+        "core": {
+          "visibleBoxes": 95391,
+          "collisionBoxes": 95391
+        }
+      },
+      "doors": 2,
+      "negativeTests": 23,
+      "regressions": 35,
+      "scope": "same-room floor-only noninteractive fixture reseat, all original voxels unchanged; detached source-only, no native/site/role"
+    },
+    {
+      "id": "r2:temple:enchanted-forest:medium:05",
+      "neg": [],
+      "source": "20d2cc6aed51dabcf02c02dbfd949bec172a85d7550d9380b623d66d98c873c7",
+      "prior": "359c7f2bac8d266690e3c3eff1ee9953a7cab931d8a010f42348a4b918d6d338",
+      "archiveSha": "86075212795b752a499585d56b88956d4786eca2f12f64a92f014f697c39aa86",
+      "archiveFiles": 45,
+      "rawPacketSha": "52edfaff907398b1adb39f23890089fbe8385fd459d5ea74096d55b51081c977",
+      "rawResultSha": "cb40629de3011331f1b64ba07e676f6c32174b667840fcf6d6ee96e1d63c8a8d",
+      "sections": 85,
+      "peakStockSectionBytes": 875616,
+      "pack5Bytes": 256608,
+      "walkable": 6696,
+      "samples": 113815,
+      "fixtures": {
+        "mounted": {
+          "visibleBoxes": 110796,
+          "collisionBoxes": 110792
+        },
+        "core": {
+          "visibleBoxes": 110436,
+          "collisionBoxes": 110436
+        }
+      },
+      "doors": 1,
+      "negativeTests": 23,
+      "regressions": 35,
+      "scope": "39 exact seams,45 same-material roof returns preserve original geometry/roles; detached source-only, no arbitrary site/role/native"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "authority": false,
+  "head": "3ad9d9a24ac5bb1aee52e877f1268a982fbdd826",
+  "sourceOnly": true,
+  "actual": false,
+  "checks": 12,
+  "results": [
+    {
+      "id": "r2:pet-shop:temperate:small:05",
+      "expected": {
+        "at": [
+          26,
+          11,
+          5
+        ],
+        "asset": "pack4:035",
+        "mountAt": [
+          25,
+          2,
+          5
+        ]
+      },
+      "successor": "4bd45bc0ccf46bd2a9f6f9fe98edaa1deebd70eecae88e2a86dba81c78c8fb8b",
+      "prior": "7bcabd0eea71b0cd69e7d624a22125f7de12132f0ca4883a77e56e4801af42ae",
+      "allOriginalVoxelsUnchanged": true,
+      "pass": 6
+    },
+    {
+      "id": "r2:potion-shop:temperate:small:01",
+      "expected": {
+        "at": [
+          21,
+          12,
+          5
+        ],
+        "asset": "pack4:035",
+        "mountAt": [
+          20,
+          2,
+          5
+        ]
+      },
+      "successor": "2ad1201ead0bf8dc065459703a909eeaf70393249d0709b250b4bfe7bad10ecc",
+      "prior": "fc39da2608ce50c32c5ec2997ee1f43749fc4568f8971dcb6d59c5187947e8ae",
+      "allOriginalVoxelsUnchanged": true,
+      "pass": 6
+    }
+  ],
+  "exactArchiveFloorBranch": true,
+  "allPriorTradeBranchesPreserved": true,
+  "code": [
+    {
+      "path": "src/builder-assets/manual14-mesh.mjs",
+      "sha": "7f3a56a0e2206b3899cd9787eae88737aeaa18b95d8902fea5117a5f4edd0984"
+    },
+    {
+      "path": "src/builder-assets/scout2-north.mjs",
+      "sha": "aff8888d9e6bf535fd953c8fce977a95ed74a434d55c28a3dae91069ab70691d"
+    },
+    {
+      "path": "src/civilization/fitted-bearing-runtime.mjs",
+      "sha": "fc7a22349e2192b651e9ddf7e9ff5f1602ce919a42b3bec86f1a9d319b6c75ea"
+    },
+    {
+      "path": "src/civilization/scout4-private-sources.mjs",
+      "sha": "9a1d8d24c984740e365680064b3f6ea031793d309339b67d6a4fff24c9a75fb2"
+    },
+    {
+      "path": "src/civilization/scout4-trade-rows.mjs",
+      "sha": "8b6dbd2925873750f5ea70da69e04304f1deff48b6c28dfdf94bc0c41566e2b4"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-pet-shop-temperate-small-05-4bd45bc0ccf4.mjs",
+      "sha": "1025f12b227ab09f5aff6c329333f2888dba3452e495d22ab42ebe4feb07994c"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-potion-shop-temperate-small-01-2ad1201ead0b.mjs",
+      "sha": "31563366ad9b24c8e1d9b27a86904d100701a580695f78639031f22ed7ef7062"
+    }
+  ],
+  "bankDigests": [
+    {
+      "path": "s4/results/r2_pet-shop_temperate_small_05.packet",
+      "sha256": "6250f87a46247d706dd66c6ec02ae01abfc5e37a18f3e4a56501bb779199135b"
+    },
+    {
+      "path": "s4/results/r2_potion-shop_temperate_small_01.packet",
+      "sha256": "398221a40707a118697fcb960496ebccd16e0ffdcf8cc20408f563196fdf274d"
+    }
+  ],
+  "scope": "Static targeted floor resolver tests only. Current cold bank remount and exact rollback pending Root GO."
+}

@@ -345,7 +345,9 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
  function seat(world,cell,asset){const row=worlds.get(world)?.rows.get(key(cell));if(!row?.site.seat)return null;if(row.site.stock.asset!==asset||cell[1]>=UPPER_MIN_Y)throw Error('Foreign or unsupported upper fitted seat');recheck(row);return row.site.seat;}
  function snowExtras(world,record){
   const row=worlds.get(world)?.rows.get(key(record.anchor))
-  if(!row||row.source.sourceVersion!==snow.sourceVersion||row.source.canonicalId!==snow.canonicalId)return 0
+  if(!row)return 0
+  const exactShop=[["r2:pet-shop:temperate:small:05","4bd45bc0ccf46bd2a9f6f9fe98edaa1deebd70eecae88e2a86dba81c78c8fb8b"],["r2:potion-shop:temperate:small:01","2ad1201ead0bf8dc065459703a909eeaf70393249d0709b250b4bfe7bad10ecc"]].some(([id,v])=>row.source.canonicalId===id&&row.source.sourceVersion===v)
+  if(!exactShop&&(row.source.sourceVersion!==snow.sourceVersion||row.source.canonicalId!==snow.canonicalId))return 0
   if(!same(record.anchor,row.at)||row.site.stock.orientation!==record.rotation||row.site.stock.variant!==record.variant)throw Error('Wrong fitted page owner')
   return worldParts(world,record.anchor,record.symbolicId).length*36*36
  }

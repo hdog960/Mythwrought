@@ -105,6 +105,9 @@ function trianglesForPack4(asset){
  }
  return {opaque:new Float32Array(opaque),transparent:new Float32Array(transparent),insetSides};
 }
+function stockShopTransom(source){
+ return ["4bd45bc0ccf46bd2a9f6f9fe98edaa1deebd70eecae88e2a86dba81c78c8fb8b","2ad1201ead0bf8dc065459703a909eeaf70393249d0709b250b4bfe7bad10ecc"].includes(source);
+}
 function geometry(asset,compact=false){
  const fitted=asset.fittedParts; if(fitted)asset={...asset,shape:asset.fittedStockShape};
  compact=compact&&asset.sourcePack===1&&asset.numericId<=23&&asset.variant!=='upper';
@@ -137,7 +140,7 @@ function geometry(asset,compact=false){
  if(fitted){
   const clear=fitted.filter(p=>p.material==='clearGlass');
   if(clear.length){
-   if(asset.asset!=='pack4:032'||clear.length!==1||clear[0].source!==snow.sourceVersion)throw Error('Unbound fitted transom');
+   if(asset.asset!=='pack4:032'||clear.length!==1||(clear[0].source!==snow.sourceVersion&&!stockShopTransom(clear[0].source)))throw Error('Unbound fitted transom');
    const glass=[];
    const b=clear[0].box;
    for(const face of [[0,4,6,2],[1,3,7,5],[0,1,5,4],[2,6,7,3],[0,2,3,1],[4,5,7,6]])for(const i of [0,1,2,0,2,3]){
