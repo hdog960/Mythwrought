@@ -1,0 +1,1007 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "8a7a33c04f90aef347207c1e34b3ceeac2a9152e",
+  "revision": 1812,
+  "id": "r4:magical-research-institute:enchanted-forest:large:01",
+  "version": "371e9498b667f0a6ee6ceb8e1018deb5ce5707247c4e144fc6f065472b9a220a",
+  "contract": "f4b384441a4290be55cffce08551ad4d1c64d54f9bad34b765099d169ca17fec",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "d05ca9de2ad390b90b22ca5466708bd19bc583c49db0728c4a20ac374747bbdd",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "town",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:enchanted-forest:large:01",
+    "sourceVersion": "371e9498b667f0a6ee6ceb8e1018deb5ce5707247c4e144fc6f065472b9a220a",
+    "contract": "f4b384441a4290be55cffce08551ad4d1c64d54f9bad34b765099d169ca17fec",
+    "classification": "town",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "b32c379918590f603ec8d6125974d20e3737f43791c92a97d72a4192fe57fba0"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          37,
+          2,
+          26
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          13,
+          2,
+          49
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          37,
+          2,
+          26
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          13,
+          2,
+          49
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          37,
+          22,
+          26
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            37,
+            21,
+            26
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          13,
+          22,
+          49
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            13,
+            21,
+            49
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          35,
+          2,
+          14
+        ],
+        "points": 15,
+        "fw": {
+          "ok": true,
+          "frames": 206,
+          "reached": 15,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 204,
+          "reached": 15,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          60,
+          2,
+          24
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 675,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 686,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "id": "starlight-orbitarium-2",
+        "t": [
+          12,
+          2,
+          21
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 635,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 635,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "id": "lunar-photometry-3",
+        "t": [
+          15,
+          2,
+          50
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1009,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1010,
+          "reached": 71,
+          "reason": null
+        }
+      },
+      {
+        "id": "mycelial-conservatory-4",
+        "t": [
+          57,
+          2,
+          52
+        ],
+        "points": 73,
+        "fw": {
+          "ok": true,
+          "frames": 1036,
+          "reached": 73,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1046,
+          "reached": 73,
+          "reason": null
+        }
+      },
+      {
+        "id": "resonance-charting-5",
+        "t": [
+          35,
+          2,
+          36
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 517,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 517,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "astral-archive-gallery-6",
+        "t": [
+          35,
+          2,
+          66
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 999,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1010,
+          "reached": 71,
+          "reason": null
+        }
+      },
+      {
+        "id": "east-canopy-workshop-7",
+        "t": [
+          58,
+          2,
+          28
+        ],
+        "points": 50,
+        "fw": {
+          "ok": true,
+          "frames": 704,
+          "reached": 50,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 714,
+          "reached": 50,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:36,2,1",
+        "t": [
+          36,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:31,2,14",
+        "t": [
+          31,
+          2,
+          14
+        ],
+        "points": 19,
+        "fw": {
+          "ok": true,
+          "frames": 265,
+          "reached": 19,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 265,
+          "reached": 19,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:33,2,39",
+        "t": [
+          33,
+          2,
+          39
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 587,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 586,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          38,
+          2,
+          26
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 386,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 397,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          14,
+          2,
+          49
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1009,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1009,
+          "reached": 71,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "84b44eb10294724b79466a7cea1221cc601222b02c3bd974fab289267887a9ca",
+      "cold": "d0faad04376502674c0f68bf2c25a846dc8b8a050cfbf4fe5b96faa0b4e5dc86",
+      "graph": "da788842ff51b51167fcd2704fc401af635ed670db0d27cc4f9abd183060e32f",
+      "route": "b6d98de1a0e9f1717107aefab77ef3e6adbad18f4830e77452587b44cd579d74"
+    },
+    "sourceBankSha256": "c07e1f2334a6b09875a0b48d420dffae904851d561a93062bd33a242f53f9c5c",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "d82f725a30912ff9422fa23c92c70a5754b8a4aa7a8de32e19da7eaaff83cdbc",
+    "newColdSha256": "47604017b8ac288fba80afef32a63d36a6105a185e838c5ac0d2737b82f61d88",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          35,
+          2,
+          14
+        ],
+        "points": 15,
+        "fw": {
+          "ok": true,
+          "frames": 206,
+          "reached": 15,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 204,
+          "reached": 15,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          60,
+          2,
+          24
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 675,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 686,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "id": "starlight-orbitarium-2",
+        "t": [
+          12,
+          2,
+          21
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 635,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 635,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "id": "lunar-photometry-3",
+        "t": [
+          15,
+          2,
+          50
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1009,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1010,
+          "reached": 71,
+          "reason": null
+        }
+      },
+      {
+        "id": "mycelial-conservatory-4",
+        "t": [
+          57,
+          2,
+          52
+        ],
+        "points": 73,
+        "fw": {
+          "ok": true,
+          "frames": 1036,
+          "reached": 73,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1046,
+          "reached": 73,
+          "reason": null
+        }
+      },
+      {
+        "id": "resonance-charting-5",
+        "t": [
+          35,
+          2,
+          36
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 517,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 517,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "astral-archive-gallery-6",
+        "t": [
+          35,
+          2,
+          66
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 999,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1010,
+          "reached": 71,
+          "reason": null
+        }
+      },
+      {
+        "id": "east-canopy-workshop-7",
+        "t": [
+          58,
+          2,
+          28
+        ],
+        "points": 50,
+        "fw": {
+          "ok": true,
+          "frames": 704,
+          "reached": 50,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 714,
+          "reached": 50,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:36,2,1",
+        "t": [
+          36,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:31,2,14",
+        "t": [
+          31,
+          2,
+          14
+        ],
+        "points": 19,
+        "fw": {
+          "ok": true,
+          "frames": 265,
+          "reached": 19,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 265,
+          "reached": 19,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:33,2,39",
+        "t": [
+          33,
+          2,
+          39
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 587,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 586,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          38,
+          2,
+          26
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 386,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 397,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          14,
+          2,
+          49
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1009,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1009,
+          "reached": 71,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          35,
+          2,
+          14
+        ],
+        "points": 15,
+        "fw": {
+          "ok": true,
+          "frames": 206,
+          "reached": 15,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 204,
+          "reached": 15,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          60,
+          2,
+          24
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 675,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 686,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "id": "starlight-orbitarium-2",
+        "t": [
+          12,
+          2,
+          21
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 635,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 635,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "id": "lunar-photometry-3",
+        "t": [
+          15,
+          2,
+          50
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1009,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1010,
+          "reached": 71,
+          "reason": null
+        }
+      },
+      {
+        "id": "mycelial-conservatory-4",
+        "t": [
+          57,
+          2,
+          52
+        ],
+        "points": 73,
+        "fw": {
+          "ok": true,
+          "frames": 1036,
+          "reached": 73,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1046,
+          "reached": 73,
+          "reason": null
+        }
+      },
+      {
+        "id": "resonance-charting-5",
+        "t": [
+          35,
+          2,
+          36
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 517,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 517,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "astral-archive-gallery-6",
+        "t": [
+          35,
+          2,
+          66
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 999,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1010,
+          "reached": 71,
+          "reason": null
+        }
+      },
+      {
+        "id": "east-canopy-workshop-7",
+        "t": [
+          58,
+          2,
+          28
+        ],
+        "points": 50,
+        "fw": {
+          "ok": true,
+          "frames": 704,
+          "reached": 50,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 714,
+          "reached": 50,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:36,2,1",
+        "t": [
+          36,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:31,2,14",
+        "t": [
+          31,
+          2,
+          14
+        ],
+        "points": 19,
+        "fw": {
+          "ok": true,
+          "frames": 265,
+          "reached": 19,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 265,
+          "reached": 19,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:33,2,39",
+        "t": [
+          33,
+          2,
+          39
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 587,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 586,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          38,
+          2,
+          26
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 386,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 397,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          14,
+          2,
+          49
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1009,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1009,
+          "reached": 71,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 17856,
+    "actualSeconds": {
+      "warm": 3.2549452,
+      "cold": 3.2537549,
+      "total": 6.5087001
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}

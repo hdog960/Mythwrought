@@ -1,0 +1,1007 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "8a7a33c04f90aef347207c1e34b3ceeac2a9152e",
+  "revision": 1812,
+  "id": "r4:magical-research-institute:temperate:large:01",
+  "version": "34b8c57a620663b0aae8abcedcdec8bc70e60fe683fe3889afcf4073297b129f",
+  "contract": "ee9d0a474e8658a6ccfbbd1bc9b5f11ad972df8aa3130c93853760458910b2f5",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "1620fce160037e1ca43ccf95bdb74d54a66be5c4fc88a1438d4e61d6ee5ffcab",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "town",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:temperate:large:01",
+    "sourceVersion": "34b8c57a620663b0aae8abcedcdec8bc70e60fe683fe3889afcf4073297b129f",
+    "contract": "ee9d0a474e8658a6ccfbbd1bc9b5f11ad972df8aa3130c93853760458910b2f5",
+    "classification": "town",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "b32c379918590f603ec8d6125974d20e3737f43791c92a97d72a4192fe57fba0"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          60,
+          2,
+          31
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          62,
+          2,
+          52
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          60,
+          2,
+          31
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          62,
+          2,
+          52
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          60,
+          22,
+          31
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            60,
+            21,
+            31
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          62,
+          22,
+          52
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            62,
+            21,
+            52
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          17,
+          2,
+          20
+        ],
+        "points": 47,
+        "fw": {
+          "ok": true,
+          "frames": 661,
+          "reached": 47,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 661,
+          "reached": 47,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          68,
+          2,
+          21
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 633,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 644,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "id": "brass-orrery-engineering-2",
+        "t": [
+          20,
+          2,
+          62
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1214,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1214,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "silver-lens-observation-3",
+        "t": [
+          68,
+          2,
+          62
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1212,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1223,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "specimen-conservation-4",
+        "t": [
+          44,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "rotational-study-gallery-5",
+        "t": [
+          44,
+          2,
+          43
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 595,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 595,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "id": "clockwork-archivist-vault-6",
+        "t": [
+          44,
+          2,
+          72
+        ],
+        "points": 72,
+        "fw": {
+          "ok": true,
+          "frames": 1004,
+          "reached": 72,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1004,
+          "reached": 72,
+          "reason": null
+        }
+      },
+      {
+        "id": "west-astral-rigging-7",
+        "t": [
+          11,
+          2,
+          44
+        ],
+        "points": 77,
+        "fw": {
+          "ok": true,
+          "frames": 1099,
+          "reached": 77,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1098,
+          "reached": 77,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:44,2,1",
+        "t": [
+          44,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:39,2,20",
+        "t": [
+          39,
+          2,
+          20
+        ],
+        "points": 25,
+        "fw": {
+          "ok": true,
+          "frames": 350,
+          "reached": 25,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 350,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:49,2,64",
+        "t": [
+          49,
+          2,
+          64
+        ],
+        "points": 69,
+        "fw": {
+          "ok": true,
+          "frames": 968,
+          "reached": 69,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 979,
+          "reached": 69,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          61,
+          2,
+          31
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 676,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 686,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          63,
+          2,
+          52
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1001,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1011,
+          "reached": 71,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "0d1ede7dad14642dd1bfe7d5e3cc9722e99c29c3bd1de7a23106dc2467dc6ca2",
+      "cold": "8c39184caf35dd0a4112b670c1b87bd32b2e30e41367d74b11f9af1a06af9f48",
+      "graph": "281163b64febcd3f1555ad5bf89301df8a42a5418d9b6edd12f41bade32fe6b7",
+      "route": "714c7b2941911a1f9b643688cf6df6eb3c5e662dcb2b28d1930619916ea00d7f"
+    },
+    "sourceBankSha256": "286213ae296a15ae14c409a97eba08b6474ff24959fec2bf9b644ad16185cbe8",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "7f1cf339fcfa89489875f5088e4984e40575659a746c7dba7eb20d022598e00e",
+    "newColdSha256": "ba9c71b53d896beaf35a5cf5b13f644f55d13fc1dab5514a511ac874a93b6675",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          17,
+          2,
+          20
+        ],
+        "points": 47,
+        "fw": {
+          "ok": true,
+          "frames": 661,
+          "reached": 47,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 661,
+          "reached": 47,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          68,
+          2,
+          21
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 633,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 644,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "id": "brass-orrery-engineering-2",
+        "t": [
+          20,
+          2,
+          62
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1214,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1214,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "silver-lens-observation-3",
+        "t": [
+          68,
+          2,
+          62
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1212,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1223,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "specimen-conservation-4",
+        "t": [
+          44,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "rotational-study-gallery-5",
+        "t": [
+          44,
+          2,
+          43
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 595,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 595,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "id": "clockwork-archivist-vault-6",
+        "t": [
+          44,
+          2,
+          72
+        ],
+        "points": 72,
+        "fw": {
+          "ok": true,
+          "frames": 1004,
+          "reached": 72,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1004,
+          "reached": 72,
+          "reason": null
+        }
+      },
+      {
+        "id": "west-astral-rigging-7",
+        "t": [
+          11,
+          2,
+          44
+        ],
+        "points": 77,
+        "fw": {
+          "ok": true,
+          "frames": 1099,
+          "reached": 77,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1098,
+          "reached": 77,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:44,2,1",
+        "t": [
+          44,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:39,2,20",
+        "t": [
+          39,
+          2,
+          20
+        ],
+        "points": 25,
+        "fw": {
+          "ok": true,
+          "frames": 350,
+          "reached": 25,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 350,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:49,2,64",
+        "t": [
+          49,
+          2,
+          64
+        ],
+        "points": 69,
+        "fw": {
+          "ok": true,
+          "frames": 968,
+          "reached": 69,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 979,
+          "reached": 69,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          61,
+          2,
+          31
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 676,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 686,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          63,
+          2,
+          52
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1001,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1011,
+          "reached": 71,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          17,
+          2,
+          20
+        ],
+        "points": 47,
+        "fw": {
+          "ok": true,
+          "frames": 661,
+          "reached": 47,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 661,
+          "reached": 47,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          68,
+          2,
+          21
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 633,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 644,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "id": "brass-orrery-engineering-2",
+        "t": [
+          20,
+          2,
+          62
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1214,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1214,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "silver-lens-observation-3",
+        "t": [
+          68,
+          2,
+          62
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1212,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1223,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "specimen-conservation-4",
+        "t": [
+          44,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "rotational-study-gallery-5",
+        "t": [
+          44,
+          2,
+          43
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 595,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 595,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "id": "clockwork-archivist-vault-6",
+        "t": [
+          44,
+          2,
+          72
+        ],
+        "points": 72,
+        "fw": {
+          "ok": true,
+          "frames": 1004,
+          "reached": 72,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1004,
+          "reached": 72,
+          "reason": null
+        }
+      },
+      {
+        "id": "west-astral-rigging-7",
+        "t": [
+          11,
+          2,
+          44
+        ],
+        "points": 77,
+        "fw": {
+          "ok": true,
+          "frames": 1099,
+          "reached": 77,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1098,
+          "reached": 77,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:44,2,1",
+        "t": [
+          44,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:39,2,20",
+        "t": [
+          39,
+          2,
+          20
+        ],
+        "points": 25,
+        "fw": {
+          "ok": true,
+          "frames": 350,
+          "reached": 25,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 350,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:49,2,64",
+        "t": [
+          49,
+          2,
+          64
+        ],
+        "points": 69,
+        "fw": {
+          "ok": true,
+          "frames": 968,
+          "reached": 69,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 979,
+          "reached": 69,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          61,
+          2,
+          31
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 676,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 686,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          63,
+          2,
+          52
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1001,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1011,
+          "reached": 71,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 21312,
+    "actualSeconds": {
+      "warm": 3.4735572,
+      "cold": 3.8076095,
+      "total": 7.2811667
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
