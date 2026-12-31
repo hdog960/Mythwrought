@@ -1,3 +1,4 @@
+import {desertBakeryPins} from './desert-bakery-source-pins.mjs';
 import {scoutTradeMount,scoutTradeVoxels} from './scout4-trade-rows.mjs';
 import {fittedBearingRuntime} from './fitted-bearing-runtime.mjs';
 import { villageBakeryForPlot } from './original-village-bakeries.mjs';
@@ -60,7 +61,17 @@ export function readOriginalTradeRouteTargets(blueprint) {
   });
 }
 
+function exactDesertBakeryReceiving(blueprint){
+ const descriptor=desertBakeryPins.find(p=>p.canonicalId===blueprint.id);if(!descriptor)return null;
+ const pin=fittedBearingRuntime.candidate({canonicalId:blueprint.id,sourceVersion:descriptor.sourceVersion});
+ if(!blueprint.localBearings||!pin||JSON.stringify(blueprint.localBearings)!==JSON.stringify(pin.profile)||JSON.stringify(blueprint.nativeMaterialOverrides)!==JSON.stringify(pin.profile.buried))throw Error('Wrong exact desert bakery source/pin');
+ const coords=new Set(pin.profile.buried.map(({at,asset})=>{if(asset!=='biome130:006'||at[1]!==0)throw Error('Wrong bakery backing');return at.join(',')}));const floors=blueprint.voxels.filter(v=>v.kind==='floor'&&v.material==='pack5:081');
+ if(floors.length!==coords.size||!floors.every(v=>v.y===1&&coords.has([v.x,0,v.z].join(','))))throw Error('Wrong exact bakery glazed floor backing');
+ const choices=new Map(pin.profile.scout4Choices.map(x=>[x.at.join(','),x]));if(!floors.every(v=>choices.get([v.x,v.y,v.z].join(','))?.variant==='moonwoven-glaze-sandstone-backed'))throw Error('Wrong bakery floor variant');
+ return {pin,coords,floors:new Set(floors.map(v=>[v.x,v.y,v.z].join(',')))};
+}
 export function tradeNativeMaterialOverrides(blueprint) {
+  const bakery=exactDesertBakeryReceiving(blueprint);if(bakery)return new Map([...bakery.coords].map(k=>[k,biome130Block('biome130:006',0).blockId]));
   return new Map((blueprint.nativeMaterialOverrides ?? []).map(({ at, asset }) => [at.join(','), liveIds[asset]]));
 }
 
@@ -131,7 +142,8 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   const sunveilFloor=readPreparedSunveilStructuralFloor(blueprint,plan.sourceVersion);
   requirePlacement(!requiresSunveilStaging(blueprint)||sunveilFloor,'Unverified Sunveil structural-floor ordering');
   const glazed=fittedBearingRuntime.courtyardFloor(plan);
-  const structuralFloor=glazed?new Set(glazed):sunveilFloor??(general?.structuralFloor&&new Set(general.structuralFloor.map(at=>at.join(','))));
+  const exactBakery=exactDesertBakeryReceiving(blueprint);if(exactBakery)requirePlacement(plan.sourceVersion===exactBakery.pin.sourceVersion&&plan.turns===0,'Wrong exact bakery construction plan');
+  const structuralFloor=exactBakery?.floors??(glazed?new Set(glazed):sunveilFloor??(general?.structuralFloor&&new Set(general.structuralFloor.map(at=>at.join(',')))));
   const bakery = blueprint.category === 'bakery' && villageBakeryForPlot(plan);
   const bakingFixtures = bakery && bakery.fixtures.filter(f => f.asset?.startsWith('pack5:'));
   if (bakery) {
