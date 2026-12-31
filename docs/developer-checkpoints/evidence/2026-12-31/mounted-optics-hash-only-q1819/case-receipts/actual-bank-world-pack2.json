@@ -1,0 +1,32 @@
+{
+  "case": "actual-bank-world-pack2",
+  "authority": false,
+  "passed": true,
+  "noBrowser": true,
+  "noNativeReplay": true,
+  "elapsedMs": 8703.0611,
+  "rssStartMiB": 380.87890625,
+  "rssEndMiB": 653.984375,
+  "maxRssMiB": 653.99609375,
+  "controls": [
+    {
+      "name": "actual preserved stock world and Pack2 bank exact"
+    },
+    {
+      "name": "changed retained native bank bytes",
+      "refusal": "changed-native-bank-or-world-readback"
+    },
+    {
+      "name": "changed saved world snapshot",
+      "refusal": "changed-native-bank-or-world-readback"
+    },
+    {
+      "name": "changed saved Pack2 snapshot",
+      "refusal": "changed-native-bank-or-world-readback"
+    },
+    {
+      "name": "changed saved storage base row",
+      "refusal": "changed-native-bank-or-world-readback"
+    }
+  ]
+}

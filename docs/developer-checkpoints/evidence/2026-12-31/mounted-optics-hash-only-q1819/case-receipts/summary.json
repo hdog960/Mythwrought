@@ -1,0 +1,195 @@
+{
+  "authority": false,
+  "noBrowser": true,
+  "noNativeReplay": true,
+  "head": "c854a2ec23695a6d9a1a8928b50a5a6986024613",
+  "revision": 1819,
+  "pins": [
+    "8b7483bbd0ba24298295d0205bb3c4a52a8adc94f5e844c36664e959f718fd0c",
+    "a48ed7a856f8557a2dde525f05dc0f4154f5283155d5d6abb0f2096a5bd56674",
+    "95cfd7416833b27d02df61f1a71d9f9ac3d4775491549550d961f926f9acb0c0",
+    "4ebb30fa6fe5062ca0816e055f59b8541cb3dde1185906b27cbdea9516d512c0",
+    "81e1ed59f40550428e01e3d91d230160a87c5fb0e5f61ecf0dffe0700287b074",
+    "1f1e9ed28db6874a4a9ce18eca3873c338063acdf47095c6c7723aa1ea63bb47"
+  ],
+  "priorImportFailureSha256": "e6039eba98c371ba24d8a46d586cbb3e7f8988cc6adbcc1f41d551840f06bea4",
+  "closureSha256": "11fa95d0b218286552954c3624381b6754c0c37a1dc7d88d5676c9ba8f2ee2e8",
+  "results": [
+    {
+      "case": "baseline",
+      "sha256": "3f4fcac22843ddeb6d6bc85f3880a7ec864085eb4cd7211edc52dc8b3085aa9f",
+      "result": {
+        "case": "baseline",
+        "authority": false,
+        "passed": true,
+        "noBrowser": true,
+        "noNativeReplay": true,
+        "elapsedMs": 1146.145,
+        "rssStartMiB": 380.85546875,
+        "rssEndMiB": 628.77734375,
+        "maxRssMiB": 731.2265625,
+        "controls": [
+          {
+            "name": "four exact ignored-return checks",
+            "loopElapsedMs": 927.8749,
+            "initialRssMiB": 503.59765625
+          }
+        ]
+      }
+    },
+    {
+      "case": "optimized",
+      "sha256": "bb62d2f3aa0ee31a2954982f897c1f1774316eefd73a73a8662cef7a08c755af",
+      "result": {
+        "case": "optimized",
+        "authority": false,
+        "passed": true,
+        "noBrowser": true,
+        "noNativeReplay": true,
+        "elapsedMs": 665.4829000000002,
+        "rssStartMiB": 382.0546875,
+        "rssEndMiB": 469.34375,
+        "maxRssMiB": 520.8515625,
+        "controls": [
+          {
+            "name": "four exact ignored-return checks",
+            "loopElapsedMs": 413.8555000000001,
+            "initialRssMiB": 465.30859375
+          }
+        ]
+      }
+    },
+    {
+      "case": "changed-six",
+      "sha256": "37e472585c3e7b84b50857cab30dfeeeb085e610d6aa70532895ef11bdbd6907",
+      "result": {
+        "case": "changed-six",
+        "authority": false,
+        "passed": true,
+        "noBrowser": true,
+        "noNativeReplay": true,
+        "elapsedMs": 498.1241000000002,
+        "rssStartMiB": 379.9375,
+        "rssEndMiB": 402.34765625,
+        "maxRssMiB": 470.38671875,
+        "controls": [
+          {
+            "name": "changed exact file 0",
+            "refusal": "stale-six-pins"
+          },
+          {
+            "name": "changed exact file 1",
+            "refusal": "stale-six-pins"
+          },
+          {
+            "name": "changed exact file 2",
+            "refusal": "stale-six-pins"
+          },
+          {
+            "name": "changed exact file 3",
+            "refusal": "stale-six-pins"
+          },
+          {
+            "name": "changed exact file 4",
+            "refusal": "stale-six-pins"
+          },
+          {
+            "name": "changed exact file 5",
+            "refusal": "stale-six-pins"
+          }
+        ]
+      }
+    },
+    {
+      "case": "malformed-initial",
+      "sha256": "b801b0d2f641b5127833d3bc3f62dc807d6c94d9da46be4680481ba11f4fa492",
+      "result": {
+        "case": "malformed-initial",
+        "authority": false,
+        "passed": true,
+        "noBrowser": true,
+        "noNativeReplay": true,
+        "elapsedMs": 321.1754000000001,
+        "rssStartMiB": 385.96875,
+        "rssEndMiB": 563.98828125,
+        "maxRssMiB": 563.99609375,
+        "controls": [
+          {
+            "name": "malformed exact initial JSON 0",
+            "refusal": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+          },
+          {
+            "name": "malformed exact initial JSON 1",
+            "refusal": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+          },
+          {
+            "name": "malformed exact initial JSON 4",
+            "refusal": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+          }
+        ]
+      }
+    },
+    {
+      "case": "stale-head",
+      "sha256": "732a2ef0f42a8d6288f560e49184ca702eaa11d29e4d3b9a17563d9d8381ba27",
+      "result": {
+        "case": "stale-head",
+        "authority": false,
+        "passed": true,
+        "noBrowser": true,
+        "noNativeReplay": true,
+        "elapsedMs": 142.28690000000006,
+        "rssStartMiB": 383.15234375,
+        "rssEndMiB": 383.46875,
+        "maxRssMiB": 402.2109375,
+        "controls": [
+          {
+            "name": "stale head on initial",
+            "refusal": "stale-head"
+          },
+          {
+            "name": "stale head on recheck",
+            "refusal": "stale-head"
+          }
+        ]
+      }
+    },
+    {
+      "case": "actual-bank-world-pack2",
+      "sha256": "49f1af3fb07f56494ba654c98b10492a049648c8405d72362a71307428efc94d",
+      "result": {
+        "case": "actual-bank-world-pack2",
+        "authority": false,
+        "passed": true,
+        "noBrowser": true,
+        "noNativeReplay": true,
+        "elapsedMs": 8703.0611,
+        "rssStartMiB": 380.87890625,
+        "rssEndMiB": 653.984375,
+        "maxRssMiB": 653.99609375,
+        "controls": [
+          {
+            "name": "actual preserved stock world and Pack2 bank exact"
+          },
+          {
+            "name": "changed retained native bank bytes",
+            "refusal": "changed-native-bank-or-world-readback"
+          },
+          {
+            "name": "changed saved world snapshot",
+            "refusal": "changed-native-bank-or-world-readback"
+          },
+          {
+            "name": "changed saved Pack2 snapshot",
+            "refusal": "changed-native-bank-or-world-readback"
+          },
+          {
+            "name": "changed saved storage base row",
+            "refusal": "changed-native-bank-or-world-readback"
+          }
+        ]
+      }
+    }
+  ],
+  "allPassed": true
+}

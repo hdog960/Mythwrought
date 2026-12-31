@@ -1,0 +1,21 @@
+{
+  "case": "stale-head",
+  "authority": false,
+  "passed": true,
+  "noBrowser": true,
+  "noNativeReplay": true,
+  "elapsedMs": 142.28690000000006,
+  "rssStartMiB": 383.15234375,
+  "rssEndMiB": 383.46875,
+  "maxRssMiB": 402.2109375,
+  "controls": [
+    {
+      "name": "stale head on initial",
+      "refusal": "stale-head"
+    },
+    {
+      "name": "stale head on recheck",
+      "refusal": "stale-head"
+    }
+  ]
+}

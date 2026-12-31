@@ -1,0 +1,25 @@
+{
+  "case": "malformed-initial",
+  "authority": false,
+  "passed": true,
+  "noBrowser": true,
+  "noNativeReplay": true,
+  "elapsedMs": 321.1754000000001,
+  "rssStartMiB": 385.96875,
+  "rssEndMiB": 563.98828125,
+  "maxRssMiB": 563.99609375,
+  "controls": [
+    {
+      "name": "malformed exact initial JSON 0",
+      "refusal": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    },
+    {
+      "name": "malformed exact initial JSON 1",
+      "refusal": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    },
+    {
+      "name": "malformed exact initial JSON 4",
+      "refusal": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    }
+  ]
+}

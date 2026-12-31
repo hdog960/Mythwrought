@@ -1,0 +1,2988 @@
+{
+  "authority": false,
+  "head": "c854a2ec23695a6d9a1a8928b50a5a6986024613",
+  "revision": 1819,
+  "exactClosure": [
+    {
+      "path": "tools/civilization/prestige-authenticated-mounted-trade-optics-DOT.mjs",
+      "sha256": "5aef227fd27387e30165cd916c27d179827c0a5ac90174bc1b3d890640542d61"
+    },
+    {
+      "path": "src/civilization/placement-stage.mjs",
+      "sha256": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde"
+    },
+    {
+      "path": "src/civilization/placement-save-repair.mjs",
+      "sha256": "e5e49e1045fa46ebfe03ca61ea2f109667ad4c9b8e9d9642f94653455035aeb2"
+    },
+    {
+      "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+      "sha256": "7bc6f435859b10b6b2cb827f55e22295a05948c0a7c25c901118e83bf70adc08"
+    },
+    {
+      "path": "src/civilization/settlement-materializer.mjs",
+      "sha256": "94fdc9500dacd813f20d5f15d34ae821f89a153788194a71740f1e3391c85747"
+    },
+    {
+      "path": "tools/civilization/prestige-owner-claims.mjs",
+      "sha256": "8f152ed1384f8091c753069327f5c65725df31a33eebd9cd1277c396e77e354f"
+    },
+    {
+      "path": "src/civilization/site-discovery.mjs",
+      "sha256": "1b7686a0e03090e24a78601cc459e394bd407025cb3aab5854142e14afa0cbb3"
+    },
+    {
+      "path": "src/civilization/trade-materializer.mjs",
+      "sha256": "6d9195dd483d1214d109b8b221abc414dcc97012687e2502fa6b4d91c39eb66b"
+    },
+    {
+      "path": "src/voxel.mjs",
+      "sha256": "54c492ea88ac771b5ee8c5b3c67c5c15f0636fa197c6223e26143ac197057a91"
+    },
+    {
+      "path": "tests/helpers/civ-prestige-visual-views.mjs",
+      "sha256": "eb0429d034befd10b623a6201d9ef41549d7416f0855388f4909b1e840ee6933"
+    },
+    {
+      "path": "tools/civilization/prestige-authored-mounted-trade-door-projection.mjs",
+      "sha256": "ffe93fd525470967ab5c3e4b3b99791a456d40d8a0513f6dce10c63877a1af67"
+    },
+    {
+      "path": "tools/civilization/prestige-authored-roof-same-bin-probe.mjs",
+      "sha256": "6566e7d4fc0f088ae55eb7327fe7292e89cbfbeb614fdb8d8b08ae03b3ec38ca"
+    },
+    {
+      "path": "tools/civilization/prestige-dense-whole-silhouette-exact-roof.mjs",
+      "sha256": "71414eae09c668a68b3c8cdec7b977a51d3409c206759ba7832fd86815675128"
+    },
+    {
+      "path": "src/environment-ground.mjs",
+      "sha256": "54433b0adca47521cec325111eabd5471508b4b691ed57e38b88382a3863cec1"
+    },
+    {
+      "path": "src/builder-assets/manual14-expanded-documents.mjs",
+      "sha256": "11a9e2c6e91695918a5b404682397b77ed3e19f69684b591befc1fb82017eb2a"
+    },
+    {
+      "path": "src/manual-biomes/profile-storage.mjs",
+      "sha256": "5a0f9233ad8769474508eafe34a6c972c1099f55a37560a7559062f90235077e"
+    },
+    {
+      "path": "src/persistence.mjs",
+      "sha256": "1de57b92ff95726f5b522ca8b8d8a3e239c2beafc376c09774e4d7748fc391c6"
+    },
+    {
+      "path": "src/seeds.mjs",
+      "sha256": "116e12ca10440d487c1707a92d184613ffb59da79422a26adcc7a0f57e161a9b"
+    },
+    {
+      "path": "src/civilization/placement-recovery.mjs",
+      "sha256": "904e50a2cc068e1dd1e0f8ee94f9d82c1dab5a43a8db87d29a5342dc22434b98"
+    },
+    {
+      "path": "src/civilization/village-road.mjs",
+      "sha256": "69086ff1b371246069979f46e705cb56141bd2e2c5eb730a0627907217a80430"
+    },
+    {
+      "path": "src/terrain-save-runs.mjs",
+      "sha256": "fd18e02604382e0ff20a7d9db3e1732c6719fe79508a25324c0d9708ebda0c6b"
+    },
+    {
+      "path": "src/builder-assets/manual14-layer.mjs",
+      "sha256": "dd9c621fea971158f65566b3448cb13934849aee3686a1712faa88db4d700a5f"
+    },
+    {
+      "path": "src/builder-assets/pack3-live.mjs",
+      "sha256": "90323390081a7f0a73bcaa0c0617ae100b37239823141ad88c63044b8e32a2a2"
+    },
+    {
+      "path": "src/pack2-world.mjs",
+      "sha256": "4589fa33a8af2be442f1b5e6ef1aa6bf014751bc56f9154d10048d63d5e21516"
+    },
+    {
+      "path": "src/pack5-integration/sidecar-storage.mjs",
+      "sha256": "e0ac42a60bf2d1dbe5d32de81de0838921e7a3f7204039510b1cd29dd3ceabf1"
+    },
+    {
+      "path": "src/builder-assets/manual14-expanded-store.mjs",
+      "sha256": "7fc51ad903ae3ecd2f24befe46dee36c51497f816e431c513e2c7275e42519b7"
+    },
+    {
+      "path": "src/civilization/manual14-construction-world-storage.mjs",
+      "sha256": "40d2b4b51e5aeb64dfedcbb8e0d9d9eb86b52bcae0a1151e1ec153ebd00fcaf8"
+    },
+    {
+      "path": "src/manual-biomes/profile-world.mjs",
+      "sha256": "e189c4a08556e284fc73271255b7ea00ff6ce45e7f70609dfacf0d8e8c37f1a2"
+    },
+    {
+      "path": "src/builder-assets/manual-five-pack.mjs",
+      "sha256": "0ff46beccf4f024ac10b5fd5abd16ef405f4ca06c99c792b21d0698172b0da95"
+    },
+    {
+      "path": "src/civilization/fitted-bearing-runtime.mjs",
+      "sha256": "dc73abf4e2652bc3fa27dd9ae35b265b8753ba38958480bfd459888c1e8a32ee"
+    },
+    {
+      "path": "src/civilization/combined-source-local-registry.mjs",
+      "sha256": "5b5bc4746cdbd2c1ecc0c257f71072cbe12c8405c07c354ec5fc5d2044a555cc"
+    },
+    {
+      "path": "src/civilization/original-inventory-inspection.mjs",
+      "sha256": "60050812ad1a0f7a631f05c0990b390da7e9ed00a35557dce0fca9fca7fc8392"
+    },
+    {
+      "path": "src/civilization/original-seed-sorting.mjs",
+      "sha256": "0a689fcbf7048d07efb988f3a37e2a555bd41c9955591b3f5538dd82e26b7304"
+    },
+    {
+      "path": "src/civilization/original-blacksmith-second-layout.mjs",
+      "sha256": "5d091ab2718c836cc4d7776470a348bb4f977839fa9cf46ca83fb700cd4314aa"
+    },
+    {
+      "path": "src/civilization/original-pet-shops.mjs",
+      "sha256": "7697adf9bbcbae7fee0cf0b571762cf7f5fca296716b69a09497552bddd5af36"
+    },
+    {
+      "path": "src/civilization/desert-gatehouse-brick-bindings.mjs",
+      "sha256": "872f38b1b731fdd2951386ea5a6ff85ebba47b9305bae82f3d9167c56c9d5b18"
+    },
+    {
+      "path": "src/civilization/desert-gatehouse-small2-brick-bindings.mjs",
+      "sha256": "f00e289e90a60de64d7b7c8f9950e5a5d604569bb6da6be2bcbc91fb818df699"
+    },
+    {
+      "path": "src/civilization/small-barracks-sources.mjs",
+      "sha256": "b9cbc8df15a0b584e92f41680cc50f858c0223f0881f5b485e95eea6cf30a813"
+    },
+    {
+      "path": "src/civilization/bank-source.mjs",
+      "sha256": "0e793f97c05139f7c5b56c5572dc0e6a78ce081717b64448a6b77272ff473f64"
+    },
+    {
+      "path": "src/civilization/stonemason-identities.mjs",
+      "sha256": "ff4c7b984703c5db50154da317008d9cc2e569a018d206936c9e195473251c34"
+    },
+    {
+      "path": "src/civilization/original-stonemasons.mjs",
+      "sha256": "1f7514449adf0861256ed576379c46d817950ebf706aa935e4c51bce2def19b7"
+    },
+    {
+      "path": "src/civilization/original-village-lumberyards.mjs",
+      "sha256": "ff734c9670cd907e774e755fd150c7e267d667c8db978e54f2c9a3cf896a3fb6"
+    },
+    {
+      "path": "src/civilization/original-village-publicans.mjs",
+      "sha256": "9eb07b532344bd954b56ca419badfa1b0e18160da3b747b8b11d1c34342878bc"
+    },
+    {
+      "path": "src/civilization/original-armorers.mjs",
+      "sha256": "874e6b17ea963bbd46026de2e56971910e830fd74798816f4c5aa6723baad7a0"
+    },
+    {
+      "path": "src/civilization/original-material-workshops.mjs",
+      "sha256": "84186fc0f2c6c1f47b1bbe3f7dc589e62fec9c45175af66dde77dbddb20e7e33"
+    },
+    {
+      "path": "src/civilization/original-blacksmith-workplace.mjs",
+      "sha256": "bc7eec1bcd25a2f988c0a729321a7929fcd8d0278c94f1c917e5f6168b31afef"
+    },
+    {
+      "path": "src/civilization/mountain-merchant-tree-projection.mjs",
+      "sha256": "48df6e887a311e53b4c0d23bf87cc4be0e23d6d6dea78779fd0b7d4dd0ce6d53"
+    },
+    {
+      "path": "src/civilization/original-general-store.mjs",
+      "sha256": "6f3e255732664f8bc2359e17063e74c41e4170eb65b75f28aea24b93620d3032"
+    },
+    {
+      "path": "src/civilization/prestige-snow-bearing.mjs",
+      "sha256": "5617262ff88761a456773b1c96360da8bef1b83bcdf768216ce5ffb4ab4557e3"
+    },
+    {
+      "path": "src/civilization/authored-stage-stair-receiving.mjs",
+      "sha256": "0f7d01e99aed30b6fb3e237770bbd6f4b95c55cf63289b6ebc2f214ad655b478"
+    },
+    {
+      "path": "src/civilization/ordinary-theater-hill.mjs",
+      "sha256": "8e9a5e66fa12c45299bd1b41e42946722cadcb7a890af0d664df15e0557f7dc6"
+    },
+    {
+      "path": "src/civilization/prestige-generated-trees.mjs",
+      "sha256": "77b95ce96106f0cc94ce08ca5c01a1acd28658c471797f28069375c8aca3ee11"
+    },
+    {
+      "path": "src/civilization/prestige-bearing-gap.mjs",
+      "sha256": "c8a514cf5e8468ade10684212d8b79e8c748a7bdc89fd232e3b0cb9e67a0e195"
+    },
+    {
+      "path": "src/civilization/frostward-temple.mjs",
+      "sha256": "d8e40fae0184eecbc19cf94659ac9457bc463e77e114506964959008f000bceb"
+    },
+    {
+      "path": "src/civilization/settlement-temple.mjs",
+      "sha256": "427d3f2796e84d90970535717473dcab25d744531d2f628ffe6d12a23f36bf40"
+    },
+    {
+      "path": "src/civilization/original-four-winds-market.mjs",
+      "sha256": "9487a87aea63fbb9a82f1b8f975562f0adf7a0149637401e668259639118c118"
+    },
+    {
+      "path": "src/civilization/snow-city-service-bearing.mjs",
+      "sha256": "fd87aaa85401122fc051d6be4de8f49e1bd107a243af3b5c75dc73265905a017"
+    },
+    {
+      "path": "src/civilization/inset-mason-pilot.mjs",
+      "sha256": "bb283f3681ac46d074e63a3b3af969319342ac703381a123fde1cc5418f865c9"
+    },
+    {
+      "path": "src/civilization/mining-inset-source-lineage.mjs",
+      "sha256": "c8d9d3715cf64dcdaa7069a20ee5d527d6e1eed45bd8c021b5d46398b243059f"
+    },
+    {
+      "path": "src/builder-assets/manual14-mesh.mjs",
+      "sha256": "7f3a56a0e2206b3899cd9787eae88737aeaa18b95d8902fea5117a5f4edd0984"
+    },
+    {
+      "path": "src/indexed-transparent-stream.mjs",
+      "sha256": "52db30765c4ffd991b39e2d2b8cc1f296e6a456fa96d345c67ddfc75db73d901"
+    },
+    {
+      "path": "src/builder-assets/pack3-runtime.mjs",
+      "sha256": "022382747e34255bf6a3df25c9a1011e123c189f6a2296d3abc215899f753398"
+    },
+    {
+      "path": "src/pack2-integration.mjs",
+      "sha256": "7b9cf1d104407a3c472d912f30b3a5e2f5ce720f73dab896b192aad89786a991"
+    },
+    {
+      "path": "src/pack5-integration/live-adapter.mjs",
+      "sha256": "da1cb07cf79672f6127291e59fc2e440798ffd9db1b8143a91e0d547b56f6a23"
+    },
+    {
+      "path": "src/pack5-integration/construction-layer.mjs",
+      "sha256": "4e8f3e591816e42fdf145c9925424d202bab487a397d5076f7ca1172846d3cbe"
+    },
+    {
+      "path": "src/terrain-mesh-composition.mjs",
+      "sha256": "e85c0bfbe7fb0e178e73203264fc5ed00d90bf5ccc6203acac961bf56128b5b7"
+    },
+    {
+      "path": "src/world-height.mjs",
+      "sha256": "11319fcabe3698fadb0c0eddd0873f93ad01ec9ca89c1aebab6b8e4246364b92"
+    },
+    {
+      "path": "src/world-height-budget.mjs",
+      "sha256": "592d107946e274a32870fe8a74a67e8704bd53c4595a169a09693896e9edc80a"
+    },
+    {
+      "path": "src/civilization/hearth-materializer.mjs",
+      "sha256": "95ebd298a91c7d8c84ff705462124c3b7b4d45a0e31dd554d89a58924599f0c7"
+    },
+    {
+      "path": "src/civilization/original-blacksmith-hearth.mjs",
+      "sha256": "cac4b95346568a8ed19cf7be41dd0a65d084878213adb5febd288c335e691529"
+    },
+    {
+      "path": "src/civilization/original-institution.mjs",
+      "sha256": "588a0cee9386594a884df81060534858bebb85fe521712d9693e358ac7700d84"
+    },
+    {
+      "path": "src/civilization/original-mountain-market.mjs",
+      "sha256": "e888acbfe8d898f48ade2b484f0316d774476c173a5bf70e7548dec0ec9993a2"
+    },
+    {
+      "path": "src/civilization/original-wall-gate-assemblies.mjs",
+      "sha256": "7aed511da6f60200d22b413862b99eb858f2ec1c5cdf6c451c41c32434988258"
+    },
+    {
+      "path": "src/civilization/original-gatehouse-gate.mjs",
+      "sha256": "de738eca6aae3e0d41fb88378e4d156a6ba23174a67bea0233a8d112974f1a8c"
+    },
+    {
+      "path": "src/civilization/settlement-fit.mjs",
+      "sha256": "aac86e26ce6f148e10390def1b4fe3c80c6dfbd98c76d6061ea5b143c5f34501"
+    },
+    {
+      "path": "src/civilization/settlement-entrance-cuts.mjs",
+      "sha256": "16caf98da951e8626eb7715533ed53f83866e4d41b283843827df7bc607c9a09"
+    },
+    {
+      "path": "src/civilization/settlement-footing-fills.mjs",
+      "sha256": "4d1e6558c81df2b9789cbb006f48330e93d0709bc19b6b13a9f6dc2599759a83"
+    },
+    {
+      "path": "src/civilization/settlement-footprint-cuts.mjs",
+      "sha256": "c3c40c0b0e8da1ade23e08993b802e7cc0ea6dea5ebcaba3455ef15ae42c216a"
+    },
+    {
+      "path": "src/civilization/settlement-hillside.mjs",
+      "sha256": "146776c1c92bc89655fa8d022906c2476833d1daecf0e5f94139be018da95cf4"
+    },
+    {
+      "path": "src/civilization/terrain-preparation-protection.mjs",
+      "sha256": "aac9c54263ba45f022f706558e5b819f6b477bb1fc5296f2ccfb19fbf8523b59"
+    },
+    {
+      "path": "src/civilization/original-trade-shop-fixtures.mjs",
+      "sha256": "7183fbced0b224fb5256075d828ab2ced05222986b8e10dfdb19bd280161538c"
+    },
+    {
+      "path": "src/civilization/sunveil-sanctuary-source-receiving.mjs",
+      "sha256": "0d623d0928ef93499e9961376eaec143c85785b14dd56c9a22af4c8ff79b0ff9"
+    },
+    {
+      "path": "src/civilization/village-connection.mjs",
+      "sha256": "5bbb0d74010e035660d6f9b3c89ae6816efe4afd90a1abb3095135a87fb530e0"
+    },
+    {
+      "path": "src/civilization/road-placement.mjs",
+      "sha256": "1c853d0214ff74979ec077c634fb45b977843d1eb871148dc4195e638f822097"
+    },
+    {
+      "path": "src/pack5-integration/blueprint-handoff.mjs",
+      "sha256": "73a782c94c6520a1418b0aabd3650a3d3052db0ce3b5502609f3a76a1c67af4c"
+    },
+    {
+      "path": "src/civilization/reviewed-watchtower-variant2-surfaces.mjs",
+      "sha256": "32ddc1e9dd41e8ec9d4a2d62cfc8d23c01d3ce2472b0433f261a523e5a85a855"
+    },
+    {
+      "path": "src/depth.mjs",
+      "sha256": "0bf04556d47ea8b8a8d29418abc0d5abf5df7b6a53b4a3f4aeefa286961beab3"
+    },
+    {
+      "path": "src/living-underworld/protected-entrance-envelope.mjs",
+      "sha256": "62eadb0db5ff09649db780712d1c3ffbb9b6ce3b56c42c6c18aedecd5407ae75"
+    },
+    {
+      "path": "src/manual-biomes/mountain-v8-materials.mjs",
+      "sha256": "86aa785deb1873793e62482a3e9e5971967d61253e00703f628d2df5c8c70198"
+    },
+    {
+      "path": "src/manual-biomes/v6-balanced-biomes.mjs",
+      "sha256": "f8f26075fd5a32a31a5e3efefd3a60de6c8918500b4e14c006a3d33b9515cd54"
+    },
+    {
+      "path": "src/mobs/source-edit-epoch.mjs",
+      "sha256": "0167d4c5d1dfbf8ac79096532baf3fe8eb48d5ae3317f8fa0a56f2b94ac74080"
+    },
+    {
+      "path": "src/civilization/scout4-trade-rows.mjs",
+      "sha256": "54735fda93e9165c4d719adcbba27887a30ec3d3212debe7655b1ba6b57429a4"
+    },
+    {
+      "path": "src/civilization/original-village-bakeries.mjs",
+      "sha256": "b08797efb1d8bb10ff0bc95dd1baec32e6d4329a936d6cbcb0c0c2a680649c6d"
+    },
+    {
+      "path": "src/civilization/bank-lantern-support.mjs",
+      "sha256": "7fc3bfdd72d136c3a554c0697d40d256ac5b4053f9b58d7e427f474a71dd2cb1"
+    },
+    {
+      "path": "src/builder-assets/pack3.mjs",
+      "sha256": "158190c1072e6cdc05e7fcc36bb0f73ffaf981f8c51cb4a791d4621f8734a774"
+    },
+    {
+      "path": "src/biome130-registry.mjs",
+      "sha256": "7966b0d5b16fd3c2cf3117b372bb3c014870465b36b376619e3225c25b92d43b"
+    },
+    {
+      "path": "src/veilreach/flora.mjs",
+      "sha256": "fc0946c3340918ba5d73ef04f728c97e435c8a3eee600a5bc5d1d7f10f07371d"
+    },
+    {
+      "path": "src/manual-biomes/snowy-s14-edge-pigment.mjs",
+      "sha256": "f7ba0521a28bf3e654368dfd26752edfff8ee236dc5493b94ee7a2c42b22244f"
+    },
+    {
+      "path": "src/world-height-mesh-pages.mjs",
+      "sha256": "e265e7cf813de897f715f620f2e79a900fbfddb87ad7616f75ffa1e530e19cd0"
+    },
+    {
+      "path": "src/block-packs/pack-2/water.mjs",
+      "sha256": "2680293cb486f853c0945241555845517daeb2fdf5edbde16b694ed2462a5d2b"
+    },
+    {
+      "path": "src/manual-biomes/desert-seam-vertex-tint.mjs",
+      "sha256": "9930fe355eda549c283a7d5c5174f0516cae3da16deedb9fd76803cdb4f27cbc"
+    },
+    {
+      "path": "src/manual-biomes/desert-bilateral-rgb.mjs",
+      "sha256": "b60161701dc47cd0ef658b41679e7f10873807c39d2fc58c8639297885d0a28d"
+    },
+    {
+      "path": "src/shape-prototypes.mjs",
+      "sha256": "a71efa02e91f2975b22b778b4b22651ca1745b49c08539667923ea016ac65bc8"
+    },
+    {
+      "path": "src/voxel-shape-interactions.mjs",
+      "sha256": "b84fceb6b7a133d833cd660ac7a08c25d60e74e55a3d65793e60f9c4aebc1b53"
+    },
+    {
+      "path": "src/voxel-landmarks.mjs",
+      "sha256": "e33ad9760b709c525d3fae6a90e5862790ce197f8b643d51aee6cfa776284fdf"
+    },
+    {
+      "path": "src/live-voxel-world.mjs",
+      "sha256": "eabd20e8845708fefcbe0dfe28161f4336c86ad1e869d96e3cb069e2f53550f5"
+    },
+    {
+      "path": "src/world-height-stream.mjs",
+      "sha256": "68709ebe1ac283f2eca0bf9a7524cbdbcc9203fb6a6c77feb3c1c0c18c62221b"
+    },
+    {
+      "path": "src/camera.mjs",
+      "sha256": "61318afc50a4c1aeb88bcca54afcc1c445da4b034c57e359cf129832ba19667c"
+    },
+    {
+      "path": "src/veilreach/native-volume-appearance.mjs",
+      "sha256": "51f208486e89da9fb371be9ea9f74cf414e2c4beb477285cb4288210737a4168"
+    },
+    {
+      "path": "src/veilreach/native-volume-frustum.mjs",
+      "sha256": "e3f86f590db09733c78e3f54366456c1728c0c39540902dc9944f4e1824c98fa"
+    },
+    {
+      "path": "tests/helpers/civ-prestige-visual-handoff.mjs",
+      "sha256": "7d35963dd5fae5cdee6b64c8651463fb8dd339ad8e00a4fbdc055b210dc6f1cb"
+    },
+    {
+      "path": "tests/helpers/civ-prestige-visual-progress.mjs",
+      "sha256": "b8d166d4bfd749fcfbd571190e2f9faa1f85a9ec928a1f86aff56a38f50c39d8"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-archipelago-catalog.mjs",
+      "sha256": "646d2de3f6690bbc7fd798bce71503ecf28674c29612ca77263f2fb1a8edcd12"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-dungeon-catalog.mjs",
+      "sha256": "9d7231769cd39689d9d526aa0c8fc175eefb5b3c301cd612a485b890e3d56db3"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-cavern-catalog.mjs",
+      "sha256": "3412bc9b428b02de403c6502e99949054b97f2c78951de14c67cad40baa96437"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-landform-catalog.mjs",
+      "sha256": "dcd55d157ae413efbe320e017d8ba1ea3982e36494a4cd6e98a100b4118552e4"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-structure-catalog.mjs",
+      "sha256": "19e927f0990911f886929ea80d706f2a17d7a96be0f91eeb9fff97d2ee5e68e4"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-botany-catalog.mjs",
+      "sha256": "cc5ed70186259f6788ad3bde0ea1c67225d837c6bb555cd06c95c5411b2a47b2"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-forest-catalog.mjs",
+      "sha256": "01714651008f2a4af4a2b0c9b1dd9f8a105b6607869dc9cf810445a42a08105f"
+    },
+    {
+      "path": "src/block-packs/pack-4/hearth-civic.mjs",
+      "sha256": "d8e6c04d21555429d899df85a359975bc42cc60320ac5bbe48eba50d44c28cdd"
+    },
+    {
+      "path": "src/block-packs/pack-1/stone-shapes.mjs",
+      "sha256": "1079b3b4be51900c925e41efdb1a73b00ea99a2ead26061ac5030bfac5219475"
+    },
+    {
+      "path": "src/navigation00/navigation-observation-catalog.mjs",
+      "sha256": "aa834cc461b27caecc0ce5115b539b9fe5a10ef80733199dbe94fb08434fe6d4"
+    },
+    {
+      "path": "src/civilization/prestige-hill-composed.mjs",
+      "sha256": "ba5000b9a86408b6d804dab33539cf1aa1a4f1fb2546cff6d92c15928b5e350f"
+    },
+    {
+      "path": "src/block-packs/pack-2/ground.mjs",
+      "sha256": "f1c4265c6ef75ea2026d07a8aa76527ae2be22838e698301cc514804d988f13f"
+    },
+    {
+      "path": "src/physics.mjs",
+      "sha256": "4c9eb5d38302b5c025c5dc7b481f6300e64d8a44701de81e6c66437d1472655f"
+    },
+    {
+      "path": "src/voxel-shape-fit.mjs",
+      "sha256": "c2070813aa34dc67ce0307070583abec5e6b36cc989b2af584d51a32413285a1"
+    },
+    {
+      "path": "src/block-packs/pack-1/core-masonry.mjs",
+      "sha256": "77f2a63f758419633c2aa26394c558715ae9f2571c759f0e0c66bf2471a0d09d"
+    },
+    {
+      "path": "src/civilization/combined-source-local-fixtures.mjs",
+      "sha256": "edc244e2dc709b5364431ccf1ba1248d189628b067d4d29d0631aceb752d90b9"
+    },
+    {
+      "path": "src/liquids/water/natural-spillway.mjs",
+      "sha256": "96062509d66de52b70d4a73886986d7d0860f3e3b73815de983f97f76cb60a16"
+    },
+    {
+      "path": "src/surface-regions/regions.mjs",
+      "sha256": "d59e611bd56e23d729349cfa96267a714862fa6c9442bb62575433cec7d1648a"
+    },
+    {
+      "path": "src/manual-biomes/desert-m3.mjs",
+      "sha256": "1a9e9cee05ded0650885bca013d330c339c61447c706ee8f5f30ec1b1d2c1050"
+    },
+    {
+      "path": "src/manual-biomes/three-regions-m4.mjs",
+      "sha256": "46dba3ee038c2d8fcc84ecda72bd1a9acbb16b29a9062f59463006bbd688d247"
+    },
+    {
+      "path": "src/manual-biomes/mountain-pass-v5.mjs",
+      "sha256": "2e3c5b3d13807d87efd26c914ba13827e082da9d4d0a8a1a671d28fde1497dec"
+    },
+    {
+      "path": "src/manual-biomes/environment-v7.mjs",
+      "sha256": "2805480f6c2a47707e337162f32b89f0e9dd09997995742bd81fa5ab953a9f38"
+    },
+    {
+      "path": "src/manual-biomes/snowy-s17-fresh-source.mjs",
+      "sha256": "20a73143d26eb49a748aec172b17f090cc5e1c9b2548c2dec0a9d7fda6f80d01"
+    },
+    {
+      "path": "src/manual-biomes/enchanted-tree-site-biome-cache.mjs",
+      "sha256": "d16740999acfbecaee767dce97a8a0f92e3963a70a954c0df8aa210dfea8aea6"
+    },
+    {
+      "path": "src/manual-biomes/environment-oasis.mjs",
+      "sha256": "9b31443fbbf468a06f5642fc523f2803cff394ea09157888c7189f1156c27963"
+    },
+    {
+      "path": "src/world-ascension/surface-columns.mjs",
+      "sha256": "bb135635809bd1607165f276672090f5530d9885068e3d0d18dead149cdf9fc6"
+    },
+    {
+      "path": "src/world-ascension/aetherwilds-gateway.mjs",
+      "sha256": "46a55b7cb228a91fd709404c2031a91a911d98f86a83b1ed3469016eec7c6ab0"
+    },
+    {
+      "path": "src/world-ascension/underworld-entrance.mjs",
+      "sha256": "3d8b88d7d695069d4ccee3182dfe9bc24b0e218d229d3ca5280ffd4f234ae256"
+    },
+    {
+      "path": "src/world-ascension/mirrorfrost-pond.mjs",
+      "sha256": "c7002d74b08855dc9751c25834dcf2c501908017243c09d2bc738a44a86dd4b2"
+    },
+    {
+      "path": "src/world-ascension/peaks-cathedral-source.mjs",
+      "sha256": "d3e9bc6d4f43f3a1756a469f5e55b1cf449774fd2760757b008bb546dd250fc9"
+    },
+    {
+      "path": "src/world-ascension/shattered-peaks-source.mjs",
+      "sha256": "8ddc44a212e077ea314edf1a10e0d7bb86f5790557b4f66a1d75927b66a094d9"
+    },
+    {
+      "path": "src/world-ascension/dry-basin.mjs",
+      "sha256": "01338a54c7bfcd7ee61fa10790d90c4b7d8b91cd48c14c179cd7952c435e000c"
+    },
+    {
+      "path": "src/world-ascension/desert-discoveries.mjs",
+      "sha256": "3fc960db9cf65de8aee1e70b07e6f3742f1e72a3b7e53d288eeaedd71013b3c0"
+    },
+    {
+      "path": "src/world-ascension/lost-oasis.mjs",
+      "sha256": "ca34f58f355466fe7d709b4dc526eb188d54ef5acd381d3f85ea7e6f9551d95f"
+    },
+    {
+      "path": "src/world-ascension/sandstone-arch.mjs",
+      "sha256": "1e157b1b1e618e2b5c6656e20cb696a0050ecb22c97ec8182fd4e8ea0c669247"
+    },
+    {
+      "path": "src/world-ascension/wilds-landmarks.mjs",
+      "sha256": "add80fe661b4b358370b0fa21bec332d313643689200b50deeecc01f2a52aa1d"
+    },
+    {
+      "path": "src/world-ascension/wilds-canopies.mjs",
+      "sha256": "3fc2598f3777952b655648038da123196fbaf7335d016786f4441e5815870f73"
+    },
+    {
+      "path": "src/world-ascension/wilds-monument-source.mjs",
+      "sha256": "da44807eda5d6cf6b432c5dce9d9a323d258793771328406b1bb2e4e7cf2c8fe"
+    },
+    {
+      "path": "src/world-ascension/frostbound-surface-forest.mjs",
+      "sha256": "3c4b71f21a07759a00bebf46c6e5874bcd3e2cc7c52073709d9bc0055fe6cd71"
+    },
+    {
+      "path": "src/world-ascension/frostbound-landmarks.mjs",
+      "sha256": "1b1c45dcae6566dd0f04321dd27bfc229e54032a173774f8f22d79d88b6fbd2c"
+    },
+    {
+      "path": "src/world-ascension/frostbound-ground-details.mjs",
+      "sha256": "50056fa32246db52451db30fb00ae81bddbc28ee22092baebca86053d090d5fd"
+    },
+    {
+      "path": "src/manual-biomes/mountain-v8-runtime-terrain.mjs",
+      "sha256": "bc162894431779a54d998c5d3346d087f4c35a2f9ac00343dd305d33e7771d6e"
+    },
+    {
+      "path": "src/manual-biomes/mountain-v8-runtime-conifers.mjs",
+      "sha256": "fc8410369aba39462fae8707b2889885d907d291d05794aeb9258ecc65a64d44"
+    },
+    {
+      "path": "src/manual-biomes/mountain-v8-source-adapter.mjs",
+      "sha256": "e91eb98560f20a525915b91b9c2a6e155a0169d1aa1a23ba0d5faee414bf8556"
+    },
+    {
+      "path": "src/manual-biomes/mountain-v8-vegetation-cells.mjs",
+      "sha256": "cd14710c24a31c8d5b6575f7879b7bd7ddf2ffa5d0474745c6e2886b7ad8c9fb"
+    },
+    {
+      "path": "src/veilreach/source.mjs",
+      "sha256": "b66a75597a078039a0431d08e8effc312dd0f57cef4683c7c0c29eae2e873791"
+    },
+    {
+      "path": "src/veilreach-expansion/source.mjs",
+      "sha256": "cc9069a6595089adea78ea97dc344479840b5427e1cae6dc725e4f9140d5548f"
+    },
+    {
+      "path": "src/veilreach-expansion/surveyed-source.mjs",
+      "sha256": "d483fe6c1e56efc5cd1bdc24395abe21825f805ffaba7ccbb62c20dcc027672d"
+    },
+    {
+      "path": "src/veilreach-expansion/needlewatch-source.mjs",
+      "sha256": "280a2a2498554828526818cd25a120ac17dd5a30dd99ab0cefe3d15897fcab49"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-watercourses.mjs",
+      "sha256": "2bd66b988ab44c4ff3d34cad2165e05686089cbe29929320cf4b5ada470021bf"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-archipelago.mjs",
+      "sha256": "1236ff61f109f44909f51a6048f951719763882f8a5d4d85ddb5c6bcdfb3d98d"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-archipelago-structures.mjs",
+      "sha256": "ee6113577b74ae82ad83b976e50c7e39b59544cf7dd19f7eeae41d9ae00a52b5"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-scenario-profiles.mjs",
+      "sha256": "96227d10ae695f7af7c9aad257e49e6ff007a55e870f7a300c8445afaca536ad"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-archipelago-dungeons.mjs",
+      "sha256": "fefc72733f14e1649fed19e60b4f6c573ec51b1b971403f24fa4a69ba1381138"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-archipelago-trees.mjs",
+      "sha256": "334db4d36b21a0a6fce339442cbd2549c5435c7b3867d06ead43e5c3e2fe37ad"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-trees.mjs",
+      "sha256": "39f17b49a1a618f36f69ab2b7f5421c44b7e04d96883e9e13322826091c4d3c5"
+    },
+    {
+      "path": "src/world-clock.mjs",
+      "sha256": "7630958046f6032c560703e0ccc283d7da8e1c836132ceab2b9303f7cc8fd9ad"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-caverns.mjs",
+      "sha256": "dc7336785aa73bf25d31e1cf6701dfdaa77f5d2b4a36f86c870c7cb45a1476c5"
+    },
+    {
+      "path": "src/veilreach-expansion/mounted-groundcover.mjs",
+      "sha256": "44ea281f3261429b577728528a1f6233b23ff4c3ffea4d9b62fc173fd7a191b6"
+    },
+    {
+      "path": "src/manual-caves/opt-in-runtime.mjs",
+      "sha256": "a53d6a8e0146111d25ea039a839126e3d5d549b150737931de1a9e2de1ad44a9"
+    },
+    {
+      "path": "src/forgotten-depths/generated-site-admission.mjs",
+      "sha256": "e37b97f456b80e14a4df95d91614fad823d5dd389ee4c7d98ab540e606574921"
+    },
+    {
+      "path": "src/block-packs/pack-1/builder-handoff.mjs",
+      "sha256": "0fd0697e3950ede137213ff49caa974a869a5ec56babef59b0a827043723f2b8"
+    },
+    {
+      "path": "src/builder-assets/pack2.mjs",
+      "sha256": "e182e941df3e1f4f8e9b42d39cd29845e68ac19904290367aac1bcc6b00ce1b7"
+    },
+    {
+      "path": "src/block-packs/pack-4/builder-handoff.mjs",
+      "sha256": "47bc14ed447bc19c68629312fc46a70f34003a782e9d647360927c92e804eca7"
+    },
+    {
+      "path": "src/pack5-integration/catalog.mjs",
+      "sha256": "4db0a0e363c8a38a29f9ff26c83d0e2053216e49b317358a61943df44db5b6ca"
+    },
+    {
+      "path": "src/civilization/scout1-academy-private-pins.mjs",
+      "sha256": "722e6e8e831c3961926f083d5b1cc7948f6599e0afbe9944817c6d82e45648ff"
+    },
+    {
+      "path": "src/civilization/scout2-hall.mjs",
+      "sha256": "0597c545d16617819a28838bbdbf4d6bb20825ebec224bc3bb68792418a4c4c8"
+    },
+    {
+      "path": "src/civilization/scout2-snow.mjs",
+      "sha256": "e11f341ec32dc8c4eda5ae15aa1a0eb63dbc9a7123d477eb219a22f419855d14"
+    },
+    {
+      "path": "src/civilization/scout3-private-sources.mjs",
+      "sha256": "f09233e5f34abdf276275a394ce5b89bf5333350c27f69075bdcd60b6c39fa47"
+    },
+    {
+      "path": "src/civilization/scout4-private-sources.mjs",
+      "sha256": "37e64f4e9b68a7cec0a9c0a08afc20771ab056229967a5a65bd773d13795379f"
+    },
+    {
+      "path": "src/civilization/scout2-q1691-stock-only-pins.mjs",
+      "sha256": "d7ae34af0ac6fff3290f9471ffecf6e9d1ef5c4cb1c54cfa1b2fb517492ed9c3"
+    },
+    {
+      "path": "src/civilization/scout3-q1687-pins.mjs",
+      "sha256": "ba71f2c795a262261f82c9451cac224bfbd58bb51570842e5a411a675b385075"
+    },
+    {
+      "path": "src/civilization/scout3-q1684-pins.mjs",
+      "sha256": "14f4bd63ce4835d05228710389300f73886287b67bf44d2c7956fff99d92a25c"
+    },
+    {
+      "path": "src/civilization/scout4-bearing-pins.mjs",
+      "sha256": "44a1e27a0f2475a36a31994387849779ac92ea47abf0dae91e7987962be6692e"
+    },
+    {
+      "path": "src/civilization/scout1-palace-bath-bearing-pins.mjs",
+      "sha256": "868351e02f3995c5bf42d4b82335bd02da2f06832cdfed677c59b045800ce5f4"
+    },
+    {
+      "path": "src/civilization/scout2-fishing-harbor-bearing-pins.mjs",
+      "sha256": "d8227e03411bcb8b5514cb8d12544901d0b60d288dfc2ae6b52b456912ba380c"
+    },
+    {
+      "path": "src/civilization/watchtower165-bearing-pins.mjs",
+      "sha256": "b219c0b6eff3f8d219df4a7bcf7a16958cb57f7ab4357cf4b479c4e62bd17047"
+    },
+    {
+      "path": "src/civilization/watchtower418-bearing-pins.mjs",
+      "sha256": "5280d30ed308ad651cb19730f9a7dc63bd5fe255f766b00a4b6770c33c82a490"
+    },
+    {
+      "path": "src/civilization/practical-forge-bearing-pins.mjs",
+      "sha256": "dd5f8e1c4c944ac6bb03e76ca2f9c60bcef7b195260b4f78b04a135ecf89b51c"
+    },
+    {
+      "path": "src/civilization/yard-local-bearing-pins-v2.mjs",
+      "sha256": "6f6878c8384faa5f77ad663927d999ccf97bdfd2769a51d1b3bebd445bb9cbca"
+    },
+    {
+      "path": "src/civilization/greenhouse-fitted-bearing-pins-q1666.mjs",
+      "sha256": "f56e28c60ebf05e41d13bece98bb559c4030427fd79765c6494b13edb4caf2fd"
+    },
+    {
+      "path": "src/civilization/trade-two-fitted-bearing-pins-q1666.mjs",
+      "sha256": "e5705aee0b0211fe0534593693a6ab79b564580bf9f88705c4de8bf80755f0ee"
+    },
+    {
+      "path": "src/civilization/dunescript-detail.mjs",
+      "sha256": "9c5c11ccb94406ee03b7f0c66445ebd7980d962b74f52f0a8b4bca6cc88edf1d"
+    },
+    {
+      "path": "src/civilization/scout3-window.mjs",
+      "sha256": "1a487d595a9af47b99019a0a71d857add5a0148a661528a2594f7a12e3131540"
+    },
+    {
+      "path": "src/civilization/graniteglow-seat-source.mjs",
+      "sha256": "cb5dd08c8dfcbb474575f9d4b2d6ae77ccf3c58e7bd37ff1d8a2321f3e7c4b9c"
+    },
+    {
+      "path": "src/civilization/fitted-yard-source.mjs",
+      "sha256": "580145efc015aadbe1287a6ecbed875f0671554be571e5fbf2c9e1a22f922e3a"
+    },
+    {
+      "path": "src/civilization/carpenter-seat-source.mjs",
+      "sha256": "55e2b5b3ca9545d14eaa83875e5df543aaa3516ed5ccb7a5a506efd68e93dd3e"
+    },
+    {
+      "path": "src/civilization/archive518-bearing-source.mjs",
+      "sha256": "4055b260e50ba7ff35490ae382b87525695ee7166db83aa6fb0e99fb0e97531c"
+    },
+    {
+      "path": "src/civilization/hall189-bearing-source.mjs",
+      "sha256": "ad7a1a2ca8e25d207ecde908738cc00caa760f2ece182689f0992da9979daed0"
+    },
+    {
+      "path": "src/civilization/cragfork-sill-source.mjs",
+      "sha256": "14be34300d52bf2b5216e8f4f6f96f3cdaf5d985042eb714ef3387d39a5134b0"
+    },
+    {
+      "path": "src/civilization/archive518-fixture-runtime.mjs",
+      "sha256": "9644019e7f6ff357cae773b6218d003d6f31fe03eceb92f2f3c72b03d16df5db"
+    },
+    {
+      "path": "src/civilization/hall189-fixture-runtime.mjs",
+      "sha256": "5a326422fea25f2d3015ca4d062215a3d97f1e9b9f870d034d18ad30def79cd5"
+    },
+    {
+      "path": "src/civilization/original-blacksmith-later-layout-candidates.mjs",
+      "sha256": "3d8caf200f0cde1322fa2ae92809e1271f1c30f505b5c4577268a5f9012f29d8"
+    },
+    {
+      "path": "src/civilization/original-blacksmith-second-layout-candidates.mjs",
+      "sha256": "795b5b286769c8a9041d9b74b5e55e1a5b0c189313cce4fdf6f2d8b35574e7d1"
+    },
+    {
+      "path": "src/civilization/rimecroft-feed-stock.mjs",
+      "sha256": "5d7f08c9a1ecc3baf0e483f11f481f30ba3ab9f7e904ed04dd69390e154c52b0"
+    },
+    {
+      "path": "src/civilization/mason-stock-three-lineage.mjs",
+      "sha256": "50e06387899d31b9563973b7c2face3e78eab0cd1caf8d34dc954ad17c103fa7"
+    },
+    {
+      "path": "src/civilization/exact-workshop-lineage.mjs",
+      "sha256": "32528230e96a957026f64370c8959015609b18b165785f1c3de60b9e974b958d"
+    },
+    {
+      "path": "src/age-of-discovery/commerce-settlement.mjs",
+      "sha256": "5202ad3aed323f195cea7bf8136ea3d0a51a5c51a2324b4ddd77fe0301a39e7e"
+    },
+    {
+      "path": "src/civilization/saffroncup-stock-terms.mjs",
+      "sha256": "4aab19cf2f33a0d76d78eb60ca6bab9589d44681e247eeffaa27e2d6dbb97116"
+    },
+    {
+      "path": "src/civilization/armorer-roof-successors.mjs",
+      "sha256": "8044d19dab320643f1e79bd6e297476dcf7c3fcc5dd7fb0266b53423c0445676"
+    },
+    {
+      "path": "src/civilization/carpenter-seat-pins.mjs",
+      "sha256": "f37bfd4f547b40a25fa74104c7ff5bec588cd210e7520b602e6d7ac5db2d5159"
+    },
+    {
+      "path": "src/civilization/exact-stock-workshop-lineage.mjs",
+      "sha256": "2cf696e8770afab3b74103809948db3feb4c5f6304e89ed32509720d9847f9ed"
+    },
+    {
+      "path": "src/civilization/original-blacksmith-family-candidates.mjs",
+      "sha256": "bc5cb4b18d6670e9428cc4ce1bc49aeeb69c7ee9a51ace67030dda9714807069"
+    },
+    {
+      "path": "src/manual-biomes/mountain-v8-isolated-storage.mjs",
+      "sha256": "7f4d1efb027f9b046856f79acdb7ccd2bcced2d11895a4070ba04b472843cea3"
+    },
+    {
+      "path": "src/mobs/ecosystem-world-geometry.mjs",
+      "sha256": "a121a356b07c2830bf602983916730c92ee08f21bdddf3af9426edc509920004"
+    },
+    {
+      "path": "src/mobs/navigation.mjs",
+      "sha256": "7711369151550dfce84cc5200a10cc66465b8b3ac01f47d2cd3bb9a3ff7e8d40"
+    },
+    {
+      "path": "src/mobs/world-query.mjs",
+      "sha256": "e5671f78d2c725c4e13b6eed86d36df31695ca0385247cfa584b0083d8f5f2b7"
+    },
+    {
+      "path": "src/world-ascension/aetherwilds-workplace-actors.mjs",
+      "sha256": "f4afb2ebfb86c90fc13e093370f75602c3f96b4503ef75a23de26fef35d3a4f8"
+    },
+    {
+      "path": "src/civilization/grounded-service-visit.mjs",
+      "sha256": "4aeae6aabeefb66561fe574d632823f76a4c9c1e15d3fc9db60a11a34f3faaf6"
+    },
+    {
+      "path": "src/civilization/redwash-stock-commerce.mjs",
+      "sha256": "1751f97107bc53663e7ce27038b761fb5a40958165ca90bb6341c14950637a20"
+    },
+    {
+      "path": "src/civilization/service-placement.mjs",
+      "sha256": "1307261a97d1f8b9fbb752fb2a9311152403799039f9ddf3e27a3ee2d5aa0090"
+    },
+    {
+      "path": "src/civilization/settlement-identity.mjs",
+      "sha256": "e4fc1c977509f87d094d3cefa4793d56684dc526161969f6e13bdd533dc235f0"
+    },
+    {
+      "path": "src/civilization/stock-settlement-commerce.mjs",
+      "sha256": "8109921184481dd664106c936abef6626f53ef8e4ba57608ec488c1793d74127"
+    },
+    {
+      "path": "src/civilization/workplace-citizen.mjs",
+      "sha256": "c6a1dcfc8635eab7b715c933d9f9cdae4b5049583c06cfeba089bb947b20dc00"
+    },
+    {
+      "path": "src/civilization/named-feature-face-reservation.mjs",
+      "sha256": "9b80d5042e47d341b774aaa81ba706c1fbc05ffdda496d5b1544b124e429fb7a"
+    },
+    {
+      "path": "src/block-packs/pack-5/civic-interiors.mjs",
+      "sha256": "76fe52e73886c0bc55fe7c44ce378e3b9beccbc9c4b20fb0a6b0d013897ec79f"
+    },
+    {
+      "path": "src/civilization/original-arcane-retail.mjs",
+      "sha256": "5da101b92a83c7151a63ff91b25fd73220a6dd9bb8f4ba7259e32d19a3a5aefb"
+    },
+    {
+      "path": "src/civilization/settlement-snow-decoration.mjs",
+      "sha256": "6d687225deba83fcd63906e1d3829641a37c87587c0b797328b3797e9f574859"
+    },
+    {
+      "path": "src/civilization/original-stable-shelters.mjs",
+      "sha256": "190060331648326f8e8be12359de2bc141c15f654f3a593a4bc2bbc07c45d8b4"
+    },
+    {
+      "path": "src/civilization/original-regional-inns.mjs",
+      "sha256": "f7b57822a220794729526c4f21553f9bbecaca60f398dee4fd7084f17c1523a9"
+    },
+    {
+      "path": "src/civilization/original-grain-barns.mjs",
+      "sha256": "2223ff7d4a81f6665cbfaadc8a9d044151509b9e99040a0c17425edf8b0f818b"
+    },
+    {
+      "path": "src/civilization/original-snow-hearth-workplaces.mjs",
+      "sha256": "c0b85bbc99b8d0672d156e7ddc1f5a253e15ba5557ec1a371835e38c3d216654"
+    },
+    {
+      "path": "src/civilization/original-village-butchers.mjs",
+      "sha256": "c7c7db62083c5ddddbe918531feaedda45af7f4446157a05373f77c53ed083bd"
+    },
+    {
+      "path": "src/civilization/original-stonefall-bath.mjs",
+      "sha256": "bf039b536ee3f81f4019ce4f94137ec74683d8b057772ae1002c5eb389d3c7e4"
+    },
+    {
+      "path": "src/civilization/original-temperate-bathhouse.mjs",
+      "sha256": "811702a07d0e10574fb319230c42f3bad4eecc15e61c64cd2e76abda98b61ce2"
+    },
+    {
+      "path": "src/civilization/original-frostspire-bath.mjs",
+      "sha256": "f595dc20f7c5d118a71540a051e1ba6b17f88a4182ae71575a3b47dd281f3fa1"
+    },
+    {
+      "path": "src/civilization/original-forest-bathhouses.mjs",
+      "sha256": "4f6a4fcf307100f744ac1fa121ce464b2c7a178c9fef8175b5b4534bb1acf6d0"
+    },
+    {
+      "path": "src/civilization/alpha-building-scope.mjs",
+      "sha256": "b825108eb2dcc1715a010030be256f827c0188514936afffa9a643bd522e278d"
+    },
+    {
+      "path": "src/civilization/original-module-placement-contract.mjs",
+      "sha256": "6f6037792105790e890673417df4be488e03204e82d58e8dff616a75aa78cdaf"
+    },
+    {
+      "path": "src/civilization/original-watchtower-lookout.mjs",
+      "sha256": "e7ef3162c9932ab3b0954fbbaffc8f0b159e9b5829821bcb5005c5ea6a420f30"
+    },
+    {
+      "path": "src/civilization/settlement-foundation-centers.mjs",
+      "sha256": "3232a4fc445e6b1bfb15ffd2daf4ab3be9867c1ab93e797a26a764c43d3e83ca"
+    },
+    {
+      "path": "src/civilization/prestige-hill-brush.mjs",
+      "sha256": "00acfb5ebb4924c48678aa623ede410c0e9c9b86ed13a43f385821c3ff444d1d"
+    },
+    {
+      "path": "src/civilization/village-plot.mjs",
+      "sha256": "d0d421a146a4456daf0e181d994f71842747beb4cd9321eea41546237d3db5c2"
+    },
+    {
+      "path": "src/manual-biomes/enchanted-tree-candidates.mjs",
+      "sha256": "8c8642bd91aa82899492cc74a433d2a153e735039dfed5a92faddbf403c9fc6c"
+    },
+    {
+      "path": "src/world-ascension/wilds-families.mjs",
+      "sha256": "21f5c779c3b2e3b9c62931bcdf6fd6bc7dee38b111e7e7690c7074107f0c1994"
+    },
+    {
+      "path": "src/civilization/ordinary-reviewed-general-store.mjs",
+      "sha256": "0ddabca8ff8e7cb084abbb74faf9193bbe1501ffeea9bcbdb1320f41842f1d15"
+    },
+    {
+      "path": "src/age-of-integration/private-temple-discovery.mjs",
+      "sha256": "ffc84e44f461da184bb2f1e93826ce70635c2cdf8cec2ec24ea2ff3a6c72d2f4"
+    },
+    {
+      "path": "src/civilization/desert-village-workplaces.mjs",
+      "sha256": "5873b6a888cacd75c4ae466750202d8a5adbe04937eb533c3bacb29fc53b96de"
+    },
+    {
+      "path": "src/civilization/market-stall-identity.mjs",
+      "sha256": "d1e09d36275014efbca0c7a0875f1303b3b836a029d5514c6dc46a4f1a5a7e1f"
+    },
+    {
+      "path": "src/civilization/original-shop-wares.mjs",
+      "sha256": "7f67378d4c2c83e490be076276a0dd73a8e3df2068e2783ba85b86a9645404cc"
+    },
+    {
+      "path": "src/civilization/snow-city-hill-preview.mjs",
+      "sha256": "3305e1674c4bc68b33155d0f8d0b0d19fca83a66b07ca524dfe4c34ed37dbb21"
+    },
+    {
+      "path": "src/block-packs/pack-1/webgl2-candidates.mjs",
+      "sha256": "2b9ce8d9fb6728e32ae5e8871e93a195f72c51d1dcf3f634b53a35918ba233bf"
+    },
+    {
+      "path": "src/builder-assets/manual-pack1-compact.mjs",
+      "sha256": "e3d80486094b68a3d3cf547d255aace85b11396f2b7c8147e3e0f6b475974fb9"
+    },
+    {
+      "path": "src/indexed-terrain-geometry.mjs",
+      "sha256": "a2b8dd0f5c66268781d51ba31ae8b66998e9dcdf9c860c55df193ef2c2d5458d"
+    },
+    {
+      "path": "src/builder-assets/scout2-north.mjs",
+      "sha256": "50d4eb3c9e5c9eafdb2c6aee7739ca9354277f18288191fd77d7e85a979abfe1"
+    },
+    {
+      "path": "src/builder-assets/pack3-roof-compaction.mjs",
+      "sha256": "a455e759c490efc91634b63f2578e69340fe073277496e401df3ab4d8b15880e"
+    },
+    {
+      "path": "src/builder-assets/pack3-roof-instancing.mjs",
+      "sha256": "647977d3670fc6219430c43f47fe08a6e24f9f3a6fe9748d8e7a9cd8faaa3f8d"
+    },
+    {
+      "path": "src/builder-assets/pack3-roof-contact.mjs",
+      "sha256": "caea1edc9935700ddcec26cefc4fc1c08b3c419981b73862d98e66513cf24be6"
+    },
+    {
+      "path": "src/block-packs/pack-2/definitions.mjs",
+      "sha256": "2ec83e82b5fff8132230107186e195f4ad708409d01ce479f79c66bbf303f1ef"
+    },
+    {
+      "path": "src/block-packs/pack-2/joinery.mjs",
+      "sha256": "979bd60f67387bd5ea6446239791c33c192d46557f1e194400ec0fc2ffc1761f"
+    },
+    {
+      "path": "src/block-packs/pack-2/infrastructure.mjs",
+      "sha256": "cf8738605e7661fb19c01423ccd3ad2dc7127751dc0a06ef9585430758887226"
+    },
+    {
+      "path": "src/pack5-integration/seated-stock-descriptor.mjs",
+      "sha256": "9318184d0f1808b273c6e9be1aeabcc439214b1fe1b1235c6b9b1f9b98b0bb52"
+    },
+    {
+      "path": "src/pack5-integration/moonwoven-tower.mjs",
+      "sha256": "7e59a82f26da4758d1951be0f02524d4316cdcda51238329b1d3019a2ea85e78"
+    },
+    {
+      "path": "src/pack5-integration/upper-sections.mjs",
+      "sha256": "2a05138babd3769ee2fa1cbea278a9714e057a25fc5f124c6e926b969835449e"
+    },
+    {
+      "path": "src/block-packs/pack-5/fixture.mjs",
+      "sha256": "c9e1f8d386608c5b2021d34b4cc48df88bf59837bbd318d05be8c3abf8ff4319"
+    },
+    {
+      "path": "src/gpu-recovery.mjs",
+      "sha256": "0c5fd60b9c5e437948505efa776c08db00af4f9f4c84f9eac6036d014be22fc0"
+    },
+    {
+      "path": "src/indexed-terrain-style.mjs",
+      "sha256": "ec0e5981717d32ffe586e83bf8e3eeeb92e06ee4daf44d35ef08a80a72f742c1"
+    },
+    {
+      "path": "src/floating-islands/sky-runtime-adapter.mjs",
+      "sha256": "b332536a91181966804279ff8a63f19f230be082c03daa545596e01431f83923"
+    },
+    {
+      "path": "src/civilization/prestige-whole-source-preview.mjs",
+      "sha256": "12fb0ba8f3303c916bc481db4f250b23686c4f2a47b4a1d0e1f79432e9f2a803"
+    },
+    {
+      "path": "src/civilization/reviewed-settlement-upper-allowance.mjs",
+      "sha256": "25af233921503a3aa20f835d7fac84f7d236df72069b627bb98c40baddc568b8"
+    },
+    {
+      "path": "src/floating-islands/sky-source-mesh.mjs",
+      "sha256": "36d75c1b6c23399a383719f394f6bcf0b5641d4d46e9e8f1a5e789a83db00f0d"
+    },
+    {
+      "path": "src/pack5-integration/exact-brick-roof-plan.mjs",
+      "sha256": "942add2f5c13e0ae793efd25ed1976c0996b36bb0df02b549870ce5eaa42c05a"
+    },
+    {
+      "path": "src/civilization/authored-bare-recess.mjs",
+      "sha256": "b4a5a151a9d8ae5b69a531a12e0c0e7c8edff86fef2191059c8232c2c9b75fb8"
+    },
+    {
+      "path": "src/civilization/archive518-bearing-pins.mjs",
+      "sha256": "4d67ed030240e761a271e53f966193bdf1f4fe1ae08cbbbf9731a0dbba3a0da0"
+    },
+    {
+      "path": "src/civilization/switchback-market-awning-support.mjs",
+      "sha256": "6a325ba99cf0548055493656c72d0855688e0d798d9a8add2558e3adb3d2bf47"
+    },
+    {
+      "path": "src/civilization/wall-gate-actuator.mjs",
+      "sha256": "b2397f03b7ae2a1f30d37c8b31b73e6e5aeb37447f7afe71b82c742f99757c85"
+    },
+    {
+      "path": "src/civilization/deep-paired-recess.mjs",
+      "sha256": "9325c60d1c2469096a9e7f9561f0e6506345739d567cd956a6d25f69aa86bae0"
+    },
+    {
+      "path": "src/civilization/highpass-passage.mjs",
+      "sha256": "e2fb0b689715698a2512a801e2f14773dd7f0dc096bbd56360b87ee8525b8dfe"
+    },
+    {
+      "path": "src/civilization/reviewed-hill-footing.mjs",
+      "sha256": "ecab3d767111057aa991ee3f5d9d6d414d62367b8ada4d57b2e685e35bc28c1d"
+    },
+    {
+      "path": "src/civilization/settlement-first-exterior-footing.mjs",
+      "sha256": "0e5abe7f3d931d3353a93ccffba66c123a73d273cc7c6dd3ff0de86a36bf0428"
+    },
+    {
+      "path": "src/civilization/prestige-approach-fill.mjs",
+      "sha256": "eca188e29a0e2318cd4a0d8b60fe0e98574a5e953fe7ad4bf6799b1357eab05d"
+    },
+    {
+      "path": "src/civilization/prestige-paved-route.mjs",
+      "sha256": "102a1e2ab55bb009ab83178b691cebbf84aef9d7efdffbd7a5734c1cfb183c11"
+    },
+    {
+      "path": "src/civilization/prestige-road-detour.mjs",
+      "sha256": "c22d51fe72f4f1b9af4763dc6293e6a57837ffcbca5b47512ebd5324bc38b518"
+    },
+    {
+      "path": "src/civilization/prestige-soft-border.mjs",
+      "sha256": "9079c0dc110c7672107c5c8e1206320ef1b718a0de6ac1ca8b2e2eb7c8644842"
+    },
+    {
+      "path": "src/voxel-trees.mjs",
+      "sha256": "0ed0599692c46256db496dfd4fdb45df9d2096c4ff77f1f21dd60cf213d0a356"
+    },
+    {
+      "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+      "sha256": "e2b9b74bc6459c7c8006a39eaee6fcdfbe16304583716f75cca648f3428094d8"
+    },
+    {
+      "path": "src/civilization/placement-owner.mjs",
+      "sha256": "e7bbb58f636dfedf2bb9d11925ee2c7ad53eca2c1d1c38425a534c7921b77977"
+    },
+    {
+      "path": "src/civilization/village-bridge.mjs",
+      "sha256": "10b9df05b3dce01528ded6768cb3ce56f8b5109c736dddf73ce447f1b9fad354"
+    },
+    {
+      "path": "src/block-packs/pack-3/manifest.mjs",
+      "sha256": "89eb2694b04937cf1df56a5c252474810dd390ae83ba01f1474ebb657afe8892"
+    },
+    {
+      "path": "src/block-packs/pack-3/catalog.mjs",
+      "sha256": "fb55f08fdcb7c4efe328fa42e176f91a49be4ba4f3694781e59a6df6d929661c"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/desert.mjs",
+      "sha256": "4dfdf631bff0e2315363a8d7b46f709fd4dd3041dde22f3c54c1e055404fba3d"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/formations.mjs",
+      "sha256": "a52f1c18ad1a2c02948c68d860050322fb5cdb640401544b85cd890683906528"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/desert-organics.mjs",
+      "sha256": "0bade6500a029695a15977d0dbc91352a6410814e65ed77276ceef63017b87fb"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/snow-foundations.mjs",
+      "sha256": "40e6024bfc1914ab37deca0d7838c09799d306f9e699d90e71791464d5dfb572"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/frozen-ice.mjs",
+      "sha256": "eb0a3ea174c649504b9a82f78a08d7ba27f0650e3db07307f4b359db63e229a0"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/glacial-materials.mjs",
+      "sha256": "e28f359e5b04fb176eafe8c38afca968dce91c1e37f8c8b59864bd8636786463"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/ice-formations.mjs",
+      "sha256": "1b124ca163d1273e3f817649018085d807ad37e238c5793319dbe68dfe97c98c"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/snow-organics.mjs",
+      "sha256": "c24ecbbfaba5c6273d8948a08b4dd265f296a9b36402a849efc7e8a76d27bf53"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/enchanted-ground.mjs",
+      "sha256": "7546aa2288195f4098c74ec11c75e5237610a74ae08c870c28f1983ef134c2e5"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/enchanted-roots.mjs",
+      "sha256": "c231c6e16971437ba1336ce79c5f65d2431de8b9f62b7a83b8e67258a178a0db"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/enchanted-geology.mjs",
+      "sha256": "0bc92054a17efa2c1b45498c708eefdec8c128b9fddb46a13b00b22b60d20742"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/enchanted-flora.mjs",
+      "sha256": "6d0867e984295c285b1111d11ffad870997c60da95c742b638181875f4f70347"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/enchanted-wood.mjs",
+      "sha256": "af299ea9c440845bd27dc888f9cac4b07eea952e7ddd7e25f6af15e2b8bc87e4"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/mountain-foundations.mjs",
+      "sha256": "5a4f5cc82826eb667e7717a03f196dd3d164d8cdc06b087ff8efd71868296571"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/mountain-materials.mjs",
+      "sha256": "067eedd583730a6ca0062f9e954b460aa3e15875d430879427bf97dea97035df"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/mountain-ore-geology.mjs",
+      "sha256": "da0a91e85780bf86b277696c3726937a096a2b9fc89b04f45257eabc04dc1e96"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/mountain-cliff-surfaces.mjs",
+      "sha256": "777fb3897e2d50bf384117405391131aadb6e7cb7ff131d2d81bde969a98aecd"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/mountain-final-geology.mjs",
+      "sha256": "65ab11630d5c86e028c057d70b45cab71d70398c933d82dbae82728e7693d5b1"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/ancient-ruin-foundations.mjs",
+      "sha256": "e3ce6a7301517e681a29f6dc04649f7420e219f41a6dbb20c1ff502ab885e401"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/ancient-ruin-details.mjs",
+      "sha256": "28fa83e5e87eea7f9dd2d375d18df812b9d915c0aa197e8f1dd9012a11e88c03"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/ancient-ruin-fragments.mjs",
+      "sha256": "3c5cb71a5ff306e7459e5da2842c9a73e5a7987e53a8ece18b14f0d63a805093"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/underground-civilization-foundations.mjs",
+      "sha256": "9d4623f9c1e0a0bf43472f0ebd627b085c7d6acb01b281835212ff3fdd60610f"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/underground-civilization-details.mjs",
+      "sha256": "d47a533bf8e1736eae7a7ccfb6a371a919456457f3cb06462670ac00d7845d3d"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/underground-civilization-completion.mjs",
+      "sha256": "3622c6ec3a55bc5d74816a8b4c175d475a6c902d0d122b45e8661bcc4c0c7f80"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/dungeon-components-081-083.mjs",
+      "sha256": "e4bbe25f62ff692043fc5cdd76597d173ce9ad94ceadb4e0e8e516490264b9c9"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/dungeon-components-084-086.mjs",
+      "sha256": "b01584e9c77882610da99eee4099babf5786356c011b7bcbabcd70f2047fe18e"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/dungeon-components-087-090.mjs",
+      "sha256": "5bd0a982344ab2e0758bd580c7cf8fce10e630ea1806d811073b15d8053b2985"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/architecture-091-093.mjs",
+      "sha256": "2f2875d711536fd89a73332c39ae0d854efd1b3094ddd86598c6e6977d406460"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/architecture-094-096.mjs",
+      "sha256": "ed0e599255c62210a4252b7dba360c4e44e1517e35f9de7cea40a4a376c23d67"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/architecture-097-100.mjs",
+      "sha256": "6e9fbda771c7444958e67b6ba925391c4d782ce85e46f138afaf09ea3198a88d"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/stone-101-103.mjs",
+      "sha256": "2f4f64b0b987c5075222836597444e5ce405b4c901dea969e047f29effb3c4be"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/stone-104-106.mjs",
+      "sha256": "44eb2167b33970012b923bdf6466db9e0e8a2402d562afefbdb4fb7d2248b276"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/stone-107-109.mjs",
+      "sha256": "d0339c3b6cfe4786af4d8c99a83f33839e64ae313ffd75ff2aa5899086392c1f"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/stone-110-112.mjs",
+      "sha256": "e668742e005ebc96c021d1f86ee91fd17ef2430fb5b47a41193a4688ebb1e981"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/raw-logs-113-115.mjs",
+      "sha256": "9e2b595d01a791b39b7313432394f4c48b93f28d2327ee2a0e3939238116621f"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/raw-logs-116-118.mjs",
+      "sha256": "3a0975231f36f9e08acd49c2c2d87b8fc7816b3279b406f3c91252c76b9e8ef6"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/raw-logs-119-121.mjs",
+      "sha256": "18afe182e67f78c812c3be7ca7c2ec7c939ed4b43aaa785e6a2a9d8dd4870b13"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/natural-leaves-122-124.mjs",
+      "sha256": "e2a24316d047e112495088a9473b772bd4808511484c2757c22e8f9d76e48f75"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/natural-leaves-125-127.mjs",
+      "sha256": "0376c790ef272a8d1656814d69fb49100996dea281ba7ec40267e880a424de5e"
+    },
+    {
+      "path": "src/auto-block-catalog/biome130/natural-leaves-128-130.mjs",
+      "sha256": "93d3819731919875da5d7ffdffae0d3ee65620c5251de81a37b28e44db60f16c"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-flora-catalog.mjs",
+      "sha256": "a3c5c336a64de4f41148577677538886733a9f0bdda14de2dc6a83a3e7d60514"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-archipelago-flora-catalog.mjs",
+      "sha256": "5ce6dc1d673c3923cb8d1b44d5d52b8bf172744fe5d3c474683eb69d6f9f5625"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-groundcover-catalog.mjs",
+      "sha256": "8503d8c267a635ca3c9f862a5bf5e026eaaffb07b9a9ff2efb139931b5fca2c2"
+    },
+    {
+      "path": "src/manual-biomes/snowy-s10-single-mesh-scratch-pigment.mjs",
+      "sha256": "1ae09a5a9a8eb48279b6fa11df5215a4272e6350d2198f04b5c81ec04d6a93c4"
+    },
+    {
+      "path": "src/voxel-groves.mjs",
+      "sha256": "c77c6beb834f65a815e395e51c5f3546d38a953e704ff93245a83d0e2bdd8d9f"
+    },
+    {
+      "path": "src/voxel-pilgrim-court.mjs",
+      "sha256": "407227ee3cd5521bff2f904e9a81ce2bda24da946c33d30b6e855023c293758f"
+    },
+    {
+      "path": "src/branched-cave-world.mjs",
+      "sha256": "9d06857ee23e9f15e723a702ffbf94b8c90184918d12bba41fb4203c7d4d8ca1"
+    },
+    {
+      "path": "src/south-gallery-cave.mjs",
+      "sha256": "436e35bc755e6ece1e8c164a92090610cd5cb51d95266a0e12dd3936c17cf618"
+    },
+    {
+      "path": "src/pilgrim-court-sites.mjs",
+      "sha256": "f1e751d062d77f9c523d2178692f9200e4d1a6ed2739644318d65ae91396d732"
+    },
+    {
+      "path": "src/stone-rotunda.mjs",
+      "sha256": "21935e136819774956d828dda368d07ac688a8f1a2c2e71eb5c7f48ff7c181f7"
+    },
+    {
+      "path": "src/voxel-forest-twinwood.mjs",
+      "sha256": "25224809bb4af8e17c6a9ddc019d9dada3dc2dd054659251fdb9d28e0b15811b"
+    },
+    {
+      "path": "src/west-gallery-world.mjs",
+      "sha256": "0ce4dc8963a4c9b6d25de47c84d425dff538438e76881591bb22aa067d341507"
+    },
+    {
+      "path": "src/voxel-canopy-gate.mjs",
+      "sha256": "e14ad291b4e650986233334d4595fdd41dbeea8c4f43c9900d2f55594fb1a89b"
+    },
+    {
+      "path": "src/fallen-giant.mjs",
+      "sha256": "dd86dda470d13cf113f19fe72b73c62e7f4541065da1b77f492c27f1976b214f"
+    },
+    {
+      "path": "src/rotunda-approach-stones.mjs",
+      "sha256": "3960bafca5cbbdc5bd7e5ed4349fef436226d7f376c06e850357f451d69be607"
+    },
+    {
+      "path": "src/world-ascension/depth-residency.mjs",
+      "sha256": "2bed2b46470d2fee5f36d49e314e19b6b5653834b47215650e57356399958fef"
+    },
+    {
+      "path": "src/near-natural-ground-demand.mjs",
+      "sha256": "e99159061d52325583b8e4ca21cc9f00501c67a69d552819f909d7716a0b5996"
+    },
+    {
+      "path": "src/prestige-transparent-owner-witness.mjs",
+      "sha256": "baba8981703fec9376acc1f686a35e6580ed91d749d6b9106eab0217cc3d1854"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-encounter-profiles.mjs",
+      "sha256": "72b568395329931f1715113b68fbd04d130038a6e4274be9706264415a88b918"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-extra-dungeons.mjs",
+      "sha256": "ef7bb8f3718973e421a7567300906522b9ef0193ba9f9d5b96ab9adad11cdfcb"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-late-dungeons.mjs",
+      "sha256": "71762544f3b037b211de452f22e9fa33ee13ba7fc6560b195286e7baf1b65936"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-extra-caverns.mjs",
+      "sha256": "a0d64c87285ddcbb64a9f2e5bf65196530b8bbf9ccb7251e9ab8c0911a08c5d9"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-stepped-caverns.mjs",
+      "sha256": "a628bf333259016b96caf4c6b3aa88953a4343e21e1f3d7ef229e167f52fc4ed"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-extra-landforms.mjs",
+      "sha256": "1a5c2a738fe9b915c8371b4d8ee8cb08a95d1458483ffe3575e353f9496cefeb"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-erosion-landforms.mjs",
+      "sha256": "7710e358862075e213f51d29ed8a274635af18bc4a89accb5fbf587faa2543ee"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-final-landforms.mjs",
+      "sha256": "12a25f3accc4ed19bf323818048662d44cfc377354031bf92a4c29f44c95de36"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-extra-structures.mjs",
+      "sha256": "9e52a76ed49d309ae0e2d166ea76d4d73259db934034fef973127fb6af73d5e3"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-expanded-structures.mjs",
+      "sha256": "3b3acd18072128f0b952899c2f42da3d1b324c72d5718ec5a7984b5382211680"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-upper-structures.mjs",
+      "sha256": "2d0eeff2f992c1a5190a7cd5135d3e7ac6fb57d8f3d0b2e320759400cfb41ac7"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-final-structures.mjs",
+      "sha256": "0c952d39de05372576fa48d3b2c383ca6e9b38027de216b746ef4f6f4cb538ef"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-formations.mjs",
+      "sha256": "f7b4e9c32a21aa35c269b6eb49e7d3c0f0e0030549e8602efe846f9547a9c30a"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-major-landmarks.mjs",
+      "sha256": "64a5e2fb5d4c3fad097788f3c65ec291689f2110dec4636b19341b54e910ac09"
+    },
+    {
+      "path": "src/navigation00/navigation-observed-landmarks.mjs",
+      "sha256": "5f9d74a23081b74449da80a5ade84e52d617b97732e01332bb0a84549f640853"
+    },
+    {
+      "path": "src/civilization/prestige-hill-route.mjs",
+      "sha256": "37471b2182dec5715a5dcf755b1d577986f1fa6a4d308ae9c1e6fdff72b8d715"
+    },
+    {
+      "path": "src/civilization/cragfork-sill-pins.mjs",
+      "sha256": "3f241daa23ae9031a47ac7902e18a7808f88badc00b62ddbd3d1109ccda042d6"
+    },
+    {
+      "path": "src/manual-biomes/enchanted-tree-footings.mjs",
+      "sha256": "7a6254410f4faf20b83b5d637fcc44d13dd0516406a49c21061814738c7c6356"
+    },
+    {
+      "path": "src/manual-biomes/enchanted-tree-overlap.mjs",
+      "sha256": "152469cb0ca0ea1690c2aec6cf01afbbabbdd72d76d4a4294a3df4e723241663"
+    },
+    {
+      "path": "src/manual-biomes/enchanted-tree-walking-clearance.mjs",
+      "sha256": "a6c457ca5f45bc71c24ad1fc03317fb23c20da0132d19e2b7d490a46de109d1d"
+    },
+    {
+      "path": "src/manual-biomes/enchanted-tree-source-cache.mjs",
+      "sha256": "75a259c671a699b2092baeedbc0cb0615a2935b68d8b277147b62706d8728bb7"
+    },
+    {
+      "path": "src/manual-biomes/snowy-s12-natural-conifer-prototypes.mjs",
+      "sha256": "ad7e02719a0e0f7444f30b4581da519db7cbda179629b36bd0a1e67ccf9202b4"
+    },
+    {
+      "path": "src/world-ascension/desert-ground.mjs",
+      "sha256": "c291fab52e8cea51211c695e6712648a1ef6dadaf72e1911bf7c770e5b4b34cd"
+    },
+    {
+      "path": "src/world-ascension/frostbound-ground.mjs",
+      "sha256": "c0cb32e99d572fbfa2d581ec06890c6a697b032b9ba94764ae955caa71f2d15a"
+    },
+    {
+      "path": "src/aetherwilds/gateway.mjs",
+      "sha256": "097f550ff2092d3dd8c0a6f00e562e809b9565f39b2795f03634740a60d6ea21"
+    },
+    {
+      "path": "src/living-underworld/worldwide-network.mjs",
+      "sha256": "e17b5cee16b46d103c47d071b878c6b70d22fef960a05ea6b3e41c7e89c62cb3"
+    },
+    {
+      "path": "src/world-ascension/aetherwilds-gateway-materials.mjs",
+      "sha256": "96456116abce435fcb7e4c70f2f503fe457005b067e1bc4cf4161c089daf2473"
+    },
+    {
+      "path": "src/forgotten-depths/foundation.mjs",
+      "sha256": "078c2711b2cfa6e2da32686481033314418e75a068ce23c8a6ed5da799278721"
+    },
+    {
+      "path": "src/living-underworld/entrance-chamber.mjs",
+      "sha256": "946a1095f26525164de1e83214da41a3ec871a1e9a6b052889b28b78319d81d5"
+    },
+    {
+      "path": "src/living-underworld/entrance-mesh-costs.mjs",
+      "sha256": "22394d4cd7d59c3de5d3aeec5d4ac0fbfd8d2a97554bb7f115fd4bafd38417c2"
+    },
+    {
+      "path": "src/living-underworld/generated-middle-stair.mjs",
+      "sha256": "59c4f009a0c1ac7b3c829e5a4907b0c551e9179f706229c2c76765f084425b88"
+    },
+    {
+      "path": "src/living-underworld/generated-deep-stair.mjs",
+      "sha256": "ad92f47c6742709b8a4f851349afa9bed7c2c25e3d6f2b80b2b2469c39e3511b"
+    },
+    {
+      "path": "src/living-underworld/generated-lowest-gallery.mjs",
+      "sha256": "8c4ce0f80460794f0a121989b9e35d7e5bc72a70a22d8feb0dbdec97e2ea2d3b"
+    },
+    {
+      "path": "src/living-underworld/middle-stair-staging.mjs",
+      "sha256": "be89a2ed7eca30f43821b65ac55367a3a2b875430135709168f1fecad90ca668"
+    },
+    {
+      "path": "src/living-underworld/ordinary-surface-entrance.mjs",
+      "sha256": "00d15293f2ee6c5b1ecb3cb53260f887e3af17c15e80465f65b83fad69989a37"
+    },
+    {
+      "path": "src/frostbound/s5-frozen-pond.mjs",
+      "sha256": "c6be011cbcbf618c9051c7155be9f95469547542d69b70287d723800d0b92ee7"
+    },
+    {
+      "path": "src/frostbound/mirrorfrost-weight.mjs",
+      "sha256": "a043c37bec486d1e4ff9de302c480bb2a8355d121c128dfe687c94998f85de67"
+    },
+    {
+      "path": "src/manual-biomes/shattered-peaks-subregions.mjs",
+      "sha256": "39494d7167f1e55f6ca55b8e3aaf826189ba74eecec63c0078b5a8001d02ac87"
+    },
+    {
+      "path": "src/world-ascension/glass-cathedral.mjs",
+      "sha256": "56519a625c07fb11cf7be2fd3c04068c96e6b8a80c62bffd3d785d84c4434141"
+    },
+    {
+      "path": "src/world-ascension/echoing-hall.mjs",
+      "sha256": "622cec5435219a7f7ffb32a6a334de6712bba40fcf98f8e7af1e8748e3f0033f"
+    },
+    {
+      "path": "src/world-ascension/obsidian-crown.mjs",
+      "sha256": "f8a0108089e9f3e065611a265a9623a980ebafe451e5b4c99c040bcc9c01a098"
+    },
+    {
+      "path": "src/world-ascension/crystal-sanctuary.mjs",
+      "sha256": "f57cbb3bb72992d4b7afe864164e250cab1a972bf006cbf664f45c3b4912ddd0"
+    },
+    {
+      "path": "src/world-ascension/vault-of-stone.mjs",
+      "sha256": "9041257f09838001fbde10c33f640fb9fc3e8290f155bee9672419f94d5d8db1"
+    },
+    {
+      "path": "src/world-ascension/dragonspine-ridge.mjs",
+      "sha256": "473e2951d5a7e675c1a53e7eec9ed0fe747913741a81b86e630896510c4de42b"
+    },
+    {
+      "path": "src/world-ascension/sleeping-colossus.mjs",
+      "sha256": "08d15221d5470cdcbce69c525f091949b285e044ea14f3435a2b6afcf194dac8"
+    },
+    {
+      "path": "src/world-ascension/worldscar.mjs",
+      "sha256": "599cdf6a3ff8305af378abd4463259d5d7ea93b4f9c7b991f0340f9e7a4f8c3b"
+    },
+    {
+      "path": "src/world-ascension/starwatch-observatory.mjs",
+      "sha256": "b382312017ba14eb4d2cc9338d8aa9e49fded228d608cadb299d8e7bce0c656f"
+    },
+    {
+      "path": "src/world-ascension/lost-valley.mjs",
+      "sha256": "e99844be911d7e4db3e786585e374319337b2b5b4982a5149070a24c7079438f"
+    },
+    {
+      "path": "src/world-ascension/marble-labyrinth.mjs",
+      "sha256": "f38787bd2c89cd4c010a61c528b4ad666c1bf6a3a03c893f82a4b071ceaab982"
+    },
+    {
+      "path": "src/manual-biomes/shattered-peaks-sp1.mjs",
+      "sha256": "b26b8027434249993009bc02a6797845f221952604c679d26e9b0031e8cf6959"
+    },
+    {
+      "path": "src/manual-biomes/shattered-peaks-strata.mjs",
+      "sha256": "3cdb7dd2986b786825f360230f2aaf208a3fefe05ffe56014a3f37be9711294a"
+    },
+    {
+      "path": "src/world-ascension/lost-temple.mjs",
+      "sha256": "0ec54c7ff66fb8ecf6a2b71a83f950e23eedb711629ae6da5be73b785b9c45d9"
+    },
+    {
+      "path": "src/world-ascension/three-moon-observatory.mjs",
+      "sha256": "57b267746c5215e3467d8ac903c720b080278e29c41f5152563ad8546b459816"
+    },
+    {
+      "path": "src/world-ascension/hollow-sun.mjs",
+      "sha256": "7c419f0b41ea3056a91204b57ce11543c9b8c8e5770d933cc56150d3ec6d332f"
+    },
+    {
+      "path": "src/world-ascension/desert-celestial-forms.mjs",
+      "sha256": "a5047491adada65ade69cb84e0abd31f69b7a0afa96a86d90002fcad37ca37d5"
+    },
+    {
+      "path": "src/world-ascension/twin-maw-sentinel.mjs",
+      "sha256": "7e544f12aa0f102dbc90a8c918b7f3f58b392389d318d31ae639ad134a18cdd2"
+    },
+    {
+      "path": "src/world-ascension/desert-worldwyrm.mjs",
+      "sha256": "ebc9e900ccac378370eccafe83044793a928786eeb6386fe70b8a676e24c8604"
+    },
+    {
+      "path": "src/world-ascension/fallen-stone-giant.mjs",
+      "sha256": "c37e3e7aedad960f1e6746f29754c09e5e6b25d56ca7888db1d48452981e0629"
+    },
+    {
+      "path": "src/world-ascension/wilds-landmark-walk.mjs",
+      "sha256": "8d2f5b07e557231579260cfe25beb08989904730cc2f983202ad50b25f0755f4"
+    },
+    {
+      "path": "src/world-ascension/wilds-monuments.mjs",
+      "sha256": "e0e2173d51ed5fc821e1079508b819f7c7494792278cd3e53221321d0ca322b3"
+    },
+    {
+      "path": "src/world-ascension/wilds-monument-tiles.mjs",
+      "sha256": "622d68f1ae7fae2e396882db538f7551aea3eba58b1f7b64e4a6ff869d0b6287"
+    },
+    {
+      "path": "src/frostbound/forest-trees.mjs",
+      "sha256": "806410910083f7041a0cbdaf122fe217e0ff8dc9703ad151a3dd075a446b52aa"
+    },
+    {
+      "path": "src/frostbound/landmark-formations.mjs",
+      "sha256": "78910f80d96f63e38c479890768a7b49198a608cd33f9395db8f34bdd96044f5"
+    },
+    {
+      "path": "src/frostbound/sleeping-titan.mjs",
+      "sha256": "1f4e79811bbccdb4e677015490e2aa3eaa7a97ec7f2b4135f130afc036a96649"
+    },
+    {
+      "path": "src/frostbound/frostfire-shrine.mjs",
+      "sha256": "d2da3b0d21dff7200268b7f665a90a975773b0c0d13a1dc7959314eaf5f37031"
+    },
+    {
+      "path": "src/frostbound/broken-crown.mjs",
+      "sha256": "dfad96b2792328c238a456475c987adcd730bd180336e4494879b4e6416bdfbb"
+    },
+    {
+      "path": "src/frostbound/everfrozen-falls.mjs",
+      "sha256": "9a0b8e56363fc9dc2e595251dcbbc50d11f1bea08e483a89d59f549311d36747"
+    },
+    {
+      "path": "src/frostbound/frostbound-gateway.mjs",
+      "sha256": "547250cf18e0997936ae9fe6c0aa378f3290f1acded840f32be681cb0a0469cc"
+    },
+    {
+      "path": "src/frostbound/mammoth-graveyard.mjs",
+      "sha256": "bd1f0b5485ffd34a52b188f14f023e98bfd992afb15ae2404158ee084073b672"
+    },
+    {
+      "path": "src/frostbound/giants-stairway.mjs",
+      "sha256": "3919dfa556a4fa8d3c485601398826e2539f300699170153c2905feeaf756318"
+    },
+    {
+      "path": "src/frostbound/crystal-labyrinth.mjs",
+      "sha256": "847909f42a7d5159670edb9180d8878950c702dd80e1f5729edab5b455c96d7d"
+    },
+    {
+      "path": "src/frostbound/shattered-spire.mjs",
+      "sha256": "817a5da14b8cc763bf2ad803d079c8abbaf12f3bd733ab598b9b06ca8f26d262"
+    },
+    {
+      "path": "src/frostbound/frozen-leviathan.mjs",
+      "sha256": "77a6c04d754a35cd400e43fe27bb3bca70926e324ce37df98ba09cf955de09d9"
+    },
+    {
+      "path": "src/frostbound/winter-kings-tomb.mjs",
+      "sha256": "9de77bfc56990b2c6776618fe286818ae06e160a9983bfa4ff3538a43546e9a3"
+    },
+    {
+      "path": "src/frostbound/icebound-fortress.mjs",
+      "sha256": "bf4919f29547e057c169e3851949968f6562f648e6a390a87ba38108440df5bf"
+    },
+    {
+      "path": "src/frostbound/cathedral-of-eternal-winter.mjs",
+      "sha256": "ea8ed1c9b82986ba7ba086891ffccbf4c187126f8693164850e6092aa8c4878e"
+    },
+    {
+      "path": "src/frostbound/sunken-temple.mjs",
+      "sha256": "28a07a47fb3045d8e42ad886a1f681812ad9dbc8b59d55ba98969eee2c13d435"
+    },
+    {
+      "path": "src/frostbound/frostfather-grove.mjs",
+      "sha256": "31d1d561aaafd6e1dcbe8557f7b222868a87fc79824b52e94b3427b8725232e4"
+    },
+    {
+      "path": "src/frostbound/hollow-glacier.mjs",
+      "sha256": "e2178aa1cb4f205c7ce15626af0c0543afe35d312eb2ff406563a5f34a0cbe04"
+    },
+    {
+      "path": "src/manual-biomes/mountain-v8-physical-column.mjs",
+      "sha256": "7aa8ebef46c07af26b28fe1711992756c78473e66071094688c01f15f84ab9e3"
+    },
+    {
+      "path": "src/manual-biomes/mountain-v8-candidate.mjs",
+      "sha256": "192524ac25e87a1abe4008c8164e30eba02d5a780c8801e668fdc75d0b750d05"
+    },
+    {
+      "path": "src/world-height-natural-contract.mjs",
+      "sha256": "a14ee74feae4f62e35afa629ecd64c16638e1772db961b6f67635b729912121f"
+    },
+    {
+      "path": "src/veilreach/generation.mjs",
+      "sha256": "077ea75384bc56ee25bba3557681cec81ceb07beb86aeeb9b61a11d9c6daba10"
+    },
+    {
+      "path": "src/veilreach-expansion/windcut-gate.mjs",
+      "sha256": "ac8f5199381907c80f82edbe50f9b3020ccf4adc60cf0b822bb8b5a798ed9c48"
+    },
+    {
+      "path": "src/veilreach-expansion/gleamstep-ravine.mjs",
+      "sha256": "d2522d65a1109687c910c9d6beccc0cb882540f19834300ff287af5d42c188f8"
+    },
+    {
+      "path": "src/veilreach-expansion/windcut-lift.mjs",
+      "sha256": "25ff335e4efd625e123a5cd4aaae4fffc0a5ebe5298a3bbb48de888e53b657e9"
+    },
+    {
+      "path": "src/veilreach-expansion/gleamstep-lens.mjs",
+      "sha256": "a4d1506d07f6902ac099f5ee9c88436bc02d1d733dff8f3ec99b1b6bbcb5ef74"
+    },
+    {
+      "path": "src/veilreach-expansion/needlewatch-relay.mjs",
+      "sha256": "c4ee18ea1fa61634579733a9cee62748224ec2da9fcb2b3809970977cd3beaf0"
+    },
+    {
+      "path": "src/veilreach-expansion/needlewalk-vault.mjs",
+      "sha256": "c4fb85d0cc2cf41e0b3e3172600a3e6290122b0cca33a942491d4a0c7884369a"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-sculpted-columns.mjs",
+      "sha256": "8357c0bb00b407bf8ddd352dcc187c5ba93a48c50c6296fb2385059e4529d853"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-events.mjs",
+      "sha256": "04d400cb4bd787e208f07408a3feab516e453b8e0f51b88b45db67e47faa970f"
+    },
+    {
+      "path": "src/forgotten-depths/traps.mjs",
+      "sha256": "87f2defc389e9870ef5c6f8ddff69516fe68f2b23c905e459411a27e62433ca0"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-ecosystems.mjs",
+      "sha256": "781f20f22f0bc62d188df0494c463350d7775874e7437159fb2e7390d2b431c4"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-groundcover.mjs",
+      "sha256": "c4d4a9fcd56b3167d40c26a9f1af5503a2694b3404e905eb5fb8905c2aa859b8"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-archipelago-flora.mjs",
+      "sha256": "dd565333c98453f46321aac3a704de6627b076d8ca3d75728854d6d681d1abe2"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-flora.mjs",
+      "sha256": "b596e92d5475900662e5ef4d67a1abc01076ebae4e04dc7a5b3d1a3a4c9c3723"
+    },
+    {
+      "path": "src/manual-caves/cave-voxel-world.mjs",
+      "sha256": "47f136e70ed350a475a90aaac044e4edd9e24243fd4a1307e5b27b794694d937"
+    },
+    {
+      "path": "src/manual-caves/entrance-preflight.mjs",
+      "sha256": "5ea6477f688b968b63d038481d277dcb697baed8b7a4be86aff9ba8e6fd486aa"
+    },
+    {
+      "path": "src/manual-caves/surface-transition.mjs",
+      "sha256": "6abe5c370ff4525c3dc3083e03a218a27fc78dba3d85fced45abaf4ecb652d6e"
+    },
+    {
+      "path": "src/forgotten-depths/graph.mjs",
+      "sha256": "8d62db5cd245c3ead1b1b91de13fcef1787bb041f80a993d0eea287516dbb9a4"
+    },
+    {
+      "path": "src/forgotten-depths/geometry.mjs",
+      "sha256": "a632577900ade05b8fe85db57dc75bf8d84263442ad5c1314b7e8be5d01086e7"
+    },
+    {
+      "path": "src/forgotten-depths/interior.mjs",
+      "sha256": "2a0db79c5bb270b2fb9452dedd8eb98bb56f9f10643f66ea28d7316e662a8981"
+    },
+    {
+      "path": "src/block-packs/pack-1/garden-components.mjs",
+      "sha256": "166e9d0abd6cacd50f8e28458c45fe681bfa0bfd5a25482e9675580cb69e43ca"
+    },
+    {
+      "path": "src/block-packs/pack-1/physical-foliage.mjs",
+      "sha256": "8fab67e8e81c6161ab1ab3142119a4ede2c4b40c4c7ae10a93c40817a1831e67"
+    },
+    {
+      "path": "src/block-packs/pack-1/floral-forms.mjs",
+      "sha256": "4c13c50f0ff0e72e2e4ef0b98371c79c250b7ee925bacca0a4dbe2493a8b8d20"
+    },
+    {
+      "path": "src/block-packs/pack-4/windows.mjs",
+      "sha256": "da6325a47a87410795e846598fc8c281d811dc818252dc907f7f5b7a80d7365c"
+    },
+    {
+      "path": "src/block-packs/pack-4/lighting.mjs",
+      "sha256": "d849d6d28a56fca866b361a871088da5a5eb8ab1f5127e19d1cc45f1baf7f34e"
+    },
+    {
+      "path": "src/block-packs/pack-4/furnishings.mjs",
+      "sha256": "879e31f7f79187ac867540f3ca944d5c0e83742c0f9ffe1184e78fcaed80e89e"
+    },
+    {
+      "path": "src/block-packs/pack-4/fixture.mjs",
+      "sha256": "e982f9b6fdaa543f6c9dcff84155b70a2772c4a88c87ac52d0c700288da283d4"
+    },
+    {
+      "path": "src/block-packs/pack-5/architectural-surfaces.mjs",
+      "sha256": "fe586be44371fc29c524564c50a885b7ef86e41a813a208b710b7ba1dc802610"
+    },
+    {
+      "path": "src/block-packs/pack-5/residential-furnishings.mjs",
+      "sha256": "f0e50689509f620112aac96ef0f28a6be6925cf9fd36739664232872f8b9951b"
+    },
+    {
+      "path": "src/block-packs/pack-5/shop-workshop.mjs",
+      "sha256": "313f1155cceb6982a1fdbd0da311efab42cae7df72686068a9e33bfbcce4f95e"
+    },
+    {
+      "path": "src/block-packs/pack-5/workshop-fixtures.mjs",
+      "sha256": "7dec57845ce96c680c48a711e3060a554ce9301339d95a1bd240b428d49b35e4"
+    },
+    {
+      "path": "src/block-packs/pack-5/fortified-specialties.mjs",
+      "sha256": "400fe024ccb8f1a0a873fff58e0f2216d4d6f09ed7694886d4326888da108204"
+    },
+    {
+      "path": "src/civilization/scout1-academy-details/r4-arcane-academy-snow-small-03-1909a6b8ad6c.mjs",
+      "sha256": "fa7839d76e4a9d79edac024d6d92f06187a0178cfb26ce1359ea35224eb47a05"
+    },
+    {
+      "path": "src/civilization/scout1-academy-details/r4-arcane-academy-snow-medium-02-a67a4bfe817b.mjs",
+      "sha256": "b969850edbd766eb4f6b01c7f69fb2944898d7b683bf170b721f2010b8f5a96f"
+    },
+    {
+      "path": "src/civilization/scout1-academy-details/r4-arcane-academy-enchanted-forest-medium-01-83eb8ae46960.mjs",
+      "sha256": "97b725061bbe5c7eeb52ed34604bd17ca785a5f88cd34110894e1f36453d7858"
+    },
+    {
+      "path": "src/civilization/scout1-academy-details/r4-arcane-academy-mountain-medium-01-59d5858b7378.mjs",
+      "sha256": "36495cb03203a9456c6286e5779e5efb420064a5940cf04c562493cbbed29561"
+    },
+    {
+      "path": "src/civilization/scout1-academy-details/r4-arcane-academy-temperate-medium-03-623864667ebc.mjs",
+      "sha256": "3added8b998313332109c4d7b7eb68239f110214b0f4eda44afe7721c7a1d7c5"
+    },
+    {
+      "path": "src/civilization/scout1-academy-details/r4-arcane-academy-desert-medium-02-45f7ff19bcb8.mjs",
+      "sha256": "61607bff3d53eb648821c5cf665bf0e900a6af6f002163fee575f2e6da39c2ec"
+    },
+    {
+      "path": "src/civilization/scout1-academy-details/r4-arcane-academy-desert-medium-01-479fe2263b2c.mjs",
+      "sha256": "d81f2cf7f182f9cb35753a8b66387a7e68b170a84cf90c425a418804731d309a"
+    },
+    {
+      "path": "src/civilization/scout1-academy-details/r4-arcane-academy-mountain-small-02-58e59b20dfd7.mjs",
+      "sha256": "aa27e79f058a9e654f913e08b85cd21a4aec300f5cd61c973a59f404b0958580"
+    },
+    {
+      "path": "src/civilization/scout1-academy-details/r4-arcane-academy-temperate-medium-01-c9e3cd35b04e.mjs",
+      "sha256": "f42cc977bb553ba7e83d1f3c070ffaf1a443b0ef90acec3c4df1c3c20e9ecd71"
+    },
+    {
+      "path": "src/civilization/scout1-academy-details/r4-arcane-academy-snow-medium-01-191e7d1d78f4.mjs",
+      "sha256": "b56bb2b32586e23014ff6de60859f4772208c047bf071c8498215c527e886800"
+    },
+    {
+      "path": "src/civilization/scout1-academy-details/r4-arcane-academy-enchanted-forest-small-02-695c1b94caac.mjs",
+      "sha256": "ab939ccf4009d7c206e775c066598a74823ad5f00505d5eb4e7f9d4ced9e142f"
+    },
+    {
+      "path": "src/civilization/scout1-academy-details/r4-arcane-academy-mountain-medium-02-fb78a7fbf36f.mjs",
+      "sha256": "76f822754cd2dd5f6d5e1a1b7721b2b9da6e17af2d696a0984ae45975fd80ace"
+    },
+    {
+      "path": "src/civilization/scout2-hall-detail.mjs",
+      "sha256": "315827f99bb00e89c89699502165fad397f004e06127ec95c5c537010be593f4"
+    },
+    {
+      "path": "src/civilization/scout2-snow-detail.mjs",
+      "sha256": "c4eba2e0a2e3cf511c1c5f27324e925514e9e3812be77a1b83563035cfc3d07d"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/14-4a8d4a73266e.mjs",
+      "sha256": "d244cd77ec990dff904881789ec5a2a6a214d9d742c5a346a60aa487431198b3"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/15-976abe3b4005.mjs",
+      "sha256": "fefc7183c4ab95cbc0794889aad6a8ee9df64e296c93a37cae6f49100b7bea27"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/19-a0c7c2fcaf7a.mjs",
+      "sha256": "9984d791035bb3e51939dfdc6797f225a46abba3e27394f99767d90b08fe2d02"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/20-9c7a83c2486e.mjs",
+      "sha256": "2c9cd89a15d94822a892bbfbaf03db1f1be9489ec0c10bf56d04fbaf437ebc26"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/21-9f1d11e64220.mjs",
+      "sha256": "2307eae720591cb07fc8a9642f8e2bc3b6be5597b3f82a6d3f58c2c822ab2878"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/23-6063bdb98aa2.mjs",
+      "sha256": "0906d6a68c665285b8c47b471e290c04f269fe61ade88e26d314043fbdad6b13"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/25-1dbfa0273006.mjs",
+      "sha256": "c2041dbb4d06d91a872df69e03a54f3d639c03c764ee6622d3f96ce880548875"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/29-93acc57ac7ce.mjs",
+      "sha256": "4f169cd2d73eb32d087662a015bd220be2781266707ffccf8d04bb245d94ed29"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/30-9388681002f3.mjs",
+      "sha256": "c30e1b6a240cdc641d5ddc157f65fef960345258e0a89feb867e4eaf369cc8cb"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/31-4dc868c41b37.mjs",
+      "sha256": "3590f7638e73003110ca601f46913eb6e872f58f72fc7273bbb099d4473c84cf"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/33-6acdff961395.mjs",
+      "sha256": "a8e19cce4afa687d8e300fa025120069ff153f56a49b38cd671382483c836819"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/37-e73f7446881d.mjs",
+      "sha256": "ede75a68116f3bd59c012510dcbc72929cb5eeb8f272510e8c4f91dbcd6e5b2b"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/44-8c7559e96644.mjs",
+      "sha256": "730fecc3f5456371f8881d97a29681fd871857d353b97df17cd8c38b021f154f"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/55-7e8bd4088af4.mjs",
+      "sha256": "e51e61d102edb2f74181b5c2bc28f439a7bd428db3c4738fa0a45ae776abbbf8"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/62-d2f3554c51e3.mjs",
+      "sha256": "1bb364c43e0c8f04f719874866ccfb2bc3eafa151cb6f40faf2ce86858288d4e"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/111-08ccb58791ed.mjs",
+      "sha256": "875564a93461a69eefef5856a483b60d121dadd3625e3843d1b41bb1bd79ef4d"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/118-f5ab8b7d9a44.mjs",
+      "sha256": "956966b09751e5457cacb6bbfe7324d68331491c7860116d569822774bc4005e"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/121-6a6bb139a0f9.mjs",
+      "sha256": "650449f6e9853a16f98ec4950b93a5c9d183f93836f5f9f7814c5ddbb3c3b97d"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/130-778393cda525.mjs",
+      "sha256": "d57857fbe589a1726fd439e5ddb6d49d8f1d35db5e9498776840f8b4060b8544"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/139-48292a3ea355.mjs",
+      "sha256": "486efe4c6558b2bd995a90a7d8beeb369a3f8f0ce5a0bb4425a08c9fd7cf7a34"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/141-a48997e3821d.mjs",
+      "sha256": "61dfd204590ecb8824c561a75604b1f4bc040386e2ef1a062d15631c5069f04c"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/143-8a0de03f87f7.mjs",
+      "sha256": "7b930a2f8970a30a7815af3020e4760192115e553048a7c9693b24db74e22dd9"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/145-c5319aebb5a3.mjs",
+      "sha256": "57599b46d6666c1365346037a4d1fcf105f33528422bc3979da51a3071d8fbfa"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/147-2c908a8d0a7d.mjs",
+      "sha256": "531e8b9386216dd08390985861ebeb80985ab7c4db59b044eeb1f7ba03fcdc99"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/11-265a0407bda3.mjs",
+      "sha256": "554967e252b2f66236aa7b2565ef8866d354246bf17a87fe4bedc35be1d97b90"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/63-5efb21eb80d0.mjs",
+      "sha256": "1ad5beedc3eaf7191a9ef2f723546899aed6d8d437445d918a9946990f88babd"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/64-46b48655f9e1.mjs",
+      "sha256": "2ed42eab832ad15a8c727bb8886d37d0dab1d49a0566b18f0c060cec62e52a04"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/66-aa77ab7376d1.mjs",
+      "sha256": "39e66dd6482da182147bb32da6f79aa33aee7d25313b2ce805da292bdb5fea73"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/67-f72c5142a12e.mjs",
+      "sha256": "4a8c6b13735cea35dde968c3fbea4d32323a5a4bc470b09039e4c84debc31191"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/69-d702fe766259.mjs",
+      "sha256": "8d5bff6f4664f448d50418b73c0fb2c10c08efb5bc3745713a07e32fc06b1181"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/122-1f7304b5df59.mjs",
+      "sha256": "4f7386d19cb3697149e233666d6f164a167c66828a940a48b90fad2bbaf5c05a"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/144-ea8eb1182e84.mjs",
+      "sha256": "1667559bba787eaa3107e3eb3547030bb0c3b845f3227f79057eb7630daaecd5"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/146-bb01b1c6b6fc.mjs",
+      "sha256": "5f1f29aabc3cb93414e049d5a0648b4ae09ff8609ff2ef2bfbf43d2b5d9014fa"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/152-09e9c8cdc396.mjs",
+      "sha256": "31dc89fed851239eb29aa3e028f6a75a74c40c23a3db365498b33276f41f4a24"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/61-6c4f573da6bf.mjs",
+      "sha256": "fd31969ce5edaff09619cbe8024b69391e8e7079ea0d1120f073ac3b696b38e6"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/59-f854ad73879d.mjs",
+      "sha256": "db8c8f60eef90676231b98238c1d96fd0f160ebfcf8cdab1bfc1c632b9a84e0b"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/39-47883d8589c5.mjs",
+      "sha256": "a5743daf0d667b659e6458825e4034393e1f5f06c8e463eabad961e3b2382e4d"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/52-614e2eb4e9fe.mjs",
+      "sha256": "5b31b3fc88bab742aa7e610b5c68dab0db083d24dbe91dc24cb18e2852dcdd45"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/45-719fe6695091.mjs",
+      "sha256": "c9c60b519326772ad1b607adff33fdad233270efcc3dd8d359b5b0fa90a97769"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/1-de77d70a9083.mjs",
+      "sha256": "f3a0ec5f2a9e022d1bf8cecc385c85119c2bf48742bc6b18b2acfb6d1ab56b4f"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/148-d7bb4c2be143.mjs",
+      "sha256": "cceaa8136d6f8bffb8b87bd5baccb59bcb91e85f777efdfbeae11d3d60adf335"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/47-66dc3ccacbed.mjs",
+      "sha256": "d34026ace9352326c85c29d6199ce8149cbc41ac8c5087300dc50ce7234a39bf"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/57-a3a6eb80b13a.mjs",
+      "sha256": "2aad0d6e7fd42bd3b6da9c35ee44f96f15d906ef7b8e631f423383b61ae3607e"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/49-eb1ec5c14346.mjs",
+      "sha256": "cbd0caf019f5b7edf3428e19d088f3897330ed91b46098e6a3aca530034f7fb2"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/48-0023b9d44c00.mjs",
+      "sha256": "9e149e5d7097853767db25796144605e97c86cc7e30df0e1885541018b1f4841"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/12-6a42706f1b17.mjs",
+      "sha256": "538529fbcdff6fb08e4dac19111eafafb98dd19cc7082e5eda38f681714625c2"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/125-775365eba760.mjs",
+      "sha256": "34be56a02a2348ae4b7f4e66d8d9448a21d9c9891fe397b5cb5a1ac3c22a0080"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/68-be78b9ab296d.mjs",
+      "sha256": "0d4860ec0b1ae1b7454572f016f3c77985e1ccbe14ef4e5ce7b4cd043e093c47"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/150-9dfcc42b60e6.mjs",
+      "sha256": "7e7965832a05b3e1a96d9987da7569acdf159f0df39cb02ba3924ba4950d0634"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/4-16690f29bdc5.mjs",
+      "sha256": "1ff65b98b7be093109b6fd8db7892d1eebc03080ed7e44414a7a08c9cdb68d37"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/9-db0cb419a587.mjs",
+      "sha256": "b18d4f804bb7cea9d1f4413afee55d4094d0859bb2c365b3c5fc67ce7d3d25db"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/2-783e6705d4a2.mjs",
+      "sha256": "347d16cab5119786c4c0f681064537351ea63784396b547daa36a3853cac8060"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/22-7f9900bde3b6.mjs",
+      "sha256": "e317193201fc2a8da51cb723d35ba39991c291ccb4cf5be8ab9c8846b8f730d3"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-pet-shop-snow-small-04-33c76e0d42f1.mjs",
+      "sha256": "427e6321c3060a550d5d8a83d9e49697979161a445bd300e74189ec7e0ec9901"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-tailor-snow-medium-04-54e741026dcb.mjs",
+      "sha256": "b8c7c1f84f5114045962773bf9a12ec03f7a4f5ef6472e60c4435f7250e7fde1"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-theater-desert-medium-03-83beb917e2a6.mjs",
+      "sha256": "bc2209965d660c9af4414b16320aa6eb7594ca19d5e888d2f84305806a0003c3"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-tailor-enchanted-forest-medium-04-72794ea6530e.mjs",
+      "sha256": "44b54dcc7f751ef0e1cf41afd1e14b6ab84bc198bbf093e93f1c92882badc3fa"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-tailor-temperate-small-04-f538eb12d881.mjs",
+      "sha256": "6e4fced6ef523a9dac0eb5181769b550a01292ee6a1881530fa279bb99eca7f2"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-theater-temperate-small-03-3459a6a2e934.mjs",
+      "sha256": "bf912d3aa95142c4dc6aec77e206667eef7bd1cf2585e98bdada59c2eccd281d"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-temple-snow-medium-05-f4280c614b2d.mjs",
+      "sha256": "69494a3d97bcd498cb53c25f589e58578d7f1d7f09c123dc448b18d319fd6815"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-tailor-desert-small-04-1e5d329e5dc6.mjs",
+      "sha256": "066b377ae13bedf59b472666baae65a981988d4696ae012acc0e9a0a44601cfb"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-temple-desert-large-05-6150be803fe7.mjs",
+      "sha256": "a8305bb2f56317f64ed1a868e75a964c4fffac50ee78fe4e6a7988849298d093"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-temple-temperate-medium-05-70c76a9a3364.mjs",
+      "sha256": "fe6c6192c7fe7eea4684af26b24240f381f0f68d361bad48c20f736a81559143"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-potion-shop-enchanted-forest-small-05-be6ff8f5dfca.mjs",
+      "sha256": "4ea7c7abdd3b07613734ccb7ac223a40953ef96d5b43f7ac169f3637395e57ff"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-potion-shop-desert-small-01-4fd75b85e1a3.mjs",
+      "sha256": "ec2bce9497f440be3058fbd68f87859342df48512afefd6e5f4bea8cb98240ed"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-pet-shop-temperate-small-05-4bd45bc0ccf4.mjs",
+      "sha256": "809023c370ce2c5fe65cd383e4edcc6246c110e39cb19aba64a0aea9aa6a4cac"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-potion-shop-temperate-small-01-2ad1201ead0b.mjs",
+      "sha256": "c6e0166d1af258bda17e9eb7cd673979c79847de0db3af6698e710758270e155"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r3-mill-mountain-small-4-eabe8e320d51.mjs",
+      "sha256": "29cb8d6ea92d744e549e7b4ae5eb6d9a898aadaf74b988011020048e867cd5dc"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-tailor-enchanted-forest-medium-01-ae77f28d6dbb.mjs",
+      "sha256": "ec833213f83f0ca635758b9f8abf8b6c0d95777ff82ad68652d8e8b986a3e965"
+    },
+    {
+      "path": "src/civilization/scout3-window-pins.mjs",
+      "sha256": "9d79a334b8c58bed363ed33de6d991dbdc2612974d30b9ea354a80a103e135a2"
+    },
+    {
+      "path": "src/civilization/settlement-catalog-offer.mjs",
+      "sha256": "f6f08cbb8e243c3d70bc6721a06875315c42e2aea64358179233714d52889e02"
+    },
+    {
+      "path": "src/civilization/graniteglow-seat-pins.mjs",
+      "sha256": "00d63b786e9c5a90202b169075960418b227baab41a70b42f9346a48c91197f9"
+    },
+    {
+      "path": "src/civilization/reviewed-hearth-overlay.mjs",
+      "sha256": "2fde32edaf54a8ad1fdce41dfc332634dab50f1933acd70ad9c001f721f4ab08"
+    },
+    {
+      "path": "src/civilization/scout3-market-rows.mjs",
+      "sha256": "115a44cfd98f0fccae007548e7434fcd061b57114ae2e00dc87b4cedfe4d5e57"
+    },
+    {
+      "path": "src/building-pool/unified/placement.mjs",
+      "sha256": "2c152001ff85b515f8366a1dc9b26a5898240f42d9a2a3a25bc174e8ebbe1b2e"
+    },
+    {
+      "path": "src/civilization/hall189-bearing-pins.mjs",
+      "sha256": "6df0356a2a7ea740286b8588d448cf560af6d1c6809cbc2196fdaa6627962ffe"
+    },
+    {
+      "path": "assets/civilization/ordinary-desert-production/hearth-workplaces.mjs",
+      "sha256": "92bff7d20a53637d994a63428d3c4ab9b21350bc133ea842623599d20453b510"
+    },
+    {
+      "path": "src/age-of-discovery/commerce-quote.mjs",
+      "sha256": "da988d1514eb6867047c4b455d2c1fff5424087bb6a200cc2f110df6aff1fc9b"
+    },
+    {
+      "path": "src/age-of-artifice/cp/craft.mjs",
+      "sha256": "0abd11e750389c558a664cb1c5551191df3368d54b3bd3740a4173c5d3ae633b"
+    },
+    {
+      "path": "src/civilization/original-fiber-barns.mjs",
+      "sha256": "df44fa0d3015d1ef01d92f006616ac45a843a1a3a0722d7ada78f767d123f069"
+    },
+    {
+      "path": "src/mobs/movement.mjs",
+      "sha256": "b36feb78f1f06262cc9bfb184568fb31ff0e3728967d885397bfb871e75ccbfb"
+    },
+    {
+      "path": "src/aetherwilds/civilization-ten.mjs",
+      "sha256": "14451981f48ba83356ddcb5d960ac757b2d03ba018c8008ee06fe8ec7647f25f"
+    },
+    {
+      "path": "src/aetherwilds/functionality-nineteen.mjs",
+      "sha256": "3ff4419bc20f691005205cee29f33d197dfc7cb6c5e06efae50260690969d319"
+    },
+    {
+      "path": "src/mobs/species.mjs",
+      "sha256": "79e3e05536160dae644b24fa58334a708b525b608fda3b2d5b03c4c687824021"
+    },
+    {
+      "path": "src/world-ascension/aetherwilds-workplaces.mjs",
+      "sha256": "bfc52a60d96e6f95654742d74114ba4d4504f89253e8eedeb418d4058cc1b8f3"
+    },
+    {
+      "path": "src/civilization/redwash-citizen.mjs",
+      "sha256": "3304ed0b126aa1ab4bd1ee5b0a57904f284975351756d9570da0eb539474174f"
+    },
+    {
+      "path": "src/age-of-integration/gameplay-transactions.mjs",
+      "sha256": "46067d67ee4c988fd83d1048120a5d36466c424a16b51c3e9a41d8a71457521d"
+    },
+    {
+      "path": "src/age-of-integration/private-inventory-ports.mjs",
+      "sha256": "21cffdaa94d0dddb2175037a659929577140a6a090b5a79a8c163314b14c69f2"
+    },
+    {
+      "path": "src/age-of-integration/private-roster-adoption.mjs",
+      "sha256": "a53b9970e46242c948bc17ee9c5137a5cbb7791e607ca81bfae6c0d0932153d4"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-field-vial.mjs",
+      "sha256": "feba8a0886ee5bf40524be70b9daaf7b9ab4ae835cae7035b345201c1fda0bc6"
+    },
+    {
+      "path": "assets/civilization/seed28473-v55-stonebridle/shelter.mjs",
+      "sha256": "71f06de18ee2d5a0768afcf6fa11f6ec7ba34b62da28390a2ed60ee28a620d21"
+    },
+    {
+      "path": "src/civilization/caravan-shelters.mjs",
+      "sha256": "a811a02f128aa32e424fc35b183a728091936da90f6897ff11dca1ba0bf83902"
+    },
+    {
+      "path": "src/civilization/original-rimewell-bath.mjs",
+      "sha256": "b95d7d32dfbb5be1a8bce3d806c62ff81131512dcd196f3c031b1ffa9e82c3d2"
+    },
+    {
+      "path": "src/civilization/original-moonbloom-bath.mjs",
+      "sha256": "9680a855b4157833092a8fcb68780460034c45bbd134ef2fd5ed519778689b50"
+    },
+    {
+      "path": "src/civilization/original-fernmist-bath.mjs",
+      "sha256": "ec3ddcac300d2350d70e153fc23a6f1c79483925fa3a104950f92323135f2ab2"
+    },
+    {
+      "path": "src/civilization/original-moonmoss-bath.mjs",
+      "sha256": "cf4f24b5a90bd795f5a89969b0f093ba65ad7941951c51a7d0f0db69689d6682"
+    },
+    {
+      "path": "src/civilization/original-thornmere-bath.mjs",
+      "sha256": "a3dcb3fa3aee5a9af00fd41de22c9292d3ed298f0167fde2cf53d54274f1421e"
+    },
+    {
+      "path": "src/civilization/exact-source-local-three-lineage.mjs",
+      "sha256": "383012fed474fbf8c4905abb93aa4272cd3913f55300b5edc10555ad868d20b1"
+    },
+    {
+      "path": "src/civilization/exact-greenhouse-potion-lineage.mjs",
+      "sha256": "db6e2b5a0d944e214f29ccd5cf45ffa844813e6dc16da101853e816136e58334"
+    },
+    {
+      "path": "src/civilization/exact-bank-lineage.mjs",
+      "sha256": "fcf828359c3295d8ee155e609b7622a48c326d091b4e8f305ec5096f4040cde5"
+    },
+    {
+      "path": "src/civilization/guild-fascia-lineage.mjs",
+      "sha256": "b424da1a62eb09436a9903a5316f18c2ff72ad684ffe6a0113a32eda2799f054"
+    },
+    {
+      "path": "src/civilization/desert-shop-lineage.mjs",
+      "sha256": "b7536e0bab356c1fd4ca9830f95fb1b3876dc25d97739b9ecdcae895fdd61895"
+    },
+    {
+      "path": "src/civilization/arcane-rim-lineage.mjs",
+      "sha256": "070d3e8b1005667a72fcbb16fddf9a1977d2b7160e4fc409105d6dca62da20c3"
+    },
+    {
+      "path": "assets/civilization/alpha-1515-scope.mjs",
+      "sha256": "f9c64ecd23c5df53e2e76b8c0450bfb2cd93f8264a76ab2f542dea93379a9560"
+    },
+    {
+      "path": "src/world-ascension/wilds-family-materials.mjs",
+      "sha256": "c4aa6b4e855526e3679943fe0e1d5c796591f12aaa45884bfeb5d3250eb148cc"
+    },
+    {
+      "path": "src/civilization/paired-reviewed-store-street.mjs",
+      "sha256": "1c5539f51539d1a5be2f6ae4b2f36c7359822d6f3d69b4facad44e6b32b7caec"
+    },
+    {
+      "path": "src/age-of-divinity/covenants.mjs",
+      "sha256": "1131bd74f8741cf45b659fe6870a49c3de653bacee06c3349b262c4f74c0bb17"
+    },
+    {
+      "path": "src/age-of-divinity/pending-plans.mjs",
+      "sha256": "3b6988786f1e3bb0d2b85cd5d1359847fb5967f29eff7eb2be54b8ed70b9c3fb"
+    },
+    {
+      "path": "src/age-of-divinity/settlement.mjs",
+      "sha256": "9d1b13f73b9b782a4caa660205956b7c8a1bfadbc822c1801df2e09ea6933753"
+    },
+    {
+      "path": "src/age-of-divinity/trials-discovery.mjs",
+      "sha256": "e8245c926b3778118eff372d072d9eb009f66cf7f6707fd3f8d93d54f9184d81"
+    },
+    {
+      "path": "src/civilization/willowchoir-altar.mjs",
+      "sha256": "a0f66a558de19af0c7ac6a39eda75d1a343f85642c63101fcc725e84fb747d51"
+    },
+    {
+      "path": "src/age-of-integration/private-temple-affiliation.mjs",
+      "sha256": "06130bad9a96647360826ea537fcde5ee04d37e0a587a48dd3d1e080bb62bc0e"
+    },
+    {
+      "path": "src/age-of-integration/private-temple-landmark.mjs",
+      "sha256": "ab9cab3a426d75ad4a7aa3a0d12277f556a6cf137e9ce79b5c2d428b5c9a0726"
+    },
+    {
+      "path": "src/civilization/original-dunewell-bath.mjs",
+      "sha256": "5fcda60eade3cabe3e5bcc27abf4d0185c27133175ad04833eef71826e8baaa7"
+    },
+    {
+      "path": "src/civilization/worker-doorway-course.mjs",
+      "sha256": "ec7900694a4683c59e646697826644259ff07c8be9cc1c971906effb8167f4ab"
+    },
+    {
+      "path": "src/civilization/brassfan-reception.mjs",
+      "sha256": "db5ce289ea5e4a76e7940a0011c0c1624453ac830c63b9502111c6c4145ae559"
+    },
+    {
+      "path": "src/age-of-harvest/item-catalog.mjs",
+      "sha256": "1865dfb1b8d52b29a94282a5bf880f2742b3940fea52d880d9c9dfd772a2904a"
+    },
+    {
+      "path": "src/pack5-integration/terrain-buffer.mjs",
+      "sha256": "df1453bc81f48e3804db123f279a3fcdba3ceb21b873e3e803a3a281f2f3ad59"
+    },
+    {
+      "path": "src/civilization/original-barracks-guard.mjs",
+      "sha256": "19768550125dc80b0672f71586e38d6ce1683715a620646fcf7a6214d0d2e4ca"
+    },
+    {
+      "path": "src/civilization/prestige-institution-preview-support.mjs",
+      "sha256": "306175edf22768b4669ea63ae60b339e76ef5c109ef755c2a4ae7cebb55f2c2a"
+    },
+    {
+      "path": "src/civilization/settlement-earthworks.mjs",
+      "sha256": "aca85f54b458c797306720e356b0a42edb4ef734a70347108707c097110c64f5"
+    },
+    {
+      "path": "src/block-packs/pack-3/roofing-materials.mjs",
+      "sha256": "1f7f0be0fce4971ad769e8f2edc598092c727db6ba5d1d8c51c18df96b7c1973"
+    },
+    {
+      "path": "src/block-packs/pack-3/roof-geometry.mjs",
+      "sha256": "dfcfcc1df77f6591c8ddda311f9d6e590e42fdf48098a3eb2d3c15482d50a654"
+    },
+    {
+      "path": "src/block-packs/pack-3/fortified-pieces.mjs",
+      "sha256": "4e44ac97d71d1ea1f4feca72262f81714192340b1e3ea8a1c6b5118d0181acc9"
+    },
+    {
+      "path": "src/block-packs/pack-3/ornamental-pieces.mjs",
+      "sha256": "bf5099490118f69f53891ddb8495fc689d8d79c27420f91dba4bc752b0de385e"
+    },
+    {
+      "path": "src/block-packs/pack-3/monumental-pieces.mjs",
+      "sha256": "6d62d1033d41a4352bd8b36d9c9a2267f3bc70fa343a100aefb899954befb14c"
+    },
+    {
+      "path": "src/voxel-ruined-arch.mjs",
+      "sha256": "fa09ed5a9c482743b6c6b2203d98d51756e04dfa17803252ae3ddd19174b9329"
+    },
+    {
+      "path": "src/experimental-cave-route.mjs",
+      "sha256": "87d56c89cac3a5b7a1ede7f26f39cafc9bd70b21eadeece3c9d942beec96dc09"
+    },
+    {
+      "path": "src/living-underworld/combined-stair-footprints.mjs",
+      "sha256": "65818ed4208e04c044819bbd63d5eedb43d4b16711281aef9b22bdc76bb3130b"
+    },
+    {
+      "path": "src/living-underworld/drifting-stair-shape.mjs",
+      "sha256": "1261778d77d621804ac48a9c3edb3265b341bd81f2f0be5d89c30ce321ed0c98"
+    },
+    {
+      "path": "src/chunks.mjs",
+      "sha256": "9e5c5bf4f2f9d72b5d7f3806250d482db736170563e018812c0266f7fe7ccb34"
+    },
+    {
+      "path": "src/living-underworld/physical-connectivity-audit.mjs",
+      "sha256": "83ca6b91e32ddf2d7b1e392f7708bd9df08c46900ad133567e63b3efe77daf07"
+    },
+    {
+      "path": "src/living-underworld/protected-subsurface-stairs.mjs",
+      "sha256": "1fbbbc71c929ab4f51e140bb3884185a1b28b37e7bc12f54ae50f68d90c2917f"
+    },
+    {
+      "path": "src/living-underworld/surface-entrance-proposal.mjs",
+      "sha256": "adda2f179b07dd6219d3c82dd87086ed929dec6c8c710b9e57881ba0fffdfdc2"
+    },
+    {
+      "path": "src/manual-biomes/shattered-peaks-colossal.mjs",
+      "sha256": "4fb03d9be96c960bba1ab7c2b53a1b71de459b65d4ebce500c9557ff6f6dc631"
+    },
+    {
+      "path": "src/world-ascension/wilds-monument-site.mjs",
+      "sha256": "6de970d4e3f476208544083d619ad34ea584ac13d174c8f6f7ea42b8b55eca50"
+    },
+    {
+      "path": "src/manual-caves/source-composition.mjs",
+      "sha256": "ab68a9b348407ccc1b3c5013ed92a01ddd94c25b8f5c69ff90cc96bad202f615"
+    },
+    {
+      "path": "src/manual-caves/deep-vault-bridges.mjs",
+      "sha256": "9cebb538c7a8cf6679881b04b33b7a2eb75f9cacab15b56d5a3ed73d9b49327d"
+    },
+    {
+      "path": "src/manual-caves/east-gallery-intake.mjs",
+      "sha256": "e75d61dd10d29e7b96a94a9100e79d0e261ca5c139d13584fb8bc3f69588ed9c"
+    },
+    {
+      "path": "src/deep-cave-network.mjs",
+      "sha256": "919c223932647a10959effe253e4cf6ca49862fcdaae975651f7ca49eeaf7e4e"
+    },
+    {
+      "path": "src/underground-switchback-descent.mjs",
+      "sha256": "a86f29f4a9484b31618066ddb597348f326018fafecca48edc871d3d0f25b918"
+    },
+    {
+      "path": "src/cave-approaches/upper-network.mjs",
+      "sha256": "534d7c3f2309a719ebf579e6e216e6ec97666f53800760a44990feab43bb6a70"
+    },
+    {
+      "path": "src/forgotten-depths/ambush-geometry.mjs",
+      "sha256": "ef47e349bb3673e2dad5a09c47f729bbac102144dabab7258b4d8df693308b28"
+    },
+    {
+      "path": "src/forgotten-depths/architecture.mjs",
+      "sha256": "9e45fa2256030d1bb4d6030560e083f1c46e33453d563d81b29598713accbe43"
+    },
+    {
+      "path": "src/forgotten-depths/themes.mjs",
+      "sha256": "9e0bbfcb5c59f57763d3efa369b7b47c7ca9281d074e72ebb2bb79b0ffeee29f"
+    },
+    {
+      "path": "src/forgotten-depths/monuments.mjs",
+      "sha256": "44529c1e2ba52fb9c11b49f87b00b456a339d5b067495671620dabdaaa0d19dd"
+    },
+    {
+      "path": "src/forgotten-depths/structural-traps.mjs",
+      "sha256": "eb5369f73f37854a55087c9c6a6e99750c58ad317c9fb827cd0a0ca206576dac"
+    },
+    {
+      "path": "src/forgotten-depths/ceiling-reliefs.mjs",
+      "sha256": "b028b6caee233a9eae87ba446aa84bd8d9d40c4e52f5015b720a9aef6e8a675f"
+    },
+    {
+      "path": "src/forgotten-depths/corridor-reliefs.mjs",
+      "sha256": "23e7a56ed7e3ace4d485304492792913412bacc37509f5ae3c756e6a7320a163"
+    },
+    {
+      "path": "src/civilization/saffroncup-town-identity.mjs",
+      "sha256": "f2a20c27f943b8673420728dd72d74806f89c409fb88e445d65af05a5ce63af2"
+    },
+    {
+      "path": "src/aetherwilds/dungeon-morphology-eleven.mjs",
+      "sha256": "385969ac069701050a42e1fe1ede9c361b728d9d9267e42d313d8e611034c430"
+    },
+    {
+      "path": "src/aetherwilds/dungeons-twelve.mjs",
+      "sha256": "f271f8b3dcd5d1ad4f9f4d6717a085d4142daa3d2882f21d9669f87e9bd2af07"
+    },
+    {
+      "path": "src/aetherwilds/dungeon-thirteen.mjs",
+      "sha256": "668388d4deb8ede631d7da6fd94ac2da4d29ddcbe410d48db646ffbd246881ca"
+    },
+    {
+      "path": "src/aetherwilds/dungeon-fourteen.mjs",
+      "sha256": "4fc33e2f238087bc3cd2add1819ead62783328b5e9f36a8975d5ae79a772fbd6"
+    },
+    {
+      "path": "src/aetherwilds/dungeon-fifteen.mjs",
+      "sha256": "2e52391ead9a0882561fcd2ca69d182c13e9e520d3b752ebbf1ea55fbb41e5ca"
+    },
+    {
+      "path": "src/aetherwilds/architecture-eighteen.mjs",
+      "sha256": "3c282686be4d8041ad50c2abdc1b71188da01deeb8af2d8467e5560f98020bf4"
+    },
+    {
+      "path": "src/aetherwilds/architecture-nineteen.mjs",
+      "sha256": "883c1b7b490bcee374d5b962ecd5b4aa03763a9029d2ce0d86de80667a4d10f6"
+    },
+    {
+      "path": "src/mobs/familiar-wildlife.mjs",
+      "sha256": "e68a25def17bc7783ddf9164ef9d7ba28341cd5d6f39593dbb3450705db8d234"
+    },
+    {
+      "path": "src/mobs/original-wildlife.mjs",
+      "sha256": "cf30c7c11a3d6f3e6c1f6da24032a554ea001f8b691e014ad39909255a97cbcf"
+    },
+    {
+      "path": "src/mobs/hostile-tactics.mjs",
+      "sha256": "5ba4f1e362cda21296a9790615a1de95e883597169897c8afdf237cc268474ab"
+    },
+    {
+      "path": "src/world-ascension/aetherwilds-aerial-buildings.mjs",
+      "sha256": "4dbf854b8e0a54e66ad470d206308e1f530541d02e4c90f431347dd5085b13cf"
+    },
+    {
+      "path": "src/world-ascension/aetherwilds-civic-sites.mjs",
+      "sha256": "7cd31fc4b5042a04eea4ad5f2b2d763614dcafa81a193bdd46b685f911091828"
+    },
+    {
+      "path": "src/aetherwilds/architecture-eleven.mjs",
+      "sha256": "ca65bad305ab565e24f6ebc5078b02c37c01cbe1e6260c12c0f682648bb264f7"
+    },
+    {
+      "path": "src/aetherwilds/architecture-twenty.mjs",
+      "sha256": "d3270122c42fb703a711a4c707b5277dce26585a8d0935d28b2b57d5c02553b8"
+    },
+    {
+      "path": "src/aetherwilds/architecture-twentyone.mjs",
+      "sha256": "e117d508f9e66808d8eb1ae60ec03597931d859282c497920eba0b411cd3dfc5"
+    },
+    {
+      "path": "src/aetherwilds/elevated-refuge-twentyone.mjs",
+      "sha256": "600755ff0d9615a28e67fc146db28748ca9b6e1d0fc5077f4d9c95012406f711"
+    },
+    {
+      "path": "src/aetherwilds/elevated-family-twentytwo.mjs",
+      "sha256": "0d3b8849a14c43717507d3009dea12bd50a48ae62a94edff7f6f26798b3a4779"
+    },
+    {
+      "path": "src/aetherwilds/aerial-family-twentytwo.mjs",
+      "sha256": "c36537d608e8a04eee16842649764366fcc53a1d1e3c1342850c911faba144af"
+    },
+    {
+      "path": "src/civilization/redwash-counter.mjs",
+      "sha256": "f6a80626945c540754d818392d51e4aaeaa1c60966b26ae7f4de6648c31bd1b5"
+    },
+    {
+      "path": "src/age-of-discovery/pending-trade-plan.mjs",
+      "sha256": "f637b478391b554937605c0cebcd2ba1f186805bea376722c2eaa72ea13993f8"
+    },
+    {
+      "path": "src/age-of-artifice/lr/loot.mjs",
+      "sha256": "9a3985abda13b3f7c1935133c4bc1d29212dfca86034dd25a4a641f7ef7bc5fd"
+    },
+    {
+      "path": "src/age-of-artifice/lr/forgotten-depths-relics.mjs",
+      "sha256": "29d7160f71eeea728f76c529d97e3072c022e778ba05aadccc53db3c2cb99233"
+    },
+    {
+      "path": "src/age-of-artifice/rm/catalog.mjs",
+      "sha256": "de7ccd83bd1855dc987e9041b009d34a08d7297ed5f4366c846e56606c8344bb"
+    },
+    {
+      "path": "src/age-of-harvest/starter-recipes.mjs",
+      "sha256": "e957fa1ae987b59398b93fd3541727762fa3976983147de161ed5a3ad5327dd0"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-recipes.mjs",
+      "sha256": "5207c7897a4f5f4bdf05375a591815fa1806e3e7b579677be2d32b198a7da985"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-material-sources.mjs",
+      "sha256": "5e3998ac070f83fba6f36d76feaf3e8fe8f4716a480cef446d791b3b57832ab6"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-field-recipes.mjs",
+      "sha256": "0e75cbdf0d08978c04d1c6ac894490d9fd7c83e28d08c8e7718bd9a440cad016"
+    },
+    {
+      "path": "src/age-of-discovery/adventure-commit-guard.mjs",
+      "sha256": "1ebff84b186eea6c0f283e476003187d11275a126c51daabfec4638f45bb2a36"
+    },
+    {
+      "path": "src/age-of-discovery/reserved-commerce.mjs",
+      "sha256": "ebcffa7f93a243b43b7d02c7927af775cc4abafd58af1f46bb3ce6ea6cae4c1e"
+    },
+    {
+      "path": "src/age-of-discovery/economic-transfer.mjs",
+      "sha256": "f8500b4c5bfc7af3ee138c729d4784db79f89bd90ee0dc27b4689dd916fb4b76"
+    },
+    {
+      "path": "src/age-of-integration/canonical-roster-owner.mjs",
+      "sha256": "1441667f1371a73d4d132c4cdda3aa2d89620b78db99fcad7b77eb7c9cf5d78a"
+    },
+    {
+      "path": "src/age-of-integration/original-mob-writer-retirement.mjs",
+      "sha256": "07bc85be69e44c092e890139811206bd64c14aced2846dc8f1104b46a7d7e151"
+    },
+    {
+      "path": "src/mobs/live-game.mjs",
+      "sha256": "3ed50d40f69021d2b879ae733e9997c3b31160efd298c58c90378389f6b52519"
+    },
+    {
+      "path": "src/age-of-integration/private-oasis-catch.mjs",
+      "sha256": "0b5a69e048682b077efa72a98deed3ded4f2fa88e71afb70ca477d926f89f0c8"
+    },
+    {
+      "path": "src/age-of-integration/durable-attack-reservation.mjs",
+      "sha256": "6b452c0aa74835c763efcfb683a53048a4f84429b3ce302f4cfc42d594b5458a"
+    },
+    {
+      "path": "src/age-of-integration/shared-lodging-plan.mjs",
+      "sha256": "4a5f383f5d0aa41b3644266f4e596a06697257a8674d1c4e01403988a660cc2f"
+    },
+    {
+      "path": "src/civilization/lodging-policy.mjs",
+      "sha256": "8da11f9cff6ce0b2b5487b25bbb942809bc3a4b9d8483567b600ad2c79f76bb0"
+    },
+    {
+      "path": "src/age-of-integration/livestock-feed-intent.mjs",
+      "sha256": "750e4544ec879228dc96b670d307f7c36079dab90ef10cca25d7f4dabbac12fc"
+    },
+    {
+      "path": "src/age-of-integration/world-health-owner.mjs",
+      "sha256": "2014846c9b0e12733b9aa9e2ea3a782edc9005aade74a66a3c98c5294b892347"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-rare-materials.mjs",
+      "sha256": "f41d957c525b7786fa5804d6d484006632914b24e95fa16c8c286aa12a3eba5d"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-expedition-quests.mjs",
+      "sha256": "a28ff33c11d80617b31ef4afa804cd47e35fdd7bbab45ac310d9826219442d91"
+    },
+    {
+      "path": "src/age-of-divinity/policies.mjs",
+      "sha256": "d2db0468263160ffe2821554d581d2d26a7a4c5ced5f86b77bc7567c8c398caa"
+    },
+    {
+      "path": "src/age-of-divinity/canonical-actions.mjs",
+      "sha256": "17faf0dd9f256c9f8021db181cb310802d3e8622cb2b0ef012793fb37b32fc16"
+    },
+    {
+      "path": "src/age-of-divinity/pending-headroom.mjs",
+      "sha256": "fa62a0b9cc814c47d723d9870a797b95944e2e7c0713673457a29a36fef0c8ff"
+    },
+    {
+      "path": "src/civilization/barracks-guard-post.mjs",
+      "sha256": "1ad285b62594ccee54d83e8fd1e4861adc7b4f7bd6fa255619f90702d8a6cf14"
+    },
+    {
+      "path": "src/living-underworld/walkable-entrance-stairs.mjs",
+      "sha256": "8ce7baad684ec0f9d7836c5dcb0ecd73405ff946a9b99a8ba4149e7c61358a6a"
+    },
+    {
+      "path": "src/living-underworld/depth-calibrated-proposal.mjs",
+      "sha256": "aa7b24a6848a60f412c9ea7d0e6d717750271f715fc0e2c5bdf8b52d772ba548"
+    },
+    {
+      "path": "src/manual-biomes/shattered-peaks-terrace.mjs",
+      "sha256": "8fac2bb22394534aecd396e0950d325655e84726f81b01f1229796c1bbaca670"
+    },
+    {
+      "path": "src/deep-vault-galleries.mjs",
+      "sha256": "547078fb969c8d2dc6942cc7062c19d87ef9dd9a96bf5825e5bc4f160a0187f7"
+    },
+    {
+      "path": "src/east-gallery-cave.mjs",
+      "sha256": "1b89459e57b538a4e4d6fe0e978d4cde4c31edde540f96833fe098d231c1e589"
+    },
+    {
+      "path": "src/forgotten-depths/bosses.mjs",
+      "sha256": "050225eb182c9904d595549e68c40c1937694163640be1b298a5204dac6df25f"
+    },
+    {
+      "path": "src/aetherwilds/provider.mjs",
+      "sha256": "28546e29a2aca7f309c29675bc4914cc3be9ad52a9b36726e036f9c62f4afbd4"
+    },
+    {
+      "path": "src/aetherwilds/architecture-thirteen.mjs",
+      "sha256": "ddbf19ad012c9701b2a70a955530d43fa4f67cc22d4b9a064dbcc3854ae0eeae"
+    },
+    {
+      "path": "src/aetherwilds/architecture-fourteen.mjs",
+      "sha256": "75dfbd0f780abbfb73b1df99786657a435c62ccf56db803c02dd9395930879c5"
+    },
+    {
+      "path": "src/aetherwilds/architecture-fifteen.mjs",
+      "sha256": "81739ec30613147dcae10eddda88735948e6058ff2ca91391e21115fdc875270"
+    },
+    {
+      "path": "src/aetherwilds/materials-seventeen.mjs",
+      "sha256": "de6e025c0e79b41945a317fe4db4e34d6f853341c58d6905d8d61e9dacac9400"
+    },
+    {
+      "path": "src/aetherwilds/catalog-sixteen.mjs",
+      "sha256": "e7c93b690d6965a674ec5b81c9fbb45c17836a929bdeb12d143af41dcdb5c6a6"
+    },
+    {
+      "path": "src/aetherwilds/architecture-seventeen.mjs",
+      "sha256": "3a0640c6f37f6489810e5d428079109b4d605c74667be3d60a4d87422f319283"
+    },
+    {
+      "path": "src/aetherwilds/architecture-sixteen.mjs",
+      "sha256": "a6820b59298035ce1b9f40ed25cf0383c042d71e98ffe1c177cc2d91d859e62b"
+    },
+    {
+      "path": "src/aetherwilds/architecture-nine.mjs",
+      "sha256": "c69e2a02a47c170b2c3fa6a02342b578403826a01f9deba4c85aac03acdbe440"
+    },
+    {
+      "path": "src/aetherwilds/architecture-ten.mjs",
+      "sha256": "4706218b645c3f86e086885d7f68ec3128f42b3e52ab9f60f71bf12d8f0aaa4c"
+    },
+    {
+      "path": "src/aetherwilds/architecture-twelve.mjs",
+      "sha256": "4846bd12bb43898b15f942bd4e753e4988823eb65d63f1278deb756ff798ab01"
+    },
+    {
+      "path": "src/aetherwilds/content-ten.mjs",
+      "sha256": "8651de415e7f8c4a6893663bb769490fee3cf101d60f6d4b69cd2905813031d9"
+    },
+    {
+      "path": "src/aetherwilds/experimental-boundary-sixteen.mjs",
+      "sha256": "8b3e776b02ffe7c7ecce6caae3ea9b8db93ab0e23be78fd10aee8ff15d567868"
+    },
+    {
+      "path": "src/age-of-discovery/trade-recovery.mjs",
+      "sha256": "693b54f1f110c65f934530b9ccefa0db4f3a0173fa2402639675dc2382c675fb"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-archipelago-minerals.mjs",
+      "sha256": "2f511609526d43f6e2728dec898351446e2fc79a7c97487d361f6d6436ac1ef1"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-minerals.mjs",
+      "sha256": "ce4ad722e5801e0b6f51ec57ea788fb6bea2dae60cc0840dfff236a295b9ac0f"
+    },
+    {
+      "path": "src/mobs/roster-persistence.mjs",
+      "sha256": "6a6ea7db6c287556ed606fae6712e54e87f10122e57b0fde8e57ab32915cfc94"
+    },
+    {
+      "path": "src/mobs/host-view.mjs",
+      "sha256": "5f133ce0eb3379eeb8649632952e5e9be5e1d4fc322f2717e55001dbd9086014"
+    },
+    {
+      "path": "src/mobs/engine.mjs",
+      "sha256": "41078410d3903149a70c824d15150f3535d8e9a58660de5198fddbf13865ab45"
+    },
+    {
+      "path": "src/mobs/behavior.mjs",
+      "sha256": "efb6c228c5c1d08d7b923e28a2755434bdf2a54396a49430e2d7a7d032bed997"
+    },
+    {
+      "path": "src/mobs/combat.mjs",
+      "sha256": "19bb62603b4e026a93b36a1228bff076795c690e17a868e1ad060ef7e417d3b1"
+    },
+    {
+      "path": "src/mobs/live-projectile-budget.mjs",
+      "sha256": "761d32795663ff576a8609f5fd9341adcb3eb13c921cfc776142ca6e49385bf8"
+    },
+    {
+      "path": "src/mobs/companion.mjs",
+      "sha256": "b3c87d91bb024da9225a13ef0185aeb14d869f35710d260ec95357581f1c0c7e"
+    },
+    {
+      "path": "src/mobs/animal-interactions.mjs",
+      "sha256": "9fcec32d7d97cecacfdd953aefedc3392fd504ca668e0aa01fd26e7c481eb48f"
+    },
+    {
+      "path": "src/mobs/ecology.mjs",
+      "sha256": "9170d780b6e06a52d77f815c315b0b847f89048098e7e960b811ecbfaad94342"
+    },
+    {
+      "path": "src/civilization/livestock-care-source.mjs",
+      "sha256": "6d44c60521531e3304576abfdf588f4ba537530001ef3c7240fa593070bb6fea"
+    },
+    {
+      "path": "src/age-of-integration/canonical-mob-health.mjs",
+      "sha256": "a0224c234129ace203811f11fa27d2a80fb4418400eb2989ef26c24f8fd548ed"
+    },
+    {
+      "path": "src/age-of-integration/reserved-mob-health.mjs",
+      "sha256": "bed1f6677beaea7e4a2fe396d88eed7706ff2b0b303009a698e5611ac74b8d2e"
+    },
+    {
+      "path": "src/age-of-integration/forgotten-depths-weapon-action.mjs",
+      "sha256": "c742ffb6cf9eec78ad0dec025b9b6746952808753d35fc3e8603e6464f73eb06"
+    },
+    {
+      "path": "src/forgotten-depths/dungeon-boss-combat.mjs",
+      "sha256": "c5a2f4290e2693c5e8fb2499060cb2532080c99f936b52a40404f60292ebf82c"
+    },
+    {
+      "path": "src/forgotten-depths/draw-projection.mjs",
+      "sha256": "7e4638d5a72a3c23f0e49dc1f27f4898569f8cdc7d0e65fb22403f4289143345"
+    },
+    {
+      "path": "src/forgotten-depths/encounters.mjs",
+      "sha256": "3fbb22a9d017661884008b6e3eadc4d94d2ed06d18bc37ad7197cdf14859cdcc"
+    },
+    {
+      "path": "src/forgotten-depths/dungeon-creature-combat.mjs",
+      "sha256": "2759617d0058a0d3faf56625c53e9706b49cf163ddf6b96458cb997e36debfd7"
+    },
+    {
+      "path": "src/forgotten-depths/spectral-archer.mjs",
+      "sha256": "efac0dc4f844d32dc1d0069d3cc609620c90a93e949f53089041bbb1183eeb5c"
+    },
+    {
+      "path": "src/forgotten-depths/vault-keeper.mjs",
+      "sha256": "8401c0498d161efc60c6d9eb8dd12512997c38242417906e4cf48425eb920e25"
+    },
+    {
+      "path": "src/age-of-harvest/activity.mjs",
+      "sha256": "4db6617bf68a49d21bfa86c98315d671a35b53f8163fda90e2131682c66ffae1"
+    },
+    {
+      "path": "src/age-of-integration/health-reservation.mjs",
+      "sha256": "8df0aef14d37c30315cc86c179498e1490dee2fac711bab9a00845a515437cb9"
+    },
+    {
+      "path": "src/age-of-integration/player-health-lifecycle.mjs",
+      "sha256": "e94ed062dcf970c29a2c24ac2420f2d4ded07839e0fbf47dfccdafb93f1a0c13"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-archipelago-wildlife.mjs",
+      "sha256": "607094f2ff3235cc9f3d20cf8a73f064315d2109ad3454b17c88b88a95d1d1dd"
+    },
+    {
+      "path": "src/living-underworld/procedural-core.mjs",
+      "sha256": "8dd6f142c371d588a7afaefc957e74c573b3d93a7aa74b9e655e40a24de407a4"
+    },
+    {
+      "path": "src/living-underworld/city-floor-proposal.mjs",
+      "sha256": "acc1fb85f76d41d79f69e0f56373ba4e776a7c6413b24f03a9e2f491ef8f0fe0"
+    },
+    {
+      "path": "src/manual-biomes/shattered-peaks-basal.mjs",
+      "sha256": "1162753fbc257bc1b696203ea948ea187518533b5e490c2a84bce3700339c49f"
+    },
+    {
+      "path": "src/forgotten-depths/state.mjs",
+      "sha256": "75ac53d71953948043b3bf233c56eb8bf64c5624cb6184f38192e29fd25521f8"
+    },
+    {
+      "path": "src/aetherwilds/verdant-trees.mjs",
+      "sha256": "37cc7e30528d9a21bfc8bd2d75e0e301dd4b883c325ea0fd32a77d2f00cba6ac"
+    },
+    {
+      "path": "src/aetherwilds/content-nine.mjs",
+      "sha256": "ec2bb393699558a14931e5f4b379bfd0b141c0537b4d31627d7c5da782955d3b"
+    },
+    {
+      "path": "src/aetherwilds/architecture-eight.mjs",
+      "sha256": "dfeedd46ad286aaa965f66e57fa6133b515c59fb0e27531d7c2221b0acd6bf45"
+    },
+    {
+      "path": "src/age-of-discovery/animal-command.mjs",
+      "sha256": "b309e2b0c23664163514e1512c180cf152e0c6b9c4ba09f98dc52e8eff162487"
+    },
+    {
+      "path": "src/mobs/cave-spawn-column.mjs",
+      "sha256": "56503f91c988b73b1404168ed389d67d1dbe8f02f186dc4d8d8f4f91cf726edb"
+    },
+    {
+      "path": "src/age-of-integration/health-commit-ack.mjs",
+      "sha256": "d801e246e432de960ecfc699e743713cd8bb6bc76bc7258808864c24e3997685"
+    },
+    {
+      "path": "src/age-of-artifice/wa/catalog.mjs",
+      "sha256": "1f2a41b40fcfb28490a043dbe8ac0b357196b0cdc41c6079460503b78f09d400"
+    },
+    {
+      "path": "src/age-of-valor/damage.mjs",
+      "sha256": "7b09269d8b8dc79e624566c752fa97744e755ad9c2a8d72ded42af7c8fa9561d"
+    },
+    {
+      "path": "src/age-of-valor/registry.mjs",
+      "sha256": "55caf948042c012e4c28d520a1c3eb563658155f22eec50db3d708b652d10614"
+    },
+    {
+      "path": "src/age-of-valor/scheduler.mjs",
+      "sha256": "16234a831abc24f1dca9438802c155d72d634deb3232eafb4c1bee129f890487"
+    },
+    {
+      "path": "src/forgotten-depths/creature-content.mjs",
+      "sha256": "fc7a8680e114f4541a56fda2acb7279bd6ab7673ebe5212e5dd736eb177a6dbb"
+    },
+    {
+      "path": "mob-preview/models.mjs",
+      "sha256": "ead208036009bdac579edd47fe1ce833b506b4df35ae882fe1d384fdab004d2c"
+    },
+    {
+      "path": "src/veilreach-expansion/frontier-extra-wildlife.mjs",
+      "sha256": "9d0e1fec65e1bd39bdfa047475ee3171ae0c0e0e72cf51a2b40bdfedf1c03e01"
+    },
+    {
+      "path": "src/aetherwilds/morphology-eight.mjs",
+      "sha256": "bfcfba8e68404e02e58cbdfe532fa0874f2de01705f00abe0ded81d9e5149e1a"
+    },
+    {
+      "path": "src/age-of-discovery/owner-observations.mjs",
+      "sha256": "1930476ff1482169c99cc5669d12169370d7cdd857e87d5e23e0cb34801c0a1f"
+    },
+    {
+      "path": "mob-preview/familiar-models.mjs",
+      "sha256": "9ab8187c8a6bfe45906bef23f0277800a37553c1ccf856a279cf25463f13ae3e"
+    },
+    {
+      "path": "mob-preview/original-models.mjs",
+      "sha256": "f972ce8517ec53732b0661a5a6db743904628aaed2c906102aa696156cf65e13"
+    },
+    {
+      "path": "mob-preview/hostile-models.mjs",
+      "sha256": "61088f69baf80d3094bdf4c41cd996e9d85c2c916ba1d562bd52f87806c85961"
+    },
+    {
+      "path": "mob-preview/mythwrought-hostile-models.mjs",
+      "sha256": "540940e726550ae3145e58804ce3f29460b60be7a38d38d62d3451da5052743d"
+    },
+    {
+      "path": "src/exploration-cues.mjs",
+      "sha256": "ada18086c81c5016a3411cba8bd600d1464da6e87ae064e94383622e845377ec"
+    },
+    {
+      "path": "src/civilization/scout3-source-details/132-dcd96a4b6d60.mjs",
+      "sha256": "c9142d7825e3881d0f9e48d18b9a2c536c7d1eb0f05c004654c3f161f4172a69"
+    }
+  ],
+  "reboundModules": [
+    "src/civilization/fitted-bearing-runtime.mjs",
+    "src/civilization/scout3-private-sources.mjs",
+    "src/civilization/scout3-source-details/132-dcd96a4b6d60.mjs"
+  ],
+  "priorClosureSha256": "50bb5e5af051e1e9037a1d2d8eff1074755b00843a1373166969cc304cf25102",
+  "allFilesExist": true,
+  "noBrowser": true,
+  "noNativeReplay": true
+}
