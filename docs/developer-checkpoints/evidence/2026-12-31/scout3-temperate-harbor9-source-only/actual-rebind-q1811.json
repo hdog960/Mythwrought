@@ -1,0 +1,42 @@
+{
+  "authority": false,
+  "actualReplayHead": "4d9fad341bf3b4c55b954a758732018e98fcc770",
+  "actualReplayRevision": 1810,
+  "currentRebindHead": "3c1af78a1139317142a05fe558c5c3d511a2412d",
+  "currentRebindRevision": 1811,
+  "actualEpochNotRelabeled": true,
+  "changed": [
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-desert-medium2-passive-role/desert-medium2-cold.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-desert-medium2-passive-role/desert-medium2-retained-source-bank.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-desert-medium2-passive-role/desert-medium2-role-eligibility-proof.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-desert-medium2-passive-role/desert-medium2-role.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-desert-medium2-passive-role/desert-medium2-warm.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-snow-medium2-passive-role/snow-medium2-cold.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-snow-medium2-passive-role/snow-medium2-retained-source-bank.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-snow-medium2-passive-role/snow-medium2-role-eligibility-proof.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-snow-medium2-passive-role/snow-medium2-role.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-snow-medium2-passive-role/snow-medium2-warm.json",
+    "tests/civ-desert-medium2-passive-role.test.mjs",
+    "tests/civ-snow-medium2-passive-role.test.mjs"
+  ],
+  "loadedDependencyUnion": 665,
+  "loadedDependencyFiles": [
+    {
+      "path": "deps-run-family-current.mjs-9-warm.json",
+      "sha256": "3f3326130b3ca9f6d7ba8029cabb7f0792bc6b47a86cb227ad013eb0643e3a6a"
+    },
+    {
+      "path": "deps-run-family-current.mjs-9-cold.json",
+      "sha256": "9884a0bce21bbe494ffc448da4acb394e9e8a58e4c69e86554274c8669820ae6"
+    },
+    {
+      "path": "deps-run-family-current.mjs-9-rollback.json",
+      "sha256": "c9d7d8bcc1af3f4400e98307c4d85b9977995c79e39556f1ce1459b32b451182"
+    }
+  ],
+  "fullDirectStockPaths": 2448,
+  "directStockClosureSha256": "df970c024861c644e58e65d485951700634445a774fc2c3b541f30c8edc4ffc7",
+  "allLoadedAndDirectStockPathsDisjoint": true,
+  "stockManifestExact": true,
+  "allThreeOverlayPreimagesExact": true
+}
