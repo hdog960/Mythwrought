@@ -1,0 +1,66 @@
+{
+  "authority": false,
+  "verifiedAtUtc": "2026-12-31T09:06:38.710Z",
+  "basePlanner": {
+    "passes": 17,
+    "failures": 0,
+    "commandMaxOldSpaceMiB": 768,
+    "scope": [
+      "foreground-clear-exterior",
+      "candidate-diagnostics",
+      "strict-prefilter"
+    ]
+  },
+  "cachedPlanner": {
+    "passes": 13,
+    "failures": 0,
+    "elapsedMs": 7337.8432,
+    "commandMaxOldSpaceMiB": 768,
+    "scope": [
+      "foreground-clear-exterior",
+      "candidate-diagnostics"
+    ],
+    "privateExistingHelperSha256": "a3b5e105143be7eddf7ddeb91277b8ea9b14b06f000e03c0ecf09e7dd63cc491"
+  },
+  "initialCachedDependencyRefusal": {
+    "missing": "tests/helpers/civ-prestige-visual-views-cached-DOT.mjs",
+    "restoredExactDispatcherPrivateStage": true,
+    "noTestOrRuntimeBypass": true
+  },
+  "pureControls": {
+    "passes": 7,
+    "failures": 0,
+    "commandMaxOldSpaceMiB": 96,
+    "scope": [
+      "positive",
+      "foreign",
+      "missing",
+      "foreign-pack5",
+      "candidate-budget",
+      "pass-budget",
+      "expired-deadline"
+    ]
+  },
+  "actualStockSavedBankParity": {
+    "file": "palecreel-dense-shared-actual-parity-q1771.json",
+    "sha256": "0526b76a178dcc01e1a3192559b7c95c448472d095e92989b751f3ffd4728414",
+    "oldBlocked31": true,
+    "alternate464AllSourceFirstHits": true
+  },
+  "modules": {
+    "tools/civilization/prestige-dense-whole-silhouette-proposal.mjs": "3791c06fc414d2e46b983f55b07553ba887fdb386f900671542e6e182345b2d3",
+    "tools/civilization/prestige-foreground-clear-exterior-dense-proposal.mjs": "39062ad66f50ffc8d47871a15fc2896fa7cdaa0cbb1f19130d6ad1cb4a1db4a7",
+    "tools/civilization/prestige-foreground-clear-exterior-cached-DOT-dense-proposal.mjs": "5b963046ea0a76dcf655f10d59bfe9249ad1e7221c19e4673181e4aadf179878",
+    "tests/helpers/civ-prestige-visual-views-cached-DOT.mjs": "a3b5e105143be7eddf7ddeb91277b8ea9b14b06f000e03c0ecf09e7dd63cc491"
+  },
+  "tests": {
+    "tests/prestige-foreground-candidate-diagnostics-dense-base-proposal.test.mjs": "f28b465884f7a96bf41fb542be71b88423e50d9a876fc7a3423111b072a26400",
+    "tests/prestige-foreground-candidate-diagnostics-dense-cached-proposal.test.mjs": "c28ca781afa2b747765db3f6d18e72c039244f79fe1b7187b0b9a0dd91b527d1",
+    "tests/prestige-foreground-clear-exterior-dense-base-proposal.test.mjs": "9bf2d7b97bef1c1d7303bbf3379e2bfeee7e6618c79e55fae8d83308e574f554",
+    "tests/prestige-foreground-clear-exterior-dense-cached-proposal.test.mjs": "2d952e8fdbbc185ce80da48bef71980cdcc0ca319343b05ba45b432f55ca60d4",
+    "tests/prestige-foreground-strict-prefilter-dense-base-proposal.test.mjs": "60e19a189c3639c22cd799de8e6ccf100df9f64ccce6a8f33c4a3c2b494d9d83"
+  },
+  "noNativeReplay": true,
+  "noBrowserRun": true,
+  "noProductionCredit": true
+}

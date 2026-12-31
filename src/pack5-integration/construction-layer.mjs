@@ -359,6 +359,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
          snapshot.format!==PACK5_BUILDER_SIDECAR||snapshot.seed!==seed||
          !Array.isArray(snapshot.entries)||snapshot.entries.length>PACK5_BUILDER_MAX_INSTANCES)
         throw Error('Invalid or cross-seed Pack 5 builder sidecar');
+      const mountedMoonthread=fitted.moonthreadPack5RestoreBinding(world);if(mountedMoonthread&&JSON.stringify(snapshot)!==JSON.stringify(mountedMoonthread.snapshot()))throw Error('Exact authenticated Moonthread saved source rows required');
       const mountedSundried=fitted.sundriedPartition(world,world.pack5Layer);
       if(mountedSundried&&JSON.stringify(snapshot)!==JSON.stringify(world.pack5Layer.snapshot()))throw Error('Exact authenticated Sundried saved source rows required');
       const desert=fitted.desertOwner(world);

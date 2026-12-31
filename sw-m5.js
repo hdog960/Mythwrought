@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-gizmo-rimewatch-role-1773';
-const ASSET_RELEASE='20261231-alpha-gizmo-rimewatch-role-1773';
+const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-moonthread-restore-q1774';
+const ASSET_RELEASE='20261231-alpha-moonthread-restore-q1774';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b.json.gz",
