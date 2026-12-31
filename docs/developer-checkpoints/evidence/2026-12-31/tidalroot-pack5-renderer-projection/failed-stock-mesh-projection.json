@@ -1,0 +1,69 @@
+{
+  "authority": false,
+  "source": "r1:harbor-office:enchanted-forest:medium:003",
+  "version": "674e258b7aee9ccc647c90802c4f54ece754379bcbb573860b6beacfad8e3788",
+  "bankSha256": "ac6e4efc9fb741ddde4bcac47443a9a077ccfbf5857ea771262537c102e360d1",
+  "actualStockMeshesMeasured": true,
+  "rows": [
+    {
+      "record": {
+        "anchor": [
+          15757,
+          10,
+          -7943
+        ],
+        "symbolicId": "pack5:086",
+        "rotation": 0,
+        "variant": "ledger-service"
+      },
+      "base": 33696,
+      "fit": 0,
+      "extra": 0,
+      "parts": 6,
+      "reserved": 33696,
+      "actual": 41472,
+      "missing": 7776
+    },
+    {
+      "record": {
+        "anchor": [
+          15758,
+          10,
+          -7924
+        ],
+        "symbolicId": "pack5:086",
+        "rotation": 0,
+        "variant": "ledger-service"
+      },
+      "base": 33696,
+      "fit": 0,
+      "extra": 0,
+      "parts": 6,
+      "reserved": 33696,
+      "actual": 41472,
+      "missing": 7776
+    }
+  ],
+  "actualStockRendererPreflight": {
+    "vertices": 0,
+    "instances": 0,
+    "bytes": 0,
+    "hasBuffer": false,
+    "pages": 0,
+    "drawCalls": 0,
+    "pendingPages": 2,
+    "visibleCandidates": 2,
+    "budgetExcluded": 0,
+    "oversizedInstances": 0,
+    "maxResidentBytes": 20971520,
+    "maxPages": 80,
+    "uploads": 0,
+    "uploadFailures": 1,
+    "totalUploadedBytes": 0,
+    "maxUploadedPageBytes": 0,
+    "lastError": "Error: Pack 5 source geometry exceeds single-page upload budget"
+  },
+  "controlledMockGlNoDrawCredit": true,
+  "cause": "exact fitted mesh appended but page reservation omits fitted bytes",
+  "noNativeReplay": true
+}

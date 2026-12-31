@@ -346,6 +346,9 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
  function snowExtras(world,record){
   const row=worlds.get(world)?.rows.get(key(record.anchor))
   if(!row)return 0
+  // Exact source-bound fitted Pack5 restore owners append these same authenticated mesh parts.
+  if(exactTidalrootPack5RestoreOwner(world,record.anchor,record.symbolicId,record.rotation,record.variant))return worldParts(world,record.anchor,record.symbolicId).length*36*36
+
   const exactShop=[["r2:pet-shop:temperate:small:05","4bd45bc0ccf46bd2a9f6f9fe98edaa1deebd70eecae88e2a86dba81c78c8fb8b"],["r2:potion-shop:temperate:small:01","2ad1201ead0bf8dc065459703a909eeaf70393249d0709b250b4bfe7bad10ecc"]].some(([id,v])=>row.source.canonicalId===id&&row.source.sourceVersion===v)
   if(!exactShop&&(row.source.sourceVersion!==snow.sourceVersion||row.source.canonicalId!==snow.canonicalId))return 0
   if(!same(record.anchor,row.at)||row.site.stock.orientation!==record.rotation||row.site.stock.variant!==record.variant)throw Error('Wrong fitted page owner')
