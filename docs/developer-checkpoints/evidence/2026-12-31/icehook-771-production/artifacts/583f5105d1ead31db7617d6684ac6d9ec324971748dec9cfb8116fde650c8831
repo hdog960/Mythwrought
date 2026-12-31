@@ -1,0 +1,121 @@
+{
+  "ready": true,
+  "elapsedMs": 267,
+  "samples": [
+    {
+      "elapsedMs": 60,
+      "raw": {
+        "mob": {
+          "enabled": true,
+          "species": 40,
+          "counts": {
+            "total": 0,
+            "awake": 0
+          },
+          "health": 100,
+          "readonly": false,
+          "damaged": false,
+          "companions": 0,
+          "healthAuthority": "canonical",
+          "mounted": false,
+          "creativeSpawned": 0,
+          "gpuSafe": true,
+          "elapsed": 0.3533000000000029
+        },
+        "writer": "active",
+        "lease": true,
+        "qualification": {
+          "active": true,
+          "naturalBirthAllowed": false,
+          "site": "civ:surface-v1:841327:-23:10",
+          "seed": 841327,
+          "generator": "mythwrought-world-ascension-v120",
+          "placementSha256": "b00280befba8105982c8e3df2458e405c63fa7756e5a32d94adfd65441560c2a",
+          "pavedStageSha256": "e5a7da7106eb31cf0ef1ddaf6f5ca37548686a61244eb7673a00e42cb6bdd726"
+        },
+        "pose": {
+          "x": -17178.5,
+          "z": 8061.5,
+          "feet": 10.005900317,
+          "yaw": 3.141592653589793,
+          "seed": 841327,
+          "creative": false,
+          "onGround": false
+        },
+        "resident": true,
+        "faults": []
+      },
+      "state": {
+        "ready": false,
+        "reason": "actual-observer-ground-or-seat-pending",
+        "observerReady": false,
+        "healthReason": "actual-leased-creature-health100"
+      }
+    },
+    {
+      "elapsedMs": 267,
+      "raw": {
+        "mob": {
+          "enabled": true,
+          "species": 40,
+          "counts": {
+            "total": 0,
+            "awake": 0
+          },
+          "health": 100,
+          "readonly": false,
+          "damaged": false,
+          "companions": 0,
+          "healthAuthority": "canonical",
+          "mounted": false,
+          "creativeSpawned": 0,
+          "gpuSafe": true,
+          "elapsed": 0.5417000000000006
+        },
+        "writer": "active",
+        "lease": true,
+        "qualification": {
+          "active": true,
+          "naturalBirthAllowed": false,
+          "site": "civ:surface-v1:841327:-23:10",
+          "seed": 841327,
+          "generator": "mythwrought-world-ascension-v120",
+          "placementSha256": "b00280befba8105982c8e3df2458e405c63fa7756e5a32d94adfd65441560c2a",
+          "pavedStageSha256": "e5a7da7106eb31cf0ef1ddaf6f5ca37548686a61244eb7673a00e42cb6bdd726"
+        },
+        "pose": {
+          "x": -17178.5,
+          "z": 8061.5,
+          "feet": 10.001535642,
+          "yaw": 3.141592653589793,
+          "seed": 841327,
+          "creative": false,
+          "onGround": true
+        },
+        "resident": true,
+        "faults": []
+      },
+      "state": {
+        "ready": true,
+        "reason": "actual-leased-creature-health100",
+        "health": 100,
+        "healthAuthority": "canonical",
+        "observerReady": true
+      }
+    }
+  ],
+  "measurement": {
+    "ready": true,
+    "reason": "actual-leased-creature-health100",
+    "health": 100,
+    "healthAuthority": "canonical",
+    "observerReady": true
+  },
+  "requireHealth": true,
+  "requireCanonicalHealth": true,
+  "seat": [
+    -17179,
+    10,
+    8061
+  ]
+}

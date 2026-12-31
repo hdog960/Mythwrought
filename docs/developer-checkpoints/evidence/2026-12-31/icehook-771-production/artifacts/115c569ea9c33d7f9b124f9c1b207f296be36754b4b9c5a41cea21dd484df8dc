@@ -1,0 +1,1028 @@
+{
+  "schema": "mythwrought.icehook-fresh-visitor-actual.v1",
+  "scope": {
+    "seed": 841327,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:841327:-23:10"
+  },
+  "plot": {
+    "canonicalId": "r1:fishing-lodge:snow:small:001",
+    "sourceVersion": "2ebca2a2a8ef38d19b819ef9bfdf83bcd1d9d5944a60c0b31d903bc187920aea",
+    "origin": [
+      -17188,
+      9,
+      8037
+    ],
+    "turns": 0
+  },
+  "source": "r1:fishing-lodge:snow:small:001",
+  "sourceVersion": "2ebca2a2a8ef38d19b819ef9bfdf83bcd1d9d5944a60c0b31d903bc187920aea",
+  "contractSha256": "b3753b669aa6de6d784967f59a10fb8a5638928dc9dfb0e15a91a033362b824c",
+  "pairPin": "b23a0450dae26677d55a52f335a94596292721874b5196b1e8c1de704671e86e",
+  "nativePin": "c8c256c594f5890f8a6385f584f7440b73097d95e8efe655a811616ed2a35251",
+  "manifestPin": "a57e3c53fbd7956de2cb3ec462b42d030afdc3d3cfa448872a65573f410f31aa",
+  "inputPin": "b58334910c6b5880a477e5f37f583b0f61228d644649020fbd8393bb4168829a",
+  "receiptPin": "8f7c2b2f6f4a113e565a83261d91b48399527e8c438975e372fd92bedb124066",
+  "healthPlanPin": "84fac0440b898d1b65738295fc1f6f8b889626d83cbacba45dbabb93a5d5caec",
+  "healthStatic": {
+    "ready": true,
+    "state": "canonical-health-wiring-and-native-scope-ready",
+    "registration": {
+      "mode": "worker-free",
+      "source": "r1:fishing-lodge:snow:small:001",
+      "version": "2ebca2a2a8ef38d19b819ef9bfdf83bcd1d9d5944a60c0b31d903bc187920aea",
+      "occupation": null,
+      "workerKey": null,
+      "contractSha256": "b3753b669aa6de6d784967f59a10fb8a5638928dc9dfb0e15a91a033362b824c"
+    },
+    "binding": {
+      "scope": {
+        "worldId": "world:841327",
+        "profileId": "mythwrought-world-ascension-v120",
+        "generation": "civ:ordinary-single-shop-player-health"
+      },
+      "site": "civ:surface-v1:841327:-23:10",
+      "source": "r1:fishing-lodge:snow:small:001",
+      "sourceVersion": "2ebca2a2a8ef38d19b819ef9bfdf83bcd1d9d5944a60c0b31d903bc187920aea",
+      "placementSha256": "b00280befba8105982c8e3df2458e405c63fa7756e5a32d94adfd65441560c2a",
+      "pavedStageSha256": "e5a7da7106eb31cf0ef1ddaf6f5ca37548686a61244eb7673a00e42cb6bdd726",
+      "workerFree": true
+    },
+    "authority": false,
+    "actualHealth": false,
+    "restore": "runtime-only-not-proven",
+    "source": "r1:fishing-lodge:snow:small:001",
+    "version": "2ebca2a2a8ef38d19b819ef9bfdf83bcd1d9d5944a60c0b31d903bc187920aea",
+    "placementContractSha256": "b3753b669aa6de6d784967f59a10fb8a5638928dc9dfb0e15a91a033362b824c",
+    "manifestSha256": "a57e3c53fbd7956de2cb3ec462b42d030afdc3d3cfa448872a65573f410f31aa",
+    "pairSha256": "b23a0450dae26677d55a52f335a94596292721874b5196b1e8c1de704671e86e",
+    "nativeSha256": "c8c256c594f5890f8a6385f584f7440b73097d95e8efe655a811616ed2a35251",
+    "classification": "village"
+  },
+  "expected": [
+    "b00280befba8105982c8e3df2458e405c63fa7756e5a32d94adfd65441560c2a",
+    "e5a7da7106eb31cf0ef1ddaf6f5ca37548686a61244eb7673a00e42cb6bdd726"
+  ],
+  "expectedBanks": {
+    "base": "e0c098b78ecb2e0142a94d58cb1707afd4b9faf80e673d0c4a3d85f5234321a5",
+    "profile": "1049624c61a067b5d26016603c8b0c8dc5aca6a328e22ce28df37bcdcc093cab",
+    "pack2": "3f18d2992761c97ab8e8980a15c2207d56c1ef46a5efdd007ac663caaa9f039b",
+    "manual14": "e59be21e42d471e57e5f8efb3e109d9692b81575bbb745d9e4659db061fc32f8",
+    "pack5": "7056f89ca2b1d97b26cc396821b379d6241b2f2c206202ff5c211af8cedbd9f1",
+    "pack3": "af47f8dfe03f7496172ce335bcb9a28af65ebf3d36d12fb86f33e6934429997f",
+    "constructionFence": "2e39fe08846382e5bdb4fca3f6d7a0a0daa7cbd8787860ac013cf2864a6ddb5b"
+  },
+  "route": [
+    [
+      -17176.5,
+      9,
+      8033.5
+    ],
+    [
+      -17176.5,
+      9,
+      8034.5
+    ],
+    [
+      -17176.5,
+      9,
+      8035.5
+    ],
+    [
+      -17176.5,
+      9,
+      8036.5
+    ],
+    [
+      -17176.5,
+      9,
+      8037.5
+    ],
+    [
+      -17176.5,
+      10,
+      8038.5
+    ],
+    [
+      -17176.5,
+      10,
+      8039.5
+    ],
+    [
+      -17176.5,
+      10,
+      8038.5
+    ],
+    [
+      -17176.5,
+      10,
+      8039.5
+    ],
+    [
+      -17177.5,
+      10,
+      8039.5
+    ],
+    [
+      -17178.5,
+      10,
+      8039.5
+    ],
+    [
+      -17178.5,
+      10,
+      8040.5
+    ],
+    [
+      -17178.5,
+      10,
+      8041.5
+    ],
+    [
+      -17178.5,
+      10,
+      8040.5
+    ],
+    [
+      -17178.5,
+      10,
+      8039.5
+    ],
+    [
+      -17177.5,
+      10,
+      8039.5
+    ],
+    [
+      -17177.5,
+      10,
+      8040.5
+    ],
+    [
+      -17177.5,
+      10,
+      8041.5
+    ],
+    [
+      -17177.5,
+      10,
+      8042.5
+    ],
+    [
+      -17177.5,
+      10,
+      8043.5
+    ],
+    [
+      -17177.5,
+      10,
+      8042.5
+    ],
+    [
+      -17177.5,
+      10,
+      8041.5
+    ],
+    [
+      -17177.5,
+      10,
+      8040.5
+    ],
+    [
+      -17177.5,
+      10,
+      8039.5
+    ],
+    [
+      -17176.5,
+      10,
+      8039.5
+    ],
+    [
+      -17175.5,
+      10,
+      8039.5
+    ],
+    [
+      -17174.5,
+      10,
+      8039.5
+    ],
+    [
+      -17173.5,
+      10,
+      8039.5
+    ],
+    [
+      -17172.5,
+      10,
+      8039.5
+    ],
+    [
+      -17171.5,
+      10,
+      8039.5
+    ],
+    [
+      -17170.5,
+      10,
+      8039.5
+    ],
+    [
+      -17169.5,
+      10,
+      8039.5
+    ],
+    [
+      -17169.5,
+      10,
+      8040.5
+    ],
+    [
+      -17169.5,
+      10,
+      8041.5
+    ],
+    [
+      -17169.5,
+      10,
+      8042.5
+    ],
+    [
+      -17169.5,
+      10,
+      8043.5
+    ],
+    [
+      -17169.5,
+      10,
+      8044.5
+    ],
+    [
+      -17169.5,
+      10,
+      8045.5
+    ],
+    [
+      -17169.5,
+      10,
+      8044.5
+    ],
+    [
+      -17169.5,
+      10,
+      8043.5
+    ],
+    [
+      -17169.5,
+      10,
+      8042.5
+    ],
+    [
+      -17168.5,
+      10,
+      8042.5
+    ],
+    [
+      -17168.5,
+      10,
+      8043.5
+    ],
+    [
+      -17168.5,
+      10,
+      8044.5
+    ],
+    [
+      -17168.5,
+      10,
+      8045.5
+    ],
+    [
+      -17168.5,
+      10,
+      8046.5
+    ],
+    [
+      -17168.5,
+      10,
+      8047.5
+    ],
+    [
+      -17168.5,
+      10,
+      8048.5
+    ],
+    [
+      -17168.5,
+      10,
+      8049.5
+    ],
+    [
+      -17168.5,
+      10,
+      8050.5
+    ],
+    [
+      -17168.5,
+      10,
+      8051.5
+    ],
+    [
+      -17168.5,
+      10,
+      8052.5
+    ],
+    [
+      -17168.5,
+      10,
+      8051.5
+    ],
+    [
+      -17168.5,
+      10,
+      8050.5
+    ],
+    [
+      -17168.5,
+      10,
+      8049.5
+    ],
+    [
+      -17168.5,
+      10,
+      8048.5
+    ],
+    [
+      -17168.5,
+      10,
+      8047.5
+    ],
+    [
+      -17168.5,
+      10,
+      8046.5
+    ],
+    [
+      -17168.5,
+      10,
+      8045.5
+    ],
+    [
+      -17168.5,
+      10,
+      8044.5
+    ],
+    [
+      -17168.5,
+      10,
+      8043.5
+    ],
+    [
+      -17168.5,
+      10,
+      8042.5
+    ],
+    [
+      -17169.5,
+      10,
+      8042.5
+    ],
+    [
+      -17169.5,
+      10,
+      8041.5
+    ],
+    [
+      -17169.5,
+      10,
+      8040.5
+    ],
+    [
+      -17169.5,
+      10,
+      8039.5
+    ],
+    [
+      -17170.5,
+      10,
+      8039.5
+    ],
+    [
+      -17171.5,
+      10,
+      8039.5
+    ],
+    [
+      -17172.5,
+      10,
+      8039.5
+    ],
+    [
+      -17172.5,
+      10,
+      8040.5
+    ],
+    [
+      -17172.5,
+      10,
+      8041.5
+    ],
+    [
+      -17172.5,
+      10,
+      8042.5
+    ],
+    [
+      -17172.5,
+      10,
+      8043.5
+    ],
+    [
+      -17172.5,
+      10,
+      8044.5
+    ],
+    [
+      -17172.5,
+      10,
+      8045.5
+    ],
+    [
+      -17172.5,
+      10,
+      8046.5
+    ],
+    [
+      -17172.5,
+      10,
+      8047.5
+    ],
+    [
+      -17172.5,
+      10,
+      8048.5
+    ],
+    [
+      -17172.5,
+      10,
+      8049.5
+    ],
+    [
+      -17172.5,
+      10,
+      8050.5
+    ],
+    [
+      -17172.5,
+      10,
+      8051.5
+    ],
+    [
+      -17172.5,
+      10,
+      8052.5
+    ],
+    [
+      -17172.5,
+      10,
+      8053.5
+    ],
+    [
+      -17172.5,
+      10,
+      8054.5
+    ],
+    [
+      -17172.5,
+      10,
+      8055.5
+    ],
+    [
+      -17172.5,
+      10,
+      8056.5
+    ],
+    [
+      -17172.5,
+      10,
+      8057.5
+    ],
+    [
+      -17172.5,
+      10,
+      8056.5
+    ],
+    [
+      -17172.5,
+      10,
+      8055.5
+    ],
+    [
+      -17172.5,
+      10,
+      8054.5
+    ],
+    [
+      -17172.5,
+      10,
+      8053.5
+    ],
+    [
+      -17172.5,
+      10,
+      8052.5
+    ],
+    [
+      -17172.5,
+      10,
+      8051.5
+    ],
+    [
+      -17172.5,
+      10,
+      8050.5
+    ],
+    [
+      -17172.5,
+      10,
+      8049.5
+    ],
+    [
+      -17172.5,
+      10,
+      8048.5
+    ],
+    [
+      -17172.5,
+      10,
+      8047.5
+    ],
+    [
+      -17172.5,
+      10,
+      8046.5
+    ],
+    [
+      -17172.5,
+      10,
+      8045.5
+    ],
+    [
+      -17172.5,
+      10,
+      8044.5
+    ],
+    [
+      -17172.5,
+      10,
+      8043.5
+    ],
+    [
+      -17172.5,
+      10,
+      8042.5
+    ],
+    [
+      -17172.5,
+      10,
+      8041.5
+    ],
+    [
+      -17172.5,
+      10,
+      8040.5
+    ],
+    [
+      -17172.5,
+      10,
+      8039.5
+    ],
+    [
+      -17173.5,
+      10,
+      8039.5
+    ],
+    [
+      -17173.5,
+      10,
+      8040.5
+    ],
+    [
+      -17173.5,
+      10,
+      8041.5
+    ],
+    [
+      -17173.5,
+      10,
+      8042.5
+    ],
+    [
+      -17173.5,
+      10,
+      8043.5
+    ],
+    [
+      -17173.5,
+      10,
+      8044.5
+    ],
+    [
+      -17173.5,
+      10,
+      8045.5
+    ],
+    [
+      -17173.5,
+      10,
+      8046.5
+    ],
+    [
+      -17173.5,
+      10,
+      8047.5
+    ],
+    [
+      -17173.5,
+      10,
+      8048.5
+    ],
+    [
+      -17173.5,
+      10,
+      8049.5
+    ],
+    [
+      -17173.5,
+      10,
+      8050.5
+    ],
+    [
+      -17173.5,
+      10,
+      8051.5
+    ],
+    [
+      -17173.5,
+      10,
+      8052.5
+    ],
+    [
+      -17173.5,
+      10,
+      8053.5
+    ],
+    [
+      -17173.5,
+      10,
+      8054.5
+    ],
+    [
+      -17173.5,
+      10,
+      8055.5
+    ],
+    [
+      -17173.5,
+      10,
+      8056.5
+    ],
+    [
+      -17174.5,
+      10,
+      8056.5
+    ],
+    [
+      -17174.5,
+      10,
+      8057.5
+    ],
+    [
+      -17175.5,
+      10,
+      8057.5
+    ],
+    [
+      -17176.5,
+      10,
+      8057.5
+    ],
+    [
+      -17177.5,
+      10,
+      8057.5
+    ],
+    [
+      -17178.5,
+      10,
+      8057.5
+    ],
+    [
+      -17178.5,
+      10,
+      8058.5
+    ],
+    [
+      -17178.5,
+      10,
+      8059.5
+    ],
+    [
+      -17178.5,
+      10,
+      8060.5
+    ],
+    [
+      -17178.5,
+      10,
+      8061.5
+    ]
+  ],
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "front-cold-trade-bay",
+      "middle-east-net-room",
+      "rear-west-dry-cooperative"
+    ],
+    "fixtures": [
+      {
+        "name": "dry-net-knot-frame",
+        "local": [
+          8,
+          1,
+          4
+        ],
+        "point": [
+          -17180,
+          10,
+          8041
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "name": "unused-ice-pier-chart",
+        "local": [
+          19,
+          1,
+          4
+        ],
+        "point": [
+          -17169,
+          10,
+          8041
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "name": "cold-rope-spool",
+        "local": [
+          18,
+          1,
+          15
+        ],
+        "point": [
+          -17170,
+          10,
+          8052
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "name": "frozen-basket-ledger",
+        "local": [
+          8,
+          1,
+          24
+        ],
+        "point": [
+          -17180,
+          10,
+          8061
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "name": "snow-beam-trim",
+        "local": [
+          9,
+          1,
+          6
+        ],
+        "point": [
+          -17179,
+          10,
+          8043
+        ],
+        "asset": "pack1:005",
+        "id": 13
+      }
+    ]
+  },
+  "errors": [],
+  "rooms": [],
+  "health": [
+    {
+      "label": "warm-boot",
+      "ready": true,
+      "reason": "actual-leased-creature-health100",
+      "health": 100,
+      "healthAuthority": "canonical",
+      "observerReady": true
+    },
+    {
+      "label": "view-before-0",
+      "ready": true,
+      "reason": "actual-leased-creature-health100",
+      "health": 100,
+      "healthAuthority": "canonical",
+      "observerReady": true
+    },
+    {
+      "label": "view-ready-0",
+      "ready": true,
+      "reason": "actual-leased-creature-health100",
+      "health": 100,
+      "healthAuthority": "canonical",
+      "observerReady": true
+    },
+    {
+      "label": "view-after-0",
+      "ready": true,
+      "reason": "actual-leased-creature-health100",
+      "health": 100,
+      "healthAuthority": "canonical",
+      "observerReady": true
+    },
+    {
+      "label": "view-before-1",
+      "ready": true,
+      "reason": "actual-leased-creature-health100",
+      "health": 100,
+      "healthAuthority": "canonical",
+      "observerReady": true
+    }
+  ],
+  "network": [
+    {
+      "label": "warm",
+      "offlineTransport": true,
+      "serviceWorker": true,
+      "htmlSha256": "8002f03591157cb6a916842dc84271949feaff8a8eb0938f94b80ac2ff3a99fb",
+      "navigatorOnline": false,
+      "documentURL": "http://127.0.0.1:58436/?alpha-preview"
+    }
+  ],
+  "actualInstalled": false,
+  "imageReviewPending": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:58436",
+    "profileAbsentMs": 1798692011797,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798692012506,
+        "requests": [
+          {
+            "requestId": "9A2B0E46846300478833C37C45478FCD",
+            "method": "GET",
+            "url": "http://127.0.0.1:58436/preboot",
+            "ms": 1798692012518
+          },
+          {
+            "requestId": "1049DAACD07EC87566C42DB8310B465A",
+            "method": "GET",
+            "url": "http://127.0.0.1:58436/?alpha-preview",
+            "ms": 1798692038925
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "9A2B0E46846300478833C37C45478FCD",
+            "url": "http://127.0.0.1:58436/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798692012525
+          },
+          {
+            "requestId": "1049DAACD07EC87566C42DB8310B465A",
+            "url": "http://127.0.0.1:58436/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798692038927
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:58436/preboot",
+            "ms": 1798692012528
+          },
+          {
+            "url": "http://127.0.0.1:58436/?alpha-preview",
+            "ms": 1798692038931
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:58436/preboot",
+            "ms": 1798692012510
+          },
+          {
+            "url": "http://127.0.0.1:58436/?alpha-preview",
+            "ms": 1798692038919
+          }
+        ]
+      }
+    ]
+  },
+  "worker": {
+    "release": "20261231-alpha-icehook-private-ready-770",
+    "count": 2338
+  },
+  "qualification": [
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:841327:-23:10",
+      "seed": 841327,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "b00280befba8105982c8e3df2458e405c63fa7756e5a32d94adfd65441560c2a",
+      "pavedStageSha256": "e5a7da7106eb31cf0ef1ddaf6f5ca37548686a61244eb7673a00e42cb6bdd726"
+    }
+  ],
+  "before": {
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "expected": [
+      "b00280befba8105982c8e3df2458e405c63fa7756e5a32d94adfd65441560c2a",
+      "e5a7da7106eb31cf0ef1ddaf6f5ca37548686a61244eb7673a00e42cb6bdd726"
+    ],
+    "name": "Pinewick",
+    "roads": [
+      "-17181,8,8032",
+      "-17180,8,8032",
+      "-17179,8,8032",
+      "-17178,8,8032",
+      "-17177,8,8032",
+      "-17175,8,8032",
+      "-17174,8,8032",
+      "-17173,9,8032",
+      "-17172,9,8032",
+      "-17171,9,8032",
+      "-17170,9,8032"
+    ],
+    "banks": {
+      "base": "e0c098b78ecb2e0142a94d58cb1707afd4b9faf80e673d0c4a3d85f5234321a5",
+      "profile": "1049624c61a067b5d26016603c8b0c8dc5aca6a328e22ce28df37bcdcc093cab",
+      "pack2": "3f18d2992761c97ab8e8980a15c2207d56c1ef46a5efdd007ac663caaa9f039b",
+      "manual14": "e59be21e42d471e57e5f8efb3e109d9692b81575bbb745d9e4659db061fc32f8",
+      "pack5": "7056f89ca2b1d97b26cc396821b379d6241b2f2c206202ff5c211af8cedbd9f1",
+      "pack3": "af47f8dfe03f7496172ce335bcb9a28af65ebf3d36d12fb86f33e6934429997f",
+      "constructionFence": "2e39fe08846382e5bdb4fca3f6d7a0a0daa7cbd8787860ac013cf2864a6ddb5b"
+    },
+    "openings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fixtureIds": [
+      4,
+      4,
+      4,
+      4,
+      13
+    ],
+    "faults": [],
+    "lease": true,
+    "occupancy": {
+      "count": 1787,
+      "roof": 436,
+      "failures": [],
+      "ok": true
+    },
+    "idsSha256": "de4124a641e026bbd6f4de4f64e611ec6f329099d49c001b31da915ff3623806",
+    "passive": {
+      "site": "civ:surface-v1:841327:-23:10",
+      "citizens": [],
+      "tradeAvailable": false
+    }
+  },
+  "ok": false,
+  "error": "AssertionError [ERR_ASSERTION]: Incomplete full-source draw"
+}

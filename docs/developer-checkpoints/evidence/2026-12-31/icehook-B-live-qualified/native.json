@@ -1,0 +1,251 @@
+{
+  "authority": "detached-only-stock-native-candidate-adapter",
+  "underlyingActualReport": "D:/MW-CIV-Icehook-Pixel-Private-q1717/r1-fishing-lodge-snow-small-001-841327--23_10-1798691436869.json",
+  "underlyingActualSha256": "472e0631573c937717f08223be8d8acfa803b2e660992f5737614100a83bd2c6",
+  "seed": 841327,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:841327:-23:10",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      -17203,
+      6,
+      8098
+    ],
+    "radius": 16,
+    "minY": 4,
+    "maxY": 10,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      1,
+      272,
+      276,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "productionQualified": false,
+  "results": [
+    {
+      "canonicalId": "r1:fishing-lodge:snow:small:001",
+      "sourceVersion": "2ebca2a2a8ef38d19b819ef9bfdf83bcd1d9d5944a60c0b31d903bc187920aea",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          -17188,
+          9,
+          8037
+        ],
+        "turns": 0,
+        "stageSha256": "b00280befba8105982c8e3df2458e405c63fa7756e5a32d94adfd65441560c2a",
+        "pavedStageSha256": "e5a7da7106eb31cf0ef1ddaf6f5ca37548686a61244eb7673a00e42cb6bdd726",
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "seed": 841327,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:841327:-23:10"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r1:fishing-lodge:snow:small:001",
+            "sourceVersion": "2ebca2a2a8ef38d19b819ef9bfdf83bcd1d9d5944a60c0b31d903bc187920aea",
+            "origin": [
+              -17188,
+              9,
+              8037
+            ],
+            "turns": 0
+          },
+          "contractSha256": "b3753b669aa6de6d784967f59a10fb8a5638928dc9dfb0e15a91a033362b824c",
+          "placementSha256": "b00280befba8105982c8e3df2458e405c63fa7756e5a32d94adfd65441560c2a",
+          "mountedImageSha256": "1b44852ed921d6ef73902583c8173aba5439b2648055c7e28827915a5d34e31b",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -17177,
+                10,
+                8038
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -17177,
+              "feet": 9,
+              "z": 8033
+            },
+            "approachRoadEnd": {
+              "x": -17177,
+              "feet": 9,
+              "z": 8033
+            },
+            "course": [
+              {
+                "x": -17177,
+                "feet": 9,
+                "z": 8033
+              },
+              {
+                "x": -17176.9,
+                "feet": 9,
+                "z": 8033
+              },
+              {
+                "x": -17176.9,
+                "feet": 9,
+                "z": 8034
+              },
+              {
+                "x": -17176.9,
+                "feet": 9,
+                "z": 8035
+              },
+              {
+                "x": -17176.9,
+                "feet": 9,
+                "z": 8036
+              },
+              {
+                "x": -17176.9,
+                "feet": 9,
+                "z": 8037
+              },
+              {
+                "x": -17176.9,
+                "feet": 10,
+                "z": 8038
+              },
+              {
+                "x": -17177,
+                "feet": 10,
+                "z": 8039
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "e5a7da7106eb31cf0ef1ddaf6f5ca37548686a61244eb7673a00e42cb6bdd726"
+        }
+      }
+    }
+  ],
+  "roleEvidence": {
+    "key": "icehook",
+    "canonicalId": "r1:fishing-lodge:snow:small:001",
+    "sourceVersion": "2ebca2a2a8ef38d19b819ef9bfdf83bcd1d9d5944a60c0b31d903bc187920aea",
+    "placementContractSha256": "b3753b669aa6de6d784967f59a10fb8a5638928dc9dfb0e15a91a033362b824c",
+    "entrance": [
+      11,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "pack1:005"
+    ],
+    "fixtures": [
+      [
+        "dry-net-knot-frame",
+        [
+          8,
+          1,
+          4
+        ]
+      ],
+      [
+        "unused-ice-pier-chart",
+        [
+          19,
+          1,
+          4
+        ]
+      ],
+      [
+        "cold-rope-spool",
+        [
+          18,
+          1,
+          15
+        ]
+      ],
+      [
+        "frozen-basket-ledger",
+        [
+          8,
+          1,
+          24
+        ]
+      ],
+      [
+        "snow-beam-trim",
+        [
+          9,
+          1,
+          6
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "front-cold-trade-bay",
+        [
+          9,
+          1,
+          4
+        ]
+      ],
+      [
+        "middle-east-net-room",
+        [
+          19,
+          1,
+          15
+        ]
+      ],
+      [
+        "rear-west-dry-cooperative",
+        [
+          9,
+          1,
+          24
+        ]
+      ]
+    ],
+    "exactPhysicalTrim": {
+      "asset": "pack1:005",
+      "at": [
+        9,
+        1,
+        6
+      ],
+      "purpose": "snow-beam-trim",
+      "numericId": 13,
+      "orientation": "north",
+      "stockIdentity": "Polished stone"
+    }
+  },
+  "physicalRows": 1787,
+  "candidateOnly": true,
+  "admitted": false,
+  "actualInstalled": false
+}
