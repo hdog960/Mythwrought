@@ -1,0 +1,321 @@
+{
+  "authority": "detached-only-stock-native-candidate-adapter",
+  "underlyingActualReport": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/r1-fishing-lodge-enchanted-forest-large-002-85739-199_-181-1798705545343.json",
+  "underlyingActualSha256": "eb39b1f1eb05bbf7f0560cb61c3a87e1dba889a146eb8b8b9aa0c2c4447843b9",
+  "rebind": "D:\\MW-CIV-Palecreel-Pixel-Private-q1765/rebind-B-q1767.json",
+  "rebindSha256": "de8d965172041749b80839c85e978222e24cf0b88b7115b39fb209c220ec62b9",
+  "seed": 85739,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:85739:199:-181",
+    "classification": "town",
+    "biome": "enchanted-forest",
+    "center": [
+      153218,
+      9,
+      -138548
+    ],
+    "radius": 30,
+    "minY": 3,
+    "maxY": 10,
+    "bearingSamples": 22,
+    "surfaceMaterials": [
+      1,
+      403,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "productionQualified": false,
+  "results": [
+    {
+      "canonicalId": "r1:fishing-lodge:enchanted-forest:large:002",
+      "sourceVersion": "6f136a7bf58dc03aff7e085aa6061bb58db3520379ac58ad2e0652050cf696ea",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          153165,
+          11,
+          -138528
+        ],
+        "turns": 0,
+        "stageSha256": "d1eb9032b9dbbeb6e212e06ed66269a8438193c7156d8d2e881596f5684177f1",
+        "pavedStageSha256": "f1dcd91a31e7bebe3ffd828d6d65c4c7dd84280b343cbcd52bd42a586da3da9f",
+        "publicApproachCourse": {
+          "kind": "retained-exact-actual-bank-approach",
+          "scope": {
+            "seed": 85739,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:85739:199:-181"
+          },
+          "contractSha256": "a8c3f45b8f109e99dc4c7ec926e69cf6469ab31fff86b39b0576b0a5a99dc992",
+          "placementSha256": "d1eb9032b9dbbeb6e212e06ed66269a8438193c7156d8d2e881596f5684177f1",
+          "companionPavingSha256": "f1dcd91a31e7bebe3ffd828d6d65c4c7dd84280b343cbcd52bd42a586da3da9f",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                153176,
+                12,
+                -138527
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 153176,
+              "feet": 11,
+              "z": -138532
+            },
+            "approachRoadEnd": {
+              "x": 153176,
+              "feet": 11,
+              "z": -138532
+            },
+            "course": [
+              {
+                "x": 153176,
+                "feet": 11,
+                "z": -138532
+              },
+              {
+                "x": 153176.1,
+                "feet": 11,
+                "z": -138532
+              },
+              {
+                "x": 153176.1,
+                "feet": 11,
+                "z": -138531
+              },
+              {
+                "x": 153176.1,
+                "feet": 11,
+                "z": -138530
+              },
+              {
+                "x": 153176.1,
+                "feet": 11,
+                "z": -138529
+              },
+              {
+                "x": 153176.1,
+                "feet": 12,
+                "z": -138528
+              },
+              {
+                "x": 153176.1,
+                "feet": 12,
+                "z": -138527
+              },
+              {
+                "x": 153176,
+                "feet": 12,
+                "z": -138526
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "roleEvidence": {
+    "key": "palecreel",
+    "canonicalId": "r1:fishing-lodge:enchanted-forest:large:002",
+    "sourceVersion": "6f136a7bf58dc03aff7e085aa6061bb58db3520379ac58ad2e0652050cf696ea",
+    "placementContractSha256": "a8c3f45b8f109e99dc4c7ec926e69cf6469ab31fff86b39b0576b0a5a99dc992",
+    "entrance": [
+      11,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "pack4:059",
+      "pack4:058",
+      "pack4:059",
+      "pack4:056",
+      "pack4:057",
+      "pack4:056",
+      "pack4:059",
+      "pack4:058",
+      "pack4:057",
+      "pack4:059",
+      "pack4:056",
+      "pack4:056"
+    ],
+    "fixtures": [
+      [
+        "office ledger table",
+        [
+          9,
+          1,
+          6
+        ]
+      ],
+      [
+        "arrival bench",
+        [
+          15,
+          1,
+          5
+        ]
+      ],
+      [
+        "sorting table",
+        [
+          20,
+          1,
+          16
+        ]
+      ],
+      [
+        "sorting barrel",
+        [
+          28,
+          1,
+          17
+        ]
+      ],
+      [
+        "cool room box",
+        [
+          32,
+          1,
+          8
+        ]
+      ],
+      [
+        "cool room barrel",
+        [
+          36,
+          1,
+          12
+        ]
+      ],
+      [
+        "net stretching table",
+        [
+          9,
+          1,
+          23
+        ]
+      ],
+      [
+        "net mending bench",
+        [
+          13,
+          1,
+          24
+        ]
+      ],
+      [
+        "dispatch crate",
+        [
+          28,
+          1,
+          26
+        ]
+      ],
+      [
+        "dispatch ledger",
+        [
+          33,
+          1,
+          26
+        ]
+      ],
+      [
+        "west slip barrel",
+        [
+          13,
+          1,
+          32
+        ]
+      ],
+      [
+        "east slip barrel",
+        [
+          31,
+          1,
+          32
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "office",
+        [
+          10,
+          1,
+          6
+        ]
+      ],
+      [
+        "sorting",
+        [
+          21,
+          1,
+          16
+        ]
+      ],
+      [
+        "cold-store",
+        [
+          33,
+          1,
+          8
+        ]
+      ],
+      [
+        "mending",
+        [
+          10,
+          1,
+          23
+        ]
+      ],
+      [
+        "dispatch",
+        [
+          29,
+          1,
+          26
+        ]
+      ],
+      [
+        "west-boardwalk",
+        [
+          14,
+          1,
+          32
+        ]
+      ],
+      [
+        "east-boardwalk",
+        [
+          32,
+          1,
+          32
+        ]
+      ]
+    ]
+  },
+  "physicalRows": 4760,
+  "candidateOnly": true,
+  "admitted": false,
+  "actualInstalled": false
+}
