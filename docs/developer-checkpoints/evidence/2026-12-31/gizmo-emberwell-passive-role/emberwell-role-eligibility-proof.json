@@ -1,0 +1,818 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "e21da89037520fa8c909aebd7ab160717d22cab0",
+  "revision": 1798,
+  "id": "r4:magical-research-institute:desert:small:01",
+  "version": "e80a61ffac496e2cfb8bce37270c758a3c568776dec4ff393e6ee5ef20d1bb6a",
+  "contract": "386521e927bfd9defa43498019858dcd779028097457fae9fdaf9f3e0f8bf36f",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "688b3e19cdd382babaf06d905e7275068e6d05a6376486b88142667d6480a1ef",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:desert:small:01",
+    "sourceVersion": "e80a61ffac496e2cfb8bce37270c758a3c568776dec4ff393e6ee5ef20d1bb6a",
+    "contract": "386521e927bfd9defa43498019858dcd779028097457fae9fdaf9f3e0f8bf36f",
+    "classification": "village",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "e6300668e4d1180517a0eb81157fbbae94241d6825ae3312b4abfec7184169ed"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          39,
+          2,
+          28
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          31,
+          2,
+          43
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          39,
+          2,
+          28
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          31,
+          2,
+          43
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          39,
+          22,
+          28
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            39,
+            21,
+            28
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          31,
+          22,
+          43
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            31,
+            21,
+            43
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          15,
+          2,
+          18
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 448,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 448,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          47,
+          2,
+          23
+        ],
+        "points": 41,
+        "fw": {
+          "ok": true,
+          "frames": 578,
+          "reached": 41,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 589,
+          "reached": 41,
+          "reason": null
+        }
+      },
+      {
+        "id": "glass-song-absorption-2",
+        "t": [
+          17,
+          2,
+          53
+        ],
+        "points": 65,
+        "fw": {
+          "ok": true,
+          "frames": 916,
+          "reached": 65,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 916,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "id": "dune-crystal-diffraction-3",
+        "t": [
+          49,
+          2,
+          51
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1001,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1012,
+          "reached": 71,
+          "reason": null
+        }
+      },
+      {
+        "id": "astrolabe-furnace-notes-4",
+        "t": [
+          29,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "sandscript-observation-5",
+        "t": [
+          30,
+          2,
+          38
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 542,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 552,
+          "reached": 39,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:29,2,1",
+        "t": [
+          29,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:24,2,18",
+        "t": [
+          24,
+          2,
+          18
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          40,
+          2,
+          28
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 549,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 560,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          32,
+          2,
+          43
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 640,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 651,
+          "reached": 46,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "380b07e6e071a19927e3ace522646ce8959b254d04a07c43aca5ed512e30db57",
+      "cold": "fd269372180a493e6770262c7fa1288d332f55f6317e72faa69743c904e7bed9",
+      "graph": "9fa4466e3f61aa888e7506a6db98962e23912f206199a7cc7a4429b030f0cbe8",
+      "route": "63e15c8f7507365cc79bf5b9df129900fed8b648aaed6ce60d0540baa04f7d60"
+    },
+    "sourceBankSha256": "f912fcf207d57d4b1d574f67a2af580f69aaa03f8a7036a82b51e26558c77849",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "8400d7c612757e1deb7038f4ca97ea3baafc938547004debdf0458ff0d4ca48e",
+    "newColdSha256": "0a12b8b2a7a2315904e120b836e11446eba4f2e74a93d0958b83e6addf29e1a6",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          15,
+          2,
+          18
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 448,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 448,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          47,
+          2,
+          23
+        ],
+        "points": 41,
+        "fw": {
+          "ok": true,
+          "frames": 578,
+          "reached": 41,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 589,
+          "reached": 41,
+          "reason": null
+        }
+      },
+      {
+        "id": "glass-song-absorption-2",
+        "t": [
+          17,
+          2,
+          53
+        ],
+        "points": 65,
+        "fw": {
+          "ok": true,
+          "frames": 916,
+          "reached": 65,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 916,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "id": "dune-crystal-diffraction-3",
+        "t": [
+          49,
+          2,
+          51
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1001,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1012,
+          "reached": 71,
+          "reason": null
+        }
+      },
+      {
+        "id": "astrolabe-furnace-notes-4",
+        "t": [
+          29,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "sandscript-observation-5",
+        "t": [
+          30,
+          2,
+          38
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 542,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 552,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:29,2,1",
+        "t": [
+          29,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:24,2,18",
+        "t": [
+          24,
+          2,
+          18
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          40,
+          2,
+          28
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 549,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 560,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          32,
+          2,
+          43
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 640,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 651,
+          "reached": 46,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          15,
+          2,
+          18
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 448,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 448,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          47,
+          2,
+          23
+        ],
+        "points": 41,
+        "fw": {
+          "ok": true,
+          "frames": 578,
+          "reached": 41,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 589,
+          "reached": 41,
+          "reason": null
+        }
+      },
+      {
+        "id": "glass-song-absorption-2",
+        "t": [
+          17,
+          2,
+          53
+        ],
+        "points": 65,
+        "fw": {
+          "ok": true,
+          "frames": 916,
+          "reached": 65,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 916,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "id": "dune-crystal-diffraction-3",
+        "t": [
+          49,
+          2,
+          51
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1001,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1012,
+          "reached": 71,
+          "reason": null
+        }
+      },
+      {
+        "id": "astrolabe-furnace-notes-4",
+        "t": [
+          29,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "sandscript-observation-5",
+        "t": [
+          30,
+          2,
+          38
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 542,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 552,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:29,2,1",
+        "t": [
+          29,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:24,2,18",
+        "t": [
+          24,
+          2,
+          18
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          40,
+          2,
+          28
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 549,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 560,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          32,
+          2,
+          43
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 640,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 651,
+          "reached": 46,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 11392,
+    "actualSeconds": {
+      "warm": 3.0987553,
+      "cold": 3.1443226,
+      "total": 6.2430779
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
