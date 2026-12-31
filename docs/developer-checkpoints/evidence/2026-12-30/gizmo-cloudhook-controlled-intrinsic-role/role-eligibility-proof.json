@@ -1,0 +1,565 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "head": "417903d07670096b96ecb0727c6e348db51ff248",
+  "revision": 1707,
+  "pins": [
+    "ce63454241524c99317c10c1d631b2951da084c694dfadd9ca2903bb63abecdc",
+    "1f5f2bd0dead13de70d89101af5c8711aecedc3c6c7eee029d4cddf57930184f",
+    "dc7ed554210945ec445c587c7773b822b41f58a93d6a6a668d2f5c363792a550",
+    "3906c480522a775555438166168208c3f32da501e11408e5ca5a41caa9756a90",
+    "40d15eea3a9133849aaa8a10f1f2c8e0497eb509fa4349ca392b03ed439b4ed7"
+  ],
+  "operationalPin": "539b21fda2223c039be6811e3463a4f56b95ca8d1966d5222c748370ec495754",
+  "id": "r1:fishing-lodge:mountain:large:001",
+  "version": "f542604b8c2ad8e8d328b758c70f284775a1776511aa595025fd0879e17be40f",
+  "contract": "d0d97f5d71af219487e694b1e145c3fff54fb8d08b5bcaffd6a97c60186c56ec",
+  "sourceReceipt": "304bd8af285a8e73e9ab4fd478c2abff629d08d9",
+  "sourceProofSha256": "12896047e4d684598d3833b5a894ef9419b991d3656cde1afe37496917d923bf",
+  "role": "passive-public-access",
+  "standingRecommendedDesignAuthorizedByRoot": true,
+  "rootApprovedExactPhysicalSample": true,
+  "workerFree": true,
+  "workingMechanics": 0,
+  "exactRegistration": {
+    "key": "cloudhook",
+    "canonicalId": "r1:fishing-lodge:mountain:large:001",
+    "sourceVersion": "f542604b8c2ad8e8d328b758c70f284775a1776511aa595025fd0879e17be40f",
+    "placementContractSha256": "d0d97f5d71af219487e694b1e145c3fff54fb8d08b5bcaffd6a97c60186c56ec",
+    "entrance": [
+      19,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "pack1:006"
+    ],
+    "fixtures": [
+      [
+        "dry-creel-sample",
+        [
+          17,
+          1,
+          5
+        ]
+      ],
+      [
+        "cliff-ledger",
+        [
+          24,
+          1,
+          5
+        ]
+      ],
+      [
+        "nonoperating-ice-hook",
+        [
+          6,
+          1,
+          20
+        ]
+      ],
+      [
+        "route-stone",
+        [
+          32,
+          1,
+          21
+        ]
+      ],
+      [
+        "windy-dry-map",
+        [
+          18,
+          1,
+          28
+        ]
+      ],
+      [
+        "retired-boat-plans",
+        [
+          9,
+          1,
+          39
+        ]
+      ],
+      [
+        "mountain-masonry-source-sample",
+        [
+          22,
+          1,
+          6
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "front-crossbay-landing",
+        [
+          18,
+          1,
+          5
+        ]
+      ],
+      [
+        "west-stone-net-gallery",
+        [
+          7,
+          1,
+          20
+        ]
+      ],
+      [
+        "east-cliff-watch-exchange",
+        [
+          33,
+          1,
+          21
+        ]
+      ],
+      [
+        "middle-sky-bridge",
+        [
+          19,
+          1,
+          28
+        ]
+      ],
+      [
+        "rear-dry-charter-store",
+        [
+          10,
+          1,
+          39
+        ]
+      ]
+    ],
+    "exactPhysicalSample": {
+      "asset": "pack1:006",
+      "at": [
+        22,
+        1,
+        6
+      ],
+      "purpose": "mountain-masonry-source-sample",
+      "orientation": "north",
+      "numericId": 14,
+      "stockIdentity": "Carved decorative stone",
+      "materialFamily": "masonry",
+      "authoredLabelNotMaterialClaim": false
+    }
+  },
+  "sourceEvidence": {
+    "exactNoServiceRegistry": true,
+    "stockSample": {
+      "authored": {
+        "at": [
+          22,
+          1,
+          6
+        ],
+        "role": "furnishing",
+        "asset": "pack1:006",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "unresolved",
+          "bounds": null,
+          "reason": "pack1:006 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+        },
+        "purpose": "mountain-masonry-source-sample",
+        "fullPhysicalBoundsApproved": false,
+        "orientationABIApproved": false
+      },
+      "stock": {
+        "id": 14,
+        "roster": 6,
+        "slug": "carved-stone",
+        "name": "Carved decorative stone",
+        "family": "masonry",
+        "symbolicRef": "pack1:006",
+        "support": "none",
+        "candidateOnly": true,
+        "productionRegistered": false
+      },
+      "shape": {
+        "symbol": "pack1:006",
+        "sourcePack": 1,
+        "numericId": 14,
+        "orientation": 0,
+        "variant": "lower",
+        "visibleBoxes": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        "selectionBoxes": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        "collisionBoxes": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        "occupiedOffsets": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "supportOffsets": [],
+        "supportPolicy": "none",
+        "physical": true,
+        "builderResolvable": true,
+        "livePlaceable": false,
+        "saveWritten": false
+      },
+      "code": [
+        {
+          "path": "src/builder-assets/manual-five-pack.mjs",
+          "sha256": "9ae86814c8f0eaea07b141820d4fccd7a457865921b277ffafa9e322b6e1f9cc",
+          "normalizedCrLfExact": true
+        },
+        {
+          "path": "src/block-packs/pack-1/builder-handoff.mjs",
+          "sha256": "c51f050ad08557578b56c93c2b03f14ac155b3a2f7e33f133d5d07000c82510f",
+          "normalizedCrLfExact": true
+        }
+      ]
+    },
+    "physicalSampleDescription": "Carved decorative stone masonry swatch; no operating mechanism",
+    "sixExplicitInertExhibits": true,
+    "priorAuditSha256": "868b52514c0bb5766845005ecd3e792f89977eafc6e57aa8d6b9171e00901f3b"
+  },
+  "exactRetainedControlledActual": {
+    "origin": [
+      469,
+      20,
+      471
+    ],
+    "sourceProofSha256": "12896047e4d684598d3833b5a894ef9419b991d3656cde1afe37496917d923bf",
+    "actualReportSha256": "32b54fc2c0813e3769c0ce865c1f68f9f856c42a59097e685e1d3ac9a9dc2d70",
+    "independentReportSha256": "41d460e0aeac5afab613b5a441d335cdef58ae3db3b545cd58bf49f2cd1e3cc7",
+    "firstIncorporationBytesVerified": true,
+    "actualStockSourceReadback": 3793,
+    "walkable": 880,
+    "fittedParts": 24,
+    "rayMeshCount": 24,
+    "archivedColdRouteTargets": [
+      {
+        "t": [
+          19,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          10,
+          1,
+          12
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 288,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 288,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          27,
+          1,
+          12
+        ],
+        "points": 20,
+        "fw": {
+          "ok": true,
+          "frames": 274,
+          "reached": 20,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 274,
+          "reached": 20,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          12,
+          1,
+          26
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 490,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 490,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          25,
+          1,
+          25
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 462,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 462,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          16,
+          1,
+          32
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          18,
+          1,
+          5
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 77,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 76,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          23,
+          1,
+          5
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 119,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 118,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          7,
+          1,
+          20
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 451,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 451,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          33,
+          1,
+          21
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 494,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 494,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          19,
+          1,
+          28
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 593,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 593,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          10,
+          1,
+          39
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 669,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 669,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          23,
+          1,
+          6
+        ],
+        "points": 10,
+        "fw": {
+          "ok": true,
+          "frames": 134,
+          "reached": 10,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 132,
+          "reached": 10,
+          "reason": null
+        }
+      }
+    ],
+    "originalActualWarmColdNormalizedDigest": "471a184d2fd03ee4e7da7825cef390c8fc3535b049f108c18e6442e25bb7fbd3",
+    "actualVerifierSha256": "659359df8b073a8a339e39a1cbf1e698f7fbc88ab09df6b7976862c410e793d0",
+    "actualWarmColdEqualityVerified": true,
+    "exactSavedHash": "fd112ffbd976af59d808dc2fd8bcdb52f1081e60c63436a48e6812de57397fe7",
+    "exactRollbackHash": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "playerRetained": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "needsDispatcherOrdinaryLot": true,
+  "needsPixelActualOrdinaryRoleSaveCold": true,
+  "roleEvidenceOnly": true,
+  "noReplay": true,
+  "roleRegistrationFiles": [
+    {
+      "rel": "tools/civilization/approved-visitor-lodges.mjs",
+      "preimage": "28d64c38fedb28a0b1037bcfc4d046b55827dffcfdbca5aef58068efb1d97b86",
+      "postimage": "0c9cc7ab0d558ce19e91e165ff2d7f99004ec2390a6c9519f9009761e28d6390"
+    },
+    {
+      "rel": "src/civilization/ordinary-single-shop-health.mjs",
+      "preimage": "9fbb4a09b2416ade9f3ba5eff859007b36c4e3c8b180a53a6854ff949981b370",
+      "postimage": "a90198675cca6f0c5e70a9e3af0fba2dcaa785913769043c7d37162f14229227"
+    }
+  ],
+  "regressionSha256": "079452a14b127c4de869bfcf3c8ec9f257df8b8be32b3b57449f9c2a886bddba",
+  "provenance": "Root supervised exact retained private controlled role behavior; no natural site/road, local inference or official catalog credit"
+}

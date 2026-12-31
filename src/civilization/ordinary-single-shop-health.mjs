@@ -111,6 +111,8 @@ const passiveLodgeHealthSources=Object.freeze([
  ['r1:fishing-lodge:snow:medium:003','9e843524f8d042500be5cc1539fe54eb71f393b393372f3d62bef30cf33f07a7','snow','a31b0ead144863f1bf94d932a639fbbc6db531f1dd54cc3d896bff6e5f785973','village'],
  ['r1:fishing-lodge:mountain:small:003','9529f492ffc4542a2008f296e5abb8cf977f9c43ce27609ba7617cdb6e7546aa','mountain','04ce2fc0676f377404638ccca096dab87018e2689c0381c8b2c1582cda645e92','village'],
  ['r1:fishing-lodge:snow:small:001','2ebca2a2a8ef38d19b819ef9bfdf83bcd1d9d5944a60c0b31d903bc187920aea','snow','b3753b669aa6de6d784967f59a10fb8a5638928dc9dfb0e15a91a033362b824c','village'],
+ ['r1:fishing-lodge:temperate:medium:001','07ac9992ca2c1dda472649dfdf26db0efb1c0611b4b80adb1174ebcec4444407','temperate','395d765cd3d6fb594c9fbe975002c9051ee75f01913ca84d6834da7ff022aa85','village'],
+ ['r1:fishing-lodge:mountain:large:001','f542604b8c2ad8e8d328b758c70f284775a1776511aa595025fd0879e17be40f','mountain','d0d97f5d71af219487e694b1e145c3fff54fb8d08b5bcaffd6a97c60186c56ec','town'],
 ].map(Object.freeze));
 export function ordinaryPassiveLodgeHealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost,verifiedPlacement}){
  if(verifiedPlacement!==true||!ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,indexSites,competingHost}))return null;
