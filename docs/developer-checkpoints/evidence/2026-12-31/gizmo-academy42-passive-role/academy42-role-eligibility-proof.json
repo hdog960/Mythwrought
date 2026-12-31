@@ -1,0 +1,801 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "299065ff806326067eca40b171680467454cb26c",
+  "revision": 1774,
+  "id": "r4:arcane-academy:enchanted-forest:medium:01",
+  "version": "83eb8ae46960c4728c94da177f56de936436579ea2ec0cc897efad5a319b4f12",
+  "contract": "009decfe5664912ca8bbb02f93ceb32965c7312913fee41bc0edbafaa6941eba",
+  "sourceReceipt": "f6f94eaf608676566bff08dca251d6669e471eb9",
+  "sourceProofSha256": "634ca7cb87a723c6fb8a0da472247b860e82bd3431b153c3d97e275c220a0582",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "arcane-academy",
+  "exactRegistration": {
+    "id": "r4:arcane-academy:enchanted-forest:medium:01",
+    "sourceVersion": "83eb8ae46960c4728c94da177f56de936436579ea2ec0cc897efad5a319b4f12",
+    "contract": "009decfe5664912ca8bbb02f93ceb32965c7312913fee41bc0edbafaa6941eba",
+    "classification": "village",
+    "sourceCategory": "arcane-academy",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "23ebc7594e8189ad685cb04808bf1e264f6286b4d4ff3c5d7d1034106446b61a"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/scout1-academy-private-pins.mjs",
+        "sha256": "ce2316dbc11287362934955b2ea6a60eb5a84d2894b6262f453167541959e770"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          63,
+          2,
+          23
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          13,
+          2,
+          47
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          63,
+          2,
+          23
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          13,
+          2,
+          47
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          191,
+          30,
+          151
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            191,
+            29,
+            151
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          141,
+          30,
+          175
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            141,
+            29,
+            175
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          12,
+          2,
+          15
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 524,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 523,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          50,
+          2,
+          20
+        ],
+        "points": 36,
+        "fw": {
+          "ok": true,
+          "frames": 506,
+          "reached": 36,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 517,
+          "reached": 36,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          34,
+          2,
+          7
+        ],
+        "points": 7,
+        "fw": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        }
+      },
+      {
+        "id": "living-rune-workshop-3",
+        "t": [
+          22,
+          2,
+          32
+        ],
+        "points": 44,
+        "fw": {
+          "ok": true,
+          "frames": 623,
+          "reached": 44,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 622,
+          "reached": 44,
+          "reason": null
+        }
+      },
+      {
+        "id": "moon-weaving-4",
+        "t": [
+          34,
+          2,
+          37
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 510,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 510,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "moss-alchemy-5",
+        "t": [
+          8,
+          2,
+          47
+        ],
+        "points": 73,
+        "fw": {
+          "ok": true,
+          "frames": 1039,
+          "reached": 73,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1039,
+          "reached": 73,
+          "reason": null
+        }
+      },
+      {
+        "id": "canopy-enchanting-6",
+        "t": [
+          45,
+          2,
+          57
+        ],
+        "points": 68,
+        "fw": {
+          "ok": true,
+          "frames": 959,
+          "reached": 68,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 969,
+          "reached": 68,
+          "reason": null
+        }
+      },
+      {
+        "id": "dream-script-library-7",
+        "t": [
+          58,
+          2,
+          61
+        ],
+        "points": 85,
+        "fw": {
+          "ok": true,
+          "frames": 1198,
+          "reached": 85,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1210,
+          "reached": 85,
+          "reason": null
+        }
+      }
+    ],
+    "retainedExactDoorAndFixtureRoutes": [
+      {
+        "t": [
+          34,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          34,
+          2,
+          28
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 383,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 383,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          24,
+          2,
+          51
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 866,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 865,
+          "reached": 61,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          34,
+          2,
+          47
+        ],
+        "points": 47,
+        "fw": {
+          "ok": true,
+          "frames": 652,
+          "reached": 47,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 652,
+          "reached": 47,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          64,
+          2,
+          23
+        ],
+        "points": 53,
+        "fw": {
+          "ok": true,
+          "frames": 747,
+          "reached": 53,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 758,
+          "reached": 53,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          14,
+          2,
+          47
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 954,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 954,
+          "reached": 67,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "sourceWarmSha256": "1968906f08394f0e2cc73ab7e6a4a451b7c0b6d5e1352f584aad47872ee41e8b",
+    "sourceColdSha256": "224055a01055f8002c478f4337ff904101d8a13d239c5b5931a567f85dac6566",
+    "sourceWarmPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-forest-academy42-source-only/actual-warm-bank.json",
+    "sourceColdPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-forest-academy42-source-only/independent-current-completed.json",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "88cb15744771412570a4189cf4a73bb39665b8f064287493641214d029f07a74",
+    "newColdSha256": "d4b378dffc48b345f648209b9108a2c347299febd0a1ac65832325673a157cbd",
+    "warm": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          12,
+          2,
+          15
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 524,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 523,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          50,
+          2,
+          20
+        ],
+        "points": 36,
+        "fw": {
+          "ok": true,
+          "frames": 506,
+          "reached": 36,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 517,
+          "reached": 36,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          34,
+          2,
+          7
+        ],
+        "points": 7,
+        "fw": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        }
+      },
+      {
+        "id": "living-rune-workshop-3",
+        "t": [
+          22,
+          2,
+          32
+        ],
+        "points": 44,
+        "fw": {
+          "ok": true,
+          "frames": 623,
+          "reached": 44,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 622,
+          "reached": 44,
+          "reason": null
+        }
+      },
+      {
+        "id": "moon-weaving-4",
+        "t": [
+          34,
+          2,
+          37
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 510,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 510,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "moss-alchemy-5",
+        "t": [
+          8,
+          2,
+          47
+        ],
+        "points": 73,
+        "fw": {
+          "ok": true,
+          "frames": 1039,
+          "reached": 73,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1039,
+          "reached": 73,
+          "reason": null
+        }
+      },
+      {
+        "id": "canopy-enchanting-6",
+        "t": [
+          45,
+          2,
+          57
+        ],
+        "points": 68,
+        "fw": {
+          "ok": true,
+          "frames": 959,
+          "reached": 68,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 969,
+          "reached": 68,
+          "reason": null
+        }
+      },
+      {
+        "id": "dream-script-library-7",
+        "t": [
+          58,
+          2,
+          61
+        ],
+        "points": 85,
+        "fw": {
+          "ok": true,
+          "frames": 1198,
+          "reached": 85,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1210,
+          "reached": 85,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          12,
+          2,
+          15
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 524,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 523,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          50,
+          2,
+          20
+        ],
+        "points": 36,
+        "fw": {
+          "ok": true,
+          "frames": 506,
+          "reached": 36,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 517,
+          "reached": 36,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          34,
+          2,
+          7
+        ],
+        "points": 7,
+        "fw": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 87,
+          "reached": 7,
+          "reason": null
+        }
+      },
+      {
+        "id": "living-rune-workshop-3",
+        "t": [
+          22,
+          2,
+          32
+        ],
+        "points": 44,
+        "fw": {
+          "ok": true,
+          "frames": 623,
+          "reached": 44,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 622,
+          "reached": 44,
+          "reason": null
+        }
+      },
+      {
+        "id": "moon-weaving-4",
+        "t": [
+          34,
+          2,
+          37
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 510,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 510,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "moss-alchemy-5",
+        "t": [
+          8,
+          2,
+          47
+        ],
+        "points": 73,
+        "fw": {
+          "ok": true,
+          "frames": 1039,
+          "reached": 73,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1039,
+          "reached": 73,
+          "reason": null
+        }
+      },
+      {
+        "id": "canopy-enchanting-6",
+        "t": [
+          45,
+          2,
+          57
+        ],
+        "points": 68,
+        "fw": {
+          "ok": true,
+          "frames": 959,
+          "reached": 68,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 969,
+          "reached": 68,
+          "reason": null
+        }
+      },
+      {
+        "id": "dream-script-library-7",
+        "t": [
+          58,
+          2,
+          61
+        ],
+        "points": 85,
+        "fw": {
+          "ok": true,
+          "frames": 1198,
+          "reached": 85,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1210,
+          "reached": 85,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 12128,
+    "actualSeconds": null,
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}

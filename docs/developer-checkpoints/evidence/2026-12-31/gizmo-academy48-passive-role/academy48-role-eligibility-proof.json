@@ -1,0 +1,655 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "299065ff806326067eca40b171680467454cb26c",
+  "revision": 1774,
+  "id": "r4:arcane-academy:mountain:medium:01",
+  "version": "59d5858b737869f39787a104d4e00366b82722ca32f1adb74de44d41487da077",
+  "contract": "21696580069d3460b0b1d5159367c9f869ad23d9c60c6e716c63dec6fdf56e1c",
+  "sourceReceipt": "ee8277fe029709f69d5befa7233c6b1a743fda30",
+  "sourceProofSha256": "805ea5191a21340fdab456444dbd63a02f3eb739526360da8c28d59708baaf0f",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "arcane-academy",
+  "exactRegistration": {
+    "id": "r4:arcane-academy:mountain:medium:01",
+    "sourceVersion": "59d5858b737869f39787a104d4e00366b82722ca32f1adb74de44d41487da077",
+    "contract": "21696580069d3460b0b1d5159367c9f869ad23d9c60c6e716c63dec6fdf56e1c",
+    "classification": "village",
+    "sourceCategory": "arcane-academy",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "23ebc7594e8189ad685cb04808bf1e264f6286b4d4ff3c5d7d1034106446b61a"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/scout1-academy-private-pins.mjs",
+        "sha256": "ce2316dbc11287362934955b2ea6a60eb5a84d2894b6262f453167541959e770"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          8,
+          2,
+          28
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          46,
+          2,
+          45
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          8,
+          2,
+          28
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          46,
+          2,
+          45
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          136,
+          30,
+          156
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            136,
+            29,
+            156
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          174,
+          30,
+          173
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            174,
+            29,
+            173
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          13,
+          2,
+          19
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          52,
+          2,
+          18
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 546,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "rune-geometry-workshop-2",
+        "t": [
+          15,
+          2,
+          53
+        ],
+        "points": 70,
+        "fw": {
+          "ok": true,
+          "frames": 987,
+          "reached": 70,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 987,
+          "reached": 70,
+          "reason": null
+        }
+      },
+      {
+        "id": "mountain-sky-chartroom-3",
+        "t": [
+          52,
+          2,
+          53
+        ],
+        "points": 73,
+        "fw": {
+          "ok": true,
+          "frames": 1029,
+          "reached": 73,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1040,
+          "reached": 73,
+          "reason": null
+        }
+      },
+      {
+        "id": "common-entry-forum-4",
+        "t": [
+          32,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "terrace-viewing-gallery-5",
+        "t": [
+          32,
+          2,
+          38
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 524,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 524,
+          "reached": 38,
+          "reason": null
+        }
+      }
+    ],
+    "retainedExactDoorAndFixtureRoutes": [
+      {
+        "t": [
+          32,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          29,
+          2,
+          18
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 293,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 293,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          36,
+          2,
+          51
+        ],
+        "points": 55,
+        "fw": {
+          "ok": true,
+          "frames": 770,
+          "reached": 55,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 781,
+          "reached": 55,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          9,
+          2,
+          28
+        ],
+        "points": 51,
+        "fw": {
+          "ok": true,
+          "frames": 719,
+          "reached": 51,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 719,
+          "reached": 51,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          47,
+          2,
+          45
+        ],
+        "points": 60,
+        "fw": {
+          "ok": true,
+          "frames": 845,
+          "reached": 60,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 856,
+          "reached": 60,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "sourceWarmSha256": "f630c41ff0bdde98571e5f90195050a9fe91192f18426d7ec4df5488053048f5",
+    "sourceColdSha256": "94cdb47e3ce3c96d96593ed4c43b2351b7d96dd9b8a51645e0cce94873b126f6",
+    "sourceWarmPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-mountain-academy48-source-only/actual-warm-bank.json",
+    "sourceColdPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-mountain-academy48-source-only/independent-current-completed.json",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "de4c71ee59e5bec8518c60550ff3ebf23921b5a23512547a8b9101277d4b2e75",
+    "newColdSha256": "4e9651646946a344b3b52b1a77076e168742ff418cc2bd29c1861e2c0ebaa413",
+    "warm": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          13,
+          2,
+          19
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          52,
+          2,
+          18
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 546,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "rune-geometry-workshop-2",
+        "t": [
+          15,
+          2,
+          53
+        ],
+        "points": 70,
+        "fw": {
+          "ok": true,
+          "frames": 987,
+          "reached": 70,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 987,
+          "reached": 70,
+          "reason": null
+        }
+      },
+      {
+        "id": "mountain-sky-chartroom-3",
+        "t": [
+          52,
+          2,
+          53
+        ],
+        "points": 73,
+        "fw": {
+          "ok": true,
+          "frames": 1029,
+          "reached": 73,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1040,
+          "reached": 73,
+          "reason": null
+        }
+      },
+      {
+        "id": "common-entry-forum-4",
+        "t": [
+          32,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "terrace-viewing-gallery-5",
+        "t": [
+          32,
+          2,
+          38
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 524,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 524,
+          "reached": 38,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          13,
+          2,
+          19
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          52,
+          2,
+          18
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 546,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "rune-geometry-workshop-2",
+        "t": [
+          15,
+          2,
+          53
+        ],
+        "points": 70,
+        "fw": {
+          "ok": true,
+          "frames": 987,
+          "reached": 70,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 987,
+          "reached": 70,
+          "reason": null
+        }
+      },
+      {
+        "id": "mountain-sky-chartroom-3",
+        "t": [
+          52,
+          2,
+          53
+        ],
+        "points": 73,
+        "fw": {
+          "ok": true,
+          "frames": 1029,
+          "reached": 73,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1040,
+          "reached": 73,
+          "reason": null
+        }
+      },
+      {
+        "id": "common-entry-forum-4",
+        "t": [
+          32,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "terrace-viewing-gallery-5",
+        "t": [
+          32,
+          2,
+          38
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 524,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 524,
+          "reached": 38,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 8288,
+    "actualSeconds": null,
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
