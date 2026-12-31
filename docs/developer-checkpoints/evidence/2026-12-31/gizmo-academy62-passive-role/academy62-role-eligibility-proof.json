@@ -1,0 +1,702 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "c96aecec0fbf2926845a4f1ed3070289f9ec5feb",
+  "revision": 1784,
+  "id": "r4:arcane-academy:temperate:medium:01",
+  "version": "c9e3cd35b04ed21af1553dd5c376752af4eefaec5c169c1987da7884972290b9",
+  "contract": "79f2f50a0f42be542dc27b67db7c8bfffa485cb896b03734020276eeb599f14f",
+  "sourceReceipt": "c96aecec0fbf2926845a4f1ed3070289f9ec5feb",
+  "sourceProofSha256": "7e85ded553f7cb1f7a5904c33758692902259e9e6a86ef9af379f99de927be2e",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "arcane-academy",
+  "exactRegistration": {
+    "id": "r4:arcane-academy:temperate:medium:01",
+    "sourceVersion": "c9e3cd35b04ed21af1553dd5c376752af4eefaec5c169c1987da7884972290b9",
+    "contract": "79f2f50a0f42be542dc27b67db7c8bfffa485cb896b03734020276eeb599f14f",
+    "classification": "village",
+    "sourceCategory": "arcane-academy",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "9393d506850e8a60616df3ecea26dc90757f9359c46cbabd714c4b6cba3b4b5b"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/scout1-academy-private-pins.mjs",
+        "sha256": "62deb8b138e9b15b541473eb7f4c23deaac9f15edf6f719d4af0f8ee080f17a3"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          39,
+          2,
+          31
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          54,
+          2,
+          50
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          39,
+          2,
+          31
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          54,
+          2,
+          50
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          167,
+          30,
+          159
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            167,
+            29,
+            159
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          182,
+          30,
+          178
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            182,
+            29,
+            178
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          17,
+          2,
+          18
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 491,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 490,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          58,
+          2,
+          23
+        ],
+        "points": 47,
+        "fw": {
+          "ok": true,
+          "frames": 662,
+          "reached": 47,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 672,
+          "reached": 47,
+          "reason": null
+        }
+      },
+      {
+        "id": "teacher-area-2",
+        "t": [
+          34,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "astral-weave-scriptorium-3",
+        "t": [
+          18,
+          2,
+          60
+        ],
+        "points": 76,
+        "fw": {
+          "ok": true,
+          "frames": 1076,
+          "reached": 76,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1075,
+          "reached": 76,
+          "reason": null
+        }
+      },
+      {
+        "id": "tide-moon-lectures-4",
+        "t": [
+          58,
+          2,
+          59
+        ],
+        "points": 83,
+        "fw": {
+          "ok": true,
+          "frames": 1178,
+          "reached": 83,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1188,
+          "reached": 83,
+          "reason": null
+        }
+      },
+      {
+        "id": "spellframe-mathematics-5",
+        "t": [
+          37,
+          2,
+          41
+        ],
+        "points": 44,
+        "fw": {
+          "ok": true,
+          "frames": 612,
+          "reached": 44,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 622,
+          "reached": 44,
+          "reason": null
+        }
+      },
+      {
+        "id": "meadow-lantern-archive-6",
+        "t": [
+          36,
+          2,
+          64
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 922,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 933,
+          "reached": 66,
+          "reason": null
+        }
+      }
+    ],
+    "retainedExactDoorAndFixtureRoutes": [
+      {
+        "t": [
+          34,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          29,
+          2,
+          18
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          40,
+          2,
+          31
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 517,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 527,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          55,
+          2,
+          50
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1001,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1011,
+          "reached": 71,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "sourceWarmSha256": "238dd504ae0497af36d904e87f25ee9bdb7b94feccf6a070d025be2fc2de4006",
+    "sourceColdSha256": "ec30c21420e2a8ab6562bf668e4cf62bf659b5c322325694f60f2155ec9abbb6",
+    "sourceWarmPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-temperate-academy62-source-only/actual-warm-bank.json",
+    "sourceColdPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-temperate-academy62-source-only/independent-current-completed.json",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "1dd2184bbc4be67adc64aaa74273c6a01aad75b709a9d290d6aae082bcc0d709",
+    "newColdSha256": "242609f3d397e40c600d7900c40998eb3b93b0f89c779240bb755fcf56a24ac1",
+    "warm": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          17,
+          2,
+          18
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 491,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 490,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          58,
+          2,
+          23
+        ],
+        "points": 47,
+        "fw": {
+          "ok": true,
+          "frames": 662,
+          "reached": 47,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 672,
+          "reached": 47,
+          "reason": null
+        }
+      },
+      {
+        "id": "teacher-area-2",
+        "t": [
+          34,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "astral-weave-scriptorium-3",
+        "t": [
+          18,
+          2,
+          60
+        ],
+        "points": 76,
+        "fw": {
+          "ok": true,
+          "frames": 1076,
+          "reached": 76,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1075,
+          "reached": 76,
+          "reason": null
+        }
+      },
+      {
+        "id": "tide-moon-lectures-4",
+        "t": [
+          58,
+          2,
+          59
+        ],
+        "points": 83,
+        "fw": {
+          "ok": true,
+          "frames": 1178,
+          "reached": 83,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1188,
+          "reached": 83,
+          "reason": null
+        }
+      },
+      {
+        "id": "spellframe-mathematics-5",
+        "t": [
+          37,
+          2,
+          41
+        ],
+        "points": 44,
+        "fw": {
+          "ok": true,
+          "frames": 612,
+          "reached": 44,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 622,
+          "reached": 44,
+          "reason": null
+        }
+      },
+      {
+        "id": "meadow-lantern-archive-6",
+        "t": [
+          36,
+          2,
+          64
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 922,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 933,
+          "reached": 66,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          17,
+          2,
+          18
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 491,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 490,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          58,
+          2,
+          23
+        ],
+        "points": 47,
+        "fw": {
+          "ok": true,
+          "frames": 662,
+          "reached": 47,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 672,
+          "reached": 47,
+          "reason": null
+        }
+      },
+      {
+        "id": "teacher-area-2",
+        "t": [
+          34,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "astral-weave-scriptorium-3",
+        "t": [
+          18,
+          2,
+          60
+        ],
+        "points": 76,
+        "fw": {
+          "ok": true,
+          "frames": 1076,
+          "reached": 76,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1075,
+          "reached": 76,
+          "reason": null
+        }
+      },
+      {
+        "id": "tide-moon-lectures-4",
+        "t": [
+          58,
+          2,
+          59
+        ],
+        "points": 83,
+        "fw": {
+          "ok": true,
+          "frames": 1178,
+          "reached": 83,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1188,
+          "reached": 83,
+          "reason": null
+        }
+      },
+      {
+        "id": "spellframe-mathematics-5",
+        "t": [
+          37,
+          2,
+          41
+        ],
+        "points": 44,
+        "fw": {
+          "ok": true,
+          "frames": 612,
+          "reached": 44,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 622,
+          "reached": 44,
+          "reason": null
+        }
+      },
+      {
+        "id": "meadow-lantern-archive-6",
+        "t": [
+          36,
+          2,
+          64
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 922,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 933,
+          "reached": 66,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 11296,
+    "actualSeconds": {
+      "warm": 9.9703153,
+      "cold": 9.4359631,
+      "total": 19.4062784
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
