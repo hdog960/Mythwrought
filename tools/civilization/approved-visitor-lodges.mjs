@@ -76,6 +76,7 @@ export const approvedVisitorLodges=frozen([
     ],
   },
   {"key":"cliffnet","canonicalId":"r1:fishing-lodge:mountain:medium:002","sourceVersion":"296ef29fc72ed3214138701ec75fa3bd687bb0aa798348580b23a4e0e1d7ed96","placementContractSha256":"dd74683ca5f4868d752b3d27c12ba9c3c6810994cfabcecfeca75005c12b564c","entrance":[23,1,1],"fixtureAssets":["pack4:059","pack4:058","pack4:059","pack4:057","pack4:059","pack4:056","pack4:057","pack4:056","pack4:057"],"fixtures":[["weighing and packing ledger",[23,1,5]],["driver waiting bench",[28,1,10]],["packing table",[16,1,16]],["dry packaging",[12,1,19]],["net repairs",[5,1,18]],["net store barrel",[5,1,23]],["chilled catch crate",[27,1,20]],["cold room barrel",[31,1,24]],["staged load bin",[16,1,26]]],"rooms":[["office",[24,1,5]],["packing",[17,1,16]],["net-room",[6,1,18]],["cold-room",[28,1,20]],["platform",[17,1,26]]]},
+  {"key":"palecreel","canonicalId":"r1:fishing-lodge:enchanted-forest:large:002","sourceVersion":"6f136a7bf58dc03aff7e085aa6061bb58db3520379ac58ad2e0652050cf696ea","placementContractSha256":"a8c3f45b8f109e99dc4c7ec926e69cf6469ab31fff86b39b0576b0a5a99dc992","entrance":[11,1,1],"fixtureAssets":["pack4:059","pack4:058","pack4:059","pack4:056","pack4:057","pack4:056","pack4:059","pack4:058","pack4:057","pack4:059","pack4:056","pack4:056"],"fixtures":[["office ledger table",[9,1,6]],["arrival bench",[15,1,5]],["sorting table",[20,1,16]],["sorting barrel",[28,1,17]],["cool room box",[32,1,8]],["cool room barrel",[36,1,12]],["net stretching table",[9,1,23]],["net mending bench",[13,1,24]],["dispatch crate",[28,1,26]],["dispatch ledger",[33,1,26]],["west slip barrel",[13,1,32]],["east slip barrel",[31,1,32]]],"rooms":[["office",[10,1,6]],["sorting",[21,1,16]],["cold-store",[33,1,8]],["mending",[10,1,23]],["dispatch",[29,1,26]],["west-boardwalk",[14,1,32]],["east-boardwalk",[32,1,32]]]},
 ]);
 
 export function approvedVisitorLodge(id,version){
@@ -90,7 +91,7 @@ export function requireVisitorLodge(source,contractOrDigest){
   assert(source.category==='fishing-lodge' && source.worldPlacement===false && source.liveIntegration===false);
   assert(source.placements.every(c=>!c.operational&&!c.workingMechanics),'Functional source needs a service receiver');
   const exhibits=source.placements.filter(p=>p.role==='furnishing');
-  if(row.key==='cliffnet'){assert.deepEqual(exhibits.map(c=>c.asset),row.fixtureAssets,'Exact Cliffnet exhibit asset mismatch');assert(exhibits.every(c=>c.workingMechanics===false));}
+  if(row.key==='cliffnet'||row.key==='palecreel'){assert.deepEqual(exhibits.map(c=>c.asset),row.fixtureAssets,'Exact mixed-stock visitor exhibit asset mismatch');assert(exhibits.every(c=>c.workingMechanics===false));}
   else assert(exhibits.every(c=>c.asset===row.fixtureAsset && c.workingMechanics===false));
   assert.deepEqual(exhibits.map(p=>[p.purpose,p.at]),row.fixtures,'Visitor lodge furnishings differ');
   const walkable=new Set(source.walkable.map(p=>p.join()));

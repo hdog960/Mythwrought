@@ -106,11 +106,12 @@ const passiveLodgeHealthSources=Object.freeze([
  ['r1:fishing-lodge:mountain:medium:001','025c51fdbe9e158c25198f82e66b3f96b2126b0d9cc227e30b282fd586e91209','mountain'],
  ['r1:fishing-lodge:snow:small:004','f60a2b13b8f6b59f996b93ad8e281ac0edc7544ba8e5f6812b1f906f1aab00ad','snow'],
  ['r1:fishing-lodge:mountain:medium:002','296ef29fc72ed3214138701ec75fa3bd687bb0aa798348580b23a4e0e1d7ed96','mountain','dd74683ca5f4868d752b3d27c12ba9c3c6810994cfabcecfeca75005c12b564c'],
+ ['r1:fishing-lodge:enchanted-forest:large:002','6f136a7bf58dc03aff7e085aa6061bb58db3520379ac58ad2e0652050cf696ea','enchanted-forest','a8c3f45b8f109e99dc4c7ec926e69cf6469ab31fff86b39b0576b0a5a99dc992','town'],
 ].map(Object.freeze));
 export function ordinaryPassiveLodgeHealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost,verifiedPlacement}){
  if(verifiedPlacement!==true||!ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,indexSites,competingHost}))return null;
  const plot=plots[0],source=passiveLodgeHealthSources.find(([id,version])=>plot?.canonicalId===id&&plot.sourceVersion===version);
- if(!source||plot.turns!==0||!Array.isArray(plot.origin)||plot.origin.length!==3||!plot.origin.every(Number.isSafeInteger)||settlementClassForSite(scope.site)!=='village')return null;
+ if(!source||plot.turns!==0||!Array.isArray(plot.origin)||plot.origin.length!==3||!plot.origin.every(Number.isSafeInteger)||settlementClassForSite(scope.site)!==(source[4]??'village'))return null;
  const [, ,rx,rz]=scope.site.split(':').slice(1).map(Number);if(!scope.site.startsWith('civ:surface-v1:'+scope.seed+':')||![rx,rz].every(Number.isSafeInteger)||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==source[2])return null;
  // No fictitious employee: absent owner or an actual empty live owner only.
  if(owner!=null&&(owner.site!==scope.site||owner.clinic||owner.isCurrent?.()!==true||!Array.isArray(owner.citizens)||owner.citizens.length!==0))return null;
