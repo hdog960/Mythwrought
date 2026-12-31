@@ -1,0 +1,659 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "3dcdbddb8a11d7cfea2f5310eec3f4b2d6e132f4",
+  "revision": 1780,
+  "id": "r4:arcane-academy:desert:medium:01",
+  "version": "479fe2263b2cad0a1ce69ae93bdc488e53b94dd552bb8cf83d11de786998848b",
+  "contract": "a755e7a014fa2d9b5aff173fa94a25ccc7089ed8d1bff95ddaa8ae670945aae9",
+  "sourceReceipt": "3dcdbddb8a11d7cfea2f5310eec3f4b2d6e132f4",
+  "sourceProofSha256": "8b9f4ead8250a9bd9f1a35ddf7eaef469dbfba3e7c6f80d8f335584265a4495b",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "arcane-academy",
+  "exactRegistration": {
+    "id": "r4:arcane-academy:desert:medium:01",
+    "sourceVersion": "479fe2263b2cad0a1ce69ae93bdc488e53b94dd552bb8cf83d11de786998848b",
+    "contract": "a755e7a014fa2d9b5aff173fa94a25ccc7089ed8d1bff95ddaa8ae670945aae9",
+    "classification": "village",
+    "sourceCategory": "arcane-academy",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "3393672141e453c62f0a3653539d48ee5293208e38f732cfdf7574c6825e4fd3"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/scout1-academy-private-pins.mjs",
+        "sha256": "bd13e7158e4cadbd798eba5674b32da8ba3e037c9c20803ed12eda2dc81912c4"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          30,
+          2,
+          25
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          16,
+          2,
+          42
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          30,
+          2,
+          25
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          16,
+          2,
+          42
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          158,
+          30,
+          153
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            158,
+            29,
+            153
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          144,
+          30,
+          170
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            144,
+            29,
+            170
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          17,
+          2,
+          17
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          52,
+          2,
+          17
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 493,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 504,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "id": "mirage-practice-court-2",
+        "t": [
+          16,
+          2,
+          48
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 935,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 934,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "id": "rune-ink-scriptorium-3",
+        "t": [
+          53,
+          2,
+          48
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 945,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 955,
+          "reached": 67,
+          "reason": null
+        }
+      },
+      {
+        "id": "sun-compass-galley-4",
+        "t": [
+          34,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "desert-observation-hall-5",
+        "t": [
+          34,
+          2,
+          33
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 454,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 454,
+          "reached": 33,
+          "reason": null
+        }
+      }
+    ],
+    "retainedExactDoorAndFixtureRoutes": [
+      {
+        "t": [
+          34,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          31,
+          2,
+          19
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          38,
+          2,
+          47
+        ],
+        "points": 51,
+        "fw": {
+          "ok": true,
+          "frames": 714,
+          "reached": 51,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 725,
+          "reached": 51,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          29,
+          2,
+          25
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 422,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 424,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          17,
+          2,
+          42
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 832,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 832,
+          "reached": 59,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "sourceWarmSha256": "7d60d23b40fa684cc5a249dad8535c13c6b63eb448478f67b593f0a92e8a8988",
+    "sourceColdSha256": "22738487fab50c5b00c75bf9437a158a8e07180ce5386db3390e5df8b20a763e",
+    "sourceWarmPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-desert-academy49-source-only/actual-warm-bank.json",
+    "sourceColdPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-desert-academy49-source-only/independent-current-completed.json",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "8f3ef448646ff0ee82f34c7f24cd102c19749770a37c014a51173e8a6340c603",
+    "newColdSha256": "65e2d3d2e960d340057b8de318bd7bdb2fc9a0bf7580d5d133086d6f87c666b8",
+    "warm": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          17,
+          2,
+          17
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          52,
+          2,
+          17
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 493,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 504,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "id": "mirage-practice-court-2",
+        "t": [
+          16,
+          2,
+          48
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 935,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 934,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "id": "rune-ink-scriptorium-3",
+        "t": [
+          53,
+          2,
+          48
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 945,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 955,
+          "reached": 67,
+          "reason": null
+        }
+      },
+      {
+        "id": "sun-compass-galley-4",
+        "t": [
+          34,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "desert-observation-hall-5",
+        "t": [
+          34,
+          2,
+          33
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 454,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 454,
+          "reached": 33,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          17,
+          2,
+          17
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          52,
+          2,
+          17
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 493,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 504,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "id": "mirage-practice-court-2",
+        "t": [
+          16,
+          2,
+          48
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 935,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 934,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "id": "rune-ink-scriptorium-3",
+        "t": [
+          53,
+          2,
+          48
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 945,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 955,
+          "reached": 67,
+          "reason": null
+        }
+      },
+      {
+        "id": "sun-compass-galley-4",
+        "t": [
+          34,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "desert-observation-hall-5",
+        "t": [
+          34,
+          2,
+          33
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 454,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 454,
+          "reached": 33,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 7712,
+    "actualSeconds": {
+      "warm": 10.2633139,
+      "cold": 10.238128,
+      "total": 20.5014419
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
