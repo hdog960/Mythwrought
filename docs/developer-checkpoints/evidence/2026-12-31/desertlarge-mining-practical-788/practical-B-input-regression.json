@@ -1,0 +1,36 @@
+{
+  "authority": false,
+  "actualStockReceiverProof": "19c7c8c59206369284a641644caa900522bc781174457d373d889eed94816357",
+  "positivePracticalRaw": true,
+  "actualHealthNotRun": true,
+  "negativeControls": [
+    "wrong exact source",
+    "changed raw bytes",
+    "missing owner",
+    "wrong role pin",
+    "claim old strict refusal",
+    "wrong or modified view",
+    "missing",
+    "duplicate",
+    "wrong label",
+    "health99",
+    "noncanonical",
+    "not-ready",
+    "not-observed"
+  ],
+  "rawPlanSha256": "4e9bf361183cb65378f21f7c1380d151bc65c2b4320060d0337316c2c4179826",
+  "namedExpectedHealth": [
+    "warm-union-complementary@-24342,8,4049-before",
+    "warm-union-complementary@-24342,8,4049-after",
+    "warm-union-complementary@-24352,8,4117-before",
+    "warm-union-complementary@-24352,8,4117-after",
+    "signed-street-front",
+    "warm-counter-before-service",
+    "warm-after-trade",
+    "cold-counter-restored",
+    "cold-union-complementary@-24342,8,4049-before",
+    "cold-union-complementary@-24342,8,4049-after",
+    "cold-union-complementary@-24352,8,4117-before",
+    "cold-union-complementary@-24352,8,4117-after"
+  ]
+}

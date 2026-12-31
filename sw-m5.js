@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-scout1-hollowglow-source-q1878';
-const ASSET_RELEASE='20261231-alpha-scout1-hollowglow-source-q1878';
+const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-desertlarge-mining-practical-788';
+const ASSET_RELEASE='20261231-alpha-desertlarge-mining-practical-788';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b.json.gz",
@@ -1279,6 +1279,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/desert-shop-lineage.mjs",
   "./assets/civilization/alpha-1515-scope.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/ab455f5cf2adfa6bd62ed56fd0c3782018314b6c6432fcf357935650f82e8a11.json.gz",
   "./assets/civilization/ordinary-desert-production/services/0824599ea468662c1dd2da3fdbf6cfdef03d0bb92d56a6454a1840be5444055e.json.gz",
   "./assets/civilization/ordinary-desert-production/services/b279b62c24cbfe766b38830defaf30a3ed62651971282c6d843018e0b8f76f60.json.gz",
   "./assets/civilization/ordinary-desert-production/services/27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c.json.gz",

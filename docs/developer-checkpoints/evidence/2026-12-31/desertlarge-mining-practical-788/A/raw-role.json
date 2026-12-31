@@ -1,0 +1,729 @@
+{
+  "authority": false,
+  "head": "c92d945f2a57c8776ab251626c10de2e27870612",
+  "revision": 1873,
+  "source": {
+    "id": "r3a:mining-workshop:desert:large:1",
+    "version": "ab455f5cf2adfa6bd62ed56fd0c3782018314b6c6432fcf357935650f82e8a11",
+    "contract": "076777be90eecb659f2aa372bde746fcd3ed8db04dbcb5a68475eb18547a801a"
+  },
+  "scope": {
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:167826651:-27:50"
+  },
+  "role": {
+    "contract": {
+      "canonicalId": "r3a:mining-workshop:desert:large:1",
+      "sourceVersion": "ab455f5cf2adfa6bd62ed56fd0c3782018314b6c6432fcf357935650f82e8a11",
+      "placementContractSha256": "076777be90eecb659f2aa372bde746fcd3ed8db04dbcb5a68475eb18547a801a",
+      "building": "Desert Crusher Yard Shell",
+      "biome": "desert",
+      "size": "large",
+      "classification": "town",
+      "turns": 0,
+      "key": "r3a-mining-workshop-desert-large-1",
+      "occupation": "mining-workshop",
+      "displayName": "Mining Workshop",
+      "intents": {
+        "travel": [
+          "carry-flint-flakes",
+          "return-to-preparation"
+        ],
+        "rest": [
+          "deliver-flint-flakes",
+          "prepare-flint-flakes"
+        ]
+      },
+      "publicShift": 0,
+      "registryGeneration": "civ-r3a-mining-workshop-desert-large-1-worker-v1",
+      "stockPolicyRevision": "adventure:ad6:r3a-mining-workshop-desert-large-1-workday-v1",
+      "extents": {
+        "x": 38,
+        "z": 37
+      },
+      "gate": [
+        18,
+        2,
+        36
+      ],
+      "floor": {
+        "asset": "pack1:007",
+        "variant": "lower"
+      },
+      "route": [
+        [
+          7,
+          1.5,
+          6
+        ],
+        [
+          8,
+          1.5,
+          6
+        ],
+        [
+          9,
+          1.5,
+          6
+        ],
+        [
+          10,
+          1.5,
+          6
+        ],
+        [
+          11,
+          1.5,
+          6
+        ],
+        [
+          12,
+          1.5,
+          6
+        ],
+        [
+          13,
+          1.5,
+          6
+        ],
+        [
+          14,
+          1.5,
+          6
+        ],
+        [
+          15,
+          1.5,
+          6
+        ],
+        [
+          16,
+          1.5,
+          6
+        ],
+        [
+          17,
+          1.5,
+          6
+        ],
+        [
+          18,
+          1.5,
+          6
+        ],
+        [
+          19,
+          1.5,
+          6
+        ],
+        [
+          19,
+          1.5,
+          7
+        ],
+        [
+          19,
+          1.5,
+          8
+        ],
+        [
+          19,
+          1.5,
+          9
+        ],
+        [
+          19,
+          1.5,
+          10
+        ],
+        [
+          19,
+          1.5,
+          11
+        ],
+        [
+          19,
+          1.5,
+          12
+        ],
+        [
+          19,
+          1.5,
+          13
+        ],
+        [
+          19,
+          1.5,
+          14
+        ],
+        [
+          19,
+          1.5,
+          15
+        ],
+        [
+          19,
+          1.5,
+          16
+        ],
+        [
+          19,
+          1.5,
+          17
+        ],
+        [
+          19,
+          1.5,
+          18
+        ],
+        [
+          19,
+          1.5,
+          19
+        ],
+        [
+          19,
+          1.5,
+          20
+        ],
+        [
+          19,
+          1.5,
+          21
+        ],
+        [
+          19,
+          1.5,
+          22
+        ],
+        [
+          19,
+          1.5,
+          23
+        ],
+        [
+          19,
+          1.5,
+          24
+        ],
+        [
+          19,
+          1.5,
+          25
+        ],
+        [
+          19,
+          1.5,
+          26
+        ],
+        [
+          19,
+          1.5,
+          27
+        ],
+        [
+          19,
+          1.5,
+          28
+        ],
+        [
+          20,
+          1.5,
+          28
+        ],
+        [
+          21,
+          1.5,
+          28
+        ],
+        [
+          22,
+          1.5,
+          28
+        ],
+        [
+          23,
+          1.5,
+          28
+        ],
+        [
+          24,
+          1.5,
+          28
+        ],
+        [
+          25,
+          1.5,
+          28
+        ],
+        [
+          26,
+          1.5,
+          28
+        ],
+        [
+          27,
+          1.5,
+          28
+        ],
+        [
+          28,
+          1.5,
+          28
+        ],
+        [
+          28,
+          1.5,
+          29
+        ],
+        [
+          28,
+          1.5,
+          30
+        ]
+      ],
+      "publicCell": [
+        28,
+        1.5,
+        31
+      ],
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            6
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower"
+        },
+        {
+          "at": [
+            29,
+            2,
+            30
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170
+        }
+      ],
+      "sourceLineage": "source-local-mining-inset",
+      "priorRoleCredit": false,
+      "priorPlacementCredit": false
+    },
+    "route": [
+      [
+        -20511.5,
+        9.5,
+        38689.5
+      ],
+      [
+        -20510.5,
+        9.5,
+        38689.5
+      ],
+      [
+        -20509.5,
+        9.5,
+        38689.5
+      ],
+      [
+        -20508.5,
+        9.5,
+        38689.5
+      ],
+      [
+        -20507.5,
+        9.5,
+        38689.5
+      ],
+      [
+        -20506.5,
+        9.5,
+        38689.5
+      ],
+      [
+        -20505.5,
+        9.5,
+        38689.5
+      ],
+      [
+        -20504.5,
+        9.5,
+        38689.5
+      ],
+      [
+        -20503.5,
+        9.5,
+        38689.5
+      ],
+      [
+        -20502.5,
+        9.5,
+        38689.5
+      ],
+      [
+        -20501.5,
+        9.5,
+        38689.5
+      ],
+      [
+        -20500.5,
+        9.5,
+        38689.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38689.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38690.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38691.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38692.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38693.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38694.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38695.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38696.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38697.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38698.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38699.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38700.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38701.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38702.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38703.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38704.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38705.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38706.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38707.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38708.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38709.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38710.5
+      ],
+      [
+        -20499.5,
+        9.5,
+        38711.5
+      ],
+      [
+        -20498.5,
+        9.5,
+        38711.5
+      ],
+      [
+        -20497.5,
+        9.5,
+        38711.5
+      ],
+      [
+        -20496.5,
+        9.5,
+        38711.5
+      ],
+      [
+        -20495.5,
+        9.5,
+        38711.5
+      ],
+      [
+        -20494.5,
+        9.5,
+        38711.5
+      ],
+      [
+        -20493.5,
+        9.5,
+        38711.5
+      ],
+      [
+        -20492.5,
+        9.5,
+        38711.5
+      ],
+      [
+        -20491.5,
+        9.5,
+        38711.5
+      ],
+      [
+        -20490.5,
+        9.5,
+        38711.5
+      ],
+      [
+        -20490.5,
+        9.5,
+        38712.5
+      ],
+      [
+        -20490.5,
+        9.5,
+        38713.5
+      ]
+    ],
+    "publicCell": [
+      -20491,
+      9.5,
+      38714
+    ]
+  },
+  "interiors": {
+    "rooms": [
+      {
+        "id": "workzone-0",
+        "accessNode": "zone-0"
+      },
+      {
+        "id": "workzone-1",
+        "accessNode": "zone-1"
+      },
+      {
+        "id": "workzone-2",
+        "accessNode": "zone-2"
+      },
+      {
+        "id": "workzone-3",
+        "accessNode": "zone-3"
+      },
+      {
+        "id": "workzone-4",
+        "accessNode": "zone-4"
+      }
+    ],
+    "courses": [
+      {
+        "from": "entry",
+        "to": "zone-0",
+        "positions": 31,
+        "movementTicks": [
+          425,
+          425
+        ]
+      },
+      {
+        "from": "zone-0",
+        "to": "zone-1",
+        "positions": 7,
+        "movementTicks": [
+          87,
+          87
+        ]
+      },
+      {
+        "from": "zone-1",
+        "to": "zone-2",
+        "positions": 7,
+        "movementTicks": [
+          87,
+          87
+        ]
+      },
+      {
+        "from": "zone-2",
+        "to": "zone-3",
+        "positions": 7,
+        "movementTicks": [
+          87,
+          87
+        ]
+      },
+      {
+        "from": "zone-3",
+        "to": "zone-4",
+        "positions": 7,
+        "movementTicks": [
+          87,
+          87
+        ]
+      }
+    ]
+  },
+  "entry": {
+    "kind": "candidate-only-stock-native-entrance-course",
+    "version": 1,
+    "scope": {
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": "civ:surface-v1:167826651:-27:50"
+    },
+    "classification": "town",
+    "plot": {
+      "canonicalId": "r3a:mining-workshop:desert:large:1",
+      "sourceVersion": "ab455f5cf2adfa6bd62ed56fd0c3782018314b6c6432fcf357935650f82e8a11",
+      "origin": [
+        -20519,
+        8,
+        38683
+      ],
+      "turns": 0
+    },
+    "contractSha256": "076777be90eecb659f2aa372bde746fcd3ed8db04dbcb5a68475eb18547a801a",
+    "placementSha256": "4ce2c0ed8128fdeb6012f8212460670816e64969ad00b4cde0d139ce65976f38",
+    "mountedImageSha256": "765702c6c38735d99b7d6afdf09add06d9f3ce85852a72ff4a992baa772725b7",
+    "walkedStage": "placement",
+    "winner": {
+      "entrance": {
+        "index": 0,
+        "at": [
+          -20501,
+          10,
+          38719
+        ],
+        "facing": "south"
+      },
+      "offset": 0.1,
+      "roadStart": {
+        "x": -20501,
+        "feet": 8,
+        "z": 38724
+      },
+      "approachRoadEnd": {
+        "x": -20501,
+        "feet": 8,
+        "z": 38724
+      },
+      "course": [
+        {
+          "x": -20501,
+          "feet": 8,
+          "z": 38724
+        },
+        {
+          "x": -20500.9,
+          "feet": 8,
+          "z": 38724
+        },
+        {
+          "x": -20500.9,
+          "feet": 8,
+          "z": 38723
+        },
+        {
+          "x": -20500.9,
+          "feet": 8,
+          "z": 38722
+        },
+        {
+          "x": -20500.9,
+          "feet": 8,
+          "z": 38721
+        },
+        {
+          "x": -20500.9,
+          "feet": 9,
+          "z": 38720
+        },
+        {
+          "x": -20500.9,
+          "feet": 9.5,
+          "z": 38719
+        },
+        {
+          "x": -20501,
+          "feet": 9.5,
+          "z": 38718
+        }
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 88,
+        "reached": 8,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 120,
+        "reached": 8,
+        "reason": null
+      }
+    }
+  },
+  "bankPath": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/q1873-desertlarge-mining-exact-actual-167826651-exact-native-bank.json",
+  "bankPin": "fdd39da5a9ec8c9bed217af4c270fee71619a830e7c912d45824ba4403a4c0f1"
+}

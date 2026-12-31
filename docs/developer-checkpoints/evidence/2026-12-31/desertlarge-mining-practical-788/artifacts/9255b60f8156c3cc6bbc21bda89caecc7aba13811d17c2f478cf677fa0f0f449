@@ -1,0 +1,736 @@
+{
+  "authority": false,
+  "head": "c92d945f2a57c8776ab251626c10de2e27870612",
+  "revision": 1873,
+  "pins": [
+    "8f009c3f8a1e7dc753c1f3caa06fc3b287ebe6bc16286fd392eaa4a00ce8fbdc",
+    "a7954ed133214016c1ec4fdddd6d30e2bb88a33cea5bdb75b9d42998ddeebaef",
+    "b5bd4fbaf66056210674cc751bba28987683a6db976acac0ca3e74aee1fcee00",
+    "9924b56f88d96d82a5382075acf2c11e730669352053f642093958e56770bd59",
+    "57747a4bf304a3d974e418dde604047c052da4852dc18021fedf33c2f2ca577e",
+    "7aca1fb2c0225a13b54f4083eec27d012838afcfd8eb9ffda63f71e8515d5de9"
+  ],
+  "source": {
+    "id": "r3a:mining-workshop:desert:large:1",
+    "version": "ab455f5cf2adfa6bd62ed56fd0c3782018314b6c6432fcf357935650f82e8a11",
+    "contract": "076777be90eecb659f2aa372bde746fcd3ed8db04dbcb5a68475eb18547a801a",
+    "rows": 5881,
+    "roofRows": 1088,
+    "actualHeight": 14,
+    "roleRoute": 46,
+    "fixtures": [
+      {
+        "at": [
+          6,
+          2,
+          6
+        ],
+        "id": 15
+      },
+      {
+        "at": [
+          29,
+          2,
+          30
+        ],
+        "id": 170
+      }
+    ],
+    "exactRoleResolver": "materialWorkshopForPlot",
+    "dependencyPins": [
+      [
+        "src/civilization/original-material-workshops.mjs",
+        "84186fc0f2c6c1f47b1bbe3f7dc589e62fec9c45175af66dde77dbddb20e7e33"
+      ],
+      [
+        "src/civilization/exact-stock-workshop-lineage.mjs",
+        "2cf696e8770afab3b74103809948db3feb4c5f6304e89ed32509720d9847f9ed"
+      ],
+      [
+        "src/civilization/mining-inset-source-lineage.mjs",
+        "5211ff5a38048106e43b1df95fa10ce197f9e62362e337c7957af531cdd23553"
+      ],
+      [
+        "src/civilization/exact-workshop-lineage.mjs",
+        "d5523158aeba886d01a71ed391d448a0319be64b3457dd764b768fea9c016b6e"
+      ],
+      [
+        "src/civilization/carpenter-seat-pins.mjs",
+        "693d7e49a666662fde704dc7c6b192d560916654da8aa2cbd9595e19ea43c5e1"
+      ],
+      [
+        "src/civilization/settlement-materializer.mjs",
+        "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      ],
+      [
+        "src/civilization/hearth-materializer.mjs",
+        "95ebd298a91c7d8c84ff705462124c3b7b4d45a0e31dd554d89a58924599f0c7"
+      ],
+      [
+        "src/civilization/fitted-bearing-runtime.mjs",
+        "af70ae70fb7981ee336dbaacaba7deae31f1c9c452ba5f2b77550d7360d186bf"
+      ]
+    ]
+  },
+  "prior": {
+    "path": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/r3a-mining-workshop-desert-large-1-167826651--27_50-1798675024842.json",
+    "pin": "5a20c25aee21b3e979600f8665beeb16eb8dde59d9534249ec15258f3fbb6ba6",
+    "origin": [
+      -20519,
+      8,
+      38683
+    ],
+    "foundation": 1658,
+    "actualNative": false,
+    "owner": {
+      "seed": 167826651,
+      "site": "civ:surface-v1:167826651:-27:50",
+      "region": [
+        -27,
+        50
+      ],
+      "columns": 1659,
+      "conflicts": [],
+      "health": {
+        "eligible": true,
+        "applies": true,
+        "reason": null,
+        "stockExcludedSeeds": [
+          -88,
+          27193
+        ],
+        "seed": 167826651,
+        "healthSha256": "bd3be9d1ae98a90cc9ed09cc5f3ab8d2c2805f249e050129ce0f5f2453e74ea6",
+        "bootSha256": "c8a8241d5fdfac36caac107ef93388500c782f4c0013d7eb3e616cfd03ed5ea8"
+      }
+    }
+  },
+  "atlas": {
+    "path": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/q1831-indexed-envelope-fit-next-role-three.json",
+    "pin": "a4a5123bcd152ab75f7cc6aa110214b81e066c5204ca8839ea59da2781be7150",
+    "indexed": [
+      {
+        "window": {
+          "file": "q1719-queue.json",
+          "filePin": "05b46e89fe88037afa0f9d54a131928dd8fc33ffc271a0614ff1eb16eac827c2",
+          "owner": "r3:stonemason:desert:medium:4",
+          "site": "civ:surface-v1:77651:-32:5",
+          "seed": 77651,
+          "region": [
+            -32,
+            5
+          ],
+          "origin": [
+            -24361,
+            8,
+            4061
+          ],
+          "classification": "town",
+          "biome": "desert",
+          "dimensions": [
+            43,
+            32,
+            46
+          ],
+          "setbackXZ": [
+            -24362,
+            4060,
+            -24318,
+            4107
+          ],
+          "terrain": [
+            4,
+            7
+          ],
+          "maxDepth": 3,
+          "rise": 3,
+          "foundationCells": 2062,
+          "road": [
+            [
+              [
+                -24346,
+                8,
+                4110
+              ],
+              [
+                -24345,
+                8,
+                4110
+              ],
+              [
+                -24344,
+                8,
+                4110
+              ],
+              [
+                -24343,
+                8,
+                4110
+              ],
+              [
+                -24342,
+                8,
+                4110
+              ],
+              [
+                -24341,
+                8,
+                4110
+              ],
+              [
+                -24340,
+                7,
+                4110
+              ],
+              [
+                -24339,
+                7,
+                4110
+              ],
+              [
+                -24338,
+                7,
+                4110
+              ],
+              [
+                -24337,
+                7,
+                4110
+              ],
+              [
+                -24336,
+                7,
+                4110
+              ],
+              [
+                -24335,
+                7,
+                4110
+              ],
+              [
+                -24334,
+                7,
+                4110
+              ],
+              [
+                -24333,
+                7,
+                4110
+              ]
+            ],
+            [
+              [
+                -24341,
+                7,
+                4109
+              ],
+              [
+                -24341,
+                8,
+                4110
+              ],
+              [
+                -24340,
+                7,
+                4110
+              ]
+            ]
+          ],
+          "lanes": [
+            {
+              "at": [
+                -24341,
+                10,
+                4104
+              ],
+              "facing": "south",
+              "route": [
+                [
+                  -24341,
+                  9,
+                  4105
+                ],
+                [
+                  -24341,
+                  8,
+                  4106
+                ],
+                [
+                  -24341,
+                  8,
+                  4107
+                ],
+                [
+                  -24341,
+                  8,
+                  4108
+                ],
+                [
+                  -24341,
+                  7,
+                  4109
+                ]
+              ],
+              "fill": [
+                {
+                  "x": -24341,
+                  "z": 4105,
+                  "fromY": 8,
+                  "toYExclusive": 9
+                }
+              ]
+            }
+          ],
+          "placementMode": "flat",
+          "priorPhysicalProof": null,
+          "sourcePin": "5a3f711a244e4d88ae2e101bf1986312da65b4238be55f8bf5cee6f7816b1526",
+          "contractPin": "6dbf1e836c502aac1cca9c13af47539841048811d5c563475267df40fc98a7c6"
+        },
+        "owner": {
+          "seed": 77651,
+          "site": "civ:surface-v1:77651:-32:5",
+          "region": [
+            -32,
+            5
+          ],
+          "columns": 2176,
+          "conflicts": [],
+          "health": {
+            "eligible": true,
+            "applies": true,
+            "reason": null,
+            "stockExcludedSeeds": [
+              -88,
+              27193
+            ],
+            "seed": 77651,
+            "healthSha256": "bd3be9d1ae98a90cc9ed09cc5f3ab8d2c2805f249e050129ce0f5f2453e74ea6",
+            "bootSha256": "c8a8241d5fdfac36caac107ef93388500c782f4c0013d7eb3e616cfd03ed5ea8"
+          }
+        }
+      },
+      {
+        "window": {
+          "file": "q1693-queue.json",
+          "filePin": "4bddbc30119787b5a493efe2650fde40055390956711d5840539ce2341033abf",
+          "owner": "r3a:carpenter:desert:large:2",
+          "site": "civ:surface-v1:128531:-116:41",
+          "seed": 128531,
+          "region": [
+            -116,
+            41
+          ],
+          "origin": [
+            -88859,
+            11,
+            31836
+          ],
+          "classification": "town",
+          "biome": "desert",
+          "dimensions": [
+            45,
+            28,
+            46
+          ],
+          "setbackXZ": [
+            -88860,
+            31835,
+            -88814,
+            31882
+          ],
+          "terrain": [
+            6,
+            10
+          ],
+          "maxDepth": 4,
+          "rise": 4,
+          "foundationCells": 4071,
+          "road": [
+            [
+              [
+                -88843,
+                9,
+                31887
+              ],
+              [
+                -88842,
+                9,
+                31887
+              ],
+              [
+                -88841,
+                9,
+                31887
+              ],
+              [
+                -88840,
+                9,
+                31887
+              ],
+              [
+                -88839,
+                9,
+                31887
+              ],
+              [
+                -88838,
+                9,
+                31887
+              ],
+              [
+                -88837,
+                9,
+                31887
+              ],
+              [
+                -88836,
+                9,
+                31887
+              ],
+              [
+                -88835,
+                9,
+                31887
+              ],
+              [
+                -88834,
+                9,
+                31887
+              ],
+              [
+                -88833,
+                9,
+                31887
+              ],
+              [
+                -88832,
+                9,
+                31887
+              ],
+              [
+                -88831,
+                9,
+                31887
+              ],
+              [
+                -88830,
+                9,
+                31887
+              ]
+            ],
+            [
+              [
+                -88838,
+                9,
+                31886
+              ],
+              [
+                -88838,
+                9,
+                31887
+              ],
+              [
+                -88837,
+                9,
+                31887
+              ]
+            ]
+          ],
+          "lanes": [
+            {
+              "at": [
+                -88838,
+                13,
+                31881
+              ],
+              "facing": "south",
+              "route": [
+                [
+                  -88838,
+                  12,
+                  31882
+                ],
+                [
+                  -88838,
+                  11,
+                  31883
+                ],
+                [
+                  -88838,
+                  10,
+                  31884
+                ],
+                [
+                  -88838,
+                  9,
+                  31885
+                ],
+                [
+                  -88838,
+                  9,
+                  31886
+                ]
+              ],
+              "fill": [
+                {
+                  "x": -88838,
+                  "z": 31882,
+                  "fromY": 8,
+                  "toYExclusive": 12
+                },
+                {
+                  "x": -88838,
+                  "z": 31883,
+                  "fromY": 8,
+                  "toYExclusive": 11
+                },
+                {
+                  "x": -88838,
+                  "z": 31884,
+                  "fromY": 8,
+                  "toYExclusive": 10
+                }
+              ]
+            }
+          ],
+          "placementMode": "flat",
+          "priorPhysicalProof": null,
+          "sourcePin": "d9db200565556d2165ccf6a98f7e327e5da1158b7289b215afd0a2e9a2324c8d",
+          "contractPin": "868ebc8506fc11970e80309ab3b45e550bcdff8d95dccbb280bbc01a0ae874dd"
+        },
+        "owner": {
+          "seed": 128531,
+          "site": "civ:surface-v1:128531:-116:41",
+          "region": [
+            -116,
+            41
+          ],
+          "columns": 2274,
+          "conflicts": [],
+          "health": {
+            "eligible": true,
+            "applies": true,
+            "reason": null,
+            "stockExcludedSeeds": [
+              -88,
+              27193
+            ],
+            "seed": 128531,
+            "healthSha256": "bd3be9d1ae98a90cc9ed09cc5f3ab8d2c2805f249e050129ce0f5f2453e74ea6",
+            "bootSha256": "c8a8241d5fdfac36caac107ef93388500c782f4c0013d7eb3e616cfd03ed5ea8"
+          }
+        }
+      },
+      {
+        "window": {
+          "file": "q1719-queue.json",
+          "filePin": "05b46e89fe88037afa0f9d54a131928dd8fc33ffc271a0614ff1eb16eac827c2",
+          "owner": "r3:stonemason:desert:medium:4",
+          "site": "civ:surface-v1:354319:-104:188",
+          "seed": 354319,
+          "region": [
+            -104,
+            188
+          ],
+          "origin": [
+            -79579,
+            11,
+            144723
+          ],
+          "classification": "town",
+          "biome": "desert",
+          "dimensions": [
+            43,
+            32,
+            46
+          ],
+          "setbackXZ": [
+            -79580,
+            144722,
+            -79536,
+            144769
+          ],
+          "terrain": [
+            6,
+            10
+          ],
+          "maxDepth": 4,
+          "rise": 4,
+          "foundationCells": 2579,
+          "road": [
+            [
+              [
+                -79564,
+                10,
+                144772
+              ],
+              [
+                -79563,
+                10,
+                144772
+              ],
+              [
+                -79562,
+                10,
+                144772
+              ],
+              [
+                -79561,
+                10,
+                144772
+              ],
+              [
+                -79560,
+                10,
+                144772
+              ],
+              [
+                -79559,
+                10,
+                144772
+              ],
+              [
+                -79558,
+                10,
+                144772
+              ],
+              [
+                -79557,
+                10,
+                144772
+              ],
+              [
+                -79556,
+                10,
+                144772
+              ],
+              [
+                -79555,
+                10,
+                144772
+              ],
+              [
+                -79554,
+                10,
+                144772
+              ],
+              [
+                -79553,
+                10,
+                144772
+              ],
+              [
+                -79552,
+                10,
+                144772
+              ],
+              [
+                -79551,
+                10,
+                144772
+              ]
+            ],
+            [
+              [
+                -79559,
+                10,
+                144771
+              ],
+              [
+                -79559,
+                10,
+                144772
+              ],
+              [
+                -79558,
+                10,
+                144772
+              ]
+            ]
+          ],
+          "lanes": [
+            {
+              "at": [
+                -79559,
+                13,
+                144766
+              ],
+              "facing": "south",
+              "route": [
+                [
+                  -79559,
+                  12,
+                  144767
+                ],
+                [
+                  -79559,
+                  11,
+                  144768
+                ],
+                [
+                  -79559,
+                  10,
+                  144769
+                ],
+                [
+                  -79559,
+                  10,
+                  144770
+                ],
+                [
+                  -79559,
+                  10,
+                  144771
+                ]
+              ],
+              "fill": [
+                {
+                  "x": -79559,
+                  "z": 144767,
+                  "fromY": 10,
+                  "toYExclusive": 12
+                },
+                {
+                  "x": -79559,
+                  "z": 144768,
+                  "fromY": 10,
+                  "toYExclusive": 11
+                }
+              ]
+            }
+          ],
+          "placementMode": "flat",
+          "priorPhysicalProof": null,
+          "sourcePin": "5a3f711a244e4d88ae2e101bf1986312da65b4238be55f8bf5cee6f7816b1526",
+          "contractPin": "6dbf1e836c502aac1cca9c13af47539841048811d5c563475267df40fc98a7c6"
+        },
+        "owner": {
+          "seed": 354319,
+          "site": "civ:surface-v1:354319:-104:188",
+          "region": [
+            -104,
+            188
+          ],
+          "columns": 2176,
+          "conflicts": [],
+          "health": {
+            "eligible": true,
+            "applies": true,
+            "reason": null,
+            "stockExcludedSeeds": [
+              -88,
+              27193
+            ],
+            "seed": 354319,
+            "healthSha256": "bd3be9d1ae98a90cc9ed09cc5f3ab8d2c2805f249e050129ce0f5f2453e74ea6",
+            "bootSha256": "c8a8241d5fdfac36caac107ef93388500c782f4c0013d7eb3e616cfd03ed5ea8"
+          }
+        }
+      }
+    ]
+  },
+  "twoSafeSeeds": true,
+  "noCurrentOwnerConflict": true,
+  "prospectiveOnly": true,
+  "actualNotRun": true
+}
