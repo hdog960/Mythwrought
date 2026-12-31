@@ -1,0 +1,694 @@
+{
+  "head": "c455b4c760b35c3de8e912c01ac480c5d80f8ed0",
+  "id": "r1:lighthouse:snow:large:001",
+  "version": "614e2eb4e9fe757ad838cf3b2fef891a5d22b08c4916000d09253aa5857e3a1e",
+  "contract": "f117331dadcaad798e5cc405b1240ffcc4c3303948d17a74596f64f7998ab5e8",
+  "sourceReceipt": "05002067fd15600bc4c6b968835814e8a9025457",
+  "proofSha": "a66fbd4ae0116f6a51e39280329fa13ea1ba3161fa0dbee9e4fe1c958f7daf88",
+  "archive": "D:/MW-Scout3-17-Independent-q1712/1707/nested/scout3-q1707-52/out/52/",
+  "author": {
+    "program": "true dual-height lighthouse composition: tall faceted and inset crystal tower with crenellated tiers, separate short western signal turret, and long L-linked ice-harbor keeper galleries",
+    "designMethod": "fixed coordinate authored floorplan and silhouette",
+    "structuralApproval": false,
+    "weatherproofApproval": false,
+    "creatorApproval": false,
+    "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+    "roofBearingApproval": false,
+    "physicalPackWindowABI": "unresolved pack4:030",
+    "beaconsActive": false,
+    "verticalTraversal": false,
+    "glassMountApproved": false,
+    "roofLoadApproved": false
+  },
+  "fixtures": [
+    {
+      "at": [
+        7,
+        1,
+        6
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "unlit-high-ice-lantern-stand",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        20,
+        1,
+        16
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "storm-registry-desk",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        30,
+        1,
+        17
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "winter-shipping-ledger",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        29,
+        1,
+        26
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "dry-cargo-pallet",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        32,
+        1,
+        38
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "winter-signal-rope-no-mechanics",
+      "workingMechanics": false
+    }
+  ],
+  "prisms": [],
+  "fixtureReadback": [
+    {
+      "at": [
+        87,
+        13,
+        86
+      ],
+      "asset": "live:wood",
+      "numericId": 4
+    },
+    {
+      "at": [
+        100,
+        13,
+        96
+      ],
+      "asset": "live:wood",
+      "numericId": 4
+    },
+    {
+      "at": [
+        110,
+        13,
+        97
+      ],
+      "asset": "live:wood",
+      "numericId": 4
+    },
+    {
+      "at": [
+        109,
+        13,
+        106
+      ],
+      "asset": "live:wood",
+      "numericId": 4
+    },
+    {
+      "at": [
+        112,
+        13,
+        118
+      ],
+      "asset": "live:wood",
+      "numericId": 4
+    }
+  ],
+  "prismReadback": [],
+  "rooms": [
+    [
+      "main-tall-tower-ground-hall",
+      [
+        8,
+        1,
+        6
+      ]
+    ],
+    [
+      "covered-snow-navigation-hall",
+      [
+        21,
+        1,
+        16
+      ]
+    ],
+    [
+      "rear-short-lighthouse-supply-and-tools",
+      [
+        27,
+        1,
+        32
+      ]
+    ],
+    [
+      "secondary-ground-watch-turret",
+      null
+    ]
+  ],
+  "portals": [
+    {
+      "from": "outside",
+      "to": "main-tall-tower-ground-hall",
+      "at": [
+        7,
+        1,
+        1
+      ],
+      "passable": true,
+      "opening": "winter-stone-triple-gate"
+    },
+    {
+      "from": "main-tall-tower-ground-hall",
+      "to": "covered-snow-navigation-hall",
+      "at": [
+        14,
+        1,
+        14
+      ],
+      "passable": true,
+      "opening": "two-high-authored-opening"
+    },
+    {
+      "from": "outside",
+      "to": "covered-snow-navigation-hall",
+      "at": [
+        24,
+        1,
+        12
+      ],
+      "passable": true,
+      "opening": "two-high-authored-opening"
+    },
+    {
+      "from": "covered-snow-navigation-hall",
+      "to": "rear-short-lighthouse-supply-and-tools",
+      "at": [
+        30,
+        1,
+        25
+      ],
+      "passable": true,
+      "opening": "two-high-authored-opening"
+    },
+    {
+      "from": "rear-short-lighthouse-supply-and-tools",
+      "to": "secondary-ground-watch-turret",
+      "at": [
+        27,
+        1,
+        32
+      ],
+      "passable": true,
+      "opening": "two-high-authored-opening"
+    }
+  ],
+  "missingRooms": [
+    [
+      "secondary-ground-watch-turret",
+      null
+    ]
+  ],
+  "missingPortals": [],
+  "missingFixtures": [],
+  "retainedWarm": [
+    {
+      "t": [
+        7,
+        1,
+        1
+      ],
+      "points": 1,
+      "fw": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        14,
+        1,
+        14
+      ],
+      "points": 21,
+      "fw": {
+        "ok": true,
+        "frames": 294,
+        "reached": 21,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 294,
+        "reached": 21,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        24,
+        1,
+        12
+      ],
+      "points": 31,
+      "fw": {
+        "ok": true,
+        "frames": 439,
+        "reached": 31,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 439,
+        "reached": 31,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        30,
+        1,
+        25
+      ],
+      "points": 48,
+      "fw": {
+        "ok": true,
+        "frames": 684,
+        "reached": 48,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 684,
+        "reached": 48,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        27,
+        1,
+        32
+      ],
+      "points": 58,
+      "fw": {
+        "ok": true,
+        "frames": 831,
+        "reached": 58,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 831,
+        "reached": 58,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        8,
+        1,
+        6
+      ],
+      "points": 7,
+      "fw": {
+        "ok": true,
+        "frames": 89,
+        "reached": 7,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 88,
+        "reached": 7,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        21,
+        1,
+        16
+      ],
+      "points": 30,
+      "fw": {
+        "ok": true,
+        "frames": 425,
+        "reached": 30,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 425,
+        "reached": 30,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        29,
+        1,
+        17
+      ],
+      "points": 39,
+      "fw": {
+        "ok": true,
+        "frames": 553,
+        "reached": 39,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 552,
+        "reached": 39,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        30,
+        1,
+        26
+      ],
+      "points": 49,
+      "fw": {
+        "ok": true,
+        "frames": 698,
+        "reached": 49,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 698,
+        "reached": 49,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        33,
+        1,
+        38
+      ],
+      "points": 64,
+      "fw": {
+        "ok": true,
+        "frames": 913,
+        "reached": 64,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 913,
+        "reached": 64,
+        "reason": null
+      }
+    }
+  ],
+  "retainedCold": [
+    {
+      "t": [
+        7,
+        1,
+        1
+      ],
+      "points": 1,
+      "fw": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        14,
+        1,
+        14
+      ],
+      "points": 21,
+      "fw": {
+        "ok": true,
+        "frames": 294,
+        "reached": 21,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 294,
+        "reached": 21,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        24,
+        1,
+        12
+      ],
+      "points": 31,
+      "fw": {
+        "ok": true,
+        "frames": 439,
+        "reached": 31,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 439,
+        "reached": 31,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        30,
+        1,
+        25
+      ],
+      "points": 48,
+      "fw": {
+        "ok": true,
+        "frames": 684,
+        "reached": 48,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 684,
+        "reached": 48,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        27,
+        1,
+        32
+      ],
+      "points": 58,
+      "fw": {
+        "ok": true,
+        "frames": 831,
+        "reached": 58,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 831,
+        "reached": 58,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        8,
+        1,
+        6
+      ],
+      "points": 7,
+      "fw": {
+        "ok": true,
+        "frames": 89,
+        "reached": 7,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 88,
+        "reached": 7,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        21,
+        1,
+        16
+      ],
+      "points": 30,
+      "fw": {
+        "ok": true,
+        "frames": 425,
+        "reached": 30,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 425,
+        "reached": 30,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        29,
+        1,
+        17
+      ],
+      "points": 39,
+      "fw": {
+        "ok": true,
+        "frames": 553,
+        "reached": 39,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 552,
+        "reached": 39,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        30,
+        1,
+        26
+      ],
+      "points": 49,
+      "fw": {
+        "ok": true,
+        "frames": 698,
+        "reached": 49,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 698,
+        "reached": 49,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        33,
+        1,
+        38
+      ],
+      "points": 64,
+      "fw": {
+        "ok": true,
+        "frames": 913,
+        "reached": 64,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 913,
+        "reached": 64,
+        "reason": null
+      }
+    }
+  ],
+  "warmPid": 26936,
+  "coldPid": 26976,
+  "bankSha": "001e17c183f90b33f3703708ec2cf26b781fd9d316f04c44934195079af1c42e",
+  "warmSha": "ee6223f77ebb886bc94ed3b8ba6987f4aa40e1260005bf91d8332374d578935b",
+  "coldSha": "26b2741c120c66cd0444d1785dd26f0a99c8cadb3df4a66496243c1169740b18",
+  "rollbackSha": "64897b6655483db52c5d1f87f5a38fef93a97b35e80e57d240b0f65a813ca330"
+}

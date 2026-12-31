@@ -1,0 +1,6698 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "ee8277fe029709f69d5befa7233c6b1a743fda30",
+  "revision": 1772,
+  "id": "r1:lighthouse:snow:large:001",
+  "version": "614e2eb4e9fe757ad838cf3b2fef891a5d22b08c4916000d09253aa5857e3a1e",
+  "contract": "f117331dadcaad798e5cc405b1240ffcc4c3303948d17a74596f64f7998ab5e8",
+  "sourceReceipt": "05002067fd15600bc4c6b968835814e8a9025457",
+  "sourceProofSha256": "a66fbd4ae0116f6a51e39280329fa13ea1ba3161fa0dbee9e4fe1c958f7daf88",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "town",
+  "sourceCategory": "lighthouse",
+  "exactRegistration": {
+    "key": "rimewatch",
+    "canonicalId": "r1:lighthouse:snow:large:001",
+    "sourceVersion": "614e2eb4e9fe757ad838cf3b2fef891a5d22b08c4916000d09253aa5857e3a1e",
+    "placementContractSha256": "f117331dadcaad798e5cc405b1240ffcc4c3303948d17a74596f64f7998ab5e8",
+    "sourceCategory": "lighthouse",
+    "entrance": [
+      7,
+      1,
+      1
+    ],
+    "exactEntrances": [
+      [
+        7,
+        1,
+        1
+      ],
+      [
+        24,
+        1,
+        12
+      ]
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood"
+    ],
+    "fixtures": [
+      [
+        "unlit-high-ice-lantern-stand",
+        [
+          7,
+          1,
+          6
+        ]
+      ],
+      [
+        "storm-registry-desk",
+        [
+          20,
+          1,
+          16
+        ]
+      ],
+      [
+        "winter-shipping-ledger",
+        [
+          30,
+          1,
+          17
+        ]
+      ],
+      [
+        "dry-cargo-pallet",
+        [
+          29,
+          1,
+          26
+        ]
+      ],
+      [
+        "winter-signal-rope-no-mechanics",
+        [
+          32,
+          1,
+          38
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "main-tall-tower-ground-hall",
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      [
+        "covered-snow-navigation-hall",
+        [
+          21,
+          1,
+          16
+        ]
+      ],
+      [
+        "rear-short-lighthouse-supply-and-tools",
+        [
+          27,
+          1,
+          32
+        ]
+      ],
+      [
+        "secondary-ground-watch-turret",
+        [
+          29,
+          1,
+          32
+        ]
+      ]
+    ],
+    "exactInactiveLighthouse": {
+      "mode": "explicit-inactive-ground-visitor-only",
+      "author": {
+        "program": "true dual-height lighthouse composition: tall faceted and inset crystal tower with crenellated tiers, separate short western signal turret, and long L-linked ice-harbor keeper galleries",
+        "designMethod": "fixed coordinate authored floorplan and silhouette",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+        "roofBearingApproval": false,
+        "physicalPackWindowABI": "unresolved pack4:030",
+        "beaconsActive": false,
+        "verticalTraversal": false,
+        "glassMountApproved": false,
+        "roofLoadApproved": false
+      },
+      "exhibits": [
+        {
+          "at": [
+            7,
+            1,
+            6
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "unlit-high-ice-lantern-stand",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            20,
+            1,
+            16
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "storm-registry-desk",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            30,
+            1,
+            17
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "winter-shipping-ledger",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            29,
+            1,
+            26
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "dry-cargo-pallet",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            32,
+            1,
+            38
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "winter-signal-rope-no-mechanics",
+          "workingMechanics": false
+        }
+      ],
+      "decorations": [
+        {
+          "at": [
+            2,
+            21,
+            4
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            2,
+            21,
+            6
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            2,
+            21,
+            8
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            2,
+            21,
+            10
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            2,
+            21,
+            12
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            3,
+            21,
+            3
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            4,
+            21,
+            2
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            5,
+            21,
+            2
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            6,
+            21,
+            2
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            7,
+            21,
+            2
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            8,
+            21,
+            2
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            9,
+            21,
+            2
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            10,
+            21,
+            2
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            11,
+            21,
+            2
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            12,
+            21,
+            3
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            13,
+            21,
+            4
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            13,
+            21,
+            6
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            13,
+            21,
+            8
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            13,
+            21,
+            10
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            13,
+            21,
+            12
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-windbreak-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            7,
+            35,
+            8
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "rimewatch-ice-sound-finial",
+          "activeLamp": false
+        },
+        {
+          "at": [
+            7,
+            36,
+            8
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "rimewatch-ice-sound-finial",
+          "activeLamp": false
+        },
+        {
+          "at": [
+            7,
+            37,
+            8
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "rimewatch-ice-sound-finial",
+          "activeLamp": false
+        },
+        {
+          "at": [
+            28,
+            18,
+            30
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-small-mooring-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            28,
+            18,
+            32
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-small-mooring-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            28,
+            18,
+            34
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-small-mooring-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            29,
+            18,
+            29
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-small-mooring-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            30,
+            18,
+            29
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-small-mooring-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            31,
+            18,
+            29
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-small-mooring-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            32,
+            18,
+            29
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-small-mooring-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            33,
+            18,
+            29
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-small-mooring-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            34,
+            18,
+            30
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-small-mooring-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            34,
+            18,
+            32
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-small-mooring-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        },
+        {
+          "at": [
+            34,
+            18,
+            34
+          ],
+          "role": "decoration",
+          "asset": "live:stone",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-small-mooring-battlement",
+          "sourceCrenellation": true,
+          "walkableParapetApproved": false
+        }
+      ],
+      "crystalWallsRoofs": [
+        {
+          "at": [
+            5,
+            30,
+            6
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            31,
+            6
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            32,
+            6
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            33,
+            6
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            30,
+            7
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            31,
+            7
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            32,
+            7
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            33,
+            7
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            30,
+            8
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            31,
+            8
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            32,
+            8
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            33,
+            8
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            30,
+            9
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            31,
+            9
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            32,
+            9
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            33,
+            9
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            30,
+            10
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            31,
+            10
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            32,
+            10
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            33,
+            10
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            6,
+            30,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            6,
+            31,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            6,
+            32,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            6,
+            33,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            6,
+            30,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            6,
+            31,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            6,
+            32,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            6,
+            33,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            7,
+            30,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            7,
+            31,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            7,
+            32,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            7,
+            33,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            7,
+            30,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            7,
+            31,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            7,
+            32,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            7,
+            33,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            8,
+            30,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            8,
+            31,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            8,
+            32,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            8,
+            33,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            8,
+            30,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            8,
+            31,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            8,
+            32,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            8,
+            33,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            9,
+            30,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            9,
+            31,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            9,
+            32,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            9,
+            33,
+            5
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            9,
+            30,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            9,
+            31,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            9,
+            32,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            9,
+            33,
+            11
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            30,
+            6
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            31,
+            6
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            32,
+            6
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            33,
+            6
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            30,
+            7
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            31,
+            7
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            32,
+            7
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            33,
+            7
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            30,
+            8
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            31,
+            8
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            32,
+            8
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            33,
+            8
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            30,
+            9
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            31,
+            9
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            32,
+            9
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            33,
+            9
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            30,
+            10
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            31,
+            10
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            32,
+            10
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            10,
+            33,
+            10
+          ],
+          "role": "wall",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "towerProfile": "rimewatch-guarded-sky-signal-ring",
+          "climbApproved": false
+        },
+        {
+          "at": [
+            5,
+            34,
+            6
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            5,
+            34,
+            7
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            5,
+            34,
+            8
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            5,
+            34,
+            9
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            5,
+            34,
+            10
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            6,
+            34,
+            5
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            6,
+            34,
+            6
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            6,
+            34,
+            7
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            6,
+            34,
+            8
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            6,
+            34,
+            9
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            6,
+            34,
+            10
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            6,
+            34,
+            11
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            7,
+            34,
+            5
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            7,
+            34,
+            6
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            7,
+            34,
+            7
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            7,
+            34,
+            8
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            7,
+            34,
+            9
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            7,
+            34,
+            10
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            7,
+            34,
+            11
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            8,
+            34,
+            5
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            8,
+            34,
+            6
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            8,
+            34,
+            7
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            8,
+            34,
+            8
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            8,
+            34,
+            9
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            8,
+            34,
+            10
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            8,
+            34,
+            11
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            9,
+            34,
+            5
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            9,
+            34,
+            6
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            9,
+            34,
+            7
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            9,
+            34,
+            8
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            9,
+            34,
+            9
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            9,
+            34,
+            10
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            9,
+            34,
+            11
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            10,
+            34,
+            6
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            10,
+            34,
+            7
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            10,
+            34,
+            8
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            10,
+            34,
+            9
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            10,
+            34,
+            10
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-pale-lantern-snowcap",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            29,
+            22,
+            31
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            29,
+            22,
+            32
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            29,
+            22,
+            33
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            29,
+            22,
+            34
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            30,
+            22,
+            30
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            30,
+            22,
+            31
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            30,
+            22,
+            32
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            30,
+            22,
+            33
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            30,
+            22,
+            34
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            30,
+            22,
+            35
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            31,
+            22,
+            30
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            31,
+            22,
+            31
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            31,
+            22,
+            32
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            31,
+            22,
+            33
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            31,
+            22,
+            34
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            31,
+            22,
+            35
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            32,
+            22,
+            30
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            32,
+            22,
+            31
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            32,
+            22,
+            32
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            32,
+            22,
+            33
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            32,
+            22,
+            34
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            32,
+            22,
+            35
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            33,
+            22,
+            31
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            33,
+            22,
+            32
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            33,
+            22,
+            33
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        },
+        {
+          "at": [
+            33,
+            22,
+            34
+          ],
+          "role": "roof",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "roofProfile": "rimewatch-secondary-gabled-crystal-beacon",
+          "loadCertification": false,
+          "roofWalking": false
+        }
+      ],
+      "noUpperAccess": true,
+      "noLiveSignal": true,
+      "noInventedWorkerOrTrade": true
+    }
+  },
+  "sourceEvidence": {
+    "authorProgram": {
+      "program": "true dual-height lighthouse composition: tall faceted and inset crystal tower with crenellated tiers, separate short western signal turret, and long L-linked ice-harbor keeper galleries",
+      "designMethod": "fixed coordinate authored floorplan and silhouette",
+      "structuralApproval": false,
+      "weatherproofApproval": false,
+      "creatorApproval": false,
+      "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+      "roofBearingApproval": false,
+      "physicalPackWindowABI": "unresolved pack4:030",
+      "beaconsActive": false,
+      "verticalTraversal": false,
+      "glassMountApproved": false,
+      "roofLoadApproved": false
+    },
+    "stockPhysicalExhibits": [
+      {
+        "at": [
+          7,
+          1,
+          6
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "unlit-high-ice-lantern-stand",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          20,
+          1,
+          16
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "storm-registry-desk",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          30,
+          1,
+          17
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "winter-shipping-ledger",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          29,
+          1,
+          26
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "dry-cargo-pallet",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          32,
+          1,
+          38
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "winter-signal-rope-no-mechanics",
+        "workingMechanics": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          87,
+          13,
+          86
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          100,
+          13,
+          96
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          110,
+          13,
+          97
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          109,
+          13,
+          106
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          112,
+          13,
+          118
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      }
+    ],
+    "archiveAuditSha256": "88263bd4df096a7963902584362834476a47e6fd94caea8a6eb43f2f600c23be",
+    "noUpperAccess": true,
+    "noLiveBeacon": true,
+    "noInventedSimulation": true,
+    "actualDecorations": [
+      {
+        "at": [
+          82,
+          33,
+          84
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          82,
+          33,
+          86
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          82,
+          33,
+          88
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          82,
+          33,
+          90
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          82,
+          33,
+          92
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          83,
+          33,
+          83
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          84,
+          33,
+          82
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          85,
+          33,
+          82
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          86,
+          33,
+          82
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          87,
+          33,
+          82
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          88,
+          33,
+          82
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          89,
+          33,
+          82
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          90,
+          33,
+          82
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          91,
+          33,
+          82
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          92,
+          33,
+          83
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          93,
+          33,
+          84
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          93,
+          33,
+          86
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          93,
+          33,
+          88
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          93,
+          33,
+          90
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          93,
+          33,
+          92
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          87,
+          47,
+          88
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          87,
+          48,
+          88
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          87,
+          49,
+          88
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          108,
+          30,
+          110
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          108,
+          30,
+          112
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          108,
+          30,
+          114
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          109,
+          30,
+          109
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          110,
+          30,
+          109
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          111,
+          30,
+          109
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          112,
+          30,
+          109
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          113,
+          30,
+          109
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          114,
+          30,
+          110
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          114,
+          30,
+          112
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      },
+      {
+        "at": [
+          114,
+          30,
+          114
+        ],
+        "asset": "live:stone",
+        "numericId": 3,
+        "role": "decoration"
+      }
+    ],
+    "actualCrystalWallsRoofs": [
+      {
+        "at": [
+          85,
+          42,
+          86
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          43,
+          86
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          44,
+          86
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          45,
+          86
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          42,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          43,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          44,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          45,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          42,
+          88
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          43,
+          88
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          44,
+          88
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          45,
+          88
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          42,
+          89
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          43,
+          89
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          44,
+          89
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          45,
+          89
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          42,
+          90
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          43,
+          90
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          44,
+          90
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          45,
+          90
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          86,
+          42,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          86,
+          43,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          86,
+          44,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          86,
+          45,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          86,
+          42,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          86,
+          43,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          86,
+          44,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          86,
+          45,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          87,
+          42,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          87,
+          43,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          87,
+          44,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          87,
+          45,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          87,
+          42,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          87,
+          43,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          87,
+          44,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          87,
+          45,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          88,
+          42,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          88,
+          43,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          88,
+          44,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          88,
+          45,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          88,
+          42,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          88,
+          43,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          88,
+          44,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          88,
+          45,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          89,
+          42,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          89,
+          43,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          89,
+          44,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          89,
+          45,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          89,
+          42,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          89,
+          43,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          89,
+          44,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          89,
+          45,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          42,
+          86
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          43,
+          86
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          44,
+          86
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          45,
+          86
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          42,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          43,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          44,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          45,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          42,
+          88
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          43,
+          88
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          44,
+          88
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          45,
+          88
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          42,
+          89
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          43,
+          89
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          44,
+          89
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          45,
+          89
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          42,
+          90
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          43,
+          90
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          44,
+          90
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          90,
+          45,
+          90
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "wall"
+      },
+      {
+        "at": [
+          85,
+          46,
+          86
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          85,
+          46,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          85,
+          46,
+          88
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          85,
+          46,
+          89
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          85,
+          46,
+          90
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          86,
+          46,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          86,
+          46,
+          86
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          86,
+          46,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          86,
+          46,
+          88
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          86,
+          46,
+          89
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          86,
+          46,
+          90
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          86,
+          46,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          87,
+          46,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          87,
+          46,
+          86
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          87,
+          46,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          87,
+          46,
+          88
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          87,
+          46,
+          89
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          87,
+          46,
+          90
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          87,
+          46,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          88,
+          46,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          88,
+          46,
+          86
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          88,
+          46,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          88,
+          46,
+          88
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          88,
+          46,
+          89
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          88,
+          46,
+          90
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          88,
+          46,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          89,
+          46,
+          85
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          89,
+          46,
+          86
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          89,
+          46,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          89,
+          46,
+          88
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          89,
+          46,
+          89
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          89,
+          46,
+          90
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          89,
+          46,
+          91
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          90,
+          46,
+          86
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          90,
+          46,
+          87
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          90,
+          46,
+          88
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          90,
+          46,
+          89
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          90,
+          46,
+          90
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          109,
+          34,
+          111
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          109,
+          34,
+          112
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          109,
+          34,
+          113
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          109,
+          34,
+          114
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          110,
+          34,
+          110
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          110,
+          34,
+          111
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          110,
+          34,
+          112
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          110,
+          34,
+          113
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          110,
+          34,
+          114
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          110,
+          34,
+          115
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          111,
+          34,
+          110
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          111,
+          34,
+          111
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          111,
+          34,
+          112
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          111,
+          34,
+          113
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          111,
+          34,
+          114
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          111,
+          34,
+          115
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          112,
+          34,
+          110
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          112,
+          34,
+          111
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          112,
+          34,
+          112
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          112,
+          34,
+          113
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          112,
+          34,
+          114
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          112,
+          34,
+          115
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          113,
+          34,
+          111
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          113,
+          34,
+          112
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          113,
+          34,
+          113
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      },
+      {
+        "at": [
+          113,
+          34,
+          114
+        ],
+        "asset": "live:crystal",
+        "numericId": 5,
+        "role": "roof"
+      }
+    ],
+    "exactWoodOnly": true
+  },
+  "exactRetainedControlledActual": {
+    "rooms": [
+      [
+        "main-tall-tower-ground-hall",
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      [
+        "covered-snow-navigation-hall",
+        [
+          21,
+          1,
+          16
+        ]
+      ],
+      [
+        "rear-short-lighthouse-supply-and-tools",
+        [
+          27,
+          1,
+          32
+        ]
+      ],
+      [
+        "secondary-ground-watch-turret",
+        [
+          29,
+          1,
+          32
+        ]
+      ]
+    ],
+    "portals": [
+      {
+        "from": "outside",
+        "to": "main-tall-tower-ground-hall",
+        "at": [
+          7,
+          1,
+          1
+        ],
+        "passable": true,
+        "opening": "winter-stone-triple-gate"
+      },
+      {
+        "from": "main-tall-tower-ground-hall",
+        "to": "covered-snow-navigation-hall",
+        "at": [
+          14,
+          1,
+          14
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      },
+      {
+        "from": "outside",
+        "to": "covered-snow-navigation-hall",
+        "at": [
+          24,
+          1,
+          12
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      },
+      {
+        "from": "covered-snow-navigation-hall",
+        "to": "rear-short-lighthouse-supply-and-tools",
+        "at": [
+          30,
+          1,
+          25
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      },
+      {
+        "from": "rear-short-lighthouse-supply-and-tools",
+        "to": "secondary-ground-watch-turret",
+        "at": [
+          27,
+          1,
+          32
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      }
+    ],
+    "warm": [
+      {
+        "t": [
+          7,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          14,
+          1,
+          14
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 294,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 294,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          24,
+          1,
+          12
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 439,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 439,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          30,
+          1,
+          25
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 684,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 684,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          27,
+          1,
+          32
+        ],
+        "points": 58,
+        "fw": {
+          "ok": true,
+          "frames": 831,
+          "reached": 58,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 831,
+          "reached": 58,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          8,
+          1,
+          6
+        ],
+        "points": 7,
+        "fw": {
+          "ok": true,
+          "frames": 89,
+          "reached": 7,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 88,
+          "reached": 7,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          21,
+          1,
+          16
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 425,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 425,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          29,
+          1,
+          17
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 553,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 552,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          30,
+          1,
+          26
+        ],
+        "points": 49,
+        "fw": {
+          "ok": true,
+          "frames": 698,
+          "reached": 49,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 698,
+          "reached": 49,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          33,
+          1,
+          38
+        ],
+        "points": 64,
+        "fw": {
+          "ok": true,
+          "frames": 913,
+          "reached": 64,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 913,
+          "reached": 64,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "t": [
+          7,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          14,
+          1,
+          14
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 294,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 294,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          24,
+          1,
+          12
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 439,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 439,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          30,
+          1,
+          25
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 684,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 684,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          27,
+          1,
+          32
+        ],
+        "points": 58,
+        "fw": {
+          "ok": true,
+          "frames": 831,
+          "reached": 58,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 831,
+          "reached": 58,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          8,
+          1,
+          6
+        ],
+        "points": 7,
+        "fw": {
+          "ok": true,
+          "frames": 89,
+          "reached": 7,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 88,
+          "reached": 7,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          21,
+          1,
+          16
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 425,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 425,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          29,
+          1,
+          17
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 553,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 552,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          30,
+          1,
+          26
+        ],
+        "points": 49,
+        "fw": {
+          "ok": true,
+          "frames": 698,
+          "reached": 49,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 698,
+          "reached": 49,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          33,
+          1,
+          38
+        ],
+        "points": 64,
+        "fw": {
+          "ok": true,
+          "frames": 913,
+          "reached": 64,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 913,
+          "reached": 64,
+          "reason": null
+        }
+      }
+    ],
+    "actualWarmSha256": "ee6223f77ebb886bc94ed3b8ba6987f4aa40e1260005bf91d8332374d578935b",
+    "actualColdSha256": "26b2741c120c66cd0444d1785dd26f0a99c8cadb3df4a66496243c1169740b18",
+    "actualRollbackSha256": "64897b6655483db52c5d1f87f5a38fef93a97b35e80e57d240b0f65a813ca330",
+    "exactSavedCold": "001e17c183f90b33f3703708ec2cf26b781fd9d316f04c44934195079af1c42e",
+    "playerRetained": true,
+    "separateProcessCold": true,
+    "warmProcessId": 26936,
+    "coldProcessId": 26976,
+    "supplementWarmSha256": "6279d07a3b623b67e1305bce24a959a631d865b8f5ec856b827594543ab9952a",
+    "supplementColdSha256": "5ecde684b949f9fc5fbdf51f45dff1e694e2f3fa082249dd3d083e7ac6fb7065",
+    "supplementRoom": {
+      "id": "secondary-ground-watch-turret",
+      "t": [
+        29,
+        1,
+        32
+      ],
+      "points": 3,
+      "fw": {
+        "ok": true,
+        "frames": 30,
+        "reached": 3,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 30,
+        "reached": 3,
+        "reason": null
+      }
+    },
+    "supplementBodySamples": 64,
+    "exactBankUnchanged": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
