@@ -1,0 +1,273 @@
+{
+  "authority": false,
+  "head": "f1fcca0d8800e21980f044fe01517fd00563aad9",
+  "revision": 1822,
+  "row": {
+    "key": "mountainLighthouse",
+    "canonicalId": "r1:lighthouse:mountain:small:002",
+    "sourceVersion": "86a4a49d0878783130e748c93db131d4b17b8cbae21ddc192c1c143b8b06edad",
+    "placementContractSha256": "63bb3e5c220faf0e4bc79711569d1bced89adffc344571d523764ba25796b785",
+    "sourceCategory": "lighthouse",
+    "entrance": [
+      5,
+      1,
+      20
+    ],
+    "exactEntrances": [
+      [
+        5,
+        1,
+        20
+      ]
+    ],
+    "fixtureAssets": [
+      "pack4:058",
+      "pack4:059",
+      "pack4:059",
+      "pack4:057",
+      "pack4:058"
+    ],
+    "fixtures": [
+      [
+        "chart-table",
+        [
+          24,
+          1,
+          9
+        ]
+      ],
+      [
+        "keeper-bench",
+        [
+          24,
+          1,
+          22
+        ]
+      ],
+      [
+        "landing-bench",
+        [
+          11,
+          1,
+          20
+        ]
+      ],
+      [
+        "record-rack",
+        [
+          35,
+          1,
+          13
+        ]
+      ],
+      [
+        "signal-table",
+        [
+          21,
+          1,
+          31
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "charts",
+        [
+          24,
+          1,
+          13
+        ]
+      ],
+      [
+        "keepers",
+        [
+          19,
+          1,
+          20
+        ]
+      ],
+      [
+        "landing",
+        [
+          7,
+          1,
+          20
+        ]
+      ],
+      [
+        "records",
+        [
+          32,
+          1,
+          18
+        ]
+      ],
+      [
+        "beacon-base",
+        [
+          23,
+          1,
+          29
+        ]
+      ]
+    ],
+    "exactInertLegacyEvidence": {
+      "author": {
+        "program": "north-south signal spine with western landing, northeast chart annex and southern tall unpowered beacon core",
+        "designMethod": "fixed coordinate original regional service",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "sourceWings": [
+          {
+            "r": [
+              17,
+              4,
+              30,
+              27
+            ],
+            "y": 11
+          },
+          {
+            "r": [
+              5,
+              13,
+              16,
+              25
+            ],
+            "y": 8
+          },
+          {
+            "r": [
+              31,
+              7,
+              39,
+              19
+            ],
+            "y": 9
+          },
+          {
+            "r": [
+              13,
+              28,
+              28,
+              34
+            ],
+            "y": 22
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "at": [
+            24,
+            1,
+            9
+          ],
+          "role": "furnishing",
+          "asset": "pack4:058",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "chart-table",
+          "inert": true
+        },
+        {
+          "at": [
+            24,
+            1,
+            22
+          ],
+          "role": "furnishing",
+          "asset": "pack4:059",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "keeper-bench",
+          "inert": true
+        },
+        {
+          "at": [
+            11,
+            1,
+            20
+          ],
+          "role": "furnishing",
+          "asset": "pack4:059",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "landing-bench",
+          "inert": true
+        },
+        {
+          "at": [
+            35,
+            1,
+            13
+          ],
+          "role": "furnishing",
+          "asset": "pack4:057",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "record-rack",
+          "inert": true
+        },
+        {
+          "at": [
+            21,
+            1,
+            31
+          ],
+          "role": "furnishing",
+          "asset": "pack4:058",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "signal-table",
+          "inert": true
+        }
+      ],
+      "mode": "explicit-inert-stock-pack4-ground-visitor-only",
+      "noInventedWorkerOrTrade": true
+    }
+  },
+  "code": [
+    {
+      "path": "tools/civilization/approved-visitor-lodges.mjs",
+      "source": "D:\\MW-CIV-MasonryPassive-Batch-q1818/stage-q1822/tools/civilization/approved-visitor-lodges.mjs",
+      "previousSha256": "5c381ce0f5b00ea98491a39cfbc58b865db25ea83e116ec1fc4b66eb4792bf74",
+      "sha256": "0f0574cf0789fce2154ce9358728e4d7f4f4d598dbd715fe5e082aed4f678684"
+    },
+    {
+      "path": "src/civilization/ordinary-single-shop-health.mjs",
+      "source": "D:\\MW-CIV-MasonryPassive-Batch-q1818/stage-q1822/src/civilization/ordinary-single-shop-health.mjs",
+      "previousSha256": "d717f5730f60d9e6775e200a051bb0950e6bacadc7d14b106dcd0eed50ea7ee1",
+      "sha256": "be682e077cfd548269a9f76c9898d3ab91bd2cbff0b148977044f8975688e517"
+    }
+  ],
+  "priorPins": [
+    "bf03abf01fd88316a843fd25e28b8b9fb32682477db3b790a1f2793836424c38",
+    "203d0601dab1cc72ec4b98e0d4c745cbf14bf98b8f653a607aed55add120efff",
+    "c8049c71739d8230b7328482108ea296a7ae76bc88757cae0dd6ddba3812017e",
+    "143c9b2eaf018d05814fa5ebb5a31eaad48c4502915ef44c27d6eb2985b41d09",
+    "e152750cea71afbf3712b63f3b1637aead04d734db3f9dffe2dea7cc1a7d44a1"
+  ],
+  "priorOperationalPin": "7697d292187cfa406e676a72a69b134e24670e2b308a2a6ee77da3a048c5f1eb"
+}

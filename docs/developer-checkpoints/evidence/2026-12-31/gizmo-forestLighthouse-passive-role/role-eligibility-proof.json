@@ -1,0 +1,2018 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "f1fcca0d8800e21980f044fe01517fd00563aad9",
+  "revision": 1822,
+  "id": "r1:lighthouse:enchanted-forest:medium:002",
+  "version": "f806d59d5757aa6dc116fa2c57276d10f5a3a74827648990d95960a83a688ca9",
+  "contract": "4a7c14dc0e29b94ec64ca4698b6ba9c3ca1064a35bdc26951acf611e8c0f991b",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "9f8aef0727cd46b918167c0f66fbe4024e27ee1b1a4d0f16efdea3c8eb7cef1f",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "lighthouse",
+  "exactRegistration": {
+    "key": "forestLighthouse",
+    "canonicalId": "r1:lighthouse:enchanted-forest:medium:002",
+    "sourceVersion": "f806d59d5757aa6dc116fa2c57276d10f5a3a74827648990d95960a83a688ca9",
+    "placementContractSha256": "4a7c14dc0e29b94ec64ca4698b6ba9c3ca1064a35bdc26951acf611e8c0f991b",
+    "sourceCategory": "lighthouse",
+    "entrance": [
+      31,
+      1,
+      5
+    ],
+    "exactEntrances": [
+      [
+        31,
+        1,
+        5
+      ]
+    ],
+    "fixtureAssets": [
+      "pack4:059",
+      "pack4:058",
+      "pack4:058",
+      "pack4:057",
+      "pack4:057",
+      "pack4:057",
+      "pack4:059",
+      "pack4:057"
+    ],
+    "fixtures": [
+      [
+        "intake-bench",
+        [
+          31,
+          1,
+          11
+        ]
+      ],
+      [
+        "junction-table",
+        [
+          31,
+          1,
+          24
+        ]
+      ],
+      [
+        "corridor-table",
+        [
+          35,
+          1,
+          34
+        ]
+      ],
+      [
+        "chart-rack",
+        [
+          12,
+          1,
+          27
+        ]
+      ],
+      [
+        "beacon-rack",
+        [
+          49,
+          1,
+          12
+        ]
+      ],
+      [
+        "root-rack",
+        [
+          24,
+          1,
+          40
+        ]
+      ],
+      [
+        "keeper-bench",
+        [
+          37,
+          1,
+          46
+        ]
+      ],
+      [
+        "archive-rack",
+        [
+          51,
+          1,
+          35
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "intake",
+        [
+          31,
+          1,
+          7
+        ]
+      ],
+      [
+        "junction",
+        [
+          31,
+          1,
+          20
+        ]
+      ],
+      [
+        "south-corridor",
+        [
+          35,
+          1,
+          30
+        ]
+      ],
+      [
+        "west-chart",
+        [
+          19,
+          1,
+          24
+        ]
+      ],
+      [
+        "beacon-link",
+        [
+          38,
+          1,
+          16
+        ]
+      ],
+      [
+        "beacon",
+        [
+          42,
+          1,
+          16
+        ]
+      ],
+      [
+        "root-store",
+        [
+          29,
+          1,
+          37
+        ]
+      ],
+      [
+        "keeper",
+        [
+          35,
+          1,
+          41
+        ]
+      ],
+      [
+        "east-archive",
+        [
+          47,
+          1,
+          34
+        ]
+      ]
+    ],
+    "exactInertLegacyEvidence": {
+      "author": {
+        "program": "Stepped north-south root corridor between low west chart court and east beacon tower; connected south keeper chambers; unlit inert beacon",
+        "designMethod": "fixed coordinate original regional service",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "sourceWings": [
+          {
+            "r": [
+              25,
+              5,
+              36,
+              18
+            ],
+            "y": 11
+          },
+          {
+            "r": [
+              20,
+              19,
+              41,
+              28
+            ],
+            "y": 13
+          },
+          {
+            "r": [
+              30,
+              29,
+              45,
+              39
+            ],
+            "y": 15
+          },
+          {
+            "r": [
+              41,
+              6,
+              57,
+              18
+            ],
+            "y": 30
+          },
+          {
+            "r": [
+              37,
+              15,
+              40,
+              18
+            ],
+            "y": 10
+          },
+          {
+            "r": [
+              5,
+              20,
+              19,
+              34
+            ],
+            "y": 10
+          },
+          {
+            "r": [
+              19,
+              35,
+              29,
+              46
+            ],
+            "y": 9
+          },
+          {
+            "r": [
+              30,
+              40,
+              45,
+              51
+            ],
+            "y": 12
+          },
+          {
+            "r": [
+              46,
+              29,
+              57,
+              41
+            ],
+            "y": 18
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "at": [
+            31,
+            1,
+            11
+          ],
+          "role": "furnishing",
+          "asset": "pack4:059",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "intake-bench",
+          "inert": true
+        },
+        {
+          "at": [
+            31,
+            1,
+            24
+          ],
+          "role": "furnishing",
+          "asset": "pack4:058",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "junction-table",
+          "inert": true
+        },
+        {
+          "at": [
+            35,
+            1,
+            34
+          ],
+          "role": "furnishing",
+          "asset": "pack4:058",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "corridor-table",
+          "inert": true
+        },
+        {
+          "at": [
+            12,
+            1,
+            27
+          ],
+          "role": "furnishing",
+          "asset": "pack4:057",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "chart-rack",
+          "inert": true
+        },
+        {
+          "at": [
+            49,
+            1,
+            12
+          ],
+          "role": "furnishing",
+          "asset": "pack4:057",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "beacon-rack",
+          "inert": true
+        },
+        {
+          "at": [
+            24,
+            1,
+            40
+          ],
+          "role": "furnishing",
+          "asset": "pack4:057",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "root-rack",
+          "inert": true
+        },
+        {
+          "at": [
+            37,
+            1,
+            46
+          ],
+          "role": "furnishing",
+          "asset": "pack4:059",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "keeper-bench",
+          "inert": true
+        },
+        {
+          "at": [
+            51,
+            1,
+            35
+          ],
+          "role": "furnishing",
+          "asset": "pack4:057",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "archive-rack",
+          "inert": true
+        }
+      ],
+      "mode": "explicit-inert-stock-pack4-ground-visitor-only",
+      "noInventedWorkerOrTrade": true
+    }
+  },
+  "roleRegistrationFiles": [
+    {
+      "path": "tools/civilization/approved-visitor-lodges.mjs",
+      "previousSha256": "5c381ce0f5b00ea98491a39cfbc58b865db25ea83e116ec1fc4b66eb4792bf74",
+      "sha256": "0f0574cf0789fce2154ce9358728e4d7f4f4d598dbd715fe5e082aed4f678684"
+    },
+    {
+      "path": "src/civilization/ordinary-single-shop-health.mjs",
+      "previousSha256": "d717f5730f60d9e6775e200a051bb0950e6bacadc7d14b106dcd0eed50ea7ee1",
+      "sha256": "be682e077cfd548269a9f76c9898d3ab91bd2cbff0b148977044f8975688e517"
+    }
+  ],
+  "sourceEvidence": {
+    "authorProgram": {
+      "program": "Stepped north-south root corridor between low west chart court and east beacon tower; connected south keeper chambers; unlit inert beacon",
+      "designMethod": "fixed coordinate original regional service",
+      "structuralApproval": false,
+      "weatherproofApproval": false,
+      "creatorApproval": false,
+      "sourceWings": [
+        {
+          "r": [
+            25,
+            5,
+            36,
+            18
+          ],
+          "y": 11
+        },
+        {
+          "r": [
+            20,
+            19,
+            41,
+            28
+          ],
+          "y": 13
+        },
+        {
+          "r": [
+            30,
+            29,
+            45,
+            39
+          ],
+          "y": 15
+        },
+        {
+          "r": [
+            41,
+            6,
+            57,
+            18
+          ],
+          "y": 30
+        },
+        {
+          "r": [
+            37,
+            15,
+            40,
+            18
+          ],
+          "y": 10
+        },
+        {
+          "r": [
+            5,
+            20,
+            19,
+            34
+          ],
+          "y": 10
+        },
+        {
+          "r": [
+            19,
+            35,
+            29,
+            46
+          ],
+          "y": 9
+        },
+        {
+          "r": [
+            30,
+            40,
+            45,
+            51
+          ],
+          "y": 12
+        },
+        {
+          "r": [
+            46,
+            29,
+            57,
+            41
+          ],
+          "y": 18
+        }
+      ]
+    },
+    "actualStockExhibits": [
+      {
+        "at": [
+          31,
+          21,
+          11
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "purpose": "intake-bench",
+        "active": false,
+        "supports": [
+          [
+            0.15,
+            0,
+            0.15,
+            0.23,
+            0.72,
+            0.23
+          ],
+          [
+            0.15,
+            0,
+            0.77,
+            0.23,
+            0.72,
+            0.85
+          ],
+          [
+            0.77,
+            0,
+            0.15,
+            0.85,
+            0.72,
+            0.23
+          ],
+          [
+            0.77,
+            0,
+            0.77,
+            0.85,
+            0.72,
+            0.85
+          ]
+        ],
+        "shapeSha": "c6b3891a4a526b5b3bcf9b937127eb918f868ff513058d0976e5f9361c29177e"
+      },
+      {
+        "at": [
+          31,
+          21,
+          24
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "purpose": "junction-table",
+        "active": false,
+        "supports": [
+          [
+            0.1,
+            0,
+            0.22,
+            0.2,
+            0.44,
+            0.34
+          ],
+          [
+            0.8,
+            0,
+            0.22,
+            0.9,
+            0.44,
+            0.34
+          ],
+          [
+            0.1,
+            0,
+            0.61,
+            0.2,
+            0.44,
+            0.71
+          ],
+          [
+            0.8,
+            0,
+            0.61,
+            0.9,
+            0.44,
+            0.71
+          ]
+        ],
+        "shapeSha": "e828dfda189448f3e1285fac2db381af8975aa8942aaec90a5016ae9c5ccd5f7"
+      },
+      {
+        "at": [
+          35,
+          21,
+          34
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "purpose": "corridor-table",
+        "active": false,
+        "supports": [
+          [
+            0.1,
+            0,
+            0.22,
+            0.2,
+            0.44,
+            0.34
+          ],
+          [
+            0.8,
+            0,
+            0.22,
+            0.9,
+            0.44,
+            0.34
+          ],
+          [
+            0.1,
+            0,
+            0.61,
+            0.2,
+            0.44,
+            0.71
+          ],
+          [
+            0.8,
+            0,
+            0.61,
+            0.9,
+            0.44,
+            0.71
+          ]
+        ],
+        "shapeSha": "e828dfda189448f3e1285fac2db381af8975aa8942aaec90a5016ae9c5ccd5f7"
+      },
+      {
+        "at": [
+          12,
+          21,
+          27
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "purpose": "chart-rack",
+        "active": false,
+        "supports": [
+          [
+            0.115,
+            0,
+            0.115,
+            0.885,
+            0.18,
+            0.885
+          ]
+        ],
+        "shapeSha": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+      },
+      {
+        "at": [
+          49,
+          21,
+          12
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "purpose": "beacon-rack",
+        "active": false,
+        "supports": [
+          [
+            0.115,
+            0,
+            0.115,
+            0.885,
+            0.18,
+            0.885
+          ]
+        ],
+        "shapeSha": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+      },
+      {
+        "at": [
+          24,
+          21,
+          40
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "purpose": "root-rack",
+        "active": false,
+        "supports": [
+          [
+            0.115,
+            0,
+            0.115,
+            0.885,
+            0.18,
+            0.885
+          ]
+        ],
+        "shapeSha": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+      },
+      {
+        "at": [
+          37,
+          21,
+          46
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "purpose": "keeper-bench",
+        "active": false,
+        "supports": [
+          [
+            0.15,
+            0,
+            0.15,
+            0.23,
+            0.72,
+            0.23
+          ],
+          [
+            0.15,
+            0,
+            0.77,
+            0.23,
+            0.72,
+            0.85
+          ],
+          [
+            0.77,
+            0,
+            0.15,
+            0.85,
+            0.72,
+            0.23
+          ],
+          [
+            0.77,
+            0,
+            0.77,
+            0.85,
+            0.72,
+            0.85
+          ]
+        ],
+        "shapeSha": "c6b3891a4a526b5b3bcf9b937127eb918f868ff513058d0976e5f9361c29177e"
+      },
+      {
+        "at": [
+          51,
+          21,
+          35
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "purpose": "archive-rack",
+        "active": false,
+        "supports": [
+          [
+            0.115,
+            0,
+            0.115,
+            0.885,
+            0.18,
+            0.885
+          ]
+        ],
+        "shapeSha": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+      }
+    ],
+    "strictRooms": [
+      [
+        "intake",
+        [
+          31,
+          1,
+          7
+        ]
+      ],
+      [
+        "junction",
+        [
+          31,
+          1,
+          20
+        ]
+      ],
+      [
+        "south-corridor",
+        [
+          35,
+          1,
+          30
+        ]
+      ],
+      [
+        "west-chart",
+        [
+          19,
+          1,
+          24
+        ]
+      ],
+      [
+        "beacon-link",
+        [
+          38,
+          1,
+          16
+        ]
+      ],
+      [
+        "beacon",
+        [
+          42,
+          1,
+          16
+        ]
+      ],
+      [
+        "root-store",
+        [
+          29,
+          1,
+          37
+        ]
+      ],
+      [
+        "keeper",
+        [
+          35,
+          1,
+          41
+        ]
+      ],
+      [
+        "east-archive",
+        [
+          47,
+          1,
+          34
+        ]
+      ]
+    ],
+    "noInventedSimulation": true
+  },
+  "exactRetainedControlledActual": {
+    "warm": [
+      {
+        "kind": "room",
+        "id": "intake",
+        "t": [
+          31,
+          1,
+          7
+        ],
+        "points": 3,
+        "fw": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "junction",
+        "t": [
+          31,
+          1,
+          20
+        ],
+        "points": 18,
+        "fw": {
+          "ok": true,
+          "frames": 250,
+          "reached": 18,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 250,
+          "reached": 18,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "south-corridor",
+        "t": [
+          35,
+          1,
+          30
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 452,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 452,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "west-chart",
+        "t": [
+          19,
+          1,
+          24
+        ],
+        "points": 34,
+        "fw": {
+          "ok": true,
+          "frames": 487,
+          "reached": 34,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 487,
+          "reached": 34,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "beacon-link",
+        "t": [
+          38,
+          1,
+          16
+        ],
+        "points": 19,
+        "fw": {
+          "ok": true,
+          "frames": 262,
+          "reached": 19,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 261,
+          "reached": 19,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "beacon",
+        "t": [
+          42,
+          1,
+          16
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 319,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 318,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "root-store",
+        "t": [
+          29,
+          1,
+          37
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 641,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 641,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "keeper",
+        "t": [
+          35,
+          1,
+          41
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 644,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 643,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "east-archive",
+        "t": [
+          47,
+          1,
+          34
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 689,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 686,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "0",
+        "t": [
+          31,
+          1,
+          5
+        ],
+        "points": 1,
+        "stationaryActual": true
+      },
+      {
+        "kind": "portal",
+        "id": "1",
+        "t": [
+          31,
+          1,
+          18
+        ],
+        "points": 16,
+        "fw": {
+          "ok": true,
+          "frames": 222,
+          "reached": 16,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 222,
+          "reached": 16,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "2",
+        "t": [
+          35,
+          1,
+          28
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 424,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 424,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "3",
+        "t": [
+          20,
+          1,
+          24
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 473,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 473,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "4",
+        "t": [
+          36,
+          1,
+          16
+        ],
+        "points": 17,
+        "fw": {
+          "ok": true,
+          "frames": 234,
+          "reached": 17,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 233,
+          "reached": 17,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "5",
+        "t": [
+          40,
+          1,
+          16
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 291,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 289,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "6",
+        "t": [
+          30,
+          1,
+          37
+        ],
+        "points": 44,
+        "fw": {
+          "ok": true,
+          "frames": 627,
+          "reached": 44,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 627,
+          "reached": 44,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "7",
+        "t": [
+          35,
+          1,
+          39
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 616,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 614,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "8",
+        "t": [
+          45,
+          1,
+          34
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 661,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 659,
+          "reached": 46,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "intake-bench",
+        "t": [
+          31,
+          1,
+          10
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 72,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 72,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "junction-table",
+        "t": [
+          31,
+          1,
+          23
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 293,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 292,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "corridor-table",
+        "t": [
+          35,
+          1,
+          33
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 495,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 493,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "chart-rack",
+        "t": [
+          13,
+          1,
+          27
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 621,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 620,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "beacon-rack",
+        "t": [
+          48,
+          1,
+          12
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 463,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 461,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "root-rack",
+        "t": [
+          25,
+          1,
+          40
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 742,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 742,
+          "reached": 52,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "keeper-bench",
+        "t": [
+          36,
+          1,
+          46
+        ],
+        "points": 51,
+        "fw": {
+          "ok": true,
+          "frames": 733,
+          "reached": 51,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 732,
+          "reached": 51,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "archive-rack",
+        "t": [
+          50,
+          1,
+          35
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 748,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 746,
+          "reached": 52,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "kind": "room",
+        "id": "intake",
+        "t": [
+          31,
+          1,
+          7
+        ],
+        "points": 3,
+        "fw": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "junction",
+        "t": [
+          31,
+          1,
+          20
+        ],
+        "points": 18,
+        "fw": {
+          "ok": true,
+          "frames": 250,
+          "reached": 18,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 250,
+          "reached": 18,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "south-corridor",
+        "t": [
+          35,
+          1,
+          30
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 452,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 452,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "west-chart",
+        "t": [
+          19,
+          1,
+          24
+        ],
+        "points": 34,
+        "fw": {
+          "ok": true,
+          "frames": 487,
+          "reached": 34,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 487,
+          "reached": 34,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "beacon-link",
+        "t": [
+          38,
+          1,
+          16
+        ],
+        "points": 19,
+        "fw": {
+          "ok": true,
+          "frames": 262,
+          "reached": 19,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 261,
+          "reached": 19,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "beacon",
+        "t": [
+          42,
+          1,
+          16
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 319,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 318,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "root-store",
+        "t": [
+          29,
+          1,
+          37
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 641,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 641,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "keeper",
+        "t": [
+          35,
+          1,
+          41
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 644,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 643,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "east-archive",
+        "t": [
+          47,
+          1,
+          34
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 689,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 686,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "0",
+        "t": [
+          31,
+          1,
+          5
+        ],
+        "points": 1,
+        "stationaryActual": true
+      },
+      {
+        "kind": "portal",
+        "id": "1",
+        "t": [
+          31,
+          1,
+          18
+        ],
+        "points": 16,
+        "fw": {
+          "ok": true,
+          "frames": 222,
+          "reached": 16,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 222,
+          "reached": 16,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "2",
+        "t": [
+          35,
+          1,
+          28
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 424,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 424,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "3",
+        "t": [
+          20,
+          1,
+          24
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 473,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 473,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "4",
+        "t": [
+          36,
+          1,
+          16
+        ],
+        "points": 17,
+        "fw": {
+          "ok": true,
+          "frames": 234,
+          "reached": 17,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 233,
+          "reached": 17,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "5",
+        "t": [
+          40,
+          1,
+          16
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 291,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 289,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "6",
+        "t": [
+          30,
+          1,
+          37
+        ],
+        "points": 44,
+        "fw": {
+          "ok": true,
+          "frames": 627,
+          "reached": 44,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 627,
+          "reached": 44,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "7",
+        "t": [
+          35,
+          1,
+          39
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 616,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 614,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "8",
+        "t": [
+          45,
+          1,
+          34
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 661,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 659,
+          "reached": 46,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "intake-bench",
+        "t": [
+          31,
+          1,
+          10
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 72,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 72,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "junction-table",
+        "t": [
+          31,
+          1,
+          23
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 293,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 292,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "corridor-table",
+        "t": [
+          35,
+          1,
+          33
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 495,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 493,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "chart-rack",
+        "t": [
+          13,
+          1,
+          27
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 621,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 620,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "beacon-rack",
+        "t": [
+          48,
+          1,
+          12
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 463,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 461,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "root-rack",
+        "t": [
+          25,
+          1,
+          40
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 742,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 742,
+          "reached": 52,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "keeper-bench",
+        "t": [
+          36,
+          1,
+          46
+        ],
+        "points": 51,
+        "fw": {
+          "ok": true,
+          "frames": 733,
+          "reached": 51,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 732,
+          "reached": 51,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "archive-rack",
+        "t": [
+          50,
+          1,
+          35
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 748,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 746,
+          "reached": 52,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 5120,
+    "fixtureSupplementWarm": "247e166017d0256071072ecf3d7602ba34d511f57e968d18661fcbc2815c7398",
+    "fixtureSupplementCold": "fe0a8906c6808abfcb80765b0a5a731cebfa97795eb59e2d3181bc66ae228f50",
+    "exactBankUnchanged": true,
+    "separateProcessCold": true,
+    "actualSeconds": [
+      3.5980804,
+      3.3829093
+    ],
+    "retainedSourceBank": "162bcdc0d4f78c5c72acdab5bb91c6366d0c51572b60089f828f2c7af030dae2"
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}

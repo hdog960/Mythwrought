@@ -1,0 +1,1236 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "f1fcca0d8800e21980f044fe01517fd00563aad9",
+  "revision": 1822,
+  "id": "r1:lighthouse:mountain:small:002",
+  "version": "86a4a49d0878783130e748c93db131d4b17b8cbae21ddc192c1c143b8b06edad",
+  "contract": "63bb3e5c220faf0e4bc79711569d1bced89adffc344571d523764ba25796b785",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "7b671ab5307bdc799e587eeb8fc67cb6c1005b419ab497bc32932a4491cd5cb3",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "lighthouse",
+  "exactRegistration": {
+    "key": "mountainLighthouse",
+    "canonicalId": "r1:lighthouse:mountain:small:002",
+    "sourceVersion": "86a4a49d0878783130e748c93db131d4b17b8cbae21ddc192c1c143b8b06edad",
+    "placementContractSha256": "63bb3e5c220faf0e4bc79711569d1bced89adffc344571d523764ba25796b785",
+    "sourceCategory": "lighthouse",
+    "entrance": [
+      5,
+      1,
+      20
+    ],
+    "exactEntrances": [
+      [
+        5,
+        1,
+        20
+      ]
+    ],
+    "fixtureAssets": [
+      "pack4:058",
+      "pack4:059",
+      "pack4:059",
+      "pack4:057",
+      "pack4:058"
+    ],
+    "fixtures": [
+      [
+        "chart-table",
+        [
+          24,
+          1,
+          9
+        ]
+      ],
+      [
+        "keeper-bench",
+        [
+          24,
+          1,
+          22
+        ]
+      ],
+      [
+        "landing-bench",
+        [
+          11,
+          1,
+          20
+        ]
+      ],
+      [
+        "record-rack",
+        [
+          35,
+          1,
+          13
+        ]
+      ],
+      [
+        "signal-table",
+        [
+          21,
+          1,
+          31
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "charts",
+        [
+          24,
+          1,
+          13
+        ]
+      ],
+      [
+        "keepers",
+        [
+          19,
+          1,
+          20
+        ]
+      ],
+      [
+        "landing",
+        [
+          7,
+          1,
+          20
+        ]
+      ],
+      [
+        "records",
+        [
+          32,
+          1,
+          18
+        ]
+      ],
+      [
+        "beacon-base",
+        [
+          23,
+          1,
+          29
+        ]
+      ]
+    ],
+    "exactInertLegacyEvidence": {
+      "author": {
+        "program": "north-south signal spine with western landing, northeast chart annex and southern tall unpowered beacon core",
+        "designMethod": "fixed coordinate original regional service",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "sourceWings": [
+          {
+            "r": [
+              17,
+              4,
+              30,
+              27
+            ],
+            "y": 11
+          },
+          {
+            "r": [
+              5,
+              13,
+              16,
+              25
+            ],
+            "y": 8
+          },
+          {
+            "r": [
+              31,
+              7,
+              39,
+              19
+            ],
+            "y": 9
+          },
+          {
+            "r": [
+              13,
+              28,
+              28,
+              34
+            ],
+            "y": 22
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "at": [
+            24,
+            1,
+            9
+          ],
+          "role": "furnishing",
+          "asset": "pack4:058",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "chart-table",
+          "inert": true
+        },
+        {
+          "at": [
+            24,
+            1,
+            22
+          ],
+          "role": "furnishing",
+          "asset": "pack4:059",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "keeper-bench",
+          "inert": true
+        },
+        {
+          "at": [
+            11,
+            1,
+            20
+          ],
+          "role": "furnishing",
+          "asset": "pack4:059",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "landing-bench",
+          "inert": true
+        },
+        {
+          "at": [
+            35,
+            1,
+            13
+          ],
+          "role": "furnishing",
+          "asset": "pack4:057",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "record-rack",
+          "inert": true
+        },
+        {
+          "at": [
+            21,
+            1,
+            31
+          ],
+          "role": "furnishing",
+          "asset": "pack4:058",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "signal-table",
+          "inert": true
+        }
+      ],
+      "mode": "explicit-inert-stock-pack4-ground-visitor-only",
+      "noInventedWorkerOrTrade": true
+    }
+  },
+  "roleRegistrationFiles": [
+    {
+      "path": "tools/civilization/approved-visitor-lodges.mjs",
+      "previousSha256": "5c381ce0f5b00ea98491a39cfbc58b865db25ea83e116ec1fc4b66eb4792bf74",
+      "sha256": "0f0574cf0789fce2154ce9358728e4d7f4f4d598dbd715fe5e082aed4f678684"
+    },
+    {
+      "path": "src/civilization/ordinary-single-shop-health.mjs",
+      "previousSha256": "d717f5730f60d9e6775e200a051bb0950e6bacadc7d14b106dcd0eed50ea7ee1",
+      "sha256": "be682e077cfd548269a9f76c9898d3ab91bd2cbff0b148977044f8975688e517"
+    }
+  ],
+  "sourceEvidence": {
+    "authorProgram": {
+      "program": "north-south signal spine with western landing, northeast chart annex and southern tall unpowered beacon core",
+      "designMethod": "fixed coordinate original regional service",
+      "structuralApproval": false,
+      "weatherproofApproval": false,
+      "creatorApproval": false,
+      "sourceWings": [
+        {
+          "r": [
+            17,
+            4,
+            30,
+            27
+          ],
+          "y": 11
+        },
+        {
+          "r": [
+            5,
+            13,
+            16,
+            25
+          ],
+          "y": 8
+        },
+        {
+          "r": [
+            31,
+            7,
+            39,
+            19
+          ],
+          "y": 9
+        },
+        {
+          "r": [
+            13,
+            28,
+            28,
+            34
+          ],
+          "y": 22
+        }
+      ]
+    },
+    "actualStockExhibits": [
+      {
+        "at": [
+          24,
+          21,
+          9
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "purpose": "chart-table",
+        "active": false,
+        "supports": [
+          [
+            0.1,
+            0,
+            0.22,
+            0.2,
+            0.44,
+            0.34
+          ],
+          [
+            0.8,
+            0,
+            0.22,
+            0.9,
+            0.44,
+            0.34
+          ],
+          [
+            0.1,
+            0,
+            0.61,
+            0.2,
+            0.44,
+            0.71
+          ],
+          [
+            0.8,
+            0,
+            0.61,
+            0.9,
+            0.44,
+            0.71
+          ]
+        ],
+        "shapeSha": "e828dfda189448f3e1285fac2db381af8975aa8942aaec90a5016ae9c5ccd5f7"
+      },
+      {
+        "at": [
+          24,
+          21,
+          22
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "purpose": "keeper-bench",
+        "active": false,
+        "supports": [
+          [
+            0.15,
+            0,
+            0.15,
+            0.23,
+            0.72,
+            0.23
+          ],
+          [
+            0.15,
+            0,
+            0.77,
+            0.23,
+            0.72,
+            0.85
+          ],
+          [
+            0.77,
+            0,
+            0.15,
+            0.85,
+            0.72,
+            0.23
+          ],
+          [
+            0.77,
+            0,
+            0.77,
+            0.85,
+            0.72,
+            0.85
+          ]
+        ],
+        "shapeSha": "c6b3891a4a526b5b3bcf9b937127eb918f868ff513058d0976e5f9361c29177e"
+      },
+      {
+        "at": [
+          11,
+          21,
+          20
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "purpose": "landing-bench",
+        "active": false,
+        "supports": [
+          [
+            0.15,
+            0,
+            0.15,
+            0.23,
+            0.72,
+            0.23
+          ],
+          [
+            0.15,
+            0,
+            0.77,
+            0.23,
+            0.72,
+            0.85
+          ],
+          [
+            0.77,
+            0,
+            0.15,
+            0.85,
+            0.72,
+            0.23
+          ],
+          [
+            0.77,
+            0,
+            0.77,
+            0.85,
+            0.72,
+            0.85
+          ]
+        ],
+        "shapeSha": "c6b3891a4a526b5b3bcf9b937127eb918f868ff513058d0976e5f9361c29177e"
+      },
+      {
+        "at": [
+          35,
+          21,
+          13
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "purpose": "record-rack",
+        "active": false,
+        "supports": [
+          [
+            0.115,
+            0,
+            0.115,
+            0.885,
+            0.18,
+            0.885
+          ]
+        ],
+        "shapeSha": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+      },
+      {
+        "at": [
+          21,
+          21,
+          31
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "purpose": "signal-table",
+        "active": false,
+        "supports": [
+          [
+            0.1,
+            0,
+            0.22,
+            0.2,
+            0.44,
+            0.34
+          ],
+          [
+            0.8,
+            0,
+            0.22,
+            0.9,
+            0.44,
+            0.34
+          ],
+          [
+            0.1,
+            0,
+            0.61,
+            0.2,
+            0.44,
+            0.71
+          ],
+          [
+            0.8,
+            0,
+            0.61,
+            0.9,
+            0.44,
+            0.71
+          ]
+        ],
+        "shapeSha": "e828dfda189448f3e1285fac2db381af8975aa8942aaec90a5016ae9c5ccd5f7"
+      }
+    ],
+    "strictRooms": [
+      [
+        "charts",
+        [
+          24,
+          1,
+          13
+        ]
+      ],
+      [
+        "keepers",
+        [
+          19,
+          1,
+          20
+        ]
+      ],
+      [
+        "landing",
+        [
+          7,
+          1,
+          20
+        ]
+      ],
+      [
+        "records",
+        [
+          32,
+          1,
+          18
+        ]
+      ],
+      [
+        "beacon-base",
+        [
+          23,
+          1,
+          29
+        ]
+      ]
+    ],
+    "noInventedSimulation": true
+  },
+  "exactRetainedControlledActual": {
+    "warm": [
+      {
+        "kind": "room",
+        "id": "charts",
+        "t": [
+          24,
+          1,
+          13
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 407,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 408,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "keepers",
+        "t": [
+          19,
+          1,
+          20
+        ],
+        "points": 17,
+        "fw": {
+          "ok": true,
+          "frames": 236,
+          "reached": 17,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 236,
+          "reached": 17,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "landing",
+        "t": [
+          7,
+          1,
+          20
+        ],
+        "points": 3,
+        "fw": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "records",
+        "t": [
+          32,
+          1,
+          18
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 455,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 456,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "beacon-base",
+        "t": [
+          23,
+          1,
+          29
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 421,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 422,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "0",
+        "t": [
+          5,
+          1,
+          20
+        ],
+        "points": 1,
+        "stationaryActual": true
+      },
+      {
+        "kind": "portal",
+        "id": "1",
+        "t": [
+          17,
+          1,
+          20
+        ],
+        "points": 15,
+        "fw": {
+          "ok": true,
+          "frames": 207,
+          "reached": 15,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 208,
+          "reached": 15,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "2",
+        "t": [
+          24,
+          1,
+          14
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 393,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 394,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "3",
+        "t": [
+          30,
+          1,
+          11
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 526,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 527,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "4",
+        "t": [
+          23,
+          1,
+          27
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 393,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 394,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "chart-table",
+        "t": [
+          24,
+          1,
+          10
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 449,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 450,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "keeper-bench",
+        "t": [
+          23,
+          1,
+          22
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 322,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 323,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "landing-bench",
+        "t": [
+          10,
+          1,
+          20
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 72,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 72,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "record-rack",
+        "t": [
+          34,
+          1,
+          13
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 557,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 556,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "signal-table",
+        "t": [
+          22,
+          1,
+          31
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 468,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 468,
+          "reached": 33,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "kind": "room",
+        "id": "charts",
+        "t": [
+          24,
+          1,
+          13
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 407,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 408,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "keepers",
+        "t": [
+          19,
+          1,
+          20
+        ],
+        "points": 17,
+        "fw": {
+          "ok": true,
+          "frames": 236,
+          "reached": 17,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 236,
+          "reached": 17,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "landing",
+        "t": [
+          7,
+          1,
+          20
+        ],
+        "points": 3,
+        "fw": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "records",
+        "t": [
+          32,
+          1,
+          18
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 455,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 456,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "beacon-base",
+        "t": [
+          23,
+          1,
+          29
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 421,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 422,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "0",
+        "t": [
+          5,
+          1,
+          20
+        ],
+        "points": 1,
+        "stationaryActual": true
+      },
+      {
+        "kind": "portal",
+        "id": "1",
+        "t": [
+          17,
+          1,
+          20
+        ],
+        "points": 15,
+        "fw": {
+          "ok": true,
+          "frames": 207,
+          "reached": 15,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 208,
+          "reached": 15,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "2",
+        "t": [
+          24,
+          1,
+          14
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 393,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 394,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "3",
+        "t": [
+          30,
+          1,
+          11
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 526,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 527,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "4",
+        "t": [
+          23,
+          1,
+          27
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 393,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 394,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "chart-table",
+        "t": [
+          24,
+          1,
+          10
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 449,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 450,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "keeper-bench",
+        "t": [
+          23,
+          1,
+          22
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 322,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 323,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "landing-bench",
+        "t": [
+          10,
+          1,
+          20
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 72,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 72,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "record-rack",
+        "t": [
+          34,
+          1,
+          13
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 557,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 556,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "signal-table",
+        "t": [
+          22,
+          1,
+          31
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 468,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 468,
+          "reached": 33,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 2208,
+    "fixtureSupplementWarm": "dae1fd6f05e744c079938cc9fd1083925730d68cf171f51eee19c70aebb4809c",
+    "fixtureSupplementCold": "00ff49b82a4d5ae51c9b2f2b932328af2603d122043fcc17163f0d0dbff99a90",
+    "exactBankUnchanged": true,
+    "separateProcessCold": true,
+    "actualSeconds": [
+      3.04681,
+      3.1284097
+    ],
+    "retainedSourceBank": "6cef54a2f7ee8b1b19f4d3f1dccadfe71e867448e5f8ae0e33403c129e5141f8"
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}

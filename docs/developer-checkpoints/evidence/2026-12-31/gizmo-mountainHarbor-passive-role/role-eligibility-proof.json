@@ -1,0 +1,1212 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "f1fcca0d8800e21980f044fe01517fd00563aad9",
+  "revision": 1822,
+  "id": "r1:harbor-office:mountain:small:002",
+  "version": "f9e6078d5396445d6c267f9997f2a6ed20a4e284c046ef06390633f2150b8a1e",
+  "contract": "7a9b7d01d679e160a9ac926ed394bee2cf11f34e114b4b052eb43f379461c87c",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "5253643efe26fbdcec72b05acbff8e54fd056187aa680142097fb1035c5602aa",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "harbor-office",
+  "exactRegistration": {
+    "key": "mountainHarbor",
+    "canonicalId": "r1:harbor-office:mountain:small:002",
+    "sourceVersion": "f9e6078d5396445d6c267f9997f2a6ed20a4e284c046ef06390633f2150b8a1e",
+    "placementContractSha256": "7a9b7d01d679e160a9ac926ed394bee2cf11f34e114b4b052eb43f379461c87c",
+    "sourceCategory": "harbor-office",
+    "entrance": [
+      21,
+      1,
+      4
+    ],
+    "exactEntrances": [
+      [
+        21,
+        1,
+        4
+      ]
+    ],
+    "fixtureAssets": [
+      "pack4:059",
+      "pack4:058",
+      "pack4:057",
+      "pack4:057",
+      "pack4:058"
+    ],
+    "fixtures": [
+      [
+        "arrival-bench",
+        [
+          21,
+          1,
+          9
+        ]
+      ],
+      [
+        "dispatch-table",
+        [
+          21,
+          1,
+          23
+        ]
+      ],
+      [
+        "cargo-rack",
+        [
+          10,
+          1,
+          13
+        ]
+      ],
+      [
+        "archive-rack",
+        [
+          31,
+          1,
+          25
+        ]
+      ],
+      [
+        "inspection-table",
+        [
+          21,
+          1,
+          39
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "intake",
+        [
+          21,
+          1,
+          6
+        ]
+      ],
+      [
+        "dispatch",
+        [
+          21,
+          1,
+          17
+        ]
+      ],
+      [
+        "cargo",
+        [
+          15,
+          1,
+          12
+        ]
+      ],
+      [
+        "archive",
+        [
+          27,
+          1,
+          25
+        ]
+      ],
+      [
+        "inspection",
+        [
+          21,
+          1,
+          38
+        ]
+      ]
+    ],
+    "exactInertLegacyEvidence": {
+      "author": {
+        "program": "Narrow north-south cliffside dispatch spine, staggered western cargo counter, east archive and separate southern inspection court; inert civic service",
+        "designMethod": "fixed coordinate original regional service",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "sourceWings": [
+          {
+            "r": [
+              16,
+              4,
+              25,
+              36
+            ],
+            "y": 11
+          },
+          {
+            "r": [
+              4,
+              8,
+              15,
+              18
+            ],
+            "y": 8
+          },
+          {
+            "r": [
+              26,
+              18,
+              37,
+              31
+            ],
+            "y": 13
+          },
+          {
+            "r": [
+              10,
+              37,
+              29,
+              41
+            ],
+            "y": 9
+          }
+        ]
+      },
+      "exhibits": [
+        {
+          "at": [
+            21,
+            1,
+            9
+          ],
+          "role": "furnishing",
+          "asset": "pack4:059",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "arrival-bench",
+          "inert": true
+        },
+        {
+          "at": [
+            21,
+            1,
+            23
+          ],
+          "role": "furnishing",
+          "asset": "pack4:058",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "dispatch-table",
+          "inert": true
+        },
+        {
+          "at": [
+            10,
+            1,
+            13
+          ],
+          "role": "furnishing",
+          "asset": "pack4:057",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "cargo-rack",
+          "inert": true
+        },
+        {
+          "at": [
+            31,
+            1,
+            25
+          ],
+          "role": "furnishing",
+          "asset": "pack4:057",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "archive-rack",
+          "inert": true
+        },
+        {
+          "at": [
+            21,
+            1,
+            39
+          ],
+          "role": "furnishing",
+          "asset": "pack4:058",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "Physical producer, mount, load and live acceptance pending"
+          },
+          "purpose": "inspection-table",
+          "inert": true
+        }
+      ],
+      "mode": "explicit-inert-stock-pack4-ground-visitor-only",
+      "noInventedWorkerOrTrade": true
+    }
+  },
+  "roleRegistrationFiles": [
+    {
+      "path": "tools/civilization/approved-visitor-lodges.mjs",
+      "previousSha256": "5c381ce0f5b00ea98491a39cfbc58b865db25ea83e116ec1fc4b66eb4792bf74",
+      "sha256": "0f0574cf0789fce2154ce9358728e4d7f4f4d598dbd715fe5e082aed4f678684"
+    },
+    {
+      "path": "src/civilization/ordinary-single-shop-health.mjs",
+      "previousSha256": "d717f5730f60d9e6775e200a051bb0950e6bacadc7d14b106dcd0eed50ea7ee1",
+      "sha256": "be682e077cfd548269a9f76c9898d3ab91bd2cbff0b148977044f8975688e517"
+    }
+  ],
+  "sourceEvidence": {
+    "authorProgram": {
+      "program": "Narrow north-south cliffside dispatch spine, staggered western cargo counter, east archive and separate southern inspection court; inert civic service",
+      "designMethod": "fixed coordinate original regional service",
+      "structuralApproval": false,
+      "weatherproofApproval": false,
+      "creatorApproval": false,
+      "sourceWings": [
+        {
+          "r": [
+            16,
+            4,
+            25,
+            36
+          ],
+          "y": 11
+        },
+        {
+          "r": [
+            4,
+            8,
+            15,
+            18
+          ],
+          "y": 8
+        },
+        {
+          "r": [
+            26,
+            18,
+            37,
+            31
+          ],
+          "y": 13
+        },
+        {
+          "r": [
+            10,
+            37,
+            29,
+            41
+          ],
+          "y": 9
+        }
+      ]
+    },
+    "actualStockExhibits": [
+      {
+        "at": [
+          21,
+          21,
+          9
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "purpose": "arrival-bench",
+        "active": false,
+        "supports": [
+          [
+            0.15,
+            0,
+            0.15,
+            0.23,
+            0.72,
+            0.23
+          ],
+          [
+            0.15,
+            0,
+            0.77,
+            0.23,
+            0.72,
+            0.85
+          ],
+          [
+            0.77,
+            0,
+            0.15,
+            0.85,
+            0.72,
+            0.23
+          ],
+          [
+            0.77,
+            0,
+            0.77,
+            0.85,
+            0.72,
+            0.85
+          ]
+        ],
+        "shapeSha": "c6b3891a4a526b5b3bcf9b937127eb918f868ff513058d0976e5f9361c29177e"
+      },
+      {
+        "at": [
+          21,
+          21,
+          23
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "purpose": "dispatch-table",
+        "active": false,
+        "supports": [
+          [
+            0.1,
+            0,
+            0.22,
+            0.2,
+            0.44,
+            0.34
+          ],
+          [
+            0.8,
+            0,
+            0.22,
+            0.9,
+            0.44,
+            0.34
+          ],
+          [
+            0.1,
+            0,
+            0.61,
+            0.2,
+            0.44,
+            0.71
+          ],
+          [
+            0.8,
+            0,
+            0.61,
+            0.9,
+            0.44,
+            0.71
+          ]
+        ],
+        "shapeSha": "e828dfda189448f3e1285fac2db381af8975aa8942aaec90a5016ae9c5ccd5f7"
+      },
+      {
+        "at": [
+          10,
+          21,
+          13
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "purpose": "cargo-rack",
+        "active": false,
+        "supports": [
+          [
+            0.115,
+            0,
+            0.115,
+            0.885,
+            0.18,
+            0.885
+          ]
+        ],
+        "shapeSha": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+      },
+      {
+        "at": [
+          31,
+          21,
+          25
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "purpose": "archive-rack",
+        "active": false,
+        "supports": [
+          [
+            0.115,
+            0,
+            0.115,
+            0.885,
+            0.18,
+            0.885
+          ]
+        ],
+        "shapeSha": "f9236090ea077f9f1daeeacf8033ef3998d72dbf3d9615cbfca7f5e23bf1aa5f"
+      },
+      {
+        "at": [
+          21,
+          21,
+          39
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "purpose": "inspection-table",
+        "active": false,
+        "supports": [
+          [
+            0.1,
+            0,
+            0.22,
+            0.2,
+            0.44,
+            0.34
+          ],
+          [
+            0.8,
+            0,
+            0.22,
+            0.9,
+            0.44,
+            0.34
+          ],
+          [
+            0.1,
+            0,
+            0.61,
+            0.2,
+            0.44,
+            0.71
+          ],
+          [
+            0.8,
+            0,
+            0.61,
+            0.9,
+            0.44,
+            0.71
+          ]
+        ],
+        "shapeSha": "e828dfda189448f3e1285fac2db381af8975aa8942aaec90a5016ae9c5ccd5f7"
+      }
+    ],
+    "strictRooms": [
+      [
+        "intake",
+        [
+          21,
+          1,
+          6
+        ]
+      ],
+      [
+        "dispatch",
+        [
+          21,
+          1,
+          17
+        ]
+      ],
+      [
+        "cargo",
+        [
+          15,
+          1,
+          12
+        ]
+      ],
+      [
+        "archive",
+        [
+          27,
+          1,
+          25
+        ]
+      ],
+      [
+        "inspection",
+        [
+          21,
+          1,
+          38
+        ]
+      ]
+    ],
+    "noInventedSimulation": true
+  },
+  "exactRetainedControlledActual": {
+    "warm": [
+      {
+        "kind": "room",
+        "id": "intake",
+        "t": [
+          21,
+          1,
+          6
+        ],
+        "points": 3,
+        "fw": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "dispatch",
+        "t": [
+          21,
+          1,
+          17
+        ],
+        "points": 16,
+        "fw": {
+          "ok": true,
+          "frames": 222,
+          "reached": 16,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 222,
+          "reached": 16,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "cargo",
+        "t": [
+          15,
+          1,
+          12
+        ],
+        "points": 15,
+        "fw": {
+          "ok": true,
+          "frames": 206,
+          "reached": 15,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 206,
+          "reached": 15,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "archive",
+        "t": [
+          27,
+          1,
+          25
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 425,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 425,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "inspection",
+        "t": [
+          21,
+          1,
+          38
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 555,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 554,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "0",
+        "t": [
+          21,
+          1,
+          4
+        ],
+        "points": 1,
+        "stationaryActual": true
+      },
+      {
+        "kind": "portal",
+        "id": "1",
+        "t": [
+          21,
+          1,
+          15
+        ],
+        "points": 14,
+        "fw": {
+          "ok": true,
+          "frames": 194,
+          "reached": 14,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 193,
+          "reached": 14,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "2",
+        "t": [
+          16,
+          1,
+          12
+        ],
+        "points": 14,
+        "fw": {
+          "ok": true,
+          "frames": 192,
+          "reached": 14,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 192,
+          "reached": 14,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "3",
+        "t": [
+          25,
+          1,
+          25
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 397,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 397,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "4",
+        "t": [
+          21,
+          1,
+          36
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 527,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 526,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "arrival-bench",
+        "t": [
+          21,
+          1,
+          8
+        ],
+        "points": 5,
+        "fw": {
+          "ok": true,
+          "frames": 58,
+          "reached": 5,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 58,
+          "reached": 5,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "dispatch-table",
+        "t": [
+          21,
+          1,
+          22
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 293,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 292,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "cargo-rack",
+        "t": [
+          11,
+          1,
+          13
+        ],
+        "points": 20,
+        "fw": {
+          "ok": true,
+          "frames": 279,
+          "reached": 20,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 279,
+          "reached": 20,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "archive-rack",
+        "t": [
+          30,
+          1,
+          25
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 468,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 468,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "inspection-table",
+        "t": [
+          21,
+          1,
+          38
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 555,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 554,
+          "reached": 39,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "kind": "room",
+        "id": "intake",
+        "t": [
+          21,
+          1,
+          6
+        ],
+        "points": 3,
+        "fw": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "dispatch",
+        "t": [
+          21,
+          1,
+          17
+        ],
+        "points": 16,
+        "fw": {
+          "ok": true,
+          "frames": 222,
+          "reached": 16,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 222,
+          "reached": 16,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "cargo",
+        "t": [
+          15,
+          1,
+          12
+        ],
+        "points": 15,
+        "fw": {
+          "ok": true,
+          "frames": 206,
+          "reached": 15,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 206,
+          "reached": 15,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "archive",
+        "t": [
+          27,
+          1,
+          25
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 425,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 425,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room",
+        "id": "inspection",
+        "t": [
+          21,
+          1,
+          38
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 555,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 554,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "0",
+        "t": [
+          21,
+          1,
+          4
+        ],
+        "points": 1,
+        "stationaryActual": true
+      },
+      {
+        "kind": "portal",
+        "id": "1",
+        "t": [
+          21,
+          1,
+          15
+        ],
+        "points": 14,
+        "fw": {
+          "ok": true,
+          "frames": 194,
+          "reached": 14,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 193,
+          "reached": 14,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "2",
+        "t": [
+          16,
+          1,
+          12
+        ],
+        "points": 14,
+        "fw": {
+          "ok": true,
+          "frames": 192,
+          "reached": 14,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 192,
+          "reached": 14,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "3",
+        "t": [
+          25,
+          1,
+          25
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 397,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 397,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "kind": "portal",
+        "id": "4",
+        "t": [
+          21,
+          1,
+          36
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 527,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 526,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "arrival-bench",
+        "t": [
+          21,
+          1,
+          8
+        ],
+        "points": 5,
+        "fw": {
+          "ok": true,
+          "frames": 58,
+          "reached": 5,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 58,
+          "reached": 5,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "dispatch-table",
+        "t": [
+          21,
+          1,
+          22
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 293,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 292,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "cargo-rack",
+        "t": [
+          11,
+          1,
+          13
+        ],
+        "points": 20,
+        "fw": {
+          "ok": true,
+          "frames": 279,
+          "reached": 20,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 279,
+          "reached": 20,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "archive-rack",
+        "t": [
+          30,
+          1,
+          25
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 468,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 468,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture",
+        "id": "inspection-table",
+        "t": [
+          21,
+          1,
+          38
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 555,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 554,
+          "reached": 39,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 2624,
+    "fixtureSupplementWarm": "366e26e2b17dc9af11b9aec40d5d9dc1edf797ac31d2ff0dc7766166f6c1407c",
+    "fixtureSupplementCold": "f8e3fd23676dc1063c4e304a6b52a5421c2cfe4ddff5a56f57bed66dec6df8cc",
+    "exactBankUnchanged": true,
+    "separateProcessCold": true,
+    "actualSeconds": [
+      3.1519132,
+      2.9620244
+    ],
+    "retainedSourceBank": "7cb4ebfd084080b7d83ac4a50f638dab2be103055828d21699820e760f171361"
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
