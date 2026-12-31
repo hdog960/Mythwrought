@@ -1,0 +1,209 @@
+{
+  "authority": false,
+  "exactHistoricalFamilyPass": true,
+  "result": {
+    "id": "r1:harbor-office:temperate:small:002",
+    "version": "6a42706f1b179da9a646d7d5e60f5929bfb73c21276fe1272e3b6fd323124bc7",
+    "site": "civ:surface-v1:77651:4:3",
+    "seed": 77651,
+    "origin": [
+      3392,
+      8,
+      2715
+    ],
+    "reportSha256": "245e535c9431b93b3488f84dd7c8029635215c37bd9b5292293b906a194a6df5",
+    "pairSha256": "67d60d8f7d117e72b0d4f49d08bdb9bc15489946ab11424206d846e121c93455",
+    "verifiedFunctional": true,
+    "admitted": false,
+    "role": "passive-public-access"
+  },
+  "negatives": [
+    "wrong-source",
+    "wrong-seed",
+    "wrong-receipt",
+    "wrong-physical-artifact"
+  ],
+  "archivePrefix": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/",
+  "expected": {
+    "head": "37818275d856bd7409aca88b4e09ecdaab35fc95",
+    "id": "r1:harbor-office:temperate:small:002",
+    "version": "6a42706f1b179da9a646d7d5e60f5929bfb73c21276fe1272e3b6fd323124bc7",
+    "contractSha256": "21493354aecfe356a8f9e678993c40bb6c955e0872ebb6e2f6013a846e8c02d3",
+    "site": "civ:surface-v1:77651:4:3",
+    "seed": 77651,
+    "origin": [
+      3392,
+      8,
+      2715
+    ],
+    "turns": 0,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/receipt.json",
+    "reportPath": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/report.json",
+    "pairPath": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/pair.json",
+    "receiptSha256": "2c2d24de6f13be004034f5c0369a78bf8775ec66b6ccaeb435ebbf4d86f5d0c4",
+    "reportSha256": "245e535c9431b93b3488f84dd7c8029635215c37bd9b5292293b906a194a6df5",
+    "pairSha256": "67d60d8f7d117e72b0d4f49d08bdb9bc15489946ab11424206d846e121c93455"
+  },
+  "artifacts": {
+    "contract.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/contract.json",
+      "sha256": "21493354aecfe356a8f9e678993c40bb6c955e0872ebb6e2f6013a846e8c02d3"
+    },
+    "custody.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/custody.json",
+      "sha256": "d6c16dd953b97d55dfb6d73965f6009018a27b66c14f7deccf55e8d81885dc4c"
+    },
+    "health-cold-boot.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-cold-boot.json",
+      "sha256": "3606b6f281e9d590ebd1ed3b54a5cc966ce3bda497303bd52d01cf1110aa98cc"
+    },
+    "health-cold-room-setup.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-cold-room-setup.json",
+      "sha256": "0cd1bb300efdd66c8b93052663d7e099a1e92fbcb013cf8dda269edb7e397fbe"
+    },
+    "health-cold-room.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-cold-room.json",
+      "sha256": "3d95afc0a95d8c4868fc55cd617a15358493d025c5acd6beb13b4e304497908d"
+    },
+    "health-return.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-return.json",
+      "sha256": "7477a985f4a2ddbd15adacad14a21c17eb7afec2011fabd5805cf816ffc4185f"
+    },
+    "health-room-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-room-0.json",
+      "sha256": "6ef89e8a12697ac6a84163cd86efe51231347a9925e442f63438446d005459f4"
+    },
+    "health-room-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-room-1.json",
+      "sha256": "15cce2c7ef395b174e6d227461493a5a9aec0755c6b8ff1cdcc498deeb481c2e"
+    },
+    "health-room-2.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-room-2.json",
+      "sha256": "1a03a58517657b9ece630e9bd6ef80c4948ea6c6a8b8bb8560eab64c38ba8388"
+    },
+    "health-room-3.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-room-3.json",
+      "sha256": "0033de0ef37f86e5e6f208dfff46eec93bd106f039a9a3198c9e5904d1b5b344"
+    },
+    "health-room-4.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-room-4.json",
+      "sha256": "a7e0b000f8459c8d2e8a6492967a2c3b3eebf4eef3e036000285b907324ae3fe"
+    },
+    "health-route-start.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-route-start.json",
+      "sha256": "64b79580d36cb9246eaf69f2e9585809ddd435ee08f5d12bfff77e3818902e8c"
+    },
+    "health-saved.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-saved.json",
+      "sha256": "0e5c45ec951cdcca20bce7fafa96428911058a2ce61ba4938e00b30b12fd9cc9"
+    },
+    "health-view-after-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-view-after-0.json",
+      "sha256": "b7bc7a3173878cd54257446ab19c4e1667fd9edfd8df567907b8116705407a09"
+    },
+    "health-view-after-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-view-after-1.json",
+      "sha256": "5f69df4204820e38fcf36577899373f40f4f34564c8363c6684bd7c92975269e"
+    },
+    "health-view-before-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-view-before-0.json",
+      "sha256": "aa65cf59c02e5f4406186453c3114c1a667e050ca9a053159f093fddeb8f4dfb"
+    },
+    "health-view-before-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-view-before-1.json",
+      "sha256": "e39eeb6ecb04b1771549a9f868e74e369c8787d52b54f72a556bd89012fc15e3"
+    },
+    "health-view-ready-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-view-ready-0.json",
+      "sha256": "c31b94039ccb63b50e81701e4cc4eb5ea7092876e430e85a5b58b5c4e5955d7c"
+    },
+    "health-view-ready-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-view-ready-1.json",
+      "sha256": "06bdf3f16ccf0cc17de2edadd0736a8513ebff25e59a73f0da120641c8e3b06d"
+    },
+    "health-warm-boot.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/health-warm-boot.json",
+      "sha256": "52b122749516ad6347aadde4f1fb8dabd0a56dffb7f9de40c9617a69cfae5b8b"
+    },
+    "input.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/input.json",
+      "sha256": "290240d1cefaf10be6609db965d068ade9e36a97b62c7dfae3bea99b9de8b765"
+    },
+    "inside.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/inside.png",
+      "sha256": "fa6ec07c0ae6cec3cbe0d75d4499c2eba8ef54e60dcada213ff947a2ccd9c628"
+    },
+    "manifest.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/manifest.json",
+      "sha256": "4db36018e849042bb75204f989e90f3b4fd03d3ff1c0fca23d2b179da8bedc46"
+    },
+    "native.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/native.json",
+      "sha256": "1a57cb2936af604979be227bdf5a8f1e27e183b9852eb555adc0f84bc66e4a34"
+    },
+    "optimized-route.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/optimized-route.json",
+      "sha256": "e6e4fb95e0e2322894b2a0e25c121fa57f05e834516d63f7df9b06f2553a705e"
+    },
+    "reservation.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/reservation.json",
+      "sha256": "ceda65f7587bc6358c72f0063d639d6bfdea5ccf7739d302a64b419f097ffc02"
+    },
+    "returned.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/returned.png",
+      "sha256": "c03f47c1017c96f7f572011daa6332bd122f2b09b658970159cd3507204d4421"
+    },
+    "roof-components.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/roof-components.json",
+      "sha256": "f97259f109d5b20d167f79240e7db97ef752afadcce3035e6a851948bbdec3b3"
+    },
+    "roof.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/roof.json",
+      "sha256": "c891569ad7ce23a36e58d9dd34c8486d1fb7d55dfe583bd071d3797ce228b8a7"
+    },
+    "room-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/room-0.png",
+      "sha256": "d8dae37977bbdc2c71a31b3420ee262f5078c1f154b00e3995bbd6f19a39d1a6"
+    },
+    "room-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/room-1.png",
+      "sha256": "00ff147a7868d73c5c59d2bfa045f6b3be231d22b8acfcce717e2e9b14b68abc"
+    },
+    "room-2.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/room-2.png",
+      "sha256": "0df50bee174ec316485f6dbb28b03fd9f12343245ecf6924fab40f74b29fbb29"
+    },
+    "room-3.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/room-3.png",
+      "sha256": "973fafa3753255e01530d7fe13f193dd05d3453037b5ee151e7c526b46ddf87d"
+    },
+    "room-4.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/room-4.png",
+      "sha256": "fa6ec07c0ae6cec3cbe0d75d4499c2eba8ef54e60dcada213ff947a2ccd9c628"
+    },
+    "room-cold.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/room-cold.png",
+      "sha256": "6467d2801f63d0a4e48b506f48d8558e01bf10c9dc924c1dad15e4338534072f"
+    },
+    "root-direct-visual-review.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/root-direct-visual-review.json",
+      "sha256": "88b99f6a67a496d8cb812e087bcf521333f84f252c0ba86ca1dda6d507be02eb"
+    },
+    "settings-save.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/settings-save.png",
+      "sha256": "db58eadaf7ffcf2249a2fd3cbaaa1dab9d678576cd4b5074ce8cf02c4a5584f2"
+    },
+    "source.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/source.json",
+      "sha256": "6a42706f1b179da9a646d7d5e60f5929bfb73c21276fe1272e3b6fd323124bc7"
+    },
+    "whole-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/whole-0.png",
+      "sha256": "ac10dfa9275d68a13f471e5bb49e5cfaacd353f643db30cf5e3148953934f9cf"
+    },
+    "whole-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/reedmark-A-live-retained/whole-1.png",
+      "sha256": "d1aeeff825fc56cd031381d225ecf409a729a6ea37275b10502412a8cd537388"
+    }
+  }
+}
