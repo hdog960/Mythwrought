@@ -190,6 +190,19 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
  }
  if(p.profile.pairedFloor){
   old.modules=plain(old.modules)
+  if(p.profile.palletBank){
+   const m=old.modules[10];
+   if(p.canonicalId!=='r3:lumberyard:snow:large:2'||p.sourceVersion!=='be78b9ab296d46b108bb44d22d3002e6d18c525548410f77675654f570593c80'||
+      !same(p.profile.palletBank,{module:10,delta:[0,0,20],count:96})||
+      m?.role!=='winter-sled-pallets'||m.cells.length!==96||
+      !old.features.some(f=>f.name==='source-east-warehouse'&&f.assetRef==='pack4:057'&&same(f.position,[34,2,32])))
+    throw Error('Wrong winter pallet source');
+   for(const c of m.cells){
+    const [x,y,z,t]=c;
+    if(c.length!==4||x<32||x>39||y<2||y>4||z<28||z>31||t!=='pack4:057')throw Error('Changed winter pallet bank');
+    c[2]-=20;
+   }
+  }
   if(p.profile.divider){
    if(p.canonicalId!=='r3:mill:enchanted-forest:small:3'||p.profile.divider.length!==13)throw Error('Wrong divider')
    if(p.profile.aisle?.length!==3)throw Error('Missing west aisle')
