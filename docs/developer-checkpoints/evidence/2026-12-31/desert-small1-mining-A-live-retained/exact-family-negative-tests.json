@@ -1,0 +1,278 @@
+{
+  "authority": false,
+  "exactHistoricalFamilyPass": true,
+  "result": {
+    "id": "r3a:mining-workshop:desert:small:1",
+    "version": "e0ef3944ef758edc6f42253cdfffab1c17bb873fcc14cb9a3ddb5e3e7f4504e8",
+    "site": "civ:surface-v1:354319:262:-228",
+    "seed": 354319,
+    "origin": [
+      201458,
+      10,
+      -174770
+    ],
+    "reportSha256": "ff5eb0f324abceb36d3d988d2b55d65218bcf42b68f318650560cf557b1d60da",
+    "pairSha256": "819ffc19ecf3dad892043d5c0b6e8c1fb7b8dee3a15f2b83f531bc64d150d671",
+    "verifiedFunctional": true,
+    "admitted": false,
+    "rolePins": [
+      "ff5eb0f324abceb36d3d988d2b55d65218bcf42b68f318650560cf557b1d60da",
+      "819ffc19ecf3dad892043d5c0b6e8c1fb7b8dee3a15f2b83f531bc64d150d671",
+      "7cce1aaf4eeaa1e99d46093387ee7de6d9fa9615e6adc53791cb635af87d7f1c",
+      "a1895330358e569ba847827dc7f458e082b1d4946557649b59d8558dec5a62e5"
+    ]
+  },
+  "negatives": [
+    "wrong-seed",
+    "wrong-source",
+    "changed-actual-role",
+    "wrong-physical-shell"
+  ],
+  "archivePrefix": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/",
+  "expected": {
+    "head": "a348b08be140c2de3028fcea8b8cdeb736e6dbdd",
+    "id": "r3a:mining-workshop:desert:small:1",
+    "version": "e0ef3944ef758edc6f42253cdfffab1c17bb873fcc14cb9a3ddb5e3e7f4504e8",
+    "contractSha256": "c5a63f87a6c2cef5799fa1a34beff28adf0a8e80b0de894b3f2cd26bbcab708f",
+    "site": "civ:surface-v1:354319:262:-228",
+    "seed": 354319,
+    "origin": [
+      201458,
+      10,
+      -174770
+    ],
+    "turns": 0,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/job-ready-receipt.json",
+    "reportPath": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/report.json",
+    "pairPath": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/pair.json",
+    "receiptSha256": "4fb334c7e14134846c473c7ba778cce3476ecaa153534ae583907b698ebf86ac",
+    "reportSha256": "ff5eb0f324abceb36d3d988d2b55d65218bcf42b68f318650560cf557b1d60da",
+    "pairSha256": "819ffc19ecf3dad892043d5c0b6e8c1fb7b8dee3a15f2b83f531bc64d150d671"
+  },
+  "artifacts": {
+    "actual-bank.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/actual-bank.json",
+      "sha256": "303763d389c78c3403b6dc6151e75be57c0c708e1b2832aeb02df609e44f000b"
+    },
+    "actual-native.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/actual-native.json",
+      "sha256": "0a5b6be21f3f3f5ad42d13c084e631397c67fe795226eb7332b4b4286bb8574c"
+    },
+    "actual-role.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/actual-role.json",
+      "sha256": "0febf68164c4de0447c69f6963ffd2869545418bbcfec4ef16cc68f4e599cb72"
+    },
+    "actual-runner.mjs": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/actual-runner.mjs",
+      "sha256": "8757d3b9b022b735bb3f52b810b51ad63519160b17372bfa4f3d8f555e7d8687"
+    },
+    "camera.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/camera.json",
+      "sha256": "0329b696ed37193b8b4ed46f5bed3119390607682838c4d97d0b4afeceb6b02b"
+    },
+    "canonical-app-update.mjs": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/canonical-app-update.mjs",
+      "sha256": "7ea05a4b84e603180e68be6808e0561e7384c14433c30a10508609f9262640d8"
+    },
+    "canonical-manifest.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/canonical-manifest.json",
+      "sha256": "6580b87db8cb193a009bd236847a1590720a1a43d0396fa0469af0114e15a3e6"
+    },
+    "cold-audit.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/cold-audit.json",
+      "sha256": "72b04f93ee328cbeb45b66ccab38b3181341502c395dda33046be7453ea717aa"
+    },
+    "cold-source-layout.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/cold-source-layout.json",
+      "sha256": "1dae348e62d14ccf5b40367126d734a0870d4a98d47767ed0d67c1cf89556384"
+    },
+    "cold-source-visual-report.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/cold-source-visual-report.json",
+      "sha256": "4e29e5dc75f5d77be072a3a6a3f141029e91ebcac40f6efcece0f14dacb73bd7"
+    },
+    "cold-whole-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/cold-whole-0.png",
+      "sha256": "ec7d6a68090fe1284b79138df48d6a8e844fb5c4f1d469c7eed23884495133cc"
+    },
+    "cold-whole-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/cold-whole-1.png",
+      "sha256": "63d8e27449a873959df1f2599e1d8280103a615066b536be1f97225eb01165f9"
+    },
+    "cold-worker-strict-interior.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/cold-worker-strict-interior.json",
+      "sha256": "891f347b7740312687d89b786f3c8fb1e7041d71f572d095ccc4d8fae683c5c1"
+    },
+    "cold-worker.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/cold-worker.png",
+      "sha256": "57df82c49697a08dd19815a7e33f57cb6e63d00a5a2ff1fa11f4f59688647259"
+    },
+    "contract.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/contract.json",
+      "sha256": "c5a63f87a6c2cef5799fa1a34beff28adf0a8e80b0de894b3f2cd26bbcab708f"
+    },
+    "entry-correction.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/entry-correction.json",
+      "sha256": "1f03a7ca5dd0fee9b2b95bfc357d543473de038fb47c9a37ae307117c05cb169"
+    },
+    "front.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/front.png",
+      "sha256": "26fa31b8dbebeb274778a07775359d57dc799ab9245809650b2345f4ac5cc389"
+    },
+    "health-cold-counter-restored.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-cold-counter-restored.json",
+      "sha256": "950898978dc655d6795ff7df17a3e77ffa609603bc3b26b12ff4e17c7c52fe03"
+    },
+    "health-cold-view-after-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-cold-view-after-0.json",
+      "sha256": "2b76f85d1269c419d85efe3c2f649e047d543eeb2af919870ee2c3d13574312f"
+    },
+    "health-cold-view-after-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-cold-view-after-1.json",
+      "sha256": "1f67875f1b7b4cc33d4cb68f662f631d2066f5a7f95448a60f30ed624eac4b41"
+    },
+    "health-cold-view-before-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-cold-view-before-0.json",
+      "sha256": "83fb2fa50e3bdb0a363c0f8b3fb7723175885e18c4f3f44cb2858f01c25af75b"
+    },
+    "health-cold-view-before-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-cold-view-before-1.json",
+      "sha256": "0a8645036de71c6f91495f730d283ee06c434b715586e38f5f04e5c64dc2302c"
+    },
+    "health-cold-view-ready-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-cold-view-ready-0.json",
+      "sha256": "d1e17d44cba4593cc60118a20ba2b1e4a242ba8e5d250e5ea59cc291f4ebf635"
+    },
+    "health-cold-view-ready-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-cold-view-ready-1.json",
+      "sha256": "08a1f1343dc3c143037d65c036677b2364e5339dde5dfae73ce2235016a9591d"
+    },
+    "health-plan.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-plan.json",
+      "sha256": "b21e7acf1ad4c60d25a20a58215a50264f357762eb40b7b533c553f5f52c22ae"
+    },
+    "health-static.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-static.json",
+      "sha256": "424c9c6893e72009970a4c9e3277f7c35043038e4f3b01cb50084c3e39803631"
+    },
+    "health-warm-after-trade.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-warm-after-trade.json",
+      "sha256": "2c67483497420677781cbc9450118f6212d21bc43daaddb6ec4f101d93ec5f1e"
+    },
+    "health-warm-counter-before-service.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-warm-counter-before-service.json",
+      "sha256": "a5ea2e24be80175f31a830bbebb9e35db4742c80418ff2d20ad3a3eb82bcd6c9"
+    },
+    "health-warm-view-after-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-warm-view-after-0.json",
+      "sha256": "2b0cf2ad5a91fe0be961681e2f4336744208b2ce0e6ee515e5d03be41fc706cf"
+    },
+    "health-warm-view-after-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-warm-view-after-1.json",
+      "sha256": "fbfcfa6edf0912034df40ef63420e2c8c215a281b815e08c588a12fde14ab0bf"
+    },
+    "health-warm-view-before-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-warm-view-before-0.json",
+      "sha256": "8e0603d55ea7901673199c62cdea82f56bb3313db3fcc6888accdb214d605a01"
+    },
+    "health-warm-view-before-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-warm-view-before-1.json",
+      "sha256": "ab9309c5c0289267947b1b9aa1177f3cd0d6a2a68282d9a68a64125f6b604d78"
+    },
+    "health-warm-view-ready-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-warm-view-ready-0.json",
+      "sha256": "3a82f2b6e48c9881d9e92ab3c0e9b25b9ada4a7a0a5456f2a57e6ae11fd56837"
+    },
+    "health-warm-view-ready-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/health-warm-view-ready-1.json",
+      "sha256": "84c94a72ecabbafae5527aeb9abe7b3c0e28104e7340f3eae5f02a714d3895fd"
+    },
+    "ledger.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/ledger.json",
+      "sha256": "999c34d6fc056de0eb20ffebf985dab5848ca33e4fc7b2a31290e80485f8fbb1"
+    },
+    "native.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/native.json",
+      "sha256": "80737aeccd9025d02b2ca6bd4493d50ef3376874cf5f62387d330e7dd98cd786"
+    },
+    "original-source.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/original-source.json",
+      "sha256": "e0ef3944ef758edc6f42253cdfffab1c17bb873fcc14cb9a3ddb5e3e7f4504e8"
+    },
+    "physical-shell-audit.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/physical-shell-audit.json",
+      "sha256": "e1c4aa3a9b43c320020d09d6aad5e7df3b3ecd7ca5d14d94bb8d55070d98bda8"
+    },
+    "private-app-update.mjs": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/private-app-update.mjs",
+      "sha256": "570a3aac32588de2cc4a13139663183021646f81af65c8524368e445a783a534"
+    },
+    "private-manifest.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/private-manifest.json",
+      "sha256": "7cce1aaf4eeaa1e99d46093387ee7de6d9fa9615e6adc53791cb635af87d7f1c"
+    },
+    "quote.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/quote.png",
+      "sha256": "cd5fea643ef4e1a26ebc22de1ee0f1e797efb3afe1801631ac10e8da08018d43"
+    },
+    "reservation.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/reservation.json",
+      "sha256": "6c37c0e153d4dc3b8f5a29fc3bf09596734bbeab74678e04a7815e157177e992"
+    },
+    "ROOT-direct-review.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/ROOT-direct-review.json",
+      "sha256": "a1895330358e569ba847827dc7f458e082b1d4946557649b59d8558dec5a62e5"
+    },
+    "service.json.gz": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/service.json.gz",
+      "sha256": "688ab24347668895679db3d26b2106fe93f4d51c8013f4b37817b6167c3f6002"
+    },
+    "settings-save.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/settings-save.png",
+      "sha256": "45bea5bdcdce917add88febc863eebd3f3f457cf5520d31bcbefb620b7fb7563"
+    },
+    "source-audit.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/source-audit.json",
+      "sha256": "2e9064b9e26203ed609cc6b218cc46994255f4525d270c3fb0b5a35ddc82dec8"
+    },
+    "source-only-proof.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/source-only-proof.json",
+      "sha256": "840a8b740cbc9ae27d7b59b7a771c2780b4e43b35db987e69a470aad7a0491e9"
+    },
+    "trade.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/trade.png",
+      "sha256": "3c9fb7c2f30a2806ab21a38f8a619e8471b620cc6ed2e79df1ae8d829868f3b4"
+    },
+    "warm-source-layout.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/warm-source-layout.json",
+      "sha256": "ba326d21777de91bd896b844486a0386a20fd388661bf0536756a6aee5e536d2"
+    },
+    "warm-source-visual-report.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/warm-source-visual-report.json",
+      "sha256": "fd96e49fd6e994b3cdb8720c3c59b15de74e2f21a2d9df071ec6a1c8afaed4ed"
+    },
+    "warm-whole-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/warm-whole-0.png",
+      "sha256": "79ca055d3d04d6c2c0be4f131c6954e269f966dd6e844cdb9ec65c6e19de7070"
+    },
+    "warm-whole-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/warm-whole-1.png",
+      "sha256": "24c38591ad14ca672bd8b3974226b946eb62ecf0fa49a630700bd4f3dfce786f"
+    },
+    "witness.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/witness.json",
+      "sha256": "0f6666490b06d5c2f875bd505c8071956abbb74808a43553b9d631d369394475"
+    },
+    "workday.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/workday.json",
+      "sha256": "86e1fba4fc76ba2a549f1f5c90029b800da3377e01e8d08fd74a72aceb7eeeda"
+    },
+    "worker-strict-interior.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/worker-strict-interior.json",
+      "sha256": "a1f447bda30421bc1038ad6e50912e36d57c50f1878487eae5d52c6243b77387"
+    },
+    "worker.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/desert-small1-mining-A-live-retained/worker.png",
+      "sha256": "74e50f29cb3a01a564013c239630270c2d9e43f18f15945e49739d30a24b69d1"
+    }
+  }
+}

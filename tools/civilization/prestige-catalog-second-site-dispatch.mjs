@@ -1,3 +1,4 @@
+import{verifyCurrentDenseMaterialWorkshop}from'./reviewed-material-workshop-current-strict-dense.mjs';
 import{verifyHistoricalWorkerFreeInstitution}from'./reviewed-retained-worker-free-institution.mjs';
 import{verifyHistoricalWispbankClerk}from'./reviewed-wispbank-retained-ledger.mjs';
 import{verifyHistoricalSundriedComposite}from'./reviewed-sundried-composite-job.mjs';
@@ -22,6 +23,7 @@ async function verifyOfficialHistoricalFamily(spec,readCommitted,bytes){
  if(spec.family==='reviewed-snowmason239-composite-job-v1')return verifyHistoricalSnowMason239(spec,readCommitted,bytes);
  if(spec.family==='reviewed-town-stonemason-job-v1')return verifyHistoricalTownStonemason243(spec,readCommitted,bytes);
 if(spec.family==='reviewed-publican-job-v1')return verifyOfficialHistoricalPublican(spec,readCommitted,bytes);
+ if(spec.family==='reviewed-material-workshop-current-strict-dense-v1')return verifyCurrentDenseMaterialWorkshop(spec,readCommitted,bytes);
  if(spec.family==='reviewed-material-workshop-job-v1')return verifyHistoricalMaterialWorkshop(spec,readCommitted,bytes);
  if(spec.family==='reviewed-retained-armorer-job-v1')return verifyOfficialHistoricalArmorer(spec,readCommitted,bytes);
  if(spec.family==='reviewed-registered-inn-job-v1')return verifyOfficialHistoricalInn(spec,readCommitted,bytes);
