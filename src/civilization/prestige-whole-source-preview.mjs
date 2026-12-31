@@ -8,7 +8,7 @@ import {resolveAuthoredPack3Asset} from '../builder-assets/pack3.mjs';
 import {bankSource,prepareBankDoors,readBankFixtures,bankFixtureVariant} from './bank-source.mjs';
 import {bankStructuralChoices} from './bank-lantern-support.mjs';
 import {orientedTradeShape,tradeNativeMaterialOverrides,approvedSolidTradeWallCells} from './trade-materializer.mjs';
-import {generalStoreSources,prepareReviewedGeneralStore,reviewedShopCategory,reviewedShopSize} from './original-general-store.mjs';
+import {generalStoreSources,prepareReviewedGeneralStore,reviewedShopMountRule,reviewedShopPhysicalLocalCells,reviewedShopCategory,reviewedShopSize} from './original-general-store.mjs';
 import {originalModuleStaticPlacements} from './settlement-materializer.mjs';
 import {smallBarracksSource} from './small-barracks-sources.mjs';
 import {inspectPlacedBarracksGuard} from './original-barracks-guard.mjs';
@@ -78,8 +78,9 @@ export async function shopPreviewCells(blueprint,plot,entry,classification){
  if(!proof||proof.skip.length||proof.moves.length||proof.supports.length||proof.structuralFloor?.length||!Array.isArray(blueprint.voxels)||!blueprint.voxels.length)denied('compiled-shop-fixtures');
  const choices=new Map(proof.choices.map(f=>[f.at.join(','),f]));if(choices.size!==proof.choices.length)denied('compiled-shop-fixtures');
  const overrides=tradeNativeMaterialOverrides(blueprint),walls=approvedSolidTradeWallCells(blueprint,plot.sourceVersion);
- return blueprint.voxels.map(v=>{
-  const at=[v.x,v.y,v.z],key=at.join(','),fix=choices.get(key),native=overrides.get(key),material=walls.has(key)?'pack2:013':v.material;
+ const mounted=reviewedShopPhysicalLocalCells(blueprint,plot.sourceVersion);
+ return blueprint.voxels.map((v,i)=>{
+  const at=mounted[i],key=[v.x,v.y,v.z].join(','),fix=choices.get(key),native=overrides.get(key),material=walls.has(key)?'pack2:013':v.material;
   if(!at.every(Number.isSafeInteger)||typeof material!=='string')denied('source-coordinate');
   if(native)return {at,bankNative:native};
   const variant=proof.numericCrate&&key===proof.numericCrate.at.join(',')?null:fix?.variant??v.physicalVariant;
@@ -116,6 +117,7 @@ export async function openWholeSourcePreview({request,world,catalog,qualificatio
  const bankVoxels=Array.isArray(blueprint.voxels)&&blueprint.category==='bank';
  const moduleBarracks=plot.canonicalId===suncut.id;const institution=institutionPreviewPolicy(plot);const sourceCells=bankVoxels?await bankPreviewCells(blueprint,plot,entry):shop?await shopPreviewCells(blueprint,plot,entry,request.classification):moduleBarracks?await suncutPreviewCells(blueprint,plot,entry,request.classification):institution?await institutionPreviewCells(blueprint,plot,entry,request.classification):blueprint.placements; if(moduleBarracks&&inspectPlacedBarracksGuard(world,blueprint,plot)?.course?.length!==45)denied('actual-suncut-guard-route');
  if(!Array.isArray(sourceCells)||!sourceCells.length)denied('compiled-payload');
+ const approvedMount=shop&&reviewedShopMountRule(blueprint,plot.sourceVersion);if(approvedMount){const old=approvedMount.old.map((n,i)=>n+plot.origin[i]);if(world.get(...old)!==0||world.manual14Layer?.get(old)||world.pack3Runtime?.get(old)||world.pack5Layer?.cell(old))denied('actual-source-inventory');}
  const scopeFault=wholeSourcePreviewScopeFault({scope,qualification,readQualification,readHealth,readFaults});if(scopeFault)denied('stale-scope:'+scopeFault);
  const rows=[],owners=new Map(),cells=new Set();for(const c of sourceCells){if(!Array.isArray(c.at)||c.at.length!==3||!c.at.every(Number.isSafeInteger))denied('source-coordinate');const at=c.at.map((n,i)=>n+plot.origin[i]),id=at.join();if(cells.has(id)||!((bankVoxels||shop||moduleBarracks)?physicalBankCell(world,c,at):institution?physicalInstitutionCell(world,c,at):physicalCell(world,c,at)))denied('actual-source-inventory');cells.add(id);rows.push(institution?{at,role:c.role}:{at});const region=physicalRegionAt(...at);if(!region||region.kind==='depth')denied('unsupported-source-section');owners.set(region.key,{cx:region.cx,cz:region.cz,section:region.kind==='upper'?region.section+1:0,occupied:true});}
  const support=institution?institutionSupportOwners(world,plot,institution,rows):new Map();if(owners.size+support.size>limits.totalOwners||[...owners.values()].filter(c=>c.section>0).length>limits.upperOwners)denied('source-owner-budget');

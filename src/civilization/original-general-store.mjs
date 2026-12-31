@@ -334,3 +334,19 @@ export function reviewedGeneralStoreApproachLength(contract,baseLength=5){
 export function readPreparedGeneralStore(blueprint,sourceVersion){
  const p=prepared.get(blueprint);return p?.sourceVersion===sourceVersion&&JSON.stringify(blueprint)===p.serialized?structuredClone(p.result):null;
 }
+
+// Exact reviewed stock mount projections for qualification only. A new source/version
+// must be explicitly registered with its authenticated source, original and mounted
+// coordinates, attachment host, and authored fixture role. No candidate-provided move
+// or generic mountAt value can activate this rule. Source geometry remains untouched.
+const reviewedShopMountRules=Object.freeze([Object.freeze({id:'r2:potion-shop:desert:small:01',version:'4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e',contract:'4e02fc1c0067b42feb8ab671b34c60f35786c2b38e35d5152adbb58a60127d96',bearing:'985e283774d3a9896b529fdec4d320689d1c75c615a5717083fbc1e67e0f58c6',stockFlag:'exactSundriedFittedRole',rowCount:1270,asset:'pack4:035',role:'suspended-light-no-emission',old:Object.freeze([8,6,3]),mounted:Object.freeze([12,5,4]),host:Object.freeze([12,4,4]),hostAsset:'pack2:015'})]);
+export function reviewedShopMountRule(blueprint,sourceVersion){
+ const rule=reviewedShopMountRules.find(r=>blueprint.id===r.id&&sourceVersion===r.version);if(!rule)return null;
+ const rows=blueprint.voxels,stock=generalStoreSources.find(s=>s.canonicalId===rule.id&&s.sourceVersion===rule.version&&s[rule.stockFlag]===true),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),at=v=>[v.x,v.y,v.z],choices=blueprint.localBearings?.scout4Choices?.filter(c=>c.asset===rule.asset),lamps=rows.filter(v=>v.material===rule.asset),host=rows.filter(v=>eq(at(v),rule.host));
+ if(!stock||stock.placementSha256!==rule.contract||blueprint.localBearings?.source!==rule.bearing||rows.length!==rule.rowCount||choices?.length!==1||!eq(choices[0].at,rule.old)||!eq(choices[0].mountAt,rule.mounted)||lamps.length!==1||!eq(at(lamps[0]),rule.old)||lamps[0].role!==rule.role||rows.some(v=>eq(at(v),rule.mounted))||host.length!==1||host[0].material!==rule.hostAsset||!eq(rule.host,[rule.mounted[0],rule.mounted[1]-1,rule.mounted[2]]))throw Error('Invalid exact reviewed shop fitted mount projection');
+ return rule;
+}
+export function reviewedShopPhysicalLocalCells(blueprint,sourceVersion){
+ const rule=reviewedShopMountRule(blueprint,sourceVersion),original=blueprint.voxels.map(v=>[v.x,v.y,v.z]);if(!rule)return original;
+ return original.map(at=>JSON.stringify(at)===JSON.stringify(rule.old)?[...rule.mounted]:at);
+}

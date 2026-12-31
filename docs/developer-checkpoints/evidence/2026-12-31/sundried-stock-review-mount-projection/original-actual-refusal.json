@@ -1,0 +1,278 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:483343:-79:-30",
+    "seed": 483343,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:potion-shop:desert:small:01",
+    "sourceVersion": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
+    "origin": [
+      -60212,
+      9,
+      -22610
+    ],
+    "turns": 0
+  },
+  "pairSha256": "4aaa58d42672c6ae6d915e596d309c410afa454510ed5ee7be8b0f4bd17fc962",
+  "manifestSha256": "12a6eac4c3da4c6a95c4f53fa2b972405dc412468baa76703360400fe85bef12",
+  "reportPin": "0fa396f7938655bb07b1faccb3a4978e6e0835991cf1c9713a222672a9eefc00",
+  "candidateOnly": true,
+  "verified": false,
+  "installed": false,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed store, paved street and saved owners opened by the installed game",
+      "seconds": 33.04
+    },
+    {
+      "message": "the whole shop front drew from a standing place outside",
+      "seconds": 37.308
+    }
+  ],
+  "trades": [],
+  "refills": [],
+  "prestigeQualification": [
+    {
+      "phase": "warm",
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:483343:-79:-30",
+      "seed": 483343,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "6bec2653a74cb90d1a97a8479e1c35db1a921a1155fdb1958db9133872e0a0f3",
+      "pavedStageSha256": "890ff1f51c866aa45fb627d29b1c1c21aee29e323bc1b4c6b0b85ddbecd22d5a"
+    }
+  ],
+  "held": {
+    "receipt": {
+      "placementSha256": "6bec2653a74cb90d1a97a8479e1c35db1a921a1155fdb1958db9133872e0a0f3",
+      "pavedStageSha256": "890ff1f51c866aa45fb627d29b1c1c21aee29e323bc1b4c6b0b85ddbecd22d5a",
+      "plots": [
+        {
+          "canonicalId": "r2:potion-shop:desert:small:01",
+          "sourceVersion": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
+          "origin": [
+            -60212,
+            9,
+            -22610
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      null,
+      null,
+      null,
+      {
+        "at": [
+          -60199,
+          11,
+          -22597
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -60200,
+          14,
+          -22606
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -60204,
+          11,
+          -22610
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          -60204,
+          12,
+          -22610
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      }
+    ],
+    "owners": {
+      "base": "e76f0cbead22b933d775738d7be6ef48f9e915018d65fc58c1a585df4a5bf6fc",
+      "profile": "d295d5c4e7186281a841ca93a2eb33fbf65a97c9d8f1916e0a192ba46bc70602",
+      "pack2": "0f49a8ddb974005ae3c020345467f3493bf876ec8b1190e1b605c36cb064e8e5",
+      "manual14": "c6b1c9df99cc2827215fde0e805a1ae3757e41eb737642c9a7f495aad49caa64",
+      "pack5": "d393cc938f059d272e655f238b2e594e4a5984cf0bdc95912c91ee1ee9512eb7",
+      "constructionFence": "4444fb01c5800bb49ade2ab54e326ef75bd889e80ed5cb162d9a75a4ed0f00f9"
+    }
+  },
+  "storageWarm": [],
+  "frontage": {
+    "candidate": {
+      "at": [
+        -60205,
+        8,
+        -22622
+      ],
+      "clear": 8,
+      "score": 796
+    },
+    "target": [
+      -60203.5,
+      12.8,
+      -22609.5
+    ],
+    "required": [
+      "-3763,-1413",
+      "-3763,-1414",
+      "-3764,-1413",
+      "-3764,-1414"
+    ],
+    "witness": {
+      "frame": 49,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": -60204.5,
+        "z": -22621.5,
+        "feet": 8.001800634,
+        "yaw": 0.08314123188844123,
+        "seed": 483343,
+        "creative": false,
+        "onGround": true
+      },
+      "pack5Pending": 0,
+      "ready": true,
+      "n": 4,
+      "reason": "capture-for-review",
+      "drawnInView": 4
+    },
+    "sha256": "bf35844bebc101ac06f3e389142e9ec5bbe885481033923579dc123f596d2f26"
+  },
+  "warmExterior": {
+    "failed": true,
+    "reason": "page.evaluate: Error: Whole source preview refused: actual-source-inventory\n    at denied (http://127.0.0.1:53619/src/civilization/prestige-whole-source-preview.mjs?mw-cache-install=mythwrought-m5-shell-20261231-alpha-sundried-paid-private-ready-775:20:29)\n    at openWholeSourcePreview (http://127.0.0.1:53619/src/civilization/prestige-whole-source-preview.mjs?mw-cache-install=mythwrought-m5-shell-20261231-alpha-sundried-paid-private-ready-775:120:395)\n    at async Object.beginWholeSourcePreview (http://127.0.0.1:53619/src/main.mjs?mw-cache-install=mythwrought-m5-shell-20261231-alpha-sundried-paid-private-ready-775:9419:21)\n    at async <anonymous>:396:30"
+  },
+  "failure": "page.evaluate: Error: Whole source preview refused: actual-source-inventory\n    at denied (http://127.0.0.1:53619/src/civilization/prestige-whole-source-preview.mjs?mw-cache-install=mythwrought-m5-shell-20261231-alpha-sundried-paid-private-ready-775:20:29)\n    at openWholeSourcePreview (http://127.0.0.1:53619/src/civilization/prestige-whole-source-preview.mjs?mw-cache-install=mythwrought-m5-shell-20261231-alpha-sundried-paid-private-ready-775:120:395)\n    at async Object.beginWholeSourcePreview (http://127.0.0.1:53619/src/main.mjs?mw-cache-install=mythwrought-m5-shell-20261231-alpha-sundried-paid-private-ready-775:9419:21)\n    at async <anonymous>:396:30\n    at D:\\MW-CIV-Sundried-Pixel-Private-q1737\\stage\\tests\\helpers\\civ-shop-whole-preview.mjs:29:368\n    at withPreviewManifest (D:\\MW-CIV-Sundried-Pixel-Private-q1737\\stage\\tests\\helpers\\civ-preview-manifest-boundary.mjs:19:57)\n    at async captureShopWholeExterior (D:\\MW-CIV-Sundried-Pixel-Private-q1737\\stage\\tests\\helpers\\civ-shop-whole-preview.mjs:29:312)\n    at async file:///D:/MW-CIV-Sundried-Pixel-Private-q1737/stage/tests/civ-reviewed-sundried-paid-whole-DOT.mjs:396:258",
+  "failureState": {
+    "pose": {
+      "x": -60221.5,
+      "z": -22610.5,
+      "feet": 6.0015356419999994,
+      "yaw": 1.1296168463799159,
+      "seed": 483343,
+      "creative": false,
+      "onGround": true
+    },
+    "clerk": {
+      "id": "civ:surface-v1:483343:-79:-30:sundried:shopkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-sales-counter",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-acy7-1",
+        "position": [
+          -60201.59843769518,
+          11,
+          -22596.5
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "status": "Move, look, mine and place · ☰ for help",
+    "dialog": ""
+  },
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:53619",
+    "profileAbsentMs": 1798701625255,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798701625689,
+        "requests": [
+          {
+            "requestId": "AE70110923D5ED0373D3EF49E0125995",
+            "method": "GET",
+            "url": "http://127.0.0.1:53619/preboot",
+            "ms": 1798701625699
+          },
+          {
+            "requestId": "D72AFAE4A6016616F588A3F7B4E64649",
+            "method": "GET",
+            "url": "http://127.0.0.1:53619/?alpha-preview",
+            "ms": 1798701642566
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "AE70110923D5ED0373D3EF49E0125995",
+            "url": "http://127.0.0.1:53619/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798701625705
+          },
+          {
+            "requestId": "D72AFAE4A6016616F588A3F7B4E64649",
+            "url": "http://127.0.0.1:53619/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798701642569
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:53619/preboot",
+            "ms": 1798701625708
+          },
+          {
+            "url": "http://127.0.0.1:53619/?alpha-preview",
+            "ms": 1798701642573
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:53619/preboot",
+            "ms": 1798701625692
+          },
+          {
+            "url": "http://127.0.0.1:53619/?alpha-preview",
+            "ms": 1798701642561
+          }
+        ]
+      }
+    ]
+  },
+  "wallSeconds": 39.708
+}
