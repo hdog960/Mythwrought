@@ -1,0 +1,83 @@
+{
+  "schema": "mythwrought.root-bank-installed-authorization.v1",
+  "signer": "Root",
+  "decision": "GO",
+  "authorized": true,
+  "publicationAuthorized": false,
+  "leg": "B",
+  "source": "r2:bank:snow:small:01",
+  "version": "092f4fd511d7a23676b586913da95ae77b18b0f5ae1554225f96bc91126b561f",
+  "queueRevision": 1692,
+  "canonicalHead": "c3791af04fec935ccbd21c24a94f830b7518d3d9",
+  "queueSha256": "f8c4961aa6c91f697df6e7b7156c0335d457ba15718f10bc03784a61d4a0d581",
+  "poolSha256": "51ae8087470f23dbe7030b1532dbbbf3edc18b9881c15e79ba93fe0177db3e37",
+  "claimsSha256": "92dc6e1d7718de57af22c147919bf0934552d4716957b298159ff39d1a4fec5a",
+  "ownerArchiveSha256": "199953de72adca932f95f85bc7c35b81053a25bc679a4a9dc5e2b88ff7f52c8a",
+  "operationalSha256": "6ee7800ab38cd9392b01ad36aee69496446aabc6e49373f31e015e3670936896",
+  "sites": [
+    {
+      "site": "civ:surface-v1:27194:1:1",
+      "canonicalId": "r2:bank:snow:small:01",
+      "sourceVersion": "092f4fd511d7a23676b586913da95ae77b18b0f5ae1554225f96bc91126b561f",
+      "pairSha256": "d1ee06856fa739dead58fb919364e357e23692c82b5acfecb64eafdbb0935c54",
+      "nativeSha256": "1b0a2729e4c996684b37ee5c6106124f55e6977dac90a06c66738fd4cadc0fee",
+      "cameraSha256": "ee2e413bdadc6156e7c2923545f67e9b58b2f353e5e6e3bc5e1a7aa4873890de",
+      "manifestSha256": "86f92a9bf13dd32a503669eba41e2e42ea681ebbc90077dd939b994a19b6be2e",
+      "visualOnly": false
+    }
+  ],
+  "configSha256": "c5faff756e8920e513fbca481ea841269765fb330ac76c008d332e944e153905",
+  "argsSha256": "3403f0a96ea7e4ee6b5cc9e68eda51ab44067ef4bb3a0732d63e6db14c312831",
+  "reservationSha256": "81a37cbf44e7003668c6192e40a226c694ddac70294d7a57cd6a8ede00180286",
+  "proofPins": [
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/snow269-full-B-q1691-v3.json",
+      "sha256": "0d7774d8dab7ed789e966784dccc4770717a8e9ee976aa048bce60335218033d"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/ROOT-reservation-1692.json",
+      "sha256": "191f2f13acaceed48d70edc2ec089f46ab81c3e569d4c19977f129e263bee27b"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/snow269-foreground-B-q1691-v3.json",
+      "sha256": "8631739ca8de990e7f0096842c41eeb4912d814ca057d1929369ba26f7f05c17"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/inputs-B-q1692-v8/exterior-plan.json",
+      "sha256": "ee2e413bdadc6156e7c2923545f67e9b58b2f353e5e6e3bc5e1a7aa4873890de"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/inputs-B-q1692-v8/native-report.json",
+      "sha256": "1b0a2729e4c996684b37ee5c6106124f55e6977dac90a06c66738fd4cadc0fee"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/inputs-B-q1692-v8/native-pair.json",
+      "sha256": "d1ee06856fa739dead58fb919364e357e23692c82b5acfecb64eafdbb0935c54"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/inputs-B-q1692-v8/original.json",
+      "sha256": "092f4fd511d7a23676b586913da95ae77b18b0f5ae1554225f96bc91126b561f"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/health-plan-B-q1692.json",
+      "sha256": "3f5c7bd6f8fe49a887e9c537c46b7d8aa10f46481aa8822bee73dfc181bd323a"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/catalog-seed-plan-A-B-snow269-q1692.json",
+      "sha256": "19ae0f30deff4644aecb42e07d23c573177b685e9d148f07c27f0c3606724545"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/inputs-A-q1689-v8/actual-job-report.json",
+      "sha256": "4513e587927385d53aca99ed517e19d27b1cbc083b9fdee9da59eb3aa6d77348"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/installed-closure-B-snow269-q1692-v8.json",
+      "sha256": "a2cfb8360e0bfbd8ad879b693c0aad24706722aafe66ce338d6d141961465492"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659\\root-dispatch-snow269-B-q1692-v8.mjs",
+      "sha256": "67ffb1165d8b38c796a577cc6efe9806a0100ee2d81fba0cc22e95cf4fed6507"
+    }
+  ],
+  "expiresUtc": "2026-12-31T00:36:08.4417878Z"
+}

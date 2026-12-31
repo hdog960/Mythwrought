@@ -1,0 +1,75 @@
+{
+  "schema": "mythwrought.root-bank-installed-authorization.v1",
+  "signer": "Root",
+  "decision": "GO",
+  "authorized": true,
+  "publicationAuthorized": false,
+  "leg": "A",
+  "source": "r2:bank:snow:small:01",
+  "version": "092f4fd511d7a23676b586913da95ae77b18b0f5ae1554225f96bc91126b561f",
+  "queueRevision": 1689,
+  "canonicalHead": "536454b2c7755dd30fa07d3b2463ef3476393f27",
+  "queueSha256": "84e6c2a8652e2b074d4d62043218d8d1a3770a2c6d4cf8f1ac58c551af63e471",
+  "poolSha256": "e5fc342b5f8bda3aa839042a5c6ed857880cdf5001cbf7be9e86014f3d3b38cf",
+  "claimsSha256": "68aa809eae5931c3f5c75aee96323866321a4a1e5c860fecaccfb45715604c95",
+  "ownerArchiveSha256": "36276e4b2d8d9627d3eafbaa444e93bc567603279d75b058a4ab24da6813ba0b",
+  "operationalSha256": "c27dcde965ab9424e58b5cb50621848cc72d5ffff3feec0c5725e961a575748a",
+  "sites": [
+    {
+      "site": "civ:surface-v1:41928:5:-9",
+      "canonicalId": "r2:bank:snow:small:01",
+      "sourceVersion": "092f4fd511d7a23676b586913da95ae77b18b0f5ae1554225f96bc91126b561f",
+      "pairSha256": "280f3aeabb0eb7561f2ef26cc3c13c04e5d4f9e78691da786cc1ae5d51cd132f",
+      "nativeSha256": "44d6a61b26ecb70635fa87688ce2c53c6206235cc62cc7b86b9b3d71383bbb59",
+      "cameraSha256": "e2ac1b2dd480ec5642d92c2a5581f782bd5456be9b16b8969d4484a226419caa",
+      "manifestSha256": "86e45f5f9137f6aa647acbe825b05a5ca9a44136070cd7db63edca46166662f5",
+      "visualOnly": false
+    }
+  ],
+  "configSha256": "0a5e11f34447a05df73780bfaf1ac72b680e44bb512d42ae6de48badd85b8cdc",
+  "argsSha256": "1e47e1c341c71ce04c9f3eb277c1f44321bcbcf7b6467dfb07759e8242ff1576",
+  "reservationSha256": "99c9b34b2e252cac5adb601ad43daf46ecafeec35bc8c9d9ed80646aaabf4179",
+  "proofPins": [
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/snow269-full-A-q1688-v3.json",
+      "sha256": "1feb7e543f3db7fda014a91a08a445d9c2d40656b3e247d9b3409b41c870eff5"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/ROOT-reservation-1689.json",
+      "sha256": "9551998841abf6c3cc30748515070a8d7f76805c28cce8df60f2637361f2aace"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/snow269-foreground-A-q1688-v3.json",
+      "sha256": "e2ba76fb7316173d411df55ea2cd735110276f6322bf94f71a4ae0a09cb72b08"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/inputs-A-q1689-v8/exterior-plan.json",
+      "sha256": "e2ac1b2dd480ec5642d92c2a5581f782bd5456be9b16b8969d4484a226419caa"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/inputs-A-q1689-v8/native-report.json",
+      "sha256": "44d6a61b26ecb70635fa87688ce2c53c6206235cc62cc7b86b9b3d71383bbb59"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/inputs-A-q1689-v8/native-pair.json",
+      "sha256": "280f3aeabb0eb7561f2ef26cc3c13c04e5d4f9e78691da786cc1ae5d51cd132f"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/inputs-A-q1689-v8/original.json",
+      "sha256": "092f4fd511d7a23676b586913da95ae77b18b0f5ae1554225f96bc91126b561f"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/health-plan-q1689.json",
+      "sha256": "4f3f939c3a5caa6ab623356f4746424407c98482156c55599e9710c4f46bc713"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659/installed-closure-A-snow269-q1689-v8.json",
+      "sha256": "1554f1fa7a05a4be65ca5911dd504464559b3bedf3fa7f0969ada4e94aff9c0f"
+    },
+    {
+      "path": "D:\\MW-CIV-Snow269-Dispatcher-Private-q1659\\root-dispatch-snow269-q1689-v8.mjs",
+      "sha256": "72be65472c03f4f870d03d78b29ec18fcfc8b7b5ffe448313058b5ae1ab834de"
+    }
+  ],
+  "expiresUtc": "2026-12-31T00:24:31.0232841Z"
+}

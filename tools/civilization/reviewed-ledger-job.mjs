@@ -189,6 +189,15 @@ async function checkInstallation(read, run, manifest, audit, historical = null) 
       const hook="      prestigePack2Cell(x,y,z){if(!currentPrestigeQualification().active||!alphaPreview||!loopback||g2Active()||!g2Ready({x:player.x,y:player.feet,z:player.z})||![x,y,z].every(Number.isSafeInteger))throw Error('Resident qualification-only Pack 2 reader required');return world.getPack2State(...[x,y,z])??null;},\n";
       const anchor='      pack5Block(x,y,z){return pack5Builder?.layer.cell([x,y,z])??null;},';
       const original=bytes.toString('utf8');assert.equal(original.split(anchor).length,2);assert.equal(assets['./'+key],sha(original.replace(anchor,hook+anchor)),'Unexpected private main receiver drift');
+    }else if(run.canonicalId==='r2:bank:snow:small:01'&&run.sourceVersion==='092f4fd511d7a23676b586913da95ae77b18b0f5ae1554225f96bc91126b561f'&&run.manifestSha256==='86e45f5f9137f6aa647acbe825b05a5ca9a44136070cd7db63edca46166662f5'&&run.pairSha256==='280f3aeabb0eb7561f2ef26cc3c13c04e5d4f9e78691da786cc1ae5d51cd132f'&&run.scope.site==='civ:surface-v1:41928:5:-9'){
+      // A exact installed text files were staged by Git archive with different line endings.
+      // Authenticate the actual archived bytes against its signed manifest, then compare
+      // exact normalized UTF-8 text with the current receiver. No semantic mutation or
+      // other source/site/manifest exception is accepted.
+      const installed=Buffer.from(await read('receiver-installed:'+key));
+      assert.equal(sha(installed),assets['./'+key],'Snow bank actual archive receiver pin mismatch');
+      const normalize=b=>b.toString('utf8').replaceAll('\r\n','\n');
+      assert.equal(normalize(installed),normalize(bytes),'Snow bank archived receiver semantic byte drift '+key);
     }else assert.equal(assets['./' + key], sha(bytes), 'Receiver drift in ' + key);
   }
   assert.deepEqual([run.settingsSave, run.originClosed, run.network.map(row => row.blocked), run.graphics],
@@ -291,9 +300,12 @@ export async function verifyLedgerJobArtifacts(read,{retainedRoleReceiptSha256}=
     const lantern = support.lantern.map((n, i) => n + plot.origin[i]);
     const observation = { at, wood: BLOCK.WOOD, lantern, lamp: 165 };
     const strictMountainBank = id==='r2:bank:mountain:small:01' && version==='47baba4d5d7cbd5440a260c81f69508ec6122adddc29225c7e5c065f1d747483' && run.runnerSha256==='74605041d11d361848f448cbda7b927f35442ebb1fbbc8c93987f334b4049802' && run.manifestSha256==='dddd68e74055b1f9b3dc0550771bf041acfca14b4567d7fc5f7f44927864db1d';
-    assert.deepEqual(run.lanternChecks, Array(strictMountainBank?7:3).fill(observation));
+    const strictSnowBank=id==='r2:bank:snow:small:01'&&version==='092f4fd511d7a23676b586913da95ae77b18b0f5ae1554225f96bc91126b561f'&&[["7936571219e38ea92cf0b779b7ac3789cf0670a314d46e817785d8411c228a75","86e45f5f9137f6aa647acbe825b05a5ca9a44136070cd7db63edca46166662f5","280f3aeabb0eb7561f2ef26cc3c13c04e5d4f9e78691da786cc1ae5d51cd132f"],["e00d4259e00b2b092fc2bfab2f37aec646efa738c38a16955f74d86152fc301a","86f92a9bf13dd32a503669eba41e2e42ea681ebbc90077dd939b994a19b6be2e","d1ee06856fa739dead58fb919364e357e23692c82b5acfecb64eafdbb0935c54"]].some(x=>JSON.stringify(x)===JSON.stringify([run.runnerSha256,run.manifestSha256,run.pairSha256]));
+    assert.deepEqual(run.lanternChecks, Array(strictMountainBank||strictSnowBank?7:3).fill(observation));
     const path = 'src/civilization/bank-lantern-support.mjs';
-    assert.equal(JSON.parse(manifest).assets['./' + path], sha(await readFile(new URL('../../' + path, import.meta.url))));
+    const canonicalLantern=await readFile(new URL('../../'+path,import.meta.url)),manifestLantern=JSON.parse(manifest).assets['./'+path];
+    if(strictSnowBank&&run.manifestSha256==="86e45f5f9137f6aa647acbe825b05a5ca9a44136070cd7db63edca46166662f5"&&run.pairSha256==="280f3aeabb0eb7561f2ef26cc3c13c04e5d4f9e78691da786cc1ae5d51cd132f"){const installed=Buffer.from(await read('receiver-installed:'+path));assert.equal(sha(installed),manifestLantern);assert.equal(installed.toString().replaceAll('\r\n','\n'),canonicalLantern.toString().replaceAll('\r\n','\n'));}
+    else assert.equal(manifestLantern,sha(canonicalLantern));
   }
   checkOwners(run, paved, plot, work.fixtures, placedPin, pavedPin);
   checkService(run, work, workday, ledger);
