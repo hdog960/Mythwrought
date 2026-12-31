@@ -161,6 +161,7 @@ export function ordinaryPassiveTempleHealthCandidate({world,scope,plots,qualific
 // This only nominates the existing genuine health host; it never grants placement,
 // creates a citizen, changes health, enables fixtures, or admits a source.
 const passiveB10HealthSources=Object.freeze([
+ {"id":"r4:magical-research-institute:enchanted-forest:medium:01","contract":"5aa003a596d88009e66c6ec37400cde05320fd5e78fc2c39ab3e1a4b70905f2b","version":"5669d5159c925e13433d5c365b89d876b46a0f8d1a6f2a00340d83c37537ed0c","biome":"enchanted-forest","sites":[["civ:surface-v1:41928:341:-592",[262382,6,-454295],"1bd54aa736d249f1ecd2d0e17b71d3ddba327578e5d7f4f42a6872d0362ce21c","8fc0e8981a0a44e1948eb80d2ca7d86a1dd3ca6b9c8b07212b1d9ee424fb77df"],["civ:surface-v1:167826651:30:90",[23246,8,69358],"47a81d5a2ea893ae27f17842aaaf0174caed6e221f91afd666500a21490b50b4","5456151fc1ecb5671a39933aa544aa135da78abb33812b4c3de2ede7fe54d28c"]]},
  {id:'r4:arcane-academy:snow:small:01',version:'26d764f2901172bf07087427c0436f15e2017e8e783c48b3bc1c3661cc1de1fb',contract:'e9515ffa1b869dd247682c06b1a0e74e3d86b83315b9b4143d5a32c77b330bf7',biome:'snow',sites:[
   ['civ:surface-v1:1417612859:52:43',[40146,7,33401],'8e94b7e88a5085d97a6a5ed10e8b5e114fa83ba38bb5690f4143b10726cb8230','fcc5d9e45326caff7ac2dec7a2a722784f73efac8801c3726925dd1f3e4e3a90'],
   ['civ:surface-v1:27051:-13:6',[-9525,10,4966],'50bc3e06dd7b69518edcf5969eee65aa545a5143bb1b1d0f57fedc611729ac8b','839ade4796257090a8a56bba6f9f6a0c1983e4e4adb05dbe8c355b87399775df']]},
@@ -251,4 +252,5 @@ export async function openOrdinarySingleShopHealth({indexedDB,binding,session,is
   attached=true;return Object.freeze({health,close(){health.retire();tx.close();}});
  }finally{if(!attached){health?.retire();tx.close();}}
 }
+
 

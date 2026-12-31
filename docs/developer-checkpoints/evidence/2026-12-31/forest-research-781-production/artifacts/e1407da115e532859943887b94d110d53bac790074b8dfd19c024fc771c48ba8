@@ -1,0 +1,692 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "0fae727e7e3cf006d2ecd073fffae8dfc963b22c",
+  "revision": 1817,
+  "id": "r4:magical-research-institute:enchanted-forest:medium:01",
+  "version": "5669d5159c925e13433d5c365b89d876b46a0f8d1a6f2a00340d83c37537ed0c",
+  "contract": "5aa003a596d88009e66c6ec37400cde05320fd5e78fc2c39ab3e1a4b70905f2b",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "d5db40dbaee5e73911a13b1e6c5350519bdd20b6cc33278a62cb8bc3052352b5",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:enchanted-forest:medium:01",
+    "sourceVersion": "5669d5159c925e13433d5c365b89d876b46a0f8d1a6f2a00340d83c37537ed0c",
+    "contract": "5aa003a596d88009e66c6ec37400cde05320fd5e78fc2c39ab3e1a4b70905f2b",
+    "classification": "village",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "bceeaf7bb55dcb50d162f097ddf6a8c12d2991f7c61322a6464f48534ad5d9e6"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "unpowered-crystal-lamp",
+        "at": [
+          12,
+          2,
+          8
+        ],
+        "dependency": "pack4:037",
+        "active": false
+      },
+      {
+        "kind": "lab-workbench",
+        "at": [
+          13,
+          2,
+          8
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "unpowered-crystal-lamp",
+        "at": [
+          12,
+          2,
+          8
+        ],
+        "dependency": "pack4:037",
+        "active": false
+      },
+      {
+        "kind": "lab-workbench",
+        "at": [
+          13,
+          2,
+          8
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          12,
+          22,
+          8
+        ],
+        "asset": "pack4:037",
+        "numericId": 167,
+        "supports": [
+          [
+            12,
+            21,
+            8
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          13,
+          22,
+          8
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            13,
+            21,
+            8
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "western-workroom",
+        "t": [
+          2,
+          2,
+          12
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 298,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 298,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "id": "sealed-east-cell",
+        "t": [
+          14,
+          2,
+          12
+        ],
+        "points": 15,
+        "fw": {
+          "ok": true,
+          "frames": 202,
+          "reached": 15,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 213,
+          "reached": 15,
+          "reason": null
+        }
+      },
+      {
+        "id": "northern-observation",
+        "t": [
+          9,
+          2,
+          19
+        ],
+        "points": 25,
+        "fw": {
+          "ok": true,
+          "frames": 356,
+          "reached": 25,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 354,
+          "reached": 25,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:11,2,1",
+        "t": [
+          11,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:11,2,11",
+        "t": [
+          11,
+          2,
+          11
+        ],
+        "points": 13,
+        "fw": {
+          "ok": true,
+          "frames": 181,
+          "reached": 13,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 182,
+          "reached": 13,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:12,2,15",
+        "t": [
+          12,
+          2,
+          15
+        ],
+        "points": 18,
+        "fw": {
+          "ok": true,
+          "frames": 252,
+          "reached": 18,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 257,
+          "reached": 18,
+          "reason": null
+        }
+      },
+      {
+        "id": "unpowered-crystal-lamp",
+        "t": [
+          12,
+          2,
+          9
+        ],
+        "points": 14,
+        "fw": {
+          "ok": true,
+          "frames": 190,
+          "reached": 14,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 201,
+          "reached": 14,
+          "reason": null
+        }
+      },
+      {
+        "id": "lab-workbench",
+        "t": [
+          14,
+          2,
+          8
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 146,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 157,
+          "reached": 11,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "58bf48473e34a45f138f8bc9c79c4a39c1cc2e8b429258496f037353096e907b",
+      "cold": "70b68ad50bdf1077c0924c953ce4faf8e69e4350954a33fd35642a532f95a89e",
+      "graph": "007b4dd6ea8ef733132346078d3463ebf82391014fdae5ca3c353499d1083452",
+      "route": "db73150af24543a2127f62744e8482d56e880e72a85b39ce73b33f86d9c00b19"
+    },
+    "sourceBankSha256": "508394e9dc29541e1e58e3fba1ead1154974f869fea45c342d4aae52cd6a1b67",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "29e54079ce1558722bdb513f521a45cc86b4d08b294c6acf6657c4053176eb89",
+    "newColdSha256": "209c73cf73f332d5443feb0b8a98da2f11ede725a168424587cbeabf2dc802a6",
+    "warm": [
+      {
+        "id": "western-workroom",
+        "t": [
+          2,
+          2,
+          12
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 298,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 298,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "id": "sealed-east-cell",
+        "t": [
+          14,
+          2,
+          12
+        ],
+        "points": 15,
+        "fw": {
+          "ok": true,
+          "frames": 202,
+          "reached": 15,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 213,
+          "reached": 15,
+          "reason": null
+        }
+      },
+      {
+        "id": "northern-observation",
+        "t": [
+          9,
+          2,
+          19
+        ],
+        "points": 25,
+        "fw": {
+          "ok": true,
+          "frames": 356,
+          "reached": 25,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 354,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:11,2,1",
+        "t": [
+          11,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:11,2,11",
+        "t": [
+          11,
+          2,
+          11
+        ],
+        "points": 13,
+        "fw": {
+          "ok": true,
+          "frames": 181,
+          "reached": 13,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 182,
+          "reached": 13,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:12,2,15",
+        "t": [
+          12,
+          2,
+          15
+        ],
+        "points": 18,
+        "fw": {
+          "ok": true,
+          "frames": 252,
+          "reached": 18,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 257,
+          "reached": 18,
+          "reason": null
+        }
+      },
+      {
+        "id": "unpowered-crystal-lamp",
+        "t": [
+          12,
+          2,
+          9
+        ],
+        "points": 14,
+        "fw": {
+          "ok": true,
+          "frames": 190,
+          "reached": 14,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 201,
+          "reached": 14,
+          "reason": null
+        }
+      },
+      {
+        "id": "lab-workbench",
+        "t": [
+          14,
+          2,
+          8
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 146,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 157,
+          "reached": 11,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "western-workroom",
+        "t": [
+          2,
+          2,
+          12
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 298,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 298,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "id": "sealed-east-cell",
+        "t": [
+          14,
+          2,
+          12
+        ],
+        "points": 15,
+        "fw": {
+          "ok": true,
+          "frames": 202,
+          "reached": 15,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 213,
+          "reached": 15,
+          "reason": null
+        }
+      },
+      {
+        "id": "northern-observation",
+        "t": [
+          9,
+          2,
+          19
+        ],
+        "points": 25,
+        "fw": {
+          "ok": true,
+          "frames": 356,
+          "reached": 25,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 354,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:11,2,1",
+        "t": [
+          11,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:11,2,11",
+        "t": [
+          11,
+          2,
+          11
+        ],
+        "points": 13,
+        "fw": {
+          "ok": true,
+          "frames": 181,
+          "reached": 13,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 182,
+          "reached": 13,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:12,2,15",
+        "t": [
+          12,
+          2,
+          15
+        ],
+        "points": 18,
+        "fw": {
+          "ok": true,
+          "frames": 252,
+          "reached": 18,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 257,
+          "reached": 18,
+          "reason": null
+        }
+      },
+      {
+        "id": "unpowered-crystal-lamp",
+        "t": [
+          12,
+          2,
+          9
+        ],
+        "points": 14,
+        "fw": {
+          "ok": true,
+          "frames": 190,
+          "reached": 14,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 201,
+          "reached": 14,
+          "reason": null
+        }
+      },
+      {
+        "id": "lab-workbench",
+        "t": [
+          14,
+          2,
+          8
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 146,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 157,
+          "reached": 11,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 3520,
+    "actualSeconds": {
+      "warm": 3.1511749,
+      "cold": 2.7886933,
+      "total": 5.9398682
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}

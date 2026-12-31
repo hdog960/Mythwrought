@@ -1,0 +1,1540 @@
+{
+  "schema": "mythwrought.catalog-second-site-dispatch.v1",
+  "purpose": "catalog-second-site",
+  "family": "reviewed-retained-worker-free-institution-v1",
+  "expected": {
+    "head": "97cf198813c8d3d638d65c58161777b8bd3e7536",
+    "id": "r4:magical-research-institute:enchanted-forest:medium:01",
+    "version": "5669d5159c925e13433d5c365b89d876b46a0f8d1a6f2a00340d83c37537ed0c",
+    "contractSha256": "5aa003a596d88009e66c6ec37400cde05320fd5e78fc2c39ab3e1a4b70905f2b",
+    "site": "civ:surface-v1:41928:341:-592",
+    "seed": 41928,
+    "origin": [
+      262382,
+      6,
+      -454295
+    ],
+    "turns": 0,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/receipt.json",
+    "reportPath": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/report.json",
+    "pairPath": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/pair.json",
+    "receiptSha256": "1bc97a3f18070989d2b38e1dd457633cecf23629f0773c89bff6a013b267dd29",
+    "reportSha256": "6c4f808b4032636663dce33e9cb9c46aec98489f708c9909612719daf61bd286",
+    "pairSha256": "3f5eb14cf4827016a9902f6bafd5fe4e7cc0abec6cf25c7fd55eda05abb7d8af",
+    "revision": 1830,
+    "queueSha256": "bc2484487ab78000f7418576f4556e99098157958ebbe3bc02707b8642f4adfd",
+    "claimsSha256": "092a106c415fb38bbfbe43131a74405b8ee6037e54f52739395fb67793f2a030",
+    "ownerSha256": "6983518f9b16e7d90210b548c1a826b506ef8103b459e9154c7e608d31267764"
+  },
+  "files": {
+    "queue": "C:/Users/Hunter/Documents/Codex/Mythwrought-Catalog-Queue.json",
+    "claims": "D:/Mythwrought-Local-Workforce-DOT/mythwrought-claims-rev1830.json",
+    "owners": "D:/Mythwrought-Local-Workforce-DOT/owner-pairs-rev1830.json"
+  },
+  "contract": {
+    "canonicalId": "r4:magical-research-institute:enchanted-forest:medium:01",
+    "sourceVersion": "5669d5159c925e13433d5c365b89d876b46a0f8d1a6f2a00340d83c37537ed0c",
+    "dimensions": [
+      24,
+      12,
+      23
+    ],
+    "foundations": [
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        14,
+        1
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        16,
+        1
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        15,
+        3
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        13,
+        4
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        15,
+        4
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        13,
+        5
+      ],
+      [
+        14,
+        5
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        16,
+        5
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        12,
+        6
+      ],
+      [
+        13,
+        6
+      ],
+      [
+        14,
+        6
+      ],
+      [
+        15,
+        6
+      ],
+      [
+        16,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        12,
+        7
+      ],
+      [
+        13,
+        7
+      ],
+      [
+        14,
+        7
+      ],
+      [
+        15,
+        7
+      ],
+      [
+        16,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        14,
+        8
+      ],
+      [
+        15,
+        8
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        17,
+        8
+      ],
+      [
+        18,
+        8
+      ],
+      [
+        19,
+        8
+      ],
+      [
+        20,
+        8
+      ],
+      [
+        21,
+        8
+      ],
+      [
+        22,
+        8
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        13,
+        9
+      ],
+      [
+        14,
+        9
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        16,
+        9
+      ],
+      [
+        17,
+        9
+      ],
+      [
+        18,
+        9
+      ],
+      [
+        19,
+        9
+      ],
+      [
+        20,
+        9
+      ],
+      [
+        21,
+        9
+      ],
+      [
+        22,
+        9
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        13,
+        10
+      ],
+      [
+        14,
+        10
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        10
+      ],
+      [
+        17,
+        10
+      ],
+      [
+        18,
+        10
+      ],
+      [
+        19,
+        10
+      ],
+      [
+        20,
+        10
+      ],
+      [
+        21,
+        10
+      ],
+      [
+        22,
+        10
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        2,
+        11
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        7,
+        11
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        12,
+        11
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        14,
+        11
+      ],
+      [
+        15,
+        11
+      ],
+      [
+        16,
+        11
+      ],
+      [
+        17,
+        11
+      ],
+      [
+        18,
+        11
+      ],
+      [
+        19,
+        11
+      ],
+      [
+        20,
+        11
+      ],
+      [
+        21,
+        11
+      ],
+      [
+        22,
+        11
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        15,
+        12
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        17,
+        12
+      ],
+      [
+        18,
+        12
+      ],
+      [
+        19,
+        12
+      ],
+      [
+        20,
+        12
+      ],
+      [
+        21,
+        12
+      ],
+      [
+        22,
+        12
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        2,
+        13
+      ],
+      [
+        3,
+        13
+      ],
+      [
+        4,
+        13
+      ],
+      [
+        5,
+        13
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        8,
+        13
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        14,
+        13
+      ],
+      [
+        15,
+        13
+      ],
+      [
+        16,
+        13
+      ],
+      [
+        17,
+        13
+      ],
+      [
+        18,
+        13
+      ],
+      [
+        19,
+        13
+      ],
+      [
+        20,
+        13
+      ],
+      [
+        21,
+        13
+      ],
+      [
+        22,
+        13
+      ],
+      [
+        1,
+        14
+      ],
+      [
+        2,
+        14
+      ],
+      [
+        3,
+        14
+      ],
+      [
+        4,
+        14
+      ],
+      [
+        5,
+        14
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        15,
+        14
+      ],
+      [
+        16,
+        14
+      ],
+      [
+        17,
+        14
+      ],
+      [
+        18,
+        14
+      ],
+      [
+        19,
+        14
+      ],
+      [
+        20,
+        14
+      ],
+      [
+        21,
+        14
+      ],
+      [
+        22,
+        14
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        2,
+        15
+      ],
+      [
+        3,
+        15
+      ],
+      [
+        4,
+        15
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        6,
+        15
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        8,
+        15
+      ],
+      [
+        9,
+        15
+      ],
+      [
+        10,
+        15
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        16,
+        15
+      ],
+      [
+        17,
+        15
+      ],
+      [
+        18,
+        15
+      ],
+      [
+        19,
+        15
+      ],
+      [
+        20,
+        15
+      ],
+      [
+        21,
+        15
+      ],
+      [
+        22,
+        15
+      ],
+      [
+        7,
+        16
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        11,
+        16
+      ],
+      [
+        12,
+        16
+      ],
+      [
+        13,
+        16
+      ],
+      [
+        14,
+        16
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        7,
+        17
+      ],
+      [
+        8,
+        17
+      ],
+      [
+        9,
+        17
+      ],
+      [
+        10,
+        17
+      ],
+      [
+        11,
+        17
+      ],
+      [
+        12,
+        17
+      ],
+      [
+        13,
+        17
+      ],
+      [
+        14,
+        17
+      ],
+      [
+        15,
+        17
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        7,
+        18
+      ],
+      [
+        8,
+        18
+      ],
+      [
+        9,
+        18
+      ],
+      [
+        10,
+        18
+      ],
+      [
+        11,
+        18
+      ],
+      [
+        12,
+        18
+      ],
+      [
+        13,
+        18
+      ],
+      [
+        14,
+        18
+      ],
+      [
+        15,
+        18
+      ],
+      [
+        16,
+        18
+      ],
+      [
+        7,
+        19
+      ],
+      [
+        8,
+        19
+      ],
+      [
+        9,
+        19
+      ],
+      [
+        10,
+        19
+      ],
+      [
+        11,
+        19
+      ],
+      [
+        12,
+        19
+      ],
+      [
+        13,
+        19
+      ],
+      [
+        14,
+        19
+      ],
+      [
+        15,
+        19
+      ],
+      [
+        16,
+        19
+      ],
+      [
+        7,
+        20
+      ],
+      [
+        8,
+        20
+      ],
+      [
+        9,
+        20
+      ],
+      [
+        10,
+        20
+      ],
+      [
+        11,
+        20
+      ],
+      [
+        12,
+        20
+      ],
+      [
+        13,
+        20
+      ],
+      [
+        14,
+        20
+      ],
+      [
+        15,
+        20
+      ],
+      [
+        16,
+        20
+      ],
+      [
+        7,
+        21
+      ],
+      [
+        8,
+        21
+      ],
+      [
+        9,
+        21
+      ],
+      [
+        10,
+        21
+      ],
+      [
+        11,
+        21
+      ],
+      [
+        12,
+        21
+      ],
+      [
+        13,
+        21
+      ],
+      [
+        14,
+        21
+      ],
+      [
+        15,
+        21
+      ],
+      [
+        16,
+        21
+      ]
+    ],
+    "entrances": [
+      {
+        "at": [
+          11,
+          2,
+          1
+        ],
+        "facing": "north",
+        "road": true
+      }
+    ],
+    "orientations": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "surfaceKinds": [
+      "enchanted-forest"
+    ],
+    "setbacks": 1,
+    "maxFoundationDepth": 4,
+    "maxFoundationCells": 1224,
+    "maxSurfaceRise": 4
+  },
+  "canonicalRoot": "D:/MW-CIV-Root-q1447-Canonical",
+  "target": {
+    "id": "r4:magical-research-institute:enchanted-forest:medium:01",
+    "version": "5669d5159c925e13433d5c365b89d876b46a0f8d1a6f2a00340d83c37537ed0c",
+    "site": "civ:surface-v1:167826651:30:90",
+    "seed": 167826651,
+    "region": [
+      30,
+      90
+    ],
+    "pairSha256": "d73e3aecce7dbfa6adeb08846cf8d77ba4b6baa729ddc5d16c2b4a2bfd742101"
+  },
+  "artifacts": {
+    "actual-bank.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/actual-bank.json",
+      "sha256": "c21ebebe7e413b5b8bbd99c48c5dc9dc4ec901322c56a86b3170ef7ec291fd02"
+    },
+    "actual-native.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/actual-native.json",
+      "sha256": "8c035a5c2955607c4297f36510d453b0a25c9ea79fbdf1cef753c90cb6b00286"
+    },
+    "actual-role.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/actual-role.json",
+      "sha256": "fb81784c2e94efb45ac2db1d86f4108be90942c8fbdc50fbc3bc9e1d1b0cad59"
+    },
+    "camera.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/camera.json",
+      "sha256": "de1510c983ec14d6eef88361a8804f654b63d1f65c027fa3e8ca67b773d155d5"
+    },
+    "contract.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/contract.json",
+      "sha256": "5aa003a596d88009e66c6ec37400cde05320fd5e78fc2c39ab3e1a4b70905f2b"
+    },
+    "custody.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/custody.json",
+      "sha256": "0cdf0399d0deef0a11b90aa48b8979af533846d5ab396b0ad319994365de7980"
+    },
+    "fixture.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/fixture.json",
+      "sha256": "1de201413bd746a7697afd3bd83161ce0077cf30c3f217703b941de9c552ae30"
+    },
+    "health-cold-boot.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-cold-boot.json",
+      "sha256": "3cf19fa2dae7f24eb9e4d0af61c054514a0cefbb3e31aea07af30ad1739f90d1"
+    },
+    "health-cold-room-setup.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-cold-room-setup.json",
+      "sha256": "6a7d5cb9b369a1a7e3a895e434c5e7ab4c24ea9b028a5230f61afaa71cba468a"
+    },
+    "health-cold-room.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-cold-room.json",
+      "sha256": "766adc3499ed62e79a555d6014e642a469347c62c308e5f79ad2ce9dc7018700"
+    },
+    "health-registry-controls.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-registry-controls.json",
+      "sha256": "9a174a0d9e6af5c23b8bde275d67382016ab37fd5eba60df526391b46e67038f"
+    },
+    "health-registry-rebind.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-registry-rebind.json",
+      "sha256": "23262bd935068e4e7b9e75e4c4fde084257e19827b094323e52c890f26c4b041"
+    },
+    "health-registry-runtime.mjs": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-registry-runtime.mjs",
+      "sha256": "bd3be9d1ae98a90cc9ed09cc5f3ab8d2c2805f249e050129ce0f5f2453e74ea6"
+    },
+    "health-return.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-return.json",
+      "sha256": "18a9f28f62a1d33efc7f351b1e92e1eac95ca35af55076c20fd6b481655c103e"
+    },
+    "health-room-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-room-0.json",
+      "sha256": "dc0a8e422fdbdbdc5f1f44f254c08698b747198c86434eaa244a53870aea21e4"
+    },
+    "health-room-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-room-1.json",
+      "sha256": "c7646c787081d360cab5606c53ffd9fbca8a25e21c8228dbcdd33bdf136c4cb3"
+    },
+    "health-room-2.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-room-2.json",
+      "sha256": "c5d1b1eca3efecd8e95b2b938dcfcce9b4672622372b05e1ab125582618d606d"
+    },
+    "health-route-start.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-route-start.json",
+      "sha256": "d1b86df495a0a7669a156f964a5f0cae4e651ad53d75918f9e881d2061e12ea2"
+    },
+    "health-saved.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-saved.json",
+      "sha256": "c7a581f7ff7475afd87a6cc7a31060a3c9da4008510de0125f3d6ff734e9c5ec"
+    },
+    "health-view-after-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-view-after-0.json",
+      "sha256": "087ca946789d77093b20d666f3e2709d74a1f6eca02e89c64355104ae1461bea"
+    },
+    "health-view-after-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-view-after-1.json",
+      "sha256": "459d49bf3d2712d13953b6793b6382804add0fb2ebc0e50e41bbdb31d8aa2ad8"
+    },
+    "health-view-before-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-view-before-0.json",
+      "sha256": "213649edfd24e890c48eb05247e911bf1d9c84f0f0c7d72ab377cc55129d08ac"
+    },
+    "health-view-before-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-view-before-1.json",
+      "sha256": "9497986be5c7b4ddbde8d0b3c9e6d1d72b8ce49ef82c706af1591719578ef264"
+    },
+    "health-view-ready-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-view-ready-0.json",
+      "sha256": "154865dd7b94a814feb9f86bda6a309a0842cb30e56878fa7ed16ac115157a6a"
+    },
+    "health-view-ready-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-view-ready-1.json",
+      "sha256": "70106faed15e734efcb166851c0b768a9b63882656a094151ba92b8f5042fd39"
+    },
+    "health-warm-boot.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/health-warm-boot.json",
+      "sha256": "afeae3e315f5b8855d02444ea00812606f8254a216e2cddabf4a7f6ef13b8fe4"
+    },
+    "input.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/input.json",
+      "sha256": "e16c211d719ef3bcc378a0c67e306fa1911c7e1360bef84a4a6bfe72cf6dfedf"
+    },
+    "inside.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/inside.png",
+      "sha256": "d16b2b2c77209294b4efaa63635903c5a1558f3507e54df158c370c684240597"
+    },
+    "manifest.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/manifest.json",
+      "sha256": "04163a32b7151b47f197500cd45b1bf63efb8b71ab6e7026186103ac6d47c789"
+    },
+    "native.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/native.json",
+      "sha256": "815847855281ffc66bb088d1e130777a2db8ae13f669e8886a1498b7582138cd"
+    },
+    "optimized-route.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/optimized-route.json",
+      "sha256": "f7522002790751102e368ee330aa634a343d19c6f10d43d17d8ca395694e8f09"
+    },
+    "pair.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/pair.json",
+      "sha256": "3f5eb14cf4827016a9902f6bafd5fe4e7cc0abec6cf25c7fd55eda05abb7d8af"
+    },
+    "receipt.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/receipt.json",
+      "sha256": "1bc97a3f18070989d2b38e1dd457633cecf23629f0773c89bff6a013b267dd29"
+    },
+    "report.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/report.json",
+      "sha256": "6c4f808b4032636663dce33e9cb9c46aec98489f708c9909612719daf61bd286"
+    },
+    "reservation.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/reservation.json",
+      "sha256": "77dac670645c837693452c6aa8622a4918feb07311e9a274370ea60696513848"
+    },
+    "returned.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/returned.png",
+      "sha256": "341db039f2b0b992173d44539a7053bbe7abb016343bfc6097215eb4a481aad1"
+    },
+    "role-proof.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/role-proof.json",
+      "sha256": "e1407da115e532859943887b94d110d53bac790074b8dfd19c024fc771c48ba8"
+    },
+    "roof.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/roof.json",
+      "sha256": "abe72fc34f4aff256cf530a6cd2fab960c0f7ae53977b65034c3903e00a80943"
+    },
+    "room-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/room-0.png",
+      "sha256": "cdc58cfb6ea6cf8747809a659f9b1fc550ac525a32ff21b8f338caaaa61e115c"
+    },
+    "room-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/room-1.png",
+      "sha256": "4af803b99e1d9c1a6ce82095cb4c53176d63a9a76bf4c4dbaf1b5eb421b9a4d0"
+    },
+    "room-2.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/room-2.png",
+      "sha256": "d16b2b2c77209294b4efaa63635903c5a1558f3507e54df158c370c684240597"
+    },
+    "room-cold.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/room-cold.png",
+      "sha256": "bc0ec7e4aaa796338f241fc258b248d75cff9a202790dbc7b1e0ec2e12b0fc5a"
+    },
+    "room-fixture-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/room-fixture-0.png",
+      "sha256": "433b279233252bfae70ce0feacd28575e5cb7f2411dc08c9fd427bd0a8871423"
+    },
+    "room-fixture-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/room-fixture-1.png",
+      "sha256": "a7a08903548be72a30d546f1772edc03c90a1a0540c7c3bb94a946e0f0367fc8"
+    },
+    "root-direct-visual-review.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/root-direct-visual-review.json",
+      "sha256": "7e269f2b8f304ec4597d1bbd44485404da9d97a805c473e2d994510f6e3da995"
+    },
+    "settings-save.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/settings-save.png",
+      "sha256": "0db1fa7fd24b1721721b2e3c7cbb33eee9329a08da0d208e23c40300cf81a540"
+    },
+    "source.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/source.json",
+      "sha256": "5669d5159c925e13433d5c365b89d876b46a0f8d1a6f2a00340d83c37537ed0c"
+    },
+    "whole-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/whole-0.png",
+      "sha256": "f031095d62dad2cf2b42a5b2d2afddad4f47d97ba1ee6f42b83ac8213ede6df1"
+    },
+    "whole-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/forest-research-A-live-retained/whole-1.png",
+      "sha256": "6fe3dc6dec1ed1eed817e3bad427e6a29590cdfc23169429aad3782c00b3ac0c"
+    }
+  },
+  "requiredColumns": [
+    [
+      262393,
+      5,
+      -454300
+    ],
+    [
+      262393,
+      5,
+      -454301
+    ],
+    [
+      262393,
+      4,
+      -454302
+    ]
+  ],
+  "launch": {
+    "kind": "installed",
+    "configPath": "D:/MW-CIV-Stonequill-Pixel-Private-q1827/site-B-167826651/config-q1829.json",
+    "configSha256": "7d07d27f5262c6535c1580bedbe20a6071b68e29286b7585e0db0b57275ad3f9",
+    "configFileSha256": "8843931710451d57b42ee32222db9ddaf1db69c634421f53cd976c6200bcb1ab",
+    "targetBindingPath": "D:/MW-CIV-Stonequill-Pixel-Private-q1827/forest-research-B-target-binding-q1830.json",
+    "targetBindingSha256": "224b19fa19a33aa2de61a1c681d6c53f238474fa664162ca93ed537afa7f672b",
+    "args": [
+      "D:/MW-CIV-Stonequill-Pixel-Private-q1827/site-B-167826651/input-q1829.json",
+      "ed18668c0bd219c7592b0d0b9c7112df71f3a140085d788188d21d3831162b73",
+      "04163a32b7151b47f197500cd45b1bf63efb8b71ab6e7026186103ac6d47c789",
+      "D:/MW-CIV-Stonequill-Pixel-Private-q1827/ROOT-forest-research-A-retained-q1830.json",
+      "834a9711fe760e0272aa21564f69b9b2568b91060fdc274117f5eddf965ecd84",
+      "D:/MW-CIV-Stonequill-Pixel-Private-q1827/site-B-167826651/health-q1829.json",
+      "41cec07bbd5310773568be610eeab39218263763c92aac130f1358db0936dd42",
+      "D:/MW-CIV-Stonequill-Pixel-Private-q1827/B-installed-q1830",
+      "D:/MW-CIV-Stonequill-Pixel-Private-q1827/forest-research-B-target-binding-q1830.json",
+      "D:/MW-CIV-Stonequill-Pixel-Private-q1827/site-B-167826651/native-health-q1829.json"
+    ]
+  }
+}

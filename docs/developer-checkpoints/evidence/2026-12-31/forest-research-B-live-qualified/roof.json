@@ -1,0 +1,171 @@
+{
+  "authority": false,
+  "sourceHash": "5669d5159c925e13433d5c365b89d876b46a0f8d1a6f2a00340d83c37537ed0c",
+  "source": "r4:magical-research-institute:enchanted-forest:medium:01",
+  "site": "civ:surface-v1:167826651:30:90",
+  "reportHash": "d10e59c808fc4e25b9368c5ddca571875f32a8113d99e33ad586257718a42c12",
+  "roof": 342,
+  "rootedRoof": 342,
+  "components": [
+    {
+      "count": 342,
+      "rooted": true,
+      "contacts": 132
+    }
+  ],
+  "actualDraw": [
+    {
+      "view": "prospective-corner-23270,8,69386/0.41",
+      "owners": [
+        "1452,4335",
+        "1453,4334",
+        "1453,4335",
+        "1453,4336",
+        "1454,4335"
+      ],
+      "allDrawn": true,
+      "dense": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 334,
+        "hit": 334,
+        "blocked": 0,
+        "miss": 0,
+        "behind": 0,
+        "foreign": [],
+        "ready": true
+      },
+      "frame": 142
+    },
+    {
+      "view": "prospective-corner-23274,8,69357/0.41",
+      "owners": [
+        "1452,4335",
+        "1453,4334",
+        "1453,4335",
+        "1453,4336",
+        "1454,4335"
+      ],
+      "allDrawn": true,
+      "dense": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 347,
+        "hit": 347,
+        "blocked": 0,
+        "miss": 0,
+        "behind": 0,
+        "foreign": [],
+        "ready": true
+      },
+      "frame": 183
+    }
+  ],
+  "doors": [
+    {
+      "at": [
+        23257,
+        10,
+        69359
+      ],
+      "id": 67,
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      }
+    },
+    {
+      "at": [
+        23257,
+        11,
+        69359
+      ],
+      "id": 67,
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      }
+    },
+    {
+      "at": [
+        23257,
+        10,
+        69369
+      ],
+      "id": 67,
+      "state": {
+        "id": 67,
+        "rotation": 1,
+        "variant": "standard",
+        "open": true
+      }
+    },
+    {
+      "at": [
+        23257,
+        11,
+        69369
+      ],
+      "id": 67,
+      "state": {
+        "id": 67,
+        "rotation": 1,
+        "variant": "standard",
+        "open": true
+      }
+    },
+    {
+      "at": [
+        23258,
+        10,
+        69373
+      ],
+      "id": 67,
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      }
+    },
+    {
+      "at": [
+        23258,
+        11,
+        69373
+      ],
+      "id": 67,
+      "state": {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      }
+    }
+  ],
+  "occupancyWarm": {
+    "count": 1367,
+    "roof": 342,
+    "failures": [],
+    "ok": true
+  },
+  "occupancyCold": {
+    "count": 1367,
+    "roof": 342,
+    "failures": [],
+    "ok": true
+  },
+  "inspection": "exact source structural connectivity plus physical warm/cold readback; direct image review separate"
+}
