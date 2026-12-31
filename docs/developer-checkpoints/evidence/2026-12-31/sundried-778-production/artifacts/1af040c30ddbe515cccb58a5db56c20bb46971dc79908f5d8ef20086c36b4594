@@ -1,0 +1,3991 @@
+{
+  "authority": false,
+  "head": "95294c2b5dcd4ba33d9d1edd3dc1aa12fd85990a",
+  "revision": 1793,
+  "pins": [
+    "200cca86cc75b5f1ddaa67a5ced421c834b8607f3bf2db78b9a9bc5b16b00112",
+    "84e8a96406bce2d93a3eb0eba4776c9116233a04dbb1619286060fc43227cf4c",
+    "d185864e538642496c0779c104a285a01978b18882c0a7e3bec7d62bbe8ffcf6",
+    "722c58716e25dd9420eb48941f3346ae6c38af3433a9e481841629da5af49ac4",
+    "3d4f825c89b75f6839867a2161dfce265ba7ea0856cad023c01e94ffce24f712"
+  ],
+  "operationalPin": "38b6e17ca6905107e0d28df51a9cdd3aa17d31947e7255c8ae8bc62047ca2222",
+  "source": {
+    "id": "r2:potion-shop:desert:small:01",
+    "version": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
+    "contract": "4e02fc1c0067b42feb8ab671b34c60f35786c2b38e35d5152adbb58a60127d96"
+  },
+  "site": {
+    "id": "civ:surface-v1:218693:131:96",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      100939,
+      6,
+      74024
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 6,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "modulePins": [
+    {
+      "path": "src/civilization/placement-stage.mjs",
+      "sha256": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde"
+    },
+    {
+      "path": "src/civilization/placement-save-repair.mjs",
+      "sha256": "170bbca28b1c972a51333674f2b6ca2e3e9ef489ba3e80c09b6a76119380ee16"
+    },
+    {
+      "path": "src/builder-assets/manual14-expanded-store.mjs",
+      "sha256": "e1f0ff5f61ff7674f5c9e1eff9ff75c878b66a43a94dce996f4b3e06f4de3f0a"
+    },
+    {
+      "path": "src/civilization/manual14-expanded-world.mjs",
+      "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+    },
+    {
+      "path": "src/civilization/manual14-construction-world-storage.mjs",
+      "sha256": "6b18b270e4d347ab724881d400c36db750cd8760d9a2e971e00f74d89d0d71f1"
+    },
+    {
+      "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+      "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+    },
+    {
+      "path": "src/civilization/settlement-materializer.mjs",
+      "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+    },
+    {
+      "path": "tools/civilization/open-staged-shop-world.mjs",
+      "sha256": "ff3bc6ef7755206a9dbd1e1a89055501800480bf553f46623deef1a5f7ecd85a"
+    },
+    {
+      "path": "src/civilization/original-general-store.mjs",
+      "sha256": "6ed881db016d40eeeebe6bd3951a3b6618e4d8f88f18d5ee5cf2fb6d9753ea70"
+    },
+    {
+      "path": "src/civilization/fitted-bearing-runtime.mjs",
+      "sha256": "e6300668e4d1180517a0eb81157fbbae94241d6825ae3312b4abfec7184169ed"
+    },
+    {
+      "path": "src/civilization/trade-materializer.mjs",
+      "sha256": "18298df5ba5825d6d0fd61de3e9762542ee4fa805b9fb8ec6637763bb848f64c"
+    },
+    {
+      "path": "src/civilization/desert-village-workplaces.mjs",
+      "sha256": "95a9fc6b1ffccd249f9c5c788bc5698f60b94ef7af93ae13bb0cb85a4582d76b"
+    },
+    {
+      "path": "src/voxel.mjs",
+      "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+    },
+    {
+      "path": "src/physics.mjs",
+      "sha256": "bdfd703f1aadf19fba9d55c8d5d1082d8d453d09c0f5d8d7dc0f06bf2d1c27e0"
+    },
+    {
+      "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+      "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+    },
+    {
+      "path": "tools/civilization/prestige-foreground-clear-exterior.mjs",
+      "sha256": "506f8dfdd3b0a08e8e7b0af7d494270df32be32571e38a9b91ab1a678151bc68"
+    },
+    {
+      "path": "tools/civilization/prestige-owner-claims.mjs",
+      "sha256": "8f152ed1384f8091c753069327f5c65725df31a33eebd9cd1277c396e77e354f"
+    }
+  ],
+  "ready": {
+    "source": {
+      "id": "r2:potion-shop:desert:small:01",
+      "version": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
+      "contract": "4e02fc1c0067b42feb8ab671b34c60f35786c2b38e35d5152adbb58a60127d96"
+    },
+    "site": {
+      "id": "civ:surface-v1:218693:131:96",
+      "classification": "village",
+      "biome": "desert",
+      "center": [
+        100939,
+        6,
+        74024
+      ],
+      "radius": 16,
+      "minY": 3,
+      "maxY": 6,
+      "bearingSamples": 25,
+      "surfaceMaterials": [
+        257,
+        261
+      ],
+      "waterSamples": 0
+    },
+    "scope": {
+      "seed": 218693,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": "civ:surface-v1:218693:131:96"
+    },
+    "modulePins": [
+      {
+        "path": "src/civilization/placement-stage.mjs",
+        "sha256": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde"
+      },
+      {
+        "path": "src/civilization/placement-save-repair.mjs",
+        "sha256": "170bbca28b1c972a51333674f2b6ca2e3e9ef489ba3e80c09b6a76119380ee16"
+      },
+      {
+        "path": "src/builder-assets/manual14-expanded-store.mjs",
+        "sha256": "e1f0ff5f61ff7674f5c9e1eff9ff75c878b66a43a94dce996f4b3e06f4de3f0a"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/civilization/manual14-construction-world-storage.mjs",
+        "sha256": "6b18b270e4d347ab724881d400c36db750cd8760d9a2e971e00f74d89d0d71f1"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "tools/civilization/open-staged-shop-world.mjs",
+        "sha256": "ff3bc6ef7755206a9dbd1e1a89055501800480bf553f46623deef1a5f7ecd85a"
+      },
+      {
+        "path": "src/civilization/original-general-store.mjs",
+        "sha256": "6ed881db016d40eeeebe6bd3951a3b6618e4d8f88f18d5ee5cf2fb6d9753ea70"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "e6300668e4d1180517a0eb81157fbbae94241d6825ae3312b4abfec7184169ed"
+      },
+      {
+        "path": "src/civilization/trade-materializer.mjs",
+        "sha256": "18298df5ba5825d6d0fd61de3e9762542ee4fa805b9fb8ec6637763bb848f64c"
+      },
+      {
+        "path": "src/civilization/desert-village-workplaces.mjs",
+        "sha256": "95a9fc6b1ffccd249f9c5c788bc5698f60b94ef7af93ae13bb0cb85a4582d76b"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/physics.mjs",
+        "sha256": "bdfd703f1aadf19fba9d55c8d5d1082d8d453d09c0f5d8d7dc0f06bf2d1c27e0"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "tools/civilization/prestige-foreground-clear-exterior.mjs",
+        "sha256": "506f8dfdd3b0a08e8e7b0af7d494270df32be32571e38a9b91ab1a678151bc68"
+      },
+      {
+        "path": "tools/civilization/prestige-owner-claims.mjs",
+        "sha256": "8f152ed1384f8091c753069327f5c65725df31a33eebd9cd1277c396e77e354f"
+      }
+    ],
+    "candidate": {
+      "plan": {
+        "canonicalId": "r2:potion-shop:desert:small:01",
+        "sourceVersion": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
+        "origin": [
+          101037,
+          9,
+          74000
+        ],
+        "turns": 0,
+        "entrances": [
+          {
+            "at": [
+              101045,
+              11,
+              74000
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ]
+      },
+      "reconstructedOnlyExactBankPlotAndPinnedContract": true
+    },
+    "role": {
+      "contract": {
+        "key": "sundried",
+        "canonicalId": "r2:potion-shop:desert:small:01",
+        "category": "potion-shop",
+        "biome": "desert",
+        "size": "small",
+        "sourceVersion": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
+        "placementSha256": "4e02fc1c0067b42feb8ab671b34c60f35786c2b38e35d5152adbb58a60127d96",
+        "building": "Sundried Apothecary",
+        "extents": {
+          "x": 17,
+          "y": 11,
+          "z": 16
+        },
+        "contractDimensions": [
+          17,
+          11,
+          16
+        ],
+        "counterVariant": "festival-fascia",
+        "floor": {
+          "asset": "pack5:081",
+          "variant": "moonwoven-glaze-sandstone-backed"
+        },
+        "floorSymbol": "pack5:081",
+        "publicCell": [
+          5,
+          2,
+          5
+        ],
+        "route": [
+          [
+            12,
+            2,
+            13
+          ],
+          [
+            11,
+            2,
+            13
+          ],
+          [
+            10,
+            2,
+            13
+          ],
+          [
+            9,
+            2,
+            13
+          ],
+          [
+            8,
+            2,
+            13
+          ],
+          [
+            8,
+            2,
+            12
+          ],
+          [
+            8,
+            2,
+            11
+          ],
+          [
+            8,
+            2,
+            10
+          ],
+          [
+            7,
+            2,
+            10
+          ],
+          [
+            7,
+            2,
+            9
+          ],
+          [
+            7,
+            2,
+            8
+          ],
+          [
+            7,
+            2,
+            7
+          ],
+          [
+            7,
+            2,
+            6
+          ],
+          [
+            6,
+            2,
+            6
+          ],
+          [
+            6,
+            2,
+            5
+          ],
+          [
+            6,
+            2,
+            4
+          ],
+          [
+            6,
+            2,
+            3
+          ],
+          [
+            5,
+            2,
+            3
+          ]
+        ],
+        "customerCourse": [
+          [
+            8,
+            2,
+            0
+          ],
+          [
+            8,
+            2,
+            1
+          ],
+          [
+            7,
+            2,
+            1
+          ],
+          [
+            6,
+            2,
+            1
+          ],
+          [
+            6,
+            2,
+            2
+          ],
+          [
+            6,
+            2,
+            3
+          ],
+          [
+            6,
+            2,
+            4
+          ],
+          [
+            6,
+            2,
+            5
+          ],
+          [
+            5,
+            2,
+            5
+          ]
+        ],
+        "entrance": [
+          8,
+          2,
+          0
+        ],
+        "exactSundriedFittedRole": true,
+        "priorRoleCredit": false,
+        "priorPlacementCredit": false,
+        "itemId": "artifice:material:frontier-meadow-dawn-dew",
+        "stockPolicyRevision": "adventure:ad6:sundried-daily-v1",
+        "dailyTopUp": true,
+        "turns": 0,
+        "displayName": "Apothecary",
+        "occupation": "shopkeeper",
+        "appearance": "aw:seed-trader",
+        "registryGeneration": "civ-sundried-clerk-v1",
+        "publicShift": 0,
+        "fixtures": [
+          {
+            "at": [
+              5,
+              2,
+              4
+            ],
+            "asset": "pack5:086",
+            "variant": "festival-fascia",
+            "orientation": 0,
+            "authoredUse": "front-counter"
+          },
+          {
+            "at": [
+              14,
+              2,
+              6
+            ],
+            "asset": "pack5:089",
+            "variant": "iron-tripod-cauldron",
+            "orientation": 0,
+            "authoredUse": "unlit-cauldron"
+          },
+          {
+            "at": [
+              6,
+              2,
+              7
+            ],
+            "asset": "pack5:087",
+            "variant": "curio-arcade",
+            "orientation": 0,
+            "authoredUse": "sealed-vials"
+          },
+          {
+            "at": [
+              13,
+              2,
+              13
+            ],
+            "asset": "pack4:057",
+            "orientation": 0,
+            "numericId": 170
+          },
+          {
+            "at": [
+              12,
+              5,
+              4
+            ],
+            "asset": "pack4:035",
+            "orientation": 0,
+            "numericId": 165
+          },
+          {
+            "at": [
+              8,
+              2,
+              0
+            ],
+            "asset": "pack2:020",
+            "orientation": 0,
+            "numericId": 67,
+            "pack2": true,
+            "open": true
+          },
+          {
+            "at": [
+              8,
+              3,
+              0
+            ],
+            "asset": "pack2:020",
+            "orientation": 0,
+            "numericId": 67,
+            "pack2": true,
+            "open": true
+          }
+        ],
+        "intents": {
+          "travel": [
+            "walk-to-sales-counter",
+            "return-to-stockroom"
+          ],
+          "rest": [
+            "staff-sales-counter",
+            "restock-original-shelves"
+          ]
+        }
+      },
+      "route": [
+        [
+          101049.5,
+          11,
+          74013.5
+        ],
+        [
+          101048.5,
+          11,
+          74013.5
+        ],
+        [
+          101047.5,
+          11,
+          74013.5
+        ],
+        [
+          101046.5,
+          11,
+          74013.5
+        ],
+        [
+          101045.5,
+          11,
+          74013.5
+        ],
+        [
+          101045.5,
+          11,
+          74012.5
+        ],
+        [
+          101045.5,
+          11,
+          74011.5
+        ],
+        [
+          101045.5,
+          11,
+          74010.5
+        ],
+        [
+          101044.5,
+          11,
+          74010.5
+        ],
+        [
+          101044.5,
+          11,
+          74009.5
+        ],
+        [
+          101044.5,
+          11,
+          74008.5
+        ],
+        [
+          101044.5,
+          11,
+          74007.5
+        ],
+        [
+          101044.5,
+          11,
+          74006.5
+        ],
+        [
+          101043.5,
+          11,
+          74006.5
+        ],
+        [
+          101043.5,
+          11,
+          74005.5
+        ],
+        [
+          101043.5,
+          11,
+          74004.5
+        ],
+        [
+          101043.5,
+          11,
+          74003.5
+        ],
+        [
+          101042.5,
+          11,
+          74003.5
+        ]
+      ],
+      "publicCell": [
+        101042,
+        11,
+        74005
+      ],
+      "publicCourses": [
+        {
+          "course": [
+            {
+              "x": 101045,
+              "feet": 9,
+              "z": 73995
+            },
+            {
+              "x": 101045.1,
+              "feet": 9,
+              "z": 73995
+            },
+            {
+              "x": 101045.1,
+              "feet": 9,
+              "z": 73996
+            },
+            {
+              "x": 101045.1,
+              "feet": 9,
+              "z": 73997
+            },
+            {
+              "x": 101045.1,
+              "feet": 9,
+              "z": 73998
+            },
+            {
+              "x": 101045.1,
+              "feet": 10,
+              "z": 73999
+            },
+            {
+              "x": 101045.15,
+              "feet": 11,
+              "z": 74000
+            },
+            {
+              "x": 101045.15,
+              "feet": 11,
+              "z": 74001
+            },
+            {
+              "x": 101044,
+              "feet": 11,
+              "z": 74001
+            },
+            {
+              "x": 101043,
+              "feet": 11,
+              "z": 74001
+            },
+            {
+              "x": 101043,
+              "feet": 11,
+              "z": 74002
+            },
+            {
+              "x": 101043,
+              "feet": 11,
+              "z": 74003
+            },
+            {
+              "x": 101043,
+              "feet": 11,
+              "z": 74004
+            },
+            {
+              "x": 101043,
+              "feet": 11,
+              "z": 74005
+            },
+            {
+              "x": 101042,
+              "feet": 11,
+              "z": 74005
+            }
+          ],
+          "authoredCourse": [
+            {
+              "x": 101045.15,
+              "feet": 11,
+              "z": 74000
+            },
+            {
+              "x": 101045.15,
+              "feet": 11,
+              "z": 74001
+            },
+            {
+              "x": 101044,
+              "feet": 11,
+              "z": 74001
+            },
+            {
+              "x": 101043,
+              "feet": 11,
+              "z": 74001
+            },
+            {
+              "x": 101043,
+              "feet": 11,
+              "z": 74002
+            },
+            {
+              "x": 101043,
+              "feet": 11,
+              "z": 74003
+            },
+            {
+              "x": 101043,
+              "feet": 11,
+              "z": 74004
+            },
+            {
+              "x": 101043,
+              "feet": 11,
+              "z": 74005
+            },
+            {
+              "x": 101042,
+              "feet": 11,
+              "z": 74005
+            }
+          ],
+          "exactAuthoredCellCount": 9,
+          "stockEntranceOffset": 0.1,
+          "authoredDoorOffsetX": 0.15,
+          "interpolation": [
+            {
+              "segment": [
+                0,
+                1
+              ],
+              "samples": 17,
+              "clear": 17,
+              "supported": 17
+            },
+            {
+              "segment": [
+                1,
+                2
+              ],
+              "samples": 17,
+              "clear": 17,
+              "supported": 17
+            },
+            {
+              "segment": [
+                2,
+                3
+              ],
+              "samples": 17,
+              "clear": 17,
+              "supported": 17
+            },
+            {
+              "segment": [
+                3,
+                4
+              ],
+              "samples": 17,
+              "clear": 17,
+              "supported": 17
+            },
+            {
+              "segment": [
+                4,
+                5
+              ],
+              "samples": 17,
+              "clear": 17,
+              "supported": 17
+            },
+            {
+              "segment": [
+                5,
+                6
+              ],
+              "samples": 17,
+              "clear": 17,
+              "supported": 17
+            },
+            {
+              "segment": [
+                6,
+                7
+              ],
+              "samples": 17,
+              "clear": 17,
+              "supported": 17
+            },
+            {
+              "segment": [
+                7,
+                8
+              ],
+              "samples": 17,
+              "clear": 17,
+              "supported": 17
+            }
+          ],
+          "forward": {
+            "ok": true,
+            "frames": 194,
+            "reached": 15,
+            "reason": null
+          },
+          "reverse": {
+            "ok": true,
+            "frames": 232,
+            "reached": 15,
+            "reason": null
+          }
+        }
+      ],
+      "actualStockMountedMerchantRoute": true,
+      "gizmoRoleEvidenceSha256": "c6bd7cb763327c079fa85e58b169f0739550b21ab59ec90e1c93c52e3256b668",
+      "workerFree": false,
+      "ordinaryPaidRoleNotTested": true,
+      "fittedAuthorLanternVerified": true,
+      "mountedLamp": {
+        "at": [
+          101049,
+          14,
+          74004
+        ],
+        "numericId": 165,
+        "asset": "pack4:035",
+        "sourcePack": 4,
+        "orientation": 0,
+        "variant": null,
+        "supportAt": null,
+        "supports": [
+          [
+            101049,
+            13,
+            74004
+          ]
+        ],
+        "shape": {
+          "symbol": "pack4:035",
+          "sourcePack": 4,
+          "numericId": 165,
+          "orientation": 0,
+          "variant": null,
+          "visibleBoxes": [
+            [
+              0.26,
+              0.09,
+              0.27,
+              0.74,
+              0.16,
+              0.73
+            ],
+            [
+              0.3,
+              0.16,
+              0.31,
+              0.7,
+              0.2,
+              0.69
+            ],
+            [
+              0.31,
+              0.21,
+              0.33,
+              0.69,
+              0.66,
+              0.67
+            ],
+            [
+              0.35,
+              0.23,
+              0.325,
+              0.65,
+              0.63,
+              0.345
+            ],
+            [
+              0.35,
+              0.23,
+              0.655,
+              0.65,
+              0.63,
+              0.675
+            ],
+            [
+              0.29,
+              0.66,
+              0.29,
+              0.71,
+              0.73,
+              0.71
+            ],
+            [
+              0.36,
+              0.73,
+              0.36,
+              0.64,
+              0.78,
+              0.64
+            ],
+            [
+              0.46,
+              0.78,
+              0.46,
+              0.54,
+              0.84,
+              0.54
+            ],
+            [
+              0.47,
+              0.84,
+              0.47,
+              0.53,
+              0.92,
+              0.53
+            ],
+            [
+              0.28,
+              0.12,
+              0.25,
+              0.35,
+              0.76,
+              0.32
+            ],
+            [
+              0.65,
+              0.12,
+              0.25,
+              0.72,
+              0.76,
+              0.32
+            ],
+            [
+              0.28,
+              0.12,
+              0.68,
+              0.35,
+              0.76,
+              0.75
+            ],
+            [
+              0.65,
+              0.12,
+              0.68,
+              0.72,
+              0.76,
+              0.75
+            ],
+            [
+              0.27,
+              0.19,
+              0.27,
+              0.73,
+              0.23,
+              0.73
+            ],
+            [
+              0.29,
+              0,
+              0.29,
+              0.36,
+              0.1,
+              0.36
+            ],
+            [
+              0.64,
+              0,
+              0.29,
+              0.71,
+              0.1,
+              0.36
+            ],
+            [
+              0.29,
+              0,
+              0.64,
+              0.36,
+              0.1,
+              0.71
+            ],
+            [
+              0.64,
+              0,
+              0.64,
+              0.71,
+              0.1,
+              0.71
+            ],
+            [
+              0.32,
+              0,
+              0.32,
+              0.68,
+              0.09,
+              0.68
+            ]
+          ],
+          "selectionBoxes": [
+            [
+              0.26,
+              0.09,
+              0.27,
+              0.74,
+              0.16,
+              0.73
+            ],
+            [
+              0.3,
+              0.16,
+              0.31,
+              0.7,
+              0.2,
+              0.69
+            ],
+            [
+              0.31,
+              0.21,
+              0.33,
+              0.69,
+              0.66,
+              0.67
+            ],
+            [
+              0.35,
+              0.23,
+              0.325,
+              0.65,
+              0.63,
+              0.345
+            ],
+            [
+              0.35,
+              0.23,
+              0.655,
+              0.65,
+              0.63,
+              0.675
+            ],
+            [
+              0.29,
+              0.66,
+              0.29,
+              0.71,
+              0.73,
+              0.71
+            ],
+            [
+              0.36,
+              0.73,
+              0.36,
+              0.64,
+              0.78,
+              0.64
+            ],
+            [
+              0.46,
+              0.78,
+              0.46,
+              0.54,
+              0.84,
+              0.54
+            ],
+            [
+              0.47,
+              0.84,
+              0.47,
+              0.53,
+              0.92,
+              0.53
+            ],
+            [
+              0.28,
+              0.12,
+              0.25,
+              0.35,
+              0.76,
+              0.32
+            ],
+            [
+              0.65,
+              0.12,
+              0.25,
+              0.72,
+              0.76,
+              0.32
+            ],
+            [
+              0.28,
+              0.12,
+              0.68,
+              0.35,
+              0.76,
+              0.75
+            ],
+            [
+              0.65,
+              0.12,
+              0.68,
+              0.72,
+              0.76,
+              0.75
+            ],
+            [
+              0.27,
+              0.19,
+              0.27,
+              0.73,
+              0.23,
+              0.73
+            ],
+            [
+              0.29,
+              0,
+              0.29,
+              0.36,
+              0.1,
+              0.36
+            ],
+            [
+              0.64,
+              0,
+              0.29,
+              0.71,
+              0.1,
+              0.36
+            ],
+            [
+              0.29,
+              0,
+              0.64,
+              0.36,
+              0.1,
+              0.71
+            ],
+            [
+              0.64,
+              0,
+              0.64,
+              0.71,
+              0.1,
+              0.71
+            ],
+            [
+              0.32,
+              0,
+              0.32,
+              0.68,
+              0.09,
+              0.68
+            ]
+          ],
+          "collisionBoxes": [
+            [
+              0.26,
+              0.09,
+              0.27,
+              0.74,
+              0.16,
+              0.73
+            ],
+            [
+              0.3,
+              0.16,
+              0.31,
+              0.7,
+              0.2,
+              0.69
+            ],
+            [
+              0.31,
+              0.21,
+              0.33,
+              0.69,
+              0.66,
+              0.67
+            ],
+            [
+              0.29,
+              0.66,
+              0.29,
+              0.71,
+              0.73,
+              0.71
+            ],
+            [
+              0.36,
+              0.73,
+              0.36,
+              0.64,
+              0.78,
+              0.64
+            ],
+            [
+              0.46,
+              0.78,
+              0.46,
+              0.54,
+              0.84,
+              0.54
+            ],
+            [
+              0.47,
+              0.84,
+              0.47,
+              0.53,
+              0.92,
+              0.53
+            ],
+            [
+              0.28,
+              0.12,
+              0.25,
+              0.35,
+              0.76,
+              0.32
+            ],
+            [
+              0.65,
+              0.12,
+              0.25,
+              0.72,
+              0.76,
+              0.32
+            ],
+            [
+              0.28,
+              0.12,
+              0.68,
+              0.35,
+              0.76,
+              0.75
+            ],
+            [
+              0.65,
+              0.12,
+              0.68,
+              0.72,
+              0.76,
+              0.75
+            ],
+            [
+              0.27,
+              0.19,
+              0.27,
+              0.73,
+              0.23,
+              0.73
+            ],
+            [
+              0.29,
+              0,
+              0.29,
+              0.36,
+              0.1,
+              0.36
+            ],
+            [
+              0.64,
+              0,
+              0.29,
+              0.71,
+              0.1,
+              0.36
+            ],
+            [
+              0.29,
+              0,
+              0.64,
+              0.36,
+              0.1,
+              0.71
+            ],
+            [
+              0.64,
+              0,
+              0.64,
+              0.71,
+              0.1,
+              0.71
+            ],
+            [
+              0.32,
+              0,
+              0.32,
+              0.68,
+              0.09,
+              0.68
+            ]
+          ],
+          "occupiedOffsets": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "supportOffsets": [
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "supportPolicy": "floor",
+          "physical": true,
+          "builderResolvable": true,
+          "livePlaceable": false,
+          "saveWritten": false
+        },
+        "fittedParts": [
+          {
+            "box": [
+              0.32,
+              0,
+              0.32,
+              0.68,
+              0.09,
+              0.68
+            ],
+            "material": "oak",
+            "tint": [
+              0.53,
+              0.35,
+              0.18
+            ],
+            "source": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e"
+          }
+        ],
+        "fittedStockShape": {
+          "symbol": "pack4:035",
+          "sourcePack": 4,
+          "numericId": 165,
+          "orientation": 0,
+          "variant": null,
+          "visibleBoxes": [
+            [
+              0.26,
+              0.09,
+              0.27,
+              0.74,
+              0.16,
+              0.73
+            ],
+            [
+              0.3,
+              0.16,
+              0.31,
+              0.7,
+              0.2,
+              0.69
+            ],
+            [
+              0.31,
+              0.21,
+              0.33,
+              0.69,
+              0.66,
+              0.67
+            ],
+            [
+              0.35,
+              0.23,
+              0.325,
+              0.65,
+              0.63,
+              0.345
+            ],
+            [
+              0.35,
+              0.23,
+              0.655,
+              0.65,
+              0.63,
+              0.675
+            ],
+            [
+              0.29,
+              0.66,
+              0.29,
+              0.71,
+              0.73,
+              0.71
+            ],
+            [
+              0.36,
+              0.73,
+              0.36,
+              0.64,
+              0.78,
+              0.64
+            ],
+            [
+              0.46,
+              0.78,
+              0.46,
+              0.54,
+              0.84,
+              0.54
+            ],
+            [
+              0.47,
+              0.84,
+              0.47,
+              0.53,
+              0.92,
+              0.53
+            ],
+            [
+              0.28,
+              0.12,
+              0.25,
+              0.35,
+              0.76,
+              0.32
+            ],
+            [
+              0.65,
+              0.12,
+              0.25,
+              0.72,
+              0.76,
+              0.32
+            ],
+            [
+              0.28,
+              0.12,
+              0.68,
+              0.35,
+              0.76,
+              0.75
+            ],
+            [
+              0.65,
+              0.12,
+              0.68,
+              0.72,
+              0.76,
+              0.75
+            ],
+            [
+              0.27,
+              0.19,
+              0.27,
+              0.73,
+              0.23,
+              0.73
+            ],
+            [
+              0.29,
+              0,
+              0.29,
+              0.36,
+              0.1,
+              0.36
+            ],
+            [
+              0.64,
+              0,
+              0.29,
+              0.71,
+              0.1,
+              0.36
+            ],
+            [
+              0.29,
+              0,
+              0.64,
+              0.36,
+              0.1,
+              0.71
+            ],
+            [
+              0.64,
+              0,
+              0.64,
+              0.71,
+              0.1,
+              0.71
+            ]
+          ],
+          "selectionBoxes": [
+            [
+              0.26,
+              0.09,
+              0.27,
+              0.74,
+              0.16,
+              0.73
+            ],
+            [
+              0.3,
+              0.16,
+              0.31,
+              0.7,
+              0.2,
+              0.69
+            ],
+            [
+              0.31,
+              0.21,
+              0.33,
+              0.69,
+              0.66,
+              0.67
+            ],
+            [
+              0.35,
+              0.23,
+              0.325,
+              0.65,
+              0.63,
+              0.345
+            ],
+            [
+              0.35,
+              0.23,
+              0.655,
+              0.65,
+              0.63,
+              0.675
+            ],
+            [
+              0.29,
+              0.66,
+              0.29,
+              0.71,
+              0.73,
+              0.71
+            ],
+            [
+              0.36,
+              0.73,
+              0.36,
+              0.64,
+              0.78,
+              0.64
+            ],
+            [
+              0.46,
+              0.78,
+              0.46,
+              0.54,
+              0.84,
+              0.54
+            ],
+            [
+              0.47,
+              0.84,
+              0.47,
+              0.53,
+              0.92,
+              0.53
+            ],
+            [
+              0.28,
+              0.12,
+              0.25,
+              0.35,
+              0.76,
+              0.32
+            ],
+            [
+              0.65,
+              0.12,
+              0.25,
+              0.72,
+              0.76,
+              0.32
+            ],
+            [
+              0.28,
+              0.12,
+              0.68,
+              0.35,
+              0.76,
+              0.75
+            ],
+            [
+              0.65,
+              0.12,
+              0.68,
+              0.72,
+              0.76,
+              0.75
+            ],
+            [
+              0.27,
+              0.19,
+              0.27,
+              0.73,
+              0.23,
+              0.73
+            ],
+            [
+              0.29,
+              0,
+              0.29,
+              0.36,
+              0.1,
+              0.36
+            ],
+            [
+              0.64,
+              0,
+              0.29,
+              0.71,
+              0.1,
+              0.36
+            ],
+            [
+              0.29,
+              0,
+              0.64,
+              0.36,
+              0.1,
+              0.71
+            ],
+            [
+              0.64,
+              0,
+              0.64,
+              0.71,
+              0.1,
+              0.71
+            ]
+          ],
+          "collisionBoxes": [
+            [
+              0.26,
+              0.09,
+              0.27,
+              0.74,
+              0.16,
+              0.73
+            ],
+            [
+              0.3,
+              0.16,
+              0.31,
+              0.7,
+              0.2,
+              0.69
+            ],
+            [
+              0.31,
+              0.21,
+              0.33,
+              0.69,
+              0.66,
+              0.67
+            ],
+            [
+              0.29,
+              0.66,
+              0.29,
+              0.71,
+              0.73,
+              0.71
+            ],
+            [
+              0.36,
+              0.73,
+              0.36,
+              0.64,
+              0.78,
+              0.64
+            ],
+            [
+              0.46,
+              0.78,
+              0.46,
+              0.54,
+              0.84,
+              0.54
+            ],
+            [
+              0.47,
+              0.84,
+              0.47,
+              0.53,
+              0.92,
+              0.53
+            ],
+            [
+              0.28,
+              0.12,
+              0.25,
+              0.35,
+              0.76,
+              0.32
+            ],
+            [
+              0.65,
+              0.12,
+              0.25,
+              0.72,
+              0.76,
+              0.32
+            ],
+            [
+              0.28,
+              0.12,
+              0.68,
+              0.35,
+              0.76,
+              0.75
+            ],
+            [
+              0.65,
+              0.12,
+              0.68,
+              0.72,
+              0.76,
+              0.75
+            ],
+            [
+              0.27,
+              0.19,
+              0.27,
+              0.73,
+              0.23,
+              0.73
+            ],
+            [
+              0.29,
+              0,
+              0.29,
+              0.36,
+              0.1,
+              0.36
+            ],
+            [
+              0.64,
+              0,
+              0.29,
+              0.71,
+              0.1,
+              0.36
+            ],
+            [
+              0.29,
+              0,
+              0.64,
+              0.36,
+              0.1,
+              0.71
+            ],
+            [
+              0.64,
+              0,
+              0.64,
+              0.71,
+              0.1,
+              0.71
+            ]
+          ],
+          "occupiedOffsets": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "supportOffsets": [
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "supportPolicy": "floor",
+          "physical": true,
+          "builderResolvable": true,
+          "livePlaceable": false,
+          "saveWritten": false
+        },
+        "fittedShapeKey": "[\"4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e\",\"pack4:035\",[[0.32,0,0.32,0.68,0.09,0.68]],[\"oak\"]]"
+      }
+    },
+    "road": [
+      {
+        "at": [
+          101041,
+          8,
+          73994
+        ],
+        "prior": 257,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          101042,
+          8,
+          73994
+        ],
+        "prior": 257,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          101043,
+          8,
+          73994
+        ],
+        "prior": 257,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          101044,
+          8,
+          73994
+        ],
+        "prior": 257,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          101045,
+          8,
+          73994
+        ],
+        "prior": 257,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          101047,
+          8,
+          73994
+        ],
+        "prior": 257,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          101048,
+          7,
+          73994
+        ],
+        "prior": 257,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          101049,
+          7,
+          73994
+        ],
+        "prior": 257,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          101050,
+          7,
+          73994
+        ],
+        "prior": 257,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          101051,
+          7,
+          73994
+        ],
+        "prior": 257,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          101052,
+          6,
+          73994
+        ],
+        "prior": 257,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      }
+    ],
+    "roadLinks": [
+      [
+        [
+          101040,
+          9,
+          73994
+        ],
+        [
+          101041,
+          9,
+          73994
+        ],
+        [
+          101042,
+          9,
+          73994
+        ],
+        [
+          101043,
+          9,
+          73994
+        ],
+        [
+          101044,
+          9,
+          73994
+        ],
+        [
+          101045,
+          9,
+          73994
+        ],
+        [
+          101046,
+          9,
+          73994
+        ],
+        [
+          101047,
+          9,
+          73994
+        ],
+        [
+          101048,
+          8,
+          73994
+        ],
+        [
+          101049,
+          8,
+          73994
+        ],
+        [
+          101050,
+          8,
+          73994
+        ],
+        [
+          101051,
+          8,
+          73994
+        ],
+        [
+          101052,
+          7,
+          73994
+        ],
+        [
+          101053,
+          7,
+          73994
+        ]
+      ],
+      [
+        [
+          101045,
+          9,
+          73995
+        ],
+        [
+          101045,
+          9,
+          73994
+        ],
+        [
+          101046,
+          9,
+          73994
+        ]
+      ]
+    ],
+    "placementSha256": "fa276df0de53f75e28dfc37359532fa67b1a5eb6556a8ab32869f3e872ce9da0",
+    "pavingSha256": "cddb41e21e47808689fe6a3606c9de551a84fc3f331d4e31ef40feac1234c574",
+    "ownerColumns": [
+      "101036,73999",
+      "101036,74000",
+      "101036,74001",
+      "101036,74002",
+      "101036,74003",
+      "101036,74004",
+      "101036,74005",
+      "101036,74006",
+      "101036,74007",
+      "101036,74008",
+      "101036,74009",
+      "101036,74010",
+      "101036,74011",
+      "101036,74012",
+      "101036,74013",
+      "101036,74014",
+      "101036,74015",
+      "101036,74016",
+      "101036,74017",
+      "101037,73999",
+      "101037,74000",
+      "101037,74001",
+      "101037,74002",
+      "101037,74003",
+      "101037,74004",
+      "101037,74005",
+      "101037,74006",
+      "101037,74007",
+      "101037,74008",
+      "101037,74009",
+      "101037,74010",
+      "101037,74011",
+      "101037,74012",
+      "101037,74013",
+      "101037,74014",
+      "101037,74015",
+      "101037,74016",
+      "101037,74017",
+      "101038,73999",
+      "101038,74000",
+      "101038,74001",
+      "101038,74002",
+      "101038,74003",
+      "101038,74004",
+      "101038,74005",
+      "101038,74006",
+      "101038,74007",
+      "101038,74008",
+      "101038,74009",
+      "101038,74010",
+      "101038,74011",
+      "101038,74012",
+      "101038,74013",
+      "101038,74014",
+      "101038,74015",
+      "101038,74016",
+      "101038,74017",
+      "101039,73999",
+      "101039,74000",
+      "101039,74001",
+      "101039,74002",
+      "101039,74003",
+      "101039,74004",
+      "101039,74005",
+      "101039,74006",
+      "101039,74007",
+      "101039,74008",
+      "101039,74009",
+      "101039,74010",
+      "101039,74011",
+      "101039,74012",
+      "101039,74013",
+      "101039,74014",
+      "101039,74015",
+      "101039,74016",
+      "101039,74017",
+      "101040,73994",
+      "101040,73999",
+      "101040,74000",
+      "101040,74001",
+      "101040,74002",
+      "101040,74003",
+      "101040,74004",
+      "101040,74005",
+      "101040,74006",
+      "101040,74007",
+      "101040,74008",
+      "101040,74009",
+      "101040,74010",
+      "101040,74011",
+      "101040,74012",
+      "101040,74013",
+      "101040,74014",
+      "101040,74015",
+      "101040,74016",
+      "101040,74017",
+      "101041,73994",
+      "101041,73999",
+      "101041,74000",
+      "101041,74001",
+      "101041,74002",
+      "101041,74003",
+      "101041,74004",
+      "101041,74005",
+      "101041,74006",
+      "101041,74007",
+      "101041,74008",
+      "101041,74009",
+      "101041,74010",
+      "101041,74011",
+      "101041,74012",
+      "101041,74013",
+      "101041,74014",
+      "101041,74015",
+      "101041,74016",
+      "101041,74017",
+      "101042,73994",
+      "101042,73999",
+      "101042,74000",
+      "101042,74001",
+      "101042,74002",
+      "101042,74003",
+      "101042,74004",
+      "101042,74005",
+      "101042,74006",
+      "101042,74007",
+      "101042,74008",
+      "101042,74009",
+      "101042,74010",
+      "101042,74011",
+      "101042,74012",
+      "101042,74013",
+      "101042,74014",
+      "101042,74015",
+      "101042,74016",
+      "101042,74017",
+      "101043,73994",
+      "101043,73999",
+      "101043,74000",
+      "101043,74001",
+      "101043,74002",
+      "101043,74003",
+      "101043,74004",
+      "101043,74005",
+      "101043,74006",
+      "101043,74007",
+      "101043,74008",
+      "101043,74009",
+      "101043,74010",
+      "101043,74011",
+      "101043,74012",
+      "101043,74013",
+      "101043,74014",
+      "101043,74015",
+      "101043,74016",
+      "101043,74017",
+      "101044,73994",
+      "101044,73999",
+      "101044,74000",
+      "101044,74001",
+      "101044,74002",
+      "101044,74003",
+      "101044,74004",
+      "101044,74005",
+      "101044,74006",
+      "101044,74007",
+      "101044,74008",
+      "101044,74009",
+      "101044,74010",
+      "101044,74011",
+      "101044,74012",
+      "101044,74013",
+      "101044,74014",
+      "101044,74015",
+      "101044,74016",
+      "101044,74017",
+      "101045,73994",
+      "101045,73995",
+      "101045,73996",
+      "101045,73997",
+      "101045,73998",
+      "101045,73999",
+      "101045,74000",
+      "101045,74001",
+      "101045,74002",
+      "101045,74003",
+      "101045,74004",
+      "101045,74005",
+      "101045,74006",
+      "101045,74007",
+      "101045,74008",
+      "101045,74009",
+      "101045,74010",
+      "101045,74011",
+      "101045,74012",
+      "101045,74013",
+      "101045,74014",
+      "101045,74015",
+      "101045,74016",
+      "101045,74017",
+      "101046,73994",
+      "101046,73999",
+      "101046,74000",
+      "101046,74001",
+      "101046,74002",
+      "101046,74003",
+      "101046,74004",
+      "101046,74005",
+      "101046,74006",
+      "101046,74007",
+      "101046,74008",
+      "101046,74009",
+      "101046,74010",
+      "101046,74011",
+      "101046,74012",
+      "101046,74013",
+      "101046,74014",
+      "101046,74015",
+      "101046,74016",
+      "101046,74017",
+      "101047,73994",
+      "101047,73999",
+      "101047,74000",
+      "101047,74001",
+      "101047,74002",
+      "101047,74003",
+      "101047,74004",
+      "101047,74005",
+      "101047,74006",
+      "101047,74007",
+      "101047,74008",
+      "101047,74009",
+      "101047,74010",
+      "101047,74011",
+      "101047,74012",
+      "101047,74013",
+      "101047,74014",
+      "101047,74015",
+      "101047,74016",
+      "101047,74017",
+      "101048,73994",
+      "101048,73999",
+      "101048,74000",
+      "101048,74001",
+      "101048,74002",
+      "101048,74003",
+      "101048,74004",
+      "101048,74005",
+      "101048,74006",
+      "101048,74007",
+      "101048,74008",
+      "101048,74009",
+      "101048,74010",
+      "101048,74011",
+      "101048,74012",
+      "101048,74013",
+      "101048,74014",
+      "101048,74015",
+      "101048,74016",
+      "101048,74017",
+      "101049,73994",
+      "101049,73999",
+      "101049,74000",
+      "101049,74001",
+      "101049,74002",
+      "101049,74003",
+      "101049,74004",
+      "101049,74005",
+      "101049,74006",
+      "101049,74007",
+      "101049,74008",
+      "101049,74009",
+      "101049,74010",
+      "101049,74011",
+      "101049,74012",
+      "101049,74013",
+      "101049,74014",
+      "101049,74015",
+      "101049,74016",
+      "101049,74017",
+      "101050,73994",
+      "101050,73999",
+      "101050,74000",
+      "101050,74001",
+      "101050,74002",
+      "101050,74003",
+      "101050,74004",
+      "101050,74005",
+      "101050,74006",
+      "101050,74007",
+      "101050,74008",
+      "101050,74009",
+      "101050,74010",
+      "101050,74011",
+      "101050,74012",
+      "101050,74013",
+      "101050,74014",
+      "101050,74015",
+      "101050,74016",
+      "101050,74017",
+      "101051,73994",
+      "101051,73999",
+      "101051,74000",
+      "101051,74001",
+      "101051,74002",
+      "101051,74003",
+      "101051,74004",
+      "101051,74005",
+      "101051,74006",
+      "101051,74007",
+      "101051,74008",
+      "101051,74009",
+      "101051,74010",
+      "101051,74011",
+      "101051,74012",
+      "101051,74013",
+      "101051,74014",
+      "101051,74015",
+      "101051,74016",
+      "101051,74017",
+      "101052,73994",
+      "101052,73999",
+      "101052,74000",
+      "101052,74001",
+      "101052,74002",
+      "101052,74003",
+      "101052,74004",
+      "101052,74005",
+      "101052,74006",
+      "101052,74007",
+      "101052,74008",
+      "101052,74009",
+      "101052,74010",
+      "101052,74011",
+      "101052,74012",
+      "101052,74013",
+      "101052,74014",
+      "101052,74015",
+      "101052,74016",
+      "101052,74017",
+      "101053,73994",
+      "101053,73999",
+      "101053,74000",
+      "101053,74001",
+      "101053,74002",
+      "101053,74003",
+      "101053,74004",
+      "101053,74005",
+      "101053,74006",
+      "101053,74007",
+      "101053,74008",
+      "101053,74009",
+      "101053,74010",
+      "101053,74011",
+      "101053,74012",
+      "101053,74013",
+      "101053,74014",
+      "101053,74015",
+      "101053,74016",
+      "101053,74017",
+      "101054,73999",
+      "101054,74000",
+      "101054,74001",
+      "101054,74002",
+      "101054,74003",
+      "101054,74004",
+      "101054,74005",
+      "101054,74006",
+      "101054,74007",
+      "101054,74008",
+      "101054,74009",
+      "101054,74010",
+      "101054,74011",
+      "101054,74012",
+      "101054,74013",
+      "101054,74014",
+      "101054,74015",
+      "101054,74016",
+      "101054,74017",
+      "101055,73999",
+      "101055,74000",
+      "101055,74001",
+      "101055,74002",
+      "101055,74003",
+      "101055,74004",
+      "101055,74005",
+      "101055,74006",
+      "101055,74007",
+      "101055,74008",
+      "101055,74009",
+      "101055,74010",
+      "101055,74011",
+      "101055,74012",
+      "101055,74013",
+      "101055,74014",
+      "101055,74015",
+      "101055,74016",
+      "101055,74017"
+    ],
+    "fullOwnerColumns": [
+      "101024,74006",
+      "101036,73999",
+      "101036,74000",
+      "101036,74001",
+      "101036,74002",
+      "101036,74003",
+      "101036,74004",
+      "101036,74005",
+      "101036,74006",
+      "101036,74007",
+      "101036,74008",
+      "101036,74009",
+      "101036,74010",
+      "101036,74011",
+      "101036,74012",
+      "101036,74013",
+      "101036,74014",
+      "101036,74015",
+      "101036,74016",
+      "101036,74017",
+      "101037,73999",
+      "101037,74000",
+      "101037,74001",
+      "101037,74002",
+      "101037,74003",
+      "101037,74004",
+      "101037,74005",
+      "101037,74006",
+      "101037,74007",
+      "101037,74008",
+      "101037,74009",
+      "101037,74010",
+      "101037,74011",
+      "101037,74012",
+      "101037,74013",
+      "101037,74014",
+      "101037,74015",
+      "101037,74016",
+      "101037,74017",
+      "101038,73999",
+      "101038,74000",
+      "101038,74001",
+      "101038,74002",
+      "101038,74003",
+      "101038,74004",
+      "101038,74005",
+      "101038,74006",
+      "101038,74007",
+      "101038,74008",
+      "101038,74009",
+      "101038,74010",
+      "101038,74011",
+      "101038,74012",
+      "101038,74013",
+      "101038,74014",
+      "101038,74015",
+      "101038,74016",
+      "101038,74017",
+      "101039,73999",
+      "101039,74000",
+      "101039,74001",
+      "101039,74002",
+      "101039,74003",
+      "101039,74004",
+      "101039,74005",
+      "101039,74006",
+      "101039,74007",
+      "101039,74008",
+      "101039,74009",
+      "101039,74010",
+      "101039,74011",
+      "101039,74012",
+      "101039,74013",
+      "101039,74014",
+      "101039,74015",
+      "101039,74016",
+      "101039,74017",
+      "101040,73994",
+      "101040,73999",
+      "101040,74000",
+      "101040,74001",
+      "101040,74002",
+      "101040,74003",
+      "101040,74004",
+      "101040,74005",
+      "101040,74006",
+      "101040,74007",
+      "101040,74008",
+      "101040,74009",
+      "101040,74010",
+      "101040,74011",
+      "101040,74012",
+      "101040,74013",
+      "101040,74014",
+      "101040,74015",
+      "101040,74016",
+      "101040,74017",
+      "101041,73994",
+      "101041,73999",
+      "101041,74000",
+      "101041,74001",
+      "101041,74002",
+      "101041,74003",
+      "101041,74004",
+      "101041,74005",
+      "101041,74006",
+      "101041,74007",
+      "101041,74008",
+      "101041,74009",
+      "101041,74010",
+      "101041,74011",
+      "101041,74012",
+      "101041,74013",
+      "101041,74014",
+      "101041,74015",
+      "101041,74016",
+      "101041,74017",
+      "101042,73994",
+      "101042,73999",
+      "101042,74000",
+      "101042,74001",
+      "101042,74002",
+      "101042,74003",
+      "101042,74004",
+      "101042,74005",
+      "101042,74006",
+      "101042,74007",
+      "101042,74008",
+      "101042,74009",
+      "101042,74010",
+      "101042,74011",
+      "101042,74012",
+      "101042,74013",
+      "101042,74014",
+      "101042,74015",
+      "101042,74016",
+      "101042,74017",
+      "101043,73994",
+      "101043,73999",
+      "101043,74000",
+      "101043,74001",
+      "101043,74002",
+      "101043,74003",
+      "101043,74004",
+      "101043,74005",
+      "101043,74006",
+      "101043,74007",
+      "101043,74008",
+      "101043,74009",
+      "101043,74010",
+      "101043,74011",
+      "101043,74012",
+      "101043,74013",
+      "101043,74014",
+      "101043,74015",
+      "101043,74016",
+      "101043,74017",
+      "101044,73994",
+      "101044,73999",
+      "101044,74000",
+      "101044,74001",
+      "101044,74002",
+      "101044,74003",
+      "101044,74004",
+      "101044,74005",
+      "101044,74006",
+      "101044,74007",
+      "101044,74008",
+      "101044,74009",
+      "101044,74010",
+      "101044,74011",
+      "101044,74012",
+      "101044,74013",
+      "101044,74014",
+      "101044,74015",
+      "101044,74016",
+      "101044,74017",
+      "101045,73994",
+      "101045,73995",
+      "101045,73996",
+      "101045,73997",
+      "101045,73998",
+      "101045,73999",
+      "101045,74000",
+      "101045,74001",
+      "101045,74002",
+      "101045,74003",
+      "101045,74004",
+      "101045,74005",
+      "101045,74006",
+      "101045,74007",
+      "101045,74008",
+      "101045,74009",
+      "101045,74010",
+      "101045,74011",
+      "101045,74012",
+      "101045,74013",
+      "101045,74014",
+      "101045,74015",
+      "101045,74016",
+      "101045,74017",
+      "101045,74027",
+      "101046,73994",
+      "101046,73999",
+      "101046,74000",
+      "101046,74001",
+      "101046,74002",
+      "101046,74003",
+      "101046,74004",
+      "101046,74005",
+      "101046,74006",
+      "101046,74007",
+      "101046,74008",
+      "101046,74009",
+      "101046,74010",
+      "101046,74011",
+      "101046,74012",
+      "101046,74013",
+      "101046,74014",
+      "101046,74015",
+      "101046,74016",
+      "101046,74017",
+      "101047,73994",
+      "101047,73999",
+      "101047,74000",
+      "101047,74001",
+      "101047,74002",
+      "101047,74003",
+      "101047,74004",
+      "101047,74005",
+      "101047,74006",
+      "101047,74007",
+      "101047,74008",
+      "101047,74009",
+      "101047,74010",
+      "101047,74011",
+      "101047,74012",
+      "101047,74013",
+      "101047,74014",
+      "101047,74015",
+      "101047,74016",
+      "101047,74017",
+      "101048,73994",
+      "101048,73999",
+      "101048,74000",
+      "101048,74001",
+      "101048,74002",
+      "101048,74003",
+      "101048,74004",
+      "101048,74005",
+      "101048,74006",
+      "101048,74007",
+      "101048,74008",
+      "101048,74009",
+      "101048,74010",
+      "101048,74011",
+      "101048,74012",
+      "101048,74013",
+      "101048,74014",
+      "101048,74015",
+      "101048,74016",
+      "101048,74017",
+      "101049,73994",
+      "101049,73999",
+      "101049,74000",
+      "101049,74001",
+      "101049,74002",
+      "101049,74003",
+      "101049,74004",
+      "101049,74005",
+      "101049,74006",
+      "101049,74007",
+      "101049,74008",
+      "101049,74009",
+      "101049,74010",
+      "101049,74011",
+      "101049,74012",
+      "101049,74013",
+      "101049,74014",
+      "101049,74015",
+      "101049,74016",
+      "101049,74017",
+      "101050,73994",
+      "101050,73999",
+      "101050,74000",
+      "101050,74001",
+      "101050,74002",
+      "101050,74003",
+      "101050,74004",
+      "101050,74005",
+      "101050,74006",
+      "101050,74007",
+      "101050,74008",
+      "101050,74009",
+      "101050,74010",
+      "101050,74011",
+      "101050,74012",
+      "101050,74013",
+      "101050,74014",
+      "101050,74015",
+      "101050,74016",
+      "101050,74017",
+      "101051,73994",
+      "101051,73999",
+      "101051,74000",
+      "101051,74001",
+      "101051,74002",
+      "101051,74003",
+      "101051,74004",
+      "101051,74005",
+      "101051,74006",
+      "101051,74007",
+      "101051,74008",
+      "101051,74009",
+      "101051,74010",
+      "101051,74011",
+      "101051,74012",
+      "101051,74013",
+      "101051,74014",
+      "101051,74015",
+      "101051,74016",
+      "101051,74017",
+      "101052,73994",
+      "101052,73999",
+      "101052,74000",
+      "101052,74001",
+      "101052,74002",
+      "101052,74003",
+      "101052,74004",
+      "101052,74005",
+      "101052,74006",
+      "101052,74007",
+      "101052,74008",
+      "101052,74009",
+      "101052,74010",
+      "101052,74011",
+      "101052,74012",
+      "101052,74013",
+      "101052,74014",
+      "101052,74015",
+      "101052,74016",
+      "101052,74017",
+      "101053,73994",
+      "101053,73999",
+      "101053,74000",
+      "101053,74001",
+      "101053,74002",
+      "101053,74003",
+      "101053,74004",
+      "101053,74005",
+      "101053,74006",
+      "101053,74007",
+      "101053,74008",
+      "101053,74009",
+      "101053,74010",
+      "101053,74011",
+      "101053,74012",
+      "101053,74013",
+      "101053,74014",
+      "101053,74015",
+      "101053,74016",
+      "101053,74017",
+      "101054,73999",
+      "101054,74000",
+      "101054,74001",
+      "101054,74002",
+      "101054,74003",
+      "101054,74004",
+      "101054,74005",
+      "101054,74006",
+      "101054,74007",
+      "101054,74008",
+      "101054,74009",
+      "101054,74010",
+      "101054,74011",
+      "101054,74012",
+      "101054,74013",
+      "101054,74014",
+      "101054,74015",
+      "101054,74016",
+      "101054,74017",
+      "101055,73999",
+      "101055,74000",
+      "101055,74001",
+      "101055,74002",
+      "101055,74003",
+      "101055,74004",
+      "101055,74005",
+      "101055,74006",
+      "101055,74007",
+      "101055,74008",
+      "101055,74009",
+      "101055,74010",
+      "101055,74011",
+      "101055,74012",
+      "101055,74013",
+      "101055,74014",
+      "101055,74015",
+      "101055,74016",
+      "101055,74017"
+    ],
+    "saveUnchanged": true,
+    "expandedManual14": true,
+    "upperValidatedByStockMaterializer": true,
+    "privateOpticsBank": {
+      "path": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/r2-potion-shop-desert-small-01-218693-131_96-1798713094410-PRIVATE-optics-bank.json",
+      "sha256": "3cc1e891e1e0f07b337e45d1a9385ce20181dfb26ba3c2d9980b7eced92e4e44"
+    },
+    "cameraTiming": {
+      "optimizedMs": 0,
+      "recheckMs": 93.83470000000125,
+      "independentStockRecheck": true,
+      "retainedExactStockRecheck": true
+    },
+    "camera": {
+      "schema": "mythwrought.foreground-clear-exterior-plan.v1",
+      "candidateOnly": true,
+      "geometryMutation": false,
+      "installed": false,
+      "verified": false,
+      "plot": {
+        "canonicalId": "r2:potion-shop:desert:small:01",
+        "sourceVersion": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
+        "origin": [
+          101037,
+          9,
+          74000
+        ],
+        "turns": 0
+      },
+      "manifestSha256": "e2f2d4d1eaa53e8bf71391e062c7da8ba715fbd1eef1c6cdfdef9960ce811a7c",
+      "pairSha256": "b80f7964a22569a3e3b56b285d8b9a0601f1fb018987e7cb56e0c9d098145fcc",
+      "nativeSha256": "69275eb733ec04d96c2d7818ea00853901466dca3bc728304b4d3752b70eee73",
+      "rowsSha256": "f576010f1cf84c8a12391867d7248d35893ec3d6209657da5c89cf2e973d56cb",
+      "viewport": {
+        "width": 960,
+        "height": 540
+      },
+      "aspect": 1.7777777777777777,
+      "owners": [
+        "6314,4625",
+        "6315,4625"
+      ],
+      "uncovered": [],
+      "views": [
+        {
+          "label": "sundried-exact-Business-0",
+          "seat": [
+            101045,
+            8,
+            74027
+          ],
+          "target": [
+            101045.5,
+            15.426528603428828,
+            74008
+          ],
+          "angle": 6.256875589926664,
+          "gap": 19.00657780874821,
+          "visible": [
+            "6314,4625",
+            "6315,4625"
+          ],
+          "ineligible": [],
+          "countable": [
+            "6314,4625",
+            "6315,4625"
+          ],
+          "foreground": {
+            "face": "south",
+            "rays": [
+              {
+                "f": 0.15,
+                "h": 0.18,
+                "point": [
+                  101039.55,
+                  10.98,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.43,
+                "point": [
+                  101039.55,
+                  13.73,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.7,
+                "point": [
+                  101039.55,
+                  16.7,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.9,
+                "point": [
+                  101039.55,
+                  18.9,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.18,
+                "point": [
+                  101042.95,
+                  10.98,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.43,
+                "point": [
+                  101042.95,
+                  13.73,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.7,
+                "point": [
+                  101042.95,
+                  16.7,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.9,
+                "point": [
+                  101042.95,
+                  18.9,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.18,
+                "point": [
+                  101046.35,
+                  10.98,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.43,
+                "point": [
+                  101046.35,
+                  13.73,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.7,
+                "point": [
+                  101046.35,
+                  16.7,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.9,
+                "point": [
+                  101046.35,
+                  18.9,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.18,
+                "point": [
+                  101049.75,
+                  10.98,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.43,
+                "point": [
+                  101049.75,
+                  13.73,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.7,
+                "point": [
+                  101049.75,
+                  16.7,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.9,
+                "point": [
+                  101049.75,
+                  18.9,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.18,
+                "point": [
+                  101052.3,
+                  10.98,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.43,
+                "point": [
+                  101052.3,
+                  13.73,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.7,
+                "point": [
+                  101052.3,
+                  16.7,
+                  74015.7
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.9,
+                "point": [
+                  101052.3,
+                  18.9,
+                  74015.7
+                ],
+                "blocker": null
+              }
+            ],
+            "clear": 20,
+            "blocked": 0,
+            "total": 20
+          },
+          "sight": {
+            "hits": 24,
+            "blocked": 0,
+            "misses": 0,
+            "bins": 24,
+            "ratio": 1,
+            "occupancy": 0.22586051602976276,
+            "bounds": [
+              -0.5398072164720479,
+              0.5398072164720475,
+              -0.4215973182854685,
+              0.4152218613686747
+            ],
+            "behind": 0
+          },
+          "compositionEnvelope": {
+            "bounds": [
+              -0.6064663693969229,
+              0.6064663693969224,
+              -0.48825800687773513,
+              0.48825800687773485
+            ],
+            "behind": 0,
+            "corners": 10160
+          },
+          "denseSilhouette": {
+            "schema": "mythwrought.dense-whole-source-silhouette.v1",
+            "candidateOnly": true,
+            "grid": [
+              56,
+              40
+            ],
+            "bins": 406,
+            "hit": 406,
+            "blocked": 0,
+            "miss": 0,
+            "behind": 0,
+            "foreign": [],
+            "ready": true
+          }
+        },
+        {
+          "label": "sundried-exact-Business-1",
+          "seat": [
+            101024,
+            7,
+            74006
+          ],
+          "target": [
+            101045.55314208186,
+            15.808808024698877,
+            74006.62332267103
+          ],
+          "angle": 4.619632660196546,
+          "gap": 21.592822881689184,
+          "visible": [
+            "6314,4625",
+            "6315,4625"
+          ],
+          "ineligible": [],
+          "countable": [
+            "6314,4625",
+            "6315,4625"
+          ],
+          "foreground": {
+            "face": "west",
+            "rays": [
+              {
+                "f": 0.15,
+                "h": 0.18,
+                "point": [
+                  101037.3,
+                  10.98,
+                  74002.4
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.43,
+                "point": [
+                  101037.3,
+                  13.73,
+                  74002.4
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.7,
+                "point": [
+                  101037.3,
+                  16.7,
+                  74002.4
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.9,
+                "point": [
+                  101037.3,
+                  18.9,
+                  74002.4
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.18,
+                "point": [
+                  101037.3,
+                  10.98,
+                  74005.6
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.43,
+                "point": [
+                  101037.3,
+                  13.73,
+                  74005.6
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.7,
+                "point": [
+                  101037.3,
+                  16.7,
+                  74005.6
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.9,
+                "point": [
+                  101037.3,
+                  18.9,
+                  74005.6
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.18,
+                "point": [
+                  101037.3,
+                  10.98,
+                  74008.8
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.43,
+                "point": [
+                  101037.3,
+                  13.73,
+                  74008.8
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.7,
+                "point": [
+                  101037.3,
+                  16.7,
+                  74008.8
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.9,
+                "point": [
+                  101037.3,
+                  18.9,
+                  74008.8
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.18,
+                "point": [
+                  101037.3,
+                  10.98,
+                  74012
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.43,
+                "point": [
+                  101037.3,
+                  13.73,
+                  74012
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.7,
+                "point": [
+                  101037.3,
+                  16.7,
+                  74012
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.9,
+                "point": [
+                  101037.3,
+                  18.9,
+                  74012
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.18,
+                "point": [
+                  101037.3,
+                  10.98,
+                  74014.4
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.43,
+                "point": [
+                  101037.3,
+                  13.73,
+                  74014.4
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.7,
+                "point": [
+                  101037.3,
+                  16.7,
+                  74014.4
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.9,
+                "point": [
+                  101037.3,
+                  18.9,
+                  74014.4
+                ],
+                "blocker": null
+              }
+            ],
+            "clear": 20,
+            "blocked": 0,
+            "total": 20
+          },
+          "sight": {
+            "hits": 20,
+            "blocked": 0,
+            "misses": 0,
+            "bins": 20,
+            "ratio": 1,
+            "occupancy": 0.18612838254813224,
+            "bounds": [
+              -0.3744041256424053,
+              0.5462635901107423,
+              -0.42462996810126197,
+              0.3840369564074174
+            ],
+            "behind": 0
+          },
+          "compositionEnvelope": {
+            "bounds": [
+              -0.42671077676106567,
+              0.6074403508617142,
+              -0.4510909844711743,
+              0.45109098447143353
+            ],
+            "behind": 0,
+            "corners": 10160
+          },
+          "denseSilhouette": {
+            "schema": "mythwrought.dense-whole-source-silhouette.v1",
+            "candidateOnly": true,
+            "grid": [
+              56,
+              40
+            ],
+            "bins": 362,
+            "hit": 362,
+            "blocked": 0,
+            "miss": 0,
+            "behind": 0,
+            "foreign": [],
+            "ready": true
+          }
+        }
+      ],
+      "candidateCount": 2,
+      "denseWholeSilhouetteRequired": true,
+      "strictWholeSourcePerView": true,
+      "ready": true,
+      "reason": "static-foreground-and-owner-union-pass",
+      "requireSourceAim": true
+    },
+    "actorViews": [
+      {
+        "seat": [
+          101040,
+          11,
+          74003
+        ],
+        "point": [
+          101042.5,
+          11,
+          74003.5
+        ],
+        "waypoint": 17,
+        "local": [
+          3,
+          2,
+          3
+        ],
+        "floor": "pack5:081",
+        "actualFloorState": {
+          "symbolicId": "pack5:081",
+          "anchor": [
+            101040,
+            10,
+            74003
+          ],
+          "rotation": 0,
+          "variant": "moonwoven-glaze-sandstone-backed"
+        },
+        "rays": [
+          {
+            "eye": [
+              101040.5,
+              12.55,
+              74003.5
+            ],
+            "target": [
+              101042.5,
+              11.25,
+              74003.5
+            ],
+            "dist": 2.385372088375313,
+            "clear": true,
+            "base": null,
+            "overlay": null
+          },
+          {
+            "eye": [
+              101040.5,
+              12.55,
+              74003.5
+            ],
+            "target": [
+              101042.5,
+              11.95,
+              74003.5
+            ],
+            "dist": 2.0880613017821106,
+            "clear": true,
+            "base": null,
+            "overlay": null
+          },
+          {
+            "eye": [
+              101040.5,
+              12.55,
+              74003.5
+            ],
+            "target": [
+              101042.5,
+              12.52,
+              74003.5
+            ],
+            "dist": 2.0002249873451734,
+            "clear": true,
+            "base": null,
+            "overlay": null
+          }
+        ],
+        "eye": [
+          101040.5,
+          12.55,
+          74003.5
+        ],
+        "target": [
+          101042.5,
+          11.95,
+          74003.5
+        ],
+        "yaw": 1.5707963267948966,
+        "pitch": -0.29145679447786776,
+        "actualStockPhysicalPreflight": true,
+        "liveRenderedActorNotTested": true,
+        "seatWalk": {
+          "source": [
+            [
+              5,
+              2,
+              5
+            ],
+            [
+              6,
+              2,
+              5
+            ],
+            [
+              6,
+              2,
+              4
+            ],
+            [
+              6,
+              2,
+              3
+            ],
+            [
+              5,
+              2,
+              3
+            ],
+            [
+              4,
+              2,
+              3
+            ],
+            [
+              3,
+              2,
+              3
+            ]
+          ],
+          "forward": {
+            "ok": true,
+            "frames": 90,
+            "reached": 7,
+            "reason": null
+          },
+          "reverse": {
+            "ok": true,
+            "frames": 90,
+            "reached": 7,
+            "reason": null
+          }
+        }
+      },
+      {
+        "seat": [
+          101047,
+          11,
+          74013
+        ],
+        "point": [
+          101049.5,
+          11,
+          74013.5
+        ],
+        "waypoint": 0,
+        "local": [
+          10,
+          2,
+          13
+        ],
+        "floor": "pack5:081",
+        "actualFloorState": {
+          "symbolicId": "pack5:081",
+          "anchor": [
+            101047,
+            10,
+            74013
+          ],
+          "rotation": 0,
+          "variant": "moonwoven-glaze-sandstone-backed"
+        },
+        "rays": [
+          {
+            "eye": [
+              101047.5,
+              12.55,
+              74013.5
+            ],
+            "target": [
+              101049.5,
+              11.25,
+              74013.5
+            ],
+            "dist": 2.385372088375313,
+            "clear": true,
+            "base": null,
+            "overlay": null
+          },
+          {
+            "eye": [
+              101047.5,
+              12.55,
+              74013.5
+            ],
+            "target": [
+              101049.5,
+              11.95,
+              74013.5
+            ],
+            "dist": 2.0880613017821106,
+            "clear": true,
+            "base": null,
+            "overlay": null
+          },
+          {
+            "eye": [
+              101047.5,
+              12.55,
+              74013.5
+            ],
+            "target": [
+              101049.5,
+              12.52,
+              74013.5
+            ],
+            "dist": 2.0002249873451734,
+            "clear": true,
+            "base": null,
+            "overlay": null
+          }
+        ],
+        "eye": [
+          101047.5,
+          12.55,
+          74013.5
+        ],
+        "target": [
+          101049.5,
+          11.95,
+          74013.5
+        ],
+        "yaw": 1.5707963267948966,
+        "pitch": -0.29145679447786776,
+        "actualStockPhysicalPreflight": true,
+        "liveRenderedActorNotTested": true,
+        "seatWalk": {
+          "source": [
+            [
+              5,
+              2,
+              5
+            ],
+            [
+              6,
+              2,
+              5
+            ],
+            [
+              6,
+              2,
+              6
+            ],
+            [
+              7,
+              2,
+              6
+            ],
+            [
+              7,
+              2,
+              7
+            ],
+            [
+              7,
+              2,
+              8
+            ],
+            [
+              7,
+              2,
+              9
+            ],
+            [
+              7,
+              2,
+              10
+            ],
+            [
+              8,
+              2,
+              10
+            ],
+            [
+              8,
+              2,
+              11
+            ],
+            [
+              8,
+              2,
+              12
+            ],
+            [
+              8,
+              2,
+              13
+            ],
+            [
+              9,
+              2,
+              13
+            ],
+            [
+              10,
+              2,
+              13
+            ],
+            [
+              11,
+              2,
+              13
+            ],
+            [
+              12,
+              2,
+              13
+            ],
+            [
+              11,
+              2,
+              13
+            ],
+            [
+              10,
+              2,
+              13
+            ]
+          ],
+          "forward": {
+            "ok": true,
+            "frames": 259,
+            "reached": 18,
+            "reason": null
+          },
+          "reverse": {
+            "ok": true,
+            "frames": 257,
+            "reached": 18,
+            "reason": null
+          }
+        }
+      }
+    ],
+    "dryCandidateReady": true,
+    "liveNativeNotRun": true,
+    "officialCredit": 0,
+    "savedBankOpticsSupplement": true,
+    "originalActorCandidates": [
+      {
+        "waypoint": 17,
+        "seat": [
+          101042,
+          11,
+          74006
+        ],
+        "point": [
+          101042.5,
+          11,
+          74003.5
+        ],
+        "rays": [
+          {
+            "eye": [
+              101042.5,
+              12.55,
+              74006.5
+            ],
+            "target": [
+              101042.5,
+              11.25,
+              74003.5
+            ],
+            "dist": 3.269556544854363,
+            "clear": false,
+            "base": null,
+            "overlay": {
+              "symbolicId": "pack5:086",
+              "anchor": [
+                101042,
+                11,
+                74004
+              ],
+              "cell": [
+                101042,
+                11,
+                74004
+              ],
+              "distance": 1.7856808821896917
+            }
+          },
+          {
+            "eye": [
+              101042.5,
+              12.55,
+              74006.5
+            ],
+            "target": [
+              101042.5,
+              11.95,
+              74003.5
+            ],
+            "dist": 3.059411708155671,
+            "clear": true,
+            "base": null,
+            "overlay": null
+          },
+          {
+            "eye": [
+              101042.5,
+              12.55,
+              74006.5
+            ],
+            "target": [
+              101042.5,
+              12.52,
+              74003.5
+            ],
+            "dist": 3.000149996250187,
+            "clear": true,
+            "base": null,
+            "overlay": null
+          }
+        ]
+      },
+      {
+        "waypoint": 0,
+        "seat": [
+          101052,
+          11,
+          74013
+        ],
+        "point": [
+          101049.5,
+          11,
+          74013.5
+        ],
+        "rays": [
+          {
+            "eye": [
+              101052.5,
+              12.55,
+              74013.5
+            ],
+            "target": [
+              101049.5,
+              11.25,
+              74013.5
+            ],
+            "dist": 3.269556544854363,
+            "clear": false,
+            "base": {
+              "hit": [
+                101050,
+                11,
+                74013
+              ],
+              "adjacent": [
+                101051,
+                11,
+                74013
+              ],
+              "distance": 1.800435804035166
+            },
+            "overlay": null
+          },
+          {
+            "eye": [
+              101052.5,
+              12.55,
+              74013.5
+            ],
+            "target": [
+              101049.5,
+              11.95,
+              74013.5
+            ],
+            "dist": 3.059411708155671,
+            "clear": true,
+            "base": null,
+            "overlay": null
+          },
+          {
+            "eye": [
+              101052.5,
+              12.55,
+              74013.5
+            ],
+            "target": [
+              101049.5,
+              12.52,
+              74013.5
+            ],
+            "dist": 3.000149996250187,
+            "clear": true,
+            "base": null,
+            "overlay": null
+          }
+        ]
+      }
+    ],
+    "actorPublicCourseVerified": true,
+    "retainedExteriorProof": {
+      "path": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/r2-potion-shop-desert-small-01-218693-1798713130974-PRIVATE-stock-camera-proof.json",
+      "sha256": "1ac078b9abd0b33e63436ca4665abcaed20ebeb87bab66d718b18bb4e282d208",
+      "settledViews": [
+        {
+          "seat": [
+            101045,
+            8,
+            74027
+          ],
+          "feet": 8.001833333333334,
+          "dense": {
+            "schema": "mythwrought.dense-whole-source-silhouette.v1",
+            "candidateOnly": true,
+            "grid": [
+              56,
+              40
+            ],
+            "bins": 406,
+            "hit": 406,
+            "blocked": 0,
+            "miss": 0,
+            "behind": 0,
+            "foreign": [],
+            "ready": true
+          },
+          "step": {
+            "stepped": false,
+            "landed": false,
+            "jumped": false,
+            "hitWall": false,
+            "ceiling": false
+          }
+        },
+        {
+          "seat": [
+            101024,
+            7,
+            74006
+          ],
+          "feet": 7.001833333333334,
+          "dense": {
+            "schema": "mythwrought.dense-whole-source-silhouette.v1",
+            "candidateOnly": true,
+            "grid": [
+              56,
+              40
+            ],
+            "bins": 363,
+            "hit": 363,
+            "blocked": 0,
+            "miss": 0,
+            "behind": 0,
+            "foreign": [],
+            "ready": true
+          },
+          "step": {
+            "stepped": false,
+            "landed": false,
+            "jumped": false,
+            "hitWall": false,
+            "ceiling": false
+          }
+        }
+      ]
+    },
+    "priorActualFailurePath": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/r2-potion-shop-desert-small-01-218693-131_96-1798713131165.json",
+    "priorActualFailureSha256": "6c621dd5c3b0662180541d3028b60c916f2885a08f49c53e73351a57c93d1350",
+    "noTerrainSurveyOrNativePlacementOrRoleReplay": true
+  },
+  "refusals": [],
+  "wallSeconds": 9.587135,
+  "currentAuthority": true,
+  "sourceAndSaveUnchanged": true,
+  "priorActualBankPreserved": true
+}

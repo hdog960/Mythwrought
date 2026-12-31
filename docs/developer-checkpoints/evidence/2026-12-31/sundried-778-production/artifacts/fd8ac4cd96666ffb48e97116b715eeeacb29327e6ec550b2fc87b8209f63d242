@@ -1,0 +1,2430 @@
+{
+  "authority": "detached-only-stock-native-candidate-adapter",
+  "underlyingActualReport": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/r2-potion-shop-desert-small-01-218693-saved-optics-1798713196680.json",
+  "underlyingActualSha256": "1af040c30ddbe515cccb58a5db56c20bb46971dc79908f5d8ef20086c36b4594",
+  "nativeBankPath": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/r2-potion-shop-desert-small-01-218693-131_96-1798713094410-PRIVATE-optics-bank.json",
+  "nativeBankSha256": "3cc1e891e1e0f07b337e45d1a9385ce20181dfb26ba3c2d9980b7eced92e4e44",
+  "seed": 218693,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:218693:131:96",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      100939,
+      6,
+      74024
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 6,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "productionQualified": false,
+  "results": [
+    {
+      "canonicalId": "r2:potion-shop:desert:small:01",
+      "sourceVersion": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          101037,
+          9,
+          74000
+        ],
+        "turns": 0,
+        "stageSha256": "fa276df0de53f75e28dfc37359532fa67b1a5eb6556a8ab32869f3e872ce9da0",
+        "pavedStageSha256": "cddb41e21e47808689fe6a3606c9de551a84fc3f331d4e31ef40feac1234c574",
+        "mountedEntrances": [
+          {
+            "at": [
+              101045,
+              11,
+              74000
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "shiftPlan": {
+          "job": "sundried:shopkeeper",
+          "intents": {
+            "travel": [
+              "walk-to-sales-counter",
+              "return-to-stockroom"
+            ],
+            "rest": [
+              "staff-sales-counter",
+              "restock-original-shelves"
+            ]
+          },
+          "appearance": "aw:seed-trader",
+          "course": [
+            [
+              101049.5,
+              11,
+              74013.5
+            ],
+            [
+              101048.5,
+              11,
+              74013.5
+            ],
+            [
+              101047.5,
+              11,
+              74013.5
+            ],
+            [
+              101046.5,
+              11,
+              74013.5
+            ],
+            [
+              101045.5,
+              11,
+              74013.5
+            ],
+            [
+              101045.5,
+              11,
+              74012.5
+            ],
+            [
+              101045.5,
+              11,
+              74011.5
+            ],
+            [
+              101045.5,
+              11,
+              74010.5
+            ],
+            [
+              101044.5,
+              11,
+              74010.5
+            ],
+            [
+              101044.5,
+              11,
+              74009.5
+            ],
+            [
+              101044.5,
+              11,
+              74008.5
+            ],
+            [
+              101044.5,
+              11,
+              74007.5
+            ],
+            [
+              101044.5,
+              11,
+              74006.5
+            ],
+            [
+              101043.5,
+              11,
+              74006.5
+            ],
+            [
+              101043.5,
+              11,
+              74005.5
+            ],
+            [
+              101043.5,
+              11,
+              74004.5
+            ],
+            [
+              101043.5,
+              11,
+              74003.5
+            ],
+            [
+              101042.5,
+              11,
+              74003.5
+            ]
+          ],
+          "owners": [
+            {
+              "key": "6315,4625",
+              "cell": [
+                101049,
+                10,
+                74013
+              ]
+            }
+          ],
+          "counter": [
+            101042,
+            11,
+            74005
+          ],
+          "aside": [
+            [
+              101041,
+              11,
+              74005
+            ],
+            [
+              101040,
+              11,
+              74005
+            ]
+          ],
+          "point": [
+            101040.5,
+            11,
+            74005.5
+          ],
+          "protectedKeys": [
+            "6315,4625"
+          ],
+          "ranked": [
+            [
+              [
+                101041,
+                11,
+                74005
+              ],
+              [
+                101040,
+                11,
+                74005
+              ]
+            ],
+            [
+              [
+                101042,
+                11,
+                74006
+              ],
+              [
+                101041,
+                11,
+                74006
+              ]
+            ],
+            [
+              [
+                101041,
+                11,
+                74005
+              ],
+              [
+                101041,
+                11,
+                74006
+              ]
+            ],
+            [
+              [
+                101041,
+                11,
+                74005
+              ],
+              [
+                101041,
+                11,
+                74004
+              ]
+            ]
+          ],
+          "rejected": {
+            "worker-path": 4,
+            "blocked": 2
+          }
+        },
+        "publicApproachCourse": {
+          "contractSha256": "4e02fc1c0067b42feb8ab671b34c60f35786c2b38e35d5152adbb58a60127d96",
+          "placementSha256": "fa276df0de53f75e28dfc37359532fa67b1a5eb6556a8ab32869f3e872ce9da0",
+          "companionPavingSha256": "cddb41e21e47808689fe6a3606c9de551a84fc3f331d4e31ef40feac1234c574",
+          "winner": {
+            "course": [
+              {
+                "x": 101045,
+                "feet": 9,
+                "z": 73995
+              },
+              {
+                "x": 101045.1,
+                "feet": 9,
+                "z": 73995
+              },
+              {
+                "x": 101045.1,
+                "feet": 9,
+                "z": 73996
+              },
+              {
+                "x": 101045.1,
+                "feet": 9,
+                "z": 73997
+              },
+              {
+                "x": 101045.1,
+                "feet": 9,
+                "z": 73998
+              },
+              {
+                "x": 101045.1,
+                "feet": 10,
+                "z": 73999
+              },
+              {
+                "x": 101045.15,
+                "feet": 11,
+                "z": 74000
+              },
+              {
+                "x": 101045.15,
+                "feet": 11,
+                "z": 74001
+              },
+              {
+                "x": 101044,
+                "feet": 11,
+                "z": 74001
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74001
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74002
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74003
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74004
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74005
+              },
+              {
+                "x": 101042,
+                "feet": 11,
+                "z": 74005
+              }
+            ],
+            "authoredCourse": [
+              {
+                "x": 101045.15,
+                "feet": 11,
+                "z": 74000
+              },
+              {
+                "x": 101045.15,
+                "feet": 11,
+                "z": 74001
+              },
+              {
+                "x": 101044,
+                "feet": 11,
+                "z": 74001
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74001
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74002
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74003
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74004
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74005
+              },
+              {
+                "x": 101042,
+                "feet": 11,
+                "z": 74005
+              }
+            ],
+            "exactAuthoredCellCount": 9,
+            "stockEntranceOffset": 0.1,
+            "authoredDoorOffsetX": 0.15,
+            "interpolation": [
+              {
+                "segment": [
+                  0,
+                  1
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              },
+              {
+                "segment": [
+                  1,
+                  2
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              },
+              {
+                "segment": [
+                  2,
+                  3
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              },
+              {
+                "segment": [
+                  3,
+                  4
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              },
+              {
+                "segment": [
+                  4,
+                  5
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              },
+              {
+                "segment": [
+                  5,
+                  6
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              },
+              {
+                "segment": [
+                  6,
+                  7
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              },
+              {
+                "segment": [
+                  7,
+                  8
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 194,
+              "reached": 15,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 232,
+              "reached": 15,
+              "reason": null
+            }
+          },
+          "actualBankRoleProofSha256": "3cc1e891e1e0f07b337e45d1a9385ce20181dfb26ba3c2d9980b7eced92e4e44"
+        },
+        "interiors": {
+          "publicCourse": {
+            "course": [
+              {
+                "x": 101045,
+                "feet": 9,
+                "z": 73995
+              },
+              {
+                "x": 101045.1,
+                "feet": 9,
+                "z": 73995
+              },
+              {
+                "x": 101045.1,
+                "feet": 9,
+                "z": 73996
+              },
+              {
+                "x": 101045.1,
+                "feet": 9,
+                "z": 73997
+              },
+              {
+                "x": 101045.1,
+                "feet": 9,
+                "z": 73998
+              },
+              {
+                "x": 101045.1,
+                "feet": 10,
+                "z": 73999
+              },
+              {
+                "x": 101045.15,
+                "feet": 11,
+                "z": 74000
+              },
+              {
+                "x": 101045.15,
+                "feet": 11,
+                "z": 74001
+              },
+              {
+                "x": 101044,
+                "feet": 11,
+                "z": 74001
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74001
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74002
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74003
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74004
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74005
+              },
+              {
+                "x": 101042,
+                "feet": 11,
+                "z": 74005
+              }
+            ],
+            "authoredCourse": [
+              {
+                "x": 101045.15,
+                "feet": 11,
+                "z": 74000
+              },
+              {
+                "x": 101045.15,
+                "feet": 11,
+                "z": 74001
+              },
+              {
+                "x": 101044,
+                "feet": 11,
+                "z": 74001
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74001
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74002
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74003
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74004
+              },
+              {
+                "x": 101043,
+                "feet": 11,
+                "z": 74005
+              },
+              {
+                "x": 101042,
+                "feet": 11,
+                "z": 74005
+              }
+            ],
+            "exactAuthoredCellCount": 9,
+            "stockEntranceOffset": 0.1,
+            "authoredDoorOffsetX": 0.15,
+            "interpolation": [
+              {
+                "segment": [
+                  0,
+                  1
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              },
+              {
+                "segment": [
+                  1,
+                  2
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              },
+              {
+                "segment": [
+                  2,
+                  3
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              },
+              {
+                "segment": [
+                  3,
+                  4
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              },
+              {
+                "segment": [
+                  4,
+                  5
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              },
+              {
+                "segment": [
+                  5,
+                  6
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              },
+              {
+                "segment": [
+                  6,
+                  7
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              },
+              {
+                "segment": [
+                  7,
+                  8
+                ],
+                "samples": 17,
+                "clear": 17,
+                "supported": 17
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 194,
+              "reached": 15,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 232,
+              "reached": 15,
+              "reason": null
+            }
+          },
+          "nativeWorkday": {
+            "route": [
+              [
+                101049.5,
+                11,
+                74013.5
+              ],
+              [
+                101048.5,
+                11,
+                74013.5
+              ],
+              [
+                101047.5,
+                11,
+                74013.5
+              ],
+              [
+                101046.5,
+                11,
+                74013.5
+              ],
+              [
+                101045.5,
+                11,
+                74013.5
+              ],
+              [
+                101045.5,
+                11,
+                74012.5
+              ],
+              [
+                101045.5,
+                11,
+                74011.5
+              ],
+              [
+                101045.5,
+                11,
+                74010.5
+              ],
+              [
+                101044.5,
+                11,
+                74010.5
+              ],
+              [
+                101044.5,
+                11,
+                74009.5
+              ],
+              [
+                101044.5,
+                11,
+                74008.5
+              ],
+              [
+                101044.5,
+                11,
+                74007.5
+              ],
+              [
+                101044.5,
+                11,
+                74006.5
+              ],
+              [
+                101043.5,
+                11,
+                74006.5
+              ],
+              [
+                101043.5,
+                11,
+                74005.5
+              ],
+              [
+                101043.5,
+                11,
+                74004.5
+              ],
+              [
+                101043.5,
+                11,
+                74003.5
+              ],
+              [
+                101042.5,
+                11,
+                74003.5
+              ]
+            ],
+            "publicCell": [
+              101042,
+              11,
+              74005
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  5,
+                  2,
+                  4
+                ],
+                "asset": "pack5:086",
+                "variant": "festival-fascia",
+                "orientation": 0,
+                "authoredUse": "front-counter"
+              },
+              {
+                "at": [
+                  14,
+                  2,
+                  6
+                ],
+                "asset": "pack5:089",
+                "variant": "iron-tripod-cauldron",
+                "orientation": 0,
+                "authoredUse": "unlit-cauldron"
+              },
+              {
+                "at": [
+                  6,
+                  2,
+                  7
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade",
+                "orientation": 0,
+                "authoredUse": "sealed-vials"
+              },
+              {
+                "at": [
+                  13,
+                  2,
+                  13
+                ],
+                "asset": "pack4:057",
+                "orientation": 0,
+                "numericId": 170
+              },
+              {
+                "at": [
+                  12,
+                  5,
+                  4
+                ],
+                "asset": "pack4:035",
+                "orientation": 0,
+                "numericId": 165
+              },
+              {
+                "at": [
+                  8,
+                  2,
+                  0
+                ],
+                "asset": "pack2:020",
+                "orientation": 0,
+                "numericId": 67,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  8,
+                  3,
+                  0
+                ],
+                "asset": "pack2:020",
+                "orientation": 0,
+                "numericId": 67,
+                "pack2": true,
+                "open": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "roleEvidence": {
+    "contract": {
+      "key": "sundried",
+      "canonicalId": "r2:potion-shop:desert:small:01",
+      "category": "potion-shop",
+      "biome": "desert",
+      "size": "small",
+      "sourceVersion": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
+      "placementSha256": "4e02fc1c0067b42feb8ab671b34c60f35786c2b38e35d5152adbb58a60127d96",
+      "building": "Sundried Apothecary",
+      "extents": {
+        "x": 17,
+        "y": 11,
+        "z": 16
+      },
+      "contractDimensions": [
+        17,
+        11,
+        16
+      ],
+      "counterVariant": "festival-fascia",
+      "floor": {
+        "asset": "pack5:081",
+        "variant": "moonwoven-glaze-sandstone-backed"
+      },
+      "floorSymbol": "pack5:081",
+      "publicCell": [
+        5,
+        2,
+        5
+      ],
+      "route": [
+        [
+          12,
+          2,
+          13
+        ],
+        [
+          11,
+          2,
+          13
+        ],
+        [
+          10,
+          2,
+          13
+        ],
+        [
+          9,
+          2,
+          13
+        ],
+        [
+          8,
+          2,
+          13
+        ],
+        [
+          8,
+          2,
+          12
+        ],
+        [
+          8,
+          2,
+          11
+        ],
+        [
+          8,
+          2,
+          10
+        ],
+        [
+          7,
+          2,
+          10
+        ],
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          7,
+          2,
+          8
+        ],
+        [
+          7,
+          2,
+          7
+        ],
+        [
+          7,
+          2,
+          6
+        ],
+        [
+          6,
+          2,
+          6
+        ],
+        [
+          6,
+          2,
+          5
+        ],
+        [
+          6,
+          2,
+          4
+        ],
+        [
+          6,
+          2,
+          3
+        ],
+        [
+          5,
+          2,
+          3
+        ]
+      ],
+      "customerCourse": [
+        [
+          8,
+          2,
+          0
+        ],
+        [
+          8,
+          2,
+          1
+        ],
+        [
+          7,
+          2,
+          1
+        ],
+        [
+          6,
+          2,
+          1
+        ],
+        [
+          6,
+          2,
+          2
+        ],
+        [
+          6,
+          2,
+          3
+        ],
+        [
+          6,
+          2,
+          4
+        ],
+        [
+          6,
+          2,
+          5
+        ],
+        [
+          5,
+          2,
+          5
+        ]
+      ],
+      "entrance": [
+        8,
+        2,
+        0
+      ],
+      "exactSundriedFittedRole": true,
+      "priorRoleCredit": false,
+      "priorPlacementCredit": false,
+      "itemId": "artifice:material:frontier-meadow-dawn-dew",
+      "stockPolicyRevision": "adventure:ad6:sundried-daily-v1",
+      "dailyTopUp": true,
+      "turns": 0,
+      "displayName": "Apothecary",
+      "occupation": "shopkeeper",
+      "appearance": "aw:seed-trader",
+      "registryGeneration": "civ-sundried-clerk-v1",
+      "publicShift": 0,
+      "fixtures": [
+        {
+          "at": [
+            5,
+            2,
+            4
+          ],
+          "asset": "pack5:086",
+          "variant": "festival-fascia",
+          "orientation": 0,
+          "authoredUse": "front-counter"
+        },
+        {
+          "at": [
+            14,
+            2,
+            6
+          ],
+          "asset": "pack5:089",
+          "variant": "iron-tripod-cauldron",
+          "orientation": 0,
+          "authoredUse": "unlit-cauldron"
+        },
+        {
+          "at": [
+            6,
+            2,
+            7
+          ],
+          "asset": "pack5:087",
+          "variant": "curio-arcade",
+          "orientation": 0,
+          "authoredUse": "sealed-vials"
+        },
+        {
+          "at": [
+            13,
+            2,
+            13
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170
+        },
+        {
+          "at": [
+            12,
+            5,
+            4
+          ],
+          "asset": "pack4:035",
+          "orientation": 0,
+          "numericId": 165
+        },
+        {
+          "at": [
+            8,
+            2,
+            0
+          ],
+          "asset": "pack2:020",
+          "orientation": 0,
+          "numericId": 67,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            8,
+            3,
+            0
+          ],
+          "asset": "pack2:020",
+          "orientation": 0,
+          "numericId": 67,
+          "pack2": true,
+          "open": true
+        }
+      ],
+      "intents": {
+        "travel": [
+          "walk-to-sales-counter",
+          "return-to-stockroom"
+        ],
+        "rest": [
+          "staff-sales-counter",
+          "restock-original-shelves"
+        ]
+      }
+    },
+    "route": [
+      [
+        101049.5,
+        11,
+        74013.5
+      ],
+      [
+        101048.5,
+        11,
+        74013.5
+      ],
+      [
+        101047.5,
+        11,
+        74013.5
+      ],
+      [
+        101046.5,
+        11,
+        74013.5
+      ],
+      [
+        101045.5,
+        11,
+        74013.5
+      ],
+      [
+        101045.5,
+        11,
+        74012.5
+      ],
+      [
+        101045.5,
+        11,
+        74011.5
+      ],
+      [
+        101045.5,
+        11,
+        74010.5
+      ],
+      [
+        101044.5,
+        11,
+        74010.5
+      ],
+      [
+        101044.5,
+        11,
+        74009.5
+      ],
+      [
+        101044.5,
+        11,
+        74008.5
+      ],
+      [
+        101044.5,
+        11,
+        74007.5
+      ],
+      [
+        101044.5,
+        11,
+        74006.5
+      ],
+      [
+        101043.5,
+        11,
+        74006.5
+      ],
+      [
+        101043.5,
+        11,
+        74005.5
+      ],
+      [
+        101043.5,
+        11,
+        74004.5
+      ],
+      [
+        101043.5,
+        11,
+        74003.5
+      ],
+      [
+        101042.5,
+        11,
+        74003.5
+      ]
+    ],
+    "publicCell": [
+      101042,
+      11,
+      74005
+    ],
+    "publicCourses": [
+      {
+        "course": [
+          {
+            "x": 101045,
+            "feet": 9,
+            "z": 73995
+          },
+          {
+            "x": 101045.1,
+            "feet": 9,
+            "z": 73995
+          },
+          {
+            "x": 101045.1,
+            "feet": 9,
+            "z": 73996
+          },
+          {
+            "x": 101045.1,
+            "feet": 9,
+            "z": 73997
+          },
+          {
+            "x": 101045.1,
+            "feet": 9,
+            "z": 73998
+          },
+          {
+            "x": 101045.1,
+            "feet": 10,
+            "z": 73999
+          },
+          {
+            "x": 101045.15,
+            "feet": 11,
+            "z": 74000
+          },
+          {
+            "x": 101045.15,
+            "feet": 11,
+            "z": 74001
+          },
+          {
+            "x": 101044,
+            "feet": 11,
+            "z": 74001
+          },
+          {
+            "x": 101043,
+            "feet": 11,
+            "z": 74001
+          },
+          {
+            "x": 101043,
+            "feet": 11,
+            "z": 74002
+          },
+          {
+            "x": 101043,
+            "feet": 11,
+            "z": 74003
+          },
+          {
+            "x": 101043,
+            "feet": 11,
+            "z": 74004
+          },
+          {
+            "x": 101043,
+            "feet": 11,
+            "z": 74005
+          },
+          {
+            "x": 101042,
+            "feet": 11,
+            "z": 74005
+          }
+        ],
+        "authoredCourse": [
+          {
+            "x": 101045.15,
+            "feet": 11,
+            "z": 74000
+          },
+          {
+            "x": 101045.15,
+            "feet": 11,
+            "z": 74001
+          },
+          {
+            "x": 101044,
+            "feet": 11,
+            "z": 74001
+          },
+          {
+            "x": 101043,
+            "feet": 11,
+            "z": 74001
+          },
+          {
+            "x": 101043,
+            "feet": 11,
+            "z": 74002
+          },
+          {
+            "x": 101043,
+            "feet": 11,
+            "z": 74003
+          },
+          {
+            "x": 101043,
+            "feet": 11,
+            "z": 74004
+          },
+          {
+            "x": 101043,
+            "feet": 11,
+            "z": 74005
+          },
+          {
+            "x": 101042,
+            "feet": 11,
+            "z": 74005
+          }
+        ],
+        "exactAuthoredCellCount": 9,
+        "stockEntranceOffset": 0.1,
+        "authoredDoorOffsetX": 0.15,
+        "interpolation": [
+          {
+            "segment": [
+              0,
+              1
+            ],
+            "samples": 17,
+            "clear": 17,
+            "supported": 17
+          },
+          {
+            "segment": [
+              1,
+              2
+            ],
+            "samples": 17,
+            "clear": 17,
+            "supported": 17
+          },
+          {
+            "segment": [
+              2,
+              3
+            ],
+            "samples": 17,
+            "clear": 17,
+            "supported": 17
+          },
+          {
+            "segment": [
+              3,
+              4
+            ],
+            "samples": 17,
+            "clear": 17,
+            "supported": 17
+          },
+          {
+            "segment": [
+              4,
+              5
+            ],
+            "samples": 17,
+            "clear": 17,
+            "supported": 17
+          },
+          {
+            "segment": [
+              5,
+              6
+            ],
+            "samples": 17,
+            "clear": 17,
+            "supported": 17
+          },
+          {
+            "segment": [
+              6,
+              7
+            ],
+            "samples": 17,
+            "clear": 17,
+            "supported": 17
+          },
+          {
+            "segment": [
+              7,
+              8
+            ],
+            "samples": 17,
+            "clear": 17,
+            "supported": 17
+          }
+        ],
+        "forward": {
+          "ok": true,
+          "frames": 194,
+          "reached": 15,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 232,
+          "reached": 15,
+          "reason": null
+        }
+      }
+    ],
+    "actualStockMountedMerchantRoute": true,
+    "gizmoRoleEvidenceSha256": "c6bd7cb763327c079fa85e58b169f0739550b21ab59ec90e1c93c52e3256b668",
+    "workerFree": false,
+    "ordinaryPaidRoleNotTested": true,
+    "fittedAuthorLanternVerified": true,
+    "mountedLamp": {
+      "at": [
+        101049,
+        14,
+        74004
+      ],
+      "numericId": 165,
+      "asset": "pack4:035",
+      "sourcePack": 4,
+      "orientation": 0,
+      "variant": null,
+      "supportAt": null,
+      "supports": [
+        [
+          101049,
+          13,
+          74004
+        ]
+      ],
+      "shape": {
+        "symbol": "pack4:035",
+        "sourcePack": 4,
+        "numericId": 165,
+        "orientation": 0,
+        "variant": null,
+        "visibleBoxes": [
+          [
+            0.26,
+            0.09,
+            0.27,
+            0.74,
+            0.16,
+            0.73
+          ],
+          [
+            0.3,
+            0.16,
+            0.31,
+            0.7,
+            0.2,
+            0.69
+          ],
+          [
+            0.31,
+            0.21,
+            0.33,
+            0.69,
+            0.66,
+            0.67
+          ],
+          [
+            0.35,
+            0.23,
+            0.325,
+            0.65,
+            0.63,
+            0.345
+          ],
+          [
+            0.35,
+            0.23,
+            0.655,
+            0.65,
+            0.63,
+            0.675
+          ],
+          [
+            0.29,
+            0.66,
+            0.29,
+            0.71,
+            0.73,
+            0.71
+          ],
+          [
+            0.36,
+            0.73,
+            0.36,
+            0.64,
+            0.78,
+            0.64
+          ],
+          [
+            0.46,
+            0.78,
+            0.46,
+            0.54,
+            0.84,
+            0.54
+          ],
+          [
+            0.47,
+            0.84,
+            0.47,
+            0.53,
+            0.92,
+            0.53
+          ],
+          [
+            0.28,
+            0.12,
+            0.25,
+            0.35,
+            0.76,
+            0.32
+          ],
+          [
+            0.65,
+            0.12,
+            0.25,
+            0.72,
+            0.76,
+            0.32
+          ],
+          [
+            0.28,
+            0.12,
+            0.68,
+            0.35,
+            0.76,
+            0.75
+          ],
+          [
+            0.65,
+            0.12,
+            0.68,
+            0.72,
+            0.76,
+            0.75
+          ],
+          [
+            0.27,
+            0.19,
+            0.27,
+            0.73,
+            0.23,
+            0.73
+          ],
+          [
+            0.29,
+            0,
+            0.29,
+            0.36,
+            0.1,
+            0.36
+          ],
+          [
+            0.64,
+            0,
+            0.29,
+            0.71,
+            0.1,
+            0.36
+          ],
+          [
+            0.29,
+            0,
+            0.64,
+            0.36,
+            0.1,
+            0.71
+          ],
+          [
+            0.64,
+            0,
+            0.64,
+            0.71,
+            0.1,
+            0.71
+          ],
+          [
+            0.32,
+            0,
+            0.32,
+            0.68,
+            0.09,
+            0.68
+          ]
+        ],
+        "selectionBoxes": [
+          [
+            0.26,
+            0.09,
+            0.27,
+            0.74,
+            0.16,
+            0.73
+          ],
+          [
+            0.3,
+            0.16,
+            0.31,
+            0.7,
+            0.2,
+            0.69
+          ],
+          [
+            0.31,
+            0.21,
+            0.33,
+            0.69,
+            0.66,
+            0.67
+          ],
+          [
+            0.35,
+            0.23,
+            0.325,
+            0.65,
+            0.63,
+            0.345
+          ],
+          [
+            0.35,
+            0.23,
+            0.655,
+            0.65,
+            0.63,
+            0.675
+          ],
+          [
+            0.29,
+            0.66,
+            0.29,
+            0.71,
+            0.73,
+            0.71
+          ],
+          [
+            0.36,
+            0.73,
+            0.36,
+            0.64,
+            0.78,
+            0.64
+          ],
+          [
+            0.46,
+            0.78,
+            0.46,
+            0.54,
+            0.84,
+            0.54
+          ],
+          [
+            0.47,
+            0.84,
+            0.47,
+            0.53,
+            0.92,
+            0.53
+          ],
+          [
+            0.28,
+            0.12,
+            0.25,
+            0.35,
+            0.76,
+            0.32
+          ],
+          [
+            0.65,
+            0.12,
+            0.25,
+            0.72,
+            0.76,
+            0.32
+          ],
+          [
+            0.28,
+            0.12,
+            0.68,
+            0.35,
+            0.76,
+            0.75
+          ],
+          [
+            0.65,
+            0.12,
+            0.68,
+            0.72,
+            0.76,
+            0.75
+          ],
+          [
+            0.27,
+            0.19,
+            0.27,
+            0.73,
+            0.23,
+            0.73
+          ],
+          [
+            0.29,
+            0,
+            0.29,
+            0.36,
+            0.1,
+            0.36
+          ],
+          [
+            0.64,
+            0,
+            0.29,
+            0.71,
+            0.1,
+            0.36
+          ],
+          [
+            0.29,
+            0,
+            0.64,
+            0.36,
+            0.1,
+            0.71
+          ],
+          [
+            0.64,
+            0,
+            0.64,
+            0.71,
+            0.1,
+            0.71
+          ],
+          [
+            0.32,
+            0,
+            0.32,
+            0.68,
+            0.09,
+            0.68
+          ]
+        ],
+        "collisionBoxes": [
+          [
+            0.26,
+            0.09,
+            0.27,
+            0.74,
+            0.16,
+            0.73
+          ],
+          [
+            0.3,
+            0.16,
+            0.31,
+            0.7,
+            0.2,
+            0.69
+          ],
+          [
+            0.31,
+            0.21,
+            0.33,
+            0.69,
+            0.66,
+            0.67
+          ],
+          [
+            0.29,
+            0.66,
+            0.29,
+            0.71,
+            0.73,
+            0.71
+          ],
+          [
+            0.36,
+            0.73,
+            0.36,
+            0.64,
+            0.78,
+            0.64
+          ],
+          [
+            0.46,
+            0.78,
+            0.46,
+            0.54,
+            0.84,
+            0.54
+          ],
+          [
+            0.47,
+            0.84,
+            0.47,
+            0.53,
+            0.92,
+            0.53
+          ],
+          [
+            0.28,
+            0.12,
+            0.25,
+            0.35,
+            0.76,
+            0.32
+          ],
+          [
+            0.65,
+            0.12,
+            0.25,
+            0.72,
+            0.76,
+            0.32
+          ],
+          [
+            0.28,
+            0.12,
+            0.68,
+            0.35,
+            0.76,
+            0.75
+          ],
+          [
+            0.65,
+            0.12,
+            0.68,
+            0.72,
+            0.76,
+            0.75
+          ],
+          [
+            0.27,
+            0.19,
+            0.27,
+            0.73,
+            0.23,
+            0.73
+          ],
+          [
+            0.29,
+            0,
+            0.29,
+            0.36,
+            0.1,
+            0.36
+          ],
+          [
+            0.64,
+            0,
+            0.29,
+            0.71,
+            0.1,
+            0.36
+          ],
+          [
+            0.29,
+            0,
+            0.64,
+            0.36,
+            0.1,
+            0.71
+          ],
+          [
+            0.64,
+            0,
+            0.64,
+            0.71,
+            0.1,
+            0.71
+          ],
+          [
+            0.32,
+            0,
+            0.32,
+            0.68,
+            0.09,
+            0.68
+          ]
+        ],
+        "occupiedOffsets": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "supportOffsets": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ],
+        "supportPolicy": "floor",
+        "physical": true,
+        "builderResolvable": true,
+        "livePlaceable": false,
+        "saveWritten": false
+      },
+      "fittedParts": [
+        {
+          "box": [
+            0.32,
+            0,
+            0.32,
+            0.68,
+            0.09,
+            0.68
+          ],
+          "material": "oak",
+          "tint": [
+            0.53,
+            0.35,
+            0.18
+          ],
+          "source": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e"
+        }
+      ],
+      "fittedStockShape": {
+        "symbol": "pack4:035",
+        "sourcePack": 4,
+        "numericId": 165,
+        "orientation": 0,
+        "variant": null,
+        "visibleBoxes": [
+          [
+            0.26,
+            0.09,
+            0.27,
+            0.74,
+            0.16,
+            0.73
+          ],
+          [
+            0.3,
+            0.16,
+            0.31,
+            0.7,
+            0.2,
+            0.69
+          ],
+          [
+            0.31,
+            0.21,
+            0.33,
+            0.69,
+            0.66,
+            0.67
+          ],
+          [
+            0.35,
+            0.23,
+            0.325,
+            0.65,
+            0.63,
+            0.345
+          ],
+          [
+            0.35,
+            0.23,
+            0.655,
+            0.65,
+            0.63,
+            0.675
+          ],
+          [
+            0.29,
+            0.66,
+            0.29,
+            0.71,
+            0.73,
+            0.71
+          ],
+          [
+            0.36,
+            0.73,
+            0.36,
+            0.64,
+            0.78,
+            0.64
+          ],
+          [
+            0.46,
+            0.78,
+            0.46,
+            0.54,
+            0.84,
+            0.54
+          ],
+          [
+            0.47,
+            0.84,
+            0.47,
+            0.53,
+            0.92,
+            0.53
+          ],
+          [
+            0.28,
+            0.12,
+            0.25,
+            0.35,
+            0.76,
+            0.32
+          ],
+          [
+            0.65,
+            0.12,
+            0.25,
+            0.72,
+            0.76,
+            0.32
+          ],
+          [
+            0.28,
+            0.12,
+            0.68,
+            0.35,
+            0.76,
+            0.75
+          ],
+          [
+            0.65,
+            0.12,
+            0.68,
+            0.72,
+            0.76,
+            0.75
+          ],
+          [
+            0.27,
+            0.19,
+            0.27,
+            0.73,
+            0.23,
+            0.73
+          ],
+          [
+            0.29,
+            0,
+            0.29,
+            0.36,
+            0.1,
+            0.36
+          ],
+          [
+            0.64,
+            0,
+            0.29,
+            0.71,
+            0.1,
+            0.36
+          ],
+          [
+            0.29,
+            0,
+            0.64,
+            0.36,
+            0.1,
+            0.71
+          ],
+          [
+            0.64,
+            0,
+            0.64,
+            0.71,
+            0.1,
+            0.71
+          ]
+        ],
+        "selectionBoxes": [
+          [
+            0.26,
+            0.09,
+            0.27,
+            0.74,
+            0.16,
+            0.73
+          ],
+          [
+            0.3,
+            0.16,
+            0.31,
+            0.7,
+            0.2,
+            0.69
+          ],
+          [
+            0.31,
+            0.21,
+            0.33,
+            0.69,
+            0.66,
+            0.67
+          ],
+          [
+            0.35,
+            0.23,
+            0.325,
+            0.65,
+            0.63,
+            0.345
+          ],
+          [
+            0.35,
+            0.23,
+            0.655,
+            0.65,
+            0.63,
+            0.675
+          ],
+          [
+            0.29,
+            0.66,
+            0.29,
+            0.71,
+            0.73,
+            0.71
+          ],
+          [
+            0.36,
+            0.73,
+            0.36,
+            0.64,
+            0.78,
+            0.64
+          ],
+          [
+            0.46,
+            0.78,
+            0.46,
+            0.54,
+            0.84,
+            0.54
+          ],
+          [
+            0.47,
+            0.84,
+            0.47,
+            0.53,
+            0.92,
+            0.53
+          ],
+          [
+            0.28,
+            0.12,
+            0.25,
+            0.35,
+            0.76,
+            0.32
+          ],
+          [
+            0.65,
+            0.12,
+            0.25,
+            0.72,
+            0.76,
+            0.32
+          ],
+          [
+            0.28,
+            0.12,
+            0.68,
+            0.35,
+            0.76,
+            0.75
+          ],
+          [
+            0.65,
+            0.12,
+            0.68,
+            0.72,
+            0.76,
+            0.75
+          ],
+          [
+            0.27,
+            0.19,
+            0.27,
+            0.73,
+            0.23,
+            0.73
+          ],
+          [
+            0.29,
+            0,
+            0.29,
+            0.36,
+            0.1,
+            0.36
+          ],
+          [
+            0.64,
+            0,
+            0.29,
+            0.71,
+            0.1,
+            0.36
+          ],
+          [
+            0.29,
+            0,
+            0.64,
+            0.36,
+            0.1,
+            0.71
+          ],
+          [
+            0.64,
+            0,
+            0.64,
+            0.71,
+            0.1,
+            0.71
+          ]
+        ],
+        "collisionBoxes": [
+          [
+            0.26,
+            0.09,
+            0.27,
+            0.74,
+            0.16,
+            0.73
+          ],
+          [
+            0.3,
+            0.16,
+            0.31,
+            0.7,
+            0.2,
+            0.69
+          ],
+          [
+            0.31,
+            0.21,
+            0.33,
+            0.69,
+            0.66,
+            0.67
+          ],
+          [
+            0.29,
+            0.66,
+            0.29,
+            0.71,
+            0.73,
+            0.71
+          ],
+          [
+            0.36,
+            0.73,
+            0.36,
+            0.64,
+            0.78,
+            0.64
+          ],
+          [
+            0.46,
+            0.78,
+            0.46,
+            0.54,
+            0.84,
+            0.54
+          ],
+          [
+            0.47,
+            0.84,
+            0.47,
+            0.53,
+            0.92,
+            0.53
+          ],
+          [
+            0.28,
+            0.12,
+            0.25,
+            0.35,
+            0.76,
+            0.32
+          ],
+          [
+            0.65,
+            0.12,
+            0.25,
+            0.72,
+            0.76,
+            0.32
+          ],
+          [
+            0.28,
+            0.12,
+            0.68,
+            0.35,
+            0.76,
+            0.75
+          ],
+          [
+            0.65,
+            0.12,
+            0.68,
+            0.72,
+            0.76,
+            0.75
+          ],
+          [
+            0.27,
+            0.19,
+            0.27,
+            0.73,
+            0.23,
+            0.73
+          ],
+          [
+            0.29,
+            0,
+            0.29,
+            0.36,
+            0.1,
+            0.36
+          ],
+          [
+            0.64,
+            0,
+            0.29,
+            0.71,
+            0.1,
+            0.36
+          ],
+          [
+            0.29,
+            0,
+            0.64,
+            0.36,
+            0.1,
+            0.71
+          ],
+          [
+            0.64,
+            0,
+            0.64,
+            0.71,
+            0.1,
+            0.71
+          ]
+        ],
+        "occupiedOffsets": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "supportOffsets": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ],
+        "supportPolicy": "floor",
+        "physical": true,
+        "builderResolvable": true,
+        "livePlaceable": false,
+        "saveWritten": false
+      },
+      "fittedShapeKey": "[\"4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e\",\"pack4:035\",[[0.32,0,0.32,0.68,0.09,0.68]],[\"oak\"]]"
+    }
+  },
+  "candidateOnly": true,
+  "admitted": false,
+  "actualInstalled": false
+}

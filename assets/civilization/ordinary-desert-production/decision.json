@@ -2,32 +2,48 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 776,
+  "priorProductionVersions": 777,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:fishing-lodge:enchanted-forest:large:002",
-      "sourceVersion": "6f136a7bf58dc03aff7e085aa6061bb58db3520379ac58ad2e0652050cf696ea",
+      "canonicalId": "r2:potion-shop:desert:small:01",
+      "sourceVersion": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
       "source": {
-        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout2-phase2-fishing-harbor-fitted-source-only/r1_fishing-lodge_enchanted-forest_large_002/successor-source.json",
-        "blob": "7f6329c0b4ff5540774ffb942d14b04b78d4f4c8"
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/scout4-sundried-indexed-source-only/successor-source.json",
+        "blob": "e24c81b76bfb90ab193a9f69f297ec5042aeb4eb"
       },
-      "role": "passive-public-access",
+      "role": "shopkeeper",
       "classes": [
-        "town"
+        "village"
       ],
       "turns": 0,
-      "biome": "enchanted-forest",
-      "prefabDependenciesSha256": "3a453c031e026663b1e51264780da5f76f482e279cc87b87c6b984ae0e7c5b08",
-      "placementContractSha256": "a8c3f45b8f109e99dc4c7ec926e69cf6469ab31fff86b39b0576b0a5a99dc992",
-      "native": "sha256:3a453c031e026663b1e51264780da5f76f482e279cc87b87c6b984ae0e7c5b08#r1:fishing-lodge:enchanted-forest:large:002",
-      "originalVisual": "sha256:3a453c031e026663b1e51264780da5f76f482e279cc87b87c6b984ae0e7c5b08#r1:fishing-lodge:enchanted-forest:large:002",
-      "functional": "sha256:f97025b7f57895f931a952508fa899dfd97b6c9a68e376ded3c70e5ba7f57f98#r1:fishing-lodge:enchanted-forest:large:002",
-      "placementReceipt": "sha256:367ff2046ebc3fc89a28a4d9dec4cfd3a6f5ea71a79def22d53e30f79e246f82#r1:fishing-lodge:enchanted-forest:large:002",
-      "prefabQualificationReceiptSha256": "36445ffd55b31abba1561396a056cc1ca15466f59371e5e47fc9734684445095",
+      "biome": "desert",
+      "prefabDependenciesSha256": "dc3cefb3ff2e21dab224c7c075fd0016f97a8706ecaa25841a86a4ed37bf15db",
+      "placementContractSha256": "4e02fc1c0067b42feb8ab671b34c60f35786c2b38e35d5152adbb58a60127d96",
+      "native": "sha256:dc3cefb3ff2e21dab224c7c075fd0016f97a8706ecaa25841a86a4ed37bf15db#r2:potion-shop:desert:small:01",
+      "originalVisual": "sha256:dc3cefb3ff2e21dab224c7c075fd0016f97a8706ecaa25841a86a4ed37bf15db#r2:potion-shop:desert:small:01",
+      "functional": "sha256:0a4ecf968d5e24488dd826193ea0a605ea5e87b7ebee4b9e9bf6ec9120f8e8c9#r2:potion-shop:desert:small:01",
+      "placementReceipt": "sha256:6ee00787a1678695826cc2207cf78c53c1f39f23c29a36d193fe901d4c6db983#r2:potion-shop:desert:small:01",
+      "prefabQualificationReceiptSha256": "11a2a09eb4ece6166c3e4baf838140b99dc5559bb2b13a7dec931427206fb1da",
       "siteQualificationReceiptsSha256": [
-        "367ff2046ebc3fc89a28a4d9dec4cfd3a6f5ea71a79def22d53e30f79e246f82",
-        "59a42307b2fbb391ba458ffdbcef8159e4cab366011a0c202f9bc64bfb3a08f4"
+        "6ee00787a1678695826cc2207cf78c53c1f39f23c29a36d193fe901d4c6db983",
+        "69f09ae21088c7b79d5a43a4c3d5082a490c2356457ad3ee2475a7933640d3b6"
+      ],
+      "staffedJobEvidenceSha256": [
+        "0a4ecf968d5e24488dd826193ea0a605ea5e87b7ebee4b9e9bf6ec9120f8e8c9",
+        "fa37723a49a3cddfe0572593c059502dce48230d46e29570f07f4f80eb686d3e",
+        "cf9b13d70c0b96c47fdbd4580ee4a2afebf48179e2bf4627021f169b2adccfb0",
+        "dd24b3ff9423c1c9a69b7af066dcddadd5ecf30ae0963af02b3dcf0c18e5f0c4",
+        "718659e0cc62e6e02a51ec6eb1c3dfe51ff81e9ca5527e53752fd6071d1ffae1",
+        "9ac45de3a3b24ad897a7eff3b095db5495fca58422f0733af793b9f5038c09ec",
+        "094e96b82405c5226d4a51639be69f97a9c584892943032853f410d1916ed077",
+        "f14d40fcd32b9185ddb7332fe76e433f1896b48f6c77f9767de0f0c0c4b6be08",
+        "2417bb236dde19e097cc4fecc6926ba2d8d3b7111cbed586d634e149e3eb06f1",
+        "cf22448d76ecbf3c72f8138449503c98dfe8c1d741e2d707a9f77789b29668d0",
+        "e39ef0d94ce4d6cf66b302b3471918c10bb16e4696309abc79043fdfb00cab06",
+        "97942a86c08b62f36bd7a152c3a59d90fc0b828bf3e2780d01551fd574237299",
+        "8572d64e1cad4368dfcee72cf4ccdcc44e5f09138919b75cda5bb738e96dbb50",
+        "4bd5fada4c24fa149b7cb64dbd770aaecde1115d46daf1f77e60ed278a6eeb90"
       ]
     }
   ]
