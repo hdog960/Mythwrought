@@ -1,0 +1,826 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "head": "254a1d8aed63f1c6912991c9b9a038436a406747",
+  "revision": 1703,
+  "pins": [
+    "e4a05a39404f91928437687e9e4b15573665e9947e2b13810abec8820222ca97",
+    "bf525b633d1105ab119433086dffa3030f5a7015cc6e4c5828135789f31909eb",
+    "f94c7acfb45c7c73bcef7c352076edd88dc51985d5f1b99f114c5ea9140063e0",
+    "aaac67fb8cf0241e42637c0416a289d93cc0dfa5d5c98280270a211f84a7e757",
+    "c17fd2523c095e555032284b8eab7221d17fb74f190e37e8af1a2719de954acf"
+  ],
+  "operationalPin": "11aa89e96e7f7185e9b29734202e2f187257c9f2f29492bb70003edd2193fc73",
+  "id": "r1:fishing-lodge:snow:medium:003",
+  "version": "9e843524f8d042500be5cc1539fe54eb71f393b393372f3d62bef30cf33f07a7",
+  "contract": "a31b0ead144863f1bf94d932a639fbbc6db531f1dd54cc3d896bff6e5f785973",
+  "sourceReceipt": "6dae73decd156a6c16ae8689d7af8b9abb94a1d8",
+  "sourceProofSha256": "9c355536ca5c07e9684c1ef5e9e4e919cdbf652f74593e1ebc2d78a1dc488b04",
+  "role": "passive-public-access",
+  "standingRecommendedDesignAuthorizedByRoot": true,
+  "rootApprovedExactLegacyInterpretation": true,
+  "workerFree": true,
+  "workingMechanics": 0,
+  "exactRegistration": {
+    "key": "icewillow",
+    "canonicalId": "r1:fishing-lodge:snow:medium:003",
+    "sourceVersion": "9e843524f8d042500be5cc1539fe54eb71f393b393372f3d62bef30cf33f07a7",
+    "placementContractSha256": "a31b0ead144863f1bf94d932a639fbbc6db531f1dd54cc3d896bff6e5f785973",
+    "entrance": [
+      9,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "pack4:059",
+      "pack4:057",
+      "pack4:058",
+      "pack4:058",
+      "pack4:057",
+      "pack4:059",
+      "pack4:057"
+    ],
+    "fixtures": [
+      [
+        "arrival-bench",
+        [
+          9,
+          1,
+          10
+        ]
+      ],
+      [
+        "gear-rack",
+        [
+          21,
+          1,
+          10
+        ]
+      ],
+      [
+        "repair-table",
+        [
+          8,
+          1,
+          24
+        ]
+      ],
+      [
+        "sorting-table",
+        [
+          26,
+          1,
+          25
+        ]
+      ],
+      [
+        "net-drying-rack",
+        [
+          23,
+          1,
+          35
+        ]
+      ],
+      [
+        "landing-bench",
+        [
+          33,
+          1,
+          36
+        ]
+      ],
+      [
+        "spare-rack",
+        [
+          34,
+          1,
+          49
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "arrival",
+        [
+          10,
+          1,
+          10
+        ]
+      ],
+      [
+        "gear",
+        [
+          22,
+          1,
+          10
+        ]
+      ],
+      [
+        "repair",
+        [
+          9,
+          1,
+          24
+        ]
+      ],
+      [
+        "sorting",
+        [
+          27,
+          1,
+          25
+        ]
+      ],
+      [
+        "drying",
+        [
+          24,
+          1,
+          35
+        ]
+      ],
+      [
+        "landing",
+        [
+          34,
+          1,
+          36
+        ]
+      ],
+      [
+        "rear-store",
+        [
+          35,
+          1,
+          49
+        ]
+      ]
+    ],
+    "legacyEvidenceMode": "legacy-explicit-inert",
+    "authorProgram": "staggered cold-weather arrival and gear store, middle net repair rooms, offset southern landing and drying annex around a side snow recess; no ice water or fishing simulation"
+  },
+  "sourceEvidence": {
+    "legacyEvidenceMode": "legacy-explicit-inert",
+    "authorProgram": "staggered cold-weather arrival and gear store, middle net repair rooms, offset southern landing and drying annex around a side snow recess; no ice water or fishing simulation",
+    "fixtureAssets": [
+      "pack4:059",
+      "pack4:057",
+      "pack4:058",
+      "pack4:058",
+      "pack4:057",
+      "pack4:059",
+      "pack4:057"
+    ],
+    "exactSourceHasNoRegisteredStockService": true,
+    "bearingProfileOnlyReference": true,
+    "noGenericServiceInference": true
+  },
+  "exactRetainedControlledActual": {
+    "head": "003b4bacd39b086f708938a964be1852612d40ed",
+    "revision": 1683,
+    "origin": [
+      469,
+      20,
+      471
+    ],
+    "seed": 1417612859,
+    "actualStockSourceReadback": 5305,
+    "walkable": 1050,
+    "fittedParts": 72,
+    "rayMeshCount": 72,
+    "warm": [
+      {
+        "t": [
+          9,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          15,
+          1,
+          7
+        ],
+        "points": 13,
+        "fw": {
+          "ok": true,
+          "frames": 178,
+          "reached": 13,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 178,
+          "reached": 13,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          9,
+          1,
+          15
+        ],
+        "points": 17,
+        "fw": {
+          "ok": true,
+          "frames": 236,
+          "reached": 17,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 235,
+          "reached": 17,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          21,
+          1,
+          15
+        ],
+        "points": 27,
+        "fw": {
+          "ok": true,
+          "frames": 383,
+          "reached": 27,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 382,
+          "reached": 27,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          19,
+          1,
+          23
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 496,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 496,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          26,
+          1,
+          30
+        ],
+        "points": 47,
+        "fw": {
+          "ok": true,
+          "frames": 674,
+          "reached": 47,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 672,
+          "reached": 47,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          28,
+          1,
+          38
+        ],
+        "points": 57,
+        "fw": {
+          "ok": true,
+          "frames": 821,
+          "reached": 57,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 820,
+          "reached": 57,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          33,
+          1,
+          44
+        ],
+        "points": 68,
+        "fw": {
+          "ok": true,
+          "frames": 979,
+          "reached": 68,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 978,
+          "reached": 68,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          10,
+          1,
+          10
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 147,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 147,
+          "reached": 11,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          22,
+          1,
+          10
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          9,
+          1,
+          24
+        ],
+        "points": 26,
+        "fw": {
+          "ok": true,
+          "frames": 363,
+          "reached": 26,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 362,
+          "reached": 26,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          27,
+          1,
+          25
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 617,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 617,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          24,
+          1,
+          35
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 776,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 775,
+          "reached": 54,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          34,
+          1,
+          36
+        ],
+        "points": 65,
+        "fw": {
+          "ok": true,
+          "frames": 936,
+          "reached": 65,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 935,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          35,
+          1,
+          49
+        ],
+        "points": 75,
+        "fw": {
+          "ok": true,
+          "frames": 1081,
+          "reached": 75,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1080,
+          "reached": 75,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "t": [
+          9,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          15,
+          1,
+          7
+        ],
+        "points": 13,
+        "fw": {
+          "ok": true,
+          "frames": 178,
+          "reached": 13,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 178,
+          "reached": 13,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          9,
+          1,
+          15
+        ],
+        "points": 17,
+        "fw": {
+          "ok": true,
+          "frames": 236,
+          "reached": 17,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 235,
+          "reached": 17,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          21,
+          1,
+          15
+        ],
+        "points": 27,
+        "fw": {
+          "ok": true,
+          "frames": 383,
+          "reached": 27,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 382,
+          "reached": 27,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          19,
+          1,
+          23
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 496,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 496,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          26,
+          1,
+          30
+        ],
+        "points": 47,
+        "fw": {
+          "ok": true,
+          "frames": 674,
+          "reached": 47,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 672,
+          "reached": 47,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          28,
+          1,
+          38
+        ],
+        "points": 57,
+        "fw": {
+          "ok": true,
+          "frames": 821,
+          "reached": 57,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 820,
+          "reached": 57,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          33,
+          1,
+          44
+        ],
+        "points": 68,
+        "fw": {
+          "ok": true,
+          "frames": 979,
+          "reached": 68,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 978,
+          "reached": 68,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          10,
+          1,
+          10
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 147,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 147,
+          "reached": 11,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          22,
+          1,
+          10
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          9,
+          1,
+          24
+        ],
+        "points": 26,
+        "fw": {
+          "ok": true,
+          "frames": 363,
+          "reached": 26,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 362,
+          "reached": 26,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          27,
+          1,
+          25
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 617,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 617,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          24,
+          1,
+          35
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 776,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 775,
+          "reached": 54,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          34,
+          1,
+          36
+        ],
+        "points": 65,
+        "fw": {
+          "ok": true,
+          "frames": 936,
+          "reached": 65,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 935,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          35,
+          1,
+          49
+        ],
+        "points": 75,
+        "fw": {
+          "ok": true,
+          "frames": 1081,
+          "reached": 75,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1080,
+          "reached": 75,
+          "reason": null
+        }
+      }
+    ],
+    "exactSavedCold": "01fd302166f7d4fdb1cff55d9a4ea65a45c2516e5bec6d69b8d6f4e29b50916a",
+    "exactBeforeRollback": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "playerRetained": true,
+    "separateProcessCold": true,
+    "negativeBindings": 6
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "needsDispatcherOrdinaryLot": true,
+  "needsPixelActualOrdinaryRoleSaveCold": true,
+  "roleEvidenceOnly": true,
+  "noReplay": true,
+  "retainedPriorRoleProofSha256": "c077dbc549d07773d868fba6934f9c4407b2be496689625f4aebb0a3d9a8abac",
+  "roleRegistrationFiles": [
+    {
+      "rel": "tools/civilization/approved-visitor-lodges.mjs",
+      "preimage": "702c1170e78a8487a102d60525146019ec9903f1dd8120102a4b23bef834ee63",
+      "postimage": "04f4f0cadf1d08a55df3412c148e8d88da7bf5cb6045472b83809b379c74fc0b"
+    },
+    {
+      "rel": "src/civilization/ordinary-single-shop-health.mjs",
+      "preimage": "f3feef60e07f3302c55f5559f3e37d13f52107a7f5916b7deef845bd93cdaeea",
+      "postimage": "ecce454ab581c3925e86e1b7e4b31da015b575fc1e4d50f14e6f65bcaf996246"
+    }
+  ],
+  "regressionSha256": "1e401b9f13ea5917b70261fad796e529ed4d21434a615f6176f4399f254d129d",
+  "provenance": "Root supervised exact retained private controlled role behavior; no natural site/road, local inference or official catalog credit"
+}
