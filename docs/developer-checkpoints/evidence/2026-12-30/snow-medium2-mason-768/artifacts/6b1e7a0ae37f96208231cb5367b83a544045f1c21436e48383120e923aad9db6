@@ -1,0 +1,154 @@
+{
+  "schema": "mythwrought.material-workshop-one-site-composite.v1",
+  "id": "r3a:stonemason:snow:medium:2",
+  "version": "93fd105933a5a94a098c252601ef4b912539a0add8c194f32e2c28ba3d236586",
+  "role": "stonemason",
+  "workerId": "civ:surface-v1:2131249359:30:-32:snow-stonemason-medium-2:stonemason",
+  "source": {
+    "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+    "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "44e11d531d089d1a6b981cb9cfc9231206b5161499620845f5b9f9c548ae1863",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:30:-32",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    23421,
+    10,
+    -24144
+  ],
+  "settlement": "Wintercross",
+  "fixtures": [
+    {
+      "at": [
+        33,
+        0,
+        36
+      ],
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        23454,
+        10,
+        -24108
+      ]
+    },
+    {
+      "at": [
+        33,
+        1,
+        36
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab",
+      "point": [
+        23454,
+        11,
+        -24108
+      ]
+    },
+    {
+      "at": [
+        5,
+        0,
+        34
+      ],
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        23426,
+        10,
+        -24110
+      ]
+    },
+    {
+      "at": [
+        5,
+        1,
+        34
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "paired-stone-slab",
+      "point": [
+        23426,
+        11,
+        -24110
+      ]
+    },
+    {
+      "at": [
+        33,
+        2,
+        36
+      ],
+      "numericId": 170,
+      "orientation": 0,
+      "variant": null,
+      "point": [
+        23454,
+        12,
+        -24108
+      ]
+    },
+    {
+      "at": [
+        5,
+        2,
+        34
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        23426,
+        12,
+        -24110
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:snow:medium:2",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "reportSha256": "267b0e53cf102d3019beb1bef68cdb3d4ceb5b914f6e2ef7e05eca0c0defcd87",
+  "nativeSha256": "5573f334f21238e020df99a52febefb18a04b3dabef3b1f58b17e5ff508cbc78",
+  "nativePairSha256": "ee202352ace60ecfe4eb8c881c214768e6ba3e6e99866d0a8769f507ca632456",
+  "manifestSha256": "028bebafdbd18ac37586a871e66e6885da98a00208a0cc0c81eff434b80490d5",
+  "requireExactCloseFrontAtB": true,
+  "firstSiteOnly": true,
+  "originalReportHeld": true,
+  "compositeClosure": {
+    "rawOriginalReportSha256": "267b0e53cf102d3019beb1bef68cdb3d4ceb5b914f6e2ef7e05eca0c0defcd87",
+    "coldVisualSupplementSha256": "541d4dd8757a95984c778e00b3a44d7877d69209f2a3e1ad0013785d2b1135d0",
+    "independentCompositeSha256": "4388325874f83738e2533c195fe8d4de93f2c8b0e0dd0298469d8ce749421659",
+    "rootDirectSha256": "88cf9c973d0f620ee9cc90b057991418c03d1e173a807f46a75ba3c1717ff569",
+    "originalReportNotRewritten": true,
+    "originalWarmColdRolePreserved": true,
+    "visualOnlySupplement": true,
+    "firstSiteOnly": true
+  }
+}
