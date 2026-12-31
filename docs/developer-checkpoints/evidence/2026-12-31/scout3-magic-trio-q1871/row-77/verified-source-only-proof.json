@@ -1,0 +1,311 @@
+{
+  "authority": false,
+  "source": "db06991b34c792e1c4c0969d64b12bd5f8ee2cb890db670640ba8b1ea64002aa",
+  "previous": "c0e0b62028e1801c44daf689f9b16eb93c19e7754a74793f5b4798b393711e85",
+  "contract": "06df26bc4cfc690aa1d541b253ace8620272f670365f2bef51fd4fd3266483e9",
+  "classification": "town",
+  "biome": "mountain",
+  "classificationBasis": "source-control size eligibility only not an actual placed settlement",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "archivedActualWarmColdRetained": true,
+  "archivedRawBankSha256": "bda794ccd0865615b24393e02420e93136894455f0fae1447ad9ac89fce8113d",
+  "archivedRollback": "b5f09a20bef4a985cf6c9b9f61975568efa81d015161ff0ccc821be9b7570c98",
+  "actualCurrentMount": false,
+  "actualCurrentRetainedCold": true,
+  "actualCurrentRetainedProofPath": "docs/developer-checkpoints/evidence/2026-12-31/scout3-magic-trio-q1871/row-77/current-retained-cold-and-rollback.json",
+  "actualCurrentRetainedProofSha256": "63e6a34e3c973a45b47fd28b35fc05ad9cb97706438214298429aa2a28f81a9c",
+  "groupCurrentColdPath": "docs/developer-checkpoints/evidence/2026-12-31/scout3-magic-trio-q1871/group-current-cold-receipt.json",
+  "groupCurrentColdSha256": "40e9a51fbde92594e57f53c05dae6e7876b9def0e0b4534fd73dfe746f94e82b",
+  "sourceExactCurrentBinder": true,
+  "currentBinderPath": "docs/developer-checkpoints/evidence/2026-12-31/scout3-magic-trio-q1871/current-exact-binder.json",
+  "currentBinderSha256": "6f956c6c7e52ad1ece3ea3b3f15442b61675b8238788eb2135cf92e9ec04951a",
+  "sourceOriginalRowsAndRouteTargetsUnchangedExceptExactFixtureChoices": true,
+  "exactFixtureChoices": [
+    {
+      "at": [
+        53,
+        2,
+        15
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 3,
+      "aisle": [
+        54,
+        2,
+        15
+      ],
+      "target": {
+        "name": "Northeast relic chamber",
+        "x": 62,
+        "z": 19
+      },
+      "authoredUse": "arcane-display"
+    },
+    {
+      "at": [
+        17,
+        2,
+        19
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 0,
+      "aisle": [
+        17,
+        2,
+        20
+      ],
+      "target": {
+        "name": "Long western reception",
+        "x": 21,
+        "z": 32
+      },
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        24,
+        2,
+        28
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 0,
+      "aisle": [
+        24,
+        2,
+        29
+      ],
+      "target": {
+        "name": "Long western reception",
+        "x": 21,
+        "z": 32
+      },
+      "authoredUse": "curio-display"
+    },
+    {
+      "at": [
+        61,
+        2,
+        28
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 2,
+      "aisle": [
+        61,
+        2,
+        27
+      ],
+      "target": {
+        "name": "Northeast relic chamber",
+        "x": 62,
+        "z": 19
+      },
+      "authoredUse": "relic-shelf"
+    },
+    {
+      "at": [
+        66,
+        2,
+        53
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 3,
+      "aisle": [
+        67,
+        2,
+        53
+      ],
+      "target": {
+        "name": "Wide eastern exhibition",
+        "x": 83,
+        "z": 55
+      },
+      "authoredUse": "arcane-display"
+    },
+    {
+      "at": [
+        24,
+        2,
+        67
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 3,
+      "aisle": [
+        25,
+        2,
+        67
+      ],
+      "target": {
+        "name": "Southwest reserve hall",
+        "x": 30,
+        "z": 68
+      },
+      "authoredUse": "reserve-shelf"
+    },
+    {
+      "at": [
+        43,
+        2,
+        93
+      ],
+      "asset": "pack5:087",
+      "variant": "curio-arcade",
+      "orientation": 1,
+      "aisle": [
+        42,
+        2,
+        93
+      ],
+      "target": {
+        "name": "Low dispatch gallery",
+        "x": 32,
+        "z": 91
+      },
+      "authoredUse": "reserve-shelf"
+    }
+  ],
+  "originalFixtureCoordinatesMaterialRolePreserved": true,
+  "currentUnitFixtureContacts": 28,
+  "actualCurrentDoorProofs": [
+    {
+      "at": [
+        10,
+        2,
+        25
+      ],
+      "offset": [
+        0.1,
+        0
+      ],
+      "closedBlocks": true,
+      "openReopenSupported": true,
+      "stockStatesRestored": true
+    },
+    {
+      "at": [
+        10,
+        2,
+        26
+      ],
+      "offset": [
+        0.1,
+        0
+      ],
+      "closedBlocks": true,
+      "openReopenSupported": true,
+      "stockStatesRestored": true
+    }
+  ],
+  "actualCurrentRouteCount": 44,
+  "actualCurrentPageBilling": {
+    "actualPageCostMatch": 7,
+    "maxMeshBytes": 33696,
+    "pages": [
+      {
+        "eye": [
+          10.5,
+          22.5,
+          25.5
+        ],
+        "nearby": 4,
+        "plannedPages": 4,
+        "selectedPages": 4,
+        "selectedBytes": 134784
+      },
+      {
+        "eye": [
+          10.5,
+          22.5,
+          26.5
+        ],
+        "nearby": 4,
+        "plannedPages": 4,
+        "selectedPages": 4,
+        "selectedBytes": 134784
+      },
+      {
+        "eye": [
+          21.5,
+          22.5,
+          32.5
+        ],
+        "nearby": 5,
+        "plannedPages": 5,
+        "selectedPages": 5,
+        "selectedBytes": 168480
+      },
+      {
+        "eye": [
+          62.5,
+          22.5,
+          19.5
+        ],
+        "nearby": 5,
+        "plannedPages": 5,
+        "selectedPages": 5,
+        "selectedBytes": 168480
+      },
+      {
+        "eye": [
+          83.5,
+          22.5,
+          55.5
+        ],
+        "nearby": 2,
+        "plannedPages": 2,
+        "selectedPages": 2,
+        "selectedBytes": 67392
+      },
+      {
+        "eye": [
+          30.5,
+          22.5,
+          68.5
+        ],
+        "nearby": 4,
+        "plannedPages": 4,
+        "selectedPages": 4,
+        "selectedBytes": 134784
+      },
+      {
+        "eye": [
+          32.5,
+          22.5,
+          91.5
+        ],
+        "nearby": 2,
+        "plannedPages": 2,
+        "selectedPages": 2,
+        "selectedBytes": 67392
+      }
+    ],
+    "unchangedCaps": {
+      "MAX_BYTES": 20971520,
+      "MAX_PAGES": 80,
+      "PAGE_BYTES": 393216,
+      "PAGE_INSTANCES": 12
+    }
+  },
+  "negativeBindings": 11,
+  "proofCompleteUtc": "2026-12-31T18:42:25.032Z",
+  "reviewRouting": {
+    "stage": "prepared-source",
+    "next": "Pixel+Root",
+    "requiredMissingProof": [
+      "role",
+      "ordinary-placement",
+      "official-admission"
+    ],
+    "exceptionSupportOnly": true
+  }
+}
