@@ -1,0 +1,265 @@
+{
+  "authority": false,
+  "exactHistoricalFamilyPass": true,
+  "result": {
+    "id": "r1:harbor-office:enchanted-forest:medium:003",
+    "version": "674e258b7aee9ccc647c90802c4f54ece754379bcbb573860b6beacfad8e3788",
+    "site": "civ:surface-v1:449173:20:-11",
+    "seed": 449173,
+    "origin": [
+      15729,
+      9,
+      -7948
+    ],
+    "reportSha256": "728e4354ae05297e262627ff87a9ec21bc508e26511f59f35a229c81969be8a5",
+    "pairSha256": "2383b4606e111d8fd08ebaf9f8e6133f9192a5b67594d1df03f5c88fa57af0c0",
+    "verifiedFunctional": true,
+    "admitted": false,
+    "role": "passive-public-access"
+  },
+  "negatives": [
+    "wrong-source",
+    "wrong-seed",
+    "wrong-receipt",
+    "wrong-physical-artifact"
+  ],
+  "archivePrefix": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/",
+  "expected": {
+    "head": "75796b873222e048fe0d3bb7ce054774579b6e87",
+    "id": "r1:harbor-office:enchanted-forest:medium:003",
+    "version": "674e258b7aee9ccc647c90802c4f54ece754379bcbb573860b6beacfad8e3788",
+    "contractSha256": "180248387d18a46a4364ad1b637880cda6aa6dbd5d4f682c04faa6f6730b4cec",
+    "site": "civ:surface-v1:449173:20:-11",
+    "seed": 449173,
+    "origin": [
+      15729,
+      9,
+      -7948
+    ],
+    "turns": 0,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/receipt.json",
+    "reportPath": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/report.json",
+    "pairPath": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/pair.json",
+    "receiptSha256": "75731bfa75a788dc0b65472b2827d81bf37bb47409e9d2d571c906a4c0e63dae",
+    "reportSha256": "728e4354ae05297e262627ff87a9ec21bc508e26511f59f35a229c81969be8a5",
+    "pairSha256": "2383b4606e111d8fd08ebaf9f8e6133f9192a5b67594d1df03f5c88fa57af0c0"
+  },
+  "artifacts": {
+    "contract.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/contract.json",
+      "sha256": "180248387d18a46a4364ad1b637880cda6aa6dbd5d4f682c04faa6f6730b4cec"
+    },
+    "counter-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/counter-0.png",
+      "sha256": "bdc2166fc5b54799bc465df1b33784b831a65e330c474bf0c1fe908a47e7b0cd"
+    },
+    "counter-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/counter-1.png",
+      "sha256": "9c5802b8143b9ef6501be5d9eefe522759fa4c991446640219d9686ced35002b"
+    },
+    "custody.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/custody.json",
+      "sha256": "52428348c41b8bc0699a0103b4e523947e13e752af213e9814f1ca29f4a76281"
+    },
+    "failed-clone-diagnosis.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/failed-clone-diagnosis.json",
+      "sha256": "3e3da62c74c4a67d65f61b5824259b9a2665be57657917d59b1ae3a753391413"
+    },
+    "failed-pack5-profile-bank-match.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/failed-pack5-profile-bank-match.json",
+      "sha256": "bd67a6444869aa3111d75525bce197f88adafb6e8d6ae949b3a30cdd5eae87cf"
+    },
+    "floor-fixture.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/floor-fixture.json",
+      "sha256": "cd0f971507db6454c5842e383b303ff9cb691ffd8af27a196679f6d99f55e695"
+    },
+    "health-cold-boot.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-cold-boot.json",
+      "sha256": "19250fd013230960b08284e288861f5eb643c0deb15be65c2d15553a9f3adf98"
+    },
+    "health-cold-room-setup.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-cold-room-setup.json",
+      "sha256": "22fc1db0fef41a7880f4382a5fd8c2cca6d88864ae7db249ac164d4fcc5f4cea"
+    },
+    "health-cold-room.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-cold-room.json",
+      "sha256": "6752ede62e5a4676f1705a72bad94837ba8f4d102c5cceea1cc8e9a746c60fb1"
+    },
+    "health-return.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-return.json",
+      "sha256": "057dba3e706e0754f2198ba52d95bae15df1f8c10295132e8895c46b0f7266a4"
+    },
+    "health-room-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-room-0.json",
+      "sha256": "f59f07c5b1abbf2084f1e453f606bbbdcbe70079c5918348be80ac08bd85e0db"
+    },
+    "health-room-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-room-1.json",
+      "sha256": "5e8bde5edbd859b53c4de909e49f778f16e032cc5512c38b5e160cf0e05599c3"
+    },
+    "health-room-2.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-room-2.json",
+      "sha256": "1ae030b1978f72c3322fbf8db3fdfcc5c67daa5a7a7e226b485765460b6e0f8c"
+    },
+    "health-room-3.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-room-3.json",
+      "sha256": "1da536d490788bb3975f7ab70f6396fe5c5fe28e03400f7934576785ff0f68d8"
+    },
+    "health-room-4.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-room-4.json",
+      "sha256": "f52fbe0995d60a4457f1d457e5b3914c6f4ed814ea573b0a5e1512fee5e5ad40"
+    },
+    "health-room-5.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-room-5.json",
+      "sha256": "36ad7535b1f1d201948ba849d8ace6f378a253eae141542e161a798bf26329e7"
+    },
+    "health-route-start.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-route-start.json",
+      "sha256": "7b7b4049f4a8124fc2cb53052efd564d8fbc180843fe4f36937f6b4baaf3fdbe"
+    },
+    "health-saved.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-saved.json",
+      "sha256": "77f032d480d4cba7b527cd3187ab22fcb969b89917cd7035cd3669021c6c1f13"
+    },
+    "health-view-after-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-view-after-0.json",
+      "sha256": "c26d6b463faf35ab06ee81abe9cfb737e6352397bfa3c2e15a1ef305d183f2cc"
+    },
+    "health-view-after-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-view-after-1.json",
+      "sha256": "d8312c0518045b26ba29b87af8dcee6bfb3f7b5f6ba317a84aaff187d1694575"
+    },
+    "health-view-before-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-view-before-0.json",
+      "sha256": "da776e35c03f41c529c823b82b1950790653facb165e0a79d862211fe2ac89f1"
+    },
+    "health-view-before-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-view-before-1.json",
+      "sha256": "4e928d40c388bda43190b103500023d0cd9d48d663119a9837867ceca736c537"
+    },
+    "health-view-ready-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-view-ready-0.json",
+      "sha256": "33411b4d88271c9bfbbc6455f72a77eb8f5b04b6359aa2fde4ac991ed556a8fd"
+    },
+    "health-view-ready-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-view-ready-1.json",
+      "sha256": "0dca304e0ffb6b44c7692eaecd0b923296146643a78aa565b66815da53d88c7e"
+    },
+    "health-warm-boot.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/health-warm-boot.json",
+      "sha256": "af4da05609b806b680319bf3cd6fc626ca61a8f13001086894fd105673e3377d"
+    },
+    "input.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/input.json",
+      "sha256": "530cbb5bdcd79032d5685d04a11c00f203b7b08373744575beee4add118bbd09"
+    },
+    "inside.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/inside.png",
+      "sha256": "fb0341f9416f5ae3f1fd7d39f75b0103efc65eee3eba0f7c9492b67806801906"
+    },
+    "manifest.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/manifest.json",
+      "sha256": "0a1906a38502025fc3751279b9bc87d25fdb37cd305f93c5972dd2cd3e19f7fd"
+    },
+    "native.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/native.json",
+      "sha256": "422297a35252b17d2fd756453248a902eae6292d2df2c662ff1d43b006dafc33"
+    },
+    "optimized-route.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/optimized-route.json",
+      "sha256": "a667f09a178ff0bd32a80ace45b0f1459a5c7890990e700b76036a6c91836206"
+    },
+    "pack5-cold-readiness.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/pack5-cold-readiness.json",
+      "sha256": "4906ef11ba1f2a4973ad20938606cf34f832770191553a893c8c291e13387629"
+    },
+    "pack5-warm-readiness.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/pack5-warm-readiness.json",
+      "sha256": "e2eb349e3a1e36d18daadff8f51767716bd3738c171230a4dad46812637f1f9e"
+    },
+    "renderer-cache-refusal.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/renderer-cache-refusal.json",
+      "sha256": "5e5f136d9aaaf63f1f534e84bb9c7dd8e2d5d104650bdd1b2deff8bc6af708da"
+    },
+    "renderer-manifest.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/renderer-manifest.json",
+      "sha256": "0e2e77817778447bcf3629b3fbb485351d9dc103ec02ca8362333efb81a30515"
+    },
+    "renderer-ray-refusal.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/renderer-ray-refusal.json",
+      "sha256": "28d02af63e53954e1a93a96a75b8a2d928ab8853cebc0b4970b806597cacf098"
+    },
+    "renderer-refusal-before-patch.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/renderer-refusal-before-patch.json",
+      "sha256": "d777f14d4082eb12ed5c2504caf4db472f660b92e08306b35fb987122a231c68"
+    },
+    "renderer-scope-q1753.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/renderer-scope-q1753.json",
+      "sha256": "597d5787fdd874512a27da3bfb8986fc3b8c36db6152e00668a4341b7705c5c1"
+    },
+    "renderer-supplement.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/renderer-supplement.json",
+      "sha256": "c1c01d9f9201988a7d2811f816d68683a961e1e2a78a4cb71cc2436bed27b99c"
+    },
+    "reservation.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/reservation.json",
+      "sha256": "360e000cec61d39d802367d15d36f43d1e53900fefe0b2395aea044911fa4d0d"
+    },
+    "returned.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/returned.png",
+      "sha256": "3a8ebbb88c31beb6631e1c669eb73d4f153321b562852a449743c57de482eb11"
+    },
+    "roof-components.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/roof-components.json",
+      "sha256": "abcaa80f0b44b3aeded14088980229ee08a05b07d179241afd437e17dcb918c2"
+    },
+    "roof.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/roof.json",
+      "sha256": "9d73a7a50f41c86684b01e21465c6e59a7f7d78bdeb902c1c7db948d8918602c"
+    },
+    "room-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/room-0.png",
+      "sha256": "efa8727ce685499a100e8c2f2aa0cafc13d094baae30747ce87a3de661449504"
+    },
+    "room-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/room-1.png",
+      "sha256": "48b9d19110511a383956a71fd9b8f0c341aec04aa28f100f5c7e1fbc9295a358"
+    },
+    "room-2.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/room-2.png",
+      "sha256": "1a4a5b182eb7478e184344060e3f533332908c46e27f8a4424c0dfd6f0e2afb6"
+    },
+    "room-3.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/room-3.png",
+      "sha256": "a6f8418a6adb28ffa1d33d6b73dc2bba3e02d2432c29b5f4546134804e409189"
+    },
+    "room-4.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/room-4.png",
+      "sha256": "ed2797c2ac135e373ddce42d2e43c10b3f35c13a63e627114b80a806d97180d3"
+    },
+    "room-5.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/room-5.png",
+      "sha256": "fb0341f9416f5ae3f1fd7d39f75b0103efc65eee3eba0f7c9492b67806801906"
+    },
+    "room-cold.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/room-cold.png",
+      "sha256": "edff7b527b4def612b9aeb919cc825fbc8332976fbe29a4129dd360b4fcdce3d"
+    },
+    "settings-save.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/settings-save.png",
+      "sha256": "a030ddd28d108e19b407c30c1ca19dbdeafa615e8458a84a60fb3c4ee823cdfc"
+    },
+    "source.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/source.json",
+      "sha256": "674e258b7aee9ccc647c90802c4f54ece754379bcbb573860b6beacfad8e3788"
+    },
+    "whole-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/whole-0.png",
+      "sha256": "64e9b6f165f38f4b0f7edc1d870a8c0335389673f6f7403b748f7bea375d8888"
+    },
+    "whole-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/tidalroot-A-live-retained/whole-1.png",
+      "sha256": "a0bafc4708a1b88fd4472fdf16c92f7e82cf61e783a77cfd1cb2cc3abb9b440b"
+    }
+  }
+}
