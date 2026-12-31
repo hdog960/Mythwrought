@@ -1,0 +1,57 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "group": "five-bookshops",
+  "phase": "warm",
+  "revision": 1834,
+  "pid": 11168,
+  "stamp": "2026-12-31T15:03:07.967Z",
+  "batchPin": "f6e3892602be60b699f3201d0cf0388210a6c9e26d20e3dffc6ff0d7bb2ed935",
+  "results": [
+    {
+      "id": "r2:bookshop:mountain:medium:01",
+      "mode": "warm",
+      "ok": false,
+      "held": true,
+      "error": "Expected values to be strictly deep-equal:\n\n7 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n\n7 !== 0\n\n    at verifyOne (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-current.mjs:4:5546)\n    at async file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-current.mjs:14:1971",
+      "authority": false
+    },
+    {
+      "id": "r2:bookshop:snow:small:01",
+      "mode": "warm",
+      "ok": false,
+      "held": true,
+      "error": "Expected values to be strictly deep-equal:\n\n7 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n\n7 !== 0\n\n    at verifyOne (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-current.mjs:4:5546)\n    at async file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-current.mjs:14:1971",
+      "authority": false
+    },
+    {
+      "id": "r2:bookshop:mountain:medium:03",
+      "mode": "warm",
+      "ok": false,
+      "held": true,
+      "error": "Expected values to be strictly deep-equal:\n\n7 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n\n7 !== 0\n\n    at verifyOne (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-current.mjs:4:5546)\n    at async file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-current.mjs:14:1971",
+      "authority": false
+    },
+    {
+      "id": "r2:bookshop:snow:medium:03",
+      "mode": "warm",
+      "ok": false,
+      "held": true,
+      "reason": "Exact preflight hold retained; no warm/cold replay",
+      "preflightRefusal": "Wrong fitted source reference",
+      "preflightSha256": "703d7caf43f1228b96ec0fc6ae21db0d9fe2a32239f6ec540178955147cfcbbe"
+    },
+    {
+      "id": "r2:bookshop:enchanted-forest:medium:02",
+      "mode": "warm",
+      "ok": false,
+      "held": true,
+      "reason": "Exact preflight hold retained; no warm/cold replay",
+      "preflightRefusal": "Wrong fitted source reference",
+      "preflightSha256": "703d7caf43f1228b96ec0fc6ae21db0d9fe2a32239f6ec540178955147cfcbbe"
+    }
+  ]
+}

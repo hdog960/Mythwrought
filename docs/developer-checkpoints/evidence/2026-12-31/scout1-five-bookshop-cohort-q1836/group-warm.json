@@ -1,0 +1,56 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "group": "five-bookshops",
+  "phase": "warm",
+  "revision": 1836,
+  "pid": 22472,
+  "stamp": "2026-12-31T15:15:14.844Z",
+  "batchPin": "f6e3892602be60b699f3201d0cf0388210a6c9e26d20e3dffc6ff0d7bb2ed935",
+  "controlPin": "ba93d83d742801c539ab78dd81aa563cc9bac9cf7eaf977277e7ba5bba792868",
+  "results": [
+    {
+      "id": "r2:bookshop:mountain:medium:01",
+      "mode": "warm",
+      "ok": false,
+      "held": true,
+      "error": "Unsupported fitted owner pack3:023",
+      "stack": "Error: Unsupported fitted owner pack3:023\n    at verify (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-doorlane-current.mjs:11:13)\n    at verifyOne (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-doorlane-current.mjs:14:2409)\n    at async file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-doorlane-current.mjs:15:1914",
+      "authority": false
+    },
+    {
+      "id": "r2:bookshop:snow:small:01",
+      "mode": "warm",
+      "ok": false,
+      "held": true,
+      "error": "Unsupported fitted owner pack3:025",
+      "stack": "Error: Unsupported fitted owner pack3:025\n    at verify (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-doorlane-current.mjs:11:13)\n    at verifyOne (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-doorlane-current.mjs:14:2409)\n    at async file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-doorlane-current.mjs:15:1914",
+      "authority": false
+    },
+    {
+      "ok": true,
+      "id": "r2:bookshop:mountain:medium:03",
+      "mode": "warm",
+      "artifact": "D:/MW-CIV-Scout-Forest-Cohorts-q1832/actual-five-bookshop-r2_bookshop_mountain_medium_03-q1836-144_17_112-warm-bank.json",
+      "sha256": "28032435cf8490e02f25c6fbd8d8281e06ce888f81bb4900b0e5d8c7dd0ccafc"
+    },
+    {
+      "id": "r2:bookshop:snow:medium:03",
+      "mode": "warm",
+      "ok": false,
+      "held": true,
+      "error": "Invalid registered shape",
+      "stack": "TypeError: Invalid registered shape\n    at raycastShapes (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/src/voxel-shape-interactions.mjs:65:39)\n    at verify (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-doorlane-current.mjs:12:945)\n    at verifyOne (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-doorlane-current.mjs:14:2409)\n    at async file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-doorlane-current.mjs:15:1914",
+      "authority": false
+    },
+    {
+      "id": "r2:bookshop:enchanted-forest:medium:02",
+      "mode": "warm",
+      "ok": false,
+      "held": true,
+      "error": "Invalid registered shape",
+      "stack": "TypeError: Invalid registered shape\n    at raycastShapes (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/src/voxel-shape-interactions.mjs:65:39)\n    at verify (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-doorlane-current.mjs:12:945)\n    at verifyOne (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-doorlane-current.mjs:14:2409)\n    at async file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-doorlane-current.mjs:15:1914",
+      "authority": false
+    }
+  ]
+}

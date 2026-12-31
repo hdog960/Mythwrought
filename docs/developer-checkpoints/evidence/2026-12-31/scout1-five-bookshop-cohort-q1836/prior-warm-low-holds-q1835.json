@@ -1,0 +1,58 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "group": "five-bookshops",
+  "phase": "warm",
+  "revision": 1835,
+  "pid": 10688,
+  "stamp": "2026-12-31T15:08:21.406Z",
+  "batchPin": "f6e3892602be60b699f3201d0cf0388210a6c9e26d20e3dffc6ff0d7bb2ed935",
+  "controlPin": "20b221125a31cbbb7beaf39ea3fa5e0f58ed9eba2c7534bde93bf025041a1229",
+  "results": [
+    {
+      "id": "r2:bookshop:mountain:medium:01",
+      "mode": "warm",
+      "ok": false,
+      "held": true,
+      "error": "Authored open door center must be clear",
+      "stack": "AssertionError [ERR_ASSERTION]: Authored open door center must be clear\n    at verify (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-low-current.mjs:5:1091)\n    at verifyOne (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-low-current.mjs:13:2532)\n    at async file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-low-current.mjs:14:1914",
+      "authority": false
+    },
+    {
+      "id": "r2:bookshop:snow:small:01",
+      "mode": "warm",
+      "ok": false,
+      "held": true,
+      "error": "Authored open door center must be clear",
+      "stack": "AssertionError [ERR_ASSERTION]: Authored open door center must be clear\n    at verify (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-low-current.mjs:5:1091)\n    at verifyOne (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-low-current.mjs:13:2532)\n    at async file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-low-current.mjs:14:1914",
+      "authority": false
+    },
+    {
+      "id": "r2:bookshop:mountain:medium:03",
+      "mode": "warm",
+      "ok": false,
+      "held": true,
+      "error": "Authored open door center must be clear",
+      "stack": "AssertionError [ERR_ASSERTION]: Authored open door center must be clear\n    at verify (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-low-current.mjs:5:1091)\n    at verifyOne (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-low-current.mjs:13:2532)\n    at async file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-low-current.mjs:14:1914",
+      "authority": false
+    },
+    {
+      "id": "r2:bookshop:snow:medium:03",
+      "mode": "warm",
+      "ok": false,
+      "held": true,
+      "error": "Authored open door center must be clear",
+      "stack": "AssertionError [ERR_ASSERTION]: Authored open door center must be clear\n    at verify (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-low-current.mjs:5:1091)\n    at verifyOne (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-low-current.mjs:13:2532)\n    at async file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-low-current.mjs:14:1914",
+      "authority": false
+    },
+    {
+      "id": "r2:bookshop:enchanted-forest:medium:02",
+      "mode": "warm",
+      "ok": false,
+      "held": true,
+      "error": "Authored open door center must be clear",
+      "stack": "AssertionError [ERR_ASSERTION]: Authored open door center must be clear\n    at verify (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-low-current.mjs:5:1091)\n    at verifyOne (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-low-current.mjs:13:2532)\n    at async file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-low-current.mjs:14:1914",
+      "authority": false
+    }
+  ]
+}

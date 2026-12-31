@@ -1,0 +1,48 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "group": "five-bookshops",
+  "phase": "cold",
+  "revision": 1836,
+  "pid": 7548,
+  "stamp": "2026-12-31T15:16:00.375Z",
+  "batchPin": "f6e3892602be60b699f3201d0cf0388210a6c9e26d20e3dffc6ff0d7bb2ed935",
+  "controlPin": "ba93d83d742801c539ab78dd81aa563cc9bac9cf7eaf977277e7ba5bba792868",
+  "results": [
+    {
+      "id": "r2:bookshop:mountain:medium:01",
+      "mode": "cold",
+      "ok": false,
+      "held": true,
+      "reason": "No exact completed warm bank at verified low origin; not replaying or claiming pass"
+    },
+    {
+      "id": "r2:bookshop:snow:small:01",
+      "mode": "cold",
+      "ok": false,
+      "held": true,
+      "reason": "No exact completed warm bank at verified low origin; not replaying or claiming pass"
+    },
+    {
+      "ok": true,
+      "id": "r2:bookshop:mountain:medium:03",
+      "mode": "cold",
+      "artifact": "D:/MW-CIV-Scout-Forest-Cohorts-q1832/actual-five-bookshop-r2_bookshop_mountain_medium_03-q1836-144_17_112-verified.json",
+      "sha256": "25f304cbad11d0eb999008bd87c73a78ad131cb309cc8790eeba3153f052d160"
+    },
+    {
+      "id": "r2:bookshop:snow:medium:03",
+      "mode": "cold",
+      "ok": false,
+      "held": true,
+      "reason": "No exact completed warm bank at verified low origin; not replaying or claiming pass"
+    },
+    {
+      "id": "r2:bookshop:enchanted-forest:medium:02",
+      "mode": "cold",
+      "ok": false,
+      "held": true,
+      "reason": "No exact completed warm bank at verified low origin; not replaying or claiming pass"
+    }
+  ]
+}

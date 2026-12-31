@@ -1,0 +1,49 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "head": "37ee67e5729efcffdc30353dfb9cdff419a6bcda",
+  "actualProfiles": [
+    "r2:bookshop:mountain:medium:01",
+    "r2:bookshop:snow:small:01",
+    "r2:bookshop:mountain:medium:03",
+    "r2:bookshop:snow:medium:03",
+    "r2:bookshop:enchanted-forest:medium:02"
+  ],
+  "releaseProfiles": [
+    "r2:bookshop:mountain:medium:03"
+  ],
+  "onlyActualPassed": true,
+  "held": [
+    {
+      "id": "r2:bookshop:mountain:medium:01",
+      "mode": "cold",
+      "ok": false,
+      "held": true,
+      "reason": "No exact completed warm bank at verified low origin; not replaying or claiming pass"
+    },
+    {
+      "id": "r2:bookshop:snow:small:01",
+      "mode": "cold",
+      "ok": false,
+      "held": true,
+      "reason": "No exact completed warm bank at verified low origin; not replaying or claiming pass"
+    },
+    {
+      "id": "r2:bookshop:snow:medium:03",
+      "mode": "cold",
+      "ok": false,
+      "held": true,
+      "reason": "No exact completed warm bank at verified low origin; not replaying or claiming pass"
+    },
+    {
+      "id": "r2:bookshop:enchanted-forest:medium:02",
+      "mode": "cold",
+      "ok": false,
+      "held": true,
+      "reason": "No exact completed warm bank at verified low origin; not replaying or claiming pass"
+    }
+  ],
+  "sameExactGuardRuntimeAndAdapter": true,
+  "allOther172ProfilesPreserved": true,
+  "selectionPredicateExactProfileOnly": true
+}

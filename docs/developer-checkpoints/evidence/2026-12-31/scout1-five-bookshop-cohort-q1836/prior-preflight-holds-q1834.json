@@ -1,0 +1,87 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "group": "five-bookshops",
+  "phase": "preflight",
+  "revision": 1834,
+  "pid": 1336,
+  "stamp": "2026-12-31T15:01:53.118Z",
+  "batchPin": "f6e3892602be60b699f3201d0cf0388210a6c9e26d20e3dffc6ff0d7bb2ed935",
+  "results": [
+    {
+      "id": "r2:bookshop:mountain:medium:01",
+      "source": "57241157f851bad17817666aea9a791c1a4d451b7268c1213d795e559e606abf",
+      "contract": "ddd6913511620c7710bd76aa8d4b3c2d6f4566321096329c9664f82419edcca1",
+      "profile": "9cc21cdca3fd49b95c079d6d74a72cf4c7fdd0a0513d7cdd562418fb79b30cc2",
+      "pins": [
+        "4486020ebfcef5b2dc007083b9c622d3a26c3a7410fb74801d8c5f33f074865c",
+        "88aba276f280ccb66e815576151eb01a5db634df07856ddde4545bcf07b09794",
+        "0244db846be5d51751ad112642c3a8c82039217109401dbe4968e1218e14ca9e",
+        "1931de8c11620dca710609904ca84ae94e608ab2cc195d74edf2d68bb7900e4e",
+        "86ffbb1c5e77bf2ab056f095c244226c7d90c6fe498d39c017819e13bcdaed75",
+        "95f72d71253e41c8a17a50eb6dc3cda3ca42ad96647fad4fbd5f814da58e4289"
+      ],
+      "preflight": true,
+      "manual": 649,
+      "stockRows": 2281,
+      "authority": false,
+      "stageBinding": true
+    },
+    {
+      "id": "r2:bookshop:snow:small:01",
+      "source": "3d854dc4061ff6d96b197716ff0f21f8769d4ee797554eecaf0f6a7d92f79b99",
+      "contract": "54d3fea7f7bfd87af872fbcfee219e01cf67a9840ac0fd5f560ec78822c8997a",
+      "profile": "adae7f20a3250ff43a3c2184fdfb4c79f0ac5e62802a870446737fce01e2390c",
+      "pins": [
+        "4486020ebfcef5b2dc007083b9c622d3a26c3a7410fb74801d8c5f33f074865c",
+        "88aba276f280ccb66e815576151eb01a5db634df07856ddde4545bcf07b09794",
+        "0244db846be5d51751ad112642c3a8c82039217109401dbe4968e1218e14ca9e",
+        "1931de8c11620dca710609904ca84ae94e608ab2cc195d74edf2d68bb7900e4e",
+        "86ffbb1c5e77bf2ab056f095c244226c7d90c6fe498d39c017819e13bcdaed75",
+        "95f72d71253e41c8a17a50eb6dc3cda3ca42ad96647fad4fbd5f814da58e4289"
+      ],
+      "preflight": true,
+      "manual": 614,
+      "stockRows": 2470,
+      "authority": false,
+      "stageBinding": true
+    },
+    {
+      "id": "r2:bookshop:mountain:medium:03",
+      "source": "e8394121f025a221995a714b2a3f9332f716a09d8344cdcb4faa32f701014ba4",
+      "contract": "f284756171459e6bf361fff75249c2cf166f5fdffd5cb91606a4ef0ae25c7278",
+      "profile": "0b0fc07da506b4489528919fe743220952812cbb5e53ea6e241a1963536a1e9b",
+      "pins": [
+        "4486020ebfcef5b2dc007083b9c622d3a26c3a7410fb74801d8c5f33f074865c",
+        "88aba276f280ccb66e815576151eb01a5db634df07856ddde4545bcf07b09794",
+        "0244db846be5d51751ad112642c3a8c82039217109401dbe4968e1218e14ca9e",
+        "1931de8c11620dca710609904ca84ae94e608ab2cc195d74edf2d68bb7900e4e",
+        "86ffbb1c5e77bf2ab056f095c244226c7d90c6fe498d39c017819e13bcdaed75",
+        "95f72d71253e41c8a17a50eb6dc3cda3ca42ad96647fad4fbd5f814da58e4289"
+      ],
+      "preflight": true,
+      "manual": 1220,
+      "stockRows": 5815,
+      "authority": false,
+      "stageBinding": true
+    },
+    {
+      "id": "r2:bookshop:snow:medium:03",
+      "mode": "preflight",
+      "ok": false,
+      "held": true,
+      "error": "Wrong fitted source reference",
+      "stack": "Error: Wrong fitted source reference\n    at resolve (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/src/civilization/fitted-yard-source.mjs:44:109)\n    at Object.resolve (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/src/civilization/fitted-yard-source.mjs:58:362)\n    at resolveOriginalManual14Construction (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/src/civilization/manual14-expanded-world.mjs:15:67)\n    at resolveSource (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-current.mjs:4:2424)\n    at verifyOne (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-current.mjs:4:2615)\n    at file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-current.mjs:14:956",
+      "authority": false
+    },
+    {
+      "id": "r2:bookshop:enchanted-forest:medium:02",
+      "mode": "preflight",
+      "ok": false,
+      "held": true,
+      "error": "Wrong fitted source reference",
+      "stack": "Error: Wrong fitted source reference\n    at resolve (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/src/civilization/fitted-yard-source.mjs:44:109)\n    at Object.resolve (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/src/civilization/fitted-yard-source.mjs:58:362)\n    at resolveOriginalManual14Construction (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/src/civilization/manual14-expanded-world.mjs:15:67)\n    at resolveSource (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-current.mjs:4:2424)\n    at verifyOne (file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-current.mjs:4:2615)\n    at file:///D:/MW-CIV-Scout-Bookshop-Five-Shared-Private/verify-five-bookshops-group-current.mjs:14:956",
+      "authority": false
+    }
+  ]
+}

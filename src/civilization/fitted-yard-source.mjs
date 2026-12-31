@@ -1,3 +1,4 @@
+import {scoutMountainSnowBookshopProfiles} from './scout-mountainsnow-bookshop-q1832-pins.mjs';
 import {exactAcademyProfile} from './scout1-academy-private-pins.mjs';
 import {hall} from './scout2-hall.mjs';
 import {snow} from './scout2-snow.mjs';
@@ -9,7 +10,17 @@ import {resolveManualFivePackAsset} from '../builder-assets/manual-five-pack.mjs
 const supportedPose=(p,s)=>fit.plan(s)&&(p.sourceVersion!==hall.sourceVersion||eq(s.origin,[468,17,470]))&&(fit.maxPack5LocalY(p)===null||s.origin[1]+fit.maxPack5LocalY(p)<UPPER_MIN_Y);
 const key=a=>a?.join(','),at=(s,a)=>a.map((v,i)=>v+s.origin[i]),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export async function academyStockRows(b,v){const p=fit.candidate({canonicalId:b.id,sourceVersion:v});if(!exactAcademyProfile(p)||b.type!=='arcane-academy'||!Array.isArray(b.cells))throw Error('Wrong exact private academy source');await fit.ensureSource(p);if(!eq(b.localBearings,p.profile))throw Error('Wrong exact private academy profile');const{originalInstitutionPlacement}=await import('./original-institution.mjs');return originalInstitutionPlacement(b,v).overlay.staticPlacements.map(({at,asset,role,orientation})=>({at,asset,role,orientation}));}
-async function ordered(b,v){
+export async function ordered(b,v){
+ if(scoutMountainSnowBookshopProfiles.some(f=>f.sourceVersion===v&&f.canonicalId===b.id)){
+   const {readOriginalButcherFixtures}=await import('./original-trade-shop-fixtures.mjs');
+   const native=new Map((b.nativeMaterialOverrides??[]).map(x=>[x.at.join(),x.asset]));
+   const choices=b.category==='butcher'?readOriginalButcherFixtures(b):[];
+   return b.voxels.map(x=>{
+     const at=[x.x,x.y,x.z],t=choices.find(r=>key(r.at)===key(at));
+     return {at,asset:native.get(key(at))??x.material,role:x.kind,orientation:t?.orientation??x.orientation??0,variant:t?.variant??x.physicalVariant};
+   });
+ }
+
  if(exactAcademyProfile(fit.candidate({canonicalId:b.id,sourceVersion:v})))return academyStockRows(b,v);
  if(v===hall.sourceVersion){
   const {originalInstitutionPlacement}=await import('./original-institution.mjs');
