@@ -1,0 +1,9 @@
+ if(exactMarketRoof110){
+  const laps=p.profile.roofLaps,cut=6699;old.voxels=plain(old.voxels.slice(0,cut));const hosts=new Map(old.voxels.map(r=>[key([r.x,r.y,r.z]),r]));if(hosts.size!==cut)throw Error('Overlapping exact Desert market course');let cross=0;
+  for(const [n,j]of laps.entries()){
+   const t=old.voxels[j],r=b.voxels[cut+n],{x,y,z}=t;if(t?.kind!=='roof'||t.material!=='pack3:023'||hosts.has(key([x,y-1,z]))||!same(r,{...t,y:y-1}))throw Error('Wrong exact Desert market roof course');
+   const sameRoof=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>{const v=hosts.get(key([x+dx,y-1,z+dz]));return v?.kind==='roof'&&v.material===t.material&&v.roofProfile===t.roofProfile});
+   if(!sameRoof){const side=hosts.get(key([x-1,y-1,z])),site=p.sites.find(s=>same(s.at,[x,y-1,z]));if(![[18,13,29],[18,13,31]].some(a=>same(a,[x,y-1,z]))||t.roofProfile!=='cross-courtyard-trading-bridge'||side?.kind!=='roof'||side.material!=='pack3:023'||side.roofProfile!=='west-shade-galleries'||!same(site?.stock,{at:[x,y-1,z],asset:'pack3:023',role:'roof'})||!same(site?.parts,[[.020625,.25,.545625,.229375,1,.765625]])||!same(site?.material,['oak']))throw Error('Wrong exact Desert market cross-profile seam');cross++;}
+  }
+  if(cross!==2)throw Error('Wrong exact Desert market cross-profile count');
+ }else
