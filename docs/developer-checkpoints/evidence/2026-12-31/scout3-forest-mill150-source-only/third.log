@@ -1,0 +1,15 @@
+(node:43214) ExperimentalWarning: Web Storage is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+file:///workspace/scratch/qmill/src/civilization/settlement-fit.mjs:16
+  if (result.layoutConstraint) throw new SettlementLayoutRefusal(result.reason, result.sectionKey, result.pack3Budget);
+                                     ^
+
+SettlementLayoutRefusal [Error]: Manual 1/4 pre-save GPU chunk vertex budget exceeded: 5,11,0
+    at requireFittedConstruction (file:///workspace/scratch/qmill/src/civilization/settlement-fit.mjs:16:38)
+    at placeHouses (file:///workspace/scratch/qmill/src/civilization/hearth-materializer.mjs:185:28)
+    at placeHouse (file:///workspace/scratch/qmill/src/civilization/hearth-materializer.mjs:141:3)
+    at file:///workspace/scratch/qmill/run-yard.mjs:35:6 {
+  sectionKey: '5,11,0'
+}
+
+Node.js v24.22.3

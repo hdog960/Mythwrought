@@ -1,0 +1,19 @@
+(node:42635) ExperimentalWarning: Web Storage is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+file:///workspace/scratch/qmill/src/civilization/settlement-materializer.mjs:485
+        const refusal=new SettlementLayoutRefusal(error.message, key);
+                      ^
+
+SettlementLayoutRefusal [Error]: Upper section exceeds inherited 864 KiB budget
+    at Object.validateUpperFurnishings (file:///workspace/scratch/qmill/src/civilization/settlement-materializer.mjs:485:23)
+    at file:///workspace/scratch/qmill/run-yard.mjs:35:131 {
+  sectionKey: 'sky:5,4,0',
+  renderBudget: { phase: 'section-resident', bytes: 1124600, cap: 884736 },
+  causeStack: 'RangeError: Upper section exceeds inherited 864 KiB budget\n' +
+    '    at validateUpperSectionGeometry (file:///workspace/scratch/qmill/src/world-height-budget.mjs:106:26)\n' +
+    '    at composeTerrainMesh (file:///workspace/scratch/qmill/src/terrain-mesh-composition.mjs:286:5)\n' +
+    '    at Object.validateUpperFurnishings (file:///workspace/scratch/qmill/src/civilization/settlement-materializer.mjs:472:90)\n' +
+    '    at file:///workspace/scratch/qmill/run-yard.mjs:35:131'
+}
+
+Node.js v24.22.3

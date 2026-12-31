@@ -203,6 +203,14 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
     c[2]-=20;
    }
   }
+  if(p.profile.restack){
+   if(p.canonicalId!=="r3:mill:enchanted-forest:medium:4"||p.sourceVersion!=="9dfcc42b60e6624d73b81f2d58fa5c1260408095d5142b2a403ad897bdc71c04"||p.previous!=="6213cbf2b21315b24d40228aa5e4cfd4eaa5016b0d82d73807bb30f03bfa56da"||p.placementContractSha256!=="35ed12e10e049fbb5eeeffd5bb0ca6669c0cea9e24fe808a0748298a56d1405c"||p.profileSha256!=="2c1ec65d2d55f3128846e039b92c6b0b647fc5dc2127b063a81ef7ce4447bccc"||!same(p.profile.restack,[[10,112,[11,5,11,"pack4:057"]],[10,113,[11,5,12,"pack4:057"]],[10,130,[12,5,11,"pack4:057"]],[10,131,[12,5,12,"pack4:057"]],[10,148,[13,5,11,"pack4:057"]],[10,149,[13,5,12,"pack4:057"]],[10,166,[14,5,11,"pack4:057"]],[10,167,[14,5,12,"pack4:057"]],[10,184,[15,5,11,"pack4:057"]],[10,185,[15,5,12,"pack4:057"]],[10,202,[16,5,11,"pack4:057"]],[10,203,[16,5,12,"pack4:057"]],[10,220,[17,5,11,"pack4:057"]],[10,221,[17,5,12,"pack4:057"]]]))throw Error('Wrong grain store')
+   for(const [j,k,c] of p.profile.restack){
+    const m=old.modules[j]
+    if(m.role!=='moonseed grain caskets'||c[0]<11||c[0]>17||![11,12].includes(c[2])||c[1]!==5||c[3]!=='pack4:057'||!same(m.cells[k],[c[0],6,c[2]-2,c[3]])||!m.cells.some(t=>same(t,[c[0],5,c[2]-2,c[3]])))throw Error('Invalid casket')
+    m.cells[k]=c
+   }
+  }
   if(p.profile.divider){
    if(p.canonicalId!=='r3:mill:enchanted-forest:small:3'||p.profile.divider.length!==13)throw Error('Wrong divider')
    if(p.profile.aisle?.length!==3)throw Error('Missing west aisle')

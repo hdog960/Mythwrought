@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-scout3-snow-lumberyard68-source-only-1800';
-const ASSET_RELEASE='20261231-alpha-scout3-snow-lumberyard68-source-only-1800';
+const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-scout3-forest-mill150-source-only-1804';
+const ASSET_RELEASE='20261231-alpha-scout3-forest-mill150-source-only-1804';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b.json.gz",
@@ -212,6 +212,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/ordinary-village-butcher.mjs",
   "./src/civilization/stonemason-identities.mjs",
   "./src/civilization/inset-mason-pilot.mjs",
+  "./src/civilization/scout3-source-details/150-9dfcc42b60e6.mjs",
   "./src/civilization/scout3-source-details/68-be78b9ab296d.mjs",
   "./src/civilization/scout1-academy-details/r4-arcane-academy-mountain-medium-02-fb78a7fbf36f.mjs",
   "./src/civilization/scout1-academy-details/r4-arcane-academy-enchanted-forest-small-02-695c1b94caac.mjs",
