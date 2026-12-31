@@ -1,0 +1,54 @@
+{
+  "authority": false,
+  "head": "26b06783bfa37dec19fca704ed7e10b75a864763",
+  "revision": 1850,
+  "commonMarket119CommittedProof": "docs/developer-checkpoints/evidence/2026-12-31/scout3-market119-q1840/verified-source-only-proof.json",
+  "commonMarket119NativeCredit": false,
+  "commonStockPins": [
+    {
+      "path": "src/civilization/scout3-window.mjs",
+      "sha": "a4d1db096b10428b5bd195f36621f7d2471d70484d54d3b540d299da8db00421"
+    },
+    {
+      "path": "src/civilization/scout3-market-existing-legs.mjs",
+      "sha": "69be316b96b5abb2a291befcf077836f509a81400c97ed1decaa3839861aa672"
+    },
+    {
+      "path": "src/civilization/combined-source-local-registry.mjs",
+      "sha": "78ec708857a3c9d5e403b0b007acfcc1008f924020a55d33d51d7299e1b6cd28"
+    },
+    {
+      "path": "src/block-packs/pack-5/fixture.mjs",
+      "sha": "81a85b43481abefb6f2257126880360c78ea633189c7e81d0ed0b7ab69272f81"
+    },
+    {
+      "path": "src/pack5-integration/construction-layer.mjs",
+      "sha": "a33fc10a79d2bbc0a2b3833e9c21e32733a8062b21d6fc622f2d4789bffbf117"
+    },
+    {
+      "path": "src/pack5-integration/upper-sections.mjs",
+      "sha": "398b7cdefde7797437fde3b43ecbd5fe111ed0a5250ca853e000087bc4b81c1a"
+    },
+    {
+      "path": "src/builder-assets/manual14-mesh.mjs",
+      "sha": "7f3a56a0e2206b3899cd9787eae88737aeaa18b95d8902fea5117a5f4edd0984"
+    },
+    {
+      "path": "src/voxel.mjs",
+      "sha": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+    },
+    {
+      "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+      "sha": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+    }
+  ],
+  "changedLoadedDependencies": [
+    "src/civilization/fitted-bearing-runtime.mjs",
+    "src/civilization/hearthscript19-pin.mjs",
+    "src/civilization/scout-mountainsnow-bookshop-q1832-pins.mjs",
+    "src/civilization/scout1-palace-bath-bearing-pins.mjs"
+  ],
+  "changeScope": "Only independently accepted exact fitted-bearing other-source profiles and leaf; current four remain scout3-window profile owner with unchanged common fixture, selection, mesh, collision, route code. Different sources and archived raw banks retained; no repeated current mount or new native/placement proof. Real current fixture unit geometry and exact binder per source.",
+  "negativeBindings": 28,
+  "sourceOnly": true
+}
