@@ -1,0 +1,213 @@
+{
+  "authority": false,
+  "exactHistoricalFamilyPass": true,
+  "result": {
+    "id": "r1:harbor-office:mountain:small:001",
+    "version": "f71853c51bbd365fc63c6d1d71e64876358f9706f3b4c48c543f7714fb81cd79",
+    "site": "civ:surface-v1:77651:68:61",
+    "seed": 77651,
+    "origin": [
+      52563,
+      10,
+      47367
+    ],
+    "reportSha256": "7a98d00ecb12938a7c52fb690f0bb838533b134d06bd2de60315336620e38066",
+    "pairSha256": "61694905566b4e1138a014a97cc725d883540d0a99f8c60408e3f64e172d4296",
+    "verifiedFunctional": true,
+    "admitted": false,
+    "role": "passive-public-access"
+  },
+  "negatives": [
+    "wrong-source",
+    "wrong-seed",
+    "wrong-receipt",
+    "wrong-physical-artifact"
+  ],
+  "archivePrefix": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/",
+  "expected": {
+    "head": "65be158d84c0f4f48aff15c56d0f120af0c75359",
+    "id": "r1:harbor-office:mountain:small:001",
+    "version": "f71853c51bbd365fc63c6d1d71e64876358f9706f3b4c48c543f7714fb81cd79",
+    "contractSha256": "931a17c1fa7d485b061ffc996b9ff7cf257ec7b39771488487c7b94dd6cc8ca2",
+    "site": "civ:surface-v1:77651:68:61",
+    "seed": 77651,
+    "origin": [
+      52563,
+      10,
+      47367
+    ],
+    "turns": 0,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/receipt.json",
+    "reportPath": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/report.json",
+    "pairPath": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/pair.json",
+    "receiptSha256": "047f7482abe876720a37d2ad5352b3f1af2ad72027154062ce9d6391d36982f4",
+    "reportSha256": "7a98d00ecb12938a7c52fb690f0bb838533b134d06bd2de60315336620e38066",
+    "pairSha256": "61694905566b4e1138a014a97cc725d883540d0a99f8c60408e3f64e172d4296"
+  },
+  "artifacts": {
+    "contract.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/contract.json",
+      "sha256": "931a17c1fa7d485b061ffc996b9ff7cf257ec7b39771488487c7b94dd6cc8ca2"
+    },
+    "custody.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/custody.json",
+      "sha256": "701db10febf637912883c442e535f260fe231704a32e9d777a39cbe10c410c66"
+    },
+    "floor-fixture.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/floor-fixture.json",
+      "sha256": "de2204d048630cb78c0d9e4738f92fa1ad4761536da5ded68803cca6c3545bfa"
+    },
+    "health-cold-boot.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-cold-boot.json",
+      "sha256": "9ecf7502ff1cac660bec39de5b3028b8ea67ddad864313da42f806f33d5b9901"
+    },
+    "health-cold-room-setup.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-cold-room-setup.json",
+      "sha256": "ce52e4dd991642e11b483a478132216886d3dbf4017bbad2c8b419f1c48784ed"
+    },
+    "health-cold-room.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-cold-room.json",
+      "sha256": "75b2b5ff94638b33397c04926abb1702b1e80ac6ac16bcb794b15ea5e13b7531"
+    },
+    "health-return.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-return.json",
+      "sha256": "7e559eb54a77c1edc3fae5919534f2520b66ef12f2cf2cca7ec4faa97f9ec418"
+    },
+    "health-room-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-room-0.json",
+      "sha256": "72326e7112360e284c1b3f5aa1fa9e60a70eab65737542acb732a10ecb31b469"
+    },
+    "health-room-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-room-1.json",
+      "sha256": "d43f641249472b08da3934e393f21385a83cb29f03a7ee37c969c43b34871e48"
+    },
+    "health-room-2.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-room-2.json",
+      "sha256": "ccb79abe06aa1a92a984800329fcfef9de535c4fcecd6f1c4b8184bfab0dea04"
+    },
+    "health-room-3.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-room-3.json",
+      "sha256": "33727aa6351ef30bf6fd279b8acf58abf336e30a9dc225948dddb467b67fb933"
+    },
+    "health-room-4.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-room-4.json",
+      "sha256": "efee60aaecc560280428c90119e776541e2009ee1da09334bb18af1866359834"
+    },
+    "health-route-start.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-route-start.json",
+      "sha256": "174321c897546e26de5fac8b584bf886632e0c23b1d0fa861eb819cc650379b1"
+    },
+    "health-saved.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-saved.json",
+      "sha256": "8c63187ab8ea4da38ea2b8490acdef0c8fbc0429e120c70a633b50f6d92b4bdf"
+    },
+    "health-view-after-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-view-after-0.json",
+      "sha256": "62c651d2058e82b0b86cc4c1584a085dc90dca7c6172eb20dd865870d5ea1414"
+    },
+    "health-view-after-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-view-after-1.json",
+      "sha256": "59372786e648524d4504aa023cd9d0f8844f538c4ed0e2d70dd9a30e46d48bd6"
+    },
+    "health-view-before-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-view-before-0.json",
+      "sha256": "82abf052e38a3fb84a125cd469be53c6ba135ee6c050ce897b641235c0f11c66"
+    },
+    "health-view-before-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-view-before-1.json",
+      "sha256": "a1f6acabe291d08de363b90483cb722a000653b4e229bdcd878bab8efdbcf280"
+    },
+    "health-view-ready-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-view-ready-0.json",
+      "sha256": "9e92b0dcdbd8c2c3fa9567b190b88fdbcfb9510fd6f1bb2c0b02acc287493bc6"
+    },
+    "health-view-ready-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-view-ready-1.json",
+      "sha256": "e63a3bb6539f764e5db0fb950797b5793b812adeb4cfdff205ad2fe6ff87e835"
+    },
+    "health-warm-boot.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/health-warm-boot.json",
+      "sha256": "91edeb0cf067452df598ac8b0b6787891494d499c58190ee65f88b7e3cdf1628"
+    },
+    "input.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/input.json",
+      "sha256": "16881dacef7649fd8c10c0ac79a0580690f85f63e2079a7d3bf1e9fb0d8953c6"
+    },
+    "inside.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/inside.png",
+      "sha256": "80bd4fb7790f142944648a1dc1b159156d97cefff33e357a600e3ba8a6f9d395"
+    },
+    "manifest.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/manifest.json",
+      "sha256": "dda4a009b7646ec1e3a1555978cf0b759ff1058db379ae5ca54d9c15cc6e8a39"
+    },
+    "native.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/native.json",
+      "sha256": "7baf7d8fe47293ef05035d677c026f129d6ff25284b331dc0a9de5944454f775"
+    },
+    "optimized-route.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/optimized-route.json",
+      "sha256": "802c8fcbb05870308868dd49b05e9dc979bfc3b1185a5dae833018e54d51677f"
+    },
+    "reservation.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/reservation.json",
+      "sha256": "c7c843be84729f2554926d051d51bdb56d5fff8d07c574da8fa5dfc0b68fe6aa"
+    },
+    "returned.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/returned.png",
+      "sha256": "3ab5e24b9ac2be0f90f0f18b817ae94452737ea5c8eaa0f5bee8922dd2fba5f2"
+    },
+    "roof-components.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/roof-components.json",
+      "sha256": "e813c17a32d7859b94577fb515b108543d7c58bc2b630e871e0489d7c2a84129"
+    },
+    "roof.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/roof.json",
+      "sha256": "c9775f94f2b8115c936568908ca38c29d8e2867b399db224442cd4747d4ddea4"
+    },
+    "room-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/room-0.png",
+      "sha256": "96585b812ea54d5129ebdd01606373cbf2e3e0febdc41dfd56e2510245429e31"
+    },
+    "room-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/room-1.png",
+      "sha256": "2dfaaeec359e9d554fd499957fad459c018238d1e742947a632b6fe1dfec280c"
+    },
+    "room-2.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/room-2.png",
+      "sha256": "af4eb8734382529b8357527eeca22743a40a3e4e1d9e29f939b0e269cc8b516b"
+    },
+    "room-3.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/room-3.png",
+      "sha256": "e1eb10b0c20803bcf132546e30d67dc1a6c2947a34727201bd129d91a1ca895c"
+    },
+    "room-4.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/room-4.png",
+      "sha256": "80bd4fb7790f142944648a1dc1b159156d97cefff33e357a600e3ba8a6f9d395"
+    },
+    "room-cold.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/room-cold.png",
+      "sha256": "2a5d3936a476f65a129f21f1aa0469ba245e55e12303f276c17143c37c73dd90"
+    },
+    "root-direct-visual-review.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/root-direct-visual-review.json",
+      "sha256": "71acdceb34ea82af6b234d5b571cf446acd092f27cbed032045e3c737b3560c8"
+    },
+    "settings-save.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/settings-save.png",
+      "sha256": "a383c7ab86220c835ac6dd6592660f783ecaab221d0b3ece39003e4b3342d534"
+    },
+    "source.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/source.json",
+      "sha256": "f71853c51bbd365fc63c6d1d71e64876358f9706f3b4c48c543f7714fb81cd79"
+    },
+    "whole-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/whole-0.png",
+      "sha256": "cc280891b2adc5662e8d63081915f79678e1161b4b38fefb910b9c7f040a5a25"
+    },
+    "whole-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/highpass-A-live-retained/whole-1.png",
+      "sha256": "5556e557fd68926186843860315cdb237e773a514b42afe7e253fe6033994cff"
+    }
+  }
+}

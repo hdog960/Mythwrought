@@ -1,0 +1,416 @@
+{
+  "authority": "detached-only-stock-native-candidate-adapter",
+  "underlyingActualReport": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/r1-harbor-office-mountain-small-001-77651-68_61-1798697145947.json",
+  "underlyingActualSha256": "9f48be25226f505daf08f0c4fbcbcf41835fbb317de3c743cd37e0b3b5cb439e",
+  "rebind": "D:\\MW-CIV-Highpass-Pixel-Private-q1737/rebind-A-q1738.json",
+  "rebindSha256": "ed46e44422dfa1738ca67170ce0bcc91ee70a6ba705be7baa4dc81357a9b31cc",
+  "seed": 77651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:77651:68:61",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      52611,
+      8,
+      47291
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 9,
+    "bearingSamples": 22,
+    "surfaceMaterials": [
+      1,
+      400,
+      402
+    ],
+    "waterSamples": 0
+  },
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "productionQualified": false,
+  "results": [
+    {
+      "canonicalId": "r1:harbor-office:mountain:small:001",
+      "sourceVersion": "f71853c51bbd365fc63c6d1d71e64876358f9706f3b4c48c543f7714fb81cd79",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          52563,
+          10,
+          47367
+        ],
+        "turns": 0,
+        "stageSha256": "0e4284dfa5c3511ebe5b848bb5b74e3a99e96615a4b2492749a88e4320cffb3a",
+        "pavedStageSha256": "f7fc91075e865ea8cefa3ff05cbc07934dca7a0a57cb085d5ec7cba540a48cb5",
+        "publicApproachCourse": {
+          "kind": "retained-exact-actual-bank-approach",
+          "scope": {
+            "seed": 77651,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:77651:68:61"
+          },
+          "contractSha256": "931a17c1fa7d485b061ffc996b9ff7cf257ec7b39771488487c7b94dd6cc8ca2",
+          "placementSha256": "0e4284dfa5c3511ebe5b848bb5b74e3a99e96615a4b2492749a88e4320cffb3a",
+          "companionPavingSha256": "f7fc91075e865ea8cefa3ff05cbc07934dca7a0a57cb085d5ec7cba540a48cb5",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                52575,
+                11,
+                47368
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 52575,
+              "feet": 10,
+              "z": 47363
+            },
+            "approachRoadEnd": {
+              "x": 52575,
+              "feet": 10,
+              "z": 47363
+            },
+            "course": [
+              {
+                "x": 52575,
+                "feet": 10,
+                "z": 47363
+              },
+              {
+                "x": 52575.1,
+                "feet": 10,
+                "z": 47363
+              },
+              {
+                "x": 52575.1,
+                "feet": 9,
+                "z": 47364
+              },
+              {
+                "x": 52575.1,
+                "feet": 9,
+                "z": 47365
+              },
+              {
+                "x": 52575.1,
+                "feet": 10,
+                "z": 47366
+              },
+              {
+                "x": 52575.1,
+                "feet": 10,
+                "z": 47367
+              },
+              {
+                "x": 52575.1,
+                "feet": 11,
+                "z": 47368
+              },
+              {
+                "x": 52575,
+                "feet": 11,
+                "z": 47369
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 107,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 125,
+              "reached": 8,
+              "reason": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "roleEvidence": {
+    "key": "highpass",
+    "canonicalId": "r1:harbor-office:mountain:small:001",
+    "sourceVersion": "f71853c51bbd365fc63c6d1d71e64876358f9706f3b4c48c543f7714fb81cd79",
+    "placementContractSha256": "931a17c1fa7d485b061ffc996b9ff7cf257ec7b39771488487c7b94dd6cc8ca2",
+    "sourceCategory": "harbor-office",
+    "entrance": [
+      12,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "pack1:006"
+    ],
+    "fixtures": [
+      [
+        "unpaid-tariff-notice",
+        [
+          7,
+          1,
+          5
+        ]
+      ],
+      [
+        "dry-ship-policy",
+        [
+          21,
+          1,
+          5
+        ]
+      ],
+      [
+        "mountain-customs-docket",
+        [
+          15,
+          1,
+          15
+        ]
+      ],
+      [
+        "stone-registrar-table",
+        [
+          5,
+          1,
+          24
+        ]
+      ],
+      [
+        "signal-flag-unpowered",
+        [
+          22,
+          1,
+          23
+        ]
+      ],
+      [
+        "cliff-stone-masonry-sample",
+        [
+          17,
+          1,
+          5
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "front-cliff-civic-counter",
+        [
+          8,
+          1,
+          5
+        ]
+      ],
+      [
+        "center-switchback-manifest",
+        [
+          16,
+          1,
+          15
+        ]
+      ],
+      [
+        "west-ledger-shelf",
+        [
+          6,
+          1,
+          24
+        ]
+      ],
+      [
+        "east-lookout-tariff",
+        [
+          22,
+          1,
+          24
+        ]
+      ],
+      [
+        "south-arch-records",
+        [
+          12,
+          1,
+          24
+        ]
+      ]
+    ],
+    "exactHarborPassiveEvidence": {
+      "mode": "explicit-inactive-world-static-wood-and-masonry-sample",
+      "author": {
+        "program": "tiny T-and-cross harbor registry with physically separate west/east cliff notches and non-functional route observation",
+        "designMethod": "fixed coordinate authored floorplan and silhouette",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+        "roofBearingApproval": false,
+        "physicalPackWindowABI": "unresolved pack4:030",
+        "sourceAuthor": "Builder 1B M2k independent XYZ blueprint",
+        "worldInteractionsEnabled": false,
+        "fishHarvestEnabled": false,
+        "actualPlantGrowth": false,
+        "customsEconomy": false,
+        "signalLightEnabled": false,
+        "upperTowerAccess": false,
+        "fullPhysicalPackABIApproved": false,
+        "certifiedLoadPath": false,
+        "sourceMaterialDependenciesUnresolved": true,
+        "creatorArtApproved": false
+      },
+      "sample": {
+        "at": [
+          17,
+          1,
+          5
+        ],
+        "asset": "pack1:006",
+        "purpose": "cliff-stone-masonry-sample",
+        "orientation": "north",
+        "stockIdentity": "Carved decorative stone",
+        "numericId": 14
+      },
+      "exhibits": [
+        {
+          "at": [
+            7,
+            1,
+            5
+          ],
+          "asset": "live:wood",
+          "purpose": "unpaid-tariff-notice",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            21,
+            1,
+            5
+          ],
+          "asset": "live:wood",
+          "purpose": "dry-ship-policy",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            15,
+            1,
+            15
+          ],
+          "asset": "live:wood",
+          "purpose": "mountain-customs-docket",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            5,
+            1,
+            24
+          ],
+          "asset": "live:wood",
+          "purpose": "stone-registrar-table",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            22,
+            1,
+            23
+          ],
+          "asset": "live:wood",
+          "purpose": "signal-flag-unpowered",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            17,
+            1,
+            5
+          ],
+          "asset": "pack1:006",
+          "purpose": "cliff-stone-masonry-sample",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack1:006 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+          },
+          "workingMechanics": null
+        }
+      ]
+    }
+  },
+  "physicalRows": 2130,
+  "candidateOnly": true,
+  "admitted": false,
+  "actualInstalled": false
+}
