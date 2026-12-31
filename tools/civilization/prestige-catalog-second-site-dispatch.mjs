@@ -1,3 +1,4 @@
+import{verifyHistoricalWorkerFreeInstitution}from'./reviewed-retained-worker-free-institution.mjs';
 import{verifyHistoricalWispbankClerk}from'./reviewed-wispbank-retained-ledger.mjs';
 import{verifyHistoricalSundriedComposite}from'./reviewed-sundried-composite-job.mjs';
 import{verifyHistoricalPassiveVisitor}from'./reviewed-retained-passive-visitor.mjs';
@@ -15,6 +16,7 @@ export function assertHistoricalMaterialRuntimeBase(base,row,git){const immediat
 async function verifyOfficialHistoricalFamily(spec,readCommitted,bytes){
  if(spec.family==='reviewed-wispbank-exact-ledger-clerk-v1')return verifyHistoricalWispbankClerk(spec,readCommitted,bytes);
  if(spec.family==='reviewed-sundried-exact-arcane-retail-paid-role-v1')return verifyHistoricalSundriedComposite(spec,readCommitted,bytes);
+ if(spec.family==='reviewed-retained-worker-free-institution-v1')return verifyHistoricalWorkerFreeInstitution(spec,readCommitted,bytes);
  if(spec.family==='reviewed-retained-passive-visitor-v1')return verifyHistoricalPassiveVisitor(spec,readCommitted,bytes);
  if(spec.family==='reviewed-mason241-retained-composite-job-v1')return verifyHistoricalMason241Retained(spec,readCommitted,bytes);
  if(spec.family==='reviewed-snowmason239-composite-job-v1')return verifyHistoricalSnowMason239(spec,readCommitted,bytes);
