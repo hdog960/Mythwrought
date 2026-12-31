@@ -1,0 +1,1887 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "a0ece693a4d21783204d2c1768c7e483811f662a",
+  "revision": 1744,
+  "id": "r1:lighthouse:enchanted-forest:small:003",
+  "version": "0023b9d44c00f91d62c975f406d50ae1394a1c3a5c3d871fbf815dfb76168379",
+  "contract": "af411880ddb7b513c4c8761cb43bd84bf4e10de1be0e922edff8bfb71f09cfdf",
+  "sourceReceipt": "1036104d25e9544688c6a9fed6f4055e7127a531",
+  "sourceProofSha256": "92338550b7f2d3e5fe2856d4d3b5999f219de669f7186f5fe2bb287697e08b98",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "lighthouse",
+  "exactRegistration": {
+    "key": "wispcrest",
+    "canonicalId": "r1:lighthouse:enchanted-forest:small:003",
+    "sourceVersion": "0023b9d44c00f91d62c975f406d50ae1394a1c3a5c3d871fbf815dfb76168379",
+    "placementContractSha256": "af411880ddb7b513c4c8761cb43bd84bf4e10de1be0e922edff8bfb71f09cfdf",
+    "sourceCategory": "lighthouse",
+    "entrance": [
+      9,
+      1,
+      2
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "pack2:013"
+    ],
+    "fixtures": [
+      [
+        "unlit-moon-beacon-record",
+        [
+          9,
+          1,
+          6
+        ]
+      ],
+      [
+        "keeper-observation-map",
+        [
+          27,
+          1,
+          10
+        ]
+      ],
+      [
+        "counterweight-notes",
+        [
+          39,
+          1,
+          24
+        ]
+      ],
+      [
+        "moss-pier-supply",
+        [
+          6,
+          1,
+          30
+        ]
+      ],
+      [
+        "silent-cross-channel-notice",
+        [
+          20,
+          1,
+          35
+        ]
+      ],
+      [
+        "waterway-chart-locker",
+        [
+          24,
+          1,
+          42
+        ]
+      ],
+      [
+        "root-moon-facade-reference",
+        [
+          27,
+          1,
+          12
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "tower-footprint",
+        [
+          10,
+          1,
+          6
+        ]
+      ],
+      [
+        "keeper-east-longhouse",
+        [
+          28,
+          1,
+          10
+        ]
+      ],
+      [
+        "north-root-bridge",
+        [
+          20,
+          1,
+          11
+        ]
+      ],
+      [
+        "east-long-canal-archive",
+        [
+          40,
+          1,
+          24
+        ]
+      ],
+      [
+        "west-low-moss-dock",
+        [
+          7,
+          1,
+          30
+        ]
+      ],
+      [
+        "southern-cross-walk",
+        [
+          34,
+          1,
+          35
+        ]
+      ],
+      [
+        "back-chart-cabinet",
+        [
+          25,
+          1,
+          42
+        ]
+      ]
+    ],
+    "exactInactiveLighthouse": {
+      "mode": "explicit-inactive-ground-visitor-only",
+      "author": {
+        "program": "Tower-first high vertical beacon with two stepped physical support caps, an east keeper counterweight gallery, long low western pier and broad rear cross channel; upper floors inaccessible and beacon unlit.",
+        "designMethod": "fixed coordinate authored floorplan and silhouette",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "sourceAuthor": "Builder 1B M2R third-variant fully authored XYZ",
+        "creatorArtApproved": false,
+        "certifiedLoadPath": false,
+        "fullPhysicalPackABIApproved": false,
+        "producerAABBApproved": false,
+        "orientationYawApproved": false,
+        "pack4GlazingApproved": false,
+        "worldInteractionsEnabled": false,
+        "actualPlantGrowth": false,
+        "signalLightEnabled": false,
+        "upperTowerAccess": false,
+        "authoringM2R": true
+      },
+      "stockSample": {
+        "at": [
+          27,
+          1,
+          12
+        ],
+        "asset": "pack2:013",
+        "purpose": "root-moon-facade-reference",
+        "orientation": "north",
+        "numericId": 59,
+        "stockIdentity": "Planed oak plank block"
+      },
+      "exhibits": [
+        {
+          "at": [
+            9,
+            1,
+            6
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "unlit-moon-beacon-record",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            27,
+            1,
+            10
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "keeper-observation-map",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            39,
+            1,
+            24
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "counterweight-notes",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            6,
+            1,
+            30
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "moss-pier-supply",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            20,
+            1,
+            35
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "silent-cross-channel-notice",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            24,
+            1,
+            42
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "waterway-chart-locker",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            27,
+            1,
+            12
+          ],
+          "role": "furnishing",
+          "asset": "pack2:013",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack2:013 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+          },
+          "purpose": "root-moon-facade-reference",
+          "producerCollisionABIApproved": false,
+          "mountingApproved": false,
+          "yawApproved": false
+        }
+      ],
+      "prisms": [
+        {
+          "at": [
+            9,
+            34,
+            10
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "unlit-bright-moon-antenna",
+          "signalLightOn": false,
+          "hardwareIphoneApproved": false
+        },
+        {
+          "at": [
+            9,
+            35,
+            10
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "unlit-bright-moon-antenna",
+          "signalLightOn": false,
+          "hardwareIphoneApproved": false
+        },
+        {
+          "at": [
+            9,
+            36,
+            10
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "unlit-bright-moon-antenna",
+          "signalLightOn": false,
+          "hardwareIphoneApproved": false
+        },
+        {
+          "at": [
+            9,
+            37,
+            10
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "unlit-bright-moon-antenna",
+          "signalLightOn": false,
+          "hardwareIphoneApproved": false
+        },
+        {
+          "at": [
+            9,
+            38,
+            10
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "unlit-bright-moon-antenna",
+          "signalLightOn": false,
+          "hardwareIphoneApproved": false
+        },
+        {
+          "at": [
+            9,
+            39,
+            10
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "unlit-bright-moon-antenna",
+          "signalLightOn": false,
+          "hardwareIphoneApproved": false
+        },
+        {
+          "at": [
+            9,
+            40,
+            10
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "unlit-bright-moon-antenna",
+          "signalLightOn": false,
+          "hardwareIphoneApproved": false
+        },
+        {
+          "at": [
+            9,
+            41,
+            10
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "unlit-bright-moon-antenna",
+          "signalLightOn": false,
+          "hardwareIphoneApproved": false
+        }
+      ],
+      "noUpperAccess": true,
+      "noLiveSignal": true
+    }
+  },
+  "roleRegistrationFiles": [
+    {
+      "path": "tools/civilization/approved-visitor-lodges.mjs",
+      "previousSha256": "f560985e8fb6f11be2a7a2a4e50d151d6b35f798b38eb5de54950848bd53bbcb",
+      "sha256": "98722bf1b4be7b84915df7d4667bfe747a08b5029ddc9c4f9a88a0c4b5c100e7"
+    },
+    {
+      "path": "src/civilization/ordinary-single-shop-health.mjs",
+      "previousSha256": "88ad713c1e2c17105ea98b98054b0366762ad82c8771ec0b6ccdd3737cf2b72a",
+      "sha256": "839cc6ef83e2493668226f07f58927f66bfc7bc1c307b0736072303a428eea23"
+    }
+  ],
+  "sourceEvidence": {
+    "authorProgram": {
+      "program": "Tower-first high vertical beacon with two stepped physical support caps, an east keeper counterweight gallery, long low western pier and broad rear cross channel; upper floors inaccessible and beacon unlit.",
+      "designMethod": "fixed coordinate authored floorplan and silhouette",
+      "structuralApproval": false,
+      "weatherproofApproval": false,
+      "creatorApproval": false,
+      "sourceAuthor": "Builder 1B M2R third-variant fully authored XYZ",
+      "creatorArtApproved": false,
+      "certifiedLoadPath": false,
+      "fullPhysicalPackABIApproved": false,
+      "producerAABBApproved": false,
+      "orientationYawApproved": false,
+      "pack4GlazingApproved": false,
+      "worldInteractionsEnabled": false,
+      "actualPlantGrowth": false,
+      "signalLightEnabled": false,
+      "upperTowerAccess": false,
+      "authoringM2R": true
+    },
+    "stockPhysicalExhibits": [
+      {
+        "at": [
+          9,
+          1,
+          6
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "unlit-moon-beacon-record",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          27,
+          1,
+          10
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "keeper-observation-map",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          39,
+          1,
+          24
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "counterweight-notes",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          6,
+          1,
+          30
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "moss-pier-supply",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          20,
+          1,
+          35
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "silent-cross-channel-notice",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          24,
+          1,
+          42
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "waterway-chart-locker",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          27,
+          1,
+          12
+        ],
+        "role": "furnishing",
+        "asset": "pack2:013",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "unresolved",
+          "bounds": null,
+          "reason": "pack2:013 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+        },
+        "purpose": "root-moon-facade-reference",
+        "producerCollisionABIApproved": false,
+        "mountingApproved": false,
+        "yawApproved": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          76,
+          10,
+          82
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          94,
+          10,
+          86
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          106,
+          10,
+          100
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          73,
+          10,
+          106
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          87,
+          10,
+          111
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          91,
+          10,
+          118
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          94,
+          10,
+          88
+        ],
+        "asset": "pack2:013",
+        "rawPack": [
+          59,
+          {
+            "id": 59,
+            "rotation": 0
+          }
+        ]
+      }
+    ],
+    "unlitPrisms": [
+      {
+        "at": [
+          9,
+          34,
+          10
+        ],
+        "role": "decoration",
+        "asset": "live:crystal",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "unlit-bright-moon-antenna",
+        "signalLightOn": false,
+        "hardwareIphoneApproved": false
+      },
+      {
+        "at": [
+          9,
+          35,
+          10
+        ],
+        "role": "decoration",
+        "asset": "live:crystal",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "unlit-bright-moon-antenna",
+        "signalLightOn": false,
+        "hardwareIphoneApproved": false
+      },
+      {
+        "at": [
+          9,
+          36,
+          10
+        ],
+        "role": "decoration",
+        "asset": "live:crystal",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "unlit-bright-moon-antenna",
+        "signalLightOn": false,
+        "hardwareIphoneApproved": false
+      },
+      {
+        "at": [
+          9,
+          37,
+          10
+        ],
+        "role": "decoration",
+        "asset": "live:crystal",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "unlit-bright-moon-antenna",
+        "signalLightOn": false,
+        "hardwareIphoneApproved": false
+      },
+      {
+        "at": [
+          9,
+          38,
+          10
+        ],
+        "role": "decoration",
+        "asset": "live:crystal",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "unlit-bright-moon-antenna",
+        "signalLightOn": false,
+        "hardwareIphoneApproved": false
+      },
+      {
+        "at": [
+          9,
+          39,
+          10
+        ],
+        "role": "decoration",
+        "asset": "live:crystal",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "unlit-bright-moon-antenna",
+        "signalLightOn": false,
+        "hardwareIphoneApproved": false
+      },
+      {
+        "at": [
+          9,
+          40,
+          10
+        ],
+        "role": "decoration",
+        "asset": "live:crystal",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "unlit-bright-moon-antenna",
+        "signalLightOn": false,
+        "hardwareIphoneApproved": false
+      },
+      {
+        "at": [
+          9,
+          41,
+          10
+        ],
+        "role": "decoration",
+        "asset": "live:crystal",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "unlit-bright-moon-antenna",
+        "signalLightOn": false,
+        "hardwareIphoneApproved": false
+      }
+    ],
+    "actualStockPrisms": [
+      {
+        "at": [
+          76,
+          43,
+          86
+        ],
+        "numericId": 5,
+        "sourceLightActiveFieldPresent": false,
+        "authorSignalLightEnabled": false
+      },
+      {
+        "at": [
+          76,
+          44,
+          86
+        ],
+        "numericId": 5,
+        "sourceLightActiveFieldPresent": false,
+        "authorSignalLightEnabled": false
+      },
+      {
+        "at": [
+          76,
+          45,
+          86
+        ],
+        "numericId": 5,
+        "sourceLightActiveFieldPresent": false,
+        "authorSignalLightEnabled": false
+      },
+      {
+        "at": [
+          76,
+          46,
+          86
+        ],
+        "numericId": 5,
+        "sourceLightActiveFieldPresent": false,
+        "authorSignalLightEnabled": false
+      },
+      {
+        "at": [
+          76,
+          47,
+          86
+        ],
+        "numericId": 5,
+        "sourceLightActiveFieldPresent": false,
+        "authorSignalLightEnabled": false
+      },
+      {
+        "at": [
+          76,
+          48,
+          86
+        ],
+        "numericId": 5,
+        "sourceLightActiveFieldPresent": false,
+        "authorSignalLightEnabled": false
+      },
+      {
+        "at": [
+          76,
+          49,
+          86
+        ],
+        "numericId": 5,
+        "sourceLightActiveFieldPresent": false,
+        "authorSignalLightEnabled": false
+      },
+      {
+        "at": [
+          76,
+          50,
+          86
+        ],
+        "numericId": 5,
+        "sourceLightActiveFieldPresent": false,
+        "authorSignalLightEnabled": false
+      }
+    ],
+    "exactStockSample": {
+      "at": [
+        27,
+        1,
+        12
+      ],
+      "role": "furnishing",
+      "asset": "pack2:013",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "unresolved",
+        "bounds": null,
+        "reason": "pack2:013 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+      },
+      "purpose": "root-moon-facade-reference",
+      "producerCollisionABIApproved": false,
+      "mountingApproved": false,
+      "yawApproved": false,
+      "stockIdentity": "Planed oak plank block",
+      "numericId": 59,
+      "stockDefinitionSha256": "264ef5814899ab0cde34508d94dca20c6818a748c593f0b77a048112553676e3"
+    },
+    "allAuthorInactiveFlags": true,
+    "noUpperAccess": true,
+    "noLiveBeacon": true,
+    "noInventedSimulation": true,
+    "archiveAuditSha256": "8d7e0ee4f1f990c9ebc8f8cc208ee3786fa2498525d21bfac77b8b129351e98f"
+  },
+  "exactRetainedControlledActual": {
+    "sourcesVerifiedAtFirstIncorporation": true,
+    "actualStockSourceReadback": 5584,
+    "walkable": 931,
+    "rayMeshCount": 808,
+    "rooms": [
+      [
+        "tower-footprint",
+        [
+          10,
+          1,
+          6
+        ]
+      ],
+      [
+        "keeper-east-longhouse",
+        [
+          28,
+          1,
+          10
+        ]
+      ],
+      [
+        "north-root-bridge",
+        [
+          20,
+          1,
+          11
+        ]
+      ],
+      [
+        "east-long-canal-archive",
+        [
+          40,
+          1,
+          24
+        ]
+      ],
+      [
+        "west-low-moss-dock",
+        [
+          7,
+          1,
+          30
+        ]
+      ],
+      [
+        "southern-cross-walk",
+        [
+          34,
+          1,
+          35
+        ]
+      ],
+      [
+        "back-chart-cabinet",
+        [
+          25,
+          1,
+          42
+        ]
+      ]
+    ],
+    "portals": [
+      {
+        "from": "outside",
+        "to": "tower-footprint",
+        "at": [
+          9,
+          1,
+          2
+        ],
+        "passable": true,
+        "opening": "two-high-physical-opening"
+      },
+      {
+        "from": "tower-footprint",
+        "to": "north-root-bridge",
+        "at": [
+          17,
+          1,
+          11
+        ],
+        "passable": true,
+        "opening": "two-high-physical-opening"
+      },
+      {
+        "from": "north-root-bridge",
+        "to": "keeper-east-longhouse",
+        "at": [
+          20,
+          1,
+          11
+        ],
+        "passable": true,
+        "opening": "two-high-physical-opening"
+      },
+      {
+        "from": "keeper-east-longhouse",
+        "to": "east-long-canal-archive",
+        "at": [
+          37,
+          1,
+          16
+        ],
+        "passable": true,
+        "opening": "two-high-physical-opening"
+      },
+      {
+        "from": "tower-footprint",
+        "to": "west-low-moss-dock",
+        "at": [
+          6,
+          1,
+          21
+        ],
+        "passable": true,
+        "opening": "two-high-physical-opening"
+      },
+      {
+        "from": "west-low-moss-dock",
+        "to": "southern-cross-walk",
+        "at": [
+          9,
+          1,
+          35
+        ],
+        "passable": true,
+        "opening": "two-high-physical-opening"
+      },
+      {
+        "from": "east-long-canal-archive",
+        "to": "southern-cross-walk",
+        "at": [
+          34,
+          1,
+          35
+        ],
+        "passable": true,
+        "opening": "two-high-physical-opening"
+      },
+      {
+        "from": "southern-cross-walk",
+        "to": "back-chart-cabinet",
+        "at": [
+          21,
+          1,
+          39
+        ],
+        "passable": true,
+        "opening": "two-high-physical-opening"
+      }
+    ],
+    "warm": [
+      {
+        "t": [
+          9,
+          1,
+          2
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          17,
+          1,
+          11
+        ],
+        "points": 18,
+        "fw": {
+          "ok": true,
+          "frames": 250,
+          "reached": 18,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 250,
+          "reached": 18,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          20,
+          1,
+          11
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 296,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 296,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          37,
+          1,
+          16
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 616,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 614,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          6,
+          1,
+          21
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 316,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 316,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          9,
+          1,
+          35
+        ],
+        "points": 36,
+        "fw": {
+          "ok": true,
+          "frames": 504,
+          "reached": 36,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 504,
+          "reached": 36,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          34,
+          1,
+          35
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 872,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 873,
+          "reached": 61,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          21,
+          1,
+          39
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 735,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 733,
+          "reached": 52,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          10,
+          1,
+          6
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 77,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 76,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          28,
+          1,
+          10
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 427,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 427,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          40,
+          1,
+          24
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 779,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 779,
+          "reached": 54,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          7,
+          1,
+          30
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 429,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 429,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          21,
+          1,
+          35
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 678,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 677,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          25,
+          1,
+          42
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 833,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 833,
+          "reached": 59,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          28,
+          1,
+          12
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 427,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 427,
+          "reached": 30,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "t": [
+          9,
+          1,
+          2
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          17,
+          1,
+          11
+        ],
+        "points": 18,
+        "fw": {
+          "ok": true,
+          "frames": 250,
+          "reached": 18,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 250,
+          "reached": 18,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          20,
+          1,
+          11
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 296,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 296,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          37,
+          1,
+          16
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 616,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 614,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          6,
+          1,
+          21
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 316,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 316,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          9,
+          1,
+          35
+        ],
+        "points": 36,
+        "fw": {
+          "ok": true,
+          "frames": 504,
+          "reached": 36,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 504,
+          "reached": 36,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          34,
+          1,
+          35
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 872,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 873,
+          "reached": 61,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          21,
+          1,
+          39
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 735,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 733,
+          "reached": 52,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          10,
+          1,
+          6
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 77,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 76,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          28,
+          1,
+          10
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 427,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 427,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          40,
+          1,
+          24
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 779,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 779,
+          "reached": 54,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          7,
+          1,
+          30
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 429,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 429,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          21,
+          1,
+          35
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 678,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 677,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          25,
+          1,
+          42
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 833,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 833,
+          "reached": 59,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          28,
+          1,
+          12
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 427,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 427,
+          "reached": 30,
+          "reason": null
+        }
+      }
+    ],
+    "actualWarmSha256": "eabf039cb4365300ac880bd800a3941d60520316c3c79df5aadf99b7e8009d8d",
+    "actualColdSha256": "69257afb05828b78a087a253e05d8a4bdcd7a42c5ed36cd8d93874f03bba8848",
+    "actualRollbackSha256": "7928dd4f46cc9fbb4c0fe10ebeb8493d3cce4494d1f5b3496d77870b2f09bd7e",
+    "exactSavedCold": "93e5902c394506a52646c39b7c3f8d9f7fa529f9259ebdf6859e375b827b61ee",
+    "playerRetained": true,
+    "separateProcessCold": true,
+    "warmProcessId": 34274,
+    "coldProcessId": 34336,
+    "rawAuditSha256": "8d7e0ee4f1f990c9ebc8f8cc208ee3786fa2498525d21bfac77b8b129351e98f"
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "needsDispatcherOrdinaryLot": true,
+  "needsPixelActualOrdinaryRoleSaveCold": true,
+  "roleEvidenceOnly": true,
+  "noReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
