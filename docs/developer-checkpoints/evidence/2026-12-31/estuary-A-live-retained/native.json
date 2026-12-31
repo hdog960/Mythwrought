@@ -1,0 +1,410 @@
+{
+  "authority": "detached-only-stock-native-candidate-adapter",
+  "underlyingActualReport": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/r1-harbor-office-temperate-small-001-354319--100_-2-1798693986693.json",
+  "underlyingActualSha256": "8703b52577859715644ad0e90065918162222b62d3be4dc5a1b7e13ff1ebc05c",
+  "rebind": "D:\\MW-CIV-Estuary-Pixel-Private-q1729/rebind-q1729.json",
+  "rebindSha256": "8a90bc62ff11c9c39142c43b7a53e7c89cdc6f3c612bb8d6f46a135694d9a362",
+  "seed": 354319,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:354319:-100:-2",
+    "classification": "village",
+    "biome": "temperate",
+    "center": [
+      -76356,
+      10,
+      -1246
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 9,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      1,
+      3
+    ],
+    "waterSamples": 0
+  },
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "productionQualified": false,
+  "results": [
+    {
+      "canonicalId": "r1:harbor-office:temperate:small:001",
+      "sourceVersion": "265a0407bda3869528089594e0d3d8f9df0231206778c5b0dde8d8a710aaa07d",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          -76479,
+          9,
+          -1226
+        ],
+        "turns": 0,
+        "stageSha256": "9867bab44bb388e527f429d18f0575c42c02bf2488914786abef13b97a0dc32c",
+        "pavedStageSha256": "de5600786bd4a22f9fa0e5aa98ce55d382508bd6a424412f9963e380a6a0acd7",
+        "publicApproachCourse": {
+          "kind": "retained-exact-actual-bank-approach",
+          "scope": {
+            "seed": 354319,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:354319:-100:-2"
+          },
+          "contractSha256": "3e817c599330f97236bc290f40ba458c2b9692b9ad091c132df52fc79323fb31",
+          "companionPavingSha256": "de5600786bd4a22f9fa0e5aa98ce55d382508bd6a424412f9963e380a6a0acd7",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -76471,
+                10,
+                -1225
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -76471,
+              "feet": 9,
+              "z": -1230
+            },
+            "approachRoadEnd": {
+              "x": -76471,
+              "feet": 9,
+              "z": -1230
+            },
+            "course": [
+              {
+                "x": -76471,
+                "feet": 9,
+                "z": -1230
+              },
+              {
+                "x": -76470.9,
+                "feet": 9,
+                "z": -1230
+              },
+              {
+                "x": -76470.9,
+                "feet": 9,
+                "z": -1229
+              },
+              {
+                "x": -76470.9,
+                "feet": 9,
+                "z": -1228
+              },
+              {
+                "x": -76470.9,
+                "feet": 9,
+                "z": -1227
+              },
+              {
+                "x": -76470.9,
+                "feet": 10,
+                "z": -1226
+              },
+              {
+                "x": -76470.9,
+                "feet": 10,
+                "z": -1225
+              },
+              {
+                "x": -76471,
+                "feet": 10,
+                "z": -1224
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "placementSha256": "9867bab44bb388e527f429d18f0575c42c02bf2488914786abef13b97a0dc32c"
+        }
+      }
+    }
+  ],
+  "roleEvidence": {
+    "key": "estuary",
+    "canonicalId": "r1:harbor-office:temperate:small:001",
+    "sourceVersion": "265a0407bda3869528089594e0d3d8f9df0231206778c5b0dde8d8a710aaa07d",
+    "placementContractSha256": "3e817c599330f97236bc290f40ba458c2b9692b9ad091c132df52fc79323fb31",
+    "sourceCategory": "harbor-office",
+    "entrance": [
+      8,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood"
+    ],
+    "fixtures": [
+      [
+        "public-counter",
+        [
+          4,
+          1,
+          5
+        ]
+      ],
+      [
+        "public-counter",
+        [
+          5,
+          1,
+          5
+        ]
+      ],
+      [
+        "customs-desk",
+        [
+          11,
+          1,
+          5
+        ]
+      ],
+      [
+        "chart-table",
+        [
+          4,
+          1,
+          12
+        ]
+      ],
+      [
+        "chart-table",
+        [
+          4,
+          1,
+          13
+        ]
+      ],
+      [
+        "records-cabinet",
+        [
+          12,
+          1,
+          12
+        ]
+      ],
+      [
+        "records-cabinet",
+        [
+          12,
+          1,
+          13
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "public-permit-lobby",
+        [
+          3,
+          1,
+          5
+        ]
+      ],
+      [
+        "charts-and-navigation",
+        [
+          5,
+          1,
+          12
+        ]
+      ],
+      [
+        "ledger-office",
+        [
+          13,
+          1,
+          12
+        ]
+      ]
+    ],
+    "exactHarborPassiveEvidence": {
+      "mode": "legacy-explicit-inactive-economy-navigation-static-wood",
+      "author": {
+        "categoryFunction": "public permit lobby, physical chart room and lockable records zone",
+        "economy": false,
+        "navigationSimulation": false,
+        "approved": false,
+        "authoring": "fixed integer-coordinate structural program"
+      },
+      "exhibits": [
+        {
+          "at": [
+            4,
+            1,
+            5
+          ],
+          "asset": "live:wood",
+          "purpose": "public-counter",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "operational": false
+        },
+        {
+          "at": [
+            5,
+            1,
+            5
+          ],
+          "asset": "live:wood",
+          "purpose": "public-counter",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "operational": false
+        },
+        {
+          "at": [
+            11,
+            1,
+            5
+          ],
+          "asset": "live:wood",
+          "purpose": "customs-desk",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "operational": false
+        },
+        {
+          "at": [
+            4,
+            1,
+            12
+          ],
+          "asset": "live:wood",
+          "purpose": "chart-table",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "operational": false
+        },
+        {
+          "at": [
+            4,
+            1,
+            13
+          ],
+          "asset": "live:wood",
+          "purpose": "chart-table",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "operational": false
+        },
+        {
+          "at": [
+            12,
+            1,
+            12
+          ],
+          "asset": "live:wood",
+          "purpose": "records-cabinet",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "operational": false
+        },
+        {
+          "at": [
+            12,
+            1,
+            13
+          ],
+          "asset": "live:wood",
+          "purpose": "records-cabinet",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "operational": false
+        }
+      ]
+    }
+  },
+  "physicalRows": 874,
+  "candidateOnly": true,
+  "admitted": false,
+  "actualInstalled": false
+}

@@ -1,0 +1,181 @@
+{
+  "authority": false,
+  "exactHistoricalFamilyPass": true,
+  "result": {
+    "id": "r1:harbor-office:temperate:small:001",
+    "version": "265a0407bda3869528089594e0d3d8f9df0231206778c5b0dde8d8a710aaa07d",
+    "site": "civ:surface-v1:354319:-100:-2",
+    "seed": 354319,
+    "origin": [
+      -76479,
+      9,
+      -1226
+    ],
+    "reportSha256": "9b850059c986e92ec5d25ae91fa0a38dff5adb1cd17c2c3eb48a32d2ae3339ec",
+    "pairSha256": "3941c602359149b8393b8fca5d52c798b05a1d32daf6099cc1ffc49e3005e559",
+    "verifiedFunctional": true,
+    "admitted": false,
+    "role": "passive-public-access"
+  },
+  "negatives": [
+    "wrong-source",
+    "wrong-seed",
+    "wrong-receipt",
+    "wrong-physical-artifact"
+  ],
+  "archivePrefix": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/",
+  "expected": {
+    "head": "ffde697c359fa3d9a1159bd09f4753fd529b238b",
+    "id": "r1:harbor-office:temperate:small:001",
+    "version": "265a0407bda3869528089594e0d3d8f9df0231206778c5b0dde8d8a710aaa07d",
+    "contractSha256": "3e817c599330f97236bc290f40ba458c2b9692b9ad091c132df52fc79323fb31",
+    "site": "civ:surface-v1:354319:-100:-2",
+    "seed": 354319,
+    "origin": [
+      -76479,
+      9,
+      -1226
+    ],
+    "turns": 0,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/receipt.json",
+    "reportPath": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/report.json",
+    "pairPath": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/pair.json",
+    "receiptSha256": "da7e98af2cd150583e420616872195d1faf2b2711c2b4a711b255a358bf98ed3",
+    "reportSha256": "9b850059c986e92ec5d25ae91fa0a38dff5adb1cd17c2c3eb48a32d2ae3339ec",
+    "pairSha256": "3941c602359149b8393b8fca5d52c798b05a1d32daf6099cc1ffc49e3005e559"
+  },
+  "artifacts": {
+    "contract.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/contract.json",
+      "sha256": "3e817c599330f97236bc290f40ba458c2b9692b9ad091c132df52fc79323fb31"
+    },
+    "custody.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/custody.json",
+      "sha256": "a574db70741b3f5a60d6a9e218ada0122c0c302636041ce8ada41279e36bf2f4"
+    },
+    "health-cold-boot.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-cold-boot.json",
+      "sha256": "b9c18cf31ad98870719a7bb01a181887af21bf87ff8d68d3135355f3e7d721bf"
+    },
+    "health-cold-room-setup.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-cold-room-setup.json",
+      "sha256": "80c1eafa9f11cc39982ae6c284196e24ba0b5b49efe4ca28b828e2eda1f83c67"
+    },
+    "health-cold-room.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-cold-room.json",
+      "sha256": "e7bb7c562fcac43db74346c85fcb7ebf97748dbe2499d244eb7790cc1fd63d92"
+    },
+    "health-return.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-return.json",
+      "sha256": "b2dedcff6e128bd0c1f4abc2de384ddfb271e4d6c624bc873fccc08c271fc203"
+    },
+    "health-room-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-room-0.json",
+      "sha256": "9f889f9df6558b4192142b62f2b9b23d1e979f728d4d6fa8126a4b6bcef9fc09"
+    },
+    "health-room-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-room-1.json",
+      "sha256": "c26ce608702d8befef1f2b056a437ce98c51eb93da940f41cd1ed4603848ba85"
+    },
+    "health-room-2.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-room-2.json",
+      "sha256": "f8501c6a4cdff970999da8a96dd62ceb892845c15f0bcf619537215e69275a89"
+    },
+    "health-route-start.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-route-start.json",
+      "sha256": "ffb819e100e88da4c22bc19096fe9e44a7faa5757057ca43edf3f20d8612c17c"
+    },
+    "health-saved.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-saved.json",
+      "sha256": "cfeb2954ab03e635a584e187bab35a8d7df5e125d819c8f20cac4132cd0ce47c"
+    },
+    "health-view-after-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-view-after-0.json",
+      "sha256": "f07c786504fdc5a632a84153f0a05428587bc9256e171b4b7c003152ba1bcc24"
+    },
+    "health-view-after-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-view-after-1.json",
+      "sha256": "e031ac18d69cb7568e3623b9f369617895152b01c377ffbc3d4ea432fa20d82f"
+    },
+    "health-view-before-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-view-before-0.json",
+      "sha256": "4906e9ee84e11eaeb2d9b58fb900752f2900b854b9bdf6fbb63c24cd37cc1156"
+    },
+    "health-view-before-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-view-before-1.json",
+      "sha256": "927d2d3d2d3644479a476bb3a0bde87421ffe8aef6a377aaa320427d23e513dd"
+    },
+    "health-view-ready-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-view-ready-0.json",
+      "sha256": "13cd60afd1c46a58788e73bb62749c1a25c710f5e2e35260c89c458d7777f1b7"
+    },
+    "health-view-ready-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-view-ready-1.json",
+      "sha256": "daf78aba6a389e8f4532ac61a53a9e3c77db33ab0dab30fe8d703b48ba27742d"
+    },
+    "health-warm-boot.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/health-warm-boot.json",
+      "sha256": "0c8280f5b716c9e2032f2a1d8526a17761aa115a2c63800128f5207f60605dbf"
+    },
+    "input.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/input.json",
+      "sha256": "0f9b94b267b329e5233cced9643bac0d7d7dbc95e38dff3006e898403f9cf2e0"
+    },
+    "inside.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/inside.png",
+      "sha256": "52b00617536a6bcfcdc89d21ea06fd27bdfde01d5eaa964719a8c2312942e8f8"
+    },
+    "manifest.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/manifest.json",
+      "sha256": "776be07dd74ebd693b9a4aee9ffa0ea748913a5681d068579ad35c81f6a483e6"
+    },
+    "native.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/native.json",
+      "sha256": "01b7d6d77928377f0269d374dac18a43276b4d90dc8b603d25d65d256fb55125"
+    },
+    "reservation.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/reservation.json",
+      "sha256": "1f8ba1310c7c5e9785a956ba3e0676cf1f129402031d7e3d7d3b32a7aff9182c"
+    },
+    "returned.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/returned.png",
+      "sha256": "f7c20e2ed00d18f08733aa5212db249d1d4b9cbec7ba13aa7984d8c96e8aae92"
+    },
+    "roof.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/roof.json",
+      "sha256": "ae9f2d59f0e041cbe15fe73d11b923e999f4cfc290e1b1a9e273fe897ca2c8d9"
+    },
+    "room-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/room-0.png",
+      "sha256": "4836749f599e0748a15297289f365f6d5592201a3f9a37b4c98bf69b8c796088"
+    },
+    "room-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/room-1.png",
+      "sha256": "94473291cc1abe9e6a79e8b45644633ad2d7eda087a1117e9b3627c5ac9d9323"
+    },
+    "room-2.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/room-2.png",
+      "sha256": "52b00617536a6bcfcdc89d21ea06fd27bdfde01d5eaa964719a8c2312942e8f8"
+    },
+    "room-cold.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/room-cold.png",
+      "sha256": "72e05d0ec40908f103e20a9e2260048b8de6a20b0d66becf847a35b9ace3732e"
+    },
+    "settings-save.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/settings-save.png",
+      "sha256": "08cf2b5776ecbb4934de69260ac9789fd52d65b815bca5a53b8ab76987f10052"
+    },
+    "source.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/source.json",
+      "sha256": "265a0407bda3869528089594e0d3d8f9df0231206778c5b0dde8d8a710aaa07d"
+    },
+    "whole-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/whole-0.png",
+      "sha256": "fe1fb8d63b7c405fc5f42ea4af13e7935ce137cb6d4d9cf07bb04bc0a2863b5b"
+    },
+    "whole-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/estuary-A-live-retained/whole-1.png",
+      "sha256": "7dc06d1a19b9e189ab67d3822d2c4bffdd39011e686704c21a4a9e9d804e41fa"
+    }
+  }
+}
