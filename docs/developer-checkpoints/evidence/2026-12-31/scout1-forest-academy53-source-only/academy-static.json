@@ -1,0 +1,149 @@
+{
+  "authority": false,
+  "actual": false,
+  "head": "499f3da3ed6ba8be7c6102aa59a407e3a7c2a86b",
+  "rev": 1789,
+  "archiveSha256": "21965856b2e9210380d70aa76a987d212b0ddbbebb710b192a180e1af1030719",
+  "sourceOnly": true,
+  "results": [
+    {
+      "i": "53",
+      "id": "r4:arcane-academy:enchanted-forest:small:02",
+      "previous": "df68d6daf73e943841e6e39fc66e20655d8c4b6eadacc4287783f663185f49fa",
+      "source": "695c1b94caac5abb506f7e916e261d28a44797ad1f342d9f5755b671b911dedd",
+      "contract": "990eb6d7b01a0553530a4612584888df31882d4fd82f0636a4b8788bff839679",
+      "rows": 12290,
+      "manual": 59,
+      "rotations": 22,
+      "sealedWindows": 57,
+      "archivedSummaryWarmCold": true,
+      "actualRawBankUnavailable": true,
+      "originalPositionsAndAssetsUnchanged": true,
+      "compiledPredecessor": {
+        "full": "e1de45582b052e03f22498dede5b4aad5cf95363f035abf2b29e499a992b83cb",
+        "cells": "a37a3e665a670719800feb122e1484f88591d2bb34f6e7493cf416b57ed25a95",
+        "blob": "7d3af45a5cb201d9d4d3106390fd520417e184d9"
+      },
+      "exactArchivedWindowFacingCorrections": 22,
+      "allOtherCellsUnchanged": true,
+      "doors": 2,
+      "archivedRoutes": [
+        [
+          [
+            61,
+            2,
+            23
+          ],
+          [
+            [
+              60,
+              2,
+              23
+            ],
+            [
+              62,
+              2,
+              23
+            ],
+            [
+              61,
+              2,
+              22
+            ],
+            [
+              61,
+              2,
+              24
+            ]
+          ]
+        ],
+        [
+          [
+            52,
+            2,
+            43
+          ],
+          [
+            [
+              51,
+              2,
+              43
+            ],
+            [
+              53,
+              2,
+              43
+            ],
+            [
+              52,
+              2,
+              42
+            ],
+            [
+              52,
+              2,
+              44
+            ]
+          ]
+        ]
+      ],
+      "archivedReachable": 2931,
+      "stockOrigin": [
+        128,
+        28,
+        128
+      ],
+      "sourceOnly": true,
+      "roleCredit": 0,
+      "catalogCredit": 0
+    }
+  ],
+  "files": {
+    "src/civilization/scout1-academy-details/r4-arcane-academy-enchanted-forest-small-02-695c1b94caac.mjs": {
+      "digest": "a59cb1d8b1b774744ac78d99aabb0950a3e90030abe15d3d9a333985e1ab2450",
+      "previousSha": null
+    },
+    "src/civilization/scout1-academy-private-pins.mjs": {
+      "digest": "644d2e285ce83b293d435168fdd81e0857d74a76b0791d2996db0045a6a5f953",
+      "previousSha": "166af730ff2ca0d0a6d18e914e18f2469e9fce2e5461c48eb4f69acfca57c782"
+    },
+    "src/civilization/fitted-bearing-runtime.mjs": {
+      "digest": "b7dd858c1a6b0296d8019587789496686dfd92bf1c509c876dfd94119cc454b5",
+      "previousSha": "25bceda6dadf3c06f60e8e2dd9ee8086428bbf6776a4530ccb8fbdfae8740fd7"
+    }
+  },
+  "transport": {
+    "input/53/before.json": {
+      "archiveSha256": "e1de45582b052e03f22498dede5b4aad5cf95363f035abf2b29e499a992b83cb"
+    },
+    "input/53/after.json": {
+      "archiveSha256": "695c1b94caac5abb506f7e916e261d28a44797ad1f342d9f5755b671b911dedd"
+    },
+    "input/53/contract.json": {
+      "archiveSha256": "990eb6d7b01a0553530a4612584888df31882d4fd82f0636a4b8788bff839679"
+    },
+    "input/53/oldContract.json": {
+      "archiveSha256": "45ab06c16227fb22de47efc183cf83eef8a4492cd8d0a45d7de424cb193a7932"
+    },
+    "input/53/rows.json": {
+      "archiveSha256": "69e560377a76c05a8e684320527fdd65777d356d235f76828454e292c9c5c31f"
+    },
+    "input/53/classes.json": {
+      "archiveSha256": "e47ac4928eae512a4e7b4e0b15d742f2ce27cb1612d2ec10e1ea36a98a85afdf"
+    },
+    "input/53/edges.json": {
+      "archiveSha256": "fbdd66b600f0f35914611548e7a9f33a3cd73e2ab25fa2d5c36cbd86302e2c0b"
+    },
+    "archive-institution-profiles.mjs": {
+      "archiveSha256": "4e286848779790d1a35f65ab210ef504293122a1481c83235d9564218fa9019c"
+    },
+    "receipt.json": {
+      "archiveSha256": "84e016907c64077c35ad80ede6ba46cb8d6df49e872183fb1f45b574d9efb2ed"
+    },
+    "test.mjs": {
+      "archiveSha256": "829de363a005a392fa216fd5d140eecb5b1afa5f1655b07474f1fe00d20653d9"
+    }
+  },
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false
+}

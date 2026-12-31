@@ -1,0 +1,428 @@
+import {academyPrivatePins} from './scout1-academy-private-pins.mjs';
+import {hall} from './scout2-hall.mjs';
+import {snow} from './scout2-snow.mjs';
+import {sourcePins,notices} from './scout3-private-sources.mjs';
+import {scout4SourcePins} from './scout4-private-sources.mjs';
+import {scout2Q1691StockProfiles} from './scout2-q1691-stock-only-pins.mjs';
+import {scout3Q1687Profiles} from './scout3-q1687-pins.mjs';
+import {scout3Profiles} from './scout3-q1684-pins.mjs';
+import {scout4Profiles} from './scout4-bearing-pins.mjs';
+import {scout1PalaceBathProfiles} from './scout1-palace-bath-bearing-pins.mjs';
+import {scout2FishingHarborProfiles} from './scout2-fishing-harbor-bearing-pins.mjs';
+import {watchtower165Profile} from './watchtower165-bearing-pins.mjs';
+import {UPPER_MIN_Y} from '../world-height.mjs';
+import {watchtower418Profile} from './watchtower418-bearing-pins.mjs';
+import {practicalForgeProfiles} from './practical-forge-bearing-pins.mjs';
+// Leaf runtime: only immutable profile data. No imports from materializer, persistence, renderer, voxel or Pack2.
+import {yardLocalProfiles} from './yard-local-bearing-pins-v2.mjs';
+import {greenhouseLocalProfiles} from './greenhouse-fitted-bearing-pins-q1666.mjs';
+import {tradeLocalProfiles} from './trade-two-fitted-bearing-pins-q1666.mjs';
+const key=a=>a?.join(','),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),coord=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isSafeInteger),bytes=x=>new TextEncoder().encode(JSON.stringify(x)),sha=async x=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes(x))),v=>v.toString(16).padStart(2,'0')).join(''),local=(s,a)=>a.map((v,i)=>v-s.origin[i]),global=(s,a)=>a.map((v,i)=>v+s.origin[i]),plain=x=>JSON.parse(JSON.stringify(x)),freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x)}return x},orient=o=>typeof o==='number'?o:({north:0,east:1,south:2,west:3,none:0}[o??'north']),palette=freeze({clearGlass:[.66,.92,.95],stone:[.57,.54,.49],oak:[.53,.35,.18],blackiron:[.28,.32,.36]});
+const hinges=p=>p.profile.hingePair??(p.profile.doorHinge?[p.profile.doorHinge]:[])
+async function scout4CompiledDigest(p,old){const payload=await sha(old);if(!p.compiled)return payload;const exact=[{"canonicalId":"r2:temple:snow:medium:05","sourceVersion":"f4280c614b2d46aee4c4cb944ab3d37d1cb84f454f3e7f2b86948ec3dfd342a7","previous":"ce6abbf20669575d5a40a531a510da7926568c81681a07b4eb98db66b0a6d19f","compiled":{"payload":"2f795f88dd260c7cbe8a8dbe13188cc156d61a78cb6f6fd20aa5acf84e322137","signature":"bc9e5e6a913abc1a2b747d8e51fd052c0d99a554d4ced4050dc8f6c35f6c357b","sourceBlob":"fbfd5d86537ecea36c76682972b05f7901de6c9e"}}].find(q=>q.canonicalId===p.canonicalId&&q.sourceVersion===p.sourceVersion&&q.previous===p.previous);if(!exact||!same(p.compiled,exact.compiled)||payload!==p.compiled.payload||await sha(old.voxels)!==p.compiled.signature)throw Error('Changed exact compiled predecessor');const raw=new TextEncoder().encode(p.compiled.sourceBlob+'\n'+p.compiled.signature);return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),v=>v.toString(16).padStart(2,'0')).join('');}
+async function originalDigest(p,old){
+ if(p.canonicalId==="r4:arcane-academy:enchanted-forest:small:02"&&p.sourceVersion==="695c1b94caac5abb506f7e916e261d28a44797ad1f342d9f5755b671b911dedd"){if(p.previous!=="df68d6daf73e943841e6e39fc66e20655d8c4b6eadacc4287783f663185f49fa"||p.placementContractSha256!=="990eb6d7b01a0553530a4612584888df31882d4fd82f0636a4b8788bff839679"||p.profileSha256!=="42ab3c1aee778accc08d29243ed7df8866b42c1e10d8aaccaa30101110509c24"||p.sitesSha256!=="c034c155ba88e74dd4cc3c9dcb1835f607225a26921c5a8ed17ff46768ab6e0e"||!same(p.basis,{"i":53,"id":"r4:arcane-academy:enchanted-forest:small:02","version":"df68d6daf73e943841e6e39fc66e20655d8c4b6eadacc4287783f663185f49fa","payload":"e1de45582b052e03f22498dede5b4aad5cf95363f035abf2b29e499a992b83cb","basis":"compiled-cells-and-source","blob":"7d3af45a5cb201d9d4d3106390fd520417e184d9","ref":"a3ed511def857f612393b3bd2a7d32e91280ed44","path":"src/building-pool/roadmap-d/d1-original-institutions-wave14.mjs"})||await sha(old)!=="e1de45582b052e03f22498dede5b4aad5cf95363f035abf2b29e499a992b83cb"||await sha(old.cells)!=="a37a3e665a670719800feb122e1484f88591d2bb34f6e7493cf416b57ed25a95")throw Error('Wrong exact compiled academy predecessor');const bytes=new TextEncoder().encode("7d3af45a5cb201d9d4d3106390fd520417e184d9\na37a3e665a670719800feb122e1484f88591d2bb34f6e7493cf416b57ed25a95");return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');}
+
+ if(p.compiled)return scout4CompiledDigest(p,old);
+ const d=p.profile.compiled
+ if(!d||!p.profile.hingePair)return sha(old)
+ if(!((p.canonicalId==='r2:market-square:desert:medium:03'&&d.blob==='1d465941377302f25f9d8149db0f6da0360bc6eb')||(p.canonicalId==="r2:market-square:mountain:large:03"&&p.sourceVersion==="1f7304b5df596182d835be2966681c4316d7e6a250081e170c35c2ea252c7f9a"&&same(d,{"full":"e8086ab6a818d5f655c42cc345ce772d2afee01527e24eadde85ddfdf1ce27e5","cells":"b780cb94b0f2a7c0f83a89406db8e12b922423156a26b099123fd3a4502b4983","blob":"379dcc3a445f2a20b42e55dbaaf134cbab8c8eb7"})))||await sha(old)!==d.full||await sha(old.voxels)!==d.cells)throw Error('Wrong compiled predecessor')
+ const bytes=new TextEncoder().encode(d.blob+'\n'+d.cells)
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
+}
+export function createFittedBearingRuntime(profiles,sourceOnly=[]){
+ const oldList=freeze(plain(profiles)),stockById=new Map(),bySource=new Map(),profilesByCell=new Map(),protectedCells=new Map(),worlds=new WeakMap(),states=new WeakMap(),verifiedViews=new WeakSet();
+ const lazy=new Map(),hydrated=new Map(),pendingLoads=new Map();
+ const pinKeys=["canonicalId","producerId","previous","sourceVersion","oldContract","placementContractSha256","biome","classification","profile","profileSha256","sourceRows","manualRows","stockRowsSha256","sites","sitesSha256"],metadataKeys=pinKeys.filter(k=>k!=='profile'&&k!=='sites');
+ const maxPack5=p=>p.sites.filter(x=>x.stock.asset.startsWith('pack5:')).reduce((m,x)=>m===null?x.at[1]:Math.max(m,x.at[1]),null);
+ function register(p){if(stockById.has(p.canonicalId)||bySource.has(p.sourceVersion))throw Error('Duplicate fitted source');stockById.set(p.canonicalId,p);bySource.set(p.sourceVersion,p);}
+ function requireLoaded(p){if(lazy.has(p)&&!hydrated.has(p))throw Error('Exact fitted source detail must be hydrated before use');return p;}
+ const courtyards = {
+  "r2:potion-shop:desert:small:01": {
+    "previous": "985e283774d3a9896b529fdec4d320689d1c75c615a5717083fbc1e67e0f58c6",
+    "sourceVersion": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
+    "sitesSha256": "706aed33811f7173ce6b16ec1c6e26e0db93e2102191e96f4283769c8085a62f",
+    "profileSha256": "04db72b3b1caa395bba929409f17a302433e61e3a9827470e81490f8b0964ea1",
+    "width": 17,
+    "depth": 16
+  }
+};
+ const bases = new WeakMap();
+ function courtyard(p){
+  const m=courtyards[p?.canonicalId];
+  return m&&p.sourceVersion===m.sourceVersion&&p.previous===m.previous&&
+   p.profileSha256===m.profileSha256&&p.sitesSha256===m.sitesSha256?m:null;
+ }
+ const glazed=at=>({at,asset:'pack5:081',role:'floor',orientation:0,variant:'moonwoven-glaze-sandstone-backed'});
+ function courtyardCells(p){
+  const m=courtyard(p);
+  return m?Array.from({length:m.width*m.depth},(_,i)=>[i%m.width,1,Math.floor(i/m.width)]):null;
+ }
+ function courtyardFloor(plan){return courtyardCells(candidate(plan))?.map(key);}
+ // During coupled restore the approved Manual 1/4 source directory is the physical
+ // substrate projection. After publication require the mounted layer as well.
+ function stageCourtyard(world,view,stone){
+  const s=view?.sources?.find(t=>courtyard(candidate(t)));
+  if(!s)return;
+  const p=candidate(s),cube=[[0,0,0,1,1,1]];
+  if(!verifiedViews.has(view)||view.sources.length!==1||!source(s)||
+     stone.symbol!=='pack1:005'||stone.orientation!==0||!same(stone.visibleBoxes,cube)||!same(stone.collisionBoxes,cube))
+     throw Error('Unverified stone courtyard');
+  const stones=new Set();
+  for(const [x,,z] of courtyardCells(p)){
+   const a=global(s,[x,0,z]),r=view.readSourceRow(a);
+   if(!r||r!==view.readRow(a)||r.asset!==stone.symbol||r.numericId!==stone.numericId||
+      r.orientation!==stone.orientation||r.variant!==stone.variant||!same(a,r.at))
+      throw Error('Missing original polished stone '+key(a));
+   stones.add(key(a));
+  }
+  bases.set(world,{view,stones,stone,live:false});
+ }
+ function sundriedPartition(world,layer){
+  const b=bases.get(world),owner=worlds.get(world);
+  if(!b?.live||!owner||owner.profile.canonicalId!=='r2:potion-shop:desert:small:01'||!courtyard(owner.profile)||
+     b.view.sources[0].sourceVersion!==owner.profile.sourceVersion||!source(owner.source))return null;
+  if(layer===b.layer&&world.pack5Layer===layer)return b.select;
+  // The ordinary renderer restores a separate layer before publication. Bind
+  // only the byte-identical, authenticated mounted source; never expand budgets.
+  if(!layer||layer.seed!==world.seed||(world.pack5Layer!==b.layer&&world.pack5Layer!==layer)||layer.count()!==846)return null;
+  if(b.renderer?.layer===layer&&b.renderer.revision===layer.desertRevision&&b.renderer.originalRevision===b.layer.desertRevision)return b.renderer.select;
+  if(!same(layer.snapshot(),b.layer.snapshot())||layer.list().some(r=>!b.selectRow(layer,r)))return null;
+  const select=r=>b.renderer?.layer===layer&&b.renderer.revision===layer.desertRevision&&b.renderer.originalRevision===b.layer.desertRevision&&b.selectRow(layer,r);
+  b.renderer={layer,revision:layer.desertRevision,originalRevision:b.layer.desertRevision,select};return select;
+ }
+ function courtyardKiln(world,a){
+  const b=bases.get(world);
+  return b?.live&&worlds.get(world)?.rows.get(key(a))?.site.seat==='brick';
+ }
+ function stoneAt(world,a){
+  const b=bases.get(world);
+  if(!b?.stones.has(key(a))||world.get(...a)!==0||world.pack3Runtime?.get(a)||world.pack5Layer?.cell(a))return false;
+  if(!b.live)return true;
+  const t=world.manual14Layer?.get(a);
+  return t?.asset===b.stone.symbol&&t.numericId===b.stone.numericId&&
+     same(t.shape.visibleBoxes,b.stone.visibleBoxes)&&same(t.shape.collisionBoxes,b.stone.collisionBoxes);
+ }
+ function indexProfile(p,detail=p){const sites=new Map(),protect=new Set();if(courtyard(p))for(const c of detail.profile.scout4Choices)if(c.asset.startsWith("pack5:"))protect.add(key(c.at));for(const [x,,z] of courtyardCells(p)??[]){protect.add(key([x,1,z]));protect.add(key([x,0,z]));}for(const x of detail.sites){if(!coord(x.at)||sites.has(key(x.at))||!same(x.at,x.stock.at)||x.material.length!==x.parts.length||(!x.parts.length&&x.seat!=='brick'))throw Error('Malformed exact fitted site');if(x.seat){const exactDesk=p.canonicalId==='r2:bank:enchanted-forest:small:02'&&p.sourceVersion==='a84d4523105e7c213de7b376805ff592cf3aac3962d51638889c259b7e430bcf'&&x.seat==='desk'&&x.stock.asset==='pack5:091'&&x.stock.variant==='cartographers-oak-desk'&&key(x.at)==='7,2,25'&&x.parts.length===4;const exactBrick=p.canonicalId==='r3:lumberyard:mountain:large:4'&&p.sourceVersion==='51d8280bdb147ac8aff7b08600b994ac59e8df406285ca59aca3a25bf9dfeba8'&&x.seat==='brick'&&x.stock.asset==='pack5:080'&&x.stock.variant==='hearth-running-bond'&&x.at[0]===12&&x.at[1]>=2&&x.at[1]<=7&&x.at[2]>=49&&x.at[2]<=52&&x.parts.length===0;const exactDesert=p.canonicalId==='r3:lumberyard:desert:large:4'&&p.sourceVersion==='608ae53e00c1d71587e7441e7e2ea9919d911070cfcb9bb0894d78187aa55520'&&p.profileSha256==='76b1c7b1ef0407e3e1968197d9cf992ba15648fa2d9ce592bfa80ba8620dab31'&&p.sitesSha256==='9ee699b03164276777068380b4a55e8497c0a3bc44c3ba45df5bd30120e6f3d2'&&x.seat==='brick'&&x.stock.asset==='pack5:080'&&x.stock.variant==='hearth-running-bond'&&x.at[1]>=2&&x.at[1]<=12&&x.parts.length===0;const snowDesk=p.sourceVersion===snow.sourceVersion&&p.canonicalId===snow.canonicalId&&x.seat==='desk'&&x.stock.asset==='pack5:091'&&x.stock.variant==='cartographers-oak-desk'&&key(x.at)==='12,2,30'&&x.parts.length===4;const kiln=courtyard(p)&&x.seat==='brick'&&x.stock.asset==='pack5:080'&&x.stock.role==='roof'&&x.stock.variant==='hearth-running-bond'&&!x.parts.length;const exactQuarry=p.canonicalId==="r3:mill:mountain:small:4"&&p.sourceVersion==="eabe8e320d515a917aa47dbd732c85ae53526f5a347abf63ffd5d126c685f93c"&&p.profileSha256==="0631c6f072f15844f04ae6c24e463f9f9abe6b9ef31c638982fa93f80f441771"&&p.sitesSha256==="9d7e4fe5071b60be7a2fbd2f0bfb7eebcea048ba7bc4eafd1d5f318e34f27b1a"&&p.placementContractSha256==="062f72e833486ed5da9e50640c044c82f32046a0aa2d3a8132fc17381066ceb2"&&x.seat==='brick'&&x.stock.asset==='pack5:080'&&x.stock.variant==='hearth-running-bond'&&x.stock.orientation==='north'&&x.stock.role==='interior-quarry fired brick screen'&&x.parts.length===0&&[[6,2,26],[6,2,27],[6,3,26],[6,3,27],[6,4,26],[6,4,27],[6,5,23],[6,5,24],[6,5,25],[6,5,26],[6,5,27],[6,6,23],[6,6,24],[6,6,25],[6,6,26],[6,6,27]].some(a=>same(a,x.at));if(!(snowDesk||exactDesk||exactBrick||exactDesert||kiln||exactQuarry)||orient(x.stock.orientation)!==0)throw Error('Wrong exact seated fitting owner');}for(let i=0;i<x.parts.length;i++){const b=x.parts[i];if(!Array.isArray(b)||b.length!==6||!b.every(v=>Number.isFinite(v)&&v>=0&&v<=1)||!b.slice(0,3).every((v,j)=>b[j+3]>v)||!palette[x.material[i]])throw Error('Unsupported fitted physical material/box');}sites.set(key(x.at),x);protect.add(key(x.at));for(const n of x.neighbors)if(n.row)protect.add(key(n.at));}for(const h of hinges(detail))protect.add(key(h.sill.at));profilesByCell.set(p,sites);protectedCells.set(p,protect);}
+ for(const p of oldList){register(p);indexProfile(p);}
+ const descriptors=sourceOnly.map(meta=>{
+  const scout4=scout4SourcePins.includes(meta),extra=scout4?[...meta.pinOrder].filter(k=>k==='roofHosts'||k==='compiled'):[],expectedKeys=[...pinKeys,...extra],detailKeys=['profile','sites',...extra];
+  if(typeof meta.load!=='function'||!/^[a-f0-9]{64}$/.test(meta.pinSha256??'')||!metadataKeys.every(k=>Object.hasOwn(meta,k))||!([null].includes(meta.maxPack5LocalY)||Number.isSafeInteger(meta.maxPack5LocalY)))throw Error('Invalid lazy fitted source descriptor');
+  const p={};
+  if(!Array.isArray(meta.pinOrder)||!same([...meta.pinOrder].sort(),[...expectedKeys].sort()))throw Error('Wrong lazy pin key order');for(const key of meta.pinOrder){if(detailKeys.includes(key))Object.defineProperty(p,key,{enumerable:true,get(){requireLoaded(p);return hydrated.get(p)[key]}});else Object.defineProperty(p,key,{enumerable:true,value:meta[key]});}
+  Object.freeze(p);lazy.set(p,Object.freeze({...meta}));register(p);return p;
+ });
+ const list=Object.freeze([...oldList,...descriptors]);
+ function maxPack5LocalY(p){if(stockById.get(p?.canonicalId)!==p)throw Error('Unknown fitted source descriptor');return lazy.has(p)?lazy.get(p).maxPack5LocalY:maxPack5(p);}
+ async function ensureSource(p){
+  if(stockById.get(p?.canonicalId)!==p)throw Error('Unknown fitted source descriptor');
+  if(!lazy.has(p)||hydrated.has(p))return p;
+  if(pendingLoads.has(p))return pendingLoads.get(p);
+  const meta=lazy.get(p),promise=(async()=>{const {default:detail}=await meta.load();if(!detail||await sha(detail)!==meta.pinSha256||!same(meta.pinOrder,Object.keys(detail))||!metadataKeys.every(k=>same(meta[k],detail[k]))||maxPack5(detail)!==meta.maxPack5LocalY||await sha(detail.profile)!==meta.profileSha256||await sha(detail.sites)!==meta.sitesSha256)throw Error('Exact lazy fitted source detail pin mismatch');freeze(detail);indexProfile(p,detail);hydrated.set(p,detail);return p;})();
+  pendingLoads.set(p,promise);
+  try{return await promise;}finally{if(pendingLoads.get(p)===promise)pendingLoads.delete(p);}
+ }
+ const candidate=s=>{const p=stockById.get(s?.canonicalId);return p?.sourceVersion===s?.sourceVersion?p:undefined},plan=s=>Boolean(candidate(s)&&s.turns===0&&coord(s.origin)),source=s=>{const p=candidate(s);return Boolean(p&&plan(s)&&s.recipeSha256===p.profileSha256&&s.count===p.manualRows&&/^[a-f0-9]{64}$/.test(s.rowsSha256??''))},sourceDraft=s=>{const p=candidate(s);return Boolean(p&&plan(s)&&s.recipeSha256===p.profileSha256&&s.count===p.manualRows)};
+ function bindRole(prior,p){if(stockById.get(p.canonicalId)!==p||!list.slice(0,profiles.length).includes(p))throw Error('Unregistered fitted role');if(prior.canonicalId!==p.canonicalId||prior.sourceVersion!==p.previous||prior.placementContractSha256!==p.oldContract||prior.biome!==p.biome||prior.classification!==p.classification)throw Error('Wrong exact fitted role predecessor');return freeze({...plain(prior),sourceVersion:p.sourceVersion,placementContractSha256:p.placementContractSha256,...(p.fingerprint?{fingerprint:p.fingerprint}:{}),priorRoleCredit:false,priorPlacementCredit:false,sourceLineage:'exact-source-local-fitted-bearing'});}
+ async function bindBlueprint(p,b,c,rows){if(stockById.get(p.canonicalId)!==p||b?.id!==p.producerId||b.biome!==p.biome||c?.canonicalId!==p.canonicalId||c.sourceVersion!==p.sourceVersion||await sha(b)!==p.sourceVersion||await sha(c)!==p.placementContractSha256||await sha(b.localBearings)!==p.profileSha256)throw Error('Exact fitted blueprint/contract/profile required');await ensureSource(p);if(!same(b.localBearings,p.profile))throw Error('Exact fitted blueprint/contract/profile required');const{localBearings,...old}=b;if(p.stockPosts){if(!Array.isArray(old.placements)||!same(old.placements.slice(-p.stockPosts.length),p.stockPosts))throw Error('Fitted stock posts mismatch');old.placements=old.placements.slice(0,-p.stockPosts.length);}if(p.modulePatch){if(p.canonicalId!=="r3a:blacksmith:mountain:large:2"||p.sourceVersion!=="453ca7011330de612675c02c00d99c3c8b071c00af9739f10fb287a3cb6e1fa4"||!same(p.modulePatch,p.profile.modulePatch))throw Error('Unregistered fitted module patch');old.modules=plain(old.modules);for(const [i,k,prior,next] of [...p.modulePatch].reverse()){const cells=old.modules?.[i]?.cells;if(!cells||!same(cells[k],next))throw Error('Exact fitted module successor row changed');if(prior===null){if(k!==cells.length-1)throw Error('Fitted module append mismatch');cells.pop();}else cells[k]=prior;}}if(p.profile.doorHinge){
+  const {at,sill}=p.profile.doorHinge,[x,y,z]=at,doors=b.openings.filter(t=>t.type==='entrance')
+  if(!coord(at)||y!==2||z!==((p.canonicalId==="r2:market-square:mountain:medium:03"&&p.sourceVersion==="775365eba760be49c26f41377d6d5e2c77acadf38d38cdfd4b83017560aaa049"&&p.profile.roofLaps)?2:0)||doors.length!==1||!same(at,[doors[0].x,doors[0].y,doors[0].z])||
+     !same(c.entrances,[{at,facing:'north',road:true}])||!same(sill,courtyard(p)?glazed([x,1,z]):{at:[x,1,z],asset:'pack1:005',role:'floor'})||
+     !rows.some(r=>same(r,sill))||rows.some(r=>r.at[0]===x&&r.at[2]===z&&[2,3].includes(r.at[1])))throw Error('Wrong hinge opening or threshold')
+ }
+ if(p.profile.noticeEdits){
+  if(!notices.includes(p.sourceVersion))throw Error('Wrong registered sign')
+  old.voxels=plain(old.voxels)
+  for(const [index,previous,current] of p.profile.noticeEdits){
+   if(!same(old.voxels[index],current))throw Error('Wrong successor sign')
+   old.voxels[index]=previous
+  }
+ }
+ if(p.profile.roofLaps){
+  const laps=p.profile.roofLaps,cut=old.voxels.length-laps.length;
+  if(!lazy.has(p)||![["r2:market-square:mountain:medium:03","775365eba760be49c26f41377d6d5e2c77acadf38d38cdfd4b83017560aaa049"]].some(([id,v])=>p.canonicalId===id&&p.sourceVersion===v)||!laps.length||cut<1||new Set(laps).size!==laps.length)throw Error('Unregistered market course');
+  old.voxels=plain(old.voxels.slice(0,cut));
+  const hosts=new Map(old.voxels.map(r=>[key([r.x,r.y,r.z]),r]));
+  if(hosts.size!==cut)throw Error('Overlapping course');
+  for(const [n,j]of laps.entries()){
+   const t=old.voxels[j],r=b.voxels[cut+n];
+   if(t?.kind!=='roof'||!['pack3:023','pack3:025'].includes(t.material)||!Number.isSafeInteger(j))throw Error('Unmatched roof material');
+   const {x,y,z}=t;
+   if(hosts.has(key([x,y-1,z]))||!same(r,{...t,y:y-1})||![[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>{
+    const v=hosts.get(key([x+dx,y-1,z+dz]));
+    return v?.kind==='roof'&&v.material===t.material
+   }))throw Error('Changed roof overlap');
+  }
+  if(!same(p.profile.rigid,{name:null,drop:0,count:0}))throw Error('Shifted market roof');
+ }
+ if(p.profile.hingePair){
+  const doors=b.openings.filter(t=>t.type==='entrance'),pair=hinges(p)
+  if(pair.length!==2||doors.length!==2||c.entrances.length!==2)throw Error('Wrong paired openings')
+  for(const [i,{at,sill}] of pair.entries()){
+   const [x,y,z]=at,t=doors[i]
+   if(y!==2||!same(at,[t.x,t.y,t.z])||!same(c.entrances[i],{at,facing:p.profile.west?'west':'north',road:true})||
+     !same(sill,courtyard(p)?glazed([x,1,z]):{at:[x,1,z],asset:'pack2:013',role:'floor'})||!rows.some(r=>same(r,sill))||
+     rows.some(r=>r.at[0]===x&&r.at[2]===z&&[2,3].includes(r.at[1])))throw Error('Wrong paired threshold')
+  }
+ }
+ if(p.profile.bearings&&p.profile.sash===undefined){
+  if(p.canonicalId!=='r1:harbor-office:temperate:small:001'||p.sourceVersion!=="265a0407bda3869528089594e0d3d8f9df0231206778c5b0dde8d8a710aaa07d"||p.profile.bearings.length!==5)throw Error('Wrong harbor roof supports')
+  old.placements=plain(old.placements)
+  for(const [j,from,to] of p.profile.bearings){
+   const r=old.placements[j]
+   if(r?.role!=='support'||r.asset!=='live:wood'||!same(r.at,to)||!rows.some(t=>t.role==='roof'&&same(t.at,[to[0],to[1]+1,to[2]])))throw Error('Unseated timber')
+   r.at=from
+  }
+ }
+ if(p.profile.bearings&&p.profile.sash!==undefined){
+  if(!p.profile.bearings.length||![["r1:lighthouse:temperate:small:001","6c4f573da6bf86d8b76bd08704cc50c7b0252f6ee51fbb2122b76f4b264100f1"],["r1:lighthouse:temperate:medium:001","f854ad73879d8458e29aa03745cdccb2833fcb66ef1917a3b1640e9c98fa6458"],["r1:lighthouse:desert:large:001","47883d8589c561a21a194d15737ad072780e43471d838bc066c22ce14a9c22d3"],["r1:lighthouse:snow:large:001","614e2eb4e9fe757ad838cf3b2fef891a5d22b08c4916000d09253aa5857e3a1e"],["r1:lighthouse:enchanted-forest:large:001","719fe6695091952301df9f5377f1fab5ed038d8ea7e8f602f9451a2f4519655b"],["r1:harbor-office:snow:large:001","de77d70a90839c90f7b963f94e01de610a0e3ffc2065f88f8242d02417cad902"]].some(([id,v])=>p.canonicalId===id&&p.sourceVersion===v))throw Error('Wrong keeper roof joint')
+  old.placements=plain(old.placements)
+  for(const [j,from,to] of p.profile.sash){
+   const r=old.placements[j]
+   if(r?.role!=='window'||r.asset!=='pack4:030'||r.orientation!=='west'||!same(r.at,to)||!same(to,[from[0]-1,from[1],from[2]])||!p.profile.bearings.some(t=>same(t[1],to)))throw Error('Bad sash')
+   r.at=from
+  }
+  for(const [j,from,to] of p.profile.bearings){
+   const r=old.placements[j]
+   if(!(r?.role==='partition'&&from[1]>=4||r?.role==='wall'&&p.profile.sash.some(t=>same(t[2],from)))||to[1]<=from[1]||r.asset!=='live:wood'||!same(r.at,to)||!rows.some(t=>t.role==='roof'&&same(t.at,[to[0],to[1]+1,to[2]])))throw Error('Unseated timber')
+   r.at=from
+  }
+ }
+ if(p.profile.pairedFloor){
+  old.modules=plain(old.modules)
+  if(p.profile.divider){
+   if(p.canonicalId!=='r3:mill:enchanted-forest:small:3'||p.profile.divider.length!==13)throw Error('Wrong divider')
+   if(p.profile.aisle?.length!==3)throw Error('Missing west aisle')
+   for(const [j,k,c] of p.profile.aisle){
+    const m=old.modules[j]
+    if(m.role!=='luminous kernels'||c[0]!==7||c[2]!==24||![2,3,4].includes(c[1])||c[3]!=='pack4:057'||!same(m.cells[k],[7,5,c[1]+19,c[3]])||!m.cells.some(t=>same(t,[7,4,c[1]+19,c[3]])))throw Error('Wrong stored crate')
+    m.cells[k]=c
+   }
+   for(const [j,k] of p.profile.divider){
+    const m=old.modules[j],c=m.cells[k]
+    if(m.role!=='interior-west glowroot divider'||c[3]!=='pack2:015'||!same(c.pop(),{orientation:'east'}))throw Error('Wrong original divider beam')
+   }
+  }
+  if(p.profile.crates){
+   if(p.profile.crates.length!==8)throw Error('Wrong pallet stack')
+   for(const [j,k,c] of p.profile.crates){
+    const m=old.modules[j]
+    if(!['hoist timber pallets','sled export crates'].includes(m.role)||c[1]!==5||c[3]!=='pack4:057'||!same(m.cells[k],[c[0],6,c[2]-2,c[3]])||!m.cells.some(x=>same(x,[c[0],5,c[2]-2,c[3]])))throw Error('Wrong crate bank')
+    m.cells[k]=c
+   }
+  }
+  if(p.profile.platform){
+   const spec={'r3:lumberyard:mountain:medium:3':[25,'shoring stone'],'r3:mill:desert:medium:3':[23,'flour export barrel platform']}[p.canonicalId]
+   if(!spec||p.profile.platform.length!==spec[0])throw Error('Wrong platform')
+   if(p.profile.brick.length!==spec[0])throw Error('Wrong brick count')
+   for(const [j,k] of p.profile.brick){
+    const m=old.modules[j],c=m.cells[k]
+    if(m.role!=='floor'||c.length!==4||c[3]!=='pack1:002'||c[1]!==1||!rows.some(r=>same(r.at,[c[0],2,c[2]])&&same(r.supportAt,c.slice(0,3))))throw Error('Missing stone brick under platform')
+    c[3]='pack1:007'
+   }
+   const available=new Set(old.modules.flatMap(m=>m.cells.filter(c=>c[3]==='pack1:007').map(c=>key(c.slice(0,3)))))
+   for(const [j,k] of p.profile.platform){
+    const m=old.modules[j],cell=m?.cells[k]
+    if(m?.role!==spec[1]||cell?.length!==5||cell[3]!=='pack1:007'||cell[1]!==2||![1,3].every(y=>available.has(key([cell[0],y,cell[2]])))||!same(cell.pop(),{orientation:'north',variant:'paired-stone-slab'}))throw Error('Wrong platform stack')
+   }
+  }
+  for(const [j,k] of p.profile.sideBeams??[]){
+   const m=old.modules[j],c=m?.cells[k]
+   if(m?.role!=='wall'||c?.length!==5||c[3]!=='pack2:015'||![0,44].includes(c[0])||!same(c.pop(),{orientation:'east'}))throw Error('Wrong side beam')
+  }
+  for(const [j,k,prior,next] of p.profile.crateAisle??[]){
+   const cells=old.modules[j]?.cells
+   if(!same(cells?.[k],next)||prior[3]!=='pack4:057'||!same(prior.slice(1),next.slice(1)))throw Error('Wrong exact crate successor')
+   cells[k]=prior
+  }
+  const foundation=new Set(old.modules.filter(m=>m.role==='foundation').flatMap(m=>m.cells.filter(c=>c[1]===0&&c[3]==='builtin:stone').map(c=>key([c[0],c[2]]))))
+  for(const [j,k] of p.profile.pairedFloor){
+   const m=old.modules[j],c=m?.cells[k]
+   if(m?.role!=='floor'||c?.length!==5||c[3]!=='pack1:007'||c[1]!==1||!foundation.has(key([c[0],c[2]]))||!same(c.pop(),{orientation:'north',variant:'paired-stone-slab'}))throw Error('Wrong exact paired slab predecessor')
+  }
+ }
+ if(p.profile.lowerStairs){
+  old.placements=plain(old.placements)
+  if(old.upperNavigation?.stairTreads!==p.profile.lowerStairs.length)throw Error('Wrong stair run')
+  for(const index of p.profile.lowerStairs){
+   const step=old.placements[index]
+   if(step?.role!=='stair'||step.asset!=='pack2:017'||step.orientation!=='west'||step.joineryRotation!==3||step.variant!==undefined)throw Error('Wrong stock lower tread')
+   step.variant='lower'
+  }
+ }
+ if(p.profile.underlaps&&!(p.canonicalId==="r1:lighthouse:enchanted-forest:small:003"&&p.sourceVersion==="0023b9d44c00f91d62c975f406d50ae1394a1c3a5c3d871fbf815dfb76168379")){
+  const laps=p.profile.underlaps,cut=old.placements.length-laps.length;
+  if(!lazy.has(p)||![["r1:lighthouse:enchanted-forest:small:001","66dc3ccacbed3b1d904d337c1e11f80690b4bdfaaa3bf50b489e63299d385242"],["r1:lighthouse:temperate:large:001","a3a6eb80b13afe77bb1b6cc3b03cf9d8cc9766c18254ff640790818b117a1369"],["r1:lighthouse:mountain:large:002","eb1ec5c14346c63612681a72e67778658d4abfa9cfeeb97d038f63ebb3d9c9ea"],["r1:harbor-office:temperate:small:002","6a42706f1b179da9a646d7d5e60f5929bfb73c21276fe1272e3b6fd323124bc7"]].some(([id,v])=>id===p.canonicalId&&v===p.sourceVersion)||!laps.length||cut<1||new Set(laps).size!==laps.length||p.profile.sashSeat!==undefined)throw Error('Invalid exact roof course');
+  old.placements=old.placements.slice(0,cut);
+  const hosts=new Map(old.placements.map(r=>[key(r.at),r]));
+  for(const [n,j]of laps.entries()){
+   const t=old.placements[j],r=b.placements[cut+n];
+   if(t?.role!=='roof'||!['pack3:023','pack3:025','live:wood','live:stone'].includes(t.asset)||!Number.isSafeInteger(j))throw Error('Unmatched roof material');
+   const [x,y,z]=t.at,at=[x,y-1,z];
+   if(hosts.has(key(at))||!same(r,{...t,at})||![[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>{const v=hosts.get(key([x+dx,y-1,z+dz]));return v?.role==='roof'&&v.asset===t.asset&&v.roofProfile===t.roofProfile}))throw Error('Changed roof overlap');
+  }
+ }
+ if(p.profile.underlaps&&(p.canonicalId==="r1:lighthouse:enchanted-forest:small:003"&&p.sourceVersion==="0023b9d44c00f91d62c975f406d50ae1394a1c3a5c3d871fbf815dfb76168379")){
+  const laps=p.profile.underlaps,cut=old.placements.length-laps.length;
+  if(!lazy.has(p)||!same(p.profile.rigid,{name:null,drop:0,count:0})||!same(p.profile.seats,[])||!same(p.profile.turns,[])||laps.length!==36||cut!==5548||new Set(laps).size!==laps.length)throw Error('Invalid exact Wispcrest roof course');
+  old.placements=old.placements.slice(0,cut);
+  const hosts=new Map(old.placements.map(r=>[key(r.at),r]));
+  let glaze=0;
+  for(const [n,j]of laps.entries()){
+   const t=old.placements[j],r=b.placements[cut+n];
+   if(t?.role!=='roof'||!(['pack3:023','live:wood','live:stone'].includes(t.asset)||(t.asset==='pack4:030'&&t.roofProfile==='wispcrest-great-south-open-court-link'))||!Number.isSafeInteger(j))throw Error('Unmatched exact roof material');
+   if(t.asset==='pack4:030')glaze++;
+   const [x,y,z]=t.at,at=[x,y-1,z];
+   if(hosts.has(key(at))||!same(r,{...t,at})||![[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>{const u=hosts.get(key([x+dx,y-1,z+dz]));return u?.role==='roof'&&u.asset===t.asset&&u.roofProfile===t.roofProfile}))throw Error('Changed roof overlap');
+  }
+  if(glaze!==16)throw Error('Wrong exact roof glazing count');
+ }
+ if(p.canonicalId===snow.canonicalId&&p.sourceVersion===snow.sourceVersion){
+  if(!same(old.voxels.slice(-5),p.profile.extra)||old.unresolvedDependencies.at(-1).ref!=='pack2:015')throw Error('Wrong lamp arm')
+  old.voxels=old.voxels.slice(0,-5);old.unresolvedDependencies=old.unresolvedDependencies.slice(0,-1)
+ }
+ if(lazy.get(p)?.pinSha256===dunescript.pinSha256){
+  old.voxels=plain(old.voxels);
+  for(const [x,z] of [[26,10],[24,29]]){
+   const v=old.voxels.find(t=>t.x===x&&t.y===2&&t.z===z);
+   if(v?.role!=='bookshelf'||v.material!=='pack5:084'||v.kind!=='fixture')throw Error('Wrong Dunescript bookshelf');
+   v.material='pack5:083';
+  }
+ }
+ if(p.sourceVersion===hall.sourceVersion&&p.canonicalId===hall.canonicalId){
+  const {fixture,room,i,removed}=p.profile.rearArchive;
+  if(!same(old.cells.at(-1),fixture)||!same(old.spaces.at(-1),room)||
+     !same(fixture.at,removed.at)||old.navigation.some(t=>same(t.at,fixture.at)))throw Error('Wrong archive seat');
+  old.cells=old.cells.slice(0,-1);
+  old.spaces=old.spaces.slice(0,-1);
+  old.navigation=old.navigation.toSpliced(i,0,removed);
+ }
+ if(p.canonicalId==="r4:arcane-academy:desert:medium:01"&&p.sourceVersion==="479fe2263b2cad0a1ce69ae93bdc488e53b94dd552bb8cf83d11de786998848b"){ if(p.previous!=="b10c805a113b6400a7c7a552782d5249b7f68cb0901ac82078f729d2e47aacbc"||p.placementContractSha256!=="a755e7a014fa2d9b5aff173fa94a25ccc7089ed8d1bff95ddaa8ae670945aae9"||p.profileSha256!=="161b331da6cc3ef0757bd797486d8c0549720419fda093e8bd552be008a60f08"||p.sitesSha256!=="ea4398dbcbeac9299b7ff05d6b246562c8b3fed774a8989dfde5b6dfeafc9b2d"||!same(p.profile.rotations,[[99,"north","west"],[201,"north","west"],[303,"north","west"],[1272,"north","east"],[1869,"north","east"],[2466,"north","east"],[3063,"north","east"],[3660,"north","east"],[4281,"north","east"],[4683,"north","east"],[5430,"north","east"],[5628,"north","east"],[6063,"north","east"],[6639,"north","east"],[7218,"north","east"],[7797,"north","east"],[8376,"north","east"],[8955,"north","east"],[9534,"north","east"],[10113,"north","east"]])||!Array.isArray(old.cells))throw Error('Wrong exact academy window predecessor');old.cells=plain(old.cells);for(const [i,prior,next] of p.profile.rotations){const row=old.cells[i];if(!row||row.role!=='window'||row.asset!=='pack4:030'||row.facing!==next)throw Error('Exact academy successor window differs');old.cells[i]={...row,facing:prior};} }
+ if(p.canonicalId==="r4:arcane-academy:mountain:small:02"&&p.sourceVersion==="58e59b20dfd7ce7e2cb06eca5956bee8429924fa67a14f635190e366f39e21f4"){ if(p.previous!=="04aedabbcf5e360c3b3aa2fc5c57e27280a0f04a95a2570424883aef4962113d"||p.placementContractSha256!=="f99581490ca2122056cf5efb30f09441be6e67e74fea724a290d0e52b6137def"||p.profileSha256!=="3d92edbb56ad1c1e8ce9c272cef5f17f7ce129bf7e68f3088899defc417dfd83"||p.sitesSha256!=="1de1759988ce9962fe794a571e8b9d7b7321d237e4bcbb0f4dd1ecc67863ecf6"||!same(p.profile.rotations,[[165,"north","west"],[321,"north","west"],[960,"north","east"],[1368,"north","east"],[1803,"north","east"],[2400,"north","east"],[2997,"north","east"],[3594,"north","east"],[4191,"north","east"],[5217,"north","west"],[6240,"north","east"],[6489,"north","east"],[7155,"north","east"],[7818,"north","west"],[8460,"north","west"],[9336,"north","west"],[9933,"north","west"],[10659,"north","west"],[10944,"north","west"],[11250,"north","west"],[11535,"north","west"],[11841,"north","west"],[12126,"north","west"],[12432,"north","west"]])||!Array.isArray(old.cells))throw Error('Wrong exact academy window predecessor');old.cells=plain(old.cells);for(const [i,prior,next] of p.profile.rotations){const row=old.cells[i];if(!row||row.role!=='window'||row.asset!=='pack4:030'||row.facing!==next)throw Error('Exact academy successor window differs');old.cells[i]={...row,facing:prior};} }
+ if(p.canonicalId==="r4:arcane-academy:temperate:medium:01"&&p.sourceVersion==="c9e3cd35b04ed21af1553dd5c376752af4eefaec5c169c1987da7884972290b9"){ if(p.previous!=="c541fc635b0c2f128e325e3b88d87e7c7d210cedb13bf37a02443601cd7e685d"||p.placementContractSha256!=="79f2f50a0f42be542dc27b67db7c8bfffa485cb896b03734020276eeb599f14f"||p.profileSha256!=="6166ac4c3cd483f6a6aed23a006a1318162285c3e19eea7e06bf38105b69fd35"||p.sitesSha256!=="f358004634c9b4e01928f3780a22ba4551d1a5bb5394c79001fbd7905257748a"||!same(p.profile.rotations,[[189,"north","west"],[327,"north","west"],[735,"north","west"],[1098,"north","west"],[1899,"north","east"],[2532,"north","east"],[3165,"north","east"],[3798,"north","east"],[4293,"north","west"],[5151,"north","west"],[5811,"north","west"],[6987,"north","east"],[7869,"north","east"],[8163,"north","east"],[8841,"north","west"],[9702,"north","west"],[10134,"north","west"],[10458,"north","east"],[10764,"north","east"],[11085,"north","east"],[11391,"north","east"],[11712,"north","east"],[12018,"north","east"],[12339,"north","east"],[12645,"north","east"],[12966,"north","east"],[13272,"north","east"],[13593,"north","east"],[14283,"north","east"]])||!Array.isArray(old.cells))throw Error('Wrong exact academy window predecessor');old.cells=plain(old.cells);for(const [i,prior,next] of p.profile.rotations){const row=old.cells[i];if(!row||row.role!=='window'||row.asset!=='pack4:030'||row.facing!==next)throw Error('Exact academy successor window differs');old.cells[i]={...row,facing:prior};} }
+ if(p.canonicalId==="r4:arcane-academy:snow:medium:01"&&p.sourceVersion==="191e7d1d78f4bd9695e18a0ffc3d5dcec5b85ab7961af35b2684e9495ed3458d"){ if(p.previous!=="02de1db3a9daccf9049f74a52cf542cc0dcb57ce46baa95a92332cd2925df7be"||p.placementContractSha256!=="7eafa1cbdac832ca1bdf9d33486a18ad809e4d5bbef23eb8d35df493c1caeeeb"||p.profileSha256!=="69f62917cac5fbd6e3fbce9d467e9e8eda51aa195026de8720c3708d2dff395b"||p.sitesSha256!=="571e04b939986fa71a8672d14a6530ff820af40e5f159946e26a2e595908bd94"||!same(p.profile.rotations,[[210,"north","east"],[339,"north","east"],[711,"north","west"],[1110,"north","west"],[1668,"north","west"],[2310,"north","west"],[2952,"north","west"],[3594,"north","west"],[4236,"north","west"],[5334,"north","west"],[6744,"north","east"],[6987,"north","east"],[7230,"north","east"],[7485,"north","west"],[8187,"north","east"],[8865,"north","west"],[9144,"north","west"],[9546,"north","west"],[9831,"north","west"],[10404,"north","east"],[10647,"north","west"],[10965,"north","west"],[11319,"north","west"],[11844,"north","east"],[12495,"north","east"],[13146,"north","east"],[13740,"north","west"],[14145,"north","east"]])||!Array.isArray(old.cells))throw Error('Wrong exact academy window predecessor');old.cells=plain(old.cells);for(const [i,prior,next] of p.profile.rotations){const row=old.cells[i];if(!row||row.role!=='window'||row.asset!=='pack4:030'||row.facing!==next)throw Error('Exact academy successor window differs');old.cells[i]={...row,facing:prior};} }
+ if(p.canonicalId==="r4:arcane-academy:enchanted-forest:small:02"&&p.sourceVersion==="695c1b94caac5abb506f7e916e261d28a44797ad1f342d9f5755b671b911dedd"){ if(p.previous!=="df68d6daf73e943841e6e39fc66e20655d8c4b6eadacc4287783f663185f49fa"||p.placementContractSha256!=="990eb6d7b01a0553530a4612584888df31882d4fd82f0636a4b8788bff839679"||p.profileSha256!=="42ab3c1aee778accc08d29243ed7df8866b42c1e10d8aaccaa30101110509c24"||p.sitesSha256!=="c034c155ba88e74dd4cc3c9dcb1835f607225a26921c5a8ed17ff46768ab6e0e"||!same(p.profile.rotations,[[129,"north","west"],[303,"north","west"],[1092,"north","east"],[1689,"north","east"],[2286,"north","east"],[2883,"north","east"],[3480,"north","east"],[4077,"north","east"],[4500,"north","east"],[5604,"north","east"],[6243,"north","east"],[6486,"north","east"],[6867,"north","east"],[7302,"north","west"],[7743,"north","west"],[8088,"north","east"],[8505,"north","east"],[9123,"north","west"],[9702,"north","west"],[10635,"north","west"],[10971,"north","west"],[11307,"north","west"]])||!Array.isArray(old.cells))throw Error('Wrong exact academy window predecessor');old.cells=plain(old.cells);for(const [i,prior,next] of p.profile.rotations){const row=old.cells[i];if(!row||row.role!=='window'||row.asset!=='pack4:030'||row.facing!==next)throw Error('Exact academy successor window differs');old.cells[i]={...row,facing:prior};} }
+ if(await originalDigest(p,old)!==p.previous||rows.length!==p.sourceRows||await sha(rows)!==p.stockRowsSha256||await sha(p.sites)!==p.sitesSha256)throw Error('Fitted predecessor/stock rows changed');if(p.roofHosts&&!same(p.roofHosts,rows.filter(r=>r.asset.startsWith('pack3:')).map(r=>({at:r.at,asset:r.asset,yaw:orient(r.orientation)}))))throw Error('Wrong exact practical forge roof hosts');const by=new Map(rows.map(v=>[key(v.at),v]));if(by.size!==rows.length)throw Error('Duplicate fitted stock row');for(const x of p.sites){if(x.stock.asset==='local:oak'){if(!practicalForgeProfiles.some(q=>q.canonicalId===p.canonicalId&&q.sourceVersion===p.sourceVersion)||by.has(key(x.at)))throw Error('Unregistered or occupied fitted empty support');}else if(!same(by.get(key(x.at)),x.stock))throw Error('Fitted original stock cell changed');for(const n of x.neighbors)if(!same(by.get(key(n.at))??null,n.row))throw Error('Fitted exact neighboring stock cell changed');}return true;}
+ function manualMatches(x,raw,s){return raw?.asset===x.stock.asset&&key(raw.at)===key(global(s,x.at))&&orient(raw.orientation)===orient(x.stock.orientation)&&(raw.variant??null)===(x.stock.variant??(['pack1:007','pack1:010'].includes(x.stock.asset)?'lower':null));}
+ const makeParts=(p,x)=>freeze(x.parts.map((box,i)=>({box:[...box],material:x.material[i],tint:[...palette[x.material[i]]],source:p.sourceVersion})));
+ function fittedManualRow(row,raw,world,sources,readSourceRow,readRow){const candidates=(sources??[]).filter(candidate);if(!candidates.length)return row;if(candidates.length!==1||!source(candidates[0]))throw Error('Exact authenticated fitted directory required');const s=candidates[0],p=requireLoaded(candidate(s)),x=profilesByCell.get(p).get(key(local(s,row.at)));if(!x)return row;if(!/^pack[14]:/.test(x.stock.asset)||!manualMatches(x,raw,s)||!manualMatches(x,row,s)||typeof readSourceRow!=='function'||readSourceRow(row.at)!==raw||readRow(row.at)!==raw||world.get(...row.at)!==0)throw Error('Fitted Manual14 source row mismatch');const parts=makeParts(p,x),boxes=parts.map(v=>v.box);return Object.freeze({...row,fittedParts:parts,fittedStockShape:row.shape,fittedShapeKey:JSON.stringify([p.sourceVersion,x.stock.asset,x.parts,x.material]),shape:Object.freeze({...row.shape,visibleBoxes:Object.freeze([...row.shape.visibleBoxes,...boxes]),collisionBoxes:Object.freeze([...row.shape.collisionBoxes,...boxes]),selectionBoxes:lazy.get(p)?.pinSha256===dunescript.pinSha256&&x.stock.asset==="pack4:030"?row.shape.selectionBoxes:Object.freeze([...row.shape.selectionBoxes,...boxes])})});}
+ function markView(view){const active=(view?.sources??[]).filter(candidate);if(active.length){if(active.length!==1||!source(active[0])||typeof view.readSourceRow!=='function'||typeof view.readRow!=='function')throw Error('Invalid fitted verified directory');requireLoaded(candidate(active[0]));verifiedViews.add(view);}return view;}
+ // Only call from verified receiver with stock checker supplied by actual world adapter, never from a ready report.
+ // checkStock(world,view,source,localExactRow) -> stable actual token; throws on any asset/orientation/variant mismatch.
+ function mountWorld(world,view,checkStock){const a=(view?.sources??[]).filter(candidate);if(!a.length)return false;if(a.length!==1||!verifiedViews.has(view)||!source(a[0])||typeof checkStock!=='function')throw Error('Fitted actual verified owner required');const s=a[0],p=requireLoaded(candidate(s)),prior=worlds.get(world);if(prior&&!same(prior.source,s))throw Error('Changed fitted source owner');const pending=new Map(),pendingStates=[];for(const x of p.sites){const at=global(s,x.at),token=checkStock(world,view,s,x.stock);if(token===null||token===undefined||token===false)throw Error('Fitted existing stock ownership absent');for(const n of x.neighbors)if(n.row){const v=checkStock(world,view,s,n.row);if(v===null||v===undefined||v===false)throw Error('Fitted structural neighbor absent');}const row={world,view,source:s,profile:p,site:x,at,token,checkStock,parts:makeParts(p,x)};pending.set(key(at),row);if(x.stock.asset.startsWith('pack2:')){if(typeof token!=='object'||states.has(token)&&states.get(token).world!==world)throw Error('Foreign fitted Pack2 state');pendingStates.push([token,row]);}}const owner={source:freeze(plain(s)),profile:p,rows:pending,protected:protectedCells.get(p)};if(p.canonicalId==='r3:lumberyard:desert:large:4'&&p.sourceVersion==='608ae53e00c1d71587e7441e7e2ea9919d911070cfcb9bb0894d78187aa55520'){const cells=[...pending.values()].filter(r=>r.site.seat==='brick').map(r=>Object.freeze([...r.at]));if(cells.length!==3814||cells.some(a=>a[1]>=UPPER_MIN_Y||a.some(v=>v!==(v|0)||Math.fround(v)!==v)))throw Error('Wrong exact Desert brick owner extent');owner.desert=Object.freeze({view,source:owner.source,cells:Object.freeze(cells),origin:Object.freeze([...s.origin])});}if(courtyard(p)){
+  const b=bases.get(world);
+  if(!b||b.view!==view)throw Error('Foreign stone projection');
+  const rows=new Map();
+  for(const c of p.profile.scout4Choices){
+   if(!c.asset.startsWith('pack5:'))continue;
+   checkStock(world,view,s,c);
+   rows.set(key(global(s,c.at)),c);
+  }
+  if(rows.size!==846)throw Error('Wrong Sundried partition');
+  b.layer=world.pack5Layer;
+  b.selectRow=(layer,r)=>{
+   if(bases.get(world)!==b||!b.live||(world.pack5Layer!==b.layer&&world.pack5Layer!==layer)||worlds.get(world)?.source.sourceVersion!==p.sourceVersion||!coord(r?.anchor))return false;
+   const c=rows.get(key(r.anchor)),live=layer.cell(r.anchor),original=b.layer.cell(r.anchor);
+   const exact=x=>!!x&&same(x.anchor,r.anchor)&&x.symbolicId===r.symbolicId&&x.variant===r.variant&&x.rotation===r.rotation;
+   return !!c&&exact(live)&&exact(original)&&c.asset===r.symbolicId&&c.variant===r.variant&&c.orientation===r.rotation;
+  };
+  b.select=r=>b.selectRow(b.layer,r);
+  b.live=true;
+  for(const at of courtyardCells(p)){
+   const base=[at[0],0,at[2]];
+   checkStock(world,view,s,{at:base,asset:'pack1:005',role:'foundation'});
+   checkStock(world,view,s,glazed(at));
+   if(!stoneAt(world,global(s,base))||!world.pack5Layer.structuralFloorBackingAt(global(s,at)))
+     throw Error('Unbacked glazed tile');
+  }
+ }
+ for(const h of hinges(p)){
+  const sill=checkStock(world,view,s,h.sill)
+  owner.hinges??=new Map()
+  for(const dy of [0,1]){
+   const stock={asset:'pack2:020',orientation:p.profile.west?3:0,at:[h.at[0],h.at[1]+dy,h.at[2]]}
+   const at=global(s,stock.at),token=checkStock(world,view,s,stock)
+   if(!standard(token,stock.orientation)||owner.protected.has(key(stock.at))||states.has(token))throw Error('Wrong hinge leaf')
+   owner.hinges.set(key(at),{stock,at,world,view,s,checkStock,sill,h,parts:makeParts(p,h),token})
+  }
+ }
+ for(const r of owner.hinges?.values()??[])moving.set(r.token,r)
+ worlds.set(world,owner);for(const [token,row]of pendingStates)states.set(token,row);return true;}
+ function recheck(row){const owner=worlds.get(row.world);if(!owner||owner.rows.get(key(row.at))!==row||row.checkStock(row.world,row.view,row.source,row.site.stock)!==row.token)throw Error('Stale fitted owner state');for(const n of row.site.neighbors)if(n.row){const v=row.checkStock(row.world,row.view,row.source,n.row);if(v===null||v===undefined||v===false)throw Error('Fitted exact neighboring physical cell removed');}return row.parts;}
+ const moving=new WeakMap()
+ const standard=(t,yaw)=>t?.id===67&&t.variant==='standard'&&t.rotation===yaw&&typeof t.open==='boolean'
+ function hingeAt(world,x,y,z){return worlds.get(world)?.hinges?.has(key([x,y,z]))??false}
+ function hingeChange(world,prior,next){
+  const r=moving.get(prior)
+  if(!r)return true
+  if(r.world!==world||!standard(next,r.stock.orientation)||moving.has(next))return false
+  hingeParts(prior,r.at)
+  r.token=next
+  moving.set(next,r)
+  return true
+ }
+ function hingeParts(state,cell){
+  const r=moving.get(state)
+  if(!r)return null
+  const {world,view,s,checkStock}=r,rows=worlds.get(world)?.hinges
+  if(rows?.get(key(cell))!==r||r.token!==state||checkStock(world,view,s,r.h.sill)!==r.sill)throw Error('Stale fitted hinge')
+  for(const leaf of rows.values())if(checkStock(world,view,s,leaf.stock)!==leaf.token)throw Error('Unpaired fitted hinge')
+  return r.parts
+ }
+ function pack2Parts(state,cell){const row=states.get(state);if(!row)return hingeParts(state,cell);if(key(cell)!==key(row.at))throw Error('Foreign fitted Pack2 cell');return recheck(row);}
+ function roofRows(world,filter=()=>true){return [...(worlds.get(world)?.rows.values()??[])].filter(r=>r.site.stock.asset.startsWith('pack3:')&&filter(r.at)).map(r=>({at:r.at,parts:recheck(r)}));}
+ function desertOwner(world){return worlds.get(world)?.desert??null;}
+ function worldCells(world,prefix){return [...(worlds.get(world)?.rows.values()??[])].filter(r=>r.site.stock.asset.startsWith(prefix)).map(r=>r.at);}
+ function biomeParts(world,cell){const row=worlds.get(world)?.rows.get(key(cell));return row?.site.stock.asset.startsWith("biome130:")?recheck(row):null;}
+ function emptyParts(world,cell){const row=worlds.get(world)?.rows.get(key(cell));return row?.site.stock.asset==='local:oak'?recheck(row):null;}
+ function seat(world,cell,asset){const row=worlds.get(world)?.rows.get(key(cell));if(!row?.site.seat)return null;if(row.site.stock.asset!==asset||cell[1]>=UPPER_MIN_Y)throw Error('Foreign or unsupported upper fitted seat');recheck(row);return row.site.seat;}
+ function snowExtras(world,record){
+  const row=worlds.get(world)?.rows.get(key(record.anchor))
+  if(!row)return 0
+  // Exact source-bound fitted Pack5 restore owners append these same authenticated mesh parts.
+  if(exactTidalrootPack5RestoreOwner(world,record.anchor,record.symbolicId,record.rotation,record.variant))return worldParts(world,record.anchor,record.symbolicId).length*36*36
+
+  const exactShop=[["r2:pet-shop:temperate:small:05","4bd45bc0ccf46bd2a9f6f9fe98edaa1deebd70eecae88e2a86dba81c78c8fb8b"],["r2:potion-shop:temperate:small:01","2ad1201ead0bf8dc065459703a909eeaf70393249d0709b250b4bfe7bad10ecc"]].some(([id,v])=>row.source.canonicalId===id&&row.source.sourceVersion===v)
+  if(!exactShop&&(row.source.sourceVersion!==snow.sourceVersion||row.source.canonicalId!==snow.canonicalId))return 0
+  if(!same(record.anchor,row.at)||row.site.stock.orientation!==record.rotation||row.site.stock.variant!==record.variant)throw Error('Wrong fitted page owner')
+  return worldParts(world,record.anchor,record.symbolicId).length*36*36
+ }
+ function pageFitting(world,record){
+  const row=worlds.get(world)?.rows.get(key(record.anchor));if(!row)return null;
+  const p=row.profile;
+  const exactDunescript=p.canonicalId==='r2:bookshop:desert:medium:01'&&p.sourceVersion==='fd91ba2c02d0d18116c24c205774091ff9aa9e0a6cea92c43a24f8e3d9cae56a'&&p.profileSha256==='9f55e94f857a9356c6959dddeeffa90a4ca080c8b8c6e7e078032e1ce64e84cf'&&p.sitesSha256==='4effe1feca7a8a5513d11bcc90115c13b548430aaa6cee35c3f6b4503a41f7de';
+  const exactMoonthread=p.canonicalId==='r2:tailor:enchanted-forest:medium:01'&&p.sourceVersion==='ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d'&&p.placementContractSha256==='455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c'&&p.profileSha256==='5ff37c5ddbecaf8338652db446792c6de95cb49813667c7bcaa649558cb26a13'&&p.sitesSha256==='bfb065190a2adb7ca332c50dd7608285861323bdd978457c39ac91c9d0925917'&&Boolean(moonthreadPack5RestoreBinding(world));
+  if(!exactDunescript&&!exactMoonthread)return null;
+  const x=row.site.stock;
+  if(x.asset!==record.symbolicId||x.variant!==record.variant||orient(x.orientation)!==record.rotation)throw Error('Foreign fitted packet');
+  return {bytes:recheck(row).length*36*36,key:p.sourceVersion+'/'+key(x.at)};
+ }
+ function worldParts(world,cell,asset){const row=worlds.get(world)?.rows.get(key(cell));if(!row)return null;if(row.site.stock.asset!==asset)throw Error('Foreign fitted stock asset');return recheck(row);}
+ function exactTidalrootPack5RestoreOwner(world,anchor,id,rotation,variant){const owner=worlds.get(world),row=owner?.rows.get(key(anchor)),p=owner?.profile;if(!row||!p||!source(owner.source)||p.canonicalId!=='r1:harbor-office:enchanted-forest:medium:003'||p.sourceVersion!=='674e258b7aee9ccc647c90802c4f54ece754379bcbb573860b6beacfad8e3788'||p.placementContractSha256!=='180248387d18a46a4364ad1b637880cda6aa6dbd5d4f682c04faa6f6730b4cec'||p.profileSha256!=='3b56ba4a0dd003d38fb8acaa2e7d6bfb803e0e94d2a8725f095866a708f74b83'||id!=='pack5:086'||variant!=='ledger-service'||rotation!==0)return false;const st=row.site.stock,loc=local(owner.source,anchor);if(!['28,1,5','29,1,24'].includes(key(loc))||!same(st.at,loc)||st.asset!==id||st.variant!==variant||orient(st.orientation)!==rotation||st.role!=='furnishing'||!same(row.at,anchor))return false;const live=world.pack5Layer?.cell(anchor);if(!live||live.symbolicId!==id||live.variant!==variant||live.rotation!==rotation||!same(live.anchor,anchor))return false;recheck(row);return true;}
+ function moonthreadPack5RestoreBinding(world){
+  const owner=worlds.get(world),p=owner?.profile,layer=world.pack5Layer;
+  if(!owner||!p||!layer||!source(owner.source)||p.canonicalId!=='r2:tailor:enchanted-forest:medium:01'||p.sourceVersion!=='ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d'||p.placementContractSha256!=='455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c'||p.profileSha256!=='5ff37c5ddbecaf8338652db446792c6de95cb49813667c7bcaa649558cb26a13'||p.sitesSha256!=='bfb065190a2adb7ca332c50dd7608285861323bdd978457c39ac91c9d0925917'||layer.seed!==world.seed||layer.count()!==9)return null;
+  const coords=['3,2,4','5,2,4','17,2,4','19,2,4','13,2,5','3,2,7','5,2,7','17,2,7','19,2,7'],found=new Set();
+  for(const live of layer.list()){
+   const loc=local(owner.source,live.anchor),k=key(loc),row=owner.rows.get(key(live.anchor)),st=row?.site.stock,counter=k==='13,2,5',id=counter?'pack5:086':'pack5:087',variant=counter?'ledger-service':'stepped-market-tray';
+   if(!coords.includes(k)||found.has(k)||!row||!same(row.at,live.anchor)||!same(st.at,loc)||st.role!=='fixture'||st.asset!==id||st.variant!==variant||orient(st.orientation)!==0||live.symbolicId!==id||live.variant!==variant||live.rotation!==0)return null;
+   recheck(row);found.add(k);
+  }
+  return found.size===9?layer:null;
+ }
+ function exactAuthenticatedPack5RestoreOwner(world,anchor,id,rotation,variant){
+  if(exactTidalrootPack5RestoreOwner(world,anchor,id,rotation,variant))return true;
+  const moonthread=moonthreadPack5RestoreBinding(world),moon=moonthread?.cell(anchor);if(moon&&same(moon.anchor,anchor)&&moon.symbolicId===id&&moon.rotation===rotation&&moon.variant===variant)return true;
+  const layer=world.pack5Layer,select=sundriedPartition(world,layer),live=layer?.cell(anchor);
+  return !!select&&!!live&&same(live.anchor,anchor)&&live.symbolicId===id&&live.rotation===rotation&&live.variant===variant&&select(live)===true;
+ }
+ function reserved(world,x,y,z){const owner=worlds.get(world);return Boolean(owner&&owner.protected.has(key(local(owner.source,[x,y,z]))));}
+ function protect(s,a){const p=candidate(s);return Boolean(p&&source(s)&&protectedCells.get(requireLoaded(p)).has(key(local(s,a))));}
+ // Existing authored mesh is never replaced; material tint is recorded per exact fitted part.
+ function appendPacked(stock,parts,cell,materialTag=21){if(!parts?.length)return stock;const out=new Float32Array(stock.length+parts.length*36*9);out.set(stock);let k=stock.length;for(const {box:b,tint}of parts)for(const [axis,face]of [[0,[0,4,6,2]],[0,[1,3,7,5]],[1,[0,1,5,4]],[1,[2,6,7,3]],[2,[0,2,3,1]],[2,[4,5,7,6]]]){const shade=axis===1?(face[0]===0?.69:1.07):axis===0?.86:.94;for(const i of [0,1,2,0,2,3]){const a=[0,1,2].map(j=>b[j+3*((face[i]>>j)&1)]);out.set([...a.map((n,j)=>cell[j]+n),...tint.map(v=>v*shade),a[0],a[2],materialTag],k);k+=9;}}return out;}
+ return freeze({sundriedPartition,courtyardKiln,stageCourtyard,stoneAt,courtyardFloor,profiles:list.slice(0,profiles.length),sourceProfiles:list,candidate,plan,source,sourceDraft,ensureSource,maxPack5LocalY,bindRole,bindBlueprint,fittedManualRow,markView,mountWorld,hingeAt,hingeChange,pack2Parts,emptyParts,biomeParts,pageFitting,worldParts,snowExtras,seat,desertOwner,worldCells,roofRows,exactTidalrootPack5RestoreOwner,exactAuthenticatedPack5RestoreOwner,moonthreadPack5RestoreBinding,reserved,protect,appendPacked});
+}
+const dunescript=Object.freeze({...{"canonicalId":"r2:bookshop:desert:medium:01","producerId":"r2:bookshop:desert:medium:01","previous":"5d6a25d672ea4136a1ecdc2fd4577e322172807128c54726126f7110cf8d8ea7","sourceVersion":"fd91ba2c02d0d18116c24c205774091ff9aa9e0a6cea92c43a24f8e3d9cae56a","oldContract":"5ced0cc21392e40199afffc433c2e20def08c118cef66a25ab0c7de0318f9201","placementContractSha256":"a627bdc153b1072479752a97ff8e023d7ed490fa4267ae074ba6d607afe8cf64","biome":"desert","classification":"village","profileSha256":"9f55e94f857a9356c6959dddeeffa90a4ca080c8b8c6e7e078032e1ce64e84cf","sourceRows":10751,"stockRowsSha256":"ef6b1c01710dcf5804cbb460aa5fbf214429a29d687060d92173c1a57077fa50","manualRows":2269,"sitesSha256":"4effe1feca7a8a5513d11bcc90115c13b548430aaa6cee35c3f6b4503a41f7de","pinOrder":["canonicalId","producerId","previous","sourceVersion","oldContract","placementContractSha256","biome","classification","profile","profileSha256","sourceRows","stockRowsSha256","manualRows","sites","sitesSha256"],"pinSha256":"6192768da7cddf79021bdcfe9f2c53bc1606fb5c37c929bd29b73ffbbf5bf426","maxPack5LocalY":2},load:()=>import('./dunescript-detail.mjs')});
+export const fittedBearingRuntime=createFittedBearingRuntime([...yardLocalProfiles,...greenhouseLocalProfiles,...tradeLocalProfiles,...practicalForgeProfiles,watchtower418Profile,watchtower165Profile,...scout2FishingHarborProfiles,...scout1PalaceBathProfiles,...scout4Profiles,...scout3Profiles,...scout3Q1687Profiles,...scout2Q1691StockProfiles],[...sourcePins,...scout4SourcePins,snow,dunescript,hall,...academyPrivatePins]);
+
+

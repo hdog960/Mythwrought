@@ -1,0 +1,74 @@
+{
+  "authority": false,
+  "actual": false,
+  "reason": "Existing fitted center strip flush at exterior z=0 and side faces touch adjacent stone strips; prior detector excludes ray starts outside same cell",
+  "exactLocal": [
+    14,
+    3,
+    46
+  ],
+  "part": [
+    0.49,
+    0.045,
+    0,
+    0.51,
+    0.955,
+    0.045
+  ],
+  "neighborLocal": [
+    14,
+    3,
+    45
+  ],
+  "neighborNoAuthoredStock": true,
+  "eye": [
+    142.5,
+    31.5,
+    173.997
+  ],
+  "dir": [
+    0,
+    0,
+    1
+  ],
+  "own": {
+    "cell": [
+      142,
+      31,
+      174
+    ],
+    "distance": 0.002999999999985903,
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "point": [
+      142.5,
+      31.5,
+      174
+    ]
+  },
+  "stock": null,
+  "all": {
+    "cell": [
+      142,
+      31,
+      174
+    ],
+    "distance": 0.002999999999985903,
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "point": [
+      142.5,
+      31.5,
+      174
+    ]
+  },
+  "actualRequired": true,
+  "correctedWitnessPlanned": "Permit exactly 3mm over cell boundary for this exact part/face only; require mounted neighbor actual AIR + no Manual14/Pack3/Pack5 occupant, same actual ray target, native visible vertices and collision, no stock-only hit; preserve all other mandatory checks",
+  "noGeometryChange": true
+}
