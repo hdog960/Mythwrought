@@ -1,0 +1,315 @@
+{
+  "authority": false,
+  "head": "4ad9ed922449d555556a69c195449e761a2a3332",
+  "id": "r2:potion-shop:desert:small:01",
+  "version": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
+  "sourceBankSha256": "bf5c604f7f880e2705b6972e06c7b20c57c6052d573bf26192b99a0205037971",
+  "source": {
+    "canonicalId": "r2:potion-shop:desert:small:01",
+    "sourceVersion": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
+    "recipeSha256": "04db72b3b1caa395bba929409f17a302433e61e3a9827470e81490f8b0964ea1",
+    "origin": [
+      -8,
+      9,
+      0
+    ],
+    "turns": 0,
+    "count": 282,
+    "rowsSha256": "2346dbc8bde7dae8330bc002e87ed09d8bd611b0125fb1386b186e8f69ad5385"
+  },
+  "role": {
+    "key": "sundried",
+    "canonicalId": "r2:potion-shop:desert:small:01",
+    "category": "potion-shop",
+    "biome": "desert",
+    "size": "small",
+    "sourceVersion": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
+    "placementSha256": "4e02fc1c0067b42feb8ab671b34c60f35786c2b38e35d5152adbb58a60127d96",
+    "building": "Sundried Apothecary",
+    "extents": {
+      "x": 17,
+      "y": 11,
+      "z": 16
+    },
+    "contractDimensions": [
+      17,
+      11,
+      16
+    ],
+    "counterVariant": "festival-fascia",
+    "floor": {
+      "asset": "pack5:081",
+      "variant": "moonwoven-glaze-sandstone-backed"
+    },
+    "floorSymbol": "pack5:081",
+    "publicCell": [
+      5,
+      2,
+      5
+    ],
+    "route": [
+      [
+        12,
+        2,
+        13
+      ],
+      [
+        11,
+        2,
+        13
+      ],
+      [
+        10,
+        2,
+        13
+      ],
+      [
+        9,
+        2,
+        13
+      ],
+      [
+        8,
+        2,
+        13
+      ],
+      [
+        8,
+        2,
+        12
+      ],
+      [
+        8,
+        2,
+        11
+      ],
+      [
+        8,
+        2,
+        10
+      ],
+      [
+        7,
+        2,
+        10
+      ],
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        7,
+        2,
+        8
+      ],
+      [
+        7,
+        2,
+        7
+      ],
+      [
+        7,
+        2,
+        6
+      ],
+      [
+        6,
+        2,
+        6
+      ],
+      [
+        6,
+        2,
+        5
+      ],
+      [
+        6,
+        2,
+        4
+      ],
+      [
+        6,
+        2,
+        3
+      ],
+      [
+        5,
+        2,
+        3
+      ]
+    ],
+    "customerCourse": [
+      [
+        8,
+        2,
+        0
+      ],
+      [
+        8,
+        2,
+        1
+      ],
+      [
+        7,
+        2,
+        1
+      ],
+      [
+        6,
+        2,
+        1
+      ],
+      [
+        6,
+        2,
+        2
+      ],
+      [
+        6,
+        2,
+        3
+      ],
+      [
+        6,
+        2,
+        4
+      ],
+      [
+        6,
+        2,
+        5
+      ],
+      [
+        5,
+        2,
+        5
+      ]
+    ],
+    "entrance": [
+      8,
+      2,
+      0
+    ],
+    "exactSundriedFittedRole": true,
+    "priorRoleCredit": false,
+    "priorPlacementCredit": false,
+    "itemId": "artifice:material:frontier-meadow-dawn-dew",
+    "stockPolicyRevision": "adventure:ad6:sundried-daily-v1",
+    "dailyTopUp": true,
+    "turns": 0,
+    "displayName": "Apothecary",
+    "occupation": "shopkeeper",
+    "appearance": "aw:seed-trader",
+    "registryGeneration": "civ-sundried-clerk-v1",
+    "publicShift": 0,
+    "fixtures": [
+      {
+        "at": [
+          5,
+          2,
+          4
+        ],
+        "asset": "pack5:086",
+        "variant": "festival-fascia",
+        "orientation": 0,
+        "authoredUse": "front-counter"
+      },
+      {
+        "at": [
+          14,
+          2,
+          6
+        ],
+        "asset": "pack5:089",
+        "variant": "iron-tripod-cauldron",
+        "orientation": 0,
+        "authoredUse": "unlit-cauldron"
+      },
+      {
+        "at": [
+          6,
+          2,
+          7
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 0,
+        "authoredUse": "sealed-vials"
+      },
+      {
+        "at": [
+          13,
+          2,
+          13
+        ],
+        "asset": "pack4:057",
+        "orientation": 0,
+        "numericId": 170
+      },
+      {
+        "at": [
+          12,
+          5,
+          4
+        ],
+        "asset": "pack4:035",
+        "orientation": 0,
+        "numericId": 165
+      },
+      {
+        "at": [
+          8,
+          2,
+          0
+        ],
+        "asset": "pack2:020",
+        "orientation": 0,
+        "numericId": 67,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          8,
+          3,
+          0
+        ],
+        "asset": "pack2:020",
+        "orientation": 0,
+        "numericId": 67,
+        "pack2": true,
+        "open": true
+      }
+    ],
+    "intents": {
+      "travel": [
+        "walk-to-sales-counter",
+        "return-to-stockroom"
+      ],
+      "rest": [
+        "staff-sales-counter",
+        "restock-original-shelves"
+      ]
+    }
+  },
+  "terms": {
+    "canonicalId": "r2:potion-shop:desert:small:01",
+    "itemId": "artifice:material:frontier-meadow-dawn-dew",
+    "capacity": 8,
+    "dailyTopUp": true
+  },
+  "ware": {
+    "canonicalId": "r2:potion-shop:desert:small:01",
+    "policy": "adventure:ad6:sundried-daily-v1",
+    "item": {
+      "id": "artifice:material:frontier-meadow-dawn-dew",
+      "name": "Meadow Dawn Dew",
+      "stackMax": 32
+    },
+    "capacity": 8,
+    "dailyTopUp": true
+  },
+  "sourceWarmColdPreserved": true,
+  "actualRoleNotYetRun": true
+}

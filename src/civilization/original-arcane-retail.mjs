@@ -17,6 +17,7 @@ const shop = source => freezeSource({ ...source, itemId: stock[source.category].
 // Exact frozen Builder rows. All positions are local, including the stockroom
 // route, both approaches where paired, and the unpowered display fixtures.
 export const historicalArcaneShops = Object.freeze([
+  shop({"key":"sundried","canonicalId":"r2:potion-shop:desert:small:01","category":"potion-shop","biome":"desert","size":"small","sourceVersion":"4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e","placementSha256":"4e02fc1c0067b42feb8ab671b34c60f35786c2b38e35d5152adbb58a60127d96","building":"Sundried Apothecary","extents":{"x":17,"y":11,"z":16},"contractDimensions":[17,11,16],"counterVariant":"festival-fascia","floor":{"asset":"pack5:081","variant":"moonwoven-glaze-sandstone-backed"},"floorSymbol":"pack5:081","publicCell":[5,2,5],"route":[[12,2,13],[11,2,13],[10,2,13],[9,2,13],[8,2,13],[8,2,12],[8,2,11],[8,2,10],[7,2,10],[7,2,9],[7,2,8],[7,2,7],[7,2,6],[6,2,6],[6,2,5],[6,2,4],[6,2,3],[5,2,3]],"customerCourse":[[8,2,0],[8,2,1],[7,2,1],[6,2,1],[6,2,2],[6,2,3],[6,2,4],[6,2,5],[5,2,5]],"entrance":[8,2,0],"exactSundriedFittedRole":true,"priorRoleCredit":false,"priorPlacementCredit":false}),
   shop({
     key: "whitecap",
     canonicalId: "r2:potion-shop:snow:small:01",
