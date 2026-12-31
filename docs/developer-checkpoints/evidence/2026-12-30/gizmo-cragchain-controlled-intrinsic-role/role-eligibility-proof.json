@@ -1,0 +1,475 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "head": "0e909b6e9265e548d59d96bbff0af6d274febcd2",
+  "revision": 1709,
+  "pins": [
+    "f9de901bb8c35ad0611f964031cd4a35dda3a6622ec4685c5c8dcc98020b3e6a",
+    "a9a3bf5389ce53c0ef2a703b5aa2a4d5d0ab3dd7fe914fee65f4ca0f269920f0",
+    "e52670794ad3a3b6080024fb6bce7284ba8e3496603cffa07e94020ad359ce1f",
+    "8e7f3531caa99af5e8619dcce7172d4c151e8750d55da88d12e077012f1f97f4",
+    "dd34ae762c489f7e6e7e560303bfff5de27e6abfae01a64e10da00f5f828b6c1"
+  ],
+  "operationalPin": "47bb5e2ded9d3c305ffc61d5727348340fad4bfa4ebbe473cbee48db4fb15d5a",
+  "id": "r1:harbor-office:mountain:large:001",
+  "version": "17ddc7d4f248c4259636c3b1a9f5dc4061544898f76b714a9920b1b41bdb81cf",
+  "contract": "33ca792a19190826a171b89d5bb4129befec73998ddf06cb91b3a54aebbdcb0f",
+  "sourceReceipt": "304bd8af285a8e73e9ab4fd478c2abff629d08d9",
+  "sourceProofSha256": "75b829b103617f204b8505f33183b1f00b11e4ca1afc3a793eb3666db50ff87f",
+  "role": "passive-public-access",
+  "standingRecommendedDesignAuthorizedByRoot": true,
+  "rootApprovedExactHarborPassiveExhibits": true,
+  "workerFree": true,
+  "workingMechanics": 0,
+  "exactRegistration": {
+    "key": "cragchain",
+    "canonicalId": "r1:harbor-office:mountain:large:001",
+    "sourceVersion": "17ddc7d4f248c4259636c3b1a9f5dc4061544898f76b714a9920b1b41bdb81cf",
+    "placementContractSha256": "33ca792a19190826a171b89d5bb4129befec73998ddf06cb91b3a54aebbdcb0f",
+    "sourceCategory": "harbor-office",
+    "entrance": [
+      21,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "pack1:006"
+    ],
+    "fixtures": [
+      [
+        "unissued-stone-dock-permit",
+        [
+          9,
+          1,
+          5
+        ]
+      ],
+      [
+        "unfilled-cliff-shipping-log",
+        [
+          36,
+          1,
+          6
+        ]
+      ],
+      [
+        "unpaid-tariff-record",
+        [
+          23,
+          1,
+          19
+        ]
+      ],
+      [
+        "anchor-plan-stack",
+        [
+          8,
+          1,
+          35
+        ]
+      ],
+      [
+        "vertical-signal-desk",
+        [
+          34,
+          1,
+          31
+        ]
+      ],
+      [
+        "mountain-structural-stone-sample",
+        [
+          32,
+          1,
+          6
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "wide-front-state-reception",
+        [
+          10,
+          1,
+          5
+        ]
+      ],
+      [
+        "slender-center-permit-bridge",
+        [
+          24,
+          1,
+          19
+        ]
+      ],
+      [
+        "broad-west-cliff-ledgers",
+        [
+          9,
+          1,
+          35
+        ]
+      ],
+      [
+        "east-suspended-signal-office",
+        [
+          35,
+          1,
+          31
+        ]
+      ]
+    ],
+    "exactHarborPassiveEvidence": {
+      "mode": "explicit-inert-and-physical-sample",
+      "sample": {
+        "at": [
+          32,
+          1,
+          6
+        ],
+        "asset": "pack1:006",
+        "purpose": "mountain-structural-stone-sample",
+        "orientation": "north",
+        "stockIdentity": "Carved decorative stone",
+        "numericId": 14
+      },
+      "authorProgram": "huge mountain sideways state hall with long narrow bridge, double-elevation wings and two genuinely open uneven courts, no ships or active tariffs"
+    }
+  },
+  "sourceEvidence": {
+    "exactNoServiceRegistry": true,
+    "authorProgram": "huge mountain sideways state hall with long narrow bridge, double-elevation wings and two genuinely open uneven courts, no ships or active tariffs",
+    "stockEvidence": {
+      "type": "exact physical masonry sample, no active service",
+      "authored": {
+        "at": [
+          32,
+          1,
+          6
+        ],
+        "role": "furnishing",
+        "asset": "pack1:006",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "unresolved",
+          "bounds": null,
+          "reason": "pack1:006 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+        },
+        "purpose": "mountain-structural-stone-sample",
+        "physicalGeometryApproved": false,
+        "creatorApproval": false
+      },
+      "stock": {
+        "id": 14,
+        "roster": 6,
+        "slug": "carved-stone",
+        "name": "Carved decorative stone",
+        "family": "masonry",
+        "symbolicRef": "pack1:006",
+        "support": "none",
+        "candidateOnly": true,
+        "productionRegistered": false
+      },
+      "shape": {
+        "symbol": "pack1:006",
+        "sourcePack": 1,
+        "numericId": 14,
+        "orientation": 0,
+        "variant": "lower",
+        "visibleBoxes": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        "selectionBoxes": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        "collisionBoxes": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        "occupiedOffsets": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "supportOffsets": [],
+        "supportPolicy": "none",
+        "physical": true,
+        "builderResolvable": true,
+        "livePlaceable": false,
+        "saveWritten": false
+      }
+    },
+    "noInventedEconomyOrTariffsOrBoats": true,
+    "priorAuditSha256": "fa7bb79cc56fb9f90d9ac66916a1af2973b8010edcbc52d76bf711d5ccc95dc5"
+  },
+  "exactRetainedControlledActual": {
+    "sourceProofSha256": "75b829b103617f204b8505f33183b1f00b11e4ca1afc3a793eb3666db50ff87f",
+    "actualStockSourceReadback": 3959,
+    "walkable": 902,
+    "fittedParts": 32,
+    "rayMeshCount": 32,
+    "archivedColdRouteTargets": [
+      {
+        "t": [
+          21,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          23,
+          1,
+          11
+        ],
+        "points": 13,
+        "fw": {
+          "ok": true,
+          "frames": 175,
+          "reached": 13,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 175,
+          "reached": 13,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          20,
+          1,
+          28
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 401,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 401,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          28,
+          1,
+          25
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 448,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 448,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          10,
+          1,
+          5
+        ],
+        "points": 16,
+        "fw": {
+          "ok": true,
+          "frames": 217,
+          "reached": 16,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 217,
+          "reached": 16,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          37,
+          1,
+          6
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 303,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 302,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          24,
+          1,
+          19
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 302,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 302,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          9,
+          1,
+          35
+        ],
+        "points": 47,
+        "fw": {
+          "ok": true,
+          "frames": 663,
+          "reached": 47,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 663,
+          "reached": 47,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          35,
+          1,
+          31
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          33,
+          1,
+          6
+        ],
+        "points": 18,
+        "fw": {
+          "ok": true,
+          "frames": 245,
+          "reached": 18,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 245,
+          "reached": 18,
+          "reason": null
+        }
+      }
+    ],
+    "originalActualWarmColdNormalizedDigest": "1a1d15e7ee1c61a0ea161dafcf0651203b1f1f86a12f70db8255f0212b5f71e6",
+    "actualWarmColdEqualityVerified": true,
+    "exactSavedHash": "2309cab1990236ff2a93b823532821bdca986dd8223ecbcf814280b5bbc51b01",
+    "exactRollbackHash": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "firstIncorporationBytesVerified": true,
+    "actualReportSha256": "93151684cd816d13e5b8eb101bb5e9271be044b1904f693f474c6c5cfa0d39dd",
+    "independentReportSha256": "6dbb05fcbe6627ae2b86cb8af842cc74b4fcc3524f23becb7023dbbafcc21bb1",
+    "playerRetained": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "needsDispatcherOrdinaryLot": true,
+  "needsPixelActualOrdinaryRoleSaveCold": true,
+  "roleEvidenceOnly": true,
+  "noReplay": true,
+  "retainedPriorRoleProofSha256": "e79e39955fd3f29c34f17e5113b9c92b005765ea5571fcf917aaac5b1dfe847f",
+  "roleRegistrationFiles": [
+    {
+      "rel": "tools/civilization/approved-visitor-lodges.mjs",
+      "preimage": "0c9cc7ab0d558ce19e91e165ff2d7f99004ec2390a6c9519f9009761e28d6390",
+      "postimage": "be425baa4e4756417909a5175cc1a372e95178012d58fe1a700abc67f0dffb4b"
+    },
+    {
+      "rel": "src/civilization/ordinary-single-shop-health.mjs",
+      "preimage": "a90198675cca6f0c5e70a9e3af0fba2dcaa785913769043c7d37162f14229227",
+      "postimage": "4fe64c539a67865c48501c7011e82492e493666edb45ea2e5194810048bd2fa2"
+    }
+  ],
+  "regressionSha256": "2949d0535c78eb396ee0d7e672f7f0d16b91c5fb94d791690c7c201be0b04f2e",
+  "provenance": "Root supervised exact retained private controlled role behavior; no natural site/road, local inference or official catalog credit"
+}
