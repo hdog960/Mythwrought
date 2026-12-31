@@ -1,0 +1,883 @@
+{
+  "authority": false,
+  "head": "03372ccd7aeaf1b4f788486db45bbcd81c808555",
+  "revision": 1783,
+  "pins": [
+    "6067d709f1f35519fc68b6d66b10df3769ae95cd93a34a4ea92747febd538770",
+    "d95787737925e6370419c2a06a827a261012ebca8438c3ae85938e3d6dca710c",
+    "26c51b716a1ce9e558cae35345113df6d9dd4a06fce2b52f5e40dc94ff46369b",
+    "d15097379808c92fa90cb22e5f69c74e63c9868303f83f36e3466e7d2c993b00",
+    "80dc545598e90bf09a18eb15cb122301f9f34f7606ce3ecff94c5077d576b24c"
+  ],
+  "operationalPin": "fcff437a67ba4d312eb4ed33e84082e08621af5f604dc450bbefb773bad38f3f",
+  "source": {
+    "id": "r2:tailor:mountain:small:01",
+    "version": "07a85fdafb415e53526edeecb1750417bc6261e694e153b3b71ae71e224a66a6",
+    "contract": "a49f1ff52b1aed3c220fe3e2f034a22bad413a6be1658cc434c610f04339bda6"
+  },
+  "scope": {
+    "seed": 41928,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:41928:42:17"
+  },
+  "bankFile": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/r2-tailor-mountain-small-01-41928-42_17-1798709724762-PRIVATE-pre-role-bank.json",
+  "bankSha": "eff75c39845381fd280c9fd47d549caf7a3e7640edefb3af31566bccb4b7762d",
+  "placementSha256": "43f1e55d6a9905e8b0d118d0cbf816b6bd418a1ffcd679abc6d44a1f85bb56e1",
+  "pavingSha256": "4f042f1e2976dfe3bc328e6d47074da12e3feeda587828d1d23102c6bdc05f1b",
+  "saveUnchanged": true,
+  "stockPublicRole": {
+    "worker": 7,
+    "customers": 20,
+    "forward": {
+      "ok": true,
+      "frames": 272,
+      "reached": 20,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 272,
+      "reached": 20,
+      "reason": null
+    },
+    "merchantSeats": true
+  },
+  "doorUnion": {
+    "originalRows": 2676,
+    "finalRows": 2678,
+    "added": [
+      {
+        "at": [
+          32461,
+          11,
+          13444
+        ],
+        "role": "authored-mounted-open-door",
+        "asset": "pack2:020",
+        "rotation": 0,
+        "mountedState": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        },
+        "local": [
+          11,
+          2,
+          0
+        ]
+      },
+      {
+        "at": [
+          32461,
+          12,
+          13444
+        ],
+        "role": "authored-mounted-open-door",
+        "asset": "pack2:020",
+        "rotation": 0,
+        "mountedState": {
+          "id": 67,
+          "rotation": 0,
+          "variant": "standard",
+          "open": true
+        },
+        "local": [
+          11,
+          3,
+          0
+        ]
+      }
+    ],
+    "owners": [
+      "2028,840",
+      "2028,841",
+      "2029,840",
+      "2029,841"
+    ]
+  },
+  "results": [
+    {
+      "seat": [
+        32439,
+        8,
+        13447
+      ],
+      "target": [
+        32461.5,
+        14,
+        13457.5
+      ],
+      "original": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 518,
+        "hit": 517,
+        "blocked": 0,
+        "miss": 1,
+        "behind": 0,
+        "foreign": [],
+        "ready": false
+      },
+      "originalMissTargets": [
+        {
+          "target": [
+            32450,
+            16,
+            13447
+          ],
+          "rayDirection": [
+            11,
+            6.9399999999999995,
+            0
+          ],
+          "limit": 14.006290785616013
+        }
+      ],
+      "afterDoors": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 518,
+        "hit": 517,
+        "blocked": 0,
+        "miss": 1,
+        "behind": 0,
+        "foreign": [],
+        "ready": false
+      },
+      "afterRoof": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 518,
+        "hit": 518,
+        "blocked": 0,
+        "miss": 0,
+        "behind": 0,
+        "foreign": [],
+        "originalMisses": 1,
+        "recoveredRoofBins": [
+          {
+            "bin": [
+              19,
+              32
+            ],
+            "target": [
+              32450,
+              16,
+              13447
+            ],
+            "audit": {
+              "ok": true,
+              "reason": "actual-same-roof-same-bin-first-hit",
+              "target": [
+                32450,
+                16,
+                13447
+              ],
+              "bin": [
+                19,
+                32
+              ],
+              "asset": "pack3:023",
+              "yaw": 0,
+              "attempts": [
+                {
+                  "triangleIndex": 75,
+                  "uv": [
+                    -0.2984946259015834,
+                    0.6081145394914319
+                  ],
+                  "point": [
+                    32450.18045099741,
+                    16.25,
+                    13447.749723157563
+                  ],
+                  "hit": [
+                    32450,
+                    16,
+                    13447
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "unrecoveredTargets": [],
+        "ready": true
+      },
+      "strictCoarse": true,
+      "sameOwnerSet": true,
+      "strictStockUnchanged": false
+    },
+    {
+      "seat": [
+        32461,
+        8,
+        13433
+      ],
+      "target": [
+        32461.5,
+        13.1,
+        13457.5
+      ],
+      "original": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 565,
+        "hit": 551,
+        "blocked": 8,
+        "miss": 6,
+        "behind": 0,
+        "foreign": [
+          {
+            "hit": [
+              32461,
+              9,
+              13443
+            ],
+            "target": [
+              32461,
+              9,
+              13444
+            ]
+          },
+          {
+            "hit": [
+              32461,
+              9,
+              13443
+            ],
+            "target": [
+              32462,
+              9,
+              13455
+            ]
+          },
+          {
+            "hit": [
+              32461,
+              9,
+              13443
+            ],
+            "target": [
+              32462,
+              10,
+              13455
+            ]
+          },
+          {
+            "hit": [
+              32461,
+              9,
+              13443
+            ],
+            "target": [
+              32460,
+              10,
+              13458
+            ]
+          },
+          {
+            "hit": [
+              32461,
+              9,
+              13443
+            ],
+            "target": [
+              32462,
+              10,
+              13458
+            ]
+          },
+          {
+            "hit": [
+              32461,
+              11,
+              13444
+            ],
+            "target": [
+              32460,
+              14,
+              13464
+            ]
+          },
+          {
+            "hit": [
+              32461,
+              12,
+              13444
+            ],
+            "target": [
+              32460,
+              16,
+              13460
+            ]
+          },
+          {
+            "hit": [
+              32461,
+              11,
+              13444
+            ],
+            "target": [
+              32460,
+              16,
+              13465
+            ]
+          }
+        ],
+        "ready": false
+      },
+      "originalMissTargets": [
+        {
+          "target": [
+            32455,
+            16,
+            13444
+          ],
+          "rayDirection": [
+            -6,
+            6.9399999999999995,
+            11
+          ],
+          "limit": 15.323533083705291
+        },
+        {
+          "target": [
+            32461,
+            16,
+            13444
+          ],
+          "rayDirection": [
+            0,
+            6.9399999999999995,
+            11
+          ],
+          "limit": 14.006290785616013
+        },
+        {
+          "target": [
+            32467,
+            16,
+            13444
+          ],
+          "rayDirection": [
+            6,
+            6.9399999999999995,
+            11
+          ],
+          "limit": 15.323533083705291
+        },
+        {
+          "target": [
+            32460,
+            16,
+            13455
+          ],
+          "rayDirection": [
+            -1,
+            6.9399999999999995,
+            22
+          ],
+          "limit": 24.090335640696086
+        },
+        {
+          "target": [
+            32462,
+            16,
+            13455
+          ],
+          "rayDirection": [
+            1,
+            6.9399999999999995,
+            22
+          ],
+          "limit": 24.090335640696086
+        },
+        {
+          "target": [
+            32463,
+            16,
+            13455
+          ],
+          "rayDirection": [
+            2,
+            6.9399999999999995,
+            22
+          ],
+          "limit": 24.155206757876293
+        }
+      ],
+      "afterDoors": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 565,
+        "hit": 552,
+        "blocked": 5,
+        "miss": 8,
+        "behind": 0,
+        "foreign": [
+          {
+            "hit": [
+              32461,
+              9,
+              13443
+            ],
+            "target": [
+              32461,
+              9,
+              13444
+            ]
+          },
+          {
+            "hit": [
+              32461,
+              9,
+              13443
+            ],
+            "target": [
+              32462,
+              9,
+              13455
+            ]
+          },
+          {
+            "hit": [
+              32461,
+              9,
+              13443
+            ],
+            "target": [
+              32462,
+              10,
+              13455
+            ]
+          },
+          {
+            "hit": [
+              32461,
+              9,
+              13443
+            ],
+            "target": [
+              32460,
+              10,
+              13458
+            ]
+          },
+          {
+            "hit": [
+              32461,
+              9,
+              13443
+            ],
+            "target": [
+              32462,
+              10,
+              13458
+            ]
+          }
+        ],
+        "ready": false
+      },
+      "afterRoof": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 565,
+        "hit": 557,
+        "blocked": 5,
+        "miss": 3,
+        "behind": 0,
+        "foreign": [
+          {
+            "hit": [
+              32461,
+              9,
+              13443
+            ],
+            "target": [
+              32461,
+              9,
+              13444
+            ]
+          },
+          {
+            "hit": [
+              32461,
+              9,
+              13443
+            ],
+            "target": [
+              32462,
+              9,
+              13455
+            ]
+          },
+          {
+            "hit": [
+              32461,
+              9,
+              13443
+            ],
+            "target": [
+              32462,
+              10,
+              13455
+            ]
+          },
+          {
+            "hit": [
+              32461,
+              9,
+              13443
+            ],
+            "target": [
+              32460,
+              10,
+              13458
+            ]
+          },
+          {
+            "hit": [
+              32461,
+              9,
+              13443
+            ],
+            "target": [
+              32462,
+              10,
+              13458
+            ]
+          }
+        ],
+        "originalMisses": 8,
+        "recoveredRoofBins": [
+          {
+            "bin": [
+              38,
+              32
+            ],
+            "target": [
+              32455,
+              16,
+              13444
+            ],
+            "audit": {
+              "ok": true,
+              "reason": "actual-same-roof-same-bin-first-hit",
+              "target": [
+                32455,
+                16,
+                13444
+              ],
+              "bin": [
+                38,
+                32
+              ],
+              "asset": "pack3:023",
+              "yaw": 0,
+              "attempts": [
+                {
+                  "triangleIndex": 73,
+                  "uv": [
+                    0.3788936632866563,
+                    0.6057170226205708
+                  ],
+                  "point": [
+                    32455.893964794424,
+                    16.21875,
+                    13444.096902690393
+                  ],
+                  "hit": [
+                    32455,
+                    16,
+                    13444
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "bin": [
+              28,
+              32
+            ],
+            "target": [
+              32461,
+              16,
+              13444
+            ],
+            "audit": {
+              "ok": true,
+              "reason": "actual-same-roof-same-bin-first-hit",
+              "target": [
+                32461,
+                16,
+                13444
+              ],
+              "bin": [
+                28,
+                32
+              ],
+              "asset": "pack3:023",
+              "yaw": 0,
+              "attempts": [
+                {
+                  "triangleIndex": 69,
+                  "uv": [
+                    0.007166574237294489,
+                    0.6057170226205708
+                  ],
+                  "point": [
+                    32461.393964794424,
+                    16.21875,
+                    13444.096902690393
+                  ],
+                  "hit": [
+                    32461,
+                    16,
+                    13444
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "bin": [
+              17,
+              32
+            ],
+            "target": [
+              32467,
+              16,
+              13444
+            ],
+            "audit": {
+              "ok": true,
+              "reason": "actual-same-roof-same-bin-first-hit",
+              "target": [
+                32467,
+                16,
+                13444
+              ],
+              "bin": [
+                17,
+                32
+              ],
+              "asset": "pack3:023",
+              "yaw": 0,
+              "attempts": [
+                {
+                  "triangleIndex": 67,
+                  "uv": [
+                    -0.3814572006779474,
+                    0.6057170226205708
+                  ],
+                  "point": [
+                    32467.143964794424,
+                    16.21875,
+                    13444.096902690393
+                  ],
+                  "hit": [
+                    32467,
+                    16,
+                    13444
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "bin": [
+              27,
+              24
+            ],
+            "target": [
+              32462,
+              16,
+              13455
+            ],
+            "audit": {
+              "ok": true,
+              "reason": "actual-same-roof-same-bin-first-hit",
+              "target": [
+                32462,
+                16,
+                13455
+              ],
+              "bin": [
+                27,
+                24
+              ],
+              "asset": "pack3:023",
+              "yaw": 0,
+              "attempts": [
+                {
+                  "triangleIndex": 82,
+                  "uv": [
+                    -0.02656838358435829,
+                    0.20316747860436607
+                  ],
+                  "point": [
+                    32462.26238767587,
+                    16.046078800669136,
+                    13455
+                  ],
+                  "hit": [
+                    32462,
+                    16,
+                    13455
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "bin": [
+              26,
+              24
+            ],
+            "target": [
+              32463,
+              16,
+              13455
+            ],
+            "audit": {
+              "ok": true,
+              "reason": "actual-same-roof-same-bin-first-hit",
+              "target": [
+                32463,
+                16,
+                13455
+              ],
+              "bin": [
+                26,
+                24
+              ],
+              "asset": "pack3:023",
+              "yaw": 0,
+              "attempts": [
+                {
+                  "triangleIndex": 82,
+                  "uv": [
+                    -0.06184810789593202,
+                    0.20312087042245994
+                  ],
+                  "point": [
+                    32463.274740805402,
+                    16.04530143211877,
+                    13455
+                  ],
+                  "hit": [
+                    32463,
+                    16,
+                    13455
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "unrecoveredTargets": [
+          {
+            "bin": [
+              28,
+              20
+            ],
+            "target": [
+              32461,
+              11,
+              13444
+            ],
+            "audit": {
+              "ok": false,
+              "reason": "not-authored-pack3-roof"
+            }
+          },
+          {
+            "bin": [
+              28,
+              24
+            ],
+            "target": [
+              32460,
+              16,
+              13455
+            ],
+            "audit": {
+              "ok": false,
+              "reason": "alternate-foreign-or-different-source-first-hit",
+              "attempts": [
+                {
+                  "triangleIndex": 83,
+                  "uv": [
+                    0.026568383584358344,
+                    0.20513413659327343
+                  ],
+                  "point": [
+                    32460.737448034008,
+                    16.07888753223779,
+                    13455
+                  ],
+                  "hit": [
+                    32461,
+                    12,
+                    13444
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "bin": [
+              28,
+              23
+            ],
+            "target": [
+              32461,
+              12,
+              13444
+            ],
+            "audit": {
+              "ok": false,
+              "reason": "not-authored-pack3-roof"
+            }
+          }
+        ],
+        "ready": false
+      },
+      "strictCoarse": true,
+      "sameOwnerSet": true,
+      "strictStockUnchanged": false
+    }
+  ],
+  "allCorrectedPass": false,
+  "stockAcceptanceUnchanged": true,
+  "officialCredit": 0,
+  "noApproval": true,
+  "elapsedSeconds": 8.3580187
+}

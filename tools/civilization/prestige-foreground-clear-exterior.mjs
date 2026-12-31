@@ -166,3 +166,20 @@ export function recheckSegmentedForegroundOwners(world,rows,plan,{viewport,seatF
 
 
 
+
+// Explicit trusted local-root opt-in for a retained, authenticated, actually mounted
+// exact trade geometry source. Existing plan/recheck/requireDense callers stay unchanged.
+// The capability is minted only by the separate actual bank/owner/source verifier.
+// This is still candidate-only CPU evidence. It never emits installed/admitted authority.
+export async function requireAuthenticatedMountedTradeWholeSourcePlan(world,rows,nominations,{viewport,plot,manifestSha256,pairSha256,nativeSha256,seatFilter,viewFilter,geometryCapability}={}){
+ assert(typeof seatFilter==='function'&&typeof viewFilter==='function'&&geometryCapability,'Trusted explicit mounted geometry options required');
+ const {readAuthenticatedMountedTradeOptics}=await import('./prestige-authenticated-mounted-trade-optics.mjs');
+ const auth=readAuthenticatedMountedTradeOptics(geometryCapability,world,rows),projected=auth.projectedRows,owners=sourceOwnerKeys(rows),aspect=aspectOf(viewport),box=extent(projected),expected=auth.expected;
+ assert.deepEqual(sourceOwnerKeys(projected),owners,'Mounted geometry projection may not change physical owners');
+ assert.deepEqual([plot,manifestSha256,pairSha256,nativeSha256],[expected.plot,expected.manifestSha256,expected.pairSha256,expected.nativeSha256],'Changed actual geometry proof pins');
+ assert.deepEqual(nominations,expected.nominations,'Only exact current retained camera nominations are authorized by this capability');
+ assert(nominations.length===2);
+ const checks=nominations.map(v=>{assert(!v.kind&&auth.clear(v.seat)&&seatFilter([v.seat[0],0,v.seat[2]])&&viewFilter(v,aspect),'Camera outside permitted actual pose');const fresh=checkBroad(world,projected,box,{label:v.label,seat:v.seat,target:v.target,angle:v.angle,gap:v.gap},aspect);assert(fresh&&strictWholeSourceOwnerView(fresh,owners),'Actual whole-source frame refused');const dense=auth.screen(fresh,aspect);assert(denseWholeSilhouetteClear(dense),'Authenticated roof/door geometry still has an actual foreground blocker or missed source ray');return{...fresh,denseSilhouette:dense};});
+ const [a,b]=checks;assert(angularDifference(a.angle,b.angle)>=Math.PI/3&&Math.hypot(a.seat[0]-b.seat[0],a.seat[2]-b.seat[2])>=12,'Complementary whole-source separation refused');
+ return Object.freeze({authority:false,installed:false,admitted:false,candidateOnly:true,geometryCapability,checks,owners,strictWholeSourcePerView:true,wholeSourceEachViewVerified:true});
+}

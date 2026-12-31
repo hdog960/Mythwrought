@@ -1,0 +1,78 @@
+{
+  "authority": false,
+  "head": "652a14289e41195ce025a38ddb1c1804b3adc481",
+  "staticFixtureOnly": true,
+  "oldDense": {
+    "bins": 1,
+    "hit": 0,
+    "miss": 1
+  },
+  "newDense": {
+    "bins": 1,
+    "hit": 1,
+    "miss": 0,
+    "originalMisses": 1
+  },
+  "actualBank": "eff75c39845381fd280c9fd47d549caf7a3e7640edefb3af31566bccb4b7762d",
+  "target": [
+    32450,
+    16,
+    13444
+  ],
+  "asset": "pack3:023",
+  "originalCenterMiss": true,
+  "bin": [
+    28,
+    20
+  ],
+  "recovered": {
+    "ok": true,
+    "reason": "actual-same-roof-same-bin-first-hit",
+    "target": [
+      32450,
+      16,
+      13444
+    ],
+    "bin": [
+      28,
+      20
+    ],
+    "asset": "pack3:023",
+    "yaw": 0,
+    "attempts": [
+      {
+        "triangleIndex": 83,
+        "uv": [
+          0.009375050000000001,
+          0.0064583277777777665
+        ],
+        "point": [
+          32450.500002666668,
+          16.093749833333334,
+          13444
+        ],
+        "hit": [
+          32450,
+          16,
+          13444
+        ]
+      }
+    ]
+  },
+  "controls": [
+    "original blocked",
+    "unknown owner",
+    "wrong owner",
+    "wrong mounted asset",
+    "wrong mounted yaw",
+    "missing bank",
+    "foreign first hit",
+    "different source first hit",
+    "continued miss",
+    "wrong bin",
+    "foreign terrain",
+    "forged probe callback",
+    "original foreign ray not retried"
+  ],
+  "noLiveRendererOrCameraAcceptance": true
+}
