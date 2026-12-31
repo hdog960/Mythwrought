@@ -1,0 +1,83 @@
+{
+  "schema": "mythwrought.scout3-mill-source-only-verified.v1",
+  "authority": false,
+  "source": "10d6420d8117724929c300d542657090fb2092d4b056c02a00acf06cd06a89ee",
+  "previous": "d3cec54aaec1a291aabde955e42dbc5caafa17fdbaabe4bed1611d2393c27614",
+  "contract": "cd4ed0acd9742c3d24d75a81219383a7c2660079d0eadac7b5c5e4669a8c77ce",
+  "classification": "village",
+  "archiveClassification": "village",
+  "biome": "enchanted-forest",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "bd54feb60700679790142c3cfdcb8f02977798434df0042414ef4e894efef08a",
+  "actualWarm": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-two-forest-mills-source-only/r3_mill_enchanted-forest_small_1/actual-business-stock-warm.json",
+  "actualWarmSha256": "f97ad5057df3483559448236b5ef6d79b1fb3544dca146314f9956b4f6052f3a",
+  "actualCold": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-two-forest-mills-source-only/r3_mill_enchanted-forest_small_1/actual-business-stock-cold.json",
+  "actualColdSha256": "f04480621b25ff379745423dabf8d3bfb6d1c4b9a080cadf583a6ccc0ca38f31",
+  "actualRollback": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-two-forest-mills-source-only/r3_mill_enchanted-forest_small_1/actual-business-stock-rollback.json",
+  "actualRollbackSha256": "f787607f353a599c7280a30feeaa3da8eff76a4521a4b216383802f17ed43874",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-two-forest-mills-source-only/r3_mill_enchanted-forest_small_1/actual-stock-geometry-graph.json",
+  "geometrySha256": "56ccd48d87b21a74290fc48f41c0b83e9e15cf71dcf602410a35e68ebd554d8a",
+  "guard": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-two-forest-mills-source-only/r3_mill_enchanted-forest_small_1/actual-stock-budget-rebuild-rollback.json",
+  "guardSha256": "54d86778991226e37b51654abd5cc4a8fcb505cb4af0edc7e2f710f698b8c145",
+  "producer": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-two-forest-mills-source-only/r3_mill_enchanted-forest_small_1/exact-builder-producer.json",
+  "producerSha256": "3d585070b578be0ef6d0295f36b5d53b388f3c054fd8fdf306237185d4234098",
+  "independentReadback": {
+    "index": 151,
+    "id": "r3:mill:enchanted-forest:small:1",
+    "source": "10d6420d8117724929c300d542657090fb2092d4b056c02a00acf06cd06a89ee",
+    "contract": "cd4ed0acd9742c3d24d75a81219383a7c2660079d0eadac7b5c5e4669a8c77ce",
+    "classification": "village",
+    "manual": 80,
+    "profileSha": "43ab2473bc365b1ffedc19e22b0de4b0eb8868f4e492308d864373bcf171b28d",
+    "actualParts": 4179,
+    "windows": 0,
+    "physicalFourSideContacts": 0,
+    "possibleWindowSides": 0,
+    "partChannelGroundedContacts": 8358,
+    "fullSourcePositiveAreaGraph": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 7,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "rawWarmColdAndRollback": {
+    "saved": "5792829053fbbca0957fd0d03ec529ed670d1d9299a0548dfa045a82f3da7077",
+    "baseline": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "rollback": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "savedStorageBytesSha256": "5792829053fbbca0957fd0d03ec529ed670d1d9299a0548dfa045a82f3da7077",
+    "baselineStorageBytesSha256": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453"
+  },
+  "controlledOrigin": [
+    210,
+    15,
+    210
+  ],
+  "sectionBytes": [
+    {
+      "key": "sky:13,13,0",
+      "bytes": 1731176
+    },
+    {
+      "key": "sky:13,14,0",
+      "bytes": 1215688
+    },
+    {
+      "key": "sky:14,13,0",
+      "bytes": 1754240
+    },
+    {
+      "key": "sky:14,14,0",
+      "bytes": 1228380
+    }
+  ],
+  "totalUpperBytes": 5929484,
+  "existingCapUnchanged": true,
+  "noTerrainEdits": true,
+  "priorProofHead": "8855ed6555f503ad94a0d1b05c6eebb70d457bf0",
+  "currentRebindHead": "e40816e93d9a30d64833c10358f43ae56c9fa6df"
+}

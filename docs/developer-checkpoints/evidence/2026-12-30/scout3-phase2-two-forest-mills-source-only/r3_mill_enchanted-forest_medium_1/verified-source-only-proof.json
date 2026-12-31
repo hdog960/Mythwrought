@@ -1,0 +1,103 @@
+{
+  "schema": "mythwrought.scout3-mill-source-only-verified.v1",
+  "authority": false,
+  "source": "c621330599233fd31fb3d2d5554926b05f4fd9f78241f2966cf7055bfac6c922",
+  "previous": "85c1c31a55090b25e5119641d4488477c1fd1a96b4481969045ddcfcd577ed54",
+  "contract": "bc9e0dc96eb662c8d88cf9be211b51e754d93f1f2b546c561139372eda2ffe14",
+  "classification": "village",
+  "archiveClassification": "village",
+  "biome": "enchanted-forest",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "bd54feb60700679790142c3cfdcb8f02977798434df0042414ef4e894efef08a",
+  "actualWarm": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-two-forest-mills-source-only/r3_mill_enchanted-forest_medium_1/actual-business-stock-warm.json",
+  "actualWarmSha256": "c5f67b117e00e4a95421b35c95cbc9e83331b76252bbeb81f673f763651fb854",
+  "actualCold": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-two-forest-mills-source-only/r3_mill_enchanted-forest_medium_1/actual-business-stock-cold.json",
+  "actualColdSha256": "066770ed0e6fa3b56428f9cf43dd41411941923920b03680daf872f0846062f6",
+  "actualRollback": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-two-forest-mills-source-only/r3_mill_enchanted-forest_medium_1/actual-business-stock-rollback.json",
+  "actualRollbackSha256": "7ee66231dfe2be9a6f4b0384ed46d0af3809d89c06dce95fcd615ba0a43696a0",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-two-forest-mills-source-only/r3_mill_enchanted-forest_medium_1/actual-stock-geometry-graph.json",
+  "geometrySha256": "1fcd2bbed5e22e6a5aa3a4829b89c72aa856281df45e6e23bd1d754104887d66",
+  "guard": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-two-forest-mills-source-only/r3_mill_enchanted-forest_medium_1/actual-stock-budget-rebuild-rollback.json",
+  "guardSha256": "07018bb7897bdd157b345eaf4a3632c374ea21eb779f5f191843ee814e8a8d77",
+  "producer": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-two-forest-mills-source-only/r3_mill_enchanted-forest_medium_1/exact-builder-producer.json",
+  "producerSha256": "fb7e9f45138b48dbea547b0e75e20e28bd5c1fae214f104abd9c8284fabdb87e",
+  "independentReadback": {
+    "index": 149,
+    "id": "r3:mill:enchanted-forest:medium:1",
+    "source": "c621330599233fd31fb3d2d5554926b05f4fd9f78241f2966cf7055bfac6c922",
+    "contract": "bc9e0dc96eb662c8d88cf9be211b51e754d93f1f2b546c561139372eda2ffe14",
+    "classification": "village",
+    "manual": 203,
+    "profileSha": "059ed9c7abf49fa90520772777d214ec5fa4f65b3a3dcb98cd8849d5759c07ce",
+    "actualParts": 6167,
+    "windows": 0,
+    "physicalFourSideContacts": 0,
+    "possibleWindowSides": 0,
+    "partChannelGroundedContacts": 12334,
+    "fullSourcePositiveAreaGraph": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 7,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "rawWarmColdAndRollback": {
+    "saved": "39c72fc65f1b3b810a691632983172b0b56896ed3d09e71d562e287a097bccfc",
+    "baseline": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "rollback": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "savedStorageBytesSha256": "39c72fc65f1b3b810a691632983172b0b56896ed3d09e71d562e287a097bccfc",
+    "baselineStorageBytesSha256": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453"
+  },
+  "controlledOrigin": [
+    213,
+    14,
+    213
+  ],
+  "sectionBytes": [
+    {
+      "key": "sky:13,13,0",
+      "bytes": 968508
+    },
+    {
+      "key": "sky:13,14,0",
+      "bytes": 1166818
+    },
+    {
+      "key": "sky:13,15,0",
+      "bytes": 1050760
+    },
+    {
+      "key": "sky:14,13,0",
+      "bytes": 1188100
+    },
+    {
+      "key": "sky:14,14,0",
+      "bytes": 963616
+    },
+    {
+      "key": "sky:14,15,0",
+      "bytes": 880212
+    },
+    {
+      "key": "sky:15,13,0",
+      "bytes": 1031754
+    },
+    {
+      "key": "sky:15,14,0",
+      "bytes": 1746304
+    },
+    {
+      "key": "sky:15,15,0",
+      "bytes": 1017122
+    }
+  ],
+  "totalUpperBytes": 10013194,
+  "existingCapUnchanged": true,
+  "noTerrainEdits": true,
+  "priorProofHead": "8855ed6555f503ad94a0d1b05c6eebb70d457bf0",
+  "currentRebindHead": "e40816e93d9a30d64833c10358f43ae56c9fa6df"
+}

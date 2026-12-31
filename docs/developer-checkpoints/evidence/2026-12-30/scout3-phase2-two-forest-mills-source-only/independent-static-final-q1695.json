@@ -1,0 +1,583 @@
+{
+  "head": "e40816e93d9a30d64833c10358f43ae56c9fa6df",
+  "revision": 1695,
+  "authority": false,
+  "sourceOnly": true,
+  "manifestChecks": [
+    {
+      "directory": "",
+      "manifested": 51,
+      "manifestSha": "5ebdd72d488193ef86ab99b60b3061613a9976bc80c1839d651192cef54ca875"
+    },
+    {
+      "directory": "mills/",
+      "manifested": 53,
+      "manifestSha": "09d35b2dd225206d5ab5d1c2ddf0665764c06ab736e4ca55cadb7e4f130dad50"
+    },
+    {
+      "directory": "trade-reviewed/",
+      "manifested": 202,
+      "manifestSha": "28ac002b81f017cc7b3cf721f296464efc78492a28507b00da14f8fd429d79db"
+    },
+    {
+      "directory": "notice/",
+      "manifested": 31,
+      "manifestSha": "012ea84a6dc7072a08e5327b6a45b6716ac21679b311c73ac07ee200c31ba102"
+    },
+    {
+      "directory": "banner/",
+      "manifested": 30,
+      "manifestSha": "9bdfb3c6e45985169fb35a6da85a6a9a0c5853bcdb1b41546aa0e2a5b79eb205"
+    }
+  ],
+  "shard": 154,
+  "indexedD": 90,
+  "prior64": {
+    "currentlyABC": 40,
+    "stillD": 24,
+    "stillDRows": [
+      {
+        "id": "r2:jeweler:enchanted-forest:medium:02",
+        "version": "884949da6f865bc02c335d6fdf848f4e74a76f864532f157b58f4878e6d1d818",
+        "family": "jeweler",
+        "biome": "enchanted-forest",
+        "size": "medium",
+        "frozenVersion": "884949da6f865bc02c335d6fdf848f4e74a76f864532f157b58f4878e6d1d818",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:jeweler:mountain:medium:02",
+        "version": "9049f0935dcf606f05edae8ccfb489c87991dce36de1ea97d0664738485d11a1",
+        "family": "jeweler",
+        "biome": "mountain",
+        "size": "medium",
+        "frozenVersion": "9049f0935dcf606f05edae8ccfb489c87991dce36de1ea97d0664738485d11a1",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:jeweler:mountain:small:04",
+        "version": "84dc58374df97f1aaa4e50e21a4fe6cce15df787e157fb4305f403d7bb3d9326",
+        "family": "jeweler",
+        "biome": "mountain",
+        "size": "small",
+        "frozenVersion": "84dc58374df97f1aaa4e50e21a4fe6cce15df787e157fb4305f403d7bb3d9326",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:jeweler:snow:large:01",
+        "version": "750a3104a76678627fbd1044a45e978314b46570c59eea8afc90ff300ffc397c",
+        "family": "jeweler",
+        "biome": "snow",
+        "size": "large",
+        "frozenVersion": "750a3104a76678627fbd1044a45e978314b46570c59eea8afc90ff300ffc397c",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:jeweler:snow:large:02",
+        "version": "95bdf680575c511ea5abf55410995c33c42bc224a873cda025f2a5ba48625eee",
+        "family": "jeweler",
+        "biome": "snow",
+        "size": "large",
+        "frozenVersion": "95bdf680575c511ea5abf55410995c33c42bc224a873cda025f2a5ba48625eee",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:jeweler:temperate:large:04",
+        "version": "094fbb7d616b5d7451a1ada86973a271a245551142e60d910e87848c374ed5ed",
+        "family": "jeweler",
+        "biome": "temperate",
+        "size": "large",
+        "frozenVersion": "094fbb7d616b5d7451a1ada86973a271a245551142e60d910e87848c374ed5ed",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:jeweler:temperate:medium:01",
+        "version": "91e8b4e5945930be671f835b76ab354e1166730a0f987c24e0eed4f5ea737dd1",
+        "family": "jeweler",
+        "biome": "temperate",
+        "size": "medium",
+        "frozenVersion": "91e8b4e5945930be671f835b76ab354e1166730a0f987c24e0eed4f5ea737dd1",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:magic-shop:desert:large:01",
+        "version": "68cca92dea71dcc8026adb9ff882cc79e1297d5a69553bd82123d67fcaeddce0",
+        "family": "magic-shop",
+        "biome": "desert",
+        "size": "large",
+        "frozenVersion": "68cca92dea71dcc8026adb9ff882cc79e1297d5a69553bd82123d67fcaeddce0",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:magic-shop:enchanted-forest:large:01",
+        "version": "97dfbcf82a93b2935cbd9f5173ebfa341ffb1edbc3458ba8c962ea24e108628f",
+        "family": "magic-shop",
+        "biome": "enchanted-forest",
+        "size": "large",
+        "frozenVersion": "97dfbcf82a93b2935cbd9f5173ebfa341ffb1edbc3458ba8c962ea24e108628f",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:magic-shop:mountain:large:01",
+        "version": "c0e0b62028e1801c44daf689f9b16eb93c19e7754a74793f5b4798b393711e85",
+        "family": "magic-shop",
+        "biome": "mountain",
+        "size": "large",
+        "frozenVersion": "c0e0b62028e1801c44daf689f9b16eb93c19e7754a74793f5b4798b393711e85",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:magic-shop:mountain:medium:03",
+        "version": "37a9919709c6384218341250238762d2427d00cfd452a6a0c978e9ce953c7cac",
+        "family": "magic-shop",
+        "biome": "mountain",
+        "size": "medium",
+        "frozenVersion": "37a9919709c6384218341250238762d2427d00cfd452a6a0c978e9ce953c7cac",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:magic-shop:snow:large:02",
+        "version": "7e54e0cd2cdbabed982c486231d119aa1bc9872e921be187ed03a364b2889ffb",
+        "family": "magic-shop",
+        "biome": "snow",
+        "size": "large",
+        "frozenVersion": "7e54e0cd2cdbabed982c486231d119aa1bc9872e921be187ed03a364b2889ffb",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:market-square:desert:small:03",
+        "version": "cdfb3cff082e4d3dfeb42d9772abf226bdfb97c311b930dd16849cd1e7406cb8",
+        "family": "market-square",
+        "biome": "desert",
+        "size": "small",
+        "frozenVersion": "cdfb3cff082e4d3dfeb42d9772abf226bdfb97c311b930dd16849cd1e7406cb8",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:market-square:enchanted-forest:large:03",
+        "version": "1774617b10becdfb84ca732d826bdf1910db1d44d279bec17fd9b626c6cf61a1",
+        "family": "market-square",
+        "biome": "enchanted-forest",
+        "size": "large",
+        "frozenVersion": "1774617b10becdfb84ca732d826bdf1910db1d44d279bec17fd9b626c6cf61a1",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:market-square:enchanted-forest:large:04",
+        "version": "19b28078d9b66ee1fc69e3a6d924033d10c71366ef4daf7502b36bdad2592a1c",
+        "family": "market-square",
+        "biome": "enchanted-forest",
+        "size": "large",
+        "frozenVersion": "19b28078d9b66ee1fc69e3a6d924033d10c71366ef4daf7502b36bdad2592a1c",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:market-square:enchanted-forest:small:03",
+        "version": "541ed1eab60457798e67aaf09781937bd0f6f2787623cc12618181cbe992a077",
+        "family": "market-square",
+        "biome": "enchanted-forest",
+        "size": "small",
+        "frozenVersion": "541ed1eab60457798e67aaf09781937bd0f6f2787623cc12618181cbe992a077",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:market-square:mountain:large:01",
+        "version": "fd4513bfbce80d2d160febc1b0c7296d7cb28ec2bb308a77f6aa829e9be6753c",
+        "family": "market-square",
+        "biome": "mountain",
+        "size": "large",
+        "frozenVersion": "fd4513bfbce80d2d160febc1b0c7296d7cb28ec2bb308a77f6aa829e9be6753c",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:market-square:mountain:medium:02",
+        "version": "23d7546c5fd6ca891dcd9e74dcb60d97742098b8ba0924feac20839ebfb3f023",
+        "family": "market-square",
+        "biome": "mountain",
+        "size": "medium",
+        "frozenVersion": "23d7546c5fd6ca891dcd9e74dcb60d97742098b8ba0924feac20839ebfb3f023",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:market-square:mountain:medium:04",
+        "version": "febcb197a27e9a54c8496b447e51bd09ae9d1cf631e0b16cec7b184f6e54c2e0",
+        "family": "market-square",
+        "biome": "mountain",
+        "size": "medium",
+        "frozenVersion": "febcb197a27e9a54c8496b447e51bd09ae9d1cf631e0b16cec7b184f6e54c2e0",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:market-square:mountain:small:03",
+        "version": "8c8b325d66cc8b02089b3fbcd4b0b6120b86c7d7b7bbc50d6cda5914c1b676cb",
+        "family": "market-square",
+        "biome": "mountain",
+        "size": "small",
+        "frozenVersion": "8c8b325d66cc8b02089b3fbcd4b0b6120b86c7d7b7bbc50d6cda5914c1b676cb",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:market-square:snow:small:04",
+        "version": "97246ac95611986b24c16f94ead61bf35d985f673b13522befd4eea1478c7b44",
+        "family": "market-square",
+        "biome": "snow",
+        "size": "small",
+        "frozenVersion": "97246ac95611986b24c16f94ead61bf35d985f673b13522befd4eea1478c7b44",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:market-square:temperate:large:03",
+        "version": "0d687e96286571376dae457cd9b6c1ffa4e3d2873d285509e30faef0e3642520",
+        "family": "market-square",
+        "biome": "temperate",
+        "size": "large",
+        "frozenVersion": "0d687e96286571376dae457cd9b6c1ffa4e3d2873d285509e30faef0e3642520",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:market-square:temperate:large:04",
+        "version": "069eccd89af991455fe0f6c986ef65eefa413645f45b0be46ab32a9138cfe915",
+        "family": "market-square",
+        "biome": "temperate",
+        "size": "large",
+        "frozenVersion": "069eccd89af991455fe0f6c986ef65eefa413645f45b0be46ab32a9138cfe915",
+        "scope": "scout-source-only-no-role-native-credit"
+      },
+      {
+        "id": "r2:market-square:temperate:medium:02",
+        "version": "bda7ef98166a8f864ac210c57cb4196048a799c6d2c10e5c727eb1ca96d80cb6",
+        "family": "market-square",
+        "biome": "temperate",
+        "size": "medium",
+        "frozenVersion": "bda7ef98166a8f864ac210c57cb4196048a799c6d2c10e5c727eb1ca96d80cb6",
+        "scope": "scout-source-only-no-role-native-credit"
+      }
+    ]
+  },
+  "currentScout3D": 114,
+  "rawAssociation": [
+    {
+      "index": 13,
+      "id": "r1:house:snow:large:010",
+      "kind": "queue",
+      "version": "f9e4cafa63c33931125a960d5390da41f052163392f09e52e419727ccc2d0693"
+    }
+  ],
+  "holdRows": [
+    {
+      "index": 14,
+      "id": "r2:jeweler:desert:large:02",
+      "previous": "cf28ba22bcf7a75cf640ae28e29321094b73d223c1e9ffd431706043b7fc164b",
+      "candidate": "845e1b793f00e422cc640c8796e3bb32b712174519d14b221bbb84ea791a4fd7",
+      "reason": "D. Authored graph passes. Generated panel attachment unresolved."
+    },
+    {
+      "index": 15,
+      "id": "r2:jeweler:enchanted-forest:large:01",
+      "previous": "ea9bcb96f4a94d4caf3f6cd8e089626a48e5af952ed4e3691cc6579d43d0fc6d",
+      "candidate": "3599b36fad98ede8504d9ef2a1d14ea9509ea63da8ff9802b323a258eb79bcfe",
+      "reason": "D. Authored graph passes. Generated panel attachment unresolved."
+    },
+    {
+      "index": 19,
+      "id": "r2:jeweler:enchanted-forest:small:01",
+      "previous": "b367e7f8664386794446ebbc72e69e485d2333453e977d2753450d6c7b82988f",
+      "candidate": "a03786d96ec508911c904547154ab08099b105b36c6a23945bd1457f32ed4e62",
+      "reason": "D. Authored graph passes. Generated panel attachment unresolved."
+    },
+    {
+      "index": 20,
+      "id": "r2:jeweler:enchanted-forest:small:02",
+      "previous": "d7ffe3920372c5e3bfb50e1dec11e0ead5ea9d9c1f2fc5c17bcf1d45cdabc0c2",
+      "candidate": "c0962a456f0b4e0a6ce2921f656d3882accf82ed12e0dd86b482203a895b9ee3",
+      "reason": "D. Authored graph passes. Generated panel attachment unresolved."
+    },
+    {
+      "index": 23,
+      "id": "r2:jeweler:mountain:medium:01",
+      "previous": "212bbf304923a1778a5d963daf1deb078565caf2822a61cbd2667623a981330b",
+      "candidate": "e41af36fa931112d11bb714cf264f5d384452774e02a52f0b4a05fffaa85b58a",
+      "reason": "D. Authored graph passes. Generated panel attachment unresolved."
+    },
+    {
+      "index": 25,
+      "id": "r2:jeweler:mountain:small:01",
+      "previous": "7b23b596de7bd6bfbe08d5280150598558d9b9a3a55030faee6f29e1e5f9d3e1",
+      "candidate": "69b38b38bbdc076a27da7cbf5725fcbbaf465cef6a4b5cebbca85031569f40b7",
+      "reason": "D. Authored graph passes. Generated panel attachment unresolved."
+    },
+    {
+      "index": 29,
+      "id": "r2:jeweler:snow:medium:01",
+      "previous": "dc54eed9b574ea733414755653568976dbabdfb968b693ae63612d5dde1e5acb",
+      "candidate": "fa7e85cadf1c593211d2474a956f9565d4796b25ee61a76c6a12f84695bced49",
+      "reason": "D. Authored graph passes. Generated panel attachment unresolved."
+    },
+    {
+      "index": 30,
+      "id": "r2:jeweler:snow:medium:02",
+      "previous": "28752b08437b03c35c7f0f7ce29ebd9dbef96f2acb3a5da497d5646838694de8",
+      "candidate": "a5566fe4fdadd79a0664d1fc7eb912827d96c304526881063f22edaa3e6795dd",
+      "reason": "D. Authored graph passes. Generated panel attachment unresolved."
+    },
+    {
+      "index": 31,
+      "id": "r2:jeweler:snow:small:02",
+      "previous": "41f19c8d970982cd39c4aac2d004ea475c742d05ec1f99f246c133832c20069b",
+      "candidate": "c4ed126048790375093f4ef450d191a16bdfa0de83b4564aacdf7b151c408c9c",
+      "reason": "D. Authored graph passes. Generated panel attachment unresolved."
+    },
+    {
+      "index": 37,
+      "id": "r2:jeweler:temperate:small:01",
+      "previous": "d1e53b505b316846447022ecfa3fbb85738241b994c3024f365884ae4b7fd736",
+      "candidate": "c8eb18236c9ddd2771f910574cc43607ee319ce16b3ed8a81691400c6ce87ab1",
+      "reason": "D. Authored graph passes. Generated panel attachment unresolved."
+    },
+    {
+      "index": 118,
+      "id": "r2:market-square:enchanted-forest:small:02",
+      "previous": "fe6b14c1f9b874b701e6127049346b7ff4b9f31c621a2b4dc226535449f306ab",
+      "candidate": "b595320bee5fda82f7d31c471ffe1ac35583aa8a098ea7e1624ef790f7367f78",
+      "reason": "D. Authored graph passes. Generated panel attachment unresolved."
+    },
+    {
+      "index": 121,
+      "id": "r2:market-square:mountain:large:02",
+      "previous": "f2f0ed821d77cca7493c87dda9cd898fc6fa4287072f8007e2a4b4380c7bb6c4",
+      "candidate": "f38af3d5a2e1cac5aeca41d8d65e3d09feebd8bebd5f3158a840480d02426195",
+      "reason": "D. Authored graph passes. Generated panel attachment unresolved."
+    },
+    {
+      "index": 130,
+      "id": "r2:market-square:snow:large:01",
+      "previous": "3120f2e9b960dd21ee5c6edae1bb3921c39532f65cf8c7c6ead8977e06918a5d",
+      "candidate": "2636f6ea4d812b217cacfe1437afef3ac7d95f9b6d041c8ea3e30208b1c4af20",
+      "reason": "D. Authored graph passes. Generated panel attachment unresolved."
+    },
+    {
+      "index": 139,
+      "id": "r2:market-square:temperate:small:01",
+      "previous": "377843299ad02ae139313859981f6cb1220cc374cbbdb6e815e8d6881a760475",
+      "candidate": "a9d3e3d86e1fe1dc6d4ea0b781d4c9621b9a0ea914cdce160466c9b640523aa9",
+      "reason": "D. Authored graph passes. Generated panel attachment unresolved."
+    },
+    {
+      "index": 21,
+      "id": "r2:jeweler:mountain:large:01",
+      "previous": "400e92b79ea15381ed6b525a3a2067155dd9fbe8ea48c648f9092de37df1adac",
+      "candidate": "e1c83523cc43b014d290b88fb1c0cb6bb510a0361e4c43137c4e3140f46e4b26",
+      "reason": "D. Authored graph passes. Generated panel attachment unresolved."
+    }
+  ],
+  "otherReasons": {
+    "detached courses": 36,
+    "multi-cell owner": 1,
+    "entrance direction": 1,
+    "stair state": 2,
+    "vertical route": 1,
+    "half slab interface": 10,
+    "module receiver": 8,
+    "stock fixture capacity": 3,
+    "fixture variants": 6,
+    "compiled predecessor": 3,
+    "roof ownership": 1,
+    "stock section limits": 1
+  },
+  "results": [
+    {
+      "index": 149,
+      "id": "r3:mill:enchanted-forest:medium:1",
+      "source": "c621330599233fd31fb3d2d5554926b05f4fd9f78241f2966cf7055bfac6c922",
+      "previous": "85c1c31a55090b25e5119641d4488477c1fd1a96b4481969045ddcfcd577ed54",
+      "contract": "bc9e0dc96eb662c8d88cf9be211b51e754d93f1f2b546c561139372eda2ffe14",
+      "classification": "village",
+      "sourceRows": 6558,
+      "manualRows": 203,
+      "fittedParts": 6167,
+      "actualWarmColdExact": true,
+      "separateProcesses": true,
+      "rollbackExact": true,
+      "controlledRebuildRollback": true,
+      "actualNoTerrainClears": true,
+      "controlledOrigin": [
+        213,
+        14,
+        213
+      ],
+      "sectionBytes": [
+        {
+          "key": "sky:13,13,0",
+          "bytes": 968508
+        },
+        {
+          "key": "sky:13,14,0",
+          "bytes": 1166818
+        },
+        {
+          "key": "sky:13,15,0",
+          "bytes": 1050760
+        },
+        {
+          "key": "sky:14,13,0",
+          "bytes": 1188100
+        },
+        {
+          "key": "sky:14,14,0",
+          "bytes": 963616
+        },
+        {
+          "key": "sky:14,15,0",
+          "bytes": 880212
+        },
+        {
+          "key": "sky:15,13,0",
+          "bytes": 1031754
+        },
+        {
+          "key": "sky:15,14,0",
+          "bytes": 1746304
+        },
+        {
+          "key": "sky:15,15,0",
+          "bytes": 1017122
+        }
+      ],
+      "totalUpperBytes": 10013194,
+      "graph": {
+        "solid": {
+          "grounded": 1443,
+          "connected": 6477,
+          "exposedCasing": [],
+          "joins": 81,
+          "stock": "b683fb474db75ec1bdf25580ee630331143c340f990044596da534e93d6729f6"
+        },
+        "draw": {
+          "grounded": 1443,
+          "connected": 6477,
+          "exposedCasing": [],
+          "joins": 81,
+          "stock": "59ac144e7e3667a0fd259a534e6c40defaf40a44491884962ad305ae26394e48"
+        }
+      },
+      "sourceOnly": true,
+      "producer": {
+        "slot": "roadmap-3b/mill/enchanted-forest/medium/1",
+        "canonicalId": "r3:mill:enchanted-forest:medium:1",
+        "sourcePath": "src/building-pool/roadmap-3b/m2-missing-sizes.mjs",
+        "sourceBlob": "05b67daa0cf179be9ab4aaa7d22294eda37941d7",
+        "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "sourceExport": "createMissingSlotIndustryBlueprint",
+        "sourceSelection": "args",
+        "sourceArguments": [
+          "mill",
+          "enchanted-forest",
+          "medium",
+          1
+        ],
+        "title": "twin moonwater processing vault and livingwood canal workroom",
+        "dimensions": [
+          39,
+          31,
+          37
+        ],
+        "placements": 6558,
+        "rooms": 3,
+        "navigation": 4,
+        "version": "85c1c31a55090b25e5119641d4488477c1fd1a96b4481969045ddcfcd577ed54"
+      },
+      "warmSha": "c5f67b117e00e4a95421b35c95cbc9e83331b76252bbeb81f673f763651fb854",
+      "coldSha": "066770ed0e6fa3b56428f9cf43dd41411941923920b03680daf872f0846062f6",
+      "rollbackSha": "7ee66231dfe2be9a6f4b0384ed46d0af3809d89c06dce95fcd615ba0a43696a0",
+      "guardSha": "07018bb7897bdd157b345eaf4a3632c374ea21eb779f5f191843ee814e8a8d77",
+      "graphSha": "1fcd2bbed5e22e6a5aa3a4829b89c72aa856281df45e6e23bd1d754104887d66"
+    },
+    {
+      "index": 151,
+      "id": "r3:mill:enchanted-forest:small:1",
+      "source": "10d6420d8117724929c300d542657090fb2092d4b056c02a00acf06cd06a89ee",
+      "previous": "d3cec54aaec1a291aabde955e42dbc5caafa17fdbaabe4bed1611d2393c27614",
+      "contract": "cd4ed0acd9742c3d24d75a81219383a7c2660079d0eadac7b5c5e4669a8c77ce",
+      "classification": "village",
+      "sourceRows": 3404,
+      "manualRows": 80,
+      "fittedParts": 4179,
+      "actualWarmColdExact": true,
+      "separateProcesses": true,
+      "rollbackExact": true,
+      "controlledRebuildRollback": true,
+      "actualNoTerrainClears": true,
+      "controlledOrigin": [
+        210,
+        15,
+        210
+      ],
+      "sectionBytes": [
+        {
+          "key": "sky:13,13,0",
+          "bytes": 1731176
+        },
+        {
+          "key": "sky:13,14,0",
+          "bytes": 1215688
+        },
+        {
+          "key": "sky:14,13,0",
+          "bytes": 1754240
+        },
+        {
+          "key": "sky:14,14,0",
+          "bytes": 1228380
+        }
+      ],
+      "totalUpperBytes": 5929484,
+      "graph": {
+        "solid": {
+          "grounded": 756,
+          "connected": 3364,
+          "exposedCasing": [],
+          "joins": 40,
+          "stock": "c2bf35e9399c5f4906c37e94975eb49f4ab267ec4df2df1ad3a9626869de4e54"
+        },
+        "draw": {
+          "grounded": 756,
+          "connected": 3364,
+          "exposedCasing": [],
+          "joins": 40,
+          "stock": "c9c27397aad2af2e07f8b7fbd11affff9dd5302ea69781a6184b6df75eae3a5e"
+        }
+      },
+      "sourceOnly": true,
+      "producer": {
+        "slot": "roadmap-3b/mill/enchanted-forest/small/1",
+        "canonicalId": "r3:mill:enchanted-forest:small:1",
+        "sourcePath": "src/building-pool/roadmap-3b/m2-hinterland.mjs",
+        "sourceBlob": "2043f2602298c5c5c88a36fbc7fbe7331457bb49",
+        "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "sourceExport": "createHinterlandBlueprint",
+        "sourceSelection": "args",
+        "sourceArguments": [
+          "mill",
+          "enchanted-forest",
+          "small",
+          1
+        ],
+        "title": "two-narrow-dissimilar-treetop-roof-halls-of-moonwater-mill",
+        "dimensions": [
+          28,
+          25,
+          27
+        ],
+        "placements": 3404,
+        "rooms": 3,
+        "navigation": 4,
+        "version": "d3cec54aaec1a291aabde955e42dbc5caafa17fdbaabe4bed1611d2393c27614"
+      },
+      "warmSha": "f97ad5057df3483559448236b5ef6d79b1fb3544dca146314f9956b4f6052f3a",
+      "coldSha": "f04480621b25ff379745423dabf8d3bfb6d1c4b9a080cadf583a6ccc0ca38f31",
+      "rollbackSha": "f787607f353a599c7280a30feeaa3da8eff76a4521a4b216383802f17ed43874",
+      "guardSha": "54d86778991226e37b51654abd5cc4a8fcb505cb4af0edc7e2f710f698b8c145",
+      "graphSha": "56ccd48d87b21a74290fc48f41c0b83e9e15cf71dcf602410a35e68ebd554d8a"
+    }
+  ]
+}
