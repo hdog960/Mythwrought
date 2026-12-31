@@ -1,0 +1,7 @@
+ if(exactMarketRoof132){
+  const laps=p.profile.roofLaps,cut=6400;old.voxels=plain(old.voxels.slice(0,cut));const hosts=new Map(old.voxels.map(r=>[key([r.x,r.y,r.z]),r]));if(hosts.size!==cut)throw Error('Overlapping exact Snow market course');
+  for(const [n,j]of laps.entries()){
+   const t=old.voxels[j],r=b.voxels[cut+n],{x,y,z}=t;if(t?.kind!=='roof'||t.material!=='pack3:025'||hosts.has(key([x,y-1,z]))||!same(r,{...t,y:y-1}))throw Error('Wrong exact Snow market roof course');
+   if(![[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>{const v=hosts.get(key([x+dx,y-1,z+dz]));return v?.kind==='roof'&&v.material===t.material&&v.roofProfile===t.roofProfile}))throw Error('Wrong exact Snow market named roof overlap');
+  }
+ }else

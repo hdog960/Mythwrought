@@ -1,0 +1,77 @@
+{
+  "authority": false,
+  "actualReplayHead": "0fae727e7e3cf006d2ecd073fffae8dfc963b22c",
+  "actualReplayRevision": 1817,
+  "currentRebindHead": "f2e73bf212611289e0720709532904c51f384505",
+  "currentRebindRevision": 1818,
+  "actualEpochNotRelabeled": true,
+  "changed": [
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-brinehaven-passive-role/brinehaven-cold.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-brinehaven-passive-role/brinehaven-role.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-brinehaven-passive-role/brinehaven-warm.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-brinehaven-passive-role/contract.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-brinehaven-passive-role/retained-source-bank.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-brinehaven-passive-role/role-eligibility-proof.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-brinehaven-passive-role/source.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-forest-medium-passive-role/forest-medium-cold.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-forest-medium-passive-role/forest-medium-retained-source-bank.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-forest-medium-passive-role/forest-medium-role-eligibility-proof.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-forest-medium-passive-role/forest-medium-role.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-31/gizmo-forest-medium-passive-role/forest-medium-warm.json",
+    "index.html",
+    "nonblock-stage-assets.json",
+    "recover.html",
+    "src/app-update.mjs",
+    "src/civilization/ordinary-single-shop-health.mjs",
+    "sw-m5.js",
+    "sw-nonblock-stage.js",
+    "tests/civ-brinehaven-passive-role.test.mjs",
+    "tests/civ-forest-medium-passive-role.test.mjs",
+    "tools/civilization/approved-visitor-lodges.mjs"
+  ],
+  "loadedDependencyUnion": 664,
+  "loadedDependencyFiles": [
+    {
+      "path": "deps-trun-current.mjs-132-warm.json",
+      "sha256": "32468ee5a71ab7fc22770de3885a65fde63c2215919cda66476061275f85dec9"
+    },
+    {
+      "path": "deps-trun-current.mjs-132-cold.json",
+      "sha256": "a67bc75f47461757ba281aefcdd4c45ecb3b2b1f90e47ef81fa9c3f5ab3928cb"
+    },
+    {
+      "path": "deps-trun-current.mjs-132-rollback.json",
+      "sha256": "ea0b0994bf72f680e1cb00c7ba158faa09d3eea0ad02322ae457e3527f26ecb1"
+    }
+  ],
+  "allLoadedDependenciesUnchanged": true,
+  "allLoadedLocalRawBytesVerified": true,
+  "allLoadedModuleManifestPinsUnchanged": true,
+  "noChangedSourceRuntimeLoaded": true,
+  "loadedModuleDirectReadScanCount": 664,
+  "runnerDirectReadLines": 2,
+  "directChanged": [
+    "index.html",
+    "nonblock-stage-assets.json",
+    "recover.html",
+    "src/app-update.mjs",
+    "src/civilization/ordinary-single-shop-health.mjs",
+    "sw-m5.js",
+    "sw-nonblock-stage.js"
+  ],
+  "manifestChanged": [
+    "./",
+    "./index.html",
+    "./src/app-update.mjs",
+    "./src/civilization/ordinary-single-shop-health.mjs",
+    "./sw-m5.js",
+    "./sw-nonblock-stage.js"
+  ],
+  "manifestSameExactPathSet": true,
+  "actualDirectReadScopeUnchanged": true,
+  "ordinaryHealthChangeOnlyUnrelatedBrinehaven": true,
+  "oldActualStockClosureSha256": "f4ae7567d63cb3847e0fba53678a1ceb5b6f448e12dd5d6b6423f69b46420e65",
+  "fullDirectStockPaths": 2451,
+  "stockManifestChangedOnlyUnrelatedShellAndRole": true,
+  "allThreeOverlayPreimagesExact": true
+}
