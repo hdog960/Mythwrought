@@ -1,0 +1,501 @@
+{
+  "authority": false,
+  "head": "915ce4b280b25eca7e32eabc2724c5ce93c982f3",
+  "id": "r1:harbor-office:mountain:small:001",
+  "version": "f71853c51bbd365fc63c6d1d71e64876358f9706f3b4c48c543f7714fb81cd79",
+  "contract": "931a17c1fa7d485b061ffc996b9ff7cf257ec7b39771488487c7b94dd6cc8ca2",
+  "sourceProofSha256": "27c1ca003294dee3a21fbaa259ef724bac874edc6030e138807662bd2b67a56a",
+  "sourceReceipt": "304bd8af285a8e73e9ab4fd478c2abff629d08d9",
+  "actualReportSha256": "a2c64775c43efb1432725c3526d031b7f2b0f8c261dbffaeeb7c4b6cebd14941",
+  "independentReportSha256": "af2e4d850d1d4be8ac8935ebfe4d8cffc2b29cb5280d7f013e4697019b405030",
+  "exactActualWarmColdDigest": "1333dbc6bbac534d17d97663093113a68264f5da42dc7422b86e095175bc55fd",
+  "priorActualTargets": [
+    {
+      "t": [
+        12,
+        1,
+        1
+      ],
+      "points": 1,
+      "fw": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        13,
+        1,
+        8
+      ],
+      "points": 9,
+      "fw": {
+        "ok": true,
+        "frames": 119,
+        "reached": 9,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 119,
+        "reached": 9,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        9,
+        1,
+        19
+      ],
+      "points": 22,
+      "fw": {
+        "ok": true,
+        "frames": 310,
+        "reached": 22,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 310,
+        "reached": 22,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        19,
+        1,
+        17
+      ],
+      "points": 24,
+      "fw": {
+        "ok": true,
+        "frames": 335,
+        "reached": 24,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 335,
+        "reached": 24,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        10,
+        1,
+        24
+      ],
+      "points": 26,
+      "fw": {
+        "ok": true,
+        "frames": 363,
+        "reached": 26,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 363,
+        "reached": 26,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        20,
+        1,
+        24
+      ],
+      "points": 32,
+      "fw": {
+        "ok": true,
+        "frames": 451,
+        "reached": 32,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 452,
+        "reached": 32,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        8,
+        1,
+        5
+      ],
+      "points": 9,
+      "fw": {
+        "ok": true,
+        "frames": 119,
+        "reached": 9,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 118,
+        "reached": 9,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        22,
+        1,
+        5
+      ],
+      "points": 15,
+      "fw": {
+        "ok": true,
+        "frames": 203,
+        "reached": 15,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 203,
+        "reached": 15,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        16,
+        1,
+        15
+      ],
+      "points": 19,
+      "fw": {
+        "ok": true,
+        "frames": 261,
+        "reached": 19,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 259,
+        "reached": 19,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        6,
+        1,
+        24
+      ],
+      "points": 30,
+      "fw": {
+        "ok": true,
+        "frames": 424,
+        "reached": 30,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 424,
+        "reached": 30,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        23,
+        1,
+        23
+      ],
+      "points": 34,
+      "fw": {
+        "ok": true,
+        "frames": 480,
+        "reached": 34,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 481,
+        "reached": 34,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        18,
+        1,
+        5
+      ],
+      "points": 11,
+      "fw": {
+        "ok": true,
+        "frames": 147,
+        "reached": 11,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 147,
+        "reached": 11,
+        "reason": null
+      }
+    }
+  ],
+  "priorSave": "f35c434305ac6aa2538f022c04693b18d8c7e20c4bf999114f06a92fe1e21675",
+  "priorRollback": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+  "existingRoomWitnesses": [
+    [
+      "front-cliff-civic-counter",
+      [
+        8,
+        1,
+        5
+      ]
+    ],
+    [
+      "center-switchback-manifest",
+      [
+        16,
+        1,
+        15
+      ]
+    ],
+    [
+      "west-ledger-shelf",
+      [
+        6,
+        1,
+        24
+      ]
+    ],
+    [
+      "east-lookout-tariff",
+      null
+    ],
+    [
+      "south-arch-records",
+      null
+    ]
+  ],
+  "missingRoomSupplementOnly": [
+    {
+      "room": "east-lookout-tariff",
+      "route": [
+        [
+          20,
+          1,
+          24
+        ],
+        [
+          21,
+          1,
+          24
+        ],
+        [
+          22,
+          1,
+          24
+        ]
+      ],
+      "strictTarget": [
+        22,
+        1,
+        24
+      ]
+    },
+    {
+      "room": "south-arch-records",
+      "route": [
+        [
+          10,
+          1,
+          24
+        ],
+        [
+          11,
+          1,
+          24
+        ],
+        [
+          12,
+          1,
+          24
+        ]
+      ],
+      "strictTarget": [
+        12,
+        1,
+        24
+      ]
+    }
+  ],
+  "sourceRows": 2130,
+  "fixtures": [
+    {
+      "at": [
+        7,
+        1,
+        5
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "unpaid-tariff-notice",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        21,
+        1,
+        5
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "dry-ship-policy",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        15,
+        1,
+        15
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "mountain-customs-docket",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        5,
+        1,
+        24
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "stone-registrar-table",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        22,
+        1,
+        23
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "signal-flag-unpowered",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        17,
+        1,
+        5
+      ],
+      "role": "furnishing",
+      "asset": "pack1:006",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "unresolved",
+        "bounds": null,
+        "reason": "pack1:006 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+      },
+      "purpose": "cliff-stone-masonry-sample",
+      "fullPhysicalBoundsApproved": false,
+      "orientationABIApproved": false
+    }
+  ],
+  "author": {
+    "program": "tiny T-and-cross harbor registry with physically separate west/east cliff notches and non-functional route observation",
+    "designMethod": "fixed coordinate authored floorplan and silhouette",
+    "structuralApproval": false,
+    "weatherproofApproval": false,
+    "creatorApproval": false,
+    "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+    "roofBearingApproval": false,
+    "physicalPackWindowABI": "unresolved pack4:030",
+    "sourceAuthor": "Builder 1B M2k independent XYZ blueprint",
+    "worldInteractionsEnabled": false,
+    "fishHarvestEnabled": false,
+    "actualPlantGrowth": false,
+    "customsEconomy": false,
+    "signalLightEnabled": false,
+    "upperTowerAccess": false,
+    "fullPhysicalPackABIApproved": false,
+    "certifiedLoadPath": false,
+    "sourceMaterialDependenciesUnresolved": true,
+    "creatorArtApproved": false
+  },
+  "noRoleCredit": true,
+  "noActualNewRun": true
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "mythwrought.controlled-two-room-route-supplement.v1",
+  "authority": false,
+  "head": "915ce4b280b25eca7e32eabc2724c5ce93c982f3",
+  "mode": "cold",
+  "processId": 28996,
+  "id": "r1:harbor-office:mountain:small:001",
+  "sourceVersion": "f71853c51bbd365fc63c6d1d71e64876358f9706f3b4c48c543f7714fb81cd79",
+  "contract": "931a17c1fa7d485b061ffc996b9ff7cf257ec7b39771488487c7b94dd6cc8ca2",
+  "originalBankSha256": "b3ba8fd2d8d54735dfce53113dd6732c6e3696fbaea36de557a268f25b07c5ea",
+  "originalActualReportSha256": "a2c64775c43efb1432725c3526d031b7f2b0f8c261dbffaeeb7c4b6cebd14941",
+  "savedBankSha": "f35c434305ac6aa2538f022c04693b18d8c7e20c4bf999114f06a92fe1e21675",
+  "sourceRowsSha": "401f64607c0e0231d545b91d327f015d732a463374a9ec16e66918bf9e2b48ef",
+  "unchangedBank": true,
+  "playerRetained": true,
+  "prior12RoutesRetained": true,
+  "prior6FixturesRetained": true,
+  "routes": [
+    {
+      "room": "east-lookout-tariff",
+      "route": [
+        [
+          20,
+          1,
+          24
+        ],
+        [
+          21,
+          1,
+          24
+        ],
+        [
+          22,
+          1,
+          24
+        ]
+      ],
+      "strictTarget": [
+        22,
+        1,
+        24
+      ],
+      "fw": {
+        "ok": true,
+        "frames": 30,
+        "reached": 3,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 30,
+        "reached": 3,
+        "reason": null
+      }
+    },
+    {
+      "room": "south-arch-records",
+      "route": [
+        [
+          10,
+          1,
+          24
+        ],
+        [
+          11,
+          1,
+          24
+        ],
+        [
+          12,
+          1,
+          24
+        ]
+      ],
+      "strictTarget": [
+        12,
+        1,
+        24
+      ],
+      "fw": {
+        "ok": true,
+        "frames": 30,
+        "reached": 3,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 30,
+        "reached": 3,
+        "reason": null
+      }
+    }
+  ],
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "catalogCredit": 0,
+  "roleCredit": 0
+}
