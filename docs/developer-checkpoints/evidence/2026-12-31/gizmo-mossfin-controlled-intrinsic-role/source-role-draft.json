@@ -1,0 +1,694 @@
+{
+  "authority": false,
+  "sourceVersion": "9f3e1a5852fc1668dfdb028f6f377a1e8afe84a79d9804d31fcad55a4971341f",
+  "contract": "1d9926155982a83133506d5400873f3405aa83594c036324f727edf958d0d038",
+  "sourceReportSha256": "0e8ee0d529ca349b2a05640fad05cd8f471d9401be8652a1fec83b6395ccc5ce",
+  "rawPacketSha256": "1d639144de8da24530384facd5455a4a028126aa22cd405d8a19085fdf0b607c",
+  "savedBankSha256": "4748898ec52019e6acc5ef582e14d8fb30c8d1b2303905a604a971bc29c8e501",
+  "baselineSha256": "b71a51112bd4c1d13a5c198dd5e8265f9e3a6c06a09dec00fb19b22a323390a2",
+  "source": {
+    "canonicalId": "r2:pet-shop:temperate:small:02",
+    "sourceVersion": "9f3e1a5852fc1668dfdb028f6f377a1e8afe84a79d9804d31fcad55a4971341f",
+    "recipeSha256": "c2789454d378b1f58a5d0f14923f699f57ffdbd1c8af66b48afe2134fd286521",
+    "origin": [
+      0,
+      16,
+      0
+    ],
+    "turns": 0,
+    "count": 1697,
+    "rowsSha256": "5d59814daa6cbb6028bd0f8f3fa626399d42b966a6d23e93b957aee50f969f62"
+  },
+  "row": {
+    "key": "mossfin",
+    "canonicalId": "r2:pet-shop:temperate:small:02",
+    "category": "pet-shop",
+    "sourceVersion": "9f3e1a5852fc1668dfdb028f6f377a1e8afe84a79d9804d31fcad55a4971341f",
+    "payloadSha256": "9f3e1a5852fc1668dfdb028f6f377a1e8afe84a79d9804d31fcad55a4971341f",
+    "biome": "temperate",
+    "size": "small",
+    "placementSha256": "1d9926155982a83133506d5400873f3405aa83594c036324f727edf958d0d038",
+    "building": "Mossfin Three-Pen Supply Court",
+    "extents": {
+      "x": 48,
+      "y": 8,
+      "z": 45
+    },
+    "contractDimensions": [
+      48,
+      8,
+      45
+    ],
+    "frontWing": "north",
+    "counterVariant": "festival-fascia",
+    "stockPolicyRevision": "adventure:ad6:mossfin-feed-v1",
+    "itemId": "artifice:material:livestock-feed",
+    "occupation": "shopkeeper",
+    "finiteDelivery": true,
+    "dailyTopUp": false,
+    "floor": 59,
+    "floorSymbol": "pack2:013",
+    "publicCell": [
+      14,
+      2,
+      21
+    ],
+    "route": [
+      [
+        18,
+        2,
+        33
+      ],
+      [
+        18,
+        2,
+        32
+      ],
+      [
+        18,
+        2,
+        31
+      ],
+      [
+        18,
+        2,
+        30
+      ],
+      [
+        18,
+        2,
+        29
+      ],
+      [
+        18,
+        2,
+        28
+      ],
+      [
+        18,
+        2,
+        27
+      ],
+      [
+        17,
+        2,
+        27
+      ],
+      [
+        16,
+        2,
+        27
+      ],
+      [
+        16,
+        2,
+        26
+      ],
+      [
+        16,
+        2,
+        25
+      ],
+      [
+        16,
+        2,
+        24
+      ],
+      [
+        16,
+        2,
+        23
+      ],
+      [
+        16,
+        2,
+        22
+      ],
+      [
+        16,
+        2,
+        21
+      ],
+      [
+        16,
+        2,
+        20
+      ],
+      [
+        16,
+        2,
+        19
+      ],
+      [
+        15,
+        2,
+        19
+      ],
+      [
+        14,
+        2,
+        19
+      ]
+    ],
+    "counters": 1,
+    "stacks": 0,
+    "mixedStacks": 0,
+    "singleShelves": 1,
+    "plaster": 0,
+    "workstations": [
+      {
+        "at": [
+          32,
+          2,
+          23
+        ],
+        "asset": "pack4:057",
+        "role": "empty-feed-display"
+      },
+      {
+        "at": [
+          18,
+          2,
+          34
+        ],
+        "asset": "pack4:057",
+        "role": "storage"
+      }
+    ],
+    "lanternAsset": "pack4:035",
+    "lanternMoves": [],
+    "lanternSupports": [],
+    "lanternRetained": [
+      [
+        28,
+        2,
+        10
+      ]
+    ],
+    "paired": {
+      "entrances": [
+        {
+          "at": [
+            23,
+            2,
+            3
+          ],
+          "facing": "north",
+          "road": true
+        },
+        {
+          "at": [
+            24,
+            2,
+            3
+          ],
+          "facing": "north",
+          "road": true
+        }
+      ],
+      "corridors": [
+        {
+          "entry": [
+            23,
+            2,
+            3
+          ],
+          "facing": "north",
+          "clearSourceColumns": [
+            [
+              23,
+              0
+            ],
+            [
+              23,
+              1
+            ],
+            [
+              23,
+              2
+            ]
+          ],
+          "boundaryExit": [
+            23,
+            -1
+          ]
+        },
+        {
+          "entry": [
+            24,
+            2,
+            3
+          ],
+          "facing": "north",
+          "clearSourceColumns": [
+            [
+              24,
+              0
+            ],
+            [
+              24,
+              1
+            ],
+            [
+              24,
+              2
+            ]
+          ],
+          "boundaryExit": [
+            24,
+            -1
+          ]
+        }
+      ],
+      "publicCourses": [
+        {
+          "entry": [
+            23,
+            2,
+            3
+          ],
+          "facing": "north",
+          "route": [
+            [
+              23,
+              2,
+              3
+            ],
+            [
+              23,
+              2,
+              4
+            ],
+            [
+              22,
+              2,
+              4
+            ],
+            [
+              21,
+              2,
+              4
+            ],
+            [
+              20,
+              2,
+              4
+            ],
+            [
+              19,
+              2,
+              4
+            ],
+            [
+              19,
+              2,
+              5
+            ],
+            [
+              19,
+              2,
+              6
+            ],
+            [
+              19,
+              2,
+              7
+            ],
+            [
+              19,
+              2,
+              8
+            ],
+            [
+              19,
+              2,
+              9
+            ],
+            [
+              19,
+              2,
+              10
+            ],
+            [
+              19,
+              2,
+              11
+            ],
+            [
+              19,
+              2,
+              12
+            ],
+            [
+              19,
+              2,
+              13
+            ],
+            [
+              19,
+              2,
+              14
+            ],
+            [
+              19,
+              2,
+              15
+            ],
+            [
+              19,
+              2,
+              16
+            ],
+            [
+              19,
+              2,
+              17
+            ],
+            [
+              18,
+              2,
+              17
+            ],
+            [
+              17,
+              2,
+              17
+            ],
+            [
+              16,
+              2,
+              17
+            ],
+            [
+              15,
+              2,
+              17
+            ],
+            [
+              15,
+              2,
+              18
+            ],
+            [
+              15,
+              2,
+              19
+            ],
+            [
+              15,
+              2,
+              20
+            ],
+            [
+              15,
+              2,
+              21
+            ],
+            [
+              14,
+              2,
+              21
+            ]
+          ]
+        },
+        {
+          "entry": [
+            24,
+            2,
+            3
+          ],
+          "facing": "north",
+          "route": [
+            [
+              24,
+              2,
+              3
+            ],
+            [
+              24,
+              2,
+              4
+            ],
+            [
+              23,
+              2,
+              4
+            ],
+            [
+              22,
+              2,
+              4
+            ],
+            [
+              21,
+              2,
+              4
+            ],
+            [
+              20,
+              2,
+              4
+            ],
+            [
+              19,
+              2,
+              4
+            ],
+            [
+              19,
+              2,
+              5
+            ],
+            [
+              19,
+              2,
+              6
+            ],
+            [
+              19,
+              2,
+              7
+            ],
+            [
+              19,
+              2,
+              8
+            ],
+            [
+              19,
+              2,
+              9
+            ],
+            [
+              19,
+              2,
+              10
+            ],
+            [
+              19,
+              2,
+              11
+            ],
+            [
+              19,
+              2,
+              12
+            ],
+            [
+              19,
+              2,
+              13
+            ],
+            [
+              19,
+              2,
+              14
+            ],
+            [
+              19,
+              2,
+              15
+            ],
+            [
+              19,
+              2,
+              16
+            ],
+            [
+              19,
+              2,
+              17
+            ],
+            [
+              18,
+              2,
+              17
+            ],
+            [
+              17,
+              2,
+              17
+            ],
+            [
+              16,
+              2,
+              17
+            ],
+            [
+              15,
+              2,
+              17
+            ],
+            [
+              15,
+              2,
+              18
+            ],
+            [
+              15,
+              2,
+              19
+            ],
+            [
+              15,
+              2,
+              20
+            ],
+            [
+              15,
+              2,
+              21
+            ],
+            [
+              14,
+              2,
+              21
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "at": [
+            23,
+            2,
+            9
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 0,
+          "authoredUse": "sales-floor"
+        },
+        {
+          "at": [
+            14,
+            2,
+            20
+          ],
+          "asset": "pack5:086",
+          "variant": "festival-fascia",
+          "orientation": 0,
+          "authoredUse": "service-counter"
+        }
+      ],
+      "doors": [
+        {
+          "at": [
+            23,
+            2,
+            3
+          ],
+          "facing": "north",
+          "external": true
+        },
+        {
+          "at": [
+            24,
+            2,
+            3
+          ],
+          "facing": "north",
+          "external": true
+        },
+        {
+          "at": [
+            19,
+            2,
+            15
+          ],
+          "facing": "south",
+          "external": false
+        },
+        {
+          "at": [
+            20,
+            2,
+            15
+          ],
+          "facing": "south",
+          "external": false
+        },
+        {
+          "at": [
+            27,
+            2,
+            15
+          ],
+          "facing": "south",
+          "external": false
+        },
+        {
+          "at": [
+            28,
+            2,
+            15
+          ],
+          "facing": "south",
+          "external": false
+        },
+        {
+          "at": [
+            24,
+            2,
+            20
+          ],
+          "facing": "east",
+          "external": false
+        },
+        {
+          "at": [
+            24,
+            2,
+            21
+          ],
+          "facing": "east",
+          "external": false
+        },
+        {
+          "at": [
+            16,
+            2,
+            25
+          ],
+          "facing": "south",
+          "external": false
+        },
+        {
+          "at": [
+            17,
+            2,
+            25
+          ],
+          "facing": "south",
+          "external": false
+        }
+      ]
+    }
+  },
+  "roleOptions": [
+    19,
+    19
+  ],
+  "noAnimalSales": true,
+  "rootAuthorizedExistingFeed": true
+}
