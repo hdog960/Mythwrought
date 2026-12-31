@@ -71,24 +71,40 @@ function physicalBankCell(world,c,at){
 // Exact registered shop source whose native mapping is one source voxel per cell.
 // Movements, multi-cell ownership and other authored corrections remain refused
 // until their physical owner mapping has an independent typed receiver.
+// Authenticated legacy suspended lights can move only under the exact stock creator-approved floor rule.
+// This helper consumes the compiler's own proof, never a caller-supplied movement list at preview ingress.
+export function approvedPreviewFloorMoves(blueprint,source,proof){
+ if(!proof||!Array.isArray(proof.moves))denied('compiled-shop-fixtures');
+ if(!proof.moves.length)return new Map();
+ const declared=source.lanternMoves??[],voxels=blueprint.voxels,key=at=>at.join(','),byCell=new Map(voxels.map(v=>[key([v.x,v.y,v.z]),v]));
+ if(source.floorSymbol!=='pack2:013'||!Array.isArray(declared)||new Set(declared.map(key)).size!==declared.length||proof.moves.length>declared.length||byCell.size!==voxels.length)denied('compiled-shop-fixtures');
+ const moves=new Map(),dest=new Set(),valid=at=>Array.isArray(at)&&at.length===3&&at.every(Number.isSafeInteger);
+ for(const m of proof.moves){if(!valid(m.from)||!valid(m.to)||m.asset!=='pack4:035'||m.reason!=='creator-approved-move-to-authored-solid-floor'||!declared.some(at=>same(at,m.from)))denied('compiled-shop-fixtures');
+ const old=byCell.get(key(m.from)),under=byCell.get(key([m.to[0],m.to[1]-1,m.to[2]]));
+ if(old?.material!==m.asset||old.kind!=='decor'||m.to[1]!==2||byCell.has(key(m.to))||under?.material!=='pack2:013'||under.kind!=='floor'||moves.has(key(m.from))||dest.has(key(m.to)))denied('compiled-shop-fixtures');
+ moves.set(key(m.from),m.to);dest.add(key(m.to));}
+ return moves;
+}
+
 export async function shopPreviewCells(blueprint,plot,entry,classification){
  const source=generalStoreSources.find(s=>s.canonicalId===plot.canonicalId&&s.sourceVersion===plot.sourceVersion);
- if(!source||plot.turns!==0||entry.category!==reviewedShopCategory(source)||entry.biome!==source.biome||entry.size!==reviewedShopSize(source)||classification!==(source.settlement??'village')||await settlementStageDigest(JSON.stringify(entry.placement))!==source.placementSha256)denied('compiled-shop-source');
+ if(!source||plot.turns!==0||entry.category!==reviewedShopCategory(source)||entry.biome!==source.biome||entry.size!==reviewedShopSize(source)||classification!==(source.settlement??'village')||await settlementStageDigest(JSON.stringify(entry.placement))!==source.placementSha256||blueprint?.id!==plot.canonicalId||await settlementStageDigest(JSON.stringify(blueprint))!==(source.payloadSha256??plot.sourceVersion))denied('compiled-shop-source');
  const proof=await prepareReviewedGeneralStore(blueprint,plot.sourceVersion);
- if(!proof||proof.skip.length||proof.moves.length||proof.supports.length||proof.structuralFloor?.length||!Array.isArray(blueprint.voxels)||!blueprint.voxels.length)denied('compiled-shop-fixtures');
+ if(!proof||proof.skip.length||proof.supports.length||proof.structuralFloor?.length||!Array.isArray(blueprint.voxels)||!blueprint.voxels.length)denied('compiled-shop-fixtures');
+ const floorMoves=approvedPreviewFloorMoves(blueprint,source,proof);
  const choices=new Map(proof.choices.map(f=>[f.at.join(','),f]));if(choices.size!==proof.choices.length)denied('compiled-shop-fixtures');
  const overrides=tradeNativeMaterialOverrides(blueprint),walls=approvedSolidTradeWallCells(blueprint,plot.sourceVersion);
- const mounted=reviewedShopPhysicalLocalCells(blueprint,plot.sourceVersion);
+ const mounted=reviewedShopPhysicalLocalCells(blueprint,plot.sourceVersion).map(at=>floorMoves.get(at.join(','))??at);if(new Set(mounted.map(at=>at.join(','))).size!==mounted.length)denied('compiled-shop-fixtures');
  return blueprint.voxels.map((v,i)=>{
   const at=mounted[i],key=[v.x,v.y,v.z].join(','),fix=choices.get(key),native=overrides.get(key),material=walls.has(key)?'pack2:013':v.material;
   if(!at.every(Number.isSafeInteger)||typeof material!=='string')denied('source-coordinate');
-  if(native)return {at,bankNative:native};
+  if(native)return {at,bankNative:native,...(floorMoves.has(key)?{movedFrom:[v.x,v.y,v.z]}:{})};
   const variant=proof.numericCrate&&key===proof.numericCrate.at.join(',')?null:fix?.variant??v.physicalVariant;
   if(material.startsWith('pack5:')&&!variant)denied('compiled-shop-fixtures');
   const shape=orientedTradeShape(material,fix?.orientation??v.orientation??0,plot.turns,variant);
   if(![1,2,3,4,5].includes(shape.sourcePack))denied('unsupported-shop-material');
   if(proof.numericCrate&&key===proof.numericCrate.at.join(',')&&shape.numericId!==proof.numericCrate.numericId)denied('compiled-shop-crate');
-  return {at,asset:material,bankShape:shape};
+  return {at,asset:material,bankShape:shape,...(floorMoves.has(key)?{movedFrom:[v.x,v.y,v.z]}:{})};
  });
 }
 // Exact registered Suncut role only; no source changes or generic module activation.
@@ -119,7 +135,7 @@ export async function openWholeSourcePreview({request,world,catalog,qualificatio
  if(!Array.isArray(sourceCells)||!sourceCells.length)denied('compiled-payload');
  const approvedMount=shop&&reviewedShopMountRule(blueprint,plot.sourceVersion);if(approvedMount){const old=approvedMount.old.map((n,i)=>n+plot.origin[i]);if(world.get(...old)!==0||world.manual14Layer?.get(old)||world.pack3Runtime?.get(old)||world.pack5Layer?.cell(old))denied('actual-source-inventory');}
  const scopeFault=wholeSourcePreviewScopeFault({scope,qualification,readQualification,readHealth,readFaults});if(scopeFault)denied('stale-scope:'+scopeFault);
- const rows=[],owners=new Map(),cells=new Set();for(const c of sourceCells){if(!Array.isArray(c.at)||c.at.length!==3||!c.at.every(Number.isSafeInteger))denied('source-coordinate');const at=c.at.map((n,i)=>n+plot.origin[i]),id=at.join();if(cells.has(id)||!((bankVoxels||shop||moduleBarracks)?physicalBankCell(world,c,at):institution?physicalInstitutionCell(world,c,at):physicalCell(world,c,at)))denied('actual-source-inventory');cells.add(id);rows.push(institution?{at,role:c.role}:{at});const region=physicalRegionAt(...at);if(!region||region.kind==='depth')denied('unsupported-source-section');owners.set(region.key,{cx:region.cx,cz:region.cz,section:region.kind==='upper'?region.section+1:0,occupied:true});}
+ const rows=[],owners=new Map(),cells=new Set();for(const c of sourceCells){if(!Array.isArray(c.at)||c.at.length!==3||!c.at.every(Number.isSafeInteger))denied('source-coordinate');const at=c.at.map((n,i)=>n+plot.origin[i]),id=at.join();if(c.movedFrom){const old=c.movedFrom.map((n,i)=>n+plot.origin[i]);if(world.get(...old)!==0||world.manual14Layer?.get(old)||world.pack3Runtime?.get(old)||world.pack5Layer?.cell(old))denied('actual-source-inventory');}if(cells.has(id)||!((bankVoxels||shop||moduleBarracks)?physicalBankCell(world,c,at):institution?physicalInstitutionCell(world,c,at):physicalCell(world,c,at)))denied('actual-source-inventory');cells.add(id);rows.push(institution?{at,role:c.role}:{at});const region=physicalRegionAt(...at);if(!region||region.kind==='depth')denied('unsupported-source-section');owners.set(region.key,{cx:region.cx,cz:region.cz,section:region.kind==='upper'?region.section+1:0,occupied:true});}
  const support=institution?institutionSupportOwners(world,plot,institution,rows):new Map();if(owners.size+support.size>limits.totalOwners||[...owners.values()].filter(c=>c.section>0).length>limits.upperOwners)denied('source-owner-budget');
  const revision=createMobSourceRevision(world),sourceRevision=revision();const grant=Object.freeze({});issued.set(grant,{revision,sourceRevision,world,scope,plot,pairSha256,manifestSha256,seat:[...seat],qualification,readQualification,readHealth,readFaults,owners,support,limits:{...limits},rows,allowed:null,revoked:false});return grant;
 }

@@ -1,0 +1,1143 @@
+{
+  "authority": false,
+  "candidateOnly": true,
+  "admitted": false,
+  "actualInstalled": false,
+  "productionQualified": false,
+  "typedAdapterOnly": true,
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "seed": 579301,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:579301:-35:-49",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      -26420,
+      7,
+      -37302
+    ],
+    "radius": 30,
+    "minY": 4,
+    "maxY": 9,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      1,
+      3,
+      272,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "bankPath": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/q1843-wintervale-potion-second-actual-579301-exact-native-bank.json",
+  "bankSha256": "5ec61a74d878b06b71e9fcdcef15a86be8edad785b94762678e3d7c1b7a57463",
+  "actualRolePath": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/q1843-wintervale-potion-second-actual-579301-exact-role.json",
+  "actualRoleReceiptSha256": "40f9b2e70f3052a91afffbc991e0c9b881f44bb7501ad3750f1dc3c9e95645fb",
+  "underlyingActualReport": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1843-wintervale-potion-second-actual-579301-front-geometry-camera-actual.json",
+  "underlyingActualSha256": "b688db01c7a426428d9299ebf08ec8a9aa7eed4a6cd6052145ab531b9374f4c6",
+  "results": [
+    {
+      "canonicalId": "r2:potion-shop:snow:large:02",
+      "sourceVersion": "4de46deaca5e35ca0d0fd98fe637f1c8d4e6ca10739f17c6553c59f58113ec24",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          -26417,
+          7,
+          -37390
+        ],
+        "turns": 0,
+        "stageSha256": "67ad14f73dcbd7634cf5bddfd492975a518114aa6b1644b8fd5d44495e359522",
+        "pavedStageSha256": "ed2d61560cc5a958f6df0c0eac78e7e74ddbdd36bb713de38f3c1b7fd186450d",
+        "mountedEntrances": [
+          {
+            "at": [
+              -26405,
+              9,
+              -37390
+            ],
+            "facing": "north",
+            "road": true
+          },
+          {
+            "at": [
+              -26404,
+              9,
+              -37390
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "seed": 579301,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:579301:-35:-49"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r2:potion-shop:snow:large:02",
+            "sourceVersion": "4de46deaca5e35ca0d0fd98fe637f1c8d4e6ca10739f17c6553c59f58113ec24",
+            "origin": [
+              -26417,
+              7,
+              -37390
+            ],
+            "turns": 0
+          },
+          "contractSha256": "1a42e75dd135416285a57cab5b41ff8ddecc7913779a6fd5d04a57ec9a22d06a",
+          "placementSha256": "67ad14f73dcbd7634cf5bddfd492975a518114aa6b1644b8fd5d44495e359522",
+          "mountedImageSha256": "b09e2f05d2eb8e55e17081f8eea2509aa00513d608afeadd0103a5169a6e51ce",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -26405,
+                9,
+                -37390
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -26405,
+              "feet": 6,
+              "z": -37395
+            },
+            "approachRoadEnd": {
+              "x": -26405,
+              "feet": 6,
+              "z": -37395
+            },
+            "course": [
+              {
+                "x": -26405,
+                "feet": 6,
+                "z": -37395
+              },
+              {
+                "x": -26404.9,
+                "feet": 6,
+                "z": -37395
+              },
+              {
+                "x": -26404.9,
+                "feet": 6,
+                "z": -37394
+              },
+              {
+                "x": -26404.9,
+                "feet": 6,
+                "z": -37393
+              },
+              {
+                "x": -26404.9,
+                "feet": 7,
+                "z": -37392
+              },
+              {
+                "x": -26404.9,
+                "feet": 8,
+                "z": -37391
+              },
+              {
+                "x": -26404.9,
+                "feet": 9,
+                "z": -37390
+              },
+              {
+                "x": -26405,
+                "feet": 9,
+                "z": -37389
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 148,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "ed2d61560cc5a958f6df0c0eac78e7e74ddbdd36bb713de38f3c1b7fd186450d"
+        },
+        "interiors": {
+          "nativeWorkday": {
+            "contract": {
+              "key": "wintervale",
+              "canonicalId": "r2:potion-shop:snow:large:02",
+              "category": "potion-shop",
+              "biome": "snow",
+              "size": "large",
+              "sourceVersion": "4de46deaca5e35ca0d0fd98fe637f1c8d4e6ca10739f17c6553c59f58113ec24",
+              "placementSha256": "1a42e75dd135416285a57cab5b41ff8ddecc7913779a6fd5d04a57ec9a22d06a",
+              "building": "Wintervale Moonherb Conservatory",
+              "extents": {
+                "x": 25,
+                "y": 16,
+                "z": 23
+              },
+              "counterVariant": "ledger-service",
+              "publicCell": [
+                18,
+                2,
+                3
+              ],
+              "route": [
+                [
+                  19,
+                  2,
+                  19
+                ],
+                [
+                  19,
+                  2,
+                  18
+                ],
+                [
+                  19,
+                  2,
+                  17
+                ],
+                [
+                  19,
+                  2,
+                  16
+                ],
+                [
+                  19,
+                  2,
+                  15
+                ],
+                [
+                  19,
+                  2,
+                  14
+                ],
+                [
+                  20,
+                  2,
+                  14
+                ],
+                [
+                  21,
+                  2,
+                  14
+                ],
+                [
+                  21,
+                  2,
+                  13
+                ],
+                [
+                  21,
+                  2,
+                  12
+                ],
+                [
+                  21,
+                  2,
+                  11
+                ],
+                [
+                  21,
+                  2,
+                  10
+                ],
+                [
+                  21,
+                  2,
+                  9
+                ],
+                [
+                  21,
+                  2,
+                  8
+                ],
+                [
+                  21,
+                  2,
+                  7
+                ],
+                [
+                  21,
+                  2,
+                  6
+                ],
+                [
+                  20,
+                  2,
+                  6
+                ],
+                [
+                  20,
+                  2,
+                  5
+                ],
+                [
+                  19,
+                  2,
+                  5
+                ],
+                [
+                  18,
+                  2,
+                  5
+                ]
+              ],
+              "paired": {
+                "entrances": [
+                  {
+                    "at": [
+                      12,
+                      2,
+                      0
+                    ],
+                    "facing": "north",
+                    "road": true
+                  },
+                  {
+                    "at": [
+                      13,
+                      2,
+                      0
+                    ],
+                    "facing": "north",
+                    "road": true
+                  }
+                ],
+                "corridors": [
+                  {
+                    "entry": [
+                      12,
+                      2,
+                      0
+                    ],
+                    "facing": "north",
+                    "clearSourceColumns": [],
+                    "boundaryExit": [
+                      12,
+                      -1
+                    ]
+                  },
+                  {
+                    "entry": [
+                      13,
+                      2,
+                      0
+                    ],
+                    "facing": "north",
+                    "clearSourceColumns": [],
+                    "boundaryExit": [
+                      13,
+                      -1
+                    ]
+                  }
+                ],
+                "publicCourses": [
+                  {
+                    "entry": [
+                      12,
+                      2,
+                      0
+                    ],
+                    "facing": "north",
+                    "route": [
+                      [
+                        12,
+                        2,
+                        0
+                      ],
+                      [
+                        12,
+                        2,
+                        1
+                      ],
+                      [
+                        12,
+                        2,
+                        2
+                      ],
+                      [
+                        13,
+                        2,
+                        2
+                      ],
+                      [
+                        14,
+                        2,
+                        2
+                      ],
+                      [
+                        15,
+                        2,
+                        2
+                      ],
+                      [
+                        16,
+                        2,
+                        2
+                      ],
+                      [
+                        17,
+                        2,
+                        2
+                      ],
+                      [
+                        18,
+                        2,
+                        2
+                      ],
+                      [
+                        18,
+                        2,
+                        3
+                      ]
+                    ]
+                  },
+                  {
+                    "entry": [
+                      13,
+                      2,
+                      0
+                    ],
+                    "facing": "north",
+                    "route": [
+                      [
+                        13,
+                        2,
+                        0
+                      ],
+                      [
+                        13,
+                        2,
+                        1
+                      ],
+                      [
+                        13,
+                        2,
+                        2
+                      ],
+                      [
+                        14,
+                        2,
+                        2
+                      ],
+                      [
+                        15,
+                        2,
+                        2
+                      ],
+                      [
+                        16,
+                        2,
+                        2
+                      ],
+                      [
+                        17,
+                        2,
+                        2
+                      ],
+                      [
+                        18,
+                        2,
+                        2
+                      ],
+                      [
+                        18,
+                        2,
+                        3
+                      ]
+                    ]
+                  }
+                ],
+                "doors": [
+                  {
+                    "at": [
+                      12,
+                      2,
+                      0
+                    ],
+                    "facing": "north",
+                    "external": true
+                  },
+                  {
+                    "at": [
+                      13,
+                      2,
+                      0
+                    ],
+                    "facing": "north",
+                    "external": true
+                  }
+                ]
+              },
+              "contractDimensions": [
+                25,
+                16,
+                23
+              ],
+              "originalPlacementSha256": "1a42e75dd135416285a57cab5b41ff8ddecc7913779a6fd5d04a57ec9a22d06a",
+              "counters": 1,
+              "stacks": 0,
+              "mixedStacks": 0,
+              "singleShelves": 1,
+              "plaster": 0,
+              "floor": 59,
+              "floorSymbol": "pack2:013",
+              "lanternAsset": "pack4:035",
+              "lanternMoves": [
+                [
+                  12,
+                  9,
+                  3
+                ]
+              ],
+              "lanternSupports": [],
+              "workstations": [
+                {
+                  "at": [
+                    19,
+                    2,
+                    20
+                  ],
+                  "asset": "pack4:057",
+                  "role": "winter-herbs"
+                }
+              ],
+              "arcaneFixtures": [
+                {
+                  "at": [
+                    3,
+                    2,
+                    8
+                  ],
+                  "asset": "pack5:089",
+                  "variant": "iron-tripod-cauldron",
+                  "orientation": 0,
+                  "authoredUse": "cold-cauldron"
+                },
+                {
+                  "at": [
+                    3,
+                    2,
+                    11
+                  ],
+                  "asset": "pack5:091",
+                  "variant": "cartographers-oak-desk",
+                  "orientation": 0,
+                  "authoredUse": "botanist-ledger"
+                }
+              ],
+              "settlement": "town",
+              "itemId": "artifice:material:frontier-meadow-dawn-dew",
+              "stockPolicyRevision": "adventure:ad6:wintervale-daily-v1",
+              "dailyTopUp": true,
+              "turns": 0,
+              "displayName": "Store Clerk",
+              "occupation": "shopkeeper",
+              "appearance": "aw:seed-trader",
+              "registryGeneration": "civ-wintervale-clerk-v1",
+              "publicShift": 0,
+              "fixtures": [
+                {
+                  "at": [
+                    3,
+                    2,
+                    8
+                  ],
+                  "asset": "pack5:089",
+                  "variant": "iron-tripod-cauldron",
+                  "orientation": 0,
+                  "authoredUse": "cold-cauldron"
+                },
+                {
+                  "at": [
+                    3,
+                    2,
+                    11
+                  ],
+                  "asset": "pack5:091",
+                  "variant": "cartographers-oak-desk",
+                  "orientation": 0,
+                  "authoredUse": "botanist-ledger"
+                },
+                {
+                  "at": [
+                    12,
+                    2,
+                    0
+                  ],
+                  "asset": "pack2:020",
+                  "numericId": 67,
+                  "orientation": 0,
+                  "pack2": true,
+                  "open": true
+                },
+                {
+                  "at": [
+                    12,
+                    3,
+                    0
+                  ],
+                  "asset": "pack2:020",
+                  "numericId": 67,
+                  "orientation": 0,
+                  "pack2": true,
+                  "open": true
+                },
+                {
+                  "at": [
+                    13,
+                    2,
+                    0
+                  ],
+                  "asset": "pack2:020",
+                  "numericId": 67,
+                  "orientation": 0,
+                  "pack2": true,
+                  "open": true
+                },
+                {
+                  "at": [
+                    13,
+                    3,
+                    0
+                  ],
+                  "asset": "pack2:020",
+                  "numericId": 67,
+                  "orientation": 0,
+                  "pack2": true,
+                  "open": true
+                },
+                {
+                  "at": [
+                    18,
+                    2,
+                    4
+                  ],
+                  "asset": "pack5:086",
+                  "variant": "ledger-service",
+                  "orientation": 2,
+                  "authoredUse": "service-counter"
+                },
+                {
+                  "at": [
+                    15,
+                    2,
+                    8
+                  ],
+                  "asset": "pack5:087",
+                  "variant": "curio-arcade",
+                  "orientation": 1,
+                  "authoredUse": "display-shelves"
+                },
+                {
+                  "at": [
+                    19,
+                    2,
+                    20
+                  ],
+                  "asset": "pack4:057",
+                  "numericId": 170,
+                  "orientation": 0
+                },
+                {
+                  "at": [
+                    12,
+                    2,
+                    3
+                  ],
+                  "asset": "pack4:035",
+                  "numericId": 165,
+                  "orientation": 0
+                }
+              ],
+              "intents": {
+                "travel": [
+                  "walk-to-sales-counter",
+                  "return-to-stockroom"
+                ],
+                "rest": [
+                  "staff-sales-counter",
+                  "restock-original-shelves"
+                ]
+              }
+            },
+            "route": [
+              [
+                -26397.5,
+                9,
+                -37370.5
+              ],
+              [
+                -26397.5,
+                9,
+                -37371.5
+              ],
+              [
+                -26397.5,
+                9,
+                -37372.5
+              ],
+              [
+                -26397.5,
+                9,
+                -37373.5
+              ],
+              [
+                -26397.5,
+                9,
+                -37374.5
+              ],
+              [
+                -26397.5,
+                9,
+                -37375.5
+              ],
+              [
+                -26396.5,
+                9,
+                -37375.5
+              ],
+              [
+                -26395.5,
+                9,
+                -37375.5
+              ],
+              [
+                -26395.5,
+                9,
+                -37376.5
+              ],
+              [
+                -26395.5,
+                9,
+                -37377.5
+              ],
+              [
+                -26395.5,
+                9,
+                -37378.5
+              ],
+              [
+                -26395.5,
+                9,
+                -37379.5
+              ],
+              [
+                -26395.5,
+                9,
+                -37380.5
+              ],
+              [
+                -26395.5,
+                9,
+                -37381.5
+              ],
+              [
+                -26395.5,
+                9,
+                -37382.5
+              ],
+              [
+                -26395.5,
+                9,
+                -37383.5
+              ],
+              [
+                -26396.5,
+                9,
+                -37383.5
+              ],
+              [
+                -26396.5,
+                9,
+                -37384.5
+              ],
+              [
+                -26397.5,
+                9,
+                -37384.5
+              ],
+              [
+                -26398.5,
+                9,
+                -37384.5
+              ]
+            ],
+            "publicCell": [
+              -26399,
+              9,
+              -37387
+            ]
+          },
+          "pairedPublicCourses": [
+            {
+              "course": [
+                {
+                  "x": -26404.925,
+                  "feet": 9,
+                  "z": -37390
+                },
+                {
+                  "x": -26404.925,
+                  "feet": 9,
+                  "z": -37389
+                },
+                {
+                  "x": -26404.925,
+                  "feet": 9,
+                  "z": -37388
+                },
+                {
+                  "x": -26404,
+                  "feet": 9,
+                  "z": -37388
+                },
+                {
+                  "x": -26403,
+                  "feet": 9,
+                  "z": -37388
+                },
+                {
+                  "x": -26402,
+                  "feet": 9,
+                  "z": -37388
+                },
+                {
+                  "x": -26401,
+                  "feet": 9,
+                  "z": -37388
+                },
+                {
+                  "x": -26400,
+                  "feet": 9,
+                  "z": -37388
+                },
+                {
+                  "x": -26399,
+                  "feet": 9,
+                  "z": -37388
+                },
+                {
+                  "x": -26399,
+                  "feet": 9,
+                  "z": -37387
+                }
+              ],
+              "forward": {
+                "ok": true,
+                "frames": 132,
+                "reached": 10,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 132,
+                "reached": 10,
+                "reason": null
+              }
+            },
+            {
+              "course": [
+                {
+                  "x": -26403.925,
+                  "feet": 9,
+                  "z": -37390
+                },
+                {
+                  "x": -26403.925,
+                  "feet": 9,
+                  "z": -37389
+                },
+                {
+                  "x": -26403.925,
+                  "feet": 9,
+                  "z": -37388
+                },
+                {
+                  "x": -26403,
+                  "feet": 9,
+                  "z": -37388
+                },
+                {
+                  "x": -26402,
+                  "feet": 9,
+                  "z": -37388
+                },
+                {
+                  "x": -26401,
+                  "feet": 9,
+                  "z": -37388
+                },
+                {
+                  "x": -26400,
+                  "feet": 9,
+                  "z": -37388
+                },
+                {
+                  "x": -26399,
+                  "feet": 9,
+                  "z": -37388
+                },
+                {
+                  "x": -26399,
+                  "feet": 9,
+                  "z": -37387
+                }
+              ],
+              "forward": {
+                "ok": true,
+                "frames": 118,
+                "reached": 9,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 118,
+                "reached": 9,
+                "reason": null
+              }
+            }
+          ],
+          "mountedEntranceCourses": [
+            {
+              "entrance": {
+                "index": 0,
+                "at": [
+                  -26405,
+                  9,
+                  -37390
+                ],
+                "facing": "north"
+              },
+              "offset": 0.1,
+              "roadStart": {
+                "x": -26405,
+                "feet": 6,
+                "z": -37395
+              },
+              "approachRoadEnd": {
+                "x": -26405,
+                "feet": 6,
+                "z": -37395
+              },
+              "course": [
+                {
+                  "x": -26405,
+                  "feet": 6,
+                  "z": -37395
+                },
+                {
+                  "x": -26404.9,
+                  "feet": 6,
+                  "z": -37395
+                },
+                {
+                  "x": -26404.9,
+                  "feet": 6,
+                  "z": -37394
+                },
+                {
+                  "x": -26404.9,
+                  "feet": 6,
+                  "z": -37393
+                },
+                {
+                  "x": -26404.9,
+                  "feet": 7,
+                  "z": -37392
+                },
+                {
+                  "x": -26404.9,
+                  "feet": 8,
+                  "z": -37391
+                },
+                {
+                  "x": -26404.9,
+                  "feet": 9,
+                  "z": -37390
+                },
+                {
+                  "x": -26405,
+                  "feet": 9,
+                  "z": -37389
+                }
+              ],
+              "forward": {
+                "ok": true,
+                "frames": 88,
+                "reached": 8,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 148,
+                "reached": 8,
+                "reason": null
+              }
+            },
+            {
+              "entrance": {
+                "index": 1,
+                "at": [
+                  -26404,
+                  9,
+                  -37390
+                ],
+                "facing": "north"
+              },
+              "offset": 0.1,
+              "roadStart": {
+                "x": -26405,
+                "feet": 6,
+                "z": -37395
+              },
+              "approachRoadEnd": {
+                "x": -26404,
+                "feet": 6,
+                "z": -37395
+              },
+              "course": [
+                {
+                  "x": -26405,
+                  "feet": 6,
+                  "z": -37395
+                },
+                {
+                  "x": -26404,
+                  "feet": 6,
+                  "z": -37395
+                },
+                {
+                  "x": -26403.9,
+                  "feet": 6,
+                  "z": -37395
+                },
+                {
+                  "x": -26403.9,
+                  "feet": 6,
+                  "z": -37394
+                },
+                {
+                  "x": -26403.9,
+                  "feet": 6,
+                  "z": -37393
+                },
+                {
+                  "x": -26403.9,
+                  "feet": 7,
+                  "z": -37392
+                },
+                {
+                  "x": -26403.9,
+                  "feet": 8,
+                  "z": -37391
+                },
+                {
+                  "x": -26403.9,
+                  "feet": 9,
+                  "z": -37390
+                },
+                {
+                  "x": -26404,
+                  "feet": 9,
+                  "z": -37389
+                }
+              ],
+              "forward": {
+                "ok": true,
+                "frames": 104,
+                "reached": 9,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 165,
+                "reached": 9,
+                "reason": null
+              }
+            }
+          ],
+          "publicCourse": {
+            "course": [
+              {
+                "x": -26404.925,
+                "feet": 9,
+                "z": -37390
+              },
+              {
+                "x": -26404.925,
+                "feet": 9,
+                "z": -37389
+              },
+              {
+                "x": -26404.925,
+                "feet": 9,
+                "z": -37388
+              },
+              {
+                "x": -26404,
+                "feet": 9,
+                "z": -37388
+              },
+              {
+                "x": -26403,
+                "feet": 9,
+                "z": -37388
+              },
+              {
+                "x": -26402,
+                "feet": 9,
+                "z": -37388
+              },
+              {
+                "x": -26401,
+                "feet": 9,
+                "z": -37388
+              },
+              {
+                "x": -26400,
+                "feet": 9,
+                "z": -37388
+              },
+              {
+                "x": -26399,
+                "feet": 9,
+                "z": -37388
+              },
+              {
+                "x": -26399,
+                "feet": 9,
+                "z": -37387
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 132,
+              "reached": 10,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 132,
+              "reached": 10,
+              "reason": null
+            }
+          }
+        }
+      }
+    }
+  ]
+}
