@@ -271,7 +271,29 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
    step.variant='lower'
   }
  }
- if(p.profile.underlaps&&!(p.canonicalId==="r1:lighthouse:enchanted-forest:small:003"&&p.sourceVersion==="0023b9d44c00f91d62c975f406d50ae1394a1c3a5c3d871fbf815dfb76168379")){
+ const exactHarborRoof4=p.canonicalId==="r1:harbor-office:snow:medium:004"&&p.sourceVersion==="16690f29bdc5b313ed4ef1e11b26389c412c93f84dcd024fe1a7c3d53c2a9dfb";
+ if(exactHarborRoof4){
+    if(!lazy.has(p)||p.previous!=="072bb2f44f77f0bd042fe93ac846fd7b8353d927fd76f6599d0b86731cf4942c"||p.placementContractSha256!=="3c21fa712330b578ab4d64d4e340f2956e78c39cc9ed5df409e2e96d3a763c09"||p.profileSha256!=="dd2dba64a65b8d6d3283a577e21b99894621a54d1619cd6853f0089a698926f3"||p.sitesSha256!=="d8b416a038e91e3d951a9f25a58597fe3c285515db751752f3b87629e75ab4bf"||!same(p.profile.underlaps,[2748,2820,2988,3066,3286,3467,3631,3709,3730,3782])||!same(p.profile.rigid,{"name":"harbor-office-snow-independent-roof-lobe","drop":1,"count":245})||!same(p.profile.seats,[{"pane":4051,"wood":1447,"from":[14,2,35],"wall":[12,2,40],"seat":[32,8,30]},{"pane":4052,"wood":1531,"from":[17,2,35],"wall":[15,2,40],"seat":[32,8,31]}])||!same(p.profile.turns,[{"j":4049,"orientation":"west"},{"j":4050,"orientation":"east"}])||old.placements.length!==4067)throw Error('Wrong exact Snow harbor roof source');
+    const laps=p.profile.underlaps,cut=4057;
+    old.placements=plain(old.placements.slice(0,cut));
+    const hosts=new Map(old.placements.map(r=>[key(r.at),r]));let cross=0;
+    for(const [n,j]of laps.entries()){
+      const t=old.placements[j],r=b.placements[cut+n],[x,y,z]=t.at,at=[x,y-1,z];
+      if(t?.role!=='roof'||t.asset!=='pack3:025'||!same(r,{...t,at})||hosts.has(key(at)))throw Error('Wrong exact Snow harbor roof course');
+      const sameRoof=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>{const v=hosts.get(key([x+dx,y-1,z+dz]));return v?.role==='roof'&&v.asset===t.asset&&v.roofProfile===t.roofProfile});
+      if(!sameRoof){
+        const side=hosts.get(key([x,y-1,z-1])),site=p.sites.find(s=>same(s.at,at));
+        if(![[34,9,32],[38,9,32]].some(a=>same(a,at))||t.roofProfile!=='harbor-office-snow-independent-roof-lobe'||side?.role!=='roof'||side.asset!=='pack3:025'||side.roofProfile!=='harbor-office-snow-independent-roof-return'||t.orientation!=='north'||side.orientation!=='north'||r.orientation!=='north'||!same(site?.stock,{at,asset:'pack3:025',role:'roof',orientation:'north'})||!same(site?.parts,[[.39,.21875,.58,.61,1,.78]])||!same(site?.material,['stone']))throw Error('Wrong exact Snow harbor cross-profile bearing');
+        cross++;
+      }
+    }
+    if(cross!==2)throw Error('Wrong exact Snow harbor cross-profile count');
+    const rows=new Map(old.placements.map(v=>[key(v.at),v]));
+    for(const {j,orientation}of p.profile.turns){const v=old.placements[j];if(v?.role!=='window'||v.asset!=='pack4:030'||v.orientation!==orientation)throw Error('Wrong exact side sash');v.orientation='north';}
+    for(const {pane,wood,from,wall,seat}of p.profile.seats){const w=old.placements[pane],t=old.placements[wood],[x,y,z]=seat,[u,h,v]=wall;if(w?.role!=='window'||w.asset!=='pack4:030'||w.orientation!=='north'||t?.role!=='wall'||t.asset!=='live:wood'||!same(w.at,wall)||!same(t.at,seat)||rows.has(key(from)))throw Error('Wrong exact sash or timber');if(rows.get(key([x,y+1,z]))?.role!=='roof'||rows.get(key([x,y-1,z]))?.role!=='wall')throw Error('Missing exact eave');for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]])if(rows.get(key([u+dx,h+dy,v]))?.asset!=='live:wood')throw Error('Missing exact wall jamb');w.at=from;t.at=wall;}
+    let changed=0;for(const t of old.placements)if(t.roofProfile===p.profile.rigid.name){if(t.role!=='roof'||t.asset!=='pack3:025')throw Error('Wrong exact lobe');t.at[1]++;changed++;}if(changed!==245)throw Error('Wrong exact lobe count');
+ }
+ if(p.profile.underlaps&&!exactHarborRoof4&&!(p.canonicalId==="r1:lighthouse:enchanted-forest:small:003"&&p.sourceVersion==="0023b9d44c00f91d62c975f406d50ae1394a1c3a5c3d871fbf815dfb76168379")){
   const laps=p.profile.underlaps,cut=old.placements.length-laps.length;
   if(!lazy.has(p)||![["r1:lighthouse:enchanted-forest:small:001","66dc3ccacbed3b1d904d337c1e11f80690b4bdfaaa3bf50b489e63299d385242"],["r1:lighthouse:temperate:large:001","a3a6eb80b13afe77bb1b6cc3b03cf9d8cc9766c18254ff640790818b117a1369"],["r1:lighthouse:mountain:large:002","eb1ec5c14346c63612681a72e67778658d4abfa9cfeeb97d038f63ebb3d9c9ea"],["r1:harbor-office:temperate:small:002","6a42706f1b179da9a646d7d5e60f5929bfb73c21276fe1272e3b6fd323124bc7"]].some(([id,v])=>id===p.canonicalId&&v===p.sourceVersion)||!laps.length||cut<1||new Set(laps).size!==laps.length||p.profile.sashSeat!==undefined)throw Error('Invalid exact roof course');
   old.placements=old.placements.slice(0,cut);
