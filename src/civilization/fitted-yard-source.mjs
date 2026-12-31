@@ -1,3 +1,4 @@
+import {goldenleafPin} from './goldenleaf-pin.mjs';
 import {scoutMountainSnowBookshopProfiles} from './scout-mountainsnow-bookshop-q1832-pins.mjs';
 import {exactAcademyProfile} from './scout1-academy-private-pins.mjs';
 import {hall} from './scout2-hall.mjs';
@@ -11,6 +12,7 @@ const supportedPose=(p,s)=>fit.plan(s)&&(p.sourceVersion!==hall.sourceVersion||e
 const key=a=>a?.join(','),at=(s,a)=>a.map((v,i)=>v+s.origin[i]),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export async function academyStockRows(b,v){const p=fit.candidate({canonicalId:b.id,sourceVersion:v});if(!exactAcademyProfile(p)||b.type!=='arcane-academy'||!Array.isArray(b.cells))throw Error('Wrong exact private academy source');await fit.ensureSource(p);if(!eq(b.localBearings,p.profile))throw Error('Wrong exact private academy profile');const{originalInstitutionPlacement}=await import('./original-institution.mjs');return originalInstitutionPlacement(b,v).overlay.staticPlacements.map(({at,asset,role,orientation})=>({at,asset,role,orientation}));}
 export async function ordered(b,v){
+ if(b.id===goldenleafPin.canonicalId&&v===goldenleafPin.sourceVersion){const p=fit.candidate({canonicalId:b.id,sourceVersion:v});if(!p||!eq(b.localBearings,p.profile)||!eq(b.nativeMaterialOverrides,p.profile.buried))throw Error('Wrong exact Goldenleaf stock source');const n=new Map(b.nativeMaterialOverrides.map(x=>[key(x.at),x.asset]));return b.voxels.map(x=>{const at=[x.x,x.y,x.z];return{at,asset:n.get(key(at))??x.material,role:x.kind,orientation:x.orientation??0,variant:x.physicalVariant}});}
  if(scoutMountainSnowBookshopProfiles.some(f=>f.sourceVersion===v&&f.canonicalId===b.id)){
    const {readOriginalButcherFixtures}=await import('./original-trade-shop-fixtures.mjs');
    const native=new Map((b.nativeMaterialOverrides??[]).map(x=>[x.at.join(),x.asset]));

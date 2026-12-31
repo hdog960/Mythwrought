@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-scout1-retained-four-bookshops-source-q1838';
-const ASSET_RELEASE='20261231-alpha-scout1-retained-four-bookshops-source-q1838';
+const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-scout1-goldenleaf-source-q1839';
+const ASSET_RELEASE='20261231-alpha-scout1-goldenleaf-source-q1839';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b.json.gz",
@@ -212,6 +212,8 @@ const SOURCE_ASSETS=[
   "./src/civilization/ordinary-village-butcher.mjs",
   "./src/civilization/stonemason-identities.mjs",
   "./src/civilization/inset-mason-pilot.mjs",
+  "./src/civilization/goldenleaf-detail.mjs",
+  "./src/civilization/goldenleaf-pin.mjs",
   "./src/civilization/scout-mountainsnow-bookshop-q1832-pins.mjs",
   "./src/civilization/desert-bakery-source-details/r2-bakery-desert-large-03-a9f5d0441ba8.mjs",
   "./src/civilization/desert-bakery-source-details/r2-bakery-desert-medium-01-d56e1a91aafc.mjs",
