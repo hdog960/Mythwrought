@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-brookdock-cloudhook-passive-role-1708';
-const ASSET_RELEASE='20261231-alpha-brookdock-cloudhook-passive-role-1708';
+const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-scout3-lazy-source-preview';
+const ASSET_RELEASE='20261231-alpha-scout3-lazy-source-preview';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b.json.gz",
@@ -212,6 +212,31 @@ const SOURCE_ASSETS=[
   "./src/civilization/ordinary-village-butcher.mjs",
   "./src/civilization/stonemason-identities.mjs",
   "./src/civilization/inset-mason-pilot.mjs",
+  "./src/civilization/scout3-private-sources.mjs",
+  "./src/civilization/scout3-source-details/111-08ccb58791ed.mjs",
+  "./src/civilization/scout3-source-details/118-f5ab8b7d9a44.mjs",
+  "./src/civilization/scout3-source-details/121-6a6bb139a0f9.mjs",
+  "./src/civilization/scout3-source-details/130-778393cda525.mjs",
+  "./src/civilization/scout3-source-details/139-48292a3ea355.mjs",
+  "./src/civilization/scout3-source-details/14-4a8d4a73266e.mjs",
+  "./src/civilization/scout3-source-details/141-a48997e3821d.mjs",
+  "./src/civilization/scout3-source-details/143-8a0de03f87f7.mjs",
+  "./src/civilization/scout3-source-details/145-c5319aebb5a3.mjs",
+  "./src/civilization/scout3-source-details/147-2c908a8d0a7d.mjs",
+  "./src/civilization/scout3-source-details/15-976abe3b4005.mjs",
+  "./src/civilization/scout3-source-details/19-a0c7c2fcaf7a.mjs",
+  "./src/civilization/scout3-source-details/20-9c7a83c2486e.mjs",
+  "./src/civilization/scout3-source-details/21-9f1d11e64220.mjs",
+  "./src/civilization/scout3-source-details/23-6063bdb98aa2.mjs",
+  "./src/civilization/scout3-source-details/25-1dbfa0273006.mjs",
+  "./src/civilization/scout3-source-details/29-93acc57ac7ce.mjs",
+  "./src/civilization/scout3-source-details/30-9388681002f3.mjs",
+  "./src/civilization/scout3-source-details/31-4dc868c41b37.mjs",
+  "./src/civilization/scout3-source-details/33-6acdff961395.mjs",
+  "./src/civilization/scout3-source-details/37-e73f7446881d.mjs",
+  "./src/civilization/scout3-source-details/44-8c7559e96644.mjs",
+  "./src/civilization/scout3-source-details/55-7e8bd4088af4.mjs",
+  "./src/civilization/scout3-source-details/62-d2f3554c51e3.mjs",
   "./src/civilization/scout2-q1691-stock-only-pins.mjs",
   "./src/civilization/scout3-q1687-pins.mjs",
   "./src/civilization/scout3-market-rows.mjs",

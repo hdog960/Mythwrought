@@ -1,0 +1,124 @@
+{
+  "schema": "mythwrought.scout3-lazy-source-only-verified.v1",
+  "authority": false,
+  "source": "08ccb58791edc684cea7548d38c60947b1fb5aa24e13738200adf9214d11a9c4",
+  "previous": "16f2d89d85aa48f41d4f233c306717e4a3102e1a0e49243151221f23f7a3bb03",
+  "predecessorPayloadSha256": "158a63b0a38aed95c3abfdc05c4568fa3ac9b7a40ab7fa98a3ba7d09e3c51a8e",
+  "compiledPredecessor": {
+    "full": "158a63b0a38aed95c3abfdc05c4568fa3ac9b7a40ab7fa98a3ba7d09e3c51a8e",
+    "cells": "24315483aede90823c861c0cb5df1d7b9316d28a4d6acdbdc0b9840641ac3b91",
+    "blob": "1d465941377302f25f9d8149db0f6da0360bc6eb"
+  },
+  "contract": "17901e281ece750581de5482a6be22e98727195c826d00f725893acabe1ac7bf",
+  "classification": "village",
+  "biome": "desert",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "e5b6983ade0796a37e5e88594569789a58049c6b27b8abaa4304cb0fd9a05f18",
+  "actualWarm": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_market-square_desert_medium_03/actual-business-stock-warm.json",
+  "actualWarmSha256": "f115209e6512c417226cba1d5bdb6c95993fcc580e7b66b0586d5c2c4244d790",
+  "actualCold": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_market-square_desert_medium_03/actual-business-stock-cold.json",
+  "actualColdSha256": "59f4b38c46cc4f67d6d31c4b75f3a64c461c5bfe6fb9492b08ba47e1cf6c9802",
+  "actualRollback": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_market-square_desert_medium_03/actual-business-stock-rollback.json",
+  "actualRollbackSha256": "7358170a175b9c17e304b3b7863baac511e1e5591c0f322c4822470fe2e154a3",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_market-square_desert_medium_03/actual-stock-geometry-graph.json",
+  "geometrySha256": "467d0a0ace14e68d3f8aca1fc1bf37a2be994df304ead27adecc55f67b39bd55",
+  "guard": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_market-square_desert_medium_03/actual-stock-budget-rebuild-rollback.json",
+  "guardSha256": "5235ab92e7ea4df8c024f8a730651320edddb1860b6337e9f6e15b3943bf6112",
+  "producer": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_market-square_desert_medium_03/exact-builder-producer.json",
+  "producerSha256": "be140c0f03e3c96f4dd5675862d0dbb6b6978ddef63ea266be8bffe01c561bff",
+  "independentReadback": {
+    "index": 111,
+    "id": "r2:market-square:desert:medium:03",
+    "source": "08ccb58791edc684cea7548d38c60947b1fb5aa24e13738200adf9214d11a9c4",
+    "contract": "17901e281ece750581de5482a6be22e98727195c826d00f725893acabe1ac7bf",
+    "classification": "village",
+    "manual": 1497,
+    "profileSha": "5afdef1d9f8497f107f33aba206fc460e5b43e2bbc9693092b38467a3ffc741c",
+    "actualParts": 5094,
+    "windows": 14,
+    "physicalFourSideContacts": 28,
+    "possibleWindowSides": 56,
+    "partChannelGroundedContacts": 10188,
+    "fullSourcePositiveAreaGraph": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 8,
+    "roleBindingRefused": true,
+    "elapsedMs": 562.5133999999998,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "lazySourceVerification": {
+    "index": 111,
+    "id": "r2:market-square:desert:medium:03",
+    "source": "08ccb58791edc684cea7548d38c60947b1fb5aa24e13738200adf9214d11a9c4",
+    "manualRows": 1497,
+    "wholeSourceAndContractVerified": true,
+    "roleBindingRefused": true,
+    "alphaSourceActive": true,
+    "priorRoleCredit": false,
+    "negativeControls": 11
+  },
+  "exactLazyDetail": {
+    "path": "src/civilization/scout3-source-details/111-08ccb58791ed.mjs",
+    "sha256": "d3799334aac16592b25784f97d72fd855c74a540fbc383c5cdd99034650ef840",
+    "pinSha256": "0f96b100edd758985c4b03e9c7a08ad0ed7538476ed2a7314bc1455c759c2a96"
+  },
+  "rawWarmColdAndRollback": {
+    "saved": "2d66cf229db25cd20084cf612dfbd11c4478d9c4bf6e4b38fce9bf6dcdc4a7de",
+    "baseline": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "savedStorageBytesSha256": "2d66cf229db25cd20084cf612dfbd11c4478d9c4bf6e4b38fce9bf6dcdc4a7de",
+    "baselineStorageBytesSha256": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453"
+  },
+  "controlledOrigin": [
+    208,
+    13,
+    208
+  ],
+  "sectionBytes": [
+    {
+      "key": "sky:13,14,0",
+      "bytes": 165672
+    },
+    {
+      "key": "sky:13,15,0",
+      "bytes": 101952
+    },
+    {
+      "key": "sky:14,13,0",
+      "bytes": 63720
+    },
+    {
+      "key": "sky:14,14,0",
+      "bytes": 203904
+    },
+    {
+      "key": "sky:14,15,0",
+      "bytes": 114696
+    },
+    {
+      "key": "sky:15,13,0",
+      "bytes": 25488
+    },
+    {
+      "key": "sky:15,14,0",
+      "bytes": 242136
+    },
+    {
+      "key": "sky:15,15,0",
+      "bytes": 76464
+    },
+    {
+      "key": "sky:16,14,0",
+      "bytes": 140184
+    }
+  ],
+  "totalUpperBytes": 1134216,
+  "existingCapUnchanged": true,
+  "priorProofHead": "4f15f120104d10932b24f87ee7156015bf30c4bb",
+  "currentRebindHead": "9196205ab568986ef198a1b569e21d7d16df5049"
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "mythwrought.scout3-lazy-source-only-verified.v1",
+  "authority": false,
+  "source": "d2f3554c51e3eeba0a76c7c7976d4ec0fb212cf9bd746b0174429db3f2f54669",
+  "previous": "ff5bafa9c84f0b1f6d61430d88046be1aa8f98832c5bda32c6c637668379b4e0",
+  "predecessorPayloadSha256": "ff5bafa9c84f0b1f6d61430d88046be1aa8f98832c5bda32c6c637668379b4e0",
+  "contract": "63701befd7755c213a3eb4d17cf2144733de6dee6ed601211f0e930e05fe1153",
+  "classification": "town",
+  "biome": "desert",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "3d4d5cfa66d57ec9b3e86dfa656de2efbf8d7bc8931611d79d21e2ec580276f6",
+  "actualWarm": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r3_lumberyard_desert_large_1/actual-business-stock-warm.json",
+  "actualWarmSha256": "d2db238ff55c7dc9be2820af97566bd5a66ec74165967083127309ad892f422c",
+  "actualCold": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r3_lumberyard_desert_large_1/actual-business-stock-cold.json",
+  "actualColdSha256": "93d99955bcc0faab4f92fb3e29af99da7c7927ee99282a5606911912aac7d00f",
+  "actualRollback": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r3_lumberyard_desert_large_1/actual-business-stock-rollback.json",
+  "actualRollbackSha256": "c8ca0b9a2f7156958b7797a55bfc31cc2298cdc91b35bfeb60bd50b9265d7f12",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r3_lumberyard_desert_large_1/actual-stock-geometry-graph.json",
+  "geometrySha256": "ce4ff6779b16f653a2c48aba5324de8599be48da3fb92e4c0716bdf0307a2ab4",
+  "guard": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r3_lumberyard_desert_large_1/actual-stock-budget-rebuild-rollback.json",
+  "guardSha256": "d344a1005cf0ed040b81916a8e2b89362f34c41f1339691ed3d34ea67c39ed6d",
+  "producer": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r3_lumberyard_desert_large_1/exact-builder-producer.json",
+  "producerSha256": "1a158fbfe330860a3aa46081ef4e66af3ea42bf17d154c9537832aee5079e1c8",
+  "independentReadback": {
+    "index": 62,
+    "id": "r3:lumberyard:desert:large:1",
+    "source": "d2f3554c51e3eeba0a76c7c7976d4ec0fb212cf9bd746b0174429db3f2f54669",
+    "contract": "63701befd7755c213a3eb4d17cf2144733de6dee6ed601211f0e930e05fe1153",
+    "classification": "town",
+    "manual": 3273,
+    "profileSha": "8064997584cd29b11cdd50efe32806ed85d4a5809a1582bcd5b8f71f35c2782c",
+    "actualParts": 248,
+    "windows": 0,
+    "physicalFourSideContacts": 0,
+    "possibleWindowSides": 0,
+    "partChannelGroundedContacts": 496,
+    "fullSourcePositiveAreaGraph": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 8,
+    "roleBindingRefused": true,
+    "elapsedMs": 429.15639999999985,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "lazySourceVerification": {
+    "index": 62,
+    "id": "r3:lumberyard:desert:large:1",
+    "source": "d2f3554c51e3eeba0a76c7c7976d4ec0fb212cf9bd746b0174429db3f2f54669",
+    "manualRows": 3273,
+    "wholeSourceAndContractVerified": true,
+    "roleBindingRefused": true,
+    "alphaSourceActive": true,
+    "priorRoleCredit": false,
+    "negativeControls": 11
+  },
+  "exactLazyDetail": {
+    "path": "src/civilization/scout3-source-details/62-d2f3554c51e3.mjs",
+    "sha256": "9031bbd5515a67b2a877437d37e5ce1a46e8af2868f89ec93796f104ffbbc737",
+    "pinSha256": "d9b25a3dc49b040d4e5a4e57e502650350d8da80531185ec3d9189194e24499a"
+  },
+  "rawWarmColdAndRollback": {
+    "saved": "93f73aaf536ec54d57e40d271fd99d8b93b76546c2f82bcd36b37ea5b8fb95d5",
+    "baseline": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "savedStorageBytesSha256": "93f73aaf536ec54d57e40d271fd99d8b93b76546c2f82bcd36b37ea5b8fb95d5",
+    "baselineStorageBytesSha256": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453"
+  },
+  "controlledOrigin": [
+    208,
+    13,
+    213
+  ],
+  "sectionBytes": [
+    {
+      "key": "sky:13,13,0",
+      "bytes": 173664
+    },
+    {
+      "key": "sky:13,14,0",
+      "bytes": 171072
+    },
+    {
+      "key": "sky:14,13,0",
+      "bytes": 146448
+    },
+    {
+      "key": "sky:14,14,0",
+      "bytes": 186192
+    },
+    {
+      "key": "sky:15,13,0",
+      "bytes": 469704
+    },
+    {
+      "key": "sky:15,14,0",
+      "bytes": 715176
+    }
+  ],
+  "totalUpperBytes": 1862256,
+  "existingCapUnchanged": true,
+  "priorProofHead": "4f15f120104d10932b24f87ee7156015bf30c4bb",
+  "currentRebindHead": "9196205ab568986ef198a1b569e21d7d16df5049"
+}

@@ -1,3 +1,4 @@
+import {fittedBearingRuntime as fit} from './civilization/fitted-bearing-runtime.mjs';
 import {sourceLocalReserved} from './civilization/combined-source-local-fixtures.mjs';
 import {markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
 // Creator-authorized Block Pack 2 opt-in editable overlay.
@@ -98,7 +99,7 @@ export class Pack2LiveWorld{
     return this.pack2Cells.get(coord(x,y,z))??this._naturalSpillway?.state(x,y,z)??this.base.environmentWaterState?.(x,y,z)??null;
   }
   set(x,y,z,id,rotation=0){
-    if(sourceLocalReserved(this,x,y,z))return false;
+    if(fit.hingeAt(this,x,y,z)||sourceLocalReserved(this,x,y,z))return false;
     if(!within(x,y,z)||!Number.isInteger(id)||
        !Number.isInteger(rotation)||rotation<0||rotation>3)return false;
     const key=coord(x,y,z),previous=this.pack2Cells.get(key);
@@ -150,7 +151,7 @@ export class Pack2LiveWorld{
     const key=coord(x,y,z),prior=this.pack2Cells.get(key);
     if(!prior)return false;
     const normalized=pack2NormalizeState(prior.id,state);
-    if(normalized.falling)return false;
+    if(normalized.falling||!fit.hingeChange(this,prior,normalized))return false;
     markMobSourceMutation(this);
     this.pack2Cells.set(key,normalized);
     this._updateWaterBucket(key,prior,normalized);

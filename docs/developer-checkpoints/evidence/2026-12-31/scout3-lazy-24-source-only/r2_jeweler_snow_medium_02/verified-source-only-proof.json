@@ -1,0 +1,115 @@
+{
+  "schema": "mythwrought.scout3-lazy-source-only-verified.v1",
+  "authority": false,
+  "source": "9388681002f312fa1d3c25913b0d54f7b5e8a6835f7713d71943c21be3a4fea6",
+  "previous": "28752b08437b03c35c7f0f7ce29ebd9dbef96f2acb3a5da497d5646838694de8",
+  "predecessorPayloadSha256": "28752b08437b03c35c7f0f7ce29ebd9dbef96f2acb3a5da497d5646838694de8",
+  "contract": "88fe1b80955a2592468ace55e846c71dec7b11e471d0da86d28952f621723dd8",
+  "classification": "village",
+  "biome": "snow",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "73c6e48ab910d5c5d09ebc5a5a6df7d5e02fe8e6959a65ea0ddad223752919ac",
+  "actualWarm": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_jeweler_snow_medium_02/actual-business-stock-warm.json",
+  "actualWarmSha256": "9a387c6622372db9ae11b18b6edfc55f27609d183890811c3d3caf7875a256ca",
+  "actualCold": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_jeweler_snow_medium_02/actual-business-stock-cold.json",
+  "actualColdSha256": "c18cdef0f38414544ce068acb807951c99b600842460e76530544aee33999d6e",
+  "actualRollback": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_jeweler_snow_medium_02/actual-business-stock-rollback.json",
+  "actualRollbackSha256": "e99efb23a7c40fffbd0d4b18f0a7a907e59734924d1d866ca622ea93c2b5415b",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_jeweler_snow_medium_02/actual-stock-geometry-graph.json",
+  "geometrySha256": "b8b04e651c3e5c11d5afa933c6a6a96518a15595e3ea79f7236fe9fd56508b01",
+  "guard": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_jeweler_snow_medium_02/actual-stock-budget-rebuild-rollback.json",
+  "guardSha256": "3e42b9e09a9c024379e2a9579bd9966e20c08b2b98d50d88f2b30a1e31df2ee5",
+  "producer": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_jeweler_snow_medium_02/exact-builder-producer.json",
+  "producerSha256": "3c03da408073d480f36f616d131c93a2f70175c8385d9f8611e331ba1ba4d591",
+  "independentReadback": {
+    "index": 30,
+    "id": "r2:jeweler:snow:medium:02",
+    "source": "9388681002f312fa1d3c25913b0d54f7b5e8a6835f7713d71943c21be3a4fea6",
+    "contract": "88fe1b80955a2592468ace55e846c71dec7b11e471d0da86d28952f621723dd8",
+    "classification": "village",
+    "manual": 1484,
+    "profileSha": "544b7484a53d34d14c890619b96d7afd9669e2221440daf3db052a0282141d20",
+    "actualParts": 5112,
+    "windows": 22,
+    "physicalFourSideContacts": 41,
+    "possibleWindowSides": 88,
+    "partChannelGroundedContacts": 10224,
+    "fullSourcePositiveAreaGraph": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 8,
+    "roleBindingRefused": true,
+    "elapsedMs": 564.071100000001,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "lazySourceVerification": {
+    "index": 30,
+    "id": "r2:jeweler:snow:medium:02",
+    "source": "9388681002f312fa1d3c25913b0d54f7b5e8a6835f7713d71943c21be3a4fea6",
+    "manualRows": 1484,
+    "wholeSourceAndContractVerified": true,
+    "roleBindingRefused": true,
+    "alphaSourceActive": true,
+    "priorRoleCredit": false,
+    "negativeControls": 11
+  },
+  "exactLazyDetail": {
+    "path": "src/civilization/scout3-source-details/30-9388681002f3.mjs",
+    "sha256": "933ae0814e6b325c697e2520dfbe8e75307488c1a6a9bb931d3fc173bcbb867d",
+    "pinSha256": "5794d6dfb06fb9cea5da35ff64faacf9784569585ed37d6e3058c6ea4fc5e1ae"
+  },
+  "rawWarmColdAndRollback": {
+    "saved": "99d06c5bf0661725ce6d66239ac87951d29f6de3b13bc8ba13153f63f100f09a",
+    "baseline": "2d4635f89fd97c3a9f44ca046abc6521aed05026e64467c462a302a8839f658e",
+    "savedStorageBytesSha256": "99d06c5bf0661725ce6d66239ac87951d29f6de3b13bc8ba13153f63f100f09a",
+    "baselineStorageBytesSha256": "2d4635f89fd97c3a9f44ca046abc6521aed05026e64467c462a302a8839f658e"
+  },
+  "controlledOrigin": [
+    208,
+    15,
+    208
+  ],
+  "sectionBytes": [
+    {
+      "key": "sky:13,13,0",
+      "bytes": 1167198
+    },
+    {
+      "key": "sky:13,14,0",
+      "bytes": 1056296
+    },
+    {
+      "key": "sky:13,15,0",
+      "bytes": 705024
+    },
+    {
+      "key": "sky:14,13,0",
+      "bytes": 763560
+    },
+    {
+      "key": "sky:14,14,0",
+      "bytes": 1202272
+    },
+    {
+      "key": "sky:14,15,0",
+      "bytes": 824748
+    },
+    {
+      "key": "sky:15,13,0",
+      "bytes": 669824
+    },
+    {
+      "key": "sky:15,14,0",
+      "bytes": 576064
+    }
+  ],
+  "totalUpperBytes": 6964986,
+  "existingCapUnchanged": true,
+  "priorProofHead": "4f15f120104d10932b24f87ee7156015bf30c4bb",
+  "currentRebindHead": "9196205ab568986ef198a1b569e21d7d16df5049"
+}

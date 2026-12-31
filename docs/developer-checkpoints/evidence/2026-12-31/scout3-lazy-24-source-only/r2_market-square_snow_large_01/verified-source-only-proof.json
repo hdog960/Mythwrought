@@ -1,0 +1,107 @@
+{
+  "schema": "mythwrought.scout3-lazy-source-only-verified.v1",
+  "authority": false,
+  "source": "778393cda525c92105640414db04d90b6def156909d50e385d33b30b259c63b4",
+  "previous": "3120f2e9b960dd21ee5c6edae1bb3921c39532f65cf8c7c6ead8977e06918a5d",
+  "predecessorPayloadSha256": "3120f2e9b960dd21ee5c6edae1bb3921c39532f65cf8c7c6ead8977e06918a5d",
+  "contract": "b5e93cc45d06e82faad729b00cf1b9b0350e9ace4cee4957d27f5ccd2d0b6845",
+  "classification": "town",
+  "biome": "snow",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "d90b5d0c45551a765ba0caec57980021aee58b64ba8864c3c1a5f2e03f64cb46",
+  "actualWarm": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_market-square_snow_large_01/actual-business-stock-warm.json",
+  "actualWarmSha256": "59cc8e1c560f1ad2cbe851b2345bb481e4ff749e2646cf8d6ffc503bdd1e0fe7",
+  "actualCold": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_market-square_snow_large_01/actual-business-stock-cold.json",
+  "actualColdSha256": "05e31af2c0edcbfa4759bcb568a44931d5b5d32e49c4ecffc345e294822e5cfe",
+  "actualRollback": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_market-square_snow_large_01/actual-business-stock-rollback.json",
+  "actualRollbackSha256": "4a2935a3150ac18051a87f4504fedd9b1381771ab4de80a2dacafa68d72ab13e",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_market-square_snow_large_01/actual-stock-geometry-graph.json",
+  "geometrySha256": "7c1bcfd807ae34df989870a46ac922280cd981f9c7d461db731c5f9be7baeedc",
+  "guard": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_market-square_snow_large_01/actual-stock-budget-rebuild-rollback.json",
+  "guardSha256": "5060e21e8a44831a274e3277216cdeab3a860180c07f1d91258a4a2799848af8",
+  "producer": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_market-square_snow_large_01/exact-builder-producer.json",
+  "producerSha256": "a5ca89ccf0495bc8bde255d526ca6a7bcf340e2ba8ac403b5b0cb05b9ef6590d",
+  "independentReadback": {
+    "index": 130,
+    "id": "r2:market-square:snow:large:01",
+    "source": "778393cda525c92105640414db04d90b6def156909d50e385d33b30b259c63b4",
+    "contract": "b5e93cc45d06e82faad729b00cf1b9b0350e9ace4cee4957d27f5ccd2d0b6845",
+    "classification": "town",
+    "manual": 1186,
+    "profileSha": "5600de4b910b92ffb1266d5a2db1da67558c79b53aaf51a002b67bcfc7ef35c5",
+    "actualParts": 532,
+    "windows": 14,
+    "physicalFourSideContacts": 28,
+    "possibleWindowSides": 56,
+    "partChannelGroundedContacts": 1064,
+    "fullSourcePositiveAreaGraph": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 8,
+    "roleBindingRefused": true,
+    "elapsedMs": 146.21659999999974,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "lazySourceVerification": {
+    "index": 130,
+    "id": "r2:market-square:snow:large:01",
+    "source": "778393cda525c92105640414db04d90b6def156909d50e385d33b30b259c63b4",
+    "manualRows": 1186,
+    "wholeSourceAndContractVerified": true,
+    "roleBindingRefused": true,
+    "alphaSourceActive": true,
+    "priorRoleCredit": false,
+    "negativeControls": 11
+  },
+  "exactLazyDetail": {
+    "path": "src/civilization/scout3-source-details/130-778393cda525.mjs",
+    "sha256": "eeb503bde65791ee17762b976c5bb050512b341fa539a0f99de002053ed1c0fc",
+    "pinSha256": "243baa3aaa8dec37b7c8564575fdca7c49799bd58f17ce8dce05b3525e86cda6"
+  },
+  "rawWarmColdAndRollback": {
+    "saved": "0065e4f8f1d0b047920cdaee61e24b8479f5f66ab0730391ffef4af4b65ec6da",
+    "baseline": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "savedStorageBytesSha256": "0065e4f8f1d0b047920cdaee61e24b8479f5f66ab0730391ffef4af4b65ec6da",
+    "baselineStorageBytesSha256": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453"
+  },
+  "controlledOrigin": [
+    208,
+    16,
+    208
+  ],
+  "sectionBytes": [
+    {
+      "key": "sky:13,13,0",
+      "bytes": 670020
+    },
+    {
+      "key": "sky:13,14,0",
+      "bytes": 711828
+    },
+    {
+      "key": "sky:14,13,0",
+      "bytes": 620784
+    },
+    {
+      "key": "sky:14,14,0",
+      "bytes": 649428
+    },
+    {
+      "key": "sky:15,13,0",
+      "bytes": 345168
+    },
+    {
+      "key": "sky:15,14,0",
+      "bytes": 222480
+    }
+  ],
+  "totalUpperBytes": 3219708,
+  "existingCapUnchanged": true,
+  "priorProofHead": "4f15f120104d10932b24f87ee7156015bf30c4bb",
+  "currentRebindHead": "9196205ab568986ef198a1b569e21d7d16df5049"
+}

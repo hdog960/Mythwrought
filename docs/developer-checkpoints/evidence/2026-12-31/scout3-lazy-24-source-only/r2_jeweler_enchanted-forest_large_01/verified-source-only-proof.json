@@ -1,0 +1,119 @@
+{
+  "schema": "mythwrought.scout3-lazy-source-only-verified.v1",
+  "authority": false,
+  "source": "976abe3b400589f00de089f775cf343508dbefc8eed9e4a06d34b7634c1249dd",
+  "previous": "ea9bcb96f4a94d4caf3f6cd8e089626a48e5af952ed4e3691cc6579d43d0fc6d",
+  "predecessorPayloadSha256": "ea9bcb96f4a94d4caf3f6cd8e089626a48e5af952ed4e3691cc6579d43d0fc6d",
+  "contract": "88830859a9753a771a16e44b04e630913634350d98584cae2e6b681fdf1fb834",
+  "classification": "town",
+  "biome": "enchanted-forest",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "bdb4c1f7edcbd55649cd5b3715c16dc320f5f68daa9bdfcdf4eafefc1c866571",
+  "actualWarm": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_jeweler_enchanted-forest_large_01/actual-business-stock-warm.json",
+  "actualWarmSha256": "b7afb21813bbd2ab20d1fc599c8c8d67ff2303492549e03605901066f647c9f1",
+  "actualCold": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_jeweler_enchanted-forest_large_01/actual-business-stock-cold.json",
+  "actualColdSha256": "db2cb63f410da747bef8a9242a7544883a26a9f4bae874a2017d8f4c1382cb42",
+  "actualRollback": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_jeweler_enchanted-forest_large_01/actual-business-stock-rollback.json",
+  "actualRollbackSha256": "55061b6157da67edcb389c72c6e2235e9f71c48c42a8f7457718447bb33f8df7",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_jeweler_enchanted-forest_large_01/actual-stock-geometry-graph.json",
+  "geometrySha256": "9000e81cbacbce96d47f8eb216ff1b7ee6a88872c4a833d27f60196c062361df",
+  "guard": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_jeweler_enchanted-forest_large_01/actual-stock-budget-rebuild-rollback.json",
+  "guardSha256": "6556b3acfcfc2829cf1b072871a2d78e97ad4281ba9f704e09ab4714f3601fa7",
+  "producer": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r2_jeweler_enchanted-forest_large_01/exact-builder-producer.json",
+  "producerSha256": "8c87d5ea532b2c7f1a824024dc01b9e7bb1577f0e00b3d3314ba351a1fe8ce19",
+  "independentReadback": {
+    "index": 15,
+    "id": "r2:jeweler:enchanted-forest:large:01",
+    "source": "976abe3b400589f00de089f775cf343508dbefc8eed9e4a06d34b7634c1249dd",
+    "contract": "88830859a9753a771a16e44b04e630913634350d98584cae2e6b681fdf1fb834",
+    "classification": "town",
+    "manual": 1346,
+    "profileSha": "8a4ac403623814040a3b6d3dcd38b111b15c827bef2fe700e366ba7014c89fd8",
+    "actualParts": 3586,
+    "windows": 6,
+    "physicalFourSideContacts": 12,
+    "possibleWindowSides": 24,
+    "partChannelGroundedContacts": 7172,
+    "fullSourcePositiveAreaGraph": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 8,
+    "roleBindingRefused": true,
+    "elapsedMs": 616.4645,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "lazySourceVerification": {
+    "index": 15,
+    "id": "r2:jeweler:enchanted-forest:large:01",
+    "source": "976abe3b400589f00de089f775cf343508dbefc8eed9e4a06d34b7634c1249dd",
+    "manualRows": 1346,
+    "wholeSourceAndContractVerified": true,
+    "roleBindingRefused": true,
+    "alphaSourceActive": true,
+    "priorRoleCredit": false,
+    "negativeControls": 11
+  },
+  "exactLazyDetail": {
+    "path": "src/civilization/scout3-source-details/15-976abe3b4005.mjs",
+    "sha256": "3366b0d0e0fd5d2a51958ef8dbb8b6f0cbebfd8494b54167bf065a912558c2b7",
+    "pinSha256": "9716c956a4e868892953037e2a9895690e06850f84446c928a977f7b91d6588a"
+  },
+  "rawWarmColdAndRollback": {
+    "saved": "6ed1eef89e5058cd0e5646a1c9e02976aef201ad6488ae6dcec1fd5b0fff410f",
+    "baseline": "ec1082c4425529c05d8503baa558f500147d57456a946b8fe47576838d998ddd",
+    "savedStorageBytesSha256": "6ed1eef89e5058cd0e5646a1c9e02976aef201ad6488ae6dcec1fd5b0fff410f",
+    "baselineStorageBytesSha256": "ec1082c4425529c05d8503baa558f500147d57456a946b8fe47576838d998ddd"
+  },
+  "controlledOrigin": [
+    208,
+    15,
+    208
+  ],
+  "sectionBytes": [
+    {
+      "key": "sky:13,13,0",
+      "bytes": 1075816
+    },
+    {
+      "key": "sky:13,14,0",
+      "bytes": 811776
+    },
+    {
+      "key": "sky:13,15,0",
+      "bytes": 785952
+    },
+    {
+      "key": "sky:14,13,0",
+      "bytes": 784256
+    },
+    {
+      "key": "sky:14,14,0",
+      "bytes": 1186520
+    },
+    {
+      "key": "sky:14,15,0",
+      "bytes": 750384
+    },
+    {
+      "key": "sky:15,13,0",
+      "bytes": 497504
+    },
+    {
+      "key": "sky:15,14,0",
+      "bytes": 659304
+    },
+    {
+      "key": "sky:15,15,0",
+      "bytes": 535248
+    }
+  ],
+  "totalUpperBytes": 7086760,
+  "existingCapUnchanged": true,
+  "priorProofHead": "4f15f120104d10932b24f87ee7156015bf30c4bb",
+  "currentRebindHead": "9196205ab568986ef198a1b569e21d7d16df5049"
+}

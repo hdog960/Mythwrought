@@ -1,0 +1,107 @@
+{
+  "schema": "mythwrought.scout3-lazy-source-only-verified.v1",
+  "authority": false,
+  "source": "8a0de03f87f7869398138b2f40cbc8654919b87c2c2b4801500ab9a70a8368c9",
+  "previous": "c877c428155e0878f4d8e88c0e8d60a89a349012ea01735225197ba7b0464cd5",
+  "predecessorPayloadSha256": "c877c428155e0878f4d8e88c0e8d60a89a349012ea01735225197ba7b0464cd5",
+  "contract": "31fb448b955daaaa2107356d9ad02444348e6d9795a237f62f86dd40484e9335",
+  "classification": "village",
+  "biome": "desert",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "1cbb5950ab05e510b8b4e20fa5c7a7ed618c973b74be1ca2d4b98acf4d20b264",
+  "actualWarm": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r3_mill_desert_medium_1/actual-business-stock-warm.json",
+  "actualWarmSha256": "2e6b3632de52d47bf7e638b431a6c7a9e7132753497ba0e20d318a8fdbe7b88b",
+  "actualCold": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r3_mill_desert_medium_1/actual-business-stock-cold.json",
+  "actualColdSha256": "8fa5a5b16116c671206dcd155f781bba3a787aa0014eac34d9c5b089ab9ef6fa",
+  "actualRollback": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r3_mill_desert_medium_1/actual-business-stock-rollback.json",
+  "actualRollbackSha256": "e40444358dc12b52fc4eaf45632e4a1e2c6f43725ce537928e53dfa12728938b",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r3_mill_desert_medium_1/actual-stock-geometry-graph.json",
+  "geometrySha256": "a5ecb010c1ba9bf848dadf9451e411a415198e449e072765d59a5fe0ef8d0981",
+  "guard": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r3_mill_desert_medium_1/actual-stock-budget-rebuild-rollback.json",
+  "guardSha256": "dda2d2f7667849e843f16194869973e3ac36c409c45bf022e63aece5cca61f5a",
+  "producer": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-24-source-only/r3_mill_desert_medium_1/exact-builder-producer.json",
+  "producerSha256": "9251ac6ddaea24f8b38e25f167f41ff860256fbde9d5e11b17918c9058c79d12",
+  "independentReadback": {
+    "index": 143,
+    "id": "r3:mill:desert:medium:1",
+    "source": "8a0de03f87f7869398138b2f40cbc8654919b87c2c2b4801500ab9a70a8368c9",
+    "contract": "31fb448b955daaaa2107356d9ad02444348e6d9795a237f62f86dd40484e9335",
+    "classification": "village",
+    "manual": 2267,
+    "profileSha": "d1c4f780f385e7a8104190b2bd7654497f99b85d9b8517ac53f8a4ae0a0d400b",
+    "actualParts": 156,
+    "windows": 0,
+    "physicalFourSideContacts": 0,
+    "possibleWindowSides": 0,
+    "partChannelGroundedContacts": 312,
+    "fullSourcePositiveAreaGraph": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 8,
+    "roleBindingRefused": true,
+    "elapsedMs": 166.85730000000058,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "lazySourceVerification": {
+    "index": 143,
+    "id": "r3:mill:desert:medium:1",
+    "source": "8a0de03f87f7869398138b2f40cbc8654919b87c2c2b4801500ab9a70a8368c9",
+    "manualRows": 2267,
+    "wholeSourceAndContractVerified": true,
+    "roleBindingRefused": true,
+    "alphaSourceActive": true,
+    "priorRoleCredit": false,
+    "negativeControls": 11
+  },
+  "exactLazyDetail": {
+    "path": "src/civilization/scout3-source-details/143-8a0de03f87f7.mjs",
+    "sha256": "bc188ccfbc84e0db415bd974e981fe4ab310b2377aaeb54ceb122de0011fd0f7",
+    "pinSha256": "7a32d57fd63958e8ea07600592321609709e6fdd01dc9d6cbb054a12dbe96e3c"
+  },
+  "rawWarmColdAndRollback": {
+    "saved": "ff2e988d32ac3f6ab5f66273885c871509d0348b4d62b50b0a1220704cd18249",
+    "baseline": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "savedStorageBytesSha256": "ff2e988d32ac3f6ab5f66273885c871509d0348b4d62b50b0a1220704cd18249",
+    "baselineStorageBytesSha256": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453"
+  },
+  "controlledOrigin": [
+    208,
+    13,
+    208
+  ],
+  "sectionBytes": [
+    {
+      "key": "sky:13,13,0",
+      "bytes": 353376
+    },
+    {
+      "key": "sky:13,14,0",
+      "bytes": 320976
+    },
+    {
+      "key": "sky:14,13,0",
+      "bytes": 742608
+    },
+    {
+      "key": "sky:14,14,0",
+      "bytes": 454896
+    },
+    {
+      "key": "sky:15,13,0",
+      "bytes": 66096
+    },
+    {
+      "key": "sky:15,14,0",
+      "bytes": 62208
+    }
+  ],
+  "totalUpperBytes": 2000160,
+  "existingCapUnchanged": true,
+  "priorProofHead": "4f15f120104d10932b24f87ee7156015bf30c4bb",
+  "currentRebindHead": "9196205ab568986ef198a1b569e21d7d16df5049"
+}

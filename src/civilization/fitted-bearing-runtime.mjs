@@ -1,3 +1,4 @@
+import {sourcePins,notices} from './scout3-private-sources.mjs';
 import {scout2Q1691StockProfiles} from './scout2-q1691-stock-only-pins.mjs';
 import {scout3Q1687Profiles} from './scout3-q1687-pins.mjs';
 import {scout3Profiles} from './scout3-q1684-pins.mjs';
@@ -13,21 +14,132 @@ import {yardLocalProfiles} from './yard-local-bearing-pins-v2.mjs';
 import {greenhouseLocalProfiles} from './greenhouse-fitted-bearing-pins-q1666.mjs';
 import {tradeLocalProfiles} from './trade-two-fitted-bearing-pins-q1666.mjs';
 const key=a=>a?.join(','),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),coord=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isSafeInteger),bytes=x=>new TextEncoder().encode(JSON.stringify(x)),sha=async x=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes(x))),v=>v.toString(16).padStart(2,'0')).join(''),local=(s,a)=>a.map((v,i)=>v-s.origin[i]),global=(s,a)=>a.map((v,i)=>v+s.origin[i]),plain=x=>JSON.parse(JSON.stringify(x)),freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x)}return x},orient=o=>typeof o==='number'?o:({north:0,east:1,south:2,west:3,none:0}[o??'north']),palette=freeze({stone:[.57,.54,.49],oak:[.53,.35,.18],blackiron:[.28,.32,.36]});
-export function createFittedBearingRuntime(profiles){
- const list=freeze(plain(profiles)),stockById=new Map(),bySource=new Map(),profilesByCell=new Map(),protectedCells=new Map(),worlds=new WeakMap(),states=new WeakMap(),verifiedViews=new WeakSet();
- for(const p of list){if(stockById.has(p.canonicalId)||bySource.has(p.sourceVersion))throw Error('Duplicate fitted source');stockById.set(p.canonicalId,p);bySource.set(p.sourceVersion,p);const sites=new Map(),protect=new Set();for(const x of p.sites){if(!coord(x.at)||sites.has(key(x.at))||!same(x.at,x.stock.at)||x.material.length!==x.parts.length||(!x.parts.length&&x.seat!=='brick'))throw Error('Malformed exact fitted site');if(x.seat){const exactDesk=p.canonicalId==='r2:bank:enchanted-forest:small:02'&&p.sourceVersion==='a84d4523105e7c213de7b376805ff592cf3aac3962d51638889c259b7e430bcf'&&x.seat==='desk'&&x.stock.asset==='pack5:091'&&x.stock.variant==='cartographers-oak-desk'&&key(x.at)==='7,2,25'&&x.parts.length===4;const exactBrick=p.canonicalId==='r3:lumberyard:mountain:large:4'&&p.sourceVersion==='51d8280bdb147ac8aff7b08600b994ac59e8df406285ca59aca3a25bf9dfeba8'&&x.seat==='brick'&&x.stock.asset==='pack5:080'&&x.stock.variant==='hearth-running-bond'&&x.at[0]===12&&x.at[1]>=2&&x.at[1]<=7&&x.at[2]>=49&&x.at[2]<=52&&x.parts.length===0;const exactDesert=p.canonicalId==='r3:lumberyard:desert:large:4'&&p.sourceVersion==='608ae53e00c1d71587e7441e7e2ea9919d911070cfcb9bb0894d78187aa55520'&&p.profileSha256==='76b1c7b1ef0407e3e1968197d9cf992ba15648fa2d9ce592bfa80ba8620dab31'&&p.sitesSha256==='9ee699b03164276777068380b4a55e8497c0a3bc44c3ba45df5bd30120e6f3d2'&&x.seat==='brick'&&x.stock.asset==='pack5:080'&&x.stock.variant==='hearth-running-bond'&&x.at[1]>=2&&x.at[1]<=12&&x.parts.length===0;if(!(exactDesk||exactBrick||exactDesert)||orient(x.stock.orientation)!==0)throw Error('Wrong exact seated fitting owner');}for(let i=0;i<x.parts.length;i++){const b=x.parts[i];if(!Array.isArray(b)||b.length!==6||!b.every(v=>Number.isFinite(v)&&v>=0&&v<=1)||!b.slice(0,3).every((v,j)=>b[j+3]>v)||!palette[x.material[i]])throw Error('Unsupported fitted physical material/box');}sites.set(key(x.at),x);protect.add(key(x.at));for(const n of x.neighbors)if(n.row)protect.add(key(n.at));}profilesByCell.set(p,sites);protectedCells.set(p,protect);}
+const hinges=p=>p.profile.hingePair??(p.profile.doorHinge?[p.profile.doorHinge]:[])
+async function originalDigest(p,old){
+ const d=p.profile.compiled
+ if(!d||!p.profile.hingePair)return sha(old)
+ if(p.canonicalId!=='r2:market-square:desert:medium:03'||d.blob!=='1d465941377302f25f9d8149db0f6da0360bc6eb'||await sha(old)!==d.full||await sha(old.voxels)!==d.cells)throw Error('Wrong compiled predecessor')
+ const bytes=new TextEncoder().encode(d.blob+'\n'+d.cells)
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
+}
+export function createFittedBearingRuntime(profiles,sourceOnly=[]){
+ const oldList=freeze(plain(profiles)),stockById=new Map(),bySource=new Map(),profilesByCell=new Map(),protectedCells=new Map(),worlds=new WeakMap(),states=new WeakMap(),verifiedViews=new WeakSet();
+ const lazy=new Map(),hydrated=new Map(),pendingLoads=new Map();
+ const pinKeys=["canonicalId","producerId","previous","sourceVersion","oldContract","placementContractSha256","biome","classification","profile","profileSha256","sourceRows","manualRows","stockRowsSha256","sites","sitesSha256"],metadataKeys=pinKeys.filter(k=>k!=='profile'&&k!=='sites');
+ const maxPack5=p=>p.sites.filter(x=>x.stock.asset.startsWith('pack5:')).reduce((m,x)=>m===null?x.at[1]:Math.max(m,x.at[1]),null);
+ function register(p){if(stockById.has(p.canonicalId)||bySource.has(p.sourceVersion))throw Error('Duplicate fitted source');stockById.set(p.canonicalId,p);bySource.set(p.sourceVersion,p);}
+ function requireLoaded(p){if(lazy.has(p)&&!hydrated.has(p))throw Error('Exact fitted source detail must be hydrated before use');return p;}
+ function indexProfile(p,detail=p){const sites=new Map(),protect=new Set();for(const x of detail.sites){if(!coord(x.at)||sites.has(key(x.at))||!same(x.at,x.stock.at)||x.material.length!==x.parts.length||(!x.parts.length&&x.seat!=='brick'))throw Error('Malformed exact fitted site');if(x.seat){const exactDesk=p.canonicalId==='r2:bank:enchanted-forest:small:02'&&p.sourceVersion==='a84d4523105e7c213de7b376805ff592cf3aac3962d51638889c259b7e430bcf'&&x.seat==='desk'&&x.stock.asset==='pack5:091'&&x.stock.variant==='cartographers-oak-desk'&&key(x.at)==='7,2,25'&&x.parts.length===4;const exactBrick=p.canonicalId==='r3:lumberyard:mountain:large:4'&&p.sourceVersion==='51d8280bdb147ac8aff7b08600b994ac59e8df406285ca59aca3a25bf9dfeba8'&&x.seat==='brick'&&x.stock.asset==='pack5:080'&&x.stock.variant==='hearth-running-bond'&&x.at[0]===12&&x.at[1]>=2&&x.at[1]<=7&&x.at[2]>=49&&x.at[2]<=52&&x.parts.length===0;const exactDesert=p.canonicalId==='r3:lumberyard:desert:large:4'&&p.sourceVersion==='608ae53e00c1d71587e7441e7e2ea9919d911070cfcb9bb0894d78187aa55520'&&p.profileSha256==='76b1c7b1ef0407e3e1968197d9cf992ba15648fa2d9ce592bfa80ba8620dab31'&&p.sitesSha256==='9ee699b03164276777068380b4a55e8497c0a3bc44c3ba45df5bd30120e6f3d2'&&x.seat==='brick'&&x.stock.asset==='pack5:080'&&x.stock.variant==='hearth-running-bond'&&x.at[1]>=2&&x.at[1]<=12&&x.parts.length===0;if(!(exactDesk||exactBrick||exactDesert)||orient(x.stock.orientation)!==0)throw Error('Wrong exact seated fitting owner');}for(let i=0;i<x.parts.length;i++){const b=x.parts[i];if(!Array.isArray(b)||b.length!==6||!b.every(v=>Number.isFinite(v)&&v>=0&&v<=1)||!b.slice(0,3).every((v,j)=>b[j+3]>v)||!palette[x.material[i]])throw Error('Unsupported fitted physical material/box');}sites.set(key(x.at),x);protect.add(key(x.at));for(const n of x.neighbors)if(n.row)protect.add(key(n.at));}for(const h of hinges(detail))protect.add(key(h.sill.at));profilesByCell.set(p,sites);protectedCells.set(p,protect);}
+ for(const p of oldList){register(p);indexProfile(p);}
+ const descriptors=sourceOnly.map(meta=>{
+  if(typeof meta.load!=='function'||!/^[a-f0-9]{64}$/.test(meta.pinSha256??'')||!metadataKeys.every(k=>Object.hasOwn(meta,k))||!([null].includes(meta.maxPack5LocalY)||Number.isSafeInteger(meta.maxPack5LocalY)))throw Error('Invalid lazy fitted source descriptor');
+  const p={};
+  if(!Array.isArray(meta.pinOrder)||!same([...meta.pinOrder].sort(),[...pinKeys].sort()))throw Error('Wrong lazy pin key order');for(const key of meta.pinOrder){if(key==='profile'||key==='sites')Object.defineProperty(p,key,{enumerable:true,get(){requireLoaded(p);return hydrated.get(p)[key]}});else Object.defineProperty(p,key,{enumerable:true,value:meta[key]});}
+  Object.freeze(p);lazy.set(p,Object.freeze({...meta}));register(p);return p;
+ });
+ const list=Object.freeze([...oldList,...descriptors]);
+ function maxPack5LocalY(p){if(stockById.get(p?.canonicalId)!==p)throw Error('Unknown fitted source descriptor');return lazy.has(p)?lazy.get(p).maxPack5LocalY:maxPack5(p);}
+ async function ensureSource(p){
+  if(stockById.get(p?.canonicalId)!==p)throw Error('Unknown fitted source descriptor');
+  if(!lazy.has(p)||hydrated.has(p))return p;
+  if(pendingLoads.has(p))return pendingLoads.get(p);
+  const meta=lazy.get(p),promise=(async()=>{const {default:detail}=await meta.load();if(!detail||await sha(detail)!==meta.pinSha256||!same(meta.pinOrder,Object.keys(detail))||!metadataKeys.every(k=>same(meta[k],detail[k]))||maxPack5(detail)!==meta.maxPack5LocalY||await sha(detail.profile)!==meta.profileSha256||await sha(detail.sites)!==meta.sitesSha256)throw Error('Exact lazy fitted source detail pin mismatch');freeze(detail);indexProfile(p,detail);hydrated.set(p,detail);return p;})();
+  pendingLoads.set(p,promise);
+  try{return await promise;}finally{if(pendingLoads.get(p)===promise)pendingLoads.delete(p);}
+ }
  const candidate=s=>{const p=stockById.get(s?.canonicalId);return p?.sourceVersion===s?.sourceVersion?p:undefined},plan=s=>Boolean(candidate(s)&&s.turns===0&&coord(s.origin)),source=s=>{const p=candidate(s);return Boolean(p&&plan(s)&&s.recipeSha256===p.profileSha256&&s.count===p.manualRows&&/^[a-f0-9]{64}$/.test(s.rowsSha256??''))},sourceDraft=s=>{const p=candidate(s);return Boolean(p&&plan(s)&&s.recipeSha256===p.profileSha256&&s.count===p.manualRows)};
- function bindRole(prior,p){if(stockById.get(p.canonicalId)!==p)throw Error('Unregistered fitted role');if(prior.canonicalId!==p.canonicalId||prior.sourceVersion!==p.previous||prior.placementContractSha256!==p.oldContract||prior.biome!==p.biome||prior.classification!==p.classification)throw Error('Wrong exact fitted role predecessor');return freeze({...plain(prior),sourceVersion:p.sourceVersion,placementContractSha256:p.placementContractSha256,...(p.fingerprint?{fingerprint:p.fingerprint}:{}),priorRoleCredit:false,priorPlacementCredit:false,sourceLineage:'exact-source-local-fitted-bearing'});}
- async function bindBlueprint(p,b,c,rows){if(stockById.get(p.canonicalId)!==p||b?.id!==p.producerId||b.biome!==p.biome||c?.canonicalId!==p.canonicalId||c.sourceVersion!==p.sourceVersion||await sha(b)!==p.sourceVersion||await sha(c)!==p.placementContractSha256||await sha(b.localBearings)!==p.profileSha256||!same(b.localBearings,p.profile))throw Error('Exact fitted blueprint/contract/profile required');const{localBearings,...old}=b;if(p.stockPosts){if(!Array.isArray(old.placements)||!same(old.placements.slice(-p.stockPosts.length),p.stockPosts))throw Error('Fitted stock posts mismatch');old.placements=old.placements.slice(0,-p.stockPosts.length);}if(p.modulePatch){if(p.canonicalId!=="r3a:blacksmith:mountain:large:2"||p.sourceVersion!=="453ca7011330de612675c02c00d99c3c8b071c00af9739f10fb287a3cb6e1fa4"||!same(p.modulePatch,p.profile.modulePatch))throw Error('Unregistered fitted module patch');old.modules=plain(old.modules);for(const [i,k,prior,next] of [...p.modulePatch].reverse()){const cells=old.modules?.[i]?.cells;if(!cells||!same(cells[k],next))throw Error('Exact fitted module successor row changed');if(prior===null){if(k!==cells.length-1)throw Error('Fitted module append mismatch');cells.pop();}else cells[k]=prior;}}if(await sha(old)!==p.previous||rows.length!==p.sourceRows||await sha(rows)!==p.stockRowsSha256||await sha(p.sites)!==p.sitesSha256)throw Error('Fitted predecessor/stock rows changed');if(p.roofHosts&&!same(p.roofHosts,rows.filter(r=>r.asset.startsWith('pack3:')).map(r=>({at:r.at,asset:r.asset,yaw:orient(r.orientation)}))))throw Error('Wrong exact practical forge roof hosts');const by=new Map(rows.map(v=>[key(v.at),v]));if(by.size!==rows.length)throw Error('Duplicate fitted stock row');for(const x of p.sites){if(x.stock.asset==='local:oak'){if(!practicalForgeProfiles.some(q=>q.canonicalId===p.canonicalId&&q.sourceVersion===p.sourceVersion)||by.has(key(x.at)))throw Error('Unregistered or occupied fitted empty support');}else if(!same(by.get(key(x.at)),x.stock))throw Error('Fitted original stock cell changed');for(const n of x.neighbors)if(!same(by.get(key(n.at))??null,n.row))throw Error('Fitted exact neighboring stock cell changed');}return true;}
+ function bindRole(prior,p){if(stockById.get(p.canonicalId)!==p||!list.slice(0,profiles.length).includes(p))throw Error('Unregistered fitted role');if(prior.canonicalId!==p.canonicalId||prior.sourceVersion!==p.previous||prior.placementContractSha256!==p.oldContract||prior.biome!==p.biome||prior.classification!==p.classification)throw Error('Wrong exact fitted role predecessor');return freeze({...plain(prior),sourceVersion:p.sourceVersion,placementContractSha256:p.placementContractSha256,...(p.fingerprint?{fingerprint:p.fingerprint}:{}),priorRoleCredit:false,priorPlacementCredit:false,sourceLineage:'exact-source-local-fitted-bearing'});}
+ async function bindBlueprint(p,b,c,rows){if(stockById.get(p.canonicalId)!==p||b?.id!==p.producerId||b.biome!==p.biome||c?.canonicalId!==p.canonicalId||c.sourceVersion!==p.sourceVersion||await sha(b)!==p.sourceVersion||await sha(c)!==p.placementContractSha256||await sha(b.localBearings)!==p.profileSha256)throw Error('Exact fitted blueprint/contract/profile required');await ensureSource(p);if(!same(b.localBearings,p.profile))throw Error('Exact fitted blueprint/contract/profile required');const{localBearings,...old}=b;if(p.stockPosts){if(!Array.isArray(old.placements)||!same(old.placements.slice(-p.stockPosts.length),p.stockPosts))throw Error('Fitted stock posts mismatch');old.placements=old.placements.slice(0,-p.stockPosts.length);}if(p.modulePatch){if(p.canonicalId!=="r3a:blacksmith:mountain:large:2"||p.sourceVersion!=="453ca7011330de612675c02c00d99c3c8b071c00af9739f10fb287a3cb6e1fa4"||!same(p.modulePatch,p.profile.modulePatch))throw Error('Unregistered fitted module patch');old.modules=plain(old.modules);for(const [i,k,prior,next] of [...p.modulePatch].reverse()){const cells=old.modules?.[i]?.cells;if(!cells||!same(cells[k],next))throw Error('Exact fitted module successor row changed');if(prior===null){if(k!==cells.length-1)throw Error('Fitted module append mismatch');cells.pop();}else cells[k]=prior;}}if(p.profile.doorHinge){
+  const {at,sill}=p.profile.doorHinge,[x,y,z]=at,doors=b.openings.filter(t=>t.type==='entrance')
+  if(!coord(at)||y!==2||z!==0||doors.length!==1||!same(at,[doors[0].x,doors[0].y,doors[0].z])||
+     !same(c.entrances,[{at,facing:'north',road:true}])||!same(sill,{at:[x,1,z],asset:'pack1:005',role:'floor'})||
+     !rows.some(r=>same(r,sill))||rows.some(r=>r.at[0]===x&&r.at[2]===z&&[2,3].includes(r.at[1])))throw Error('Wrong hinge opening or threshold')
+ }
+ if(p.profile.noticeEdits){
+  if(!notices.includes(p.sourceVersion))throw Error('Wrong registered sign')
+  old.voxels=plain(old.voxels)
+  for(const [index,previous,current] of p.profile.noticeEdits){
+   if(!same(old.voxels[index],current))throw Error('Wrong successor sign')
+   old.voxels[index]=previous
+  }
+ }
+ if(p.profile.hingePair){
+  const doors=b.openings.filter(t=>t.type==='entrance'),pair=hinges(p)
+  if(pair.length!==2||doors.length!==2||c.entrances.length!==2)throw Error('Wrong paired openings')
+  for(const [i,{at,sill}] of pair.entries()){
+   const [x,y,z]=at,t=doors[i]
+   if(y!==2||!same(at,[t.x,t.y,t.z])||!same(c.entrances[i],{at,facing:p.profile.west?'west':'north',road:true})||
+     !same(sill,{at:[x,1,z],asset:'pack2:013',role:'floor'})||!rows.some(r=>same(r,sill))||
+     rows.some(r=>r.at[0]===x&&r.at[2]===z&&[2,3].includes(r.at[1])))throw Error('Wrong paired threshold')
+  }
+ }
+ if(p.profile.pairedFloor){
+  old.modules=plain(old.modules)
+  for(const [j,k] of p.profile.sideBeams??[]){
+   const m=old.modules[j],c=m?.cells[k]
+   if(m?.role!=='wall'||c?.length!==5||c[3]!=='pack2:015'||![0,44].includes(c[0])||!same(c.pop(),{orientation:'east'}))throw Error('Wrong side beam')
+  }
+  for(const [j,k,prior,next] of p.profile.crateAisle??[]){
+   const cells=old.modules[j]?.cells
+   if(!same(cells?.[k],next)||prior[3]!=='pack4:057'||!same(prior.slice(1),next.slice(1)))throw Error('Wrong exact crate successor')
+   cells[k]=prior
+  }
+  const foundation=new Set(old.modules.filter(m=>m.role==='foundation').flatMap(m=>m.cells.filter(c=>c[1]===0&&c[3]==='builtin:stone').map(c=>key([c[0],c[2]]))))
+  for(const [j,k] of p.profile.pairedFloor){
+   const m=old.modules[j],c=m?.cells[k]
+   if(m?.role!=='floor'||c?.length!==5||c[3]!=='pack1:007'||c[1]!==1||!foundation.has(key([c[0],c[2]]))||!same(c.pop(),{orientation:'north',variant:'paired-stone-slab'}))throw Error('Wrong exact paired slab predecessor')
+  }
+ }
+ if(p.profile.lowerStairs){
+  old.placements=plain(old.placements)
+  if(old.upperNavigation?.stairTreads!==p.profile.lowerStairs.length)throw Error('Wrong stair run')
+  for(const index of p.profile.lowerStairs){
+   const step=old.placements[index]
+   if(step?.role!=='stair'||step.asset!=='pack2:017'||step.orientation!=='west'||step.joineryRotation!==3||step.variant!==undefined)throw Error('Wrong stock lower tread')
+   step.variant='lower'
+  }
+ }
+ if(await originalDigest(p,old)!==p.previous||rows.length!==p.sourceRows||await sha(rows)!==p.stockRowsSha256||await sha(p.sites)!==p.sitesSha256)throw Error('Fitted predecessor/stock rows changed');if(p.roofHosts&&!same(p.roofHosts,rows.filter(r=>r.asset.startsWith('pack3:')).map(r=>({at:r.at,asset:r.asset,yaw:orient(r.orientation)}))))throw Error('Wrong exact practical forge roof hosts');const by=new Map(rows.map(v=>[key(v.at),v]));if(by.size!==rows.length)throw Error('Duplicate fitted stock row');for(const x of p.sites){if(x.stock.asset==='local:oak'){if(!practicalForgeProfiles.some(q=>q.canonicalId===p.canonicalId&&q.sourceVersion===p.sourceVersion)||by.has(key(x.at)))throw Error('Unregistered or occupied fitted empty support');}else if(!same(by.get(key(x.at)),x.stock))throw Error('Fitted original stock cell changed');for(const n of x.neighbors)if(!same(by.get(key(n.at))??null,n.row))throw Error('Fitted exact neighboring stock cell changed');}return true;}
  function manualMatches(x,raw,s){return raw?.asset===x.stock.asset&&key(raw.at)===key(global(s,x.at))&&orient(raw.orientation)===orient(x.stock.orientation)&&(raw.variant??null)===(x.stock.variant??(['pack1:007','pack1:010'].includes(x.stock.asset)?'lower':null));}
  const makeParts=(p,x)=>freeze(x.parts.map((box,i)=>({box:[...box],material:x.material[i],tint:[...palette[x.material[i]]],source:p.sourceVersion})));
- function fittedManualRow(row,raw,world,sources,readSourceRow,readRow){const candidates=(sources??[]).filter(candidate);if(!candidates.length)return row;if(candidates.length!==1||!source(candidates[0]))throw Error('Exact authenticated fitted directory required');const s=candidates[0],p=candidate(s),x=profilesByCell.get(p).get(key(local(s,row.at)));if(!x)return row;if(!/^pack[14]:/.test(x.stock.asset)||!manualMatches(x,raw,s)||!manualMatches(x,row,s)||typeof readSourceRow!=='function'||readSourceRow(row.at)!==raw||readRow(row.at)!==raw||world.get(...row.at)!==0)throw Error('Fitted Manual14 source row mismatch');const parts=makeParts(p,x),boxes=parts.map(v=>v.box);return Object.freeze({...row,fittedParts:parts,fittedStockShape:row.shape,fittedShapeKey:JSON.stringify([p.sourceVersion,x.stock.asset,x.parts,x.material]),shape:Object.freeze({...row.shape,visibleBoxes:Object.freeze([...row.shape.visibleBoxes,...boxes]),collisionBoxes:Object.freeze([...row.shape.collisionBoxes,...boxes]),selectionBoxes:Object.freeze([...row.shape.selectionBoxes,...boxes])})});}
- function markView(view){const active=(view?.sources??[]).filter(candidate);if(active.length){if(active.length!==1||!source(active[0])||typeof view.readSourceRow!=='function'||typeof view.readRow!=='function')throw Error('Invalid fitted verified directory');verifiedViews.add(view);}return view;}
+ function fittedManualRow(row,raw,world,sources,readSourceRow,readRow){const candidates=(sources??[]).filter(candidate);if(!candidates.length)return row;if(candidates.length!==1||!source(candidates[0]))throw Error('Exact authenticated fitted directory required');const s=candidates[0],p=requireLoaded(candidate(s)),x=profilesByCell.get(p).get(key(local(s,row.at)));if(!x)return row;if(!/^pack[14]:/.test(x.stock.asset)||!manualMatches(x,raw,s)||!manualMatches(x,row,s)||typeof readSourceRow!=='function'||readSourceRow(row.at)!==raw||readRow(row.at)!==raw||world.get(...row.at)!==0)throw Error('Fitted Manual14 source row mismatch');const parts=makeParts(p,x),boxes=parts.map(v=>v.box);return Object.freeze({...row,fittedParts:parts,fittedStockShape:row.shape,fittedShapeKey:JSON.stringify([p.sourceVersion,x.stock.asset,x.parts,x.material]),shape:Object.freeze({...row.shape,visibleBoxes:Object.freeze([...row.shape.visibleBoxes,...boxes]),collisionBoxes:Object.freeze([...row.shape.collisionBoxes,...boxes]),selectionBoxes:Object.freeze([...row.shape.selectionBoxes,...boxes])})});}
+ function markView(view){const active=(view?.sources??[]).filter(candidate);if(active.length){if(active.length!==1||!source(active[0])||typeof view.readSourceRow!=='function'||typeof view.readRow!=='function')throw Error('Invalid fitted verified directory');requireLoaded(candidate(active[0]));verifiedViews.add(view);}return view;}
  // Only call from verified receiver with stock checker supplied by actual world adapter, never from a ready report.
  // checkStock(world,view,source,localExactRow) -> stable actual token; throws on any asset/orientation/variant mismatch.
- function mountWorld(world,view,checkStock){const a=(view?.sources??[]).filter(candidate);if(!a.length)return false;if(a.length!==1||!verifiedViews.has(view)||!source(a[0])||typeof checkStock!=='function')throw Error('Fitted actual verified owner required');const s=a[0],p=candidate(s),prior=worlds.get(world);if(prior&&!same(prior.source,s))throw Error('Changed fitted source owner');const pending=new Map(),pendingStates=[];for(const x of p.sites){const at=global(s,x.at),token=checkStock(world,view,s,x.stock);if(token===null||token===undefined||token===false)throw Error('Fitted existing stock ownership absent');for(const n of x.neighbors)if(n.row){const v=checkStock(world,view,s,n.row);if(v===null||v===undefined||v===false)throw Error('Fitted structural neighbor absent');}const row={world,view,source:s,profile:p,site:x,at,token,checkStock,parts:makeParts(p,x)};pending.set(key(at),row);if(x.stock.asset.startsWith('pack2:')){if(typeof token!=='object'||states.has(token)&&states.get(token).world!==world)throw Error('Foreign fitted Pack2 state');pendingStates.push([token,row]);}}const owner={source:freeze(plain(s)),profile:p,rows:pending,protected:protectedCells.get(p)};if(p.canonicalId==='r3:lumberyard:desert:large:4'&&p.sourceVersion==='608ae53e00c1d71587e7441e7e2ea9919d911070cfcb9bb0894d78187aa55520'){const cells=[...pending.values()].filter(r=>r.site.seat==='brick').map(r=>Object.freeze([...r.at]));if(cells.length!==3814||cells.some(a=>a[1]>=UPPER_MIN_Y||a.some(v=>v!==(v|0)||Math.fround(v)!==v)))throw Error('Wrong exact Desert brick owner extent');owner.desert=Object.freeze({view,source:owner.source,cells:Object.freeze(cells),origin:Object.freeze([...s.origin])});}worlds.set(world,owner);for(const [token,row]of pendingStates)states.set(token,row);return true;}
+ function mountWorld(world,view,checkStock){const a=(view?.sources??[]).filter(candidate);if(!a.length)return false;if(a.length!==1||!verifiedViews.has(view)||!source(a[0])||typeof checkStock!=='function')throw Error('Fitted actual verified owner required');const s=a[0],p=requireLoaded(candidate(s)),prior=worlds.get(world);if(prior&&!same(prior.source,s))throw Error('Changed fitted source owner');const pending=new Map(),pendingStates=[];for(const x of p.sites){const at=global(s,x.at),token=checkStock(world,view,s,x.stock);if(token===null||token===undefined||token===false)throw Error('Fitted existing stock ownership absent');for(const n of x.neighbors)if(n.row){const v=checkStock(world,view,s,n.row);if(v===null||v===undefined||v===false)throw Error('Fitted structural neighbor absent');}const row={world,view,source:s,profile:p,site:x,at,token,checkStock,parts:makeParts(p,x)};pending.set(key(at),row);if(x.stock.asset.startsWith('pack2:')){if(typeof token!=='object'||states.has(token)&&states.get(token).world!==world)throw Error('Foreign fitted Pack2 state');pendingStates.push([token,row]);}}const owner={source:freeze(plain(s)),profile:p,rows:pending,protected:protectedCells.get(p)};if(p.canonicalId==='r3:lumberyard:desert:large:4'&&p.sourceVersion==='608ae53e00c1d71587e7441e7e2ea9919d911070cfcb9bb0894d78187aa55520'){const cells=[...pending.values()].filter(r=>r.site.seat==='brick').map(r=>Object.freeze([...r.at]));if(cells.length!==3814||cells.some(a=>a[1]>=UPPER_MIN_Y||a.some(v=>v!==(v|0)||Math.fround(v)!==v)))throw Error('Wrong exact Desert brick owner extent');owner.desert=Object.freeze({view,source:owner.source,cells:Object.freeze(cells),origin:Object.freeze([...s.origin])});}for(const h of hinges(p)){
+  const sill=checkStock(world,view,s,h.sill)
+  owner.hinges??=new Map()
+  for(const dy of [0,1]){
+   const stock={asset:'pack2:020',orientation:p.profile.west?3:0,at:[h.at[0],h.at[1]+dy,h.at[2]]}
+   const at=global(s,stock.at),token=checkStock(world,view,s,stock)
+   if(!standard(token,stock.orientation)||owner.protected.has(key(stock.at))||states.has(token))throw Error('Wrong hinge leaf')
+   owner.hinges.set(key(at),{stock,at,world,view,s,checkStock,sill,h,parts:makeParts(p,h),token})
+  }
+ }
+ for(const r of owner.hinges?.values()??[])moving.set(r.token,r)
+ worlds.set(world,owner);for(const [token,row]of pendingStates)states.set(token,row);return true;}
  function recheck(row){const owner=worlds.get(row.world);if(!owner||owner.rows.get(key(row.at))!==row||row.checkStock(row.world,row.view,row.source,row.site.stock)!==row.token)throw Error('Stale fitted owner state');for(const n of row.site.neighbors)if(n.row){const v=row.checkStock(row.world,row.view,row.source,n.row);if(v===null||v===undefined||v===false)throw Error('Fitted exact neighboring physical cell removed');}return row.parts;}
- function pack2Parts(state,cell){const row=states.get(state);if(!row)return null;if(key(cell)!==key(row.at))throw Error('Foreign fitted Pack2 cell');return recheck(row);}
+ const moving=new WeakMap()
+ const standard=(t,yaw)=>t?.id===67&&t.variant==='standard'&&t.rotation===yaw&&typeof t.open==='boolean'
+ function hingeAt(world,x,y,z){return worlds.get(world)?.hinges?.has(key([x,y,z]))??false}
+ function hingeChange(world,prior,next){
+  const r=moving.get(prior)
+  if(!r)return true
+  if(r.world!==world||!standard(next,r.stock.orientation)||moving.has(next))return false
+  hingeParts(prior,r.at)
+  r.token=next
+  moving.set(next,r)
+  return true
+ }
+ function hingeParts(state,cell){
+  const r=moving.get(state)
+  if(!r)return null
+  const {world,view,s,checkStock}=r,rows=worlds.get(world)?.hinges
+  if(rows?.get(key(cell))!==r||r.token!==state||checkStock(world,view,s,r.h.sill)!==r.sill)throw Error('Stale fitted hinge')
+  for(const leaf of rows.values())if(checkStock(world,view,s,leaf.stock)!==leaf.token)throw Error('Unpaired fitted hinge')
+  return r.parts
+ }
+ function pack2Parts(state,cell){const row=states.get(state);if(!row)return hingeParts(state,cell);if(key(cell)!==key(row.at))throw Error('Foreign fitted Pack2 cell');return recheck(row);}
  function roofRows(world,filter=()=>true){return [...(worlds.get(world)?.rows.values()??[])].filter(r=>r.site.stock.asset.startsWith('pack3:')&&filter(r.at)).map(r=>({at:r.at,parts:recheck(r)}));}
  function desertOwner(world){return worlds.get(world)?.desert??null;}
  function worldCells(world,prefix){return [...(worlds.get(world)?.rows.values()??[])].filter(r=>r.site.stock.asset.startsWith(prefix)).map(r=>r.at);}
@@ -36,11 +148,11 @@ export function createFittedBearingRuntime(profiles){
  function seat(world,cell,asset){const row=worlds.get(world)?.rows.get(key(cell));if(!row?.site.seat)return null;if(row.site.stock.asset!==asset||cell[1]>=UPPER_MIN_Y)throw Error('Foreign or unsupported upper fitted seat');recheck(row);return row.site.seat;}
  function worldParts(world,cell,asset){const row=worlds.get(world)?.rows.get(key(cell));if(!row)return null;if(row.site.stock.asset!==asset)throw Error('Foreign fitted stock asset');return recheck(row);}
  function reserved(world,x,y,z){const owner=worlds.get(world);return Boolean(owner&&owner.protected.has(key(local(owner.source,[x,y,z]))));}
- function protect(s,a){const p=candidate(s);return Boolean(p&&source(s)&&protectedCells.get(p).has(key(local(s,a))));}
+ function protect(s,a){const p=candidate(s);return Boolean(p&&source(s)&&protectedCells.get(requireLoaded(p)).has(key(local(s,a))));}
  // Existing authored mesh is never replaced; material tint is recorded per exact fitted part.
  function appendPacked(stock,parts,cell,materialTag=21){if(!parts?.length)return stock;const out=new Float32Array(stock.length+parts.length*36*9);out.set(stock);let k=stock.length;for(const {box:b,tint}of parts)for(const [axis,face]of [[0,[0,4,6,2]],[0,[1,3,7,5]],[1,[0,1,5,4]],[1,[2,6,7,3]],[2,[0,2,3,1]],[2,[4,5,7,6]]]){const shade=axis===1?(face[0]===0?.69:1.07):axis===0?.86:.94;for(const i of [0,1,2,0,2,3]){const a=[0,1,2].map(j=>b[j+3*((face[i]>>j)&1)]);out.set([...a.map((n,j)=>cell[j]+n),...tint.map(v=>v*shade),a[0],a[2],materialTag],k);k+=9;}}return out;}
- return freeze({profiles:list,candidate,plan,source,sourceDraft,bindRole,bindBlueprint,fittedManualRow,markView,mountWorld,pack2Parts,emptyParts,biomeParts,worldParts,seat,desertOwner,worldCells,roofRows,reserved,protect,appendPacked});
+ return freeze({profiles:list.slice(0,profiles.length),sourceProfiles:list,candidate,plan,source,sourceDraft,ensureSource,maxPack5LocalY,bindRole,bindBlueprint,fittedManualRow,markView,mountWorld,hingeAt,hingeChange,pack2Parts,emptyParts,biomeParts,worldParts,seat,desertOwner,worldCells,roofRows,reserved,protect,appendPacked});
 }
-export const fittedBearingRuntime=createFittedBearingRuntime([...yardLocalProfiles,...greenhouseLocalProfiles,...tradeLocalProfiles,...practicalForgeProfiles,watchtower418Profile,watchtower165Profile,...scout2FishingHarborProfiles,...scout1PalaceBathProfiles,...scout4Profiles,...scout3Profiles,...scout3Q1687Profiles,...scout2Q1691StockProfiles]);
+export const fittedBearingRuntime=createFittedBearingRuntime([...yardLocalProfiles,...greenhouseLocalProfiles,...tradeLocalProfiles,...practicalForgeProfiles,watchtower418Profile,watchtower165Profile,...scout2FishingHarborProfiles,...scout1PalaceBathProfiles,...scout4Profiles,...scout3Profiles,...scout3Q1687Profiles,...scout2Q1691StockProfiles],sourcePins);
 
 
