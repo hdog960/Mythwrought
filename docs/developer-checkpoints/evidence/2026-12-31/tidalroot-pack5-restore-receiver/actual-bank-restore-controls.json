@@ -1,0 +1,58 @@
+{
+  "authority": false,
+  "source": "r1:harbor-office:enchanted-forest:medium:003",
+  "version": "674e258b7aee9ccc647c90802c4f54ece754379bcbb573860b6beacfad8e3788",
+  "site": "civ:surface-v1:449173:20:-11",
+  "bankSha256": "ac6e4efc9fb741ddde4bcac47443a9a077ccfbf5857ea771262537c102e360d1",
+  "positive": {
+    "restoredExactRows": 2,
+    "snapshotUnchanged": true,
+    "mountedOriginalLayerUnchanged": true,
+    "guardExact": true
+  },
+  "negative": [
+    {
+      "name": "wrong-id",
+      "reason": "Error: Unknown Pack 5 builder variant"
+    },
+    {
+      "name": "wrong-variant",
+      "reason": "Error: Unknown Pack 5 builder variant"
+    },
+    {
+      "name": "wrong-rotation",
+      "reason": "Error: Invalid Pack 5 builder sidecar placement: Legacy or cross-pack physical cell occupied or outside editable bounds"
+    },
+    {
+      "name": "out-of-bounds",
+      "reason": "Error: Invalid Pack 5 builder sidecar placement: Legacy or cross-pack physical cell occupied or outside editable bounds"
+    },
+    {
+      "name": "wrong-anchor",
+      "reason": "exact source owner guard refused"
+    },
+    {
+      "name": "wrong-source-world",
+      "reason": "authenticated fitted WeakMap owner absent"
+    },
+    {
+      "name": "missing-original-owner",
+      "reason": "Error: Invalid Pack 5 builder sidecar placement: Legacy or cross-pack physical cell occupied or outside editable bounds"
+    },
+    {
+      "name": "foreign-base",
+      "reason": "Error: Invalid Pack 5 builder sidecar placement: Legacy or cross-pack physical cell occupied or outside editable bounds"
+    },
+    {
+      "name": "foreign-manual14",
+      "reason": "Error: Invalid Pack 5 builder sidecar placement: Legacy or cross-pack physical cell occupied or outside editable bounds"
+    },
+    {
+      "name": "real-placement",
+      "reason": "Legacy or cross-pack physical cell occupied or outside editable bounds"
+    }
+  ],
+  "sourceGeometryUnchanged": true,
+  "noNativeReplay": true,
+  "privateOnly": true
+}

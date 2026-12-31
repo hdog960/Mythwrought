@@ -1,0 +1,79 @@
+{
+  "phase": "warm",
+  "ready": false,
+  "expected": [
+    {
+      "at": [
+        15757,
+        10,
+        -7943
+      ],
+      "id": 216,
+      "asset": "pack5:086",
+      "role": "furnishing",
+      "manual": false,
+      "pack5": true,
+      "variant": "ledger-service",
+      "orientation": 0,
+      "anchor": [
+        15757,
+        10,
+        -7943
+      ]
+    },
+    {
+      "at": [
+        15758,
+        10,
+        -7924
+      ],
+      "id": 216,
+      "asset": "pack5:086",
+      "role": "furnishing",
+      "manual": false,
+      "pack5": true,
+      "variant": "ledger-service",
+      "orientation": 0,
+      "anchor": [
+        15758,
+        10,
+        -7924
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "seed": 449173,
+      "lease": true,
+      "layerReady": true,
+      "status": "Pack 5 stored data protected and not loaded: Stored Pack 5 construction is damaged or unsupported; no saved bytes changed: Error: Invalid Pack 5 builder sidecar placement: Legacy or cross-pack physical cell occupied or outside editable bounds; Error: Invalid Pack 5 builder sidecar placement: Legacy or cross-pack physical ",
+      "actual": [
+        null,
+        null
+      ],
+      "faults": [],
+      "verdict": {
+        "ready": false,
+        "reason": "pack5-not-yet-present"
+      },
+      "elapsedMs": 44
+    }
+  ],
+  "last": {
+    "seed": 449173,
+    "lease": true,
+    "layerReady": true,
+    "status": "Pack 5 stored data protected and not loaded: Stored Pack 5 construction is damaged or unsupported; no saved bytes changed: Error: Invalid Pack 5 builder sidecar placement: Legacy or cross-pack physical cell occupied or outside editable bounds; Error: Invalid Pack 5 builder sidecar placement: Legacy or cross-pack physical ",
+    "actual": [
+      null,
+      null
+    ],
+    "faults": [],
+    "verdict": {
+      "ready": false,
+      "reason": "pack5-not-yet-present"
+    },
+    "elapsedMs": 44
+  },
+  "error": "Error: Stock Pack5 restore refused: Pack 5 stored data protected and not loaded: Stored Pack 5 construction is damaged or unsupported; no saved bytes changed: Error: Invalid Pack 5 builder sidecar placement: Legacy or cross-pack physical cell occupied or outside editable bounds; Error: Invalid Pack 5 builder sidecar placement: Legacy or cross-pack physical "
+}

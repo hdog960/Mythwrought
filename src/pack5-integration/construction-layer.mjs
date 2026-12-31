@@ -156,7 +156,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     // surface renderer: no mixed legacy/upper instance is admitted yet.
     if(parts.some(p=>(p.cell[1]>=UPPER_MIN_Y)!==(anchor[1]>=UPPER_MIN_Y)))return {ok:false,reason:'Pack5 instance crosses legacy renderer boundary'};
     const oldOwner=fitted.desertOwner(world);
-    const exactRestoringOwner=into!==fixture&&oldOwner&&id==='pack5:080'&&variant==='hearth-running-bond'&&rotation===0&&parts.length===1&&parts[0].cell.every((v,i)=>v===anchor[i])&&fitted.seat(world,anchor,id)==='brick';
+    const exactRestoringOwner=into!==fixture&&parts.length===1&&parts[0].cell.every((v,i)=>v===anchor[i])&&((oldOwner&&id==='pack5:080'&&variant==='hearth-running-bond'&&rotation===0&&fitted.seat(world,anchor,id)==='brick')||fitted.exactTidalrootPack5RestoreOwner(world,anchor,id,rotation,variant));
     if(parts.some(p=>(fitted.reserved(world,...p.cell)&&!exactRestoringOwner)||!withinHost(p.cell)||world.ownsForgottenDepthsConstructionCell?.(...p.cell)||world.get(...p.cell)!==BLOCK.AIR||
       world.manual14Layer?.get?.(p.cell)||world.pack3Runtime?.get?.(p.cell)))
       return {ok:false,reason:'Legacy or cross-pack physical cell occupied or outside editable bounds'};

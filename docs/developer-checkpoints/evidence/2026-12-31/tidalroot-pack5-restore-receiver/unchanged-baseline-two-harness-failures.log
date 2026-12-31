@@ -1,0 +1,170 @@
+Γ£û prior eleven registrations unmodified; only exact two authorized legacy sources qualify (3.4986ms)
+Γ£û the stock Pack 5 mount retires interrupted world requests across a rapid same-seed return (98.9311ms)
+Γä╣ tests 2
+Γä╣ suites 0
+Γä╣ pass 0
+Γä╣ fail 2
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 4706.6141
+
+Γ£û failing tests:
+
+test at tests\civ-harbor-passive-role.test.mjs:3:1
+Γ£û prior eleven registrations unmodified; only exact two authorized legacy sources qualify (3.4986ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   authorProgram: 'Offset sheltered arrival joins a broad net-mending workshop, two unequal dry equipment wings, and a rear lookout and packing gallery overlooking a recessed external quay; no liquid placement or live fishing controllers.',
+  +   canonicalId: 'r1:fishing-lodge:enchanted-forest:medium:003',
+  +   entrance: [
+  +     28,
+  +     1,
+  +     3
+  +   ],
+  +   fixtureAssets: [
+  +     'pack4:058',
+  +     'pack4:059',
+  +     'pack4:057',
+  +     'pack4:057',
+  +     'pack4:059',
+  +     'pack4:058'
+  +   ],
+  +   fixtures: [
+  +     [
+  +       'arrival-seat',
+  +       [
+  +         22,
+  +         1,
+  +         17
+  +       ]
+  +     ],
+  +     [
+  +       'net-mending-table',
+  +       [
+  +         33,
+  +         1,
+  +         26
+  +       ]
+  +     ],
+  +     [
+  +       'net-storage',
+  +       [
+  +         9,
+  +         1,
+  +         39
+  +       ]
+  +     ],
+  +     [
+  +       'equipment-storage',
+  +       [
+  +         57,
+  +         1,
+  +         29
+  +       ]
+  +     ],
+  +     [
+  +       'packing-table',
+  +       [
+  +         49,
+  +         1,
+  +         45
+  +       ]
+  +     ],
+  +     [
+  +       'lookout-bench',
+  +       [
+  +         40,
+  +         1,
+  +         54
+  +       ]
+  +     ]
+  +   ],
+  +   key: 'willownet',
+  +   legacyEvidenceMode: 'legacy-authored-no-live-fishing',
+  +   placementContractSha256: 'f389ededa474b915cd4813b636d02ea6985493dbf08a87f88680721a6b8f6d90',
+  +   rooms: [
+  +     [
+  +       'arrival',
+  +       [
+  +         23,
+  +         1,
+  +         17
+  +       ]
+  +     ],
+  +     [
+  +       'net-workshop',
+  +       [
+  +         34,
+  +         1,
+  +         26
+  +       ]
+  +     ],
+  +     [
+  +       'west-net-store',
+  +       [
+  +         10,
+  +         1,
+  +         39
+  +       ]
+  +     ],
+  +     [
+  +       'east-equipment',
+  +       [
+  +         58,
+  +         1,
+  +         29
+  +       ]
+  +     ],
+  +     [
+  +       'packing-gallery',
+  +       [
+  +         50,
+  +         1,
+  +         45
+  +       ]
+  +     ],
+  +     [
+  +       'rear-lookout',
+  +       [
+  +         41,
+  +         1,
+  +         54
+  +       ]
+  +     ]
+  +   ],
+  +   sourceVersion: '5b139a7c055e20c24a1312599bfec7996fff1ef344eba1a01e9e230453c1421c'
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///D:/MW-CIV-Sundried-Pixel-Private-q1737/stage/tests/civ-harbor-passive-role.test.mjs:3:468)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { key: 'willownet', canonicalId: 'r1:fishing-lodge:enchanted-forest:medium:003', sourceVersion: '5b139a7c055e20c24a1312599bfec7996fff1ef344eba1a01e9e230453c1421c', placementContractSha256: 'f389ededa474b915cd4813b636d02ea6985493dbf08a87f88680721a6b8f6d90', entrance: [ 28, 1, 3 ], fixtureAssets: [ 'pack4:058', 'pack4:059', 'pack4:057', 'pack4:057', 'pack4:059', 'pack4:058' ], fixtures: [ [Array], [Array], [Array], [Array], [Array], [Array] ], rooms: [ [Array], [Array], [Array], [Array], [Array], [Array] ], legacyEvidenceMode: 'legacy-authored-no-live-fishing', authorProgram: 'Offset sheltered arrival joins a broad net-mending workshop, two unequal dry equipment wings, and a rear lookout and packing gallery overlooking a recessed external quay; no liquid placement or live fishing controllers.' },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\pack5-integration-live.test.mjs:372:1
+Γ£û the stock Pack 5 mount retires interrupted world requests across a rapid same-seed return (98.9311ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\MW-CIV-Sundried-Pixel-Private-q1737\stage\tests\civilization\desert-stream.mjs' imported from D:\MW-CIV-Sundried-Pixel-Private-q1737\stage\tests\pack5-integration-live.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/MW-CIV-Sundried-Pixel-Private-q1737/stage/tests/civilization/desert-stream.mjs'
+  }

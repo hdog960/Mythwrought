@@ -1,0 +1,58 @@
+{
+  "authority": false,
+  "head": "719875e2e5c19e7107f9fde8dfd875571a984e10",
+  "release": "20261231-alpha-tidalroot-pack5-restore-q1749",
+  "version": "20261231-v1749",
+  "rebasedFrom": "0c63778750b6470ea0c80125a463d347ef0027d9",
+  "preservedUnrelatedRoleFiles": [
+    "src/civilization/original-general-store.mjs",
+    "src/civilization/original-pet-shops.mjs"
+  ],
+  "files": [
+    {
+      "path": "src/civilization/fitted-bearing-runtime.mjs",
+      "before": "c6dda2ec7db3fba3e67387d831c3a30e10a775f2404d89d4fd93d337ec233ba4",
+      "after": "8cc67baeab975a64175eeae308aa560872bf023a575acca84b0d2804fe7c8b72"
+    },
+    {
+      "path": "src/pack5-integration/construction-layer.mjs",
+      "before": "d94fcd5be3331f317b93c1c8ec29e6ee4033435ac2a716164f6fed46c8f62894",
+      "after": "cd6df2d63b515ccf59c218bffdc893d74da931950d5e5c1a28322b0c76e3b9c5"
+    },
+    {
+      "path": "index.html",
+      "before": "b5fd1d513c332179679348b9e7a5f7c72bbf226c84960ca49cd0007b32e8adc7",
+      "after": "3d5d378a4f6fed156b8f3bcb038f8ec9b8916edc9e26c620e432c25bfb421107"
+    },
+    {
+      "path": "recover.html",
+      "before": "8530371a43158159598b44b230ed4596774f54f1264f51518c250b71991f4ff5",
+      "after": "c5d18d541435456b500001e2ef6c2f406cd1e4708adbe03ccf012b55b58cf240"
+    },
+    {
+      "path": "sw-m5.js",
+      "before": "7ce083022eea74e9d0cfc913b0510a17ee188214c58d25b642bc8f5427b7d0e9",
+      "after": "2e356d89122453ef23f8c335e58f792c24b9fe6927801126d6f256de2fa6eeb9"
+    },
+    {
+      "path": "sw-nonblock-stage.js",
+      "before": "d433af27199c43d732e85a51119fbe75ab08f1fe90502d31a2a9231ec8d22f0d",
+      "after": "0f33f2614b2e177fc20a9b7fcc37b0473abdc5fd425953e81793199a82ecd6e0"
+    },
+    {
+      "path": "src/app-update.mjs",
+      "before": "42fcd2019f40ee7161cd22aee149cfddb138de2dddfa382b6e5e1dc10d15bde7",
+      "after": "d5dd400dbbe4ad63d28f527560faf80887aa9d137c1c2ff6c9c3d8312c8343f2"
+    },
+    {
+      "path": "nonblock-stage-assets.json",
+      "before": "af295a415af587d42dbcb19a9952e55e306138b81a7e5fb45cfac03a39f31368",
+      "after": "19db073352c6dea4ca191e091ccb7756f68706f2becb1af7733f92dcb42f1836"
+    }
+  ],
+  "manifestSha256": "19db073352c6dea4ca191e091ccb7756f68706f2becb1af7733f92dcb42f1836",
+  "assets": 2358,
+  "officialUnchanged": 775,
+  "canonicalProductionSha256": "3fc6e9a7a0538f5f1015dd9c0c744028912f4b5c716b8bbd7e15d30e7f539a26",
+  "privateCandidateNotPublished": true
+}

@@ -1,0 +1,128 @@
+{
+  "authority": false,
+  "noCatalogCredit": true,
+  "noGameplayOrSave": true,
+  "originalProfile": "D:\\MW-CIV-Tidalroot-Pixel-Private-q1743/A-live-q1746/profile",
+  "clonedProfile": "D:\\MW-CIV-Tidalroot-Pixel-Private-q1743/A-failed-readonly-profile-clone",
+  "originalProfileFilePins": {
+    "000004.log": "212fca30e69c97fd6a9e2dda55f9e27c9575bf9a93a7e91f21a121f253c740b1",
+    "000005.ldb": "f8211277bfc04742f0fac5919a5f4bd98711d91c1100a46a4e681b8571dc11ab",
+    "000006.log": "79dcdcfafe6c8ee05644b27dbb8e620b2bb1eb2835c2dc1dfe8b744a50e35859",
+    "000007.ldb": "035bd80e0f10212f482987c24629ec3671886ea8f8617d6abb5150ec92fb4cec"
+  },
+  "origin": "http://127.0.0.1:55900",
+  "originClosed": "ECONNREFUSED",
+  "exactPins": [
+    "8c287305bb4dd11dae74efab595e116a2f09e4a04969336a806d8633fcb28a54",
+    "93387e64e6575dd2ad53ecef20248238ed1c86023031425eb7d5526ac7962d2a",
+    "01eb6b3c3eae7597f15dde50e65d9229251ac6c18c6c42314e48832c33efcbee",
+    "da4bea741c996aadab18057563fcc95d11a15c12f4768ef03bf249d029fe0c7a",
+    "d838959888efe3eb444406d303054908bd27ece39c677d854e730776bc39997c",
+    "ca2c5160363f0233b767cc3a35cee467cb91e07e6fee63eb1c0b8a4bb120342e"
+  ],
+  "expected": [
+    {
+      "at": [
+        15757,
+        10,
+        -7943
+      ],
+      "id": 216,
+      "asset": "pack5:086",
+      "role": "furnishing",
+      "manual": false,
+      "pack5": true,
+      "variant": "ledger-service",
+      "orientation": 0,
+      "anchor": [
+        15757,
+        10,
+        -7943
+      ]
+    },
+    {
+      "at": [
+        15758,
+        10,
+        -7924
+      ],
+      "id": 216,
+      "asset": "pack5:086",
+      "role": "furnishing",
+      "manual": false,
+      "pack5": true,
+      "variant": "ledger-service",
+      "orientation": 0,
+      "anchor": [
+        15758,
+        10,
+        -7924
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "seed": null,
+      "offline": true,
+      "lease": false,
+      "status": "Off. Physical-iPhone review required before production deployment.",
+      "primary": "{\"format\":\"mythwrought.pack5.builder-layer.v1\",\"seed\":449173,\"entries\":[[15757,10,-7943,\"pack5:086\",0,\"ledger-service\"],[15758,10,-7924,\"pack5:086\",0,\"ledger-service\"]]}",
+      "journal": "{\"version\":1,\"seed\":449173,\"checksum\":\"d7383761\",\"raw\":\"{\\\"format\\\":\\\"mythwrought.pack5.builder-layer.v1\\\",\\\"seed\\\":449173,\\\"entries\\\":[[15757,10,-7943,\\\"pack5:086\\\",0,\\\"ledger-service\\\"],[15758,10,-7924,\\\"pack5:086\\\",0,\\\"ledger-service\\\"]]}\"}",
+      "actual": null,
+      "pose": null,
+      "faults": null,
+      "verdict": {
+        "ready": false,
+        "reason": "pack5-not-yet-present"
+      },
+      "elapsedMs": 18
+    },
+    {
+      "seed": null,
+      "offline": true,
+      "lease": false,
+      "status": "Off. Physical-iPhone review required before production deployment.",
+      "primary": "{\"format\":\"mythwrought.pack5.builder-layer.v1\",\"seed\":449173,\"entries\":[[15757,10,-7943,\"pack5:086\",0,\"ledger-service\"],[15758,10,-7924,\"pack5:086\",0,\"ledger-service\"]]}",
+      "journal": "{\"version\":1,\"seed\":449173,\"checksum\":\"d7383761\",\"raw\":\"{\\\"format\\\":\\\"mythwrought.pack5.builder-layer.v1\\\",\\\"seed\\\":449173,\\\"entries\\\":[[15757,10,-7943,\\\"pack5:086\\\",0,\\\"ledger-service\\\"],[15758,10,-7924,\\\"pack5:086\\\",0,\\\"ledger-service\\\"]]}\"}",
+      "actual": null,
+      "pose": null,
+      "faults": null,
+      "verdict": {
+        "ready": false,
+        "reason": "pack5-not-yet-present"
+      },
+      "elapsedMs": 319
+    },
+    {
+      "seed": 449173,
+      "offline": true,
+      "lease": true,
+      "status": "Off. Physical-iPhone review required before production deployment.",
+      "primary": "{\"format\":\"mythwrought.pack5.builder-layer.v1\",\"seed\":449173,\"entries\":[[15757,10,-7943,\"pack5:086\",0,\"ledger-service\"],[15758,10,-7924,\"pack5:086\",0,\"ledger-service\"]]}",
+      "journal": "{\"version\":1,\"seed\":449173,\"checksum\":\"d7383761\",\"raw\":\"{\\\"format\\\":\\\"mythwrought.pack5.builder-layer.v1\\\",\\\"seed\\\":449173,\\\"entries\\\":[[15757,10,-7943,\\\"pack5:086\\\",0,\\\"ledger-service\\\"],[15758,10,-7924,\\\"pack5:086\\\",0,\\\"ledger-service\\\"]]}\"}",
+      "actual": [
+        null,
+        null
+      ],
+      "pose": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 11,
+        "yaw": 3.141592653589793,
+        "seed": 449173,
+        "creative": false,
+        "onGround": true
+      },
+      "faults": [],
+      "verdict": {
+        "ready": false,
+        "reason": "pack5-not-yet-present"
+      },
+      "elapsedMs": 18189
+    }
+  ],
+  "errors": [],
+  "elapsedMs": 18440,
+  "ready": false,
+  "finalStatus": "Off. Physical-iPhone review required before production deployment."
+}
