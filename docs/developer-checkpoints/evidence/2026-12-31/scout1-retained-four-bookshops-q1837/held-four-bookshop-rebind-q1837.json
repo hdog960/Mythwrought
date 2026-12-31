@@ -1,0 +1,170 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "actualNewMount": false,
+  "head": "9d56f2cbba764fd1d5e6ff4b9ab54b448919da4a",
+  "revision": 1837,
+  "pins": [
+    "e6d14d60b4c4203b9aab2966fa0c7711bc3ff525a1ef22d376e84f1d07efba9f",
+    "4a8a5ac064f5b144c5a08e73d25eedd6b8c4e1d8e6d48c0f5542d858942450c6",
+    "2fc62ddfb1e3a187bc3fdef6100604500969dd6826e2085d0c5fe5223509c3a8",
+    "36da7894cda0591b7e6513dc4cf4dfc3e13b0d414f571babbdce563c36347e8d",
+    "558a4b53b06d51f76782189fa2ebd024c6bd247313a4176cc3f7b7ea0625754c",
+    "2a8e121a9d97e49210b29bade027b755dd1c2f01cb59f3092f83bbe7824ff90d"
+  ],
+  "priorHead": "37ee67e5729efcffdc30353dfb9cdff419a6bcda",
+  "priorRevision": 1836,
+  "priorPins": [
+    "8f409141a3172cf085b69a5ef83216c0dbfe9ca8ceaba1a0bb3a061507b1a95c",
+    "94aa5a8730aa657ed7efdf5788dc3bb6c53c8447f5cef479756fe2288cfb3e3f",
+    "eaa17a9e290628bc851b67f353b5798df5d16970ecb3e1d5d5eebd02e672ade1",
+    "5e20a5f21ded20b263da834453e1cff6297b001770566fc52310439ed066093c",
+    "49c9d71b62c690e3bfbea11b1ab3d1ba38a4a3d91a14ead28e5c6bd9717876ae",
+    "7e72b5186abffcff8518abf566d220498dda14ecd193b45eb7965e9bdcae5a07"
+  ],
+  "priorClosureSha": "a940151faad58cb99dc4720701e2e0cf3c43df9910069d46905c5aa7affd3387",
+  "priorControlSha": "ba93d83d742801c539ab78dd81aa563cc9bac9cf7eaf977277e7ba5bba792868",
+  "priorWarmSha": "61248d53625840d27a0ba295cfcace091008285154530f1ca2c50e75edcffe26",
+  "runtimeCurrentCanonicalSha": "a0b0c520d935510dbc2befdbd75d9fd1127d4445f30af823812b1136352b561c",
+  "adapterCurrentCanonicalSha": "1e5de1fa9eb53713eaefcdfbb63c67abdc5eb84163cc16ea40d2679472bcf7e4",
+  "currentCanonicalLeafSha": "0f8944d3c22ec456acfd633c391e2d5fc2588862c0a8054a99dc614cc7cb4bc2",
+  "privateFiveLeafSha": "cf53b9b91adab5a8826fa1ec1697fb918e23c5ab7e15993e4b534e44d19a6df0",
+  "currentCanonicalLeafSubject": "r2:bookshop:mountain:medium:03",
+  "sourceRuntimeDiff": [
+    "src/app-update.mjs",
+    "src/civilization/fitted-bearing-runtime.mjs",
+    "src/civilization/fitted-yard-source.mjs",
+    "src/civilization/scout-mountainsnow-bookshop-q1832-pins.mjs"
+  ],
+  "allOtherStockSourceRuntimeUnchanged": true,
+  "records": [
+    {
+      "id": "r2:bookshop:mountain:medium:01",
+      "source": "57241157f851bad17817666aea9a791c1a4d451b7268c1213d795e559e606abf",
+      "contract": "ddd6913511620c7710bd76aa8d4b3c2d6f4566321096329c9664f82419edcca1",
+      "profile": "9cc21cdca3fd49b95c079d6d74a72cf4c7fdd0a0513d7cdd562418fb79b30cc2",
+      "origin": [
+        128,
+        17,
+        128
+      ],
+      "rawBank": "D:\\MW-CIV-Scout-Forest-Cohorts-q1832/actual-five-bookshop-r2_bookshop_mountain_medium_01-q1836-128_17_128-mounted-before-verification.json",
+      "rawBankSha256": "e6859bc2893e41e38bd04371ca4250d9275bf5b6316ddeec190690b83ac7d2f6",
+      "rawSavedDigest": "51e0160aa8137ac3fc9ccc7f587e06422be01a7d5a281fb8c405d5d4f160122b",
+      "rawBeforeDigest": "e1dfb90dfa378ce1cc32a3fbad8734ad20a150f9160eb4f89e7b218a3607eb29",
+      "sourceRef": {
+        "canonicalId": "r2:bookshop:mountain:medium:01",
+        "sourceVersion": "57241157f851bad17817666aea9a791c1a4d451b7268c1213d795e559e606abf",
+        "recipeSha256": "9cc21cdca3fd49b95c079d6d74a72cf4c7fdd0a0513d7cdd562418fb79b30cc2",
+        "origin": [
+          128,
+          17,
+          128
+        ],
+        "turns": 0,
+        "count": 649,
+        "rowsSha256": "77bf483a354853b347a55bb8a1d8c0be78546710d5ee3cb5a15cc5b1be74cefa"
+      },
+      "priorHold": "Unsupported fitted owner pack3:023",
+      "currentReceiverExact": true,
+      "actualOldMountRetained": true,
+      "noNewMount": true
+    },
+    {
+      "id": "r2:bookshop:snow:small:01",
+      "source": "3d854dc4061ff6d96b197716ff0f21f8769d4ee797554eecaf0f6a7d92f79b99",
+      "contract": "54d3fea7f7bfd87af872fbcfee219e01cf67a9840ac0fd5f560ec78822c8997a",
+      "profile": "adae7f20a3250ff43a3c2184fdfb4c79f0ac5e62802a870446737fce01e2390c",
+      "origin": [
+        128,
+        17,
+        128
+      ],
+      "rawBank": "D:\\MW-CIV-Scout-Forest-Cohorts-q1832/actual-five-bookshop-r2_bookshop_snow_small_01-q1836-128_17_128-mounted-before-verification.json",
+      "rawBankSha256": "fe5d8a93a9fecbc27df3852f5f5c9a3d6442ec3e189a97e12426780f29f6660d",
+      "rawSavedDigest": "b47b37aa36770829899f34f23293d0f3e8e3b9376e3e89dd7fb172bda61b03b6",
+      "rawBeforeDigest": "e1dfb90dfa378ce1cc32a3fbad8734ad20a150f9160eb4f89e7b218a3607eb29",
+      "sourceRef": {
+        "canonicalId": "r2:bookshop:snow:small:01",
+        "sourceVersion": "3d854dc4061ff6d96b197716ff0f21f8769d4ee797554eecaf0f6a7d92f79b99",
+        "recipeSha256": "adae7f20a3250ff43a3c2184fdfb4c79f0ac5e62802a870446737fce01e2390c",
+        "origin": [
+          128,
+          17,
+          128
+        ],
+        "turns": 0,
+        "count": 614,
+        "rowsSha256": "754e3ddfcd4863d736312a4e1bc14f01ace8a4cafd2a368812230cd737c97660"
+      },
+      "priorHold": "Unsupported fitted owner pack3:025",
+      "currentReceiverExact": true,
+      "actualOldMountRetained": true,
+      "noNewMount": true
+    },
+    {
+      "id": "r2:bookshop:snow:medium:03",
+      "source": "2b482bc7c424651a833c1fac221e2e2f2ace870425725cef0a84ff62abc17b62",
+      "contract": "59674952bf7ea6627ada7b967145dea3edd29a310f59e3d3d31be6d8d61f109d",
+      "profile": "4dd8c17aef2cd654e18cbd6cf6deffa1f9e1fd2112eb619658f2c8122d6d3975",
+      "origin": [
+        120,
+        17,
+        128
+      ],
+      "rawBank": "D:\\MW-CIV-Scout-Forest-Cohorts-q1832/actual-five-bookshop-r2_bookshop_snow_medium_03-q1836-120_17_128-mounted-before-verification.json",
+      "rawBankSha256": "1939519d2d21848d61fdb6bf480e0c0d093bb2c3136eba83df9e806170a7c919",
+      "rawSavedDigest": "557bb6bc8a7bd6c06dcc466a4f0de278b6dcd0fc4b0b913f169d805748740b86",
+      "rawBeforeDigest": "e1dfb90dfa378ce1cc32a3fbad8734ad20a150f9160eb4f89e7b218a3607eb29",
+      "sourceRef": {
+        "canonicalId": "r2:bookshop:snow:medium:03",
+        "sourceVersion": "2b482bc7c424651a833c1fac221e2e2f2ace870425725cef0a84ff62abc17b62",
+        "recipeSha256": "4dd8c17aef2cd654e18cbd6cf6deffa1f9e1fd2112eb619658f2c8122d6d3975",
+        "origin": [
+          120,
+          17,
+          128
+        ],
+        "turns": 0,
+        "count": 31,
+        "rowsSha256": "66432a2e0d33f51935a1819a27305060a1c3acb6ef12f34b205a3b1aa0546acc"
+      },
+      "priorHold": "Invalid registered shape",
+      "currentReceiverExact": true,
+      "actualOldMountRetained": true,
+      "noNewMount": true
+    },
+    {
+      "id": "r2:bookshop:enchanted-forest:medium:02",
+      "source": "bbcbb243425bad1260aae3ccffe5e218357e9c02c085ae4876794f56b576735e",
+      "contract": "7702c8e4d4a2a019c8af39019a52341c822ef5b1d6c48772d941448b0d07d132",
+      "profile": "ff19abdf3c4fb2f1d1c42acb7b90a3f20479fd34c7a8690567ca88fe1e66cc03",
+      "origin": [
+        120,
+        17,
+        128
+      ],
+      "rawBank": "D:\\MW-CIV-Scout-Forest-Cohorts-q1832/actual-five-bookshop-r2_bookshop_enchanted-forest_medium_02-q1836-120_17_128-mounted-before-verification.json",
+      "rawBankSha256": "18e9d12f96981831344ad10bda314300d0ca64aac7103a801c9e31358d4bd4f8",
+      "rawSavedDigest": "4e01456f08fc178daff08e3390d5b9eef02c9ac2e364a886249afdd9195cae43",
+      "rawBeforeDigest": "e1dfb90dfa378ce1cc32a3fbad8734ad20a150f9160eb4f89e7b218a3607eb29",
+      "sourceRef": {
+        "canonicalId": "r2:bookshop:enchanted-forest:medium:02",
+        "sourceVersion": "bbcbb243425bad1260aae3ccffe5e218357e9c02c085ae4876794f56b576735e",
+        "recipeSha256": "ff19abdf3c4fb2f1d1c42acb7b90a3f20479fd34c7a8690567ca88fe1e66cc03",
+        "origin": [
+          120,
+          17,
+          128
+        ],
+        "turns": 0,
+        "count": 29,
+        "rowsSha256": "2f7ae4ce5f054e5b36468f177a57fc5dcc9c25859ffe137dd64ed974a1be39b4"
+      },
+      "priorHold": "Invalid registered shape",
+      "currentReceiverExact": true,
+      "actualOldMountRetained": true,
+      "noNewMount": true
+    }
+  ]
+}
