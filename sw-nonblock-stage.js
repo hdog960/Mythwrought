@@ -3,9 +3,9 @@ const workerUrl=new URL(self.location.href);
 const staging=['localhost','127.0.0.1'].includes(workerUrl.hostname)&&
   workerUrl.searchParams.get('nonblock-staging')==='1';
 const CACHE_PREFIX='mythwrought-nonblock-stage-shell-';
-const STAGE_VERSION='20261231-v1770001';
-const STAGE_PREVIOUS_VERSION="20261231-v1763001";
-const SITE_RELEASE='20261231-alpha-palecreel-visitor-777';
+const STAGE_VERSION='20261231-v1772001';
+const STAGE_PREVIOUS_VERSION="20261231-v1770001";
+const SITE_RELEASE='20261231-alpha-scout1-mountain-academy48-source-only-1772';
 const CACHE_NAME=CACHE_PREFIX+STAGE_VERSION;
 const scopeUrl=new URL(self.registration.scope);
 const manifestUrl=new URL('./nonblock-stage-assets.json',scopeUrl).href;
