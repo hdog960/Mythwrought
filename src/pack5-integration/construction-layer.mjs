@@ -156,7 +156,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     // surface renderer: no mixed legacy/upper instance is admitted yet.
     if(parts.some(p=>(p.cell[1]>=UPPER_MIN_Y)!==(anchor[1]>=UPPER_MIN_Y)))return {ok:false,reason:'Pack5 instance crosses legacy renderer boundary'};
     const oldOwner=fitted.desertOwner(world);
-    const exactRestoringOwner=into!==fixture&&parts.length===1&&parts[0].cell.every((v,i)=>v===anchor[i])&&((oldOwner&&id==='pack5:080'&&variant==='hearth-running-bond'&&rotation===0&&fitted.seat(world,anchor,id)==='brick')||fitted.exactTidalrootPack5RestoreOwner(world,anchor,id,rotation,variant));
+    const exactRestoringOwner=into!==fixture&&parts.length===1&&parts[0].cell.every((v,i)=>v===anchor[i])&&((oldOwner&&id==='pack5:080'&&variant==='hearth-running-bond'&&rotation===0&&fitted.seat(world,anchor,id)==='brick')||fitted.exactAuthenticatedPack5RestoreOwner(world,anchor,id,rotation,variant));
     if(parts.some(p=>(fitted.reserved(world,...p.cell)&&!exactRestoringOwner)||!withinHost(p.cell)||world.ownsForgottenDepthsConstructionCell?.(...p.cell)||world.get(...p.cell)!==BLOCK.AIR||
       world.manual14Layer?.get?.(p.cell)||world.pack3Runtime?.get?.(p.cell)))
       return {ok:false,reason:'Legacy or cross-pack physical cell occupied or outside editable bounds'};
@@ -359,6 +359,8 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
          snapshot.format!==PACK5_BUILDER_SIDECAR||snapshot.seed!==seed||
          !Array.isArray(snapshot.entries)||snapshot.entries.length>PACK5_BUILDER_MAX_INSTANCES)
         throw Error('Invalid or cross-seed Pack 5 builder sidecar');
+      const mountedSundried=fitted.sundriedPartition(world,world.pack5Layer);
+      if(mountedSundried&&JSON.stringify(snapshot)!==JSON.stringify(world.pack5Layer.snapshot()))throw Error('Exact authenticated Sundried saved source rows required');
       const desert=fitted.desertOwner(world);
       if(desert){const rows=new Map(snapshot.entries.map(row=>[row.slice(0,3).join(','),row]));if(rows.size!==snapshot.entries.length||desert.cells.some(a=>{const r=rows.get(a.join(','));return !r||r[3]!=='pack5:080'||r[4]!==0||r[5]!=='hearth-running-bond';}))throw Error('Exact Desert saved source rows required');}
       const replacement=makePack5Fixture(PACK5_BUILDER_FAMILIES);

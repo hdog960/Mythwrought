@@ -1,0 +1,54 @@
+{
+  "authority": false,
+  "head": "3573a728854311b61751218f067a7a927dd9ea95",
+  "release": "20261231-alpha-sundried-renderer-restore-q1761",
+  "version": "20261231-v1761",
+  "files": [
+    {
+      "path": "src/civilization/fitted-bearing-runtime.mjs",
+      "before": "db255874e42ed31da586a0d9d28a6a02cd3d468f11fa5b62ddd7e369314feaaa",
+      "after": "bfb19ffcb319dc7381892359800b56922b1435aa588064c8e742d015d3021efa"
+    },
+    {
+      "path": "src/pack5-integration/construction-layer.mjs",
+      "before": "cd6df2d63b515ccf59c218bffdc893d74da931950d5e5c1a28322b0c76e3b9c5",
+      "after": "6d9b173d4034aabf42190bc8ab00a2745ed8391a4545a384453a54b88d063ea4"
+    },
+    {
+      "path": "index.html",
+      "before": "39cb94a56b07e1c8fb4880b780ffe447ac8abb9302a2f19b82f0fda4346b9223",
+      "after": "fdcdf340a8cc29b9a2241e1a1cabe9bd90b08748255b33fa7351ef7c6a6e2ff9"
+    },
+    {
+      "path": "recover.html",
+      "before": "51e9273dd02f47e94521b94cb9081e16ac4b3cf9f60ba7ad90f9b59905d4f386",
+      "after": "b4ac228fdfb662cf60dc3c57e596d93dc40a6ab9e6ac56094ddaa7004ab814b8"
+    },
+    {
+      "path": "sw-m5.js",
+      "before": "34fdc8fb657dabf5de07ddab5ce0d161316ce2eb3df8c15eaaba319ad1290df2",
+      "after": "26fe4fe28413978ae71dcfb0504dfb2d764353a8a75ec063a9882d2f36408543"
+    },
+    {
+      "path": "sw-nonblock-stage.js",
+      "before": "cc1df9399ddf2ef7d508fd0dff79fc824cf5780f233d50105917263c478bb543",
+      "after": "229ec93f40f9a513f385b0aff56bc9314b8d016ac846b98b9d827eab21f879e7"
+    },
+    {
+      "path": "src/app-update.mjs",
+      "before": "f6533f89ce440b250fd3fb09ba6180b3a6390965237f465a84fbdf7f7f48369e",
+      "after": "be0fcbe3bad71b91ddf797f1193310919074051a29ff330d0e23c6192ea673c3"
+    },
+    {
+      "path": "nonblock-stage-assets.json",
+      "before": "dd5e6f23c34461c59e1b5ff6516d07bd742d91ed3cf4bcdd4903e8923b072852",
+      "after": "4bab3d145ada2e467cee061832376027b798442696202c00f5dcc5a3213c27f2"
+    }
+  ],
+  "manifestSha256": "4bab3d145ada2e467cee061832376027b798442696202c00f5dcc5a3213c27f2",
+  "assets": 2362,
+  "officialUnchanged": 776,
+  "noSourceGeometryMutation": true,
+  "noBudgetChange": true,
+  "explicitSourceVersionOnly": true
+}

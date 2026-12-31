@@ -78,10 +78,16 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
  }
  function sundriedPartition(world,layer){
   const b=bases.get(world),owner=worlds.get(world);
-  if(!b?.live||layer!==b.layer||world.pack5Layer!==layer||!owner||
-     owner.profile.canonicalId!=='r2:potion-shop:desert:small:01'||!courtyard(owner.profile)||
-     b.view.sources[0].sourceVersion!==owner.profile.sourceVersion)return null;
-  return b.select;
+  if(!b?.live||!owner||owner.profile.canonicalId!=='r2:potion-shop:desert:small:01'||!courtyard(owner.profile)||
+     b.view.sources[0].sourceVersion!==owner.profile.sourceVersion||!source(owner.source))return null;
+  if(layer===b.layer&&world.pack5Layer===layer)return b.select;
+  // The ordinary renderer restores a separate layer before publication. Bind
+  // only the byte-identical, authenticated mounted source; never expand budgets.
+  if(!layer||layer.seed!==world.seed||(world.pack5Layer!==b.layer&&world.pack5Layer!==layer)||layer.count()!==846)return null;
+  if(b.renderer?.layer===layer&&b.renderer.revision===layer.desertRevision&&b.renderer.originalRevision===b.layer.desertRevision)return b.renderer.select;
+  if(!same(layer.snapshot(),b.layer.snapshot())||layer.list().some(r=>!b.selectRow(layer,r)))return null;
+  const select=r=>b.renderer?.layer===layer&&b.renderer.revision===layer.desertRevision&&b.renderer.originalRevision===b.layer.desertRevision&&b.selectRow(layer,r);
+  b.renderer={layer,revision:layer.desertRevision,originalRevision:b.layer.desertRevision,select};return select;
  }
  function courtyardKiln(world,a){
   const b=bases.get(world);
@@ -307,11 +313,13 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
   }
   if(rows.size!==846)throw Error('Wrong Sundried partition');
   b.layer=world.pack5Layer;
-  b.select=r=>{
-   if(bases.get(world)!==b||!b.live||world.pack5Layer!==b.layer||worlds.get(world)?.source.sourceVersion!==p.sourceVersion||!coord(r?.anchor))return false;
-   const c=rows.get(key(r.anchor)),live=b.layer.cell(r.anchor);
-   return !!c&&!!live&&same(live.anchor,r.anchor)&&live.symbolicId===r.symbolicId&&live.variant===r.variant&&live.rotation===r.rotation&&c.asset===r.symbolicId&&c.variant===r.variant&&c.orientation===r.rotation;
+  b.selectRow=(layer,r)=>{
+   if(bases.get(world)!==b||!b.live||(world.pack5Layer!==b.layer&&world.pack5Layer!==layer)||worlds.get(world)?.source.sourceVersion!==p.sourceVersion||!coord(r?.anchor))return false;
+   const c=rows.get(key(r.anchor)),live=layer.cell(r.anchor),original=b.layer.cell(r.anchor);
+   const exact=x=>!!x&&same(x.anchor,r.anchor)&&x.symbolicId===r.symbolicId&&x.variant===r.variant&&x.rotation===r.rotation;
+   return !!c&&exact(live)&&exact(original)&&c.asset===r.symbolicId&&c.variant===r.variant&&c.orientation===r.rotation;
   };
+  b.select=r=>b.selectRow(b.layer,r);
   b.live=true;
   for(const at of courtyardCells(p)){
    const base=[at[0],0,at[2]];
@@ -382,11 +390,16 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
  }
  function worldParts(world,cell,asset){const row=worlds.get(world)?.rows.get(key(cell));if(!row)return null;if(row.site.stock.asset!==asset)throw Error('Foreign fitted stock asset');return recheck(row);}
  function exactTidalrootPack5RestoreOwner(world,anchor,id,rotation,variant){const owner=worlds.get(world),row=owner?.rows.get(key(anchor)),p=owner?.profile;if(!row||!p||!source(owner.source)||p.canonicalId!=='r1:harbor-office:enchanted-forest:medium:003'||p.sourceVersion!=='674e258b7aee9ccc647c90802c4f54ece754379bcbb573860b6beacfad8e3788'||p.placementContractSha256!=='180248387d18a46a4364ad1b637880cda6aa6dbd5d4f682c04faa6f6730b4cec'||p.profileSha256!=='3b56ba4a0dd003d38fb8acaa2e7d6bfb803e0e94d2a8725f095866a708f74b83'||id!=='pack5:086'||variant!=='ledger-service'||rotation!==0)return false;const st=row.site.stock,loc=local(owner.source,anchor);if(!['28,1,5','29,1,24'].includes(key(loc))||!same(st.at,loc)||st.asset!==id||st.variant!==variant||orient(st.orientation)!==rotation||st.role!=='furnishing'||!same(row.at,anchor))return false;const live=world.pack5Layer?.cell(anchor);if(!live||live.symbolicId!==id||live.variant!==variant||live.rotation!==rotation||!same(live.anchor,anchor))return false;recheck(row);return true;}
+ function exactAuthenticatedPack5RestoreOwner(world,anchor,id,rotation,variant){
+  if(exactTidalrootPack5RestoreOwner(world,anchor,id,rotation,variant))return true;
+  const layer=world.pack5Layer,select=sundriedPartition(world,layer),live=layer?.cell(anchor);
+  return !!select&&!!live&&same(live.anchor,anchor)&&live.symbolicId===id&&live.rotation===rotation&&live.variant===variant&&select(live)===true;
+ }
  function reserved(world,x,y,z){const owner=worlds.get(world);return Boolean(owner&&owner.protected.has(key(local(owner.source,[x,y,z]))));}
  function protect(s,a){const p=candidate(s);return Boolean(p&&source(s)&&protectedCells.get(requireLoaded(p)).has(key(local(s,a))));}
  // Existing authored mesh is never replaced; material tint is recorded per exact fitted part.
  function appendPacked(stock,parts,cell,materialTag=21){if(!parts?.length)return stock;const out=new Float32Array(stock.length+parts.length*36*9);out.set(stock);let k=stock.length;for(const {box:b,tint}of parts)for(const [axis,face]of [[0,[0,4,6,2]],[0,[1,3,7,5]],[1,[0,1,5,4]],[1,[2,6,7,3]],[2,[0,2,3,1]],[2,[4,5,7,6]]]){const shade=axis===1?(face[0]===0?.69:1.07):axis===0?.86:.94;for(const i of [0,1,2,0,2,3]){const a=[0,1,2].map(j=>b[j+3*((face[i]>>j)&1)]);out.set([...a.map((n,j)=>cell[j]+n),...tint.map(v=>v*shade),a[0],a[2],materialTag],k);k+=9;}}return out;}
- return freeze({sundriedPartition,courtyardKiln,stageCourtyard,stoneAt,courtyardFloor,profiles:list.slice(0,profiles.length),sourceProfiles:list,candidate,plan,source,sourceDraft,ensureSource,maxPack5LocalY,bindRole,bindBlueprint,fittedManualRow,markView,mountWorld,hingeAt,hingeChange,pack2Parts,emptyParts,biomeParts,pageFitting,worldParts,snowExtras,seat,desertOwner,worldCells,roofRows,exactTidalrootPack5RestoreOwner,reserved,protect,appendPacked});
+ return freeze({sundriedPartition,courtyardKiln,stageCourtyard,stoneAt,courtyardFloor,profiles:list.slice(0,profiles.length),sourceProfiles:list,candidate,plan,source,sourceDraft,ensureSource,maxPack5LocalY,bindRole,bindBlueprint,fittedManualRow,markView,mountWorld,hingeAt,hingeChange,pack2Parts,emptyParts,biomeParts,pageFitting,worldParts,snowExtras,seat,desertOwner,worldCells,roofRows,exactTidalrootPack5RestoreOwner,exactAuthenticatedPack5RestoreOwner,reserved,protect,appendPacked});
 }
 const dunescript=Object.freeze({...{"canonicalId":"r2:bookshop:desert:medium:01","producerId":"r2:bookshop:desert:medium:01","previous":"5d6a25d672ea4136a1ecdc2fd4577e322172807128c54726126f7110cf8d8ea7","sourceVersion":"fd91ba2c02d0d18116c24c205774091ff9aa9e0a6cea92c43a24f8e3d9cae56a","oldContract":"5ced0cc21392e40199afffc433c2e20def08c118cef66a25ab0c7de0318f9201","placementContractSha256":"a627bdc153b1072479752a97ff8e023d7ed490fa4267ae074ba6d607afe8cf64","biome":"desert","classification":"village","profileSha256":"9f55e94f857a9356c6959dddeeffa90a4ca080c8b8c6e7e078032e1ce64e84cf","sourceRows":10751,"stockRowsSha256":"ef6b1c01710dcf5804cbb460aa5fbf214429a29d687060d92173c1a57077fa50","manualRows":2269,"sitesSha256":"4effe1feca7a8a5513d11bcc90115c13b548430aaa6cee35c3f6b4503a41f7de","pinOrder":["canonicalId","producerId","previous","sourceVersion","oldContract","placementContractSha256","biome","classification","profile","profileSha256","sourceRows","stockRowsSha256","manualRows","sites","sitesSha256"],"pinSha256":"6192768da7cddf79021bdcfe9f2c53bc1606fb5c37c929bd29b73ffbbf5bf426","maxPack5LocalY":2},load:()=>import('./dunescript-detail.mjs')});
 export const fittedBearingRuntime=createFittedBearingRuntime([...yardLocalProfiles,...greenhouseLocalProfiles,...tradeLocalProfiles,...practicalForgeProfiles,watchtower418Profile,watchtower165Profile,...scout2FishingHarborProfiles,...scout1PalaceBathProfiles,...scout4Profiles,...scout3Profiles,...scout3Q1687Profiles,...scout2Q1691StockProfiles],[...sourcePins,...scout4SourcePins,snow,dunescript,hall,...academyPrivatePins]);
