@@ -1,0 +1,2631 @@
+{
+  "schema": "mythwrought.material-actor-only-actual.v1",
+  "authority": false,
+  "wholeExterior": false,
+  "structuralCredit": false,
+  "rootDirectReviewPending": true,
+  "actorWitness": {
+    "site": "civ:surface-v1:218693:-23:-172",
+    "occupation": "bank",
+    "workerId": "civ:surface-v1:218693:-23:-172:bank:clerk",
+    "actorId": "mob-4oqt-1",
+    "restored": false,
+    "registrationRevision": 1,
+    "placementRevision": 1
+  },
+  "seat": [
+    -17160,
+    9,
+    -131856
+  ],
+  "ready": true,
+  "stable": [
+    {
+      "actor": {
+        "frame": 1861,
+        "camera": {
+          "eye": [
+            -17159.5,
+            10.551898388999998,
+            -131855.5
+          ],
+          "forward": [
+            -0.9708653466443051,
+            -0.23962570389339488,
+            -0.000026810972769428268
+          ],
+          "right": [
+            0.000027615542002682796,
+            0,
+            -0.9999999996186909
+          ],
+          "up": [
+            -0.23962570380202342,
+            0.9708653470145049,
+            -0.000006617393690790477
+          ],
+          "aspect": 1.2986577181208054,
+          "tan": 0.7265425280053609
+        },
+        "position": [
+          -17162.38432110989,
+          9,
+          -131855.5000796521
+        ],
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "workerId": "civ:surface-v1:218693:-23:-172:bank:clerk",
+        "actorId": "mob-4oqt-1",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "restored": false,
+        "projection": {
+          "bounds": {
+            "minX": -0.22734276532294875,
+            "maxX": 0.22735270693739693,
+            "minY": -0.4852688213213242,
+            "maxY": 0.44404283406136397
+          },
+          "points": [
+            [
+              0.1421724054276182,
+              -0.2703725371883618,
+              3.6526918314694776
+            ],
+            [
+              0.16049234035030047,
+              0.4133647903188884,
+              3.2357431066949705
+            ],
+            [
+              -0.1421812807271209,
+              -0.27037692572908206,
+              3.652665556716164
+            ],
+            [
+              -0.1605025080671554,
+              0.4133653883805171,
+              3.235716831941657
+            ],
+            [
+              0.19225982804918904,
+              -0.4852607967889022,
+              2.7012437917549503
+            ],
+            [
+              0.22735270693739693,
+              0.44404163403420915,
+              2.284295066980443
+            ],
+            [
+              -0.19225107963251567,
+              -0.4852688213213242,
+              2.701217517001637
+            ],
+            [
+              -0.22734276532294875,
+              0.44404283406136397,
+              2.2842687922271296
+            ]
+          ]
+        }
+      },
+      "actual": {
+        "frame": 1861,
+        "renderedFrame": 1861,
+        "visible": true,
+        "total": 1,
+        "drawn": 1,
+        "drawCalls": 1,
+        "glError": 0,
+        "contextLost": false,
+        "worker": {
+          "id": "civ:surface-v1:218693:-23:-172:bank:clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-ledger",
+          "restored": false,
+          "actor": {
+            "id": "mob-4oqt-1",
+            "position": [
+              -17162.38432110989,
+              9,
+              -131855.5000796521
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "tracked": {
+          "id": "mob-4oqt-1",
+          "position": [
+            -17162.38432110989,
+            9,
+            -131855.5000796521
+          ],
+          "speciesId": "civ:surface-v1:218693:-23:-172:bank:clerk",
+          "body": {
+            "radius": 0.29,
+            "height": 1.68,
+            "collision": "aabb"
+          },
+          "state": "idle"
+        }
+      }
+    },
+    {
+      "actor": {
+        "frame": 1862,
+        "camera": {
+          "eye": [
+            -17159.5,
+            10.551898388999998,
+            -131855.5
+          ],
+          "forward": [
+            -0.9708653466443051,
+            -0.23962570389339488,
+            -0.000026810972769428268
+          ],
+          "right": [
+            0.000027615542002682796,
+            0,
+            -0.9999999996186909
+          ],
+          "up": [
+            -0.23962570380202342,
+            0.9708653470145049,
+            -0.000006617393690790477
+          ],
+          "aspect": 1.2986577181208054,
+          "tan": 0.7265425280053609
+        },
+        "position": [
+          -17162.38432110989,
+          9,
+          -131855.5000796521
+        ],
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "workerId": "civ:surface-v1:218693:-23:-172:bank:clerk",
+        "actorId": "mob-4oqt-1",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "restored": false,
+        "projection": {
+          "bounds": {
+            "minX": -0.22734276532294875,
+            "maxX": 0.22735270693739693,
+            "minY": -0.4852688213213242,
+            "maxY": 0.44404283406136397
+          },
+          "points": [
+            [
+              0.1421724054276182,
+              -0.2703725371883618,
+              3.6526918314694776
+            ],
+            [
+              0.16049234035030047,
+              0.4133647903188884,
+              3.2357431066949705
+            ],
+            [
+              -0.1421812807271209,
+              -0.27037692572908206,
+              3.652665556716164
+            ],
+            [
+              -0.1605025080671554,
+              0.4133653883805171,
+              3.235716831941657
+            ],
+            [
+              0.19225982804918904,
+              -0.4852607967889022,
+              2.7012437917549503
+            ],
+            [
+              0.22735270693739693,
+              0.44404163403420915,
+              2.284295066980443
+            ],
+            [
+              -0.19225107963251567,
+              -0.4852688213213242,
+              2.701217517001637
+            ],
+            [
+              -0.22734276532294875,
+              0.44404283406136397,
+              2.2842687922271296
+            ]
+          ]
+        }
+      },
+      "actual": {
+        "frame": 1862,
+        "renderedFrame": 1862,
+        "visible": true,
+        "total": 1,
+        "drawn": 1,
+        "drawCalls": 1,
+        "glError": 0,
+        "contextLost": false,
+        "worker": {
+          "id": "civ:surface-v1:218693:-23:-172:bank:clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-ledger",
+          "restored": false,
+          "actor": {
+            "id": "mob-4oqt-1",
+            "position": [
+              -17162.38432110989,
+              9,
+              -131855.5000796521
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "tracked": {
+          "id": "mob-4oqt-1",
+          "position": [
+            -17162.38432110989,
+            9,
+            -131855.5000796521
+          ],
+          "speciesId": "civ:surface-v1:218693:-23:-172:bank:clerk",
+          "body": {
+            "radius": 0.29,
+            "height": 1.68,
+            "collision": "aabb"
+          },
+          "state": "idle"
+        }
+      }
+    },
+    {
+      "actor": {
+        "frame": 1863,
+        "camera": {
+          "eye": [
+            -17159.5,
+            10.551898388999998,
+            -131855.5
+          ],
+          "forward": [
+            -0.9708653466443051,
+            -0.23962570389339488,
+            -0.000026810972769428268
+          ],
+          "right": [
+            0.000027615542002682796,
+            0,
+            -0.9999999996186909
+          ],
+          "up": [
+            -0.23962570380202342,
+            0.9708653470145049,
+            -0.000006617393690790477
+          ],
+          "aspect": 1.2986577181208054,
+          "tan": 0.7265425280053609
+        },
+        "position": [
+          -17162.38432110989,
+          9,
+          -131855.5000796521
+        ],
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "workerId": "civ:surface-v1:218693:-23:-172:bank:clerk",
+        "actorId": "mob-4oqt-1",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "restored": false,
+        "projection": {
+          "bounds": {
+            "minX": -0.22734276532294875,
+            "maxX": 0.22735270693739693,
+            "minY": -0.4852688213213242,
+            "maxY": 0.44404283406136397
+          },
+          "points": [
+            [
+              0.1421724054276182,
+              -0.2703725371883618,
+              3.6526918314694776
+            ],
+            [
+              0.16049234035030047,
+              0.4133647903188884,
+              3.2357431066949705
+            ],
+            [
+              -0.1421812807271209,
+              -0.27037692572908206,
+              3.652665556716164
+            ],
+            [
+              -0.1605025080671554,
+              0.4133653883805171,
+              3.235716831941657
+            ],
+            [
+              0.19225982804918904,
+              -0.4852607967889022,
+              2.7012437917549503
+            ],
+            [
+              0.22735270693739693,
+              0.44404163403420915,
+              2.284295066980443
+            ],
+            [
+              -0.19225107963251567,
+              -0.4852688213213242,
+              2.701217517001637
+            ],
+            [
+              -0.22734276532294875,
+              0.44404283406136397,
+              2.2842687922271296
+            ]
+          ]
+        }
+      },
+      "actual": {
+        "frame": 1863,
+        "renderedFrame": 1863,
+        "visible": true,
+        "total": 1,
+        "drawn": 1,
+        "drawCalls": 1,
+        "glError": 0,
+        "contextLost": false,
+        "worker": {
+          "id": "civ:surface-v1:218693:-23:-172:bank:clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-ledger",
+          "restored": false,
+          "actor": {
+            "id": "mob-4oqt-1",
+            "position": [
+              -17162.38432110989,
+              9,
+              -131855.5000796521
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "tracked": {
+          "id": "mob-4oqt-1",
+          "position": [
+            -17162.38432110989,
+            9,
+            -131855.5000796521
+          ],
+          "speciesId": "civ:surface-v1:218693:-23:-172:bank:clerk",
+          "body": {
+            "radius": 0.29,
+            "height": 1.68,
+            "collision": "aabb"
+          },
+          "state": "idle"
+        }
+      }
+    },
+    {
+      "actor": {
+        "frame": 1864,
+        "camera": {
+          "eye": [
+            -17159.5,
+            10.551898388999998,
+            -131855.5
+          ],
+          "forward": [
+            -0.9708653466443051,
+            -0.23962570389339488,
+            -0.000026810972769428268
+          ],
+          "right": [
+            0.000027615542002682796,
+            0,
+            -0.9999999996186909
+          ],
+          "up": [
+            -0.23962570380202342,
+            0.9708653470145049,
+            -0.000006617393690790477
+          ],
+          "aspect": 1.2986577181208054,
+          "tan": 0.7265425280053609
+        },
+        "position": [
+          -17162.38432110989,
+          9,
+          -131855.5000796521
+        ],
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "workerId": "civ:surface-v1:218693:-23:-172:bank:clerk",
+        "actorId": "mob-4oqt-1",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "restored": false,
+        "projection": {
+          "bounds": {
+            "minX": -0.22734276532294875,
+            "maxX": 0.22735270693739693,
+            "minY": -0.4852688213213242,
+            "maxY": 0.44404283406136397
+          },
+          "points": [
+            [
+              0.1421724054276182,
+              -0.2703725371883618,
+              3.6526918314694776
+            ],
+            [
+              0.16049234035030047,
+              0.4133647903188884,
+              3.2357431066949705
+            ],
+            [
+              -0.1421812807271209,
+              -0.27037692572908206,
+              3.652665556716164
+            ],
+            [
+              -0.1605025080671554,
+              0.4133653883805171,
+              3.235716831941657
+            ],
+            [
+              0.19225982804918904,
+              -0.4852607967889022,
+              2.7012437917549503
+            ],
+            [
+              0.22735270693739693,
+              0.44404163403420915,
+              2.284295066980443
+            ],
+            [
+              -0.19225107963251567,
+              -0.4852688213213242,
+              2.701217517001637
+            ],
+            [
+              -0.22734276532294875,
+              0.44404283406136397,
+              2.2842687922271296
+            ]
+          ]
+        }
+      },
+      "actual": {
+        "frame": 1864,
+        "renderedFrame": 1864,
+        "visible": true,
+        "total": 1,
+        "drawn": 1,
+        "drawCalls": 1,
+        "glError": 0,
+        "contextLost": false,
+        "worker": {
+          "id": "civ:surface-v1:218693:-23:-172:bank:clerk",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-ledger",
+          "restored": false,
+          "actor": {
+            "id": "mob-4oqt-1",
+            "position": [
+              -17162.38432110989,
+              9,
+              -131855.5000796521
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "tracked": {
+          "id": "mob-4oqt-1",
+          "position": [
+            -17162.38432110989,
+            9,
+            -131855.5000796521
+          ],
+          "speciesId": "civ:surface-v1:218693:-23:-172:bank:clerk",
+          "body": {
+            "radius": 0.29,
+            "height": 1.68,
+            "collision": "aabb"
+          },
+          "state": "idle"
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "frame": 1861,
+      "ready": true
+    },
+    {
+      "frame": 1862,
+      "ready": true
+    },
+    {
+      "frame": 1863,
+      "ready": true
+    },
+    {
+      "frame": 1864,
+      "ready": true
+    }
+  ],
+  "priorFrame": 0,
+  "imageSha256": "3b4eb9173a14b6aca1f0954cffa333c3c2ecc838488309978b52ce49f17122c2",
+  "beforeCanvas": {
+    "identity": {
+      "id": "scene",
+      "tag": "CANVAS",
+      "connected": true
+    },
+    "rect": {
+      "x": 168,
+      "y": 33,
+      "width": 596,
+      "height": 459
+    },
+    "client": {
+      "width": 596,
+      "height": 459
+    },
+    "drawing": {
+      "width": 387,
+      "height": 298
+    },
+    "dpr": 1,
+    "renderPreset": "economy",
+    "renderScale": 0.65,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "viewport": {
+      "width": 932,
+      "height": 520,
+      "visualScale": 1,
+      "visualOffsetX": 0,
+      "visualOffsetY": 0
+    },
+    "border": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "padding": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "transform": "none",
+    "renderedFrame": 1870,
+    "witness": {
+      "frame": 1870,
+      "camera": {
+        "eye": [
+          -17159.5,
+          10.551898388999998,
+          -131855.5
+        ],
+        "forward": [
+          -0.9708653466443051,
+          -0.23962570389339488,
+          -0.000026810972769428268
+        ],
+        "right": [
+          0.000027615542002682796,
+          0,
+          -0.9999999996186909
+        ],
+        "up": [
+          -0.23962570380202342,
+          0.9708653470145049,
+          -0.000006617393690790477
+        ],
+        "aspect": 1.2986577181208054,
+        "tan": 0.7265425280053609
+      },
+      "pose": {
+        "x": -17159.5,
+        "z": -131855.5,
+        "feet": 9.001898388999997,
+        "onGround": true,
+        "creative": false,
+        "seed": 218693
+      },
+      "yaw": -1.5708239423369028,
+      "pitch": -0.24198030434419146,
+      "wanted": [
+        "-1073,-8241",
+        "-1073,-8242",
+        "-1074,-8241",
+        "-1072,-8241",
+        "-1073,-8240",
+        "-1074,-8242",
+        "-1072,-8242",
+        "-1074,-8240",
+        "-1072,-8240",
+        "-1073,-8243",
+        "-1075,-8241",
+        "-1071,-8241",
+        "-1073,-8239",
+        "-1074,-8243",
+        "-1072,-8243",
+        "-1075,-8242",
+        "-1071,-8242",
+        "-1075,-8240",
+        "-1071,-8240",
+        "-1074,-8239",
+        "-1072,-8239",
+        "-1075,-8243",
+        "-1071,-8243",
+        "-1075,-8239",
+        "-1071,-8239"
+      ],
+      "resident": [
+        "-1073,-8241",
+        "-1073,-8242",
+        "-1072,-8241",
+        "-1073,-8243",
+        "-1072,-8242",
+        "-1072,-8243",
+        "-1071,-8241",
+        "-1071,-8242",
+        "-1071,-8243",
+        "-1074,-8243",
+        "-1074,-8242",
+        "-1074,-8241",
+        "-1075,-8242",
+        "-1073,-8240",
+        "-1075,-8243",
+        "-1075,-8241",
+        "-1074,-8240",
+        "-1072,-8240",
+        "-1075,-8240",
+        "-1071,-8240",
+        "-1073,-8239",
+        "-1074,-8239",
+        "-1072,-8239",
+        "-1075,-8239",
+        "-1071,-8239"
+      ],
+      "pending": [],
+      "drawn": [
+        "-1073,-8241",
+        "-1073,-8242",
+        "-1072,-8241",
+        "-1073,-8243",
+        "-1072,-8242",
+        "-1072,-8243",
+        "-1071,-8241",
+        "-1071,-8242",
+        "-1071,-8243",
+        "-1074,-8243",
+        "-1074,-8242",
+        "-1074,-8241",
+        "-1075,-8242",
+        "-1073,-8240",
+        "-1075,-8243",
+        "-1075,-8241",
+        "-1074,-8240",
+        "-1072,-8240",
+        "-1075,-8240",
+        "-1071,-8240",
+        "-1073,-8239",
+        "-1074,-8239",
+        "-1072,-8239",
+        "-1075,-8239",
+        "-1071,-8239"
+      ],
+      "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+      },
+      "transparentDrawn": [],
+      "transparentDrawFaults": [],
+      "normalStockHeightSelection": null,
+      "pack5Drawn": [
+        "-17163,9,-131855/pack5:091/0/cartographers-oak-desk",
+        "-17163,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17163,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17163,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17163,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17163,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17163,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17163,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17162,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17162,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17162,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17162,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17166,10,-131855/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131854/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131853/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131852/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131851/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131850/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131849/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131848/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131847/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131846/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17166,11,-131855/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131858/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131857/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,11,-131862/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131861/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131860/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131859/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131858/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131857/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,12,-131862/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131861/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131856/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131855/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131854/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131853/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131852/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131851/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131850/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131849/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131848/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131847/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131846/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17166,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,9,-131862/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131861/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131860/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131859/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131858/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131857/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,10,-131862/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131861/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131860/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131859/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131854/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131853/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131852/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131851/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131850/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131849/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131848/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131847/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131846/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17166,12,-131856/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131855/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131860/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131859/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131858/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131857/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,13,-131862/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131861/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131860/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131859/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131858/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131857/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,12,-131854/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131853/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131852/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131851/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131850/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131849/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131848/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131847/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131846/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17166,13,-131856/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131855/pack5:079/1/chalk-lime-oak-backed",
+        "-17155,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17155,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17155,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17154,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17154,9,-131859/pack5:086/0/ledger-service",
+        "-17154,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17154,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17154,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17154,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17154,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17154,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17153,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,13,-131854/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131853/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131852/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131851/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131850/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131849/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131848/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131847/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131846/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17166,14,-131856/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131855/pack5:079/1/chalk-lime-oak-backed",
+        "-17160,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17160,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17160,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17160,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17160,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17160,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17160,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17159,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17159,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17159,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17159,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17159,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17162,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17162,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17162,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17161,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17161,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17161,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17161,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17161,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17161,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17161,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,14,-131862/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131861/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131860/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131859/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131858/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131857/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,15,-131862/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131861/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131860/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131859/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131858/pack5:079/1/chalk-lime-oak-backed",
+        "-17159,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17159,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17158,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17158,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17158,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17158,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17158,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17158,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17158,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17157,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17157,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17157,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17164,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17164,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17164,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17163,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17163,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17163,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17163,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17163,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17163,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17163,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17162,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17162,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,14,-131854/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131853/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131852/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131851/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131850/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131849/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131848/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131847/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131846/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17166,15,-131856/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131855/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131857/pack5:079/1/chalk-lime-oak-backed",
+        "-17165,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17165,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17165,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17165,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17165,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17165,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17165,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17164,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17164,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17164,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17164,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,15,-131854/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131853/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131852/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131851/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131850/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131849/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131848/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131847/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131846/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17165,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17165,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17156,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17156,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17156,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17156,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17156,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17156,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17156,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17155,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17155,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17155,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17155,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17160,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17160,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17160,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17160,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17160,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17160,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17160,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17159,9,-131848/pack5:093/0/sunspire-reliquary-plinth",
+        "-17159,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17159,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17159,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17159,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17154,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17154,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17153,9,-131851/pack5:094/0/citadel-ironbound-leaves",
+        "-17153,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17153,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17153,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17153,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17153,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17153,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17153,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17152,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17152,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17152,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17151,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17151,9,-131858/pack5:086/0/festival-fascia",
+        "-17151,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17151,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17151,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17151,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17151,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17151,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17150,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17150,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17150,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17153,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17153,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17153,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17153,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17153,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17153,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17152,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17152,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17152,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17152,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17152,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17152,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17162,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17162,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17162,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17161,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17161,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17161,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17161,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17161,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17161,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17161,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17159,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17159,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17159,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17158,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17158,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17158,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17158,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17158,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17158,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17158,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17156,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17156,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17156,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17156,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17156,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17156,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17156,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17165,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17165,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17165,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17165,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17165,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17164,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17164,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17164,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17164,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17164,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17164,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17164,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17155,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17155,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17155,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17155,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17155,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17155,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17155,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17154,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17154,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17154,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17154,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17154,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17150,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17150,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17149,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17149,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17149,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17149,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17149,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17149,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17149,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,9,-131851/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131850/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131849/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131848/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131847/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131846/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,10,-131856/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131854/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131853/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131852/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131851/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131850/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131849/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131848/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131847/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131846/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,11,-131856/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131854/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131853/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131852/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131851/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131850/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131858/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131857/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,10,-131862/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131861/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131860/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131859/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131858/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131857/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,11,-131862/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131861/pack5:079/3/chalk-lime-oak-backed",
+        "-17148,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17148,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17148,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17148,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17148,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17148,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17148,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,9,-131856/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131855/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131854/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131853/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131852/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131860/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131859/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131858/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131857/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,12,-131862/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131861/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131860/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131859/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131858/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131857/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,11,-131849/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131848/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131847/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131846/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,12,-131856/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131855/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131854/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131853/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131852/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131851/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131850/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131849/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131848/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131847/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131846/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,13,-131856/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131855/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131854/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131853/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131852/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131851/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131850/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131862/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131861/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131860/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131859/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131858/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131857/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,14,-131862/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131861/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131860/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131859/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131858/pack5:079/3/chalk-lime-oak-backed",
+        "-17148,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17148,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17148,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17148,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17148,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17148,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17148,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,9,-131862/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131861/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131860/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131859/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131849/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131848/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131847/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131846/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,14,-131856/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131855/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131854/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131853/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131852/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131851/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131850/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131857/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,15,-131862/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131861/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131860/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131859/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131858/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131857/pack5:079/3/chalk-lime-oak-backed",
+        "-17152,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17152,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17152,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17152,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17152,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17151,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17151,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17151,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17151,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17151,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17151,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17151,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,14,-131849/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131848/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131847/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131846/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,15,-131856/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131855/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131854/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131853/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131852/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131851/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131850/pack5:079/3/chalk-lime-oak-backed",
+        "-17150,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17150,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17150,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17150,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17150,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17150,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17150,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17149,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17149,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17149,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17149,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17149,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,15,-131849/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131848/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131847/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131846/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17149,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17149,15,-131845/pack5:079/0/chalk-lime-oak-backed"
+      ],
+      "pack5Renderer": {
+        "brickInstancedAnchors": 0,
+        "brickInstancedDrawn": false,
+        "brickInstancedBytes": 0
+      },
+      "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+      }
+    },
+    "actorSample": {
+      "frame": 1870,
+      "renderedFrame": 1870,
+      "visible": true,
+      "total": 1,
+      "drawn": 1,
+      "drawCalls": 1,
+      "glError": 0,
+      "contextLost": false,
+      "worker": {
+        "id": "civ:surface-v1:218693:-23:-172:bank:clerk",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-ledger",
+        "restored": false,
+        "actor": {
+          "id": "mob-4oqt-1",
+          "position": [
+            -17162.38432110989,
+            9,
+            -131855.5000796521
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "tracked": {
+        "id": "mob-4oqt-1",
+        "position": [
+          -17162.38432110989,
+          9,
+          -131855.5000796521
+        ],
+        "speciesId": "civ:surface-v1:218693:-23:-172:bank:clerk",
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "state": "idle"
+      }
+    },
+    "previewStatus": {
+      "active": false,
+      "failure": null
+    },
+    "faults": [],
+    "pack5Pending": 0
+  },
+  "afterCanvas": {
+    "identity": {
+      "id": "scene",
+      "tag": "CANVAS",
+      "connected": true
+    },
+    "rect": {
+      "x": 168,
+      "y": 33,
+      "width": 596,
+      "height": 459
+    },
+    "client": {
+      "width": 596,
+      "height": 459
+    },
+    "drawing": {
+      "width": 387,
+      "height": 298
+    },
+    "dpr": 1,
+    "renderPreset": "economy",
+    "renderScale": 0.65,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "viewport": {
+      "width": 932,
+      "height": 520,
+      "visualScale": 1,
+      "visualOffsetX": 0,
+      "visualOffsetY": 0
+    },
+    "border": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "padding": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "transform": "none",
+    "renderedFrame": 1876,
+    "witness": {
+      "frame": 1876,
+      "camera": {
+        "eye": [
+          -17159.5,
+          10.551898388999998,
+          -131855.5
+        ],
+        "forward": [
+          -0.9708653466443051,
+          -0.23962570389339488,
+          -0.000026810972769428268
+        ],
+        "right": [
+          0.000027615542002682796,
+          0,
+          -0.9999999996186909
+        ],
+        "up": [
+          -0.23962570380202342,
+          0.9708653470145049,
+          -0.000006617393690790477
+        ],
+        "aspect": 1.2986577181208054,
+        "tan": 0.7265425280053609
+      },
+      "pose": {
+        "x": -17159.5,
+        "z": -131855.5,
+        "feet": 9.001898388999997,
+        "onGround": true,
+        "creative": false,
+        "seed": 218693
+      },
+      "yaw": -1.5708239423369028,
+      "pitch": -0.24198030434419146,
+      "wanted": [
+        "-1073,-8241",
+        "-1073,-8242",
+        "-1074,-8241",
+        "-1072,-8241",
+        "-1073,-8240",
+        "-1074,-8242",
+        "-1072,-8242",
+        "-1074,-8240",
+        "-1072,-8240",
+        "-1073,-8243",
+        "-1075,-8241",
+        "-1071,-8241",
+        "-1073,-8239",
+        "-1074,-8243",
+        "-1072,-8243",
+        "-1075,-8242",
+        "-1071,-8242",
+        "-1075,-8240",
+        "-1071,-8240",
+        "-1074,-8239",
+        "-1072,-8239",
+        "-1075,-8243",
+        "-1071,-8243",
+        "-1075,-8239",
+        "-1071,-8239"
+      ],
+      "resident": [
+        "-1073,-8241",
+        "-1073,-8242",
+        "-1072,-8241",
+        "-1073,-8243",
+        "-1072,-8242",
+        "-1072,-8243",
+        "-1071,-8241",
+        "-1071,-8242",
+        "-1071,-8243",
+        "-1074,-8243",
+        "-1074,-8242",
+        "-1074,-8241",
+        "-1075,-8242",
+        "-1073,-8240",
+        "-1075,-8243",
+        "-1075,-8241",
+        "-1074,-8240",
+        "-1072,-8240",
+        "-1075,-8240",
+        "-1071,-8240",
+        "-1073,-8239",
+        "-1074,-8239",
+        "-1072,-8239",
+        "-1075,-8239",
+        "-1071,-8239"
+      ],
+      "pending": [],
+      "drawn": [
+        "-1073,-8241",
+        "-1073,-8242",
+        "-1072,-8241",
+        "-1073,-8243",
+        "-1072,-8242",
+        "-1072,-8243",
+        "-1071,-8241",
+        "-1071,-8242",
+        "-1071,-8243",
+        "-1074,-8243",
+        "-1074,-8242",
+        "-1074,-8241",
+        "-1075,-8242",
+        "-1073,-8240",
+        "-1075,-8243",
+        "-1075,-8241",
+        "-1074,-8240",
+        "-1072,-8240",
+        "-1075,-8240",
+        "-1071,-8240",
+        "-1073,-8239",
+        "-1074,-8239",
+        "-1072,-8239",
+        "-1075,-8239",
+        "-1071,-8239"
+      ],
+      "admittedInstitutionOverlay": {
+        "upperBytes": 0,
+        "hosts": [],
+        "owners": [],
+        "bytes": 0,
+        "reason": "inactive",
+        "opaqueDrawn": [],
+        "drawFaults": []
+      },
+      "transparentDrawn": [],
+      "transparentDrawFaults": [],
+      "normalStockHeightSelection": null,
+      "pack5Drawn": [
+        "-17163,9,-131855/pack5:091/0/cartographers-oak-desk",
+        "-17163,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17163,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17163,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17163,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17163,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17163,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17163,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17162,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17162,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17162,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17162,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17166,10,-131855/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131854/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131853/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131852/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131851/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131850/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131849/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131848/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131847/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131846/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17166,11,-131855/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131858/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131857/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,11,-131862/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131861/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131860/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131859/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131858/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131857/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,12,-131862/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131861/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131856/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131855/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131854/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131853/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131852/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131851/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131850/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131849/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131848/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131847/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131846/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17166,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,9,-131862/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131861/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131860/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131859/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131858/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,9,-131857/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,10,-131862/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131861/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131860/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,10,-131859/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131854/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131853/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131852/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131851/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131850/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131849/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131848/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131847/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131846/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17166,12,-131856/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131855/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131860/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131859/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131858/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131857/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,13,-131862/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131861/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131860/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131859/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131858/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131857/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,12,-131854/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131853/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131852/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131851/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131850/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131849/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131848/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131847/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131846/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17166,13,-131856/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131855/pack5:079/1/chalk-lime-oak-backed",
+        "-17155,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17155,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17155,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17154,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17154,9,-131859/pack5:086/0/ledger-service",
+        "-17154,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17154,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17154,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17154,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17154,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17154,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17153,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,13,-131854/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131853/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131852/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131851/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131850/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131849/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131848/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131847/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131846/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17166,14,-131856/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131855/pack5:079/1/chalk-lime-oak-backed",
+        "-17160,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17160,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17160,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17160,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17160,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17160,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17160,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17159,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17159,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17159,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17159,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17159,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17162,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17162,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17162,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17161,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17161,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17161,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17161,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17161,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17161,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17161,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,14,-131862/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131861/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131860/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131859/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131858/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131857/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,15,-131862/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131861/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131860/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131859/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131858/pack5:079/1/chalk-lime-oak-backed",
+        "-17159,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17159,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17158,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17158,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17158,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17158,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17158,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17158,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17158,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17157,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17157,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17157,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17164,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17164,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17164,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17163,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17163,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17163,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17163,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17163,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17163,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17163,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17162,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17162,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,14,-131854/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131853/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131852/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131851/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131850/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131849/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131848/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131847/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131846/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17166,15,-131856/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131855/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131857/pack5:079/1/chalk-lime-oak-backed",
+        "-17165,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17165,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17165,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17165,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17165,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17165,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17165,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17164,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17164,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17164,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17164,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17166,15,-131854/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131853/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131852/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131851/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131850/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131849/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131848/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131847/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131846/pack5:079/1/chalk-lime-oak-backed",
+        "-17166,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17165,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17165,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17156,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17156,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17156,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17156,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17156,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17156,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17156,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17155,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17155,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17155,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17155,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17160,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17160,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17160,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17160,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17160,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17160,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17160,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17159,9,-131848/pack5:093/0/sunspire-reliquary-plinth",
+        "-17159,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17159,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17159,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17159,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17154,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17154,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17153,9,-131851/pack5:094/0/citadel-ironbound-leaves",
+        "-17153,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17153,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17153,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17153,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17153,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17153,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17153,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17152,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17152,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17152,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17151,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17151,9,-131858/pack5:086/0/festival-fascia",
+        "-17151,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17151,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17151,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17151,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17151,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17151,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17150,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17150,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17150,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17153,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17153,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17153,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17153,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17153,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17153,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17152,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17152,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17152,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17152,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17152,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17152,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17162,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17162,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17162,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17161,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17161,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17161,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17161,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17161,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17161,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17161,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17159,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17159,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17159,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17158,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17158,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17158,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17158,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17158,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17158,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17158,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17157,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17156,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17156,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17156,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17156,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17156,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17156,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17156,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17165,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17165,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17165,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17165,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17165,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17164,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17164,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17164,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17164,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17164,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17164,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17164,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17155,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17155,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17155,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17155,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17155,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17155,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17155,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17154,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17154,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17154,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17154,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17154,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17150,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17150,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17149,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17149,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17149,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17149,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17149,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17149,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17149,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,9,-131851/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131850/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131849/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131848/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131847/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131846/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,10,-131856/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131854/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131853/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131852/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131851/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131850/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131849/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131848/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131847/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131846/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,11,-131856/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131854/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131853/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131852/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131851/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131850/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131858/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131857/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,10,-131862/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131861/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131860/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131859/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131858/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,10,-131857/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,11,-131862/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131861/pack5:079/3/chalk-lime-oak-backed",
+        "-17148,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17148,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17148,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17148,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17148,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17148,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17148,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,9,-131856/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131855/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131854/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131853/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131852/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131860/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131859/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131858/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131857/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,12,-131862/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131861/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131860/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131859/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131858/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131857/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,11,-131849/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131848/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131847/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131846/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,12,-131856/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131855/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131854/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131853/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131852/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131851/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131850/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131849/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131848/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131847/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131846/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,13,-131856/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131855/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131854/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131853/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131852/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131851/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131850/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131862/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131861/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131860/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131859/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131858/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131857/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,14,-131862/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131861/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131860/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131859/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131858/pack5:079/3/chalk-lime-oak-backed",
+        "-17148,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17148,10,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17148,11,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17148,12,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17148,13,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17148,14,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17148,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,9,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,9,-131862/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131861/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131860/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,9,-131859/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131849/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131848/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131847/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131846/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,14,-131856/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131855/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131854/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131853/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131852/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131851/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131850/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131857/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131863/pack5:079/2/chalk-lime-oak-backed",
+        "-17147,15,-131862/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131861/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131860/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131859/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131858/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131857/pack5:079/3/chalk-lime-oak-backed",
+        "-17152,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17152,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17152,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17152,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17152,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17151,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17151,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17151,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17151,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17151,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17151,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17151,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,14,-131849/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131848/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131847/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131846/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,15,-131856/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131855/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131854/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131853/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131852/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131851/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131850/pack5:079/3/chalk-lime-oak-backed",
+        "-17150,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17150,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17150,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17150,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17150,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17150,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17150,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17149,9,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17149,10,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17149,11,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17149,12,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17149,13,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17147,15,-131849/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131848/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131847/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131846/pack5:079/3/chalk-lime-oak-backed",
+        "-17147,15,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17149,14,-131845/pack5:079/0/chalk-lime-oak-backed",
+        "-17149,15,-131845/pack5:079/0/chalk-lime-oak-backed"
+      ],
+      "pack5Renderer": {
+        "brickInstancedAnchors": 0,
+        "brickInstancedDrawn": false,
+        "brickInstancedBytes": 0
+      },
+      "graphics": {
+        "lost": false,
+        "shaderReady": true,
+        "faults": []
+      }
+    },
+    "actorSample": {
+      "frame": 1876,
+      "renderedFrame": 1876,
+      "visible": true,
+      "total": 1,
+      "drawn": 1,
+      "drawCalls": 1,
+      "glError": 0,
+      "contextLost": false,
+      "worker": {
+        "id": "civ:surface-v1:218693:-23:-172:bank:clerk",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-ledger",
+        "restored": false,
+        "actor": {
+          "id": "mob-4oqt-1",
+          "position": [
+            -17162.38432110989,
+            9,
+            -131855.5000796521
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "tracked": {
+        "id": "mob-4oqt-1",
+        "position": [
+          -17162.38432110989,
+          9,
+          -131855.5000796521
+        ],
+        "speciesId": "civ:surface-v1:218693:-23:-172:bank:clerk",
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "state": "idle"
+      }
+    },
+    "previewStatus": {
+      "active": false,
+      "failure": null
+    },
+    "faults": [],
+    "pack5Pending": 0
+  },
+  "beforeActor": {
+    "frame": 1870,
+    "camera": {
+      "eye": [
+        -17159.5,
+        10.551898388999998,
+        -131855.5
+      ],
+      "forward": [
+        -0.9708653466443051,
+        -0.23962570389339488,
+        -0.000026810972769428268
+      ],
+      "right": [
+        0.000027615542002682796,
+        0,
+        -0.9999999996186909
+      ],
+      "up": [
+        -0.23962570380202342,
+        0.9708653470145049,
+        -0.000006617393690790477
+      ],
+      "aspect": 1.2986577181208054,
+      "tan": 0.7265425280053609
+    },
+    "position": [
+      -17162.38432110989,
+      9,
+      -131855.5000796521
+    ],
+    "body": {
+      "radius": 0.29,
+      "height": 1.68,
+      "collision": "aabb"
+    },
+    "workerId": "civ:surface-v1:218693:-23:-172:bank:clerk",
+    "actorId": "mob-4oqt-1",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "restored": false,
+    "projection": {
+      "bounds": {
+        "minX": -0.22734276532294875,
+        "maxX": 0.22735270693739693,
+        "minY": -0.4852688213213242,
+        "maxY": 0.44404283406136397
+      },
+      "points": [
+        [
+          0.1421724054276182,
+          -0.2703725371883618,
+          3.6526918314694776
+        ],
+        [
+          0.16049234035030047,
+          0.4133647903188884,
+          3.2357431066949705
+        ],
+        [
+          -0.1421812807271209,
+          -0.27037692572908206,
+          3.652665556716164
+        ],
+        [
+          -0.1605025080671554,
+          0.4133653883805171,
+          3.235716831941657
+        ],
+        [
+          0.19225982804918904,
+          -0.4852607967889022,
+          2.7012437917549503
+        ],
+        [
+          0.22735270693739693,
+          0.44404163403420915,
+          2.284295066980443
+        ],
+        [
+          -0.19225107963251567,
+          -0.4852688213213242,
+          2.701217517001637
+        ],
+        [
+          -0.22734276532294875,
+          0.44404283406136397,
+          2.2842687922271296
+        ]
+      ]
+    }
+  },
+  "afterActor": {
+    "frame": 1876,
+    "camera": {
+      "eye": [
+        -17159.5,
+        10.551898388999998,
+        -131855.5
+      ],
+      "forward": [
+        -0.9708653466443051,
+        -0.23962570389339488,
+        -0.000026810972769428268
+      ],
+      "right": [
+        0.000027615542002682796,
+        0,
+        -0.9999999996186909
+      ],
+      "up": [
+        -0.23962570380202342,
+        0.9708653470145049,
+        -0.000006617393690790477
+      ],
+      "aspect": 1.2986577181208054,
+      "tan": 0.7265425280053609
+    },
+    "position": [
+      -17162.38432110989,
+      9,
+      -131855.5000796521
+    ],
+    "body": {
+      "radius": 0.29,
+      "height": 1.68,
+      "collision": "aabb"
+    },
+    "workerId": "civ:surface-v1:218693:-23:-172:bank:clerk",
+    "actorId": "mob-4oqt-1",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "restored": false,
+    "projection": {
+      "bounds": {
+        "minX": -0.22734276532294875,
+        "maxX": 0.22735270693739693,
+        "minY": -0.4852688213213242,
+        "maxY": 0.44404283406136397
+      },
+      "points": [
+        [
+          0.1421724054276182,
+          -0.2703725371883618,
+          3.6526918314694776
+        ],
+        [
+          0.16049234035030047,
+          0.4133647903188884,
+          3.2357431066949705
+        ],
+        [
+          -0.1421812807271209,
+          -0.27037692572908206,
+          3.652665556716164
+        ],
+        [
+          -0.1605025080671554,
+          0.4133653883805171,
+          3.235716831941657
+        ],
+        [
+          0.19225982804918904,
+          -0.4852607967889022,
+          2.7012437917549503
+        ],
+        [
+          0.22735270693739693,
+          0.44404163403420915,
+          2.284295066980443
+        ],
+        [
+          -0.19225107963251567,
+          -0.4852688213213242,
+          2.701217517001637
+        ],
+        [
+          -0.22734276532294875,
+          0.44404283406136397,
+          2.2842687922271296
+        ]
+      ]
+    }
+  },
+  "beforeLocator": {
+    "x": 168,
+    "y": 33,
+    "width": 596,
+    "height": 459
+  },
+  "afterLocator": {
+    "x": 168,
+    "y": 33,
+    "width": 596,
+    "height": 459
+  },
+  "raster": {
+    "scale": "css",
+    "drawing": {
+      "width": 387,
+      "height": 298
+    },
+    "dpr": 1,
+    "client": {
+      "width": 596,
+      "height": 459
+    },
+    "rect": {
+      "x": 168,
+      "y": 33,
+      "width": 596,
+      "height": 459
+    },
+    "expectedRaster": {
+      "x": 168,
+      "y": 33,
+      "width": 596,
+      "height": 459
+    },
+    "image": {
+      "width": 596,
+      "height": 459
+    },
+    "preFrame": 1870,
+    "postFrame": 1876
+  },
+  "optical": {
+    "authority": false,
+    "actualDrawProved": false,
+    "clear": true,
+    "frames": [
+      {
+        "frame": 1861,
+        "actorId": "mob-4oqt-1",
+        "position": [
+          -17162.38432110989,
+          9,
+          -131855.5000796521
+        ],
+        "rays": [
+          {
+            "target": [
+              -17162.38432110989,
+              10.47,
+              -131855.5000796521
+            ],
+            "distance": 2.8854836020021337,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38432110989,
+              10.11,
+              -131855.5000796521
+            ],
+            "distance": 2.917975746558427,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38432469991,
+              10.16,
+              -131855.37007965214
+            ],
+            "distance": 2.9137248700925187,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38431751987,
+              10.16,
+              -131855.63007965204
+            ],
+            "distance": 2.9137248700947516,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      },
+      {
+        "frame": 1862,
+        "actorId": "mob-4oqt-1",
+        "position": [
+          -17162.38432110989,
+          9,
+          -131855.5000796521
+        ],
+        "rays": [
+          {
+            "target": [
+              -17162.38432110989,
+              10.47,
+              -131855.5000796521
+            ],
+            "distance": 2.8854836020021337,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38432110989,
+              10.11,
+              -131855.5000796521
+            ],
+            "distance": 2.917975746558427,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38432469991,
+              10.16,
+              -131855.37007965214
+            ],
+            "distance": 2.9137248700925187,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38431751987,
+              10.16,
+              -131855.63007965204
+            ],
+            "distance": 2.9137248700947516,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      },
+      {
+        "frame": 1863,
+        "actorId": "mob-4oqt-1",
+        "position": [
+          -17162.38432110989,
+          9,
+          -131855.5000796521
+        ],
+        "rays": [
+          {
+            "target": [
+              -17162.38432110989,
+              10.47,
+              -131855.5000796521
+            ],
+            "distance": 2.8854836020021337,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38432110989,
+              10.11,
+              -131855.5000796521
+            ],
+            "distance": 2.917975746558427,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38432469991,
+              10.16,
+              -131855.37007965214
+            ],
+            "distance": 2.9137248700925187,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38431751987,
+              10.16,
+              -131855.63007965204
+            ],
+            "distance": 2.9137248700947516,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      },
+      {
+        "frame": 1864,
+        "actorId": "mob-4oqt-1",
+        "position": [
+          -17162.38432110989,
+          9,
+          -131855.5000796521
+        ],
+        "rays": [
+          {
+            "target": [
+              -17162.38432110989,
+              10.47,
+              -131855.5000796521
+            ],
+            "distance": 2.8854836020021337,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38432110989,
+              10.11,
+              -131855.5000796521
+            ],
+            "distance": 2.917975746558427,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38432469991,
+              10.16,
+              -131855.37007965214
+            ],
+            "distance": 2.9137248700925187,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38431751987,
+              10.16,
+              -131855.63007965204
+            ],
+            "distance": 2.9137248700947516,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      },
+      {
+        "frame": 1870,
+        "actorId": "mob-4oqt-1",
+        "position": [
+          -17162.38432110989,
+          9,
+          -131855.5000796521
+        ],
+        "rays": [
+          {
+            "target": [
+              -17162.38432110989,
+              10.47,
+              -131855.5000796521
+            ],
+            "distance": 2.8854836020021337,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38432110989,
+              10.11,
+              -131855.5000796521
+            ],
+            "distance": 2.917975746558427,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38432469991,
+              10.16,
+              -131855.37007965214
+            ],
+            "distance": 2.9137248700925187,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38431751987,
+              10.16,
+              -131855.63007965204
+            ],
+            "distance": 2.9137248700947516,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      },
+      {
+        "frame": 1876,
+        "actorId": "mob-4oqt-1",
+        "position": [
+          -17162.38432110989,
+          9,
+          -131855.5000796521
+        ],
+        "rays": [
+          {
+            "target": [
+              -17162.38432110989,
+              10.47,
+              -131855.5000796521
+            ],
+            "distance": 2.8854836020021337,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38432110989,
+              10.11,
+              -131855.5000796521
+            ],
+            "distance": 2.917975746558427,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38432469991,
+              10.16,
+              -131855.37007965214
+            ],
+            "distance": 2.9137248700925187,
+            "voxelHit": null,
+            "fixtureHit": null
+          },
+          {
+            "target": [
+              -17162.38431751987,
+              10.16,
+              -131855.63007965204
+            ],
+            "distance": 2.9137248700947516,
+            "voxelHit": null,
+            "fixtureHit": null
+          }
+        ]
+      }
+    ]
+  }
+}

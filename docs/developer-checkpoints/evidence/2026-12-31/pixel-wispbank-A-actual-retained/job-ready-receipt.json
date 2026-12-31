@@ -1,0 +1,139 @@
+{
+  "schema": "mythwrought.ledger-clerk-job-ready.v1",
+  "id": "r2:bank:enchanted-forest:medium:01",
+  "version": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "role": "clerk",
+  "workerId": "civ:surface-v1:218693:-23:-172:bank:clerk",
+  "service": "Check the bank ledger",
+  "scope": {
+    "site": "civ:surface-v1:218693:-23:-172",
+    "seed": 218693,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": {
+    "id": "civ:surface-v1:218693:-23:-172",
+    "biome": "enchanted-forest",
+    "classification": "village",
+    "name": "Rowanbrook"
+  },
+  "origin": [
+    -17166,
+    7,
+    -131863
+  ],
+  "turns": 0,
+  "routeStops": 14,
+  "fixtures": [
+    {
+      "at": [
+        -17154,
+        9,
+        -131859
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -17151,
+        9,
+        -131858
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "festival-fascia",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -17163,
+        9,
+        -131855
+      ],
+      "numericId": 221,
+      "orientation": 0,
+      "variant": "cartographers-oak-desk",
+      "pack5": "pack5:091"
+    },
+    {
+      "at": [
+        -17159,
+        9,
+        -131848
+      ],
+      "numericId": 223,
+      "orientation": 0,
+      "variant": "sunspire-reliquary-plinth",
+      "pack5": "pack5:093"
+    },
+    {
+      "at": [
+        -17157,
+        15,
+        -131860
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -17153,
+        9,
+        -131851
+      ],
+      "numericId": 224,
+      "orientation": 0,
+      "variant": "citadel-ironbound-leaves",
+      "pack5": "pack5:094"
+    },
+    {
+      "at": [
+        -17157,
+        9,
+        -131863
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        -17157,
+        10,
+        -131863
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "reportSha256": "81d36f35ded6b749958ce8abba960bec6ee37299e4c79299cf90762eba00d60c",
+  "nativePairSha256": "fe1ce9ef44123dfe658bad7e05f47ec9388f73ce3d89727385f8d1d0923d95ba",
+  "nativeReportSha256": "2fea7a2e5cb3c6b961864cc9e7ba44694a93947fd44fc6d73b16290762a2a4ac",
+  "manifestSha256": "aebf6c99f0d69a86911ec04e4f68fc9bc86cf3a4bb3a24741a2a7868b5776da2",
+  "runnerSha256": "8ca6e96c2706a92a378c72064f8085029eb0388bd6869270f4923fb44f313ac4",
+  "placementContractSha256": "12054777af12d6658ec0a0c7e3703661153df2e053b07aa183c764fa084cf959",
+  "placementSha256": "5ed9bba563a85a4f7a60efcf203ba046427a886aa57ff08ca96ef12da666aad5",
+  "pavingSha256": "3e342200ce6254eff466a87579aaf7de5af2e513ee76d5c1de714205cb0a9f85",
+  "ledgerSha256": "ebf53a63352402421e76c93fd3e7c2b989a3b1b56f8c5e91ccfd613a54bb24ae",
+  "workdaySha256": "3146a46c49c9c90a98064691b5dbf1ffc9bc9a7d4aa0975c336a050c389814d5",
+  "coldAuditSha256": "5b244b90c2e984c05d789dd0958493eba180306963eb495f00a1d399f8d66236",
+  "screenshots": {
+    "front": "4df3579afdbb3dda670f560d21bba11b1aba57932c3d545f40f3f4ae8aed7e37",
+    "interior": "d3cb10a536896ce2eb2bf2d9879a86c847886b0cf34b4cfcd3ad94fe41ae504e",
+    "journal": "a4d2623b71873dbca46173989a92b2f6f58094221a037db08b370755af3537d6",
+    "settings-save": "089cb05c1af274a376dcb08d3b46d286cbb6b4911ffbb78b83300fecb3f4e346",
+    "cold-front": "302fc4790162bbc29dc9c6a320a239ec297a1ced2d79436cd4a07fc0c5b21d68",
+    "cold-clerk": "bfaee86d2668d30bd12da14d1ca564a3afd075cfe9827167c3f7b4d349495ebf"
+  }
+}

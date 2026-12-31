@@ -1,0 +1,53 @@
+{
+  "verifiedFunctional": true,
+  "admitted": false,
+  "receiptSha256": "3b982f3a3ca57a18178d2c549e3899d6f1968f1d74cbb5322e323c6786b5dfea",
+  "negativeControls": 11,
+  "tests": [
+    "wrong_version",
+    "wrong_site",
+    "wrong_seed",
+    "wrong_contract",
+    "wrong_role",
+    "wrong_legacy_family",
+    "wrong_manifest",
+    "missing_artifact",
+    "tampered_typed-original-bank.json",
+    "tampered_warm-actor.png",
+    "tampered_workday.json"
+  ],
+  "result": {
+    "id": "r2:bank:enchanted-forest:medium:01",
+    "version": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+    "site": "civ:surface-v1:218693:-23:-172",
+    "seed": 218693,
+    "origin": [
+      -17166,
+      7,
+      -131863
+    ],
+    "reportSha256": "81d36f35ded6b749958ce8abba960bec6ee37299e4c79299cf90762eba00d60c",
+    "pairSha256": "fe1ce9ef44123dfe658bad7e05f47ec9388f73ce3d89727385f8d1d0923d95ba",
+    "verifiedFunctional": true,
+    "admitted": false,
+    "visualPins": [
+      "6a2301a1ff66d96b8390858da9f899b42d549772d23a110df081789e63927c29",
+      "fe1ce9ef44123dfe658bad7e05f47ec9388f73ce3d89727385f8d1d0923d95ba",
+      "752cc62104ff3ce768160b76a7ad81329ee32d5b6fefd88ab3bb8a63c5b13e4d",
+      "02965976e58d5140e26e5f1feba826bd20f68ad76d0e050dfea7d8db8dbc12a5",
+      "552e01bd5e5ad94d331104feae88be73c996c76c5a7deeeb2e3b718efd3419d6",
+      "f4d6ed5ecd275d1fcd18ce727dddaeef6e96d475cecd6315e64d73fac54167bd",
+      "9c7f4d18f6ec1369d519f2dcbabedc0804aa43d65a7ae7858af13a5bf32b6bc4",
+      "a177998052dfe76ff754efa67ffb8aedf79caac30124e4103ba3e294009d2641",
+      "3b4eb9173a14b6aca1f0954cffa333c3c2ecc838488309978b52ce49f17122c2",
+      "81da66446eb192507e075c30cc287cc7e156d9787d9ee3d3ebf9dd6620844227",
+      "20fc60b4f0022dd2cd40c4dcf56a14631fd19a1b13da812be636162e442fe0a8",
+      "a29b7be939a7725412900d44cfe50ec4cdbad90ee51cfc9f55ff5a2adda367fd",
+      "f5c33a86b7d9ff96d7a38ae3b6606e70e831101b8b2d98dc605ef55223b156ab",
+      "c06a6dff39d12796cf32bd1fa7be87818b5d73079491a4e46e95b47bc7cc19c1",
+      "95adac8c8016e8858e4cbe5b3aec567fa8fa511607dc63f5d6c133f4be5eff9d"
+    ],
+    "ledgerSha256": "ebf53a63352402421e76c93fd3e7c2b989a3b1b56f8c5e91ccfd613a54bb24ae",
+    "workdaySha256": "3146a46c49c9c90a98064691b5dbf1ffc9bc9a7d4aa0975c336a050c389814d5"
+  }
+}
