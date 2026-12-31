@@ -1,0 +1,899 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "28bf85c92c04fd7a3d52324e66c5a5a4c1fb1e0a",
+  "revision": 1804,
+  "id": "r4:magical-research-institute:snow:small:02",
+  "version": "4fea989dd6977d5148e9ac969c280ae0d0028df63612a6453fb98af13aefa7fc",
+  "contract": "bca8f669496d03ba6361e8cc4a63ac319bfce96974cf527f3b014d566dffa58f",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "b26afc56852a3eac4a90bd63460f15d95da9b9c38e4721d67a84ddb8c0f7cf02",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:snow:small:02",
+    "sourceVersion": "4fea989dd6977d5148e9ac969c280ae0d0028df63612a6453fb98af13aefa7fc",
+    "contract": "bca8f669496d03ba6361e8cc4a63ac319bfce96974cf527f3b014d566dffa58f",
+    "classification": "village",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "bec8d82b84698e833fe78cf93859666095e96ec4d64d93e8d89ea1e5254e13dd"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          22,
+          2,
+          29
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          54,
+          2,
+          44
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          22,
+          2,
+          29
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          54,
+          2,
+          44
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          22,
+          22,
+          29
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            22,
+            21,
+            29
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          54,
+          22,
+          44
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            54,
+            21,
+            44
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          14,
+          2,
+          18
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 467,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 466,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          49,
+          2,
+          24
+        ],
+        "points": 44,
+        "fw": {
+          "ok": true,
+          "frames": 620,
+          "reached": 44,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 630,
+          "reached": 44,
+          "reason": null
+        }
+      },
+      {
+        "id": "prism-frost-calibration-2",
+        "t": [
+          15,
+          2,
+          53
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 948,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 947,
+          "reached": 67,
+          "reason": null
+        }
+      },
+      {
+        "id": "ice-refraction-rig-3",
+        "t": [
+          49,
+          2,
+          51
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1001,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1012,
+          "reached": 71,
+          "reason": null
+        }
+      },
+      {
+        "id": "polar-spectrum-notes-4",
+        "t": [
+          29,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "rime-time-experiment-5",
+        "t": [
+          30,
+          2,
+          36
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 513,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 524,
+          "reached": 37,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:29,2,1",
+        "t": [
+          29,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:23,2,17",
+        "t": [
+          23,
+          2,
+          17
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:33,2,48",
+        "t": [
+          33,
+          2,
+          48
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 736,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 747,
+          "reached": 52,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          23,
+          2,
+          29
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 489,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 489,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          55,
+          2,
+          44
+        ],
+        "points": 70,
+        "fw": {
+          "ok": true,
+          "frames": 987,
+          "reached": 70,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 998,
+          "reached": 70,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "9ad70db7420ed0c21a58fd66dc54c7b000bc3b14b9c7fc0ca6202966f099791c",
+      "cold": "74443ad79fa5db39c63310573ae1c71355931885e755f80238e79445f1c96095",
+      "graph": "166d79173959aaa79cc7cde9c767b61298a671b93450b4e07a5aaf356101fb2b",
+      "route": "705c554cdab6a8d580e072c833eab41551e25312a3ced17e16652cae37b06a28"
+    },
+    "sourceBankSha256": "dfad4bc5f9969bb1cfcd0af5fa6d84792c7bce439ddd664fb15f7cf0965d4197",
+    "priorWarmColdPreserved": true,
+    "exactRuntimeRebind": [
+      [
+        "./src/civilization/scout3-private-sources.mjs",
+        "42c56ea0a8b44d5c866b81df4e67d4eaea0f4fd5ed2d598a0e203c1e42368bf6",
+        "c28a6a0c6aa23450486e23ffe3077fd35e9aee08526919d2ad978c4e036d890b"
+      ],
+      [
+        "./src/civilization/fitted-bearing-runtime.mjs",
+        "cf5e32edde0b7b37d1e20c3e1b08b9858b78ece686ce5a5e0cb1eef7b7f4dfd8",
+        "bec8d82b84698e833fe78cf93859666095e96ec4d64d93e8d89ea1e5254e13dd"
+      ],
+      [
+        "./src/civilization/settlement-materializer.mjs",
+        "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7",
+        "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      ]
+    ],
+    "exactCurrentStaticSourceParity": true,
+    "newWarmSha256": "003450132b5c7f7bf9ce071565d7c9dc9ca5a6b2f78a1faacb26a17a60f6c264",
+    "newColdSha256": "91f58c7e6bc72c67cda7b8898717554e80a5dc0abec68475bac366d1ec4db4a0",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          14,
+          2,
+          18
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 467,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 466,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          49,
+          2,
+          24
+        ],
+        "points": 44,
+        "fw": {
+          "ok": true,
+          "frames": 620,
+          "reached": 44,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 630,
+          "reached": 44,
+          "reason": null
+        }
+      },
+      {
+        "id": "prism-frost-calibration-2",
+        "t": [
+          15,
+          2,
+          53
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 948,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 947,
+          "reached": 67,
+          "reason": null
+        }
+      },
+      {
+        "id": "ice-refraction-rig-3",
+        "t": [
+          49,
+          2,
+          51
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1001,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1012,
+          "reached": 71,
+          "reason": null
+        }
+      },
+      {
+        "id": "polar-spectrum-notes-4",
+        "t": [
+          29,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "rime-time-experiment-5",
+        "t": [
+          30,
+          2,
+          36
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 513,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 524,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:29,2,1",
+        "t": [
+          29,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:23,2,17",
+        "t": [
+          23,
+          2,
+          17
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:33,2,48",
+        "t": [
+          33,
+          2,
+          48
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 736,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 747,
+          "reached": 52,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          23,
+          2,
+          29
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 489,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 489,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          55,
+          2,
+          44
+        ],
+        "points": 70,
+        "fw": {
+          "ok": true,
+          "frames": 987,
+          "reached": 70,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 998,
+          "reached": 70,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          14,
+          2,
+          18
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 467,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 466,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          49,
+          2,
+          24
+        ],
+        "points": 44,
+        "fw": {
+          "ok": true,
+          "frames": 620,
+          "reached": 44,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 630,
+          "reached": 44,
+          "reason": null
+        }
+      },
+      {
+        "id": "prism-frost-calibration-2",
+        "t": [
+          15,
+          2,
+          53
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 948,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 947,
+          "reached": 67,
+          "reason": null
+        }
+      },
+      {
+        "id": "ice-refraction-rig-3",
+        "t": [
+          49,
+          2,
+          51
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1001,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1012,
+          "reached": 71,
+          "reason": null
+        }
+      },
+      {
+        "id": "polar-spectrum-notes-4",
+        "t": [
+          29,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "rime-time-experiment-5",
+        "t": [
+          30,
+          2,
+          36
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 513,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 524,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:29,2,1",
+        "t": [
+          29,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:23,2,17",
+        "t": [
+          23,
+          2,
+          17
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:33,2,48",
+        "t": [
+          33,
+          2,
+          48
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 736,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 747,
+          "reached": 52,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          23,
+          2,
+          29
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 489,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 489,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          55,
+          2,
+          44
+        ],
+        "points": 70,
+        "fw": {
+          "ok": true,
+          "frames": 987,
+          "reached": 70,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 998,
+          "reached": 70,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 13760,
+    "actualSeconds": {
+      "warm": 3.13684,
+      "cold": 3.0915737,
+      "total": 6.2284137
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
