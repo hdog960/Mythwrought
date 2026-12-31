@@ -1,0 +1,542 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "head": "07b02164fe2f2e20a232295b20cb4392d667fc65",
+  "revision": 1877,
+  "pins": [
+    "415eecae3ae0a800305e271cb120456051fc199d02f4a1422d6aee7cb8b44e78",
+    "1a5310404e3841aae2aa8277dfafeee2c7e0ffbb3510448065a035137e5bcb28",
+    "48e8da98ec620210dc2e02c326cecc7e3f071e35d28a27b8e2d2bdbda29291a3",
+    "b5c8b576abac4d1c63f5357f3e87bf9352660881ab901acdc20ad03d38af7dd8",
+    "2bdfd10c570426b3cca6d0a116aaa1e3f39deaaa57296073a01c6acafd5eaa81",
+    "9675b3e2e36a841432f6dd3e30a58318517247f64643f75a2402779f77c7d735"
+  ],
+  "subjects": [
+    {
+      "id": "r2:bakery:enchanted-forest:small:01",
+      "previous": "5f1f8c9a47705a1f1ff6f865f505ad7af1d27e58c51c20f7f77028bea4d50f0b",
+      "version": "784739e71e14c6348423df9b1cb17d1200ad6f1b519aaef041029114dd66f335",
+      "contract": "81989c2370812dbac33475d773924096e1aa5d46a70c320d6416f799c141a2e9",
+      "stockRows": 3108,
+      "manualRows": 592,
+      "sites": 192,
+      "exactApprovedAddedSupport": [
+        {
+          "x": 11,
+          "y": 7,
+          "z": 1,
+          "kind": "support",
+          "material": "pack2:015",
+          "orientation": 1
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "z": 2,
+          "kind": "support",
+          "material": "pack2:015",
+          "orientation": 1
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "z": 3,
+          "kind": "support",
+          "material": "pack2:015",
+          "orientation": 1
+        }
+      ],
+      "sourceAnchor": {
+        "x": 11,
+        "y": 7,
+        "z": 0,
+        "material": "pack5:079",
+        "kind": "wall"
+      },
+      "originalLantern": {
+        "x": 11,
+        "y": 8,
+        "z": 3,
+        "material": "pack4:035",
+        "kind": "decor",
+        "role": "suspended-light-no-emission"
+      },
+      "extents": [
+        [
+          0,
+          21
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          31
+        ]
+      ],
+      "originalAllOtherRowsUnchanged": true,
+      "originalUnboundWallChoices": 889,
+      "oldWindowOrientationChoices": 4,
+      "archiveActualPhysical": [
+        {
+          "parts": 18590,
+          "rooted": 18590,
+          "roof": 961,
+          "fixtures": 4,
+          "loose": {},
+          "examples": []
+        },
+        {
+          "parts": 11448,
+          "rooted": 11448,
+          "roof": 961,
+          "fixtures": 4,
+          "loose": {},
+          "examples": []
+        }
+      ],
+      "archivedCap": 802968,
+      "currentPhysicalAndOwnerBillingStillRequired": true
+    }
+  ],
+  "patches": [
+    {
+      "path": "src/civilization/scout-hollowglow-q1877-pins.mjs",
+      "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\snow-temple-hollowglow-q1875/hollow-recovery-patch-q1877/src/civilization/scout-hollowglow-q1877-pins.mjs",
+      "previousSha256": null,
+      "sha256": "99c9b435043ab19b6008fa78d1fabc5010feffc157665d521dd68f1c789ca44b"
+    },
+    {
+      "path": "src/civilization/fitted-bearing-runtime.mjs",
+      "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\snow-temple-hollowglow-q1875/hollow-recovery-patch-q1877/src/civilization/fitted-bearing-runtime.mjs",
+      "previousSha256": "6aa428ff74e67b43fe973f94276f74fcd6832d3473d67f1044f828adcad89198",
+      "sha256": "881dc1c848be0c1ca11ebaff65e261686eda1a79e906fc48069fdafdc66bcc9c"
+    }
+  ],
+  "retainedRawBank": {
+    "path": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\snow-temple-hollowglow-q1875/hollow-current-q1876-mounted-raw-bank.json",
+    "sha256": "2a696d3afc6888d7ddc4501df17636e84cc026105c03dfcdfaf7473528d63210",
+    "revision": 1876,
+    "originalPins": [
+      "4097dc0cb9b1162fd6d6cb6b46ed2cd50f1a2ce823f870ffaf57f1cabd43433a",
+      "afce2cd5a96cfee833da42fa8cb3d38606207bc78370e5a48d8507f61eedaaac",
+      "6119c4a1b50aed7df98e63e338a0cb2eb47b284f3b29e04f26f536dd9f3de7e3",
+      "350bcc3c8a2f96f99af1d9210011ce2bc0df03fb7766b68696988aac02b43266",
+      "757de88d04c0802db34f4eea27486fde215cb08e3ce256a6747e43a73b7a3ced",
+      "b4179d429770b2a0d72b8a154b25fdc39c0d7d347b31b5efb68ffd3df894a969"
+    ]
+  },
+  "positives": [
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "anchor": [
+        149,
+        13,
+        136
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "bytes": 5184
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "anchor": [
+        136,
+        13,
+        141
+      ],
+      "asset": "pack5:091",
+      "variant": "cartographers-oak-desk",
+      "bytes": 10368
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "anchor": [
+        148,
+        13,
+        141
+      ],
+      "asset": "pack5:090",
+      "variant": "ashstone-bake-oven",
+      "bytes": 1296
+    }
+  ],
+  "negatives": [
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "test": "profile"
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "test": "contract"
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "test": "sites"
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "test": "source"
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "test": "sourceId"
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "test": "sourceOrigin"
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "test": "rotation"
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "test": "foreignAsset"
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "test": "foreignAnchor"
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "test": "variant"
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "test": "wrongLive"
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "test": "wrongSite"
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "test": "wrongRole"
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "test": "explicitOrientation"
+    },
+    {
+      "at": [
+        16,
+        2,
+        4
+      ],
+      "test": "wrongParts"
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "test": "profile"
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "test": "contract"
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "test": "sites"
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "test": "source"
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "test": "sourceId"
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "test": "sourceOrigin"
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "test": "rotation"
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "test": "foreignAsset"
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "test": "foreignAnchor"
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "test": "variant"
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "test": "wrongLive"
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "test": "wrongSite"
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "test": "wrongRole"
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "test": "explicitOrientation"
+    },
+    {
+      "at": [
+        3,
+        2,
+        9
+      ],
+      "test": "wrongParts"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "test": "profile"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "test": "contract"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "test": "sites"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "test": "source"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "test": "sourceId"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "test": "sourceOrigin"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "test": "rotation"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "test": "foreignAsset"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "test": "foreignAnchor"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "test": "variant"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "test": "wrongLive"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "test": "wrongSite"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "test": "wrongRole"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "test": "explicitOrientation"
+    },
+    {
+      "at": [
+        15,
+        2,
+        9
+      ],
+      "test": "wrongParts"
+    }
+  ],
+  "actualCurrentMount": false,
+  "actualPayerStillRequired": true,
+  "scope": "exact three original omitted orientation fixture owners only; actual authenticated current source/stock/anchor/live/parts, no normalization or cap waiver"
+}
