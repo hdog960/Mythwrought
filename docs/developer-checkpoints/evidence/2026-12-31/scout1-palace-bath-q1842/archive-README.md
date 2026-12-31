@@ -1,0 +1,34 @@
+# Scout 1 • q1687 • private D source review
+
+Use this consolidated receipt in place of earlier incremental results for these nine identities. In particular the initial Desert and Snow bath control origins failed complete section accounting. Their earlier origin claims are withdrawn. The two corrected controls retain the same source versions. No compact Pack1, raised caps, owner grant, role, lot, native or GPU qualification. Root remains the sole reviewer and release authority.
+
+## Replay
+
+Use a disposable copy of development 8855ed6555f503ad94a0d1b05c6eebb70d457bf0 with the stock assets, Node 24 and the pinned Builder tree. The ZIP includes exact replacement files for that clean base. Alternatively apply q1687.patch without copying src. For a private branch with all four earlier increments, use after-four.patch instead. Never apply both or overwrite subsequent accepted source versions. The README control numbers are local file indices, not catalog numbers.
+
+    sha256sum -c SHA256SUMS
+    node eligibility.mjs > check.json && cmp classes check.json
+    node bind.mjs
+    python3 windows.py
+    node high-neg.mjs
+    node books-neg.mjs 3 4
+    node bath-neg.mjs 137 134 136
+    node briar-neg.mjs
+    node negatives.mjs
+    bash replay.sh
+
+Use a fresh test directory. The scripts run independent CPU processes with separate source-only save controls. Tests use stock FourRegionWorld v120, seed 2131249359, a local checksum-bearing profile and the real M2, Manual 1/4, Pack2, Pack3 and Pack5 receivers as applicable. Dynamic imports use the real production tree. The local catalog is deliberately restricted to one test source, version and control class. No Class or settlement is assigned to a D identity. The lowest class requires both isSettlementSizeEligible and production.acceptsSite. Wrong class, sibling ID, source, recipe, count and contract checks run in bind.mjs. Each private successor retains the original normalized frozen placement contract apart from the version. Exact input/ before, after, rows, and both contracts accompany receipt.json. Source-level reversal uses the prior files and the inverse private patch.
+
+Every final run explicitly registered the trade cells and roof positions with the stock section validator. receipt.json contains the warm and cold results and all measured sections, which matched between processes. The bytes are returned only for the sections the stock validator reports. Full surface and native behavior at a future occupied site is outside this evidence. Combined control tests of the first seven ran together under the seven-profile implementation, each with its own save. The new palace used its own q1687 branch. Hollowglow ran with all nine profiles installed. All nine bindings were also verified together. Reproduction scripts target the combined private receiver. The stock floor and headroom screens operate in synthetic controls. Generated wood and leaves in required clear cells were cleared and are logged in each applicable receipt. These are not natural sites.
+
+## Changes and constraints
+
+* 25 Highquill, 3 Stoneleaf, 4 Snowhollow. Original assets, unassigned service-counter and book display variants fixed to ledger-service and curio-arcade. Four-sided fitted glazing preserves glass selection at wall yaw. The latter two also need slim matching oak webs in separated perimeter beams, necessary interior joints and one visible central support beneath each raised ridge. Individual fit-removal and open-ray tests are in evidence. Stoneleaf's decorative banner moves from [20,2,3] to [20,6,3], under the original tile. A stock negative rejects its former unsupported height. No functional fixture moves.
+* 137 Temperate, 134 Desert and 136 Snow baths. Upper ties use the original full wood or stone support stock under the roof footprint. 33, 35 and 56 added cells respectively. The original 12,919 walkable cells were all physically reachable. The open-air courts and raised pavilions stay open. Stock budget refused the original Desert [128,28,128] and Snow [0,20,0] controls. Corrected origins are [130,20,130] and [2,14,8]. Snow has 396375 of 400000 Pack3 characters and 880800 of 884736 bytes in its busiest measured section. The Snow control cleared 865 leaves and 59 wood cells from empty source headroom. No prediction of fit elsewhere.
+* 153 Briarwood. The old bakery record and raw input are unchanged. The source-local recipe retains all 518 backed wall cells, uses stock fixture choices, glazing, joint and furniture contacts. Paired primary door plus open secondary arch. The straight crossing holds X 10.6 through Z 1.5 because turning toward center sooner clips the leaf. All historic course cells and access points tested geometrically. No role replay or change to the bakery-specific production registration.
+* 60 Snow Medium palace 02. Separate from the seven adopted palaces. Existing institutionReceiver ABI with all q1687 ordered row fields, six glazing seals, three required end returns and five fixture contacts. Reused the original physical plan. The frozen source has zero window rotations. Navigation covers 4080 walk nodes. Previous [128,28,128] upper budget refusal remains valid.
+* 11 Hollowglow. A proposal for Root to review the 889 unassigned plaster wall finishes as the existing complete chalk-lime-oak-backed variant. Three genuine Pack2 ironbound beams at [11,7,1..3] join the existing front wall over the vestibule, with one bearing under the original lantern's four feet. The lantern stays at [11,8,3]. The redundant pad on its feet was removed before final testing. The original exterior apertures, roof tiles, two outer thresholds, five interior doorways and all four room access targets remain. All 192 fitted hosts and all three beam rows fail on individual removal. No adoption of another building's authorized scope.
+
+Cold rollback restores Manual bytes and the exact original unfitted host geometry in the control save. The baths also restore the prior terrain key set after checking the postimage and reopen via the verified construction port. Hollowglow additionally returns to the pre-install store including an unrelated marker. No invented installed predecessor is required. For stock that could not be instantiated before repair, notably Stoneleaf's old banner and unassigned furnishing variants, prior source bytes and a mountable unfitted control are distinct. No claim of a production migration or transactional live rollback.
+
+Scout1-q1687.json reconciles exactly the prior 124 holds. The two already-adopted palaces in that list are excluded. Five other adopted palaces were in the previous review batch. Remaining holds retain prior evidence unless superseded, with raw-count and budget diagnostics marked separately. A successful row-only phase is not full source clearance. No other Scout or Pool A entries are included.
