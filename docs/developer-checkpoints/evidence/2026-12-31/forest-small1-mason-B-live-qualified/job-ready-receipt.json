@@ -1,0 +1,92 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:stonemason:enchanted-forest:small:1",
+  "version": "0824599ea468662c1dd2da3fdbf6cfdef03d0bb92d56a6454a1840be5444055e",
+  "role": "stonemason",
+  "workerId": "civ:surface-v1:339097:53:-41:enchanted-forest-stonemason-small-1:stonemason",
+  "source": {
+    "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-four-mason-overhead-source-only/231/successor-source.json",
+    "blob": "ff70388aaa4e2c881449a3ab0c5873cc367a673e"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "407d02480decd9ac55e74da72b810007e1029b78d6e4403001b2ae0a457a656e",
+  "scope": {
+    "site": "civ:surface-v1:339097:53:-41",
+    "seed": 339097,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    41182,
+    9,
+    -30976
+  ],
+  "settlement": "Pearford",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        7
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        41188,
+        11,
+        -30969
+      ]
+    },
+    {
+      "at": [
+        14,
+        2,
+        21
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        41196,
+        11,
+        -30955
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:enchanted-forest:small:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "independentPixelCredit": false,
+  "independentGizmoCredit": false,
+  "actualInstalled": true,
+  "reportSha256": "a13b81c8252571cc1ea87794b42e06df0646defc608175a603594481d32bc2bd",
+  "nativeSha256": "ec36ba2a1477a590af8df828cb0f6a4bd65c21ab443939bd70f77c890172481a",
+  "nativePairSha256": "02e5c608dfd13a81e1935f369698b23b6ebf9714e2d55aaf4639a074d816970f",
+  "manifestSha256": "670c6a05e6243f01c6110dda21de7243699c6df48101c6eb58930ee7fac15254",
+  "canonicalManifestSha256": "fef76dd3566b8800e5f9f51c349b6a2a83c5c65f8228f4f99fca541b68ba785b",
+  "actualRoleSha256": "84ec3853f7578e736c2156f1c902da368d574c8a8e0c08f7fecc0bc7a19e9edb",
+  "rawActualNativeSha256": "cddbf52f9d76a6cd638aea8814513ecdb4d38eae95cebcdd5e9e6d687bb266fc",
+  "ownerReceiptSha256": "4d97baca08f8e505a8e451d45dd43648e72bdfb67cc702e8e385324dc3a4f628",
+  "rootVisualSha256": "adf9e71bff3072705dd1a5240f9097719bbd43bbb436f82bc0f7ed5316c1f9e6",
+  "sourceAuditSha256": "bad6917e53fbf2708db32c68eae66e9e2f9a00c0160b0721f55345f5d8f79007",
+  "physicalShellAuditSha256": "22c578fe1aab20a227880647891da5e8ae74b2eda6e082e2698d21487bd3bcf8",
+  "actualWarmColdSeconds": 121.706
+}

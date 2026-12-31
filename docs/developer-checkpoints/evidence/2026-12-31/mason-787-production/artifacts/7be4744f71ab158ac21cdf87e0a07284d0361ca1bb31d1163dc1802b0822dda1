@@ -1,0 +1,237 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:339097:53:-41",
+    "seed": 339097,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:stonemason:enchanted-forest:small:1",
+    "sourceVersion": "0824599ea468662c1dd2da3fdbf6cfdef03d0bb92d56a6454a1840be5444055e",
+    "origin": [
+      41182,
+      9,
+      -30976
+    ],
+    "turns": 0
+  },
+  "name": "Pearford",
+  "role": "stonemason",
+  "workerId": "civ:surface-v1:339097:53:-41:enchanted-forest-stonemason-small-1:stonemason",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        7
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        41188,
+        11,
+        -30969
+      ]
+    },
+    {
+      "at": [
+        14,
+        2,
+        21
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        41196,
+        11,
+        -30955
+      ]
+    }
+  ],
+  "route": {
+    "route": [
+      [
+        41189.5,
+        11,
+        -30968.5
+      ],
+      [
+        41190.5,
+        11,
+        -30968.5
+      ],
+      [
+        41191.5,
+        11,
+        -30968.5
+      ],
+      [
+        41192.5,
+        11,
+        -30968.5
+      ],
+      [
+        41192.5,
+        11,
+        -30967.5
+      ],
+      [
+        41192.5,
+        11,
+        -30966.5
+      ],
+      [
+        41192.5,
+        11,
+        -30965.5
+      ],
+      [
+        41192.5,
+        11,
+        -30964.5
+      ],
+      [
+        41192.5,
+        11,
+        -30963.5
+      ],
+      [
+        41192.5,
+        11,
+        -30962.5
+      ],
+      [
+        41192.5,
+        11,
+        -30961.5
+      ],
+      [
+        41192.5,
+        11,
+        -30960.5
+      ],
+      [
+        41192.5,
+        11,
+        -30959.5
+      ],
+      [
+        41192.5,
+        11,
+        -30958.5
+      ],
+      [
+        41192.5,
+        11,
+        -30957.5
+      ],
+      [
+        41192.5,
+        11,
+        -30956.5
+      ],
+      [
+        41192.5,
+        11,
+        -30955.5
+      ],
+      [
+        41192.5,
+        11,
+        -30954.5
+      ],
+      [
+        41193.5,
+        11,
+        -30954.5
+      ],
+      [
+        41194.5,
+        11,
+        -30954.5
+      ],
+      [
+        41195.5,
+        11,
+        -30954.5
+      ]
+    ],
+    "publicCell": [
+      41195,
+      11,
+      -30954
+    ]
+  },
+  "customerWalk": [
+    [
+      41195.5,
+      11,
+      -30951.5
+    ],
+    [
+      41195.5,
+      11,
+      -30952.5
+    ],
+    [
+      41195.5,
+      11,
+      -30953.5
+    ]
+  ],
+  "placementContractSha256": "407d02480decd9ac55e74da72b810007e1029b78d6e4403001b2ae0a457a656e",
+  "supply": {
+    "canonicalId": "r3a:stonemason:enchanted-forest:small:1",
+    "itemId": "artifice:material:stone-grit",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:stone-grit",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:stone-grit",
+          "quantity": 3
+        }
+      ],
+      "durationTicks": 7,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "foundingLots": 4,
+    "capacity": 12
+  },
+  "browserDependencies": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "qualificationRequired": true,
+  "exterior": {
+    "owners": 8,
+    "views": 2,
+    "canvas": {
+      "width": 960,
+      "height": 540
+    },
+    "aspect": 1.7777777777777777
+  },
+  "installed": false,
+  "actualEntryPreflight": true,
+  "authority": false,
+  "actualInstalled": false,
+  "ownerReceiptSha256": "4d97baca08f8e505a8e451d45dd43648e72bdfb67cc702e8e385324dc3a4f628",
+  "configSha256": "6f5a0960de55c93e5308550ed274d5deeb51368ad845ede9d9d6c6a3b8367dc0"
+}
