@@ -33,7 +33,67 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
  const maxPack5=p=>p.sites.filter(x=>x.stock.asset.startsWith('pack5:')).reduce((m,x)=>m===null?x.at[1]:Math.max(m,x.at[1]),null);
  function register(p){if(stockById.has(p.canonicalId)||bySource.has(p.sourceVersion))throw Error('Duplicate fitted source');stockById.set(p.canonicalId,p);bySource.set(p.sourceVersion,p);}
  function requireLoaded(p){if(lazy.has(p)&&!hydrated.has(p))throw Error('Exact fitted source detail must be hydrated before use');return p;}
- function indexProfile(p,detail=p){const sites=new Map(),protect=new Set();for(const x of detail.sites){if(!coord(x.at)||sites.has(key(x.at))||!same(x.at,x.stock.at)||x.material.length!==x.parts.length||(!x.parts.length&&x.seat!=='brick'))throw Error('Malformed exact fitted site');if(x.seat){const exactDesk=p.canonicalId==='r2:bank:enchanted-forest:small:02'&&p.sourceVersion==='a84d4523105e7c213de7b376805ff592cf3aac3962d51638889c259b7e430bcf'&&x.seat==='desk'&&x.stock.asset==='pack5:091'&&x.stock.variant==='cartographers-oak-desk'&&key(x.at)==='7,2,25'&&x.parts.length===4;const exactBrick=p.canonicalId==='r3:lumberyard:mountain:large:4'&&p.sourceVersion==='51d8280bdb147ac8aff7b08600b994ac59e8df406285ca59aca3a25bf9dfeba8'&&x.seat==='brick'&&x.stock.asset==='pack5:080'&&x.stock.variant==='hearth-running-bond'&&x.at[0]===12&&x.at[1]>=2&&x.at[1]<=7&&x.at[2]>=49&&x.at[2]<=52&&x.parts.length===0;const exactDesert=p.canonicalId==='r3:lumberyard:desert:large:4'&&p.sourceVersion==='608ae53e00c1d71587e7441e7e2ea9919d911070cfcb9bb0894d78187aa55520'&&p.profileSha256==='76b1c7b1ef0407e3e1968197d9cf992ba15648fa2d9ce592bfa80ba8620dab31'&&p.sitesSha256==='9ee699b03164276777068380b4a55e8497c0a3bc44c3ba45df5bd30120e6f3d2'&&x.seat==='brick'&&x.stock.asset==='pack5:080'&&x.stock.variant==='hearth-running-bond'&&x.at[1]>=2&&x.at[1]<=12&&x.parts.length===0;const snowDesk=p.sourceVersion===snow.sourceVersion&&p.canonicalId===snow.canonicalId&&x.seat==='desk'&&x.stock.asset==='pack5:091'&&x.stock.variant==='cartographers-oak-desk'&&key(x.at)==='12,2,30'&&x.parts.length===4;if(!(snowDesk||exactDesk||exactBrick||exactDesert)||orient(x.stock.orientation)!==0)throw Error('Wrong exact seated fitting owner');}for(let i=0;i<x.parts.length;i++){const b=x.parts[i];if(!Array.isArray(b)||b.length!==6||!b.every(v=>Number.isFinite(v)&&v>=0&&v<=1)||!b.slice(0,3).every((v,j)=>b[j+3]>v)||!palette[x.material[i]])throw Error('Unsupported fitted physical material/box');}sites.set(key(x.at),x);protect.add(key(x.at));for(const n of x.neighbors)if(n.row)protect.add(key(n.at));}for(const h of hinges(detail))protect.add(key(h.sill.at));profilesByCell.set(p,sites);protectedCells.set(p,protect);}
+ const courtyards = {
+  "r2:potion-shop:desert:small:01": {
+    "previous": "985e283774d3a9896b529fdec4d320689d1c75c615a5717083fbc1e67e0f58c6",
+    "sourceVersion": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
+    "sitesSha256": "706aed33811f7173ce6b16ec1c6e26e0db93e2102191e96f4283769c8085a62f",
+    "profileSha256": "04db72b3b1caa395bba929409f17a302433e61e3a9827470e81490f8b0964ea1",
+    "width": 17,
+    "depth": 16
+  }
+};
+ const bases = new WeakMap();
+ function courtyard(p){
+  const m=courtyards[p?.canonicalId];
+  return m&&p.sourceVersion===m.sourceVersion&&p.previous===m.previous&&
+   p.profileSha256===m.profileSha256&&p.sitesSha256===m.sitesSha256?m:null;
+ }
+ const glazed=at=>({at,asset:'pack5:081',role:'floor',orientation:0,variant:'moonwoven-glaze-sandstone-backed'});
+ function courtyardCells(p){
+  const m=courtyard(p);
+  return m?Array.from({length:m.width*m.depth},(_,i)=>[i%m.width,1,Math.floor(i/m.width)]):null;
+ }
+ function courtyardFloor(plan){return courtyardCells(candidate(plan))?.map(key);}
+ // During coupled restore the approved Manual 1/4 source directory is the physical
+ // substrate projection. After publication require the mounted layer as well.
+ function stageCourtyard(world,view,stone){
+  const s=view?.sources?.find(t=>courtyard(candidate(t)));
+  if(!s)return;
+  const p=candidate(s),cube=[[0,0,0,1,1,1]];
+  if(!verifiedViews.has(view)||view.sources.length!==1||!source(s)||
+     stone.symbol!=='pack1:005'||stone.orientation!==0||!same(stone.visibleBoxes,cube)||!same(stone.collisionBoxes,cube))
+     throw Error('Unverified stone courtyard');
+  const stones=new Set();
+  for(const [x,,z] of courtyardCells(p)){
+   const a=global(s,[x,0,z]),r=view.readSourceRow(a);
+   if(!r||r!==view.readRow(a)||r.asset!==stone.symbol||r.numericId!==stone.numericId||
+      r.orientation!==stone.orientation||r.variant!==stone.variant||!same(a,r.at))
+      throw Error('Missing original polished stone '+key(a));
+   stones.add(key(a));
+  }
+  bases.set(world,{view,stones,stone,live:false});
+ }
+ function sundriedPartition(world,layer){
+  const b=bases.get(world),owner=worlds.get(world);
+  if(!b?.live||layer!==b.layer||world.pack5Layer!==layer||!owner||
+     owner.profile.canonicalId!=='r2:potion-shop:desert:small:01'||!courtyard(owner.profile)||
+     b.view.sources[0].sourceVersion!==owner.profile.sourceVersion)return null;
+  return b.select;
+ }
+ function courtyardKiln(world,a){
+  const b=bases.get(world);
+  return b?.live&&worlds.get(world)?.rows.get(key(a))?.site.seat==='brick';
+ }
+ function stoneAt(world,a){
+  const b=bases.get(world);
+  if(!b?.stones.has(key(a))||world.get(...a)!==0||world.pack3Runtime?.get(a)||world.pack5Layer?.cell(a))return false;
+  if(!b.live)return true;
+  const t=world.manual14Layer?.get(a);
+  return t?.asset===b.stone.symbol&&t.numericId===b.stone.numericId&&
+     same(t.shape.visibleBoxes,b.stone.visibleBoxes)&&same(t.shape.collisionBoxes,b.stone.collisionBoxes);
+ }
+ function indexProfile(p,detail=p){const sites=new Map(),protect=new Set();if(courtyard(p))for(const c of detail.profile.scout4Choices)if(c.asset.startsWith("pack5:"))protect.add(key(c.at));for(const [x,,z] of courtyardCells(p)??[]){protect.add(key([x,1,z]));protect.add(key([x,0,z]));}for(const x of detail.sites){if(!coord(x.at)||sites.has(key(x.at))||!same(x.at,x.stock.at)||x.material.length!==x.parts.length||(!x.parts.length&&x.seat!=='brick'))throw Error('Malformed exact fitted site');if(x.seat){const exactDesk=p.canonicalId==='r2:bank:enchanted-forest:small:02'&&p.sourceVersion==='a84d4523105e7c213de7b376805ff592cf3aac3962d51638889c259b7e430bcf'&&x.seat==='desk'&&x.stock.asset==='pack5:091'&&x.stock.variant==='cartographers-oak-desk'&&key(x.at)==='7,2,25'&&x.parts.length===4;const exactBrick=p.canonicalId==='r3:lumberyard:mountain:large:4'&&p.sourceVersion==='51d8280bdb147ac8aff7b08600b994ac59e8df406285ca59aca3a25bf9dfeba8'&&x.seat==='brick'&&x.stock.asset==='pack5:080'&&x.stock.variant==='hearth-running-bond'&&x.at[0]===12&&x.at[1]>=2&&x.at[1]<=7&&x.at[2]>=49&&x.at[2]<=52&&x.parts.length===0;const exactDesert=p.canonicalId==='r3:lumberyard:desert:large:4'&&p.sourceVersion==='608ae53e00c1d71587e7441e7e2ea9919d911070cfcb9bb0894d78187aa55520'&&p.profileSha256==='76b1c7b1ef0407e3e1968197d9cf992ba15648fa2d9ce592bfa80ba8620dab31'&&p.sitesSha256==='9ee699b03164276777068380b4a55e8497c0a3bc44c3ba45df5bd30120e6f3d2'&&x.seat==='brick'&&x.stock.asset==='pack5:080'&&x.stock.variant==='hearth-running-bond'&&x.at[1]>=2&&x.at[1]<=12&&x.parts.length===0;const snowDesk=p.sourceVersion===snow.sourceVersion&&p.canonicalId===snow.canonicalId&&x.seat==='desk'&&x.stock.asset==='pack5:091'&&x.stock.variant==='cartographers-oak-desk'&&key(x.at)==='12,2,30'&&x.parts.length===4;const kiln=courtyard(p)&&x.seat==='brick'&&x.stock.asset==='pack5:080'&&x.stock.role==='roof'&&x.stock.variant==='hearth-running-bond'&&!x.parts.length;if(!(snowDesk||exactDesk||exactBrick||exactDesert||kiln)||orient(x.stock.orientation)!==0)throw Error('Wrong exact seated fitting owner');}for(let i=0;i<x.parts.length;i++){const b=x.parts[i];if(!Array.isArray(b)||b.length!==6||!b.every(v=>Number.isFinite(v)&&v>=0&&v<=1)||!b.slice(0,3).every((v,j)=>b[j+3]>v)||!palette[x.material[i]])throw Error('Unsupported fitted physical material/box');}sites.set(key(x.at),x);protect.add(key(x.at));for(const n of x.neighbors)if(n.row)protect.add(key(n.at));}for(const h of hinges(detail))protect.add(key(h.sill.at));profilesByCell.set(p,sites);protectedCells.set(p,protect);}
  for(const p of oldList){register(p);indexProfile(p);}
  const descriptors=sourceOnly.map(meta=>{
   const scout4=scout4SourcePins.includes(meta),extra=scout4?[...meta.pinOrder].filter(k=>k==='roofHosts'||k==='compiled'):[],expectedKeys=[...pinKeys,...extra],detailKeys=['profile','sites',...extra];
@@ -57,7 +117,7 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
  async function bindBlueprint(p,b,c,rows){if(stockById.get(p.canonicalId)!==p||b?.id!==p.producerId||b.biome!==p.biome||c?.canonicalId!==p.canonicalId||c.sourceVersion!==p.sourceVersion||await sha(b)!==p.sourceVersion||await sha(c)!==p.placementContractSha256||await sha(b.localBearings)!==p.profileSha256)throw Error('Exact fitted blueprint/contract/profile required');await ensureSource(p);if(!same(b.localBearings,p.profile))throw Error('Exact fitted blueprint/contract/profile required');const{localBearings,...old}=b;if(p.stockPosts){if(!Array.isArray(old.placements)||!same(old.placements.slice(-p.stockPosts.length),p.stockPosts))throw Error('Fitted stock posts mismatch');old.placements=old.placements.slice(0,-p.stockPosts.length);}if(p.modulePatch){if(p.canonicalId!=="r3a:blacksmith:mountain:large:2"||p.sourceVersion!=="453ca7011330de612675c02c00d99c3c8b071c00af9739f10fb287a3cb6e1fa4"||!same(p.modulePatch,p.profile.modulePatch))throw Error('Unregistered fitted module patch');old.modules=plain(old.modules);for(const [i,k,prior,next] of [...p.modulePatch].reverse()){const cells=old.modules?.[i]?.cells;if(!cells||!same(cells[k],next))throw Error('Exact fitted module successor row changed');if(prior===null){if(k!==cells.length-1)throw Error('Fitted module append mismatch');cells.pop();}else cells[k]=prior;}}if(p.profile.doorHinge){
   const {at,sill}=p.profile.doorHinge,[x,y,z]=at,doors=b.openings.filter(t=>t.type==='entrance')
   if(!coord(at)||y!==2||z!==0||doors.length!==1||!same(at,[doors[0].x,doors[0].y,doors[0].z])||
-     !same(c.entrances,[{at,facing:'north',road:true}])||!same(sill,{at:[x,1,z],asset:'pack1:005',role:'floor'})||
+     !same(c.entrances,[{at,facing:'north',road:true}])||!same(sill,courtyard(p)?glazed([x,1,z]):{at:[x,1,z],asset:'pack1:005',role:'floor'})||
      !rows.some(r=>same(r,sill))||rows.some(r=>r.at[0]===x&&r.at[2]===z&&[2,3].includes(r.at[1])))throw Error('Wrong hinge opening or threshold')
  }
  if(p.profile.noticeEdits){
@@ -74,7 +134,7 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
   for(const [i,{at,sill}] of pair.entries()){
    const [x,y,z]=at,t=doors[i]
    if(y!==2||!same(at,[t.x,t.y,t.z])||!same(c.entrances[i],{at,facing:p.profile.west?'west':'north',road:true})||
-     !same(sill,{at:[x,1,z],asset:'pack2:013',role:'floor'})||!rows.some(r=>same(r,sill))||
+     !same(sill,courtyard(p)?glazed([x,1,z]):{at:[x,1,z],asset:'pack2:013',role:'floor'})||!rows.some(r=>same(r,sill))||
      rows.some(r=>r.at[0]===x&&r.at[2]===z&&[2,3].includes(r.at[1])))throw Error('Wrong paired threshold')
   }
  }
@@ -194,14 +254,47 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
   if(!same(old.voxels.slice(-5),p.profile.extra)||old.unresolvedDependencies.at(-1).ref!=='pack2:015')throw Error('Wrong lamp arm')
   old.voxels=old.voxels.slice(0,-5);old.unresolvedDependencies=old.unresolvedDependencies.slice(0,-1)
  }
+ if(lazy.get(p)?.pinSha256===dunescript.pinSha256){
+  old.voxels=plain(old.voxels);
+  for(const [x,z] of [[26,10],[24,29]]){
+   const v=old.voxels.find(t=>t.x===x&&t.y===2&&t.z===z);
+   if(v?.role!=='bookshelf'||v.material!=='pack5:084'||v.kind!=='fixture')throw Error('Wrong Dunescript bookshelf');
+   v.material='pack5:083';
+  }
+ }
  if(await originalDigest(p,old)!==p.previous||rows.length!==p.sourceRows||await sha(rows)!==p.stockRowsSha256||await sha(p.sites)!==p.sitesSha256)throw Error('Fitted predecessor/stock rows changed');if(p.roofHosts&&!same(p.roofHosts,rows.filter(r=>r.asset.startsWith('pack3:')).map(r=>({at:r.at,asset:r.asset,yaw:orient(r.orientation)}))))throw Error('Wrong exact practical forge roof hosts');const by=new Map(rows.map(v=>[key(v.at),v]));if(by.size!==rows.length)throw Error('Duplicate fitted stock row');for(const x of p.sites){if(x.stock.asset==='local:oak'){if(!practicalForgeProfiles.some(q=>q.canonicalId===p.canonicalId&&q.sourceVersion===p.sourceVersion)||by.has(key(x.at)))throw Error('Unregistered or occupied fitted empty support');}else if(!same(by.get(key(x.at)),x.stock))throw Error('Fitted original stock cell changed');for(const n of x.neighbors)if(!same(by.get(key(n.at))??null,n.row))throw Error('Fitted exact neighboring stock cell changed');}return true;}
  function manualMatches(x,raw,s){return raw?.asset===x.stock.asset&&key(raw.at)===key(global(s,x.at))&&orient(raw.orientation)===orient(x.stock.orientation)&&(raw.variant??null)===(x.stock.variant??(['pack1:007','pack1:010'].includes(x.stock.asset)?'lower':null));}
  const makeParts=(p,x)=>freeze(x.parts.map((box,i)=>({box:[...box],material:x.material[i],tint:[...palette[x.material[i]]],source:p.sourceVersion})));
- function fittedManualRow(row,raw,world,sources,readSourceRow,readRow){const candidates=(sources??[]).filter(candidate);if(!candidates.length)return row;if(candidates.length!==1||!source(candidates[0]))throw Error('Exact authenticated fitted directory required');const s=candidates[0],p=requireLoaded(candidate(s)),x=profilesByCell.get(p).get(key(local(s,row.at)));if(!x)return row;if(!/^pack[14]:/.test(x.stock.asset)||!manualMatches(x,raw,s)||!manualMatches(x,row,s)||typeof readSourceRow!=='function'||readSourceRow(row.at)!==raw||readRow(row.at)!==raw||world.get(...row.at)!==0)throw Error('Fitted Manual14 source row mismatch');const parts=makeParts(p,x),boxes=parts.map(v=>v.box);return Object.freeze({...row,fittedParts:parts,fittedStockShape:row.shape,fittedShapeKey:JSON.stringify([p.sourceVersion,x.stock.asset,x.parts,x.material]),shape:Object.freeze({...row.shape,visibleBoxes:Object.freeze([...row.shape.visibleBoxes,...boxes]),collisionBoxes:Object.freeze([...row.shape.collisionBoxes,...boxes]),selectionBoxes:Object.freeze([...row.shape.selectionBoxes,...boxes])})});}
+ function fittedManualRow(row,raw,world,sources,readSourceRow,readRow){const candidates=(sources??[]).filter(candidate);if(!candidates.length)return row;if(candidates.length!==1||!source(candidates[0]))throw Error('Exact authenticated fitted directory required');const s=candidates[0],p=requireLoaded(candidate(s)),x=profilesByCell.get(p).get(key(local(s,row.at)));if(!x)return row;if(!/^pack[14]:/.test(x.stock.asset)||!manualMatches(x,raw,s)||!manualMatches(x,row,s)||typeof readSourceRow!=='function'||readSourceRow(row.at)!==raw||readRow(row.at)!==raw||world.get(...row.at)!==0)throw Error('Fitted Manual14 source row mismatch');const parts=makeParts(p,x),boxes=parts.map(v=>v.box);return Object.freeze({...row,fittedParts:parts,fittedStockShape:row.shape,fittedShapeKey:JSON.stringify([p.sourceVersion,x.stock.asset,x.parts,x.material]),shape:Object.freeze({...row.shape,visibleBoxes:Object.freeze([...row.shape.visibleBoxes,...boxes]),collisionBoxes:Object.freeze([...row.shape.collisionBoxes,...boxes]),selectionBoxes:lazy.get(p)?.pinSha256===dunescript.pinSha256&&x.stock.asset==="pack4:030"?row.shape.selectionBoxes:Object.freeze([...row.shape.selectionBoxes,...boxes])})});}
  function markView(view){const active=(view?.sources??[]).filter(candidate);if(active.length){if(active.length!==1||!source(active[0])||typeof view.readSourceRow!=='function'||typeof view.readRow!=='function')throw Error('Invalid fitted verified directory');requireLoaded(candidate(active[0]));verifiedViews.add(view);}return view;}
  // Only call from verified receiver with stock checker supplied by actual world adapter, never from a ready report.
  // checkStock(world,view,source,localExactRow) -> stable actual token; throws on any asset/orientation/variant mismatch.
- function mountWorld(world,view,checkStock){const a=(view?.sources??[]).filter(candidate);if(!a.length)return false;if(a.length!==1||!verifiedViews.has(view)||!source(a[0])||typeof checkStock!=='function')throw Error('Fitted actual verified owner required');const s=a[0],p=requireLoaded(candidate(s)),prior=worlds.get(world);if(prior&&!same(prior.source,s))throw Error('Changed fitted source owner');const pending=new Map(),pendingStates=[];for(const x of p.sites){const at=global(s,x.at),token=checkStock(world,view,s,x.stock);if(token===null||token===undefined||token===false)throw Error('Fitted existing stock ownership absent');for(const n of x.neighbors)if(n.row){const v=checkStock(world,view,s,n.row);if(v===null||v===undefined||v===false)throw Error('Fitted structural neighbor absent');}const row={world,view,source:s,profile:p,site:x,at,token,checkStock,parts:makeParts(p,x)};pending.set(key(at),row);if(x.stock.asset.startsWith('pack2:')){if(typeof token!=='object'||states.has(token)&&states.get(token).world!==world)throw Error('Foreign fitted Pack2 state');pendingStates.push([token,row]);}}const owner={source:freeze(plain(s)),profile:p,rows:pending,protected:protectedCells.get(p)};if(p.canonicalId==='r3:lumberyard:desert:large:4'&&p.sourceVersion==='608ae53e00c1d71587e7441e7e2ea9919d911070cfcb9bb0894d78187aa55520'){const cells=[...pending.values()].filter(r=>r.site.seat==='brick').map(r=>Object.freeze([...r.at]));if(cells.length!==3814||cells.some(a=>a[1]>=UPPER_MIN_Y||a.some(v=>v!==(v|0)||Math.fround(v)!==v)))throw Error('Wrong exact Desert brick owner extent');owner.desert=Object.freeze({view,source:owner.source,cells:Object.freeze(cells),origin:Object.freeze([...s.origin])});}for(const h of hinges(p)){
+ function mountWorld(world,view,checkStock){const a=(view?.sources??[]).filter(candidate);if(!a.length)return false;if(a.length!==1||!verifiedViews.has(view)||!source(a[0])||typeof checkStock!=='function')throw Error('Fitted actual verified owner required');const s=a[0],p=requireLoaded(candidate(s)),prior=worlds.get(world);if(prior&&!same(prior.source,s))throw Error('Changed fitted source owner');const pending=new Map(),pendingStates=[];for(const x of p.sites){const at=global(s,x.at),token=checkStock(world,view,s,x.stock);if(token===null||token===undefined||token===false)throw Error('Fitted existing stock ownership absent');for(const n of x.neighbors)if(n.row){const v=checkStock(world,view,s,n.row);if(v===null||v===undefined||v===false)throw Error('Fitted structural neighbor absent');}const row={world,view,source:s,profile:p,site:x,at,token,checkStock,parts:makeParts(p,x)};pending.set(key(at),row);if(x.stock.asset.startsWith('pack2:')){if(typeof token!=='object'||states.has(token)&&states.get(token).world!==world)throw Error('Foreign fitted Pack2 state');pendingStates.push([token,row]);}}const owner={source:freeze(plain(s)),profile:p,rows:pending,protected:protectedCells.get(p)};if(p.canonicalId==='r3:lumberyard:desert:large:4'&&p.sourceVersion==='608ae53e00c1d71587e7441e7e2ea9919d911070cfcb9bb0894d78187aa55520'){const cells=[...pending.values()].filter(r=>r.site.seat==='brick').map(r=>Object.freeze([...r.at]));if(cells.length!==3814||cells.some(a=>a[1]>=UPPER_MIN_Y||a.some(v=>v!==(v|0)||Math.fround(v)!==v)))throw Error('Wrong exact Desert brick owner extent');owner.desert=Object.freeze({view,source:owner.source,cells:Object.freeze(cells),origin:Object.freeze([...s.origin])});}if(courtyard(p)){
+  const b=bases.get(world);
+  if(!b||b.view!==view)throw Error('Foreign stone projection');
+  const rows=new Map();
+  for(const c of p.profile.scout4Choices){
+   if(!c.asset.startsWith('pack5:'))continue;
+   checkStock(world,view,s,c);
+   rows.set(key(global(s,c.at)),c);
+  }
+  if(rows.size!==846)throw Error('Wrong Sundried partition');
+  b.layer=world.pack5Layer;
+  b.select=r=>{
+   if(bases.get(world)!==b||!b.live||world.pack5Layer!==b.layer||worlds.get(world)?.source.sourceVersion!==p.sourceVersion||!coord(r?.anchor))return false;
+   const c=rows.get(key(r.anchor)),live=b.layer.cell(r.anchor);
+   return !!c&&!!live&&same(live.anchor,r.anchor)&&live.symbolicId===r.symbolicId&&live.variant===r.variant&&live.rotation===r.rotation&&c.asset===r.symbolicId&&c.variant===r.variant&&c.orientation===r.rotation;
+  };
+  b.live=true;
+  for(const at of courtyardCells(p)){
+   const base=[at[0],0,at[2]];
+   checkStock(world,view,s,{at:base,asset:'pack1:005',role:'foundation'});
+   checkStock(world,view,s,glazed(at));
+   if(!stoneAt(world,global(s,base))||!world.pack5Layer.structuralFloorBackingAt(global(s,at)))
+     throw Error('Unbacked glazed tile');
+  }
+ }
+ for(const h of hinges(p)){
   const sill=checkStock(world,view,s,h.sill)
   owner.hinges??=new Map()
   for(const dy of [0,1]){
@@ -247,13 +340,22 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
   if(!same(record.anchor,row.at)||row.site.stock.orientation!==record.rotation||row.site.stock.variant!==record.variant)throw Error('Wrong fitted page owner')
   return worldParts(world,record.anchor,record.symbolicId).length*36*36
  }
+ function pageFitting(world,record){
+  const row=worlds.get(world)?.rows.get(key(record.anchor));if(!row)return null;
+  const p=row.profile;
+  if(!(p.canonicalId==='r2:bookshop:desert:medium:01'&&p.sourceVersion==='fd91ba2c02d0d18116c24c205774091ff9aa9e0a6cea92c43a24f8e3d9cae56a'&&p.profileSha256==='9f55e94f857a9356c6959dddeeffa90a4ca080c8b8c6e7e078032e1ce64e84cf'&&p.sitesSha256==='4effe1feca7a8a5513d11bcc90115c13b548430aaa6cee35c3f6b4503a41f7de'))return null;
+  const x=row.site.stock;
+  if(x.asset!==record.symbolicId||x.variant!==record.variant||orient(x.orientation)!==record.rotation)throw Error('Foreign fitted packet');
+  return {bytes:recheck(row).length*36*36,key:p.sourceVersion+'/'+key(x.at)};
+ }
  function worldParts(world,cell,asset){const row=worlds.get(world)?.rows.get(key(cell));if(!row)return null;if(row.site.stock.asset!==asset)throw Error('Foreign fitted stock asset');return recheck(row);}
  function reserved(world,x,y,z){const owner=worlds.get(world);return Boolean(owner&&owner.protected.has(key(local(owner.source,[x,y,z]))));}
  function protect(s,a){const p=candidate(s);return Boolean(p&&source(s)&&protectedCells.get(requireLoaded(p)).has(key(local(s,a))));}
  // Existing authored mesh is never replaced; material tint is recorded per exact fitted part.
  function appendPacked(stock,parts,cell,materialTag=21){if(!parts?.length)return stock;const out=new Float32Array(stock.length+parts.length*36*9);out.set(stock);let k=stock.length;for(const {box:b,tint}of parts)for(const [axis,face]of [[0,[0,4,6,2]],[0,[1,3,7,5]],[1,[0,1,5,4]],[1,[2,6,7,3]],[2,[0,2,3,1]],[2,[4,5,7,6]]]){const shade=axis===1?(face[0]===0?.69:1.07):axis===0?.86:.94;for(const i of [0,1,2,0,2,3]){const a=[0,1,2].map(j=>b[j+3*((face[i]>>j)&1)]);out.set([...a.map((n,j)=>cell[j]+n),...tint.map(v=>v*shade),a[0],a[2],materialTag],k);k+=9;}}return out;}
- return freeze({profiles:list.slice(0,profiles.length),sourceProfiles:list,candidate,plan,source,sourceDraft,ensureSource,maxPack5LocalY,bindRole,bindBlueprint,fittedManualRow,markView,mountWorld,hingeAt,hingeChange,pack2Parts,emptyParts,biomeParts,worldParts,snowExtras,seat,desertOwner,worldCells,roofRows,reserved,protect,appendPacked});
+ return freeze({sundriedPartition,courtyardKiln,stageCourtyard,stoneAt,courtyardFloor,profiles:list.slice(0,profiles.length),sourceProfiles:list,candidate,plan,source,sourceDraft,ensureSource,maxPack5LocalY,bindRole,bindBlueprint,fittedManualRow,markView,mountWorld,hingeAt,hingeChange,pack2Parts,emptyParts,biomeParts,pageFitting,worldParts,snowExtras,seat,desertOwner,worldCells,roofRows,reserved,protect,appendPacked});
 }
-export const fittedBearingRuntime=createFittedBearingRuntime([...yardLocalProfiles,...greenhouseLocalProfiles,...tradeLocalProfiles,...practicalForgeProfiles,watchtower418Profile,watchtower165Profile,...scout2FishingHarborProfiles,...scout1PalaceBathProfiles,...scout4Profiles,...scout3Profiles,...scout3Q1687Profiles,...scout2Q1691StockProfiles],[...sourcePins,...scout4SourcePins,snow]);
+const dunescript=Object.freeze({...{"canonicalId":"r2:bookshop:desert:medium:01","producerId":"r2:bookshop:desert:medium:01","previous":"5d6a25d672ea4136a1ecdc2fd4577e322172807128c54726126f7110cf8d8ea7","sourceVersion":"fd91ba2c02d0d18116c24c205774091ff9aa9e0a6cea92c43a24f8e3d9cae56a","oldContract":"5ced0cc21392e40199afffc433c2e20def08c118cef66a25ab0c7de0318f9201","placementContractSha256":"a627bdc153b1072479752a97ff8e023d7ed490fa4267ae074ba6d607afe8cf64","biome":"desert","classification":"village","profileSha256":"9f55e94f857a9356c6959dddeeffa90a4ca080c8b8c6e7e078032e1ce64e84cf","sourceRows":10751,"stockRowsSha256":"ef6b1c01710dcf5804cbb460aa5fbf214429a29d687060d92173c1a57077fa50","manualRows":2269,"sitesSha256":"4effe1feca7a8a5513d11bcc90115c13b548430aaa6cee35c3f6b4503a41f7de","pinOrder":["canonicalId","producerId","previous","sourceVersion","oldContract","placementContractSha256","biome","classification","profile","profileSha256","sourceRows","stockRowsSha256","manualRows","sites","sitesSha256"],"pinSha256":"6192768da7cddf79021bdcfe9f2c53bc1606fb5c37c929bd29b73ffbbf5bf426","maxPack5LocalY":2},load:()=>import('./dunescript-detail.mjs')});
+export const fittedBearingRuntime=createFittedBearingRuntime([...yardLocalProfiles,...greenhouseLocalProfiles,...tradeLocalProfiles,...practicalForgeProfiles,watchtower418Profile,watchtower165Profile,...scout2FishingHarborProfiles,...scout1PalaceBathProfiles,...scout4Profiles,...scout3Profiles,...scout3Q1687Profiles,...scout2Q1691StockProfiles],[...sourcePins,...scout4SourcePins,snow,dunescript]);
 
 

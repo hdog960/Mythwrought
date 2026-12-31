@@ -1,0 +1,141 @@
+{
+  "authority": false,
+  "head": "a3b680c0b5c05e36cebdc6753c7cc8785e5a5c91",
+  "source": "fd91ba2c02d0d18116c24c205774091ff9aa9e0a6cea92c43a24f8e3d9cae56a",
+  "stageMap": "ee58ce3fc56e341c0730a775ca0a8414318a05ff325919b515e5805e89692ec2",
+  "warmCold": true,
+  "physical": [
+    {
+      "parts": 29210,
+      "rooted": 29210,
+      "roof": 4390,
+      "fixtures": 10,
+      "loose": {},
+      "examples": []
+    },
+    {
+      "parts": 29172,
+      "rooted": 29172,
+      "roof": 4390,
+      "fixtures": 10,
+      "loose": {},
+      "examples": []
+    }
+  ],
+  "route": 1694,
+  "targets": 5,
+  "portal": [
+    [
+      4,
+      2,
+      28
+    ],
+    [
+      4,
+      2,
+      29
+    ]
+  ],
+  "pack5": {
+    "count": 3,
+    "vertices": 3288,
+    "refs": 4824,
+    "maxBytes": 67392
+  },
+  "pages": [
+    {
+      "eye": [
+        132,
+        3,
+        156
+      ],
+      "pages": 3,
+      "failed": 0,
+      "selected": 3,
+      "failedSelected": 0,
+      "excess": 0,
+      "budgetExcluded": 0
+    },
+    {
+      "eye": [
+        154,
+        3,
+        138
+      ],
+      "pages": 3,
+      "failed": 0,
+      "selected": 3,
+      "failedSelected": 0,
+      "excess": 0,
+      "budgetExcluded": 0
+    },
+    {
+      "eye": [
+        152,
+        3,
+        157
+      ],
+      "pages": 3,
+      "failed": 0,
+      "selected": 3,
+      "failedSelected": 0,
+      "excess": 0,
+      "budgetExcluded": 0
+    },
+    {
+      "eye": [
+        194,
+        3,
+        160
+      ],
+      "pages": 2,
+      "failed": 0,
+      "selected": 2,
+      "failedSelected": 0,
+      "excess": 0,
+      "budgetExcluded": 0
+    }
+  ],
+  "rollbackExact": true,
+  "pins": [
+    {
+      "path": "current-q1726-warm.log",
+      "sha256": "77d27ddc0c3506beb28fa6f21271fd3a57da1620d60a7a9e1ad1a836efbc3ff4"
+    },
+    {
+      "path": "current-q1726-cold.log",
+      "sha256": "f06ff215e95148ca189a3b40cd6c194ba0c987a4998bad26fc9d5d490c44bddc"
+    },
+    {
+      "path": "stage-q1726/page-warm.json",
+      "sha256": "82338a69c54d8e6190f2d2ef532cb5b02b98c8ee457c32b0b65237ae426d3f07"
+    },
+    {
+      "path": "stage-q1726/page-cold.json",
+      "sha256": "82338a69c54d8e6190f2d2ef532cb5b02b98c8ee457c32b0b65237ae426d3f07"
+    },
+    {
+      "path": "stage-q1726/measured-46-warm",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "stage-q1726/measured-46-cold",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "stage-q1726/ROOT-controlled-q1726-46/original",
+      "sha256": "b508245508c6296fa8148514cb9168ffa73d78b56b2c605a159b8de36eefc993"
+    },
+    {
+      "path": "stage-q1726/ROOT-controlled-q1726-46/after",
+      "sha256": "2dca8bfa2ef882025e37c0e271860f76c9c487ea0f3b67894d17a41624436cde"
+    },
+    {
+      "path": "stage-q1726/ROOT-controlled-q1726-46/prior",
+      "sha256": "c7e8427b0110d608ce5438f23586ef2a0161f4835630dd3fa2b935e4f7ef8ae2"
+    }
+  ],
+  "sourceOnly": true,
+  "noNative": true,
+  "noGpu": true
+}

@@ -53,7 +53,7 @@ function towerSeat(fixture,world,at){
 function structuralFloorBackingAt(fixture,world,cell){
  const row=fixture.cell(cell);
  if(!row||!isSandstoneFloor(row.symbolicId,row.variant)||cellKey(row.anchor)!==cellKey(cell)||
-    !(towerSeat(fixture,world,cell)||actualWindSandstone(world,[cell[0],cell[1]-1,cell[2]])))return false;
+    !(towerSeat(fixture,world,cell)||fitted.stoneAt(world,[cell[0],cell[1]-1,cell[2]])||actualWindSandstone(world,[cell[0],cell[1]-1,cell[2]])))return false;
  const {descriptor}=resolvePack5BuilderAsset(row.symbolicId,row.variant);
  return descriptor.attachment==='floor'&&descriptor.parts.length===1&&fullCollision(descriptor.parts[0].collisionBoxes);
 }
@@ -139,7 +139,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
       return supported;
     }
     // The reviewed backed floor is a full real cube over its own sandstone, so a floor-standing fixture may rest on it.
-    const supported=cell=>isSandstoneFloor(descriptor.symbolicId,descriptor.variant)?withinHost(cell)&&actualWindSandstone(world,cell):
+    const supported=cell=>isSandstoneFloor(descriptor.symbolicId,descriptor.variant)?withinHost(cell)&&(actualWindSandstone(world,cell)||fitted.stoneAt(world,cell)):
       supportSolid(cell)||descriptor.attachment==='floor'&&structuralFloorBackingAt(into,world,cell);
     for(const cell of need)into.setSupport(cell,supported(cell));
     return need.every(supported);
@@ -177,6 +177,8 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     get desertRevision(){return desertRevision;},
     count(){return fixture.count();},
     list(){return readRows();},
+    sundriedPartition(){return fitted.sundriedPartition(world,api);},
+    pageFitting(record){return fitted.pageFitting(world,record);},
     towerBearing(cell){return structures.get(fixture)?.walls.has(cellKey(cell))??false;},
     supportsLegacyCell(cell){
       if(!validCell(cell))throw Error('Invalid Pack 5 backing query');
@@ -265,7 +267,16 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
         }
       }
       for(const {cell,record,parts} of graniteglowFixtureRows(world)) {const length=Math.hypot(...direction),unit=direction.map(v=>v/length);for(const part of parts){const t=hitBox(origin,unit,worldBox(part.box,cell));if(t!==null&&t<=maxDistance&&(!hit||t<hit.distance))hit={symbolicId:record.symbolicId,anchor:[...record.anchor],cell:[...cell],distance:t};}}
-      for(const cell of fitted.worldCells(world,'pack5:')){const record=fixture.cell(cell);if(!record)throw Error('Missing fitted Pack5 owner');const unit=direction.map(v=>v/Math.hypot(...direction));for(const p of [...(fitted.worldParts(world,cell,record.symbolicId)??[]),...(fitted.seat(world,cell,record.symbolicId)?seatedDescriptor(world,cell,record,resolvePack5BuilderAsset(record.symbolicId,record.variant).descriptor).parts[0].boxes.map(box=>({box})):[])]){const t=hitBox(origin,unit,worldBox(p.box,cell));if(t!==null&&t<=maxDistance&&(!hit||t<hit.distance))hit={symbolicId:record.symbolicId,anchor:[...record.anchor],cell:[...cell],distance:t};}}
+      const unit=direction.map(v=>v/Math.hypot(...direction));
+      const end=origin.map((n,i)=>n+unit[i]*maxDistance);
+      for(const cell of fitted.worldCells(world,'pack5:')){
+        const record=fixture.cell(cell);
+        if(!record)throw Error('Missing fitted Pack5 owner');
+        // Every exact kiln return is contained by its own cell, even after seating.
+        // Preserve stock target ordering and inclusive contacts at integral boundaries.
+        if(record.symbolicId==='pack5:080'&&fitted.courtyardKiln(world,cell)&&
+           cell.some((v,i)=>v>Math.max(origin[i],end[i])+1e-8||v+1<Math.min(origin[i],end[i])-1e-8))continue;
+        for(const p of [...(fitted.worldParts(world,cell,record.symbolicId)??[]),...(fitted.seat(world,cell,record.symbolicId)?seatedDescriptor(world,cell,record,resolvePack5BuilderAsset(record.symbolicId,record.variant).descriptor).parts[0].boxes.map(box=>({box})):[])]){const t=hitBox(origin,unit,worldBox(p.box,cell));if(t!==null&&t<=maxDistance&&(!hit||t<hit.distance))hit={symbolicId:record.symbolicId,anchor:[...record.anchor],cell:[...cell],distance:t};}}
       if(!hit)return null;
       const obstruction=raycastLegacy(world,origin,direction,maxDistance);
       return obstruction&&obstruction.distance<=hit.distance+1e-8?null:hit;

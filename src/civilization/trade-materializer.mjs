@@ -130,7 +130,8 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
     requirePlacement(world.set(...at,BLOCK.WOOD),'Original lantern wood support refused');registerUpperTradeCell?.(...at);}
   const sunveilFloor=readPreparedSunveilStructuralFloor(blueprint,plan.sourceVersion);
   requirePlacement(!requiresSunveilStaging(blueprint)||sunveilFloor,'Unverified Sunveil structural-floor ordering');
-  const structuralFloor=sunveilFloor??(general?.structuralFloor&&new Set(general.structuralFloor.map(at=>at.join(','))));
+  const glazed=fittedBearingRuntime.courtyardFloor(plan);
+  const structuralFloor=glazed?new Set(glazed):sunveilFloor??(general?.structuralFloor&&new Set(general.structuralFloor.map(at=>at.join(','))));
   const bakery = blueprint.category === 'bakery' && villageBakeryForPlot(plan);
   const bakingFixtures = bakery && bakery.fixtures.filter(f => f.asset?.startsWith('pack5:'));
   if (bakery) {

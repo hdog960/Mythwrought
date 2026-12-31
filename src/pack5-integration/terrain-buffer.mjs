@@ -108,6 +108,11 @@ function pack5CompleteIndexedPage(page,layer){
   return pack5IndexedPartition({positions,colors,indices},{exactWords:true});
 }
 
+// Source-backed CPU selection only. An existing explicit owner keeps priority.
+export function pack5PartitionSelector(layer,explicit){
+  return explicit??layer.sundriedPartition?.()??null;
+}
+
 export function createPack5GpuStream(gl,layer,{
   maxInstances=PACK5_DRAW_INSTANCE_BUDGET,maxDistance=PACK5_DRAW_DISTANCE,
   maxBytes=PACK5_GPU_RESIDENT_BYTES,maxPages=PACK5_GPU_MAX_PAGES,
@@ -124,6 +129,8 @@ export function createPack5GpuStream(gl,layer,{
     !Number.isSafeInteger(pageInstances)||pageInstances<1||pageInstances>64||
     !Number.isSafeInteger(uploadsPerRefresh)||uploadsPerRefresh<1||uploadsPerRefresh>2)
     throw Error('Invalid Pack 5 paged GPU budget');
+  const fittings=new WeakMap();
+  const meshKey=r=>rowKey(r)+(fittings.has(r)?'/'+fittings.get(r).key:'');
   const sizes=new Map(),retry=new GpuUploadRetry();
   const partitionMeshes=new Map();
   // Metadata only. Keep at most one measurement per current stock page key.
@@ -138,6 +145,8 @@ export function createPack5GpuStream(gl,layer,{
   function choose(eye){
     const max2=maxDistance*maxDistance;
     const nearby=layer.list().filter(includeRecord).map(record=>{
+      const fit=layer.pageFitting?.(record);
+      if(fit)fittings.set(record,fit);else fittings.delete(record);
       // Dense houses and caves have multiple vertical floors. Prioritize
       // genuinely nearby *3D* furniture, not distant upstairs items sharing
       // the same horizontal cell as the player.
@@ -148,9 +157,10 @@ export function createPack5GpuStream(gl,layer,{
     }).filter(o=>o.d<=max2)
       .sort((a,b)=>a.d-b.d||byCell(a.record,b.record));
     visibleCandidates=nearby.length;
-    if(selectPartition){
-      for(const item of nearby)item.partition=selectPartition(item.record,eye)===true;
-      const active=new Set(nearby.filter(item=>item.partition).map(item=>rowKey(item.record)));
+    const select=pack5PartitionSelector(layer,selectPartition);
+    if(select){
+      for(const item of nearby)item.partition=select(item.record,eye)===true;
+      const active=new Set(nearby.filter(item=>item.partition).map(item=>meshKey(item.record)));
       for(const key of partitionMeshes.keys())if(!active.has(key))partitionMeshes.delete(key);
       nearby.sort((a,b)=>Number(b.partition)-Number(a.partition)||a.d-b.d||byCell(a.record,b.record));
     }
@@ -170,17 +180,17 @@ export function createPack5GpuStream(gl,layer,{
       const flush=()=>{
         if(!items.length)return;
         pages.push({key:tile+'#'+index++,items,bytes,near,partition,
-          signature:items.map(rowKey).join('|')+'#'+bytes});
+          signature:items.map(meshKey).join('|')+'#'+bytes});
         items=[];bytes=0;near=Infinity;
       };
       for(const {record,d} of rows){
         let cost;
         if(partition){
-          const key=rowKey(record);
+          const key=meshKey(record);
           if(!partitionMeshes.has(key))partitionMeshes.set(key,pack5IndexedPartition(layer.meshAt(record.anchor)));
           const mesh=partitionMeshes.get(key);
           cost=mesh.vertices.byteLength+mesh.indices.byteLength;
-        }else cost=rowSize(record,sizes)+(layer.fittedExtraBytes?.(record)??0);
+        }else cost=rowSize(record,sizes)+(fittings.get(record)?.bytes??0)+(layer.fittedExtraBytes?.(record)??0);
         // A single large authored mesh must never bypass the page upload
         // cap; its stored physical collision and picking remain unchanged.
         if(cost>pageBytes){oversizedInstances++;continue;}
@@ -267,7 +277,7 @@ export function createPack5GpuStream(gl,layer,{
         try{
           let uploadedPage;
           if(page.partition){
-            const parts=page.items.map(row=>partitionMeshes.get(rowKey(row)));
+            const parts=page.items.map(row=>partitionMeshes.get(meshKey(row)));
             const sum=key=>parts.reduce((n,part)=>n+part[key].length,0);
             const vertices=new Float32Array(sum('vertices')),indices=new Uint16Array(sum('indices'));
             let v=0,e=0;

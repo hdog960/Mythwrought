@@ -1,3 +1,4 @@
+import {resolveManualFivePackAsset as courtyardStone} from '../builder-assets/manual-five-pack.mjs';
 import {fittedBearingRuntime as practicalFit} from './fitted-bearing-runtime.mjs';
 import {sourceLocalCandidate,sourceLocalProfile,sourceLocalFixtureMount} from './combined-source-local-registry.mjs';
 import { inventoryInspectionFor } from './original-inventory-inspection.mjs';
@@ -432,6 +433,9 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
   }
   world.manual14Layer = initialManual14?.layer ?? null;
   const upperFurnitureOwners = new Set();
+  const stagedDirectory=preparedOriginal??expandedManual14Store?.view;
+  if(stagedDirectory?.sources.some(s=>practicalFit.courtyardFloor(s)))
+    practicalFit.stageCourtyard(world,stagedDirectory,courtyardStone('pack1:005',{orientation:0}));
   const pack5 = createPack5LiveAdapter(world, { storage, mountManual14, upperRebuild: (_next, affected) => {
     for (const key of affected) upperFurnitureOwners.add(key);
   } });
