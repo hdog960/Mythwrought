@@ -1,0 +1,659 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "2fc39ec2d27d83db9cf342e14b3a72e8d72b056f",
+  "revision": 1782,
+  "id": "r4:arcane-academy:mountain:small:02",
+  "version": "58e59b20dfd7ce7e2cb06eca5956bee8429924fa67a14f635190e366f39e21f4",
+  "contract": "f99581490ca2122056cf5efb30f09441be6e67e74fea724a290d0e52b6137def",
+  "sourceReceipt": "2fc39ec2d27d83db9cf342e14b3a72e8d72b056f",
+  "sourceProofSha256": "b8052d8bbcb6be2f7e9888d82f44e03ff0046fb5e50066fe08d656491dabb97a",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "arcane-academy",
+  "exactRegistration": {
+    "id": "r4:arcane-academy:mountain:small:02",
+    "sourceVersion": "58e59b20dfd7ce7e2cb06eca5956bee8429924fa67a14f635190e366f39e21f4",
+    "contract": "f99581490ca2122056cf5efb30f09441be6e67e74fea724a290d0e52b6137def",
+    "classification": "village",
+    "sourceCategory": "arcane-academy",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "05c46dc797ac41cbe87ceecd09eb72ff7058647c0f17b7b66e903e15fe28d073"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/scout1-academy-private-pins.mjs",
+        "sha256": "65d169b72efc774e26b2615b85dedcad3f81c5d24456af938d186fc1a242cc34"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          7,
+          2,
+          30
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          37,
+          2,
+          48
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          7,
+          2,
+          30
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          37,
+          2,
+          48
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          135,
+          30,
+          158
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            135,
+            29,
+            158
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          165,
+          30,
+          176
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            165,
+            29,
+            176
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          16,
+          2,
+          25
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 564,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          55,
+          2,
+          18
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 591,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 601,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "teacher-area-2",
+        "t": [
+          31,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "alpine-celestial-theorems-3",
+        "t": [
+          17,
+          2,
+          60
+        ],
+        "points": 74,
+        "fw": {
+          "ok": true,
+          "frames": 1044,
+          "reached": 74,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1044,
+          "reached": 74,
+          "reason": null
+        }
+      },
+      {
+        "id": "rune-stair-practice-4",
+        "t": [
+          56,
+          2,
+          57
+        ],
+        "points": 82,
+        "fw": {
+          "ok": true,
+          "frames": 1156,
+          "reached": 82,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1165,
+          "reached": 82,
+          "reason": null
+        }
+      },
+      {
+        "id": "storm-ward-calligraphy-5",
+        "t": [
+          34,
+          2,
+          45
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 668,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 679,
+          "reached": 48,
+          "reason": null
+        }
+      }
+    ],
+    "retainedExactDoorAndFixtureRoutes": [
+      {
+        "t": [
+          31,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          25,
+          2,
+          20
+        ],
+        "points": 26,
+        "fw": {
+          "ok": true,
+          "frames": 364,
+          "reached": 26,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 364,
+          "reached": 26,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          38,
+          2,
+          53
+        ],
+        "points": 60,
+        "fw": {
+          "ok": true,
+          "frames": 845,
+          "reached": 60,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 855,
+          "reached": 60,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          8,
+          2,
+          30
+        ],
+        "points": 53,
+        "fw": {
+          "ok": true,
+          "frames": 747,
+          "reached": 53,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 747,
+          "reached": 53,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          36,
+          2,
+          48
+        ],
+        "points": 53,
+        "fw": {
+          "ok": true,
+          "frames": 738,
+          "reached": 53,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 748,
+          "reached": 53,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "sourceWarmSha256": "4649c48c8bac348c18b134c873c93d2cf62403b1e76dfe8871e8861a67a259a7",
+    "sourceColdSha256": "fa78f019cb2b1e1f8c82f00f8b5b568777c7ca2264e94680a988f59abff39657",
+    "sourceWarmPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-mountain-academy57-source-only/actual-warm-bank.json",
+    "sourceColdPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-mountain-academy57-source-only/independent-current-completed.json",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "2dbaabb98b34badd9c5d32731241678e4d5ab3b4c41c5298c9c5b5345c549620",
+    "newColdSha256": "233d4d6d707ec6e689ba4f93a5a62fb8101176f5373549ccd3b460513a595da8",
+    "warm": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          16,
+          2,
+          25
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 564,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          55,
+          2,
+          18
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 591,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 601,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "teacher-area-2",
+        "t": [
+          31,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "alpine-celestial-theorems-3",
+        "t": [
+          17,
+          2,
+          60
+        ],
+        "points": 74,
+        "fw": {
+          "ok": true,
+          "frames": 1044,
+          "reached": 74,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1044,
+          "reached": 74,
+          "reason": null
+        }
+      },
+      {
+        "id": "rune-stair-practice-4",
+        "t": [
+          56,
+          2,
+          57
+        ],
+        "points": 82,
+        "fw": {
+          "ok": true,
+          "frames": 1156,
+          "reached": 82,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1165,
+          "reached": 82,
+          "reason": null
+        }
+      },
+      {
+        "id": "storm-ward-calligraphy-5",
+        "t": [
+          34,
+          2,
+          45
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 668,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 679,
+          "reached": 48,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          16,
+          2,
+          25
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 564,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          55,
+          2,
+          18
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 591,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 601,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "teacher-area-2",
+        "t": [
+          31,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "alpine-celestial-theorems-3",
+        "t": [
+          17,
+          2,
+          60
+        ],
+        "points": 74,
+        "fw": {
+          "ok": true,
+          "frames": 1044,
+          "reached": 74,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1044,
+          "reached": 74,
+          "reason": null
+        }
+      },
+      {
+        "id": "rune-stair-practice-4",
+        "t": [
+          56,
+          2,
+          57
+        ],
+        "points": 82,
+        "fw": {
+          "ok": true,
+          "frames": 1156,
+          "reached": 82,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1165,
+          "reached": 82,
+          "reason": null
+        }
+      },
+      {
+        "id": "storm-ward-calligraphy-5",
+        "t": [
+          34,
+          2,
+          45
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 668,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 679,
+          "reached": 48,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 9248,
+    "actualSeconds": {
+      "warm": 9.3249357,
+      "cold": 9.5582561,
+      "total": 18.8831918
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
