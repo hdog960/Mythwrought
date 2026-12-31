@@ -1,0 +1,67 @@
+{
+  "schema": "mythwrought.scout4-shop-observatory-source-only-verified.v1",
+  "authority": false,
+  "source": "493c0ffbdcb79d6073732973ac156707b1fc2711676507000b05fcf31bcc125e",
+  "previous": "d182046eb0774841e81b9eba29758c07372393156093473bc7d87f48027ee84b",
+  "contract": "218a865b5bba0013a65f3df953c74f58b82bb0370228ee130feaa16ca19748de",
+  "classification": "village",
+  "biome": "snow",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "fd8189dd2b8c30287f579e9567185d2a64ff7d252cddc4aa305970a6a270d7eb",
+  "actualReport": "docs/developer-checkpoints/evidence/2026-12-30/scout4-phase2-nine-shop-observatory-fitted-source-only/r2_potion-shop_snow_medium_04/actual-business-stock-warm-cold.json",
+  "actualReportSha256": "44ea53ee429766b070d0d23b08a3abcbae88611a8e259b5a66563da90f6f5caf",
+  "actualPacketSha256": "7876474d0dccda2c7f770eed052559d2b9e95ca1ce4e923c87a44c660ba5e336",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-30/scout4-phase2-nine-shop-observatory-fitted-source-only/r2_potion-shop_snow_medium_04/actual-stock-geometry-graph.json",
+  "geometrySha256": "d1aea915af109c20a00a3bc46eb9ed2642fb691de30b66516a24d60590fa0cf2",
+  "controls": "docs/developer-checkpoints/evidence/2026-12-30/scout4-phase2-nine-shop-observatory-fitted-source-only/r2_potion-shop_snow_medium_04/actual-binding-controls.json",
+  "controlsSha256": "8f89d2dc3c11718b827687a617818f57cadd2e6f2139bc430aa616fc8a7bf854",
+  "independentReadback": {
+    "id": "r2:potion-shop:snow:medium:04",
+    "source": "493c0ffbdcb79d6073732973ac156707b1fc2711676507000b05fcf31bcc125e",
+    "contract": "218a865b5bba0013a65f3df953c74f58b82bb0370228ee130feaa16ca19748de",
+    "manual": 2582,
+    "profileSha": "426d4fcc98816c45fe6c31b208d07b0877838274ce290a63350a23f4cd684b2a",
+    "actualGeneratorReadbackLeaves": 109,
+    "windows": 53,
+    "allFourSides": 212,
+    "fittedFixtureSites": 5,
+    "actualParts": 271,
+    "stockVisibleCollisionSelection": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 7,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "rawWarmColdAndRollback": {
+    "warm": "1f3847ac0a6a077f8fb59208b536f07c5a4689e1ad6132486803b45b1cf004bc",
+    "cold": "1f3847ac0a6a077f8fb59208b536f07c5a4689e1ad6132486803b45b1cf004bc",
+    "baseline": "659defe0afdcc35833d8189c8adb260b4a572032ef6b3e27f1551405e571fc18",
+    "rollback": "659defe0afdcc35833d8189c8adb260b4a572032ef6b3e27f1551405e571fc18",
+    "saved": "acedcb60eca8c69728f54e4114c2ca933e944e09d4f50d0fb5b6004edf24051c"
+  },
+  "privateScratchOnlyNaturalLeafClear": 109,
+  "controlledOrigin": [
+    0,
+    16,
+    0
+  ],
+  "otherOriginRefused": {
+    "origin": [
+      0,
+      17,
+      0
+    ],
+    "section": "sky:3,2,0",
+    "bytes": 903960,
+    "limit": 884736
+  },
+  "sectionCapUnchanged": 884736,
+  "noActualTerrainEdits": true,
+  "priorProofHead": "8855ed6555f503ad94a0d1b05c6eebb70d457bf0",
+  "currentRebindHead": "8855ed6555f503ad94a0d1b05c6eebb70d457bf0"
+}

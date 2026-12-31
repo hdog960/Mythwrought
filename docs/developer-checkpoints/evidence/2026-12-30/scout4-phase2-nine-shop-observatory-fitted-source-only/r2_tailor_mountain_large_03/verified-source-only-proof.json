@@ -1,0 +1,67 @@
+{
+  "schema": "mythwrought.scout4-shop-observatory-source-only-verified.v1",
+  "authority": false,
+  "source": "8ace56e5d19afd74ac03227efdd240ae15b517b14059e6648ba98e79314e3bff",
+  "previous": "b9b7423853bc23a1f017ed1b8fb24a2b53a47c29f914406a942e8ab4e5d6851a",
+  "contract": "a79ae87e84709404712bb0d01837e8f865c3e2da16181c56ec21c9e7bb520913",
+  "classification": "town",
+  "biome": "mountain",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "fd8189dd2b8c30287f579e9567185d2a64ff7d252cddc4aa305970a6a270d7eb",
+  "actualReport": "docs/developer-checkpoints/evidence/2026-12-30/scout4-phase2-nine-shop-observatory-fitted-source-only/r2_tailor_mountain_large_03/actual-business-stock-warm-cold.json",
+  "actualReportSha256": "e063d48d71ee780a35f73daae8be7a822049fdf39af418c3df7bfdcced69612b",
+  "actualPacketSha256": "4b60ac196d8b787d76b2cc27a81c33eb49b5dd8fcb327bb5c7ec97ac63751198",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-30/scout4-phase2-nine-shop-observatory-fitted-source-only/r2_tailor_mountain_large_03/actual-stock-geometry-graph.json",
+  "geometrySha256": "9da4833034d54834e42387fe3da5a5299513e1489b215bfc6d46eb9753fcc74f",
+  "controls": "docs/developer-checkpoints/evidence/2026-12-30/scout4-phase2-nine-shop-observatory-fitted-source-only/r2_tailor_mountain_large_03/actual-binding-controls.json",
+  "controlsSha256": "552b0c0dec070c277d0b9bf54c2bfbfd3781ff1cb8c76d15d001da56be0b642b",
+  "independentReadback": {
+    "id": "r2:tailor:mountain:large:03",
+    "source": "8ace56e5d19afd74ac03227efdd240ae15b517b14059e6648ba98e79314e3bff",
+    "contract": "a79ae87e84709404712bb0d01837e8f865c3e2da16181c56ec21c9e7bb520913",
+    "manual": 1882,
+    "profileSha": "8024b533a3649542a75e07a4e3a100ae68afed514b14ee275f217ab5d197df6e",
+    "actualGeneratorReadbackLeaves": 1,
+    "windows": 59,
+    "allFourSides": 236,
+    "fittedFixtureSites": 5,
+    "actualParts": 295,
+    "stockVisibleCollisionSelection": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 7,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "rawWarmColdAndRollback": {
+    "warm": "953012ea17357a649e6cc9a46da7f03eec6b006966b23dcd114955adbddafbe2",
+    "cold": "953012ea17357a649e6cc9a46da7f03eec6b006966b23dcd114955adbddafbe2",
+    "baseline": "7f23afb83a0b7915f8ac9857bbdf7357db6f8c2092eaf851db6ff96af96f9c86",
+    "rollback": "7f23afb83a0b7915f8ac9857bbdf7357db6f8c2092eaf851db6ff96af96f9c86",
+    "saved": "746eaa1bd32c2b6b632671fdde5debf4701807df3bce38f9895fed3a24a2efb2"
+  },
+  "privateScratchOnlyNaturalLeafClear": 1,
+  "controlledOrigin": [
+    0,
+    16,
+    0
+  ],
+  "otherOriginRefused": {
+    "origin": [
+      0,
+      17,
+      0
+    ],
+    "section": "sky:1,3,0",
+    "bytes": 887328,
+    "limit": 884736
+  },
+  "sectionCapUnchanged": 884736,
+  "noActualTerrainEdits": true,
+  "priorProofHead": "8855ed6555f503ad94a0d1b05c6eebb70d457bf0",
+  "currentRebindHead": "8855ed6555f503ad94a0d1b05c6eebb70d457bf0"
+}

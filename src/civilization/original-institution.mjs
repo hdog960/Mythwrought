@@ -1,3 +1,4 @@
+import {fittedBearingRuntime as fitted} from './fitted-bearing-runtime.mjs';
 import {archivePin} from './archive518-bearing-pins.mjs';
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 
@@ -35,21 +36,31 @@ export function guildLedgerSpace(source) {
   return source.spaces?.find(s => s.kind === 'guild-ledger');
 }
 
+function fittedObservatory(b) {
+  if (b.type !== 'observatory' || b.schema !== legacyInstitutionSchema || !b.localBearings?.observatory) return;
+  return fitted.profiles.find(p => p.profile.observatory && p.canonicalId === b.id &&
+    JSON.stringify(p.profile) === JSON.stringify(b.localBearings));
+}
+
 export const isOriginalInstitutionBlueprint = blueprint => blueprint.schema === originalInstitutionSchema ||
   blueprint.schema === legacyInstitutionSchema && (legacyInstitutionTypes.has(blueprint.type) ||
     blueprint.type === 'grand-archive' && publicArchives.has(blueprint.id) ||
-    Boolean(guildLedgerSpace(blueprint)));
+    Boolean(guildLedgerSpace(blueprint)) || Boolean(fittedObservatory(blueprint)));
 
 export function originalInstitutionPlacement(blueprint, sourceVersion) {
   if (!isOriginalInstitutionBlueprint(blueprint)) throw Error('Invalid original institution schema');
   const legacy = blueprint.schema === legacyInstitutionSchema;
+  const observatory = fittedObservatory(blueprint);
+  if (observatory && (observatory.sourceVersion !== sourceVersion || blueprint.architecturalNotes?.storyCount !== 1 ||
+    blueprint.openings.some(e => e.plannedClosure) || blueprint.cells.some(c => c.role === 'fixture' && c.asset !== 'pack2:015')))
+    throw Error('Unexpected fitted observatory or fittings');
   const archive = publicArchives.has(blueprint.id);
   if (archive && (!legacy || (sourceVersion !== publicArchives.get(blueprint.id)&&!(blueprint.id===archivePin.canonicalId&&sourceVersion===archivePin.sourceVersion)) ||
     blueprint.id !== ['r4', blueprint.type, blueprint.biome, blueprint.size, String(blueprint.variant).padStart(2, '0')].join(':') ||
     blueprint.architecturalNotes?.storyCount !== 1 || blueprint.openings.some(row => row.plannedClosure) ||
     blueprint.cells.some(c => c.role === 'fixture' && c.asset !== 'pack2:015')))
     throw Error('Unexpected archive source or fittings');
-  const timberFurniture = legacy && (blueprint.type === 'embassy' || blueprint.type === 'guildhall' || archive);
+  const timberFurniture = legacy && (blueprint.type === 'embassy' || blueprint.type === 'guildhall' || archive || Boolean(observatory));
   const entries = blueprint.openings.filter(row => row.kind === 'entrance');
   // The legacy schema records the direction of travel into the institution.
   if (entries.length !== 1 || entries[0].facing !== (legacy ? 'south' : 'north')) throw Error('Invalid original institution entrance');
@@ -76,7 +87,7 @@ export function originalInstitutionPlacement(blueprint, sourceVersion) {
   const entrances = [{ at: publicApproach[0], facing: 'north', road: true }];
   const foundations = blueprint.cells.filter(cell => legacy ? cell.at[1] === 0 : cell.role === 'foundation').map(({ at: [x, , z] }) => [x, z]);
   const placement = { canonicalId: id, sourceVersion, dimensions: bounds,
-    orientations: [0, 1, 2, 3], foundations, entrances, surfaceKinds: [biome], setbacks: 1,
+    orientations: observatory ? [0] : [0, 1, 2, 3], foundations, entrances, surfaceKinds: [biome], setbacks: 1,
     maxFoundationDepth: 4, maxFoundationCells: foundations.length * 4, maxSurfaceRise: 4 };
   const [width, height, depth] = bounds;
   const overlay = {

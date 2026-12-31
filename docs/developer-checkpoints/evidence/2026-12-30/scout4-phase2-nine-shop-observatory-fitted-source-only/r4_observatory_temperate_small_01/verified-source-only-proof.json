@@ -1,0 +1,67 @@
+{
+  "schema": "mythwrought.scout4-shop-observatory-source-only-verified.v1",
+  "authority": false,
+  "source": "aabff92d659cb3673f37083ebbc5b9654c5709e6e79e45ae34049496445136a5",
+  "previous": "0df0c9eb463844a9e7e8f3f72cf862f06b7e5c421234768ab8da42d454892f8d",
+  "contract": "eff39984efdc6bdea4f1b45ec83a3ecdef5b8cdfd09d0bc7a8a944c279f51d84",
+  "classification": "village",
+  "biome": "temperate",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "fd8189dd2b8c30287f579e9567185d2a64ff7d252cddc4aa305970a6a270d7eb",
+  "actualReport": "docs/developer-checkpoints/evidence/2026-12-30/scout4-phase2-nine-shop-observatory-fitted-source-only/r4_observatory_temperate_small_01/actual-business-stock-warm-cold.json",
+  "actualReportSha256": "84255305853a0f92f26555d3155172b22edda2c683946d2923c44efa5e884e95",
+  "actualPacketSha256": "fc01c6f79dd9051302c8e651ef060a1934e888cd09d24ecb8d86a689609e62f4",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-30/scout4-phase2-nine-shop-observatory-fitted-source-only/r4_observatory_temperate_small_01/actual-stock-geometry-graph.json",
+  "geometrySha256": "f7eab2666f699613e20a96ea055ea1e189a5ae91a4c92e78407ccbfa21875995",
+  "controls": "docs/developer-checkpoints/evidence/2026-12-30/scout4-phase2-nine-shop-observatory-fitted-source-only/r4_observatory_temperate_small_01/actual-binding-controls.json",
+  "controlsSha256": "2c7da44076f6d7521f74fca90b9ac4ccc1d87d1297b30c034663c79a3d65cb14",
+  "independentReadback": {
+    "id": "r4:observatory:temperate:small:01",
+    "source": "aabff92d659cb3673f37083ebbc5b9654c5709e6e79e45ae34049496445136a5",
+    "contract": "eff39984efdc6bdea4f1b45ec83a3ecdef5b8cdfd09d0bc7a8a944c279f51d84",
+    "manual": 3034,
+    "profileSha": "c1f2f986ed811556db9ae8349d2b3e9d899af74b202e53b8726694ff888b814d",
+    "actualGeneratorReadbackLeaves": 0,
+    "windows": 6,
+    "allFourSides": 24,
+    "fittedFixtureSites": 5,
+    "actualParts": 34,
+    "stockVisibleCollisionSelection": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 7,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "rawWarmColdAndRollback": {
+    "warm": "86a828c4f568de8c799778d7fe58d871d7ff328e3a19a596ed7f23c75b00b487",
+    "cold": "86a828c4f568de8c799778d7fe58d871d7ff328e3a19a596ed7f23c75b00b487",
+    "baseline": "7698faeba2e2737e5e09bfaa7099c486658e49231ac37d8bb44acf3485006ef4",
+    "rollback": "7698faeba2e2737e5e09bfaa7099c486658e49231ac37d8bb44acf3485006ef4",
+    "saved": "39c1440ea64c5196fceab56ee65621c55a655e853691f265a30ea10fb46952b0"
+  },
+  "privateScratchOnlyNaturalLeafClear": 0,
+  "controlledOrigin": [
+    0,
+    210,
+    0
+  ],
+  "otherOriginRefused": {
+    "origin": [
+      0,
+      208,
+      0
+    ],
+    "section": "sky:2,6,12",
+    "bytes": 896940,
+    "limit": 884736
+  },
+  "sectionCapUnchanged": 884736,
+  "noActualTerrainEdits": true,
+  "priorProofHead": "8855ed6555f503ad94a0d1b05c6eebb70d457bf0",
+  "currentRebindHead": "8855ed6555f503ad94a0d1b05c6eebb70d457bf0"
+}
