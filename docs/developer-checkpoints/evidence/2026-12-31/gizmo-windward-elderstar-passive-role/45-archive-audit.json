@@ -1,0 +1,633 @@
+{
+  "head": "c455b4c760b35c3de8e912c01ac480c5d80f8ed0",
+  "id": "r1:lighthouse:enchanted-forest:large:001",
+  "version": "719fe6695091952301df9f5377f1fab5ed038d8ea7e8f602f9451a2f4519655b",
+  "contract": "d62f7e108723be4fe2dd467308f7740bbed107f8c7da4f370a441a273fd657e9",
+  "sourceReceipt": "05002067fd15600bc4c6b968835814e8a9025457",
+  "proofSha": "a62122a3e91b02c688aae38730be0d97e76ab6e013b314228b04c06fce283c9b",
+  "archive": "D:/MW-Scout3-17-Independent-q1712/1707/nested/scout3-q1707-45/out/45/",
+  "author": {
+    "program": "true 27-high tall enchanted rose-crystal tower and L-offset Moonwood research halls, not a recolored rectangular lighthouse",
+    "designMethod": "fixed coordinate authored floorplan and silhouette",
+    "structuralApproval": false,
+    "weatherproofApproval": false,
+    "creatorApproval": false,
+    "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+    "roofBearingApproval": false,
+    "physicalPackWindowABI": "unresolved pack4:030",
+    "magicalLight": false,
+    "climbABI": false,
+    "towerMechanics": false
+  },
+  "fixtures": [
+    {
+      "at": [
+        5,
+        1,
+        7
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "unpowered-star-glass-beacon",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        17,
+        1,
+        14
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "lighthouse-archive-shelf",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        29,
+        1,
+        16
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "moon-ship-ledger",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        23,
+        1,
+        28
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "no-light-arcane-astrolabe",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        27,
+        1,
+        34
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "dry-signal-flag",
+      "workingMechanics": false
+    }
+  ],
+  "prisms": [],
+  "fixtureReadback": [
+    {
+      "at": [
+        85,
+        13,
+        87
+      ],
+      "asset": "live:wood",
+      "numericId": 4
+    },
+    {
+      "at": [
+        97,
+        13,
+        94
+      ],
+      "asset": "live:wood",
+      "numericId": 4
+    },
+    {
+      "at": [
+        109,
+        13,
+        96
+      ],
+      "asset": "live:wood",
+      "numericId": 4
+    },
+    {
+      "at": [
+        103,
+        13,
+        108
+      ],
+      "asset": "live:wood",
+      "numericId": 4
+    },
+    {
+      "at": [
+        107,
+        13,
+        114
+      ],
+      "asset": "live:wood",
+      "numericId": 4
+    }
+  ],
+  "prismReadback": [],
+  "rooms": [
+    [
+      "ground-elderstar-lantern-shaft",
+      [
+        6,
+        1,
+        7
+      ]
+    ],
+    [
+      "moonwood-archive-keeper-hall",
+      [
+        18,
+        1,
+        14
+      ]
+    ],
+    [
+      "long-forest-signal-loggia",
+      [
+        24,
+        1,
+        28
+      ]
+    ]
+  ],
+  "portals": [
+    {
+      "from": "outside",
+      "to": "ground-elderstar-lantern-shaft",
+      "at": [
+        6,
+        1,
+        1
+      ],
+      "passable": true,
+      "opening": "two-high-authored-opening"
+    },
+    {
+      "from": "ground-elderstar-lantern-shaft",
+      "to": "moonwood-archive-keeper-hall",
+      "at": [
+        13,
+        1,
+        12
+      ],
+      "passable": true,
+      "opening": "two-high-authored-opening"
+    },
+    {
+      "from": "outside",
+      "to": "moonwood-archive-keeper-hall",
+      "at": [
+        24,
+        1,
+        9
+      ],
+      "passable": true,
+      "opening": "two-high-authored-opening"
+    },
+    {
+      "from": "moonwood-archive-keeper-hall",
+      "to": "long-forest-signal-loggia",
+      "at": [
+        25,
+        1,
+        22
+      ],
+      "passable": true,
+      "opening": "two-high-authored-opening"
+    }
+  ],
+  "missingRooms": [],
+  "missingPortals": [],
+  "missingFixtures": [],
+  "retainedWarm": [
+    {
+      "t": [
+        6,
+        1,
+        1
+      ],
+      "points": 1,
+      "fw": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        13,
+        1,
+        12
+      ],
+      "points": 19,
+      "fw": {
+        "ok": true,
+        "frames": 262,
+        "reached": 19,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 262,
+        "reached": 19,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        24,
+        1,
+        9
+      ],
+      "points": 33,
+      "fw": {
+        "ok": true,
+        "frames": 461,
+        "reached": 33,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 461,
+        "reached": 33,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        25,
+        1,
+        22
+      ],
+      "points": 41,
+      "fw": {
+        "ok": true,
+        "frames": 575,
+        "reached": 41,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 575,
+        "reached": 41,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        6,
+        1,
+        7
+      ],
+      "points": 7,
+      "fw": {
+        "ok": true,
+        "frames": 87,
+        "reached": 7,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 87,
+        "reached": 7,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        18,
+        1,
+        14
+      ],
+      "points": 26,
+      "fw": {
+        "ok": true,
+        "frames": 363,
+        "reached": 26,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 363,
+        "reached": 26,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        30,
+        1,
+        16
+      ],
+      "points": 40,
+      "fw": {
+        "ok": true,
+        "frames": 561,
+        "reached": 40,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 560,
+        "reached": 40,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        24,
+        1,
+        28
+      ],
+      "points": 48,
+      "fw": {
+        "ok": true,
+        "frames": 678,
+        "reached": 48,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 678,
+        "reached": 48,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        26,
+        1,
+        34
+      ],
+      "points": 54,
+      "fw": {
+        "ok": true,
+        "frames": 763,
+        "reached": 54,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 763,
+        "reached": 54,
+        "reason": null
+      }
+    }
+  ],
+  "retainedCold": [
+    {
+      "t": [
+        6,
+        1,
+        1
+      ],
+      "points": 1,
+      "fw": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        13,
+        1,
+        12
+      ],
+      "points": 19,
+      "fw": {
+        "ok": true,
+        "frames": 262,
+        "reached": 19,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 262,
+        "reached": 19,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        24,
+        1,
+        9
+      ],
+      "points": 33,
+      "fw": {
+        "ok": true,
+        "frames": 461,
+        "reached": 33,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 461,
+        "reached": 33,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        25,
+        1,
+        22
+      ],
+      "points": 41,
+      "fw": {
+        "ok": true,
+        "frames": 575,
+        "reached": 41,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 575,
+        "reached": 41,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        6,
+        1,
+        7
+      ],
+      "points": 7,
+      "fw": {
+        "ok": true,
+        "frames": 87,
+        "reached": 7,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 87,
+        "reached": 7,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        18,
+        1,
+        14
+      ],
+      "points": 26,
+      "fw": {
+        "ok": true,
+        "frames": 363,
+        "reached": 26,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 363,
+        "reached": 26,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        30,
+        1,
+        16
+      ],
+      "points": 40,
+      "fw": {
+        "ok": true,
+        "frames": 561,
+        "reached": 40,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 560,
+        "reached": 40,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        24,
+        1,
+        28
+      ],
+      "points": 48,
+      "fw": {
+        "ok": true,
+        "frames": 678,
+        "reached": 48,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 678,
+        "reached": 48,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        26,
+        1,
+        34
+      ],
+      "points": 54,
+      "fw": {
+        "ok": true,
+        "frames": 763,
+        "reached": 54,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 763,
+        "reached": 54,
+        "reason": null
+      }
+    }
+  ],
+  "warmPid": 26953,
+  "coldPid": 26987,
+  "bankSha": "7a7e3c1ebc6b3a1fa304705df5beddf2ee1280549444c14bb9302d035a934248",
+  "warmSha": "1e20954083697fd19f68880ef275fd9c1429064d60782792fd4c1850b3782d1f",
+  "coldSha": "3d50afba411edf912105f12a57a1929bcecfebf0f751d1a8edf6747b391f3892",
+  "rollbackSha": "67a1b7f3b196af2588f68f1d278edc3c6863d3e701ac3bd395060e628449ff4f"
+}

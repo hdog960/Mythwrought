@@ -1,0 +1,893 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "f3297dd7acda423335f8c76b84c18e9fe3211e3c",
+  "revision": 1753,
+  "id": "r1:lighthouse:temperate:medium:001",
+  "version": "f854ad73879d8458e29aa03745cdccb2833fcb66ef1917a3b1640e9c98fa6458",
+  "contract": "bd021f5758ca5c59428a0c1e3cff3edec7c4f8219c460145f2e8181b738747c5",
+  "sourceReceipt": "05002067fd15600bc4c6b968835814e8a9025457",
+  "sourceProofSha256": "3477a0909593b8740a64fbf6fd1ea7ff0dc724fdb8ea54609bdee215aa744266",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "lighthouse",
+  "exactRegistration": {
+    "key": "windward",
+    "canonicalId": "r1:lighthouse:temperate:medium:001",
+    "sourceVersion": "f854ad73879d8458e29aa03745cdccb2833fcb66ef1917a3b1640e9c98fa6458",
+    "placementContractSha256": "bd021f5758ca5c59428a0c1e3cff3edec7c4f8219c460145f2e8181b738747c5",
+    "sourceCategory": "lighthouse",
+    "entrance": [
+      5,
+      1,
+      1
+    ],
+    "exactEntrances": [
+      [
+        5,
+        1,
+        1
+      ],
+      [
+        20,
+        1,
+        8
+      ]
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood"
+    ],
+    "fixtures": [
+      [
+        "unlit-beacon-gears-shell",
+        [
+          5,
+          1,
+          6
+        ]
+      ],
+      [
+        "signal-flags-no-action",
+        [
+          16,
+          1,
+          13
+        ]
+      ],
+      [
+        "harbor-keeper-bedroll",
+        [
+          25,
+          1,
+          14
+        ]
+      ],
+      [
+        "dry-charting-desk",
+        [
+          20,
+          1,
+          25
+        ]
+      ],
+      [
+        "empty-ship-registry",
+        [
+          25,
+          1,
+          28
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "tower-ground-lantern-shaft",
+        [
+          6,
+          1,
+          6
+        ]
+      ],
+      [
+        "offset-keeper-desk-and-storage",
+        [
+          17,
+          1,
+          13
+        ]
+      ],
+      [
+        "rear-survey-and-signal-annex",
+        [
+          21,
+          1,
+          25
+        ]
+      ]
+    ],
+    "exactInactiveLighthouse": {
+      "mode": "explicit-inactive-ground-visitor-only",
+      "author": {
+        "program": "true asymmetric L-hook lighthouse: 20-high physical stone signal tower and diagonally offset twin keeper houses",
+        "designMethod": "fixed coordinate authored floorplan and silhouette",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+        "roofBearingApproval": false,
+        "physicalPackWindowABI": "unresolved pack4:030",
+        "beacon": false,
+        "ladder": "future-only",
+        "climbABI": false
+      },
+      "exhibits": [
+        {
+          "at": [
+            5,
+            1,
+            6
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "unlit-beacon-gears-shell",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            16,
+            1,
+            13
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "signal-flags-no-action",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            25,
+            1,
+            14
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "harbor-keeper-bedroll",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            20,
+            1,
+            25
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "dry-charting-desk",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            25,
+            1,
+            28
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "empty-ship-registry",
+          "workingMechanics": false
+        }
+      ],
+      "prisms": [],
+      "noUpperAccess": true,
+      "noLiveSignal": true,
+      "noInventedWorkerOrTrade": true,
+      "exactWoodOnly": true
+    }
+  },
+  "sourceEvidence": {
+    "authorProgram": {
+      "program": "true asymmetric L-hook lighthouse: 20-high physical stone signal tower and diagonally offset twin keeper houses",
+      "designMethod": "fixed coordinate authored floorplan and silhouette",
+      "structuralApproval": false,
+      "weatherproofApproval": false,
+      "creatorApproval": false,
+      "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+      "roofBearingApproval": false,
+      "physicalPackWindowABI": "unresolved pack4:030",
+      "beacon": false,
+      "ladder": "future-only",
+      "climbABI": false
+    },
+    "stockPhysicalExhibits": [
+      {
+        "at": [
+          5,
+          1,
+          6
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "unlit-beacon-gears-shell",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          16,
+          1,
+          13
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "signal-flags-no-action",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          25,
+          1,
+          14
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "harbor-keeper-bedroll",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          20,
+          1,
+          25
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "dry-charting-desk",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          25,
+          1,
+          28
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "empty-ship-registry",
+        "workingMechanics": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          85,
+          13,
+          86
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          96,
+          13,
+          93
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          105,
+          13,
+          94
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          100,
+          13,
+          105
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          105,
+          13,
+          108
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      }
+    ],
+    "archiveAuditSha256": "ba6532cac68e2f0f1fe98248f6ae327b5c2b8aa573ca345eb2a039f428e30db5",
+    "noUpperAccess": true,
+    "noLiveBeacon": true,
+    "noInventedSimulation": true,
+    "exactWoodOnly": true
+  },
+  "exactRetainedControlledActual": {
+    "rooms": [
+      [
+        "tower-ground-lantern-shaft",
+        [
+          6,
+          1,
+          6
+        ]
+      ],
+      [
+        "offset-keeper-desk-and-storage",
+        [
+          17,
+          1,
+          13
+        ]
+      ],
+      [
+        "rear-survey-and-signal-annex",
+        [
+          21,
+          1,
+          25
+        ]
+      ]
+    ],
+    "portals": [
+      {
+        "from": "outside",
+        "to": "tower-ground-lantern-shaft",
+        "at": [
+          5,
+          1,
+          1
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      },
+      {
+        "from": "tower-ground-lantern-shaft",
+        "to": "offset-keeper-desk-and-storage",
+        "at": [
+          11,
+          1,
+          10
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      },
+      {
+        "from": "outside",
+        "to": "offset-keeper-desk-and-storage",
+        "at": [
+          20,
+          1,
+          8
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      },
+      {
+        "from": "offset-keeper-desk-and-storage",
+        "to": "rear-survey-and-signal-annex",
+        "at": [
+          22,
+          1,
+          18
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      }
+    ],
+    "warm": [
+      {
+        "t": [
+          5,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          11,
+          1,
+          10
+        ],
+        "points": 16,
+        "fw": {
+          "ok": true,
+          "frames": 220,
+          "reached": 16,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 220,
+          "reached": 16,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          20,
+          1,
+          8
+        ],
+        "points": 27,
+        "fw": {
+          "ok": true,
+          "frames": 377,
+          "reached": 27,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 377,
+          "reached": 27,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          22,
+          1,
+          18
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 490,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 490,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          6,
+          1,
+          6
+        ],
+        "points": 7,
+        "fw": {
+          "ok": true,
+          "frames": 91,
+          "reached": 7,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 90,
+          "reached": 7,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          17,
+          1,
+          13
+        ],
+        "points": 25,
+        "fw": {
+          "ok": true,
+          "frames": 349,
+          "reached": 25,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 349,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          26,
+          1,
+          14
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 491,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 490,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          21,
+          1,
+          25
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 607,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 607,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          26,
+          1,
+          28
+        ],
+        "points": 51,
+        "fw": {
+          "ok": true,
+          "frames": 722,
+          "reached": 51,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 722,
+          "reached": 51,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "t": [
+          5,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          11,
+          1,
+          10
+        ],
+        "points": 16,
+        "fw": {
+          "ok": true,
+          "frames": 220,
+          "reached": 16,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 220,
+          "reached": 16,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          20,
+          1,
+          8
+        ],
+        "points": 27,
+        "fw": {
+          "ok": true,
+          "frames": 377,
+          "reached": 27,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 377,
+          "reached": 27,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          22,
+          1,
+          18
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 490,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 490,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          6,
+          1,
+          6
+        ],
+        "points": 7,
+        "fw": {
+          "ok": true,
+          "frames": 91,
+          "reached": 7,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 90,
+          "reached": 7,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          17,
+          1,
+          13
+        ],
+        "points": 25,
+        "fw": {
+          "ok": true,
+          "frames": 349,
+          "reached": 25,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 349,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          26,
+          1,
+          14
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 491,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 490,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          21,
+          1,
+          25
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 607,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 607,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          26,
+          1,
+          28
+        ],
+        "points": 51,
+        "fw": {
+          "ok": true,
+          "frames": 722,
+          "reached": 51,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 722,
+          "reached": 51,
+          "reason": null
+        }
+      }
+    ],
+    "actualWarmSha256": "84deaf59941891134f14e8e023ecb7518cd9ffdae6e8bf7802a3ea7ef5949ee0",
+    "actualColdSha256": "d259218de7dc34ba9e85fb6e88042bb87e8b2b19d68de30960965ebb3fce1216",
+    "actualRollbackSha256": "6b374f43bbd892e1e04aa8ab6b73d4624985cf68797bf517e060f994d13cfa20",
+    "exactSavedCold": "7ac6ddb6db8fc2f8d43cb1193b7eb4436e73ef58c24ff35a28017865c9355244",
+    "playerRetained": true,
+    "separateProcessCold": true,
+    "warmProcessId": 26690,
+    "coldProcessId": 26771
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
