@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-mossfin-controlled-role-q1716';
-const ASSET_RELEASE='20261231-alpha-mossfin-controlled-role-q1716';
+const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-scout3-lazy17-source-only-1717';
+const ASSET_RELEASE='20261231-alpha-scout3-lazy17-source-only-1717';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b.json.gz",
@@ -212,6 +212,23 @@ const SOURCE_ASSETS=[
   "./src/civilization/ordinary-village-butcher.mjs",
   "./src/civilization/stonemason-identities.mjs",
   "./src/civilization/inset-mason-pilot.mjs",
+  "./src/civilization/scout3-source-details/1-de77d70a9083.mjs",
+  "./src/civilization/scout3-source-details/11-265a0407bda3.mjs",
+  "./src/civilization/scout3-source-details/122-1f7304b5df59.mjs",
+  "./src/civilization/scout3-source-details/144-ea8eb1182e84.mjs",
+  "./src/civilization/scout3-source-details/146-bb01b1c6b6fc.mjs",
+  "./src/civilization/scout3-source-details/148-d7bb4c2be143.mjs",
+  "./src/civilization/scout3-source-details/152-09e9c8cdc396.mjs",
+  "./src/civilization/scout3-source-details/39-47883d8589c5.mjs",
+  "./src/civilization/scout3-source-details/45-719fe6695091.mjs",
+  "./src/civilization/scout3-source-details/52-614e2eb4e9fe.mjs",
+  "./src/civilization/scout3-source-details/59-f854ad73879d.mjs",
+  "./src/civilization/scout3-source-details/61-6c4f573da6bf.mjs",
+  "./src/civilization/scout3-source-details/63-5efb21eb80d0.mjs",
+  "./src/civilization/scout3-source-details/64-46b48655f9e1.mjs",
+  "./src/civilization/scout3-source-details/66-aa77ab7376d1.mjs",
+  "./src/civilization/scout3-source-details/67-f72c5142a12e.mjs",
+  "./src/civilization/scout3-source-details/69-d702fe766259.mjs",
   "./src/civilization/scout4-private-sources.mjs",
   "./src/civilization/scout4-source-details/r2-pet-shop-snow-small-04-33c76e0d42f1.mjs",
   "./src/civilization/scout4-source-details/r2-potion-shop-enchanted-forest-small-05-be6ff8f5dfca.mjs",

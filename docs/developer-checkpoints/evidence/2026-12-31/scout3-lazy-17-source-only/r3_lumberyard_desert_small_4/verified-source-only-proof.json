@@ -1,0 +1,96 @@
+{
+  "schema": "mythwrought.scout3-lazy-source-only-verified.v1",
+  "authority": false,
+  "source": "46b48655f9e1480b5d78e92e755f3af7fc55d5da557a370a53a9a02280f3dfc6",
+  "previous": "759d0d1f8b98a1e8ab17923785accdafffd4971d2aad53e8b78850ca28a9be38",
+  "predecessorPayloadSha256": "759d0d1f8b98a1e8ab17923785accdafffd4971d2aad53e8b78850ca28a9be38",
+  "contract": "751f64cd0fba848bba37590f5c9c2f06bf0c6fcca31eaff260c03e3ed9238ce7",
+  "classification": "village",
+  "biome": "desert",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "58025d69c67a5bcc9b9a8adf67cf96dbdd7f8754066f1004668d8ac6174408c8",
+  "actualWarm": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r3_lumberyard_desert_small_4/actual-business-stock-warm.json",
+  "actualWarmSha256": "b31b1016d07a1ab2ad14caaa19e8c1879837b29a48b94223222931cacfd3e14d",
+  "actualCold": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r3_lumberyard_desert_small_4/actual-business-stock-cold.json",
+  "actualColdSha256": "cc16835d3d177b21007d999c79e82a13a7f10daec58fc435c451c39742db4a9a",
+  "actualRollback": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r3_lumberyard_desert_small_4/actual-business-stock-rollback.json",
+  "actualRollbackSha256": "65b163114dae057e326dda35be3e19bcf9068a75ab3a5c105e1b8bef05408a2a",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r3_lumberyard_desert_small_4/actual-stock-geometry-graph.json",
+  "geometrySha256": "4015206e8d073c010e32231db2d3bab8c9329dea3f636192ad5f8b3d73c63318",
+  "guard": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r3_lumberyard_desert_small_4/actual-stock-budget-rebuild-rollback.json",
+  "guardSha256": "2fe2113c35e150b18c9d98a89e18e7c6b5cec75c1e9c747d88caaacedaf7efaa",
+  "producer": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r3_lumberyard_desert_small_4/exact-builder-producer.json",
+  "producerSha256": "91d6faf3f4039261b618dc01dd9bebcd4b90b4059be4c67d9be14c155d55adf4",
+  "independentReadback": {
+    "index": 64,
+    "id": "r3:lumberyard:desert:small:4",
+    "source": "46b48655f9e1480b5d78e92e755f3af7fc55d5da557a370a53a9a02280f3dfc6",
+    "contract": "751f64cd0fba848bba37590f5c9c2f06bf0c6fcca31eaff260c03e3ed9238ce7",
+    "classification": "village",
+    "manual": 1099,
+    "profileSha": "c3c5a0e112f4808b9f8b540fb2bd2c15967cf690aed3cbdd2f9fe8c9ea530fa9",
+    "actualParts": 286,
+    "windows": 0,
+    "physicalFourSideContacts": 0,
+    "possibleWindowSides": 0,
+    "partChannelGroundedContacts": 572,
+    "fullSourcePositiveAreaGraph": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 8,
+    "roleBindingRefused": true,
+    "elapsedMs": 1861.9138000000003,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "exactLazyDetail": {
+    "path": "src/civilization/scout3-source-details/64-46b48655f9e1.mjs",
+    "sha256": "6bb3e01229f396594414e5c2d533ed08d3dfe74ca4689c946c1a8bc5d3bc72bd",
+    "pinSha256": "0c9d107f244929cac8f1cb945e310fe8690eadcb79a63e953c9b8c01348014a3"
+  },
+  "rawWarmColdAndRollback": {
+    "saved": "4485a0822a17b1ecad1a58cc99a4dd9d7e27c27347e26e6535d6b137037eb7dd",
+    "baseline": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "savedStorageBytesSha256": "4485a0822a17b1ecad1a58cc99a4dd9d7e27c27347e26e6535d6b137037eb7dd",
+    "baselineStorageBytesSha256": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453"
+  },
+  "controlledOrigin": [
+    208,
+    13,
+    208
+  ],
+  "sectionBytes": [
+    {
+      "key": "sky:13,13,0",
+      "bytes": 558864
+    },
+    {
+      "key": "sky:13,14,0",
+      "bytes": 612480
+    },
+    {
+      "key": "sky:13,15,0",
+      "bytes": 14088
+    },
+    {
+      "key": "sky:14,13,0",
+      "bytes": 727992
+    },
+    {
+      "key": "sky:14,14,0",
+      "bytes": 454760
+    },
+    {
+      "key": "sky:14,15,0",
+      "bytes": 14160
+    }
+  ],
+  "totalUpperBytes": 2382344,
+  "existingCapUnchanged": true,
+  "priorProofHead": "909655990bb69fd7d3f900ca8ba94282c505234c",
+  "currentRebindHead": "daed30333224985cb64625f16990532b3e58d22c"
+}

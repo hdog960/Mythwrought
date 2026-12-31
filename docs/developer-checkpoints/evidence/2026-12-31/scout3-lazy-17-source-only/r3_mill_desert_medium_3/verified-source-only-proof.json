@@ -1,0 +1,112 @@
+{
+  "schema": "mythwrought.scout3-lazy-source-only-verified.v1",
+  "authority": false,
+  "source": "ea8eb1182e84a540a3f80ba61b800c9468cd52ec234bf871575f6fa1342894e2",
+  "previous": "2041bb3bf3d3c4f681f8220ced80827a1efa73e250ba2d5764eaf6d802160364",
+  "predecessorPayloadSha256": "2041bb3bf3d3c4f681f8220ced80827a1efa73e250ba2d5764eaf6d802160364",
+  "contract": "895f96870ac2035454d7d60936b41b2ffb60c0a5b9616b2cdc5983de8e7b22eb",
+  "classification": "village",
+  "biome": "desert",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "d56f410e653476b5742ef7fafd9a81b8986643d36aecc1159068c9754392d196",
+  "actualWarm": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r3_mill_desert_medium_3/actual-business-stock-warm.json",
+  "actualWarmSha256": "582180fd493abf058f92f7918685215639a5fe92a8727a2192d727acc9cc02b8",
+  "actualCold": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r3_mill_desert_medium_3/actual-business-stock-cold.json",
+  "actualColdSha256": "d88c66acf80fff2a7436141657d67375dd049f1a36f6012d3675ee33f7f0b42b",
+  "actualRollback": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r3_mill_desert_medium_3/actual-business-stock-rollback.json",
+  "actualRollbackSha256": "90be1fe3c1fb58f33a2898f164c9a259cfb7e125cb9814862c21815deb171cfe",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r3_mill_desert_medium_3/actual-stock-geometry-graph.json",
+  "geometrySha256": "52637b33c1e23e46ce0b5f10eb1cabec5832b0da8dfd74a358c4121799769e81",
+  "guard": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r3_mill_desert_medium_3/actual-stock-budget-rebuild-rollback.json",
+  "guardSha256": "26fc71cbc638278838869aae6f4e65c0d2016538f13f0e75e9ad07255c796ce2",
+  "producer": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r3_mill_desert_medium_3/exact-builder-producer.json",
+  "producerSha256": "2df15b481b3dd20fd9a38ce560b311da691132543e4f825cc4836a04b135d042",
+  "independentReadback": {
+    "index": 144,
+    "id": "r3:mill:desert:medium:3",
+    "source": "ea8eb1182e84a540a3f80ba61b800c9468cd52ec234bf871575f6fa1342894e2",
+    "contract": "895f96870ac2035454d7d60936b41b2ffb60c0a5b9616b2cdc5983de8e7b22eb",
+    "classification": "village",
+    "manual": 5250,
+    "profileSha": "9db84bca69836de1673478e7a091e6363ff041ec7344d6bb376b5e4f3e1e0f52",
+    "actualParts": 776,
+    "windows": 0,
+    "physicalFourSideContacts": 0,
+    "possibleWindowSides": 0,
+    "partChannelGroundedContacts": 1552,
+    "fullSourcePositiveAreaGraph": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 8,
+    "roleBindingRefused": true,
+    "elapsedMs": 935.9143000000004,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "exactLazyDetail": {
+    "path": "src/civilization/scout3-source-details/144-ea8eb1182e84.mjs",
+    "sha256": "2dc00908694d4f092d928c7956794fb75e2cdf51d77d16c33138c7741d6d66e5",
+    "pinSha256": "a67769703d0900bfb503f2c2e469cf22c1996af5d55b81bf5ddcfaf5620b8c54"
+  },
+  "rawWarmColdAndRollback": {
+    "saved": "d468c357febb4aaf7f7fb035f22c4800a5dbbf92b45ef4722c05b9b0a09735c1",
+    "baseline": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "savedStorageBytesSha256": "d468c357febb4aaf7f7fb035f22c4800a5dbbf92b45ef4722c05b9b0a09735c1",
+    "baselineStorageBytesSha256": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453"
+  },
+  "controlledOrigin": [
+    216,
+    13,
+    213
+  ],
+  "sectionBytes": [
+    {
+      "key": "sky:13,13,0",
+      "bytes": 318384
+    },
+    {
+      "key": "sky:13,14,0",
+      "bytes": 317520
+    },
+    {
+      "key": "sky:13,15,0",
+      "bytes": 667872
+    },
+    {
+      "key": "sky:14,13,0",
+      "bytes": 607392
+    },
+    {
+      "key": "sky:14,14,0",
+      "bytes": 854928
+    },
+    {
+      "key": "sky:14,15,0",
+      "bytes": 438912
+    },
+    {
+      "key": "sky:15,13,0",
+      "bytes": 697248
+    },
+    {
+      "key": "sky:15,14,0",
+      "bytes": 584800
+    },
+    {
+      "key": "sky:15,15,0",
+      "bytes": 408640
+    },
+    {
+      "key": "sky:16,13,0",
+      "bytes": 46656
+    }
+  ],
+  "totalUpperBytes": 4942352,
+  "existingCapUnchanged": true,
+  "priorProofHead": "909655990bb69fd7d3f900ca8ba94282c505234c",
+  "currentRebindHead": "daed30333224985cb64625f16990532b3e58d22c"
+}

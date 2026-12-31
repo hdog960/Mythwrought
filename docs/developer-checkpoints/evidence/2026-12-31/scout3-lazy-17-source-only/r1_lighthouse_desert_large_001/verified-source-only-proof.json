@@ -1,0 +1,76 @@
+{
+  "schema": "mythwrought.scout3-lazy-source-only-verified.v1",
+  "authority": false,
+  "source": "47883d8589c561a21a194d15737ad072780e43471d838bc066c22ce14a9c22d3",
+  "previous": "41704f640fb5006eef020064111709b4b3fd4c5d551e5cfc911fd21738a58f4c",
+  "predecessorPayloadSha256": "41704f640fb5006eef020064111709b4b3fd4c5d551e5cfc911fd21738a58f4c",
+  "contract": "8d00f47e5bed3b8d7545c3a6fcb943452863164b9e5b98177a3ca7d77fb238b4",
+  "classification": "town",
+  "biome": "desert",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "216a02de2594dbdc9a680dc0b545b207aa16a1bfc908801f9e429015b3104619",
+  "actualWarm": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_desert_large_001/actual-business-stock-warm.json",
+  "actualWarmSha256": "a26b06a6522bf40cabf22ad5562480e55d45113cfb383101dcee8af85056f699",
+  "actualCold": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_desert_large_001/actual-business-stock-cold.json",
+  "actualColdSha256": "a4552a1d77e985fefdf6824fd7426e29d481e733282872a672c51598494ef1c1",
+  "actualRollback": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_desert_large_001/actual-business-stock-rollback.json",
+  "actualRollbackSha256": "1cc660513f46209b4f05f71d1c9ec69ab144e0b2a9d9e9287f9cb7416f3007bf",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_desert_large_001/actual-stock-geometry-graph.json",
+  "geometrySha256": "e6bc24e569cd161f29ab6528cc6b737891a9d3bbaed8c05a825aff99e8e295a4",
+  "guard": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_desert_large_001/actual-stock-budget-rebuild-rollback.json",
+  "guardSha256": "57cb0f4fd0d61cf2d019d236952a7727129be865ad3194c748cb9787757d8652",
+  "producer": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_desert_large_001/exact-builder-producer.json",
+  "producerSha256": "c667e25676ff44b132b69447592bc9a78c4e5e9703e915d7f59abcea5e6f7567",
+  "independentReadback": {
+    "index": 39,
+    "id": "r1:lighthouse:desert:large:001",
+    "source": "47883d8589c561a21a194d15737ad072780e43471d838bc066c22ce14a9c22d3",
+    "contract": "8d00f47e5bed3b8d7545c3a6fcb943452863164b9e5b98177a3ca7d77fb238b4",
+    "classification": "town",
+    "manual": 12,
+    "profileSha": "3432d91b02dd1b0eaf08ff3d5fe7d5f26baace3dace6052223ed88864d46db07",
+    "actualParts": 48,
+    "windows": 12,
+    "physicalFourSideContacts": 48,
+    "possibleWindowSides": 48,
+    "partChannelGroundedContacts": 96,
+    "fullSourcePositiveAreaGraph": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 8,
+    "roleBindingRefused": true,
+    "elapsedMs": 166.9452000000001,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "exactLazyDetail": {
+    "path": "src/civilization/scout3-source-details/39-47883d8589c5.mjs",
+    "sha256": "073d954b5589da8ae17aab9d8c2f0512bd6a0d6450e92004da2db654dd804c25",
+    "pinSha256": "149f76444be08b4a57180e90ffda69e2fbc43d545ed4d0617ae02deec8fe2d31"
+  },
+  "rawWarmColdAndRollback": {
+    "saved": "53589874e85411bb3a900875545f6d9c66a174a73a2df0073abc92639c0902ca",
+    "baseline": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "savedStorageBytesSha256": "53589874e85411bb3a900875545f6d9c66a174a73a2df0073abc92639c0902ca",
+    "baselineStorageBytesSha256": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453"
+  },
+  "controlledOrigin": [
+    80,
+    12,
+    80
+  ],
+  "sectionBytes": [
+    {
+      "key": "sky:5,5,0",
+      "bytes": 452088
+    }
+  ],
+  "totalUpperBytes": 452088,
+  "existingCapUnchanged": true,
+  "priorProofHead": "909655990bb69fd7d3f900ca8ba94282c505234c",
+  "currentRebindHead": "daed30333224985cb64625f16990532b3e58d22c"
+}

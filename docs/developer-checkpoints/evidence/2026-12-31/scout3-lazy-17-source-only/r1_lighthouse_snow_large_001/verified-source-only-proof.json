@@ -1,0 +1,76 @@
+{
+  "schema": "mythwrought.scout3-lazy-source-only-verified.v1",
+  "authority": false,
+  "source": "614e2eb4e9fe757ad838cf3b2fef891a5d22b08c4916000d09253aa5857e3a1e",
+  "previous": "eb3a75483468d2a6ea6f2678f8a50d2e687fa061807111492ae43b0a7dd553b1",
+  "predecessorPayloadSha256": "eb3a75483468d2a6ea6f2678f8a50d2e687fa061807111492ae43b0a7dd553b1",
+  "contract": "f117331dadcaad798e5cc405b1240ffcc4c3303948d17a74596f64f7998ab5e8",
+  "classification": "town",
+  "biome": "snow",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "2d083a1ea18e853bb997fa2f0f8aefd8a4e8aa9e0f3ecc19f2f19bb955833915",
+  "actualWarm": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_snow_large_001/actual-business-stock-warm.json",
+  "actualWarmSha256": "ee6223f77ebb886bc94ed3b8ba6987f4aa40e1260005bf91d8332374d578935b",
+  "actualCold": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_snow_large_001/actual-business-stock-cold.json",
+  "actualColdSha256": "26b2741c120c66cd0444d1785dd26f0a99c8cadb3df4a66496243c1169740b18",
+  "actualRollback": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_snow_large_001/actual-business-stock-rollback.json",
+  "actualRollbackSha256": "64897b6655483db52c5d1f87f5a38fef93a97b35e80e57d240b0f65a813ca330",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_snow_large_001/actual-stock-geometry-graph.json",
+  "geometrySha256": "11d1f518e2aed1e87989af0b941cebf05e8def740bc17b877bf7e2d6db4cd865",
+  "guard": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_snow_large_001/actual-stock-budget-rebuild-rollback.json",
+  "guardSha256": "03752db91e16acbd7cec41061b179f6106921b357cd499f8d92aa17addb1379e",
+  "producer": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_snow_large_001/exact-builder-producer.json",
+  "producerSha256": "be0d7322bdf996da81def5f251b44921520c8ec849e00d87effc7de33d5e80ab",
+  "independentReadback": {
+    "index": 52,
+    "id": "r1:lighthouse:snow:large:001",
+    "source": "614e2eb4e9fe757ad838cf3b2fef891a5d22b08c4916000d09253aa5857e3a1e",
+    "contract": "f117331dadcaad798e5cc405b1240ffcc4c3303948d17a74596f64f7998ab5e8",
+    "classification": "town",
+    "manual": 11,
+    "profileSha": "265ca808c6345866981f505128cc15ef9c84ffd2a1e698fe8f39444d8d2ae091",
+    "actualParts": 44,
+    "windows": 11,
+    "physicalFourSideContacts": 44,
+    "possibleWindowSides": 44,
+    "partChannelGroundedContacts": 88,
+    "fullSourcePositiveAreaGraph": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 8,
+    "roleBindingRefused": true,
+    "elapsedMs": 149.49079999999958,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "exactLazyDetail": {
+    "path": "src/civilization/scout3-source-details/52-614e2eb4e9fe.mjs",
+    "sha256": "2e09e50cb8d89fd888f162ddda567ae9e7670de5f2da8d06d5417b37e6b7de55",
+    "pinSha256": "62ee7b5d5eae8696888433cda2445c5a441475ee4ce3a084a61d1add15c551b5"
+  },
+  "rawWarmColdAndRollback": {
+    "saved": "001e17c183f90b33f3703708ec2cf26b781fd9d316f04c44934195079af1c42e",
+    "baseline": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "savedStorageBytesSha256": "001e17c183f90b33f3703708ec2cf26b781fd9d316f04c44934195079af1c42e",
+    "baselineStorageBytesSha256": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453"
+  },
+  "controlledOrigin": [
+    80,
+    12,
+    80
+  ],
+  "sectionBytes": [
+    {
+      "key": "sky:5,5,0",
+      "bytes": 455976
+    }
+  ],
+  "totalUpperBytes": 455976,
+  "existingCapUnchanged": true,
+  "priorProofHead": "909655990bb69fd7d3f900ca8ba94282c505234c",
+  "currentRebindHead": "daed30333224985cb64625f16990532b3e58d22c"
+}

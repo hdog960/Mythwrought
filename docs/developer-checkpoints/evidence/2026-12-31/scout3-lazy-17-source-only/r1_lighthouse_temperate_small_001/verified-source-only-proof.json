@@ -1,0 +1,76 @@
+{
+  "schema": "mythwrought.scout3-lazy-source-only-verified.v1",
+  "authority": false,
+  "source": "6c4f573da6bf86d8b76bd08704cc50c7b0252f6ee51fbb2122b76f4b264100f1",
+  "previous": "2724f807e55cff14171b9a1e2bb6ca13a783d0639b54f756ad52c15d0188cf22",
+  "predecessorPayloadSha256": "2724f807e55cff14171b9a1e2bb6ca13a783d0639b54f756ad52c15d0188cf22",
+  "contract": "761934b92f21206ccd28fef2059f20812f7637dacc7f5a318f80d1647d25eaa9",
+  "classification": "village",
+  "biome": "temperate",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "5203d4e7397aa686a3c1dea1cc4356645943a8c8f8b722b75d1a33ed4377a135",
+  "actualWarm": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_temperate_small_001/actual-business-stock-warm.json",
+  "actualWarmSha256": "f4b7841e867958fe512db9aee5c0110cc78cbd6c628736ba0c11d6ce213479f2",
+  "actualCold": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_temperate_small_001/actual-business-stock-cold.json",
+  "actualColdSha256": "50e71a12a36c9fc8e077f9de87977f97b3193c02775ebff393fb24d4d446828d",
+  "actualRollback": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_temperate_small_001/actual-business-stock-rollback.json",
+  "actualRollbackSha256": "70572af94d15f251b4af0652b674900cf9588c755e8ccf09fe0f3b105d6247ef",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_temperate_small_001/actual-stock-geometry-graph.json",
+  "geometrySha256": "59eb4509b23706cc81f3cf331bcc71386a2eb431a2cceb0f3909f151be178b57",
+  "guard": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_temperate_small_001/actual-stock-budget-rebuild-rollback.json",
+  "guardSha256": "6869fef3c7605bb7201e835839649044894e1e92ea8827ba642fe6494f998f13",
+  "producer": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_temperate_small_001/exact-builder-producer.json",
+  "producerSha256": "6af5770c6b12ca286a640c12b8bff5c76559a55c60658a4b2f0f4b7d6139356e",
+  "independentReadback": {
+    "index": 61,
+    "id": "r1:lighthouse:temperate:small:001",
+    "source": "6c4f573da6bf86d8b76bd08704cc50c7b0252f6ee51fbb2122b76f4b264100f1",
+    "contract": "761934b92f21206ccd28fef2059f20812f7637dacc7f5a318f80d1647d25eaa9",
+    "classification": "village",
+    "manual": 10,
+    "profileSha": "6c26fc4e80c12324ddfcb808a0ead42f33d74f4557754a54148c0a7fe4c3718b",
+    "actualParts": 40,
+    "windows": 10,
+    "physicalFourSideContacts": 39,
+    "possibleWindowSides": 40,
+    "partChannelGroundedContacts": 80,
+    "fullSourcePositiveAreaGraph": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 8,
+    "roleBindingRefused": true,
+    "elapsedMs": 112.02380000000085,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "exactLazyDetail": {
+    "path": "src/civilization/scout3-source-details/61-6c4f573da6bf.mjs",
+    "sha256": "8aa96b9bc7c5256801169f809ca27c4bc975db4dc899624e465a6a8db4704441",
+    "pinSha256": "4172ff153d7bf3ace3b57867d16854dfab6f15882594f8e6145568a5faac705d"
+  },
+  "rawWarmColdAndRollback": {
+    "saved": "ca1448bfbecfd528644161d0a7264b72bb65b810a694192e0cafa189cb87eb16",
+    "baseline": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "savedStorageBytesSha256": "ca1448bfbecfd528644161d0a7264b72bb65b810a694192e0cafa189cb87eb16",
+    "baselineStorageBytesSha256": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453"
+  },
+  "controlledOrigin": [
+    80,
+    12,
+    80
+  ],
+  "sectionBytes": [
+    {
+      "key": "sky:5,5,0",
+      "bytes": 335232
+    }
+  ],
+  "totalUpperBytes": 335232,
+  "existingCapUnchanged": true,
+  "priorProofHead": "909655990bb69fd7d3f900ca8ba94282c505234c",
+  "currentRebindHead": "daed30333224985cb64625f16990532b3e58d22c"
+}

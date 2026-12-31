@@ -21,7 +21,7 @@ async function originalDigest(p,old){
  if(p.compiled)return scout4CompiledDigest(p,old);
  const d=p.profile.compiled
  if(!d||!p.profile.hingePair)return sha(old)
- if(p.canonicalId!=='r2:market-square:desert:medium:03'||d.blob!=='1d465941377302f25f9d8149db0f6da0360bc6eb'||await sha(old)!==d.full||await sha(old.voxels)!==d.cells)throw Error('Wrong compiled predecessor')
+ if(!((p.canonicalId==='r2:market-square:desert:medium:03'&&d.blob==='1d465941377302f25f9d8149db0f6da0360bc6eb')||(p.canonicalId==="r2:market-square:mountain:large:03"&&p.sourceVersion==="1f7304b5df596182d835be2966681c4316d7e6a250081e170c35c2ea252c7f9a"&&same(d,{"full":"e8086ab6a818d5f655c42cc345ce772d2afee01527e24eadde85ddfdf1ce27e5","cells":"b780cb94b0f2a7c0f83a89406db8e12b922423156a26b099123fd3a4502b4983","blob":"379dcc3a445f2a20b42e55dbaaf134cbab8c8eb7"})))||await sha(old)!==d.full||await sha(old.voxels)!==d.cells)throw Error('Wrong compiled predecessor')
  const bytes=new TextEncoder().encode(d.blob+'\n'+d.cells)
  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
 }
@@ -77,8 +77,67 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
      rows.some(r=>r.at[0]===x&&r.at[2]===z&&[2,3].includes(r.at[1])))throw Error('Wrong paired threshold')
   }
  }
+ if(p.profile.bearings&&p.profile.sash===undefined){
+  if(p.canonicalId!=='r1:harbor-office:temperate:small:001'||p.sourceVersion!=="265a0407bda3869528089594e0d3d8f9df0231206778c5b0dde8d8a710aaa07d"||p.profile.bearings.length!==5)throw Error('Wrong harbor roof supports')
+  old.placements=plain(old.placements)
+  for(const [j,from,to] of p.profile.bearings){
+   const r=old.placements[j]
+   if(r?.role!=='support'||r.asset!=='live:wood'||!same(r.at,to)||!rows.some(t=>t.role==='roof'&&same(t.at,[to[0],to[1]+1,to[2]])))throw Error('Unseated timber')
+   r.at=from
+  }
+ }
+ if(p.profile.bearings&&p.profile.sash!==undefined){
+  if(!p.profile.bearings.length||![["r1:lighthouse:temperate:small:001","6c4f573da6bf86d8b76bd08704cc50c7b0252f6ee51fbb2122b76f4b264100f1"],["r1:lighthouse:temperate:medium:001","f854ad73879d8458e29aa03745cdccb2833fcb66ef1917a3b1640e9c98fa6458"],["r1:lighthouse:desert:large:001","47883d8589c561a21a194d15737ad072780e43471d838bc066c22ce14a9c22d3"],["r1:lighthouse:snow:large:001","614e2eb4e9fe757ad838cf3b2fef891a5d22b08c4916000d09253aa5857e3a1e"],["r1:lighthouse:enchanted-forest:large:001","719fe6695091952301df9f5377f1fab5ed038d8ea7e8f602f9451a2f4519655b"],["r1:harbor-office:snow:large:001","de77d70a90839c90f7b963f94e01de610a0e3ffc2065f88f8242d02417cad902"]].some(([id,v])=>p.canonicalId===id&&p.sourceVersion===v))throw Error('Wrong keeper roof joint')
+  old.placements=plain(old.placements)
+  for(const [j,from,to] of p.profile.sash){
+   const r=old.placements[j]
+   if(r?.role!=='window'||r.asset!=='pack4:030'||r.orientation!=='west'||!same(r.at,to)||!same(to,[from[0]-1,from[1],from[2]])||!p.profile.bearings.some(t=>same(t[1],to)))throw Error('Bad sash')
+   r.at=from
+  }
+  for(const [j,from,to] of p.profile.bearings){
+   const r=old.placements[j]
+   if(!(r?.role==='partition'&&from[1]>=4||r?.role==='wall'&&p.profile.sash.some(t=>same(t[2],from)))||to[1]<=from[1]||r.asset!=='live:wood'||!same(r.at,to)||!rows.some(t=>t.role==='roof'&&same(t.at,[to[0],to[1]+1,to[2]])))throw Error('Unseated timber')
+   r.at=from
+  }
+ }
  if(p.profile.pairedFloor){
   old.modules=plain(old.modules)
+  if(p.profile.divider){
+   if(p.canonicalId!=='r3:mill:enchanted-forest:small:3'||p.profile.divider.length!==13)throw Error('Wrong divider')
+   if(p.profile.aisle?.length!==3)throw Error('Missing west aisle')
+   for(const [j,k,c] of p.profile.aisle){
+    const m=old.modules[j]
+    if(m.role!=='luminous kernels'||c[0]!==7||c[2]!==24||![2,3,4].includes(c[1])||c[3]!=='pack4:057'||!same(m.cells[k],[7,5,c[1]+19,c[3]])||!m.cells.some(t=>same(t,[7,4,c[1]+19,c[3]])))throw Error('Wrong stored crate')
+    m.cells[k]=c
+   }
+   for(const [j,k] of p.profile.divider){
+    const m=old.modules[j],c=m.cells[k]
+    if(m.role!=='interior-west glowroot divider'||c[3]!=='pack2:015'||!same(c.pop(),{orientation:'east'}))throw Error('Wrong original divider beam')
+   }
+  }
+  if(p.profile.crates){
+   if(p.profile.crates.length!==8)throw Error('Wrong pallet stack')
+   for(const [j,k,c] of p.profile.crates){
+    const m=old.modules[j]
+    if(!['hoist timber pallets','sled export crates'].includes(m.role)||c[1]!==5||c[3]!=='pack4:057'||!same(m.cells[k],[c[0],6,c[2]-2,c[3]])||!m.cells.some(x=>same(x,[c[0],5,c[2]-2,c[3]])))throw Error('Wrong crate bank')
+    m.cells[k]=c
+   }
+  }
+  if(p.profile.platform){
+   const spec={'r3:lumberyard:mountain:medium:3':[25,'shoring stone'],'r3:mill:desert:medium:3':[23,'flour export barrel platform']}[p.canonicalId]
+   if(!spec||p.profile.platform.length!==spec[0])throw Error('Wrong platform')
+   if(p.profile.brick.length!==spec[0])throw Error('Wrong brick count')
+   for(const [j,k] of p.profile.brick){
+    const m=old.modules[j],c=m.cells[k]
+    if(m.role!=='floor'||c.length!==4||c[3]!=='pack1:002'||c[1]!==1||!rows.some(r=>same(r.at,[c[0],2,c[2]])&&same(r.supportAt,c.slice(0,3))))throw Error('Missing stone brick under platform')
+    c[3]='pack1:007'
+   }
+   const available=new Set(old.modules.flatMap(m=>m.cells.filter(c=>c[3]==='pack1:007').map(c=>key(c.slice(0,3)))))
+   for(const [j,k] of p.profile.platform){
+    const m=old.modules[j],cell=m?.cells[k]
+    if(m?.role!==spec[1]||cell?.length!==5||cell[3]!=='pack1:007'||cell[1]!==2||![1,3].every(y=>available.has(key([cell[0],y,cell[2]])))||!same(cell.pop(),{orientation:'north',variant:'paired-stone-slab'}))throw Error('Wrong platform stack')
+   }
+  }
   for(const [j,k] of p.profile.sideBeams??[]){
    const m=old.modules[j],c=m?.cells[k]
    if(m?.role!=='wall'||c?.length!==5||c[3]!=='pack2:015'||![0,44].includes(c[0])||!same(c.pop(),{orientation:'east'}))throw Error('Wrong side beam')
