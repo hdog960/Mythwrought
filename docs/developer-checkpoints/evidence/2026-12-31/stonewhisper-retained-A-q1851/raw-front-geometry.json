@@ -1,0 +1,4829 @@
+{
+  "authority": false,
+  "head": "26b06783bfa37dec19fca704ed7e10b75a864763",
+  "revision": 1850,
+  "pins": [
+    "b70e5581afa1898904ac2ad20445ba85a674ab019273ca0c646a99d0153ca836",
+    "f67bff1069b64be39a880456525845e4ba9f87da1ded799426949639beeec2b4",
+    "cb2d185ade285b9ef42a16f27fe9c9711e615c721f6f6116dd0856a1602f06ab",
+    "50861addf18a109322b1daae904b9e9e4012b6ecbc5f610f2c8d64c38f8c6e25",
+    "e17ee8153417be670a548f132be0ff8bd066014ecd72e68ab9161438aa1c51bb"
+  ],
+  "operationalPin": "da7c21b8198a7f89ba91992719bf02e0b1347ea95e9a5f1c3dae54a8ffac9890",
+  "source": {
+    "id": "r2:magic-shop:mountain:medium:01",
+    "version": "fbaa3a9cab3b9df40daf83175335701d437a7935d85a65d3931797ca0145ac75",
+    "contract": "351df3467350304d7a2bc017f38a9bd16d5c4e8a80a3d35fbccfb40acef0208f"
+  },
+  "scope": {
+    "seed": 841327,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:841327:31:46"
+  },
+  "candidatePin": "b44fc9992321a8718d7c6358a8691fe2d1a5a6fa3698b4b99e6815a9bee73241",
+  "bankPath": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/q1850-stonewhisper-exact-actual-841327-exact-native-bank.json",
+  "bankPin": "1222a1b843323f77bd85662a7ac7443f634ffa78b7e8a37b4cfc07cdfcd10cf5",
+  "rolePath": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/q1850-stonewhisper-exact-actual-841327-exact-role.json",
+  "rolePin": "7a3561e96cbdc32a2f38f9bc8899e2d85e5befd074b3b60776bf5d263a3b7157",
+  "identity": {
+    "viewport": {
+      "width": 960,
+      "height": 540
+    },
+    "plot": {
+      "canonicalId": "r2:magic-shop:mountain:medium:01",
+      "sourceVersion": "fbaa3a9cab3b9df40daf83175335701d437a7935d85a65d3931797ca0145ac75",
+      "origin": [
+        24279,
+        8,
+        35705
+      ],
+      "turns": 0
+    },
+    "manifestSha256": "1ffd3009402da7d59898b584eef48ec9d57a988dfc4ca648074fc01525c89977",
+    "pairSha256": "d2422380c7918c525925bfca42fece73347d5ef00ba9c5249c641df6ce5b82fa",
+    "nativeSha256": "1222a1b843323f77bd85662a7ac7443f634ffa78b7e8a37b4cfc07cdfcd10cf5"
+  },
+  "ranking": {
+    "candidateOnly": true,
+    "limits": [
+      1516,
+      1519,
+      2230,
+      2233
+    ],
+    "gridColumns": 945,
+    "bearingReads": 96,
+    "grounded": 90,
+    "foregroundBlocked": 5,
+    "clear": 85,
+    "legacyTested": 16,
+    "reason": null,
+    "maxColumns": 60,
+    "maxBearingReads": 96
+  },
+  "eligible": 60,
+  "checks": [
+    {
+      "view": {
+        "seat": [
+          24294,
+          8,
+          35738
+        ],
+        "target": [
+          24289.22072427768,
+          16.420925246825277,
+          35714.64438111041
+        ],
+        "angle": 0.18919902209996842,
+        "gap": 14,
+        "label": "mounted-ground-24294,8,35738/0.58"
+      },
+      "aim": true,
+      "broad": {
+        "seat": [
+          24294,
+          8,
+          35738
+        ],
+        "target": [
+          24289.22072427768,
+          16.420925246825277,
+          35714.64438111041
+        ],
+        "angle": 0.18919902209996842,
+        "gap": 14,
+        "label": "mounted-ground-24294,8,35738/0.58",
+        "visible": [
+          "1517,2231",
+          "1517,2232",
+          "1518,2231",
+          "1518,2232",
+          "sky:1517,2231,0",
+          "sky:1517,2232,0",
+          "sky:1518,2231,0",
+          "sky:1518,2232,0"
+        ],
+        "ineligible": [],
+        "countable": [
+          "1517,2231",
+          "1517,2232",
+          "1518,2231",
+          "1518,2232",
+          "sky:1517,2231,0",
+          "sky:1517,2232,0",
+          "sky:1518,2231,0",
+          "sky:1518,2232,0"
+        ],
+        "foreground": {
+          "face": "south",
+          "rays": [
+            {
+              "f": 0.15,
+              "h": 0.18,
+              "point": [
+                24282.15,
+                10.52,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.43,
+              "point": [
+                24282.15,
+                14.02,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.7,
+              "point": [
+                24282.15,
+                17.799999999999997,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.9,
+              "point": [
+                24282.15,
+                20.6,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.18,
+              "point": [
+                24286.35,
+                10.52,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.43,
+              "point": [
+                24286.35,
+                14.02,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.7,
+              "point": [
+                24286.35,
+                17.799999999999997,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.9,
+              "point": [
+                24286.35,
+                20.6,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.18,
+              "point": [
+                24290.55,
+                10.52,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.43,
+              "point": [
+                24290.55,
+                14.02,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.7,
+              "point": [
+                24290.55,
+                17.799999999999997,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.9,
+              "point": [
+                24290.55,
+                20.6,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.18,
+              "point": [
+                24294.75,
+                10.52,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.43,
+              "point": [
+                24294.75,
+                14.02,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.7,
+              "point": [
+                24294.75,
+                17.799999999999997,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.9,
+              "point": [
+                24294.75,
+                20.6,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.18,
+              "point": [
+                24297.9,
+                10.52,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.43,
+              "point": [
+                24297.9,
+                14.02,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.7,
+              "point": [
+                24297.9,
+                17.799999999999997,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.9,
+              "point": [
+                24297.9,
+                20.6,
+                35723.7
+              ],
+              "blocker": null
+            }
+          ],
+          "clear": 20,
+          "blocked": 0,
+          "total": 20
+        },
+        "sight": {
+          "hits": 27,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 27,
+          "ratio": 1,
+          "occupancy": 0.2569043804737567,
+          "bounds": [
+            -0.521407663694127,
+            0.4923397614730641,
+            -0.5051343990312676,
+            0.5085476053649932
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.5653998464399833,
+            0.5456774626359977,
+            -0.5713579179871549,
+            0.573566076107851
+          ],
+          "behind": 0,
+          "corners": 16760
+        }
+      },
+      "geometry": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "geometryDefinedPrivate": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 464,
+        "hit": 464,
+        "blocked": 0,
+        "miss": 0,
+        "behind": 0,
+        "foreign": [],
+        "unhit": [],
+        "geometryWitnesses": 32,
+        "coverage": {
+          "stockCenterBins": 457,
+          "normalStockCenterBins": 432,
+          "partialRenderedBins": 167,
+          "partialRows": 383,
+          "intersectingPanelBins": 1262,
+          "allGeometryBins": 464,
+          "emptyCenterBins": [],
+          "addedRenderedBins": 7,
+          "normalStockCoveragePreserved": true,
+          "allAuthenticatedPartialGeometryBinsCovered": true,
+          "frontTargets": 32,
+          "frontReassignments": 32,
+          "frontExamples": [
+            {
+              "bin": "31,20",
+              "originalRoof": [
+                24293,
+                17,
+                35715
+              ],
+              "target": [
+                24293,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24293.619813038582,
+                14.153860821447036,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,20",
+              "originalRoof": [
+                24294,
+                17,
+                35714
+              ],
+              "target": [
+                24294,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24294.63196961027,
+                14.050757812127488,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,20",
+              "originalRoof": [
+                24291,
+                17,
+                35715
+              ],
+              "target": [
+                24292,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24292.840817103126,
+                14.196997324859382,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,21",
+              "originalRoof": [
+                24295,
+                17,
+                35717
+              ],
+              "target": [
+                24295,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.224283675812,
+                14.595585170731397,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,21",
+              "originalRoof": [
+                24292,
+                17,
+                35717
+              ],
+              "target": [
+                24293,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24293.2341041438,
+                14.713654583558741,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "24,21",
+              "originalRoof": [
+                24287,
+                17,
+                35719
+              ],
+              "target": [
+                24288,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24288.950827953802,
+                15.096765478624633,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "35,22",
+              "originalRoof": [
+                24297,
+                17,
+                35718
+              ],
+              "target": [
+                24296,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24296.664389843616,
+                15.012408082723507,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "22,21",
+              "originalRoof": [
+                24285,
+                17,
+                35719
+              ],
+              "target": [
+                24287,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24287.32613598351,
+                15.202344173462036,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "23,21",
+              "originalRoof": [
+                24286,
+                17,
+                35719
+              ],
+              "target": [
+                24288,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24288.12959445117,
+                15.142042984758904,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,22",
+              "originalRoof": [
+                24294,
+                17,
+                35718
+              ],
+              "target": [
+                24294,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24294.508011431197,
+                15.116117857180821,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,22",
+              "originalRoof": [
+                24295,
+                17,
+                35718
+              ],
+              "target": [
+                24295,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.124683153284,
+                15.157698628266358,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "34,22",
+              "originalRoof": [
+                24295,
+                17,
+                35718
+              ],
+              "target": [
+                24295,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.56845039713,
+                15.125984146019498,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            }
+          ]
+        },
+        "ready": true
+      },
+      "settled": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "geometryDefinedPrivate": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 465,
+        "hit": 465,
+        "blocked": 0,
+        "miss": 0,
+        "behind": 0,
+        "foreign": [],
+        "unhit": [],
+        "geometryWitnesses": 32,
+        "coverage": {
+          "stockCenterBins": 458,
+          "normalStockCenterBins": 433,
+          "partialRenderedBins": 167,
+          "partialRows": 383,
+          "intersectingPanelBins": 1261,
+          "allGeometryBins": 465,
+          "emptyCenterBins": [],
+          "addedRenderedBins": 7,
+          "normalStockCoveragePreserved": true,
+          "allAuthenticatedPartialGeometryBinsCovered": true,
+          "frontTargets": 32,
+          "frontReassignments": 32,
+          "frontExamples": [
+            {
+              "bin": "31,20",
+              "originalRoof": [
+                24293,
+                17,
+                35715
+              ],
+              "target": [
+                24293,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24293.619127237183,
+                14.15068790788914,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,20",
+              "originalRoof": [
+                24294,
+                17,
+                35714
+              ],
+              "target": [
+                24294,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24294.63238260685,
+                14.04737139034529,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,20",
+              "originalRoof": [
+                24291,
+                17,
+                35715
+              ],
+              "target": [
+                24292,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24292.840900228006,
+                14.193834012135063,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,21",
+              "originalRoof": [
+                24295,
+                17,
+                35717
+              ],
+              "target": [
+                24295,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.22490697928,
+                14.592619994480728,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,21",
+              "originalRoof": [
+                24292,
+                17,
+                35717
+              ],
+              "target": [
+                24293,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24293.235155771552,
+                14.710602450634608,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "24,21",
+              "originalRoof": [
+                24287,
+                17,
+                35719
+              ],
+              "target": [
+                24288,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24288.95088031674,
+                15.094314167825878,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "35,22",
+              "originalRoof": [
+                24297,
+                17,
+                35718
+              ],
+              "target": [
+                24296,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24296.665883135087,
+                15.009274582432454,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "22,21",
+              "originalRoof": [
+                24285,
+                17,
+                35719
+              ],
+              "target": [
+                24287,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24287.32614449468,
+                15.200014575580386,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "23,21",
+              "originalRoof": [
+                24286,
+                17,
+                35719
+              ],
+              "target": [
+                24288,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24288.130104585307,
+                15.139488891566243,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,22",
+              "originalRoof": [
+                24294,
+                17,
+                35718
+              ],
+              "target": [
+                24294,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24294.508443423052,
+                15.114050992415233,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,22",
+              "originalRoof": [
+                24295,
+                17,
+                35718
+              ],
+              "target": [
+                24295,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.29915523507,
+                15.007444508749739,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "34,22",
+              "originalRoof": [
+                24295,
+                17,
+                35718
+              ],
+              "target": [
+                24295,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.56871606343,
+                15.123349892419274,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            }
+          ]
+        },
+        "ready": true
+      },
+      "feet": 8.001833333333334,
+      "retainedPrior": false,
+      "pass": true
+    },
+    {
+      "view": {
+        "seat": [
+          24312,
+          7,
+          35722
+        ],
+        "target": [
+          24290.947657941266,
+          17.310733594542782,
+          35713.62567673901
+        ],
+        "angle": 1.2490457723982544,
+        "gap": 12,
+        "label": "mounted-ground-24312,7,35722/0.41"
+      },
+      "aim": true,
+      "broad": {
+        "seat": [
+          24312,
+          7,
+          35722
+        ],
+        "target": [
+          24290.947657941266,
+          17.310733594542782,
+          35713.62567673901
+        ],
+        "angle": 1.2490457723982544,
+        "gap": 12,
+        "label": "mounted-ground-24312,7,35722/0.41",
+        "visible": [
+          "1517,2231",
+          "1517,2232",
+          "1518,2231",
+          "1518,2232",
+          "sky:1517,2231,0",
+          "sky:1517,2232,0",
+          "sky:1518,2231,0",
+          "sky:1518,2232,0"
+        ],
+        "ineligible": [],
+        "countable": [
+          "1517,2231",
+          "1517,2232",
+          "1518,2231",
+          "1518,2232",
+          "sky:1517,2231,0",
+          "sky:1517,2232,0",
+          "sky:1518,2231,0",
+          "sky:1518,2232,0"
+        ],
+        "foreground": {
+          "face": "east",
+          "rays": [
+            {
+              "f": 0.15,
+              "h": 0.18,
+              "point": [
+                24299.7,
+                10.52,
+                35707.85
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.43,
+              "point": [
+                24299.7,
+                14.02,
+                35707.85
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.7,
+              "point": [
+                24299.7,
+                17.799999999999997,
+                35707.85
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.9,
+              "point": [
+                24299.7,
+                20.6,
+                35707.85
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.18,
+              "point": [
+                24299.7,
+                10.52,
+                35711.65
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.43,
+              "point": [
+                24299.7,
+                14.02,
+                35711.65
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.7,
+              "point": [
+                24299.7,
+                17.799999999999997,
+                35711.65
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.9,
+              "point": [
+                24299.7,
+                20.6,
+                35711.65
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.18,
+              "point": [
+                24299.7,
+                10.52,
+                35715.45
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.43,
+              "point": [
+                24299.7,
+                14.02,
+                35715.45
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.7,
+              "point": [
+                24299.7,
+                17.799999999999997,
+                35715.45
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.9,
+              "point": [
+                24299.7,
+                20.6,
+                35715.45
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.18,
+              "point": [
+                24299.7,
+                10.52,
+                35719.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.43,
+              "point": [
+                24299.7,
+                14.02,
+                35719.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.7,
+              "point": [
+                24299.7,
+                17.799999999999997,
+                35719.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.9,
+              "point": [
+                24299.7,
+                20.6,
+                35719.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.18,
+              "point": [
+                24299.7,
+                10.52,
+                35722.1
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.43,
+              "point": [
+                24299.7,
+                14.02,
+                35722.1
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.7,
+              "point": [
+                24299.7,
+                17.799999999999997,
+                35722.1
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.9,
+              "point": [
+                24299.7,
+                20.6,
+                35722.1
+              ],
+              "blocker": null
+            }
+          ],
+          "clear": 20,
+          "blocked": 0,
+          "total": 20
+        },
+        "sight": {
+          "hits": 27,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 27,
+          "ratio": 1,
+          "occupancy": 0.23650909279292373,
+          "bounds": [
+            -0.418157500681479,
+            0.4821900986490471,
+            -0.5248607156165475,
+            0.525884987348776
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.4716360607412917,
+            0.5244657623602587,
+            -0.5983506596233039,
+            0.5926402059424394
+          ],
+          "behind": 0,
+          "corners": 16760
+        }
+      },
+      "geometry": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "geometryDefinedPrivate": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 412,
+        "hit": 412,
+        "blocked": 0,
+        "miss": 0,
+        "behind": 0,
+        "foreign": [],
+        "unhit": [],
+        "geometryWitnesses": 30,
+        "coverage": {
+          "stockCenterBins": 410,
+          "normalStockCenterBins": 382,
+          "partialRenderedBins": 162,
+          "partialRows": 383,
+          "intersectingPanelBins": 1331,
+          "allGeometryBins": 412,
+          "emptyCenterBins": [],
+          "addedRenderedBins": 2,
+          "normalStockCoveragePreserved": true,
+          "allAuthenticatedPartialGeometryBinsCovered": true,
+          "frontTargets": 30,
+          "frontReassignments": 30,
+          "frontExamples": [
+            {
+              "bin": "33,20",
+              "originalRoof": [
+                24296,
+                17,
+                35709
+              ],
+              "target": [
+                24299,
+                14,
+                35712
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                14.96853982893538,
+                35712.44848496445
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "31,19",
+              "originalRoof": [
+                24293,
+                17,
+                35710
+              ],
+              "target": [
+                24299,
+                14,
+                35714
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                14.001599793839517,
+                35714.61663082864
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,22",
+              "originalRoof": [
+                24298,
+                17,
+                35712
+              ],
+              "target": [
+                24299,
+                16,
+                35713
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.02428357101416,
+                35713.86882443815
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "34,23",
+              "originalRoof": [
+                24298,
+                17,
+                35711
+              ],
+              "target": [
+                24299,
+                16,
+                35712
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.441372835501234,
+                35712.02029233029
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "31,22",
+              "originalRoof": [
+                24298,
+                17,
+                35713
+              ],
+              "target": [
+                24299,
+                15,
+                35714
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                15.882764117631515,
+                35714.583165329765
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,23",
+              "originalRoof": [
+                24298,
+                17,
+                35712
+              ],
+              "target": [
+                24299,
+                16,
+                35712
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.421607951896014,
+                35712.955963061046
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "26,18",
+              "originalRoof": [
+                24288,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                12,
+                35718
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                12.890266241490643,
+                35718.68416997938
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "25,18",
+              "originalRoof": [
+                24288,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                12,
+                35718
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                12.880179205742266,
+                35718.83060534848
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,23",
+              "originalRoof": [
+                24298,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                16,
+                35715
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.3451389441725,
+                35715.668367995895
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,24",
+              "originalRoof": [
+                24298,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                16,
+                35715
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.4176206420816,
+                35715.64427963231
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "28,23",
+              "originalRoof": [
+                24298,
+                17,
+                35716
+              ],
+              "target": [
+                24299,
+                15,
+                35717
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                15.956686692102007,
+                35717.06636136214
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "29,24",
+              "originalRoof": [
+                24298,
+                17,
+                35716
+              ],
+              "target": [
+                24299,
+                16,
+                35716
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.429882605787068,
+                35716.52569235074
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            }
+          ]
+        },
+        "ready": true
+      },
+      "settled": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "geometryDefinedPrivate": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 411,
+        "hit": 411,
+        "blocked": 0,
+        "miss": 0,
+        "behind": 0,
+        "foreign": [],
+        "unhit": [],
+        "geometryWitnesses": 29,
+        "coverage": {
+          "stockCenterBins": 409,
+          "normalStockCenterBins": 382,
+          "partialRenderedBins": 162,
+          "partialRows": 383,
+          "intersectingPanelBins": 1331,
+          "allGeometryBins": 411,
+          "emptyCenterBins": [],
+          "addedRenderedBins": 2,
+          "normalStockCoveragePreserved": true,
+          "allAuthenticatedPartialGeometryBinsCovered": true,
+          "frontTargets": 29,
+          "frontReassignments": 29,
+          "frontExamples": [
+            {
+              "bin": "31,19",
+              "originalRoof": [
+                24293,
+                17,
+                35710
+              ],
+              "target": [
+                24299,
+                13,
+                35714
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                13.998619691038607,
+                35714.61630566165
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "31,21",
+              "originalRoof": [
+                24296,
+                17,
+                35712
+              ],
+              "target": [
+                24299,
+                15,
+                35714
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                15.233855164215331,
+                35714.55928211446
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,22",
+              "originalRoof": [
+                24298,
+                17,
+                35712
+              ],
+              "target": [
+                24299,
+                16,
+                35713
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.021827728027,
+                35713.87157695449
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "34,23",
+              "originalRoof": [
+                24298,
+                17,
+                35711
+              ],
+              "target": [
+                24299,
+                16,
+                35712
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.440061925847957,
+                35712.01978217301
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,23",
+              "originalRoof": [
+                24298,
+                17,
+                35712
+              ],
+              "target": [
+                24299,
+                16,
+                35712
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.42103169427329,
+                35712.9555070759
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "26,18",
+              "originalRoof": [
+                24288,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                12,
+                35718
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                12.886407894659982,
+                35718.684177575
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "25,18",
+              "originalRoof": [
+                24288,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                12,
+                35718
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                12.876263431072182,
+                35718.831296062
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,23",
+              "originalRoof": [
+                24298,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                16,
+                35715
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.344084409890936,
+                35715.665977178214
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,24",
+              "originalRoof": [
+                24298,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                16,
+                35715
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.41665102683888,
+                35715.64234603964
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "28,23",
+              "originalRoof": [
+                24298,
+                17,
+                35716
+              ],
+              "target": [
+                24299,
+                15,
+                35717
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                15.954692821750271,
+                35717.066769168596
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "29,24",
+              "originalRoof": [
+                24298,
+                17,
+                35716
+              ],
+              "target": [
+                24299,
+                16,
+                35716
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.42928310542164,
+                35716.52560495817
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "26,25",
+              "originalRoof": [
+                24298,
+                17,
+                35718
+              ],
+              "target": [
+                24299,
+                16,
+                35718
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.416057264591313,
+                35718.5733039293
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            }
+          ]
+        },
+        "ready": true
+      },
+      "feet": 7.001833333333334,
+      "retainedPrior": false,
+      "pass": true
+    }
+  ],
+  "passed": [
+    {
+      "view": {
+        "seat": [
+          24294,
+          8,
+          35738
+        ],
+        "target": [
+          24289.22072427768,
+          16.420925246825277,
+          35714.64438111041
+        ],
+        "angle": 0.18919902209996842,
+        "gap": 14,
+        "label": "mounted-ground-24294,8,35738/0.58"
+      },
+      "aim": true,
+      "broad": {
+        "seat": [
+          24294,
+          8,
+          35738
+        ],
+        "target": [
+          24289.22072427768,
+          16.420925246825277,
+          35714.64438111041
+        ],
+        "angle": 0.18919902209996842,
+        "gap": 14,
+        "label": "mounted-ground-24294,8,35738/0.58",
+        "visible": [
+          "1517,2231",
+          "1517,2232",
+          "1518,2231",
+          "1518,2232",
+          "sky:1517,2231,0",
+          "sky:1517,2232,0",
+          "sky:1518,2231,0",
+          "sky:1518,2232,0"
+        ],
+        "ineligible": [],
+        "countable": [
+          "1517,2231",
+          "1517,2232",
+          "1518,2231",
+          "1518,2232",
+          "sky:1517,2231,0",
+          "sky:1517,2232,0",
+          "sky:1518,2231,0",
+          "sky:1518,2232,0"
+        ],
+        "foreground": {
+          "face": "south",
+          "rays": [
+            {
+              "f": 0.15,
+              "h": 0.18,
+              "point": [
+                24282.15,
+                10.52,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.43,
+              "point": [
+                24282.15,
+                14.02,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.7,
+              "point": [
+                24282.15,
+                17.799999999999997,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.9,
+              "point": [
+                24282.15,
+                20.6,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.18,
+              "point": [
+                24286.35,
+                10.52,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.43,
+              "point": [
+                24286.35,
+                14.02,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.7,
+              "point": [
+                24286.35,
+                17.799999999999997,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.9,
+              "point": [
+                24286.35,
+                20.6,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.18,
+              "point": [
+                24290.55,
+                10.52,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.43,
+              "point": [
+                24290.55,
+                14.02,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.7,
+              "point": [
+                24290.55,
+                17.799999999999997,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.9,
+              "point": [
+                24290.55,
+                20.6,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.18,
+              "point": [
+                24294.75,
+                10.52,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.43,
+              "point": [
+                24294.75,
+                14.02,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.7,
+              "point": [
+                24294.75,
+                17.799999999999997,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.9,
+              "point": [
+                24294.75,
+                20.6,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.18,
+              "point": [
+                24297.9,
+                10.52,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.43,
+              "point": [
+                24297.9,
+                14.02,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.7,
+              "point": [
+                24297.9,
+                17.799999999999997,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.9,
+              "point": [
+                24297.9,
+                20.6,
+                35723.7
+              ],
+              "blocker": null
+            }
+          ],
+          "clear": 20,
+          "blocked": 0,
+          "total": 20
+        },
+        "sight": {
+          "hits": 27,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 27,
+          "ratio": 1,
+          "occupancy": 0.2569043804737567,
+          "bounds": [
+            -0.521407663694127,
+            0.4923397614730641,
+            -0.5051343990312676,
+            0.5085476053649932
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.5653998464399833,
+            0.5456774626359977,
+            -0.5713579179871549,
+            0.573566076107851
+          ],
+          "behind": 0,
+          "corners": 16760
+        }
+      },
+      "geometry": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "geometryDefinedPrivate": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 464,
+        "hit": 464,
+        "blocked": 0,
+        "miss": 0,
+        "behind": 0,
+        "foreign": [],
+        "unhit": [],
+        "geometryWitnesses": 32,
+        "coverage": {
+          "stockCenterBins": 457,
+          "normalStockCenterBins": 432,
+          "partialRenderedBins": 167,
+          "partialRows": 383,
+          "intersectingPanelBins": 1262,
+          "allGeometryBins": 464,
+          "emptyCenterBins": [],
+          "addedRenderedBins": 7,
+          "normalStockCoveragePreserved": true,
+          "allAuthenticatedPartialGeometryBinsCovered": true,
+          "frontTargets": 32,
+          "frontReassignments": 32,
+          "frontExamples": [
+            {
+              "bin": "31,20",
+              "originalRoof": [
+                24293,
+                17,
+                35715
+              ],
+              "target": [
+                24293,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24293.619813038582,
+                14.153860821447036,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,20",
+              "originalRoof": [
+                24294,
+                17,
+                35714
+              ],
+              "target": [
+                24294,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24294.63196961027,
+                14.050757812127488,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,20",
+              "originalRoof": [
+                24291,
+                17,
+                35715
+              ],
+              "target": [
+                24292,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24292.840817103126,
+                14.196997324859382,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,21",
+              "originalRoof": [
+                24295,
+                17,
+                35717
+              ],
+              "target": [
+                24295,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.224283675812,
+                14.595585170731397,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,21",
+              "originalRoof": [
+                24292,
+                17,
+                35717
+              ],
+              "target": [
+                24293,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24293.2341041438,
+                14.713654583558741,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "24,21",
+              "originalRoof": [
+                24287,
+                17,
+                35719
+              ],
+              "target": [
+                24288,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24288.950827953802,
+                15.096765478624633,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "35,22",
+              "originalRoof": [
+                24297,
+                17,
+                35718
+              ],
+              "target": [
+                24296,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24296.664389843616,
+                15.012408082723507,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "22,21",
+              "originalRoof": [
+                24285,
+                17,
+                35719
+              ],
+              "target": [
+                24287,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24287.32613598351,
+                15.202344173462036,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "23,21",
+              "originalRoof": [
+                24286,
+                17,
+                35719
+              ],
+              "target": [
+                24288,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24288.12959445117,
+                15.142042984758904,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,22",
+              "originalRoof": [
+                24294,
+                17,
+                35718
+              ],
+              "target": [
+                24294,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24294.508011431197,
+                15.116117857180821,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,22",
+              "originalRoof": [
+                24295,
+                17,
+                35718
+              ],
+              "target": [
+                24295,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.124683153284,
+                15.157698628266358,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "34,22",
+              "originalRoof": [
+                24295,
+                17,
+                35718
+              ],
+              "target": [
+                24295,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.56845039713,
+                15.125984146019498,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            }
+          ]
+        },
+        "ready": true
+      },
+      "settled": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "geometryDefinedPrivate": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 465,
+        "hit": 465,
+        "blocked": 0,
+        "miss": 0,
+        "behind": 0,
+        "foreign": [],
+        "unhit": [],
+        "geometryWitnesses": 32,
+        "coverage": {
+          "stockCenterBins": 458,
+          "normalStockCenterBins": 433,
+          "partialRenderedBins": 167,
+          "partialRows": 383,
+          "intersectingPanelBins": 1261,
+          "allGeometryBins": 465,
+          "emptyCenterBins": [],
+          "addedRenderedBins": 7,
+          "normalStockCoveragePreserved": true,
+          "allAuthenticatedPartialGeometryBinsCovered": true,
+          "frontTargets": 32,
+          "frontReassignments": 32,
+          "frontExamples": [
+            {
+              "bin": "31,20",
+              "originalRoof": [
+                24293,
+                17,
+                35715
+              ],
+              "target": [
+                24293,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24293.619127237183,
+                14.15068790788914,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,20",
+              "originalRoof": [
+                24294,
+                17,
+                35714
+              ],
+              "target": [
+                24294,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24294.63238260685,
+                14.04737139034529,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,20",
+              "originalRoof": [
+                24291,
+                17,
+                35715
+              ],
+              "target": [
+                24292,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24292.840900228006,
+                14.193834012135063,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,21",
+              "originalRoof": [
+                24295,
+                17,
+                35717
+              ],
+              "target": [
+                24295,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.22490697928,
+                14.592619994480728,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,21",
+              "originalRoof": [
+                24292,
+                17,
+                35717
+              ],
+              "target": [
+                24293,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24293.235155771552,
+                14.710602450634608,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "24,21",
+              "originalRoof": [
+                24287,
+                17,
+                35719
+              ],
+              "target": [
+                24288,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24288.95088031674,
+                15.094314167825878,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "35,22",
+              "originalRoof": [
+                24297,
+                17,
+                35718
+              ],
+              "target": [
+                24296,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24296.665883135087,
+                15.009274582432454,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "22,21",
+              "originalRoof": [
+                24285,
+                17,
+                35719
+              ],
+              "target": [
+                24287,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24287.32614449468,
+                15.200014575580386,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "23,21",
+              "originalRoof": [
+                24286,
+                17,
+                35719
+              ],
+              "target": [
+                24288,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24288.130104585307,
+                15.139488891566243,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,22",
+              "originalRoof": [
+                24294,
+                17,
+                35718
+              ],
+              "target": [
+                24294,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24294.508443423052,
+                15.114050992415233,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,22",
+              "originalRoof": [
+                24295,
+                17,
+                35718
+              ],
+              "target": [
+                24295,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.29915523507,
+                15.007444508749739,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "34,22",
+              "originalRoof": [
+                24295,
+                17,
+                35718
+              ],
+              "target": [
+                24295,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.56871606343,
+                15.123349892419274,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            }
+          ]
+        },
+        "ready": true
+      },
+      "feet": 8.001833333333334,
+      "retainedPrior": false,
+      "pass": true
+    }
+  ],
+  "pair": [
+    {
+      "view": {
+        "seat": [
+          24294,
+          8,
+          35738
+        ],
+        "target": [
+          24289.22072427768,
+          16.420925246825277,
+          35714.64438111041
+        ],
+        "angle": 0.18919902209996842,
+        "gap": 14,
+        "label": "mounted-ground-24294,8,35738/0.58"
+      },
+      "aim": true,
+      "broad": {
+        "seat": [
+          24294,
+          8,
+          35738
+        ],
+        "target": [
+          24289.22072427768,
+          16.420925246825277,
+          35714.64438111041
+        ],
+        "angle": 0.18919902209996842,
+        "gap": 14,
+        "label": "mounted-ground-24294,8,35738/0.58",
+        "visible": [
+          "1517,2231",
+          "1517,2232",
+          "1518,2231",
+          "1518,2232",
+          "sky:1517,2231,0",
+          "sky:1517,2232,0",
+          "sky:1518,2231,0",
+          "sky:1518,2232,0"
+        ],
+        "ineligible": [],
+        "countable": [
+          "1517,2231",
+          "1517,2232",
+          "1518,2231",
+          "1518,2232",
+          "sky:1517,2231,0",
+          "sky:1517,2232,0",
+          "sky:1518,2231,0",
+          "sky:1518,2232,0"
+        ],
+        "foreground": {
+          "face": "south",
+          "rays": [
+            {
+              "f": 0.15,
+              "h": 0.18,
+              "point": [
+                24282.15,
+                10.52,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.43,
+              "point": [
+                24282.15,
+                14.02,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.7,
+              "point": [
+                24282.15,
+                17.799999999999997,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.9,
+              "point": [
+                24282.15,
+                20.6,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.18,
+              "point": [
+                24286.35,
+                10.52,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.43,
+              "point": [
+                24286.35,
+                14.02,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.7,
+              "point": [
+                24286.35,
+                17.799999999999997,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.9,
+              "point": [
+                24286.35,
+                20.6,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.18,
+              "point": [
+                24290.55,
+                10.52,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.43,
+              "point": [
+                24290.55,
+                14.02,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.7,
+              "point": [
+                24290.55,
+                17.799999999999997,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.9,
+              "point": [
+                24290.55,
+                20.6,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.18,
+              "point": [
+                24294.75,
+                10.52,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.43,
+              "point": [
+                24294.75,
+                14.02,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.7,
+              "point": [
+                24294.75,
+                17.799999999999997,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.9,
+              "point": [
+                24294.75,
+                20.6,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.18,
+              "point": [
+                24297.9,
+                10.52,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.43,
+              "point": [
+                24297.9,
+                14.02,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.7,
+              "point": [
+                24297.9,
+                17.799999999999997,
+                35723.7
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.9,
+              "point": [
+                24297.9,
+                20.6,
+                35723.7
+              ],
+              "blocker": null
+            }
+          ],
+          "clear": 20,
+          "blocked": 0,
+          "total": 20
+        },
+        "sight": {
+          "hits": 27,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 27,
+          "ratio": 1,
+          "occupancy": 0.2569043804737567,
+          "bounds": [
+            -0.521407663694127,
+            0.4923397614730641,
+            -0.5051343990312676,
+            0.5085476053649932
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.5653998464399833,
+            0.5456774626359977,
+            -0.5713579179871549,
+            0.573566076107851
+          ],
+          "behind": 0,
+          "corners": 16760
+        }
+      },
+      "geometry": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "geometryDefinedPrivate": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 464,
+        "hit": 464,
+        "blocked": 0,
+        "miss": 0,
+        "behind": 0,
+        "foreign": [],
+        "unhit": [],
+        "geometryWitnesses": 32,
+        "coverage": {
+          "stockCenterBins": 457,
+          "normalStockCenterBins": 432,
+          "partialRenderedBins": 167,
+          "partialRows": 383,
+          "intersectingPanelBins": 1262,
+          "allGeometryBins": 464,
+          "emptyCenterBins": [],
+          "addedRenderedBins": 7,
+          "normalStockCoveragePreserved": true,
+          "allAuthenticatedPartialGeometryBinsCovered": true,
+          "frontTargets": 32,
+          "frontReassignments": 32,
+          "frontExamples": [
+            {
+              "bin": "31,20",
+              "originalRoof": [
+                24293,
+                17,
+                35715
+              ],
+              "target": [
+                24293,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24293.619813038582,
+                14.153860821447036,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,20",
+              "originalRoof": [
+                24294,
+                17,
+                35714
+              ],
+              "target": [
+                24294,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24294.63196961027,
+                14.050757812127488,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,20",
+              "originalRoof": [
+                24291,
+                17,
+                35715
+              ],
+              "target": [
+                24292,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24292.840817103126,
+                14.196997324859382,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,21",
+              "originalRoof": [
+                24295,
+                17,
+                35717
+              ],
+              "target": [
+                24295,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.224283675812,
+                14.595585170731397,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,21",
+              "originalRoof": [
+                24292,
+                17,
+                35717
+              ],
+              "target": [
+                24293,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24293.2341041438,
+                14.713654583558741,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "24,21",
+              "originalRoof": [
+                24287,
+                17,
+                35719
+              ],
+              "target": [
+                24288,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24288.950827953802,
+                15.096765478624633,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "35,22",
+              "originalRoof": [
+                24297,
+                17,
+                35718
+              ],
+              "target": [
+                24296,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24296.664389843616,
+                15.012408082723507,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "22,21",
+              "originalRoof": [
+                24285,
+                17,
+                35719
+              ],
+              "target": [
+                24287,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24287.32613598351,
+                15.202344173462036,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "23,21",
+              "originalRoof": [
+                24286,
+                17,
+                35719
+              ],
+              "target": [
+                24288,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24288.12959445117,
+                15.142042984758904,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,22",
+              "originalRoof": [
+                24294,
+                17,
+                35718
+              ],
+              "target": [
+                24294,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24294.508011431197,
+                15.116117857180821,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,22",
+              "originalRoof": [
+                24295,
+                17,
+                35718
+              ],
+              "target": [
+                24295,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.124683153284,
+                15.157698628266358,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "34,22",
+              "originalRoof": [
+                24295,
+                17,
+                35718
+              ],
+              "target": [
+                24295,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.56845039713,
+                15.125984146019498,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            }
+          ]
+        },
+        "ready": true
+      },
+      "settled": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "geometryDefinedPrivate": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 465,
+        "hit": 465,
+        "blocked": 0,
+        "miss": 0,
+        "behind": 0,
+        "foreign": [],
+        "unhit": [],
+        "geometryWitnesses": 32,
+        "coverage": {
+          "stockCenterBins": 458,
+          "normalStockCenterBins": 433,
+          "partialRenderedBins": 167,
+          "partialRows": 383,
+          "intersectingPanelBins": 1261,
+          "allGeometryBins": 465,
+          "emptyCenterBins": [],
+          "addedRenderedBins": 7,
+          "normalStockCoveragePreserved": true,
+          "allAuthenticatedPartialGeometryBinsCovered": true,
+          "frontTargets": 32,
+          "frontReassignments": 32,
+          "frontExamples": [
+            {
+              "bin": "31,20",
+              "originalRoof": [
+                24293,
+                17,
+                35715
+              ],
+              "target": [
+                24293,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24293.619127237183,
+                14.15068790788914,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,20",
+              "originalRoof": [
+                24294,
+                17,
+                35714
+              ],
+              "target": [
+                24294,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24294.63238260685,
+                14.04737139034529,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,20",
+              "originalRoof": [
+                24291,
+                17,
+                35715
+              ],
+              "target": [
+                24292,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24292.840900228006,
+                14.193834012135063,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,21",
+              "originalRoof": [
+                24295,
+                17,
+                35717
+              ],
+              "target": [
+                24295,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.22490697928,
+                14.592619994480728,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,21",
+              "originalRoof": [
+                24292,
+                17,
+                35717
+              ],
+              "target": [
+                24293,
+                14,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24293.235155771552,
+                14.710602450634608,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "24,21",
+              "originalRoof": [
+                24287,
+                17,
+                35719
+              ],
+              "target": [
+                24288,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24288.95088031674,
+                15.094314167825878,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "35,22",
+              "originalRoof": [
+                24297,
+                17,
+                35718
+              ],
+              "target": [
+                24296,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24296.665883135087,
+                15.009274582432454,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "22,21",
+              "originalRoof": [
+                24285,
+                17,
+                35719
+              ],
+              "target": [
+                24287,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24287.32614449468,
+                15.200014575580386,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "23,21",
+              "originalRoof": [
+                24286,
+                17,
+                35719
+              ],
+              "target": [
+                24288,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24288.130104585307,
+                15.139488891566243,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,22",
+              "originalRoof": [
+                24294,
+                17,
+                35718
+              ],
+              "target": [
+                24294,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24294.508443423052,
+                15.114050992415233,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,22",
+              "originalRoof": [
+                24295,
+                17,
+                35718
+              ],
+              "target": [
+                24295,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.29915523507,
+                15.007444508749739,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "34,22",
+              "originalRoof": [
+                24295,
+                17,
+                35718
+              ],
+              "target": [
+                24295,
+                15,
+                35723
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24295.56871606343,
+                15.123349892419274,
+                35724
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            }
+          ]
+        },
+        "ready": true
+      },
+      "feet": 8.001833333333334,
+      "retainedPrior": false,
+      "pass": true
+    },
+    {
+      "view": {
+        "seat": [
+          24312,
+          7,
+          35722
+        ],
+        "target": [
+          24290.947657941266,
+          17.310733594542782,
+          35713.62567673901
+        ],
+        "angle": 1.2490457723982544,
+        "gap": 12,
+        "label": "mounted-ground-24312,7,35722/0.41"
+      },
+      "aim": true,
+      "broad": {
+        "seat": [
+          24312,
+          7,
+          35722
+        ],
+        "target": [
+          24290.947657941266,
+          17.310733594542782,
+          35713.62567673901
+        ],
+        "angle": 1.2490457723982544,
+        "gap": 12,
+        "label": "mounted-ground-24312,7,35722/0.41",
+        "visible": [
+          "1517,2231",
+          "1517,2232",
+          "1518,2231",
+          "1518,2232",
+          "sky:1517,2231,0",
+          "sky:1517,2232,0",
+          "sky:1518,2231,0",
+          "sky:1518,2232,0"
+        ],
+        "ineligible": [],
+        "countable": [
+          "1517,2231",
+          "1517,2232",
+          "1518,2231",
+          "1518,2232",
+          "sky:1517,2231,0",
+          "sky:1517,2232,0",
+          "sky:1518,2231,0",
+          "sky:1518,2232,0"
+        ],
+        "foreground": {
+          "face": "east",
+          "rays": [
+            {
+              "f": 0.15,
+              "h": 0.18,
+              "point": [
+                24299.7,
+                10.52,
+                35707.85
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.43,
+              "point": [
+                24299.7,
+                14.02,
+                35707.85
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.7,
+              "point": [
+                24299.7,
+                17.799999999999997,
+                35707.85
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.15,
+              "h": 0.9,
+              "point": [
+                24299.7,
+                20.6,
+                35707.85
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.18,
+              "point": [
+                24299.7,
+                10.52,
+                35711.65
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.43,
+              "point": [
+                24299.7,
+                14.02,
+                35711.65
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.7,
+              "point": [
+                24299.7,
+                17.799999999999997,
+                35711.65
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.35,
+              "h": 0.9,
+              "point": [
+                24299.7,
+                20.6,
+                35711.65
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.18,
+              "point": [
+                24299.7,
+                10.52,
+                35715.45
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.43,
+              "point": [
+                24299.7,
+                14.02,
+                35715.45
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.7,
+              "point": [
+                24299.7,
+                17.799999999999997,
+                35715.45
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.55,
+              "h": 0.9,
+              "point": [
+                24299.7,
+                20.6,
+                35715.45
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.18,
+              "point": [
+                24299.7,
+                10.52,
+                35719.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.43,
+              "point": [
+                24299.7,
+                14.02,
+                35719.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.7,
+              "point": [
+                24299.7,
+                17.799999999999997,
+                35719.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.75,
+              "h": 0.9,
+              "point": [
+                24299.7,
+                20.6,
+                35719.25
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.18,
+              "point": [
+                24299.7,
+                10.52,
+                35722.1
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.43,
+              "point": [
+                24299.7,
+                14.02,
+                35722.1
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.7,
+              "point": [
+                24299.7,
+                17.799999999999997,
+                35722.1
+              ],
+              "blocker": null
+            },
+            {
+              "f": 0.9,
+              "h": 0.9,
+              "point": [
+                24299.7,
+                20.6,
+                35722.1
+              ],
+              "blocker": null
+            }
+          ],
+          "clear": 20,
+          "blocked": 0,
+          "total": 20
+        },
+        "sight": {
+          "hits": 27,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 27,
+          "ratio": 1,
+          "occupancy": 0.23650909279292373,
+          "bounds": [
+            -0.418157500681479,
+            0.4821900986490471,
+            -0.5248607156165475,
+            0.525884987348776
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.4716360607412917,
+            0.5244657623602587,
+            -0.5983506596233039,
+            0.5926402059424394
+          ],
+          "behind": 0,
+          "corners": 16760
+        }
+      },
+      "geometry": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "geometryDefinedPrivate": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 412,
+        "hit": 412,
+        "blocked": 0,
+        "miss": 0,
+        "behind": 0,
+        "foreign": [],
+        "unhit": [],
+        "geometryWitnesses": 30,
+        "coverage": {
+          "stockCenterBins": 410,
+          "normalStockCenterBins": 382,
+          "partialRenderedBins": 162,
+          "partialRows": 383,
+          "intersectingPanelBins": 1331,
+          "allGeometryBins": 412,
+          "emptyCenterBins": [],
+          "addedRenderedBins": 2,
+          "normalStockCoveragePreserved": true,
+          "allAuthenticatedPartialGeometryBinsCovered": true,
+          "frontTargets": 30,
+          "frontReassignments": 30,
+          "frontExamples": [
+            {
+              "bin": "33,20",
+              "originalRoof": [
+                24296,
+                17,
+                35709
+              ],
+              "target": [
+                24299,
+                14,
+                35712
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                14.96853982893538,
+                35712.44848496445
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "31,19",
+              "originalRoof": [
+                24293,
+                17,
+                35710
+              ],
+              "target": [
+                24299,
+                14,
+                35714
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                14.001599793839517,
+                35714.61663082864
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,22",
+              "originalRoof": [
+                24298,
+                17,
+                35712
+              ],
+              "target": [
+                24299,
+                16,
+                35713
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.02428357101416,
+                35713.86882443815
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "34,23",
+              "originalRoof": [
+                24298,
+                17,
+                35711
+              ],
+              "target": [
+                24299,
+                16,
+                35712
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.441372835501234,
+                35712.02029233029
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "31,22",
+              "originalRoof": [
+                24298,
+                17,
+                35713
+              ],
+              "target": [
+                24299,
+                15,
+                35714
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                15.882764117631515,
+                35714.583165329765
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,23",
+              "originalRoof": [
+                24298,
+                17,
+                35712
+              ],
+              "target": [
+                24299,
+                16,
+                35712
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.421607951896014,
+                35712.955963061046
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "26,18",
+              "originalRoof": [
+                24288,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                12,
+                35718
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                12.890266241490643,
+                35718.68416997938
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "25,18",
+              "originalRoof": [
+                24288,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                12,
+                35718
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                12.880179205742266,
+                35718.83060534848
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,23",
+              "originalRoof": [
+                24298,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                16,
+                35715
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.3451389441725,
+                35715.668367995895
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,24",
+              "originalRoof": [
+                24298,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                16,
+                35715
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.4176206420816,
+                35715.64427963231
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "28,23",
+              "originalRoof": [
+                24298,
+                17,
+                35716
+              ],
+              "target": [
+                24299,
+                15,
+                35717
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                15.956686692102007,
+                35717.06636136214
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "29,24",
+              "originalRoof": [
+                24298,
+                17,
+                35716
+              ],
+              "target": [
+                24299,
+                16,
+                35716
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.429882605787068,
+                35716.52569235074
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            }
+          ]
+        },
+        "ready": true
+      },
+      "settled": {
+        "schema": "mythwrought.dense-whole-source-silhouette.v1",
+        "candidateOnly": true,
+        "geometryDefinedPrivate": true,
+        "grid": [
+          56,
+          40
+        ],
+        "bins": 411,
+        "hit": 411,
+        "blocked": 0,
+        "miss": 0,
+        "behind": 0,
+        "foreign": [],
+        "unhit": [],
+        "geometryWitnesses": 29,
+        "coverage": {
+          "stockCenterBins": 409,
+          "normalStockCenterBins": 382,
+          "partialRenderedBins": 162,
+          "partialRows": 383,
+          "intersectingPanelBins": 1331,
+          "allGeometryBins": 411,
+          "emptyCenterBins": [],
+          "addedRenderedBins": 2,
+          "normalStockCoveragePreserved": true,
+          "allAuthenticatedPartialGeometryBinsCovered": true,
+          "frontTargets": 29,
+          "frontReassignments": 29,
+          "frontExamples": [
+            {
+              "bin": "31,19",
+              "originalRoof": [
+                24293,
+                17,
+                35710
+              ],
+              "target": [
+                24299,
+                13,
+                35714
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                13.998619691038607,
+                35714.61630566165
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "31,21",
+              "originalRoof": [
+                24296,
+                17,
+                35712
+              ],
+              "target": [
+                24299,
+                15,
+                35714
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                15.233855164215331,
+                35714.55928211446
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "32,22",
+              "originalRoof": [
+                24298,
+                17,
+                35712
+              ],
+              "target": [
+                24299,
+                16,
+                35713
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.021827728027,
+                35713.87157695449
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "34,23",
+              "originalRoof": [
+                24298,
+                17,
+                35711
+              ],
+              "target": [
+                24299,
+                16,
+                35712
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.440061925847957,
+                35712.01978217301
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "33,23",
+              "originalRoof": [
+                24298,
+                17,
+                35712
+              ],
+              "target": [
+                24299,
+                16,
+                35712
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.42103169427329,
+                35712.9555070759
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "26,18",
+              "originalRoof": [
+                24288,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                12,
+                35718
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                12.886407894659982,
+                35718.684177575
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "25,18",
+              "originalRoof": [
+                24288,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                12,
+                35718
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                12.876263431072182,
+                35718.831296062
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,23",
+              "originalRoof": [
+                24298,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                16,
+                35715
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.344084409890936,
+                35715.665977178214
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "30,24",
+              "originalRoof": [
+                24298,
+                17,
+                35715
+              ],
+              "target": [
+                24299,
+                16,
+                35715
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.41665102683888,
+                35715.64234603964
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "28,23",
+              "originalRoof": [
+                24298,
+                17,
+                35716
+              ],
+              "target": [
+                24299,
+                15,
+                35717
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                15.954692821750271,
+                35717.066769168596
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "29,24",
+              "originalRoof": [
+                24298,
+                17,
+                35716
+              ],
+              "target": [
+                24299,
+                16,
+                35716
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.42928310542164,
+                35716.52560495817
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            },
+            {
+              "bin": "26,25",
+              "originalRoof": [
+                24298,
+                17,
+                35718
+              ],
+              "target": [
+                24299,
+                16,
+                35718
+              ],
+              "asset": "pack1:005",
+              "point": [
+                24300,
+                16.416057264591313,
+                35718.5733039293
+              ],
+              "kind": "authenticated-native-visible-box-front"
+            }
+          ]
+        },
+        "ready": true
+      },
+      "feet": 7.001833333333334,
+      "retainedPrior": false,
+      "pass": true
+    }
+  ],
+  "privateActualPair": true,
+  "geometryFrontAuthenticatedCounts": {
+    "pack1:005": 917,
+    "pack2:013": 673,
+    "pack2:015": 108,
+    "pack5:086": 1,
+    "pack5:093": 2,
+    "pack5:091": 1,
+    "pack4:057": 1,
+    "pack4:030": 4,
+    "pack4:032": 4,
+    "pack4:035": 1
+  },
+  "stockBroadAimOwnerPreserved": true,
+  "fullOwnerColumns": [
+    "24278,35704",
+    "24278,35705",
+    "24278,35706",
+    "24278,35707",
+    "24278,35708",
+    "24278,35709",
+    "24278,35710",
+    "24278,35711",
+    "24278,35712",
+    "24278,35713",
+    "24278,35714",
+    "24278,35715",
+    "24278,35716",
+    "24278,35717",
+    "24278,35718",
+    "24278,35719",
+    "24278,35720",
+    "24278,35721",
+    "24278,35722",
+    "24278,35723",
+    "24278,35724",
+    "24278,35725",
+    "24279,35704",
+    "24279,35705",
+    "24279,35706",
+    "24279,35707",
+    "24279,35708",
+    "24279,35709",
+    "24279,35710",
+    "24279,35711",
+    "24279,35712",
+    "24279,35713",
+    "24279,35714",
+    "24279,35715",
+    "24279,35716",
+    "24279,35717",
+    "24279,35718",
+    "24279,35719",
+    "24279,35720",
+    "24279,35721",
+    "24279,35722",
+    "24279,35723",
+    "24279,35724",
+    "24279,35725",
+    "24280,35704",
+    "24280,35705",
+    "24280,35706",
+    "24280,35707",
+    "24280,35708",
+    "24280,35709",
+    "24280,35710",
+    "24280,35711",
+    "24280,35712",
+    "24280,35713",
+    "24280,35714",
+    "24280,35715",
+    "24280,35716",
+    "24280,35717",
+    "24280,35718",
+    "24280,35719",
+    "24280,35720",
+    "24280,35721",
+    "24280,35722",
+    "24280,35723",
+    "24280,35724",
+    "24280,35725",
+    "24281,35704",
+    "24281,35705",
+    "24281,35706",
+    "24281,35707",
+    "24281,35708",
+    "24281,35709",
+    "24281,35710",
+    "24281,35711",
+    "24281,35712",
+    "24281,35713",
+    "24281,35714",
+    "24281,35715",
+    "24281,35716",
+    "24281,35717",
+    "24281,35718",
+    "24281,35719",
+    "24281,35720",
+    "24281,35721",
+    "24281,35722",
+    "24281,35723",
+    "24281,35724",
+    "24281,35725",
+    "24282,35704",
+    "24282,35705",
+    "24282,35706",
+    "24282,35707",
+    "24282,35708",
+    "24282,35709",
+    "24282,35710",
+    "24282,35711",
+    "24282,35712",
+    "24282,35713",
+    "24282,35714",
+    "24282,35715",
+    "24282,35716",
+    "24282,35717",
+    "24282,35718",
+    "24282,35719",
+    "24282,35720",
+    "24282,35721",
+    "24282,35722",
+    "24282,35723",
+    "24282,35724",
+    "24282,35725",
+    "24283,35704",
+    "24283,35705",
+    "24283,35706",
+    "24283,35707",
+    "24283,35708",
+    "24283,35709",
+    "24283,35710",
+    "24283,35711",
+    "24283,35712",
+    "24283,35713",
+    "24283,35714",
+    "24283,35715",
+    "24283,35716",
+    "24283,35717",
+    "24283,35718",
+    "24283,35719",
+    "24283,35720",
+    "24283,35721",
+    "24283,35722",
+    "24283,35723",
+    "24283,35724",
+    "24283,35725",
+    "24284,35704",
+    "24284,35705",
+    "24284,35706",
+    "24284,35707",
+    "24284,35708",
+    "24284,35709",
+    "24284,35710",
+    "24284,35711",
+    "24284,35712",
+    "24284,35713",
+    "24284,35714",
+    "24284,35715",
+    "24284,35716",
+    "24284,35717",
+    "24284,35718",
+    "24284,35719",
+    "24284,35720",
+    "24284,35721",
+    "24284,35722",
+    "24284,35723",
+    "24284,35724",
+    "24284,35725",
+    "24285,35704",
+    "24285,35705",
+    "24285,35706",
+    "24285,35707",
+    "24285,35708",
+    "24285,35709",
+    "24285,35710",
+    "24285,35711",
+    "24285,35712",
+    "24285,35713",
+    "24285,35714",
+    "24285,35715",
+    "24285,35716",
+    "24285,35717",
+    "24285,35718",
+    "24285,35719",
+    "24285,35720",
+    "24285,35721",
+    "24285,35722",
+    "24285,35723",
+    "24285,35724",
+    "24285,35725",
+    "24286,35704",
+    "24286,35705",
+    "24286,35706",
+    "24286,35707",
+    "24286,35708",
+    "24286,35709",
+    "24286,35710",
+    "24286,35711",
+    "24286,35712",
+    "24286,35713",
+    "24286,35714",
+    "24286,35715",
+    "24286,35716",
+    "24286,35717",
+    "24286,35718",
+    "24286,35719",
+    "24286,35720",
+    "24286,35721",
+    "24286,35722",
+    "24286,35723",
+    "24286,35724",
+    "24286,35725",
+    "24287,35704",
+    "24287,35705",
+    "24287,35706",
+    "24287,35707",
+    "24287,35708",
+    "24287,35709",
+    "24287,35710",
+    "24287,35711",
+    "24287,35712",
+    "24287,35713",
+    "24287,35714",
+    "24287,35715",
+    "24287,35716",
+    "24287,35717",
+    "24287,35718",
+    "24287,35719",
+    "24287,35720",
+    "24287,35721",
+    "24287,35722",
+    "24287,35723",
+    "24287,35724",
+    "24287,35725",
+    "24288,35704",
+    "24288,35705",
+    "24288,35706",
+    "24288,35707",
+    "24288,35708",
+    "24288,35709",
+    "24288,35710",
+    "24288,35711",
+    "24288,35712",
+    "24288,35713",
+    "24288,35714",
+    "24288,35715",
+    "24288,35716",
+    "24288,35717",
+    "24288,35718",
+    "24288,35719",
+    "24288,35720",
+    "24288,35721",
+    "24288,35722",
+    "24288,35723",
+    "24288,35724",
+    "24288,35725",
+    "24289,35696",
+    "24289,35697",
+    "24289,35698",
+    "24289,35699",
+    "24289,35700",
+    "24289,35701",
+    "24289,35702",
+    "24289,35703",
+    "24289,35704",
+    "24289,35705",
+    "24289,35706",
+    "24289,35707",
+    "24289,35708",
+    "24289,35709",
+    "24289,35710",
+    "24289,35711",
+    "24289,35712",
+    "24289,35713",
+    "24289,35714",
+    "24289,35715",
+    "24289,35716",
+    "24289,35717",
+    "24289,35718",
+    "24289,35719",
+    "24289,35720",
+    "24289,35721",
+    "24289,35722",
+    "24289,35723",
+    "24289,35724",
+    "24289,35725",
+    "24290,35696",
+    "24290,35697",
+    "24290,35698",
+    "24290,35699",
+    "24290,35700",
+    "24290,35701",
+    "24290,35702",
+    "24290,35703",
+    "24290,35704",
+    "24290,35705",
+    "24290,35706",
+    "24290,35707",
+    "24290,35708",
+    "24290,35709",
+    "24290,35710",
+    "24290,35711",
+    "24290,35712",
+    "24290,35713",
+    "24290,35714",
+    "24290,35715",
+    "24290,35716",
+    "24290,35717",
+    "24290,35718",
+    "24290,35719",
+    "24290,35720",
+    "24290,35721",
+    "24290,35722",
+    "24290,35723",
+    "24290,35724",
+    "24290,35725",
+    "24291,35704",
+    "24291,35705",
+    "24291,35706",
+    "24291,35707",
+    "24291,35708",
+    "24291,35709",
+    "24291,35710",
+    "24291,35711",
+    "24291,35712",
+    "24291,35713",
+    "24291,35714",
+    "24291,35715",
+    "24291,35716",
+    "24291,35717",
+    "24291,35718",
+    "24291,35719",
+    "24291,35720",
+    "24291,35721",
+    "24291,35722",
+    "24291,35723",
+    "24291,35724",
+    "24291,35725",
+    "24292,35704",
+    "24292,35705",
+    "24292,35706",
+    "24292,35707",
+    "24292,35708",
+    "24292,35709",
+    "24292,35710",
+    "24292,35711",
+    "24292,35712",
+    "24292,35713",
+    "24292,35714",
+    "24292,35715",
+    "24292,35716",
+    "24292,35717",
+    "24292,35718",
+    "24292,35719",
+    "24292,35720",
+    "24292,35721",
+    "24292,35722",
+    "24292,35723",
+    "24292,35724",
+    "24292,35725",
+    "24293,35704",
+    "24293,35705",
+    "24293,35706",
+    "24293,35707",
+    "24293,35708",
+    "24293,35709",
+    "24293,35710",
+    "24293,35711",
+    "24293,35712",
+    "24293,35713",
+    "24293,35714",
+    "24293,35715",
+    "24293,35716",
+    "24293,35717",
+    "24293,35718",
+    "24293,35719",
+    "24293,35720",
+    "24293,35721",
+    "24293,35722",
+    "24293,35723",
+    "24293,35724",
+    "24293,35725",
+    "24294,35704",
+    "24294,35705",
+    "24294,35706",
+    "24294,35707",
+    "24294,35708",
+    "24294,35709",
+    "24294,35710",
+    "24294,35711",
+    "24294,35712",
+    "24294,35713",
+    "24294,35714",
+    "24294,35715",
+    "24294,35716",
+    "24294,35717",
+    "24294,35718",
+    "24294,35719",
+    "24294,35720",
+    "24294,35721",
+    "24294,35722",
+    "24294,35723",
+    "24294,35724",
+    "24294,35725",
+    "24294,35738",
+    "24295,35704",
+    "24295,35705",
+    "24295,35706",
+    "24295,35707",
+    "24295,35708",
+    "24295,35709",
+    "24295,35710",
+    "24295,35711",
+    "24295,35712",
+    "24295,35713",
+    "24295,35714",
+    "24295,35715",
+    "24295,35716",
+    "24295,35717",
+    "24295,35718",
+    "24295,35719",
+    "24295,35720",
+    "24295,35721",
+    "24295,35722",
+    "24295,35723",
+    "24295,35724",
+    "24295,35725",
+    "24296,35704",
+    "24296,35705",
+    "24296,35706",
+    "24296,35707",
+    "24296,35708",
+    "24296,35709",
+    "24296,35710",
+    "24296,35711",
+    "24296,35712",
+    "24296,35713",
+    "24296,35714",
+    "24296,35715",
+    "24296,35716",
+    "24296,35717",
+    "24296,35718",
+    "24296,35719",
+    "24296,35720",
+    "24296,35721",
+    "24296,35722",
+    "24296,35723",
+    "24296,35724",
+    "24296,35725",
+    "24297,35704",
+    "24297,35705",
+    "24297,35706",
+    "24297,35707",
+    "24297,35708",
+    "24297,35709",
+    "24297,35710",
+    "24297,35711",
+    "24297,35712",
+    "24297,35713",
+    "24297,35714",
+    "24297,35715",
+    "24297,35716",
+    "24297,35717",
+    "24297,35718",
+    "24297,35719",
+    "24297,35720",
+    "24297,35721",
+    "24297,35722",
+    "24297,35723",
+    "24297,35724",
+    "24297,35725",
+    "24298,35704",
+    "24298,35705",
+    "24298,35706",
+    "24298,35707",
+    "24298,35708",
+    "24298,35709",
+    "24298,35710",
+    "24298,35711",
+    "24298,35712",
+    "24298,35713",
+    "24298,35714",
+    "24298,35715",
+    "24298,35716",
+    "24298,35717",
+    "24298,35718",
+    "24298,35719",
+    "24298,35720",
+    "24298,35721",
+    "24298,35722",
+    "24298,35723",
+    "24298,35724",
+    "24298,35725",
+    "24299,35704",
+    "24299,35705",
+    "24299,35706",
+    "24299,35707",
+    "24299,35708",
+    "24299,35709",
+    "24299,35710",
+    "24299,35711",
+    "24299,35712",
+    "24299,35713",
+    "24299,35714",
+    "24299,35715",
+    "24299,35716",
+    "24299,35717",
+    "24299,35718",
+    "24299,35719",
+    "24299,35720",
+    "24299,35721",
+    "24299,35722",
+    "24299,35723",
+    "24299,35724",
+    "24299,35725",
+    "24300,35704",
+    "24300,35705",
+    "24300,35706",
+    "24300,35707",
+    "24300,35708",
+    "24300,35709",
+    "24300,35710",
+    "24300,35711",
+    "24300,35712",
+    "24300,35713",
+    "24300,35714",
+    "24300,35715",
+    "24300,35716",
+    "24300,35717",
+    "24300,35718",
+    "24300,35719",
+    "24300,35720",
+    "24300,35721",
+    "24300,35722",
+    "24300,35723",
+    "24300,35724",
+    "24300,35725",
+    "24301,35704",
+    "24301,35705",
+    "24301,35706",
+    "24301,35707",
+    "24301,35708",
+    "24301,35709",
+    "24301,35710",
+    "24301,35711",
+    "24301,35712",
+    "24301,35713",
+    "24301,35714",
+    "24301,35715",
+    "24301,35716",
+    "24301,35717",
+    "24301,35718",
+    "24301,35719",
+    "24301,35720",
+    "24301,35721",
+    "24301,35722",
+    "24301,35723",
+    "24301,35724",
+    "24301,35725",
+    "24312,35722"
+  ],
+  "noLotSearch": true,
+  "noMountReplay": true,
+  "saveUnchanged": true,
+  "canonicalMutation": false,
+  "wallSeconds": 15.782167099999999
+}

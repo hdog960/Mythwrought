@@ -1,3 +1,4 @@
+import{verifyNativeReviewedShopPublicCourses}from'./reviewed-general-store-native-paired-course.mjs';
 import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
 import {generalStoreSources,prepareReviewedGeneralStore,reviewedShopCategory} from '../../src/civilization/original-general-store.mjs';
 import {villagePlacementStageScope,openVillagePlacementStage,consecutiveVillageRoadStages} from '../../src/civilization/placement-stage.mjs';
@@ -51,7 +52,7 @@ async function verifyStoreSites({source,sites,artifacts,readArtifact,historicalS
  const bp=await open(source.payloadSha256??source.sourceVersion),prepared=await prepareReviewedGeneralStore(bp,source.sourceVersion);assert(prepared);const role=prepared.role,result=[];
  for(const site of sites){
   const {scope:s,evidence:e}=site,a=artifacts.find(x=>x.site===s.site);assert(a);assert.deepEqual([s.classification,s.biome,s.turns,s.placementAuthority,s.servicePath],[source.settlement??'village',source.biome,0,'ordinary','ordinary']);
-  const native=await open(e.bearing.artifactSha256),n=native.results.find(x=>x.canonicalId===source.canonicalId);assert.equal(e.road.artifactSha256,e.bearing.artifactSha256);assert(native.saveUnchanged&&n.state==='native-placement'&&n.accepted.interiors.publicCourse.forward.ok&&n.accepted.interiors.publicCourse.reverse.ok);assert.deepEqual([native.site.id,native.seed,native.generator,n.sourceVersion,n.accepted.origin,n.accepted.turns,n.accepted.stageSha256,n.accepted.pavedStageSha256],[s.site,s.seed,s.generator,source.sourceVersion,s.origin,s.turns,s.placementSha256,s.pavingSha256]);
+  const native=await open(e.bearing.artifactSha256),n=native.results.find(x=>x.canonicalId===source.canonicalId);assert.equal(e.road.artifactSha256,e.bearing.artifactSha256);assert(native.saveUnchanged&&n.state==='native-placement');verifyNativeReviewedShopPublicCourses(n.accepted.interiors,source,n.accepted.origin);assert.deepEqual([native.site.id,native.seed,native.generator,n.sourceVersion,n.accepted.origin,n.accepted.turns,n.accepted.stageSha256,n.accepted.pavedStageSha256],[s.site,s.seed,s.generator,source.sourceVersion,s.origin,s.turns,s.placementSha256,s.pavingSha256]);
   const pair=await open(a.pairSha256),scope=villagePlacementStageScope(pair.placement);assert(consecutiveVillageRoadStages(pair.placement,pair.paving,scope));const P=openVillagePlacementStage(pair.placement,scope).stage,R=openVillagePlacementStage(pair.paving,scope).stage,plot=P.plots[0];assert.deepEqual([P.plots,R.plots,scope.site,scope.seed,scope.generator,plot.canonicalId,plot.sourceVersion,plot.origin,plot.turns],[ [plot],[plot],s.site,s.seed,s.generator,source.canonicalId,source.sourceVersion,s.origin,s.turns]);assert.deepEqual([sha(pair.placement),sha(pair.paving)],[s.placementSha256,s.pavingSha256]);
   const reportPin=e.gameplay.artifactSha256,r=await open(reportPin);assert.deepEqual([e.settingsSave.artifactSha256,e.offlineRecovery.artifactSha256],[reportPin,reportPin]);assert.deepEqual([r.scope,r.plot,r.pairSha256,r.reportPin,r.manifestSha256,r.candidateOnly,r.installed,r.verified,r.admitted,r.errors],[scope,plot,a.pairSha256,e.bearing.artifactSha256,s.runtimeDependenciesSha256,true,true,true,false,[]]);await read(s.runtimeDependenciesSha256);
   const offset=([x,y,z])=>[x+plot.origin[0],y+plot.origin[1],z+plot.origin[2]],route=role.route.map(p=>offset(p).map((n,i)=>n+(i===1?0:.5))),counter=offset(role.publicCell),station=route.at(-1),workerId=scope.site+':'+role.key+':'+role.occupation;
@@ -129,4 +130,5 @@ async function verifyStoreSites({source,sites,artifacts,readArtifact,historicalS
  }
  assert.equal(new Set(result).size,result.length);return result;
 }
+
 
