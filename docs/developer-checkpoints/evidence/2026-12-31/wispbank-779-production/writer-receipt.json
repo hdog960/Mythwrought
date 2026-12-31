@@ -1,0 +1,1985 @@
+{
+  "authority": false,
+  "head": "5f675daf7b97c28d498de88c07d71a4aac024005",
+  "revision": 1805,
+  "pins": [
+    "8bfbaba36d3a99ab42344301d3c3cf2560b6d58c0c04259e58126432839e8f4b",
+    "6796b091062c57cd9d322e66e0b32ff128a397a8e84c4b9ffb48d6edcbfc903e",
+    "be658d2795f6319f076590502fbf668398793b59fac8c99f18cf590bfeafeea1",
+    "f018129a6facc5cd8afa2f5d51bb70a72700e0ea93f4829a4f8978826024e486",
+    "937e976d19aeca3babbf46d2728084b5913aab37694b3d8f4235995b0b2cfcae",
+    "fe30a6beaa8040501bad06f0b2ff03f65ca55bddd7164f873e4e4024d1dfac7e"
+  ],
+  "officialBefore": 778,
+  "officialCandidate": 779,
+  "source": "r2:bank:enchanted-forest:medium:01",
+  "version": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+  "contractSha256": "12054777af12d6658ec0a0c7e3703661153df2e053b07aa183c764fa084cf959",
+  "output": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/wispbank-779-writer-output",
+  "archive": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/wispbank-779-official-evidence",
+  "reviewPin": "1344f2b0b32ae8d68ea0d3979690ec574992b8d2f60c4edfda38d3fbcb8aaff7",
+  "ownerPin": "fa4e253c8abf90f16c0b8ccd2eb63610eda6751042f51b19bd8bb917fce04c1c",
+  "review": {
+    "schema": "mythwrought.two-site-wispbank-ledger-root-candidate.v1",
+    "authority": false,
+    "source": "r2:bank:enchanted-forest:medium:01",
+    "version": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+    "contractSha256": "12054777af12d6658ec0a0c7e3703661153df2e053b07aa183c764fa084cf959",
+    "ownerPin": "fa4e253c8abf90f16c0b8ccd2eb63610eda6751042f51b19bd8bb917fce04c1c",
+    "firstActualReceiptSha256": "3b982f3a3ca57a18178d2c549e3899d6f1968f1d74cbb5322e323c6786b5dfea",
+    "secondActualReceiptSha256": "c40bd1a1bb82ec5cd876a130b1c7f3c442c2ac38ace1d684ad485122f459f149",
+    "firstActualReportSha256": "81d36f35ded6b749958ce8abba960bec6ee37299e4c79299cf90762eba00d60c",
+    "secondActualReportSha256": "28b6b11a64417147f5acdfafa3a33aca24e1e1012c3a924bc457f2c1390031dc",
+    "firstExactReservationUtc": "2026-12-31T11:18:22.394Z",
+    "secondActualCompleteUtc": "2026-12-31T11:42:31.907Z",
+    "successfulActualInstalledSeconds": 182.576,
+    "secondActualInstalledSeconds": 95.365,
+    "siteArtifacts": [
+      {
+        "site": "civ:surface-v1:218693:-23:-172",
+        "roleFiles": {
+          "actual-job-report.json": "81d36f35ded6b749958ce8abba960bec6ee37299e4c79299cf90762eba00d60c",
+          "native-report.json": "2fea7a2e5cb3c6b961864cc9e7ba44694a93947fd44fc6d73b16290762a2a4ac",
+          "native-pair.json": "fe1ce9ef44123dfe658bad7e05f47ec9388f73ce3d89727385f8d1d0923d95ba",
+          "original.json": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+          "private-manifest.json": "aebf6c99f0d69a86911ec04e4f68fc9bc86cf3a4bb3a24741a2a7868b5776da2",
+          "workday.json": "3146a46c49c9c90a98064691b5dbf1ffc9bc9a7d4aa0975c336a050c389814d5",
+          "ledger.json": "ebf53a63352402421e76c93fd3e7c2b989a3b1b56f8c5e91ccfd613a54bb24ae",
+          "cold-audit.json": "5b244b90c2e984c05d789dd0958493eba180306963eb495f00a1d399f8d66236",
+          "actual-installed-runner.mjs": "8ca6e96c2706a92a378c72064f8085029eb0388bd6869270f4923fb44f313ac4",
+          "typed-original-optics.json": "7d61f48a92768d9bc2beeaba96ab61887f02e44cb512f84f9fdbf31787831f5e",
+          "typed-original-bank.json": "837e9382f9aab9fecd9848281aa6f823d0126e9760b3d1d8130ee66fb5f6c7e2",
+          "typed-source-binding.json": "801d834b531f45d683650c8fac7b8d1aa7c781733a5d20563e169b6272356747",
+          "front.png": "4df3579afdbb3dda670f560d21bba11b1aba57932c3d545f40f3f4ae8aed7e37",
+          "interior.png": "d3cb10a536896ce2eb2bf2d9879a86c847886b0cf34b4cfcd3ad94fe41ae504e",
+          "journal.png": "a4d2623b71873dbca46173989a92b2f6f58094221a037db08b370755af3537d6",
+          "settings-save.png": "089cb05c1af274a376dcb08d3b46d286cbb6b4911ffbb78b83300fecb3f4e346",
+          "cold-front.png": "302fc4790162bbc29dc9c6a320a239ec297a1ced2d79436cd4a07fc0c5b21d68",
+          "cold-clerk.png": "bfaee86d2668d30bd12da14d1ca564a3afd075cfe9827167c3f7b4d349495ebf"
+        },
+        "normalVisualV1": {
+          "exterior-plan.json": "752cc62104ff3ce768160b76a7ad81329ee32d5b6fefd88ab3bb8a63c5b13e4d",
+          "warm-layout.json": "552e01bd5e5ad94d331104feae88be73c996c76c5a7deeeb2e3b718efd3419d6",
+          "cold-layout.json": "20fc60b4f0022dd2cd40c4dcf56a14631fd19a1b13da812be636162e442fe0a8",
+          "warm-source-visual-report.json": "02965976e58d5140e26e5f1feba826bd20f68ad76d0e050dfea7d8db8dbc12a5",
+          "cold-source-visual-report.json": "81da66446eb192507e075c30cc287cc7e156d9787d9ee3d3ebf9dd6620844227",
+          "warm-source-exterior-0.png": "f4d6ed5ecd275d1fcd18ce727dddaeef6e96d475cecd6315e64d73fac54167bd",
+          "warm-source-exterior-1.png": "9c7f4d18f6ec1369d519f2dcbabedc0804aa43d65a7ae7858af13a5bf32b6bc4",
+          "cold-source-exterior-0.png": "a29b7be939a7725412900d44cfe50ec4cdbad90ee51cfc9f55ff5a2adda367fd",
+          "cold-source-exterior-1.png": "f5c33a86b7d9ff96d7a38ae3b6606e70e831101b8b2d98dc605ef55223b156ab",
+          "warm-actor-actual.json": "a177998052dfe76ff754efa67ffb8aedf79caac30124e4103ba3e294009d2641",
+          "warm-actor.png": "3b4eb9173a14b6aca1f0954cffa333c3c2ecc838488309978b52ce49f17122c2",
+          "cold-actor-actual.json": "c06a6dff39d12796cf32bd1fa7be87818b5d73079491a4e46e95b47bc7cc19c1",
+          "cold-actor.png": "95adac8c8016e8858e4cbe5b3aec567fa8fa511607dc63f5d6c133f4be5eff9d"
+        },
+        "directReview": "6a2301a1ff66d96b8390858da9f899b42d549772d23a110df081789e63927c29"
+      },
+      {
+        "site": "civ:surface-v1:237131:-229:-37",
+        "roleFiles": {
+          "actual-job-report.json": "28b6b11a64417147f5acdfafa3a33aca24e1e1012c3a924bc457f2c1390031dc",
+          "native-report.json": "ba733fdb7450d29d72d82f0cd262cb3ae550c8a6c4952226f9561366b3c1c6a8",
+          "native-pair.json": "0825406de2032d6e3abba251537f3182639d5c8710360b13bee0659acd04b9c0",
+          "original.json": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+          "private-manifest.json": "aebf6c99f0d69a86911ec04e4f68fc9bc86cf3a4bb3a24741a2a7868b5776da2",
+          "workday.json": "62aafe14948d8657d3bc0b6ec723fcd99efaf5a76356f9561ee5220fc98f7b15",
+          "ledger.json": "23c4baa0ca953f3df29760a2c041d203d0b297398fff045c5a29a6b6e35f50e8",
+          "cold-audit.json": "017b0fa187d3fc073d446e66589a6345ed9ad9e86846a898188c70b5bb7e875b",
+          "actual-installed-runner.mjs": "472f15bea686a40d839370b0373c614c4fb5d0e2dcdb3be7f84ec6e8a96d8776",
+          "typed-original-optics.json": "a5e5599ae619fce3b58f9bf21854e6404c65ac728ec479cb9f99f5d7f0dfb44a",
+          "typed-original-bank.json": "752827a931e46e5a22c0c9ddd1691099a100cdfdb7baf42301304e77ac6dd2d6",
+          "typed-source-binding.json": "801d834b531f45d683650c8fac7b8d1aa7c781733a5d20563e169b6272356747",
+          "front.png": "85bd6c2ad4eee5a2301be9bc8a9883b71ed4e57cd94d40f5c7c54dddfd4d01bc",
+          "interior.png": "6ec5ae7750750f60e2a15b34d6106508d14a5b9fca26fb6bd04db5ffe8258542",
+          "journal.png": "c39ee5a2935a8a00751b1ac5997e51e5a6f4501dbafe82e3b0135345dfaca699",
+          "settings-save.png": "105f40734863ec433a74de61ddb59891d2e88a0d2575cb8f914ddf62b97474a1",
+          "cold-front.png": "ca41122a7c6260b2170a1e52a875f88a12a6b8fe80a171dc11a10a200e1b1cb4",
+          "cold-clerk.png": "754fe87fee857f06bfce46405e5863a538d2095c55122981a8063a594a6c70d4"
+        },
+        "normalVisualV1": {
+          "exterior-plan.json": "9a182237f5e0562af325bb54fd090965328b7faff2090b50cce21b11e98d9011",
+          "warm-layout.json": "b1a11e5a7e7bbf6e5e9cf56589e7b257e1a3347e46f6cfeac60ff9627983c3a9",
+          "cold-layout.json": "b23fa28e8ae2590076f98fbb90ed12a05ae0fcaa8484eda660403a1189edb5a9",
+          "warm-source-visual-report.json": "91fd99ca5bc48f8baede9ece77b3df4745e84c9e4bca696cacef512e6f9b95cc",
+          "cold-source-visual-report.json": "46aaff4f2b5879b9ef173a905c6ac7b9719509571ddb68380d6dbb2a915ddfea",
+          "warm-source-exterior-0.png": "9582e11e3bce14297c5c4c40752d005be33a122c9eaa32e8ced1d7223113896a",
+          "warm-source-exterior-1.png": "5a688a8a788004cf23dcc48acf7350dabb986f1ffb98aaa5b4346bb6d91154d8",
+          "cold-source-exterior-0.png": "7fed69d33c2c21dea59655c569d7571880c8176077c1b2d892e7b2b33e9d299c",
+          "cold-source-exterior-1.png": "bd8a1f488263aad89a07a0ff491704ad496852ce83e86f5b3fdf70e78d5f1303",
+          "warm-actor-actual.json": "5c7b43830940c367efab1abb6f194f85c1daecb97e640662d5445c9b64c85ace",
+          "warm-actor.png": "ab71b192033d1fffef135a6d7ca96cf78d1b2e7f83f00a8cd526c195f5aa9290",
+          "cold-actor-actual.json": "f9e83d3be5f26ae3a9944f802597cc5fdcdb12bc2f2bc75505bd8fd8de2e8bfa",
+          "cold-actor.png": "f0d90d59137486548ec288067e7405ee42a0e179f94af7e7c053d959632c02a0"
+        },
+        "directReview": "9ee428b95711c0519669dc837471ab984efa9ebf5787941ecac287a3476663d4"
+      }
+    ],
+    "nativeReplays": 0,
+    "promptExactUnknown": true,
+    "historicalTimeLowerBound": true,
+    "fixExcludedSeconds": 0,
+    "usageExcludedSeconds": 0,
+    "noIndependentModelCredit": true,
+    "rootDirectReview": true
+  },
+  "entry": {
+    "canonicalId": "r2:bank:enchanted-forest:medium:01",
+    "sourceVersion": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+    "source": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-banks-ten/260/repaired-source.json",
+      "blob": "2a6ee924906cacceef2722548e4f6b4b4f6a3355"
+    },
+    "placement": {
+      "canonicalId": "r2:bank:enchanted-forest:medium:01",
+      "sourceVersion": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+      "dimensions": [
+        20,
+        13,
+        19
+      ],
+      "foundations": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          17,
+          0
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          17,
+          2
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          19,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          19,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          17,
+          4
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          19,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          16,
+          5
+        ],
+        [
+          17,
+          5
+        ],
+        [
+          18,
+          5
+        ],
+        [
+          19,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          17,
+          6
+        ],
+        [
+          18,
+          6
+        ],
+        [
+          19,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          16,
+          7
+        ],
+        [
+          17,
+          7
+        ],
+        [
+          18,
+          7
+        ],
+        [
+          19,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          15,
+          8
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          17,
+          8
+        ],
+        [
+          18,
+          8
+        ],
+        [
+          19,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          16,
+          9
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          18,
+          9
+        ],
+        [
+          19,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          16,
+          10
+        ],
+        [
+          17,
+          10
+        ],
+        [
+          18,
+          10
+        ],
+        [
+          19,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          19,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          18,
+          12
+        ],
+        [
+          19,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          13
+        ],
+        [
+          18,
+          13
+        ],
+        [
+          19,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          17,
+          14
+        ],
+        [
+          18,
+          14
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          3,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          19,
+          16
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          3,
+          17
+        ],
+        [
+          4,
+          17
+        ],
+        [
+          5,
+          17
+        ],
+        [
+          6,
+          17
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          17
+        ],
+        [
+          19,
+          17
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          1,
+          18
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          3,
+          18
+        ],
+        [
+          4,
+          18
+        ],
+        [
+          5,
+          18
+        ],
+        [
+          6,
+          18
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          9,
+          18
+        ],
+        [
+          10,
+          18
+        ],
+        [
+          11,
+          18
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          13,
+          18
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          16,
+          18
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          18
+        ]
+      ],
+      "entrances": [
+        {
+          "at": [
+            9,
+            2,
+            0
+          ],
+          "facing": "north",
+          "road": true
+        }
+      ],
+      "orientations": [
+        0
+      ],
+      "surfaceKinds": [
+        "enchanted"
+      ],
+      "setbacks": 1,
+      "maxFoundationDepth": 4,
+      "maxFoundationCells": 3000,
+      "maxSurfaceRise": 4
+    },
+    "role": "clerk",
+    "classes": [
+      "village"
+    ],
+    "turns": 0,
+    "biome": "enchanted-forest",
+    "prefabDependenciesSha256": "1344f2b0b32ae8d68ea0d3979690ec574992b8d2f60c4edfda38d3fbcb8aaff7",
+    "placementContractSha256": "12054777af12d6658ec0a0c7e3703661153df2e053b07aa183c764fa084cf959"
+  },
+  "defs": [
+    {
+      "schema": "mythwrought.production-qualification-receipt.v1",
+      "kind": "prefab",
+      "subject": {
+        "canonicalId": "r2:bank:enchanted-forest:medium:01",
+        "sourceVersion": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+        "role": "clerk",
+        "placementContractSha256": "12054777af12d6658ec0a0c7e3703661153df2e053b07aa183c764fa084cf959",
+        "prefabDependenciesSha256": "1344f2b0b32ae8d68ea0d3979690ec574992b8d2f60c4edfda38d3fbcb8aaff7"
+      },
+      "evidence": {
+        "structure": {
+          "assertion": "structure",
+          "artifactSha256": "1344f2b0b32ae8d68ea0d3979690ec574992b8d2f60c4edfda38d3fbcb8aaff7"
+        },
+        "collision": {
+          "assertion": "collision",
+          "artifactSha256": "1344f2b0b32ae8d68ea0d3979690ec574992b8d2f60c4edfda38d3fbcb8aaff7"
+        },
+        "entrance": {
+          "assertion": "entrance",
+          "artifactSha256": "1344f2b0b32ae8d68ea0d3979690ec574992b8d2f60c4edfda38d3fbcb8aaff7"
+        },
+        "foundationContract": {
+          "assertion": "foundationContract",
+          "artifactSha256": "1344f2b0b32ae8d68ea0d3979690ec574992b8d2f60c4edfda38d3fbcb8aaff7"
+        },
+        "renderBudget": {
+          "assertion": "renderBudget",
+          "artifactSha256": "1344f2b0b32ae8d68ea0d3979690ec574992b8d2f60c4edfda38d3fbcb8aaff7"
+        },
+        "visual": {
+          "assertion": "visual",
+          "artifactSha256": "1344f2b0b32ae8d68ea0d3979690ec574992b8d2f60c4edfda38d3fbcb8aaff7"
+        },
+        "authoredRole": {
+          "assertion": "authoredRole",
+          "artifactSha256": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b"
+        }
+      }
+    },
+    {
+      "schema": "mythwrought.production-qualification-receipt.v1",
+      "kind": "site",
+      "subject": {
+        "canonicalId": "r2:bank:enchanted-forest:medium:01",
+        "sourceVersion": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+        "role": "clerk",
+        "placementContractSha256": "12054777af12d6658ec0a0c7e3703661153df2e053b07aa183c764fa084cf959",
+        "prefabDependenciesSha256": "1344f2b0b32ae8d68ea0d3979690ec574992b8d2f60c4edfda38d3fbcb8aaff7"
+      },
+      "scope": {
+        "site": "civ:surface-v1:218693:-23:-172",
+        "seed": 218693,
+        "generator": "mythwrought-world-ascension-v120",
+        "classification": "village",
+        "biome": "enchanted-forest",
+        "origin": [
+          -17166,
+          7,
+          -131863
+        ],
+        "turns": 0,
+        "placementAuthority": "ordinary",
+        "servicePath": "ordinary",
+        "baselineSha256": "493a28f5eee91e02ef7e91bbfe7f8adee70854deebbcd9969c1dea54694a9b70",
+        "runtimeDependenciesSha256": "aebf6c99f0d69a86911ec04e4f68fc9bc86cf3a4bb3a24741a2a7868b5776da2",
+        "placementSha256": "5ed9bba563a85a4f7a60efcf203ba046427a886aa57ff08ca96ef12da666aad5",
+        "pavingSha256": "3e342200ce6254eff466a87579aaf7de5af2e513ee76d5c1de714205cb0a9f85"
+      },
+      "evidence": {
+        "bearing": {
+          "assertion": "bearing",
+          "artifactSha256": "fe1ce9ef44123dfe658bad7e05f47ec9388f73ce3d89727385f8d1d0923d95ba"
+        },
+        "road": {
+          "assertion": "road",
+          "artifactSha256": "fe1ce9ef44123dfe658bad7e05f47ec9388f73ce3d89727385f8d1d0923d95ba"
+        },
+        "gameplay": {
+          "assertion": "gameplay",
+          "artifactSha256": "81d36f35ded6b749958ce8abba960bec6ee37299e4c79299cf90762eba00d60c"
+        },
+        "settingsSave": {
+          "assertion": "settingsSave",
+          "artifactSha256": "81d36f35ded6b749958ce8abba960bec6ee37299e4c79299cf90762eba00d60c"
+        },
+        "offlineRecovery": {
+          "assertion": "offlineRecovery",
+          "artifactSha256": "81d36f35ded6b749958ce8abba960bec6ee37299e4c79299cf90762eba00d60c"
+        }
+      }
+    },
+    {
+      "schema": "mythwrought.production-qualification-receipt.v1",
+      "kind": "site",
+      "subject": {
+        "canonicalId": "r2:bank:enchanted-forest:medium:01",
+        "sourceVersion": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+        "role": "clerk",
+        "placementContractSha256": "12054777af12d6658ec0a0c7e3703661153df2e053b07aa183c764fa084cf959",
+        "prefabDependenciesSha256": "1344f2b0b32ae8d68ea0d3979690ec574992b8d2f60c4edfda38d3fbcb8aaff7"
+      },
+      "scope": {
+        "site": "civ:surface-v1:237131:-229:-37",
+        "seed": 237131,
+        "generator": "mythwrought-world-ascension-v120",
+        "classification": "village",
+        "biome": "enchanted-forest",
+        "origin": [
+          -175380,
+          7,
+          -28032
+        ],
+        "turns": 0,
+        "placementAuthority": "ordinary",
+        "servicePath": "ordinary",
+        "baselineSha256": "5131679d8669d103f8ae0d2bfb0ca94ad917e34e80617e0b14a4f31fe01dcfcd",
+        "runtimeDependenciesSha256": "aebf6c99f0d69a86911ec04e4f68fc9bc86cf3a4bb3a24741a2a7868b5776da2",
+        "placementSha256": "669d1b37cd991b05ef4ebdb113bf520da9cfe499bbf6e24aad5651205a32ea44",
+        "pavingSha256": "dd11231b5781f574d9b9e89cbd03532ad50186084ae683c8b8bfe95384ad2705"
+      },
+      "evidence": {
+        "bearing": {
+          "assertion": "bearing",
+          "artifactSha256": "0825406de2032d6e3abba251537f3182639d5c8710360b13bee0659acd04b9c0"
+        },
+        "road": {
+          "assertion": "road",
+          "artifactSha256": "0825406de2032d6e3abba251537f3182639d5c8710360b13bee0659acd04b9c0"
+        },
+        "gameplay": {
+          "assertion": "gameplay",
+          "artifactSha256": "28b6b11a64417147f5acdfafa3a33aca24e1e1012c3a924bc457f2c1390031dc"
+        },
+        "settingsSave": {
+          "assertion": "settingsSave",
+          "artifactSha256": "28b6b11a64417147f5acdfafa3a33aca24e1e1012c3a924bc457f2c1390031dc"
+        },
+        "offlineRecovery": {
+          "assertion": "offlineRecovery",
+          "artifactSha256": "28b6b11a64417147f5acdfafa3a33aca24e1e1012c3a924bc457f2c1390031dc"
+        }
+      }
+    }
+  ],
+  "assessment": {
+    "state": "ready-for-owner-write",
+    "siteReceiptSha256": [
+      "dfe23c315603b6026275c3c2003936cf39dc2d2c8185464076ddb39d889843ac",
+      "bf924371e8cb5b590a1606154c6ad715873de13f6f83b62f17fdd6b70cfdad5e"
+    ],
+    "prefabReceiptSha256": "7083d16f47cf741fcb00f63c8ea69f209ecb2bed233e80b3c2d4eb5d22dabfee",
+    "writerEvidence": {
+      "native": "sha256:1344f2b0b32ae8d68ea0d3979690ec574992b8d2f60c4edfda38d3fbcb8aaff7#r2:bank:enchanted-forest:medium:01",
+      "originalVisual": "sha256:1344f2b0b32ae8d68ea0d3979690ec574992b8d2f60c4edfda38d3fbcb8aaff7#r2:bank:enchanted-forest:medium:01",
+      "functional": "sha256:81d36f35ded6b749958ce8abba960bec6ee37299e4c79299cf90762eba00d60c#r2:bank:enchanted-forest:medium:01",
+      "placementReceipt": "sha256:dfe23c315603b6026275c3c2003936cf39dc2d2c8185464076ddb39d889843ac#r2:bank:enchanted-forest:medium:01"
+    }
+  },
+  "result": {
+    "newlyAdmitted": 1,
+    "qualifiedVersions": 779,
+    "geometryReads": 1,
+    "decisionSha256": "f2b1e017471f2cf9339431431d1a8663a4d83a4a2b6b5671a87fdbcf1c1570fa",
+    "verification": {
+      "roleEvidence": [
+        {
+          "canonicalId": "r2:bank:enchanted-forest:medium:01",
+          "sourceVersion": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+          "role": "clerk",
+          "pins": [
+            "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+            "1344f2b0b32ae8d68ea0d3979690ec574992b8d2f60c4edfda38d3fbcb8aaff7",
+            "81d36f35ded6b749958ce8abba960bec6ee37299e4c79299cf90762eba00d60c",
+            "2fea7a2e5cb3c6b961864cc9e7ba44694a93947fd44fc6d73b16290762a2a4ac",
+            "fe1ce9ef44123dfe658bad7e05f47ec9388f73ce3d89727385f8d1d0923d95ba",
+            "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+            "aebf6c99f0d69a86911ec04e4f68fc9bc86cf3a4bb3a24741a2a7868b5776da2",
+            "3146a46c49c9c90a98064691b5dbf1ffc9bc9a7d4aa0975c336a050c389814d5",
+            "ebf53a63352402421e76c93fd3e7c2b989a3b1b56f8c5e91ccfd613a54bb24ae",
+            "5b244b90c2e984c05d789dd0958493eba180306963eb495f00a1d399f8d66236",
+            "7d61f48a92768d9bc2beeaba96ab61887f02e44cb512f84f9fdbf31787831f5e",
+            "837e9382f9aab9fecd9848281aa6f823d0126e9760b3d1d8130ee66fb5f6c7e2",
+            "801d834b531f45d683650c8fac7b8d1aa7c781733a5d20563e169b6272356747",
+            "8ca6e96c2706a92a378c72064f8085029eb0388bd6869270f4923fb44f313ac4",
+            "4df3579afdbb3dda670f560d21bba11b1aba57932c3d545f40f3f4ae8aed7e37",
+            "d3cb10a536896ce2eb2bf2d9879a86c847886b0cf34b4cfcd3ad94fe41ae504e",
+            "bfaee86d2668d30bd12da14d1ca564a3afd075cfe9827167c3f7b4d349495ebf",
+            "302fc4790162bbc29dc9c6a320a239ec297a1ced2d79436cd4a07fc0c5b21d68",
+            "a4d2623b71873dbca46173989a92b2f6f58094221a037db08b370755af3537d6",
+            "089cb05c1af274a376dcb08d3b46d286cbb6b4911ffbb78b83300fecb3f4e346",
+            "81d36f35ded6b749958ce8abba960bec6ee37299e4c79299cf90762eba00d60c",
+            "6a2301a1ff66d96b8390858da9f899b42d549772d23a110df081789e63927c29",
+            "fe1ce9ef44123dfe658bad7e05f47ec9388f73ce3d89727385f8d1d0923d95ba",
+            "752cc62104ff3ce768160b76a7ad81329ee32d5b6fefd88ab3bb8a63c5b13e4d",
+            "02965976e58d5140e26e5f1feba826bd20f68ad76d0e050dfea7d8db8dbc12a5",
+            "552e01bd5e5ad94d331104feae88be73c996c76c5a7deeeb2e3b718efd3419d6",
+            "f4d6ed5ecd275d1fcd18ce727dddaeef6e96d475cecd6315e64d73fac54167bd",
+            "9c7f4d18f6ec1369d519f2dcbabedc0804aa43d65a7ae7858af13a5bf32b6bc4",
+            "a177998052dfe76ff754efa67ffb8aedf79caac30124e4103ba3e294009d2641",
+            "3b4eb9173a14b6aca1f0954cffa333c3c2ecc838488309978b52ce49f17122c2",
+            "81da66446eb192507e075c30cc287cc7e156d9787d9ee3d3ebf9dd6620844227",
+            "20fc60b4f0022dd2cd40c4dcf56a14631fd19a1b13da812be636162e442fe0a8",
+            "a29b7be939a7725412900d44cfe50ec4cdbad90ee51cfc9f55ff5a2adda367fd",
+            "f5c33a86b7d9ff96d7a38ae3b6606e70e831101b8b2d98dc605ef55223b156ab",
+            "c06a6dff39d12796cf32bd1fa7be87818b5d73079491a4e46e95b47bc7cc19c1",
+            "95adac8c8016e8858e4cbe5b3aec567fa8fa511607dc63f5d6c133f4be5eff9d",
+            "28b6b11a64417147f5acdfafa3a33aca24e1e1012c3a924bc457f2c1390031dc",
+            "ba733fdb7450d29d72d82f0cd262cb3ae550c8a6c4952226f9561366b3c1c6a8",
+            "0825406de2032d6e3abba251537f3182639d5c8710360b13bee0659acd04b9c0",
+            "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+            "aebf6c99f0d69a86911ec04e4f68fc9bc86cf3a4bb3a24741a2a7868b5776da2",
+            "62aafe14948d8657d3bc0b6ec723fcd99efaf5a76356f9561ee5220fc98f7b15",
+            "23c4baa0ca953f3df29760a2c041d203d0b297398fff045c5a29a6b6e35f50e8",
+            "017b0fa187d3fc073d446e66589a6345ed9ad9e86846a898188c70b5bb7e875b",
+            "a5e5599ae619fce3b58f9bf21854e6404c65ac728ec479cb9f99f5d7f0dfb44a",
+            "752827a931e46e5a22c0c9ddd1691099a100cdfdb7baf42301304e77ac6dd2d6",
+            "801d834b531f45d683650c8fac7b8d1aa7c781733a5d20563e169b6272356747",
+            "472f15bea686a40d839370b0373c614c4fb5d0e2dcdb3be7f84ec6e8a96d8776",
+            "85bd6c2ad4eee5a2301be9bc8a9883b71ed4e57cd94d40f5c7c54dddfd4d01bc",
+            "6ec5ae7750750f60e2a15b34d6106508d14a5b9fca26fb6bd04db5ffe8258542",
+            "754fe87fee857f06bfce46405e5863a538d2095c55122981a8063a594a6c70d4",
+            "ca41122a7c6260b2170a1e52a875f88a12a6b8fe80a171dc11a10a200e1b1cb4",
+            "c39ee5a2935a8a00751b1ac5997e51e5a6f4501dbafe82e3b0135345dfaca699",
+            "105f40734863ec433a74de61ddb59891d2e88a0d2575cb8f914ddf62b97474a1",
+            "28b6b11a64417147f5acdfafa3a33aca24e1e1012c3a924bc457f2c1390031dc",
+            "9ee428b95711c0519669dc837471ab984efa9ebf5787941ecac287a3476663d4",
+            "0825406de2032d6e3abba251537f3182639d5c8710360b13bee0659acd04b9c0",
+            "9a182237f5e0562af325bb54fd090965328b7faff2090b50cce21b11e98d9011",
+            "91fd99ca5bc48f8baede9ece77b3df4745e84c9e4bca696cacef512e6f9b95cc",
+            "b1a11e5a7e7bbf6e5e9cf56589e7b257e1a3347e46f6cfeac60ff9627983c3a9",
+            "9582e11e3bce14297c5c4c40752d005be33a122c9eaa32e8ced1d7223113896a",
+            "5a688a8a788004cf23dcc48acf7350dabb986f1ffb98aaa5b4346bb6d91154d8",
+            "5c7b43830940c367efab1abb6f194f85c1daecb97e640662d5445c9b64c85ace",
+            "ab71b192033d1fffef135a6d7ca96cf78d1b2e7f83f00a8cd526c195f5aa9290",
+            "46aaff4f2b5879b9ef173a905c6ac7b9719509571ddb68380d6dbb2a915ddfea",
+            "b23fa28e8ae2590076f98fbb90ed12a05ae0fcaa8484eda660403a1189edb5a9",
+            "7fed69d33c2c21dea59655c569d7571880c8176077c1b2d892e7b2b33e9d299c",
+            "bd8a1f488263aad89a07a0ff491704ad496852ce83e86f5b3fdf70e78d5f1303",
+            "f9e83d3be5f26ae3a9944f802597cc5fdcdb12bc2f2bc75505bd8fd8de2e8bfa",
+            "f0d90d59137486548ec288067e7405ee42a0e179f94af7e7c053d959632c02a0"
+          ]
+        }
+      ],
+      "counts": {
+        "writerSourceBinds": 0,
+        "verifiedRoleEntries": 1
+      },
+      "timings": {
+        "ownerEntryChecksMs": 16021,
+        "liveCatalogReadbackAndExportMs": 838,
+        "totalMs": 16884
+      }
+    }
+  },
+  "artifactCount": 82,
+  "prior778Identical": true,
+  "sites": [
+    {
+      "site": "civ:surface-v1:218693:-23:-172",
+      "seed": 218693,
+      "origin": [
+        -17166,
+        7,
+        -131863
+      ],
+      "reportSha256": "81d36f35ded6b749958ce8abba960bec6ee37299e4c79299cf90762eba00d60c",
+      "pairSha256": "fe1ce9ef44123dfe658bad7e05f47ec9388f73ce3d89727385f8d1d0923d95ba",
+      "manifestSha256": "aebf6c99f0d69a86911ec04e4f68fc9bc86cf3a4bb3a24741a2a7868b5776da2",
+      "placementSha256": "5ed9bba563a85a4f7a60efcf203ba046427a886aa57ff08ca96ef12da666aad5",
+      "pavingSha256": "3e342200ce6254eff466a87579aaf7de5af2e513ee76d5c1de714205cb0a9f85",
+      "nativeSha256": "2fea7a2e5cb3c6b961864cc9e7ba44694a93947fd44fc6d73b16290762a2a4ac"
+    },
+    {
+      "site": "civ:surface-v1:237131:-229:-37",
+      "seed": 237131,
+      "origin": [
+        -175380,
+        7,
+        -28032
+      ],
+      "reportSha256": "28b6b11a64417147f5acdfafa3a33aca24e1e1012c3a924bc457f2c1390031dc",
+      "pairSha256": "0825406de2032d6e3abba251537f3182639d5c8710360b13bee0659acd04b9c0",
+      "manifestSha256": "aebf6c99f0d69a86911ec04e4f68fc9bc86cf3a4bb3a24741a2a7868b5776da2",
+      "placementSha256": "669d1b37cd991b05ef4ebdb113bf520da9cfe499bbf6e24aad5651205a32ea44",
+      "pavingSha256": "dd11231b5781f574d9b9e89cbd03532ad50186084ae683c8b8bfe95384ad2705",
+      "nativeSha256": "ba733fdb7450d29d72d82f0cd262cb3ae550c8a6c4952226f9561366b3c1c6a8"
+    }
+  ],
+  "rootReviewedBoth": true
+}

@@ -1,0 +1,360 @@
+{
+  "schema": "mythwrought.actual-second-site-wispbank-ledger.v1",
+  "id": "r2:bank:enchanted-forest:medium:01",
+  "version": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "role": "clerk",
+  "workerId": "civ:surface-v1:237131:-229:-37:bank:clerk",
+  "service": "Check the bank ledger",
+  "scope": {
+    "site": "civ:surface-v1:237131:-229:-37",
+    "seed": 237131,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": {
+    "id": "civ:surface-v1:237131:-229:-37",
+    "biome": "enchanted-forest",
+    "classification": "village",
+    "name": "Rowanbrook"
+  },
+  "origin": [
+    -175380,
+    7,
+    -28032
+  ],
+  "turns": 0,
+  "routeStops": 14,
+  "fixtures": [
+    {
+      "at": [
+        -175368,
+        9,
+        -28028
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -175365,
+        9,
+        -28027
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "festival-fascia",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -175377,
+        9,
+        -28024
+      ],
+      "numericId": 221,
+      "orientation": 0,
+      "variant": "cartographers-oak-desk",
+      "pack5": "pack5:091"
+    },
+    {
+      "at": [
+        -175373,
+        9,
+        -28017
+      ],
+      "numericId": 223,
+      "orientation": 0,
+      "variant": "sunspire-reliquary-plinth",
+      "pack5": "pack5:093"
+    },
+    {
+      "at": [
+        -175371,
+        15,
+        -28029
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -175367,
+        9,
+        -28020
+      ],
+      "numericId": 224,
+      "orientation": 0,
+      "variant": "citadel-ironbound-leaves",
+      "pack5": "pack5:094"
+    },
+    {
+      "at": [
+        -175371,
+        9,
+        -28032
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        -175371,
+        10,
+        -28032
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "reportSha256": "28b6b11a64417147f5acdfafa3a33aca24e1e1012c3a924bc457f2c1390031dc",
+  "nativePairSha256": "0825406de2032d6e3abba251537f3182639d5c8710360b13bee0659acd04b9c0",
+  "nativeReportSha256": "ba733fdb7450d29d72d82f0cd262cb3ae550c8a6c4952226f9561366b3c1c6a8",
+  "manifestSha256": "aebf6c99f0d69a86911ec04e4f68fc9bc86cf3a4bb3a24741a2a7868b5776da2",
+  "runnerSha256": "472f15bea686a40d839370b0373c614c4fb5d0e2dcdb3be7f84ec6e8a96d8776",
+  "placementContractSha256": "12054777af12d6658ec0a0c7e3703661153df2e053b07aa183c764fa084cf959",
+  "placementSha256": "669d1b37cd991b05ef4ebdb113bf520da9cfe499bbf6e24aad5651205a32ea44",
+  "pavingSha256": "dd11231b5781f574d9b9e89cbd03532ad50186084ae683c8b8bfe95384ad2705",
+  "ledgerSha256": "23c4baa0ca953f3df29760a2c041d203d0b297398fff045c5a29a6b6e35f50e8",
+  "workdaySha256": "62aafe14948d8657d3bc0b6ec723fcd99efaf5a76356f9561ee5220fc98f7b15",
+  "coldAuditSha256": "017b0fa187d3fc073d446e66589a6345ed9ad9e86846a898188c70b5bb7e875b",
+  "screenshots": {
+    "front": "85bd6c2ad4eee5a2301be9bc8a9883b71ed4e57cd94d40f5c7c54dddfd4d01bc",
+    "interior": "6ec5ae7750750f60e2a15b34d6106508d14a5b9fca26fb6bd04db5ffe8258542",
+    "journal": "c39ee5a2935a8a00751b1ac5997e51e5a6f4501dbafe82e3b0135345dfaca699",
+    "settings-save": "105f40734863ec433a74de61ddb59891d2e88a0d2575cb8f914ddf62b97474a1",
+    "cold-front": "ca41122a7c6260b2170a1e52a875f88a12a6b8fe80a171dc11a10a200e1b1cb4",
+    "cold-clerk": "754fe87fee857f06bfce46405e5863a538d2095c55122981a8063a594a6c70d4"
+  },
+  "authority": false,
+  "actualInstalled": true,
+  "site": "civ:surface-v1:237131:-229:-37",
+  "seed": 237131,
+  "catalogSitesRequired": 2,
+  "rootDirectReview": true,
+  "roleFiles": {
+    "actual-job-report.json": "28b6b11a64417147f5acdfafa3a33aca24e1e1012c3a924bc457f2c1390031dc",
+    "native-report.json": "ba733fdb7450d29d72d82f0cd262cb3ae550c8a6c4952226f9561366b3c1c6a8",
+    "native-pair.json": "0825406de2032d6e3abba251537f3182639d5c8710360b13bee0659acd04b9c0",
+    "original.json": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+    "private-manifest.json": "aebf6c99f0d69a86911ec04e4f68fc9bc86cf3a4bb3a24741a2a7868b5776da2",
+    "workday.json": "62aafe14948d8657d3bc0b6ec723fcd99efaf5a76356f9561ee5220fc98f7b15",
+    "ledger.json": "23c4baa0ca953f3df29760a2c041d203d0b297398fff045c5a29a6b6e35f50e8",
+    "cold-audit.json": "017b0fa187d3fc073d446e66589a6345ed9ad9e86846a898188c70b5bb7e875b",
+    "actual-installed-runner.mjs": "472f15bea686a40d839370b0373c614c4fb5d0e2dcdb3be7f84ec6e8a96d8776",
+    "typed-original-optics.json": "a5e5599ae619fce3b58f9bf21854e6404c65ac728ec479cb9f99f5d7f0dfb44a",
+    "typed-original-bank.json": "752827a931e46e5a22c0c9ddd1691099a100cdfdb7baf42301304e77ac6dd2d6",
+    "typed-source-binding.json": "801d834b531f45d683650c8fac7b8d1aa7c781733a5d20563e169b6272356747",
+    "front.png": "85bd6c2ad4eee5a2301be9bc8a9883b71ed4e57cd94d40f5c7c54dddfd4d01bc",
+    "interior.png": "6ec5ae7750750f60e2a15b34d6106508d14a5b9fca26fb6bd04db5ffe8258542",
+    "journal.png": "c39ee5a2935a8a00751b1ac5997e51e5a6f4501dbafe82e3b0135345dfaca699",
+    "settings-save.png": "105f40734863ec433a74de61ddb59891d2e88a0d2575cb8f914ddf62b97474a1",
+    "cold-front.png": "ca41122a7c6260b2170a1e52a875f88a12a6b8fe80a171dc11a10a200e1b1cb4",
+    "cold-clerk.png": "754fe87fee857f06bfce46405e5863a538d2095c55122981a8063a594a6c70d4"
+  },
+  "normalVisualV1": {
+    "exterior-plan.json": "9a182237f5e0562af325bb54fd090965328b7faff2090b50cce21b11e98d9011",
+    "warm-layout.json": "b1a11e5a7e7bbf6e5e9cf56589e7b257e1a3347e46f6cfeac60ff9627983c3a9",
+    "cold-layout.json": "b23fa28e8ae2590076f98fbb90ed12a05ae0fcaa8484eda660403a1189edb5a9",
+    "warm-source-visual-report.json": "91fd99ca5bc48f8baede9ece77b3df4745e84c9e4bca696cacef512e6f9b95cc",
+    "cold-source-visual-report.json": "46aaff4f2b5879b9ef173a905c6ac7b9719509571ddb68380d6dbb2a915ddfea",
+    "warm-source-exterior-0.png": "9582e11e3bce14297c5c4c40752d005be33a122c9eaa32e8ced1d7223113896a",
+    "warm-source-exterior-1.png": "5a688a8a788004cf23dcc48acf7350dabb986f1ffb98aaa5b4346bb6d91154d8",
+    "cold-source-exterior-0.png": "7fed69d33c2c21dea59655c569d7571880c8176077c1b2d892e7b2b33e9d299c",
+    "cold-source-exterior-1.png": "bd8a1f488263aad89a07a0ff491704ad496852ce83e86f5b3fdf70e78d5f1303",
+    "warm-actor-actual.json": "5c7b43830940c367efab1abb6f194f85c1daecb97e640662d5445c9b64c85ace",
+    "warm-actor.png": "ab71b192033d1fffef135a6d7ca96cf78d1b2e7f83f00a8cd526c195f5aa9290",
+    "cold-actor-actual.json": "f9e83d3be5f26ae3a9944f802597cc5fdcdb12bc2f2bc75505bd8fd8de2e8bfa",
+    "cold-actor.png": "f0d90d59137486548ec288067e7405ee42a0e179f94af7e7c053d959632c02a0"
+  },
+  "directReview": "9ee428b95711c0519669dc837471ab984efa9ebf5787941ecac287a3476663d4",
+  "archivePrefix": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/",
+  "artifacts": {
+    "actual-job-report.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/actual-job-report.json",
+      "sha256": "28b6b11a64417147f5acdfafa3a33aca24e1e1012c3a924bc457f2c1390031dc"
+    },
+    "cold-actor-actual.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/cold-actor-actual.json",
+      "sha256": "f9e83d3be5f26ae3a9944f802597cc5fdcdb12bc2f2bc75505bd8fd8de2e8bfa"
+    },
+    "cold-actor.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/cold-actor.png",
+      "sha256": "f0d90d59137486548ec288067e7405ee42a0e179f94af7e7c053d959632c02a0"
+    },
+    "cold-audit.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/cold-audit.json",
+      "sha256": "017b0fa187d3fc073d446e66589a6345ed9ad9e86846a898188c70b5bb7e875b"
+    },
+    "cold-clerk.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/cold-clerk.png",
+      "sha256": "754fe87fee857f06bfce46405e5863a538d2095c55122981a8063a594a6c70d4"
+    },
+    "cold-front.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/cold-front.png",
+      "sha256": "ca41122a7c6260b2170a1e52a875f88a12a6b8fe80a171dc11a10a200e1b1cb4"
+    },
+    "cold-layout.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/cold-layout.json",
+      "sha256": "b23fa28e8ae2590076f98fbb90ed12a05ae0fcaa8484eda660403a1189edb5a9"
+    },
+    "cold-source-exterior-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/cold-source-exterior-0.png",
+      "sha256": "7fed69d33c2c21dea59655c569d7571880c8176077c1b2d892e7b2b33e9d299c"
+    },
+    "cold-source-exterior-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/cold-source-exterior-1.png",
+      "sha256": "bd8a1f488263aad89a07a0ff491704ad496852ce83e86f5b3fdf70e78d5f1303"
+    },
+    "cold-source-visual-report.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/cold-source-visual-report.json",
+      "sha256": "46aaff4f2b5879b9ef173a905c6ac7b9719509571ddb68380d6dbb2a915ddfea"
+    },
+    "exact-B-target-binding-q1803.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/exact-B-target-binding-q1803.json",
+      "sha256": "7d188758d48fe2789f990245c3d734bfa5cebe97da176e1b17a26e37f3063f5e"
+    },
+    "exact-B-target-binding-q1804.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/exact-B-target-binding-q1804.json",
+      "sha256": "7d188758d48fe2789f990245c3d734bfa5cebe97da176e1b17a26e37f3063f5e"
+    },
+    "exact-B-target-binding-q1805.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/exact-B-target-binding-q1805.json",
+      "sha256": "7d188758d48fe2789f990245c3d734bfa5cebe97da176e1b17a26e37f3063f5e"
+    },
+    "exterior-plan.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/exterior-plan.json",
+      "sha256": "9a182237f5e0562af325bb54fd090965328b7faff2090b50cce21b11e98d9011"
+    },
+    "front.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/front.png",
+      "sha256": "85bd6c2ad4eee5a2301be9bc8a9883b71ed4e57cd94d40f5c7c54dddfd4d01bc"
+    },
+    "interior.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/interior.png",
+      "sha256": "6ec5ae7750750f60e2a15b34d6106508d14a5b9fca26fb6bd04db5ffe8258542"
+    },
+    "journal.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/journal.png",
+      "sha256": "c39ee5a2935a8a00751b1ac5997e51e5a6f4501dbafe82e3b0135345dfaca699"
+    },
+    "ledger.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/ledger.json",
+      "sha256": "23c4baa0ca953f3df29760a2c041d203d0b297398fff045c5a29a6b6e35f50e8"
+    },
+    "native-pair.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/native-pair.json",
+      "sha256": "0825406de2032d6e3abba251537f3182639d5c8710360b13bee0659acd04b9c0"
+    },
+    "native-report.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/native-report.json",
+      "sha256": "ba733fdb7450d29d72d82f0cd262cb3ae550c8a6c4952226f9561366b3c1c6a8"
+    },
+    "original.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/original.json",
+      "sha256": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b"
+    },
+    "progress.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/progress.json",
+      "sha256": "28b6b11a64417147f5acdfafa3a33aca24e1e1012c3a924bc457f2c1390031dc"
+    },
+    "receiver.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/receiver.json",
+      "sha256": "0fc01ccd344912dd0abf406d73dbdec6ad7faa688d77fb2e23f8b7dab4609608"
+    },
+    "role-cold-checkpoint.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/role-cold-checkpoint.json",
+      "sha256": "48c03eb4638c0bc619bd479d10319a1a7f3ef2f9a787c816ac25dcb7e10369bf"
+    },
+    "role-save-checkpoint.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/role-save-checkpoint.json",
+      "sha256": "c72c4406eb7b1d94577c67aebcc3f2c684680d2d678a6ceadf5be9c54a11c10f"
+    },
+    "settings-save.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/settings-save.png",
+      "sha256": "105f40734863ec433a74de61ddb59891d2e88a0d2575cb8f914ddf62b97474a1"
+    },
+    "typed-original-optics.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/typed-original-optics.json",
+      "sha256": "a5e5599ae619fce3b58f9bf21854e6404c65ac728ec479cb9f99f5d7f0dfb44a"
+    },
+    "warm-actor-actual.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/warm-actor-actual.json",
+      "sha256": "5c7b43830940c367efab1abb6f194f85c1daecb97e640662d5445c9b64c85ace"
+    },
+    "warm-actor.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/warm-actor.png",
+      "sha256": "ab71b192033d1fffef135a6d7ca96cf78d1b2e7f83f00a8cd526c195f5aa9290"
+    },
+    "warm-layout.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/warm-layout.json",
+      "sha256": "b1a11e5a7e7bbf6e5e9cf56589e7b257e1a3347e46f6cfeac60ff9627983c3a9"
+    },
+    "warm-source-exterior-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/warm-source-exterior-0.png",
+      "sha256": "9582e11e3bce14297c5c4c40752d005be33a122c9eaa32e8ced1d7223113896a"
+    },
+    "warm-source-exterior-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/warm-source-exterior-1.png",
+      "sha256": "5a688a8a788004cf23dcc48acf7350dabb986f1ffb98aaa5b4346bb6d91154d8"
+    },
+    "warm-source-visual-report.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/warm-source-visual-report.json",
+      "sha256": "91fd99ca5bc48f8baede9ece77b3df4745e84c9e4bca696cacef512e6f9b95cc"
+    },
+    "workday.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/workday.json",
+      "sha256": "62aafe14948d8657d3bc0b6ec723fcd99efaf5a76356f9561ee5220fc98f7b15"
+    },
+    "private-manifest.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/private-manifest.json",
+      "sha256": "aebf6c99f0d69a86911ec04e4f68fc9bc86cf3a4bb3a24741a2a7868b5776da2"
+    },
+    "actual-installed-runner.mjs": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/actual-installed-runner.mjs",
+      "sha256": "472f15bea686a40d839370b0373c614c4fb5d0e2dcdb3be7f84ec6e8a96d8776"
+    },
+    "typed-original-bank.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/typed-original-bank.json",
+      "sha256": "752827a931e46e5a22c0c9ddd1691099a100cdfdb7baf42301304e77ac6dd2d6"
+    },
+    "typed-source-binding.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/typed-source-binding.json",
+      "sha256": "801d834b531f45d683650c8fac7b8d1aa7c781733a5d20563e169b6272356747"
+    },
+    "typed-source-contract.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/typed-source-contract.json",
+      "sha256": "12054777af12d6658ec0a0c7e3703661153df2e053b07aa183c764fa084cf959"
+    },
+    "actual-actor-helper.mjs": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/actual-actor-helper.mjs",
+      "sha256": "6f3cf0ce7f5a0c817365220fe405a685901cbcbbe043cd7b3f3433fa141e13f4"
+    },
+    "actual-grounded-seat-helper.mjs": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/actual-grounded-seat-helper.mjs",
+      "sha256": "3f916b9bd5c29f9de7cd666e65aa0388f4e8cd837548c3b1e309a96a8395e866"
+    },
+    "direct-visual-review.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/direct-visual-review.json",
+      "sha256": "9ee428b95711c0519669dc837471ab984efa9ebf5787941ecac287a3476663d4"
+    },
+    "job-ready-receipt.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-B-actual/job-ready-receipt.json",
+      "sha256": "129d4c965db83af093a09eaa332b04fd50b910d5bf4253fa2ae8278cfe307f79"
+    }
+  },
+  "firstExactReservationUtc": "2026-12-31T11:18:22.394Z",
+  "actualElapsedMs": 95365,
+  "currentOwnerExact": true,
+  "originalNativeReplayed": false
+}

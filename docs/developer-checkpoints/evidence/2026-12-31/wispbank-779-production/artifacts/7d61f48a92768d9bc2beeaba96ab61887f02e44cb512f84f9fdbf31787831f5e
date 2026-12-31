@@ -1,0 +1,4493 @@
+{
+  "authority": false,
+  "head": "bb636402e7a55520a2e10cc94a99f5601d3c1937",
+  "revision": 1799,
+  "pins": [
+    "96ca617d5bc8d4bfe2cb87881c7c94af9a13f0bc904f1654061304545e37871f",
+    "a4f237fbe4652c5e16802e9e23d6dd0f2e786e1a40f4a61a6c0cb3b5edcb2589",
+    "f98594b58a4167bdcded146e0eceb78ec05e6e520fb698306912c88a6980fcb5",
+    "a1293f39c2b8198eb5f473b6127c7a739d6845451a35f19d946650389615756f",
+    "9a4e888f9524b0c0b0855b81fe96bf19ab23d4ef0bb37d0727ef4864f2d23c77"
+  ],
+  "operationalPin": "ca1ce436badb97bc59dbe94b1e200cfb7a1a6dd283fcfb6cf95ecc41f578f6ed",
+  "source": {
+    "id": "r2:bank:enchanted-forest:medium:01",
+    "version": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+    "contract": "12054777af12d6658ec0a0c7e3703661153df2e053b07aa183c764fa084cf959"
+  },
+  "site": {
+    "id": "civ:surface-v1:218693:-23:-172",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      -17209,
+      9,
+      -131778
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 10,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "modulePins": [
+    {
+      "path": "src/manual-biomes/mountain-v8-new-world-admission.mjs",
+      "sha256": "33c2f6a8876c6cb68e40b01553ea4d25e7889741f4ef41e518158cd0d89cebe6"
+    },
+    {
+      "path": "src/civilization/site-discovery.mjs",
+      "sha256": "3efc50bd715ce2b6691a5e7c013ab52470518db4eddbb13cffa071ad9e1085e9"
+    },
+    {
+      "path": "src/civilization/village-plot.mjs",
+      "sha256": "b8565a388532c9a2e5ba91209829ffa38922910c6c8b235b669a11f4b2c97401"
+    },
+    {
+      "path": "src/civilization/settlement-materializer.mjs",
+      "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+    },
+    {
+      "path": "src/civilization/placement-save-repair.mjs",
+      "sha256": "170bbca28b1c972a51333674f2b6ca2e3e9ef489ba3e80c09b6a76119380ee16"
+    },
+    {
+      "path": "src/civilization/placement-stage.mjs",
+      "sha256": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde"
+    },
+    {
+      "path": "tools/civilization/open-staged-shop-world.mjs",
+      "sha256": "ff3bc6ef7755206a9dbd1e1a89055501800480bf553f46623deef1a5f7ecd85a"
+    },
+    {
+      "path": "src/civilization/original-bank.mjs",
+      "sha256": "96d9ed19fe463cfb9913553dc80375e15d9b324f5f015a407d292949bbed1243"
+    },
+    {
+      "path": "src/civilization/village-connection.mjs",
+      "sha256": "298e6d6a6ff4ee860dc6160e613e396f52046b8aa7c461d4622e1d8a75d46260"
+    },
+    {
+      "path": "src/civilization/combined-settlement-region.mjs",
+      "sha256": "1c08296bb4403ecccfaecea0a3284b896a2b8a65463d1917ef660de7a7985c13"
+    },
+    {
+      "path": "tools/civilization/prestige-owner-claims.mjs",
+      "sha256": "8f152ed1384f8091c753069327f5c65725df31a33eebd9cd1277c396e77e354f"
+    },
+    {
+      "path": "tools/civilization/prestige-foreground-clear-exterior.mjs",
+      "sha256": "506f8dfdd3b0a08e8e7b0af7d494270df32be32571e38a9b91ab1a678151bc68"
+    },
+    {
+      "path": "src/voxel.mjs",
+      "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+    },
+    {
+      "path": "src/physics.mjs",
+      "sha256": "bdfd703f1aadf19fba9d55c8d5d1082d8d453d09c0f5d8d7dc0f06bf2d1c27e0"
+    },
+    {
+      "path": "src/civilization/bank-source.mjs",
+      "sha256": "a35ebef0bd4debc75632d0e49ccb04925306e9c9957505bb62ab72047c9a845f"
+    },
+    {
+      "path": "src/civilization/manual14-expanded-world.mjs",
+      "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+    },
+    {
+      "path": "src/civilization/settlement-foundation-centers.mjs",
+      "sha256": "bc923902949e224ddb41ed840c88d5823861a74ebdaf35506e25dea19854ac1b"
+    },
+    {
+      "path": "tools/civilization/empty-terrain-survey.mjs",
+      "sha256": "5a6c68792180958bb701df4a373a9d73aaa5a01853ad2df2fd45f81b06a8a6ee"
+    },
+    {
+      "path": "src/building-pool/unified/placement.mjs",
+      "sha256": "7ce2e2292fda0378a7b41e5a7ee38b7afdea91f0eb53d7126c40b0aea3931412"
+    },
+    {
+      "path": "src/builder-assets/manual14-expanded-store.mjs",
+      "sha256": "e1f0ff5f61ff7674f5c9e1eff9ff75c878b66a43a94dce996f4b3e06f4de3f0a"
+    },
+    {
+      "path": "src/civilization/manual14-construction-world-storage.mjs",
+      "sha256": "6b18b270e4d347ab724881d400c36db750cd8760d9a2e971e00f74d89d0d71f1"
+    },
+    {
+      "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+      "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+    },
+    {
+      "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+      "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+    },
+    {
+      "path": "tools/civilization/prestige-dense-whole-silhouette.mjs",
+      "sha256": "3791c06fc414d2e46b983f55b07553ba887fdb386f900671542e6e182345b2d3"
+    },
+    {
+      "path": "tests/helpers/civ-prestige-visual-views.mjs",
+      "sha256": "eb0429d034befd10b623a6201d9ef41549d7416f0855388f4909b1e840ee6933"
+    }
+  ],
+  "nominationOnly": [
+    -17166,
+    7,
+    -131863
+  ],
+  "rankedOrigins": [
+    [
+      -17166,
+      7,
+      -131863
+    ]
+  ],
+  "refusals": [
+    {
+      "phase": "business-exact-rank-real-stock",
+      "cachedParity": {
+        "compared": 0,
+        "missing": 0,
+        "actualReads": 466,
+        "memoHits": 0,
+        "mismatches": []
+      },
+      "stockAttempts": 1,
+      "stockRefusals": {}
+    },
+    {
+      "phase": "actual-stock-advisory-public-road",
+      "passed": true,
+      "reason": null
+    },
+    {
+      "phase": "actual-stock-pre-role-bank-persisted",
+      "path": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/r2-bank-enchanted-forest-medium-01-218693--23_-172-1798715428298-PRIVATE-pre-role-bank.json",
+      "sha256": "87432f2137c3e4c70b240c2e09af61902d31df658c509a8e1b21263796963d4a",
+      "authority": false
+    },
+    {
+      "phase": "actual-stock-mounted-bank-persisted",
+      "path": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/r2-bank-enchanted-forest-medium-01-218693--23_-172-1798715428534-PRIVATE-optics-bank.json",
+      "sha256": "837e9382f9aab9fecd9848281aa6f823d0126e9760b3d1d8130ee66fb5f6c7e2",
+      "authority": false
+    },
+    {
+      "phase": "actual-stock-camera-proof-persisted",
+      "path": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/r2-bank-enchanted-forest-medium-01-218693-1798715432907-PRIVATE-stock-camera-proof.json",
+      "sha256": "186d41aae41475ec5cdedcafc21056a2ccc6f75d710eb1333aef0503b0815a02"
+    }
+  ],
+  "ready": {
+    "authority": false,
+    "head": "bb636402e7a55520a2e10cc94a99f5601d3c1937",
+    "revision": 1799,
+    "pins": [
+      "96ca617d5bc8d4bfe2cb87881c7c94af9a13f0bc904f1654061304545e37871f",
+      "a4f237fbe4652c5e16802e9e23d6dd0f2e786e1a40f4a61a6c0cb3b5edcb2589",
+      "f98594b58a4167bdcded146e0eceb78ec05e6e520fb698306912c88a6980fcb5",
+      "a1293f39c2b8198eb5f473b6127c7a739d6845451a35f19d946650389615756f",
+      "9a4e888f9524b0c0b0855b81fe96bf19ab23d4ef0bb37d0727ef4864f2d23c77"
+    ],
+    "operationalPin": "ca1ce436badb97bc59dbe94b1e200cfb7a1a6dd283fcfb6cf95ecc41f578f6ed",
+    "source": {
+      "id": "r2:bank:enchanted-forest:medium:01",
+      "version": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+      "contract": "12054777af12d6658ec0a0c7e3703661153df2e053b07aa183c764fa084cf959"
+    },
+    "site": {
+      "id": "civ:surface-v1:218693:-23:-172",
+      "classification": "village",
+      "biome": "enchanted-forest",
+      "center": [
+        -17209,
+        9,
+        -131778
+      ],
+      "radius": 16,
+      "minY": 6,
+      "maxY": 10,
+      "bearingSamples": 23,
+      "surfaceMaterials": [
+        404,
+        405
+      ],
+      "waterSamples": 0
+    },
+    "modulePins": [
+      {
+        "path": "src/manual-biomes/mountain-v8-new-world-admission.mjs",
+        "sha256": "33c2f6a8876c6cb68e40b01553ea4d25e7889741f4ef41e518158cd0d89cebe6"
+      },
+      {
+        "path": "src/civilization/site-discovery.mjs",
+        "sha256": "3efc50bd715ce2b6691a5e7c013ab52470518db4eddbb13cffa071ad9e1085e9"
+      },
+      {
+        "path": "src/civilization/village-plot.mjs",
+        "sha256": "b8565a388532c9a2e5ba91209829ffa38922910c6c8b235b669a11f4b2c97401"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/placement-save-repair.mjs",
+        "sha256": "170bbca28b1c972a51333674f2b6ca2e3e9ef489ba3e80c09b6a76119380ee16"
+      },
+      {
+        "path": "src/civilization/placement-stage.mjs",
+        "sha256": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde"
+      },
+      {
+        "path": "tools/civilization/open-staged-shop-world.mjs",
+        "sha256": "ff3bc6ef7755206a9dbd1e1a89055501800480bf553f46623deef1a5f7ecd85a"
+      },
+      {
+        "path": "src/civilization/original-bank.mjs",
+        "sha256": "96d9ed19fe463cfb9913553dc80375e15d9b324f5f015a407d292949bbed1243"
+      },
+      {
+        "path": "src/civilization/village-connection.mjs",
+        "sha256": "298e6d6a6ff4ee860dc6160e613e396f52046b8aa7c461d4622e1d8a75d46260"
+      },
+      {
+        "path": "src/civilization/combined-settlement-region.mjs",
+        "sha256": "1c08296bb4403ecccfaecea0a3284b896a2b8a65463d1917ef660de7a7985c13"
+      },
+      {
+        "path": "tools/civilization/prestige-owner-claims.mjs",
+        "sha256": "8f152ed1384f8091c753069327f5c65725df31a33eebd9cd1277c396e77e354f"
+      },
+      {
+        "path": "tools/civilization/prestige-foreground-clear-exterior.mjs",
+        "sha256": "506f8dfdd3b0a08e8e7b0af7d494270df32be32571e38a9b91ab1a678151bc68"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/physics.mjs",
+        "sha256": "bdfd703f1aadf19fba9d55c8d5d1082d8d453d09c0f5d8d7dc0f06bf2d1c27e0"
+      },
+      {
+        "path": "src/civilization/bank-source.mjs",
+        "sha256": "a35ebef0bd4debc75632d0e49ccb04925306e9c9957505bb62ab72047c9a845f"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/civilization/settlement-foundation-centers.mjs",
+        "sha256": "bc923902949e224ddb41ed840c88d5823861a74ebdaf35506e25dea19854ac1b"
+      },
+      {
+        "path": "tools/civilization/empty-terrain-survey.mjs",
+        "sha256": "5a6c68792180958bb701df4a373a9d73aaa5a01853ad2df2fd45f81b06a8a6ee"
+      },
+      {
+        "path": "src/building-pool/unified/placement.mjs",
+        "sha256": "7ce2e2292fda0378a7b41e5a7ee38b7afdea91f0eb53d7126c40b0aea3931412"
+      },
+      {
+        "path": "src/builder-assets/manual14-expanded-store.mjs",
+        "sha256": "e1f0ff5f61ff7674f5c9e1eff9ff75c878b66a43a94dce996f4b3e06f4de3f0a"
+      },
+      {
+        "path": "src/civilization/manual14-construction-world-storage.mjs",
+        "sha256": "6b18b270e4d347ab724881d400c36db750cd8760d9a2e971e00f74d89d0d71f1"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "tools/civilization/prestige-dense-whole-silhouette.mjs",
+        "sha256": "3791c06fc414d2e46b983f55b07553ba887fdb386f900671542e6e182345b2d3"
+      },
+      {
+        "path": "tests/helpers/civ-prestige-visual-views.mjs",
+        "sha256": "eb0429d034befd10b623a6201d9ef41549d7416f0855388f4909b1e840ee6933"
+      }
+    ],
+    "nominationOnly": [
+      -17166,
+      7,
+      -131863
+    ],
+    "rankedOrigins": [
+      [
+        -17166,
+        7,
+        -131863
+      ]
+    ],
+    "refusals": [
+      {
+        "phase": "business-exact-rank-real-stock",
+        "cachedParity": {
+          "compared": 0,
+          "missing": 0,
+          "actualReads": 466,
+          "memoHits": 0,
+          "mismatches": []
+        },
+        "stockAttempts": 1,
+        "stockRefusals": {}
+      },
+      {
+        "phase": "actual-stock-advisory-public-road",
+        "passed": true,
+        "reason": null
+      },
+      {
+        "phase": "actual-stock-pre-role-bank-persisted",
+        "path": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/r2-bank-enchanted-forest-medium-01-218693--23_-172-1798715428298-PRIVATE-pre-role-bank.json",
+        "sha256": "87432f2137c3e4c70b240c2e09af61902d31df658c509a8e1b21263796963d4a",
+        "authority": false
+      },
+      {
+        "phase": "actual-stock-mounted-bank-persisted",
+        "path": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/r2-bank-enchanted-forest-medium-01-218693--23_-172-1798715428534-PRIVATE-optics-bank.json",
+        "sha256": "837e9382f9aab9fecd9848281aa6f823d0126e9760b3d1d8130ee66fb5f6c7e2",
+        "authority": false
+      },
+      {
+        "phase": "actual-stock-camera-proof-persisted",
+        "path": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/r2-bank-enchanted-forest-medium-01-218693-1798715432907-PRIVATE-stock-camera-proof.json",
+        "sha256": "186d41aae41475ec5cdedcafc21056a2ccc6f75d710eb1333aef0503b0815a02"
+      }
+    ],
+    "candidate": {
+      "plan": {
+        "ok": true,
+        "canonicalId": "r2:bank:enchanted-forest:medium:01",
+        "sourceVersion": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+        "origin": [
+          -17166,
+          7,
+          -131863
+        ],
+        "turns": 0,
+        "bounds": {
+          "min": [
+            -17167,
+            7,
+            -131864
+          ],
+          "max": [
+            -17145,
+            20,
+            -131843
+          ]
+        },
+        "foundation": [
+          {
+            "x": -17166,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17163,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17162,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17161,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17160,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17159,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17158,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17157,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17156,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17155,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17154,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17153,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17152,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17151,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17150,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17149,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17148,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17147,
+            "z": -131863,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17163,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17162,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17161,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17160,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17159,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17158,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17157,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17156,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17155,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17154,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17153,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17152,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17151,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17150,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17149,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17148,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17147,
+            "z": -131862,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17163,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17162,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17161,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17160,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17159,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17158,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17157,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17156,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17155,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17154,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17153,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17152,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17151,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17150,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17149,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17148,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17147,
+            "z": -131861,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17163,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17162,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17161,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17160,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17159,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17158,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17157,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17156,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17155,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17154,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17153,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17152,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17151,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17150,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17149,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17148,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17147,
+            "z": -131860,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17163,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17162,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17161,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17160,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17159,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17158,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17157,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17156,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17155,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17154,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17153,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17152,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17151,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17150,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17149,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17148,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17147,
+            "z": -131859,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17163,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17162,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17161,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17160,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17159,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17158,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17157,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17156,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17155,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17154,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17153,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17152,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17151,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17150,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17149,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17148,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17147,
+            "z": -131858,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17163,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17162,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17161,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17160,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17159,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17158,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17157,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17156,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17155,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17154,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17153,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17152,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17151,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17150,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17149,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17148,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17147,
+            "z": -131857,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17163,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17162,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17161,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17160,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17159,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17158,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17157,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17156,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17155,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17154,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17153,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17152,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17151,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17150,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17149,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17148,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17147,
+            "z": -131856,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17163,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17162,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17161,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17160,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17159,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17158,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17157,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17156,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17155,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17154,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17153,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17152,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17151,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17150,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17149,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17148,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17147,
+            "z": -131855,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17163,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17162,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17161,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17160,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17159,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17158,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17157,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17156,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17155,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17154,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17153,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17152,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17151,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17150,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17149,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17148,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17147,
+            "z": -131854,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17163,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17162,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17161,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17160,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17159,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17158,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17157,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17156,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17155,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17154,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17153,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17152,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17151,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17150,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17149,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17148,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17147,
+            "z": -131853,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17163,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17162,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17161,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17160,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17159,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17158,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17157,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17156,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17155,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17154,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17153,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17152,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17151,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17150,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17149,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17148,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17147,
+            "z": -131852,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131851,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131851,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131851,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17163,
+            "z": -131851,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131850,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131850,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131850,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17163,
+            "z": -131850,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131849,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131849,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131849,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131848,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131848,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131848,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131847,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131847,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131847,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131846,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131846,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17164,
+            "z": -131846,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17166,
+            "z": -131845,
+            "fromY": 6,
+            "toYExclusive": 7
+          },
+          {
+            "x": -17165,
+            "z": -131845,
+            "fromY": 6,
+            "toYExclusive": 7
+          }
+        ],
+        "foundationCells": 262,
+        "entrances": [
+          {
+            "at": [
+              -17157,
+              9,
+              -131863
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ]
+      },
+      "approaches": [
+        [
+          [
+            -17157,
+            8,
+            -131864
+          ],
+          [
+            -17157,
+            7,
+            -131865
+          ],
+          [
+            -17157,
+            7,
+            -131866
+          ],
+          [
+            -17157,
+            7,
+            -131867
+          ],
+          [
+            -17157,
+            7,
+            -131868
+          ]
+        ]
+      ],
+      "approachFill": [
+        {
+          "x": -17157,
+          "z": -131864,
+          "fromY": 6,
+          "toYExclusive": 8
+        },
+        {
+          "x": -17157,
+          "z": -131865,
+          "fromY": 6,
+          "toYExclusive": 7
+        }
+      ]
+    },
+    "role": {
+      "route": [
+        [
+          -17153.5,
+          9,
+          -131859.5
+        ],
+        [
+          -17154.5,
+          9,
+          -131859.5
+        ],
+        [
+          -17155.5,
+          9,
+          -131859.5
+        ],
+        [
+          -17156.5,
+          9,
+          -131859.5
+        ],
+        [
+          -17157.5,
+          9,
+          -131859.5
+        ],
+        [
+          -17158.5,
+          9,
+          -131859.5
+        ],
+        [
+          -17159.5,
+          9,
+          -131859.5
+        ],
+        [
+          -17159.5,
+          9,
+          -131858.5
+        ],
+        [
+          -17159.5,
+          9,
+          -131857.5
+        ],
+        [
+          -17159.5,
+          9,
+          -131856.5
+        ],
+        [
+          -17159.5,
+          9,
+          -131855.5
+        ],
+        [
+          -17160.5,
+          9,
+          -131855.5
+        ],
+        [
+          -17161.5,
+          9,
+          -131855.5
+        ],
+        [
+          -17162.5,
+          9,
+          -131855.5
+        ]
+      ],
+      "customerRoute": [
+        [
+          -17153.5,
+          9,
+          -131857.5
+        ],
+        [
+          -17154.5,
+          9,
+          -131857.5
+        ],
+        [
+          -17155.5,
+          9,
+          -131857.5
+        ],
+        [
+          -17156.5,
+          9,
+          -131857.5
+        ],
+        [
+          -17157.5,
+          9,
+          -131857.5
+        ],
+        [
+          -17158.5,
+          9,
+          -131857.5
+        ],
+        [
+          -17159.5,
+          9,
+          -131857.5
+        ],
+        [
+          -17159.5,
+          9,
+          -131856.5
+        ],
+        [
+          -17159.5,
+          9,
+          -131855.5
+        ],
+        [
+          -17160.5,
+          9,
+          -131855.5
+        ],
+        [
+          -17161.5,
+          9,
+          -131855.5
+        ],
+        [
+          -17161.5,
+          9,
+          -131854.5
+        ],
+        [
+          -17161.5,
+          9,
+          -131853.5
+        ],
+        [
+          -17162.5,
+          9,
+          -131853.5
+        ]
+      ],
+      "publicCourses": [
+        [
+          [
+            -17156.425,
+            9,
+            -131862.5
+          ],
+          [
+            -17156.425,
+            9,
+            -131861.5
+          ],
+          [
+            -17156.425,
+            9,
+            -131860.5
+          ],
+          [
+            -17156.5,
+            9,
+            -131859.5
+          ],
+          [
+            -17156.5,
+            9,
+            -131858.5
+          ],
+          [
+            -17156.5,
+            9,
+            -131857.5
+          ],
+          [
+            -17155.5,
+            9,
+            -131857.5
+          ],
+          [
+            -17154.5,
+            9,
+            -131857.5
+          ],
+          [
+            -17153.5,
+            9,
+            -131857.5
+          ]
+        ]
+      ],
+      "records": [
+        -17154,
+        9,
+        -131858
+      ],
+      "council": [
+        -17163,
+        9,
+        -131854
+      ],
+      "floor": 59,
+      "fixtures": [
+        {
+          "at": [
+            -17154,
+            9,
+            -131859
+          ],
+          "numericId": 216,
+          "orientation": 0,
+          "variant": "ledger-service",
+          "pack5": "pack5:086"
+        },
+        {
+          "at": [
+            -17151,
+            9,
+            -131858
+          ],
+          "numericId": 216,
+          "orientation": 0,
+          "variant": "festival-fascia",
+          "pack5": "pack5:086"
+        },
+        {
+          "at": [
+            -17163,
+            9,
+            -131855
+          ],
+          "numericId": 221,
+          "orientation": 0,
+          "variant": "cartographers-oak-desk",
+          "pack5": "pack5:091"
+        },
+        {
+          "at": [
+            -17159,
+            9,
+            -131848
+          ],
+          "numericId": 223,
+          "orientation": 0,
+          "variant": "sunspire-reliquary-plinth",
+          "pack5": "pack5:093"
+        },
+        {
+          "at": [
+            -17157,
+            15,
+            -131860
+          ],
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            -17153,
+            9,
+            -131851
+          ],
+          "numericId": 224,
+          "orientation": 0,
+          "variant": "citadel-ironbound-leaves",
+          "pack5": "pack5:094"
+        },
+        {
+          "at": [
+            -17157,
+            9,
+            -131863
+          ],
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            -17157,
+            10,
+            -131863
+          ],
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        }
+      ]
+    },
+    "road": [
+      {
+        "at": [
+          -17161,
+          6,
+          -131869
+        ],
+        "prior": 1,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          -17160,
+          6,
+          -131869
+        ],
+        "prior": 1,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          -17159,
+          6,
+          -131869
+        ],
+        "prior": 1,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          -17158,
+          6,
+          -131869
+        ],
+        "prior": 1,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          -17157,
+          6,
+          -131869
+        ],
+        "prior": 1,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          -17154,
+          5,
+          -131869
+        ],
+        "prior": 1,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          -17153,
+          5,
+          -131869
+        ],
+        "prior": 1,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          -17152,
+          5,
+          -131869
+        ],
+        "prior": 1,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          -17151,
+          5,
+          -131869
+        ],
+        "prior": 1,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          -17150,
+          5,
+          -131869
+        ],
+        "prior": 1,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      }
+    ],
+    "roadLinks": [
+      [
+        [
+          -17162,
+          6,
+          -131869
+        ],
+        [
+          -17161,
+          7,
+          -131869
+        ],
+        [
+          -17160,
+          7,
+          -131869
+        ],
+        [
+          -17159,
+          7,
+          -131869
+        ],
+        [
+          -17158,
+          7,
+          -131869
+        ],
+        [
+          -17157,
+          7,
+          -131869
+        ],
+        [
+          -17156,
+          7,
+          -131869
+        ],
+        [
+          -17155,
+          6,
+          -131869
+        ],
+        [
+          -17154,
+          6,
+          -131869
+        ],
+        [
+          -17153,
+          6,
+          -131869
+        ],
+        [
+          -17152,
+          6,
+          -131869
+        ],
+        [
+          -17151,
+          6,
+          -131869
+        ],
+        [
+          -17150,
+          6,
+          -131869
+        ],
+        [
+          -17149,
+          6,
+          -131869
+        ]
+      ],
+      [
+        [
+          -17157,
+          7,
+          -131868
+        ],
+        [
+          -17157,
+          7,
+          -131869
+        ],
+        [
+          -17156,
+          7,
+          -131869
+        ]
+      ]
+    ],
+    "placementSha256": "5ed9bba563a85a4f7a60efcf203ba046427a886aa57ff08ca96ef12da666aad5",
+    "pavingSha256": "3e342200ce6254eff466a87579aaf7de5af2e513ee76d5c1de714205cb0a9f85",
+    "ownerColumns": [
+      "-17145,-131843",
+      "-17145,-131844",
+      "-17145,-131845",
+      "-17145,-131846",
+      "-17145,-131847",
+      "-17145,-131848",
+      "-17145,-131849",
+      "-17145,-131850",
+      "-17145,-131851",
+      "-17145,-131852",
+      "-17145,-131853",
+      "-17145,-131854",
+      "-17145,-131855",
+      "-17145,-131856",
+      "-17145,-131857",
+      "-17145,-131858",
+      "-17145,-131859",
+      "-17145,-131860",
+      "-17145,-131861",
+      "-17145,-131862",
+      "-17145,-131863",
+      "-17145,-131864",
+      "-17146,-131843",
+      "-17146,-131844",
+      "-17146,-131845",
+      "-17146,-131846",
+      "-17146,-131847",
+      "-17146,-131848",
+      "-17146,-131849",
+      "-17146,-131850",
+      "-17146,-131851",
+      "-17146,-131852",
+      "-17146,-131853",
+      "-17146,-131854",
+      "-17146,-131855",
+      "-17146,-131856",
+      "-17146,-131857",
+      "-17146,-131858",
+      "-17146,-131859",
+      "-17146,-131860",
+      "-17146,-131861",
+      "-17146,-131862",
+      "-17146,-131863",
+      "-17146,-131864",
+      "-17147,-131843",
+      "-17147,-131844",
+      "-17147,-131845",
+      "-17147,-131846",
+      "-17147,-131847",
+      "-17147,-131848",
+      "-17147,-131849",
+      "-17147,-131850",
+      "-17147,-131851",
+      "-17147,-131852",
+      "-17147,-131853",
+      "-17147,-131854",
+      "-17147,-131855",
+      "-17147,-131856",
+      "-17147,-131857",
+      "-17147,-131858",
+      "-17147,-131859",
+      "-17147,-131860",
+      "-17147,-131861",
+      "-17147,-131862",
+      "-17147,-131863",
+      "-17147,-131864",
+      "-17148,-131843",
+      "-17148,-131844",
+      "-17148,-131845",
+      "-17148,-131846",
+      "-17148,-131847",
+      "-17148,-131848",
+      "-17148,-131849",
+      "-17148,-131850",
+      "-17148,-131851",
+      "-17148,-131852",
+      "-17148,-131853",
+      "-17148,-131854",
+      "-17148,-131855",
+      "-17148,-131856",
+      "-17148,-131857",
+      "-17148,-131858",
+      "-17148,-131859",
+      "-17148,-131860",
+      "-17148,-131861",
+      "-17148,-131862",
+      "-17148,-131863",
+      "-17148,-131864",
+      "-17149,-131843",
+      "-17149,-131844",
+      "-17149,-131845",
+      "-17149,-131846",
+      "-17149,-131847",
+      "-17149,-131848",
+      "-17149,-131849",
+      "-17149,-131850",
+      "-17149,-131851",
+      "-17149,-131852",
+      "-17149,-131853",
+      "-17149,-131854",
+      "-17149,-131855",
+      "-17149,-131856",
+      "-17149,-131857",
+      "-17149,-131858",
+      "-17149,-131859",
+      "-17149,-131860",
+      "-17149,-131861",
+      "-17149,-131862",
+      "-17149,-131863",
+      "-17149,-131864",
+      "-17149,-131869",
+      "-17150,-131843",
+      "-17150,-131844",
+      "-17150,-131845",
+      "-17150,-131846",
+      "-17150,-131847",
+      "-17150,-131848",
+      "-17150,-131849",
+      "-17150,-131850",
+      "-17150,-131851",
+      "-17150,-131852",
+      "-17150,-131853",
+      "-17150,-131854",
+      "-17150,-131855",
+      "-17150,-131856",
+      "-17150,-131857",
+      "-17150,-131858",
+      "-17150,-131859",
+      "-17150,-131860",
+      "-17150,-131861",
+      "-17150,-131862",
+      "-17150,-131863",
+      "-17150,-131864",
+      "-17150,-131869",
+      "-17151,-131843",
+      "-17151,-131844",
+      "-17151,-131845",
+      "-17151,-131846",
+      "-17151,-131847",
+      "-17151,-131848",
+      "-17151,-131849",
+      "-17151,-131850",
+      "-17151,-131851",
+      "-17151,-131852",
+      "-17151,-131853",
+      "-17151,-131854",
+      "-17151,-131855",
+      "-17151,-131856",
+      "-17151,-131857",
+      "-17151,-131858",
+      "-17151,-131859",
+      "-17151,-131860",
+      "-17151,-131861",
+      "-17151,-131862",
+      "-17151,-131863",
+      "-17151,-131864",
+      "-17151,-131869",
+      "-17152,-131843",
+      "-17152,-131844",
+      "-17152,-131845",
+      "-17152,-131846",
+      "-17152,-131847",
+      "-17152,-131848",
+      "-17152,-131849",
+      "-17152,-131850",
+      "-17152,-131851",
+      "-17152,-131852",
+      "-17152,-131853",
+      "-17152,-131854",
+      "-17152,-131855",
+      "-17152,-131856",
+      "-17152,-131857",
+      "-17152,-131858",
+      "-17152,-131859",
+      "-17152,-131860",
+      "-17152,-131861",
+      "-17152,-131862",
+      "-17152,-131863",
+      "-17152,-131864",
+      "-17152,-131869",
+      "-17153,-131843",
+      "-17153,-131844",
+      "-17153,-131845",
+      "-17153,-131846",
+      "-17153,-131847",
+      "-17153,-131848",
+      "-17153,-131849",
+      "-17153,-131850",
+      "-17153,-131851",
+      "-17153,-131852",
+      "-17153,-131853",
+      "-17153,-131854",
+      "-17153,-131855",
+      "-17153,-131856",
+      "-17153,-131857",
+      "-17153,-131858",
+      "-17153,-131859",
+      "-17153,-131860",
+      "-17153,-131861",
+      "-17153,-131862",
+      "-17153,-131863",
+      "-17153,-131864",
+      "-17153,-131869",
+      "-17154,-131843",
+      "-17154,-131844",
+      "-17154,-131845",
+      "-17154,-131846",
+      "-17154,-131847",
+      "-17154,-131848",
+      "-17154,-131849",
+      "-17154,-131850",
+      "-17154,-131851",
+      "-17154,-131852",
+      "-17154,-131853",
+      "-17154,-131854",
+      "-17154,-131855",
+      "-17154,-131856",
+      "-17154,-131857",
+      "-17154,-131858",
+      "-17154,-131859",
+      "-17154,-131860",
+      "-17154,-131861",
+      "-17154,-131862",
+      "-17154,-131863",
+      "-17154,-131864",
+      "-17154,-131869",
+      "-17155,-131843",
+      "-17155,-131844",
+      "-17155,-131845",
+      "-17155,-131846",
+      "-17155,-131847",
+      "-17155,-131848",
+      "-17155,-131849",
+      "-17155,-131850",
+      "-17155,-131851",
+      "-17155,-131852",
+      "-17155,-131853",
+      "-17155,-131854",
+      "-17155,-131855",
+      "-17155,-131856",
+      "-17155,-131857",
+      "-17155,-131858",
+      "-17155,-131859",
+      "-17155,-131860",
+      "-17155,-131861",
+      "-17155,-131862",
+      "-17155,-131863",
+      "-17155,-131864",
+      "-17155,-131869",
+      "-17156,-131843",
+      "-17156,-131844",
+      "-17156,-131845",
+      "-17156,-131846",
+      "-17156,-131847",
+      "-17156,-131848",
+      "-17156,-131849",
+      "-17156,-131850",
+      "-17156,-131851",
+      "-17156,-131852",
+      "-17156,-131853",
+      "-17156,-131854",
+      "-17156,-131855",
+      "-17156,-131856",
+      "-17156,-131857",
+      "-17156,-131858",
+      "-17156,-131859",
+      "-17156,-131860",
+      "-17156,-131861",
+      "-17156,-131862",
+      "-17156,-131863",
+      "-17156,-131864",
+      "-17156,-131869",
+      "-17157,-131843",
+      "-17157,-131844",
+      "-17157,-131845",
+      "-17157,-131846",
+      "-17157,-131847",
+      "-17157,-131848",
+      "-17157,-131849",
+      "-17157,-131850",
+      "-17157,-131851",
+      "-17157,-131852",
+      "-17157,-131853",
+      "-17157,-131854",
+      "-17157,-131855",
+      "-17157,-131856",
+      "-17157,-131857",
+      "-17157,-131858",
+      "-17157,-131859",
+      "-17157,-131860",
+      "-17157,-131861",
+      "-17157,-131862",
+      "-17157,-131863",
+      "-17157,-131864",
+      "-17157,-131865",
+      "-17157,-131866",
+      "-17157,-131867",
+      "-17157,-131868",
+      "-17157,-131869",
+      "-17158,-131843",
+      "-17158,-131844",
+      "-17158,-131845",
+      "-17158,-131846",
+      "-17158,-131847",
+      "-17158,-131848",
+      "-17158,-131849",
+      "-17158,-131850",
+      "-17158,-131851",
+      "-17158,-131852",
+      "-17158,-131853",
+      "-17158,-131854",
+      "-17158,-131855",
+      "-17158,-131856",
+      "-17158,-131857",
+      "-17158,-131858",
+      "-17158,-131859",
+      "-17158,-131860",
+      "-17158,-131861",
+      "-17158,-131862",
+      "-17158,-131863",
+      "-17158,-131864",
+      "-17158,-131869",
+      "-17159,-131843",
+      "-17159,-131844",
+      "-17159,-131845",
+      "-17159,-131846",
+      "-17159,-131847",
+      "-17159,-131848",
+      "-17159,-131849",
+      "-17159,-131850",
+      "-17159,-131851",
+      "-17159,-131852",
+      "-17159,-131853",
+      "-17159,-131854",
+      "-17159,-131855",
+      "-17159,-131856",
+      "-17159,-131857",
+      "-17159,-131858",
+      "-17159,-131859",
+      "-17159,-131860",
+      "-17159,-131861",
+      "-17159,-131862",
+      "-17159,-131863",
+      "-17159,-131864",
+      "-17159,-131869",
+      "-17160,-131843",
+      "-17160,-131844",
+      "-17160,-131845",
+      "-17160,-131846",
+      "-17160,-131847",
+      "-17160,-131848",
+      "-17160,-131849",
+      "-17160,-131850",
+      "-17160,-131851",
+      "-17160,-131852",
+      "-17160,-131853",
+      "-17160,-131854",
+      "-17160,-131855",
+      "-17160,-131856",
+      "-17160,-131857",
+      "-17160,-131858",
+      "-17160,-131859",
+      "-17160,-131860",
+      "-17160,-131861",
+      "-17160,-131862",
+      "-17160,-131863",
+      "-17160,-131864",
+      "-17160,-131869",
+      "-17161,-131843",
+      "-17161,-131844",
+      "-17161,-131845",
+      "-17161,-131846",
+      "-17161,-131847",
+      "-17161,-131848",
+      "-17161,-131849",
+      "-17161,-131850",
+      "-17161,-131851",
+      "-17161,-131852",
+      "-17161,-131853",
+      "-17161,-131854",
+      "-17161,-131855",
+      "-17161,-131856",
+      "-17161,-131857",
+      "-17161,-131858",
+      "-17161,-131859",
+      "-17161,-131860",
+      "-17161,-131861",
+      "-17161,-131862",
+      "-17161,-131863",
+      "-17161,-131864",
+      "-17161,-131869",
+      "-17162,-131843",
+      "-17162,-131844",
+      "-17162,-131845",
+      "-17162,-131846",
+      "-17162,-131847",
+      "-17162,-131848",
+      "-17162,-131849",
+      "-17162,-131850",
+      "-17162,-131851",
+      "-17162,-131852",
+      "-17162,-131853",
+      "-17162,-131854",
+      "-17162,-131855",
+      "-17162,-131856",
+      "-17162,-131857",
+      "-17162,-131858",
+      "-17162,-131859",
+      "-17162,-131860",
+      "-17162,-131861",
+      "-17162,-131862",
+      "-17162,-131863",
+      "-17162,-131864",
+      "-17162,-131869",
+      "-17163,-131843",
+      "-17163,-131844",
+      "-17163,-131845",
+      "-17163,-131846",
+      "-17163,-131847",
+      "-17163,-131848",
+      "-17163,-131849",
+      "-17163,-131850",
+      "-17163,-131851",
+      "-17163,-131852",
+      "-17163,-131853",
+      "-17163,-131854",
+      "-17163,-131855",
+      "-17163,-131856",
+      "-17163,-131857",
+      "-17163,-131858",
+      "-17163,-131859",
+      "-17163,-131860",
+      "-17163,-131861",
+      "-17163,-131862",
+      "-17163,-131863",
+      "-17163,-131864",
+      "-17164,-131843",
+      "-17164,-131844",
+      "-17164,-131845",
+      "-17164,-131846",
+      "-17164,-131847",
+      "-17164,-131848",
+      "-17164,-131849",
+      "-17164,-131850",
+      "-17164,-131851",
+      "-17164,-131852",
+      "-17164,-131853",
+      "-17164,-131854",
+      "-17164,-131855",
+      "-17164,-131856",
+      "-17164,-131857",
+      "-17164,-131858",
+      "-17164,-131859",
+      "-17164,-131860",
+      "-17164,-131861",
+      "-17164,-131862",
+      "-17164,-131863",
+      "-17164,-131864",
+      "-17165,-131843",
+      "-17165,-131844",
+      "-17165,-131845",
+      "-17165,-131846",
+      "-17165,-131847",
+      "-17165,-131848",
+      "-17165,-131849",
+      "-17165,-131850",
+      "-17165,-131851",
+      "-17165,-131852",
+      "-17165,-131853",
+      "-17165,-131854",
+      "-17165,-131855",
+      "-17165,-131856",
+      "-17165,-131857",
+      "-17165,-131858",
+      "-17165,-131859",
+      "-17165,-131860",
+      "-17165,-131861",
+      "-17165,-131862",
+      "-17165,-131863",
+      "-17165,-131864",
+      "-17166,-131843",
+      "-17166,-131844",
+      "-17166,-131845",
+      "-17166,-131846",
+      "-17166,-131847",
+      "-17166,-131848",
+      "-17166,-131849",
+      "-17166,-131850",
+      "-17166,-131851",
+      "-17166,-131852",
+      "-17166,-131853",
+      "-17166,-131854",
+      "-17166,-131855",
+      "-17166,-131856",
+      "-17166,-131857",
+      "-17166,-131858",
+      "-17166,-131859",
+      "-17166,-131860",
+      "-17166,-131861",
+      "-17166,-131862",
+      "-17166,-131863",
+      "-17166,-131864",
+      "-17167,-131843",
+      "-17167,-131844",
+      "-17167,-131845",
+      "-17167,-131846",
+      "-17167,-131847",
+      "-17167,-131848",
+      "-17167,-131849",
+      "-17167,-131850",
+      "-17167,-131851",
+      "-17167,-131852",
+      "-17167,-131853",
+      "-17167,-131854",
+      "-17167,-131855",
+      "-17167,-131856",
+      "-17167,-131857",
+      "-17167,-131858",
+      "-17167,-131859",
+      "-17167,-131860",
+      "-17167,-131861",
+      "-17167,-131862",
+      "-17167,-131863",
+      "-17167,-131864"
+    ],
+    "saveUnchanged": true,
+    "scope": {
+      "seed": 218693,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": "civ:surface-v1:218693:-23:-172"
+    },
+    "expandedLedgerBank": false,
+    "upperValidatedByStockMaterializer": true,
+    "privateOpticsBank": {
+      "path": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/r2-bank-enchanted-forest-medium-01-218693--23_-172-1798715428534-PRIVATE-optics-bank.json",
+      "sha256": "837e9382f9aab9fecd9848281aa6f823d0126e9760b3d1d8130ee66fb5f6c7e2"
+    },
+    "camera": {
+      "schema": "mythwrought.foreground-clear-exterior-plan.v1",
+      "candidateOnly": true,
+      "geometryMutation": false,
+      "installed": false,
+      "verified": false,
+      "plot": {
+        "canonicalId": "r2:bank:enchanted-forest:medium:01",
+        "sourceVersion": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+        "origin": [
+          -17166,
+          7,
+          -131863
+        ],
+        "turns": 0
+      },
+      "manifestSha256": "5c11a98d3ae6b1fb24da0ec2ad419ce878843b68d6a7cafcf9822dbf5d5a9b20",
+      "pairSha256": "234b0554ad260e6f6867e42547471da407b797ff14598a257fdbbbff468453f2",
+      "nativeSha256": "5fa7e0b5895104b694cebb24f43a18e7432553618dbab44a76f7d86f3fc29747",
+      "rowsSha256": "420ed894682ab090033166be2d34fb7cb582dc1e2ae5a14cfdb7304f7445ad0e",
+      "viewport": {
+        "width": 960,
+        "height": 540
+      },
+      "aspect": 1.7777777777777777,
+      "owners": [
+        "-1072,-8241",
+        "-1072,-8242",
+        "-1073,-8241",
+        "-1073,-8242"
+      ],
+      "uncovered": [],
+      "views": [
+        {
+          "label": "business-exact-wispbank-0",
+          "seat": [
+            -17179,
+            7,
+            -131853
+          ],
+          "target": [
+            -17155.9827710979,
+            14.783826484197832,
+            -131852.02628851557
+          ],
+          "angle": 4.734124687226482,
+          "gap": 12.5,
+          "visible": [
+            "-1072,-8241",
+            "-1072,-8242",
+            "-1073,-8241",
+            "-1073,-8242"
+          ],
+          "ineligible": [],
+          "countable": [
+            "-1072,-8241",
+            "-1072,-8242",
+            "-1073,-8241",
+            "-1073,-8242"
+          ],
+          "foreground": {
+            "face": "west",
+            "rays": [
+              {
+                "f": 0.15,
+                "h": 0.18,
+                "point": [
+                  -17165.7,
+                  9.34,
+                  -131860.15
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.43,
+                "point": [
+                  -17165.7,
+                  12.59,
+                  -131860.15
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.7,
+                "point": [
+                  -17165.7,
+                  16.1,
+                  -131860.15
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.9,
+                "point": [
+                  -17165.7,
+                  18.700000000000003,
+                  -131860.15
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.18,
+                "point": [
+                  -17165.7,
+                  9.34,
+                  -131856.35
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.43,
+                "point": [
+                  -17165.7,
+                  12.59,
+                  -131856.35
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.7,
+                "point": [
+                  -17165.7,
+                  16.1,
+                  -131856.35
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.9,
+                "point": [
+                  -17165.7,
+                  18.700000000000003,
+                  -131856.35
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.18,
+                "point": [
+                  -17165.7,
+                  9.34,
+                  -131852.55
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.43,
+                "point": [
+                  -17165.7,
+                  12.59,
+                  -131852.55
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.7,
+                "point": [
+                  -17165.7,
+                  16.1,
+                  -131852.55
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.9,
+                "point": [
+                  -17165.7,
+                  18.700000000000003,
+                  -131852.55
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.18,
+                "point": [
+                  -17165.7,
+                  9.34,
+                  -131848.75
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.43,
+                "point": [
+                  -17165.7,
+                  12.59,
+                  -131848.75
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.7,
+                "point": [
+                  -17165.7,
+                  16.1,
+                  -131848.75
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.9,
+                "point": [
+                  -17165.7,
+                  18.700000000000003,
+                  -131848.75
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.18,
+                "point": [
+                  -17165.7,
+                  9.34,
+                  -131845.9
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.43,
+                "point": [
+                  -17165.7,
+                  12.59,
+                  -131845.9
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.7,
+                "point": [
+                  -17165.7,
+                  16.1,
+                  -131845.9
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.9,
+                "point": [
+                  -17165.7,
+                  18.700000000000003,
+                  -131845.9
+                ],
+                "blocker": null
+              }
+            ],
+            "clear": 20,
+            "blocked": 0,
+            "total": 20
+          },
+          "sight": {
+            "hits": 34,
+            "blocked": 0,
+            "misses": 0,
+            "bins": 34,
+            "ratio": 1,
+            "occupancy": 0.29156895800850435,
+            "bounds": [
+              -0.6603377672663038,
+              0.4820218224702636,
+              -0.5060436332790134,
+              0.5148921933313845
+            ],
+            "behind": 0
+          },
+          "compositionEnvelope": {
+            "bounds": [
+              -0.7296783723578026,
+              0.540206292039532,
+              -0.5754606783496332,
+              0.575460678349767
+            ],
+            "behind": 0,
+            "corners": 14672
+          },
+          "denseSilhouette": {
+            "schema": "mythwrought.dense-whole-source-silhouette.v1",
+            "candidateOnly": true,
+            "grid": [
+              56,
+              40
+            ],
+            "bins": 521,
+            "hit": 521,
+            "blocked": 0,
+            "miss": 0,
+            "behind": 0,
+            "foreign": [],
+            "ready": true
+          }
+        },
+        {
+          "label": "business-exact-wispbank-1",
+          "seat": [
+            -17135,
+            7,
+            -131854
+          ],
+          "target": [
+            -17156,
+            14.655315240947541,
+            -131853.5
+          ],
+          "angle": 1.594601352979967,
+          "gap": 11.5,
+          "visible": [
+            "-1072,-8241",
+            "-1072,-8242",
+            "-1073,-8241",
+            "-1073,-8242"
+          ],
+          "ineligible": [],
+          "countable": [
+            "-1072,-8241",
+            "-1072,-8242",
+            "-1073,-8241",
+            "-1073,-8242"
+          ],
+          "foreground": {
+            "face": "east",
+            "rays": [
+              {
+                "f": 0.15,
+                "h": 0.18,
+                "point": [
+                  -17146.3,
+                  9.34,
+                  -131860.15
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.43,
+                "point": [
+                  -17146.3,
+                  12.59,
+                  -131860.15
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.7,
+                "point": [
+                  -17146.3,
+                  16.1,
+                  -131860.15
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.9,
+                "point": [
+                  -17146.3,
+                  18.700000000000003,
+                  -131860.15
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.18,
+                "point": [
+                  -17146.3,
+                  9.34,
+                  -131856.35
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.43,
+                "point": [
+                  -17146.3,
+                  12.59,
+                  -131856.35
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.7,
+                "point": [
+                  -17146.3,
+                  16.1,
+                  -131856.35
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.9,
+                "point": [
+                  -17146.3,
+                  18.700000000000003,
+                  -131856.35
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.18,
+                "point": [
+                  -17146.3,
+                  9.34,
+                  -131852.55
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.43,
+                "point": [
+                  -17146.3,
+                  12.59,
+                  -131852.55
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.7,
+                "point": [
+                  -17146.3,
+                  16.1,
+                  -131852.55
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.9,
+                "point": [
+                  -17146.3,
+                  18.700000000000003,
+                  -131852.55
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.18,
+                "point": [
+                  -17146.3,
+                  9.34,
+                  -131848.75
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.43,
+                "point": [
+                  -17146.3,
+                  12.59,
+                  -131848.75
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.7,
+                "point": [
+                  -17146.3,
+                  16.1,
+                  -131848.75
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.9,
+                "point": [
+                  -17146.3,
+                  18.700000000000003,
+                  -131848.75
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.18,
+                "point": [
+                  -17146.3,
+                  9.34,
+                  -131845.9
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.43,
+                "point": [
+                  -17146.3,
+                  12.59,
+                  -131845.9
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.7,
+                "point": [
+                  -17146.3,
+                  16.1,
+                  -131845.9
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.9,
+                "point": [
+                  -17146.3,
+                  18.700000000000003,
+                  -131845.9
+                ],
+                "blocker": null
+              }
+            ],
+            "clear": 20,
+            "blocked": 0,
+            "total": 20
+          },
+          "sight": {
+            "hits": 40,
+            "blocked": 0,
+            "misses": 0,
+            "bins": 40,
+            "ratio": 1,
+            "occupancy": 0.3248038310875817,
+            "bounds": [
+              -0.619047879733342,
+              0.619047879733342,
+              -0.5249346712177638,
+              0.5244311103999445
+            ],
+            "behind": 0
+          },
+          "compositionEnvelope": {
+            "bounds": [
+              -0.6913627225397597,
+              0.6913627225397597,
+              -0.5999920257697777,
+              0.5999920257697775
+            ],
+            "behind": 0,
+            "corners": 14672
+          },
+          "denseSilhouette": {
+            "schema": "mythwrought.dense-whole-source-silhouette.v1",
+            "candidateOnly": true,
+            "grid": [
+              56,
+              40
+            ],
+            "bins": 555,
+            "hit": 555,
+            "blocked": 0,
+            "miss": 0,
+            "behind": 0,
+            "foreign": [],
+            "ready": true
+          }
+        }
+      ],
+      "candidateCount": 2,
+      "denseWholeSilhouetteRequired": true,
+      "strictWholeSourcePerView": true,
+      "ready": true,
+      "reason": "static-foreground-and-owner-union-pass",
+      "requireSourceAim": true
+    },
+    "settledViews": [
+      {
+        "seat": [
+          -17179,
+          7,
+          -131853
+        ],
+        "feet": 7.001833333333334,
+        "dense": {
+          "schema": "mythwrought.dense-whole-source-silhouette.v1",
+          "candidateOnly": true,
+          "grid": [
+            56,
+            40
+          ],
+          "bins": 522,
+          "hit": 522,
+          "blocked": 0,
+          "miss": 0,
+          "behind": 0,
+          "foreign": [],
+          "ready": true
+        },
+        "step": {
+          "stepped": false,
+          "landed": false,
+          "jumped": false,
+          "hitWall": false,
+          "ceiling": false
+        }
+      },
+      {
+        "seat": [
+          -17135,
+          7,
+          -131854
+        ],
+        "feet": 7.001833333333334,
+        "dense": {
+          "schema": "mythwrought.dense-whole-source-silhouette.v1",
+          "candidateOnly": true,
+          "grid": [
+            56,
+            40
+          ],
+          "bins": 555,
+          "hit": 555,
+          "blocked": 0,
+          "miss": 0,
+          "behind": 0,
+          "foreign": [],
+          "ready": true
+        },
+        "step": {
+          "stepped": false,
+          "landed": false,
+          "jumped": false,
+          "hitWall": false,
+          "ceiling": false
+        }
+      }
+    ],
+    "actorViews": [
+      {
+        "seat": [
+          -17160,
+          9,
+          -131856
+        ],
+        "point": [
+          -17162.5,
+          9,
+          -131855.5
+        ],
+        "waypoint": 13,
+        "actualStockPhysicalPreflight": true,
+        "liveRenderedActorNotTested": true,
+        "seatWalk": {
+          "forward": {
+            "ok": true,
+            "frames": 117,
+            "reached": 9,
+            "reason": null
+          },
+          "reverse": {
+            "ok": true,
+            "frames": 117,
+            "reached": 9,
+            "reason": null
+          },
+          "source": [
+            [
+              12,
+              2,
+              5
+            ],
+            [
+              11,
+              2,
+              5
+            ],
+            [
+              10,
+              2,
+              5
+            ],
+            [
+              9,
+              2,
+              5
+            ],
+            [
+              8,
+              2,
+              5
+            ],
+            [
+              7,
+              2,
+              5
+            ],
+            [
+              6,
+              2,
+              5
+            ],
+            [
+              6,
+              2,
+              6
+            ],
+            [
+              6,
+              2,
+              7
+            ]
+          ]
+        },
+        "rays": [
+          {
+            "eye": [
+              -17159.5,
+              10.55,
+              -131855.5
+            ],
+            "target": [
+              -17162.5,
+              9.25,
+              -131855.5
+            ],
+            "dist": 3.269556544854363,
+            "clear": true
+          },
+          {
+            "eye": [
+              -17159.5,
+              10.55,
+              -131855.5
+            ],
+            "target": [
+              -17162.5,
+              9.95,
+              -131855.5
+            ],
+            "dist": 3.059411708155671,
+            "clear": true
+          },
+          {
+            "eye": [
+              -17159.5,
+              10.55,
+              -131855.5
+            ],
+            "target": [
+              -17162.5,
+              10.52,
+              -131855.5
+            ],
+            "dist": 3.000149996250187,
+            "clear": true
+          }
+        ]
+      },
+      {
+        "seat": [
+          -17152,
+          9,
+          -131860
+        ],
+        "point": [
+          -17153.5,
+          9,
+          -131859.5
+        ],
+        "waypoint": 0,
+        "actualStockPhysicalPreflight": true,
+        "liveRenderedActorNotTested": true,
+        "seatWalk": {
+          "forward": {
+            "ok": true,
+            "frames": 60,
+            "reached": 5,
+            "reason": null
+          },
+          "reverse": {
+            "ok": true,
+            "frames": 60,
+            "reached": 5,
+            "reason": null
+          },
+          "source": [
+            [
+              12,
+              2,
+              5
+            ],
+            [
+              13,
+              2,
+              5
+            ],
+            [
+              14,
+              2,
+              5
+            ],
+            [
+              14,
+              2,
+              4
+            ],
+            [
+              14,
+              2,
+              3
+            ]
+          ]
+        },
+        "rays": [
+          {
+            "eye": [
+              -17151.5,
+              10.55,
+              -131859.5
+            ],
+            "target": [
+              -17153.5,
+              9.25,
+              -131859.5
+            ],
+            "dist": 2.385372088375313,
+            "clear": true
+          },
+          {
+            "eye": [
+              -17151.5,
+              10.55,
+              -131859.5
+            ],
+            "target": [
+              -17153.5,
+              9.95,
+              -131859.5
+            ],
+            "dist": 2.0880613017821106,
+            "clear": true
+          },
+          {
+            "eye": [
+              -17151.5,
+              10.55,
+              -131859.5
+            ],
+            "target": [
+              -17153.5,
+              10.52,
+              -131859.5
+            ],
+            "dist": 2.0002249873451734,
+            "clear": true
+          }
+        ]
+      }
+    ],
+    "fullOwnerColumns": [
+      "-17135,-131854",
+      "-17145,-131843",
+      "-17145,-131844",
+      "-17145,-131845",
+      "-17145,-131846",
+      "-17145,-131847",
+      "-17145,-131848",
+      "-17145,-131849",
+      "-17145,-131850",
+      "-17145,-131851",
+      "-17145,-131852",
+      "-17145,-131853",
+      "-17145,-131854",
+      "-17145,-131855",
+      "-17145,-131856",
+      "-17145,-131857",
+      "-17145,-131858",
+      "-17145,-131859",
+      "-17145,-131860",
+      "-17145,-131861",
+      "-17145,-131862",
+      "-17145,-131863",
+      "-17145,-131864",
+      "-17146,-131843",
+      "-17146,-131844",
+      "-17146,-131845",
+      "-17146,-131846",
+      "-17146,-131847",
+      "-17146,-131848",
+      "-17146,-131849",
+      "-17146,-131850",
+      "-17146,-131851",
+      "-17146,-131852",
+      "-17146,-131853",
+      "-17146,-131854",
+      "-17146,-131855",
+      "-17146,-131856",
+      "-17146,-131857",
+      "-17146,-131858",
+      "-17146,-131859",
+      "-17146,-131860",
+      "-17146,-131861",
+      "-17146,-131862",
+      "-17146,-131863",
+      "-17146,-131864",
+      "-17147,-131843",
+      "-17147,-131844",
+      "-17147,-131845",
+      "-17147,-131846",
+      "-17147,-131847",
+      "-17147,-131848",
+      "-17147,-131849",
+      "-17147,-131850",
+      "-17147,-131851",
+      "-17147,-131852",
+      "-17147,-131853",
+      "-17147,-131854",
+      "-17147,-131855",
+      "-17147,-131856",
+      "-17147,-131857",
+      "-17147,-131858",
+      "-17147,-131859",
+      "-17147,-131860",
+      "-17147,-131861",
+      "-17147,-131862",
+      "-17147,-131863",
+      "-17147,-131864",
+      "-17148,-131843",
+      "-17148,-131844",
+      "-17148,-131845",
+      "-17148,-131846",
+      "-17148,-131847",
+      "-17148,-131848",
+      "-17148,-131849",
+      "-17148,-131850",
+      "-17148,-131851",
+      "-17148,-131852",
+      "-17148,-131853",
+      "-17148,-131854",
+      "-17148,-131855",
+      "-17148,-131856",
+      "-17148,-131857",
+      "-17148,-131858",
+      "-17148,-131859",
+      "-17148,-131860",
+      "-17148,-131861",
+      "-17148,-131862",
+      "-17148,-131863",
+      "-17148,-131864",
+      "-17149,-131843",
+      "-17149,-131844",
+      "-17149,-131845",
+      "-17149,-131846",
+      "-17149,-131847",
+      "-17149,-131848",
+      "-17149,-131849",
+      "-17149,-131850",
+      "-17149,-131851",
+      "-17149,-131852",
+      "-17149,-131853",
+      "-17149,-131854",
+      "-17149,-131855",
+      "-17149,-131856",
+      "-17149,-131857",
+      "-17149,-131858",
+      "-17149,-131859",
+      "-17149,-131860",
+      "-17149,-131861",
+      "-17149,-131862",
+      "-17149,-131863",
+      "-17149,-131864",
+      "-17149,-131869",
+      "-17150,-131843",
+      "-17150,-131844",
+      "-17150,-131845",
+      "-17150,-131846",
+      "-17150,-131847",
+      "-17150,-131848",
+      "-17150,-131849",
+      "-17150,-131850",
+      "-17150,-131851",
+      "-17150,-131852",
+      "-17150,-131853",
+      "-17150,-131854",
+      "-17150,-131855",
+      "-17150,-131856",
+      "-17150,-131857",
+      "-17150,-131858",
+      "-17150,-131859",
+      "-17150,-131860",
+      "-17150,-131861",
+      "-17150,-131862",
+      "-17150,-131863",
+      "-17150,-131864",
+      "-17150,-131869",
+      "-17151,-131843",
+      "-17151,-131844",
+      "-17151,-131845",
+      "-17151,-131846",
+      "-17151,-131847",
+      "-17151,-131848",
+      "-17151,-131849",
+      "-17151,-131850",
+      "-17151,-131851",
+      "-17151,-131852",
+      "-17151,-131853",
+      "-17151,-131854",
+      "-17151,-131855",
+      "-17151,-131856",
+      "-17151,-131857",
+      "-17151,-131858",
+      "-17151,-131859",
+      "-17151,-131860",
+      "-17151,-131861",
+      "-17151,-131862",
+      "-17151,-131863",
+      "-17151,-131864",
+      "-17151,-131869",
+      "-17152,-131843",
+      "-17152,-131844",
+      "-17152,-131845",
+      "-17152,-131846",
+      "-17152,-131847",
+      "-17152,-131848",
+      "-17152,-131849",
+      "-17152,-131850",
+      "-17152,-131851",
+      "-17152,-131852",
+      "-17152,-131853",
+      "-17152,-131854",
+      "-17152,-131855",
+      "-17152,-131856",
+      "-17152,-131857",
+      "-17152,-131858",
+      "-17152,-131859",
+      "-17152,-131860",
+      "-17152,-131861",
+      "-17152,-131862",
+      "-17152,-131863",
+      "-17152,-131864",
+      "-17152,-131869",
+      "-17153,-131843",
+      "-17153,-131844",
+      "-17153,-131845",
+      "-17153,-131846",
+      "-17153,-131847",
+      "-17153,-131848",
+      "-17153,-131849",
+      "-17153,-131850",
+      "-17153,-131851",
+      "-17153,-131852",
+      "-17153,-131853",
+      "-17153,-131854",
+      "-17153,-131855",
+      "-17153,-131856",
+      "-17153,-131857",
+      "-17153,-131858",
+      "-17153,-131859",
+      "-17153,-131860",
+      "-17153,-131861",
+      "-17153,-131862",
+      "-17153,-131863",
+      "-17153,-131864",
+      "-17153,-131869",
+      "-17154,-131843",
+      "-17154,-131844",
+      "-17154,-131845",
+      "-17154,-131846",
+      "-17154,-131847",
+      "-17154,-131848",
+      "-17154,-131849",
+      "-17154,-131850",
+      "-17154,-131851",
+      "-17154,-131852",
+      "-17154,-131853",
+      "-17154,-131854",
+      "-17154,-131855",
+      "-17154,-131856",
+      "-17154,-131857",
+      "-17154,-131858",
+      "-17154,-131859",
+      "-17154,-131860",
+      "-17154,-131861",
+      "-17154,-131862",
+      "-17154,-131863",
+      "-17154,-131864",
+      "-17154,-131869",
+      "-17155,-131843",
+      "-17155,-131844",
+      "-17155,-131845",
+      "-17155,-131846",
+      "-17155,-131847",
+      "-17155,-131848",
+      "-17155,-131849",
+      "-17155,-131850",
+      "-17155,-131851",
+      "-17155,-131852",
+      "-17155,-131853",
+      "-17155,-131854",
+      "-17155,-131855",
+      "-17155,-131856",
+      "-17155,-131857",
+      "-17155,-131858",
+      "-17155,-131859",
+      "-17155,-131860",
+      "-17155,-131861",
+      "-17155,-131862",
+      "-17155,-131863",
+      "-17155,-131864",
+      "-17155,-131869",
+      "-17156,-131843",
+      "-17156,-131844",
+      "-17156,-131845",
+      "-17156,-131846",
+      "-17156,-131847",
+      "-17156,-131848",
+      "-17156,-131849",
+      "-17156,-131850",
+      "-17156,-131851",
+      "-17156,-131852",
+      "-17156,-131853",
+      "-17156,-131854",
+      "-17156,-131855",
+      "-17156,-131856",
+      "-17156,-131857",
+      "-17156,-131858",
+      "-17156,-131859",
+      "-17156,-131860",
+      "-17156,-131861",
+      "-17156,-131862",
+      "-17156,-131863",
+      "-17156,-131864",
+      "-17156,-131869",
+      "-17157,-131843",
+      "-17157,-131844",
+      "-17157,-131845",
+      "-17157,-131846",
+      "-17157,-131847",
+      "-17157,-131848",
+      "-17157,-131849",
+      "-17157,-131850",
+      "-17157,-131851",
+      "-17157,-131852",
+      "-17157,-131853",
+      "-17157,-131854",
+      "-17157,-131855",
+      "-17157,-131856",
+      "-17157,-131857",
+      "-17157,-131858",
+      "-17157,-131859",
+      "-17157,-131860",
+      "-17157,-131861",
+      "-17157,-131862",
+      "-17157,-131863",
+      "-17157,-131864",
+      "-17157,-131865",
+      "-17157,-131866",
+      "-17157,-131867",
+      "-17157,-131868",
+      "-17157,-131869",
+      "-17158,-131843",
+      "-17158,-131844",
+      "-17158,-131845",
+      "-17158,-131846",
+      "-17158,-131847",
+      "-17158,-131848",
+      "-17158,-131849",
+      "-17158,-131850",
+      "-17158,-131851",
+      "-17158,-131852",
+      "-17158,-131853",
+      "-17158,-131854",
+      "-17158,-131855",
+      "-17158,-131856",
+      "-17158,-131857",
+      "-17158,-131858",
+      "-17158,-131859",
+      "-17158,-131860",
+      "-17158,-131861",
+      "-17158,-131862",
+      "-17158,-131863",
+      "-17158,-131864",
+      "-17158,-131869",
+      "-17159,-131843",
+      "-17159,-131844",
+      "-17159,-131845",
+      "-17159,-131846",
+      "-17159,-131847",
+      "-17159,-131848",
+      "-17159,-131849",
+      "-17159,-131850",
+      "-17159,-131851",
+      "-17159,-131852",
+      "-17159,-131853",
+      "-17159,-131854",
+      "-17159,-131855",
+      "-17159,-131856",
+      "-17159,-131857",
+      "-17159,-131858",
+      "-17159,-131859",
+      "-17159,-131860",
+      "-17159,-131861",
+      "-17159,-131862",
+      "-17159,-131863",
+      "-17159,-131864",
+      "-17159,-131869",
+      "-17160,-131843",
+      "-17160,-131844",
+      "-17160,-131845",
+      "-17160,-131846",
+      "-17160,-131847",
+      "-17160,-131848",
+      "-17160,-131849",
+      "-17160,-131850",
+      "-17160,-131851",
+      "-17160,-131852",
+      "-17160,-131853",
+      "-17160,-131854",
+      "-17160,-131855",
+      "-17160,-131856",
+      "-17160,-131857",
+      "-17160,-131858",
+      "-17160,-131859",
+      "-17160,-131860",
+      "-17160,-131861",
+      "-17160,-131862",
+      "-17160,-131863",
+      "-17160,-131864",
+      "-17160,-131869",
+      "-17161,-131843",
+      "-17161,-131844",
+      "-17161,-131845",
+      "-17161,-131846",
+      "-17161,-131847",
+      "-17161,-131848",
+      "-17161,-131849",
+      "-17161,-131850",
+      "-17161,-131851",
+      "-17161,-131852",
+      "-17161,-131853",
+      "-17161,-131854",
+      "-17161,-131855",
+      "-17161,-131856",
+      "-17161,-131857",
+      "-17161,-131858",
+      "-17161,-131859",
+      "-17161,-131860",
+      "-17161,-131861",
+      "-17161,-131862",
+      "-17161,-131863",
+      "-17161,-131864",
+      "-17161,-131869",
+      "-17162,-131843",
+      "-17162,-131844",
+      "-17162,-131845",
+      "-17162,-131846",
+      "-17162,-131847",
+      "-17162,-131848",
+      "-17162,-131849",
+      "-17162,-131850",
+      "-17162,-131851",
+      "-17162,-131852",
+      "-17162,-131853",
+      "-17162,-131854",
+      "-17162,-131855",
+      "-17162,-131856",
+      "-17162,-131857",
+      "-17162,-131858",
+      "-17162,-131859",
+      "-17162,-131860",
+      "-17162,-131861",
+      "-17162,-131862",
+      "-17162,-131863",
+      "-17162,-131864",
+      "-17162,-131869",
+      "-17163,-131843",
+      "-17163,-131844",
+      "-17163,-131845",
+      "-17163,-131846",
+      "-17163,-131847",
+      "-17163,-131848",
+      "-17163,-131849",
+      "-17163,-131850",
+      "-17163,-131851",
+      "-17163,-131852",
+      "-17163,-131853",
+      "-17163,-131854",
+      "-17163,-131855",
+      "-17163,-131856",
+      "-17163,-131857",
+      "-17163,-131858",
+      "-17163,-131859",
+      "-17163,-131860",
+      "-17163,-131861",
+      "-17163,-131862",
+      "-17163,-131863",
+      "-17163,-131864",
+      "-17164,-131843",
+      "-17164,-131844",
+      "-17164,-131845",
+      "-17164,-131846",
+      "-17164,-131847",
+      "-17164,-131848",
+      "-17164,-131849",
+      "-17164,-131850",
+      "-17164,-131851",
+      "-17164,-131852",
+      "-17164,-131853",
+      "-17164,-131854",
+      "-17164,-131855",
+      "-17164,-131856",
+      "-17164,-131857",
+      "-17164,-131858",
+      "-17164,-131859",
+      "-17164,-131860",
+      "-17164,-131861",
+      "-17164,-131862",
+      "-17164,-131863",
+      "-17164,-131864",
+      "-17165,-131843",
+      "-17165,-131844",
+      "-17165,-131845",
+      "-17165,-131846",
+      "-17165,-131847",
+      "-17165,-131848",
+      "-17165,-131849",
+      "-17165,-131850",
+      "-17165,-131851",
+      "-17165,-131852",
+      "-17165,-131853",
+      "-17165,-131854",
+      "-17165,-131855",
+      "-17165,-131856",
+      "-17165,-131857",
+      "-17165,-131858",
+      "-17165,-131859",
+      "-17165,-131860",
+      "-17165,-131861",
+      "-17165,-131862",
+      "-17165,-131863",
+      "-17165,-131864",
+      "-17166,-131843",
+      "-17166,-131844",
+      "-17166,-131845",
+      "-17166,-131846",
+      "-17166,-131847",
+      "-17166,-131848",
+      "-17166,-131849",
+      "-17166,-131850",
+      "-17166,-131851",
+      "-17166,-131852",
+      "-17166,-131853",
+      "-17166,-131854",
+      "-17166,-131855",
+      "-17166,-131856",
+      "-17166,-131857",
+      "-17166,-131858",
+      "-17166,-131859",
+      "-17166,-131860",
+      "-17166,-131861",
+      "-17166,-131862",
+      "-17166,-131863",
+      "-17166,-131864",
+      "-17167,-131843",
+      "-17167,-131844",
+      "-17167,-131845",
+      "-17167,-131846",
+      "-17167,-131847",
+      "-17167,-131848",
+      "-17167,-131849",
+      "-17167,-131850",
+      "-17167,-131851",
+      "-17167,-131852",
+      "-17167,-131853",
+      "-17167,-131854",
+      "-17167,-131855",
+      "-17167,-131856",
+      "-17167,-131857",
+      "-17167,-131858",
+      "-17167,-131859",
+      "-17167,-131860",
+      "-17167,-131861",
+      "-17167,-131862",
+      "-17167,-131863",
+      "-17167,-131864",
+      "-17179,-131853"
+    ],
+    "cameraTiming": {
+      "independentStockRecheck": true,
+      "elapsedMs": 2976.5338999999985
+    },
+    "dryCandidateReady": true,
+    "liveNativeNotRun": true,
+    "officialCredit": 0,
+    "exactFoundationDerivedFromActualStock": true,
+    "foundationRowsSha256": "268b8303fa2e93c4b9263228553b2c8858e930653e69c099dd219fa097c41614"
+  },
+  "wallSeconds": 12.5525582,
+  "currentAuthority": true,
+  "staleOwnerRebindRequired": false,
+  "sourceAndSaveUnchanged": true
+}

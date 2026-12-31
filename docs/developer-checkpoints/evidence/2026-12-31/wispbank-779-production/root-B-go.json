@@ -1,0 +1,95 @@
+{
+  "schema": "mythwrought.root-bank-installed-authorization.v1",
+  "signer": "Root",
+  "decision": "GO",
+  "authorized": true,
+  "publicationAuthorized": false,
+  "leg": "B",
+  "source": "r2:bank:enchanted-forest:medium:01",
+  "version": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+  "queueRevision": 1805,
+  "canonicalHead": "5f675daf7b97c28d498de88c07d71a4aac024005",
+  "queueSha256": "8bfbaba36d3a99ab42344301d3c3cf2560b6d58c0c04259e58126432839e8f4b",
+  "poolSha256": "6796b091062c57cd9d322e66e0b32ff128a397a8e84c4b9ffb48d6edcbfc903e",
+  "claimsSha256": "be658d2795f6319f076590502fbf668398793b59fac8c99f18cf590bfeafeea1",
+  "ownerArchiveSha256": "f018129a6facc5cd8afa2f5d51bb70a72700e0ea93f4829a4f8978826024e486",
+  "operationalSha256": "fe30a6beaa8040501bad06f0b2ff03f65ca55bddd7164f873e4e4024d1dfac7e",
+  "sites": [
+    {
+      "site": "civ:surface-v1:237131:-229:-37",
+      "canonicalId": "r2:bank:enchanted-forest:medium:01",
+      "sourceVersion": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+      "pairSha256": "0825406de2032d6e3abba251537f3182639d5c8710360b13bee0659acd04b9c0",
+      "nativeSha256": "ba733fdb7450d29d72d82f0cd262cb3ae550c8a6c4952226f9561366b3c1c6a8",
+      "cameraSha256": "9a182237f5e0562af325bb54fd090965328b7faff2090b50cce21b11e98d9011",
+      "manifestSha256": "aebf6c99f0d69a86911ec04e4f68fc9bc86cf3a4bb3a24741a2a7868b5776da2",
+      "visualOnly": false
+    }
+  ],
+  "configSha256": "f6582081f22110b98466604c3082f6992b1b54e543c65220b5f38e9fe514c24a",
+  "argsSha256": "248e43a26b8234f7100b6a6fceeb850718a7e499b4e18debef30f4064b52069d",
+  "reservationSha256": "7984f12873686aae746a5a6ced45493c23ac9bac67a0c6ed3baa8420543ac928",
+  "proofPins": [
+    {
+      "path": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/Wispbank-B-current-rebind-q1805.json",
+      "sha256": "a0c1a63cba1bf833298080eb63eb77976907d2c99dc9cb6b75b32759522baa03"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/ROOT-wispbank-pair-reservation-q1801.json",
+      "sha256": "8902e16063439b457087ee640253e31936561f0a64468b22eb50e3d675c45e3e"
+    },
+    {
+      "path": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/site-A-218693/receiver.json",
+      "sha256": "da6121f9e4f300bf8d2baf60c1e22b8f219cd31f3ef605cd118c1da56410d839"
+    },
+    {
+      "path": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/site-B-237131/receiver.json",
+      "sha256": "0fc01ccd344912dd0abf406d73dbdec6ad7faa688d77fb2e23f8b7dab4609608"
+    },
+    {
+      "path": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/site-B-237131/native-pair.json",
+      "sha256": "0825406de2032d6e3abba251537f3182639d5c8710360b13bee0659acd04b9c0"
+    },
+    {
+      "path": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/site-B-237131/native-report.json",
+      "sha256": "ba733fdb7450d29d72d82f0cd262cb3ae550c8a6c4952226f9561366b3c1c6a8"
+    },
+    {
+      "path": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/site-B-237131/exterior-plan.json",
+      "sha256": "9a182237f5e0562af325bb54fd090965328b7faff2090b50cce21b11e98d9011"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/r2-bank-enchanted-forest-medium-01-237131--229_-37-1798715472695.json",
+      "sha256": "a5e5599ae619fce3b58f9bf21854e6404c65ac728ec479cb9f99f5d7f0dfb44a"
+    },
+    {
+      "path": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/wispbank-B-health-plan-q1805.json",
+      "sha256": "8a289778d15a00f29112a83b2103db5ff64529f43372ce535c0c448e6cad1d56"
+    },
+    {
+      "path": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/wispbank-catalog-seed-plan-q1805.json",
+      "sha256": "c5083103f449fcd26a0687e1f856b6322f5f1dbea7c8da06d42cfd2e8f99e6bf"
+    },
+    {
+      "path": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/wispbank-B-installed-closure-q1805-retry1.json",
+      "sha256": "828d0d6308e4530b70bc202941233698144a9c994082124bfee80f74ec716e39"
+    },
+    {
+      "path": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/wispbank-B-dispatch-config-q1805-retry1.json",
+      "sha256": "af10315b7b1bef8ca10f251489c08578741bd999acae04c998854eb724cbea08"
+    },
+    {
+      "path": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/wispbank-B-catalog-second-ticket-q1805-retry1.json",
+      "sha256": "4ed76ef86e52ffe3b9073d7be891fce4ef25a3eb7a6c060f7fdb54b0e57410e3"
+    },
+    {
+      "path": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/site-B-237131/exact-B-target-binding-q1805.json",
+      "sha256": "7d188758d48fe2789f990245c3d734bfa5cebe97da176e1b17a26e37f3063f5e"
+    },
+    {
+      "path": "D:\\MW-CIV-Wispbank-Pixel-Private-q1799\\root-dispatch-wispbank-B-pair-memory-current.mjs",
+      "sha256": "9eb58d2cbd197494d384ca43d2419221ce84c610af97fb29110c21b089f4427f"
+    }
+  ],
+  "expiresUtc": "2026-12-31T11:44:22.688Z"
+}

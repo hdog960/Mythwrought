@@ -1,0 +1,1926 @@
+{
+  "authority": false,
+  "spec": {
+    "schema": "mythwrought.catalog-second-site-dispatch.v1",
+    "purpose": "catalog-second-site",
+    "family": "reviewed-wispbank-exact-ledger-clerk-v1",
+    "canonicalRoot": "D:/MW-CIV-Root-q1447-Canonical",
+    "files": {
+      "queue": "C:/Users/Hunter/Documents/Codex/Mythwrought-Catalog-Queue.json",
+      "claims": "D:/Mythwrought-Local-Workforce-DOT/mythwrought-claims-rev1805.json",
+      "owners": "D:/Mythwrought-Local-Workforce-DOT/owner-pairs-rev1805.json"
+    },
+    "expected": {
+      "head": "5f675daf7b97c28d498de88c07d71a4aac024005",
+      "revision": 1805,
+      "queueSha256": "8bfbaba36d3a99ab42344301d3c3cf2560b6d58c0c04259e58126432839e8f4b",
+      "claimsSha256": "be658d2795f6319f076590502fbf668398793b59fac8c99f18cf590bfeafeea1",
+      "ownerSha256": "f018129a6facc5cd8afa2f5d51bb70a72700e0ea93f4829a4f8978826024e486",
+      "id": "r2:bank:enchanted-forest:medium:01",
+      "version": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+      "contractSha256": "12054777af12d6658ec0a0c7e3703661153df2e053b07aa183c764fa084cf959",
+      "site": "civ:surface-v1:218693:-23:-172",
+      "seed": 218693,
+      "origin": [
+        -17166,
+        7,
+        -131863
+      ],
+      "turns": 0,
+      "receiptPath": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/receipt.json",
+      "receiptSha256": "3b982f3a3ca57a18178d2c549e3899d6f1968f1d74cbb5322e323c6786b5dfea",
+      "reportPath": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/actual-job-report.json",
+      "reportSha256": "81d36f35ded6b749958ce8abba960bec6ee37299e4c79299cf90762eba00d60c",
+      "pairPath": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/native-pair.json",
+      "pairSha256": "fe1ce9ef44123dfe658bad7e05f47ec9388f73ce3d89727385f8d1d0923d95ba"
+    },
+    "contract": {
+      "canonicalId": "r2:bank:enchanted-forest:medium:01",
+      "sourceVersion": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+      "dimensions": [
+        20,
+        13,
+        19
+      ],
+      "foundations": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          17,
+          0
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          17,
+          2
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          19,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          19,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          17,
+          4
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          19,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          16,
+          5
+        ],
+        [
+          17,
+          5
+        ],
+        [
+          18,
+          5
+        ],
+        [
+          19,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          17,
+          6
+        ],
+        [
+          18,
+          6
+        ],
+        [
+          19,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          16,
+          7
+        ],
+        [
+          17,
+          7
+        ],
+        [
+          18,
+          7
+        ],
+        [
+          19,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          15,
+          8
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          17,
+          8
+        ],
+        [
+          18,
+          8
+        ],
+        [
+          19,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          16,
+          9
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          18,
+          9
+        ],
+        [
+          19,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          16,
+          10
+        ],
+        [
+          17,
+          10
+        ],
+        [
+          18,
+          10
+        ],
+        [
+          19,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          19,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          18,
+          12
+        ],
+        [
+          19,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          13
+        ],
+        [
+          18,
+          13
+        ],
+        [
+          19,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          17,
+          14
+        ],
+        [
+          18,
+          14
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          3,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          19,
+          16
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          3,
+          17
+        ],
+        [
+          4,
+          17
+        ],
+        [
+          5,
+          17
+        ],
+        [
+          6,
+          17
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          17
+        ],
+        [
+          19,
+          17
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          1,
+          18
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          3,
+          18
+        ],
+        [
+          4,
+          18
+        ],
+        [
+          5,
+          18
+        ],
+        [
+          6,
+          18
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          9,
+          18
+        ],
+        [
+          10,
+          18
+        ],
+        [
+          11,
+          18
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          13,
+          18
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          16,
+          18
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          18
+        ]
+      ],
+      "entrances": [
+        {
+          "at": [
+            9,
+            2,
+            0
+          ],
+          "facing": "north",
+          "road": true
+        }
+      ],
+      "orientations": [
+        0
+      ],
+      "surfaceKinds": [
+        "enchanted"
+      ],
+      "setbacks": 1,
+      "maxFoundationDepth": 4,
+      "maxFoundationCells": 3000,
+      "maxSurfaceRise": 4
+    },
+    "target": {
+      "id": "r2:bank:enchanted-forest:medium:01",
+      "version": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+      "site": "civ:surface-v1:237131:-229:-37",
+      "seed": 237131,
+      "region": [
+        -229,
+        -37
+      ],
+      "pairSha256": "0825406de2032d6e3abba251537f3182639d5c8710360b13bee0659acd04b9c0"
+    },
+    "artifacts": {
+      "actual-job-report.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/actual-job-report.json",
+        "sha256": "81d36f35ded6b749958ce8abba960bec6ee37299e4c79299cf90762eba00d60c"
+      },
+      "cold-actor-actual.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/cold-actor-actual.json",
+        "sha256": "c06a6dff39d12796cf32bd1fa7be87818b5d73079491a4e46e95b47bc7cc19c1"
+      },
+      "cold-actor.png": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/cold-actor.png",
+        "sha256": "95adac8c8016e8858e4cbe5b3aec567fa8fa511607dc63f5d6c133f4be5eff9d"
+      },
+      "cold-audit.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/cold-audit.json",
+        "sha256": "5b244b90c2e984c05d789dd0958493eba180306963eb495f00a1d399f8d66236"
+      },
+      "cold-clerk.png": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/cold-clerk.png",
+        "sha256": "bfaee86d2668d30bd12da14d1ca564a3afd075cfe9827167c3f7b4d349495ebf"
+      },
+      "cold-front.png": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/cold-front.png",
+        "sha256": "302fc4790162bbc29dc9c6a320a239ec297a1ced2d79436cd4a07fc0c5b21d68"
+      },
+      "cold-layout.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/cold-layout.json",
+        "sha256": "20fc60b4f0022dd2cd40c4dcf56a14631fd19a1b13da812be636162e442fe0a8"
+      },
+      "cold-source-exterior-0.png": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/cold-source-exterior-0.png",
+        "sha256": "a29b7be939a7725412900d44cfe50ec4cdbad90ee51cfc9f55ff5a2adda367fd"
+      },
+      "cold-source-exterior-1.png": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/cold-source-exterior-1.png",
+        "sha256": "f5c33a86b7d9ff96d7a38ae3b6606e70e831101b8b2d98dc605ef55223b156ab"
+      },
+      "cold-source-visual-report.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/cold-source-visual-report.json",
+        "sha256": "81da66446eb192507e075c30cc287cc7e156d9787d9ee3d3ebf9dd6620844227"
+      },
+      "exterior-plan.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/exterior-plan.json",
+        "sha256": "752cc62104ff3ce768160b76a7ad81329ee32d5b6fefd88ab3bb8a63c5b13e4d"
+      },
+      "front.png": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/front.png",
+        "sha256": "4df3579afdbb3dda670f560d21bba11b1aba57932c3d545f40f3f4ae8aed7e37"
+      },
+      "interior.png": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/interior.png",
+        "sha256": "d3cb10a536896ce2eb2bf2d9879a86c847886b0cf34b4cfcd3ad94fe41ae504e"
+      },
+      "journal.png": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/journal.png",
+        "sha256": "a4d2623b71873dbca46173989a92b2f6f58094221a037db08b370755af3537d6"
+      },
+      "ledger.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/ledger.json",
+        "sha256": "ebf53a63352402421e76c93fd3e7c2b989a3b1b56f8c5e91ccfd613a54bb24ae"
+      },
+      "native-pair.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/native-pair.json",
+        "sha256": "fe1ce9ef44123dfe658bad7e05f47ec9388f73ce3d89727385f8d1d0923d95ba"
+      },
+      "native-report.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/native-report.json",
+        "sha256": "2fea7a2e5cb3c6b961864cc9e7ba44694a93947fd44fc6d73b16290762a2a4ac"
+      },
+      "original.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/original.json",
+        "sha256": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b"
+      },
+      "progress.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/progress.json",
+        "sha256": "81d36f35ded6b749958ce8abba960bec6ee37299e4c79299cf90762eba00d60c"
+      },
+      "receiver.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/receiver.json",
+        "sha256": "da6121f9e4f300bf8d2baf60c1e22b8f219cd31f3ef605cd118c1da56410d839"
+      },
+      "role-cold-checkpoint.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/role-cold-checkpoint.json",
+        "sha256": "157fd03e8a77a8305a35a50d585d7c48d1fd5f6f804c1c0b3f6b9c4fb8f85ca4"
+      },
+      "role-save-checkpoint.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/role-save-checkpoint.json",
+        "sha256": "7a0cdafea34ba479dc8394b40df770c651c803dcc1a3f0522a965fef956069dc"
+      },
+      "settings-save.png": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/settings-save.png",
+        "sha256": "089cb05c1af274a376dcb08d3b46d286cbb6b4911ffbb78b83300fecb3f4e346"
+      },
+      "typed-original-optics.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/typed-original-optics.json",
+        "sha256": "7d61f48a92768d9bc2beeaba96ab61887f02e44cb512f84f9fdbf31787831f5e"
+      },
+      "warm-actor-actual.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/warm-actor-actual.json",
+        "sha256": "a177998052dfe76ff754efa67ffb8aedf79caac30124e4103ba3e294009d2641"
+      },
+      "warm-actor.png": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/warm-actor.png",
+        "sha256": "3b4eb9173a14b6aca1f0954cffa333c3c2ecc838488309978b52ce49f17122c2"
+      },
+      "warm-layout.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/warm-layout.json",
+        "sha256": "552e01bd5e5ad94d331104feae88be73c996c76c5a7deeeb2e3b718efd3419d6"
+      },
+      "warm-source-exterior-0.png": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/warm-source-exterior-0.png",
+        "sha256": "f4d6ed5ecd275d1fcd18ce727dddaeef6e96d475cecd6315e64d73fac54167bd"
+      },
+      "warm-source-exterior-1.png": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/warm-source-exterior-1.png",
+        "sha256": "9c7f4d18f6ec1369d519f2dcbabedc0804aa43d65a7ae7858af13a5bf32b6bc4"
+      },
+      "warm-source-visual-report.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/warm-source-visual-report.json",
+        "sha256": "02965976e58d5140e26e5f1feba826bd20f68ad76d0e050dfea7d8db8dbc12a5"
+      },
+      "workday.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/workday.json",
+        "sha256": "3146a46c49c9c90a98064691b5dbf1ffc9bc9a7d4aa0975c336a050c389814d5"
+      },
+      "private-manifest.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/private-manifest.json",
+        "sha256": "aebf6c99f0d69a86911ec04e4f68fc9bc86cf3a4bb3a24741a2a7868b5776da2"
+      },
+      "actual-installed-runner.mjs": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/actual-installed-runner.mjs",
+        "sha256": "8ca6e96c2706a92a378c72064f8085029eb0388bd6869270f4923fb44f313ac4"
+      },
+      "typed-original-bank.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/typed-original-bank.json",
+        "sha256": "837e9382f9aab9fecd9848281aa6f823d0126e9760b3d1d8130ee66fb5f6c7e2"
+      },
+      "typed-source-binding.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/typed-source-binding.json",
+        "sha256": "801d834b531f45d683650c8fac7b8d1aa7c781733a5d20563e169b6272356747"
+      },
+      "typed-source-contract.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/typed-source-contract.json",
+        "sha256": "12054777af12d6658ec0a0c7e3703661153df2e053b07aa183c764fa084cf959"
+      },
+      "actual-actor-helper.mjs": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/actual-actor-helper.mjs",
+        "sha256": "6f3cf0ce7f5a0c817365220fe405a685901cbcbbe043cd7b3f3433fa141e13f4"
+      },
+      "actual-grounded-seat-helper.mjs": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/actual-grounded-seat-helper.mjs",
+        "sha256": "3f916b9bd5c29f9de7cd666e65aa0388f4e8cd837548c3b1e309a96a8395e866"
+      },
+      "direct-visual-review.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/direct-visual-review.json",
+        "sha256": "6a2301a1ff66d96b8390858da9f899b42d549772d23a110df081789e63927c29"
+      },
+      "job-ready-receipt.json": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/job-ready-receipt.json",
+        "sha256": "a9562d49bbea4262b352335c9c7b58f35fb8b241f6f2b604eaf1f075e9ce164a"
+      }
+    },
+    "launch": {
+      "kind": "installed",
+      "configPath": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/wispbank-B-dispatch-config-q1805-retry1.json",
+      "configSha256": "f6582081f22110b98466604c3082f6992b1b54e543c65220b5f38e9fe514c24a",
+      "args": [
+        "D:/MW-CIV-Wispbank-Pixel-Private-q1799/site-B-237131",
+        "D:/MW-CIV-Wispbank-Pixel-Private-q1799/site-B-237131/native-report.json",
+        "D:/MW-CIV-Wispbank-Pixel-Private-q1799/site-B-237131/native-pair.json"
+      ],
+      "targetBindingPath": "D:/MW-CIV-Wispbank-Pixel-Private-q1799/site-B-237131/exact-B-target-binding-q1805.json",
+      "targetBindingSha256": "7d188758d48fe2789f990245c3d734bfa5cebe97da176e1b17a26e37f3063f5e"
+    }
+  },
+  "gate": {
+    "schema": "mythwrought.retained-first-site-dispatch-gate.v1",
+    "historicalRoleVerified": true,
+    "currentLawfulSite": true,
+    "readyForIndependentSecondSite": true,
+    "reason": "verified-current-positive-first-site",
+    "geometry": {
+      "owner": "r2:bank:enchanted-forest:medium:01",
+      "version": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+      "seed": 218693,
+      "site": "civ:surface-v1:218693:-23:-172",
+      "origin": [
+        -17166,
+        7,
+        -131863
+      ],
+      "turns": 0,
+      "dimensions": [
+        20,
+        13,
+        19
+      ],
+      "road": [
+        [
+          -17161,
+          6,
+          -131869
+        ],
+        [
+          -17160,
+          6,
+          -131869
+        ],
+        [
+          -17159,
+          6,
+          -131869
+        ],
+        [
+          -17158,
+          6,
+          -131869
+        ],
+        [
+          -17157,
+          6,
+          -131869
+        ],
+        [
+          -17154,
+          5,
+          -131869
+        ],
+        [
+          -17153,
+          5,
+          -131869
+        ],
+        [
+          -17152,
+          5,
+          -131869
+        ],
+        [
+          -17151,
+          5,
+          -131869
+        ],
+        [
+          -17150,
+          5,
+          -131869
+        ]
+      ],
+      "placementSha256": "5ed9bba563a85a4f7a60efcf203ba046427a886aa57ff08ca96ef12da666aad5",
+      "pavingSha256": "3e342200ce6254eff466a87579aaf7de5af2e513ee76d5c1de714205cb0a9f85"
+    },
+    "review": {
+      "queueRevision": 1805,
+      "snapshotSha256": "be658d2795f6319f076590502fbf668398793b59fac8c99f18cf590bfeafeea1",
+      "archiveSha256": "f018129a6facc5cd8afa2f5d51bb70a72700e0ea93f4829a4f8978826024e486",
+      "geometrySha256": "8856bc973521eab89ecd101037a8644d0aa23a6e8d42659e9226e3491d9471e3",
+      "state": "owner-overlap",
+      "advanced": false,
+      "conflicts": [
+        {
+          "owner": "r2:bank:enchanted-forest:medium:01",
+          "version": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+          "origin": [
+            -17166,
+            7,
+            -131863
+          ],
+          "turns": 0,
+          "pairSha256": "fe1ce9ef44123dfe658bad7e05f47ec9388f73ce3d89727385f8d1d0923d95ba",
+          "reason": "road-road",
+          "at": [
+            -17161,
+            6,
+            -131869
+          ]
+        },
+        {
+          "owner": "r2:bank:enchanted-forest:medium:01",
+          "version": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+          "origin": [
+            -17166,
+            7,
+            -131863
+          ],
+          "turns": 0,
+          "pairSha256": "fe1ce9ef44123dfe658bad7e05f47ec9388f73ce3d89727385f8d1d0923d95ba",
+          "reason": "plot-plot"
+        }
+      ],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "foreign": [],
+    "exactOwner": false,
+    "exactReservation": true,
+    "uncovered": [],
+    "expected": {
+      "head": "5f675daf7b97c28d498de88c07d71a4aac024005",
+      "revision": 1805,
+      "queueSha256": "8bfbaba36d3a99ab42344301d3c3cf2560b6d58c0c04259e58126432839e8f4b",
+      "claimsSha256": "be658d2795f6319f076590502fbf668398793b59fac8c99f18cf590bfeafeea1",
+      "ownerSha256": "f018129a6facc5cd8afa2f5d51bb70a72700e0ea93f4829a4f8978826024e486",
+      "id": "r2:bank:enchanted-forest:medium:01",
+      "version": "3c525b681a50cbf2bd1292e9300e3e78d538219648df48897532425ee656d30b",
+      "contractSha256": "12054777af12d6658ec0a0c7e3703661153df2e053b07aa183c764fa084cf959",
+      "site": "civ:surface-v1:218693:-23:-172",
+      "seed": 218693,
+      "origin": [
+        -17166,
+        7,
+        -131863
+      ],
+      "turns": 0,
+      "receiptPath": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/receipt.json",
+      "receiptSha256": "3b982f3a3ca57a18178d2c549e3899d6f1968f1d74cbb5322e323c6786b5dfea",
+      "reportPath": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/actual-job-report.json",
+      "reportSha256": "81d36f35ded6b749958ce8abba960bec6ee37299e4c79299cf90762eba00d60c",
+      "pairPath": "docs/developer-checkpoints/evidence/2026-12-31/pixel-wispbank-A-actual-retained/native-pair.json",
+      "pairSha256": "fe1ce9ef44123dfe658bad7e05f47ec9388f73ce3d89727385f8d1d0923d95ba"
+    },
+    "grantsPlacementAuthority": false,
+    "admitted": false
+  }
+}
