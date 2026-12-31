@@ -1,3 +1,4 @@
+import {exactAcademyProfile} from './scout1-academy-private-pins.mjs';
 import {hall} from './scout2-hall.mjs';
 import {snow} from './scout2-snow.mjs';
 import {scoutTradeRows} from './scout4-trade-rows.mjs';
@@ -7,7 +8,9 @@ import {fittedBearingRuntime as fit} from './fitted-bearing-runtime.mjs';
 import {resolveManualFivePackAsset} from '../builder-assets/manual-five-pack.mjs';
 const supportedPose=(p,s)=>fit.plan(s)&&(p.sourceVersion!==hall.sourceVersion||eq(s.origin,[468,17,470]))&&(fit.maxPack5LocalY(p)===null||s.origin[1]+fit.maxPack5LocalY(p)<UPPER_MIN_Y);
 const key=a=>a?.join(','),at=(s,a)=>a.map((v,i)=>v+s.origin[i]),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+export async function academyStockRows(b,v){const p=fit.candidate({canonicalId:b.id,sourceVersion:v});if(!exactAcademyProfile(p)||b.type!=='arcane-academy'||!Array.isArray(b.cells))throw Error('Wrong exact private academy source');await fit.ensureSource(p);if(!eq(b.localBearings,p.profile))throw Error('Wrong exact private academy profile');const{originalInstitutionPlacement}=await import('./original-institution.mjs');return originalInstitutionPlacement(b,v).overlay.staticPlacements.map(({at,asset,role,orientation})=>({at,asset,role,orientation}));}
 async function ordered(b,v){
+ if(exactAcademyProfile(fit.candidate({canonicalId:b.id,sourceVersion:v})))return academyStockRows(b,v);
  if(v===hall.sourceVersion){
   const {originalInstitutionPlacement}=await import('./original-institution.mjs');
   const {overlay}=await originalInstitutionPlacement(b,v);

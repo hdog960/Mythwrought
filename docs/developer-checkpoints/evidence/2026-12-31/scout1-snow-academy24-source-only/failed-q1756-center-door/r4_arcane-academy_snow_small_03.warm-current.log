@@ -1,0 +1,16 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Actual original walk cell unsupported/blocked 30,2,1
+    at verify (file:///D:/MW-Scout1-Standard26-Independent-q1688/academy-current-q1754/run-academy-current.mjs:13:742)
+    at file:///D:/MW-Scout1-Standard26-Independent-q1688/academy-current-q1754/run-academy-current.mjs:13:2025 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.15.0
