@@ -1,0 +1,906 @@
+{
+  "map": [
+    {
+      "path": "src/civilization/original-general-store.mjs",
+      "pre": "851cb5afa6925db9e97d838ecce3594329fdf8c8c2af2e13a0a79b7558b06008",
+      "sha256": "33874913eda37bef734681f53d9703a894dd2dc872b6ca59f6def5f6483e9667"
+    },
+    {
+      "path": "src/civilization/original-shop-wares.mjs",
+      "pre": "fdca56a0be30dde1f8a644a4cef6ebc7d2afe145dab8c08eb18c610edbb40490",
+      "sha256": "2e1ec06615f81dff33825b4c8959e96e9dc27ae090dbed6ca3ff9dde0c162706"
+    }
+  ],
+  "role": {
+    "canonicalId": "r2:general-store:snow:small:02",
+    "sourceVersion": "7b3f47e2b171cc21d94ad05af8b53ca90bf385a9e2c5f75dda95db3479b46904",
+    "choices": [
+      {
+        "at": [
+          9,
+          2,
+          6
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "authoredUse": "service-counter"
+      },
+      {
+        "at": [
+          27,
+          2,
+          6
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 1,
+        "authoredUse": "goods-display"
+      },
+      {
+        "at": [
+          9,
+          2,
+          12
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 3,
+        "authoredUse": "goods-display"
+      },
+      {
+        "at": [
+          18,
+          2,
+          24
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 1,
+        "authoredUse": "goods-display"
+      }
+    ],
+    "skip": [],
+    "moves": [],
+    "supports": [],
+    "doors": [
+      {
+        "at": [
+          20,
+          2,
+          4
+        ],
+        "facing": "north",
+        "external": true
+      },
+      {
+        "at": [
+          21,
+          2,
+          4
+        ],
+        "facing": "north",
+        "external": true
+      }
+    ],
+    "role": {
+      "key": "frostwick",
+      "canonicalId": "r2:general-store:snow:small:02",
+      "sourceVersion": "7b3f47e2b171cc21d94ad05af8b53ca90bf385a9e2c5f75dda95db3479b46904",
+      "payloadSha256": "7b3f47e2b171cc21d94ad05af8b53ca90bf385a9e2c5f75dda95db3479b46904",
+      "biome": "snow",
+      "placementSha256": "35f2cdbccef88806d09f9219ad4ee497d84d1cc5362b45b32eb03b1959806ff3",
+      "building": "Frostwick Bent-Supply Lodge",
+      "extents": {
+        "x": 46,
+        "y": 10,
+        "z": 40
+      },
+      "contractDimensions": [
+        46,
+        10,
+        40
+      ],
+      "frontWing": "north",
+      "counterVariant": "ledger-service",
+      "stockPolicyRevision": "adventure:ad6:frostwick-dried-produce-daily-v1",
+      "itemId": "artifice:material:dried-produce",
+      "floor": 59,
+      "floorSymbol": "pack2:013",
+      "publicCell": [
+        10,
+        2,
+        6
+      ],
+      "route": [
+        [
+          33,
+          2,
+          27
+        ],
+        [
+          33,
+          2,
+          26
+        ],
+        [
+          32,
+          2,
+          26
+        ],
+        [
+          31,
+          2,
+          26
+        ],
+        [
+          30,
+          2,
+          26
+        ],
+        [
+          29,
+          2,
+          26
+        ],
+        [
+          28,
+          2,
+          26
+        ],
+        [
+          27,
+          2,
+          26
+        ],
+        [
+          26,
+          2,
+          26
+        ],
+        [
+          25,
+          2,
+          26
+        ],
+        [
+          24,
+          2,
+          26
+        ],
+        [
+          23,
+          2,
+          26
+        ],
+        [
+          22,
+          2,
+          26
+        ],
+        [
+          21,
+          2,
+          26
+        ],
+        [
+          21,
+          2,
+          25
+        ],
+        [
+          20,
+          2,
+          25
+        ],
+        [
+          19,
+          2,
+          25
+        ],
+        [
+          18,
+          2,
+          25
+        ],
+        [
+          17,
+          2,
+          25
+        ],
+        [
+          16,
+          2,
+          25
+        ],
+        [
+          15,
+          2,
+          25
+        ],
+        [
+          15,
+          2,
+          24
+        ],
+        [
+          15,
+          2,
+          23
+        ],
+        [
+          15,
+          2,
+          22
+        ],
+        [
+          15,
+          2,
+          21
+        ],
+        [
+          15,
+          2,
+          20
+        ],
+        [
+          15,
+          2,
+          19
+        ],
+        [
+          15,
+          2,
+          18
+        ],
+        [
+          15,
+          2,
+          17
+        ],
+        [
+          15,
+          2,
+          16
+        ],
+        [
+          15,
+          2,
+          15
+        ],
+        [
+          14,
+          2,
+          15
+        ],
+        [
+          13,
+          2,
+          15
+        ],
+        [
+          12,
+          2,
+          15
+        ],
+        [
+          12,
+          2,
+          14
+        ],
+        [
+          12,
+          2,
+          13
+        ],
+        [
+          12,
+          2,
+          12
+        ],
+        [
+          12,
+          2,
+          11
+        ],
+        [
+          12,
+          2,
+          10
+        ],
+        [
+          12,
+          2,
+          9
+        ],
+        [
+          12,
+          2,
+          8
+        ],
+        [
+          12,
+          2,
+          7
+        ],
+        [
+          11,
+          2,
+          7
+        ],
+        [
+          10,
+          2,
+          7
+        ],
+        [
+          9,
+          2,
+          7
+        ],
+        [
+          8,
+          2,
+          7
+        ],
+        [
+          8,
+          2,
+          6
+        ]
+      ],
+      "counters": 1,
+      "stacks": 0,
+      "mixedStacks": 0,
+      "singleShelves": 3,
+      "plaster": 0,
+      "workstations": [
+        {
+          "at": [
+            9,
+            2,
+            16
+          ],
+          "asset": "pack4:057",
+          "role": "storage"
+        },
+        {
+          "at": [
+            14,
+            2,
+            27
+          ],
+          "asset": "pack4:057",
+          "role": "storage"
+        },
+        {
+          "at": [
+            32,
+            2,
+            27
+          ],
+          "asset": "pack4:059",
+          "role": "service-table"
+        },
+        {
+          "at": [
+            37,
+            2,
+            32
+          ],
+          "asset": "pack4:057",
+          "role": "storage"
+        }
+      ],
+      "lanternAsset": "pack4:035",
+      "lanternMoves": [],
+      "lanternSupports": [],
+      "lanternRetained": [
+        [
+          17,
+          2,
+          6
+        ],
+        [
+          11,
+          2,
+          23
+        ],
+        [
+          25,
+          2,
+          27
+        ]
+      ],
+      "paired": {
+        "entrances": [
+          {
+            "at": [
+              20,
+              2,
+              4
+            ],
+            "facing": "north",
+            "road": true
+          },
+          {
+            "at": [
+              21,
+              2,
+              4
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "corridors": [
+          {
+            "entry": [
+              20,
+              2,
+              4
+            ],
+            "facing": "north",
+            "clearSourceColumns": [
+              [
+                20,
+                0
+              ],
+              [
+                20,
+                1
+              ],
+              [
+                20,
+                2
+              ],
+              [
+                20,
+                3
+              ]
+            ],
+            "boundaryExit": [
+              20,
+              -1
+            ]
+          },
+          {
+            "entry": [
+              21,
+              2,
+              4
+            ],
+            "facing": "north",
+            "clearSourceColumns": [
+              [
+                21,
+                0
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                21,
+                2
+              ],
+              [
+                21,
+                3
+              ]
+            ],
+            "boundaryExit": [
+              21,
+              -1
+            ]
+          }
+        ],
+        "publicCourses": [
+          {
+            "entry": [
+              20,
+              2,
+              4
+            ],
+            "facing": "north",
+            "route": [
+              [
+                20,
+                2,
+                4
+              ],
+              [
+                20,
+                2,
+                5
+              ],
+              [
+                19,
+                2,
+                5
+              ],
+              [
+                18,
+                2,
+                5
+              ],
+              [
+                17,
+                2,
+                5
+              ],
+              [
+                16,
+                2,
+                5
+              ],
+              [
+                15,
+                2,
+                5
+              ],
+              [
+                14,
+                2,
+                5
+              ],
+              [
+                13,
+                2,
+                5
+              ],
+              [
+                12,
+                2,
+                5
+              ],
+              [
+                11,
+                2,
+                5
+              ],
+              [
+                10,
+                2,
+                5
+              ],
+              [
+                10,
+                2,
+                6
+              ]
+            ]
+          },
+          {
+            "entry": [
+              21,
+              2,
+              4
+            ],
+            "facing": "north",
+            "route": [
+              [
+                21,
+                2,
+                4
+              ],
+              [
+                20,
+                2,
+                4
+              ],
+              [
+                20,
+                2,
+                5
+              ],
+              [
+                19,
+                2,
+                5
+              ],
+              [
+                18,
+                2,
+                5
+              ],
+              [
+                17,
+                2,
+                5
+              ],
+              [
+                16,
+                2,
+                5
+              ],
+              [
+                15,
+                2,
+                5
+              ],
+              [
+                14,
+                2,
+                5
+              ],
+              [
+                13,
+                2,
+                5
+              ],
+              [
+                12,
+                2,
+                5
+              ],
+              [
+                11,
+                2,
+                5
+              ],
+              [
+                10,
+                2,
+                5
+              ],
+              [
+                10,
+                2,
+                6
+              ]
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "at": [
+              9,
+              2,
+              6
+            ],
+            "asset": "pack5:086",
+            "variant": "ledger-service",
+            "orientation": 3,
+            "authoredUse": "service-counter"
+          },
+          {
+            "at": [
+              27,
+              2,
+              6
+            ],
+            "asset": "pack5:087",
+            "variant": "curio-arcade",
+            "orientation": 1,
+            "authoredUse": "goods-display"
+          },
+          {
+            "at": [
+              9,
+              2,
+              12
+            ],
+            "asset": "pack5:087",
+            "variant": "curio-arcade",
+            "orientation": 3,
+            "authoredUse": "goods-display"
+          },
+          {
+            "at": [
+              18,
+              2,
+              24
+            ],
+            "asset": "pack5:087",
+            "variant": "curio-arcade",
+            "orientation": 1,
+            "authoredUse": "goods-display"
+          }
+        ],
+        "doors": [
+          {
+            "at": [
+              20,
+              2,
+              4
+            ],
+            "facing": "north",
+            "external": true
+          },
+          {
+            "at": [
+              21,
+              2,
+              4
+            ],
+            "facing": "north",
+            "external": true
+          }
+        ]
+      },
+      "turns": 0,
+      "displayName": "Store Clerk",
+      "occupation": "shopkeeper",
+      "appearance": "aw:seed-trader",
+      "registryGeneration": "civ-frostwick-clerk-v1",
+      "publicShift": 0,
+      "fixtures": [
+        {
+          "at": [
+            9,
+            2,
+            6
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 3,
+          "authoredUse": "service-counter"
+        },
+        {
+          "at": [
+            27,
+            2,
+            6
+          ],
+          "asset": "pack5:087",
+          "variant": "curio-arcade",
+          "orientation": 1,
+          "authoredUse": "goods-display"
+        },
+        {
+          "at": [
+            9,
+            2,
+            12
+          ],
+          "asset": "pack5:087",
+          "variant": "curio-arcade",
+          "orientation": 3,
+          "authoredUse": "goods-display"
+        },
+        {
+          "at": [
+            18,
+            2,
+            24
+          ],
+          "asset": "pack5:087",
+          "variant": "curio-arcade",
+          "orientation": 1,
+          "authoredUse": "goods-display"
+        },
+        {
+          "at": [
+            9,
+            2,
+            16
+          ],
+          "asset": "pack4:057",
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            14,
+            2,
+            27
+          ],
+          "asset": "pack4:057",
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            32,
+            2,
+            27
+          ],
+          "asset": "pack4:059",
+          "numericId": 172,
+          "orientation": 0
+        },
+        {
+          "at": [
+            37,
+            2,
+            32
+          ],
+          "asset": "pack4:057",
+          "numericId": 170,
+          "orientation": 0
+        },
+        {
+          "at": [
+            17,
+            2,
+            6
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            11,
+            2,
+            23
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            25,
+            2,
+            27
+          ],
+          "asset": "pack4:035",
+          "numericId": 165,
+          "orientation": 0
+        },
+        {
+          "at": [
+            20,
+            2,
+            4
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            20,
+            3,
+            4
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            21,
+            2,
+            4
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        },
+        {
+          "at": [
+            21,
+            3,
+            4
+          ],
+          "asset": "pack2:020",
+          "numericId": 67,
+          "orientation": 0,
+          "pack2": true,
+          "open": true
+        }
+      ],
+      "intents": {
+        "travel": [
+          "walk-to-sales-counter",
+          "return-to-stockroom"
+        ],
+        "rest": [
+          "staff-sales-counter",
+          "restock-original-shelves"
+        ]
+      }
+    },
+    "authority": false
+  },
+  "scope": "controlled intrinsic draft only; no actual worker, trade, natural placement or catalog credit"
+}

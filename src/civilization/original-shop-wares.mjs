@@ -47,6 +47,7 @@ export const fourWindsWares = Object.freeze([
 // Exact smallest two-source general-store ware declarations. Source geometry
 // and a genuine live workday remain independently required.
 export const reviewedGeneralStoreWares=Object.freeze([
+ Object.freeze({canonicalId:"r2:general-store:snow:small:02",policy:"adventure:ad6:frostwick-dried-produce-daily-v1",item:sunbarterWesternProduceWare.item,capacity:8,dailyTopUp:true}),
  Object.freeze({canonicalId:'r2:general-store:temperate:small:01',policy:'adventure:ad6:hearthlane-dried-produce-daily-v1',item:sunbarterWesternProduceWare.item,capacity:8,dailyTopUp:true}),
  Object.freeze({canonicalId:'r2:general-store:mountain:small:01',policy:'adventure:ad6:highcrag-provisions-daily-v1',item:switchbackMountainProvisionsWare.item,capacity:8,dailyTopUp:true}),
  Object.freeze({canonicalId:'r2:general-store:mountain:small:02',policy:'adventure:ad6:cragberry-east-gate-daily-v1',item:switchbackMountainProvisionsWare.item,capacity:8,dailyTopUp:true}),
