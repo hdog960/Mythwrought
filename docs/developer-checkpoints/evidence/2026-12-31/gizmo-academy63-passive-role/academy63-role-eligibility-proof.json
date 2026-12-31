@@ -1,0 +1,702 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "1d92225dfe3fc7e5275c0179d5588910e9472892",
+  "revision": 1788,
+  "id": "r4:arcane-academy:snow:medium:01",
+  "version": "191e7d1d78f4bd9695e18a0ffc3d5dcec5b85ab7961af35b2684e9495ed3458d",
+  "contract": "7eafa1cbdac832ca1bdf9d33486a18ad809e4d5bbef23eb8d35df493c1caeeeb",
+  "sourceReceipt": "72fb22ceaa12f44c72e19bf6ae467d4c8e6537b3",
+  "sourceProofSha256": "53c555fe235c18c1484df394bc191a9894cdc5d562c00e410967fb5319c2371c",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "arcane-academy",
+  "exactRegistration": {
+    "id": "r4:arcane-academy:snow:medium:01",
+    "sourceVersion": "191e7d1d78f4bd9695e18a0ffc3d5dcec5b85ab7961af35b2684e9495ed3458d",
+    "contract": "7eafa1cbdac832ca1bdf9d33486a18ad809e4d5bbef23eb8d35df493c1caeeeb",
+    "classification": "village",
+    "sourceCategory": "arcane-academy",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "25bceda6dadf3c06f60e8e2dd9ee8086428bbf6776a4530ccb8fbdfae8740fd7"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/scout1-academy-private-pins.mjs",
+        "sha256": "166af730ff2ca0d0a6d18e914e18f2469e9fce2e5461c48eb4f69acfca57c782"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          42,
+          2,
+          31
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          11,
+          2,
+          50
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          42,
+          2,
+          31
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          11,
+          2,
+          50
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          170,
+          30,
+          159
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            170,
+            29,
+            159
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          139,
+          30,
+          178
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            139,
+            29,
+            178
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          17,
+          2,
+          21
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 606,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 606,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          58,
+          2,
+          23
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 591,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 603,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "glacial-sigil-practice-2",
+        "t": [
+          17,
+          2,
+          57
+        ],
+        "points": 79,
+        "fw": {
+          "ok": true,
+          "frames": 1114,
+          "reached": 79,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1114,
+          "reached": 79,
+          "reason": null
+        }
+      },
+      {
+        "id": "frost-lantern-design-3",
+        "t": [
+          60,
+          2,
+          61
+        ],
+        "points": 82,
+        "fw": {
+          "ok": true,
+          "frames": 1163,
+          "reached": 82,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1175,
+          "reached": 82,
+          "reason": null
+        }
+      },
+      {
+        "id": "great-entrance-warming-hall-4",
+        "t": [
+          39,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "shard-geometry-studio-5",
+        "t": [
+          39,
+          2,
+          40
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 553,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 553,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "aurora-lore-archive-6",
+        "t": [
+          39,
+          2,
+          62
+        ],
+        "points": 62,
+        "fw": {
+          "ok": true,
+          "frames": 863,
+          "reached": 62,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 863,
+          "reached": 62,
+          "reason": null
+        }
+      }
+    ],
+    "retainedExactDoorAndFixtureRoutes": [
+      {
+        "t": [
+          39,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          34,
+          2,
+          20
+        ],
+        "points": 25,
+        "fw": {
+          "ok": true,
+          "frames": 350,
+          "reached": 25,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 350,
+          "reached": 25,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          43,
+          2,
+          31
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 484,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 495,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          12,
+          2,
+          50
+        ],
+        "points": 77,
+        "fw": {
+          "ok": true,
+          "frames": 1097,
+          "reached": 77,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1097,
+          "reached": 77,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "sourceWarmSha256": "0f2c104b22c16504e68c4786642daa30c2ced2b301d2315059e701ee5ae9b3cd",
+    "sourceColdSha256": "40d561411c3d3779b198597a198daafb26f69bab5188d287565aed34eab8a978",
+    "sourceWarmPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-snow-academy63-source-only/actual-warm-bank.json",
+    "sourceColdPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-snow-academy63-source-only/independent-current-completed.json",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "cc5da4dd2a054a5b15f72c9c3f3ec6448ca2b40478d81c32c2bd3b464722600b",
+    "newColdSha256": "954e108919a043c9c15e6469022c5f789871805950dc1ceb4c79f0c58976ee06",
+    "warm": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          17,
+          2,
+          21
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 606,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 606,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          58,
+          2,
+          23
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 591,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 603,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "glacial-sigil-practice-2",
+        "t": [
+          17,
+          2,
+          57
+        ],
+        "points": 79,
+        "fw": {
+          "ok": true,
+          "frames": 1114,
+          "reached": 79,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1114,
+          "reached": 79,
+          "reason": null
+        }
+      },
+      {
+        "id": "frost-lantern-design-3",
+        "t": [
+          60,
+          2,
+          61
+        ],
+        "points": 82,
+        "fw": {
+          "ok": true,
+          "frames": 1163,
+          "reached": 82,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1175,
+          "reached": 82,
+          "reason": null
+        }
+      },
+      {
+        "id": "great-entrance-warming-hall-4",
+        "t": [
+          39,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "shard-geometry-studio-5",
+        "t": [
+          39,
+          2,
+          40
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 553,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 553,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "aurora-lore-archive-6",
+        "t": [
+          39,
+          2,
+          62
+        ],
+        "points": 62,
+        "fw": {
+          "ok": true,
+          "frames": 863,
+          "reached": 62,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 863,
+          "reached": 62,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          17,
+          2,
+          21
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 606,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 606,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          58,
+          2,
+          23
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 591,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 603,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "glacial-sigil-practice-2",
+        "t": [
+          17,
+          2,
+          57
+        ],
+        "points": 79,
+        "fw": {
+          "ok": true,
+          "frames": 1114,
+          "reached": 79,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1114,
+          "reached": 79,
+          "reason": null
+        }
+      },
+      {
+        "id": "frost-lantern-design-3",
+        "t": [
+          60,
+          2,
+          61
+        ],
+        "points": 82,
+        "fw": {
+          "ok": true,
+          "frames": 1163,
+          "reached": 82,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1175,
+          "reached": 82,
+          "reason": null
+        }
+      },
+      {
+        "id": "great-entrance-warming-hall-4",
+        "t": [
+          39,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "shard-geometry-studio-5",
+        "t": [
+          39,
+          2,
+          40
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 553,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 553,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "aurora-lore-archive-6",
+        "t": [
+          39,
+          2,
+          62
+        ],
+        "points": 62,
+        "fw": {
+          "ok": true,
+          "frames": 863,
+          "reached": 62,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 863,
+          "reached": 62,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 11168,
+    "actualSeconds": {
+      "warm": 10.8622321,
+      "cold": 10.5960426,
+      "total": 21.4582747
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
