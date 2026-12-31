@@ -1,0 +1,253 @@
+{
+  "authority": "detached-only-stock-native-candidate-adapter",
+  "underlyingActualReport": "D:\\MW-CIV-Icehook-Pixel-Private-q1717/r1-fishing-lodge-snow-small-001-77651-24_11-1798690680390.json",
+  "underlyingActualSha256": "9aca2816494409b99cc8037c5d607d5caa973a1ab5b3d297dffde845775b0780",
+  "rebind": "D:\\MW-CIV-Icehook-Pixel-Private-q1717/rebind-q1719.json",
+  "rebindSha256": "1f534cd26adcf43ef22db83decf43fa0026701db84aa443db5a38124f61458ff",
+  "seed": 77651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:77651:24:11",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      18750,
+      5,
+      8867
+    ],
+    "radius": 16,
+    "minY": 1,
+    "maxY": 7,
+    "bearingSamples": 22,
+    "surfaceMaterials": [
+      3,
+      272,
+      276,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "productionQualified": false,
+  "results": [
+    {
+      "canonicalId": "r1:fishing-lodge:snow:small:001",
+      "sourceVersion": "2ebca2a2a8ef38d19b819ef9bfdf83bcd1d9d5944a60c0b31d903bc187920aea",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          18667,
+          7,
+          8824
+        ],
+        "turns": 0,
+        "stageSha256": "5b84fc675620363ce90755f49223760212a66e568f5bd06a80c2fdbabe7c59b6",
+        "pavedStageSha256": "698bb7fe528d249dae0df50dd67fc1308a60dca35d293f9f2e2a87890113e387",
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "seed": 77651,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:77651:24:11"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r1:fishing-lodge:snow:small:001",
+            "sourceVersion": "2ebca2a2a8ef38d19b819ef9bfdf83bcd1d9d5944a60c0b31d903bc187920aea",
+            "origin": [
+              18667,
+              7,
+              8824
+            ],
+            "turns": 0
+          },
+          "contractSha256": "b3753b669aa6de6d784967f59a10fb8a5638928dc9dfb0e15a91a033362b824c",
+          "placementSha256": "5b84fc675620363ce90755f49223760212a66e568f5bd06a80c2fdbabe7c59b6",
+          "mountedImageSha256": "3f2b8e7a8bc6dbb721ee7e225c45109f99a9819607b5edb8ea38ff45c7485751",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                18678,
+                8,
+                8825
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 18678,
+              "feet": 7,
+              "z": 8820
+            },
+            "approachRoadEnd": {
+              "x": 18678,
+              "feet": 7,
+              "z": 8820
+            },
+            "course": [
+              {
+                "x": 18678,
+                "feet": 7,
+                "z": 8820
+              },
+              {
+                "x": 18678.1,
+                "feet": 7,
+                "z": 8820
+              },
+              {
+                "x": 18678.1,
+                "feet": 7,
+                "z": 8821
+              },
+              {
+                "x": 18678.1,
+                "feet": 7,
+                "z": 8822
+              },
+              {
+                "x": 18678.1,
+                "feet": 7,
+                "z": 8823
+              },
+              {
+                "x": 18678.1,
+                "feet": 7,
+                "z": 8824
+              },
+              {
+                "x": 18678.1,
+                "feet": 8,
+                "z": 8825
+              },
+              {
+                "x": 18678,
+                "feet": 8,
+                "z": 8826
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "698bb7fe528d249dae0df50dd67fc1308a60dca35d293f9f2e2a87890113e387"
+        }
+      }
+    }
+  ],
+  "roleEvidence": {
+    "key": "icehook",
+    "canonicalId": "r1:fishing-lodge:snow:small:001",
+    "sourceVersion": "2ebca2a2a8ef38d19b819ef9bfdf83bcd1d9d5944a60c0b31d903bc187920aea",
+    "placementContractSha256": "b3753b669aa6de6d784967f59a10fb8a5638928dc9dfb0e15a91a033362b824c",
+    "entrance": [
+      11,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "pack1:005"
+    ],
+    "fixtures": [
+      [
+        "dry-net-knot-frame",
+        [
+          8,
+          1,
+          4
+        ]
+      ],
+      [
+        "unused-ice-pier-chart",
+        [
+          19,
+          1,
+          4
+        ]
+      ],
+      [
+        "cold-rope-spool",
+        [
+          18,
+          1,
+          15
+        ]
+      ],
+      [
+        "frozen-basket-ledger",
+        [
+          8,
+          1,
+          24
+        ]
+      ],
+      [
+        "snow-beam-trim",
+        [
+          9,
+          1,
+          6
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "front-cold-trade-bay",
+        [
+          9,
+          1,
+          4
+        ]
+      ],
+      [
+        "middle-east-net-room",
+        [
+          19,
+          1,
+          15
+        ]
+      ],
+      [
+        "rear-west-dry-cooperative",
+        [
+          9,
+          1,
+          24
+        ]
+      ]
+    ],
+    "exactPhysicalTrim": {
+      "asset": "pack1:005",
+      "at": [
+        9,
+        1,
+        6
+      ],
+      "purpose": "snow-beam-trim",
+      "numericId": 13,
+      "orientation": "north",
+      "stockIdentity": "Polished stone"
+    }
+  },
+  "physicalRows": 1787,
+  "candidateOnly": true,
+  "admitted": false,
+  "actualInstalled": false
+}

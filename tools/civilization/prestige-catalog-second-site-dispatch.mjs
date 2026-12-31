@@ -1,3 +1,4 @@
+import{verifyHistoricalPassiveVisitor}from'./reviewed-retained-passive-visitor.mjs';
 import{verifyHistoricalMason241Retained}from'./reviewed-mason241-retained-composite-job.mjs';
 import{verifyHistoricalSnowMason239}from'./reviewed-snowmason239-composite-job.mjs';
 import{verifyHistoricalTownStonemason243}from'./reviewed-town-stonemason243-job.mjs';
@@ -10,6 +11,7 @@ const sha=b=>createHash('sha256').update(b).digest('hex'),hash=x=>sha(JSON.strin
 // A completed private runtime may be archived after an unrelated official release. Only Root's exact queue receipt may bind that older canonical manifest to the successor proof.
 export function assertHistoricalMaterialRuntimeBase(base,row,git){const immediate=git('rev-parse',base.integrationCommit+'^').toString().trim();if(immediate===base.parent)return true;assert(base.generatedPrivateRuntime===true,'Historical runtime parent differs from authenticated integration commit');const e=row.jobReadyEvidence;assert(e.actualRuntimeBaseCommit===base.parent&&e.actualRuntimeBaseManifestSha256===base.canonicalManifestSha256&&pin(e.actualRuntimeBaseManifestSha256),'Historical runtime ancestry not bound by current exact job-ready receipt');assert(/^[a-f0-9]{40}$/.test(base.parent)&&/^[a-f0-9]{40}$/.test(immediate));git('merge-base','--is-ancestor',base.parent,immediate);return true;}
 async function verifyOfficialHistoricalFamily(spec,readCommitted,bytes){
+ if(spec.family==='reviewed-retained-passive-visitor-v1')return verifyHistoricalPassiveVisitor(spec,readCommitted,bytes);
  if(spec.family==='reviewed-mason241-retained-composite-job-v1')return verifyHistoricalMason241Retained(spec,readCommitted,bytes);
  if(spec.family==='reviewed-snowmason239-composite-job-v1')return verifyHistoricalSnowMason239(spec,readCommitted,bytes);
  if(spec.family==='reviewed-town-stonemason-job-v1')return verifyHistoricalTownStonemason243(spec,readCommitted,bytes);
