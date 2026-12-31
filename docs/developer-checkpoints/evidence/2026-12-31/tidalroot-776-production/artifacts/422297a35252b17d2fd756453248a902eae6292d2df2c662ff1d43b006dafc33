@@ -1,0 +1,322 @@
+{
+  "authority": "detached-only-stock-native-candidate-adapter",
+  "underlyingActualReport": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/r1-harbor-office-enchanted-forest-medium-003-449173-20_-11-1798698927818.json",
+  "underlyingActualSha256": "d5a2e064072dc21cd1ec69a33cc8e1c8ad4f4c92d0dcd213675554ec8303a5ad",
+  "rebind": "D:\\MW-CIV-Tidalroot-Pixel-Private-q1743/rebind-A-q1743.json",
+  "rebindSha256": "77cd39eb4e1545667a74e8ce3097952413c6584b6fa7130565894b82fdb8f07d",
+  "seed": 449173,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:449173:20:-11",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      15822,
+      6,
+      -7969
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 7,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      1,
+      3,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "productionQualified": false,
+  "results": [
+    {
+      "canonicalId": "r1:harbor-office:enchanted-forest:medium:003",
+      "sourceVersion": "674e258b7aee9ccc647c90802c4f54ece754379bcbb573860b6beacfad8e3788",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          15729,
+          9,
+          -7948
+        ],
+        "turns": 0,
+        "stageSha256": "c96fec8adaa442f1bcc295ee70b989d3810a02e5df9738a8e91ca66a0bfa0c01",
+        "pavedStageSha256": "b01c32baed444e29d64e5e25b6e1a472ca8cd209f793489c0c587318c5c038ab",
+        "publicApproachCourse": {
+          "kind": "retained-exact-actual-bank-approach",
+          "scope": {
+            "seed": 449173,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:449173:20:-11"
+          },
+          "contractSha256": "180248387d18a46a4364ad1b637880cda6aa6dbd5d4f682c04faa6f6730b4cec",
+          "placementSha256": "c96fec8adaa442f1bcc295ee70b989d3810a02e5df9738a8e91ca66a0bfa0c01",
+          "companionPavingSha256": "b01c32baed444e29d64e5e25b6e1a472ca8cd209f793489c0c587318c5c038ab",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                15758,
+                10,
+                -7947
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 15758,
+              "feet": 9,
+              "z": -7952
+            },
+            "approachRoadEnd": {
+              "x": 15758,
+              "feet": 9,
+              "z": -7952
+            },
+            "course": [
+              {
+                "x": 15758,
+                "feet": 9,
+                "z": -7952
+              },
+              {
+                "x": 15758.1,
+                "feet": 9,
+                "z": -7952
+              },
+              {
+                "x": 15758.1,
+                "feet": 9,
+                "z": -7951
+              },
+              {
+                "x": 15758.1,
+                "feet": 9,
+                "z": -7950
+              },
+              {
+                "x": 15758.1,
+                "feet": 9,
+                "z": -7949
+              },
+              {
+                "x": 15758.1,
+                "feet": 10,
+                "z": -7948
+              },
+              {
+                "x": 15758.1,
+                "feet": 10,
+                "z": -7947
+              },
+              {
+                "x": 15758,
+                "feet": 10,
+                "z": -7946
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "roleEvidence": {
+    "key": "tidalroot",
+    "canonicalId": "r1:harbor-office:enchanted-forest:medium:003",
+    "sourceVersion": "674e258b7aee9ccc647c90802c4f54ece754379bcbb573860b6beacfad8e3788",
+    "placementContractSha256": "180248387d18a46a4364ad1b637880cda6aa6dbd5d4f682c04faa6f6730b4cec",
+    "sourceCategory": "harbor-office",
+    "entrance": [
+      29,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "pack5:086",
+      "pack4:058",
+      "pack4:059",
+      "pack4:035",
+      "pack4:057",
+      "pack4:059",
+      "pack5:086",
+      "pack4:057",
+      "pack4:058",
+      "pack4:056"
+    ],
+    "fixtures": [
+      [
+        "harbor registry counter",
+        [
+          28,
+          1,
+          5
+        ]
+      ],
+      [
+        "registry waiting bench",
+        [
+          34,
+          1,
+          8
+        ]
+      ],
+      [
+        "chart table",
+        [
+          17,
+          1,
+          15
+        ]
+      ],
+      [
+        "chart lantern",
+        [
+          21,
+          1,
+          19
+        ]
+      ],
+      [
+        "sealed manifest chest",
+        [
+          8,
+          1,
+          21
+        ]
+      ],
+      [
+        "archive work table",
+        [
+          5,
+          1,
+          25
+        ]
+      ],
+      [
+        "dispatch counter",
+        [
+          29,
+          1,
+          24
+        ]
+      ],
+      [
+        "dispatch bin",
+        [
+          33,
+          1,
+          27
+        ]
+      ],
+      [
+        "pier head bench",
+        [
+          18,
+          1,
+          26
+        ]
+      ],
+      [
+        "west pier mooring barrel",
+        [
+          12,
+          1,
+          34
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "registry",
+        [
+          29,
+          1,
+          5
+        ]
+      ],
+      [
+        "charts",
+        [
+          18,
+          1,
+          15
+        ]
+      ],
+      [
+        "archive",
+        [
+          9,
+          1,
+          21
+        ]
+      ],
+      [
+        "dispatch",
+        [
+          30,
+          1,
+          24
+        ]
+      ],
+      [
+        "pier-head",
+        [
+          19,
+          1,
+          26
+        ]
+      ],
+      [
+        "boardwalk",
+        [
+          13,
+          1,
+          34
+        ]
+      ]
+    ],
+    "exactHarborPassiveEvidence": {
+      "mode": "explicit-inert-counters",
+      "counters": [
+        {
+          "at": [
+            28,
+            1,
+            5
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "purpose": "harbor registry counter"
+        },
+        {
+          "at": [
+            29,
+            1,
+            24
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "purpose": "dispatch counter"
+        }
+      ]
+    }
+  },
+  "physicalRows": 3991,
+  "candidateOnly": true,
+  "admitted": false,
+  "actualInstalled": false
+}

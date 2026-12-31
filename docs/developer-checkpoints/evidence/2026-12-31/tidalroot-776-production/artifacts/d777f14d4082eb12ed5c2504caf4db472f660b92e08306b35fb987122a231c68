@@ -1,0 +1,794 @@
+{
+  "authority": false,
+  "noCatalogCredit": true,
+  "visualOnly": true,
+  "originalActualReportSha256": "728e4354ae05297e262627ff87a9ec21bc508e26511f59f35a229c81969be8a5",
+  "originalSavedProfile": "D:\\MW-CIV-Tidalroot-Pixel-Private-q1743/A-live-q1749-recovery/profile",
+  "clone": "D:\\MW-CIV-Tidalroot-Pixel-Private-q1743/A-pack5-visual-cold-profile-qualified",
+  "originalProfileFilePins": {
+    "000005.ldb": "4c5ea70764dc391675c7ca1d05427a74c9636e58ed649d736d8aae506a8730e0",
+    "000007.ldb": "597b2c174732644ce70a570dd676ea49bc14b5d46ccdbe2410bd273aea65afac",
+    "000009.ldb": "aec245c3d9f5e626109a15e629844daf5800be37fe97c6653f29544c84b7ab8b",
+    "000010.log": "3651cb79cb83d0915be9b4efd5fdedbdd3ca3e1719ccb8c11debaec6fc25be66"
+  },
+  "origin": "http://127.0.0.1:54224",
+  "originClosed": "ECONNREFUSED",
+  "seed": 449173,
+  "source": "r1:harbor-office:enchanted-forest:medium:003",
+  "version": "674e258b7aee9ccc647c90802c4f54ece754379bcbb573860b6beacfad8e3788",
+  "noNativeOrRouteReplay": true,
+  "exactPins": [
+    "820b5960915318284939d0ef2bffb8230a0297a1f6303b370598a9c066847ce9",
+    "a2ec4f16d37a103b0e0f88ac98c2cc21be56132062d5cb7cc0d04d7ee12ff434",
+    "f26073fc35c24bcfb4d6ce801cda9911f4038ef695107051e0d50c3be9939a4a",
+    "46b3f7ed61429081a97fef1920d14d429befecf94f9ed9633e4bb9b55cd124e6",
+    "72c7e905dd6cc6927c8cfafa9177462ce2c17bd2ba34b7163f46d93917af99b5",
+    "20f5aa2cbf759451abd5b39ecfdc1d993550c1a677cd76f3c637d0cd5623738c"
+  ],
+  "captures": [],
+  "refusals": [
+    {
+      "anchor": [
+        15757,
+        10,
+        -7943
+      ],
+      "routeIndex": 39,
+      "last": {
+        "actual": {
+          "symbolicId": "pack5:086",
+          "anchor": [
+            15757,
+            10,
+            -7943
+          ],
+          "rotation": 0,
+          "variant": "ledger-service"
+        },
+        "pose": {
+          "x": 15757.5,
+          "z": -7945.5,
+          "feet": 10.001601743,
+          "yaw": 0,
+          "seed": 449173,
+          "creative": false,
+          "onGround": true
+        },
+        "ray": null,
+        "baseRay": {
+          "hit": [
+            15757,
+            9,
+            -7941
+          ],
+          "adjacent": [
+            15757,
+            10,
+            -7941
+          ],
+          "canMine": true,
+          "canPlace": true,
+          "distance": 5.681899632104637,
+          "block": 4,
+          "reason": ""
+        },
+        "witness": {
+          "frame": 539,
+          "camera": {
+            "eye": [
+              15757.5,
+              11.551601743,
+              -7945.5
+            ],
+            "forward": [
+              0,
+              -0.27307799212659994,
+              0.9619918971675929
+            ],
+            "right": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0.9619918971675929,
+              0.27307799212659994
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 15757.5,
+            "z": -7945.5,
+            "feet": 10.001601743,
+            "onGround": true,
+            "creative": false,
+            "seed": 449173
+          },
+          "yaw": 0,
+          "pitch": -0.276591188159355,
+          "wanted": [
+            "984,-497",
+            "984,-498",
+            "983,-497",
+            "985,-497",
+            "984,-496",
+            "983,-498",
+            "985,-498",
+            "983,-496",
+            "985,-496",
+            "984,-499",
+            "982,-497",
+            "986,-497",
+            "984,-495",
+            "983,-499",
+            "985,-499",
+            "982,-498",
+            "986,-498",
+            "982,-496",
+            "986,-496",
+            "983,-495",
+            "985,-495",
+            "982,-499",
+            "986,-499",
+            "982,-495",
+            "986,-495"
+          ],
+          "resident": [
+            "984,-497",
+            "984,-498",
+            "983,-497",
+            "985,-497",
+            "984,-496",
+            "983,-498",
+            "985,-498",
+            "983,-496",
+            "985,-496",
+            "984,-499",
+            "982,-497",
+            "986,-497",
+            "984,-495",
+            "983,-499",
+            "985,-499",
+            "982,-498",
+            "986,-498",
+            "982,-496",
+            "986,-496",
+            "983,-495",
+            "985,-495",
+            "982,-499",
+            "986,-499",
+            "982,-495",
+            "986,-495"
+          ],
+          "pending": [],
+          "drawn": [
+            "984,-497",
+            "984,-498",
+            "983,-497",
+            "985,-497",
+            "984,-496",
+            "983,-498",
+            "985,-498",
+            "983,-496",
+            "985,-496",
+            "982,-497",
+            "986,-497",
+            "984,-495",
+            "982,-498",
+            "986,-498",
+            "982,-496",
+            "986,-496",
+            "983,-495",
+            "985,-495",
+            "986,-499",
+            "982,-495",
+            "986,-495"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [],
+          "pack5Renderer": {
+            "brickInstancedAnchors": 0,
+            "brickInstancedDrawn": false,
+            "brickInstancedBytes": 0
+          },
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "canvas": {
+          "frame": 539,
+          "pack5Vertices": 0,
+          "pack5DrawCalls": 0,
+          "pack5PendingPages": 2
+        },
+        "faults": []
+      },
+      "reason": "Exact Pack5 actual draw or unoccluded stock ray not observed"
+    },
+    {
+      "anchor": [
+        15757,
+        10,
+        -7943
+      ],
+      "routeIndex": 319,
+      "last": {
+        "actual": {
+          "symbolicId": "pack5:086",
+          "anchor": [
+            15757,
+            10,
+            -7943
+          ],
+          "rotation": 0,
+          "variant": "ledger-service"
+        },
+        "pose": {
+          "x": 15754.5,
+          "z": -7942.5,
+          "feet": 10.001898535999999,
+          "yaw": 1.5707963267948966,
+          "seed": 449173,
+          "creative": false,
+          "onGround": true
+        },
+        "ray": null,
+        "baseRay": {
+          "hit": [
+            15759,
+            9,
+            -7943
+          ],
+          "adjacent": [
+            15759,
+            10,
+            -7943
+          ],
+          "canMine": true,
+          "canPlace": true,
+          "distance": 5.631647102833261,
+          "block": 4,
+          "reason": ""
+        },
+        "witness": {
+          "frame": 1021,
+          "camera": {
+            "eye": [
+              15754.5,
+              11.551898536,
+              -7942.5
+            ],
+            "forward": [
+              0.9612817432154938,
+              -0.27556743305510834,
+              5.886153049538212e-17
+            ],
+            "right": [
+              -6.123233995736766e-17,
+              0,
+              1
+            ],
+            "up": [
+              0.27556743305510834,
+              0.9612817432154938,
+              1.687363874200955e-17
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 15754.5,
+            "z": -7942.5,
+            "feet": 10.001898535999999,
+            "onGround": true,
+            "creative": false,
+            "seed": 449173
+          },
+          "yaw": 1.5707963267948966,
+          "pitch": -0.2791799404678769,
+          "wanted": [
+            "984,-497",
+            "984,-498",
+            "983,-497",
+            "985,-497",
+            "984,-496",
+            "983,-498",
+            "985,-498",
+            "983,-496",
+            "985,-496",
+            "984,-499",
+            "982,-497",
+            "986,-497",
+            "984,-495",
+            "983,-499",
+            "985,-499",
+            "982,-498",
+            "986,-498",
+            "982,-496",
+            "986,-496",
+            "983,-495",
+            "985,-495",
+            "982,-499",
+            "986,-499",
+            "982,-495",
+            "986,-495"
+          ],
+          "resident": [
+            "984,-497",
+            "984,-498",
+            "983,-497",
+            "985,-497",
+            "984,-496",
+            "983,-498",
+            "985,-498",
+            "983,-496",
+            "985,-496",
+            "984,-499",
+            "982,-497",
+            "986,-497",
+            "984,-495",
+            "983,-499",
+            "985,-499",
+            "982,-498",
+            "986,-498",
+            "982,-496",
+            "986,-496",
+            "983,-495",
+            "985,-495",
+            "982,-499",
+            "986,-499",
+            "982,-495",
+            "986,-495"
+          ],
+          "pending": [],
+          "drawn": [
+            "984,-497",
+            "984,-498",
+            "983,-497",
+            "985,-497",
+            "984,-496",
+            "983,-498",
+            "985,-498",
+            "983,-496",
+            "985,-496",
+            "984,-499",
+            "982,-497",
+            "986,-497",
+            "984,-495",
+            "983,-499",
+            "985,-499",
+            "982,-498",
+            "986,-498",
+            "982,-496",
+            "986,-496",
+            "983,-495",
+            "985,-495",
+            "986,-499",
+            "982,-495",
+            "986,-495"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": {
+            "policy": "stock-height-surface-pairs-v1",
+            "baseOwners": [
+              "984,-497",
+              "984,-498",
+              "983,-497",
+              "985,-497",
+              "984,-496",
+              "983,-498",
+              "985,-498",
+              "983,-496",
+              "985,-496",
+              "984,-499",
+              "982,-497",
+              "986,-497",
+              "984,-495",
+              "983,-499",
+              "985,-499",
+              "982,-498",
+              "986,-498",
+              "982,-496",
+              "986,-496",
+              "983,-495",
+              "985,-495",
+              "982,-499",
+              "986,-499",
+              "982,-495",
+              "986,-495"
+            ],
+            "pairedExtras": [],
+            "selected": [
+              "984,-497",
+              "984,-498",
+              "983,-497",
+              "985,-497",
+              "984,-496",
+              "983,-498",
+              "985,-498",
+              "983,-496",
+              "985,-496",
+              "984,-499",
+              "982,-497",
+              "986,-497",
+              "984,-495",
+              "983,-499",
+              "985,-499",
+              "982,-498",
+              "986,-498",
+              "982,-496",
+              "986,-496",
+              "983,-495",
+              "985,-495",
+              "982,-499",
+              "986,-499",
+              "982,-495",
+              "986,-495"
+            ]
+          },
+          "pack5Drawn": [],
+          "pack5Renderer": {
+            "brickInstancedAnchors": 0,
+            "brickInstancedDrawn": false,
+            "brickInstancedBytes": 0
+          },
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "canvas": {
+          "frame": 1021,
+          "pack5Vertices": 0,
+          "pack5DrawCalls": 0,
+          "pack5PendingPages": 2
+        },
+        "faults": []
+      },
+      "reason": "Exact Pack5 actual draw or unoccluded stock ray not observed"
+    },
+    {
+      "anchor": [
+        15757,
+        10,
+        -7943
+      ],
+      "routeIndex": 38,
+      "last": {
+        "actual": {
+          "symbolicId": "pack5:086",
+          "anchor": [
+            15757,
+            10,
+            -7943
+          ],
+          "rotation": 0,
+          "variant": "ledger-service"
+        },
+        "pose": {
+          "x": 15758.5,
+          "z": -7945.5,
+          "feet": 10.001800487000002,
+          "yaw": -0.3217505543966422,
+          "seed": 449173,
+          "creative": false,
+          "onGround": true
+        },
+        "ray": null,
+        "baseRay": {
+          "hit": [
+            15756,
+            9,
+            -7941
+          ],
+          "adjacent": [
+            15756,
+            10,
+            -7941
+          ],
+          "canMine": true,
+          "canPlace": true,
+          "distance": 5.940017851445194,
+          "block": 4,
+          "reason": ""
+        },
+        "witness": {
+          "frame": 1509,
+          "camera": {
+            "eye": [
+              15758.5,
+              11.551800487000003,
+              -7945.5
+            ],
+            "forward": [
+              -0.30524596703908585,
+              -0.2612450881140792,
+              0.9157379011172576
+            ],
+            "right": [
+              -0.9486832980505138,
+              0,
+              -0.31622776601683794
+            ],
+            "up": [
+              -0.08261295059718725,
+              0.9652725024241947,
+              0.24783885179156173
+            ],
+            "aspect": 1.7777777777777777,
+            "tan": 0.7265425280053609
+          },
+          "pose": {
+            "x": 15758.5,
+            "z": -7945.5,
+            "feet": 10.001800487000002,
+            "onGround": true,
+            "creative": false,
+            "seed": 449173
+          },
+          "yaw": -0.3217505543966422,
+          "pitch": -0.26431186070188956,
+          "wanted": [
+            "984,-497",
+            "984,-498",
+            "983,-497",
+            "985,-497",
+            "984,-496",
+            "983,-498",
+            "985,-498",
+            "983,-496",
+            "985,-496",
+            "984,-499",
+            "982,-497",
+            "986,-497",
+            "984,-495",
+            "983,-499",
+            "985,-499",
+            "982,-498",
+            "986,-498",
+            "982,-496",
+            "986,-496",
+            "983,-495",
+            "985,-495",
+            "982,-499",
+            "986,-499",
+            "982,-495",
+            "986,-495"
+          ],
+          "resident": [
+            "984,-497",
+            "984,-498",
+            "983,-497",
+            "985,-497",
+            "984,-496",
+            "983,-498",
+            "985,-498",
+            "983,-496",
+            "985,-496",
+            "984,-499",
+            "982,-497",
+            "986,-497",
+            "984,-495",
+            "983,-499",
+            "985,-499",
+            "982,-498",
+            "986,-498",
+            "982,-496",
+            "986,-496",
+            "983,-495",
+            "985,-495",
+            "982,-499",
+            "986,-499",
+            "982,-495",
+            "986,-495"
+          ],
+          "pending": [],
+          "drawn": [
+            "984,-497",
+            "984,-498",
+            "983,-497",
+            "985,-497",
+            "984,-496",
+            "983,-498",
+            "985,-498",
+            "983,-496",
+            "985,-496",
+            "984,-499",
+            "982,-497",
+            "986,-497",
+            "984,-495",
+            "983,-499",
+            "985,-499",
+            "982,-498",
+            "986,-498",
+            "982,-496",
+            "986,-496",
+            "983,-495",
+            "985,-495",
+            "982,-499",
+            "986,-499",
+            "982,-495",
+            "986,-495"
+          ],
+          "admittedInstitutionOverlay": {
+            "upperBytes": 0,
+            "hosts": [],
+            "owners": [],
+            "bytes": 0,
+            "reason": "inactive",
+            "opaqueDrawn": [],
+            "drawFaults": []
+          },
+          "transparentDrawn": [],
+          "transparentDrawFaults": [],
+          "normalStockHeightSelection": null,
+          "pack5Drawn": [],
+          "pack5Renderer": {
+            "brickInstancedAnchors": 0,
+            "brickInstancedDrawn": false,
+            "brickInstancedBytes": 0
+          },
+          "graphics": {
+            "lost": false,
+            "shaderReady": true,
+            "faults": []
+          }
+        },
+        "canvas": {
+          "frame": 1509,
+          "pack5Vertices": 0,
+          "pack5DrawCalls": 0,
+          "pack5PendingPages": 2
+        },
+        "faults": []
+      },
+      "reason": "Exact Pack5 actual draw or unoccluded stock ray not observed"
+    }
+  ],
+  "errors": [],
+  "pack5Readiness": {
+    "phase": "cold-visual",
+    "ready": true,
+    "expected": [
+      {
+        "at": [
+          15757,
+          10,
+          -7943
+        ],
+        "id": 216,
+        "asset": "pack5:086",
+        "role": "furnishing",
+        "manual": false,
+        "pack5": true,
+        "variant": "ledger-service",
+        "orientation": 0,
+        "anchor": [
+          15757,
+          10,
+          -7943
+        ]
+      },
+      {
+        "at": [
+          15758,
+          10,
+          -7924
+        ],
+        "id": 216,
+        "asset": "pack5:086",
+        "role": "furnishing",
+        "manual": false,
+        "pack5": true,
+        "variant": "ledger-service",
+        "orientation": 0,
+        "anchor": [
+          15758,
+          10,
+          -7924
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "seed": 449173,
+        "lease": true,
+        "layerReady": true,
+        "status": "Saved Pack 5 furniture restored and physically solid · editing OFF.",
+        "actual": [
+          {
+            "symbolicId": "pack5:086",
+            "anchor": [
+              15757,
+              10,
+              -7943
+            ],
+            "rotation": 0,
+            "variant": "ledger-service"
+          },
+          {
+            "symbolicId": "pack5:086",
+            "anchor": [
+              15758,
+              10,
+              -7924
+            ],
+            "rotation": 0,
+            "variant": "ledger-service"
+          }
+        ],
+        "faults": [],
+        "verdict": {
+          "ready": true,
+          "reason": "exact-pack5-render-layer-present",
+          "count": 2
+        },
+        "elapsedMs": 40
+      }
+    ],
+    "last": {
+      "seed": 449173,
+      "lease": true,
+      "layerReady": true,
+      "status": "Saved Pack 5 furniture restored and physically solid · editing OFF.",
+      "actual": [
+        {
+          "symbolicId": "pack5:086",
+          "anchor": [
+            15757,
+            10,
+            -7943
+          ],
+          "rotation": 0,
+          "variant": "ledger-service"
+        },
+        {
+          "symbolicId": "pack5:086",
+          "anchor": [
+            15758,
+            10,
+            -7924
+          ],
+          "rotation": 0,
+          "variant": "ledger-service"
+        }
+      ],
+      "faults": [],
+      "verdict": {
+        "ready": true,
+        "reason": "exact-pack5-render-layer-present",
+        "count": 2
+      },
+      "elapsedMs": 40
+    }
+  },
+  "error": "AssertionError [ERR_ASSERTION]: Both exact real Pack5 rendered fixtures required\n\n0 !== 2\n",
+  "actualDrawWitnessPass": false,
+  "imageReviewPending": false
+}

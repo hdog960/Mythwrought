@@ -1,0 +1,116 @@
+{
+  "phase": "warm",
+  "ready": true,
+  "expected": [
+    {
+      "at": [
+        260753,
+        10,
+        -153353
+      ],
+      "id": 216,
+      "asset": "pack5:086",
+      "role": "furnishing",
+      "manual": false,
+      "pack5": true,
+      "variant": "ledger-service",
+      "orientation": 0,
+      "anchor": [
+        260753,
+        10,
+        -153353
+      ]
+    },
+    {
+      "at": [
+        260754,
+        10,
+        -153334
+      ],
+      "id": 216,
+      "asset": "pack5:086",
+      "role": "furnishing",
+      "manual": false,
+      "pack5": true,
+      "variant": "ledger-service",
+      "orientation": 0,
+      "anchor": [
+        260754,
+        10,
+        -153334
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "seed": 354319,
+      "lease": true,
+      "layerReady": true,
+      "status": "Saved Pack 5 furniture restored and physically solid · editing OFF.",
+      "actual": [
+        {
+          "symbolicId": "pack5:086",
+          "anchor": [
+            260753,
+            10,
+            -153353
+          ],
+          "rotation": 0,
+          "variant": "ledger-service"
+        },
+        {
+          "symbolicId": "pack5:086",
+          "anchor": [
+            260754,
+            10,
+            -153334
+          ],
+          "rotation": 0,
+          "variant": "ledger-service"
+        }
+      ],
+      "faults": [],
+      "verdict": {
+        "ready": true,
+        "reason": "exact-pack5-render-layer-present",
+        "count": 2
+      },
+      "elapsedMs": 7
+    }
+  ],
+  "last": {
+    "seed": 354319,
+    "lease": true,
+    "layerReady": true,
+    "status": "Saved Pack 5 furniture restored and physically solid · editing OFF.",
+    "actual": [
+      {
+        "symbolicId": "pack5:086",
+        "anchor": [
+          260753,
+          10,
+          -153353
+        ],
+        "rotation": 0,
+        "variant": "ledger-service"
+      },
+      {
+        "symbolicId": "pack5:086",
+        "anchor": [
+          260754,
+          10,
+          -153334
+        ],
+        "rotation": 0,
+        "variant": "ledger-service"
+      }
+    ],
+    "faults": [],
+    "verdict": {
+      "ready": true,
+      "reason": "exact-pack5-render-layer-present",
+      "count": 2
+    },
+    "elapsedMs": 7
+  }
+}
