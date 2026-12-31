@@ -1,0 +1,613 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1704,
+    "snapshotSha256": "adc69ddddae7cc7976b53a065db2a1f9e1b4ed2c28747a9f43420bffb1d28e31",
+    "archiveSha256": "384dfc5355ff32300cd4308cfc67f604a74d8899ffeb04887e0fd63bf44846ed"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27194,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27194:0:2",
+    "classification": "village",
+    "biome": "temperate",
+    "center": [
+      462,
+      6,
+      1896
+    ],
+    "radius": 16,
+    "minY": 4,
+    "maxY": 8,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1,
+      3
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 70,
+  "terrainCenter": [
+    462,
+    1896
+  ],
+  "maxBaseY": 9,
+  "minBaseY": 9,
+  "bankProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:bank:temperate:medium:01",
+      "sourceVersion": "80843803105abe9efd53d7576ec4ee56f742fe7591ab5e8d6b9db34567c165b4",
+      "role": "clerk",
+      "state": "native-placement",
+      "centers": 1,
+      "attempts": 9,
+      "indexedRefusals": 8,
+      "screenedPoseRefusals": 1,
+      "refusals": {
+        "outside-probed-base-elevation": 1,
+        "different-fresh-surveyed-pose": 8
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          499,
+          9,
+          1923
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "1c0d218618dfaa8208bb3bf764d7cc479a9422c413aa86506424c22b034aa5be",
+        "mountedEntrances": [
+          {
+            "at": [
+              510,
+              11,
+              1923
+            ],
+            "facing": "north",
+            "road": true
+          },
+          {
+            "at": [
+              511,
+              11,
+              1923
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "clerk",
+          "clerk": {
+            "route": [
+              [
+                511.5,
+                11,
+                1926.5
+              ],
+              [
+                510.5,
+                11,
+                1926.5
+              ],
+              [
+                510.5,
+                11,
+                1925.5
+              ],
+              [
+                509.5,
+                11,
+                1925.5
+              ],
+              [
+                508.5,
+                11,
+                1925.5
+              ],
+              [
+                507.5,
+                11,
+                1925.5
+              ],
+              [
+                506.5,
+                11,
+                1925.5
+              ],
+              [
+                505.5,
+                11,
+                1925.5
+              ],
+              [
+                504.5,
+                11,
+                1925.5
+              ],
+              [
+                503.5,
+                11,
+                1925.5
+              ],
+              [
+                502.5,
+                11,
+                1925.5
+              ],
+              [
+                502.5,
+                11,
+                1926.5
+              ],
+              [
+                502.5,
+                11,
+                1927.5
+              ],
+              [
+                502.5,
+                11,
+                1928.5
+              ]
+            ],
+            "customerRoute": [
+              [
+                511.5,
+                11,
+                1928.5
+              ],
+              [
+                510.5,
+                11,
+                1928.5
+              ],
+              [
+                509.5,
+                11,
+                1928.5
+              ],
+              [
+                508.5,
+                11,
+                1928.5
+              ],
+              [
+                507.5,
+                11,
+                1928.5
+              ],
+              [
+                506.5,
+                11,
+                1928.5
+              ],
+              [
+                506.5,
+                11,
+                1929.5
+              ],
+              [
+                506.5,
+                11,
+                1930.5
+              ],
+              [
+                506.5,
+                11,
+                1931.5
+              ],
+              [
+                505.5,
+                11,
+                1931.5
+              ],
+              [
+                504.5,
+                11,
+                1931.5
+              ],
+              [
+                503.5,
+                11,
+                1931.5
+              ],
+              [
+                502.5,
+                11,
+                1931.5
+              ],
+              [
+                502.5,
+                11,
+                1930.5
+              ]
+            ],
+            "publicCourses": [
+              [
+                [
+                  510.575,
+                  11,
+                  1923.5
+                ],
+                [
+                  510.575,
+                  11,
+                  1924.5
+                ],
+                [
+                  510.575,
+                  11,
+                  1925.5
+                ],
+                [
+                  510.5,
+                  11,
+                  1926.5
+                ],
+                [
+                  510.5,
+                  11,
+                  1927.5
+                ],
+                [
+                  510.5,
+                  11,
+                  1928.5
+                ],
+                [
+                  511.5,
+                  11,
+                  1928.5
+                ]
+              ],
+              [
+                [
+                  511.5,
+                  11,
+                  1923.5
+                ],
+                [
+                  511.5,
+                  11,
+                  1924.5
+                ],
+                [
+                  511.5,
+                  11,
+                  1925.5
+                ],
+                [
+                  510.5,
+                  11,
+                  1925.5
+                ],
+                [
+                  510.5,
+                  11,
+                  1926.5
+                ],
+                [
+                  510.5,
+                  11,
+                  1927.5
+                ],
+                [
+                  510.5,
+                  11,
+                  1928.5
+                ],
+                [
+                  511.5,
+                  11,
+                  1928.5
+                ]
+              ]
+            ],
+            "records": [
+              511,
+              11,
+              1928
+            ],
+            "council": [
+              502,
+              11,
+              1930
+            ],
+            "floor": 59,
+            "fixtures": [
+              {
+                "at": [
+                  511,
+                  11,
+                  1927
+                ],
+                "numericId": 216,
+                "orientation": 0,
+                "variant": "ledger-service",
+                "pack5": "pack5:086"
+              },
+              {
+                "at": [
+                  502,
+                  11,
+                  1929
+                ],
+                "numericId": 221,
+                "orientation": 0,
+                "variant": "cartographers-oak-desk",
+                "pack5": "pack5:091"
+              },
+              {
+                "at": [
+                  514,
+                  11,
+                  1929
+                ],
+                "numericId": 216,
+                "orientation": 0,
+                "variant": "ledger-service",
+                "pack5": "pack5:086"
+              },
+              {
+                "at": [
+                  503,
+                  11,
+                  1939
+                ],
+                "numericId": 170,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  514,
+                  11,
+                  1939
+                ],
+                "numericId": 223,
+                "orientation": 0,
+                "variant": "sunspire-reliquary-plinth",
+                "pack5": "pack5:093"
+              },
+              {
+                "at": [
+                  510,
+                  17,
+                  1926
+                ],
+                "numericId": 165,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  510,
+                  11,
+                  1936
+                ],
+                "numericId": 224,
+                "orientation": 0,
+                "variant": "citadel-ironbound-leaves",
+                "pack5": "pack5:094"
+              },
+              {
+                "at": [
+                  510,
+                  11,
+                  1923
+                ],
+                "numericId": 67,
+                "orientation": 0,
+                "pack2": true,
+                "open": true
+              },
+              {
+                "at": [
+                  510,
+                  12,
+                  1923
+                ],
+                "numericId": 67,
+                "orientation": 0,
+                "pack2": true,
+                "open": true
+              }
+            ],
+            "outbound": {
+              "ok": true,
+              "reached": 14,
+              "ticks": 422,
+              "position": [
+                502.5000696599211,
+                11,
+                1928.3845170979755
+              ],
+              "grounded": true
+            },
+            "returning": {
+              "ok": true,
+              "reached": 14,
+              "ticks": 420,
+              "position": [
+                511.3904921008891,
+                11,
+                1926.488940640692
+              ],
+              "grounded": true
+            }
+          }
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:27194:0:2",
+            "seed": 27194,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r2:bank:temperate:medium:01",
+            "sourceVersion": "80843803105abe9efd53d7576ec4ee56f742fe7591ab5e8d6b9db34567c165b4",
+            "origin": [
+              499,
+              9,
+              1923
+            ],
+            "turns": 0
+          },
+          "contractSha256": "0ed5229e6c7873abf410e669797968b18ec8e1a98fd40dc6c9644bb586168d62",
+          "placementSha256": "1c0d218618dfaa8208bb3bf764d7cc479a9422c413aa86506424c22b034aa5be",
+          "mountedImageSha256": "afc3e324a9c64cf5b8ff33b8c4be1407f83b2232e5655c9daa92dabdfb324977",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                510,
+                11,
+                1923
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 510,
+              "feet": 10,
+              "z": 1918
+            },
+            "approachRoadEnd": {
+              "x": 510,
+              "feet": 10,
+              "z": 1918
+            },
+            "course": [
+              {
+                "x": 510,
+                "feet": 10,
+                "z": 1918
+              },
+              {
+                "x": 510.1,
+                "feet": 10,
+                "z": 1918
+              },
+              {
+                "x": 510.1,
+                "feet": 10,
+                "z": 1919
+              },
+              {
+                "x": 510.1,
+                "feet": 10,
+                "z": 1920
+              },
+              {
+                "x": 510.1,
+                "feet": 10,
+                "z": 1921
+              },
+              {
+                "x": 510.1,
+                "feet": 10,
+                "z": 1922
+              },
+              {
+                "x": 510.1,
+                "feet": 11,
+                "z": 1923
+              },
+              {
+                "x": 510,
+                "feet": 11,
+                "z": 1924
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 110,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "0dbde0e6c6cc3d62bbcad1c3a14497bc37ed15400a1f29c9a1ea9cd951e64f24"
+        },
+        "ownerReview": {
+          "queueRevision": 1704,
+          "snapshotSha256": "adc69ddddae7cc7976b53a065db2a1f9e1b4ed2c28747a9f43420bffb1d28e31",
+          "archiveSha256": "384dfc5355ff32300cd4308cfc67f604a74d8899ffeb04887e0fd63bf44846ed",
+          "geometrySha256": "23093c521212ece15134fcced74e1871ca1ea7e4a15351d2d408c2f5812ce3e8",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "institutionRoad": {
+          "course": [
+            [
+              510,
+              10,
+              1918
+            ],
+            [
+              510,
+              10,
+              1917
+            ],
+            [
+              510,
+              10,
+              1916
+            ],
+            [
+              510,
+              10,
+              1915
+            ],
+            [
+              510,
+              10,
+              1914
+            ],
+            [
+              510,
+              10,
+              1913
+            ],
+            [
+              510,
+              10,
+              1912
+            ]
+          ],
+          "retainedStart": [
+            510,
+            10,
+            1918
+          ]
+        },
+        "pavedStageSha256": "0dbde0e6c6cc3d62bbcad1c3a14497bc37ed15400a1f29c9a1ea9cd951e64f24"
+      }
+    }
+  ],
+  "worldMilliseconds": 7719,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 13525
+}

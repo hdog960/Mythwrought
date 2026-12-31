@@ -1,0 +1,148 @@
+{
+  "schema": "mythwrought.ledger-clerk-job-ready.v1",
+  "id": "r2:bank:temperate:medium:01",
+  "version": "e2f40bac38ab139a9f2b8535accd6e7b259536b91b677e5c95d508b2c33e606e",
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "role": "clerk",
+  "workerId": "civ:surface-v1:1775983142:-18:-3:bank:clerk",
+  "service": "Check the bank ledger",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-18:-3",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": {
+    "id": "civ:surface-v1:1775983142:-18:-3",
+    "biome": "temperate",
+    "classification": "village",
+    "name": "Meadowacre"
+  },
+  "origin": [
+    -13448,
+    7,
+    -1927
+  ],
+  "turns": 0,
+  "routeStops": 14,
+  "fixtures": [
+    {
+      "at": [
+        -13436,
+        9,
+        -1923
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -13445,
+        9,
+        -1921
+      ],
+      "numericId": 221,
+      "orientation": 0,
+      "variant": "cartographers-oak-desk",
+      "pack5": "pack5:091"
+    },
+    {
+      "at": [
+        -13433,
+        9,
+        -1921
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -13444,
+        9,
+        -1911
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -13433,
+        9,
+        -1911
+      ],
+      "numericId": 223,
+      "orientation": 0,
+      "variant": "sunspire-reliquary-plinth",
+      "pack5": "pack5:093"
+    },
+    {
+      "at": [
+        -13437,
+        15,
+        -1924
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -13437,
+        9,
+        -1914
+      ],
+      "numericId": 224,
+      "orientation": 0,
+      "variant": "citadel-ironbound-leaves",
+      "pack5": "pack5:094"
+    },
+    {
+      "at": [
+        -13437,
+        9,
+        -1927
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        -13437,
+        10,
+        -1927
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "reportSha256": "ae2a460d2c67655f1441db04aa5cdd50ebef46c24078e36c457188393d7b23d8",
+  "nativePairSha256": "07db7064135e82c73e2b771ba5afe08921db92142a906154d0c048db2a8e7fc0",
+  "nativeReportSha256": "5ec824200b8a5cc59c0db6f8030910432a7b4b7800e261af5cca66f382988b38",
+  "manifestSha256": "0cd76731987e45da16f83846b081f84e926ec4b961561c543d65557e8e445f13",
+  "runnerSha256": "db3c3fab4a6f2d6c16a6c82ad5a319198f1190653c55a3612260bab5973f803e",
+  "placementContractSha256": "48512a48e432ea09f6eaab0c515092cb9557db10bac4b626c5fe4a4e7475fc52",
+  "placementSha256": "2757b9fa1b82f54de80f0aefcbb70a55647118e75476c6078959b8e19ba4af78",
+  "pavingSha256": "1bfd4f1bca80fcdadb976554e2a3d45410a2cab0ff72ce79a83ac16859879240",
+  "ledgerSha256": "a337364ba0292874de35292747ff136f8b51bcbfe324434f27cd3ad8fb52ad00",
+  "workdaySha256": "3b6441f97c8a149ef2cfcc84775948d5dd33e37cc0269b8d95623c50ab75212b",
+  "coldAuditSha256": "f10be7a25b971c9b7b95a0f0ed831cba0a56e1533ff9814028ac1055e9af3e7f",
+  "screenshots": {
+    "front": "3a40783ec40e744eac7de603a17c5d6a729687d905ec9c21bdd042a3a53e3e6a",
+    "interior": "d6ace6b4af3b755f28eb4b45946959f571d1d23a046600982c18547f473ae437",
+    "journal": "06a73be057880e4fd2351cffd506e28689c5537f9098b8a48c3b04db29b16b5d",
+    "settings-save": "2c661417c3ab74009f324bf8c599e2973b1cd5710994b2ee4eab6e3e5dd1ea1d",
+    "cold-front": "e94ff6026e837ba0f17ec2ed0909eef03a1ed463e2588428fc7eb555fd760d0a",
+    "cold-clerk": "81a78f599a60f396b6e14e63d72cc8c3ff192fbec7c52edcd455fe7873c0392d"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "authority": false,
+  "scope": {
+    "bank": {
+      "id": "r2:bank:temperate:medium:01",
+      "version": "80843803105abe9efd53d7576ec4ee56f742fe7591ab5e8d6b9db34567c165b4",
+      "contract": "0ed5229e6c7873abf410e669797968b18ec8e1a98fd40dc6c9644bb586168d62"
+    },
+    "runtimeBankCleanBase": "4f15f120104d10932b24f87ee7156015bf30c4bb",
+    "icehook": "r1:fishing-lodge:snow:small:001"
+  },
+  "oldHead": "4f15f120104d10932b24f87ee7156015bf30c4bb",
+  "newHead": "fa379a3354e4037ae8d766af84a1dca6395c8761",
+  "mapSha": "863cea6934074b48c88de1c46778e0d2d1feb833a33ab1db187c67e3fcd4d7e5",
+  "candidateOnly": false,
+  "allTransitiveManifestAssetHashesUnchangedExcept": [
+    "./src/civilization/ordinary-single-shop-health.mjs",
+    "./",
+    "./index.html",
+    "./src/app-update.mjs",
+    "./sw-m5.js",
+    "./sw-nonblock-stage.js"
+  ],
+  "exactChangedFiles": [
+    {
+      "path": "tools/civilization/approved-visitor-lodges.mjs",
+      "previousSha256": "04f4f0cadf1d08a55df3412c148e8d88da7bf5cb6045472b83809b379c74fc0b",
+      "sha256": "28d64c38fedb28a0b1037bcfc4d046b55827dffcfdbca5aef58068efb1d97b86"
+    },
+    {
+      "path": "src/civilization/ordinary-single-shop-health.mjs",
+      "previousSha256": "ecce454ab581c3925e86e1b7e4b31da015b575fc1e4d50f14e6f65bcaf996246",
+      "sha256": "9fbb4a09b2416ade9f3ba5eff859007b36c4e3c8b180a53a6854ff949981b370"
+    },
+    {
+      "path": "tests/civ-icehook-visitor-role.test.mjs",
+      "previousSha256": null,
+      "sha256": "ef7c3a1603b85af3c13a8427bb1ac8234cda75da24be5c50518aef1768f10456"
+    },
+    {
+      "path": "docs/developer-checkpoints/evidence/2026-12-30/gizmo-icehook-controlled-intrinsic-role/role-eligibility-proof.json",
+      "previousSha256": null,
+      "sha256": "ebae4b869c98870ca10ff898ccf95733386ce900da7a3c32b3209a102fba59bf"
+    },
+    {
+      "path": "index.html",
+      "previousSha256": "29f0ae7a5b793d74b716db98371ae11567b5acc6670dfe5589395e25282f29e5",
+      "sha256": "725c7be2536e52856f13667600ec87d1ed85eb2fb5dd59f834ad7ae3717fb533"
+    },
+    {
+      "path": "recover.html",
+      "previousSha256": "a17d242509e2ad55140c66aac91238c963bc272ebeb1932672fe3d07247568be",
+      "sha256": "42bca100c54c91d803812745c9f8a25a7d7c146ed5a1b03b81d40b3ac3776051"
+    },
+    {
+      "path": "src/app-update.mjs",
+      "previousSha256": "9814ed7587193f9c938046782c6f52c321de6a3dcaba0b05079380b725df8a8b",
+      "sha256": "4d38d2306a60eb9ba053aa241a06333ed8825b1b933ee4e43c1839a298ae16ef"
+    },
+    {
+      "path": "sw-m5.js",
+      "previousSha256": "0b5c7c7d3b0bca1ccdee997967e09270bad9844caba91de4bd8a9157bf2d86bd",
+      "sha256": "dfcfd0d43ce1d5da857b6cf6dbb185a85b5a744decc618f6fdae0f3b5d8e1c8f"
+    },
+    {
+      "path": "sw-nonblock-stage.js",
+      "previousSha256": "23fd3c15353d918e0fe44a0cdf7ff84a01d164037b4cde35665dbe678ca4905a",
+      "sha256": "1012ca16a21a93fd5b868b3dd6492a9b31b22b5e6db27db95cee9d32f46d740b"
+    },
+    {
+      "path": "nonblock-stage-assets.json",
+      "previousSha256": "816a6860d175c311b40dc51cc5c527a5b7f0df698db26f64fcc3b386109320db",
+      "sha256": "acec6226b5759eca4143010712d64b9546b2f0cd7c5cfc67e50279f752c413fb"
+    }
+  ],
+  "healthDelta": "Only exact new Icehook passive tuple; bank code byte-identical",
+  "visitorDelta": "Only exact Icehook registry row plus its exclusive branch; existing rules byte-identical",
+  "shellDelta": "Only release/cache IDs",
+  "activeBankSourceAndContractUnchanged": true,
+  "stockActualEvidenceStillRequired": true,
+  "rootCurrentAuthorityRebindRequired": true
+}

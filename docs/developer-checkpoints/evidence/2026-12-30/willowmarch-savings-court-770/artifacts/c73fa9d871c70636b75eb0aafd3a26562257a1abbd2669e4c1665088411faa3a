@@ -1,0 +1,234 @@
+{
+  "authority": false,
+  "admitted": false,
+  "firstSiteOnly": true,
+  "receipt": {
+    "schema": "mythwrought.ledger-clerk-job-ready.v1",
+    "id": "r2:bank:temperate:medium:01",
+    "version": "80843803105abe9efd53d7576ec4ee56f742fe7591ab5e8d6b9db34567c165b4",
+    "ordinarySitesVerified": 1,
+    "admitted": false,
+    "verifiedFunctional": true,
+    "cataloged": false,
+    "role": "clerk",
+    "workerId": "civ:surface-v1:27051:1:-2:bank:clerk",
+    "service": "Check the bank ledger",
+    "scope": {
+      "site": "civ:surface-v1:27051:1:-2",
+      "seed": 27051,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "settlement": {
+      "id": "civ:surface-v1:27051:1:-2",
+      "biome": "temperate",
+      "classification": "village",
+      "name": "Meadowacre"
+    },
+    "origin": [
+      1215,
+      10,
+      -1200
+    ],
+    "turns": 0,
+    "routeStops": 14,
+    "fixtures": [
+      {
+        "at": [
+          1227,
+          12,
+          -1196
+        ],
+        "numericId": 216,
+        "orientation": 0,
+        "variant": "ledger-service",
+        "pack5": "pack5:086"
+      },
+      {
+        "at": [
+          1218,
+          12,
+          -1194
+        ],
+        "numericId": 221,
+        "orientation": 0,
+        "variant": "cartographers-oak-desk",
+        "pack5": "pack5:091"
+      },
+      {
+        "at": [
+          1230,
+          12,
+          -1194
+        ],
+        "numericId": 216,
+        "orientation": 0,
+        "variant": "ledger-service",
+        "pack5": "pack5:086"
+      },
+      {
+        "at": [
+          1219,
+          12,
+          -1184
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1230,
+          12,
+          -1184
+        ],
+        "numericId": 223,
+        "orientation": 0,
+        "variant": "sunspire-reliquary-plinth",
+        "pack5": "pack5:093"
+      },
+      {
+        "at": [
+          1226,
+          18,
+          -1197
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          1226,
+          12,
+          -1187
+        ],
+        "numericId": 224,
+        "orientation": 0,
+        "variant": "citadel-ironbound-leaves",
+        "pack5": "pack5:094"
+      },
+      {
+        "at": [
+          1226,
+          12,
+          -1200
+        ],
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          1226,
+          13,
+          -1200
+        ],
+        "numericId": 67,
+        "orientation": 0,
+        "pack2": true,
+        "open": true
+      }
+    ],
+    "settingsSave": "World edits verified and saved",
+    "originClosed": "ECONNREFUSED",
+    "reportSha256": "c035c8d75afc714eabfca5dee54201aba8c298d21de391141b362857b75fdeb2",
+    "nativePairSha256": "86cc05eaa209ef717a863f853791c764b691a644652614af71caa766411a3da1",
+    "nativeReportSha256": "d3f908a03e27ab95a7a1d44cded241ca324eb160c18998415ee91714a116c19b",
+    "manifestSha256": "c3ba98cceec8c8a9189dfa1dca5621d717326e36581b2611ce9e62e647a10e07",
+    "runnerSha256": "933ee94f9363ef6d9105f519565c9a181cf0626a60cd7f248b635955c1a8c532",
+    "placementContractSha256": "0ed5229e6c7873abf410e669797968b18ec8e1a98fd40dc6c9644bb586168d62",
+    "placementSha256": "5cfeaed021bc6f223d0502e5d104bbc9ce77ee803abbc1df4369e86f6b374273",
+    "pavingSha256": "9f234a968dfe6ecb5762521044d3ecbeeee987a7ebdb89d720d516eaaf05cefc",
+    "ledgerSha256": "cccd9640f638c2e106c22ae373c88eb439b60c422456a86e8749aa8e0800cd74",
+    "workdaySha256": "6e7f87e2d1c3fd7c308b5b3c876c44f8acdeecf6d58bd3cda24d1d91a0dff938",
+    "coldAuditSha256": "0c99047dd62a2fb89b8a105d2163443c7b08bd8d4f9cbf91d3141b417d89b20c",
+    "screenshots": {
+      "front": "01c5dc7172f641b1a0f506df7bd59045f8ca06f49c38df46e8665a5b5c363eb1",
+      "interior": "6867b9e8412e8dacf9115ce56a0ee3061f1264cc30ef583e06c224dfe9953627",
+      "journal": "869f1ed56ff2091189cfc2d99616a5b019aadef0ea17d2defc62e2bdb41ff89c",
+      "settings-save": "b730e06d3736e54ccbeba8ecdae897b88260d5f67649e025809772ac6047ffa2",
+      "cold-front": "f6be0f49c3ef3122a4372fb759d23587fd399d0d6a5fe6831e80c8a792946270",
+      "cold-clerk": "79ba4c6aa9b2c2e6e3f0a9eb8f7ad0d607e6c5c2c95d63456459b8e104190c56"
+    }
+  },
+  "near": [
+    {
+      "phase": "warm",
+      "label": "foreground-clear@1222,10,-1170/0.58",
+      "required": [
+        "75,-75",
+        "76,-74",
+        "77,-74",
+        "77,-75"
+      ],
+      "frames": [
+        137,
+        148,
+        158,
+        168
+      ],
+      "before": 168,
+      "after": 178,
+      "imageSha256": "99a9dbef121c8b1486217b511b445e85ffb49f4c7d8cf1563bad738feec24141"
+    },
+    {
+      "phase": "warm",
+      "label": "foreground-clear@1226,9,-1211/0.58",
+      "required": [
+        "75,-75",
+        "76,-75",
+        "76,-76",
+        "77,-76"
+      ],
+      "frames": [
+        189,
+        198,
+        207,
+        218
+      ],
+      "before": 222,
+      "after": 234,
+      "imageSha256": "1dfa0f59eeec21b22f08b5f819f304054af3b91d0bffc25e9920427117d294a2"
+    },
+    {
+      "phase": "cold",
+      "label": "foreground-clear@1222,10,-1170/0.58",
+      "required": [
+        "75,-75",
+        "76,-74",
+        "77,-74",
+        "77,-75"
+      ],
+      "frames": [
+        199,
+        206,
+        215,
+        225
+      ],
+      "before": 225,
+      "after": 234,
+      "imageSha256": "3852d031f7c795cd2d35c90c39fe5031f0fa997e5bfa25085e8192963b3e496c"
+    },
+    {
+      "phase": "cold",
+      "label": "foreground-clear@1226,9,-1211/0.58",
+      "required": [
+        "75,-75",
+        "76,-75",
+        "76,-76",
+        "77,-76"
+      ],
+      "frames": [
+        245,
+        254,
+        260,
+        268
+      ],
+      "before": 268,
+      "after": 278,
+      "imageSha256": "e5070cd06ce19a4e4d282a50487d01acdd8ed4ab3ac89e8bd463e0db68b7a693"
+    }
+  ],
+  "sourceVisualOwners": 12,
+  "allNearCaptureStable": true,
+  "nearPlanSha256": "9389021b11c7e80543bcb5b5ebd816566bb4ce188c28bf3e28af2f97e0521288"
+}
