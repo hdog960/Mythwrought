@@ -6612,7 +6612,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const priorityPlanes=planes??(camera&&queue.some(([,at])=>at[2]>0)&&player.onGround===true&&activeSection===0
       ?veilreachSideFrustum(veilreachProductionVP(camera)):null);
     const next=bufferedSky?queue.find(([key])=>gpuRetry.ready(key,now)):
-      pickVisibleAuthoredUpperQueue(world,queue,priorityPlanes,player,wanted,bodyKeys,key=>gpuRetry.ready(key,now));
+      pickVisibleAuthoredUpperQueue(world,queue,priorityPlanes,player,wanted,bodyKeys,key=>gpuRetry.ready(key,now),chunks,camera);
     if(next&&meshCadence.ready()){
       const [k,[x,z,section]]=next;
       if(institutionOverlay.groupBytes(k))clearInstitutionOverlay();

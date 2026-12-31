@@ -1,0 +1,77 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:stonemason:temperate:large:1",
+  "version": "d07c250a95fa40f0ea6476a8208573f873e5bd684c1628e6aa10c7b67bb3cfeb",
+  "role": "stonemason",
+  "scope": {
+    "site": "civ:surface-v1:27193:47:-13",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    36451,
+    9,
+    -9609
+  ],
+  "workerId": "civ:surface-v1:27193:47:-13:temperate-stonemason-large-1:stonemason",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        6
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        36457,
+        11,
+        -9603
+      ]
+    },
+    {
+      "at": [
+        26,
+        2,
+        31
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        36477,
+        11,
+        -9578
+      ]
+    }
+  ],
+  "settlement": "Oakwell",
+  "placementContractSha256": "d86005e5d787d80daae9ddb421985f556fb9355bf993195ddef41945cb301928",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "reportSha256": "ffc3226a41f987fcc5fc952a871f953c7906f504a226524674c6a946836a4393",
+  "nativePairSha256": "db36dbc931a0ffc19de544d517beaba7efea694b8df2f69fec33a06fdb5ae073",
+  "nativeSha256": "61837b3122dc321d5989e4ba84c024e5697bf6802380e0eab555dbf540ea85a6",
+  "manifestSha256": "3f7adff214a3168e57bd8b8e18b4c41d088c6c59964199b3e096ffa25fc5c90a",
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:stonemason:temperate:large:1",
+      "itemId": "artifice:material:stone-grit",
+      "cycle": 1,
+      "quantity": 3,
+      "recipeId": "artifice:recipe:stone-grit",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false
+}

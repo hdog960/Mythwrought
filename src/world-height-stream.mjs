@@ -319,9 +319,11 @@ export function surfaceAperturePairExchange(world,planes,player,chunks,wanted,pa
  donors.sort((a,b)=>b.distance-a.distance||a.key.localeCompare(b.key));if(donors.length<pair.length)return null;
  return pair.map((next,i)=>({retire:donors[i].key,next}));
 }
-// Change only the order of already wanted, retry-ready work. Unknown,
+// Change only the order of already wanted, retry-ready work. An upper/ground
+// pair can finish near visible construction before unrelated outer land once
+// its own nonempty authored ground is already resident. Otherwise unknown,
 // visible, authored, body, inner and wet owners remain ahead of a roof.
-export function pickVisibleAuthoredUpperQueue(world,queue,planes,player,wanted,body,ready){
+export function pickVisibleAuthoredUpperQueue(world,queue,planes,player,wanted,body,ready,residents,camera){
  const first=queue.find(([key])=>ready(key));
  if(!first||first[1][2]!==0||!queue.some(([,at])=>at[2]>0)||!planes||player.onGround!==true||runtimeSectionForY(player.feet)!==0||
     ![player.x,player.z,player.vX,player.vZ].every(Number.isFinite)||Math.hypot(player.vX,player.vZ)>.001||
@@ -329,7 +331,7 @@ export function pickVisibleAuthoredUpperQueue(world,queue,planes,player,wanted,b
  const authored=constructionAtSurface(world);
  if(!authored)return first;
  const cx=Math.floor(player.x/16),cz=Math.floor(player.z/16);
- let yielded=false;
+ let yielded=false,requiresReadyPair=false;
  for(const item of queue){
   const [key,[x,z,section]]=item;
   if(!ready(key))continue;
@@ -339,10 +341,33 @@ export function pickVisibleAuthoredUpperQueue(world,queue,planes,player,wanted,b
    if(!yielded)return first;
    const physical=world.pack3Runtime?.upperOccupied?.(key)===true||
      world.manual14Layer?.upperOccupied?.(key)===true||world.pack5Layer?.upperOccupied?.(key)===true;
-   return physical&&!outside(planes,bounds)?item:first;
+   if(!physical||outside(planes,bounds))return first;
+   if(requiresReadyPair){
+    // Reorder, never resize, admit or evict: only the first upper section
+    // within the protected near ring, on top of a completed authored ground
+    // owner. A dirty/pending, empty, unknown or unrelated ground is not proof.
+    const ground=runtimeMeshKey(x,z,0),pair=residents?.get?.(ground);
+    // Large absolute coordinates require a conservative draw frustum. For a
+    // novel queue priority, prove forward support in eye-relative coordinates,
+    // so a camera turn away cannot consume the fast path on tolerance alone.
+    const eye=camera?.eye,forward=camera?.forward;
+    if(!Array.isArray(eye)||eye.length!==3||!eye.every(Number.isFinite)||
+       !Array.isArray(forward)||forward.length!==3||!forward.every(Number.isFinite)||
+       Math.abs(Math.hypot(...forward)-1)>.001||
+       forward.reduce((n,v,i)=>n+v*(bounds[i+(v>=0?3:0)]-eye[i]),0)<=.05)return first;
+    if(section!==1||Math.max(Math.abs(x-cx),Math.abs(z-cz))>1||
+       !wanted.has(ground)||queue.some(([k])=>k===ground)||!authored({cx:x,cz:z,section:0})||
+       !pair||pair.section!==0||pair.x!==x||pair.z!==z||
+       !(pair.count>0||pair.styledOpaque?.bytes>0||pair.packedOpaque?.bytes>0||pair.instancedRoof?.bytes>0||pair.brickRoof?.bytes>0))return first;
+   }
+   return item;
   }
   const inner=Math.max(Math.abs(x-cx),Math.abs(z-cz))<=1;
-  if(section!==0||inner||authored(owner)||!outside(planes,bounds.map((n,i)=>n+(i<3?-1:1))))return first;
+  if(section!==0||inner||authored(owner))return first;
+  if(!outside(planes,bounds.map((n,i)=>n+(i<3?-1:1)))){
+   if(!(residents instanceof Map))return first;
+   requiresReadyPair=true;
+  }
   // Read the same source bucket the real Pack2 water mesh consumes. If
   // the API is absent or yields an unrecognized entry, don't lend priority.
   const water=world.pack2WaterSectionEntries(x,z,section);

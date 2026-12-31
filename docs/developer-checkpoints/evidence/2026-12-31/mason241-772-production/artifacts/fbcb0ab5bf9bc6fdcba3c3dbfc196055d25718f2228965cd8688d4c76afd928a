@@ -1,0 +1,185 @@
+{
+  "schema": "mythwrought.mason241-retained-renderer-visual-supplement.v1",
+  "authority": false,
+  "admitted": false,
+  "sourceCredit": false,
+  "visualOnly": true,
+  "workdayReplayed": false,
+  "saveInvoked": false,
+  "tradeInvoked": false,
+  "placementInvoked": false,
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-26:-39",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:stonemason:temperate:large:1",
+    "sourceVersion": "d07c250a95fa40f0ea6476a8208573f873e5bd684c1628e6aa10c7b67bb3cfeb",
+    "origin": [
+      -19621,
+      12,
+      -29668
+    ],
+    "turns": 0
+  },
+  "manifestSha256": "4e5a25eb758df2276f0bf5237754fe9cb84e5074537f3be7a881d56cfd80d243",
+  "nativeSha256": "fe754b8ed48c85b47670f677645d5ab6365c6cb47dccdedb50bf4fc0ad30bbdd",
+  "pairSha256": "1ee58f60656f53412c93e5731498fba125c6a2ce92e1abe6ebc6695404f418b9",
+  "originalReportSha256": "926ca97b49492a4bc389e2051ffdca6679349379b2c03f0f8c6774b4271f9260",
+  "profileProofSha256": "0a8b4965a185f467f884597fbb88dde4bf19caeb42c8d0c41fb4218cb3fc986b",
+  "planSha256": "7cadbd730d1980f35d723102ed816c9b88b55638bbe44a2bcb29e16c0369051a",
+  "goSha256": "d5dcaf46a28f46fdce32d2c73d27b152eeeec8b277e4e992c81f5d31d5a55f34",
+  "ready": false,
+  "errors": [],
+  "navigation": [
+    {
+      "label": "warm-update",
+      "startedMs": 1798685120667,
+      "requests": [
+        {
+          "requestId": "7CA7AA410D3A8CB43D89EEEAD02E7E3C",
+          "url": "http://127.0.0.1:64018/preboot?mw-refresh=1&renderer-review=1&nonce=4a275ffd50712679b84a4338fbc9254d5a1f875c39374d79",
+          "method": "GET"
+        },
+        {
+          "requestId": "086F9E9F4A14F852ED39F83E396F3ABE",
+          "url": "http://127.0.0.1:64018/?alpha-preview",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "requestId": "7CA7AA410D3A8CB43D89EEEAD02E7E3C",
+          "url": "http://127.0.0.1:64018/preboot?mw-refresh=1&renderer-review=1&nonce=4a275ffd50712679b84a4338fbc9254d5a1f875c39374d79",
+          "status": 200,
+          "serviceWorker": true
+        },
+        {
+          "requestId": "086F9E9F4A14F852ED39F83E396F3ABE",
+          "url": "http://127.0.0.1:64018/?alpha-preview",
+          "status": 200,
+          "serviceWorker": true
+        }
+      ],
+      "visits": [
+        "http://127.0.0.1:64018/preboot?mw-refresh=1&renderer-review=1&nonce=4a275ffd50712679b84a4338fbc9254d5a1f875c39374d79",
+        "http://127.0.0.1:64018/?alpha-preview"
+      ]
+    }
+  ],
+  "phases": {
+    "warm": {
+      "fromServiceWorker": true,
+      "initial": {
+        "sha256": "ef7aaaf7cec775a707d8d3a0cb5e8d79e8ea63cb12061b17111280f7fa335b28",
+        "sameSavedBytes": false,
+        "completedCycles": 2
+      },
+      "restored": {
+        "w": {
+          "id": "civ:surface-v1:2131249359:-26:-39:temperate-stonemason-large-1:stonemason",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "carry-grit-to-finishing-bay",
+          "restored": true,
+          "completedCycles": 2
+        },
+        "v": {
+          "site": {
+            "site": "civ:surface-v1:2131249359:-26:-39",
+            "seed": 2131249359,
+            "generator": "mythwrought-world-ascension-v120",
+            "isolated": true
+          },
+          "name": "Cloverway",
+          "phase": "reopened",
+          "citizens": [
+            "civ:surface-v1:2131249359:-26:-39:temperate-stonemason-large-1:stonemason"
+          ],
+          "tradeAvailable": false
+        },
+        "s": {
+          "enabled": true,
+          "pack5Ready": true,
+          "saveLease": true,
+          "surveying": true,
+          "deferred": null,
+          "surveyStarts": 0
+        }
+      },
+      "before": {
+        "receipt": {
+          "placementSha256": "175c07df44e969698c9378eb3d87ca37934fa26ef0ebe774b599559e864d1ae6",
+          "pavedStageSha256": "ef89cb4331053bacb5a477d9c260eb9c3f808d50a4ec08bbe0a2edd5c35604bd",
+          "plots": [
+            {
+              "canonicalId": "r3a:stonemason:temperate:large:1",
+              "sourceVersion": "d07c250a95fa40f0ea6476a8208573f873e5bd684c1628e6aa10c7b67bb3cfeb",
+              "origin": [
+                -19621,
+                12,
+                -29668
+              ],
+              "turns": 0
+            }
+          ]
+        },
+        "banks": {
+          "base": "73892aa6c910c8e454c6c2f169b333bc838f52668ac5c6b04cce5c9a157535a2",
+          "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+          "pack2": "22fc149a82875dd08c8e8a0090662a79dd6dd34b88458204466d82f62fa04b62",
+          "manual14": "82b1ac3af1744a43ea4037e74a5a1da7790ec6fc90d5f351a19e328a1ed69546",
+          "pack5": "8441822d50aa2554d7db1273baf7e347f1f5d2549e89c59cbdee5bbb7281f0fe",
+          "pack3": "064fb98ece78b84e5a07f51181a373c559f93785cafb3416080947158d6f5682",
+          "constructionFence": "5bd9c4f5520c96491f2fe3f227e34e4f9dd1962a8a221c9f8aba039a80eab56f"
+        },
+        "road": [
+          71,
+          71,
+          71,
+          71,
+          71
+        ]
+      },
+      "health": {
+        "glError": 0,
+        "contextLost": false
+      }
+    }
+  },
+  "networkPreboot": {
+    "method": "GET",
+    "url": "http://127.0.0.1:64018/preboot?mw-refresh=1&renderer-review=1&nonce=4a275ffd50712679b84a4338fbc9254d5a1f875c39374d79",
+    "startedMs": 1798685120683,
+    "expectedStatus": 200,
+    "bodySha256": "c7c135e1cc92b4c62eb5083c2a96cd25a757290957ca7dfd543239e92eb1eca5",
+    "nonce": "4a275ffd50712679b84a4338fbc9254d5a1f875c39374d79",
+    "status": 200,
+    "finishedMs": 1798685120685
+  },
+  "networkPrebootReceipt": {
+    "method": "GET",
+    "url": "http://127.0.0.1:64018/preboot?mw-refresh=1&renderer-review=1&nonce=4a275ffd50712679b84a4338fbc9254d5a1f875c39374d79",
+    "startedMs": 1798685120683,
+    "expectedStatus": 200,
+    "bodySha256": "c7c135e1cc92b4c62eb5083c2a96cd25a757290957ca7dfd543239e92eb1eca5",
+    "nonce": "4a275ffd50712679b84a4338fbc9254d5a1f875c39374d79",
+    "status": 200,
+    "finishedMs": 1798685120685,
+    "playwrightFromServiceWorker": true,
+    "responseBodySha256": "c7c135e1cc92b4c62eb5083c2a96cd25a757290957ca7dfd543239e92eb1eca5",
+    "exactFreshNetworkMarker": true
+  },
+  "patchedShell": {
+    "oldCacheNames": [
+      "mythwrought-m5-shell-20261230-alpha-241-rails-217-hold",
+      "mythwrought-m5-shell-20261231-alpha-scout4-eleven-source-1712"
+    ],
+    "activeCache": "mythwrought-m5-shell-20261231-alpha-scout4-eleven-source-1712",
+    "verified": 2318,
+    "workerRelease": "20261231-alpha-scout4-eleven-source-1712"
+  },
+  "failure": "Error: Source exterior not fully drawn foreground-clear@-19572,9,-29654/0.58\n    at captureShopWarmExterior (file:///D:/MW-CIV-TownLots-Independent-q1643/pixel241-stage-q1712/tools/civilization/shop-warm-exterior-plan.mjs:44:436)\n    at async captureMaterialWarmExterior (file:///D:/MW-CIV-TownLots-Independent-q1643/pixel241-stage-q1712/tools/civilization/temperate241-wide-exterior-DOT.mjs:6:709)\n    at async visual (file:///D:/MW-CIV-TownLots-Independent-q1643/pixel241-stage-q1712/tests/civ-mason241-retained-renderer-q1711-DOT.mjs:17:70)\n    at async file:///D:/MW-CIV-TownLots-Independent-q1643/pixel241-stage-q1712/tests/civ-mason241-retained-renderer-q1711-DOT.mjs:19:74",
+  "wallSeconds": 60.595973400000005
+}
