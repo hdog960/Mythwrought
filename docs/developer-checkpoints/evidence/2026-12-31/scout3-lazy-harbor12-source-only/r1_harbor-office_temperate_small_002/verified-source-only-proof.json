@@ -1,0 +1,110 @@
+{
+  "schema": "mythwrought.scout3-lazy-source-only-verified.v1",
+  "authority": false,
+  "source": "6a42706f1b179da9a646d7d5e60f5929bfb73c21276fe1272e3b6fd323124bc7",
+  "previous": "677af5db0c8ba58ecc5d944e2a6f15c175b88f011e8a4f08edb238efbe428a4f",
+  "predecessorPayloadSha256": "677af5db0c8ba58ecc5d944e2a6f15c175b88f011e8a4f08edb238efbe428a4f",
+  "contract": "21493354aecfe356a8f9e678993c40bb6c955e0872ebb6e2f6013a846e8c02d3",
+  "classification": "village",
+  "biome": "temperate",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualBusinessArchiveSha256": "17f7e5cf2fa5f60635bfab52062a3d8bd761607d935f723ed93d25021d0ff55d",
+  "actualWarm": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-harbor12-source-only/r1_harbor-office_temperate_small_002/actual-business-stock-warm.json",
+  "actualWarmSha256": "810100461276a0ed15c22e894b26220db22d35611ca8d839453ba8b89c38359d",
+  "actualCold": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-harbor12-source-only/r1_harbor-office_temperate_small_002/actual-business-stock-cold.json",
+  "actualColdSha256": "499a180b893eb7ce58965d0c5197f9ae57211786991bcc38dd217031f345fde6",
+  "actualRollback": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-harbor12-source-only/r1_harbor-office_temperate_small_002/actual-business-stock-rollback.json",
+  "actualRollbackSha256": "33dcea2366f3ab3244b6f39b1fdd1792155e51d6f82b8e585f3103630343bc70",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-harbor12-source-only/r1_harbor-office_temperate_small_002/actual-stock-geometry-graph.json",
+  "geometrySha256": "4123ca4b07eee12d8a0399c52640fe05869edb650d4b5487988fa97cf3f98219",
+  "guard": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-harbor12-source-only/r1_harbor-office_temperate_small_002/actual-stock-budget-rebuild-rollback.json",
+  "guardSha256": "f43e862ba08be99f99bcfe9797fcd3e7005bbed11da46c40de34376d7d1d7344",
+  "producer": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-harbor12-source-only/r1_harbor-office_temperate_small_002/exact-builder-producer.json",
+  "producerSha256": "478d644f3ded86775914eaf22703e199fa7102522a3991510e6abcd34aafddda",
+  "independentReadback": {
+    "index": 12,
+    "id": "r1:harbor-office:temperate:small:002",
+    "source": "6a42706f1b179da9a646d7d5e60f5929bfb73c21276fe1272e3b6fd323124bc7",
+    "contract": "21493354aecfe356a8f9e678993c40bb6c955e0872ebb6e2f6013a846e8c02d3",
+    "classification": "village",
+    "manual": 34,
+    "profileSha": "39f969ef2485eca584a35249cef6d64b22b1e25efd3e685c14e6412b4a6a152a",
+    "actualParts": 148,
+    "windows": 33,
+    "physicalFourSideContacts": 25,
+    "possibleWindowSides": 132,
+    "partChannelGroundedContacts": 296,
+    "fullSourcePositiveAreaGraph": true,
+    "fullProfileAndRecipeVerified": true,
+    "negativeControls": 8,
+    "roleBindingRefused": true,
+    "elapsedMs": 150.4784999999997,
+    "actualBusinessWarmColdProofRetained": true,
+    "ordinaryLotCredit": false
+  },
+  "exactLazyDetail": {
+    "path": "src/civilization/scout3-source-details/12-6a42706f1b17.mjs",
+    "sha256": "3cd66efec80245b64c8812dfdf71de8c536ea8f12d663c4596e5da8ceae39483",
+    "pinSha256": "16b81563d94c99a8adf515d7e984ae03cfaa256ae61b9843c79b4d9e13c27e2d"
+  },
+  "rawWarmColdAndRollback": {
+    "saved": "1f94ec913a155f0482c97d32f85d2ef0d79f2710f3f8ca0ec833753e5ccd9b8e",
+    "baseline": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "savedStorageBytesSha256": "1f94ec913a155f0482c97d32f85d2ef0d79f2710f3f8ca0ec833753e5ccd9b8e",
+    "baselineStorageBytesSha256": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453"
+  },
+  "controlledOrigin": [
+    80,
+    12,
+    80
+  ],
+  "ordinaryFixtureSectionBytes": [
+    {
+      "key": "sky:5,5,0",
+      "bytes": 274848
+    },
+    {
+      "key": "sky:5,6,0",
+      "bytes": 493692
+    }
+  ],
+  "ordinaryFixtureUpperBytes": 768540,
+  "sectionBytes": [
+    {
+      "key": "sky:5,5,0",
+      "bytes": 274848
+    },
+    {
+      "key": "sky:5,6,0",
+      "bytes": 493692
+    },
+    {
+      "key": "sky:6,5,0",
+      "bytes": 82296
+    },
+    {
+      "key": "sky:6,6,0",
+      "bytes": 39528
+    }
+  ],
+  "totalUpperBytes": 890364,
+  "allSectionsExactCurrentReopen": true,
+  "allSectionProofPath": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-harbor12-source-only/current12/all-sections.json",
+  "allSectionProofSha256": "9a7647acd3f1c70faa8b1c4dfe38c008b8cc8fd6723b7bb3d2fa031d33012674",
+  "glazingSeparateGrounding": true,
+  "currentGlazingGraphPath": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-harbor12-source-only/current12/seat-contact-witnesses.json",
+  "currentGlazingGraphSha256": "9804e1bd6391679bce1fc0c04a4a38e0e507ead34048dd30f77520f85a114b53",
+  "sectionSensitiveExactOriginOnly": true,
+  "existingCapUnchanged": true,
+  "priorProofHead": "909655990bb69fd7d3f900ca8ba94282c505234c",
+  "currentReplayScopeSha256": "4abafe236ed4d371e738e4d6b1d2ebd81a044c9ed965788303f572bf45c00f63",
+  "actualScoutPickupUtc": "2026-12-31T02:49:52.102699Z",
+  "proofCompleteUtc": "2026-12-31T04:37:06.935Z",
+  "historicalScoutPickupUtc": null,
+  "currentRebindHead": "733a7404405353fcb62b4e0b04748dc8669fbbac"
+}

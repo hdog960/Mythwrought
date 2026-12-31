@@ -162,9 +162,9 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
    step.variant='lower'
   }
  }
- if(p.profile.underlaps){
+ if(p.profile.underlaps&&!(p.canonicalId==="r1:lighthouse:enchanted-forest:small:003"&&p.sourceVersion==="0023b9d44c00f91d62c975f406d50ae1394a1c3a5c3d871fbf815dfb76168379")){
   const laps=p.profile.underlaps,cut=old.placements.length-laps.length;
-  if(!lazy.has(p)||![["r1:lighthouse:enchanted-forest:small:001","66dc3ccacbed3b1d904d337c1e11f80690b4bdfaaa3bf50b489e63299d385242"],["r1:lighthouse:temperate:large:001","a3a6eb80b13afe77bb1b6cc3b03cf9d8cc9766c18254ff640790818b117a1369"],["r1:lighthouse:mountain:large:002","eb1ec5c14346c63612681a72e67778658d4abfa9cfeeb97d038f63ebb3d9c9ea"]].some(([id,v])=>id===p.canonicalId&&v===p.sourceVersion)||!laps.length||cut<1||new Set(laps).size!==laps.length||p.profile.sashSeat!==undefined)throw Error('Invalid exact roof course');
+  if(!lazy.has(p)||![["r1:lighthouse:enchanted-forest:small:001","66dc3ccacbed3b1d904d337c1e11f80690b4bdfaaa3bf50b489e63299d385242"],["r1:lighthouse:temperate:large:001","a3a6eb80b13afe77bb1b6cc3b03cf9d8cc9766c18254ff640790818b117a1369"],["r1:lighthouse:mountain:large:002","eb1ec5c14346c63612681a72e67778658d4abfa9cfeeb97d038f63ebb3d9c9ea"],["r1:harbor-office:temperate:small:002","6a42706f1b179da9a646d7d5e60f5929bfb73c21276fe1272e3b6fd323124bc7"]].some(([id,v])=>id===p.canonicalId&&v===p.sourceVersion)||!laps.length||cut<1||new Set(laps).size!==laps.length||p.profile.sashSeat!==undefined)throw Error('Invalid exact roof course');
   old.placements=old.placements.slice(0,cut);
   const hosts=new Map(old.placements.map(r=>[key(r.at),r]));
   for(const [n,j]of laps.entries()){
@@ -173,6 +173,21 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
    const [x,y,z]=t.at,at=[x,y-1,z];
    if(hosts.has(key(at))||!same(r,{...t,at})||![[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>{const v=hosts.get(key([x+dx,y-1,z+dz]));return v?.role==='roof'&&v.asset===t.asset&&v.roofProfile===t.roofProfile}))throw Error('Changed roof overlap');
   }
+ }
+ if(p.profile.underlaps&&(p.canonicalId==="r1:lighthouse:enchanted-forest:small:003"&&p.sourceVersion==="0023b9d44c00f91d62c975f406d50ae1394a1c3a5c3d871fbf815dfb76168379")){
+  const laps=p.profile.underlaps,cut=old.placements.length-laps.length;
+  if(!lazy.has(p)||!same(p.profile.rigid,{name:null,drop:0,count:0})||!same(p.profile.seats,[])||!same(p.profile.turns,[])||laps.length!==36||cut!==5548||new Set(laps).size!==laps.length)throw Error('Invalid exact Wispcrest roof course');
+  old.placements=old.placements.slice(0,cut);
+  const hosts=new Map(old.placements.map(r=>[key(r.at),r]));
+  let glaze=0;
+  for(const [n,j]of laps.entries()){
+   const t=old.placements[j],r=b.placements[cut+n];
+   if(t?.role!=='roof'||!(['pack3:023','live:wood','live:stone'].includes(t.asset)||(t.asset==='pack4:030'&&t.roofProfile==='wispcrest-great-south-open-court-link'))||!Number.isSafeInteger(j))throw Error('Unmatched exact roof material');
+   if(t.asset==='pack4:030')glaze++;
+   const [x,y,z]=t.at,at=[x,y-1,z];
+   if(hosts.has(key(at))||!same(r,{...t,at})||![[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>{const u=hosts.get(key([x+dx,y-1,z+dz]));return u?.role==='roof'&&u.asset===t.asset&&u.roofProfile===t.roofProfile}))throw Error('Changed roof overlap');
+  }
+  if(glaze!==16)throw Error('Wrong exact roof glazing count');
  }
  if(await originalDigest(p,old)!==p.previous||rows.length!==p.sourceRows||await sha(rows)!==p.stockRowsSha256||await sha(p.sites)!==p.sitesSha256)throw Error('Fitted predecessor/stock rows changed');if(p.roofHosts&&!same(p.roofHosts,rows.filter(r=>r.asset.startsWith('pack3:')).map(r=>({at:r.at,asset:r.asset,yaw:orient(r.orientation)}))))throw Error('Wrong exact practical forge roof hosts');const by=new Map(rows.map(v=>[key(v.at),v]));if(by.size!==rows.length)throw Error('Duplicate fitted stock row');for(const x of p.sites){if(x.stock.asset==='local:oak'){if(!practicalForgeProfiles.some(q=>q.canonicalId===p.canonicalId&&q.sourceVersion===p.sourceVersion)||by.has(key(x.at)))throw Error('Unregistered or occupied fitted empty support');}else if(!same(by.get(key(x.at)),x.stock))throw Error('Fitted original stock cell changed');for(const n of x.neighbors)if(!same(by.get(key(n.at))??null,n.row))throw Error('Fitted exact neighboring stock cell changed');}return true;}
  function manualMatches(x,raw,s){return raw?.asset===x.stock.asset&&key(raw.at)===key(global(s,x.at))&&orient(raw.orientation)===orient(x.stock.orientation)&&(raw.variant??null)===(x.stock.variant??(['pack1:007','pack1:010'].includes(x.stock.asset)?'lower':null));}
