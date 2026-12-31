@@ -1,0 +1,163 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "head": "60eeadc4a08c9d9f2b05af91c4c7ba8cb00ded83",
+  "revision": 1876,
+  "pins": [
+    "4097dc0cb9b1162fd6d6cb6b46ed2cd50f1a2ce823f870ffaf57f1cabd43433a",
+    "afce2cd5a96cfee833da42fa8cb3d38606207bc78370e5a48d8507f61eedaaac",
+    "6119c4a1b50aed7df98e63e338a0cb2eb47b284f3b29e04f26f536dd9f3de7e3",
+    "350bcc3c8a2f96f99af1d9210011ce2bc0df03fb7766b68696988aac02b43266",
+    "757de88d04c0802db34f4eea27486fde215cb08e3ce256a6747e43a73b7a3ced",
+    "b4179d429770b2a0d72b8a154b25fdc39c0d7d347b31b5efb68ffd3df894a969"
+  ],
+  "subjects": [
+    {
+      "id": "r2:temple:snow:large:02",
+      "previous": "d8f3792484f1e0c122eac0b486e4c1c257e9499180e712c41630da49cde6217e",
+      "version": "1564d30d339851be51c7bcb6ffa90c0fcfe4d2ee03334b95d7201293ea59d39f",
+      "contract": "0edb24f88d4c2b55279e662b5a085fa1acf9bdf8099606d9e512f75196f72c83",
+      "stockRows": 8597,
+      "manualRows": 49,
+      "archivedOriginalRowsPreserved": true,
+      "originalNativeOverrideCount": 8548,
+      "nativeOverrideStockDigestCorrected": true,
+      "sites": 19,
+      "archivedGeometryAndSaveExact": true,
+      "sourceOriginalAuthoredEntrances": [
+        {
+          "at": [
+            13,
+            2,
+            1
+          ],
+          "facing": "north",
+          "road": true
+        },
+        {
+          "at": [
+            14,
+            2,
+            1
+          ],
+          "facing": "north",
+          "road": true
+        }
+      ],
+      "archivedProofSha": "fa43c2b229fc4295a1a89f7d9e378e76ae30d9ca017cef0e4ee3f037ad678f80",
+      "archivedTestSha": "c3e597b271b59721d9f01065967c7bb88c4c994de984ddf9189d78458a3f11ed",
+      "archivedSaveSha": "5b5088d36db883606af39a64f0d2013fe37947918903ac728392520ce791c55a",
+      "physicalCurrentStillRequired": true
+    },
+    {
+      "id": "r2:bakery:enchanted-forest:small:01",
+      "previous": "5f1f8c9a47705a1f1ff6f865f505ad7af1d27e58c51c20f7f77028bea4d50f0b",
+      "version": "784739e71e14c6348423df9b1cb17d1200ad6f1b519aaef041029114dd66f335",
+      "contract": "81989c2370812dbac33475d773924096e1aa5d46a70c320d6416f799c141a2e9",
+      "stockRows": 3108,
+      "manualRows": 592,
+      "sites": 192,
+      "exactApprovedAddedSupport": [
+        {
+          "x": 11,
+          "y": 7,
+          "z": 1,
+          "kind": "support",
+          "material": "pack2:015",
+          "orientation": 1
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "z": 2,
+          "kind": "support",
+          "material": "pack2:015",
+          "orientation": 1
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "z": 3,
+          "kind": "support",
+          "material": "pack2:015",
+          "orientation": 1
+        }
+      ],
+      "sourceAnchor": {
+        "x": 11,
+        "y": 7,
+        "z": 0,
+        "material": "pack5:079",
+        "kind": "wall"
+      },
+      "originalLantern": {
+        "x": 11,
+        "y": 8,
+        "z": 3,
+        "material": "pack4:035",
+        "kind": "decor",
+        "role": "suspended-light-no-emission"
+      },
+      "extents": [
+        [
+          0,
+          21
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          31
+        ]
+      ],
+      "originalAllOtherRowsUnchanged": true,
+      "originalUnboundWallChoices": 889,
+      "oldWindowOrientationChoices": 4,
+      "archiveActualPhysical": [
+        {
+          "parts": 18590,
+          "rooted": 18590,
+          "roof": 961,
+          "fixtures": 4,
+          "loose": {},
+          "examples": []
+        },
+        {
+          "parts": 11448,
+          "rooted": 11448,
+          "roof": 961,
+          "fixtures": 4,
+          "loose": {},
+          "examples": []
+        }
+      ],
+      "archivedCap": 802968,
+      "currentPhysicalAndOwnerBillingStillRequired": true
+    }
+  ],
+  "patches": [
+    {
+      "path": "src/civilization/scout-snow-temple-hollowglow-q1875-pins.mjs",
+      "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\snow-temple-hollowglow-q1875/patch/src/civilization/scout-snow-temple-hollowglow-q1875-pins.mjs",
+      "previousSha256": null,
+      "sha256": "d5d1e74e3ac59ed304a4006e8e84a50e0b4d8183fd09c4586e44b9460bd9b028"
+    },
+    {
+      "path": "src/civilization/fitted-bearing-runtime.mjs",
+      "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\snow-temple-hollowglow-q1875/patch/src/civilization/fitted-bearing-runtime.mjs",
+      "previousSha256": "562e148a60eae722cd130f696f33dc9bdc17b43ad024a13a186c161c61ab80a2",
+      "sha256": "27f92156d6b68e2fa8482a8aecd3cfd561fe2344468d40a93abb2cc231d0d492"
+    },
+    {
+      "path": "src/civilization/fitted-yard-source.mjs",
+      "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\snow-temple-hollowglow-q1875/patch/src/civilization/fitted-yard-source.mjs",
+      "previousSha256": "fd5fd217183f6cf77d3b4cd41b3144230a10feb4349ef7bd91003078be0bc885",
+      "sha256": "ea76b9fb8cfc9763cc97c1d1ad4ae935e174117d0c0cc56a5ca0fab741fc898a"
+    }
+  ],
+  "actualCurrentMount": false,
+  "sharedBinderRequired": true,
+  "scope": "two independent exact source profiles; Snow preserves raw original native override and paired door; Hollowglow preserves approved 3 same-material supports, all original wall ownership and stock role; no broad geometry, page or cap changes"
+}
