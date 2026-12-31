@@ -1,0 +1,957 @@
+{
+  "authority": false,
+  "head": "0fae727e7e3cf006d2ecd073fffae8dfc963b22c",
+  "q": 1817,
+  "id": "r4:magical-research-institute:enchanted-forest:medium:01",
+  "version": "5669d5159c925e13433d5c365b89d876b46a0f8d1a6f2a00340d83c37537ed0c",
+  "contract": "5aa003a596d88009e66c6ec37400cde05320fd5e78fc2c39ab3e1a4b70905f2b",
+  "sourceProofSha256": "d5db40dbaee5e73911a13b1e6c5350519bdd20b6cc33278a62cb8bc3052352b5",
+  "source": {
+    "canonicalId": "r4:magical-research-institute:enchanted-forest:medium:01",
+    "sourceVersion": "5669d5159c925e13433d5c365b89d876b46a0f8d1a6f2a00340d83c37537ed0c",
+    "recipeSha256": "198d33b53e8b1fe93a821610b5d842d118e2f72aabf8c8c5dd1267eb4328a9b0",
+    "rowsSha256": "291fae5ff8eb098e7c422cf8ce90db6271360d01a4c2b7f8edc3e879f9ace3f7",
+    "origin": [
+      0,
+      20,
+      0
+    ],
+    "turns": 0,
+    "count": 8
+  },
+  "features": [
+    {
+      "kind": "unpowered-crystal-lamp",
+      "at": [
+        12,
+        2,
+        8
+      ],
+      "dependency": "pack4:037",
+      "active": false
+    },
+    {
+      "kind": "lab-workbench",
+      "at": [
+        13,
+        2,
+        8
+      ],
+      "dependency": "pack4:059",
+      "active": false
+    }
+  ],
+  "retainedShapeAndStockProof": {
+    "warm": "58bf48473e34a45f138f8bc9c79c4a39c1cc2e8b429258496f037353096e907b",
+    "cold": "70b68ad50bdf1077c0924c953ce4faf8e69e4350954a33fd35642a532f95a89e",
+    "graph": "007b4dd6ea8ef733132346078d3463ebf82391014fdae5ca3c353499d1083452",
+    "route": "db73150af24543a2127f62744e8482d56e880e72a85b39ce73b33f86d9c00b19"
+  },
+  "actualSourceBank": "508394e9dc29541e1e58e3fba1ead1154974f869fea45c342d4aae52cd6a1b67",
+  "priorCold": "70b68ad50bdf1077c0924c953ce4faf8e69e4350954a33fd35642a532f95a89e",
+  "targets": [
+    {
+      "id": "western-workroom",
+      "kind": "research-hall",
+      "t": [
+        2,
+        2,
+        12
+      ],
+      "course": [
+        [
+          11,
+          2,
+          1
+        ],
+        [
+          11,
+          2,
+          2
+        ],
+        [
+          10,
+          2,
+          2
+        ],
+        [
+          9,
+          2,
+          2
+        ],
+        [
+          8,
+          2,
+          2
+        ],
+        [
+          8,
+          2,
+          3
+        ],
+        [
+          8,
+          2,
+          4
+        ],
+        [
+          8,
+          2,
+          5
+        ],
+        [
+          8,
+          2,
+          6
+        ],
+        [
+          8,
+          2,
+          7
+        ],
+        [
+          8,
+          2,
+          8
+        ],
+        [
+          7,
+          2,
+          8
+        ],
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          6,
+          2,
+          9
+        ],
+        [
+          5,
+          2,
+          9
+        ],
+        [
+          4,
+          2,
+          9
+        ],
+        [
+          3,
+          2,
+          9
+        ],
+        [
+          2,
+          2,
+          9
+        ],
+        [
+          2,
+          2,
+          10
+        ],
+        [
+          2,
+          2,
+          11
+        ],
+        [
+          2,
+          2,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "sealed-east-cell",
+      "kind": "secure-repository",
+      "t": [
+        14,
+        2,
+        12
+      ],
+      "course": [
+        [
+          11,
+          2,
+          1
+        ],
+        [
+          11,
+          2,
+          2
+        ],
+        [
+          12,
+          2,
+          2
+        ],
+        [
+          13,
+          2,
+          2
+        ],
+        [
+          14,
+          2,
+          2
+        ],
+        [
+          14,
+          2,
+          3
+        ],
+        [
+          14,
+          2,
+          4
+        ],
+        [
+          14,
+          2,
+          5
+        ],
+        [
+          14,
+          2,
+          6
+        ],
+        [
+          14,
+          2,
+          7
+        ],
+        [
+          14,
+          2,
+          8
+        ],
+        [
+          14,
+          2,
+          9
+        ],
+        [
+          14,
+          2,
+          10
+        ],
+        [
+          14,
+          2,
+          11
+        ],
+        [
+          14,
+          2,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "northern-observation",
+      "kind": "instrument-bay",
+      "t": [
+        9,
+        2,
+        19
+      ],
+      "course": [
+        [
+          11,
+          2,
+          1
+        ],
+        [
+          11,
+          2,
+          2
+        ],
+        [
+          10,
+          2,
+          2
+        ],
+        [
+          10,
+          2,
+          3
+        ],
+        [
+          10,
+          2,
+          4
+        ],
+        [
+          10,
+          2,
+          5
+        ],
+        [
+          10,
+          2,
+          6
+        ],
+        [
+          10,
+          2,
+          7
+        ],
+        [
+          10,
+          2,
+          8
+        ],
+        [
+          10,
+          2,
+          9
+        ],
+        [
+          10,
+          2,
+          10
+        ],
+        [
+          10,
+          2,
+          11
+        ],
+        [
+          11,
+          2,
+          11
+        ],
+        [
+          12,
+          2,
+          11
+        ],
+        [
+          12,
+          2,
+          12
+        ],
+        [
+          12,
+          2,
+          13
+        ],
+        [
+          12,
+          2,
+          14
+        ],
+        [
+          12,
+          2,
+          15
+        ],
+        [
+          12,
+          2,
+          16
+        ],
+        [
+          11,
+          2,
+          16
+        ],
+        [
+          10,
+          2,
+          16
+        ],
+        [
+          9,
+          2,
+          16
+        ],
+        [
+          9,
+          2,
+          17
+        ],
+        [
+          9,
+          2,
+          18
+        ],
+        [
+          9,
+          2,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "door:11,2,1",
+      "kind": "door",
+      "t": [
+        11,
+        2,
+        1
+      ],
+      "course": [
+        [
+          11,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "door:11,2,11",
+      "kind": "door",
+      "t": [
+        11,
+        2,
+        11
+      ],
+      "course": [
+        [
+          11,
+          2,
+          1
+        ],
+        [
+          11,
+          2,
+          2
+        ],
+        [
+          10,
+          2,
+          2
+        ],
+        [
+          10,
+          2,
+          3
+        ],
+        [
+          10,
+          2,
+          4
+        ],
+        [
+          10,
+          2,
+          5
+        ],
+        [
+          10,
+          2,
+          6
+        ],
+        [
+          10,
+          2,
+          7
+        ],
+        [
+          10,
+          2,
+          8
+        ],
+        [
+          10,
+          2,
+          9
+        ],
+        [
+          10,
+          2,
+          10
+        ],
+        [
+          10,
+          2,
+          11
+        ],
+        [
+          11,
+          2,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "door:12,2,15",
+      "kind": "door",
+      "t": [
+        12,
+        2,
+        15
+      ],
+      "course": [
+        [
+          11,
+          2,
+          1
+        ],
+        [
+          11,
+          2,
+          2
+        ],
+        [
+          10,
+          2,
+          2
+        ],
+        [
+          10,
+          2,
+          3
+        ],
+        [
+          10,
+          2,
+          4
+        ],
+        [
+          10,
+          2,
+          5
+        ],
+        [
+          10,
+          2,
+          6
+        ],
+        [
+          10,
+          2,
+          7
+        ],
+        [
+          10,
+          2,
+          8
+        ],
+        [
+          10,
+          2,
+          9
+        ],
+        [
+          10,
+          2,
+          10
+        ],
+        [
+          10,
+          2,
+          11
+        ],
+        [
+          11,
+          2,
+          11
+        ],
+        [
+          12,
+          2,
+          11
+        ],
+        [
+          12,
+          2,
+          12
+        ],
+        [
+          12,
+          2,
+          13
+        ],
+        [
+          12,
+          2,
+          14
+        ],
+        [
+          12,
+          2,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "unpowered-crystal-lamp",
+      "kind": "fixture",
+      "t": [
+        12,
+        2,
+        9
+      ],
+      "course": [
+        [
+          11,
+          2,
+          1
+        ],
+        [
+          11,
+          2,
+          2
+        ],
+        [
+          12,
+          2,
+          2
+        ],
+        [
+          13,
+          2,
+          2
+        ],
+        [
+          14,
+          2,
+          2
+        ],
+        [
+          14,
+          2,
+          3
+        ],
+        [
+          14,
+          2,
+          4
+        ],
+        [
+          14,
+          2,
+          5
+        ],
+        [
+          14,
+          2,
+          6
+        ],
+        [
+          14,
+          2,
+          7
+        ],
+        [
+          14,
+          2,
+          8
+        ],
+        [
+          14,
+          2,
+          9
+        ],
+        [
+          13,
+          2,
+          9
+        ],
+        [
+          12,
+          2,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "lab-workbench",
+      "kind": "fixture",
+      "t": [
+        14,
+        2,
+        8
+      ],
+      "course": [
+        [
+          11,
+          2,
+          1
+        ],
+        [
+          11,
+          2,
+          2
+        ],
+        [
+          12,
+          2,
+          2
+        ],
+        [
+          13,
+          2,
+          2
+        ],
+        [
+          14,
+          2,
+          2
+        ],
+        [
+          14,
+          2,
+          3
+        ],
+        [
+          14,
+          2,
+          4
+        ],
+        [
+          14,
+          2,
+          5
+        ],
+        [
+          14,
+          2,
+          6
+        ],
+        [
+          14,
+          2,
+          7
+        ],
+        [
+          14,
+          2,
+          8
+        ]
+      ]
+    }
+  ],
+  "walkCount": 212,
+  "noActiveInteraction": true,
+  "pins": [
+    "ade4be28e16c8a57de05934399bdbc9fdc2a6da1628e86c3ec3fdcec5edf6f2e",
+    "7f8203b602944db142409a819bea6576361b4dc50c34482436d3a02fee5da04f",
+    "7b24649d92451d6a314d0a918a6ed6e5ec21dd8294a302458aa206340335c2b5",
+    "99715bf60f00530044d9131f1c82969acfe7dcee2906433b6a0593d8ab1eeb12",
+    "a05b15b4e652124d9ba686dc3cde8a7ff9b3e0315b76ee2af8c0b4889de49d9d",
+    "ca46554383edb3544fc0b0c88c854442f835b3c0f095b233364b88f1e74e15e3"
+  ],
+  "mode": "cold",
+  "fixtures": [
+    {
+      "at": [
+        12,
+        22,
+        8
+      ],
+      "asset": "pack4:037",
+      "numericId": 167,
+      "supports": [
+        [
+          12,
+          21,
+          8
+        ]
+      ],
+      "active": false
+    },
+    {
+      "at": [
+        13,
+        22,
+        8
+      ],
+      "asset": "pack4:059",
+      "numericId": 172,
+      "supports": [
+        [
+          13,
+          21,
+          8
+        ]
+      ],
+      "active": false
+    }
+  ],
+  "roomRoutes": [
+    {
+      "id": "western-workroom",
+      "t": [
+        2,
+        2,
+        12
+      ],
+      "points": 21,
+      "fw": {
+        "ok": true,
+        "frames": 298,
+        "reached": 21,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 298,
+        "reached": 21,
+        "reason": null
+      }
+    },
+    {
+      "id": "sealed-east-cell",
+      "t": [
+        14,
+        2,
+        12
+      ],
+      "points": 15,
+      "fw": {
+        "ok": true,
+        "frames": 202,
+        "reached": 15,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 213,
+        "reached": 15,
+        "reason": null
+      }
+    },
+    {
+      "id": "northern-observation",
+      "t": [
+        9,
+        2,
+        19
+      ],
+      "points": 25,
+      "fw": {
+        "ok": true,
+        "frames": 356,
+        "reached": 25,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 354,
+        "reached": 25,
+        "reason": null
+      }
+    },
+    {
+      "id": "door:11,2,1",
+      "t": [
+        11,
+        2,
+        1
+      ],
+      "points": 1,
+      "fw": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      }
+    },
+    {
+      "id": "door:11,2,11",
+      "t": [
+        11,
+        2,
+        11
+      ],
+      "points": 13,
+      "fw": {
+        "ok": true,
+        "frames": 181,
+        "reached": 13,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 182,
+        "reached": 13,
+        "reason": null
+      }
+    },
+    {
+      "id": "door:12,2,15",
+      "t": [
+        12,
+        2,
+        15
+      ],
+      "points": 18,
+      "fw": {
+        "ok": true,
+        "frames": 252,
+        "reached": 18,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 257,
+        "reached": 18,
+        "reason": null
+      }
+    },
+    {
+      "id": "unpowered-crystal-lamp",
+      "t": [
+        12,
+        2,
+        9
+      ],
+      "points": 14,
+      "fw": {
+        "ok": true,
+        "frames": 190,
+        "reached": 14,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 201,
+        "reached": 14,
+        "reason": null
+      }
+    },
+    {
+      "id": "lab-workbench",
+      "t": [
+        14,
+        2,
+        8
+      ],
+      "points": 11,
+      "fw": {
+        "ok": true,
+        "frames": 146,
+        "reached": 11,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 157,
+        "reached": 11,
+        "reason": null
+      }
+    }
+  ],
+  "samples": 3520,
+  "bankUnchanged": true,
+  "actualAllRoomRoutes": true,
+  "noGeometryReplay": true,
+  "sourceRoleOnly": true,
+  "noNaturalSite": true,
+  "noRoad": true,
+  "noCatalog": true
+}

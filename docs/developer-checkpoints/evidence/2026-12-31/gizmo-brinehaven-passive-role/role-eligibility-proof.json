@@ -1,0 +1,1102 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "0fae727e7e3cf006d2ecd073fffae8dfc963b22c",
+  "revision": 1817,
+  "id": "r1:harbor-office:temperate:medium:001",
+  "version": "db0cb419a587469bc624c404448d8068bf9fc98c62984926b6078f9652556e41",
+  "contract": "a82c4fe366ff0b8608967a30a2776cc0b429300315121a05b637d35ce431868f",
+  "sourceReceipt": "8a7a33c04f90aef347207c1e34b3ceeac2a9152e",
+  "sourceProofSha256": "a8f9196d6f2b50bd33f38c8c0da4a5900620ec8f6f80b2e289f9adf7e815549e",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "harbor-office",
+  "exactRegistration": {
+    "key": "brinehaven",
+    "canonicalId": "r1:harbor-office:temperate:medium:001",
+    "sourceVersion": "db0cb419a587469bc624c404448d8068bf9fc98c62984926b6078f9652556e41",
+    "placementContractSha256": "a82c4fe366ff0b8608967a30a2776cc0b429300315121a05b637d35ce431868f",
+    "sourceCategory": "harbor-office",
+    "entrance": [
+      15,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "pack1:002"
+    ],
+    "fixtures": [
+      [
+        "blank-port-registration",
+        [
+          8,
+          1,
+          5
+        ]
+      ],
+      [
+        "customs-folder",
+        [
+          24,
+          1,
+          5
+        ]
+      ],
+      [
+        "historical-chart-box",
+        [
+          5,
+          1,
+          20
+        ]
+      ],
+      [
+        "dry-trade-ledger",
+        [
+          26,
+          1,
+          17
+        ]
+      ],
+      [
+        "old-harbor-archival-pillar",
+        [
+          16,
+          1,
+          25
+        ]
+      ],
+      [
+        "harbor-license-book",
+        [
+          16,
+          1,
+          33
+        ]
+      ],
+      [
+        "temperate-trim-block-sample",
+        [
+          19,
+          1,
+          7
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "front-public-city-registry",
+        [
+          9,
+          1,
+          5
+        ]
+      ],
+      [
+        "west-long-paper-archive",
+        [
+          6,
+          1,
+          20
+        ]
+      ],
+      [
+        "east-short-shipping-desk",
+        [
+          27,
+          1,
+          17
+        ]
+      ],
+      [
+        "central-roofed-crosspath",
+        [
+          17,
+          1,
+          25
+        ]
+      ],
+      [
+        "rear-city-harbor-paper",
+        [
+          15,
+          1,
+          33
+        ]
+      ]
+    ],
+    "exactHarborPassiveEvidence": {
+      "mode": "explicit-inactive-world-static-wood-and-masonry-sample",
+      "author": {
+        "program": "full middle-sized lattice office with two different-sized inner courtyards, connected five rooms, pitched supports and no economic gameplay",
+        "designMethod": "fixed coordinate authored floorplan and silhouette",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+        "roofBearingApproval": false,
+        "physicalPackWindowABI": "unresolved pack4:030",
+        "sourceAuthor": "Builder 1B M2k independent XYZ blueprint",
+        "worldInteractionsEnabled": false,
+        "fishHarvestEnabled": false,
+        "actualPlantGrowth": false,
+        "customsEconomy": false,
+        "signalLightEnabled": false,
+        "upperTowerAccess": false,
+        "fullPhysicalPackABIApproved": false,
+        "certifiedLoadPath": false,
+        "sourceMaterialDependenciesUnresolved": true,
+        "creatorArtApproved": false
+      },
+      "sample": {
+        "at": [
+          19,
+          1,
+          7
+        ],
+        "asset": "pack1:002",
+        "purpose": "temperate-trim-block-sample",
+        "orientation": "north",
+        "stockIdentity": "Stone bricks",
+        "numericId": 10
+      },
+      "exhibits": [
+        {
+          "at": [
+            8,
+            1,
+            5
+          ],
+          "asset": "live:wood",
+          "purpose": "blank-port-registration",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            24,
+            1,
+            5
+          ],
+          "asset": "live:wood",
+          "purpose": "customs-folder",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            5,
+            1,
+            20
+          ],
+          "asset": "live:wood",
+          "purpose": "historical-chart-box",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            26,
+            1,
+            17
+          ],
+          "asset": "live:wood",
+          "purpose": "dry-trade-ledger",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            16,
+            1,
+            25
+          ],
+          "asset": "live:wood",
+          "purpose": "old-harbor-archival-pillar",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            16,
+            1,
+            33
+          ],
+          "asset": "live:wood",
+          "purpose": "harbor-license-book",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            19,
+            1,
+            7
+          ],
+          "asset": "pack1:002",
+          "purpose": "temperate-trim-block-sample",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack1:002 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+          },
+          "workingMechanics": null
+        }
+      ]
+    }
+  },
+  "roleRegistrationFiles": [
+    {
+      "path": "tools/civilization/approved-visitor-lodges.mjs",
+      "previousSha256": "b0d5fd4b7a5fa083b383ed150ecb599f703f824272fe05940df79ff30a8286c9",
+      "sha256": "00db2b58f7ea7a9c8eb88932063693e59095aada9143c75b45253062d5dea2f3"
+    },
+    {
+      "path": "src/civilization/ordinary-single-shop-health.mjs",
+      "previousSha256": "1668319e09402d11aa303eae5e3159991a82f1f24ee963a31e029b772cbaab88",
+      "sha256": "5d96cd792afe208330cc701338605428621134c52634a1103c854e55ca9eac66"
+    }
+  ],
+  "sourceEvidence": {
+    "authorProgram": {
+      "program": "full middle-sized lattice office with two different-sized inner courtyards, connected five rooms, pitched supports and no economic gameplay",
+      "designMethod": "fixed coordinate authored floorplan and silhouette",
+      "structuralApproval": false,
+      "weatherproofApproval": false,
+      "creatorApproval": false,
+      "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+      "roofBearingApproval": false,
+      "physicalPackWindowABI": "unresolved pack4:030",
+      "sourceAuthor": "Builder 1B M2k independent XYZ blueprint",
+      "worldInteractionsEnabled": false,
+      "fishHarvestEnabled": false,
+      "actualPlantGrowth": false,
+      "customsEconomy": false,
+      "signalLightEnabled": false,
+      "upperTowerAccess": false,
+      "fullPhysicalPackABIApproved": false,
+      "certifiedLoadPath": false,
+      "sourceMaterialDependenciesUnresolved": true,
+      "creatorArtApproved": false
+    },
+    "actualStockExhibits": [
+      {
+        "at": [
+          88,
+          13,
+          92
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "purpose": "blank-port-registration",
+        "active": false
+      },
+      {
+        "at": [
+          104,
+          13,
+          92
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "purpose": "customs-folder",
+        "active": false
+      },
+      {
+        "at": [
+          85,
+          13,
+          107
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "purpose": "historical-chart-box",
+        "active": false
+      },
+      {
+        "at": [
+          106,
+          13,
+          104
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "purpose": "dry-trade-ledger",
+        "active": false
+      },
+      {
+        "at": [
+          96,
+          13,
+          112
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "purpose": "old-harbor-archival-pillar",
+        "active": false
+      },
+      {
+        "at": [
+          96,
+          13,
+          120
+        ],
+        "asset": "live:wood",
+        "numericId": 4,
+        "purpose": "harbor-license-book",
+        "active": false
+      },
+      {
+        "at": [
+          99,
+          13,
+          94
+        ],
+        "asset": "pack1:002",
+        "numericId": 10,
+        "purpose": "temperate-trim-block-sample",
+        "active": false
+      }
+    ],
+    "stockSampleResolvedRow": {
+      "asset": "pack1:002",
+      "numericId": 10,
+      "at": [
+        99,
+        13,
+        94
+      ],
+      "orientation": 0,
+      "variant": "lower"
+    },
+    "stockSampleDefinition": {
+      "id": 10,
+      "roster": 2,
+      "slug": "stone-bricks",
+      "name": "Stone bricks",
+      "appearance": "Dressed warm limestone in staggered mortar courses",
+      "finish": "dressed",
+      "color": [
+        168,
+        150,
+        125
+      ],
+      "profile": "unit-cube",
+      "shape": {
+        "kind": "full_cube",
+        "rotation": 0,
+        "boxes": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "selection": {
+        "boxes": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        "individual": true
+      },
+      "collision": {
+        "kind": "solid",
+        "boxes": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "removable": true,
+      "placeable": true,
+      "save": {
+        "schema": 1,
+        "editFormat": "[x,y,z,id]",
+        "orientation": "not-required"
+      },
+      "integration": "candidate-only"
+    },
+    "strictRooms": [
+      [
+        "front-public-city-registry",
+        [
+          9,
+          1,
+          5
+        ]
+      ],
+      [
+        "west-long-paper-archive",
+        [
+          6,
+          1,
+          20
+        ]
+      ],
+      [
+        "east-short-shipping-desk",
+        [
+          27,
+          1,
+          17
+        ]
+      ],
+      [
+        "central-roofed-crosspath",
+        [
+          17,
+          1,
+          25
+        ]
+      ],
+      [
+        "rear-city-harbor-paper",
+        [
+          15,
+          1,
+          33
+        ]
+      ]
+    ],
+    "noInventedSimulation": true
+  },
+  "exactRetainedControlledActual": {
+    "warm": [
+      {
+        "t": [
+          15,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          6,
+          1,
+          10
+        ],
+        "points": 19,
+        "fw": {
+          "ok": true,
+          "frames": 265,
+          "reached": 19,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 264,
+          "reached": 19,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          26,
+          1,
+          10
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 288,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 288,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          10,
+          1,
+          24
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 433,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 434,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          22,
+          1,
+          23
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 447,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 448,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          16,
+          1,
+          29
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 596,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 596,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          9,
+          1,
+          5
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 147,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 147,
+          "reached": 11,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          23,
+          1,
+          5
+        ],
+        "points": 13,
+        "fw": {
+          "ok": true,
+          "frames": 175,
+          "reached": 13,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 175,
+          "reached": 13,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          6,
+          1,
+          20
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 406,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 405,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          27,
+          1,
+          17
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 401,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 402,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          17,
+          1,
+          25
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 550,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 550,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          15,
+          1,
+          33
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 639,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 640,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          20,
+          1,
+          7
+        ],
+        "points": 12,
+        "fw": {
+          "ok": true,
+          "frames": 162,
+          "reached": 12,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 161,
+          "reached": 12,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "t": [
+          15,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          6,
+          1,
+          10
+        ],
+        "points": 19,
+        "fw": {
+          "ok": true,
+          "frames": 265,
+          "reached": 19,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 264,
+          "reached": 19,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          26,
+          1,
+          10
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 288,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 288,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          10,
+          1,
+          24
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 433,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 434,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          22,
+          1,
+          23
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 447,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 448,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          16,
+          1,
+          29
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 596,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 596,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          9,
+          1,
+          5
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 147,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 147,
+          "reached": 11,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          23,
+          1,
+          5
+        ],
+        "points": 13,
+        "fw": {
+          "ok": true,
+          "frames": 175,
+          "reached": 13,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 175,
+          "reached": 13,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          6,
+          1,
+          20
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 406,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 405,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          27,
+          1,
+          17
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 401,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 402,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          17,
+          1,
+          25
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 550,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 550,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          15,
+          1,
+          33
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 639,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 640,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          20,
+          1,
+          7
+        ],
+        "points": 12,
+        "fw": {
+          "ok": true,
+          "frames": 162,
+          "reached": 12,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 161,
+          "reached": 12,
+          "reason": null
+        }
+      }
+    ],
+    "prior13RoutesPreserved": true,
+    "prior5StrictRoomsPreserved": true,
+    "fixtureSupplementWarm": "e4e638372ab4751ef1055e2fceb4150a4ee4ec225c05f006c1e15486d6945ba4",
+    "fixtureSupplementCold": "382f2c52346e1ebcb4b8cf6b23d7e6413bc1b4ae90d3c3a2207b75dc9ef8bcae",
+    "exactBankUnchanged": true,
+    "separateProcessCold": true,
+    "actualSeconds": {
+      "warm": 6.5094632,
+      "cold": 6.5456099,
+      "total": 13.0550731
+    },
+    "noRouteReplay": true,
+    "retainedSourceBank": "6e811799da4e83ec00e060cbf3ed895c9917f546c2bc32b646bfa6972c739e19"
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}

@@ -117,6 +117,7 @@ const passiveLodgeHealthSources=Object.freeze([
  ['r1:harbor-office:mountain:large:001','17ddc7d4f248c4259636c3b1a9f5dc4061544898f76b714a9920b1b41bdb81cf','mountain','33ca792a19190826a171b89d5bb4129befec73998ddf06cb91b3a54aebbdcb0f','town'],
  ['r1:harbor-office:desert:large:002','f408da5df320b6024165547fabcbc4e62dd72f474ae84deaeef058fc127009c7','desert','08dc7e991785aea88eeaff4f7f396919e4c5d9b629b3541c74234929b8ee15a9','town'],
  ['r1:harbor-office:mountain:small:001','f71853c51bbd365fc63c6d1d71e64876358f9706f3b4c48c543f7714fb81cd79','mountain','931a17c1fa7d485b061ffc996b9ff7cf257ec7b39771488487c7b94dd6cc8ca2','village'],
+ ["r1:harbor-office:temperate:medium:001","db0cb419a587469bc624c404448d8068bf9fc98c62984926b6078f9652556e41","temperate","a82c4fe366ff0b8608967a30a2776cc0b429300315121a05b637d35ce431868f","village"],
  ['r1:lighthouse:enchanted-forest:small:001','66dc3ccacbed3b1d904d337c1e11f80690b4bdfaaa3bf50b489e63299d385242','enchanted-forest','387ba0a8a9659ea148a8e890acd4a9164c3932d11fd726c450c5651017e8df1d','village'],
  ['r1:lighthouse:enchanted-forest:small:003','0023b9d44c00f91d62c975f406d50ae1394a1c3a5c3d871fbf815dfb76168379','enchanted-forest','af411880ddb7b513c4c8761cb43bd84bf4e10de1be0e922edff8bfb71f09cfdf','village'],
  ['r1:lighthouse:temperate:medium:001','f854ad73879d8458e29aa03745cdccb2833fcb66ef1917a3b1640e9c98fa6458','temperate','bd021f5758ca5c59428a0c1e3cff3edec7c4f8219c460145f2e8181b738747c5','village'],
