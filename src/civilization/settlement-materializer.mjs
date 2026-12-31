@@ -248,6 +248,9 @@ export function originalModuleStaticPlacements(blueprint, sourceVersion) {
   const receivesBrick = ((brickVersion !== undefined && brickVersion === sourceVersion) ||
     (blueprint.id==='r3:lumberyard:desert:medium:4' && sourceVersion==='5efb21eb80d02d565a81591f9c0a35791c7251b7d412e8ed73b1caf91b06427d' && blueprint.localBearings?.source===brickVersion)) ||
     (blueprint.id==='r3:lumberyard:desert:small:4' && sourceVersion==='46b48655f9e1480b5d78e92e755f3af7fc55d5da557a370a53a9a02280f3dfc6' && blueprint.localBearings?.source===brickVersion);
+  const quarry = blueprint.id === 'r3:mill:mountain:small:4' && practicalFit.candidate({canonicalId:blueprint.id,sourceVersion});
+  const screen = quarry && quarry.sourceVersion === "eabe8e320d515a917aa47dbd732c85ae53526f5a347abf63ffd5d126c685f93c" && quarry.previous === "0a02b5a969e575616188388f52e21c63939e3af9770e21e6376146e28cfa9ca6" && quarry.profile.quarryScreen;
+  if(screen && (JSON.stringify(blueprint.localBearings) !== JSON.stringify(quarry.profile) || JSON.stringify(blueprint.modules.find(m=>m.role==='interior-quarry fired brick screen')?.cells)!==JSON.stringify(screen.cells.map(at=>[...at,PACK5_FIRED_BRICK]))))throw Error('Changed exact quarry brick screen');
   const staticPlacements = blueprint.modules.flatMap(({ role, cells }) => cells.map(([x, y, z, asset, authored, ...extra]) => {
     const cell = [x, y, z];
     const yard = yardBindings?.get(cell.join());
@@ -264,8 +267,7 @@ export function originalModuleStaticPlacements(blueprint, sourceVersion) {
       return {at:cell,...trim};
     }
     const watchtowerSurface=watchtowerSurfaces?.get(cell.join());if(watchtowerSurface){if(asset!==watchtowerSurface.asset||role!==watchtowerSurface.role||authored!==undefined||extra.length||![x,y,z].every(Number.isSafeInteger)||x<0||x>=width||y<0||y>=height||z<0||z>=depth)throw Error('Approved lookout surface outside its exact source slot');return {at:cell,...watchtowerSurface};}
-    const brick = receivesBrick && asset === PACK5_FIRED_BRICK && authored === undefined &&
-      (role === 'wall' || role === 'source finished stock reserve');
+    const brick = asset === PACK5_FIRED_BRICK && authored === undefined && ((receivesBrick && (role==='wall'||role==='source finished stock reserve')) || (screen && role==='interior-quarry fired brick screen'&&screen.cells.some(at=>at.join()===cell.join())));
     const anvil = blueprint.type === 'blacksmith' && asset === 'pack5:088' && blueprint.features?.some(feature =>
       feature.name === 'anvil' && feature.assetRef === asset && feature.position.every((value, axis) => value === cell[axis])) || blueprint.type==='blacksmith'&&asset==='pack5:088'&&inactiveSecondForgeAnvilAt(blueprint,sourceVersion,cell,authored);
     const registeredMaterial = /^(?:builtin:(?:stone|wood|dirt)|biome130:\d{3}|pack[1-4]:\d{3})$/.test(asset);

@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-gizmo-wispcrest-passive-role-1745';
-const ASSET_RELEASE='20261231-alpha-gizmo-wispcrest-passive-role-1745';
+const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-scout4-mill-tailor-source-only-1747';
+const ASSET_RELEASE='20261231-alpha-scout4-mill-tailor-source-only-1747';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b.json.gz",
@@ -212,6 +212,8 @@ const SOURCE_ASSETS=[
   "./src/civilization/ordinary-village-butcher.mjs",
   "./src/civilization/stonemason-identities.mjs",
   "./src/civilization/inset-mason-pilot.mjs",
+  "./src/civilization/scout4-source-details/r2-tailor-enchanted-forest-medium-01-ae77f28d6dbb.mjs",
+  "./src/civilization/scout4-source-details/r3-mill-mountain-small-4-eabe8e320d51.mjs",
   "./src/civilization/scout4-source-details/r2-pet-shop-temperate-small-05-4bd45bc0ccf4.mjs",
   "./src/civilization/scout4-source-details/r2-potion-shop-temperate-small-01-2ad1201ead0b.mjs",
   "./src/building-pool/unified/placement.mjs",
