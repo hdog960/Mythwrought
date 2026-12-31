@@ -1,0 +1,139 @@
+{
+  "authority": false,
+  "actual": false,
+  "head": "652a14289e41195ce025a38ddb1c1804b3adc481",
+  "rev": 1781,
+  "archiveSha256": "21965856b2e9210380d70aa76a987d212b0ddbbebb710b192a180e1af1030719",
+  "sourceOnly": true,
+  "results": [
+    {
+      "i": "57",
+      "id": "r4:arcane-academy:mountain:small:02",
+      "previous": "04aedabbcf5e360c3b3aa2fc5c57e27280a0f04a95a2570424883aef4962113d",
+      "source": "58e59b20dfd7ce7e2cb06eca5956bee8429924fa67a14f635190e366f39e21f4",
+      "contract": "f99581490ca2122056cf5efb30f09441be6e67e74fea724a290d0e52b6137def",
+      "rows": 13758,
+      "manual": 51,
+      "rotations": 24,
+      "sealedWindows": 49,
+      "archivedSummaryWarmCold": true,
+      "actualRawBankUnavailable": true,
+      "originalPositionsAndAssetsUnchanged": true,
+      "exactArchivedWindowFacingCorrections": 24,
+      "allOtherCellsUnchanged": true,
+      "doors": 3,
+      "archivedRoutes": [
+        [
+          [
+            7,
+            2,
+            30
+          ],
+          [
+            [
+              6,
+              2,
+              30
+            ],
+            [
+              8,
+              2,
+              30
+            ],
+            [
+              7,
+              2,
+              29
+            ],
+            [
+              7,
+              2,
+              31
+            ]
+          ]
+        ],
+        [
+          [
+            37,
+            2,
+            48
+          ],
+          [
+            [
+              36,
+              2,
+              48
+            ],
+            [
+              37,
+              2,
+              47
+            ],
+            [
+              37,
+              2,
+              49
+            ]
+          ]
+        ]
+      ],
+      "archivedReachable": 3565,
+      "stockOrigin": [
+        128,
+        28,
+        128
+      ],
+      "sourceOnly": true,
+      "roleCredit": 0,
+      "catalogCredit": 0
+    }
+  ],
+  "files": {
+    "src/civilization/scout1-academy-details/r4-arcane-academy-mountain-small-02-58e59b20dfd7.mjs": {
+      "digest": "0f161e495cd17e620b08c8b666b5a758151ed4fcaf6d695661067c79529563a3",
+      "previousSha": null
+    },
+    "src/civilization/scout1-academy-private-pins.mjs": {
+      "digest": "65d169b72efc774e26b2615b85dedcad3f81c5d24456af938d186fc1a242cc34",
+      "previousSha": "bd13e7158e4cadbd798eba5674b32da8ba3e037c9c20803ed12eda2dc81912c4"
+    },
+    "src/civilization/fitted-bearing-runtime.mjs": {
+      "digest": "05c46dc797ac41cbe87ceecd09eb72ff7058647c0f17b7b66e903e15fe28d073",
+      "previousSha": "3393672141e453c62f0a3653539d48ee5293208e38f732cfdf7574c6825e4fd3"
+    }
+  },
+  "transport": {
+    "input/57/before.json": {
+      "archiveSha256": "04aedabbcf5e360c3b3aa2fc5c57e27280a0f04a95a2570424883aef4962113d"
+    },
+    "input/57/after.json": {
+      "archiveSha256": "58e59b20dfd7ce7e2cb06eca5956bee8429924fa67a14f635190e366f39e21f4"
+    },
+    "input/57/contract.json": {
+      "archiveSha256": "f99581490ca2122056cf5efb30f09441be6e67e74fea724a290d0e52b6137def"
+    },
+    "input/57/oldContract.json": {
+      "archiveSha256": "96b438e950d2d5265a1091cba0b36607060e03b63dc4d8ae21335b7a966d103a"
+    },
+    "input/57/rows.json": {
+      "archiveSha256": "35c5014b83ecd0b3a3eea97e667fb3906bb6f5159bfe2ebd0dc209d5eab87747"
+    },
+    "input/57/classes.json": {
+      "archiveSha256": "e47ac4928eae512a4e7b4e0b15d742f2ce27cb1612d2ec10e1ea36a98a85afdf"
+    },
+    "input/57/edges.json": {
+      "archiveSha256": "2d6d009014860aebe64bdad0d78155e10446ba51a8fc894b30022e24db23fadb"
+    },
+    "archive-institution-profiles.mjs": {
+      "archiveSha256": "4e286848779790d1a35f65ab210ef504293122a1481c83235d9564218fa9019c"
+    },
+    "receipt.json": {
+      "archiveSha256": "84e016907c64077c35ad80ede6ba46cb8d6df49e872183fb1f45b574d9efb2ed"
+    },
+    "test.mjs": {
+      "archiveSha256": "829de363a005a392fa216fd5d140eecb5b1afa5f1655b07474f1fe00d20653d9"
+    }
+  },
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false
+}
