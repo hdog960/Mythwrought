@@ -1,0 +1,212 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "head": "e00a8b3ab7a3cc7912d728f91a17c71e51317299",
+  "revision": 1737,
+  "sixPinsUnchanged": true,
+  "source": {
+    "canonicalId": "r4:guildhall:temperate:small:01",
+    "sourceVersion": "0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+    "recipeSha256": "c942231f78d50995f9eed7b35a299941ac0719476a6363ed8873fc35b6d87dc0",
+    "origin": [
+      468,
+      17,
+      470
+    ],
+    "turns": 0,
+    "count": 5,
+    "rowsSha256": "2bf81d42f87a748a4576f8ad824ef61070823a2a33abd2d5894c6a54fbb39726"
+  },
+  "warm": "26b39e50caf8057d1db7ba6b1bda070c1fa5b7292ee812ef6481614b20f9d4df",
+  "cold": "26b39e50caf8057d1db7ba6b1bda070c1fa5b7292ee812ef6481614b20f9d4df",
+  "saved": "f70efbdbb5ae47c22a312e5b8244bd06a2bfb21fc61e25e7fbfdf058b6f8cb8a",
+  "rollback": {
+    "id": "r4:guildhall:temperate:small:01",
+    "source": "0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "changed": [
+      "mythwrought.manual14.seed.1417612859",
+      "mythwrought-pack3-construction-v1:1417612859",
+      "mythwrought-v002-world-1417612859-pack2-live-v1-backup",
+      "mythwrought-v002-world-1417612859-pack2-live-v1-journal",
+      "mythwrought-v002-world-1417612859-pack2-live-v1",
+      "mythwrought-v002-world-1417612859-backup-v009",
+      "mythwrought-v002-world-1417612859-integrity-v009",
+      "mythwrought-v002-world-1417612859"
+    ],
+    "mounted": "f70efbdbb5ae47c22a312e5b8244bd06a2bfb21fc61e25e7fbfdf058b6f8cb8a",
+    "restored": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "deniedWrites": 0,
+    "changedRoofWrites": 0,
+    "stockFencedReturnReplayReturn": true
+  },
+  "exactArchiveResult": true,
+  "exactArchiveRollback": true,
+  "forcedRollback": "forced rollback",
+  "sections": [
+    {
+      "key": "sky:29,29,0",
+      "bytes": 259344
+    },
+    {
+      "key": "sky:29,30,0",
+      "bytes": 402336
+    },
+    {
+      "key": "sky:30,29,0",
+      "bytes": 187692
+    },
+    {
+      "key": "sky:30,30,0",
+      "bytes": 483948
+    }
+  ],
+  "grounded": 253,
+  "actualArchiveAccess": {
+    "local": [
+      [
+        12,
+        1,
+        13
+      ],
+      [
+        12,
+        1,
+        14
+      ],
+      [
+        12,
+        1,
+        15
+      ],
+      [
+        12,
+        1,
+        16
+      ],
+      [
+        12,
+        1,
+        17
+      ],
+      [
+        12,
+        1,
+        18
+      ],
+      [
+        12,
+        1,
+        19
+      ],
+      [
+        11,
+        1,
+        19
+      ],
+      [
+        10,
+        1,
+        19
+      ]
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 117,
+      "reached": 9,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 117,
+      "reached": 9,
+      "reason": null
+    },
+    "at": [
+      478,
+      18,
+      490
+    ],
+    "access": [
+      478,
+      18,
+      489
+    ],
+    "stock": [
+      [
+        0,
+        0.26,
+        0.26,
+        1,
+        0.74,
+        0.74
+      ],
+      [
+        0,
+        0.2,
+        0.2,
+        0.14,
+        0.8,
+        0.8
+      ],
+      [
+        0.86,
+        0.2,
+        0.2,
+        1,
+        0.8,
+        0.8
+      ]
+    ],
+    "hit": 0.7599999999999909,
+    "floor": "wood",
+    "fixtureOccupied": true
+  },
+  "protectedContacts": {
+    "visible": {
+      "parts": 3819,
+      "rooted": 3819,
+      "geometry": "11cfa4cd93c5ed1f769242b265090ae01d2b4eaa44cbd0ca9a147bfb90188865",
+      "links": "a57ca3349c533edcf5af1c53dfa76b3282f0acf6132e95f5e49300d6b0f5d1cf"
+    },
+    "collision": {
+      "parts": 3819,
+      "rooted": 3819,
+      "geometry": "11cfa4cd93c5ed1f769242b265090ae01d2b4eaa44cbd0ca9a147bfb90188865",
+      "links": "a57ca3349c533edcf5af1c53dfa76b3282f0acf6132e95f5e49300d6b0f5d1cf"
+    }
+  },
+  "routePairs": 25,
+  "sourceOnlyDetached": true,
+  "roleCredit": 0,
+  "catalogCredit": 0,
+  "nativeCredit": 0,
+  "artifactPins": {
+    "banks/r4_guildhall_temperate_small_01.json": "2933acf5db151df3b323b9981df76f90e9f1f935f2797e56692512317c8a77a0",
+    "banks/r4_guildhall_temperate_small_01.warm": "26b39e50caf8057d1db7ba6b1bda070c1fa5b7292ee812ef6481614b20f9d4df",
+    "results/r4_guildhall_temperate_small_01": "a0a1b6a9b2d8250a45e542e195e9ff49c410e3c0d439760ef5c4f8a2ddeb3b6d",
+    "rollback.json": "4253d4bff357d4a001b538808cf40fbe2449d7bb9822f38ca98e13315ef2f751",
+    "warm-current.log": "e0052a86afcf6193838d359ddb025e29f60d7aa7b557946490f6d46d379e452c",
+    "cold-current.log": "d7c4187c709d40f63284d384d0cd97c6108396f9246f9d39c4b6c5197bdcd9aa",
+    "rollback-current.log": "feebfd50985c1c9aa4555b8f040c1f8115fc73dc2936cf75e5f780cf7ba1ea77",
+    "q1737-six-pins.json": "257f52a11719d6b6cf4ef6e463ae396d143dbb550c56fdde1f7e0b23ae10148f"
+  },
+  "deps": [
+    {
+      "path": "deps-verify.mjswarm.json",
+      "sha": "7c19cf1b3eb9f24501378be3d0224ba52cd5f8a91f4f46faae68cc78b3e7d2cd",
+      "count": 897
+    },
+    {
+      "path": "deps-verify.mjscold.json",
+      "sha": "937575354474bda6864b1ed087a5d1e6400e69759d90576251e0f2100a2b048a",
+      "count": 897
+    },
+    {
+      "path": "deps-rollback.mjs.json",
+      "sha": "05a5c066548f843e0718293f8264d74da3497c4cd4c8b7b64b6eac60379a5cc5",
+      "count": 392
+    }
+  ]
+}

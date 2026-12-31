@@ -1,0 +1,195 @@
+{
+  "head": "ffde697c359fa3d9a1159bd09f4753fd529b238b",
+  "rev": 1731,
+  "id": "r4:guildhall:temperate:small:01",
+  "prior": "6d93a6b1622364be096cddadf919722c03d425034350fc105e203c2db6c4d76b",
+  "successor": "0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+  "archiveHash": "eeb30187c170baffa27457f2bc1200efdf66e6842bc208ca6d8f1bb889d92e1b",
+  "neg": [],
+  "sourceOnly": true,
+  "roleCredit": 0,
+  "catalogCredit": 0,
+  "existingIntent": "Original Builder architecturalNotes explicitly rear-archive; original named gathering hall/shared workshop unchanged, ledger designation optional source interpretation, NOT original schema requirement or invented job.",
+  "siblingExact": true,
+  "stockCells": 1038,
+  "addedFixture": {
+    "at": [
+      10,
+      1,
+      20
+    ],
+    "role": "fixture",
+    "asset": "pack2:015",
+    "facing": "north"
+  },
+  "removedWalk": {
+    "at": [
+      10,
+      1,
+      20
+    ],
+    "mode": "walk"
+  },
+  "originalRoomCount": 2,
+  "grounded": 253,
+  "routes": 25,
+  "archiveCourse": {
+    "local": [
+      [
+        12,
+        1,
+        13
+      ],
+      [
+        12,
+        1,
+        14
+      ],
+      [
+        12,
+        1,
+        15
+      ],
+      [
+        12,
+        1,
+        16
+      ],
+      [
+        12,
+        1,
+        17
+      ],
+      [
+        12,
+        1,
+        18
+      ],
+      [
+        12,
+        1,
+        19
+      ],
+      [
+        11,
+        1,
+        19
+      ],
+      [
+        10,
+        1,
+        19
+      ]
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 117,
+      "reached": 9,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 117,
+      "reached": 9,
+      "reason": null
+    },
+    "at": [
+      478,
+      18,
+      490
+    ],
+    "access": [
+      478,
+      18,
+      489
+    ],
+    "stock": [
+      [
+        0,
+        0.26,
+        0.26,
+        1,
+        0.74,
+        0.74
+      ],
+      [
+        0,
+        0.2,
+        0.2,
+        0.14,
+        0.8,
+        0.8
+      ],
+      [
+        0.86,
+        0.2,
+        0.2,
+        1,
+        0.8,
+        0.8
+      ]
+    ],
+    "hit": 0.7599999999999909,
+    "floor": "wood",
+    "fixtureOccupied": true
+  },
+  "contacts": {
+    "visible": {
+      "parts": 3819,
+      "rooted": 3819,
+      "geometry": "11cfa4cd93c5ed1f769242b265090ae01d2b4eaa44cbd0ca9a147bfb90188865",
+      "links": "a57ca3349c533edcf5af1c53dfa76b3282f0acf6132e95f5e49300d6b0f5d1cf"
+    },
+    "collision": {
+      "parts": 3819,
+      "rooted": 3819,
+      "geometry": "11cfa4cd93c5ed1f769242b265090ae01d2b4eaa44cbd0ca9a147bfb90188865",
+      "links": "a57ca3349c533edcf5af1c53dfa76b3282f0acf6132e95f5e49300d6b0f5d1cf"
+    }
+  },
+  "sections": [
+    {
+      "key": "sky:29,29,0",
+      "bytes": 259344
+    },
+    {
+      "key": "sky:29,30,0",
+      "bytes": 402336
+    },
+    {
+      "key": "sky:30,29,0",
+      "bytes": 187692
+    },
+    {
+      "key": "sky:30,30,0",
+      "bytes": 483948
+    }
+  ],
+  "stocks": [
+    {
+      "f": "src/civilization/fitted-bearing-runtime.mjs",
+      "before": "dffe33c5b1dc9794bac38fbb0d2ac2a3b95cd410b48ad5c057796564bcc92c09",
+      "after": "de453c37fe05a2bd914c820947d2de49593e13f7febe087f584ba7adf9fa64b6",
+      "current": "dffe33c5b1dc9794bac38fbb0d2ac2a3b95cd410b48ad5c057796564bcc92c09"
+    },
+    {
+      "f": "src/civilization/fitted-yard-source.mjs",
+      "before": "215a67b57d0620d146ed25378d1887012a2b2fd1634451073a2c8ebc1afb4883",
+      "after": "27265b248a0a75d35986a3d387a5cbe27c0dc327efa00b17d198dd33dff494cf",
+      "current": "215a67b57d0620d146ed25378d1887012a2b2fd1634451073a2c8ebc1afb4883"
+    },
+    {
+      "f": "src/civilization/scout2-hall.mjs",
+      "before": null,
+      "after": "9c6a74f9aab2fffc1127f23a66136ea41a71fba605e6ad78cd2051abad154d17",
+      "current": null
+    },
+    {
+      "f": "src/civilization/scout2-hall-detail.mjs",
+      "before": null,
+      "after": "23b26b267ca16c02e83d277364db2339dd57c14237536bb67b779a7d56ac4bc9",
+      "current": null
+    }
+  ],
+  "scope": "Detached exact control, not ordinary native placement or function. Candidate for narrow current source-only proof if no conflicts; only optional furniture and room designation."
+}

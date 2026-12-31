@@ -1,3 +1,4 @@
+import {hall} from './scout2-hall.mjs';
 import {snow} from './scout2-snow.mjs';
 import {sourcePins,notices} from './scout3-private-sources.mjs';
 import {scout4SourcePins} from './scout4-private-sources.mjs';
@@ -262,6 +263,14 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
    v.material='pack5:083';
   }
  }
+ if(p.sourceVersion===hall.sourceVersion&&p.canonicalId===hall.canonicalId){
+  const {fixture,room,i,removed}=p.profile.rearArchive;
+  if(!same(old.cells.at(-1),fixture)||!same(old.spaces.at(-1),room)||
+     !same(fixture.at,removed.at)||old.navigation.some(t=>same(t.at,fixture.at)))throw Error('Wrong archive seat');
+  old.cells=old.cells.slice(0,-1);
+  old.spaces=old.spaces.slice(0,-1);
+  old.navigation=old.navigation.toSpliced(i,0,removed);
+ }
  if(await originalDigest(p,old)!==p.previous||rows.length!==p.sourceRows||await sha(rows)!==p.stockRowsSha256||await sha(p.sites)!==p.sitesSha256)throw Error('Fitted predecessor/stock rows changed');if(p.roofHosts&&!same(p.roofHosts,rows.filter(r=>r.asset.startsWith('pack3:')).map(r=>({at:r.at,asset:r.asset,yaw:orient(r.orientation)}))))throw Error('Wrong exact practical forge roof hosts');const by=new Map(rows.map(v=>[key(v.at),v]));if(by.size!==rows.length)throw Error('Duplicate fitted stock row');for(const x of p.sites){if(x.stock.asset==='local:oak'){if(!practicalForgeProfiles.some(q=>q.canonicalId===p.canonicalId&&q.sourceVersion===p.sourceVersion)||by.has(key(x.at)))throw Error('Unregistered or occupied fitted empty support');}else if(!same(by.get(key(x.at)),x.stock))throw Error('Fitted original stock cell changed');for(const n of x.neighbors)if(!same(by.get(key(n.at))??null,n.row))throw Error('Fitted exact neighboring stock cell changed');}return true;}
  function manualMatches(x,raw,s){return raw?.asset===x.stock.asset&&key(raw.at)===key(global(s,x.at))&&orient(raw.orientation)===orient(x.stock.orientation)&&(raw.variant??null)===(x.stock.variant??(['pack1:007','pack1:010'].includes(x.stock.asset)?'lower':null));}
  const makeParts=(p,x)=>freeze(x.parts.map((box,i)=>({box:[...box],material:x.material[i],tint:[...palette[x.material[i]]],source:p.sourceVersion})));
@@ -356,6 +365,6 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
  return freeze({sundriedPartition,courtyardKiln,stageCourtyard,stoneAt,courtyardFloor,profiles:list.slice(0,profiles.length),sourceProfiles:list,candidate,plan,source,sourceDraft,ensureSource,maxPack5LocalY,bindRole,bindBlueprint,fittedManualRow,markView,mountWorld,hingeAt,hingeChange,pack2Parts,emptyParts,biomeParts,pageFitting,worldParts,snowExtras,seat,desertOwner,worldCells,roofRows,reserved,protect,appendPacked});
 }
 const dunescript=Object.freeze({...{"canonicalId":"r2:bookshop:desert:medium:01","producerId":"r2:bookshop:desert:medium:01","previous":"5d6a25d672ea4136a1ecdc2fd4577e322172807128c54726126f7110cf8d8ea7","sourceVersion":"fd91ba2c02d0d18116c24c205774091ff9aa9e0a6cea92c43a24f8e3d9cae56a","oldContract":"5ced0cc21392e40199afffc433c2e20def08c118cef66a25ab0c7de0318f9201","placementContractSha256":"a627bdc153b1072479752a97ff8e023d7ed490fa4267ae074ba6d607afe8cf64","biome":"desert","classification":"village","profileSha256":"9f55e94f857a9356c6959dddeeffa90a4ca080c8b8c6e7e078032e1ce64e84cf","sourceRows":10751,"stockRowsSha256":"ef6b1c01710dcf5804cbb460aa5fbf214429a29d687060d92173c1a57077fa50","manualRows":2269,"sitesSha256":"4effe1feca7a8a5513d11bcc90115c13b548430aaa6cee35c3f6b4503a41f7de","pinOrder":["canonicalId","producerId","previous","sourceVersion","oldContract","placementContractSha256","biome","classification","profile","profileSha256","sourceRows","stockRowsSha256","manualRows","sites","sitesSha256"],"pinSha256":"6192768da7cddf79021bdcfe9f2c53bc1606fb5c37c929bd29b73ffbbf5bf426","maxPack5LocalY":2},load:()=>import('./dunescript-detail.mjs')});
-export const fittedBearingRuntime=createFittedBearingRuntime([...yardLocalProfiles,...greenhouseLocalProfiles,...tradeLocalProfiles,...practicalForgeProfiles,watchtower418Profile,watchtower165Profile,...scout2FishingHarborProfiles,...scout1PalaceBathProfiles,...scout4Profiles,...scout3Profiles,...scout3Q1687Profiles,...scout2Q1691StockProfiles],[...sourcePins,...scout4SourcePins,snow,dunescript]);
+export const fittedBearingRuntime=createFittedBearingRuntime([...yardLocalProfiles,...greenhouseLocalProfiles,...tradeLocalProfiles,...practicalForgeProfiles,watchtower418Profile,watchtower165Profile,...scout2FishingHarborProfiles,...scout1PalaceBathProfiles,...scout4Profiles,...scout3Profiles,...scout3Q1687Profiles,...scout2Q1691StockProfiles],[...sourcePins,...scout4SourcePins,snow,dunescript,hall]);
 
 

@@ -1,0 +1,310 @@
+{
+  "head": "915ce4b280b25eca7e32eabc2724c5ce93c982f3",
+  "assignmentSha256": "2404fdf87f13708aa878e75049890b2aa3d24c3c0b0c74bed0505ba779fb8359",
+  "id": "r4:guildhall:temperate:small:01",
+  "version": "6d93a6b1622364be096cddadf919722c03d425034350fc105e203c2db6c4d76b",
+  "scoutPickupUtc": null,
+  "proofCompleteUtc": "2026-12-31T05:22:45.917Z",
+  "priorPrivateProofUtc": "2026-12-31T05:10:38.097Z",
+  "supersedesPrivateDraft": "97f816825d6feac925334f06b0735c47c6fb276354937446852cb3a2c70dddcf",
+  "priorContract": "97c8db2bb8f236c3de1dab88e80cc975db16f3d8fd3f3d12f82cbce07fd3d5f0",
+  "successorContract": "6cab850b2c4b497e1e4f11d29a62996fd811d608dcf702be09bbcb2854c58e1d",
+  "successor": "0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+  "status": "Private source-only proposal for Root review. D pending review. Unknown historical first pickup retained as null.",
+  "interpretation": "Builder 4A requires a gathering hall and shared facility. The separate ledger prerequisite is an authored space with grounded access. This proposal uses the original rear-archive projection. No role, interaction, inventory, catalog or ordinary placement claim.",
+  "evidenceSources": [
+    "roadmap-4a/m2-blueprints.mjs lines 44, 144-145, 162-164",
+    "roadmap-4a/m2-next.mjs lines 905-1102 and 1817-1846",
+    "original-institution.mjs guildLedgerSpace and originalInstitutionPlacement",
+    "q1729 production-approvals.json.gz sibling admission"
+  ],
+  "sibling": {
+    "id": "r4:guildhall:temperate:small:02",
+    "source": "c67cd028069ab78dec0cf4d4932ddd6254e8cd9335d978d9879e1f5080bf02de",
+    "contract": "be86e2d6ea8de60eab429e8115a411ee2617f800a7784528421f13ead15b6046",
+    "fixture": [
+      17,
+      1,
+      26
+    ],
+    "access": [
+      17,
+      1,
+      25
+    ],
+    "orientations": [
+      0
+    ]
+  },
+  "addition": {
+    "fixture": {
+      "at": [
+        10,
+        1,
+        20
+      ],
+      "role": "fixture",
+      "asset": "pack2:015",
+      "facing": "north"
+    },
+    "removed": {
+      "at": [
+        10,
+        1,
+        20
+      ],
+      "mode": "walk"
+    },
+    "i": 230,
+    "room": {
+      "id": "rear-archive-ledger",
+      "kind": "guild-ledger",
+      "level": 1,
+      "access": [
+        10,
+        1,
+        19
+      ],
+      "footprint": [
+        [
+          8,
+          19
+        ],
+        [
+          9,
+          19
+        ],
+        [
+          10,
+          19
+        ],
+        [
+          11,
+          19
+        ],
+        [
+          12,
+          19
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          9,
+          20
+        ],
+        [
+          11,
+          20
+        ],
+        [
+          12,
+          20
+        ],
+        [
+          9,
+          21
+        ],
+        [
+          10,
+          21
+        ],
+        [
+          11,
+          21
+        ],
+        [
+          12,
+          21
+        ]
+      ]
+    }
+  },
+  "bearing": {
+    "at": [
+      10,
+      1,
+      20
+    ],
+    "parts": [
+      [
+        0.015,
+        0,
+        0.27,
+        0.135,
+        0.24,
+        0.73
+      ],
+      [
+        0.865,
+        0,
+        0.27,
+        0.985,
+        0.24,
+        0.73
+      ]
+    ],
+    "material": [
+      "oak",
+      "oak"
+    ]
+  },
+  "changes": "One north-facing timber fixture with two fitted oak feet. Only its occupied tile leaves navigation. All original cells, windows, openings, named rooms and contract fields retained except version. Stock institution parser unmodified. Lazy source-only profile locked to detached control and turn 0.",
+  "source": {
+    "canonicalId": "r4:guildhall:temperate:small:01",
+    "sourceVersion": "0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+    "recipeSha256": "c942231f78d50995f9eed7b35a299941ac0719476a6363ed8873fc35b6d87dc0",
+    "origin": [
+      468,
+      17,
+      470
+    ],
+    "turns": 0,
+    "count": 5,
+    "rowsSha256": "2bf81d42f87a748a4576f8ad824ef61070823a2a33abd2d5894c6a54fbb39726"
+  },
+  "archiveCourse": {
+    "local": [
+      [
+        12,
+        1,
+        13
+      ],
+      [
+        12,
+        1,
+        14
+      ],
+      [
+        12,
+        1,
+        15
+      ],
+      [
+        12,
+        1,
+        16
+      ],
+      [
+        12,
+        1,
+        17
+      ],
+      [
+        12,
+        1,
+        18
+      ],
+      [
+        12,
+        1,
+        19
+      ],
+      [
+        11,
+        1,
+        19
+      ],
+      [
+        10,
+        1,
+        19
+      ]
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 117,
+      "reached": 9,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 117,
+      "reached": 9,
+      "reason": null
+    },
+    "at": [
+      478,
+      18,
+      490
+    ],
+    "access": [
+      478,
+      18,
+      489
+    ],
+    "stock": [
+      [
+        0,
+        0.26,
+        0.26,
+        1,
+        0.74,
+        0.74
+      ],
+      [
+        0,
+        0.2,
+        0.2,
+        0.14,
+        0.8,
+        0.8
+      ],
+      [
+        0.86,
+        0.2,
+        0.2,
+        1,
+        0.8,
+        0.8
+      ]
+    ],
+    "hit": 0.7599999999999909,
+    "floor": "wood",
+    "fixtureOccupied": true
+  },
+  "totalGroundedNodes": 253,
+  "bidirectionalEntryRoutes": 25,
+  "additionalAssemblyRoute": true,
+  "requiredJump": false,
+  "optionalJump": null,
+  "rollback": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+  "warm": "26b39e50caf8057d1db7ba6b1bda070c1fa5b7292ee812ef6481614b20f9d4df",
+  "cold": "26b39e50caf8057d1db7ba6b1bda070c1fa5b7292ee812ef6481614b20f9d4df",
+  "tests": [
+    "Changed catalog, missing cell, missing ledger space, stale navigation and wrong contract refused",
+    "Stale source, count, row hash, recipe, pose and all five window tombstones refused",
+    "Denied writes, stale roof, forced failure, return replay return",
+    "All parts directed positive-area contacts, stock collision, selection and rendered corner witnesses",
+    "Eight stock section checks on detached CPU control"
+  ],
+  "replay": [
+    "Private clean HEAD with Builder adcdef7351e4c18a0129c50624cad4f7889e828b source and ownership overlay. Node 24.22.3. Extract into root. Do not layer over q1726 draft.",
+    "git apply source.patch && mkdir -p banks results",
+    "node verify.mjs warm && node verify.mjs cold && node rollback.mjs",
+    "Compare results/<id> to evidence.json. Reverse private patch with git apply -R source.patch."
+  ],
+  "sha256": {
+    "before.json": "6d93a6b1622364be096cddadf919722c03d425034350fc105e203c2db6c4d76b",
+    "after.json": "0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+    "priorContract.json": "97c8db2bb8f236c3de1dab88e80cc975db16f3d8fd3f3d12f82cbce07fd3d5f0",
+    "contract.json": "6cab850b2c4b497e1e4f11d29a62996fd811d608dcf702be09bbcb2854c58e1d",
+    "stats.json": "df6459bd979941501813ccd38ee9c3aaa614f60f15a25ebf8bff0515c6cfa625",
+    "stock-files.json": "9fb1b14fbf9967d84fa1f41c37c32f16cedef7f111acdd8587f27b01e85e72c9",
+    "source.patch": "1b37e8c490645e79b550705f07459f6f7d6d6670001e50904d2c7dca8a9a434f",
+    "verify.mjs": "dc1862df62855cfd7272e276e6ad4ab6454cba2d1fe23a271b6b968ade22d62c",
+    "guild-source.mjs": "162d50e5666ce02c9da267003ba460a76f828d836514a346e22d80406b2cb83e",
+    "archive.mjs": "09a372c543ce910f3556f2de5b0c32c552f5dc71352f1d30de3ea3a1ba098449",
+    "actual.mjs": "7cd2b260e9bfa92b9146bf96a11caeea732b3af82f4d189b19baba11f0fea4f6",
+    "route.mjs": "e0c7b6bb47c16885ceb64e6ebb5108067738f73d1b40f9e94073b3ec55e4603d",
+    "checks.mjs": "0828088f5c7373cc862ae1b8fa1f14429e6bcc77371c2b4bc9a636ed726ae0d9",
+    "seal.mjs": "621baf92a35ed9c9ab6726811f4c711d6974c585e9e58d26573f79d6ab0a0a18",
+    "base.mjs": "64a1273e1a75cace9f5a9ca1ff0d8560dcdaf05c83bcd30e02dab80282f94919",
+    "rollback.mjs": "92617c3cba2e16b49fc9b32b1299104e1a30a73d8dc522822c66dd108a8bfd06",
+    "rollback.json": "4253d4bff357d4a001b538808cf40fbe2449d7bb9822f38ca98e13315ef2f751",
+    "warm.log": "375af8a3261ebbe5d075868efc474670d8fe24616cd1ba4097cef8d6d83af392",
+    "cold.log": "2153e2e9dde40274ed637ec5bd28b50a18cbcd81d11892f72d3c94d47ea7613f",
+    "evidence.json": "a0a1b6a9b2d8250a45e542e195e9ff49c410e3c0d439760ef5c4f8a2ddeb3b6d"
+  }
+}
