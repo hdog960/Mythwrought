@@ -115,6 +115,7 @@ const passiveLodgeHealthSources=Object.freeze([
  ['r1:fishing-lodge:mountain:large:001','f542604b8c2ad8e8d328b758c70f284775a1776511aa595025fd0879e17be40f','mountain','d0d97f5d71af219487e694b1e145c3fff54fb8d08b5bcaffd6a97c60186c56ec','town'],
  ['r1:harbor-office:enchanted-forest:medium:003','674e258b7aee9ccc647c90802c4f54ece754379bcbb573860b6beacfad8e3788','enchanted-forest','180248387d18a46a4364ad1b637880cda6aa6dbd5d4f682c04faa6f6730b4cec','village'],
  ['r1:harbor-office:mountain:large:001','17ddc7d4f248c4259636c3b1a9f5dc4061544898f76b714a9920b1b41bdb81cf','mountain','33ca792a19190826a171b89d5bb4129befec73998ddf06cb91b3a54aebbdcb0f','town'],
+ ['r1:harbor-office:desert:large:002','f408da5df320b6024165547fabcbc4e62dd72f474ae84deaeef058fc127009c7','desert','08dc7e991785aea88eeaff4f7f396919e4c5d9b629b3541c74234929b8ee15a9','town'],
 ].map(Object.freeze));
 export function ordinaryPassiveLodgeHealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost,verifiedPlacement}){
  if(verifiedPlacement!==true||!ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,indexSites,competingHost}))return null;
