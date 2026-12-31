@@ -1,0 +1,121 @@
+{
+  "authority": false,
+  "head": "a04e046fa61e72515344ab5b47cb0c6e4ddb2579",
+  "revision": 1843,
+  "previewSha": "64a6d1eed3786407bc00ca60274563118ed35d41b2769c3763e457461c330321",
+  "binderSha": "bd5ac20b90dedbb23f21f1c1003dfaa563e2162c5fa1ccc40ee5d7aefe1f3bd2",
+  "archiveHead": "417903d07670096b96ecb0727c6e348db51ff248",
+  "retainedActualArchive": true,
+  "sourceOnly": true,
+  "currentReceiverBinder": true,
+  "exactGeometryDependencyEquality": [
+    {
+      "path": "src/builder-assets/manual-five-pack.mjs",
+      "sha": "9ae86814c8f0eaea07b141820d4fccd7a457865921b277ffafa9e322b6e1f9cc"
+    },
+    {
+      "path": "src/builder-assets/pack3.mjs",
+      "sha": "87cfaae3f2ca7c3d47cde94fe6b86e094fa778bcf4f6f80bbad715076eca1d0f"
+    },
+    {
+      "path": "src/block-packs/pack-4/builder-handoff.mjs",
+      "sha": "5f268e4efdeb42ef6728f6180a187e2f345b08add238cdbf519f37e221596d20"
+    },
+    {
+      "path": "src/pack5-integration/catalog.mjs",
+      "sha": "07deca92fca7c1a56b6d12549cd9272215af2b46d7f3f167754b221cc44387ce"
+    },
+    {
+      "path": "src/pack5-integration/blueprint-handoff.mjs",
+      "sha": "d0fae7279c7c4fceb13dfa96387408504ef18b23013154fb4c537bdd4341a110"
+    },
+    {
+      "path": "src/block-packs/pack-5/shop-workshop.mjs",
+      "sha": "df2f319c02e41d01693780b3967a8b3f7a9a134287613b17df2409ed647fcfdb"
+    },
+    {
+      "path": "src/block-packs/pack-5/residential-furnishings.mjs",
+      "sha": "3758a513b9dd410a9a71c35f8fc4cc5a96f520d5436f0c5bee6ae109cd3c50ea"
+    },
+    {
+      "path": "src/block-packs/pack-5/architectural-surfaces.mjs",
+      "sha": "68686ccbace255a036835b00adf1b94f4b95f1b4ce8cc048746c9999cf7c4bd8"
+    }
+  ],
+  "changedStockDependencyScopeReview": [
+    {
+      "path": "src/block-packs/pack-5/fixture.mjs",
+      "archiveRaw": "c7575e78ef01360f878ee905a7f0a2415ec78bc713d57c3682052466058786e4",
+      "currentRaw": "81a85b43481abefb6f2257126880360c78ea633189c7e81d0ed0b7ab69272f81",
+      "review": "Only optional market-leg fit callback, exact unrelated current owner; stock orientedParts/rotation/floor support path unchanged."
+    },
+    {
+      "path": "src/builder-assets/manual14-mesh.mjs",
+      "archiveRaw": "abd498fc7b1b9d2efd2ffb5abbb5507e64d4d31f329eb3316c54e87409c75252",
+      "currentRaw": "7f3a56a0e2206b3899cd9787eae88737aeaa18b95d8902fea5117a5f4edd0984",
+      "review": "New clearGlass-only and exact Snow roof-only optimization; Hearthscript fittings exclusively oak, no pack4:032, not exact Snow profile. Original opaque path used."
+    },
+    {
+      "path": "src/builder-assets/pack3-runtime.mjs",
+      "archiveRaw": "b2deff6080270a6704efb192751ebc91e0990f9568b6fc5c6087d1d5c5267fe5",
+      "currentRaw": "022382747e34255bf6a3df25c9a1011e123c189f6a2296d3abc215899f753398",
+      "review": "exactNorthWorld branch source-specific; Hearthscript is not exact North source, original authored roof orientation handling retained."
+    },
+    {
+      "path": "src/builder-assets/scout2-north.mjs",
+      "archiveRaw": null,
+      "currentRaw": "aff8888d9e6bf535fd953c8fce977a95ed74a434d55c28a3dae91069ab70691d",
+      "review": "Exact unrelated North source helper, no ownership."
+    },
+    {
+      "path": "src/civilization/trade-materializer.mjs",
+      "archiveRaw": "faee4c2fa5bdb62b2060893632a10df577de9d448ab2236ae5d7720d03101e05",
+      "currentRaw": "3ac7f697e443e80252fb07b5b20a6d27eecba560e5ee0eef213100f19de73328",
+      "review": "Exact Desert bakery recipient/courtyard and optional scout trade mount/step-roof transforms. Hearthscript profile has no mountAt/roofSeam, native overrides still live stone, current exact ordered digest matches stock."
+    },
+    {
+      "path": "src/pack5-integration/construction-layer.mjs",
+      "archiveRaw": "414d116725b00592f6485d6c5463559a7059735c2495277f0878bc7aeabef796",
+      "currentRaw": "a33fc10a79d2bbc0a2b3833e9c21e32733a8062b21d6fc622f2d4789bffbf117",
+      "review": "Exact unrelated market-leg/courtyard/brick/Tidalroot/Moonthread/Sundried branches. Renderer pageFitting hook used with current exact owner and recheck. Pack5 ray optimization only courtyard kiln; Hearthscript has only pack5:086 ledger-service."
+    },
+    {
+      "path": "src/pack5-integration/terrain-buffer.mjs",
+      "archiveRaw": "2f27f4fd64971160db312ac740bae314aba7389e03a3afa6a98c713be31c9a95",
+      "currentRaw": "e5f6b956572e73a0d9b536d45291fb4390a9e748168e8a62f1128eca369eb74d",
+      "review": "Current pageBytes 393216 and instances12 unchanged vs archived; same pageFitting cost/key method, extra fitted bytes returns zero for non-North exact rows, Sundried partition exact unrelated."
+    },
+    {
+      "path": "src/pack5-integration/upper-sections.mjs",
+      "archiveRaw": "28e63f5c0a92eda31b95db90e0ba2b90431a56fdcd21f82bd1d63863181b23c8",
+      "currentRaw": "398b7cdefde7797437fde3b43ecbd5fe111ed0a5250ca853e000087bc4b81c1a",
+      "review": "Optional exact market-leg fit callback only; identity for Hearthscript owner. Existing upper cap unchanged."
+    }
+  ],
+  "sourceProjection": {
+    "kind": "source-voxel-elevations-not-actual-render",
+    "path": "D:\\MW-CIV-Scout-MountainSnow-Cohort-q1832\\hearthscript19/source-elevations-before-after.png",
+    "sha": "e480d5e8c8d629cdb022f96d0f36ad3d1a6a14a4833a3cc02f886ac3d8c5598e",
+    "originalRows": 4898,
+    "addedShell": 1059,
+    "addedReturns": 528,
+    "oldOpeningsAndRouteTargetsPreserved": true,
+    "anyRoofOrFootprintChange": false,
+    "exactBuriedFoundationSubstitutions": 75
+  },
+  "capacity": {
+    "manualPeak": 119808,
+    "manualCap": 120000,
+    "upperPeak": 777132,
+    "upperCap": 884736,
+    "exactThreePageBytes": 38880,
+    "pageCap": 393216,
+    "additionalBytes": 5184,
+    "pageInstanceCap": 12,
+    "allMeasuredArchivedPagesFit": true,
+    "actualCurrentMount": false
+  },
+  "actualCurrentMount": false,
+  "actualCurrentRender": false,
+  "scope": "Retained real source geometry/save/rollback/page measurements; current exact receiver bind and narrow page billing guard validated. Current equivalent stock geometry and scoped unrelated changes reviewed. No new current actual gameplay, placement, role or catalog proof."
+}

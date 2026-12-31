@@ -1,0 +1,113 @@
+{
+  "authority": false,
+  "head": "a04e046fa61e72515344ab5b47cb0c6e4ddb2579",
+  "revision": 1843,
+  "pins": [
+    "a2bc559a9b231b9a4f0fbea3f29ef78e55a0c5ffab122b1b856470cddf6b6e04",
+    "ed8d2026186a1cf7239d7dd82a81c1aded01c479058be51209c896a0641cd2bd",
+    "32e227e924694a1fe67c437fb108c89941beaf5cbd495e9dfe108d733262068e",
+    "405da9c00bb35ef93a325347e3c38071dd5a801e9042ee508a304e80f9164b56",
+    "755a305c0877e056cf9d5bcbb0eac2b8a9c92ef85a2b7606f21ce14a073b6fd3",
+    "0274cd43ba4ab182d317d89ed37b4e158525f7317a3ee8769855e1b817337a1a"
+  ],
+  "sourceOnly": true,
+  "id": "r2:bookshop:snow:medium:04",
+  "predecessor": "33968fbf57082b62975f0cbc2f2e949831c4e10ce3f946e636a452687cb1c861",
+  "version": "037e52417f8129c0b23b60c473c00c3e458fc1e230501d0434d9453093787b05",
+  "contract": "c942d298e8989d6a0aa6fe49bf37f6f61d0b7074adf5bb0a1690671c6c2f29e2",
+  "archiveSha": "38b0022385e77dab1fd8576e265f06603bda11d4e280f0231712947659292a12",
+  "manifestFilesVerified": 49,
+  "profileSha": "bd2a59d5b2acb8dc8d236f41711fc2eab5fde7356c47df508cabf69e51a88373",
+  "sitesSha": "15b0999a138c3be51c16d19fe5f3847184606a19d8ad0250fbfabd8d42b83aa8",
+  "pinSha": "e5582f219fba768c41b13da7857ded7457d3f38a8643b4ea18a926d3da582b7a",
+  "sourceRows": 6485,
+  "manualRows": 1315,
+  "stockRowsSHA": "08501f62911b012f05a3795f585a609eabe0e1ca403290d9cdd8bca3ce7fa2da",
+  "archiveWarmPhysical": [
+    {
+      "parts": 17879,
+      "rooted": 17879,
+      "roof": 1205,
+      "fixtures": 3,
+      "loose": {},
+      "examples": []
+    },
+    {
+      "parts": 17875,
+      "rooted": 17875,
+      "roof": 1205,
+      "fixtures": 3,
+      "loose": {},
+      "examples": []
+    }
+  ],
+  "archiveColdPhysical": [
+    {
+      "parts": 17879,
+      "rooted": 17879,
+      "roof": 1205,
+      "fixtures": 3,
+      "loose": {},
+      "examples": []
+    },
+    {
+      "parts": 17875,
+      "rooted": 17875,
+      "roof": 1205,
+      "fixtures": 3,
+      "loose": {},
+      "examples": []
+    }
+  ],
+  "capacity": {
+    "manualPeak": 119808,
+    "manualCap": 120000,
+    "upperPeak": 777132,
+    "upperCap": 884736,
+    "exactThreePageBytes": 38880,
+    "pageCap": 393216,
+    "additionalBytes": 5184,
+    "pageInstanceCap": 12,
+    "allMeasuredArchivedPagesFit": true,
+    "actualCurrentMount": false
+  },
+  "visualSourceProof": {
+    "kind": "source-voxel-elevations-not-actual-render",
+    "path": "D:\\MW-CIV-Scout-MountainSnow-Cohort-q1832\\hearthscript19/source-elevations-before-after.png",
+    "sha": "e480d5e8c8d629cdb022f96d0f36ad3d1a6a14a4833a3cc02f886ac3d8c5598e",
+    "originalRows": 4898,
+    "addedShell": 1059,
+    "addedReturns": 528,
+    "oldOpeningsAndRouteTargetsPreserved": true,
+    "anyRoofOrFootprintChange": false,
+    "exactBuriedFoundationSubstitutions": 75
+  },
+  "patch": [
+    {
+      "path": "src/civilization/fitted-bearing-runtime.mjs",
+      "source": "D:\\MW-CIV-Scout-MountainSnow-Cohort-q1832\\hearthscript19/patch-q1843/src/civilization/fitted-bearing-runtime.mjs",
+      "preimage": "bcb6bb31aa7ebbb04063393ef0114257e193d0a88fdae120395eb547349a881c",
+      "postimage": "8a012459e3abc9c05709a94674eaa990b29bee8f40b49d8c90aff6ee06791055"
+    },
+    {
+      "path": "src/civilization/hearthscript19-pin.mjs",
+      "source": "D:\\MW-CIV-Scout-MountainSnow-Cohort-q1832\\hearthscript19/patch-q1843/src/civilization/hearthscript19-pin.mjs",
+      "preimage": null,
+      "postimage": "e2eb41a01d99850993341799b647fd9e4811c3056f49c61150774d48f37a7d1b"
+    },
+    {
+      "path": "src/civilization/hearthscript19-detail.mjs",
+      "source": "D:\\MW-CIV-Scout-MountainSnow-Cohort-q1832\\hearthscript19/patch-q1843/src/civilization/hearthscript19-detail.mjs",
+      "preimage": null,
+      "postimage": "b1e0c8f9608aee7057d6a9ac760f6a0bc556b17d6ae0e32740ee73bde6f46566"
+    }
+  ],
+  "exactStockCurrentReceiverPending": true,
+  "scope": "source-only retained auth, no actual current render or mount, no catalog, role or native placement credit",
+  "inputs": {
+    "before": "D:\\MW-CIV-Scout-MountainSnow-Cohort-q1832\\hearthscript19/input/19/before.json",
+    "after": "D:\\MW-CIV-Scout-MountainSnow-Cohort-q1832\\hearthscript19/input/19/after.json",
+    "contract": "D:\\MW-CIV-Scout-MountainSnow-Cohort-q1832\\hearthscript19/input/19/contract.json",
+    "rows": "D:\\MW-CIV-Scout-MountainSnow-Cohort-q1832\\hearthscript19/input/19/rows.json"
+  }
+}
