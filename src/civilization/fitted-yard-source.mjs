@@ -6,6 +6,11 @@ import {resolveManualFivePackAsset} from '../builder-assets/manual-five-pack.mjs
 const supportedPose=(p,s)=>fit.plan(s)&&!p.sites.some(x=>x.stock.asset.startsWith('pack5:')&&s.origin[1]+x.at[1]>=UPPER_MIN_Y);
 const key=a=>a?.join(','),at=(s,a)=>a.map((v,i)=>v+s.origin[i]),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 async function ordered(b,v){const p=fit.profiles.find(p=>p.canonicalId===b.id&&p.sourceVersion===v&&p.institutionReceiver===true);if(p){if(!Array.isArray(b.cells)||b.type!=='castle-palace')throw Error('Wrong exact fitted institution source');const {originalInstitutionPlacement}=await import('./original-institution.mjs');const x=originalInstitutionPlacement(b,v);if(x.overlay.doors.length)throw Error('Unregistered fitted institution portal closure');return x.overlay.staticPlacements;}if(Array.isArray(b.placements)){const {inventoryWorktableOverrides}=await import('./reviewed-hearth-overlay.mjs');const rows=structuredClone(b.placements);for(const [i,o]of inventoryWorktableOverrides(b,v))Object.assign(rows[i],o);return rows.map(({at,asset,role,orientation,variant})=>({at,asset,role,...(orientation!==undefined&&{orientation}),...(variant!==undefined&&{variant})}));}const pinned=fit.candidate({canonicalId:b.id,sourceVersion:v});
+ if(b.category==='market-square'&&fit.candidate({canonicalId:b.id,sourceVersion:v})?.profile?.marketStock===true){
+  const {originalMarketRows}=await import('./scout3-market-rows.mjs')
+  return originalMarketRows(b)
+ }
+
 if (pinned?.profile.observatory) {
   const {originalInstitutionPlacement} = await import('./original-institution.mjs');
   const {overlay} = originalInstitutionPlacement(b,v);
