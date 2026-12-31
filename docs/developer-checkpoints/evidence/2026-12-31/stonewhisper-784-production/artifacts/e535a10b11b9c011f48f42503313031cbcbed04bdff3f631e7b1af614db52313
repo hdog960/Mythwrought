@@ -1,0 +1,155 @@
+{
+  "schema": "mythwrought.root-bank-installed-authorization.v1",
+  "signer": "Root",
+  "decision": "GO",
+  "authorized": true,
+  "publicationAuthorized": false,
+  "leg": "A",
+  "source": "r2:magic-shop:mountain:medium:01",
+  "version": "fbaa3a9cab3b9df40daf83175335701d437a7935d85a65d3931797ca0145ac75",
+  "queueRevision": 1851,
+  "canonicalHead": "26b06783bfa37dec19fca704ed7e10b75a864763",
+  "queueSha256": "d7aab97fce187c615494baea4e63dc82db757685fdd3633f78c80e1a804b3079",
+  "poolSha256": "f0aa9eb7e537edada5d6e3f3c578e5bc63ab0f4165c7b62b9bf3dd24a54acd2f",
+  "claimsSha256": "fd88d55321cc1bf936af5c84eaad0525d5e0b6b114b9b3d57c939d8032227476",
+  "ownerArchiveSha256": "db1b0c55fb17a2a3df572f064a07f2b5af423f0677ee62372f9ab14b97a389d7",
+  "operationalSha256": "1ef76ad3eae0e3013078c05bbf5b288494d453dd5c7207d48e60b257a91f3b65",
+  "sites": [
+    {
+      "site": "civ:surface-v1:841327:31:46",
+      "canonicalId": "r2:magic-shop:mountain:medium:01",
+      "sourceVersion": "fbaa3a9cab3b9df40daf83175335701d437a7935d85a65d3931797ca0145ac75",
+      "pairSha256": "dd04ef47091486ae91136fa7c6c9639ae362319c06cdda00f09bb93401a07d4d",
+      "nativeSha256": "1e306a2fa8eead057969b3abfc548158a9f556accaff6480f84f01f2ae381a84",
+      "cameraSha256": "dc8232964d7fc3687ee1eee94d20494250305526d56675284cb41f1c4a975051",
+      "manifestSha256": "151ce41901b61f9e6b7f6304d355912f7ded132fb474aacfce8ae338d86afd24",
+      "visualOnly": false,
+      "launchLeg": "actual-A"
+    },
+    {
+      "site": "civ:surface-v1:77651:-24:50",
+      "canonicalId": "r2:magic-shop:mountain:medium:01",
+      "sourceVersion": "fbaa3a9cab3b9df40daf83175335701d437a7935d85a65d3931797ca0145ac75",
+      "pairSha256": "a675c4f5070893edd1bde178469ba2df15887f4ba5be6fe4c61d8949f18f1429",
+      "nativeSha256": "55900101e6841a45be24253aab2efb47dd7fbc7e91ec7ac719afa3d50fbb7eb4",
+      "cameraSha256": "5a9bf30e54d3b24a87ebe1e0267e4f6f4d7ed3bfe488d4a387c862aed525d2d1",
+      "manifestSha256": "151ce41901b61f9e6b7f6304d355912f7ded132fb474aacfce8ae338d86afd24",
+      "visualOnly": false,
+      "launchLeg": "reserved-B-only"
+    }
+  ],
+  "configSha256": "35caf094641b1b99a9acde9f64a51ba7cc6762387eb84626125d1b8f9542be0b",
+  "argsSha256": "074d1b27f7634489a5562e934d78c98929490c622161afd1d67470bd83b68ccf",
+  "reservationsSha256": "104ec52e38bd47b8d8978ecfbda3364bbbba0c69ba1cdc939b051842eb6c3689",
+  "proofPins": [
+    {
+      "path": "D:/MW-CIV-Stonewhisper-Pixel-Private-q1849/ROOT-stonewhisper-pair-reservation-q1851.json",
+      "sha256": "d08df681b2511f9f5aec253441cd7b3488340051067d127dc11312eed26a1023"
+    },
+    {
+      "path": "D:/MW-CIV-Stonewhisper-Pixel-Private-q1849/site-841327-q1850/cas-input.json",
+      "sha256": "4c3aadb26fda40324d39b9269005f7f502d84dc2e1bd4c612b49498e125a3880"
+    },
+    {
+      "path": "D:/MW-CIV-Stonewhisper-Pixel-Private-q1849/site-77651-q1850/cas-input.json",
+      "sha256": "43325af3c241d98b31a6a00861ddfd78cf1cc108832ab18f1fcf5676de947279"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1850-stonewhisper-exact-actual-841327-front-geometry-camera-actual.json",
+      "sha256": "56955aa4e03642386a3a552a1ab70909f9d266fda538a6dfed645e0a3338a52b"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1850-stonewhisper-exact-actual-841327-exact-native-bank.json",
+      "sha256": "1222a1b843323f77bd85662a7ac7443f634ffa78b7e8a37b4cfc07cdfcd10cf5"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1850-stonewhisper-exact-actual-841327-exact-role.json",
+      "sha256": "7a3561e96cbdc32a2f38f9bc8899e2d85e5befd074b3b60776bf5d263a3b7157"
+    },
+    {
+      "path": "D:\\MW-CIV-Stonewhisper-Pixel-Private-q1849/site-841327-q1850/pair.json",
+      "sha256": "dd04ef47091486ae91136fa7c6c9639ae362319c06cdda00f09bb93401a07d4d"
+    },
+    {
+      "path": "D:\\MW-CIV-Stonewhisper-Pixel-Private-q1849/site-841327-q1850/native-stock-state.json",
+      "sha256": "1e306a2fa8eead057969b3abfc548158a9f556accaff6480f84f01f2ae381a84"
+    },
+    {
+      "path": "D:\\MW-CIV-Stonewhisper-Pixel-Private-q1849/site-841327-q1850/whole-camera-stock-state.json",
+      "sha256": "dc8232964d7fc3687ee1eee94d20494250305526d56675284cb41f1c4a975051"
+    },
+    {
+      "path": "D:\\MW-CIV-Stonewhisper-Pixel-Private-q1849/site-841327-q1850/health-stock-state.json",
+      "sha256": "3497479981e7cbf03050fbf1a7ce9484661dc2917b63b56510407f54472a7895"
+    },
+    {
+      "path": "D:\\MW-CIV-Stonewhisper-Pixel-Private-q1849/site-841327-q1850/actual-stock-receiver-stock-state.json",
+      "sha256": "d740420ff6e5f4214db8cd8f6ba705b6b135f2bc558cf0dd872b2dfa5cc79e7e"
+    },
+    {
+      "path": "D:/MW-CIV-Stonewhisper-Pixel-Private-q1849/site-841327-q1850/health-preflight.json",
+      "sha256": "fd657a387459649ebea2efabe4f9b6392bf72697104b78c9af671f0baea59b56"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1850-stonewhisper-exact-actual-77651-front-geometry-camera-actual.json",
+      "sha256": "942aeca75ef02fff776d23713fa5d72cec12fea8b8c9eb46a7f7e971a8954181"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1850-stonewhisper-exact-actual-77651-exact-native-bank.json",
+      "sha256": "d557ce80729f3508e65905dc132980bab4d46aa3d0deb9dd50425c026be252ff"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1850-stonewhisper-exact-actual-77651-exact-role.json",
+      "sha256": "06c56f816be906be59a2fed6a039ebb4ef92423b4818f355fc5fd063307957b6"
+    },
+    {
+      "path": "D:\\MW-CIV-Stonewhisper-Pixel-Private-q1849/site-77651-q1850/pair.json",
+      "sha256": "a675c4f5070893edd1bde178469ba2df15887f4ba5be6fe4c61d8949f18f1429"
+    },
+    {
+      "path": "D:\\MW-CIV-Stonewhisper-Pixel-Private-q1849/site-77651-q1850/native-stock-state.json",
+      "sha256": "55900101e6841a45be24253aab2efb47dd7fbc7e91ec7ac719afa3d50fbb7eb4"
+    },
+    {
+      "path": "D:\\MW-CIV-Stonewhisper-Pixel-Private-q1849/site-77651-q1850/whole-camera-stock-state.json",
+      "sha256": "5a9bf30e54d3b24a87ebe1e0267e4f6f4d7ed3bfe488d4a387c862aed525d2d1"
+    },
+    {
+      "path": "D:\\MW-CIV-Stonewhisper-Pixel-Private-q1849/site-77651-q1850/health-stock-state.json",
+      "sha256": "53ce1fb49925d7618d2deb8b3846359cd3f98837813e6c572932643ffbd2fd31"
+    },
+    {
+      "path": "D:\\MW-CIV-Stonewhisper-Pixel-Private-q1849/site-77651-q1850/actual-stock-receiver-stock-state.json",
+      "sha256": "ee0ce7e9273bed6c88d1d46ab6a1869cf7528dd051777f9ce6b7c74acf6c9c62"
+    },
+    {
+      "path": "D:/MW-CIV-Stonewhisper-Pixel-Private-q1849/site-77651-q1850/health-preflight.json",
+      "sha256": "bcfb48d1e5c469c6c69233857767835570fb70d0631bdbccbc0f05105a2264aa"
+    },
+    {
+      "path": "D:\\MW-CIV-Stonewhisper-Pixel-Private-q1849/stonewhisper-seed-plan-q1851.json",
+      "sha256": "2ca69675ef5d2dc49893a36f367ba02d988bf0751685c1277bfbd77263d75658"
+    },
+    {
+      "path": "D:/MW-CIV-Stonewhisper-Pixel-Private-q1849/site-841327-q1850/config-q1851.json",
+      "sha256": "771b5e753afe886c850670b7cc73613d75681beeb8e03da9a0a899b4b17cd306"
+    },
+    {
+      "path": "D:/MW-CIV-Stonewhisper-Pixel-Private-q1849/site-841327-q1850/exact-identity.json",
+      "sha256": "4cec1d8fe091d33d5d20b66db4e6a48c004826e50d196e26a2ed732eda6c0ce1"
+    },
+    {
+      "path": "D:/MW-CIV-Stonewhisper-Pixel-Private-q1849/site-841327-q1850/installed-preflight-q1851.json",
+      "sha256": "2fdc5d99a796ea9a4f32358d1b47929b7501450a3b99a15e0d3266c6fd6915b3"
+    },
+    {
+      "path": "D:/MW-CIV-Stonewhisper-Pixel-Private-q1849/site-841327-q1850/entry-preflight-q1851.json",
+      "sha256": "dc0bf23fec3a5dd68f5144077eb5b4615d2b8c44da804dcd1a840f54db7ba28c"
+    },
+    {
+      "path": "D:\\MW-CIV-Stonewhisper-Pixel-Private-q1849\\root-dispatch-stonewhisper-A-q1851.mjs",
+      "sha256": "f368193a360219723723c088a2c31678767bb1a50a7f96bde6d96db423e93fb0"
+    }
+  ],
+  "expiresUtc": "2026-12-31T17:01:51.6938236Z"
+}

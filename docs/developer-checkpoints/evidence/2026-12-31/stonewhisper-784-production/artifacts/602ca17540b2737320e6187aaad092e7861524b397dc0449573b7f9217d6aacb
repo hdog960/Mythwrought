@@ -1,0 +1,60 @@
+{
+  "authority": false,
+  "visualOnly": true,
+  "originalReportSha256": "d58233d256d77e7299cae0c78436d685bb3201948bd0bf6ba66e1460eef51824",
+  "originalBlockedFrontSha256": "b1232f7ce7438054e63a8acd9b5239927c9059b38ca5155f8f2aa624b652dccf",
+  "originalProfile": "D:\\MW-CIV-Stonewhisper-Pixel-Private-q1849/B-installed-q1852/profile",
+  "originalProfileFilePins": {
+    "000005.ldb": "6c5950ea1aca467681376b2f0f3946cb1747241f22ed3034265f84bd4e78f52b",
+    "000007.ldb": "3a41b53f508d193d728f8daf1d4515c1df2b6bd0e410cb417cc2fcedb5983d2b",
+    "000008.log": "106df6203d12c6ab07267ccf0e77c668298b2aae9c8bda1ab91e29c74b89db18"
+  },
+  "originalHistorySha256": "6596143cf2297fe4bd9ddf44ef31acf717fe0b73d604093f224c604bf64a0da3",
+  "clone": "D:\\MW-CIV-Stonewhisper-Pixel-Private-q1849/B-front-cold-clone-settled-q1852",
+  "seed": 77651,
+  "site": "civ:surface-v1:77651:-24:50",
+  "origin": "http://127.0.0.1:54765",
+  "originClosed": "ECONNREFUSED",
+  "noNativePaidSaveReplay": true,
+  "noSyntheticCamera": true,
+  "exactSixPins": [
+    "4aa6bf0b453b56c9d4cbc663ae77313369fe0df27ed5c946c00ff2e809d15164",
+    "8c167d300ee231a61b7b93d806d1fa92a6e0894e58c43af99a0a55106ec6a7dd",
+    "12ee3896217ce5a792d331de7f8c0685831a10f6ce7672be4a4738de5740da04",
+    "1c9df118310a8be0a7c0bcb80b228ced207093d3268e80f908fd7427467d43a2",
+    "42213e160579309e651b694b571afbcba226424a46d0f6848f908144d0f800b8",
+    "13244fe80970c32643a613c8d9d42f5ad206d21ca9d48550a2872746b2f79fd1"
+  ],
+  "captures": [],
+  "errors": [],
+  "initialHealth": {
+    "measured": true,
+    "health": 100,
+    "elapsed": 0.016599999999999455,
+    "authority": "canonical",
+    "reads": 13,
+    "ms": 1235
+  },
+  "settleObservations": [
+    {
+      "seat": [
+        -18073,
+        9,
+        38617
+      ],
+      "pose": {
+        "x": -18072.5,
+        "z": 38617.5,
+        "feet": 9.01,
+        "yaw": 0.4636476090008061,
+        "seed": 77651,
+        "creative": false,
+        "onGround": true
+      },
+      "faults": []
+    }
+  ],
+  "error": "TypeError: Cannot read properties of null (reading 'frame')",
+  "stack": "TypeError: Cannot read properties of null (reading 'frame')\n    at file:///D:/MW-CIV-Stonewhisper-Pixel-Private-q1849/stonewhisper-B-front-cold-supplement-settled-q1852.mjs:3:3670",
+  "actualPass": false
+}
