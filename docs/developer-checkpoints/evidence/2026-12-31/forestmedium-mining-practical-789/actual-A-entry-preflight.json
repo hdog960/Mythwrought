@@ -1,0 +1,306 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:41928:-263:-71",
+    "seed": 41928,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:mining-workshop:enchanted-forest:medium:1",
+    "sourceVersion": "3641b14c4b889991727d728ef623f46c1362561c4ebb686d4daf8127a96da3d4",
+    "origin": [
+      -201632,
+      8,
+      -54042
+    ],
+    "turns": 0
+  },
+  "name": "Eldergrove",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:41928:-263:-71:r3a-mining-workshop-enchanted-forest-medium-1:mining-workshop",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        5
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        -201626,
+        10,
+        -54037
+      ]
+    },
+    {
+      "at": [
+        23,
+        2,
+        23
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        -201609,
+        10,
+        -54019
+      ]
+    }
+  ],
+  "route": {
+    "route": [
+      [
+        -201624.5,
+        9.5,
+        -54036.5
+      ],
+      [
+        -201623.5,
+        9.5,
+        -54036.5
+      ],
+      [
+        -201622.5,
+        9.5,
+        -54036.5
+      ],
+      [
+        -201621.5,
+        9.5,
+        -54036.5
+      ],
+      [
+        -201620.5,
+        9.5,
+        -54036.5
+      ],
+      [
+        -201619.5,
+        9.5,
+        -54036.5
+      ],
+      [
+        -201618.5,
+        9.5,
+        -54036.5
+      ],
+      [
+        -201617.5,
+        9.5,
+        -54036.5
+      ],
+      [
+        -201616.5,
+        9.5,
+        -54036.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54036.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54035.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54034.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54033.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54032.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54031.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54030.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54029.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54028.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54027.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54026.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54025.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54024.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54023.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54022.5
+      ],
+      [
+        -201615.5,
+        9.5,
+        -54021.5
+      ],
+      [
+        -201614.5,
+        9.5,
+        -54021.5
+      ],
+      [
+        -201613.5,
+        9.5,
+        -54021.5
+      ],
+      [
+        -201612.5,
+        9.5,
+        -54021.5
+      ],
+      [
+        -201611.5,
+        9.5,
+        -54021.5
+      ],
+      [
+        -201610.5,
+        9.5,
+        -54021.5
+      ],
+      [
+        -201609.5,
+        9.5,
+        -54021.5
+      ],
+      [
+        -201609.5,
+        9.5,
+        -54020.5
+      ],
+      [
+        -201609.5,
+        9.5,
+        -54019.5
+      ],
+      [
+        -201609.5,
+        9.5,
+        -54018.5
+      ]
+    ],
+    "publicCell": [
+      -201610,
+      9.5,
+      -54018
+    ]
+  },
+  "customerWalk": [
+    [
+      -201609.5,
+      9.5,
+      -54015.5
+    ],
+    [
+      -201609.5,
+      9.5,
+      -54016.5
+    ],
+    [
+      -201609.5,
+      9.5,
+      -54017.5
+    ]
+  ],
+  "placementContractSha256": "b7a8e77af1468b16b806891d4d601ee25fd8a59fadfd05501e798f73d5c48825",
+  "supply": {
+    "canonicalId": "r3a:mining-workshop:enchanted-forest:medium:1",
+    "itemId": "artifice:material:flint-flake",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:flint-flake",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:flint-flake",
+          "quantity": 2
+        }
+      ],
+      "durationTicks": 8,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "capacity": 8,
+    "foundingLots": 4
+  },
+  "browserDependencies": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "qualificationRequired": true,
+  "exterior": {
+    "owners": 8,
+    "views": 2,
+    "canvas": {
+      "width": 1252,
+      "height": 595,
+      "aspect": 2.104201680672269
+    },
+    "aspect": 2.104201680672269
+  },
+  "installed": false,
+  "actualEntryPreflight": true,
+  "authority": false,
+  "actualInstalled": false,
+  "proposalSchema": "mythwrought.material-installed-render-practical-private.v1",
+  "strictDenseCertified": false,
+  "ownerReceiptSha256": "3f1d62026fb1e76d411be7e40a190b5593714ab720a821d98a9dc4e79395bb97",
+  "configSha256": "2bca2e81d4a1c402f869ea9bac21c66262487e3d0f94160c02c1ebcce49431e0"
+}

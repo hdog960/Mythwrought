@@ -1,0 +1,76 @@
+{
+  "authority": false,
+  "actualHealthNotRun": true,
+  "results": [
+    {
+      "side": "A",
+      "rawOpticsSha256": "9f902a0d80e401e7db74becfa806a8ba8a766fa189afce3d48b11929febf457e",
+      "stockReceiverProof": "9b062f70ae102c06f7436f0955d761fe199ac984657c6f30ab2074cb2e13cb32",
+      "strictStatus": "prior-native-strict-passed-preserved",
+      "tests": [
+        "wrong source",
+        "changed raw bytes",
+        "missing owner",
+        "wrong role pin",
+        "false prior strict status",
+        "wrong view",
+        "missing",
+        "duplicate",
+        "wrong label",
+        "health99",
+        "noncanonical",
+        "not-ready",
+        "not-observed"
+      ],
+      "namedExpectedHealth": [
+        "warm-union-complementary@-201635,9,-54010-before",
+        "warm-union-complementary@-201635,9,-54010-after",
+        "warm-union-complementary@-201588,8,-54020-before",
+        "warm-union-complementary@-201588,8,-54020-after",
+        "signed-street-front",
+        "warm-counter-before-service",
+        "warm-after-trade",
+        "cold-counter-restored",
+        "cold-union-complementary@-201635,9,-54010-before",
+        "cold-union-complementary@-201635,9,-54010-after",
+        "cold-union-complementary@-201588,8,-54020-before",
+        "cold-union-complementary@-201588,8,-54020-after"
+      ]
+    },
+    {
+      "side": "B",
+      "rawOpticsSha256": "ad6a8c45ef2a3efb13b8fd96fec742056cee196c3c32ad4e7528513393c754ab",
+      "stockReceiverProof": "cd3c1e78445d5b3f00fad8773c58637c0c152f5a4dcf956cb73c8047b0d1241f",
+      "strictStatus": "refused-retained-not-relabelled",
+      "tests": [
+        "wrong source",
+        "changed raw bytes",
+        "missing owner",
+        "wrong role pin",
+        "false prior strict status",
+        "wrong view",
+        "missing",
+        "duplicate",
+        "wrong label",
+        "health99",
+        "noncanonical",
+        "not-ready",
+        "not-observed"
+      ],
+      "namedExpectedHealth": [
+        "warm-union-complementary@-21190,9,31998-before",
+        "warm-union-complementary@-21190,9,31998-after",
+        "warm-union-complementary@-21149,8,31974-before",
+        "warm-union-complementary@-21149,8,31974-after",
+        "signed-street-front",
+        "warm-counter-before-service",
+        "warm-after-trade",
+        "cold-counter-restored",
+        "cold-union-complementary@-21190,9,31998-before",
+        "cold-union-complementary@-21190,9,31998-after",
+        "cold-union-complementary@-21149,8,31974-before",
+        "cold-union-complementary@-21149,8,31974-after"
+      ]
+    }
+  ]
+}

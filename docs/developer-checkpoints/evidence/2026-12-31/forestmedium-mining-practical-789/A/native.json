@@ -1,0 +1,231 @@
+{
+  "authority": false,
+  "candidateOnly": true,
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "productionQualified": false,
+  "actualInstalled": false,
+  "admitted": false,
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 41928,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:41928:-263:-71",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      -201663,
+      9,
+      -54050
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 22,
+    "surfaceMaterials": [
+      1,
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "villageModuleProbe": true,
+  "requestedTurn": 0,
+  "results": [
+    {
+      "canonicalId": "r3a:mining-workshop:enchanted-forest:medium:1",
+      "sourceVersion": "3641b14c4b889991727d728ef623f46c1362561c4ebb686d4daf8127a96da3d4",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          -201632,
+          8,
+          -54042
+        ],
+        "turns": 0,
+        "stageSha256": "2bf1f6c2da88de47e54d73781fe0544405088a8a816e1de4fb7ec552c5b788c7",
+        "pavedStageSha256": "7c631237a54e2e6d9c811ce1b64ff0744e0f848cd75e1100208558dfeb8665d2",
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "seed": 41928,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:41928:-263:-71"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r3a:mining-workshop:enchanted-forest:medium:1",
+            "sourceVersion": "3641b14c4b889991727d728ef623f46c1362561c4ebb686d4daf8127a96da3d4",
+            "origin": [
+              -201632,
+              8,
+              -54042
+            ],
+            "turns": 0
+          },
+          "contractSha256": "b7a8e77af1468b16b806891d4d601ee25fd8a59fadfd05501e798f73d5c48825",
+          "placementSha256": "2bf1f6c2da88de47e54d73781fe0544405088a8a816e1de4fb7ec552c5b788c7",
+          "mountedImageSha256": "aa17a0d4ba81f8def43425a26f0f0662b134c1c6a78f94655cb43363487d3785",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -201617,
+                10,
+                -54014
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -201617,
+              "feet": 6,
+              "z": -54009
+            },
+            "approachRoadEnd": {
+              "x": -201617,
+              "feet": 6,
+              "z": -54009
+            },
+            "course": [
+              {
+                "x": -201617,
+                "feet": 6,
+                "z": -54009
+              },
+              {
+                "x": -201616.9,
+                "feet": 6,
+                "z": -54009
+              },
+              {
+                "x": -201616.9,
+                "feet": 6,
+                "z": -54010
+              },
+              {
+                "x": -201616.9,
+                "feet": 7,
+                "z": -54011
+              },
+              {
+                "x": -201616.9,
+                "feet": 8,
+                "z": -54012
+              },
+              {
+                "x": -201616.9,
+                "feet": 9,
+                "z": -54013
+              },
+              {
+                "x": -201616.9,
+                "feet": 9.5,
+                "z": -54014
+              },
+              {
+                "x": -201617,
+                "feet": 9.5,
+                "z": -54015
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 158,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "7c631237a54e2e6d9c811ce1b64ff0744e0f848cd75e1100208558dfeb8665d2"
+        },
+        "mountedEntrances": [
+          {
+            "at": [
+              -201617,
+              10,
+              -54014
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "workzone-0",
+              "accessNode": "zone-0"
+            },
+            {
+              "id": "workzone-1",
+              "accessNode": "zone-1"
+            },
+            {
+              "id": "workzone-2",
+              "accessNode": "zone-2"
+            },
+            {
+              "id": "workzone-3",
+              "accessNode": "zone-3"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "zone-0",
+              "positions": 24,
+              "movementTicks": [
+                327,
+                327
+              ]
+            },
+            {
+              "from": "zone-0",
+              "to": "zone-1",
+              "positions": 7,
+              "movementTicks": [
+                87,
+                87
+              ]
+            },
+            {
+              "from": "zone-1",
+              "to": "zone-2",
+              "positions": 7,
+              "movementTicks": [
+                87,
+                87
+              ]
+            },
+            {
+              "from": "zone-2",
+              "to": "zone-3",
+              "positions": 7,
+              "movementTicks": [
+                87,
+                87
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "underlyingActualReport": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/q1870-forestmedium-mining-exact-actual-41928-front-geometry-camera-actual.json",
+  "underlyingActualSha256": "9f902a0d80e401e7db74becfa806a8ba8a766fa189afce3d48b11929febf457e",
+  "actualRoleReceipt": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/q1870-forestmedium-mining-exact-actual-41928-exact-role.json",
+  "actualRoleReceiptSha256": "5bfa5ccf6c169dc33ee85f79aab0cf6140e929405d194995619dc789a3c5d49f",
+  "typedAdapterOnly": true,
+  "visualLane": "installed-render-complete-union-practical",
+  "strictDenseCertified": false,
+  "priorNativeStrictPassed": true
+}

@@ -1,0 +1,40 @@
+{
+  "authority": false,
+  "source": "3641b14c4b889991727d728ef623f46c1362561c4ebb686d4daf8127a96da3d4",
+  "site": "civ:surface-v1:41928:-263:-71",
+  "reportSha256": "ed4658c30ac449d1927b6583723e0a0c1b58d64f071166fca3096037bd6ab7bf",
+  "allExactShellCells": 1834,
+  "exactRoofCells": 801,
+  "warmBeforeAfterColdBeforeAfterEqual": true,
+  "actualCompletePhysicalReadback": true,
+  "phases": [
+    {
+      "name": "worker",
+      "actualWitnessSha256": "562e439dfb71a7429098b5c683ac9b8b52039cf2f0b30f3c974a28ca9ba0ad52",
+      "physicalSha256": "baba7b30aa3a3ca4a67715df46e79b27f1ee7dce173970271d280186742bf4fb",
+      "counts": {
+        "wall/pack1:002/10": 909,
+        "wall/pack2:013/59": 62,
+        "wall/pack1:007/15": 2,
+        "entry-frame/pack1:010/18": 12,
+        "roof/pack3:023/109": 801,
+        "support-pier/pack1:010/18": 48
+      },
+      "all1834Exact": true
+    },
+    {
+      "name": "cold-worker",
+      "actualWitnessSha256": "020f87ed4d8b4f5160a33b4aebbe84c21be054cf66a36f88d5fc8b3d7ad7c5da",
+      "physicalSha256": "baba7b30aa3a3ca4a67715df46e79b27f1ee7dce173970271d280186742bf4fb",
+      "counts": {
+        "wall/pack1:002/10": 909,
+        "wall/pack2:013/59": 62,
+        "wall/pack1:007/15": 2,
+        "entry-frame/pack1:010/18": 12,
+        "roof/pack3:023/109": 801,
+        "support-pier/pack1:010/18": 48
+      },
+      "all1834Exact": true
+    }
+  ]
+}
