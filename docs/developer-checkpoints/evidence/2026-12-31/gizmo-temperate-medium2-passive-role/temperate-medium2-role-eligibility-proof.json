@@ -1,0 +1,881 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "8dcf96275906a6dbf1cbeb98c8564dbd17fb9a01",
+  "revision": 1809,
+  "id": "r4:magical-research-institute:temperate:medium:02",
+  "version": "262f28080546cae9716f60827514df803a1e2a43e1713d1b5451224121880a89",
+  "contract": "41a60f7917ff7ec42c6d7d79850fbea924b7ea369a0749e7c21e783664124f4c",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "498897046de7a3f3e9dd0b5c90943871bf593b5ff9768bb65cf861900a73f63f",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:temperate:medium:02",
+    "sourceVersion": "262f28080546cae9716f60827514df803a1e2a43e1713d1b5451224121880a89",
+    "contract": "41a60f7917ff7ec42c6d7d79850fbea924b7ea369a0749e7c21e783664124f4c",
+    "classification": "village",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "1a0f1856ac71dfac000bae7ba956b72065be057024342c7309b067b5012850ca"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          61,
+          2,
+          34
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          71,
+          2,
+          57
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          61,
+          2,
+          34
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          71,
+          2,
+          57
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          61,
+          22,
+          34
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            61,
+            21,
+            34
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          71,
+          22,
+          57
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            71,
+            21,
+            57
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          19,
+          2,
+          20
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          70,
+          2,
+          28
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 761,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 769,
+          "reached": 54,
+          "reason": null
+        }
+      },
+      {
+        "id": "riverflow-clock-analysis-2",
+        "t": [
+          17,
+          2,
+          70
+        ],
+        "points": 97,
+        "fw": {
+          "ok": true,
+          "frames": 1378,
+          "reached": 97,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1378,
+          "reached": 97,
+          "reason": null
+        }
+      },
+      {
+        "id": "hydro-crystal-refraction-3",
+        "t": [
+          69,
+          2,
+          67
+        ],
+        "points": 92,
+        "fw": {
+          "ok": true,
+          "frames": 1306,
+          "reached": 92,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1313,
+          "reached": 92,
+          "reason": null
+        }
+      },
+      {
+        "id": "temporal-castings-4",
+        "t": [
+          44,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "waterwheel-impulse-lab-5",
+        "t": [
+          42,
+          2,
+          48
+        ],
+        "points": 50,
+        "fw": {
+          "ok": true,
+          "frames": 699,
+          "reached": 50,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 699,
+          "reached": 50,
+          "reason": null
+        }
+      },
+      {
+        "id": "estuary-basin-observatory-6",
+        "t": [
+          82,
+          2,
+          48
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1212,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1221,
+          "reached": 86,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:44,2,1",
+        "t": [
+          44,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:38,2,22",
+        "t": [
+          38,
+          2,
+          22
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          62,
+          2,
+          34
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 733,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 742,
+          "reached": 52,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          72,
+          2,
+          57
+        ],
+        "points": 85,
+        "fw": {
+          "ok": true,
+          "frames": 1206,
+          "reached": 85,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1215,
+          "reached": 85,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "15029bce5aad708147f6250ec81136e6242b93234ebe90e9934faa9c1d6352ca",
+      "cold": "5652442d70b3e44daaa5933b6b57d78c4ddadc48afddc6a7a871f134f76ef4a7",
+      "graph": "422820e191d915270eed7a53ef0a3efab73f16c166b2ef26b08fd98c3c869985",
+      "route": "142354f6341cd73aa6cc0601d25a0c589066f9e197cb2c019455665bad132f60"
+    },
+    "sourceBankSha256": "4108fb0318ab8496a84fbd143236890fd96257d9b4e395549c695d30e48ef55a",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "34614597bb3934bac61e918492d9fb0920a446717e66f0ed04dd3116a670ff9c",
+    "newColdSha256": "a67b56eb68e9298470cf7a7b329d6a443463b6c07341d049671fb349a6b2b3df",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          19,
+          2,
+          20
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          70,
+          2,
+          28
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 761,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 769,
+          "reached": 54,
+          "reason": null
+        }
+      },
+      {
+        "id": "riverflow-clock-analysis-2",
+        "t": [
+          17,
+          2,
+          70
+        ],
+        "points": 97,
+        "fw": {
+          "ok": true,
+          "frames": 1378,
+          "reached": 97,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1378,
+          "reached": 97,
+          "reason": null
+        }
+      },
+      {
+        "id": "hydro-crystal-refraction-3",
+        "t": [
+          69,
+          2,
+          67
+        ],
+        "points": 92,
+        "fw": {
+          "ok": true,
+          "frames": 1306,
+          "reached": 92,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1313,
+          "reached": 92,
+          "reason": null
+        }
+      },
+      {
+        "id": "temporal-castings-4",
+        "t": [
+          44,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "waterwheel-impulse-lab-5",
+        "t": [
+          42,
+          2,
+          48
+        ],
+        "points": 50,
+        "fw": {
+          "ok": true,
+          "frames": 699,
+          "reached": 50,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 699,
+          "reached": 50,
+          "reason": null
+        }
+      },
+      {
+        "id": "estuary-basin-observatory-6",
+        "t": [
+          82,
+          2,
+          48
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1212,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1221,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:44,2,1",
+        "t": [
+          44,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:38,2,22",
+        "t": [
+          38,
+          2,
+          22
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          62,
+          2,
+          34
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 733,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 742,
+          "reached": 52,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          72,
+          2,
+          57
+        ],
+        "points": 85,
+        "fw": {
+          "ok": true,
+          "frames": 1206,
+          "reached": 85,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1215,
+          "reached": 85,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          19,
+          2,
+          20
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          70,
+          2,
+          28
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 761,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 769,
+          "reached": 54,
+          "reason": null
+        }
+      },
+      {
+        "id": "riverflow-clock-analysis-2",
+        "t": [
+          17,
+          2,
+          70
+        ],
+        "points": 97,
+        "fw": {
+          "ok": true,
+          "frames": 1378,
+          "reached": 97,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1378,
+          "reached": 97,
+          "reason": null
+        }
+      },
+      {
+        "id": "hydro-crystal-refraction-3",
+        "t": [
+          69,
+          2,
+          67
+        ],
+        "points": 92,
+        "fw": {
+          "ok": true,
+          "frames": 1306,
+          "reached": 92,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1313,
+          "reached": 92,
+          "reason": null
+        }
+      },
+      {
+        "id": "temporal-castings-4",
+        "t": [
+          44,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "waterwheel-impulse-lab-5",
+        "t": [
+          42,
+          2,
+          48
+        ],
+        "points": 50,
+        "fw": {
+          "ok": true,
+          "frames": 699,
+          "reached": 50,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 699,
+          "reached": 50,
+          "reason": null
+        }
+      },
+      {
+        "id": "estuary-basin-observatory-6",
+        "t": [
+          82,
+          2,
+          48
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1212,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1221,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:44,2,1",
+        "t": [
+          44,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:38,2,22",
+        "t": [
+          38,
+          2,
+          22
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          62,
+          2,
+          34
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 733,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 742,
+          "reached": 52,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          72,
+          2,
+          57
+        ],
+        "points": 85,
+        "fw": {
+          "ok": true,
+          "frames": 1206,
+          "reached": 85,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1215,
+          "reached": 85,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 18816,
+    "actualSeconds": {
+      "warm": 3.5220874,
+      "cold": 3.6057907,
+      "total": 7.1278781
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}

@@ -1,0 +1,944 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "8dcf96275906a6dbf1cbeb98c8564dbd17fb9a01",
+  "revision": 1809,
+  "id": "r4:magical-research-institute:mountain:medium:01",
+  "version": "f1a665ad638cd436f430cdb1f2826750a74825748ce75a087a550f5593c62091",
+  "contract": "2f37654a677d5aba663a606a3ae8a7dafee92da517b419f7927cb36604c0589e",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "fb195bbaf56ae178e99b115e80926caaabe7666d15537ba2a4465b7b0147c1a2",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:mountain:medium:01",
+    "sourceVersion": "f1a665ad638cd436f430cdb1f2826750a74825748ce75a087a550f5593c62091",
+    "contract": "2f37654a677d5aba663a606a3ae8a7dafee92da517b419f7927cb36604c0589e",
+    "classification": "village",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "1a0f1856ac71dfac000bae7ba956b72065be057024342c7309b067b5012850ca"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          72,
+          2,
+          33
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          56,
+          2,
+          52
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          72,
+          2,
+          33
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          56,
+          2,
+          52
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          72,
+          22,
+          33
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            72,
+            21,
+            33
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          56,
+          22,
+          52
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            56,
+            21,
+            52
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          18,
+          2,
+          19
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          61,
+          2,
+          24
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 648,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 658,
+          "reached": 46,
+          "reason": null
+        }
+      },
+      {
+        "id": "ore-frequency-analysis-2",
+        "t": [
+          17,
+          2,
+          60
+        ],
+        "points": 82,
+        "fw": {
+          "ok": true,
+          "frames": 1164,
+          "reached": 82,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1164,
+          "reached": 82,
+          "reason": null
+        }
+      },
+      {
+        "id": "rock-spell-study-3",
+        "t": [
+          63,
+          2,
+          60
+        ],
+        "points": 84,
+        "fw": {
+          "ok": true,
+          "frames": 1184,
+          "reached": 84,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1194,
+          "reached": 84,
+          "reason": null
+        }
+      },
+      {
+        "id": "field-log-archive-4",
+        "t": [
+          39,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "seismic-chord-chamber-5",
+        "t": [
+          40,
+          2,
+          41
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 584,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 594,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "cliff-harmonic-examination-6",
+        "t": [
+          39,
+          2,
+          67
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 934,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 934,
+          "reached": 67,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:39,2,1",
+        "t": [
+          39,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:35,2,18",
+        "t": [
+          35,
+          2,
+          18
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:45,2,56",
+        "t": [
+          45,
+          2,
+          56
+        ],
+        "points": 62,
+        "fw": {
+          "ok": true,
+          "frames": 869,
+          "reached": 62,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 879,
+          "reached": 62,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          71,
+          2,
+          33
+        ],
+        "points": 65,
+        "fw": {
+          "ok": true,
+          "frames": 916,
+          "reached": 65,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 926,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          57,
+          2,
+          52
+        ],
+        "points": 70,
+        "fw": {
+          "ok": true,
+          "frames": 990,
+          "reached": 70,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1001,
+          "reached": 70,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "db63f06b8d8f0203e5e8cdcec3506fdd1504a3a1772e92a056526af60e1845dc",
+      "cold": "20c090109a600044da5938edf35ac12665db955eaffac38af0e21a6153c34232",
+      "graph": "07570cb34e13d3bf70a506f881b7ecf51cfbdb7eb8d782140d2eadff02aa83ec",
+      "route": "e7683485d46f14fce0a4bcc83a90f092c347e2dcba25da32e8fb8cdf37c39da8"
+    },
+    "sourceBankSha256": "97c2ae449095aa2879d663819ee4870efd7bfb3fe4c2dbf41b60fd3d8e2ad7e9",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "6a7408fd8a029926ca190996d52bcdd676d9bad6da5a579596b0d7832b6ee259",
+    "newColdSha256": "3352094f9b669f6f1462caac86eec45f45f913e291560e5d6c770ae0fb9fa470",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          18,
+          2,
+          19
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          61,
+          2,
+          24
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 648,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 658,
+          "reached": 46,
+          "reason": null
+        }
+      },
+      {
+        "id": "ore-frequency-analysis-2",
+        "t": [
+          17,
+          2,
+          60
+        ],
+        "points": 82,
+        "fw": {
+          "ok": true,
+          "frames": 1164,
+          "reached": 82,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1164,
+          "reached": 82,
+          "reason": null
+        }
+      },
+      {
+        "id": "rock-spell-study-3",
+        "t": [
+          63,
+          2,
+          60
+        ],
+        "points": 84,
+        "fw": {
+          "ok": true,
+          "frames": 1184,
+          "reached": 84,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1194,
+          "reached": 84,
+          "reason": null
+        }
+      },
+      {
+        "id": "field-log-archive-4",
+        "t": [
+          39,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "seismic-chord-chamber-5",
+        "t": [
+          40,
+          2,
+          41
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 584,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 594,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "cliff-harmonic-examination-6",
+        "t": [
+          39,
+          2,
+          67
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 934,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 934,
+          "reached": 67,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:39,2,1",
+        "t": [
+          39,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:35,2,18",
+        "t": [
+          35,
+          2,
+          18
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:45,2,56",
+        "t": [
+          45,
+          2,
+          56
+        ],
+        "points": 62,
+        "fw": {
+          "ok": true,
+          "frames": 869,
+          "reached": 62,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 879,
+          "reached": 62,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          71,
+          2,
+          33
+        ],
+        "points": 65,
+        "fw": {
+          "ok": true,
+          "frames": 916,
+          "reached": 65,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 926,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          57,
+          2,
+          52
+        ],
+        "points": 70,
+        "fw": {
+          "ok": true,
+          "frames": 990,
+          "reached": 70,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1001,
+          "reached": 70,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          18,
+          2,
+          19
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          61,
+          2,
+          24
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 648,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 658,
+          "reached": 46,
+          "reason": null
+        }
+      },
+      {
+        "id": "ore-frequency-analysis-2",
+        "t": [
+          17,
+          2,
+          60
+        ],
+        "points": 82,
+        "fw": {
+          "ok": true,
+          "frames": 1164,
+          "reached": 82,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1164,
+          "reached": 82,
+          "reason": null
+        }
+      },
+      {
+        "id": "rock-spell-study-3",
+        "t": [
+          63,
+          2,
+          60
+        ],
+        "points": 84,
+        "fw": {
+          "ok": true,
+          "frames": 1184,
+          "reached": 84,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1194,
+          "reached": 84,
+          "reason": null
+        }
+      },
+      {
+        "id": "field-log-archive-4",
+        "t": [
+          39,
+          2,
+          9
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 115,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "seismic-chord-chamber-5",
+        "t": [
+          40,
+          2,
+          41
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 584,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 594,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "cliff-harmonic-examination-6",
+        "t": [
+          39,
+          2,
+          67
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 934,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 934,
+          "reached": 67,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:39,2,1",
+        "t": [
+          39,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:35,2,18",
+        "t": [
+          35,
+          2,
+          18
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:45,2,56",
+        "t": [
+          45,
+          2,
+          56
+        ],
+        "points": 62,
+        "fw": {
+          "ok": true,
+          "frames": 869,
+          "reached": 62,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 879,
+          "reached": 62,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          71,
+          2,
+          33
+        ],
+        "points": 65,
+        "fw": {
+          "ok": true,
+          "frames": 916,
+          "reached": 65,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 926,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          57,
+          2,
+          52
+        ],
+        "points": 70,
+        "fw": {
+          "ok": true,
+          "frames": 990,
+          "reached": 70,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1001,
+          "reached": 70,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 18496,
+    "actualSeconds": {
+      "warm": 3.784933,
+      "cold": 3.3781522,
+      "total": 7.1630852
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
