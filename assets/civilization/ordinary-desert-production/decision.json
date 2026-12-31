@@ -2,32 +2,41 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 780,
+  "priorProductionVersions": 781,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r4:magical-research-institute:enchanted-forest:medium:01",
-      "sourceVersion": "5669d5159c925e13433d5c365b89d876b46a0f8d1a6f2a00340d83c37537ed0c",
+      "canonicalId": "r3a:mining-workshop:desert:small:1",
+      "sourceVersion": "e0ef3944ef758edc6f42253cdfffab1c17bb873fcc14cb9a3ddb5e3e7f4504e8",
       "source": {
-        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout3-phase2-window-only-source-only/r4_magical-research-institute_enchanted-forest_medium_01/successor-source.json",
-        "blob": "5643b06c280d9cf21ad6c4dd83ae156c3f0401c4"
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-three-mining-wind-source-only/324/successor-source.json",
+        "blob": "f7fcb8fbf0181b25f262831d84137645a021a945"
       },
-      "role": "passive-public-access",
+      "role": "mining-workshop",
       "classes": [
         "village"
       ],
       "turns": 0,
-      "biome": "enchanted-forest",
-      "prefabDependenciesSha256": "79ec9fc909e0b3ff3e8e49df313cb6d58767d0666a5ac71160653d1d85428640",
-      "placementContractSha256": "5aa003a596d88009e66c6ec37400cde05320fd5e78fc2c39ab3e1a4b70905f2b",
-      "native": "sha256:79ec9fc909e0b3ff3e8e49df313cb6d58767d0666a5ac71160653d1d85428640#r4:magical-research-institute:enchanted-forest:medium:01",
-      "originalVisual": "sha256:79ec9fc909e0b3ff3e8e49df313cb6d58767d0666a5ac71160653d1d85428640#r4:magical-research-institute:enchanted-forest:medium:01",
-      "functional": "sha256:6c4f808b4032636663dce33e9cb9c46aec98489f708c9909612719daf61bd286#r4:magical-research-institute:enchanted-forest:medium:01",
-      "placementReceipt": "sha256:2a145cb25314e47af68d10539d1df0d5ce8672c348c239dbb7b4992ea2f4520f#r4:magical-research-institute:enchanted-forest:medium:01",
-      "prefabQualificationReceiptSha256": "78082baf9e1afacea1190aa4e6666e737328b7c71b198058d831e3873ad5aa55",
+      "biome": "desert",
+      "prefabDependenciesSha256": "ba11776941fe3016bdef676f38d2c671fce7f16091b157a3035bf7af6e46a92e",
+      "placementContractSha256": "c5a63f87a6c2cef5799fa1a34beff28adf0a8e80b0de894b3f2cd26bbcab708f",
+      "native": "sha256:ba11776941fe3016bdef676f38d2c671fce7f16091b157a3035bf7af6e46a92e#r3a:mining-workshop:desert:small:1",
+      "originalVisual": "sha256:ba11776941fe3016bdef676f38d2c671fce7f16091b157a3035bf7af6e46a92e#r3a:mining-workshop:desert:small:1",
+      "functional": "sha256:ff5eb0f324abceb36d3d988d2b55d65218bcf42b68f318650560cf557b1d60da#r3a:mining-workshop:desert:small:1",
+      "placementReceipt": "sha256:8e3a821b2a636d22bd6b489cf594f847acff2d816b4b7be1f2b1e705173de274#r3a:mining-workshop:desert:small:1",
+      "prefabQualificationReceiptSha256": "f6182d0f20d84cc1d048a11e5ad14592bdf4a218b1de3995fb44caa815bb54c2",
       "siteQualificationReceiptsSha256": [
-        "2a145cb25314e47af68d10539d1df0d5ce8672c348c239dbb7b4992ea2f4520f",
-        "8df7dcf9fe679cc27551016d63277552b9cc5d2e0674beb1680ed0eccf9e430e"
+        "8e3a821b2a636d22bd6b489cf594f847acff2d816b4b7be1f2b1e705173de274",
+        "9ca8dec2839e2497fc72d1bbc775c90269ffe0ac635f2b0421ee088814f0baad"
+      ],
+      "staffedJobEvidenceSha256": [
+        "ff5eb0f324abceb36d3d988d2b55d65218bcf42b68f318650560cf557b1d60da",
+        "819ffc19ecf3dad892043d5c0b6e8c1fb7b8dee3a15f2b83f531bc64d150d671",
+        "7cce1aaf4eeaa1e99d46093387ee7de6d9fa9615e6adc53791cb635af87d7f1c",
+        "a1895330358e569ba847827dc7f458e082b1d4946557649b59d8558dec5a62e5",
+        "3fbcaa4d0e47362d8b255b03e911f20323431c4e34d8221ec829247f2d836035",
+        "5a6bb0bad9b6fa585d1f5b7934d84f20698e0e5f3d1ee5d1d9b912f3644839da",
+        "1a96ea45d5e2a2bb1667f546f2c521fbcc4ee091f81bdd8363021c40bbce5843"
       ]
     }
   ]

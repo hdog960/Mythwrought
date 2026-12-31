@@ -1,0 +1,93 @@
+{
+  "schema": "mythwrought.material-workshop-one-site.v1",
+  "id": "r3a:mining-workshop:desert:small:1",
+  "version": "e0ef3944ef758edc6f42253cdfffab1c17bb873fcc14cb9a3ddb5e3e7f4504e8",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:483343:81:2:r3a-mining-workshop-desert-small-1:mining-workshop",
+  "source": {
+    "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-three-mining-wind-source-only/324/successor-source.json",
+    "blob": "f7fcb8fbf0181b25f262831d84137645a021a945"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "placementContractSha256": "c5a63f87a6c2cef5799fa1a34beff28adf0a8e80b0de894b3f2cd26bbcab708f",
+  "scope": {
+    "site": "civ:surface-v1:483343:81:2",
+    "seed": 483343,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": [
+    62518,
+    11,
+    1841
+  ],
+  "settlement": "Saltwick",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        6
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        62524,
+        13,
+        1847
+      ]
+    },
+    {
+      "at": [
+        15,
+        2,
+        19
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        62533,
+        13,
+        1860
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3a:mining-workshop:desert:small:1",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "verifiedFunctional": true,
+  "ordinarySitesVerified": 1,
+  "catalogSitesRequired": 2,
+  "admitted": false,
+  "independentPixelCredit": false,
+  "independentGizmoCredit": false,
+  "actualInstalled": true,
+  "reportSha256": "3fbcaa4d0e47362d8b255b03e911f20323431c4e34d8221ec829247f2d836035",
+  "nativeSha256": "757b1774f7dd192e2f290214afd842f304d00f6d1a3f85b0728b851f5f87f334",
+  "nativePairSha256": "5a6bb0bad9b6fa585d1f5b7934d84f20698e0e5f3d1ee5d1d9b912f3644839da",
+  "manifestSha256": "7cce1aaf4eeaa1e99d46093387ee7de6d9fa9615e6adc53791cb635af87d7f1c",
+  "canonicalManifestSha256": "6580b87db8cb193a009bd236847a1590720a1a43d0396fa0469af0114e15a3e6",
+  "actualRoleSha256": "9dd3b43959da3f09b032a45ddf95014de763a32af4e8756ece5fe90ce4f31cac",
+  "rawActualNativeSha256": "bed24ec8bbb903fab1574983901bb8e840b3ba668325ea03cee4a9293286c274",
+  "ownerReceiptSha256": "d9b40aee6832fdb269bff70aaa788faf5b147e3dc21883e7393065f5ba2413e6",
+  "rootVisualSha256": "1a96ea45d5e2a2bb1667f546f2c521fbcc4ee091f81bdd8363021c40bbce5843",
+  "sourceAuditSha256": "94fe9c35c7270dd22aeddd24bea3a5a724b28d2b79fc996a77ea5c9d90d86847",
+  "physicalShellAuditSha256": "537320043b0eff174527929620608379362889e89c0d0633feed0f5ea5c01065",
+  "actualWarmColdSeconds": 120.255
+}

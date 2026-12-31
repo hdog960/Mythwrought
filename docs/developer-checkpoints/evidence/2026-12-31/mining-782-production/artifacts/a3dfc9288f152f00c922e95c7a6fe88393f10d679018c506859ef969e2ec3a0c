@@ -1,0 +1,238 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:483343:81:2",
+    "seed": 483343,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:mining-workshop:desert:small:1",
+    "sourceVersion": "e0ef3944ef758edc6f42253cdfffab1c17bb873fcc14cb9a3ddb5e3e7f4504e8",
+    "origin": [
+      62518,
+      11,
+      1841
+    ],
+    "turns": 0
+  },
+  "name": "Saltwick",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:483343:81:2:r3a-mining-workshop-desert-small-1:mining-workshop",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        6
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        62524,
+        13,
+        1847
+      ]
+    },
+    {
+      "at": [
+        15,
+        2,
+        19
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        62533,
+        13,
+        1860
+      ]
+    }
+  ],
+  "route": {
+    "route": [
+      [
+        62525.5,
+        12.5,
+        1847.5
+      ],
+      [
+        62526.5,
+        12.5,
+        1847.5
+      ],
+      [
+        62527.5,
+        12.5,
+        1847.5
+      ],
+      [
+        62528.5,
+        12.5,
+        1847.5
+      ],
+      [
+        62529.5,
+        12.5,
+        1847.5
+      ],
+      [
+        62530.5,
+        12.5,
+        1847.5
+      ],
+      [
+        62530.5,
+        12.5,
+        1848.5
+      ],
+      [
+        62530.5,
+        12.5,
+        1849.5
+      ],
+      [
+        62530.5,
+        12.5,
+        1850.5
+      ],
+      [
+        62530.5,
+        12.5,
+        1851.5
+      ],
+      [
+        62530.5,
+        12.5,
+        1852.5
+      ],
+      [
+        62530.5,
+        12.5,
+        1853.5
+      ],
+      [
+        62530.5,
+        12.5,
+        1854.5
+      ],
+      [
+        62530.5,
+        12.5,
+        1855.5
+      ],
+      [
+        62531.5,
+        12.5,
+        1855.5
+      ],
+      [
+        62532.5,
+        12.5,
+        1855.5
+      ],
+      [
+        62532.5,
+        12.5,
+        1856.5
+      ],
+      [
+        62532.5,
+        12.5,
+        1857.5
+      ],
+      [
+        62532.5,
+        12.5,
+        1858.5
+      ],
+      [
+        62532.5,
+        12.5,
+        1859.5
+      ],
+      [
+        62532.5,
+        12.5,
+        1860.5
+      ]
+    ],
+    "publicCell": [
+      62532,
+      12.5,
+      1861
+    ]
+  },
+  "customerWalk": [
+    [
+      62532.5,
+      12.5,
+      1863.5
+    ],
+    [
+      62532.5,
+      12.5,
+      1862.5
+    ],
+    [
+      62532.5,
+      12.5,
+      1861.5
+    ]
+  ],
+  "placementContractSha256": "c5a63f87a6c2cef5799fa1a34beff28adf0a8e80b0de894b3f2cd26bbcab708f",
+  "supply": {
+    "canonicalId": "r3a:mining-workshop:desert:small:1",
+    "itemId": "artifice:material:flint-flake",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:flint-flake",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:flint-flake",
+          "quantity": 2
+        }
+      ],
+      "durationTicks": 8,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "capacity": 8,
+    "foundingLots": 4
+  },
+  "browserDependencies": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "qualificationRequired": true,
+  "exterior": {
+    "owners": 8,
+    "views": 2,
+    "canvas": {
+      "width": 960,
+      "height": 540
+    },
+    "aspect": 1.7777777777777777
+  },
+  "installed": false,
+  "actualEntryPreflight": true,
+  "authority": false,
+  "actualInstalled": false,
+  "ownerReceiptSha256": "d9b40aee6832fdb269bff70aaa788faf5b147e3dc21883e7393065f5ba2413e6",
+  "configSha256": "59b1b63a3cfa6ffc167cd2b1605a39097b5e1d45b69697887e5fc13b140e3bf3"
+}
