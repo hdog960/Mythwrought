@@ -1,0 +1,722 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "5a43fba2c26c14b79f4b5a6683ee59f090296f99",
+  "revision": 1778,
+  "id": "r4:arcane-academy:desert:medium:02",
+  "version": "45f7ff19bcb896343253325629342bdf4770b41146872d9165fc99e430a4e328",
+  "contract": "eedf18697744640e312d9b75fbd8280e6808e86a07d6c3e5893f3856a26b1817",
+  "sourceReceipt": "5a43fba2c26c14b79f4b5a6683ee59f090296f99",
+  "sourceProofSha256": "423759d41ae19e0b04e124a351afef0b7cbbaad3d93bf952fc72168a57758625",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "arcane-academy",
+  "exactRegistration": {
+    "id": "r4:arcane-academy:desert:medium:02",
+    "sourceVersion": "45f7ff19bcb896343253325629342bdf4770b41146872d9165fc99e430a4e328",
+    "contract": "eedf18697744640e312d9b75fbd8280e6808e86a07d6c3e5893f3856a26b1817",
+    "classification": "village",
+    "sourceCategory": "arcane-academy",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "23ebc7594e8189ad685cb04808bf1e264f6286b4d4ff3c5d7d1034106446b61a"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/scout1-academy-private-pins.mjs",
+        "sha256": "b0274c482f493162a4273826244ad9e3908f7d71e6f1a0ce554d89094b5c47bd"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          66,
+          2,
+          32
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          53,
+          2,
+          52
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          66,
+          2,
+          32
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          53,
+          2,
+          52
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          194,
+          30,
+          160
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            194,
+            29,
+            160
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          181,
+          30,
+          180
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            181,
+            29,
+            180
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          15,
+          2,
+          18
+        ],
+        "points": 34,
+        "fw": {
+          "ok": true,
+          "frames": 481,
+          "reached": 34,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 481,
+          "reached": 34,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          59,
+          2,
+          28
+        ],
+        "points": 56,
+        "fw": {
+          "ok": true,
+          "frames": 790,
+          "reached": 56,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 797,
+          "reached": 56,
+          "reason": null
+        }
+      },
+      {
+        "id": "teacher-area-2",
+        "t": [
+          32,
+          2,
+          9
+        ],
+        "points": 10,
+        "fw": {
+          "ok": true,
+          "frames": 132,
+          "reached": 10,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 143,
+          "reached": 10,
+          "reason": null
+        }
+      },
+      {
+        "id": "dune-sigil-philosophy-3",
+        "t": [
+          17,
+          2,
+          62
+        ],
+        "points": 76,
+        "fw": {
+          "ok": true,
+          "frames": 1074,
+          "reached": 76,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1074,
+          "reached": 76,
+          "reason": null
+        }
+      },
+      {
+        "id": "sun-lens-incantations-4",
+        "t": [
+          60,
+          2,
+          60
+        ],
+        "points": 89,
+        "fw": {
+          "ok": true,
+          "frames": 1256,
+          "reached": 89,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1264,
+          "reached": 89,
+          "reason": null
+        }
+      },
+      {
+        "id": "geomancy-axiom-classes-5",
+        "t": [
+          35,
+          2,
+          44
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 668,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 679,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "id": "caravan-magic-archive-6",
+        "t": [
+          65,
+          2,
+          46
+        ],
+        "points": 80,
+        "fw": {
+          "ok": true,
+          "frames": 1132,
+          "reached": 80,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1140,
+          "reached": 80,
+          "reason": null
+        }
+      }
+    ],
+    "retainedExactDoorAndFixtureRoutes": [
+      {
+        "t": [
+          31,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          26,
+          2,
+          18
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          39,
+          2,
+          57
+        ],
+        "points": 65,
+        "fw": {
+          "ok": true,
+          "frames": 912,
+          "reached": 65,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 920,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          67,
+          2,
+          32
+        ],
+        "points": 68,
+        "fw": {
+          "ok": true,
+          "frames": 959,
+          "reached": 68,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 966,
+          "reached": 68,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          54,
+          2,
+          52
+        ],
+        "points": 75,
+        "fw": {
+          "ok": true,
+          "frames": 1058,
+          "reached": 75,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1066,
+          "reached": 75,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "sourceWarmSha256": "4da668a7d0e45ee834da42ca4b352c2157b918210347e5845b82d4ad4879773d",
+    "sourceColdSha256": "2628bc4d61bf0a6cb0cf6eb2519510d014008439207ccbb9611cb417fd7ddf92",
+    "sourceWarmPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-desert-academy65-source-only/actual-warm-bank.json",
+    "sourceColdPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-desert-academy65-source-only/independent-current-completed.json",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "96a259cb03503319d15fabc8fe96f2955e324d54abac6d87fec9dae4baab8264",
+    "newColdSha256": "babaa15229d68174cab57995c49e8d008be77cf2dcface06ada3091852ea7738",
+    "warm": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          15,
+          2,
+          18
+        ],
+        "points": 34,
+        "fw": {
+          "ok": true,
+          "frames": 481,
+          "reached": 34,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 481,
+          "reached": 34,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          59,
+          2,
+          28
+        ],
+        "points": 56,
+        "fw": {
+          "ok": true,
+          "frames": 790,
+          "reached": 56,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 797,
+          "reached": 56,
+          "reason": null
+        }
+      },
+      {
+        "id": "teacher-area-2",
+        "t": [
+          32,
+          2,
+          9
+        ],
+        "points": 10,
+        "fw": {
+          "ok": true,
+          "frames": 132,
+          "reached": 10,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 143,
+          "reached": 10,
+          "reason": null
+        }
+      },
+      {
+        "id": "dune-sigil-philosophy-3",
+        "t": [
+          17,
+          2,
+          62
+        ],
+        "points": 76,
+        "fw": {
+          "ok": true,
+          "frames": 1074,
+          "reached": 76,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1074,
+          "reached": 76,
+          "reason": null
+        }
+      },
+      {
+        "id": "sun-lens-incantations-4",
+        "t": [
+          60,
+          2,
+          60
+        ],
+        "points": 89,
+        "fw": {
+          "ok": true,
+          "frames": 1256,
+          "reached": 89,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1264,
+          "reached": 89,
+          "reason": null
+        }
+      },
+      {
+        "id": "geomancy-axiom-classes-5",
+        "t": [
+          35,
+          2,
+          44
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 668,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 679,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "id": "caravan-magic-archive-6",
+        "t": [
+          65,
+          2,
+          46
+        ],
+        "points": 80,
+        "fw": {
+          "ok": true,
+          "frames": 1132,
+          "reached": 80,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1140,
+          "reached": 80,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          15,
+          2,
+          18
+        ],
+        "points": 34,
+        "fw": {
+          "ok": true,
+          "frames": 481,
+          "reached": 34,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 481,
+          "reached": 34,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          59,
+          2,
+          28
+        ],
+        "points": 56,
+        "fw": {
+          "ok": true,
+          "frames": 790,
+          "reached": 56,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 797,
+          "reached": 56,
+          "reason": null
+        }
+      },
+      {
+        "id": "teacher-area-2",
+        "t": [
+          32,
+          2,
+          9
+        ],
+        "points": 10,
+        "fw": {
+          "ok": true,
+          "frames": 132,
+          "reached": 10,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 143,
+          "reached": 10,
+          "reason": null
+        }
+      },
+      {
+        "id": "dune-sigil-philosophy-3",
+        "t": [
+          17,
+          2,
+          62
+        ],
+        "points": 76,
+        "fw": {
+          "ok": true,
+          "frames": 1074,
+          "reached": 76,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1074,
+          "reached": 76,
+          "reason": null
+        }
+      },
+      {
+        "id": "sun-lens-incantations-4",
+        "t": [
+          60,
+          2,
+          60
+        ],
+        "points": 89,
+        "fw": {
+          "ok": true,
+          "frames": 1256,
+          "reached": 89,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1264,
+          "reached": 89,
+          "reason": null
+        }
+      },
+      {
+        "id": "geomancy-axiom-classes-5",
+        "t": [
+          35,
+          2,
+          44
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 668,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 679,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "id": "caravan-magic-archive-6",
+        "t": [
+          65,
+          2,
+          46
+        ],
+        "points": 80,
+        "fw": {
+          "ok": true,
+          "frames": 1132,
+          "reached": 80,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1140,
+          "reached": 80,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 12352,
+    "actualSeconds": {
+      "warm": 10.5942405,
+      "cold": 10.3800405,
+      "total": 20.974281
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
