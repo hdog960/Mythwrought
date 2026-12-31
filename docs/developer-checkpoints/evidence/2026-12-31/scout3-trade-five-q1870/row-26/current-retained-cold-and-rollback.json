@@ -1,0 +1,738 @@
+{
+  "authority": false,
+  "head": "c835e86093ec65c2bb3f586b9887135bef15e14a",
+  "revision": 1870,
+  "pins": [
+    "7f4865a6a02fd4915a10a2023b0d210272fb1309ae8703f98ab0e9fb131a8a41",
+    "c157e29048d8d6181e8087485c82ecc79b2b85a9748b8a99e5d4b088d09a8156",
+    "2e96534c68863956e13e5a996e2192bbab2156ad7582e2f2b1a4ba1929d5295f",
+    "24ab5934e2a5f93ffcda8b2549197836f2391240adbe3f736815e353e19e8982",
+    "42c8f8c27e03faa5b4ed8c53c475a623afb6bd2eae39cc965ca090d2e2e6bcd3",
+    "e7bcca562df3bf29d5c090c870c3414a75e5fa3e690bdbab9ee33562228b7959"
+  ],
+  "sourceOnly": true,
+  "ordinaryNative": false,
+  "actualOrdinaryPlacement": false,
+  "source": "r2:jeweler:mountain:small:04",
+  "version": "4088e7ddd0233c0491e6f2c8865fa8dc5864c8f7ea4a0e087b75da6269a96173",
+  "contract": "3e7ab235b7d355abf06a47b9eb349ff68795aa4bf8333bd0eeef5999ee920637",
+  "controlClass": "village",
+  "actualHistoricalPrivateControlOrigin": [
+    0,
+    20,
+    0
+  ],
+  "archivedWarmColdSeparatePids": [
+    6045,
+    6774
+  ],
+  "actualCurrentColdReopen": {
+    "pager": {
+      "actualPageCostMatch": 2,
+      "maxMeshBytes": 33696,
+      "pages": [
+        {
+          "eye": [
+            17.5,
+            22.5,
+            3.5
+          ],
+          "nearby": 2,
+          "plannedPages": 2,
+          "selectedPages": 2,
+          "selectedBytes": 63504
+        },
+        {
+          "eye": [
+            18.5,
+            22.5,
+            3.5
+          ],
+          "nearby": 2,
+          "plannedPages": 2,
+          "selectedPages": 2,
+          "selectedBytes": 63504
+        },
+        {
+          "eye": [
+            17.5,
+            22.5,
+            7.5
+          ],
+          "nearby": 2,
+          "plannedPages": 2,
+          "selectedPages": 2,
+          "selectedBytes": 63504
+        },
+        {
+          "eye": [
+            8.5,
+            22.5,
+            19.5
+          ],
+          "nearby": 2,
+          "plannedPages": 2,
+          "selectedPages": 2,
+          "selectedBytes": 63504
+        },
+        {
+          "eye": [
+            27.5,
+            22.5,
+            14.5
+          ],
+          "nearby": 2,
+          "plannedPages": 2,
+          "selectedPages": 2,
+          "selectedBytes": 63504
+        },
+        {
+          "eye": [
+            16.5,
+            22.5,
+            26.5
+          ],
+          "nearby": 2,
+          "plannedPages": 2,
+          "selectedPages": 2,
+          "selectedBytes": 63504
+        }
+      ],
+      "unchangedCaps": {
+        "MAX_BYTES": 20971520,
+        "MAX_PAGES": 80,
+        "PAGE_BYTES": 393216,
+        "PAGE_INSTANCES": 12
+      }
+    },
+    "origin": [
+      0,
+      20,
+      0
+    ],
+    "rows": 565,
+    "windows": 16,
+    "meshDigest": "2fbd6562aac5c2eca43e15a96c4d9c3991e6b01f6acd580c701fabd53cba206d",
+    "sourceRef": {
+      "canonicalId": "r2:jeweler:mountain:small:04",
+      "sourceVersion": "4088e7ddd0233c0491e6f2c8865fa8dc5864c8f7ea4a0e087b75da6269a96173",
+      "recipeSha256": "c459b2fbee61286b1715c6d5faa331535452fbef6d19ae6380d3b1a1ad181c0b",
+      "rowsSha256": "2e0f49c08dbee30a58c2bf52f7e76a8505f0eb0a11108bca67fd7a0713806d7d",
+      "origin": [
+        0,
+        20,
+        0
+      ],
+      "turns": 0,
+      "count": 565
+    },
+    "protectedEditRejected": true,
+    "wrongSourceContractAndTurnRejected": true,
+    "allStockPanedRailsMatchArchivedGuard": true,
+    "legChecks": [
+      {
+        "at": [
+          10,
+          2,
+          7
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 3,
+        "contacts": 4,
+        "probes": [
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          }
+        ]
+      },
+      {
+        "at": [
+          21,
+          2,
+          7
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 1,
+        "contacts": 4,
+        "probes": [
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          }
+        ]
+      }
+    ],
+    "actualLegContacts": 8,
+    "doorProofs": [
+      {
+        "at": [
+          17,
+          2,
+          3
+        ],
+        "offset": [
+          0.1,
+          0
+        ],
+        "closedBlocks": true,
+        "openReopenSupported": true,
+        "stockStatesRestored": true
+      },
+      {
+        "at": [
+          18,
+          2,
+          3
+        ],
+        "offset": [
+          0.1,
+          0
+        ],
+        "closedBlocks": true,
+        "openReopenSupported": true,
+        "stockStatesRestored": true
+      }
+    ],
+    "routeProofs": [
+      {
+        "kind": "authored portal",
+        "t": [
+          8,
+          2,
+          11
+        ],
+        "points": 18,
+        "fw": {
+          "ok": true,
+          "frames": 248,
+          "reached": 18,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 248,
+          "reached": 18,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          9,
+          2,
+          11
+        ],
+        "points": 17,
+        "fw": {
+          "ok": true,
+          "frames": 233,
+          "reached": 17,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 233,
+          "reached": 17,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          26,
+          2,
+          11
+        ],
+        "points": 18,
+        "fw": {
+          "ok": true,
+          "frames": 249,
+          "reached": 18,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 261,
+          "reached": 18,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          27,
+          2,
+          11
+        ],
+        "points": 19,
+        "fw": {
+          "ok": true,
+          "frames": 259,
+          "reached": 19,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 270,
+          "reached": 19,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          12,
+          2,
+          24
+        ],
+        "points": 33,
+        "fw": {
+          "ok": true,
+          "frames": 464,
+          "reached": 33,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 464,
+          "reached": 33,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          12,
+          2,
+          25
+        ],
+        "points": 34,
+        "fw": {
+          "ok": true,
+          "frames": 480,
+          "reached": 34,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 481,
+          "reached": 34,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          17,
+          2,
+          3
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          18,
+          2,
+          3
+        ],
+        "points": 4,
+        "fw": {
+          "ok": true,
+          "frames": 48,
+          "reached": 4,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 58,
+          "reached": 4,
+          "reason": null
+        }
+      },
+      {
+        "kind": "Quartz display and trading gallery",
+        "t": [
+          17,
+          2,
+          7
+        ],
+        "points": 5,
+        "fw": {
+          "ok": true,
+          "frames": 58,
+          "reached": 5,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 58,
+          "reached": 5,
+          "reason": null
+        }
+      },
+      {
+        "kind": "West assay workroom",
+        "t": [
+          8,
+          2,
+          19
+        ],
+        "points": 26,
+        "fw": {
+          "ok": true,
+          "frames": 364,
+          "reached": 26,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 364,
+          "reached": 26,
+          "reason": null
+        }
+      },
+      {
+        "kind": "East appraisal chamber",
+        "t": [
+          27,
+          2,
+          14
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 301,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 312,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "kind": "Offset secured stock chamber",
+        "t": [
+          16,
+          2,
+          26
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 552,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 552,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "kind": "exact chosen fixture aisle:10,2,7",
+        "t": [
+          11,
+          2,
+          7
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 148,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 148,
+          "reached": 11,
+          "reason": null
+        }
+      },
+      {
+        "kind": "exact chosen fixture aisle:21,2,7",
+        "t": [
+          20,
+          2,
+          7
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 103,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 114,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture:10,2,7",
+        "t": [
+          11,
+          2,
+          7
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 148,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 148,
+          "reached": 11,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture:21,2,7",
+        "t": [
+          22,
+          2,
+          7
+        ],
+        "points": 10,
+        "fw": {
+          "ok": true,
+          "frames": 131,
+          "reached": 10,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 141,
+          "reached": 10,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room:Quartz display and trading gallery",
+        "t": [
+          17,
+          2,
+          5
+        ],
+        "points": 3,
+        "fw": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 30,
+          "reached": 3,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room:West assay workroom",
+        "t": [
+          9,
+          2,
+          13
+        ],
+        "points": 19,
+        "fw": {
+          "ok": true,
+          "frames": 261,
+          "reached": 19,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 261,
+          "reached": 19,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room:East appraisal chamber",
+        "t": [
+          26,
+          2,
+          13
+        ],
+        "points": 20,
+        "fw": {
+          "ok": true,
+          "frames": 277,
+          "reached": 20,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 287,
+          "reached": 20,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room:Offset secured stock chamber",
+        "t": [
+          14,
+          2,
+          24
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 492,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 492,
+          "reached": 35,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "actualCurrentRestoredOriginal": {
+    "empty": true,
+    "rawDigest": "b5f09a20bef4a985cf6c9b9f61975568efa81d015161ff0ccc821be9b7570c98"
+  },
+  "oldRoleNotTransferred": true,
+  "actualNewMount": false,
+  "actualCurrentPageBilling": {
+    "actualPageCostMatch": 2,
+    "maxMeshBytes": 33696,
+    "pages": [
+      {
+        "eye": [
+          17.5,
+          22.5,
+          3.5
+        ],
+        "nearby": 2,
+        "plannedPages": 2,
+        "selectedPages": 2,
+        "selectedBytes": 63504
+      },
+      {
+        "eye": [
+          18.5,
+          22.5,
+          3.5
+        ],
+        "nearby": 2,
+        "plannedPages": 2,
+        "selectedPages": 2,
+        "selectedBytes": 63504
+      },
+      {
+        "eye": [
+          17.5,
+          22.5,
+          7.5
+        ],
+        "nearby": 2,
+        "plannedPages": 2,
+        "selectedPages": 2,
+        "selectedBytes": 63504
+      },
+      {
+        "eye": [
+          8.5,
+          22.5,
+          19.5
+        ],
+        "nearby": 2,
+        "plannedPages": 2,
+        "selectedPages": 2,
+        "selectedBytes": 63504
+      },
+      {
+        "eye": [
+          27.5,
+          22.5,
+          14.5
+        ],
+        "nearby": 2,
+        "plannedPages": 2,
+        "selectedPages": 2,
+        "selectedBytes": 63504
+      },
+      {
+        "eye": [
+          16.5,
+          22.5,
+          26.5
+        ],
+        "nearby": 2,
+        "plannedPages": 2,
+        "selectedPages": 2,
+        "selectedBytes": 63504
+      }
+    ],
+    "unchangedCaps": {
+      "MAX_BYTES": 20971520,
+      "MAX_PAGES": 80,
+      "PAGE_BYTES": 393216,
+      "PAGE_INSTANCES": 12
+    }
+  }
+}

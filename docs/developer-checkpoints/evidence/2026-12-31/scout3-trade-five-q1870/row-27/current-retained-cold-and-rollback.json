@@ -1,0 +1,1120 @@
+{
+  "authority": false,
+  "head": "c835e86093ec65c2bb3f586b9887135bef15e14a",
+  "revision": 1870,
+  "pins": [
+    "7f4865a6a02fd4915a10a2023b0d210272fb1309ae8703f98ab0e9fb131a8a41",
+    "c157e29048d8d6181e8087485c82ecc79b2b85a9748b8a99e5d4b088d09a8156",
+    "2e96534c68863956e13e5a996e2192bbab2156ad7582e2f2b1a4ba1929d5295f",
+    "24ab5934e2a5f93ffcda8b2549197836f2391240adbe3f736815e353e19e8982",
+    "42c8f8c27e03faa5b4ed8c53c475a623afb6bd2eae39cc965ca090d2e2e6bcd3",
+    "e7bcca562df3bf29d5c090c870c3414a75e5fa3e690bdbab9ee33562228b7959"
+  ],
+  "sourceOnly": true,
+  "ordinaryNative": false,
+  "actualOrdinaryPlacement": false,
+  "source": "r2:jeweler:snow:large:01",
+  "version": "1f9580b62de0a5a1f7a4e14b76c901e312a3b6434195ee786fa4198a5268b4dc",
+  "contract": "7fb8207bc1fe2e1d9f191d8a8ac2f92d142cd6f96b3e3ac47afeb544ad14dd8d",
+  "controlClass": "town",
+  "actualHistoricalPrivateControlOrigin": [
+    0,
+    20,
+    0
+  ],
+  "archivedWarmColdSeparatePids": [
+    6045,
+    6774
+  ],
+  "actualCurrentColdReopen": {
+    "pager": {
+      "actualPageCostMatch": 4,
+      "maxMeshBytes": 33696,
+      "pages": [
+        {
+          "eye": [
+            5.5,
+            22.5,
+            17.5
+          ],
+          "nearby": 4,
+          "plannedPages": 4,
+          "selectedPages": 4,
+          "selectedBytes": 123120
+        },
+        {
+          "eye": [
+            5.5,
+            22.5,
+            18.5
+          ],
+          "nearby": 4,
+          "plannedPages": 4,
+          "selectedPages": 4,
+          "selectedBytes": 123120
+        },
+        {
+          "eye": [
+            15.5,
+            22.5,
+            18.5
+          ],
+          "nearby": 4,
+          "plannedPages": 4,
+          "selectedPages": 4,
+          "selectedBytes": 123120
+        },
+        {
+          "eye": [
+            16.5,
+            22.5,
+            28.5
+          ],
+          "nearby": 4,
+          "plannedPages": 4,
+          "selectedPages": 4,
+          "selectedBytes": 123120
+        },
+        {
+          "eye": [
+            51.5,
+            22.5,
+            21.5
+          ],
+          "nearby": 4,
+          "plannedPages": 4,
+          "selectedPages": 4,
+          "selectedBytes": 123120
+        },
+        {
+          "eye": [
+            46.5,
+            22.5,
+            43.5
+          ],
+          "nearby": 4,
+          "plannedPages": 4,
+          "selectedPages": 4,
+          "selectedBytes": 123120
+        },
+        {
+          "eye": [
+            8.5,
+            22.5,
+            44.5
+          ],
+          "nearby": 3,
+          "plannedPages": 3,
+          "selectedPages": 3,
+          "selectedBytes": 93312
+        }
+      ],
+      "unchangedCaps": {
+        "MAX_BYTES": 20971520,
+        "MAX_PAGES": 80,
+        "PAGE_BYTES": 393216,
+        "PAGE_INSTANCES": 12
+      }
+    },
+    "origin": [
+      0,
+      20,
+      0
+    ],
+    "rows": 1919,
+    "windows": 36,
+    "meshDigest": "c302348335a90c757758ead59b5272daa5c084f74dc5bc50ca1e5c04edac52c2",
+    "sourceRef": {
+      "canonicalId": "r2:jeweler:snow:large:01",
+      "sourceVersion": "1f9580b62de0a5a1f7a4e14b76c901e312a3b6434195ee786fa4198a5268b4dc",
+      "recipeSha256": "cb8fcf0e4c1fa26aeb7967b087052cbae09ce3a2342a781e0cfb09764ace4863",
+      "rowsSha256": "f19431e20d0724e1434762b766f82a775ed7f1adafbb4431c507f6cff3c73512",
+      "origin": [
+        0,
+        20,
+        0
+      ],
+      "turns": 0,
+      "count": 1919
+    },
+    "protectedEditRejected": true,
+    "wrongSourceContractAndTurnRejected": true,
+    "allStockPanedRailsMatchArchivedGuard": true,
+    "legChecks": [
+      {
+        "at": [
+          11,
+          2,
+          13
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0,
+        "contacts": 4,
+        "probes": [
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          }
+        ]
+      },
+      {
+        "at": [
+          48,
+          2,
+          14
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 0,
+        "contacts": 4,
+        "probes": [
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          }
+        ]
+      },
+      {
+        "at": [
+          19,
+          2,
+          15
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 1,
+        "contacts": 4,
+        "probes": [
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          }
+        ]
+      },
+      {
+        "at": [
+          12,
+          2,
+          28
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 3,
+        "contacts": 4,
+        "probes": [
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          },
+          {
+            "collision": true,
+            "selectionDistance": 0.0030000000000001137,
+            "floorVertices": 4
+          }
+        ]
+      }
+    ],
+    "actualLegContacts": 16,
+    "doorProofs": [
+      {
+        "at": [
+          5,
+          2,
+          17
+        ],
+        "offset": [
+          0.1,
+          0
+        ],
+        "closedBlocks": true,
+        "openReopenSupported": true,
+        "stockStatesRestored": true
+      },
+      {
+        "at": [
+          5,
+          2,
+          18
+        ],
+        "offset": [
+          0.1,
+          0
+        ],
+        "closedBlocks": true,
+        "openReopenSupported": true,
+        "stockStatesRestored": true
+      }
+    ],
+    "routeProofs": [
+      {
+        "kind": "authored portal",
+        "t": [
+          24,
+          2,
+          17
+        ],
+        "points": 20,
+        "fw": {
+          "ok": true,
+          "frames": 269,
+          "reached": 20,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 269,
+          "reached": 20,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          24,
+          2,
+          18
+        ],
+        "points": 21,
+        "fw": {
+          "ok": true,
+          "frames": 285,
+          "reached": 21,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 285,
+          "reached": 21,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          40,
+          2,
+          17
+        ],
+        "points": 36,
+        "fw": {
+          "ok": true,
+          "frames": 495,
+          "reached": 36,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 495,
+          "reached": 36,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          40,
+          2,
+          18
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 511,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 511,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          45,
+          2,
+          27
+        ],
+        "points": 51,
+        "fw": {
+          "ok": true,
+          "frames": 708,
+          "reached": 51,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 708,
+          "reached": 51,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          46,
+          2,
+          27
+        ],
+        "points": 52,
+        "fw": {
+          "ok": true,
+          "frames": 722,
+          "reached": 52,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 722,
+          "reached": 52,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          45,
+          2,
+          35
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          46,
+          2,
+          35
+        ],
+        "points": 60,
+        "fw": {
+          "ok": true,
+          "frames": 835,
+          "reached": 60,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 835,
+          "reached": 60,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          31,
+          2,
+          43
+        ],
+        "points": 81,
+        "fw": {
+          "ok": true,
+          "frames": 1138,
+          "reached": 81,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1138,
+          "reached": 81,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          31,
+          2,
+          44
+        ],
+        "points": 82,
+        "fw": {
+          "ok": true,
+          "frames": 1154,
+          "reached": 82,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1154,
+          "reached": 82,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          10,
+          2,
+          43
+        ],
+        "points": 104,
+        "fw": {
+          "ok": true,
+          "frames": 1469,
+          "reached": 104,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1469,
+          "reached": 104,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          10,
+          2,
+          44
+        ],
+        "points": 103,
+        "fw": {
+          "ok": true,
+          "frames": 1453,
+          "reached": 103,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1453,
+          "reached": 103,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          14,
+          2,
+          24
+        ],
+        "points": 17,
+        "fw": {
+          "ok": true,
+          "frames": 228,
+          "reached": 17,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 229,
+          "reached": 17,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          15,
+          2,
+          24
+        ],
+        "points": 18,
+        "fw": {
+          "ok": true,
+          "frames": 243,
+          "reached": 18,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 243,
+          "reached": 18,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          5,
+          2,
+          17
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "kind": "authored portal",
+        "t": [
+          5,
+          2,
+          18
+        ],
+        "points": 2,
+        "fw": {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        }
+      },
+      {
+        "kind": "West snowbound sales gallery",
+        "t": [
+          15,
+          2,
+          18
+        ],
+        "points": 12,
+        "fw": {
+          "ok": true,
+          "frames": 158,
+          "reached": 12,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 158,
+          "reached": 12,
+          "reason": null
+        }
+      },
+      {
+        "kind": "Southwest private display",
+        "t": [
+          16,
+          2,
+          28
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 318,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 317,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "kind": "East jeweler workshop",
+        "t": [
+          51,
+          2,
+          21
+        ],
+        "points": 51,
+        "fw": {
+          "ok": true,
+          "frames": 712,
+          "reached": 51,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 712,
+          "reached": 51,
+          "reason": null
+        }
+      },
+      {
+        "kind": "South enclosed assay workroom",
+        "t": [
+          46,
+          2,
+          43
+        ],
+        "points": 68,
+        "fw": {
+          "ok": true,
+          "frames": 948,
+          "reached": 68,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 948,
+          "reached": 68,
+          "reason": null
+        }
+      },
+      {
+        "kind": "West narrow secure reserve",
+        "t": [
+          8,
+          2,
+          44
+        ],
+        "points": 105,
+        "fw": {
+          "ok": true,
+          "frames": 1481,
+          "reached": 105,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1481,
+          "reached": 105,
+          "reason": null
+        }
+      },
+      {
+        "kind": "exact chosen fixture aisle:11,2,13",
+        "t": [
+          11,
+          2,
+          14
+        ],
+        "points": 10,
+        "fw": {
+          "ok": true,
+          "frames": 129,
+          "reached": 10,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 129,
+          "reached": 10,
+          "reason": null
+        }
+      },
+      {
+        "kind": "exact chosen fixture aisle:48,2,14",
+        "t": [
+          48,
+          2,
+          15
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 637,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 638,
+          "reached": 46,
+          "reason": null
+        }
+      },
+      {
+        "kind": "exact chosen fixture aisle:19,2,15",
+        "t": [
+          18,
+          2,
+          15
+        ],
+        "points": 16,
+        "fw": {
+          "ok": true,
+          "frames": 214,
+          "reached": 16,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 214,
+          "reached": 16,
+          "reason": null
+        }
+      },
+      {
+        "kind": "exact chosen fixture aisle:12,2,28",
+        "t": [
+          13,
+          2,
+          28
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 303,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 303,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture:11,2,13",
+        "t": [
+          12,
+          2,
+          13
+        ],
+        "points": 12,
+        "fw": {
+          "ok": true,
+          "frames": 157,
+          "reached": 12,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 157,
+          "reached": 12,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture:48,2,14",
+        "t": [
+          49,
+          2,
+          14
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 666,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 666,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture:19,2,15",
+        "t": [
+          20,
+          2,
+          15
+        ],
+        "points": 18,
+        "fw": {
+          "ok": true,
+          "frames": 242,
+          "reached": 18,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 242,
+          "reached": 18,
+          "reason": null
+        }
+      },
+      {
+        "kind": "fixture:12,2,28",
+        "t": [
+          13,
+          2,
+          28
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 303,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 303,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room:West snowbound sales gallery",
+        "t": [
+          7,
+          2,
+          17
+        ],
+        "points": 3,
+        "fw": {
+          "ok": true,
+          "frames": 29,
+          "reached": 3,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 29,
+          "reached": 3,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room:Southwest private display",
+        "t": [
+          14,
+          2,
+          26
+        ],
+        "points": 19,
+        "fw": {
+          "ok": true,
+          "frames": 256,
+          "reached": 19,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 257,
+          "reached": 19,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room:East jeweler workshop",
+        "t": [
+          42,
+          2,
+          17
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 523,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 523,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room:South enclosed assay workroom",
+        "t": [
+          45,
+          2,
+          37
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 849,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 849,
+          "reached": 61,
+          "reason": null
+        }
+      },
+      {
+        "kind": "room:West narrow secure reserve",
+        "t": [
+          8,
+          2,
+          44
+        ],
+        "points": 105,
+        "fw": {
+          "ok": true,
+          "frames": 1481,
+          "reached": 105,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1481,
+          "reached": 105,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "actualCurrentRestoredOriginal": {
+    "empty": true,
+    "rawDigest": "b5f09a20bef4a985cf6c9b9f61975568efa81d015161ff0ccc821be9b7570c98"
+  },
+  "oldRoleNotTransferred": true,
+  "actualNewMount": false,
+  "actualCurrentPageBilling": {
+    "actualPageCostMatch": 4,
+    "maxMeshBytes": 33696,
+    "pages": [
+      {
+        "eye": [
+          5.5,
+          22.5,
+          17.5
+        ],
+        "nearby": 4,
+        "plannedPages": 4,
+        "selectedPages": 4,
+        "selectedBytes": 123120
+      },
+      {
+        "eye": [
+          5.5,
+          22.5,
+          18.5
+        ],
+        "nearby": 4,
+        "plannedPages": 4,
+        "selectedPages": 4,
+        "selectedBytes": 123120
+      },
+      {
+        "eye": [
+          15.5,
+          22.5,
+          18.5
+        ],
+        "nearby": 4,
+        "plannedPages": 4,
+        "selectedPages": 4,
+        "selectedBytes": 123120
+      },
+      {
+        "eye": [
+          16.5,
+          22.5,
+          28.5
+        ],
+        "nearby": 4,
+        "plannedPages": 4,
+        "selectedPages": 4,
+        "selectedBytes": 123120
+      },
+      {
+        "eye": [
+          51.5,
+          22.5,
+          21.5
+        ],
+        "nearby": 4,
+        "plannedPages": 4,
+        "selectedPages": 4,
+        "selectedBytes": 123120
+      },
+      {
+        "eye": [
+          46.5,
+          22.5,
+          43.5
+        ],
+        "nearby": 4,
+        "plannedPages": 4,
+        "selectedPages": 4,
+        "selectedBytes": 123120
+      },
+      {
+        "eye": [
+          8.5,
+          22.5,
+          44.5
+        ],
+        "nearby": 3,
+        "plannedPages": 3,
+        "selectedPages": 3,
+        "selectedBytes": 93312
+      }
+    ],
+    "unchangedCaps": {
+      "MAX_BYTES": 20971520,
+      "MAX_PAGES": 80,
+      "PAGE_BYTES": 393216,
+      "PAGE_INSTANCES": 12
+    }
+  }
+}

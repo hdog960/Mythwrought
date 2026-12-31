@@ -1,0 +1,175 @@
+{
+  "authority": false,
+  "source": "042fdd6e39d59f43a816a65de3999f0cf3aeb1682a9d81ea9549b1dcbc9e2a6f",
+  "previous": "884949da6f865bc02c335d6fdf848f4e74a76f864532f157b58f4878e6d1d818",
+  "contract": "26c02eee68ffb6f4e48f572a9fda13be2fa8c5d9985956565aca3a8e06eb365a",
+  "classification": "village",
+  "biome": "enchanted-forest",
+  "classificationBasis": "source-control size eligibility only not an actual placed settlement",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "archivedActualWarmColdRetained": true,
+  "archivedRawBankSha256": "0c7b15339f869d4321437c93c4bdf50d9fa64868333083822ab1291f7191cd02",
+  "archivedRollback": "b5f09a20bef4a985cf6c9b9f61975568efa81d015161ff0ccc821be9b7570c98",
+  "actualCurrentMount": false,
+  "actualCurrentRetainedCold": true,
+  "actualCurrentRetainedProofPath": "docs/developer-checkpoints/evidence/2026-12-31/scout3-trade-five-q1870/row-17/current-retained-cold-and-rollback.json",
+  "actualCurrentRetainedProofSha256": "974f50908039f7b3a00fd1dc0083043e7ac389f47a904e5b4dfcf66cd3ef0028",
+  "groupCurrentColdPath": "docs/developer-checkpoints/evidence/2026-12-31/scout3-trade-five-q1870/group-current-cold-receipt.json",
+  "groupCurrentColdSha256": "66cb594ed512f080f68ee821a7c6db1bd6fcde29121de396f6b000d932013ce7",
+  "sourceExactCurrentBinder": true,
+  "currentBinderPath": "docs/developer-checkpoints/evidence/2026-12-31/scout3-trade-five-q1870/current-exact-binder.json",
+  "currentBinderSha256": "646d39509d216da030d5fe39c63c4f0fb2cf9ead976f227c49073ec7588735d5",
+  "sourceOriginalRowsAndRouteTargetsUnchangedExceptExactFixtureChoices": true,
+  "exactFixtureChoices": [
+    {
+      "at": [
+        13,
+        2,
+        5
+      ],
+      "asset": "pack5:087",
+      "variant": "stepped-market-tray",
+      "orientation": 1,
+      "aisle": [
+        12,
+        2,
+        5
+      ],
+      "target": {
+        "name": "North amber orders hall",
+        "x": 11,
+        "z": 8,
+        "y": 2
+      },
+      "authoredUse": "raw amber display"
+    }
+  ],
+  "originalFixtureCoordinatesMaterialRolePreserved": true,
+  "currentUnitFixtureContacts": 16,
+  "actualCurrentDoorProofs": [
+    {
+      "at": [
+        10,
+        2,
+        1
+      ],
+      "offset": [
+        0.1,
+        0
+      ],
+      "closedBlocks": true,
+      "openReopenSupported": true,
+      "stockStatesRestored": true
+    },
+    {
+      "at": [
+        11,
+        2,
+        1
+      ],
+      "offset": [
+        0.1,
+        0
+      ],
+      "closedBlocks": true,
+      "openReopenSupported": true,
+      "stockStatesRestored": true
+    }
+  ],
+  "actualCurrentRouteCount": 21,
+  "actualCurrentPageBilling": {
+    "actualPageCostMatch": 4,
+    "maxMeshBytes": 33696,
+    "pages": [
+      {
+        "eye": [
+          10.5,
+          22.5,
+          1.5
+        ],
+        "nearby": 4,
+        "plannedPages": 3,
+        "selectedPages": 3,
+        "selectedBytes": 123120
+      },
+      {
+        "eye": [
+          11.5,
+          22.5,
+          1.5
+        ],
+        "nearby": 4,
+        "plannedPages": 3,
+        "selectedPages": 3,
+        "selectedBytes": 123120
+      },
+      {
+        "eye": [
+          11.5,
+          22.5,
+          8.5
+        ],
+        "nearby": 4,
+        "plannedPages": 3,
+        "selectedPages": 3,
+        "selectedBytes": 123120
+      },
+      {
+        "eye": [
+          17.5,
+          22.5,
+          19.5
+        ],
+        "nearby": 4,
+        "plannedPages": 3,
+        "selectedPages": 3,
+        "selectedBytes": 123120
+      },
+      {
+        "eye": [
+          29.5,
+          22.5,
+          15.5
+        ],
+        "nearby": 4,
+        "plannedPages": 3,
+        "selectedPages": 3,
+        "selectedBytes": 123120
+      },
+      {
+        "eye": [
+          20.5,
+          22.5,
+          28.5
+        ],
+        "nearby": 4,
+        "plannedPages": 3,
+        "selectedPages": 3,
+        "selectedBytes": 123120
+      }
+    ],
+    "unchangedCaps": {
+      "MAX_BYTES": 20971520,
+      "MAX_PAGES": 80,
+      "PAGE_BYTES": 393216,
+      "PAGE_INSTANCES": 12
+    }
+  },
+  "negativeBindings": 11,
+  "proofCompleteUtc": "2026-12-31T18:37:30.648Z",
+  "reviewRouting": {
+    "stage": "prepared-source",
+    "next": "Pixel+Root",
+    "requiredMissingProof": [
+      "role",
+      "ordinary-placement",
+      "official-admission"
+    ],
+    "exceptionSupportOnly": true
+  }
+}

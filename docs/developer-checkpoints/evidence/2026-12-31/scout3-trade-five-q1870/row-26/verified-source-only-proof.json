@@ -1,0 +1,195 @@
+{
+  "authority": false,
+  "source": "4088e7ddd0233c0491e6f2c8865fa8dc5864c8f7ea4a0e087b75da6269a96173",
+  "previous": "84dc58374df97f1aaa4e50e21a4fe6cce15df787e157fb4305f403d7bb3d9326",
+  "contract": "3e7ab235b7d355abf06a47b9eb349ff68795aa4bf8333bd0eeef5999ee920637",
+  "classification": "village",
+  "biome": "mountain",
+  "classificationBasis": "source-control size eligibility only not an actual placed settlement",
+  "sourceOnly": true,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "archivedActualWarmColdRetained": true,
+  "archivedRawBankSha256": "d97e4a2f0a7e7c7cff0fcd021316e2629200fb8a798353a197f15b8fa58d2f19",
+  "archivedRollback": "b5f09a20bef4a985cf6c9b9f61975568efa81d015161ff0ccc821be9b7570c98",
+  "actualCurrentMount": false,
+  "actualCurrentRetainedCold": true,
+  "actualCurrentRetainedProofPath": "docs/developer-checkpoints/evidence/2026-12-31/scout3-trade-five-q1870/row-26/current-retained-cold-and-rollback.json",
+  "actualCurrentRetainedProofSha256": "a6024b52a020f4c8d12a1507cc1d334166301ae3b397979f2d31ac6043c353db",
+  "groupCurrentColdPath": "docs/developer-checkpoints/evidence/2026-12-31/scout3-trade-five-q1870/group-current-cold-receipt.json",
+  "groupCurrentColdSha256": "66cb594ed512f080f68ee821a7c6db1bd6fcde29121de396f6b000d932013ce7",
+  "sourceExactCurrentBinder": true,
+  "currentBinderPath": "docs/developer-checkpoints/evidence/2026-12-31/scout3-trade-five-q1870/current-exact-binder.json",
+  "currentBinderSha256": "646d39509d216da030d5fe39c63c4f0fb2cf9ead976f227c49073ec7588735d5",
+  "sourceOriginalRowsAndRouteTargetsUnchangedExceptExactFixtureChoices": true,
+  "exactFixtureChoices": [
+    {
+      "at": [
+        10,
+        2,
+        7
+      ],
+      "asset": "pack5:086",
+      "variant": "ledger-service",
+      "orientation": 3,
+      "aisle": [
+        11,
+        2,
+        7
+      ],
+      "target": {
+        "name": "Quartz display and trading gallery",
+        "x": 17,
+        "z": 7
+      },
+      "authoredUse": "service-counter"
+    },
+    {
+      "at": [
+        21,
+        2,
+        7
+      ],
+      "asset": "pack5:087",
+      "variant": "stepped-market-tray",
+      "orientation": 1,
+      "aisle": [
+        20,
+        2,
+        7
+      ],
+      "target": {
+        "name": "Quartz display and trading gallery",
+        "x": 17,
+        "z": 7
+      },
+      "authoredUse": "jewelry-display"
+    }
+  ],
+  "originalFixtureCoordinatesMaterialRolePreserved": true,
+  "currentUnitFixtureContacts": 8,
+  "actualCurrentDoorProofs": [
+    {
+      "at": [
+        17,
+        2,
+        3
+      ],
+      "offset": [
+        0.1,
+        0
+      ],
+      "closedBlocks": true,
+      "openReopenSupported": true,
+      "stockStatesRestored": true
+    },
+    {
+      "at": [
+        18,
+        2,
+        3
+      ],
+      "offset": [
+        0.1,
+        0
+      ],
+      "closedBlocks": true,
+      "openReopenSupported": true,
+      "stockStatesRestored": true
+    }
+  ],
+  "actualCurrentRouteCount": 20,
+  "actualCurrentPageBilling": {
+    "actualPageCostMatch": 2,
+    "maxMeshBytes": 33696,
+    "pages": [
+      {
+        "eye": [
+          17.5,
+          22.5,
+          3.5
+        ],
+        "nearby": 2,
+        "plannedPages": 2,
+        "selectedPages": 2,
+        "selectedBytes": 63504
+      },
+      {
+        "eye": [
+          18.5,
+          22.5,
+          3.5
+        ],
+        "nearby": 2,
+        "plannedPages": 2,
+        "selectedPages": 2,
+        "selectedBytes": 63504
+      },
+      {
+        "eye": [
+          17.5,
+          22.5,
+          7.5
+        ],
+        "nearby": 2,
+        "plannedPages": 2,
+        "selectedPages": 2,
+        "selectedBytes": 63504
+      },
+      {
+        "eye": [
+          8.5,
+          22.5,
+          19.5
+        ],
+        "nearby": 2,
+        "plannedPages": 2,
+        "selectedPages": 2,
+        "selectedBytes": 63504
+      },
+      {
+        "eye": [
+          27.5,
+          22.5,
+          14.5
+        ],
+        "nearby": 2,
+        "plannedPages": 2,
+        "selectedPages": 2,
+        "selectedBytes": 63504
+      },
+      {
+        "eye": [
+          16.5,
+          22.5,
+          26.5
+        ],
+        "nearby": 2,
+        "plannedPages": 2,
+        "selectedPages": 2,
+        "selectedBytes": 63504
+      }
+    ],
+    "unchangedCaps": {
+      "MAX_BYTES": 20971520,
+      "MAX_PAGES": 80,
+      "PAGE_BYTES": 393216,
+      "PAGE_INSTANCES": 12
+    }
+  },
+  "negativeBindings": 11,
+  "proofCompleteUtc": "2026-12-31T18:37:32.506Z",
+  "reviewRouting": {
+    "stage": "prepared-source",
+    "next": "Pixel+Root",
+    "requiredMissingProof": [
+      "role",
+      "ordinary-placement",
+      "official-admission"
+    ],
+    "exceptionSupportOnly": true
+  }
+}
