@@ -1,0 +1,94 @@
+{
+  "schema": "mythwrought.gizmo-controlled-stock-merchant-intrinsic-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "4ad9ed922449d555556a69c195449e761a2a3332",
+  "revision": 1733,
+  "id": "r2:potion-shop:desert:small:01",
+  "version": "4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e",
+  "contract": "4e02fc1c0067b42feb8ab671b34c60f35786c2b38e35d5152adbb58a60127d96",
+  "sourceReceipt": "915ce4b280b25eca7e32eabc2724c5ce93c982f3",
+  "sourceProofSha256": "702d1d52d4698f4acb1bacc1f7509f7cf2b391539c7a8388cfda9e86dfab08c1",
+  "role": "potion-shop",
+  "occupation": "shopkeeper",
+  "classification": "village",
+  "workerFree": false,
+  "genuineIntrinsicRoleBehavior": true,
+  "actualControlledMountedWorker": true,
+  "actualPaidStockTransaction": true,
+  "actualCompletedShiftRestock": true,
+  "actualControlledColdRecovery": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "normalBrowserSave": false,
+  "modelIndependentCredit": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "sourcePreserved": true,
+  "sourceGeometryUnchanged": true,
+  "sourceIndexedWarmColdPreviouslyVerified": true,
+  "exactSourceBankReopened": true,
+  "authorFittedLanternAndFixturesPreserved": true,
+  "noCraftingOrMagicOrHeatClaim": true,
+  "stockActualRoleOverlay": false,
+  "syntheticNamespaceOnly": true,
+  "terms": {
+    "itemId": "artifice:material:frontier-meadow-dawn-dew",
+    "buy": 120,
+    "sell": 80,
+    "capacity": 8,
+    "dailyTopUp": true
+  },
+  "route": {
+    "points": 18,
+    "fixtures": 7,
+    "actualFirstCycle": 1,
+    "actualSecondCycle": 2,
+    "authoredDoorHalves": 2,
+    "manualRows": 282,
+    "indexedRows": 846
+  },
+  "earnings": [
+    {
+      "side": "buy",
+      "units": 120,
+      "committed": true
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "committed": true
+    },
+    {
+      "side": "buy",
+      "units": 120,
+      "committed": true
+    }
+  ],
+  "restocks": [
+    {
+      "cycle": 1,
+      "quantity": 8
+    },
+    {
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "exactLedgerSha256": "d4cf8c1fed4fa3a0a0fb58401e889666cb5dbc72f8f406cf96d08b60c8e4d811",
+  "actualSeconds": {
+    "warm": 10.266097,
+    "cold": 9.2508022,
+    "total": 19.5168992
+  },
+  "rawFiles": {
+    "exact-receiver-preflight.json": "a68f59737ab25e498172d2ee70bdc6cea96b84f6545751b7c6386641c99a09b6",
+    "retained-source-only-bank.json": "bf5c604f7f880e2705b6972e06c7b20c57c6052d573bf26192b99a0205037971",
+    "sundried-actual-warm.json": "ecca820a794f057a508b115114544da663515be76852cc0eb8850e511ffbe9aa",
+    "sundried-actual-cold.json": "225bc2e48fb24ce5946d8f02b533bd07a6a37eeed3f1ae7df81ed9e78106f926",
+    "sundried-actual-ledger.json": "d4cf8c1fed4fa3a0a0fb58401e889666cb5dbc72f8f406cf96d08b60c8e4d811",
+    "sundried-actual-db.json": "d0909c1b2df9f7ed47286e1236f79ae98b5fd39cb1a9c504acc5aa1ca54715cc",
+    "sundried-actual-world.json": "25c7e3afa2c2899f07ffe1ae712a3cd4b69dc3dac1e10b3e1f645ee24f80db5c"
+  },
+  "priorEvidencePreserved": true
+}
