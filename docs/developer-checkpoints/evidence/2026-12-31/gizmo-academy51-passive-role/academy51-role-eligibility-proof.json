@@ -1,0 +1,772 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "cd11e956896675368be5daf30e5c576b2fce7e06",
+  "revision": 1776,
+  "id": "r4:arcane-academy:temperate:medium:03",
+  "version": "623864667ebca1c95791e25f823e18a7ac701be741f693621617f1d3d78b241a",
+  "contract": "dc301a45d07411c9e1a5a1f6b36b9e43b12fdca256d1096d1dc515ce567873a4",
+  "sourceReceipt": "cd11e956896675368be5daf30e5c576b2fce7e06",
+  "sourceProofSha256": "6b987b8fa3aeac4f0b146eff3a060d01b1f3022147978838f2a34613bd5652a1",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "arcane-academy",
+  "exactRegistration": {
+    "id": "r4:arcane-academy:temperate:medium:03",
+    "sourceVersion": "623864667ebca1c95791e25f823e18a7ac701be741f693621617f1d3d78b241a",
+    "contract": "dc301a45d07411c9e1a5a1f6b36b9e43b12fdca256d1096d1dc515ce567873a4",
+    "classification": "village",
+    "sourceCategory": "arcane-academy",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "23ebc7594e8189ad685cb04808bf1e264f6286b4d4ff3c5d7d1034106446b61a"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/scout1-academy-private-pins.mjs",
+        "sha256": "abb97d2be6bf8fa839c6fb226201028e2fb05926191fa3aab4ad81a47f680c7d"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          36,
+          2,
+          21
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          63,
+          2,
+          42
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          36,
+          2,
+          21
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          63,
+          2,
+          42
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          164,
+          30,
+          149
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            164,
+            29,
+            149
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          191,
+          30,
+          170
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            191,
+            29,
+            170
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          24,
+          2,
+          15
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 439,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 438,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          57,
+          2,
+          15
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 450,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 458,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          40,
+          2,
+          6
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "id": "sigil-inscription-3",
+        "t": [
+          12,
+          2,
+          30
+        ],
+        "points": 58,
+        "fw": {
+          "ok": true,
+          "frames": 820,
+          "reached": 58,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 820,
+          "reached": 58,
+          "reason": null
+        }
+      },
+      {
+        "id": "ward-theory-4",
+        "t": [
+          69,
+          2,
+          30
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 831,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 841,
+          "reached": 59,
+          "reason": null
+        }
+      },
+      {
+        "id": "spell-history-6",
+        "t": [
+          50,
+          2,
+          51
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 861,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 871,
+          "reached": 61,
+          "reason": null
+        }
+      },
+      {
+        "id": "scribe-gallery-7",
+        "t": [
+          40,
+          2,
+          59
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        }
+      }
+    ],
+    "retainedExactStrictRooms": [
+      {
+        "id": "ritual-mathematics-5",
+        "t": [
+          31,
+          2,
+          51
+        ],
+        "retained": {
+          "t": [
+            31,
+            2,
+            51
+          ],
+          "points": 60,
+          "fw": {
+            "ok": true,
+            "frames": 851,
+            "reached": 60,
+            "reason": null
+          },
+          "rv": {
+            "ok": true,
+            "frames": 852,
+            "reached": 60,
+            "reason": null
+          }
+        }
+      }
+    ],
+    "retainedExactDoorAndFixtureRoutes": [
+      {
+        "t": [
+          40,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          40,
+          2,
+          29
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 397,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 397,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          31,
+          2,
+          51
+        ],
+        "points": 60,
+        "fw": {
+          "ok": true,
+          "frames": 851,
+          "reached": 60,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 852,
+          "reached": 60,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          51,
+          2,
+          51
+        ],
+        "points": 62,
+        "fw": {
+          "ok": true,
+          "frames": 877,
+          "reached": 62,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 886,
+          "reached": 62,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          37,
+          2,
+          21
+        ],
+        "points": 24,
+        "fw": {
+          "ok": true,
+          "frames": 332,
+          "reached": 24,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 332,
+          "reached": 24,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          64,
+          2,
+          42
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 942,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 951,
+          "reached": 66,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "sourceWarmSha256": "05ea488e9d5ff08e4d327a87075444798966ee8664f497d86b9b949442264900",
+    "sourceColdSha256": "0f4565a7e91c0b3c517e4873019b7431967909d00a74d13d7ed1381d0b995a69",
+    "sourceWarmPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-temperate-academy51-source-only/actual-warm-bank.json",
+    "sourceColdPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-temperate-academy51-source-only/independent-current-completed.json",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "38aa7dcb8f27a50ced2e25c1cd5d6a6333a9b6235e55b93c8d91fb66746ea7c7",
+    "newColdSha256": "c63bbfc830316dc3c175fc73d3cf1128afdbb18d28cde1dbd50fee2e9db49d44",
+    "warm": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          24,
+          2,
+          15
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 439,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 438,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          57,
+          2,
+          15
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 450,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 458,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          40,
+          2,
+          6
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "id": "sigil-inscription-3",
+        "t": [
+          12,
+          2,
+          30
+        ],
+        "points": 58,
+        "fw": {
+          "ok": true,
+          "frames": 820,
+          "reached": 58,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 820,
+          "reached": 58,
+          "reason": null
+        }
+      },
+      {
+        "id": "ward-theory-4",
+        "t": [
+          69,
+          2,
+          30
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 831,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 841,
+          "reached": 59,
+          "reason": null
+        }
+      },
+      {
+        "id": "spell-history-6",
+        "t": [
+          50,
+          2,
+          51
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 861,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 871,
+          "reached": 61,
+          "reason": null
+        }
+      },
+      {
+        "id": "scribe-gallery-7",
+        "t": [
+          40,
+          2,
+          59
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          24,
+          2,
+          15
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 439,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 438,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          57,
+          2,
+          15
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 450,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 458,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          40,
+          2,
+          6
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "id": "sigil-inscription-3",
+        "t": [
+          12,
+          2,
+          30
+        ],
+        "points": 58,
+        "fw": {
+          "ok": true,
+          "frames": 820,
+          "reached": 58,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 820,
+          "reached": 58,
+          "reason": null
+        }
+      },
+      {
+        "id": "ward-theory-4",
+        "t": [
+          69,
+          2,
+          30
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 831,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 841,
+          "reached": 59,
+          "reason": null
+        }
+      },
+      {
+        "id": "spell-history-6",
+        "t": [
+          50,
+          2,
+          51
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 861,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 871,
+          "reached": 61,
+          "reason": null
+        }
+      },
+      {
+        "id": "scribe-gallery-7",
+        "t": [
+          40,
+          2,
+          59
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 9568,
+    "actualSeconds": {
+      "warm": 10.982835,
+      "cold": 11.5885531,
+      "total": 22.5713881
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
