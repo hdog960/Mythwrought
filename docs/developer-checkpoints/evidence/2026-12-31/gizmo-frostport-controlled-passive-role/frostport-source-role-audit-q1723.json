@@ -1,0 +1,605 @@
+{
+  "authority": false,
+  "head": "1036104d25e9544688c6a9fed6f4055e7127a531",
+  "id": "r1:harbor-office:snow:large:001",
+  "version": "de77d70a90839c90f7b963f94e01de610a0e3ffc2065f88f8242d02417cad902",
+  "contract": "876d09afce94b186499c0bf9059e884f2341e8ad2870fec2adcb057893fa9d1c",
+  "sourceProofSha256": "a2d77c8f1e5d2d399f3337bb12064509278c03c63377c3ba49ea0f3cb6361dc8",
+  "sourceReceipt": "05002067fd15600bc4c6b968835814e8a9025457",
+  "classification": "town",
+  "author": {
+    "program": "large U-plan winter customs citadel open to central snow court, unequal solid side arms, snow-load roof trusses",
+    "designMethod": "fixed coordinate authored floorplan and silhouette",
+    "structuralApproval": false,
+    "weatherproofApproval": false,
+    "creatorApproval": false,
+    "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+    "roofBearingApproval": false,
+    "physicalPackWindowABI": "unresolved pack4:030",
+    "economy": false,
+    "shipControl": false,
+    "realIceMechanics": false
+  },
+  "fixtures": [
+    {
+      "at": [
+        7,
+        1,
+        5
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "winter-ship-tax-ledger",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        29,
+        1,
+        5
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "ice-port-map-cabinet",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        7,
+        1,
+        17
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "unpowered-cargo-lift",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        28,
+        1,
+        17
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "frozen-manifest-locker",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        7,
+        1,
+        31
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "packed-freight-rack",
+      "workingMechanics": false
+    },
+    {
+      "at": [
+        28,
+        1,
+        31
+      ],
+      "role": "furnishing",
+      "asset": "live:wood",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "purpose": "customs-warden-bench",
+      "workingMechanics": false
+    }
+  ],
+  "rooms": [
+    [
+      "forward-ship-customs-great-hall",
+      [
+        8,
+        1,
+        5
+      ]
+    ],
+    [
+      "long-west-cargo-assessment",
+      [
+        8,
+        1,
+        17
+      ]
+    ],
+    [
+      "long-east-port-authority",
+      [
+        29,
+        1,
+        17
+      ]
+    ]
+  ],
+  "portals": [
+    {
+      "from": "outside",
+      "to": "forward-ship-customs-great-hall",
+      "at": [
+        18,
+        1,
+        1
+      ],
+      "passable": true,
+      "opening": "three-wide-winter-harbor-gate"
+    },
+    {
+      "from": "forward-ship-customs-great-hall",
+      "to": "long-west-cargo-assessment",
+      "at": [
+        6,
+        1,
+        10
+      ],
+      "passable": true,
+      "opening": "two-high-authored-opening"
+    },
+    {
+      "from": "forward-ship-customs-great-hall",
+      "to": "long-east-port-authority",
+      "at": [
+        30,
+        1,
+        10
+      ],
+      "passable": true,
+      "opening": "two-high-authored-opening"
+    }
+  ],
+  "rows": 3365,
+  "walkable": 666,
+  "rayMeshes": 40,
+  "actualWarm": "6bf82ddbf1dadeafdd5eaa976bfabed4fa4d2e9da36607cec2b0e570c3535937",
+  "actualCold": "34f5754337bd1b026f21bb189964e6b9d1d77082c99b6edceec9ccfae40f8705",
+  "actualRollback": "5013a72f84c72d7ce2850a9eda4b8c21accbb73827e426568b0ecc9986fdbe8d",
+  "actualGeometry": "9166d40e1e047c5be57f5799ce3da938a3ed5c4bdfd5b44c82d32124b1676b1c",
+  "actualGuard": "8ea1335a59f1f2af835c105a1aa110aa34c06635d64aa73cca559500107c30f9",
+  "producer": "fd33cec5d1843092bd8650e24369c0e96b5f5366ec6865cb885b18e08ec0945a",
+  "retainedWarm": [
+    {
+      "t": [
+        18,
+        1,
+        1
+      ],
+      "points": 1,
+      "fw": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        6,
+        1,
+        10
+      ],
+      "points": 22,
+      "fw": {
+        "ok": true,
+        "frames": 307,
+        "reached": 22,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 307,
+        "reached": 22,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        30,
+        1,
+        10
+      ],
+      "points": 22,
+      "fw": {
+        "ok": true,
+        "frames": 307,
+        "reached": 22,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 307,
+        "reached": 22,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        8,
+        1,
+        5
+      ],
+      "points": 15,
+      "fw": {
+        "ok": true,
+        "frames": 205,
+        "reached": 15,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 205,
+        "reached": 15,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        28,
+        1,
+        5
+      ],
+      "points": 15,
+      "fw": {
+        "ok": true,
+        "frames": 205,
+        "reached": 15,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 205,
+        "reached": 15,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        8,
+        1,
+        17
+      ],
+      "points": 31,
+      "fw": {
+        "ok": true,
+        "frames": 439,
+        "reached": 31,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 439,
+        "reached": 31,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        29,
+        1,
+        17
+      ],
+      "points": 30,
+      "fw": {
+        "ok": true,
+        "frames": 425,
+        "reached": 30,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 425,
+        "reached": 30,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        8,
+        1,
+        31
+      ],
+      "points": 45,
+      "fw": {
+        "ok": true,
+        "frames": 636,
+        "reached": 45,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 636,
+        "reached": 45,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        29,
+        1,
+        31
+      ],
+      "points": 46,
+      "fw": {
+        "ok": true,
+        "frames": 657,
+        "reached": 46,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 657,
+        "reached": 46,
+        "reason": null
+      }
+    }
+  ],
+  "retainedCold": [
+    {
+      "t": [
+        18,
+        1,
+        1
+      ],
+      "points": 1,
+      "fw": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        6,
+        1,
+        10
+      ],
+      "points": 22,
+      "fw": {
+        "ok": true,
+        "frames": 307,
+        "reached": 22,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 307,
+        "reached": 22,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        30,
+        1,
+        10
+      ],
+      "points": 22,
+      "fw": {
+        "ok": true,
+        "frames": 307,
+        "reached": 22,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 307,
+        "reached": 22,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        8,
+        1,
+        5
+      ],
+      "points": 15,
+      "fw": {
+        "ok": true,
+        "frames": 205,
+        "reached": 15,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 205,
+        "reached": 15,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        28,
+        1,
+        5
+      ],
+      "points": 15,
+      "fw": {
+        "ok": true,
+        "frames": 205,
+        "reached": 15,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 205,
+        "reached": 15,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        8,
+        1,
+        17
+      ],
+      "points": 31,
+      "fw": {
+        "ok": true,
+        "frames": 439,
+        "reached": 31,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 439,
+        "reached": 31,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        29,
+        1,
+        17
+      ],
+      "points": 30,
+      "fw": {
+        "ok": true,
+        "frames": 425,
+        "reached": 30,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 425,
+        "reached": 30,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        8,
+        1,
+        31
+      ],
+      "points": 45,
+      "fw": {
+        "ok": true,
+        "frames": 636,
+        "reached": 45,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 636,
+        "reached": 45,
+        "reason": null
+      }
+    },
+    {
+      "t": [
+        29,
+        1,
+        31
+      ],
+      "points": 46,
+      "fw": {
+        "ok": true,
+        "frames": 657,
+        "reached": 46,
+        "reason": null
+      },
+      "rv": {
+        "ok": true,
+        "frames": 657,
+        "reached": 46,
+        "reason": null
+      }
+    }
+  ],
+  "saved": "34f34d34391e08314475e60509038ba56cfb99618e49089c164b77b6ea1e6339",
+  "rolledBack": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+  "archiveBytesExactFirstIncorporation": true,
+  "sourceOnly": true,
+  "controlled": true,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "modelIndependentCredit": false
+}

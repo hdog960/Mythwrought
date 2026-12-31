@@ -1,3 +1,4 @@
+import {snow} from '../civilization/scout2-snow.mjs';
 // Pack 1 + Pack 4 authored physical faces for the existing nine-float terrain
 // vertex ABI. No new shader, texture IDs, biome130 registration or world writes.
 // Pack 1 uses original source face pixels (bounded 4x4 texel bake); Pack 4
@@ -133,7 +134,20 @@ function geometry(asset,compact=false){
  }else{
   parts=asset.sourcePack===1?trianglesForPack1(asset,compact):trianglesForPack4(asset);
  }
- if(fitted)parts={...parts,opaque:fittedBearingRuntime.appendPacked(parts.opaque,fitted,[0,0,0],MATERIAL_COLOR),insetSides:false};
+ if(fitted){
+  const clear=fitted.filter(p=>p.material==='clearGlass');
+  if(clear.length){
+   if(asset.asset!=='pack4:032'||clear.length!==1||clear[0].source!==snow.sourceVersion)throw Error('Unbound fitted transom');
+   const glass=[];
+   const b=clear[0].box;
+   for(const face of [[0,4,6,2],[1,3,7,5],[0,1,5,4],[2,6,7,3],[0,2,3,1],[4,5,7,6]])for(const i of [0,1,2,0,2,3]){
+    const pos=[0,1,2].map(j=>b[j+3*((face[i]>>j)&1)]);
+    emit(glass,[0,0,0],pos,clear[0].tint,.27,[pos[0],pos[1]]);
+   }
+   parts={...parts,transparent:new Float32Array([...parts.transparent,...glass])};
+  }
+  parts={...parts,opaque:fittedBearingRuntime.appendPacked(parts.opaque,clear.length?fitted.filter(p=>p.material!=='clearGlass'):fitted,[0,0,0],MATERIAL_COLOR),insetSides:false};
+ }
  if((parts.opaque.length+parts.transparent.length)/9>legacySectionVertices)
   throw RangeError('One authored manual1/4 shape exceeds mobile vertex budget');
  if(geometryCache.size>=CACHE_LIMIT)geometryCache.delete(geometryCache.keys().next().value);
@@ -325,7 +339,17 @@ export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VE
   add(opaque,parts.opaque,compiled.contacts?.offsets.get(index));add(transparent,parts.transparent);
  }
  const appended=extra.reduce((buf,e)=>fittedBearingRuntime.appendPacked(buf,e.parts,e.at,MATERIAL_COLOR),new Float32Array(opaque));
- return Object.freeze({opaque:appended,transparent:new Float32Array(transparent),
+ // Keep the existing draw order and indexed fitting receiver. Only a pure
+ // upper packet of this source's roof bearings can enter this branch.
+ const snowOnly=section>0&&!entries.length&&!draw&&extra.length>0&&
+   extra.every(r=>r.parts.length===1&&r.parts[0].source===snow.sourceVersion)
+ if(snowOnly){
+  const indexedOpaque=indexTerrainTriangles([appended])
+  if(indexedOpaque.indices.length!==extraVertices||indexedOpaque.vertices.length/9>MAX_INDEXED_TERRAIN_VERTICES)
+   throw new Manual14ChunkBudgetExceeded([cx,cz,section].join(','))
+  draw={indexedOpaque}
+ }
+ return Object.freeze({opaque:snowOnly?new Float32Array():appended,transparent:new Float32Array(transparent),
    ...draw,
    instances:entries.length,vertices:compiled.vertices+extraVertices,
    compactPack1:compiled.compact&&(!compiled.packed||Boolean(compiled.packedRows)),

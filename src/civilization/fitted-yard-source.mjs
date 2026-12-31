@@ -1,3 +1,4 @@
+import {snow} from './scout2-snow.mjs';
 import {scoutTradeRows} from './scout4-trade-rows.mjs';
 import {biome130Block} from '../biome130-registry.mjs';
 import {UPPER_MIN_Y} from '../world-height.mjs';
@@ -19,7 +20,8 @@ if (pinned?.profile.observatory) {
 if(Array.isArray(b.voxels)&&pinned?.profile.scout4Choices)return scoutTradeRows(b,pinned.profile.scout4Choices);
 if(Array.isArray(b.voxels)&&b.category==='bank'){const{prepareBankDoors,readBankFixtures,bankSource}=await import('./bank-source.mjs'),{bankStructuralChoices,bankLanternSupport}=await import('./bank-lantern-support.mjs'),plan={canonicalId:b.id,sourceVersion:v,turns:0};if(!bankSource(plan)||!await prepareBankDoors(b,plan))throw Error('Wrong exact fitted bank stock source');const a=bankStructuralChoices(b,plan),support=bankLanternSupport(b,plan);if(!a||!support)throw Error('Wrong exact fitted bank fixture source');const choices=new Map([...a,...readBankFixtures(b,plan)].map(x=>[key(x.at),x]));return b.voxels.map(({x,y,z,material:asset,kind:role,orientation,physicalVariant})=>{const c=choices.get(key([x,y,z]));return{at:[x,y,z],asset,role,...((c?.orientation??orientation)!==undefined&&{orientation:c?.orientation??orientation}),...((c?.variant??physicalVariant)!==undefined&&{variant:c?.variant??physicalVariant})}}).concat([{at:support.at,asset:'builtin:wood',role:'support'}]);}if(Array.isArray(b.voxels)){const {prepareReviewedGeneralStore}=await import('./original-general-store.mjs');const r=await prepareReviewedGeneralStore(b,v);if(!r||r.authority!==false)throw Error('Wrong exact fitted commerce stock source');const choices=new Map(r.choices.map(x=>[key(x.at),x]));return b.voxels.flatMap(({x,y,z,material:asset,kind:role,orientation,physicalVariant})=>{const k=key([x,y,z]),c=choices.get(k);return r.skip.some(a=>key(a)===k)?[]:[{at:r.moves.find(m=>key(m.from)===k)?.to??[x,y,z],asset,role,orientation:c?.orientation??orientation,variant:c?.variant??physicalVariant}]}).concat(r.supports.map(x=>({at:x.at,asset:'builtin:wood',role:'support'}))).map(({at,asset,role,orientation,variant})=>({at,asset,role,...(orientation!==undefined&&{orientation}),...(variant!==undefined&&{variant})}));}const {originalModuleStaticPlacements}=await import('./settlement-materializer.mjs');const role=new Map(b.modules.flatMap(m=>m.cells.map(c=>[key(c.slice(0,3)),m.role])));return originalModuleStaticPlacements(b,v).map(x=>({...x,role:role.get(key(x.at))}));}
 async function bind(p,b,c,s){if(!supportedPose(p,s)||fit.candidate(s)!==p)throw Error('Wrong fitted source plan');if(b?.id!==p.producerId||b.biome!==p.biome||c?.canonicalId!==p.canonicalId||c.sourceVersion!==p.sourceVersion)throw Error('Wrong fitted source identity');await fit.ensureSource(p);return fit.bindBlueprint(p,b,c,await ordered(b,p.sourceVersion));}
-async function resolve(p,catalog,s){if(!supportedPose(p,s)||!fit.sourceDraft(s)||fit.candidate(s)!==p)throw Error('Wrong fitted source reference');const e=catalog.get(p.canonicalId);if(e?.sourceVersion!==p.sourceVersion||!e.settlements?.includes(p.classification))throw Error('Wrong fitted source registered role');const b=await catalog.loadBlueprint(p.canonicalId,{settlement:p.classification,version:p.sourceVersion});await bind(p,b,e.placement,s);const {resolveHearthCell}=await import('./hearth-materializer.mjs');const rows=(await ordered(b,p.sourceVersion)).filter(c=>/^pack[14]:/.test(c.asset)).map(c=>{const x=resolveHearthCell(c);return {asset:c.asset,numericId:x.numericId,at:at(s,c.at),orientation:x.orientation,...(x.variant!==null&&{variant:x.variant}),...(c.supportAt&&{supportAt:at(s,c.supportAt)})}});if(rows.length!==p.manualRows||new Set(rows.map(x=>key(x.at))).size!==rows.length)throw Error('Fitted exact manual received rows mismatch');return{recipeBytes:new TextEncoder().encode(JSON.stringify(p.profile)),rows};}
+async function resolve(p,catalog,s){if(!supportedPose(p,s)||!fit.sourceDraft(s)||fit.candidate(s)!==p)throw Error('Wrong fitted source reference');const e=catalog.get(p.canonicalId);if(e?.sourceVersion!==p.sourceVersion||!e.settlements?.includes(p.classification))throw Error('Wrong fitted source registered role');const b=await catalog.loadBlueprint(p.canonicalId,{settlement:p.classification,version:p.sourceVersion});return materializeFittedRows(p,b,e.placement,s)}
+async function materializeFittedRows(p,b,c,s){await bind(p,b,c,s);const {resolveHearthCell}=await import('./hearth-materializer.mjs');const rows=(await ordered(b,p.sourceVersion)).filter(c=>/^pack[14]:/.test(c.asset)).map(c=>{const x=resolveHearthCell(c);return {asset:c.asset,numericId:x.numericId,at:at(s,c.at),orientation:x.orientation,...(x.variant!==null&&{variant:x.variant}),...(c.supportAt&&{supportAt:at(s,c.supportAt)})}});if(rows.length!==p.manualRows||new Set(rows.map(x=>key(x.at))).size!==rows.length)throw Error('Fitted exact manual received rows mismatch');return{recipeBytes:new TextEncoder().encode(JSON.stringify(p.profile)),rows};}
 function checkStock(w,v,s,r){const a=at(s,r.at),id=r.asset,need=(q,msg)=>{if(!q)throw Error('Fitted actual stock ownership: '+msg+' '+id+' '+key(a));};if(id.startsWith('biome130:')){const orientation=typeof r.orientation==='number'?r.orientation:({north:0,east:1,south:2,west:3,none:0}[r.orientation??'north']),block=biome130Block(id,orientation);need(block.solid&&w.get(...a)===block.blockId&&(w.rotationAt?.(...a)??0)===orientation&&!w.getPack2State?.(...a)&&!w.pack3Runtime?.get(a)&&!w.pack5Layer?.cell(a)&&!v.readRow(a),'exact fitted biome130 stock');return block.blockId+':'+orientation;}
  if(id==='local:oak'){need(w.get(...a)===0&&!w.getPack2State?.(...a)&&!w.pack3Runtime?.get(a)&&!w.pack5Layer?.cell(a)&&!v.readRow(a),'empty exact support host');return 'exact-empty-support';}
  if(/^(builtin|live):/.test(id)){const n={'stone':3,'wood':4,'dirt':2}[id.split(':')[1]];need(n&&w.get(...a)===n&&!w.getPack2State?.(...a)&&!w.pack3Runtime?.get(a)&&!w.pack5Layer?.cell(a)&&!v.readRow(a),'solid');return n;}
@@ -29,3 +31,31 @@ function checkStock(w,v,s,r){const a=at(s,r.at),id=r.asset,need=(q,msg)=>{if(!q)
  if(id.startsWith('pack5:')){const st=w.pack5Layer?.cell(a);need(st&&st.symbolicId===id&&st.rotation===x.orientation&&st.variant===x.variant&&eq(st.anchor,a)&&!v.readRow(a)&&!w.pack3Runtime?.get(a),'Pack5');return JSON.stringify(st);}
  throw Error('Unimplemented fitted stock material '+id);}
 export const fittedYardProfiles=Object.freeze(fit.sourceProfiles.map(p=>Object.freeze({candidate:s=>fit.candidate(s)===p,plan:s=>fit.candidate(s)===p&&supportedPose(p,s),source:s=>fit.candidate(s)===p&&supportedPose(p,s)&&fit.sourceDraft(s),recipe:p.profileSha256,rows:p.manualRows,biome:p.biome,site:p.classification,bind:(b,c,s)=>bind(p,b,c,s),resolve:(c,s)=>resolve(p,c,s),window:()=>false,protect:(s,a)=>fit.protect(s,a),fixture:(w,v)=>fit.mountWorld(w,v,checkStock)})));
+
+// Private structural intake. Does not issue admissions or register a settlement.
+
+import {isSettlementSizeEligible} from './settlement-catalog-offer.mjs';
+import {allowsNewAlphaBuilding} from './alpha-building-scope.mjs';
+export async function openStructuralIntake(catalog,prior,origin){
+ const id=prior.canonicalId,meta=catalog.get(id),p=fit.sourceProfiles.find(x=>x.canonicalId===id);
+ if(!p||snow.canonicalId!==id||snow.sourceVersion!==p.sourceVersion||
+    meta?.sourceVersion!==p.previous||prior.sourceVersion!==p.previous||meta.biome!==p.biome||
+    !isSettlementSizeEligible(p.classification,meta.size))throw Error('Unbound predecessor or ineligible size');
+ const blueprint=structuredClone(await catalog.inspectBlueprint(id,p.previous));
+ await fit.ensureSource(p)
+ if(!eq(origin,[469,17,470]))throw Error('Foreign detached Snow control')
+ blueprint.voxels.push(...structuredClone(p.profile.extra))
+ blueprint.unresolvedDependencies.push({ref:'pack2:015',issue:blueprint.unresolvedDependencies[0].issue})
+ blueprint.localBearings=structuredClone(p.profile);
+ const contract={...structuredClone(prior),sourceVersion:p.sourceVersion};
+ const draft={canonicalId:id,sourceVersion:p.sourceVersion,recipeSha256:p.profileSha256,origin:[...origin],turns:0,count:p.manualRows};
+ if(!allowsNewAlphaBuilding(draft)||!supportedPose(p,draft))throw Error('Ineligible fitted source');
+ const resolveSource=async s=>{
+  if(!fit.sourceDraft(s)||!eq(s.origin,draft.origin)||fit.candidate(s)!==p)throw Error('Foreign fitted pose');
+  const out=await materializeFittedRows(p,blueprint,contract,s);
+  return out;
+ };
+ const {fingerprintManual14Rows}=await import('../builder-assets/manual14-expanded-documents.mjs');
+ const source={...draft,rowsSha256:await fingerprintManual14Rows((await resolveSource(draft)).rows,draft)};
+ return {source,resolveSource,blueprint:structuredClone(blueprint),contract:structuredClone(contract)};
+}

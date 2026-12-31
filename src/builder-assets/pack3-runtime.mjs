@@ -1,3 +1,4 @@
+import {exactNorthWorld} from './scout2-north.mjs'
 import {fittedBearingRuntime as fit} from '../civilization/fitted-bearing-runtime.mjs';
 import {markMobSourceMutation} from '../mobs/source-edit-epoch.mjs';
 // Pack 3 isolated physical runtime bridge candidate. Not activated in main.mjs.
@@ -576,8 +577,9 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     if(raw.length>400000){
       // Preserve every fitting v1 image byte-for-byte. normalize() already reads
       // an omitted orientation as north. Never omit the authored or clearance flags.
+      const exactNorth=exactNorthWorld(world,doc);
       for(const row of doc.entries)
-        if(row.authoredRoof===true&&row.orientation===0)delete row.orientation;
+        if((exactNorth||row.authoredRoof===true)&&row.orientation===0)delete row.orientation;
       raw=JSON.stringify(doc);
       if(raw.length>400000)throw new RangeError('Pack 3 overlay exceeds storage limit');
     }

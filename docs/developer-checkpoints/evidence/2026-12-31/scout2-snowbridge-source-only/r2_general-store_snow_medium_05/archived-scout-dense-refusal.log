@@ -1,0 +1,14 @@
+Authenticated 8daf782be0a8464ed3f862177927af664ba72249579068c8ec931fb0f079186c
+prepare
+mount
+mounted
+FAIL r2:general-store:snow:medium:05 Error: Upper section exceeds inherited 864 KiB budget
+    at Object.validateUpperFurnishings (file:///workspace/d2/q12/src/civilization/settlement-materializer.mjs:451:23)
+    at verify (file:///workspace/d2/q12/verify.mjs:118:125)
+    at run (file:///workspace/d2/q12/verify.mjs:267:19)
+    at async file:///workspace/d2/q12/verify.mjs:292:6 sky:31,31,1 { phase: 'section-resident', bytes: 998388, cap: 884736 } RangeError: Upper section exceeds inherited 864 KiB budget
+    at validateUpperSectionGeometry (file:///workspace/d2/q12/src/world-height-budget.mjs:106:26)
+    at Object.validateUpperFurnishings (file:///workspace/d2/q12/src/civilization/settlement-materializer.mjs:446:37)
+    at verify (file:///workspace/d2/q12/verify.mjs:118:125)
+    at run (file:///workspace/d2/q12/verify.mjs:267:19)
+    at async file:///workspace/d2/q12/verify.mjs:292:6

@@ -170,7 +170,7 @@ export function createPack5GpuStream(gl,layer,{
       const flush=()=>{
         if(!items.length)return;
         pages.push({key:tile+'#'+index++,items,bytes,near,partition,
-          signature:items.map(rowKey).join('|')});
+          signature:items.map(rowKey).join('|')+'#'+bytes});
         items=[];bytes=0;near=Infinity;
       };
       for(const {record,d} of rows){
@@ -180,7 +180,7 @@ export function createPack5GpuStream(gl,layer,{
           if(!partitionMeshes.has(key))partitionMeshes.set(key,pack5IndexedPartition(layer.meshAt(record.anchor)));
           const mesh=partitionMeshes.get(key);
           cost=mesh.vertices.byteLength+mesh.indices.byteLength;
-        }else cost=rowSize(record,sizes);
+        }else cost=rowSize(record,sizes)+(layer.fittedExtraBytes?.(record)??0);
         // A single large authored mesh must never bypass the page upload
         // cap; its stored physical collision and picking remain unchanged.
         if(cost>pageBytes){oversizedInstances++;continue;}

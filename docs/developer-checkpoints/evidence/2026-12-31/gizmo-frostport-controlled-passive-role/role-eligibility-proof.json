@@ -1,0 +1,880 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "1036104d25e9544688c6a9fed6f4055e7127a531",
+  "revision": 1724,
+  "id": "r1:harbor-office:snow:large:001",
+  "version": "de77d70a90839c90f7b963f94e01de610a0e3ffc2065f88f8242d02417cad902",
+  "contract": "876d09afce94b186499c0bf9059e884f2341e8ad2870fec2adcb057893fa9d1c",
+  "sourceReceipt": "05002067fd15600bc4c6b968835814e8a9025457",
+  "sourceProofSha256": "a2d77c8f1e5d2d399f3337bb12064509278c03c63377c3ba49ea0f3cb6361dc8",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "town",
+  "sourceCategory": "harbor-office",
+  "exactRegistration": {
+    "key": "frostport",
+    "canonicalId": "r1:harbor-office:snow:large:001",
+    "sourceVersion": "de77d70a90839c90f7b963f94e01de610a0e3ffc2065f88f8242d02417cad902",
+    "placementContractSha256": "876d09afce94b186499c0bf9059e884f2341e8ad2870fec2adcb057893fa9d1c",
+    "sourceCategory": "harbor-office",
+    "entrance": [
+      18,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood"
+    ],
+    "fixtures": [
+      [
+        "winter-ship-tax-ledger",
+        [
+          7,
+          1,
+          5
+        ]
+      ],
+      [
+        "ice-port-map-cabinet",
+        [
+          29,
+          1,
+          5
+        ]
+      ],
+      [
+        "unpowered-cargo-lift",
+        [
+          7,
+          1,
+          17
+        ]
+      ],
+      [
+        "frozen-manifest-locker",
+        [
+          28,
+          1,
+          17
+        ]
+      ],
+      [
+        "packed-freight-rack",
+        [
+          7,
+          1,
+          31
+        ]
+      ],
+      [
+        "customs-warden-bench",
+        [
+          28,
+          1,
+          31
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "forward-ship-customs-great-hall",
+        [
+          8,
+          1,
+          5
+        ]
+      ],
+      [
+        "long-west-cargo-assessment",
+        [
+          8,
+          1,
+          17
+        ]
+      ],
+      [
+        "long-east-port-authority",
+        [
+          29,
+          1,
+          17
+        ]
+      ]
+    ],
+    "exactHarborPassiveEvidence": {
+      "mode": "explicit-inactive-economy-ships-ice-static-wood",
+      "author": {
+        "program": "large U-plan winter customs citadel open to central snow court, unequal solid side arms, snow-load roof trusses",
+        "designMethod": "fixed coordinate authored floorplan and silhouette",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+        "roofBearingApproval": false,
+        "physicalPackWindowABI": "unresolved pack4:030",
+        "economy": false,
+        "shipControl": false,
+        "realIceMechanics": false
+      },
+      "exhibits": [
+        {
+          "at": [
+            7,
+            1,
+            5
+          ],
+          "asset": "live:wood",
+          "purpose": "winter-ship-tax-ledger",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            29,
+            1,
+            5
+          ],
+          "asset": "live:wood",
+          "purpose": "ice-port-map-cabinet",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            7,
+            1,
+            17
+          ],
+          "asset": "live:wood",
+          "purpose": "unpowered-cargo-lift",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            28,
+            1,
+            17
+          ],
+          "asset": "live:wood",
+          "purpose": "frozen-manifest-locker",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            7,
+            1,
+            31
+          ],
+          "asset": "live:wood",
+          "purpose": "packed-freight-rack",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            28,
+            1,
+            31
+          ],
+          "asset": "live:wood",
+          "purpose": "customs-warden-bench",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        }
+      ]
+    }
+  },
+  "roleRegistrationFiles": [
+    {
+      "path": "tools/civilization/approved-visitor-lodges.mjs",
+      "previousSha256": "2fa655da5f5f73793000290ed7e4e6bf376c32658d159473aa90d56ca69122b8",
+      "sha256": "4f81f2ebf7af51d2ea14b292d16deaa7d032e12b292c04391ebb7e72d4c57aac"
+    },
+    {
+      "path": "src/civilization/ordinary-single-shop-health.mjs",
+      "previousSha256": "488c560a969f6c32760cac49b664e43895c677fa682533f9d5106d17039439a9",
+      "sha256": "6b9d527d27c342fb48cf797a677d08415f736778f380eadf854917068c939cc7"
+    }
+  ],
+  "sourceEvidence": {
+    "authorProgram": {
+      "program": "large U-plan winter customs citadel open to central snow court, unequal solid side arms, snow-load roof trusses",
+      "designMethod": "fixed coordinate authored floorplan and silhouette",
+      "structuralApproval": false,
+      "weatherproofApproval": false,
+      "creatorApproval": false,
+      "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+      "roofBearingApproval": false,
+      "physicalPackWindowABI": "unresolved pack4:030",
+      "economy": false,
+      "shipControl": false,
+      "realIceMechanics": false
+    },
+    "stockPhysicalExhibits": [
+      {
+        "at": [
+          7,
+          1,
+          5
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "winter-ship-tax-ledger",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          29,
+          1,
+          5
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "ice-port-map-cabinet",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          7,
+          1,
+          17
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "unpowered-cargo-lift",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          28,
+          1,
+          17
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "frozen-manifest-locker",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          7,
+          1,
+          31
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "packed-freight-rack",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          28,
+          1,
+          31
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "customs-warden-bench",
+        "workingMechanics": false
+      }
+    ],
+    "allPhysicalWoodFullCell": true,
+    "exactNoRegisteredService": true,
+    "noInventedTaxTradeShipControlCargoLiftOrIceMechanics": true,
+    "archiveAuditSha256": "6872fe91c2d2bccc9a72767c786b07469484f8db5cd7213dcdc698df3dfec7c5"
+  },
+  "exactRetainedControlledActual": {
+    "sourcesVerifiedAtFirstIncorporation": true,
+    "actualStockSourceReadback": 3365,
+    "walkable": 666,
+    "rayMeshCount": 40,
+    "rooms": [
+      [
+        "forward-ship-customs-great-hall",
+        [
+          8,
+          1,
+          5
+        ]
+      ],
+      [
+        "long-west-cargo-assessment",
+        [
+          8,
+          1,
+          17
+        ]
+      ],
+      [
+        "long-east-port-authority",
+        [
+          29,
+          1,
+          17
+        ]
+      ]
+    ],
+    "portals": [
+      {
+        "from": "outside",
+        "to": "forward-ship-customs-great-hall",
+        "at": [
+          18,
+          1,
+          1
+        ],
+        "passable": true,
+        "opening": "three-wide-winter-harbor-gate"
+      },
+      {
+        "from": "forward-ship-customs-great-hall",
+        "to": "long-west-cargo-assessment",
+        "at": [
+          6,
+          1,
+          10
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      },
+      {
+        "from": "forward-ship-customs-great-hall",
+        "to": "long-east-port-authority",
+        "at": [
+          30,
+          1,
+          10
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      }
+    ],
+    "warm": [
+      {
+        "t": [
+          18,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          6,
+          1,
+          10
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          30,
+          1,
+          10
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          8,
+          1,
+          5
+        ],
+        "points": 15,
+        "fw": {
+          "ok": true,
+          "frames": 205,
+          "reached": 15,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 205,
+          "reached": 15,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          28,
+          1,
+          5
+        ],
+        "points": 15,
+        "fw": {
+          "ok": true,
+          "frames": 205,
+          "reached": 15,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 205,
+          "reached": 15,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          8,
+          1,
+          17
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 439,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 439,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          29,
+          1,
+          17
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 425,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 425,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          8,
+          1,
+          31
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          29,
+          1,
+          31
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 657,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 657,
+          "reached": 46,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "t": [
+          18,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          6,
+          1,
+          10
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          30,
+          1,
+          10
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          8,
+          1,
+          5
+        ],
+        "points": 15,
+        "fw": {
+          "ok": true,
+          "frames": 205,
+          "reached": 15,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 205,
+          "reached": 15,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          28,
+          1,
+          5
+        ],
+        "points": 15,
+        "fw": {
+          "ok": true,
+          "frames": 205,
+          "reached": 15,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 205,
+          "reached": 15,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          8,
+          1,
+          17
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 439,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 439,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          29,
+          1,
+          17
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 425,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 425,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          8,
+          1,
+          31
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          29,
+          1,
+          31
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 657,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 657,
+          "reached": 46,
+          "reason": null
+        }
+      }
+    ],
+    "exactSavedCold": "34f34d34391e08314475e60509038ba56cfb99618e49089c164b77b6ea1e6339",
+    "exactBaselineRollback": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+    "playerRetained": true,
+    "separateProcessCold": true,
+    "rawAuditSha256": "6872fe91c2d2bccc9a72767c786b07469484f8db5cd7213dcdc698df3dfec7c5"
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "needsDispatcherOrdinaryLot": true,
+  "needsPixelActualOrdinaryRoleSaveCold": true,
+  "roleEvidenceOnly": true,
+  "noReplay": true
+}

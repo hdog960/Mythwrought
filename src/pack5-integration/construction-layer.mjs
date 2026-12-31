@@ -310,6 +310,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
       return false;
     },
     /** Upload-ready authored triangle buffers for exactly one placed instance. */
+    fittedExtraBytes(record){return fitted.snowExtras(world,record);},
     meshAt(cell){
       const record=fixture.cell(cell);
       if(!record)return null;
