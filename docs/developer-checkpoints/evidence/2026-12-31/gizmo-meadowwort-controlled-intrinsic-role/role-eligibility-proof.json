@@ -1,0 +1,116 @@
+{
+  "schema": "mythwrought.gizmo-controlled-stock-merchant-intrinsic-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "f45fa9fe51936163fffc90fad2ac43644b08ebe6",
+  "revision": 1749,
+  "id": "r2:potion-shop:temperate:small:01",
+  "version": "2ad1201ead0bf8dc065459703a909eeaf70393249d0709b250b4bfe7bad10ecc",
+  "contract": "473e130f4b0b4254299c828e776ec15b8982eedcd8ad476a30a604371537dbc8",
+  "sourceReceipt": "a0ece693a4d21783204d2c1768c7e483811f662a",
+  "sourceProofSha256": "8dcee6ac68b9918a8356245fa390c64c37e32dbc38b492be0588dffda49afa7a",
+  "role": "potion-shop",
+  "occupation": "shopkeeper",
+  "classification": "village",
+  "workerFree": false,
+  "genuineIntrinsicRoleBehavior": true,
+  "actualControlledMountedWorker": true,
+  "actualPaidStockTransaction": true,
+  "actualCompletedShiftRestock": true,
+  "actualControlledColdRecovery": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "normalBrowserSave": false,
+  "modelIndependentCredit": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "sourcePreserved": true,
+  "sourceGeometryUnchanged": true,
+  "sourceIndexedWarmColdPreviouslyVerified": true,
+  "exactSourceBankReopened": true,
+  "authorFittedLanternAndFixturesPreserved": true,
+  "noCraftingOrMagicOrHeatClaim": true,
+  "stockActualRoleOverlay": false,
+  "syntheticNamespaceOnly": true,
+  "terms": {
+    "itemId": "artifice:material:frontier-meadow-dawn-dew",
+    "buy": 120,
+    "sell": 80,
+    "capacity": 8,
+    "dailyTopUp": true
+  },
+  "route": {
+    "points": 58,
+    "fixtures": 9,
+    "actualFirstCycle": 1,
+    "actualSecondCycle": 2,
+    "authoredDoorHalves": 4,
+    "manualRows": 6259,
+    "indexedRows": 3
+  },
+  "earnings": [
+    {
+      "side": "buy",
+      "units": 120,
+      "committed": true
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "committed": true
+    },
+    {
+      "side": "buy",
+      "units": 120,
+      "committed": true
+    }
+  ],
+  "restocks": [
+    {
+      "cycle": 1,
+      "quantity": 8
+    },
+    {
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "exactLedgerSha256": "2de536870eca6c3b6f2316a65ed8439eb68eea613994862723ad12409cfce138",
+  "actualSeconds": {
+    "warm": 14.5546336,
+    "cold": 11.956825,
+    "total": 26.5114586
+  },
+  "rawFiles": {
+    "exact-receiver-preflight.json": "fa62bc8f0334620f273dc69d22ab48ac4eeae12ccec2a7594d6fdbfcbc7281f5",
+    "potion-shop-controlled-bank.packet": "398221a40707a118697fcb960496ebccd16e0ffdcf8cc20408f563196fdf274d",
+    "meadowwort-actual-warm.json": "e2a7ae6de257cc051974020770a681486f69a8a61eccf089010306a12bbf42ae",
+    "meadowwort-actual-cold.json": "246d526747f4f8fbf31453beea9c508979b5cc91bac40643ad305e416680b2de",
+    "meadowwort-actual-ledger.json": "2de536870eca6c3b6f2316a65ed8439eb68eea613994862723ad12409cfce138",
+    "meadowwort-actual-db.json": "80d90c0fd085e1b851d7ce5ae728964b63a93a03c8a04284be66bce425eeffb5",
+    "meadowwort-actual-world.json": "5ceeaf084b3a5c87201f62a3514d032acdd4a1a5ed5613d31010456d7334c12d",
+    "meadowwort-customer-diagnostic-q1747.json": "c83968a1f0ee12f9b53c164a23a15ab3f77a1e69c025b178f3ff1456b0d565d1"
+  },
+  "actualCustomerRoundtrip": true,
+  "actualCustomerRoundtripSha256": "c83968a1f0ee12f9b53c164a23a15ab3f77a1e69c025b178f3ff1456b0d565d1",
+  "customerSamples": 850,
+  "customerForwardFrames": 190,
+  "customerReturnFrames": 193,
+  "negativeControls": {
+    "duplicateLedgerUnchanged": true,
+    "wrongSource": {
+      "ok": false,
+      "state": "merchant-unavailable"
+    },
+    "insufficient": {
+      "ok": false,
+      "reason": "insufficient-stock"
+    },
+    "duplicate": {
+      "definitiveDenial": true
+    }
+  },
+  "noLiveCraftingOrHeat": true,
+  "finiteDelivery": false,
+  "priorEvidencePreserved": true
+}

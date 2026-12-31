@@ -1,0 +1,118 @@
+{
+  "authority": false,
+  "controlledDiagnosticOnly": true,
+  "sourceVersion": "2ad1201ead0bf8dc065459703a909eeaf70393249d0709b250b4bfe7bad10ecc",
+  "sourceBankSha256": "398221a40707a118697fcb960496ebccd16e0ffdcf8cc20408f563196fdf274d",
+  "exactRoofOwner": 9616,
+  "roleCredit": 0,
+  "noActorTradeOrGeometryReplay": true,
+  "course": [
+    [
+      9.600000000000001,
+      5,
+      -27.5
+    ],
+    [
+      9.600000000000001,
+      5,
+      -25.5
+    ],
+    [
+      9.600000000000001,
+      5,
+      -24.5
+    ],
+    [
+      9.600000000000001,
+      5,
+      -23.5
+    ],
+    [
+      9.600000000000001,
+      5,
+      -22.5
+    ],
+    [
+      10.5,
+      5,
+      -22.5
+    ],
+    [
+      10.5,
+      5,
+      -21.5
+    ],
+    [
+      10.5,
+      5,
+      -20.5
+    ],
+    [
+      10.5,
+      5,
+      -19.5
+    ],
+    [
+      10.5,
+      5,
+      -18.5
+    ],
+    [
+      10.5,
+      5,
+      -17.5
+    ],
+    [
+      10.5,
+      5,
+      -16.5
+    ],
+    [
+      11.5,
+      5,
+      -16.5
+    ]
+  ],
+  "testedSamples": 850,
+  "failures": [],
+  "actualPhysics": [
+    {
+      "direction": "forward",
+      "frames": 190,
+      "points": 13,
+      "player": {
+        "x": 11.411326908731,
+        "feet": 5,
+        "z": -16.471869859684272,
+        "yaw": 1.8333407714785905,
+        "pitch": 0,
+        "vX": 4.115480891009479,
+        "vZ": -0.8677264354243427,
+        "vY": 0,
+        "onGround": true,
+        "coyote": 0.09,
+        "jumpBuffer": 0
+      }
+    },
+    {
+      "direction": "reverse",
+      "frames": 193,
+      "points": 13,
+      "player": {
+        "x": 9.599998897655526,
+        "feet": 5,
+        "z": -27.4156290602606,
+        "yaw": 3.1415795881375996,
+        "pitch": 0,
+        "vX": 0.000055528171822857016,
+        "vZ": -4.249999988112021,
+        "vY": 0,
+        "onGround": true,
+        "coyote": 0.09,
+        "jumpBuffer": 0
+      }
+    }
+  ],
+  "physicsFailures": [],
+  "actualPhysicalForwardAndReturn": true
+}
