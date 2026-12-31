@@ -121,6 +121,7 @@ const passiveLodgeHealthSources=Object.freeze([
  ['r1:lighthouse:enchanted-forest:small:003','0023b9d44c00f91d62c975f406d50ae1394a1c3a5c3d871fbf815dfb76168379','enchanted-forest','af411880ddb7b513c4c8761cb43bd84bf4e10de1be0e922edff8bfb71f09cfdf','village'],
  ['r1:lighthouse:temperate:medium:001','f854ad73879d8458e29aa03745cdccb2833fcb66ef1917a3b1640e9c98fa6458','temperate','bd021f5758ca5c59428a0c1e3cff3edec7c4f8219c460145f2e8181b738747c5','village'],
  ['r1:lighthouse:enchanted-forest:large:001','719fe6695091952301df9f5377f1fab5ed038d8ea7e8f602f9451a2f4519655b','enchanted-forest','d62f7e108723be4fe2dd467308f7740bbed107f8c7da4f370a441a273fd657e9','town'],
+ ['r1:lighthouse:desert:large:001','47883d8589c561a21a194d15737ad072780e43471d838bc066c22ce14a9c22d3','desert','8d00f47e5bed3b8d7545c3a6fcb943452863164b9e5b98177a3ca7d77fb238b4','town'],
  ['r1:harbor-office:temperate:small:002','6a42706f1b179da9a646d7d5e60f5929bfb73c21276fe1272e3b6fd323124bc7','temperate','21493354aecfe356a8f9e678993c40bb6c955e0872ebb6e2f6013a846e8c02d3','village'],
  ['r1:harbor-office:snow:large:001','de77d70a90839c90f7b963f94e01de610a0e3ffc2065f88f8242d02417cad902','snow','876d09afce94b186499c0bf9059e884f2341e8ad2870fec2adcb057893fa9d1c','town'],
  ['r1:harbor-office:temperate:small:001','265a0407bda3869528089594e0d3d8f9df0231206778c5b0dde8d8a710aaa07d','temperate','3e817c599330f97236bc290f40ba458c2b9692b9ad091c132df52fc79323fb31','village'],
