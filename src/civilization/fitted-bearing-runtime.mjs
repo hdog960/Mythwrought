@@ -1,3 +1,4 @@
+import {scout2Q1691StockProfiles} from './scout2-q1691-stock-only-pins.mjs';
 import {scout3Q1687Profiles} from './scout3-q1687-pins.mjs';
 import {scout3Profiles} from './scout3-q1684-pins.mjs';
 import {scout4Profiles} from './scout4-bearing-pins.mjs';
@@ -40,6 +41,6 @@ export function createFittedBearingRuntime(profiles){
  function appendPacked(stock,parts,cell,materialTag=21){if(!parts?.length)return stock;const out=new Float32Array(stock.length+parts.length*36*9);out.set(stock);let k=stock.length;for(const {box:b,tint}of parts)for(const [axis,face]of [[0,[0,4,6,2]],[0,[1,3,7,5]],[1,[0,1,5,4]],[1,[2,6,7,3]],[2,[0,2,3,1]],[2,[4,5,7,6]]]){const shade=axis===1?(face[0]===0?.69:1.07):axis===0?.86:.94;for(const i of [0,1,2,0,2,3]){const a=[0,1,2].map(j=>b[j+3*((face[i]>>j)&1)]);out.set([...a.map((n,j)=>cell[j]+n),...tint.map(v=>v*shade),a[0],a[2],materialTag],k);k+=9;}}return out;}
  return freeze({profiles:list,candidate,plan,source,sourceDraft,bindRole,bindBlueprint,fittedManualRow,markView,mountWorld,pack2Parts,emptyParts,biomeParts,worldParts,seat,desertOwner,worldCells,roofRows,reserved,protect,appendPacked});
 }
-export const fittedBearingRuntime=createFittedBearingRuntime([...yardLocalProfiles,...greenhouseLocalProfiles,...tradeLocalProfiles,...practicalForgeProfiles,watchtower418Profile,watchtower165Profile,...scout2FishingHarborProfiles,...scout1PalaceBathProfiles,...scout4Profiles,...scout3Profiles,...scout3Q1687Profiles]);
+export const fittedBearingRuntime=createFittedBearingRuntime([...yardLocalProfiles,...greenhouseLocalProfiles,...tradeLocalProfiles,...practicalForgeProfiles,watchtower418Profile,watchtower165Profile,...scout2FishingHarborProfiles,...scout1PalaceBathProfiles,...scout4Profiles,...scout3Profiles,...scout3Q1687Profiles,...scout2Q1691StockProfiles]);
 
 

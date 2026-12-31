@@ -1,0 +1,972 @@
+{
+  "id": "r1:fishing-lodge:temperate:medium:001",
+  "source": {
+    "canonicalId": "r1:fishing-lodge:temperate:medium:001",
+    "sourceVersion": "07ac9992ca2c1dda472649dfdf26db0efb1c0611b4b80adb1174ebcec4444407",
+    "recipeSha256": "7aa28a9b11a938e3889f67a1be8f0a9ce8478d076f2260054fcbfb69ee31685c",
+    "origin": [
+      469,
+      20,
+      471
+    ],
+    "turns": 0,
+    "count": 6,
+    "rowsSha256": "b3171f1cb425eefe51ff2165149e1b0fb5362fa4765abb10f45b6a0680400968"
+  },
+  "classification": "village",
+  "previous": "42c5a04531324de1bb6801eaa874d5de445743df531c18d78c888f8d8f58215b",
+  "contract": "395d765cd3d6fb594c9fbe975002c9051ee75f01913ca84d6834da7ff022aa85",
+  "origin": [
+    469,
+    20,
+    471
+  ],
+  "contacts": {
+    "visible": {
+      "parts": 5821,
+      "rooted": 5821,
+      "geometry": "7d6aee751956b25eb32ce96cab24277c5c9b98d67d5f4976061faf0df3ba5a68",
+      "links": "802675c7d34e00e50e4efd176fa37cea5d1fc948c990ce0735a11ed89d515815",
+      "contacts": 8303
+    },
+    "collision": {
+      "parts": 5821,
+      "rooted": 5821,
+      "geometry": "7d6aee751956b25eb32ce96cab24277c5c9b98d67d5f4976061faf0df3ba5a68",
+      "links": "802675c7d34e00e50e4efd176fa37cea5d1fc948c990ce0735a11ed89d515815",
+      "contacts": 8303
+    }
+  },
+  "windows": 5,
+  "warm": "96765f49df4cb60ddac164dc171b345e87163b2bf4289c0ad5bf4eee122d9a0c",
+  "cold": "96765f49df4cb60ddac164dc171b345e87163b2bf4289c0ad5bf4eee122d9a0c",
+  "saved": "ed7e5f4ef0d23e76e6e8926d7362c685838ccb4a89a903920af2f858dd28a262",
+  "rollback": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+  "proof": {
+    "phase": "cold",
+    "sections": [
+      {
+        "key": "sky:29,29,0",
+        "bytes": 146880
+      },
+      {
+        "key": "sky:29,30,0",
+        "bytes": 638940
+      },
+      {
+        "key": "sky:29,31,0",
+        "bytes": 400692
+      },
+      {
+        "key": "sky:30,29,0",
+        "bytes": 201528
+      },
+      {
+        "key": "sky:30,30,0",
+        "bytes": 506952
+      },
+      {
+        "key": "sky:30,31,0",
+        "bytes": 498840
+      },
+      {
+        "key": "sky:31,30,0",
+        "bytes": 96552
+      }
+    ],
+    "rows": 6,
+    "live": 2580,
+    "posts": 0,
+    "roof": 355,
+    "pack5": 0,
+    "fittedParts": 20,
+    "fittedSha": "31cd2206800851a6856c9f9cb0f7931c7bf301fe017c2c07f35638e5499c31bc",
+    "actualRayMeshWitnesses": [
+      {
+        "at": [
+          474,
+          22,
+          472
+        ],
+        "box": [
+          0,
+          0,
+          0.42,
+          0.045,
+          1,
+          0.58
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            474.01125,
+            22.25,
+            472.583
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.0030000000000427463,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          474,
+          22,
+          472
+        ],
+        "box": [
+          0.955,
+          0,
+          0.42,
+          1,
+          1,
+          0.58
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            474.96625,
+            22.25,
+            472.583
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.0030000000000427463,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          474,
+          22,
+          472
+        ],
+        "box": [
+          0.045,
+          0,
+          0.42,
+          0.955,
+          0.045,
+          0.58
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            474.2725,
+            22.048,
+            472.46
+          ],
+          "dir": [
+            0,
+            -1,
+            0
+          ],
+          "distance": 0.002999999999996561,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          474,
+          22,
+          472
+        ],
+        "box": [
+          0.045,
+          0.955,
+          0.42,
+          0.955,
+          1,
+          0.58
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            474.2725,
+            22.951999999999998,
+            472.46
+          ],
+          "dir": [
+            0,
+            1,
+            0
+          ],
+          "distance": 0.0030000000000001137,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          495,
+          22,
+          472
+        ],
+        "box": [
+          0,
+          0,
+          0.42,
+          0.045,
+          1,
+          0.58
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            495.01125,
+            22.25,
+            472.583
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.0030000000000427463,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          495,
+          22,
+          472
+        ],
+        "box": [
+          0.955,
+          0,
+          0.42,
+          1,
+          1,
+          0.58
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            495.96625,
+            22.25,
+            472.583
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.0030000000000427463,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          495,
+          22,
+          472
+        ],
+        "box": [
+          0.045,
+          0,
+          0.42,
+          0.955,
+          0.045,
+          0.58
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            495.2725,
+            22.048,
+            472.46
+          ],
+          "dir": [
+            0,
+            -1,
+            0
+          ],
+          "distance": 0.002999999999996561,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          495,
+          22,
+          472
+        ],
+        "box": [
+          0.045,
+          0.955,
+          0.42,
+          0.955,
+          1,
+          0.58
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            495.2725,
+            22.951999999999998,
+            472.46
+          ],
+          "dir": [
+            0,
+            1,
+            0
+          ],
+          "distance": 0.0030000000000001137,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          470,
+          22,
+          488
+        ],
+        "box": [
+          0.42,
+          0,
+          0,
+          0.58,
+          1,
+          0.045
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            470.46,
+            22.25,
+            488.048
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.002999999999985903,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          470,
+          22,
+          488
+        ],
+        "box": [
+          0.42,
+          0,
+          0.955,
+          0.58,
+          1,
+          1
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            470.46,
+            22.25,
+            488.952
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ],
+          "distance": 0.002999999999985903,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          470,
+          22,
+          488
+        ],
+        "box": [
+          0.42,
+          0,
+          0.045,
+          0.58,
+          0.045,
+          0.955
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            470.46,
+            22.048,
+            488.2725
+          ],
+          "dir": [
+            0,
+            -1,
+            0
+          ],
+          "distance": 0.002999999999996561,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          470,
+          22,
+          488
+        ],
+        "box": [
+          0.42,
+          0.955,
+          0.045,
+          0.58,
+          1,
+          0.955
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            470.46,
+            22.951999999999998,
+            488.2725
+          ],
+          "dir": [
+            0,
+            1,
+            0
+          ],
+          "distance": 0.0030000000000001137,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          498,
+          22,
+          486
+        ],
+        "box": [
+          0.42,
+          0,
+          0,
+          0.58,
+          1,
+          0.045
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            498.46,
+            22.25,
+            486.048
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.002999999999985903,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          498,
+          22,
+          486
+        ],
+        "box": [
+          0.42,
+          0,
+          0.955,
+          0.58,
+          1,
+          1
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            498.46,
+            22.25,
+            486.952
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ],
+          "distance": 0.002999999999985903,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          498,
+          22,
+          486
+        ],
+        "box": [
+          0.42,
+          0,
+          0.045,
+          0.58,
+          0.045,
+          0.955
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            498.46,
+            22.048,
+            486.2725
+          ],
+          "dir": [
+            0,
+            -1,
+            0
+          ],
+          "distance": 0.002999999999996561,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          498,
+          22,
+          486
+        ],
+        "box": [
+          0.42,
+          0.955,
+          0.045,
+          0.58,
+          1,
+          0.955
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            498.46,
+            22.951999999999998,
+            486.2725
+          ],
+          "dir": [
+            0,
+            1,
+            0
+          ],
+          "distance": 0.0030000000000001137,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          486,
+          22,
+          506
+        ],
+        "box": [
+          0,
+          0,
+          0.42,
+          0.045,
+          1,
+          0.58
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            486.01125,
+            22.25,
+            506.583
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.0030000000000427463,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          486,
+          22,
+          506
+        ],
+        "box": [
+          0.955,
+          0,
+          0.42,
+          1,
+          1,
+          0.58
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            486.96625,
+            22.25,
+            506.583
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "distance": 0.0030000000000427463,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          486,
+          22,
+          506
+        ],
+        "box": [
+          0.045,
+          0,
+          0.42,
+          0.955,
+          0.045,
+          0.58
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            486.2725,
+            22.048,
+            506.46
+          ],
+          "dir": [
+            0,
+            -1,
+            0
+          ],
+          "distance": 0.002999999999996561,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      },
+      {
+        "at": [
+          486,
+          22,
+          506
+        ],
+        "box": [
+          0.045,
+          0.955,
+          0.42,
+          0.955,
+          1,
+          0.58
+        ],
+        "owner": "pack4:030",
+        "ray": {
+          "eye": [
+            486.2725,
+            22.951999999999998,
+            506.46
+          ],
+          "dir": [
+            0,
+            1,
+            0
+          ],
+          "distance": 0.0030000000000001137,
+          "stockDistance": null
+        },
+        "visibleCorners": 8
+      }
+    ],
+    "actualRayMeshCount": 20,
+    "walkable": 624,
+    "routeTargets": [
+      {
+        "t": [
+          15,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          6,
+          1,
+          9
+        ],
+        "points": 18,
+        "fw": {
+          "ok": true,
+          "frames": 250,
+          "reached": 18,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 250,
+          "reached": 18,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          25,
+          1,
+          9
+        ],
+        "points": 19,
+        "fw": {
+          "ok": true,
+          "frames": 264,
+          "reached": 19,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 264,
+          "reached": 19,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          11,
+          1,
+          25
+        ],
+        "points": 31,
+        "fw": {
+          "ok": true,
+          "frames": 434,
+          "reached": 31,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 433,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          21,
+          1,
+          22
+        ],
+        "points": 30,
+        "fw": {
+          "ok": true,
+          "frames": 419,
+          "reached": 30,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 419,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          16,
+          1,
+          29
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 569,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 567,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          9,
+          1,
+          5
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 147,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 147,
+          "reached": 11,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          24,
+          1,
+          5
+        ],
+        "points": 14,
+        "fw": {
+          "ok": true,
+          "frames": 189,
+          "reached": 14,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 189,
+          "reached": 14,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          6,
+          1,
+          19
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 391,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 391,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          26,
+          1,
+          17
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 387,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 387,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          17,
+          1,
+          24
+        ],
+        "points": 36,
+        "fw": {
+          "ok": true,
+          "frames": 508,
+          "reached": 36,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 508,
+          "reached": 36,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          19,
+          1,
+          32
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 592,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 592,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          19,
+          1,
+          6
+        ],
+        "points": 10,
+        "fw": {
+          "ok": true,
+          "frames": 134,
+          "reached": 10,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 132,
+          "reached": 10,
+          "reason": null
+        }
+      }
+    ],
+    "playerRetained": true
+  }
+}
