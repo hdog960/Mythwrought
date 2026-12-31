@@ -1,0 +1,62 @@
+diff --git a/src/civilization/settlement-materializer.mjs b/src/civilization/settlement-materializer.mjs
+index 453a3d80e..b692ce7d4 100644
+--- a/src/civilization/settlement-materializer.mjs
++++ b/src/civilization/settlement-materializer.mjs
+@@ -193,7 +193,21 @@ const yardSurfaces = new Map([
+   ['pack5:081', { orientation: 'north', variant: 'moonwoven-glaze' }],
+ ]);
+ 
++const exactSourceFinishes=[["r3:lumberyard:mountain:medium:3",["aa77ab7376d10440cbc4790501f2995dc3ac2cad726de36555d62dd364041fa7"],{"fired brick timber-kiln breastwork":["pack5:080",12]}],["r3:lumberyard:mountain:medium:4",["f72c5142a12ea1acbd9ccba2eeed02f07d51d7526cb9fc045499905364302afb"],{"source finished stock reserve":["pack5:079",27]}],["r3:lumberyard:snow:medium:4",["d702fe766259150d19c5199963af1059193fdb89da72c9180e6566299b612135"],{"interior-glazed timber-service strip":["pack5:081",12]}],["r3:mill:desert:small:4",["bb01b1c6b6fc2dccbcca65ae3e5bc9a48c52d5d4bf309f7dd4d5715d26fabd30"],{"wall":["pack5:080",973],"interior-fired brick masonry screen":["pack5:080",8]}],["r3:mill:enchanted-forest:small:3",["09e9c8cdc3962f2e53afc251114c1942506d1386b1659ed404d1c65543c4d58f"],{"interior-spore-sealed plaster process baffle":["pack5:079",5]}]];
+ function lumberyardSurfaceBindings(blueprint, version) {
++  const source=exactSourceFinishes.find(([id,versions])=>id===blueprint.id && versions.includes(version))
++  if(source){
++    const limits=new Map(Object.entries(source[2])),result=new Map()
++    for(const {role,cells} of blueprint.modules)for(const [x,y,z,asset,...state] of cells){
++      if(!asset.startsWith('pack5:'))continue
++      const at=[x,y,z].join(),bound=limits.get(role)
++      if(!bound||asset!==bound[0]||state.length||result.has(at)||!yardSurfaces.has(asset)||!Number.isSafeInteger(x)||!Number.isSafeInteger(y)||!Number.isSafeInteger(z))throw Error('Unexpected source finish')
++      limits.set(role,[asset,bound[1]-1])
++      result.set(at,{asset,role,...yardSurfaces.get(asset),...(blueprint.id==='r3:mill:enchanted-forest:small:3'?{orientation:'west'}:{})})
++    }
++    if([...limits.values()].some(([,n])=>n!==0))throw Error('Incomplete source finish')
++    return result
++  }
+   if (blueprint.type !== 'lumberyard') return null;
+   const yard = villageLumberyards.find(y => y.canonicalId === blueprint.id && y.sourceVersion === version);
+   const specs = yard?.surfaces;
+@@ -230,7 +244,9 @@ export function originalModuleStaticPlacements(blueprint, sourceVersion) {
+   const trimBindings=!yardBindings&&!barracksSurfaces&&!watchtowerSurfaces&&blueprint.modules.some(({cells})=>cells.some(row=>row[3]===moduleWallTrim))?
+     declaredModuleWallTrim(blueprint,sourceVersion):null;
+   const brickVersion = desertLumberyardBrickVersions.get(blueprint.id);
+-  const receivesBrick = brickVersion !== undefined && brickVersion === sourceVersion;
++  const receivesBrick = ((brickVersion !== undefined && brickVersion === sourceVersion) ||
++    (blueprint.id==='r3:lumberyard:desert:medium:4' && sourceVersion==='5efb21eb80d02d565a81591f9c0a35791c7251b7d412e8ed73b1caf91b06427d' && blueprint.localBearings?.source===brickVersion)) ||
++    (blueprint.id==='r3:lumberyard:desert:small:4' && sourceVersion==='46b48655f9e1480b5d78e92e755f3af7fc55d5da557a370a53a9a02280f3dfc6' && blueprint.localBearings?.source===brickVersion);
+   const staticPlacements = blueprint.modules.flatMap(({ role, cells }) => cells.map(([x, y, z, asset, authored, ...extra]) => {
+     const cell = [x, y, z];
+     const yard = yardBindings?.get(cell.join());
+@@ -267,6 +283,24 @@ export function originalModuleStaticPlacements(blueprint, sourceVersion) {
+   }));
+   if (blueprint.type === 'armorer' && blueprint.variant === 1)
+     return bindArmorerBearings(blueprint, sourceVersion, staticPlacements);
++  if(blueprint.id==='r3:lumberyard:mountain:medium:3'&&sourceVersion==='aa77ab7376d10440cbc4790501f2995dc3ac2cad726de36555d62dd364041fa7'){
++    const entries=new Map(staticPlacements.map(r=>[r.at.join(),r]))
++    if(entries.size!==staticPlacements.length||blueprint.localBearings?.platform?.length!==25)throw Error('Platform count')
++    for(const [j,k] of blueprint.localBearings.platform){
++      const [x,y,z]=blueprint.modules[j].cells[k],at=[x,1,z],r=entries.get([x,y,z].join())
++      if(y!==2||r?.asset!=='pack1:007'||r.variant!=='paired-stone-slab'||entries.get(at.join())?.asset!=='pack1:002'||entries.get([x,0,z].join())?.asset!=='builtin:stone')throw Error('Platform bearing')
++      r.supportAt=at
++    }
++  }
++  if(blueprint.id==='r3:mill:desert:medium:3'&&sourceVersion==='ea8eb1182e84a540a3f80ba61b800c9468cd52ec234bf871575f6fa1342894e2'){
++    const entries=new Map(staticPlacements.map(r=>[r.at.join(),r]))
++    if(entries.size!==staticPlacements.length||blueprint.localBearings?.platform?.length!==23)throw Error('Platform count')
++    for(const [j,k] of blueprint.localBearings.platform){
++      const [x,y,z]=blueprint.modules[j].cells[k],at=[x,1,z],r=entries.get([x,y,z].join())
++      if(y!==2||r?.asset!=='pack1:007'||r.variant!=='paired-stone-slab'||entries.get(at.join())?.asset!=='pack1:002'||entries.get([x,0,z].join())?.asset!=='builtin:stone')throw Error('Platform bearing')
++      r.supportAt=at
++    }
++  }
+   const overlaySource=miningInsetPilots.find(p=>p.authoredFloorOverlayFingerprint&&p.sourceVersion===sourceVersion);
+   if(overlaySource&&overlaySource.producerId!==blueprint.id)throw Error('Wrong exact authored mining floor overlay source');
+   if(miningInsetPilots.some(p=>p.sourceVersion===sourceVersion&&p.producerId===blueprint.id))return bindInsetMasonPilot(blueprint,sourceVersion,staticPlacements);

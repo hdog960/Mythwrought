@@ -1,0 +1,103 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "head": "05002067fd15600bc4c6b968835814e8a9025457",
+  "archivedProofHead": "909655990bb69fd7d3f900ca8ba94282c505234c",
+  "controlledOrigin": [
+    80,
+    12,
+    80
+  ],
+  "index": 47,
+  "rawRunnerSha256": "fd1b5d2603fb7dee5227d6614538e9da673ba05b94884d938a2cd5aa71d4a4a6",
+  "sameRunner": true,
+  "currentCandidateMapSha256": "6812bb4c123484a301f4cbcad2b76440588681805b9e615f6d381eaf56eed38e",
+  "sameArchivedResultExceptPid": {
+    "warm": {
+      "fresh": "1be12c8d615365f9f8df05aa46fe4bf8fb6856ef3856e2ecc5842cc109f24821",
+      "archived": "5a79f85006bcb55b84eb4bfe14eea5b65ec78b37ad9de28f5f9f6053c52ab5c2",
+      "semanticSha": "722a0ae6dbfb64b258c024722709f7637d02f8c5bbcf5645d3bb1236411394f2",
+      "actualPid": 4548
+    },
+    "cold": {
+      "fresh": "16c8c496a3e1e5ec8de78318c918f6f7e1fbe8c71e0206fc92a78467f70d2e1f",
+      "archived": "2b74161f2bbe0fbc3be954917f8590cf5ec3750f5886c6fff6582ed720d27bdf",
+      "semanticSha": "a6e90dbb70e0d6cbae550f64307dc2360f6ef866061c1f102c74b95ab469d0b8",
+      "actualPid": 24980
+    },
+    "rollback": {
+      "fresh": "c4001aecfe0daaff9c93eba80e2c6865f60042b7292d4d00ad35b051b14369c7",
+      "archived": "51c2153c84475b69ae7e9ec50040ad9ee474d7271c4a02c598226f7e19bbeac2",
+      "semanticSha": "eb1dd28eb7d564476fd8caa148250f21454c9ee275852a5b077cc7e8d7376dde",
+      "actualPid": 24848
+    },
+    "guard": {
+      "fresh": "39d431d3b1f6f110193f73582ce9b18e2d365483f94cb33fb2d760dc17de7553",
+      "archived": "4580021e5cc5ab6ad52ce25687f9fcf58023998b14220ed1e7d933ba77af1290",
+      "semanticSha": "f453d818f2c7ae9e7219dd90a91b53483907e861be398c610e643a15084723c7",
+      "actualPid": 24980
+    },
+    "saved": {
+      "fresh": "16e9a5d36eb3ca698e9039b61507ed93953163955db3330fa6c58280a2a06162",
+      "archived": "16e9a5d36eb3ca698e9039b61507ed93953163955db3330fa6c58280a2a06162",
+      "semanticSha": "16e9a5d36eb3ca698e9039b61507ed93953163955db3330fa6c58280a2a06162"
+    },
+    "before-keys": {
+      "fresh": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+      "archived": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453",
+      "semanticSha": "030a3fbc4cea3c27e34d9d98d95f00c52ff2f2b2efd12c3a3082375273280453"
+    }
+  },
+  "actualPhaseSeconds": {
+    "warm": 10.252006,
+    "cold": 11.7685281,
+    "rollback": 10.3900122
+  },
+  "depsByPhase": {
+    "warm": {
+      "count": 661,
+      "identicalPrior": 654,
+      "currentDependencyReceipt": "b7709ffdf29e9e7a5be908456f573ad96206a0c661b5f9235cf3f16c692955a2",
+      "rss": 594956288,
+      "pid": 4548
+    },
+    "cold": {
+      "count": 661,
+      "identicalPrior": 654,
+      "currentDependencyReceipt": "fd9534913ef2e143d9f57950ca233e7d69ee6f02ee7eb69517ef3176fc2a947a",
+      "rss": 584667136,
+      "pid": 24980
+    },
+    "rollback": {
+      "count": 661,
+      "identicalPrior": 654,
+      "currentDependencyReceipt": "89f59fdc1a4e617e2048487c45cdf70e3c6b4ed4da2bcbfabba0c47c8b557f99",
+      "rss": 608882688,
+      "pid": 24848
+    }
+  },
+  "changedPriorDependencies": [
+    {
+      "path": "src/civilization/original-general-store.mjs",
+      "previous": "851cb5afa6925db9e97d838ecce3594329fdf8c8c2af2e13a0a79b7558b06008",
+      "current": "33874913eda37bef734681f53d9703a894dd2dc872b6ca59f6def5f6483e9667"
+    },
+    {
+      "path": "src/civilization/original-pet-shops.mjs",
+      "previous": "7778594f66b23dde5c19a0fe5ef9a7ee3576a754583f65d36715b44e5013378d",
+      "current": "b6c7d9f6a115e1744c400d5086367f3e4aa3e819f025b61b119e4a84c048dcb9"
+    },
+    {
+      "path": "src/civilization/settlement-materializer.mjs",
+      "previous": "a1fd9aa9cb632ed3fb4588b07092ebbdf0c4f32f827fd85b6dbc32d90fb2cb25",
+      "current": "e30a00f6c23d98a3ac3eaeb35c52c073e87ff70aa70f9c4618f18304fb181bff"
+    },
+    {
+      "path": "src/civilization/original-shop-wares.mjs",
+      "previous": "fdca56a0be30dde1f8a644a4cef6ebc7d2afe145dab8c08eb18c610edbb40490",
+      "current": "2e1ec06615f81dff33825b4c8959e96e9dc27ae090dbed6ca3ff9dde0c162706"
+    }
+  ],
+  "currentSourceGateExact": true,
+  "retainedOtherTwoAreSeparateArchivedWarmColdRollback": true
+}
