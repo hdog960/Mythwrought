@@ -1,0 +1,74 @@
+{
+  "schema": "mythwrought.scout4-11-lazy-roof-lamp-source-only-verified.v1",
+  "source": "f4280c614b2d46aee4c4cb944ab3d37d1cb84f454f3e7f2b86948ec3dfd342a7",
+  "previous": "ce6abbf20669575d5a40a531a510da7926568c81681a07b4eb98db66b0a6d19f",
+  "predecessorPayload": "2f795f88dd260c7cbe8a8dbe13188cc156d61a78cb6f6fd20aa5acf84e322137",
+  "compiledIdentity": {
+    "versionBasis": "compiled-cells-and-source",
+    "payload": "2f795f88dd260c7cbe8a8dbe13188cc156d61a78cb6f6fd20aa5acf84e322137",
+    "signature": "bc9e5e6a913abc1a2b747d8e51fd052c0d99a554d4ced4050dc8f6c35f6c357b",
+    "sourceBlob": "fbfd5d86537ecea36c76682972b05f7901de6c9e"
+  },
+  "contract": "37dae358b0eb78bbac806a248690a7d47d301ae958d6f212813943b452b5df0b",
+  "classification": "village",
+  "biome": "snow",
+  "sourceOnly": true,
+  "authority": false,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualReport": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_temple_snow_medium_05/actual-business-stock-warm-cold.json",
+  "actualReportSha256": "226d1d3beb920b8f87bb1ae0e05276380861815757a9da9dd1f08f6adffe7fc2",
+  "actualPacketSha256": "a2a75b0b0a25d67ba748fdc41cdb2aceaadbd099a5c033351683b9874eeffcd5",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_temple_snow_medium_05/actual-stock-geometry-graph.json",
+  "geometrySha256": "86053f401d0947de2f95f23b6f9d61bd64ed14440a07e268660f5c92a4151f13",
+  "controls": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_temple_snow_medium_05/actual-binding-controls.json",
+  "controlsSha256": "3ea5f4e07b043f4658566116f04568189d99265ffa73af9d76b166cc50748009",
+  "independentCurrentReadback": {
+    "id": "r2:temple:snow:medium:05",
+    "source": "f4280c614b2d46aee4c4cb944ab3d37d1cb84f454f3e7f2b86948ec3dfd342a7",
+    "exactStockRows": 6561,
+    "exactManualRows": 1670,
+    "pane": 6,
+    "other": 1755,
+    "end": 0,
+    "parts": 3101,
+    "stockBinder": true,
+    "negative": 7
+  },
+  "rawWarmColdAndRollback": {
+    "warm": "651d07a60b604fd47739994d77691b4449b110dbc4a486a5381e22b0b44bb1be",
+    "cold": "651d07a60b604fd47739994d77691b4449b110dbc4a486a5381e22b0b44bb1be",
+    "baseline": "429304deb2d8a1eff21bac2b4f5c91a5b5be97c7f60323aa64e90c2dd85ebc69",
+    "rollback": "429304deb2d8a1eff21bac2b4f5c91a5b5be97c7f60323aa64e90c2dd85ebc69",
+    "saved": "6cf39e122f93ec2dedd9884d259fd2805abd9cda3a9946a0758aec619ce8e1a9"
+  },
+  "privateScratchOnlyNaturalLeafClear": 36,
+  "controlledOrigin": [
+    -31,
+    13,
+    -27
+  ],
+  "freshRepresentative": {
+    "report": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_temple_snow_medium_05/fresh-stock-representative-cold-rollback.json",
+    "reportSha256": "0280cc8834046d85bbb76eb19a0ce4b01437cc3360f10a64709e8d2a328c2341",
+    "warmPacketSha256": "2d381bb7f6dbe6b1136c1cb7115fe67a004a85e4efc42492374ed4b038fa4596",
+    "physicalColdAndRollbackCompleted": true
+  },
+  "representatives": [
+    {
+      "id": "r2:pet-shop:snow:small:04",
+      "sha256": "3cadb6218cd4e8f4a2c9069fb9551f0b6ffb30965b075b05d9ed710bd2f8dc6b"
+    },
+    {
+      "id": "r2:temple:snow:medium:05",
+      "sha256": "0280cc8834046d85bbb76eb19a0ce4b01437cc3360f10a64709e8d2a328c2341"
+    }
+  ],
+  "door": null,
+  "noActualTerrainEdits": true,
+  "priorProofHead": "304bd8af285a8e73e9ab4fd478c2abff629d08d9",
+  "currentRebindHead": "255212a52268b0437b74fd6aceaec9b29d5565b5"
+}

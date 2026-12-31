@@ -1,3 +1,4 @@
+import {scoutTradeMount,scoutTradeVoxels} from './scout4-trade-rows.mjs';
 import {fittedBearingRuntime} from './fitted-bearing-runtime.mjs';
 import { villageBakeryForPlot } from './original-village-bakeries.mjs';
 import { bankLanternSupport, bankStructuralChoices, requiresBankLanternSupport } from './bank-lantern-support.mjs';
@@ -150,13 +151,14 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   const selected = pinned?.profile.scout4Choices;
   if (selected) requirePlacement(fittedBearingRuntime.plan(plan) && blueprint.id === pinned.producerId &&
     JSON.stringify(blueprint.localBearings) === JSON.stringify(pinned.profile), 'Wrong fitted shop');
+  const banner=selected&&scoutTradeMount(blueprint,selected);if(banner)correctionMoves.set(banner.at.join(','),banner.mountAt);
   const choices = selected ?? (bank ? bankChoices : bakery ? bakingFixtures : general?general.choices:blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
     blueprint.category === 'market-square' ? readOriginalMarketFixtures(blueprint, cell => cell.physicalVariant === undefined) :
     blueprint.category === 'theater' ? readPreparedInactiveTheaterFixtures(blueprint, plan.sourceVersion) : null);
   const fixtureChoices = [...(choices ?? []), ...bankWalls, ...(stageStairs ?? [])];
   const fixtures = new Map(fixtureChoices.map(choice => [choice.at.join(','), choice]));
   if (bankWalls.length) requirePlacement(fixtures.size === fixtureChoices.length, 'Overlapping bank wall or fixture');
-  for (const voxel of blueprint.voxels) {
+  for (const voxel of scoutTradeVoxels(blueprint,pinned?.profile)) {
     const { x, y, z, orientation = 0, physicalVariant } = voxel;
     const material = solidWalls.has([x,y,z].join(','))?'pack2:013':voxel.material;
     const local = [x, y, z], key = local.join(','), at = orient(correctionMoves.get(key)??local), native = overrides.get(key);

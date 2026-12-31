@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-duneseal-passive-role-1711';
-const ASSET_RELEASE='20261231-alpha-duneseal-passive-role-1711';
+const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-scout4-eleven-source-1712';
+const ASSET_RELEASE='20261231-alpha-scout4-eleven-source-1712';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b.json.gz",
@@ -212,6 +212,18 @@ const SOURCE_ASSETS=[
   "./src/civilization/ordinary-village-butcher.mjs",
   "./src/civilization/stonemason-identities.mjs",
   "./src/civilization/inset-mason-pilot.mjs",
+  "./src/civilization/scout4-private-sources.mjs",
+  "./src/civilization/scout4-source-details/r2-pet-shop-snow-small-04-33c76e0d42f1.mjs",
+  "./src/civilization/scout4-source-details/r2-potion-shop-enchanted-forest-small-05-be6ff8f5dfca.mjs",
+  "./src/civilization/scout4-source-details/r2-tailor-desert-small-04-1e5d329e5dc6.mjs",
+  "./src/civilization/scout4-source-details/r2-tailor-enchanted-forest-medium-04-72794ea6530e.mjs",
+  "./src/civilization/scout4-source-details/r2-tailor-snow-medium-04-54e741026dcb.mjs",
+  "./src/civilization/scout4-source-details/r2-tailor-temperate-small-04-f538eb12d881.mjs",
+  "./src/civilization/scout4-source-details/r2-temple-desert-large-05-6150be803fe7.mjs",
+  "./src/civilization/scout4-source-details/r2-temple-snow-medium-05-f4280c614b2d.mjs",
+  "./src/civilization/scout4-source-details/r2-temple-temperate-medium-05-70c76a9a3364.mjs",
+  "./src/civilization/scout4-source-details/r2-theater-desert-medium-03-83beb917e2a6.mjs",
+  "./src/civilization/scout4-source-details/r2-theater-temperate-small-03-3459a6a2e934.mjs",
   "./src/civilization/scout3-private-sources.mjs",
   "./src/civilization/scout3-source-details/111-08ccb58791ed.mjs",
   "./src/civilization/scout3-source-details/118-f5ab8b7d9a44.mjs",

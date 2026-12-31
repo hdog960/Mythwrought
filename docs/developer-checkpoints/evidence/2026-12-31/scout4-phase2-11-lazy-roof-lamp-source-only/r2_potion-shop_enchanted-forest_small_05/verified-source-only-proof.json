@@ -1,0 +1,67 @@
+{
+  "schema": "mythwrought.scout4-11-lazy-roof-lamp-source-only-verified.v1",
+  "source": "be6ff8f5dfcab693e929a2a78d4566eddc70984f1dab85e3def623ab0d75dce3",
+  "previous": "4b395c5995e09d937be9ffb6514f6358c144e71efaa32791fce81cbc7dd75c34",
+  "predecessorPayload": "4b395c5995e09d937be9ffb6514f6358c144e71efaa32791fce81cbc7dd75c34",
+  "compiledIdentity": null,
+  "contract": "f810a2c201c1a1aea29ecec0501324fdfc566332edb7e5fa0f678c063c8ea7d2",
+  "classification": "village",
+  "biome": "enchanted-forest",
+  "sourceOnly": true,
+  "authority": false,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualReport": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_potion-shop_enchanted-forest_small_05/actual-business-stock-warm-cold.json",
+  "actualReportSha256": "15715dc184e7c64532de2b6255b558952a7d90929e600e2fc44e13adc128a8fc",
+  "actualPacketSha256": "18da91206ca596fd80494c0bf704ebdd3471d3f43ed7b1d01c42489e341d28ed",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_potion-shop_enchanted-forest_small_05/actual-stock-geometry-graph.json",
+  "geometrySha256": "173ea0c64fc055297636c34d54ceffabbaaae32f8aeb37dac0c3f226d9830ef5",
+  "controls": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_potion-shop_enchanted-forest_small_05/actual-binding-controls.json",
+  "controlsSha256": "fabe86d24bc9876f06dd664c6ca541b719f474aa10eab62c3eac2ae22b66dd80",
+  "independentCurrentReadback": {
+    "id": "r2:potion-shop:enchanted-forest:small:05",
+    "source": "be6ff8f5dfcab693e929a2a78d4566eddc70984f1dab85e3def623ab0d75dce3",
+    "exactStockRows": 14028,
+    "exactManualRows": 1779,
+    "pane": 8,
+    "other": 114,
+    "end": 0,
+    "parts": 187,
+    "stockBinder": true,
+    "negative": 7
+  },
+  "rawWarmColdAndRollback": {
+    "warm": "72fecca496f2370e1a040eb9dded4e30a87362f8eb7944179859128a46852fb9",
+    "cold": "72fecca496f2370e1a040eb9dded4e30a87362f8eb7944179859128a46852fb9",
+    "baseline": "60a5e9cda54ac394c7be08adf774eb9c50d02a0f4e175d93f0a38da5c3823317",
+    "rollback": "60a5e9cda54ac394c7be08adf774eb9c50d02a0f4e175d93f0a38da5c3823317",
+    "saved": "4e6edd2c6da66de6c388315a8de576c446abe3424a53c83b62e2975b5106418c"
+  },
+  "privateScratchOnlyNaturalLeafClear": 7038,
+  "controlledOrigin": [
+    -39,
+    2,
+    -24
+  ],
+  "freshRepresentative": null,
+  "representatives": [
+    {
+      "id": "r2:pet-shop:snow:small:04",
+      "sha256": "3cadb6218cd4e8f4a2c9069fb9551f0b6ffb30965b075b05d9ed710bd2f8dc6b"
+    },
+    {
+      "id": "r2:temple:snow:medium:05",
+      "sha256": "0280cc8834046d85bbb76eb19a0ce4b01437cc3360f10a64709e8d2a328c2341"
+    }
+  ],
+  "door": {
+    "path": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_potion-shop_enchanted-forest_small_05/actual-dynamic-door-control.json",
+    "sha256": "51da5391bd9b5cc81317811630847fe29ad268ac8742d1919c9b2c6073fe7eb8"
+  },
+  "noActualTerrainEdits": true,
+  "priorProofHead": "4f15f120104d10932b24f87ee7156015bf30c4bb",
+  "currentRebindHead": "255212a52268b0437b74fd6aceaec9b29d5565b5"
+}

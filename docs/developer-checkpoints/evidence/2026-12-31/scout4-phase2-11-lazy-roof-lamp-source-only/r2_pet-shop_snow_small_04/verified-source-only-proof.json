@@ -1,0 +1,69 @@
+{
+  "schema": "mythwrought.scout4-11-lazy-roof-lamp-source-only-verified.v1",
+  "source": "33c76e0d42f15474e16ed2c29e441e0a6384bc385544746a5375d7dc00e14568",
+  "previous": "f1759968bf65fa45f72361e06a395a345d43188bb36a26cfcdb4439846595c06",
+  "predecessorPayload": "f1759968bf65fa45f72361e06a395a345d43188bb36a26cfcdb4439846595c06",
+  "compiledIdentity": null,
+  "contract": "d3c32ad030c21b9954e41e7c91aae2dcaa678154c0ce33900367f29eddb7bbc7",
+  "classification": "village",
+  "biome": "snow",
+  "sourceOnly": true,
+  "authority": false,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualReport": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_pet-shop_snow_small_04/actual-business-stock-warm-cold.json",
+  "actualReportSha256": "9a0c86b368cedd17c1b3d061bc5e5292e4caead2b28ab30eaf554e6474a48e43",
+  "actualPacketSha256": "5e46bfa1406adfd8b3112de52d6ae7e7c32843fa750f492b94f5b87536e7da73",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_pet-shop_snow_small_04/actual-stock-geometry-graph.json",
+  "geometrySha256": "887faab1e0452f9825bd1e317b65dd6cb09cf9aab26f50f58a3304ca1b316831",
+  "controls": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_pet-shop_snow_small_04/actual-binding-controls.json",
+  "controlsSha256": "f75c4430be2f97e8b966fca3f9662d1aec38929274f46d55a91a5f9c32c22a04",
+  "independentCurrentReadback": {
+    "id": "r2:pet-shop:snow:small:04",
+    "source": "33c76e0d42f15474e16ed2c29e441e0a6384bc385544746a5375d7dc00e14568",
+    "exactStockRows": 10988,
+    "exactManualRows": 5799,
+    "pane": 8,
+    "other": 1297,
+    "end": 0,
+    "parts": 1378,
+    "stockBinder": true,
+    "negative": 7
+  },
+  "rawWarmColdAndRollback": {
+    "warm": "d78cda17923cfa09806c183b93ed1f16688f3912db2b514c81852fa58f576b08",
+    "cold": "d78cda17923cfa09806c183b93ed1f16688f3912db2b514c81852fa58f576b08",
+    "baseline": "7698faeba2e2737e5e09bfaa7099c486658e49231ac37d8bb44acf3485006ef4",
+    "rollback": "7698faeba2e2737e5e09bfaa7099c486658e49231ac37d8bb44acf3485006ef4",
+    "saved": "c692546f7369fe051506e0d21c1c9a9af7a2e776f15d20072a32e0c132c3a035"
+  },
+  "privateScratchOnlyNaturalLeafClear": 0,
+  "controlledOrigin": [
+    -32,
+    16,
+    -32
+  ],
+  "freshRepresentative": {
+    "report": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_pet-shop_snow_small_04/fresh-stock-representative-cold-rollback.json",
+    "reportSha256": "3cadb6218cd4e8f4a2c9069fb9551f0b6ffb30965b075b05d9ed710bd2f8dc6b",
+    "warmPacketSha256": "4d6a44f19b989ecf19c67583b96c3d9ab2e30414d4089b2cd254a1c7012609ac",
+    "physicalColdAndRollbackCompleted": true
+  },
+  "representatives": [
+    {
+      "id": "r2:pet-shop:snow:small:04",
+      "sha256": "3cadb6218cd4e8f4a2c9069fb9551f0b6ffb30965b075b05d9ed710bd2f8dc6b"
+    },
+    {
+      "id": "r2:temple:snow:medium:05",
+      "sha256": "0280cc8834046d85bbb76eb19a0ce4b01437cc3360f10a64709e8d2a328c2341"
+    }
+  ],
+  "door": null,
+  "noActualTerrainEdits": true,
+  "priorProofHead": "304bd8af285a8e73e9ab4fd478c2abff629d08d9",
+  "currentRebindHead": "255212a52268b0437b74fd6aceaec9b29d5565b5"
+}

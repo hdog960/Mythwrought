@@ -1,0 +1,43 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "head": "255212a52268b0437b74fd6aceaec9b29d5565b5",
+  "revision": 1711,
+  "records": [
+    {
+      "id": "r2:pet-shop:snow:small:04",
+      "sha256": "3cadb6218cd4e8f4a2c9069fb9551f0b6ffb30965b075b05d9ed710bd2f8dc6b",
+      "observed": {
+        "source": "33c76e0d42f15474e16ed2c29e441e0a6384bc385544746a5375d7dc00e14568",
+        "origin": [
+          -32,
+          16,
+          -32
+        ],
+        "manualRows": 5799,
+        "roofRows": 3793,
+        "witnessed": 1378,
+        "doors": []
+      }
+    },
+    {
+      "id": "r2:temple:snow:medium:05",
+      "sha256": "0280cc8834046d85bbb76eb19a0ce4b01437cc3360f10a64709e8d2a328c2341",
+      "observed": {
+        "source": "f4280c614b2d46aee4c4cb944ab3d37d1cb84f454f3e7f2b86948ec3dfd342a7",
+        "origin": [
+          -31,
+          13,
+          -27
+        ],
+        "manualRows": 1670,
+        "roofRows": 1788,
+        "witnessed": 3101,
+        "doors": []
+      }
+    }
+  ],
+  "exactRepresentativeCoverage": 2,
+  "allActualColdRollbackCompleted": true,
+  "noNativeSiteOrRoleCredit": true
+}

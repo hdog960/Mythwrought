@@ -1,0 +1,67 @@
+{
+  "schema": "mythwrought.scout4-11-lazy-roof-lamp-source-only-verified.v1",
+  "source": "70c76a9a3364cc28e598a0a3b4c7a939ca07435f6c84c1588f4fa8c9c896a230",
+  "previous": "87bea0482a6fdfcc44948f38b4d8522c28013f31c0b67c7aa56c41aa14052843",
+  "predecessorPayload": "87bea0482a6fdfcc44948f38b4d8522c28013f31c0b67c7aa56c41aa14052843",
+  "compiledIdentity": null,
+  "contract": "fb3c1e4c79d02e629a33af3e9f557357b644ce4250807f5a8fa921cdafe1937b",
+  "classification": "village",
+  "biome": "temperate",
+  "sourceOnly": true,
+  "authority": false,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualReport": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_temple_temperate_medium_05/actual-business-stock-warm-cold.json",
+  "actualReportSha256": "9acb2272b6eb39800a717d2ec6de3ed6f4a563445df8a8c6fcd9d5fc876d2599",
+  "actualPacketSha256": "e42822a5cd0cedbbda7916382ef61247d60c3c07efae50a689f0ee6846d0f7f9",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_temple_temperate_medium_05/actual-stock-geometry-graph.json",
+  "geometrySha256": "1a5801e4043d18c94a9e54404e632a62b7d0867adf5f733636b285e4d5eb997b",
+  "controls": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_temple_temperate_medium_05/actual-binding-controls.json",
+  "controlsSha256": "44c1d3945b4337d248ed204c136edc116ba7aaf69b2c8a133e2cfe5988cfaa1f",
+  "independentCurrentReadback": {
+    "id": "r2:temple:temperate:medium:05",
+    "source": "70c76a9a3364cc28e598a0a3b4c7a939ca07435f6c84c1588f4fa8c9c896a230",
+    "exactStockRows": 18193,
+    "exactManualRows": 4854,
+    "pane": 12,
+    "other": 4083,
+    "end": 3,
+    "parts": 7051,
+    "stockBinder": true,
+    "negative": 7
+  },
+  "rawWarmColdAndRollback": {
+    "warm": "14dd4d27f88121cd1b013aa7c99f5dce5e2076b108cbe942a84cd0bca8298bd6",
+    "cold": "14dd4d27f88121cd1b013aa7c99f5dce5e2076b108cbe942a84cd0bca8298bd6",
+    "baseline": "f87d336d8a12a7cbf9930db1470a7a935bca3ef125641bb142cb46688ed01897",
+    "rollback": "f87d336d8a12a7cbf9930db1470a7a935bca3ef125641bb142cb46688ed01897",
+    "saved": "4695477fd6935467c9b87ef96d81cd72bd2b2a07b48440cedd0af57037bc6435"
+  },
+  "privateScratchOnlyNaturalLeafClear": 82,
+  "controlledOrigin": [
+    -74,
+    10,
+    -54
+  ],
+  "freshRepresentative": null,
+  "representatives": [
+    {
+      "id": "r2:pet-shop:snow:small:04",
+      "sha256": "3cadb6218cd4e8f4a2c9069fb9551f0b6ffb30965b075b05d9ed710bd2f8dc6b"
+    },
+    {
+      "id": "r2:temple:snow:medium:05",
+      "sha256": "0280cc8834046d85bbb76eb19a0ce4b01437cc3360f10a64709e8d2a328c2341"
+    }
+  ],
+  "door": {
+    "path": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_temple_temperate_medium_05/actual-dynamic-door-control.json",
+    "sha256": "07f06639a160f69f0b356d5686bd10594d2d3959c17857d93dd22ac2f75c8e9f"
+  },
+  "noActualTerrainEdits": true,
+  "priorProofHead": "4f15f120104d10932b24f87ee7156015bf30c4bb",
+  "currentRebindHead": "255212a52268b0437b74fd6aceaec9b29d5565b5"
+}

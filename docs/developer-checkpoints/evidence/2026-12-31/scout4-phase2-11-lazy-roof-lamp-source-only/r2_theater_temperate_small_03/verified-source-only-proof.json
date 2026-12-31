@@ -1,0 +1,64 @@
+{
+  "schema": "mythwrought.scout4-11-lazy-roof-lamp-source-only-verified.v1",
+  "source": "3459a6a2e9346579a1b17a02da6cf9c687268b847db39ba8cc62bcd557b1cbcc",
+  "previous": "438125568319e889022acecac3751fa8a86ebd38cde81f571311b5a7bd30572e",
+  "predecessorPayload": "438125568319e889022acecac3751fa8a86ebd38cde81f571311b5a7bd30572e",
+  "compiledIdentity": null,
+  "contract": "8ddee3d0eb2a6f1336bf3ab089c2d496d94bc1dcb7e76233ced690c9d706bcaa",
+  "classification": "village",
+  "biome": "temperate",
+  "sourceOnly": true,
+  "authority": false,
+  "separateProcessCold": true,
+  "priorRoleCredit": false,
+  "priorPlacementCredit": false,
+  "noOrdinaryNativeSite": true,
+  "noPublicRoadClaim": true,
+  "actualReport": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_theater_temperate_small_03/actual-business-stock-warm-cold.json",
+  "actualReportSha256": "7fdba598c5924035d5e69acbb9180892eb414e59c49a85568d1565c1a74c9345",
+  "actualPacketSha256": "730f4c121a9abd5edccbf06b97b0786aef7eb7c54d2e4742c286054140f2a95c",
+  "geometry": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_theater_temperate_small_03/actual-stock-geometry-graph.json",
+  "geometrySha256": "17d18103f90ee32ccc197b85ffb67eb1cebf258ca4c8720a160c03de690ca9e3",
+  "controls": "docs/developer-checkpoints/evidence/2026-12-31/scout4-phase2-11-lazy-roof-lamp-source-only/r2_theater_temperate_small_03/actual-binding-controls.json",
+  "controlsSha256": "8b4bba8bf3dbb32438027936745c3e3762519a3b4340ace0df07fdb225fbffaa",
+  "independentCurrentReadback": {
+    "id": "r2:theater:temperate:small:03",
+    "source": "3459a6a2e9346579a1b17a02da6cf9c687268b847db39ba8cc62bcd557b1cbcc",
+    "exactStockRows": 10292,
+    "exactManualRows": 2768,
+    "pane": 10,
+    "other": 2390,
+    "end": 4,
+    "parts": 4205,
+    "stockBinder": true,
+    "negative": 7
+  },
+  "rawWarmColdAndRollback": {
+    "warm": "e0473624502395687805c3b53be592b9607f8fcf1ccbcfe6a6de34872bf0bf32",
+    "cold": "e0473624502395687805c3b53be592b9607f8fcf1ccbcfe6a6de34872bf0bf32",
+    "baseline": "8e55288e685775a4e6fcbb284356fbcd415c6aac474c0200bff2e0db84ec1394",
+    "rollback": "8e55288e685775a4e6fcbb284356fbcd415c6aac474c0200bff2e0db84ec1394",
+    "saved": "53f9225686a149eb8710d6b9ac1034ce1b62cc7600d996620b6c59957718f9f6"
+  },
+  "privateScratchOnlyNaturalLeafClear": 126,
+  "controlledOrigin": [
+    -33,
+    12,
+    -32
+  ],
+  "freshRepresentative": null,
+  "representatives": [
+    {
+      "id": "r2:pet-shop:snow:small:04",
+      "sha256": "3cadb6218cd4e8f4a2c9069fb9551f0b6ffb30965b075b05d9ed710bd2f8dc6b"
+    },
+    {
+      "id": "r2:temple:snow:medium:05",
+      "sha256": "0280cc8834046d85bbb76eb19a0ce4b01437cc3360f10a64709e8d2a328c2341"
+    }
+  ],
+  "door": null,
+  "noActualTerrainEdits": true,
+  "priorProofHead": "304bd8af285a8e73e9ab4fd478c2abff629d08d9",
+  "currentRebindHead": "255212a52268b0437b74fd6aceaec9b29d5565b5"
+}
