@@ -1,0 +1,1070 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "cf9aacd9708cd88212924038867dd83e59edc877",
+  "revision": 1807,
+  "id": "r4:magical-research-institute:mountain:medium:03",
+  "version": "5b154665d4a142017f4cc4725145db7ff34901d1b147fe22942b2ffab0088ac4",
+  "contract": "48193ac7d409f81f3c038229cc0a3eab0132526d90d578732b2d63c5cdfeb3f2",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "c1a00859b5f906b1025c88547f41fb0c398aa3f8057dc02c819f77687ef1d2f0",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:mountain:medium:03",
+    "sourceVersion": "5b154665d4a142017f4cc4725145db7ff34901d1b147fe22942b2ffab0088ac4",
+    "contract": "48193ac7d409f81f3c038229cc0a3eab0132526d90d578732b2d63c5cdfeb3f2",
+    "classification": "village",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "bec8d82b84698e833fe78cf93859666095e96ec4d64d93e8d89ea1e5254e13dd"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          37,
+          2,
+          25
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          47,
+          2,
+          47
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          37,
+          2,
+          25
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          47,
+          2,
+          47
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          37,
+          22,
+          25
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            37,
+            21,
+            25
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          47,
+          22,
+          47
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            47,
+            21,
+            47
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          32,
+          2,
+          18
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 450,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 460,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          18,
+          2,
+          59
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-survey-2",
+        "t": [
+          18,
+          2,
+          6
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "id": "geodesy-3",
+        "t": [
+          18,
+          2,
+          34
+        ],
+        "points": 34,
+        "fw": {
+          "ok": true,
+          "frames": 468,
+          "reached": 34,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 468,
+          "reached": 34,
+          "reason": null
+        }
+      },
+      {
+        "id": "mineral-analysis-4",
+        "t": [
+          53,
+          2,
+          30
+        ],
+        "points": 65,
+        "fw": {
+          "ok": true,
+          "frames": 916,
+          "reached": 65,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 926,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "id": "ridge-cartography-5",
+        "t": [
+          35,
+          2,
+          50
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 948,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 958,
+          "reached": 67,
+          "reason": null
+        }
+      },
+      {
+        "id": "seismic-gallery-6",
+        "t": [
+          51,
+          2,
+          46
+        ],
+        "points": 85,
+        "fw": {
+          "ok": true,
+          "frames": 1204,
+          "reached": 85,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1215,
+          "reached": 85,
+          "reason": null
+        }
+      },
+      {
+        "id": "astral-instrumentation-7",
+        "t": [
+          40,
+          2,
+          63
+        ],
+        "points": 85,
+        "fw": {
+          "ok": true,
+          "frames": 1205,
+          "reached": 85,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1214,
+          "reached": 85,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:18,2,1",
+        "t": [
+          18,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:18,2,29",
+        "t": [
+          18,
+          2,
+          29
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 397,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 397,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:29,2,50",
+        "t": [
+          29,
+          2,
+          50
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 863,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 873,
+          "reached": 61,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:54,2,37",
+        "t": [
+          54,
+          2,
+          37
+        ],
+        "points": 73,
+        "fw": {
+          "ok": true,
+          "frames": 1029,
+          "reached": 73,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1040,
+          "reached": 73,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          38,
+          2,
+          25
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 642,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 651,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          48,
+          2,
+          47
+        ],
+        "points": 83,
+        "fw": {
+          "ok": true,
+          "frames": 1175,
+          "reached": 83,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1185,
+          "reached": 83,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "2f9602b29c7459b90af08030bcd0869f86aa994a7b1464fa674f3b3f90276097",
+      "cold": "dfd426d2edc3186def93ce769341c20ec2afa6579b24651e06cbf9743604a065",
+      "graph": "4a92ccc6dd220b81918ad9d5daf46f3c9bfff82701479370d4abbde6b93f4bed",
+      "route": "f7551543177894e92ebbd50f6bd0015aee8d5f0d1fcc04c62501880f2ae217d8"
+    },
+    "sourceBankSha256": "1314be38f79eef1f857ed10291c2870bce464b7b04666f0639e4df9d6bcd23f6",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "22a7d00b8bd823a70a7c2fdd10d023d72e27e5f843754604f5443117bce3ad04",
+    "newColdSha256": "644c264fa67f40200b1f28ca904b6a62b8c1af6489d0b8c1d0cad0cb3f1b1dad",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          32,
+          2,
+          18
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 450,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 460,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          18,
+          2,
+          59
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-survey-2",
+        "t": [
+          18,
+          2,
+          6
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "id": "geodesy-3",
+        "t": [
+          18,
+          2,
+          34
+        ],
+        "points": 34,
+        "fw": {
+          "ok": true,
+          "frames": 468,
+          "reached": 34,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 468,
+          "reached": 34,
+          "reason": null
+        }
+      },
+      {
+        "id": "mineral-analysis-4",
+        "t": [
+          53,
+          2,
+          30
+        ],
+        "points": 65,
+        "fw": {
+          "ok": true,
+          "frames": 916,
+          "reached": 65,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 926,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "id": "ridge-cartography-5",
+        "t": [
+          35,
+          2,
+          50
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 948,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 958,
+          "reached": 67,
+          "reason": null
+        }
+      },
+      {
+        "id": "seismic-gallery-6",
+        "t": [
+          51,
+          2,
+          46
+        ],
+        "points": 85,
+        "fw": {
+          "ok": true,
+          "frames": 1204,
+          "reached": 85,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1215,
+          "reached": 85,
+          "reason": null
+        }
+      },
+      {
+        "id": "astral-instrumentation-7",
+        "t": [
+          40,
+          2,
+          63
+        ],
+        "points": 85,
+        "fw": {
+          "ok": true,
+          "frames": 1205,
+          "reached": 85,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1214,
+          "reached": 85,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:18,2,1",
+        "t": [
+          18,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:18,2,29",
+        "t": [
+          18,
+          2,
+          29
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 397,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 397,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:29,2,50",
+        "t": [
+          29,
+          2,
+          50
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 863,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 873,
+          "reached": 61,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:54,2,37",
+        "t": [
+          54,
+          2,
+          37
+        ],
+        "points": 73,
+        "fw": {
+          "ok": true,
+          "frames": 1029,
+          "reached": 73,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1040,
+          "reached": 73,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          38,
+          2,
+          25
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 642,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 651,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          48,
+          2,
+          47
+        ],
+        "points": 83,
+        "fw": {
+          "ok": true,
+          "frames": 1175,
+          "reached": 83,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1185,
+          "reached": 83,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          32,
+          2,
+          18
+        ],
+        "points": 32,
+        "fw": {
+          "ok": true,
+          "frames": 450,
+          "reached": 32,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 460,
+          "reached": 32,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          18,
+          2,
+          59
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 821,
+          "reached": 59,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-survey-2",
+        "t": [
+          18,
+          2,
+          6
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "id": "geodesy-3",
+        "t": [
+          18,
+          2,
+          34
+        ],
+        "points": 34,
+        "fw": {
+          "ok": true,
+          "frames": 468,
+          "reached": 34,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 468,
+          "reached": 34,
+          "reason": null
+        }
+      },
+      {
+        "id": "mineral-analysis-4",
+        "t": [
+          53,
+          2,
+          30
+        ],
+        "points": 65,
+        "fw": {
+          "ok": true,
+          "frames": 916,
+          "reached": 65,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 926,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "id": "ridge-cartography-5",
+        "t": [
+          35,
+          2,
+          50
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 948,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 958,
+          "reached": 67,
+          "reason": null
+        }
+      },
+      {
+        "id": "seismic-gallery-6",
+        "t": [
+          51,
+          2,
+          46
+        ],
+        "points": 85,
+        "fw": {
+          "ok": true,
+          "frames": 1204,
+          "reached": 85,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1215,
+          "reached": 85,
+          "reason": null
+        }
+      },
+      {
+        "id": "astral-instrumentation-7",
+        "t": [
+          40,
+          2,
+          63
+        ],
+        "points": 85,
+        "fw": {
+          "ok": true,
+          "frames": 1205,
+          "reached": 85,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1214,
+          "reached": 85,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:18,2,1",
+        "t": [
+          18,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:18,2,29",
+        "t": [
+          18,
+          2,
+          29
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 397,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 397,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:29,2,50",
+        "t": [
+          29,
+          2,
+          50
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 863,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 873,
+          "reached": 61,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:54,2,37",
+        "t": [
+          54,
+          2,
+          37
+        ],
+        "points": 73,
+        "fw": {
+          "ok": true,
+          "frames": 1029,
+          "reached": 73,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1040,
+          "reached": 73,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          38,
+          2,
+          25
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 642,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 651,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          48,
+          2,
+          47
+        ],
+        "points": 83,
+        "fw": {
+          "ok": true,
+          "frames": 1175,
+          "reached": 83,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1185,
+          "reached": 83,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 22752,
+    "actualSeconds": {
+      "warm": 3.2982415,
+      "cold": 3.2432878,
+      "total": 6.5415293
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}

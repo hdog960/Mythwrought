@@ -1,0 +1,944 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "cf9aacd9708cd88212924038867dd83e59edc877",
+  "revision": 1807,
+  "id": "r4:magical-research-institute:snow:medium:01",
+  "version": "b8fc8af4181e42d4e97234e740264690cce670dbcd3c2834db5a1f231bca97f8",
+  "contract": "84e98cbce943fe0060c837566759220504403930f0439aae63943e8b7cec2ec2",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "170d2b99e8e03e88b4b24b9051eebbd5a851732a3a64f972d9837e2f6d837b21",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:snow:medium:01",
+    "sourceVersion": "b8fc8af4181e42d4e97234e740264690cce670dbcd3c2834db5a1f231bca97f8",
+    "contract": "84e98cbce943fe0060c837566759220504403930f0439aae63943e8b7cec2ec2",
+    "classification": "village",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "bec8d82b84698e833fe78cf93859666095e96ec4d64d93e8d89ea1e5254e13dd"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          43,
+          2,
+          30
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          17,
+          2,
+          49
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          43,
+          2,
+          30
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          17,
+          2,
+          49
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          43,
+          22,
+          30
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            43,
+            21,
+            30
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          17,
+          22,
+          49
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            17,
+            21,
+            49
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          17,
+          2,
+          21
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          54,
+          2,
+          24
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 592,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 601,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "cryothermal-oven-array-2",
+        "t": [
+          18,
+          2,
+          58
+        ],
+        "points": 76,
+        "fw": {
+          "ok": true,
+          "frames": 1080,
+          "reached": 76,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1078,
+          "reached": 76,
+          "reason": null
+        }
+      },
+      {
+        "id": "crystal-phase-scriptorium-3",
+        "t": [
+          56,
+          2,
+          55
+        ],
+        "points": 75,
+        "fw": {
+          "ok": true,
+          "frames": 1058,
+          "reached": 75,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1067,
+          "reached": 75,
+          "reason": null
+        }
+      },
+      {
+        "id": "winter-daylight-lab-4",
+        "t": [
+          37,
+          2,
+          8
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 118,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 129,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "glass-melt-testing-5",
+        "t": [
+          37,
+          2,
+          41
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 584,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 594,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "aurora-heat-exchange-gallery-6",
+        "t": [
+          37,
+          2,
+          64
+        ],
+        "points": 65,
+        "fw": {
+          "ok": true,
+          "frames": 909,
+          "reached": 65,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 919,
+          "reached": 65,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:36,2,1",
+        "t": [
+          36,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:32,2,18",
+        "t": [
+          32,
+          2,
+          18
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:42,2,56",
+        "t": [
+          42,
+          2,
+          56
+        ],
+        "points": 62,
+        "fw": {
+          "ok": true,
+          "frames": 869,
+          "reached": 62,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 879,
+          "reached": 62,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          44,
+          2,
+          30
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 544,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          18,
+          2,
+          49
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 953,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 951,
+          "reached": 67,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "8305d8f718b3e9bb9b8009b116050241abc32d36dff8ce338cce8b978040ae0f",
+      "cold": "f9e348e5a15a53b3aaaa5f58ccd873ddd34e3d70575f26321febcc5734c4470b",
+      "graph": "81e7299ea651c8a077735ac9428c0be6b7d37cdcb30df3db18b8036ff2fced69",
+      "route": "77e30f5a25907c4ab800fc4c85e962a8f41be894e0d44601ab2c2def08de35f4"
+    },
+    "sourceBankSha256": "2f5ed0415761114c4077aa90da4ff08e73d8e542919a3da6d77e49fe4e762abc",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "7fd2a065eb20d6d48ed5a6e5b85b4c3f33a408f70b07e9776930448a59503bae",
+    "newColdSha256": "611813785e64bd1d0bd767abbd195adf3bb233bde095bb47aa84d3ac033edc3d",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          17,
+          2,
+          21
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          54,
+          2,
+          24
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 592,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 601,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "cryothermal-oven-array-2",
+        "t": [
+          18,
+          2,
+          58
+        ],
+        "points": 76,
+        "fw": {
+          "ok": true,
+          "frames": 1080,
+          "reached": 76,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1078,
+          "reached": 76,
+          "reason": null
+        }
+      },
+      {
+        "id": "crystal-phase-scriptorium-3",
+        "t": [
+          56,
+          2,
+          55
+        ],
+        "points": 75,
+        "fw": {
+          "ok": true,
+          "frames": 1058,
+          "reached": 75,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1067,
+          "reached": 75,
+          "reason": null
+        }
+      },
+      {
+        "id": "winter-daylight-lab-4",
+        "t": [
+          37,
+          2,
+          8
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 118,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 129,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "glass-melt-testing-5",
+        "t": [
+          37,
+          2,
+          41
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 584,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 594,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "aurora-heat-exchange-gallery-6",
+        "t": [
+          37,
+          2,
+          64
+        ],
+        "points": 65,
+        "fw": {
+          "ok": true,
+          "frames": 909,
+          "reached": 65,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 919,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:36,2,1",
+        "t": [
+          36,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:32,2,18",
+        "t": [
+          32,
+          2,
+          18
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:42,2,56",
+        "t": [
+          42,
+          2,
+          56
+        ],
+        "points": 62,
+        "fw": {
+          "ok": true,
+          "frames": 869,
+          "reached": 62,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 879,
+          "reached": 62,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          44,
+          2,
+          30
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 544,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          18,
+          2,
+          49
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 953,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 951,
+          "reached": 67,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          17,
+          2,
+          21
+        ],
+        "points": 40,
+        "fw": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 563,
+          "reached": 40,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          54,
+          2,
+          24
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 592,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 601,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "cryothermal-oven-array-2",
+        "t": [
+          18,
+          2,
+          58
+        ],
+        "points": 76,
+        "fw": {
+          "ok": true,
+          "frames": 1080,
+          "reached": 76,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1078,
+          "reached": 76,
+          "reason": null
+        }
+      },
+      {
+        "id": "crystal-phase-scriptorium-3",
+        "t": [
+          56,
+          2,
+          55
+        ],
+        "points": 75,
+        "fw": {
+          "ok": true,
+          "frames": 1058,
+          "reached": 75,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1067,
+          "reached": 75,
+          "reason": null
+        }
+      },
+      {
+        "id": "winter-daylight-lab-4",
+        "t": [
+          37,
+          2,
+          8
+        ],
+        "points": 9,
+        "fw": {
+          "ok": true,
+          "frames": 118,
+          "reached": 9,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 129,
+          "reached": 9,
+          "reason": null
+        }
+      },
+      {
+        "id": "glass-melt-testing-5",
+        "t": [
+          37,
+          2,
+          41
+        ],
+        "points": 42,
+        "fw": {
+          "ok": true,
+          "frames": 584,
+          "reached": 42,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 594,
+          "reached": 42,
+          "reason": null
+        }
+      },
+      {
+        "id": "aurora-heat-exchange-gallery-6",
+        "t": [
+          37,
+          2,
+          64
+        ],
+        "points": 65,
+        "fw": {
+          "ok": true,
+          "frames": 909,
+          "reached": 65,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 919,
+          "reached": 65,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:36,2,1",
+        "t": [
+          36,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:32,2,18",
+        "t": [
+          32,
+          2,
+          18
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 307,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:42,2,56",
+        "t": [
+          42,
+          2,
+          56
+        ],
+        "points": 62,
+        "fw": {
+          "ok": true,
+          "frames": 869,
+          "reached": 62,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 879,
+          "reached": 62,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          44,
+          2,
+          30
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 544,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          18,
+          2,
+          49
+        ],
+        "points": 67,
+        "fw": {
+          "ok": true,
+          "frames": 953,
+          "reached": 67,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 951,
+          "reached": 67,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 16864,
+    "actualSeconds": {
+      "warm": 3.2398627,
+      "cold": 3.2420032,
+      "total": 6.4818659
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
