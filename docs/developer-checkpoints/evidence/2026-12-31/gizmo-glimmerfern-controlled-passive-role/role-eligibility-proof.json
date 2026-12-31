@@ -1,0 +1,1178 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "96aa1aa285672af0620f0658237a1a8a273a0af5",
+  "revision": 1742,
+  "id": "r1:lighthouse:enchanted-forest:small:001",
+  "version": "66dc3ccacbed3b1d904d337c1e11f80690b4bdfaaa3bf50b489e63299d385242",
+  "contract": "387ba0a8a9659ea148a8e890acd4a9164c3932d11fd726c450c5651017e8df1d",
+  "sourceReceipt": "a335257b7b0266fcf41cb979e699b22acfe6c048",
+  "sourceProofSha256": "601e568e389800122918c58581b8338ef8e98911bb9c6d098db72ed49bc82fb3",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "lighthouse",
+  "exactRegistration": {
+    "key": "glimmerfern",
+    "canonicalId": "r1:lighthouse:enchanted-forest:small:001",
+    "sourceVersion": "66dc3ccacbed3b1d904d337c1e11f80690b4bdfaaa3bf50b489e63299d385242",
+    "placementContractSha256": "387ba0a8a9659ea148a8e890acd4a9164c3932d11fd726c450c5651017e8df1d",
+    "sourceCategory": "lighthouse",
+    "entrance": [
+      7,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "pack2:013"
+    ],
+    "fixtures": [
+      [
+        "unlit-enchanted-beacon",
+        [
+          7,
+          1,
+          7
+        ]
+      ],
+      [
+        "forest-chart-stand",
+        [
+          19,
+          1,
+          16
+        ]
+      ],
+      [
+        "silent-moon-signal-ledger",
+        [
+          23,
+          1,
+          19
+        ]
+      ],
+      [
+        "reed-keeper-table",
+        [
+          22,
+          1,
+          29
+        ]
+      ],
+      [
+        "rootstone-material-sample",
+        [
+          16,
+          1,
+          14
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "moon-lantern-deep-base",
+        [
+          8,
+          1,
+          7
+        ]
+      ],
+      [
+        "east-rootkeeper-chamber",
+        [
+          20,
+          1,
+          16
+        ]
+      ],
+      [
+        "rear-river-archive",
+        [
+          23,
+          1,
+          29
+        ]
+      ]
+    ],
+    "exactInactiveLighthouse": {
+      "mode": "explicit-inactive-ground-visitor-only",
+      "author": {
+        "program": "narrow forest prism with tall wood shaft and stepped supported crystal top, long rear river archive and short right keeper bay, no upper-floor movement",
+        "designMethod": "fixed coordinate authored floorplan and silhouette",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+        "roofBearingApproval": false,
+        "physicalPackWindowABI": "unresolved pack4:030",
+        "sourceAuthor": "Builder 1B M2k independent XYZ blueprint",
+        "worldInteractionsEnabled": false,
+        "fishHarvestEnabled": false,
+        "actualPlantGrowth": false,
+        "customsEconomy": false,
+        "signalLightEnabled": false,
+        "upperTowerAccess": false,
+        "fullPhysicalPackABIApproved": false,
+        "certifiedLoadPath": false,
+        "sourceMaterialDependenciesUnresolved": true,
+        "creatorArtApproved": false
+      },
+      "stockSample": {
+        "at": [
+          16,
+          1,
+          14
+        ],
+        "asset": "pack2:013",
+        "purpose": "rootstone-material-sample",
+        "orientation": "north",
+        "numericId": 59,
+        "stockIdentity": "Planed oak plank block"
+      },
+      "exhibits": [
+        {
+          "at": [
+            7,
+            1,
+            7
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "unlit-enchanted-beacon",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            19,
+            1,
+            16
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "forest-chart-stand",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            23,
+            1,
+            19
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "silent-moon-signal-ledger",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            22,
+            1,
+            29
+          ],
+          "role": "furnishing",
+          "asset": "live:wood",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "reed-keeper-table",
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            16,
+            1,
+            14
+          ],
+          "role": "furnishing",
+          "asset": "pack2:013",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack2:013 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+          },
+          "purpose": "rootstone-material-sample",
+          "fullPhysicalBoundsApproved": false,
+          "orientationABIApproved": false
+        }
+      ],
+      "prisms": [
+        {
+          "at": [
+            7,
+            30,
+            9
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "glimmerfern-inactive-forest-prism",
+          "lightActive": false,
+          "physicalIphoneApproved": false
+        },
+        {
+          "at": [
+            7,
+            31,
+            9
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "glimmerfern-inactive-forest-prism",
+          "lightActive": false,
+          "physicalIphoneApproved": false
+        },
+        {
+          "at": [
+            7,
+            32,
+            9
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "glimmerfern-inactive-forest-prism",
+          "lightActive": false,
+          "physicalIphoneApproved": false
+        },
+        {
+          "at": [
+            7,
+            33,
+            9
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "glimmerfern-inactive-forest-prism",
+          "lightActive": false,
+          "physicalIphoneApproved": false
+        },
+        {
+          "at": [
+            7,
+            34,
+            9
+          ],
+          "role": "decoration",
+          "asset": "live:crystal",
+          "orientation": "none",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "purpose": "glimmerfern-inactive-forest-prism",
+          "lightActive": false,
+          "physicalIphoneApproved": false
+        }
+      ],
+      "noUpperAccess": true,
+      "noLiveSignal": true
+    }
+  },
+  "roleRegistrationFiles": [
+    {
+      "path": "tools/civilization/approved-visitor-lodges.mjs",
+      "previousSha256": "5085dfbc5069fe8e9a02b6eb5b4c9051b61e8a98ebaa8c10e35717c11fefa82e",
+      "sha256": "f560985e8fb6f11be2a7a2a4e50d151d6b35f798b38eb5de54950848bd53bbcb"
+    },
+    {
+      "path": "src/civilization/ordinary-single-shop-health.mjs",
+      "previousSha256": "816efd26f93866d92e549a447c906d6f5a1fbe92a4ffc4e36914c514ec40919d",
+      "sha256": "88ad713c1e2c17105ea98b98054b0366762ad82c8771ec0b6ccdd3737cf2b72a"
+    }
+  ],
+  "sourceEvidence": {
+    "authorProgram": {
+      "program": "narrow forest prism with tall wood shaft and stepped supported crystal top, long rear river archive and short right keeper bay, no upper-floor movement",
+      "designMethod": "fixed coordinate authored floorplan and silhouette",
+      "structuralApproval": false,
+      "weatherproofApproval": false,
+      "creatorApproval": false,
+      "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+      "roofBearingApproval": false,
+      "physicalPackWindowABI": "unresolved pack4:030",
+      "sourceAuthor": "Builder 1B M2k independent XYZ blueprint",
+      "worldInteractionsEnabled": false,
+      "fishHarvestEnabled": false,
+      "actualPlantGrowth": false,
+      "customsEconomy": false,
+      "signalLightEnabled": false,
+      "upperTowerAccess": false,
+      "fullPhysicalPackABIApproved": false,
+      "certifiedLoadPath": false,
+      "sourceMaterialDependenciesUnresolved": true,
+      "creatorArtApproved": false
+    },
+    "stockPhysicalExhibits": [
+      {
+        "at": [
+          7,
+          1,
+          7
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "unlit-enchanted-beacon",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          19,
+          1,
+          16
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "forest-chart-stand",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          23,
+          1,
+          19
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "silent-moon-signal-ledger",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          22,
+          1,
+          29
+        ],
+        "role": "furnishing",
+        "asset": "live:wood",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "reed-keeper-table",
+        "workingMechanics": false
+      },
+      {
+        "at": [
+          16,
+          1,
+          14
+        ],
+        "role": "furnishing",
+        "asset": "pack2:013",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "unresolved",
+          "bounds": null,
+          "reason": "pack2:013 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+        },
+        "purpose": "rootstone-material-sample",
+        "fullPhysicalBoundsApproved": false,
+        "orientationABIApproved": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          87,
+          13,
+          87
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          99,
+          13,
+          96
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          103,
+          13,
+          99
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          102,
+          13,
+          109
+        ],
+        "asset": "live:wood",
+        "numericId": 4
+      },
+      {
+        "at": [
+          96,
+          13,
+          94
+        ],
+        "asset": "pack2:013",
+        "numericId": 59,
+        "stockIdentity": "Planed oak plank block",
+        "orientation": 0
+      }
+    ],
+    "unlitPrisms": [
+      {
+        "at": [
+          7,
+          30,
+          9
+        ],
+        "role": "decoration",
+        "asset": "live:crystal",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "glimmerfern-inactive-forest-prism",
+        "lightActive": false,
+        "physicalIphoneApproved": false
+      },
+      {
+        "at": [
+          7,
+          31,
+          9
+        ],
+        "role": "decoration",
+        "asset": "live:crystal",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "glimmerfern-inactive-forest-prism",
+        "lightActive": false,
+        "physicalIphoneApproved": false
+      },
+      {
+        "at": [
+          7,
+          32,
+          9
+        ],
+        "role": "decoration",
+        "asset": "live:crystal",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "glimmerfern-inactive-forest-prism",
+        "lightActive": false,
+        "physicalIphoneApproved": false
+      },
+      {
+        "at": [
+          7,
+          33,
+          9
+        ],
+        "role": "decoration",
+        "asset": "live:crystal",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "glimmerfern-inactive-forest-prism",
+        "lightActive": false,
+        "physicalIphoneApproved": false
+      },
+      {
+        "at": [
+          7,
+          34,
+          9
+        ],
+        "role": "decoration",
+        "asset": "live:crystal",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "purpose": "glimmerfern-inactive-forest-prism",
+        "lightActive": false,
+        "physicalIphoneApproved": false
+      }
+    ],
+    "actualStockPrisms": [
+      {
+        "at": [
+          87,
+          42,
+          89
+        ],
+        "numericId": 5,
+        "lightActive": false
+      },
+      {
+        "at": [
+          87,
+          43,
+          89
+        ],
+        "numericId": 5,
+        "lightActive": false
+      },
+      {
+        "at": [
+          87,
+          44,
+          89
+        ],
+        "numericId": 5,
+        "lightActive": false
+      },
+      {
+        "at": [
+          87,
+          45,
+          89
+        ],
+        "numericId": 5,
+        "lightActive": false
+      },
+      {
+        "at": [
+          87,
+          46,
+          89
+        ],
+        "numericId": 5,
+        "lightActive": false
+      }
+    ],
+    "exactStockSample": {
+      "at": [
+        16,
+        1,
+        14
+      ],
+      "role": "furnishing",
+      "asset": "pack2:013",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "unresolved",
+        "bounds": null,
+        "reason": "pack2:013 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+      },
+      "purpose": "rootstone-material-sample",
+      "fullPhysicalBoundsApproved": false,
+      "orientationABIApproved": false,
+      "stockIdentity": "Planed oak plank block",
+      "numericId": 59,
+      "stockDefinitionSha256": "264ef5814899ab0cde34508d94dca20c6818a748c593f0b77a048112553676e3"
+    },
+    "allAuthorInactiveFlags": true,
+    "noUpperAccess": true,
+    "noLiveBeacon": true,
+    "noInventedSimulation": true,
+    "archiveAuditSha256": "709e1f68ed508c161e1570d18dbda3b57ee77c7ccaf5fe5be758008783e422b5"
+  },
+  "exactRetainedControlledActual": {
+    "sourcesVerifiedAtFirstIncorporation": true,
+    "actualStockSourceReadback": 2709,
+    "walkable": 386,
+    "rayMeshCount": 54,
+    "rooms": [
+      [
+        "moon-lantern-deep-base",
+        [
+          8,
+          1,
+          7
+        ]
+      ],
+      [
+        "east-rootkeeper-chamber",
+        [
+          20,
+          1,
+          16
+        ]
+      ],
+      [
+        "rear-river-archive",
+        [
+          23,
+          1,
+          29
+        ]
+      ]
+    ],
+    "portals": [
+      {
+        "from": "outside",
+        "to": "moon-lantern-deep-base",
+        "at": [
+          7,
+          1,
+          1
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      },
+      {
+        "from": "moon-lantern-deep-base",
+        "to": "east-rootkeeper-chamber",
+        "at": [
+          13,
+          1,
+          14
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      },
+      {
+        "from": "east-rootkeeper-chamber",
+        "to": "rear-river-archive",
+        "at": [
+          22,
+          1,
+          22
+        ],
+        "passable": true,
+        "opening": "two-high-authored-opening"
+      }
+    ],
+    "warm": [
+      {
+        "t": [
+          7,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          13,
+          1,
+          14
+        ],
+        "points": 20,
+        "fw": {
+          "ok": true,
+          "frames": 279,
+          "reached": 20,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 278,
+          "reached": 20,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          22,
+          1,
+          22
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 522,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 522,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          8,
+          1,
+          7
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 105,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 104,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          20,
+          1,
+          16
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 410,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 409,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          24,
+          1,
+          19
+        ],
+        "points": 36,
+        "fw": {
+          "ok": true,
+          "frames": 508,
+          "reached": 36,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 508,
+          "reached": 36,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          23,
+          1,
+          29
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 639,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 639,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          17,
+          1,
+          14
+        ],
+        "points": 24,
+        "fw": {
+          "ok": true,
+          "frames": 339,
+          "reached": 24,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 338,
+          "reached": 24,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "t": [
+          7,
+          1,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          13,
+          1,
+          14
+        ],
+        "points": 20,
+        "fw": {
+          "ok": true,
+          "frames": 279,
+          "reached": 20,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 278,
+          "reached": 20,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          22,
+          1,
+          22
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 522,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 522,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          8,
+          1,
+          7
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 105,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 104,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          20,
+          1,
+          16
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 410,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 409,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          24,
+          1,
+          19
+        ],
+        "points": 36,
+        "fw": {
+          "ok": true,
+          "frames": 508,
+          "reached": 36,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 508,
+          "reached": 36,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          23,
+          1,
+          29
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 639,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 639,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          17,
+          1,
+          14
+        ],
+        "points": 24,
+        "fw": {
+          "ok": true,
+          "frames": 339,
+          "reached": 24,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 338,
+          "reached": 24,
+          "reason": null
+        }
+      }
+    ],
+    "actualWarmSha256": "5a79f85006bcb55b84eb4bfe14eea5b65ec78b37ad9de28f5f9f6053c52ab5c2",
+    "actualColdSha256": "2b74161f2bbe0fbc3be954917f8590cf5ec3750f5886c6fff6582ed720d27bdf",
+    "actualRollbackSha256": "51c2153c84475b69ae7e9ec50040ad9ee474d7271c4a02c598226f7e19bbeac2",
+    "exactSavedCold": "16e9a5d36eb3ca698e9039b61507ed93953163955db3330fa6c58280a2a06162",
+    "playerRetained": true,
+    "separateProcessCold": true,
+    "warmProcessId": 28598,
+    "coldProcessId": 28810,
+    "rawAuditSha256": "709e1f68ed508c161e1570d18dbda3b57ee77c7ccaf5fe5be758008783e422b5"
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "needsDispatcherOrdinaryLot": true,
+  "needsPixelActualOrdinaryRoleSaveCold": true,
+  "roleEvidenceOnly": true,
+  "noReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
