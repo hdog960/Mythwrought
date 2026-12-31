@@ -1,0 +1,52 @@
+{
+  "authority": false,
+  "head": "a577c7c2409c628034dbb56e528e9d151c0c442b",
+  "id": "r4:guildhall:temperate:small:01",
+  "version": "0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+  "role": {
+    "canonicalId": "r4:guildhall:temperate:small:01",
+    "sourceVersion": "0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+    "placementSha256": "6cab850b2c4b497e1e4f11d29a62996fd811d608dcf702be09bbcb2854c58e1d",
+    "category": "guildhall",
+    "biome": "temperate",
+    "size": "small",
+    "settlement": "village"
+  },
+  "service": {
+    "name": "Sign the guild ledger",
+    "title": "Guild ledger",
+    "arrival": "guild-assembly",
+    "destination": "guild-ledger",
+    "arrivalLabel": "Guild Assembly",
+    "destinationLabel": "Guild Ledger",
+    "instruction": "Visit the ledger with the clerk, then return to the assembly to register your visit.",
+    "recordedMessage": "Guild visit registered in the Adventure Journal",
+    "intents": {
+      "travel": [
+        "walk-to-ledger",
+        "return-to-assembly"
+      ],
+      "rest": [
+        "staff-ledger",
+        "attend-assembly"
+      ]
+    }
+  },
+  "sourceBankSha256": "2933acf5db151df3b323b9981df76f90e9f1f935f2797e56692512317c8a77a0",
+  "source": {
+    "canonicalId": "r4:guildhall:temperate:small:01",
+    "sourceVersion": "0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+    "recipeSha256": "c942231f78d50995f9eed7b35a299941ac0719476a6363ed8873fc35b6d87dc0",
+    "origin": [
+      468,
+      17,
+      470
+    ],
+    "turns": 0,
+    "count": 5,
+    "rowsSha256": "2bf81d42f87a748a4576f8ad824ef61070823a2a33abd2d5894c6a54fbb39726"
+  },
+  "stockContractExact": true,
+  "exactTurn0AndSourceGuard": true,
+  "actualRoleNotYetRun": true
+}

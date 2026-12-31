@@ -1,0 +1,96 @@
+{
+  "schema": "mythwrought.gizmo-controlled-stock-ledger-clerk-intrinsic-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "a577c7c2409c628034dbb56e528e9d151c0c442b",
+  "revision": 1738,
+  "id": "r4:guildhall:temperate:small:01",
+  "version": "0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+  "contract": "6cab850b2c4b497e1e4f11d29a62996fd811d608dcf702be09bbcb2854c58e1d",
+  "sourceReceipt": "a577c7c2409c628034dbb56e528e9d151c0c442b",
+  "sourceProofSha256": "e02929265b110004cddebea0626b6465fef34940242adfb5af65d2b2424e369f",
+  "role": "guildhall-ledger-clerk",
+  "occupation": "clerk",
+  "classification": "village",
+  "workerFree": false,
+  "genuineIntrinsicRoleBehavior": true,
+  "actualControlledMountedWorker": true,
+  "actualGroundedVisitor": true,
+  "actualFreeStockJournal": true,
+  "actualControlledColdRecovery": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "normalBrowserSave": false,
+  "modelIndependentCredit": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "sourcePreserved": true,
+  "sourceGeometryUnchanged": true,
+  "sourceWarmColdPreviouslyVerified": true,
+  "exactSourceBankReopened": true,
+  "authorFixtureAndBothOriginalRoomsPreserved": true,
+  "noCurrencyOrGoodsOrGuildMembershipState": true,
+  "syntheticNamespaceOnly": true,
+  "existingService": {
+    "name": "Sign the guild ledger",
+    "title": "Guild ledger",
+    "arrival": "guild-assembly",
+    "destination": "guild-ledger",
+    "arrivalLabel": "Guild Assembly",
+    "destinationLabel": "Guild Ledger",
+    "instruction": "Visit the ledger with the clerk, then return to the assembly to register your visit.",
+    "recordedMessage": "Guild visit registered in the Adventure Journal",
+    "intents": {
+      "travel": [
+        "walk-to-ledger",
+        "return-to-assembly"
+      ],
+      "rest": [
+        "staff-ledger",
+        "attend-assembly"
+      ]
+    }
+  },
+  "roleRegistration": {
+    "canonicalId": "r4:guildhall:temperate:small:01",
+    "sourceVersion": "0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+    "placementSha256": "6cab850b2c4b497e1e4f11d29a62996fd811d608dcf702be09bbcb2854c58e1d",
+    "category": "guildhall",
+    "biome": "temperate",
+    "size": "small",
+    "settlement": "village"
+  },
+  "route": {
+    "points": 9,
+    "fixtures": 10,
+    "physicalPlayerFrames": 236,
+    "workerWarmTicks": 644,
+    "workerColdTicks": 272,
+    "manualRows": 5
+  },
+  "journal": {
+    "completed": true,
+    "wrongSiteNegativeControls": 2,
+    "duplicateDenied": true,
+    "coldExact": true,
+    "coldWorkdayExact": true
+  },
+  "exactJournalDBSha256": "3ae40a522503042f3054b3af6ad2598fa52acc5951d37f7610706dddcc2a15db",
+  "actualSeconds": {
+    "warm": 21.6146887,
+    "cold": 21.5627581,
+    "total": 43.1774468,
+    "failedHydrationTransportSeparate": 5.7716296
+  },
+  "rawFiles": {
+    "receiver-preflight.json": "a44d44e9d03570cbe90d8b892a6f959ab884871c26c5ee73c14d39ea124fb994",
+    "retained-source-only-bank.json": "2933acf5db151df3b323b9981df76f90e9f1f935f2797e56692512317c8a77a0",
+    "reararchive-static-role-plan.json": "aaff153e6d60ed8b513e8348ac72ca6a7784b3c842f13f0eba6de666340a348f",
+    "hydration-attempts.json": "ad3ab228a8afc1de443390c12a7edea781ab277694fa5a1857fc748ee51875f8",
+    "reararchive-actual-warm.json": "f896743fc6fdef5151b7e493567ad29ffb802ce8d4d8d73c4844897d1e20a37e",
+    "reararchive-actual-cold.json": "cc4a7a1c06e4f2153c894daefff5e68fbd686b6c89de9bb731c887335e461eb7",
+    "reararchive-actual-db.json": "3ae40a522503042f3054b3af6ad2598fa52acc5951d37f7610706dddcc2a15db",
+    "reararchive-actual-world.json": "00f9ec5b8783db38504cbce30036c2b9f3cff3b7a66b053f69b7f80db52ee21d"
+  },
+  "priorEvidencePreserved": true
+}

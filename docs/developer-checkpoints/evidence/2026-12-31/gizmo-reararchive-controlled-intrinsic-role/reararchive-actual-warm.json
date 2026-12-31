@@ -1,0 +1,293 @@
+{
+  "authority": false,
+  "controlledOnly": true,
+  "noNaturalAuthority": true,
+  "noRoadReceipt": true,
+  "noCatalogCredit": true,
+  "sourceVersion": "0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+  "sourceBankSha256": "2933acf5db151df3b323b9981df76f90e9f1f935f2797e56692512317c8a77a0",
+  "route": [
+    [
+      480.5,
+      18,
+      483.5
+    ],
+    [
+      480.5,
+      18,
+      484.5
+    ],
+    [
+      480.5,
+      18,
+      485.5
+    ],
+    [
+      480.5,
+      18,
+      486.5
+    ],
+    [
+      480.5,
+      18,
+      487.5
+    ],
+    [
+      480.5,
+      18,
+      488.5
+    ],
+    [
+      480.5,
+      18,
+      489.5
+    ],
+    [
+      479.5,
+      18,
+      489.5
+    ],
+    [
+      478.5,
+      18,
+      489.5
+    ]
+  ],
+  "fixtures": [
+    {
+      "at": [
+        473,
+        19,
+        474
+      ],
+      "numericId": 159,
+      "orientation": 2,
+      "pack2": false
+    },
+    {
+      "at": [
+        484,
+        19,
+        474
+      ],
+      "numericId": 159,
+      "orientation": 2,
+      "pack2": false
+    },
+    {
+      "at": [
+        471,
+        19,
+        482
+      ],
+      "numericId": 159,
+      "orientation": 3,
+      "pack2": false
+    },
+    {
+      "at": [
+        492,
+        19,
+        484
+      ],
+      "numericId": 159,
+      "orientation": 1,
+      "pack2": false
+    },
+    {
+      "at": [
+        478,
+        19,
+        492
+      ],
+      "numericId": 159,
+      "orientation": 0,
+      "pack2": false
+    },
+    {
+      "at": [
+        475,
+        18,
+        479
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        477,
+        18,
+        485
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        485,
+        18,
+        483
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        489,
+        18,
+        484
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    },
+    {
+      "at": [
+        478,
+        18,
+        490
+      ],
+      "numericId": 61,
+      "orientation": 0,
+      "pack2": true
+    }
+  ],
+  "physicalPlayerRoutes": [
+    {
+      "points": 9,
+      "frames": 117,
+      "player": {
+        "x": 478.6093435976403,
+        "feet": 18,
+        "z": 489.4997348980025,
+        "yaw": -1.568751494092935,
+        "pitch": 0,
+        "vX": -4.247656287443857,
+        "vZ": 0.0063848962786315225,
+        "vY": 0,
+        "onGround": true,
+        "coyote": 0.09,
+        "jumpBuffer": 0
+      }
+    },
+    {
+      "points": 9,
+      "frames": 119,
+      "player": {
+        "x": 480.499999992167,
+        "feet": 18,
+        "z": 483.5722546173063,
+        "yaw": 3.141592545181735,
+        "pitch": 0,
+        "vX": 4.6073426991471765e-7,
+        "vZ": -4.249999999736104,
+        "vY": 0,
+        "onGround": true,
+        "coyote": 0.09,
+        "jumpBuffer": 0
+      }
+    }
+  ],
+  "first": {
+    "id": "controlled-reararchive:0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+    "registrationRevision": 1,
+    "placementRevision": 0,
+    "intent": "attend-assembly",
+    "restored": false,
+    "completedCycles": 0,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        480.4999999331878,
+        18,
+        483.6135470771673
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "second": {
+    "id": "controlled-reararchive:0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+    "registrationRevision": 1,
+    "placementRevision": 0,
+    "intent": "staff-ledger",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        478.5874180750206,
+        18,
+        489.49908183592913
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "third": {
+    "id": "controlled-reararchive:0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+    "registrationRevision": 1,
+    "placementRevision": 0,
+    "intent": "attend-assembly",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        480.4999999331902,
+        18,
+        483.61354706295515
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "player": {
+    "x": 480.499999992167,
+    "feet": 18,
+    "z": 483.5722546173063,
+    "yaw": 3.141592545181735,
+    "pitch": 0,
+    "vX": 4.6073426991471765e-7,
+    "vZ": -4.249999999736104,
+    "vY": 0,
+    "onGround": true,
+    "coyote": 0.09,
+    "jumpBuffer": 0
+  },
+  "ticks": 644,
+  "exactWorkday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"controlled-reararchive:0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849\\\",\\\"placement\\\":\\\"0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":0,\\\"wait\\\":0,\\\"position\\\":[480.4999999331878,18,483.6135470771673],\\\"completedCycles\\\":1}}\",\"checksum\":\"9b366653\"}",
+  "journal": {
+    "ok": true,
+    "rows": [
+      {
+        "questId": "discovery:quest:controlled-reararchive-guild",
+        "attempt": 1,
+        "title": "Sign the guild ledger",
+        "description": "Visit the ledger with the clerk, then return to the assembly to register your visit.",
+        "status": "completed",
+        "stage": 0,
+        "objectives": [
+          {
+            "id": "discovery:objective:controlled-reararchive-guild",
+            "description": "Visit the ledger with the clerk, then return to the assembly to register your visit.",
+            "optional": false,
+            "stage": 0,
+            "target": 1,
+            "progress": 1
+          }
+        ],
+        "rewardPreview": "Unverified rewards unavailable",
+        "mapGuidance": null
+      }
+    ]
+  },
+  "actualJournalStatus": "completed",
+  "wrongSiteNegativeControls": 2,
+  "duplicateDenied": true,
+  "worldBankSha256": "00f9ec5b8783db38504cbce30036c2b9f3cff3b7a66b053f69b7f80db52ee21d",
+  "dbSha256": "3ae40a522503042f3054b3af6ad2598fa52acc5951d37f7610706dddcc2a15db"
+}

@@ -17,6 +17,7 @@ import { resolveHearthCell } from './hearth-materializer.mjs';
 // Frozen Builder payload and turn-zero placement contract. An exact match only
 // enables a receiver. Production eligibility stays with the catalog owner.
 const guildSources = [
+  ["r4:guildhall:temperate:small:01","0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849","6cab850b2c4b497e1e4f11d29a62996fd811d608dcf702be09bbcb2854c58e1d"],
   ['r4:guildhall:mountain:small:01', '1601703cdffc514da44572bfd8bcc325c6009642eaad47aeb6825010a6878e41', '705bd602a2430855eecff4b02d5b470f9969b60187fb815007b8e3ee5223fd0f'],
   ['r4:guildhall:enchanted-forest:medium:01', '172626777dd8e686bdfc47667e7b9a8866ad5c2385c22bc9c1e9a541350a9e36', '969b3fb576d4a733e57c49b0d72def610df18fe002379228853c02513ae5817b'],
   ['r4:guildhall:desert:large:01', '9093383b0cd5ec60738f3fe677050330934a653f99ed99e5aa212bb38eb64026', 'a7668c04c053450da926793a162ef06ba1e241970f90cb7af1f5fc77cd61a934'],

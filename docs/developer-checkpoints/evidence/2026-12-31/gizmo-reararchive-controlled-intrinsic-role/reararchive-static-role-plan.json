@@ -1,0 +1,119 @@
+{
+  "authority": false,
+  "head": "a577c7c2409c628034dbb56e528e9d151c0c442b",
+  "id": "r4:guildhall:temperate:small:01",
+  "version": "0115b44f39bb724c7f5843ab8ba26da1af3c5b4b5e29097490089b743bf39849",
+  "contract": "6cab850b2c4b497e1e4f11d29a62996fd811d608dcf702be09bbcb2854c58e1d",
+  "sourceProofSha256": "e02929265b110004cddebea0626b6465fef34940242adfb5af65d2b2424e369f",
+  "sourceReceipt": "a577c7c2409c628034dbb56e528e9d151c0c442b",
+  "sourceRole": "stock-guild-ledger-clerk",
+  "sourceCategory": "guildhall",
+  "authoredAssembly": [
+    12,
+    1,
+    13
+  ],
+  "authoredWorkshop": [
+    22,
+    1,
+    14
+  ],
+  "authoredLedger": [
+    10,
+    1,
+    19
+  ],
+  "authoredLedgerFixture": {
+    "at": [
+      10,
+      1,
+      20
+    ],
+    "role": "fixture",
+    "asset": "pack2:015",
+    "facing": "north"
+  },
+  "existingSiblingAuthorization": "r4:guildhall:temperate:small:02",
+  "existingStockService": {
+    "title": "Guild ledger",
+    "name": "Sign the guild ledger",
+    "occupation": "clerk",
+    "appearance": "aw:root-archivist",
+    "journalSource": "adventure:civic:register",
+    "threeReceiptPath": [
+      "adventure:quest:accept",
+      "adventure:civic:register",
+      "adventure:quest:complete"
+    ],
+    "noCurrencyOrGoodsOrGuildMembershipState": true
+  },
+  "stockRoute": [
+    [
+      12,
+      1,
+      13
+    ],
+    [
+      12,
+      1,
+      14
+    ],
+    [
+      12,
+      1,
+      15
+    ],
+    [
+      12,
+      1,
+      16
+    ],
+    [
+      12,
+      1,
+      17
+    ],
+    [
+      12,
+      1,
+      18
+    ],
+    [
+      12,
+      1,
+      19
+    ],
+    [
+      11,
+      1,
+      19
+    ],
+    [
+      10,
+      1,
+      19
+    ]
+  ],
+  "sourceBank": "docs/developer-checkpoints/evidence/2026-12-31/scout2-rear-archive-source-only/r4_guildhall_temperate_small_01/independent-current-warm-bank.json",
+  "sourceBankSha256": "2933acf5db151df3b323b9981df76f90e9f1f935f2797e56692512317c8a77a0",
+  "sourceCold": "docs/developer-checkpoints/evidence/2026-12-31/scout2-rear-archive-source-only/r4_guildhall_temperate_small_01/independent-current-cold-result.json",
+  "sourceColdSha256": "a0a1b6a9b2d8250a45e542e195e9ff49c410e3c0d439760ef5c4f8a2ddeb3b6d",
+  "sourceExactSavedCold": true,
+  "geometryUnchanged": true,
+  "sourceNoInventedRole": true,
+  "remainingActual": [
+    "stock course exact mounted verification",
+    "real grounded clerk observed at assembly, ledger, assembly",
+    "actual free Journal accept/visit/complete via existing stock receiver",
+    "separate process restored real grounded clerk and exact Journal completion, duplicate denied"
+  ],
+  "noActualRoleYet": true,
+  "noNaturalSiteClaim": true,
+  "code": [
+    {
+      "path": "src/civilization/ordinary-ledger-clerk.mjs",
+      "pre": "7625531a3d0f2782b16c946d3fe01d7df99085771e0985c725c2f0e06f8cca48",
+      "sha256": "78dcf94dfa6ab3cd4c9ebaa29fe84935e04b87f211c5a3a4fe1cba5739f8ff5e"
+    }
+  ]
+}

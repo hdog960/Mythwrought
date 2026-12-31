@@ -3,9 +3,9 @@ const workerUrl=new URL(self.location.href);
 const staging=['localhost','127.0.0.1'].includes(workerUrl.hostname)&&
   workerUrl.searchParams.get('nonblock-staging')==='1';
 const CACHE_PREFIX='mythwrought-nonblock-stage-shell-';
-const STAGE_VERSION='20261231-v1738001';
-const STAGE_PREVIOUS_VERSION="20261231-v1737001";
-const SITE_RELEASE='20261231-alpha-scout2-reararchive-source-only-1738';
+const STAGE_VERSION='20261231-v1739001';
+const STAGE_PREVIOUS_VERSION="20261231-v1738001";
+const SITE_RELEASE='20261231-alpha-gizmo-reararchive-intrinsic-role-1739';
 const CACHE_NAME=CACHE_PREFIX+STAGE_VERSION;
 const scopeUrl=new URL(self.registration.scope);
 const manifestUrl=new URL('./nonblock-stage-assets.json',scopeUrl).href;
