@@ -1,0 +1,79 @@
+{
+  "authority": false,
+  "actual": false,
+  "proofEpoch": "c455b4c760b35c3de8e912c01ac480c5d80f8ed0",
+  "proofRevision": 1751,
+  "head": "bbcd3c9565f282ba2633d3df82bd5d071a7816ea",
+  "revision": 1752,
+  "disjointRendererOnlyWithinLoadedSource": true,
+  "marketOwnerRejectedByExactTidalrootOwnerPredicate": true,
+  "tidalrootRendererExactBytePreserved": true,
+  "marketCandidateProofEpochBytesPreservedExceptExactRendererInsertion": true,
+  "allOtherActualDependenciesUnchanged": true,
+  "depChanges": [
+    {
+      "file": "deps-trun.mjs-125-cold.json",
+      "sha": "b0855396f9f50b465f70e8453f3f9667fc8a5fa06476a6689c97b70599f5f1e9",
+      "loaded": 663,
+      "intersections": [
+        "src/civilization/fitted-bearing-runtime.mjs"
+      ]
+    },
+    {
+      "file": "deps-trun.mjs-125-rollback.json",
+      "sha": "0e37b7c3e454eb6ed69937bf17f34631c1e6d79f9f98d96afa8052718fc5c9d1",
+      "loaded": 663,
+      "intersections": [
+        "src/civilization/fitted-bearing-runtime.mjs"
+      ]
+    }
+  ],
+  "marketSource": "775365eba760be49c26f41377d6d5e2c77acadf38d38cdfd4b83017560aaa049",
+  "receipt": "7b908b35308949f1b7c9139957bc7a799c6566117aa68708abd9b87c9d612b70",
+  "files": {
+    "src/civilization/scout3-source-details/125-775365eba760.mjs": {
+      "rel": "src/civilization/scout3-source-details/125-775365eba760.mjs",
+      "prior": null,
+      "proofEpochCandidateSha": "45f86ae9832e82df46db41f931f3b187f24caabb01a272e672c625ac726afb57",
+      "post": "45f86ae9832e82df46db41f931f3b187f24caabb01a272e672c625ac726afb57"
+    },
+    "src/civilization/scout3-private-sources.mjs": {
+      "rel": "src/civilization/scout3-private-sources.mjs",
+      "prior": "711e876d4b586b0fbe6d149f88b6790942983d7111cd4f2ac0e467fcbb8ff702",
+      "proofEpochCandidateSha": "9ef59ceb7de6fa9828e49549b8562bc05c777dbd33ec89c9e425abd3049b8232",
+      "post": "9ef59ceb7de6fa9828e49549b8562bc05c777dbd33ec89c9e425abd3049b8232"
+    },
+    "src/civilization/fitted-bearing-runtime.mjs": {
+      "rel": "src/civilization/fitted-bearing-runtime.mjs",
+      "prior": "05255348b6926583fa37df282f7a0ed15fdd30d48ea8a5248d9d8aca8908e0bf",
+      "proofEpochCandidateSha": "2eb6117f489394ae4939eb683f5f1e9a94070a9a8d2167b6388cb71f9e400640",
+      "post": "0696be116da9719e24ac96800a74476c6973f779d816ab142454c140a86f7f8f"
+    }
+  },
+  "pins": [
+    {
+      "path": "C:/Users/Hunter/Documents/Codex/Mythwrought-Catalog-Queue.json",
+      "sha256": "2cd4b6b0dfc105ea1cd6d1f7ec7e7e10ce4843bf09541f1ff74cf7342dcd4dc1"
+    },
+    {
+      "path": "C:/Users/Hunter/Documents/Codex/Mythwrought-Catalogable-Pool.json",
+      "sha256": "173865bf30e9619d179fde3f4f6f8f14414124089b0b953036246a3b0c98cb15"
+    },
+    {
+      "path": "D:/Mythwrought-Local-Workforce-DOT/mythwrought-claims-rev1752.json",
+      "sha256": "1456a430c0087f720cf2025cba29bd077a5b06c1ce26ab8ed4cefad1076687f0"
+    },
+    {
+      "path": "D:/Mythwrought-Local-Workforce-DOT/owner-pairs-rev1752.json",
+      "sha256": "3fc4080633ad4950e9191f103c3b2c1ea07bb73fb153c1d4fe60e3d40165a487"
+    },
+    {
+      "path": "D:/Mythwrought-Local-Workforce-DOT/agent-team/pool-A-B-q1752.json",
+      "sha256": "05d264615a5055fe7e1fa9a654b370bd6757d11d8cc2db3b17ccef27e4437aca"
+    },
+    {
+      "path": "D:/Mythwrought-Local-Workforce-DOT/agent-team/pipeline-operational-q1752.json",
+      "sha256": "09d0927eebf633aadfb39ca16b4f61e59f021b25ce8695fa2a1a599620cf425c"
+    }
+  ]
+}

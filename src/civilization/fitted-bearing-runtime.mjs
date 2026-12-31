@@ -117,7 +117,7 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
  function bindRole(prior,p){if(stockById.get(p.canonicalId)!==p||!list.slice(0,profiles.length).includes(p))throw Error('Unregistered fitted role');if(prior.canonicalId!==p.canonicalId||prior.sourceVersion!==p.previous||prior.placementContractSha256!==p.oldContract||prior.biome!==p.biome||prior.classification!==p.classification)throw Error('Wrong exact fitted role predecessor');return freeze({...plain(prior),sourceVersion:p.sourceVersion,placementContractSha256:p.placementContractSha256,...(p.fingerprint?{fingerprint:p.fingerprint}:{}),priorRoleCredit:false,priorPlacementCredit:false,sourceLineage:'exact-source-local-fitted-bearing'});}
  async function bindBlueprint(p,b,c,rows){if(stockById.get(p.canonicalId)!==p||b?.id!==p.producerId||b.biome!==p.biome||c?.canonicalId!==p.canonicalId||c.sourceVersion!==p.sourceVersion||await sha(b)!==p.sourceVersion||await sha(c)!==p.placementContractSha256||await sha(b.localBearings)!==p.profileSha256)throw Error('Exact fitted blueprint/contract/profile required');await ensureSource(p);if(!same(b.localBearings,p.profile))throw Error('Exact fitted blueprint/contract/profile required');const{localBearings,...old}=b;if(p.stockPosts){if(!Array.isArray(old.placements)||!same(old.placements.slice(-p.stockPosts.length),p.stockPosts))throw Error('Fitted stock posts mismatch');old.placements=old.placements.slice(0,-p.stockPosts.length);}if(p.modulePatch){if(p.canonicalId!=="r3a:blacksmith:mountain:large:2"||p.sourceVersion!=="453ca7011330de612675c02c00d99c3c8b071c00af9739f10fb287a3cb6e1fa4"||!same(p.modulePatch,p.profile.modulePatch))throw Error('Unregistered fitted module patch');old.modules=plain(old.modules);for(const [i,k,prior,next] of [...p.modulePatch].reverse()){const cells=old.modules?.[i]?.cells;if(!cells||!same(cells[k],next))throw Error('Exact fitted module successor row changed');if(prior===null){if(k!==cells.length-1)throw Error('Fitted module append mismatch');cells.pop();}else cells[k]=prior;}}if(p.profile.doorHinge){
   const {at,sill}=p.profile.doorHinge,[x,y,z]=at,doors=b.openings.filter(t=>t.type==='entrance')
-  if(!coord(at)||y!==2||z!==0||doors.length!==1||!same(at,[doors[0].x,doors[0].y,doors[0].z])||
+  if(!coord(at)||y!==2||z!==((p.canonicalId==="r2:market-square:mountain:medium:03"&&p.sourceVersion==="775365eba760be49c26f41377d6d5e2c77acadf38d38cdfd4b83017560aaa049"&&p.profile.roofLaps)?2:0)||doors.length!==1||!same(at,[doors[0].x,doors[0].y,doors[0].z])||
      !same(c.entrances,[{at,facing:'north',road:true}])||!same(sill,courtyard(p)?glazed([x,1,z]):{at:[x,1,z],asset:'pack1:005',role:'floor'})||
      !rows.some(r=>same(r,sill))||rows.some(r=>r.at[0]===x&&r.at[2]===z&&[2,3].includes(r.at[1])))throw Error('Wrong hinge opening or threshold')
  }
@@ -128,6 +128,23 @@ export function createFittedBearingRuntime(profiles,sourceOnly=[]){
    if(!same(old.voxels[index],current))throw Error('Wrong successor sign')
    old.voxels[index]=previous
   }
+ }
+ if(p.profile.roofLaps){
+  const laps=p.profile.roofLaps,cut=old.voxels.length-laps.length;
+  if(!lazy.has(p)||![["r2:market-square:mountain:medium:03","775365eba760be49c26f41377d6d5e2c77acadf38d38cdfd4b83017560aaa049"]].some(([id,v])=>p.canonicalId===id&&p.sourceVersion===v)||!laps.length||cut<1||new Set(laps).size!==laps.length)throw Error('Unregistered market course');
+  old.voxels=plain(old.voxels.slice(0,cut));
+  const hosts=new Map(old.voxels.map(r=>[key([r.x,r.y,r.z]),r]));
+  if(hosts.size!==cut)throw Error('Overlapping course');
+  for(const [n,j]of laps.entries()){
+   const t=old.voxels[j],r=b.voxels[cut+n];
+   if(t?.kind!=='roof'||!['pack3:023','pack3:025'].includes(t.material)||!Number.isSafeInteger(j))throw Error('Unmatched roof material');
+   const {x,y,z}=t;
+   if(hosts.has(key([x,y-1,z]))||!same(r,{...t,y:y-1})||![[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>{
+    const v=hosts.get(key([x+dx,y-1,z+dz]));
+    return v?.kind==='roof'&&v.material===t.material
+   }))throw Error('Changed roof overlap');
+  }
+  if(!same(p.profile.rigid,{name:null,drop:0,count:0}))throw Error('Shifted market roof');
  }
  if(p.profile.hingePair){
   const doors=b.openings.filter(t=>t.type==='entrance'),pair=hinges(p)
