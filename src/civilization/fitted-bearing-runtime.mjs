@@ -1,3 +1,5 @@
+const exactElderbranch=p=>p.canonicalId==='r2:temple:enchanted-forest:medium:05'&&p.sourceVersion==='20d2cc6aed51dabcf02c02dbfd949bec172a85d7550d9380b623d66d98c873c7'&&
+ p.previous==='359c7f2bac8d266690e3c3eff1ee9953a7cab931d8a010f42348a4b918d6d338'&&p.profileSha256==='06c50b542d00a5258b2782dd7fb0808f51bb6b790594ab02c777001922f447c4'&&p.sitesSha256==='1c472460b82ace8119ad4543df669e8d132c1a1d46632b8cd62edc02b7d8fbec';
 import {mossboundPin} from './mossbound-pin.mjs';
 import {hearthscript19Pin,hearthscript19PageBilling} from './hearthscript19-pin.mjs';
 import {goldenleafPin} from './goldenleaf-pin.mjs';
@@ -151,6 +153,24 @@ if(exactMarketRoof110){
   const {at,sill}=p.profile.doorHinge,doors=b.openings.filter(t=>t.type==='entrance');
   if(doors.length!==1||!same(at,[doors[0].x,doors[0].y,doors[0].z])||!same(c.entrances,[{at,facing:'north',road:true}])||!rows.some(r=>same(r,sill))||rows.some(r=>r.at[0]===20&&r.at[2]===2&&[2,3,4].includes(r.at[1])))throw Error('Wrong exact Mountain jeweler authored door');
   for(const y of [2,3])if(!old.voxels.some(r=>r.x===19&&r.y===y&&r.z===2&&r.kind==='wall'&&r.material==='pack2:015'))throw Error('Missing exact Mountain jeweler hinge support');
+ }else if(p.profile.joins&&exactElderbranch(p)){
+  const h=p.profile.doorHinge;
+  if(!lazy.has(p)||p.profile.joins.length!==39||!same(h.at,[71,2,2])||
+     !same(c.entrances,[{at:h.at,facing:'north',road:true}])||
+     !same(h.sill,{at:[71,1,2],asset:'pack2:013',role:'floor'})||
+     !rows.some(t=>same(t,h.sill))||rows.some(t=>t.at[0]===71&&t.at[2]===2&&[2,3].includes(t.at[1])))
+   throw Error('Wrong Elderbranch opening');
+  const all=old.voxels;
+  old.voxels=all.slice(0,-45);
+  let n=old.voxels.length;
+  const by=new Map(old.voxels.map(t=>[key([t.x,t.y,t.z]),t]));
+  for(const [[x,y,z],[a,h,c]] of p.profile.joins){
+   const v=by.get(key([x,y,z])),other=by.get(key([a,h,c]));
+   if(v?.material!=='pack3:026'||v.kind!=='roof'||other?.material!==v.material||other.kind!=='roof'||
+      Math.abs(x-a)+Math.abs(z-c)!==1||y-h<1||y-h>4)throw Error('Wrong Elderbranch seam');
+   for(let j=y-1;j>=h;j--)if(by.has(key([x,j,z]))||!same(all[n++],{...v,y:j}))throw Error('Changed Elderbranch return');
+  }
+  if(n!==all.length)throw Error('Extra Elderbranch rows');
  }else if(p.profile.doorHinge){
   const {at,sill}=p.profile.doorHinge,[x,y,z]=at,doors=b.openings.filter(t=>t.type==='entrance')
   if(!coord(at)||y!==2||z!==((p.canonicalId==="r2:market-square:mountain:medium:03"&&p.sourceVersion==="775365eba760be49c26f41377d6d5e2c77acadf38d38cdfd4b83017560aaa049"&&p.profile.roofLaps)?2:0)||doors.length!==1||!same(at,[doors[0].x,doors[0].y,doors[0].z])||
@@ -543,7 +563,7 @@ if(exactMarketRoof110){
   if(exactTidalrootPack5RestoreOwner(world,record.anchor,record.symbolicId,record.rotation,record.variant))return worldParts(world,record.anchor,record.symbolicId).length*36*36
 
   const exactShop=[["r2:pet-shop:temperate:small:05","4bd45bc0ccf46bd2a9f6f9fe98edaa1deebd70eecae88e2a86dba81c78c8fb8b"],["r2:potion-shop:temperate:small:01","2ad1201ead0bf8dc065459703a909eeaf70393249d0709b250b4bfe7bad10ecc"]].some(([id,v])=>row.source.canonicalId===id&&row.source.sourceVersion===v)
-  if(!exactShop&&(row.source.sourceVersion!==snow.sourceVersion||row.source.canonicalId!==snow.canonicalId))return 0
+  if(!exactShop&&!exactElderbranch(row.profile)&&(row.source.sourceVersion!==snow.sourceVersion||row.source.canonicalId!==snow.canonicalId))return 0
   if(!same(record.anchor,row.at)||row.site.stock.orientation!==record.rotation||row.site.stock.variant!==record.variant)throw Error('Wrong fitted page owner')
   return worldParts(world,record.anchor,record.symbolicId).length*36*36
  }

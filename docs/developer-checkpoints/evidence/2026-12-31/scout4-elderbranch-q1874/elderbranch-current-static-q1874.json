@@ -1,0 +1,187 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "head": "4e8d5d1562dcf366271f3058b9dbfdb236a5076a",
+  "revision": 1874,
+  "pins": [
+    "56c450d90d6e8e276a22c29782d87645044181bd5567db7d5617644f049e104b",
+    "6f66ccdf21f8dc365936d7f59e1a7639c1b089a372c413b0e976affec17c60a1",
+    "8da5f96895102eab1a9c851eeca179dcaef327f9cbca5e44b5bda73844363797",
+    "a09789a8d54fe15b319adb4e62b903589134295af4dea784fbd8a723977ee423",
+    "ec8b4dcbaca34c92d790adb084dec3baa3dfff7c790bb6326c406aa86b6d351d",
+    "ed9c4ec890d87c3e6ccae4b2eb1a17a2ed660e11c2fd1592e63645466f4ee095"
+  ],
+  "id": "r2:temple:enchanted-forest:medium:05",
+  "version": "20d2cc6aed51dabcf02c02dbfd949bec172a85d7550d9380b623d66d98c873c7",
+  "prior": "359c7f2bac8d266690e3c3eff1ee9953a7cab931d8a010f42348a4b918d6d338",
+  "contract": "225d57a3b127cfb82b9e9f9f76925be111195afb50b51fb0d6e3c382d195757f",
+  "archiveSha": "86075212795b752a499585d56b88956d4786eca2f12f64a92f014f697c39aa86",
+  "packetSha": "52edfaff907398b1adb39f23890089fbe8385fd459d5ea74096d55b51081c977",
+  "archivedRawResultSha": "cb40629de3011331f1b64ba07e676f6c32174b667840fcf6d6ee96e1d63c8a8d",
+  "previousOriginalRowsPreserved": true,
+  "exactAddedRoofRows": 45,
+  "exactJoins": 39,
+  "extents": [
+    [
+      3,
+      139
+    ],
+    [
+      0,
+      31
+    ],
+    [
+      2,
+      68
+    ]
+  ],
+  "originalFootprintPreserved": true,
+  "archivedBudget": {
+    "individualMeshes": 6,
+    "maxCount": 2560,
+    "maxMesh": 42768,
+    "perPage": 393216,
+    "bytes": 256608,
+    "billed": 256608,
+    "maxBytes": 20971520,
+    "pages": 6,
+    "maxPages": 80,
+    "drift": 0,
+    "sizes": {
+      "ledger-service": 33696
+    }
+  },
+  "archivedSectionCount": 85,
+  "archivedPeakSectionBytes": 875616,
+  "unchangedCap": 884736,
+  "receiverPatch": [
+    {
+      "path": "src/civilization/fitted-bearing-runtime.mjs",
+      "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\elderbranch-q1874/patch/src/civilization/fitted-bearing-runtime.mjs",
+      "previousSha256": "af70ae70fb7981ee336dbaacaba7deae31f1c9c452ba5f2b77550d7360d186bf",
+      "sha256": "562e148a60eae722cd130f696f33dc9bdc17b43ad024a13a186c161c61ab80a2"
+    },
+    {
+      "path": "src/builder-assets/manual14-mesh.mjs",
+      "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\elderbranch-q1874/patch/src/builder-assets/manual14-mesh.mjs",
+      "previousSha256": "7f3a56a0e2206b3899cd9787eae88737aeaa18b95d8902fea5117a5f4edd0984",
+      "sha256": "e4232606d5148bc863e1bb9b96b8ef8b9a10a7b2d2401f30f2a326731b90502f"
+    },
+    {
+      "path": "src/builder-assets/scout2-north.mjs",
+      "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\elderbranch-q1874/patch/src/builder-assets/scout2-north.mjs",
+      "previousSha256": "aff8888d9e6bf535fd953c8fce977a95ed74a434d55c28a3dae91069ab70691d",
+      "sha256": "8891927eda709e280a83f08fea8a122f167afb22b593d1579fd7936a4f22c5e6"
+    },
+    {
+      "path": "src/civilization/scout4-private-sources.mjs",
+      "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\elderbranch-q1874/patch/src/civilization/scout4-private-sources.mjs",
+      "previousSha256": "1ac06aef40e32f9974af6ab43745435ecdf9aa30cf30a4dd926e90a7fdbeaf10",
+      "sha256": "2cce3753364208eeaeadfb2f6e60e9f3f9f695d2d4a33e239c48778457feb404"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-temple-enchanted-forest-medium-05-20d2cc6aed51.mjs",
+      "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\elderbranch-q1874/patch/src/civilization/scout4-source-details/r2-temple-enchanted-forest-medium-05-20d2cc6aed51.mjs",
+      "previousSha256": null,
+      "sha256": "bd963e25d2ae8c1191de7abe7591b7f642e6c77579bd58b297b4942ff5e71044"
+    }
+  ],
+  "actualCurrentMount": false,
+  "currentFullSectionProofRequired": true,
+  "scope": "exact source-only pure upper indexed roof bearing and payer/door guards; current actual required, not native role or placement",
+  "reboundFrom": "c92d945f2a57c8776ab251626c10de2e27870612",
+  "priorStaticSha": "6feb2d06d0f4d1be89ac36ea9828abccd550e4e346c635fa1d891a0a6ac27b91",
+  "allowedUnrelatedDiff": [
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/actual/actual-mounted-raw-bank.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/actual/after",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/actual/current-cold.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/actual/current-warm.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/actual/headroom",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/actual/original",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/actual/terrain-source-preflight.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/builder-closure-receipt.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/check.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/cold.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/contract.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/pilot-current.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/predecessor-contract.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/predecessor.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/prepare-sporebranch-static.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/prior.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/receipt.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/removed.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/reversal.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/rows.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/run-sporebranch-current-v2.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/run-sporebranch-current.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/scope-assessment.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/sporebranch-current-binder-q1873.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/sporebranch-current-cold-receipt-q1873.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/sporebranch-current-static-q1873.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/sporebranch-current-warm-receipt-q1873.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/stage-sporebranch-stock-data.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/stage-verified-builder-closure.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/stock-stage-data-receipt.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/successor.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/verified-source-only-proof.json",
+    "docs/developer-checkpoints/evidence/2026-12-31/scout1-sporebranch-q1873/warm.json",
+    "index.html",
+    "nonblock-stage-assets.json",
+    "recover.html",
+    "src/app-update.mjs",
+    "src/civilization/small-barracks-sources.mjs",
+    "sw-m5.js",
+    "sw-nonblock-stage.js"
+  ],
+  "rawArchive": [
+    {
+      "path": "run.mjs",
+      "sha256": "136109b5da3a24b9f57449b95cd263de78554be57ff5b506860037650b02b24a"
+    },
+    {
+      "path": "deep.mjs",
+      "sha256": "ce8fa7275ca2a08b335fb382a94354bd86fb6fd80621bd3acd7be5fee560bd1f"
+    },
+    {
+      "path": "eligibility.mjs",
+      "sha256": "e3b85dc2c2ddef7d7449d4bc14f0fb955845c3bb800998cfb3af17eab94c1afb"
+    },
+    {
+      "path": "s4/input/r2_temple_enchanted-forest_medium_05.json",
+      "sha256": "70aa19c44b9cc4ca559e30317fab0f7edd856fd8c9105b79f6403e703fa406df"
+    },
+    {
+      "path": "s4/meta/r2_temple_enchanted-forest_medium_05.json",
+      "sha256": "d384d9ac6575d7c8d02d05515ee6d766730c551a8f3b8f1d37730bfffacef455"
+    },
+    {
+      "path": "audit/grass.json",
+      "sha256": "5a5eca9c09436e26d6f44f65bbc671d675ebf3377adc01cdbdc786209c054f0a"
+    },
+    {
+      "path": "audit/r2_temple_enchanted-forest_medium_05.sections",
+      "sha256": "b77650543a16323960e72960cbd336b1e0bbb4196e6cb34ffe9f82b60495d1c0"
+    },
+    {
+      "path": "audit/r2_temple_enchanted-forest_medium_05.budget",
+      "sha256": "0c0eda265e0fd855d2fb40d0db800718615c91d862b7e2ed223db1e9844b701a"
+    },
+    {
+      "path": "audit/r2_temple_enchanted-forest_medium_05.turns",
+      "sha256": "e347996e195e5a38e8c0f8d13d219b7e3ded5075a510d12c99f330adcd64dc9d"
+    },
+    {
+      "path": "audit/r2_temple_enchanted-forest_medium_05.doors",
+      "sha256": "9ad88b31e13b2da57c6118f150e47347a401b2d6079654638294c00f510e9cb0"
+    },
+    {
+      "path": "s4/results/r2_temple_enchanted-forest_medium_05.json",
+      "sha256": "cb40629de3011331f1b64ba07e676f6c32174b667840fcf6d6ee96e1d63c8a8d"
+    },
+    {
+      "path": "s4/results/r2_temple_enchanted-forest_medium_05.packet",
+      "sha256": "52edfaff907398b1adb39f23890089fbe8385fd459d5ea74096d55b51081c977"
+    }
+  ],
+  "priorArchivedProofNoNewMount": true
+}

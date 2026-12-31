@@ -1,0 +1,92 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "head": "c92d945f2a57c8776ab251626c10de2e27870612",
+  "revision": 1873,
+  "pins": [
+    "8f009c3f8a1e7dc753c1f3caa06fc3b287ebe6bc16286fd392eaa4a00ce8fbdc",
+    "a7954ed133214016c1ec4fdddd6d30e2bb88a33cea5bdb75b9d42998ddeebaef",
+    "b5bd4fbaf66056210674cc751bba28987683a6db976acac0ca3e74aee1fcee00",
+    "9924b56f88d96d82a5382075acf2c11e730669352053f642093958e56770bd59",
+    "57747a4bf304a3d974e418dde604047c052da4852dc18021fedf33c2f2ca577e",
+    "7aca1fb2c0225a13b54f4083eec27d012838afcfd8eb9ffda63f71e8515d5de9"
+  ],
+  "id": "r2:temple:enchanted-forest:medium:05",
+  "version": "20d2cc6aed51dabcf02c02dbfd949bec172a85d7550d9380b623d66d98c873c7",
+  "prior": "359c7f2bac8d266690e3c3eff1ee9953a7cab931d8a010f42348a4b918d6d338",
+  "contract": "225d57a3b127cfb82b9e9f9f76925be111195afb50b51fb0d6e3c382d195757f",
+  "archiveSha": "86075212795b752a499585d56b88956d4786eca2f12f64a92f014f697c39aa86",
+  "packetSha": "52edfaff907398b1adb39f23890089fbe8385fd459d5ea74096d55b51081c977",
+  "archivedRawResultSha": "cb40629de3011331f1b64ba07e676f6c32174b667840fcf6d6ee96e1d63c8a8d",
+  "previousOriginalRowsPreserved": true,
+  "exactAddedRoofRows": 45,
+  "exactJoins": 39,
+  "extents": [
+    [
+      3,
+      139
+    ],
+    [
+      0,
+      31
+    ],
+    [
+      2,
+      68
+    ]
+  ],
+  "originalFootprintPreserved": true,
+  "archivedBudget": {
+    "individualMeshes": 6,
+    "maxCount": 2560,
+    "maxMesh": 42768,
+    "perPage": 393216,
+    "bytes": 256608,
+    "billed": 256608,
+    "maxBytes": 20971520,
+    "pages": 6,
+    "maxPages": 80,
+    "drift": 0,
+    "sizes": {
+      "ledger-service": 33696
+    }
+  },
+  "archivedSectionCount": 85,
+  "archivedPeakSectionBytes": 875616,
+  "unchangedCap": 884736,
+  "receiverPatch": [
+    {
+      "path": "src/civilization/fitted-bearing-runtime.mjs",
+      "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\elderbranch-q1873/patch/src/civilization/fitted-bearing-runtime.mjs",
+      "previousSha256": "af70ae70fb7981ee336dbaacaba7deae31f1c9c452ba5f2b77550d7360d186bf",
+      "sha256": "562e148a60eae722cd130f696f33dc9bdc17b43ad024a13a186c161c61ab80a2"
+    },
+    {
+      "path": "src/builder-assets/manual14-mesh.mjs",
+      "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\elderbranch-q1873/patch/src/builder-assets/manual14-mesh.mjs",
+      "previousSha256": "7f3a56a0e2206b3899cd9787eae88737aeaa18b95d8902fea5117a5f4edd0984",
+      "sha256": "e4232606d5148bc863e1bb9b96b8ef8b9a10a7b2d2401f30f2a326731b90502f"
+    },
+    {
+      "path": "src/builder-assets/scout2-north.mjs",
+      "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\elderbranch-q1873/patch/src/builder-assets/scout2-north.mjs",
+      "previousSha256": "aff8888d9e6bf535fd953c8fce977a95ed74a434d55c28a3dae91069ab70691d",
+      "sha256": "8891927eda709e280a83f08fea8a122f167afb22b593d1579fd7936a4f22c5e6"
+    },
+    {
+      "path": "src/civilization/scout4-private-sources.mjs",
+      "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\elderbranch-q1873/patch/src/civilization/scout4-private-sources.mjs",
+      "previousSha256": "1ac06aef40e32f9974af6ab43745435ecdf9aa30cf30a4dd926e90a7fdbeaf10",
+      "sha256": "2cce3753364208eeaeadfb2f6e60e9f3f9f695d2d4a33e239c48778457feb404"
+    },
+    {
+      "path": "src/civilization/scout4-source-details/r2-temple-enchanted-forest-medium-05-20d2cc6aed51.mjs",
+      "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\elderbranch-q1873/patch/src/civilization/scout4-source-details/r2-temple-enchanted-forest-medium-05-20d2cc6aed51.mjs",
+      "previousSha256": null,
+      "sha256": "bd963e25d2ae8c1191de7abe7591b7f642e6c77579bd58b297b4942ff5e71044"
+    }
+  ],
+  "actualCurrentMount": false,
+  "currentFullSectionProofRequired": true,
+  "scope": "exact source-only pure upper indexed roof bearing and payer/door guards; current actual required, not native role or placement"
+}

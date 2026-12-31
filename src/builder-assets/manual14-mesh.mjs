@@ -345,7 +345,7 @@ export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VE
  // Keep the existing draw order and indexed fitting receiver. Only a pure
  // upper packet of this source's roof bearings can enter this branch.
  const snowOnly=section>0&&!entries.length&&!draw&&extra.length>0&&
-   extra.every(r=>r.parts.length===1&&r.parts[0].source===snow.sourceVersion)
+   extra.every(r=>r.parts.length===1&&(r.parts[0].source===snow.sourceVersion||r.parts[0].source==="20d2cc6aed51dabcf02c02dbfd949bec172a85d7550d9380b623d66d98c873c7"))
  if(snowOnly){
   const indexedOpaque=indexTerrainTriangles([appended])
   if(indexedOpaque.indices.length!==extraVertices||indexedOpaque.vertices.length/9>MAX_INDEXED_TERRAIN_VERTICES)
