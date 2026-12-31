@@ -82,7 +82,7 @@ const storageCells = storageStands(source, blueprint).map(row => at([row.x, row.
 const rows = storefrontRows(source, blueprint).map(row => ({ at: at([row.x, row.y, row.z]) })), regions = [...new Set(rows.map(row => physicalRegionAt(...row.at).key))].sort();
 const world = await openStagedShopWorld(paved.staged, scope), fenced = Object.hasOwn(paved.staged, 'constructionFence');
 const exteriorIdentity={scope,plot,sourceVersion:plot.sourceVersion,sourcePayloadSha256:source.payloadSha256??source.sourceVersion,pairSha256:sha(pairBytes),nativeReportSha256:sha(nativeBytes),manifestSha256};
-const warmExterior=exteriorPlanPath?validateShopWholeExteriorPlan(JSON.parse(await readFile(exteriorPlanPath)),{...exteriorIdentity,blueprint}):null;
+const warmExterior=exteriorPlanPath?await validateShopWholeExteriorPlan(JSON.parse(await readFile(exteriorPlanPath)),{...exteriorIdentity,blueprint}):null;
 if(warmExterior)validateShopWholeExteriorSeats(world,warmExterior);
 
 assert(exactIdentityPath&&warmExterior&&warmExterior.plan.views.filter(v=>!v.kind).length>=2,'Visual-only exact identity and broad plan mandatory');

@@ -86,7 +86,7 @@ if(healthCapability.state==='canonical-owner-unavailable'){
   throw Object.assign(Error('Installed shop health preflight: '+healthCapability.reason),{healthCapability});
 }
 const exteriorIdentity={scope,plot,sourceVersion:plot.sourceVersion,sourcePayloadSha256:source.payloadSha256??source.sourceVersion,pairSha256:sha(pairBytes),nativeReportSha256:sha(nativeBytes),manifestSha256};
-const warmExterior=exteriorPlanPath?validateShopWholeExteriorPlan(JSON.parse(await readFile(exteriorPlanPath)),{...exteriorIdentity,blueprint}):null;
+const warmExterior=exteriorPlanPath?await validateShopWholeExteriorPlan(JSON.parse(await readFile(exteriorPlanPath)),{...exteriorIdentity,blueprint}):null;
 if(warmExterior)validateShopWholeExteriorSeats(world,warmExterior);
 const [door] = accepted.mountedEntrances, [dx, dz] = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] }[door.facing];
 const shiftPlan = planShiftAside(world, blueprint, plot, door.at);

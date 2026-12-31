@@ -183,3 +183,5 @@ export async function requireAuthenticatedMountedTradeWholeSourcePlan(world,rows
  const [a,b]=checks;assert(angularDifference(a.angle,b.angle)>=Math.PI/3&&Math.hypot(a.seat[0]-b.seat[0],a.seat[2]-b.seat[2])>=12,'Complementary whole-source separation refused');
  return Object.freeze({authority:false,installed:false,admitted:false,candidateOnly:true,geometryCapability,checks,owners,strictWholeSourcePerView:true,wholeSourceEachViewVerified:true});
 }
+/** Read-only direct trade geometry receiver; exact existing broad gates, separate from dense target generation. */
+export function inspectExactStockBroadOnly(world,rows,view,aspect){const d=checkBroad(world,rows,extent(rows),view,aspect);return{ok:!!(d&&strictWholeSourceOwnerView(d,sourceOwnerKeys(rows))),view:d};}
