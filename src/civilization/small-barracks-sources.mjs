@@ -51,9 +51,13 @@ export function hasBarracksPaving(world, roads) {
   });
 }
 
+// Geometry only. No new ordinary site, job or placement entitlement.
+const privateSporebranch={canonicalId:'r3:barracks:enchanted-forest:small:2', sourceVersion:'2f688bdeb66f263b1e3749668a8ec3ca0f582038cfaaa7c9c4165e48f58a40d1',
+    fingerprint:'b22e6134', solidDeck:'builtin:wood', finish:'pack5:079', roles:{"equipment-store": 4}};
 export function smallBarracksSurfaces(blueprint, sourceVersion) {
-  if(blueprint?.type!=='barracks' || !smallBarracksSource(blueprint.id,sourceVersion,blueprint.biome))return null;
-  const source=smallBarracks.find(s=>s.canonicalId===blueprint.id&&s.sourceVersion===sourceVersion);
+  const local=blueprint?.id===privateSporebranch.canonicalId&&blueprint.biome==='enchanted-forest'&&blueprint.size==='small'&&sourceVersion===privateSporebranch.sourceVersion;
+  if(blueprint?.type!=='barracks' || !local && !smallBarracksSource(blueprint.id,sourceVersion,blueprint.biome))return null;
+  const source=local?privateSporebranch:smallBarracks.find(s=>s.canonicalId===blueprint.id&&s.sourceVersion===sourceVersion);
   const bindings=new Map(), counts={};
   for (const {role,cells} of blueprint.modules) for (const [x,y,z,asset,...extra] of cells) {
     if (!asset.startsWith('pack5:')) continue;
@@ -83,6 +87,19 @@ export function smallBarracksSurfaces(blueprint, sourceVersion) {
     }
   }
   bindStructuralSeats(blueprint.modules, bindings, source.solidDeck);
+  // Existing lintels and adjacent rails retain their original stock shapes around three new service recesses.
+  if(source.sourceVersion==='2f688bdeb66f263b1e3749668a8ec3ca0f582038cfaaa7c9c4165e48f58a40d1'){
+    for(const [x,z] of [[2,16],[3,1],[30,34]])for(const y of [4,5]){
+      const k=[x,y,z].join();
+      if(bindings.has(k))throw Error('Unexpected Sporebranch lintel');
+      bindings.set(k,{asset:'builtin:wood',originalAsset:'pack2:015',role:'room-bulkhead',orientation:'north'});
+    }
+    for(const [x,z] of [[3,16],[31,34]])for(const y of [3,4,5]){
+      const k=[x,y,z].join(),r=bindings.get(k);
+      if(r?.asset!=='builtin:wood'||r.role!=='room-bulkhead'||r.originalAsset!=='pack2:015')throw Error('Unexpected Sporebranch rail');
+      bindings.delete(k);
+    }
+  }
   return bindings;
 }
 

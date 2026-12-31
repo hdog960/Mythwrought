@@ -1,0 +1,786 @@
+{
+  "authority": false,
+  "sourceOnlyAssessment": true,
+  "source": "2f688bdeb66f263b1e3749668a8ec3ca0f582038cfaaa7c9c4165e48f58a40d1",
+  "prior": "38ada84875abc66e3df08ef5b679f64c19cc8084c120ad471e760640e04cd961",
+  "contract": "b42ce212be327e838c4fa6b136abfa3d5932677dee7b6c1d0e9f0a1fcaab38a1",
+  "archiveReceiptSha": "2b15c154a5e9cbb972b042b6ce34ae14720f51cdb71e08863f0353f9e68e3922",
+  "removedModule": {
+    "id": "room-bulkhead-01",
+    "role": "room-bulkhead"
+  },
+  "allOtherSourceExactlyUnchanged": true,
+  "removed": [
+    [
+      118,
+      [
+        2,
+        2,
+        16,
+        "pack2:015"
+      ]
+    ],
+    [
+      119,
+      [
+        2,
+        3,
+        16,
+        "pack2:015"
+      ]
+    ],
+    [
+      747,
+      [
+        3,
+        2,
+        1,
+        "pack2:015"
+      ]
+    ],
+    [
+      748,
+      [
+        3,
+        3,
+        1,
+        "pack2:015"
+      ]
+    ],
+    [
+      933,
+      [
+        30,
+        2,
+        34,
+        "pack2:015"
+      ]
+    ],
+    [
+      934,
+      [
+        30,
+        3,
+        34,
+        "pack2:015"
+      ]
+    ]
+  ],
+  "witness": [
+    {
+      "opening": [
+        2,
+        2,
+        16
+      ],
+      "old": [
+        {
+          "asset": "pack2:015",
+          "module": "room-bulkhead-01",
+          "role": "room-bulkhead"
+        },
+        {
+          "asset": "pack2:015",
+          "module": "room-bulkhead-01",
+          "role": "room-bulkhead"
+        }
+      ],
+      "after": [
+        null,
+        null
+      ],
+      "lintel": {
+        "asset": "pack2:015",
+        "module": "room-bulkhead-01",
+        "role": "room-bulkhead"
+      },
+      "roofOrAbove": {
+        "asset": "pack2:015",
+        "module": "room-bulkhead-01",
+        "role": "room-bulkhead"
+      },
+      "crate": {
+        "asset": "pack4:057",
+        "module": "equipment-store-01",
+        "role": "equipment-store"
+      },
+      "floor": {
+        "asset": "pack2:013",
+        "module": "floor-01",
+        "role": "floor"
+      },
+      "north": [
+        {
+          "asset": "pack2:015",
+          "module": "wall-01",
+          "role": "wall"
+        },
+        {
+          "asset": "pack2:015",
+          "module": "wall-01",
+          "role": "wall"
+        }
+      ],
+      "south": [
+        null,
+        null
+      ],
+      "east": [
+        {
+          "asset": "pack2:015",
+          "module": "room-bulkhead-01",
+          "role": "room-bulkhead"
+        },
+        {
+          "asset": "pack2:015",
+          "module": "room-bulkhead-01",
+          "role": "room-bulkhead"
+        }
+      ],
+      "relocation": {
+        "west": "would overwrite original supply crate",
+        "east": "occupied neighbor",
+        "north": "occupied original wall/stock",
+        "south": "clear room interior/route; movement would add obstruction"
+      }
+    },
+    {
+      "opening": [
+        3,
+        2,
+        1
+      ],
+      "old": [
+        {
+          "asset": "pack2:015",
+          "module": "room-bulkhead-01",
+          "role": "room-bulkhead"
+        },
+        {
+          "asset": "pack2:015",
+          "module": "room-bulkhead-01",
+          "role": "room-bulkhead"
+        }
+      ],
+      "after": [
+        null,
+        null
+      ],
+      "lintel": {
+        "asset": "pack2:015",
+        "module": "room-bulkhead-01",
+        "role": "room-bulkhead"
+      },
+      "roofOrAbove": {
+        "asset": "pack2:015",
+        "module": "room-bulkhead-01",
+        "role": "room-bulkhead"
+      },
+      "crate": {
+        "asset": "pack4:057",
+        "module": "equipment-store-01",
+        "role": "equipment-store"
+      },
+      "floor": {
+        "asset": "pack2:013",
+        "module": "floor-01",
+        "role": "floor"
+      },
+      "north": [
+        {
+          "asset": "pack2:015",
+          "module": "wall-01",
+          "role": "wall"
+        },
+        {
+          "asset": "pack2:015",
+          "module": "wall-01",
+          "role": "wall"
+        }
+      ],
+      "south": [
+        null,
+        null
+      ],
+      "east": [
+        {
+          "asset": "pack2:015",
+          "module": "room-bulkhead-01",
+          "role": "room-bulkhead"
+        },
+        {
+          "asset": "pack2:015",
+          "module": "room-bulkhead-01",
+          "role": "room-bulkhead"
+        }
+      ],
+      "relocation": {
+        "west": "would overwrite original supply crate",
+        "east": "occupied neighbor",
+        "north": "occupied original wall/stock",
+        "south": "clear room interior/route; movement would add obstruction"
+      }
+    },
+    {
+      "opening": [
+        30,
+        2,
+        34
+      ],
+      "old": [
+        {
+          "asset": "pack2:015",
+          "module": "room-bulkhead-01",
+          "role": "room-bulkhead"
+        },
+        {
+          "asset": "pack2:015",
+          "module": "room-bulkhead-01",
+          "role": "room-bulkhead"
+        }
+      ],
+      "after": [
+        null,
+        null
+      ],
+      "lintel": {
+        "asset": "pack2:015",
+        "module": "room-bulkhead-01",
+        "role": "room-bulkhead"
+      },
+      "roofOrAbove": {
+        "asset": "pack2:015",
+        "module": "room-bulkhead-01",
+        "role": "room-bulkhead"
+      },
+      "crate": {
+        "asset": "pack4:057",
+        "module": "equipment-store-01",
+        "role": "equipment-store"
+      },
+      "floor": {
+        "asset": "pack2:013",
+        "module": "floor-01",
+        "role": "floor"
+      },
+      "north": [
+        {
+          "asset": "pack2:015",
+          "module": "wall-01",
+          "role": "wall"
+        },
+        {
+          "asset": "pack2:015",
+          "module": "wall-01",
+          "role": "wall"
+        }
+      ],
+      "south": [
+        null,
+        null
+      ],
+      "east": [
+        {
+          "asset": "pack2:015",
+          "module": "room-bulkhead-01",
+          "role": "room-bulkhead"
+        },
+        {
+          "asset": "pack2:015",
+          "module": "room-bulkhead-01",
+          "role": "room-bulkhead"
+        }
+      ],
+      "relocation": {
+        "west": "would overwrite original supply crate",
+        "east": "occupied neighbor",
+        "north": "occupied original wall/stock",
+        "south": "clear room interior/route; movement would add obstruction"
+      }
+    }
+  ],
+  "oldAccess": {
+    "reachable": 1042,
+    "access": [
+      [],
+      [
+        [
+          26,
+          9
+        ]
+      ],
+      [],
+      []
+    ]
+  },
+  "newAccess": {
+    "reachable": 1045,
+    "access": [
+      [
+        [
+          2,
+          16
+        ]
+      ],
+      [
+        [
+          26,
+          9
+        ]
+      ],
+      [
+        [
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          30,
+          34
+        ]
+      ]
+    ]
+  },
+  "independentArchivedActualPhysical": [
+    {
+      "parts": 22202,
+      "rooted": 22202,
+      "roof": 4047,
+      "fixtures": 8,
+      "loose": {},
+      "examples": []
+    },
+    {
+      "parts": 22138,
+      "rooted": 22138,
+      "roof": 4047,
+      "fixtures": 8,
+      "loose": {},
+      "examples": []
+    }
+  ],
+  "roofAndFixturesExactlyPreserved": true,
+  "originalMainSouthOpening": [
+    {
+      "id": "main-guard-door",
+      "facing": "south",
+      "x": 19,
+      "y": 2,
+      "z": 41,
+      "width": 2,
+      "height": 3
+    }
+  ],
+  "unchangedOriginalRooms": [
+    {
+      "name": "spore-bunks",
+      "side": "west",
+      "bounds": [
+        1,
+        17,
+        16,
+        39
+      ],
+      "doorZ": 23,
+      "bridge": [
+        14,
+        20,
+        23,
+        24
+      ]
+    },
+    {
+      "name": "lantern-mess",
+      "side": "east",
+      "bounds": [
+        27,
+        40,
+        9,
+        30
+      ],
+      "doorZ": 17,
+      "bridge": [
+        19,
+        29,
+        17,
+        18
+      ]
+    },
+    {
+      "name": "night-armory",
+      "side": "west",
+      "bounds": [
+        2,
+        15,
+        1,
+        11
+      ],
+      "doorZ": 6,
+      "bridge": [
+        12,
+        20,
+        6,
+        7
+      ]
+    },
+    {
+      "name": "moth-officer-hall",
+      "side": "east",
+      "bounds": [
+        29,
+        38,
+        34,
+        40
+      ],
+      "doorZ": 37,
+      "bridge": [
+        19,
+        31,
+        37,
+        38
+      ]
+    }
+  ],
+  "unchangedNavigation": {
+    "entry": "entry",
+    "nodes": [
+      {
+        "id": "entry",
+        "x": 19,
+        "y": 2,
+        "z": 41,
+        "width": 2,
+        "headroom": 3
+      },
+      {
+        "id": "muster-lane",
+        "x": 19,
+        "y": 2,
+        "z": 1,
+        "width": 2,
+        "headroom": 3
+      },
+      {
+        "id": "junction-0",
+        "x": 19,
+        "y": 2,
+        "z": 23,
+        "width": 2,
+        "headroom": 3
+      },
+      {
+        "id": "room-0",
+        "x": 14,
+        "y": 2,
+        "z": 23,
+        "width": 2,
+        "headroom": 3
+      },
+      {
+        "id": "junction-1",
+        "x": 19,
+        "y": 2,
+        "z": 17,
+        "width": 2,
+        "headroom": 3
+      },
+      {
+        "id": "room-1",
+        "x": 28,
+        "y": 2,
+        "z": 17,
+        "width": 2,
+        "headroom": 3
+      },
+      {
+        "id": "junction-2",
+        "x": 19,
+        "y": 2,
+        "z": 6,
+        "width": 2,
+        "headroom": 3
+      },
+      {
+        "id": "room-2",
+        "x": 12,
+        "y": 2,
+        "z": 6,
+        "width": 2,
+        "headroom": 3
+      },
+      {
+        "id": "junction-3",
+        "x": 19,
+        "y": 2,
+        "z": 37,
+        "width": 2,
+        "headroom": 3
+      },
+      {
+        "id": "room-3",
+        "x": 30,
+        "y": 2,
+        "z": 37,
+        "width": 2,
+        "headroom": 3
+      }
+    ],
+    "edges": [
+      {
+        "from": "entry",
+        "to": "muster-lane",
+        "kind": "level"
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-0",
+        "kind": "level"
+      },
+      {
+        "from": "junction-0",
+        "to": "room-0",
+        "kind": "level"
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-1",
+        "kind": "level"
+      },
+      {
+        "from": "junction-1",
+        "to": "room-1",
+        "kind": "level"
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-2",
+        "kind": "level"
+      },
+      {
+        "from": "junction-2",
+        "to": "room-2",
+        "kind": "level"
+      },
+      {
+        "from": "muster-lane",
+        "to": "junction-3",
+        "kind": "level"
+      },
+      {
+        "from": "junction-3",
+        "to": "room-3",
+        "kind": "level"
+      }
+    ]
+  },
+  "originalCourts": [
+    [
+      14,
+      17,
+      12,
+      15
+    ],
+    [
+      21,
+      25,
+      29,
+      36
+    ]
+  ],
+  "archiveIndividualRestoration": [
+    [
+      118,
+      [
+        2,
+        2,
+        16
+      ],
+      {
+        "reachable": 1044,
+        "access": [
+          [],
+          [
+            [
+              26,
+              9
+            ]
+          ],
+          [
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            [
+              30,
+              34
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      119,
+      [
+        2,
+        3,
+        16
+      ],
+      {
+        "reachable": 1044,
+        "access": [
+          [],
+          [
+            [
+              26,
+              9
+            ]
+          ],
+          [
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            [
+              30,
+              34
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      747,
+      [
+        3,
+        2,
+        1
+      ],
+      {
+        "reachable": 1044,
+        "access": [
+          [
+            [
+              2,
+              16
+            ]
+          ],
+          [
+            [
+              26,
+              9
+            ]
+          ],
+          [],
+          [
+            [
+              30,
+              34
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      748,
+      [
+        3,
+        3,
+        1
+      ],
+      {
+        "reachable": 1044,
+        "access": [
+          [
+            [
+              2,
+              16
+            ]
+          ],
+          [
+            [
+              26,
+              9
+            ]
+          ],
+          [],
+          [
+            [
+              30,
+              34
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      933,
+      [
+        30,
+        2,
+        34
+      ],
+      {
+        "reachable": 1044,
+        "access": [
+          [
+            [
+              2,
+              16
+            ]
+          ],
+          [
+            [
+              26,
+              9
+            ]
+          ],
+          [
+            [
+              3,
+              1
+            ]
+          ],
+          []
+        ]
+      }
+    ],
+    [
+      934,
+      [
+        30,
+        3,
+        34
+      ],
+      {
+        "reachable": 1044,
+        "access": [
+          [
+            [
+              2,
+              16
+            ]
+          ],
+          [
+            [
+              26,
+              9
+            ]
+          ],
+          [
+            [
+              3,
+              1
+            ]
+          ],
+          []
+        ]
+      }
+    ]
+  ],
+  "assessment": "Three two-high east-facing supply-service recesses in room-bulkhead module, not structural roof/support module; exact lintels and grounded narrow side returns retained. Removing exact six is the smallest verified geometry change; moving into adjacent empty tile would create a new obstruction/geometry and lacks archived proof. Recommend exact reversible source-only six-cell removal only if Root approves; property data architecture sourceCellCount -6; no other source field changes. Current receiver/source binding and current capacity needed before release."
+}

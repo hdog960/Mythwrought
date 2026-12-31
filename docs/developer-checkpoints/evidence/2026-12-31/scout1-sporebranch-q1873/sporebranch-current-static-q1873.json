@@ -1,0 +1,155 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "head": "c92d945f2a57c8776ab251626c10de2e27870612",
+  "revision": 1873,
+  "pins": [
+    "8f009c3f8a1e7dc753c1f3caa06fc3b287ebe6bc16286fd392eaa4a00ce8fbdc",
+    "a7954ed133214016c1ec4fdddd6d30e2bb88a33cea5bdb75b9d42998ddeebaef",
+    "b5bd4fbaf66056210674cc751bba28987683a6db976acac0ca3e74aee1fcee00",
+    "9924b56f88d96d82a5382075acf2c11e730669352053f642093958e56770bd59",
+    "57747a4bf304a3d974e418dde604047c052da4852dc18021fedf33c2f2ca577e",
+    "7aca1fb2c0225a13b54f4083eec27d012838afcfd8eb9ffda63f71e8515d5de9"
+  ],
+  "id": "r3:barracks:enchanted-forest:small:2",
+  "prior": "38ada84875abc66e3df08ef5b679f64c19cc8084c120ad471e760640e04cd961",
+  "version": "2f688bdeb66f263b1e3749668a8ec3ca0f582038cfaaa7c9c4165e48f58a40d1",
+  "contract": "b42ce212be327e838c4fa6b136abfa3d5932677dee7b6c1d0e9f0a1fcaab38a1",
+  "priorContract": "33b0d2476ade8a34c6ec6dc3c5652af655edb0ec66890d5a883c2058474e1569",
+  "oldRows": 9248,
+  "newRows": 9242,
+  "exactRemovedCells": [
+    [
+      118,
+      [
+        2,
+        2,
+        16,
+        "pack2:015"
+      ]
+    ],
+    [
+      119,
+      [
+        2,
+        3,
+        16,
+        "pack2:015"
+      ]
+    ],
+    [
+      747,
+      [
+        3,
+        2,
+        1,
+        "pack2:015"
+      ]
+    ],
+    [
+      748,
+      [
+        3,
+        3,
+        1,
+        "pack2:015"
+      ]
+    ],
+    [
+      933,
+      [
+        30,
+        2,
+        34,
+        "pack2:015"
+      ]
+    ],
+    [
+      934,
+      [
+        30,
+        3,
+        34,
+        "pack2:015"
+      ]
+    ]
+  ],
+  "allOtherSourceAndStockRowsUnchanged": true,
+  "exactStockCurrentRequired": true,
+  "originalContractGeometryPreserved": true,
+  "smallBarracksSourceAdmissionUnchanged": true,
+  "geometryOnlyPatch": {
+    "path": "src/civilization/small-barracks-sources.mjs",
+    "source": "D:\\MW-CIV-Handoff-Replay-Private-q1831\\sporebranch-q1873/patch/src/civilization/small-barracks-sources.mjs",
+    "previousSha256": "bda49ab8d7dd68361b649d3c149a3eea07dbd98f3b425dee7104e939fef5118c",
+    "sha256": "d29465e896bea5760a5bbc0927e71ae41ee59c96359b9cc37a68eb35861a102a"
+  },
+  "archiveReceipt": "2b15c154a5e9cbb972b042b6ce34ae14720f51cdb71e08863f0353f9e68e3922",
+  "archiveFiles": [
+    {
+      "path": "before.json",
+      "sha256": "38ada84875abc66e3df08ef5b679f64c19cc8084c120ad471e760640e04cd961"
+    },
+    {
+      "path": "after.json",
+      "sha256": "2f688bdeb66f263b1e3749668a8ec3ca0f582038cfaaa7c9c4165e48f58a40d1"
+    },
+    {
+      "path": "contract.json",
+      "sha256": "b42ce212be327e838c4fa6b136abfa3d5932677dee7b6c1d0e9f0a1fcaab38a1"
+    },
+    {
+      "path": "oldContract.json",
+      "sha256": "33b0d2476ade8a34c6ec6dc3c5652af655edb0ec66890d5a883c2058474e1569"
+    },
+    {
+      "path": "removed.json",
+      "sha256": "4edf805f6046e4557f304eacd947ed98257d5de3484ca9dc99f6379f141e792b"
+    },
+    {
+      "path": "prior.json",
+      "sha256": "c6a4361b5112ddef42288215572d68b1f72cf577c5bd585df1e6c220f0f27362"
+    },
+    {
+      "path": "rows.json",
+      "sha256": "1e478784666361dcc1a713d1069688960566592a9d1df2aeb79b0753fa6aab74"
+    },
+    {
+      "path": "receipt.json",
+      "sha256": "2b15c154a5e9cbb972b042b6ce34ae14720f51cdb71e08863f0353f9e68e3922"
+    },
+    {
+      "path": "warm.json",
+      "sha256": "ba046ab7224127a3d29a69da2b0c19eb846b231628cdcce5ef8f40406043a61f"
+    },
+    {
+      "path": "cold.json",
+      "sha256": "001a1f83013015328ff9d0c6e8894f74d1d4590f74d43402c7064df1102a018d"
+    },
+    {
+      "path": "reversal.json",
+      "sha256": "f3bb333b3ddcba51261dc32b59bdd143ddacec6a895d1992b73f33fbf424d9f4"
+    },
+    {
+      "path": "classes",
+      "sha256": "29c1c56ede8a0d78558648dc6b0af971b996920eea2b1ebfee8e0899a0792c40"
+    },
+    {
+      "path": "pilot.mjs",
+      "sha256": "f5ff8277fb1e79c41f41a87c3e0e29679ecd61f33b535c4d5b47f5a743cd8b00"
+    },
+    {
+      "path": "check.mjs",
+      "sha256": "13e67ed8da669a929876dcb8ab38040d1fea2ea896cc360f2481311ac8f289a2"
+    },
+    {
+      "path": "builder/src/building-pool/unified/placement.mjs",
+      "sha256": "7ce2e2292fda0378a7b41e5a7ee38b7afdea91f0eb53d7126c40b0aea3931412"
+    },
+    {
+      "path": "builder/tools/building-pool/fixture-placement-contracts.mjs",
+      "sha256": "19ed599eeecebe2720f326fad32645e929ba471aa3ee7fdc0325a0bd6f5e7eab"
+    }
+  ],
+  "actualCurrentMount": false
+}
