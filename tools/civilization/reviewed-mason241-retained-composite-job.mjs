@@ -1,0 +1,57 @@
+import assert from'node:assert/strict';import{createHash}from'node:crypto';import{villagePlacementStageScope,openVillagePlacementStage,consecutiveVillageRoadStages}from'../../src/civilization/placement-stage.mjs';import{stonemasonForPlot}from'../../src/civilization/original-stonemasons.mjs';import{deliveryStockForPolicy}from'../../src/age-of-discovery/commerce-settlement.mjs';import{saveFingerprint}from'../../src/persistence.mjs';import{verifyCapturedCanvasRaster}from'../../tests/helpers/civ-owned-canvas-raster.mjs';import{verifyStrictMaterialActorBracket}from'../../tests/helpers/civ-material-strict-interior-visual.mjs';import{verifyNearTerrainCapture}from'../../tests/helpers/civ-stock-near-terrain-readiness.mjs';import{checkKnownColdCustody}from'../../tests/helpers/civ-prestige-known-cold-custody.mjs';const sha=b=>createHash('sha256').update(b).digest('hex'),hash=x=>sha(JSON.stringify(x)),eq=assert.deepEqual,id='r3a:stonemason:temperate:large:1',version='d07c250a95fa40f0ea6476a8208573f873e5bd684c1628e6aa10c7b67bb3cfeb',site='civ:surface-v1:2131249359:-26:-39',seed=2131249359,origin=[-19621,12,-29668],contractPin='d86005e5d787d80daae9ddb421985f556fb9355bf993195ddef41945cb301928',prefix='docs/developer-checkpoints/evidence/2026-12-31/pixel-mason241-retained-job-ready/',reportPin='926ca97b49492a4bc389e2051ffdca6679349379b2c03f0f8c6774b4271f9260',pairPin='1ee58f60656f53412c93e5731498fba125c6a2ce92e1abe6ebc6695404f418b9',receiptPin='adc369140509660bd27fee11badadbc080192c362ee96d1159f0a11b8f968499',directPin='f6bd67344371e9c4367555e4995b8e3c9b3d09920ff857c08e0086460833bf8a';
+export function verifyHistoricalMason241Retained(spec,readCommitted,bytes){const e=spec.expected,read=n=>readCommitted(e.head,prefix+n),j=n=>JSON.parse(read(n)),p=n=>sha(read(n)),r=JSON.parse(bytes.report),receipt=JSON.parse(bytes.receipt),pair=JSON.parse(bytes.pair),scope=villagePlacementStageScope(pair.placement),P=openVillagePlacementStage(pair.placement,scope).stage,S=openVillagePlacementStage(pair.paving,scope).stage,[plot]=S.plots,role=stonemasonForPlot(plot),supply=deliveryStockForPolicy(role.stockPolicyRevision),direct=j('root-direct-review.json'),ind=j('independent-composite.json'),sup=j('visual-supplement-report.json'),historical=j('held-role-archive.json'),custody=j('current-role-custody.json'),shape=j('stock-shape-supplement.json');eq([spec.family,e.id,e.version,e.site,e.seed,e.origin,e.turns,e.contractSha256,e.reportSha256,e.pairSha256,e.receiptPath,e.reportPath,e.pairPath],['reviewed-mason241-retained-composite-job-v1',id,version,site,seed,origin,0,contractPin,reportPin,pairPin,prefix+'job-ready-receipt.json',prefix+'report.json',prefix+'pair.json']);eq([sha(bytes.receipt),sha(bytes.report),sha(bytes.pair),p('root-direct-review.json')],[receiptPin,reportPin,pairPin,directPin]);eq(hash(spec.contract),contractPin);assert(receipt.schema==='mythwrought.mason241-retained-visual-one-site.v1'&&receipt.verifiedFunctional&&receipt.installedFunctional&&receipt.ordinarySitesVerified===1&&receipt.catalogSitesRequired===2&&!receipt.admitted&&receipt.firstSiteOnly&&receipt.requireExactCloseFrontAtB&&receipt.noRoleSaveTradeReplay);for(const[n,h]of Object.entries(historical.files))eq(p(n),h,n);assert(historical.roleActualVerified&&!historical.visualQualified&&!historical.admitted&&historical.actualExitCode===0);eq([p('visual-supplement-report.json'),p('root-direct-review.json'),p('independent-composite.json'),p('current-role-custody.json'),p('stock-shape-supplement.json'),p('prior-visual-failure-report.json')],[receipt.visualSupplementSha256,receipt.visualDirectSha256,receipt.independentCompositeSha256,receipt.currentCustodySha256,receipt.stockShapeSha256,receipt.priorVisualFailureSha256]);assert(!j('prior-visual-failure-report.json').ready);eq([scope.site,scope.seed,plot.canonicalId,plot.sourceVersion,plot.origin,plot.turns,role.route.length,role.fixtures.length,role.placementContractSha256,role.classification,role.biome],[site,seed,id,version,origin,0,44,2,contractPin,'town','temperate']);assert(consecutiveVillageRoadStages(pair.placement,pair.paving,scope));eq(p('original-source.json'),version);eq(p('private-manifest.json'),receipt.manifestSha256);const n=j('native.json'),a=n.results[0].accepted;assert(n.saveUnchanged&&!n.productionQualified&&n.results[0].state==='native-placement');eq([a.stageSha256,a.pavedStageSha256],[sha(pair.placement),sha(pair.paving)]);assert(a.publicApproachCourse.winner.forward.ok&&a.publicApproachCourse.winner.reverse.ok&&a.publicApproachCourse.winner.forward.reached===a.publicApproachCourse.winner.course.length&&a.publicApproachCourse.winner.reverse.reached===a.publicApproachCourse.winner.course.length);assert(r.installed&&r.verified&&r.jobReady&&!r.admitted&&!r.errors.length&&r.role==='stonemason');eq([r.scope,r.plot,r.pairSha256,r.nativeSha256,r.manifestSha256],[scope,plot,pairPin,p('native.json'),receipt.manifestSha256]);assert(r.settingsSave==='World edits verified and saved'&&r.originClosed==='ECONNREFUSED'&&r.cold.fromServiceWorker&&r.cold.exactLedger&&r.cold.exactWorkday&&r.cold.restored.restored&&r.cold.restored.id===r.workerId);eq(r.warmOwners,r.coldOwners);eq([p('actual-cold-custody-helper.mjs'),p('actual-cold-custody-launcher.mjs')],[r.custody.helperSha256,r.custody.launcherSha256]);checkHistorical241ColdCustody(r.custody,j('cold-audit.json'),p('actual-cold-custody-helper.mjs'),p('actual-cold-custody-launcher.mjs'));eq([r.saved.ledgerSha256,r.saved.workdaySha256],[p('ledger.json'),p('workday.json')]);const day=j('workday.json');eq(day.checksum,saveFingerprint(day.payload));assert(JSON.parse(day.payload).id===r.workerId&&r.restock.length&&r.trades.length===2);eq(r.trades.map(t=>[t.side,t.units,t.actual.itemId,t.actual.quantity,t.actual.totalUnits]),[['buy',120,supply.itemId,1,120],['sell',80,supply.itemId,1,80]]);eq([supply.capacity,supply.foundingLots,r.account.wallet,r.account.funds],[12,4,960,1040]);for(const ph of ['','cold-']){const name=ph+'worker',cap=j(name+'-strict-interior.json').capture;assert(cap.ready&&cap.normalStockOnly);eq(cap.imageSha256,p(name+'.png'));eq(cap.raster,verifyCapturedCanvasRaster(read(name+'.png'),cap.beforeCanvas,cap.afterCanvas,cap.beforeLocator,cap.afterLocator,cap.beforeCanvas.drawing));if(ph)eq({...verifyStrictMaterialActorBracket(cap.actorBracket.samples),opticalPending:false},cap.actorBracket);}assert(direct.signer==='Root'&&direct.decision==='PASS'&&!direct.publicationAuthorized&&direct.wholeExteriorVerified&&direct.authoredRoofAndRecessVerified&&direct.noBrokenOrFloatingFeatures&&direct.nearTerrainVerified&&direct.stockRolePriorVerified&&direct.noRoleSaveTradeReplay);eq([direct.source,direct.version,direct.site],[id,version,site]);for(const[n,h]of Object.entries({...direct.exactImagePins,...direct.exactEvidencePins}))eq(p('supplement-'+n),h,n);assert(custody.currentRoleExact&&custody.crlfOnlyExact===482&&custody.profileSessionsAndHistoryExact);assert(ind.ready&&!ind.authority&&ind.fullNearActualReadback&&ind.priorRoleRetained);assert(sup.ready&&sup.visualReady&&sup.originalProfileUnchanged&&sup.originClosed==='ECONNREFUSED'&&!sup.workdayReplayed&&!sup.saveInvoked&&!sup.tradeInvoked&&!sup.placementInvoked);eq([sup.scope,sup.plot,sup.originalReportSha256,sup.pairSha256,sup.nativeSha256],[r.scope,r.plot,reportPin,pairPin,r.nativeSha256]);assert(shape.roofReadback===1162&&shape.foundationRows===1258&&shape.authoredRoofRowsUnchanged&&shape.courtyardColumns.length===96&&shape.bearing.every(x=>x.probes.length===5&&x.probes.every(v=>v.ground)));for(const x of shape.sourceHits){if(x.hit){assert(x.prior&&x.current&&x.drawn);eq(x.prior,x.current)}else if(x.stockHit)assert(x.drawn);}const near=j('supplement-near-plan.json');for(const phase of ['warm','cold']){const ph=sup.phases[phase],name='supplement-'+phase+'-source-visual-report.json',v=j(name);assert(ph.fromServiceWorker&&ph.restored.w.id===r.workerId&&ph.restored.w.restored);eq(ph.before,ph.after);eq(ph.before,r.coldOwners);eq(ph.broadSha256,p(name));assert(v.visualUnion.ok&&!v.visualUnion.uncovered.length&&v.visualUnion.owners.length===24&&v.visualUnion.captured.length===2);for(const[i,c]of v.visualUnion.captured.entries()){assert(c.ready&&!c.faults.length&&c.broadFrames.length>=4);eq(c.nearCapture.required,near.views[i].stable);assert(verifyNearTerrainCapture(c.nearCapture));eq(p('supplement-'+phase+'-'+c.imageName),c.imageSha256);}}return{id,version,site,seed,origin,reportSha256:reportPin,pairSha256:pairPin,verifiedFunctional:true,admitted:false,rolePins:[reportPin,pairPin,receipt.manifestSha256,directPin,receipt.visualSupplementSha256]}}
+function checkHistorical241ColdCustody(c,audit,helperSha256,launcherSha256){
+  assert(c?.schema==="mythwrought.prestige-cold-custody.v1",'missing fresh browser custody');
+  assert.equal(c.helperSha256,helperSha256);
+  assert.equal(c.launcherSha256,launcherSha256);
+  assert.equal(audit.launcherSha256,launcherSha256);
+  assert.match(c.origin,/^http:\/\/127\.0\.0\.1:\d+$/);
+  const urls=[c.origin+'/preboot',c.origin+'/?alpha-preview'];
+  assert.equal(c.launches.length,2);
+  assert.equal(audit.sessions.length,2);
+  assert.notEqual(audit.sessions[0].sha256,audit.sessions[1].sha256);
+  assert.notEqual(audit.sessions[0].name,audit.sessions[1].name);
+  for(const session of audit.sessions){
+    assert.match(session.name,/^Session_\d+$/);
+    assert.match(session.sha256,/^[a-f0-9]{64}$/);
+    assert(Number.isSafeInteger(session.bytes) && session.bytes>0);
+  }
+  let prior=0;
+  function advance(ms){
+    assert(Number.isSafeInteger(ms) && ms>0 && ms>=prior,'invalid custody chronology');
+    prior=ms;
+  }
+  advance(c.profileAbsentMs);
+  for(const [i,row] of c.launches.entries()){
+    assert.equal(row.label,['warm','cold'][i]);
+    advance(row.startedMs);
+    const targets=urls.slice(i);
+    assert.deepEqual(row.visits.map(v=>v.url),targets,'unexpected document navigation');
+    assert.deepEqual(audit.sessions[i].visits,targets,'foreign Session visits');
+    if(row.navigationStarts)assert.deepEqual(row.navigationStarts.map(x=>x.url),targets);
+    assert.equal(row.requests.length,targets.length);
+    assert.equal(row.responses.length,targets.length);
+    for(const [j,url] of targets.entries()){
+      const req=row.requests[j],res=row.responses[j];
+      assert(req.requestId && req.requestId===res.requestId && req.method==='GET' && req.url===url);
+      assert(res.url===url && res.status===200 && res.serviceWorker===(url===urls[1]),'wrong document response');
+      if(row.navigationStarts)advance(row.navigationStarts[j].ms);
+      advance(req.ms);advance(res.ms);advance(row.visits[j].ms);
+    }
+    advance(row.closedMs);
+    assert.deepEqual(row.sessions,audit.sessions.slice(0,i+1),'changed closed Session');
+  }
+  const history=audit.documentHistory;
+  assert(history && history.rows.length===3,'expected three History visits');
+  assert.match(history.sha256,/^[a-f0-9]{64}$/);
+  assert.equal(history.sha256,c.launches[1].historySha256,'changed closed History');
+  let index=0,previous=0;
+  for(const row of c.launches)for(const [j,req] of row.requests.entries()){
+    const lowerMs=row.navigationStarts?.[j]?.ms??req.ms;
+    const {id,url,core,visitUs}=history.rows[index++];
+    assert(id===index && url===req.url && core===1,'unexpected History visit');
+    assert(Number.isSafeInteger(visitUs) && visitUs>previous &&
+      visitUs>=lowerMs*1000 && visitUs<(row.closedMs+1)*1000,'unobserved History visit');
+    previous=visitUs;
+  }
+}
