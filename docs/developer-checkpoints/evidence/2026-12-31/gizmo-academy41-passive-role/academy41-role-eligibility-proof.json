@@ -1,0 +1,864 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "8cfe1bf2944b2c2882f125398be73ad22f75a51a",
+  "revision": 1764,
+  "id": "r4:arcane-academy:snow:medium:02",
+  "version": "a67a4bfe817b87411cfed06c23509a0db90259be160164d010388ea882ada0c3",
+  "contract": "0f7f52950aaf117744a081f8134a1f480935a31b561bc7be25017e4213606701",
+  "sourceReceipt": "25fddd128796d6ba060ef5d11dda042cb159007e",
+  "sourceProofSha256": "9024af4dbf44fb7c4dd40ef340ee0512fa25965df576d02f8b6bbf19df7ce027",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "arcane-academy",
+  "exactRegistration": {
+    "id": "r4:arcane-academy:snow:medium:02",
+    "sourceVersion": "a67a4bfe817b87411cfed06c23509a0db90259be160164d010388ea882ada0c3",
+    "contract": "0f7f52950aaf117744a081f8134a1f480935a31b561bc7be25017e4213606701",
+    "classification": "village",
+    "sourceCategory": "arcane-academy",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "bfb19ffcb319dc7381892359800b56922b1435aa588064c8e742d015d3021efa"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/scout1-academy-private-pins.mjs",
+        "sha256": "f7e8def829f028d88960891aa1079cc34a3d427626cffcc900bded38f5db489a"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          15,
+          2,
+          29
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          23,
+          2,
+          51
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          15,
+          2,
+          29
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          23,
+          2,
+          51
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          143,
+          30,
+          157
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            143,
+            29,
+            157
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          151,
+          30,
+          179
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            151,
+            29,
+            179
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          16,
+          2,
+          13
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 410,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 410,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          46,
+          2,
+          69
+        ],
+        "points": 83,
+        "fw": {
+          "ok": true,
+          "frames": 1166,
+          "reached": 83,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1180,
+          "reached": 83,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          32,
+          2,
+          6
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "id": "frost-warding-3",
+        "t": [
+          32,
+          2,
+          17
+        ],
+        "points": 17,
+        "fw": {
+          "ok": true,
+          "frames": 228,
+          "reached": 17,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 228,
+          "reached": 17,
+          "reason": null
+        }
+      },
+      {
+        "id": "aurora-rune-lab-4",
+        "t": [
+          43,
+          2,
+          27
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 534,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 545,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "winter-enchantment-5",
+        "t": [
+          18,
+          2,
+          34
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 679,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 679,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "id": "protective-sigil-hall-6",
+        "t": [
+          10,
+          2,
+          49
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1015,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1014,
+          "reached": 71,
+          "reason": null
+        }
+      },
+      {
+        "id": "archive-gallery-7",
+        "t": [
+          32,
+          2,
+          55
+        ],
+        "points": 55,
+        "fw": {
+          "ok": true,
+          "frames": 764,
+          "reached": 55,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 764,
+          "reached": 55,
+          "reason": null
+        }
+      },
+      {
+        "id": "bell-ritual-studio-8",
+        "t": [
+          32,
+          2,
+          73
+        ],
+        "points": 73,
+        "fw": {
+          "ok": true,
+          "frames": 1019,
+          "reached": 73,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1019,
+          "reached": 73,
+          "reason": null
+        }
+      }
+    ],
+    "retainedExactDoorAndFixtureRoutes": [
+      {
+        "t": [
+          32,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          32,
+          2,
+          29
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 397,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 397,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          32,
+          2,
+          61
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 849,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 849,
+          "reached": 61,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          25,
+          2,
+          52
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 829,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 830,
+          "reached": 59,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          16,
+          2,
+          29
+        ],
+        "points": 45,
+        "fw": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 636,
+          "reached": 45,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          24,
+          2,
+          51
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 834,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 834,
+          "reached": 59,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "sourceWarmSha256": "e511aac579528f106f98cdd64f9a3cde11517cdcc129969a377ee94ec3365d97",
+    "sourceColdSha256": "c7fff0304983c981d2963568d1e04f97e9b3f94e12247df99e6a336adfab9656",
+    "sourceWarmPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-snow-academy41-source-only/actual-warm-bank.json",
+    "sourceColdPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-snow-academy41-source-only/independent-current-completed.json",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "6b91d764b59efbbea7d117b3a5b7cf4e074be8acdfb202d77ba7bb2df87ade0b",
+    "newColdSha256": "66a74407ebe53d3573bbacba0189391258cb49a6bee52bb867e0af398594817e",
+    "warm": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          16,
+          2,
+          13
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 410,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 410,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          46,
+          2,
+          69
+        ],
+        "points": 83,
+        "fw": {
+          "ok": true,
+          "frames": 1166,
+          "reached": 83,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1180,
+          "reached": 83,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          32,
+          2,
+          6
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "id": "frost-warding-3",
+        "t": [
+          32,
+          2,
+          17
+        ],
+        "points": 17,
+        "fw": {
+          "ok": true,
+          "frames": 228,
+          "reached": 17,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 228,
+          "reached": 17,
+          "reason": null
+        }
+      },
+      {
+        "id": "aurora-rune-lab-4",
+        "t": [
+          43,
+          2,
+          27
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 534,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 545,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "winter-enchantment-5",
+        "t": [
+          18,
+          2,
+          34
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 679,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 679,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "id": "protective-sigil-hall-6",
+        "t": [
+          10,
+          2,
+          49
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1015,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1014,
+          "reached": 71,
+          "reason": null
+        }
+      },
+      {
+        "id": "archive-gallery-7",
+        "t": [
+          32,
+          2,
+          55
+        ],
+        "points": 55,
+        "fw": {
+          "ok": true,
+          "frames": 764,
+          "reached": 55,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 764,
+          "reached": 55,
+          "reason": null
+        }
+      },
+      {
+        "id": "bell-ritual-studio-8",
+        "t": [
+          32,
+          2,
+          73
+        ],
+        "points": 73,
+        "fw": {
+          "ok": true,
+          "frames": 1019,
+          "reached": 73,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1019,
+          "reached": 73,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          16,
+          2,
+          13
+        ],
+        "points": 29,
+        "fw": {
+          "ok": true,
+          "frames": 410,
+          "reached": 29,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 410,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          46,
+          2,
+          69
+        ],
+        "points": 83,
+        "fw": {
+          "ok": true,
+          "frames": 1166,
+          "reached": 83,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1180,
+          "reached": 83,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          32,
+          2,
+          6
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "id": "frost-warding-3",
+        "t": [
+          32,
+          2,
+          17
+        ],
+        "points": 17,
+        "fw": {
+          "ok": true,
+          "frames": 228,
+          "reached": 17,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 228,
+          "reached": 17,
+          "reason": null
+        }
+      },
+      {
+        "id": "aurora-rune-lab-4",
+        "t": [
+          43,
+          2,
+          27
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 534,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 545,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "winter-enchantment-5",
+        "t": [
+          18,
+          2,
+          34
+        ],
+        "points": 48,
+        "fw": {
+          "ok": true,
+          "frames": 679,
+          "reached": 48,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 679,
+          "reached": 48,
+          "reason": null
+        }
+      },
+      {
+        "id": "protective-sigil-hall-6",
+        "t": [
+          10,
+          2,
+          49
+        ],
+        "points": 71,
+        "fw": {
+          "ok": true,
+          "frames": 1015,
+          "reached": 71,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1014,
+          "reached": 71,
+          "reason": null
+        }
+      },
+      {
+        "id": "archive-gallery-7",
+        "t": [
+          32,
+          2,
+          55
+        ],
+        "points": 55,
+        "fw": {
+          "ok": true,
+          "frames": 764,
+          "reached": 55,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 764,
+          "reached": 55,
+          "reason": null
+        }
+      },
+      {
+        "id": "bell-ritual-studio-8",
+        "t": [
+          32,
+          2,
+          73
+        ],
+        "points": 73,
+        "fw": {
+          "ok": true,
+          "frames": 1019,
+          "reached": 73,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1019,
+          "reached": 73,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 13152,
+    "actualSeconds": null,
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
