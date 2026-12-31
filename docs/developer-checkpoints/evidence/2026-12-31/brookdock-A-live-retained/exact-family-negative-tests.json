@@ -1,0 +1,225 @@
+{
+  "authority": false,
+  "exactHistoricalFamilyPass": true,
+  "result": {
+    "id": "r1:fishing-lodge:temperate:medium:001",
+    "version": "07ac9992ca2c1dda472649dfdf26db0efb1c0611b4b80adb1174ebcec4444407",
+    "site": "civ:surface-v1:623477:6:-8",
+    "seed": 623477,
+    "origin": [
+      4955,
+      7,
+      -5785
+    ],
+    "reportSha256": "fd75dea4a5c25d8046c4ddfefd848622a5246dcf3eef6afb3c1932f21015175a",
+    "pairSha256": "0146cbdf5273de319135369dfa9a5a5dcdb08b3205af1fd11303a1f8952702d5",
+    "verifiedFunctional": true,
+    "admitted": false,
+    "role": "passive-public-access"
+  },
+  "negatives": [
+    "wrong-source",
+    "wrong-seed",
+    "wrong-receipt",
+    "wrong-physical-artifact"
+  ],
+  "archivePrefix": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/",
+  "expected": {
+    "head": "7564af7f510cf67673a6b05e54b531b05316c3ff",
+    "id": "r1:fishing-lodge:temperate:medium:001",
+    "version": "07ac9992ca2c1dda472649dfdf26db0efb1c0611b4b80adb1174ebcec4444407",
+    "contractSha256": "395d765cd3d6fb594c9fbe975002c9051ee75f01913ca84d6834da7ff022aa85",
+    "site": "civ:surface-v1:623477:6:-8",
+    "seed": 623477,
+    "origin": [
+      4955,
+      7,
+      -5785
+    ],
+    "turns": 0,
+    "receiptPath": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/receipt.json",
+    "reportPath": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/report.json",
+    "pairPath": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/pair.json",
+    "receiptSha256": "8fde5ac8924abc8392a58419cbb56f5d9079e7b425658dfc2c69f385364dc953",
+    "reportSha256": "fd75dea4a5c25d8046c4ddfefd848622a5246dcf3eef6afb3c1932f21015175a",
+    "pairSha256": "0146cbdf5273de319135369dfa9a5a5dcdb08b3205af1fd11303a1f8952702d5"
+  },
+  "artifacts": {
+    "actual-camera.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/actual-camera.json",
+      "sha256": "4f35882913096814cd428d86a0cdc38870da232546b7addf2ac4ae11208c5b6a"
+    },
+    "actual-native-bank.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/actual-native-bank.json",
+      "sha256": "95e9c0c7919e3f5d9b111a5f563f5545a3e8447a73333dbf9a41fed9689ae4e3"
+    },
+    "actual-role.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/actual-role.json",
+      "sha256": "ec4a5088da7041fd38c86a55938ae217b606ca115fdc46e08b649a567e4a20fa"
+    },
+    "contract.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/contract.json",
+      "sha256": "395d765cd3d6fb594c9fbe975002c9051ee75f01913ca84d6834da7ff022aa85"
+    },
+    "custody.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/custody.json",
+      "sha256": "06e8ba387300acd4facf1eb1b8a4fa13aff5390570183d51fb8ee040152e543f"
+    },
+    "fixture.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/fixture.json",
+      "sha256": "eaeed34ff2165cfdc1cc1e4ca20318dc30116949ef10088d6501439072a13bd2"
+    },
+    "health-cold-boot.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-cold-boot.json",
+      "sha256": "896a16492329a4c5e57579a281580678f2e0250c934b1bb99aeaf52988df2a8f"
+    },
+    "health-cold-room-setup.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-cold-room-setup.json",
+      "sha256": "1e4cb102a4efa2b11003ed85e3d4b1183e836c923c583f0998c484295f262015"
+    },
+    "health-cold-room.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-cold-room.json",
+      "sha256": "4c91057ad601ac70ca0d12d78380b9039a94a37d928eeb1bb29c5feecac1fbdf"
+    },
+    "health-return.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-return.json",
+      "sha256": "364e83d0c8f4c71624d5a0bd5ec0e5a9e582f487fa41c950c6882956ce1681ee"
+    },
+    "health-room-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-room-0.json",
+      "sha256": "b6bb5c908db336b1f5ebee6bba93a197c3052b78937115ce97c38d3a88afa4ac"
+    },
+    "health-room-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-room-1.json",
+      "sha256": "db3775a37e3252b3ebbf45cd728b7869216844b7b0dcf3439be0b59002665a9d"
+    },
+    "health-room-2.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-room-2.json",
+      "sha256": "c1a5edd8959b64bad7a707068c5e7c51a69a5707e497de8fc743f79ac2e047fe"
+    },
+    "health-room-3.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-room-3.json",
+      "sha256": "14c97b15496cf4dc73c21b9dd4fba38e022cbbf298dc26ef2f7665fca670430f"
+    },
+    "health-room-4.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-room-4.json",
+      "sha256": "29bba5b496513c2525681c75e72dfcf8c3601949abc870b69a753956d524e7be"
+    },
+    "health-route-start.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-route-start.json",
+      "sha256": "9564e9d9123877ffe646f11d1c788a1d586c769742d75af70a9710fdd100ce56"
+    },
+    "health-saved.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-saved.json",
+      "sha256": "ebbfc98837b549b5e428aa468c71822f5bd29f4a40be7d7bb98851b2071e647e"
+    },
+    "health-view-after-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-view-after-0.json",
+      "sha256": "71365674cfdb94de8ea621958cb82ce46a25de933dd04e54d0970a6fca81a1cf"
+    },
+    "health-view-after-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-view-after-1.json",
+      "sha256": "a86f9d8d7131c7b8ff6b1a663792d683c3ea522e14e3d31df8b138691280ea6b"
+    },
+    "health-view-before-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-view-before-0.json",
+      "sha256": "d4dab551ed9cca8734007ef9e916eba8c05d411ac7640909ee0860a55928feea"
+    },
+    "health-view-before-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-view-before-1.json",
+      "sha256": "74f463e2df5a9d801298f952da95e7b4f39ddc37989001e3faafd6b6f20e282e"
+    },
+    "health-view-ready-0.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-view-ready-0.json",
+      "sha256": "0fb0aa675d982e515b62e3d7d1a6fbf693878de11f0520fbacbff7133ecd760a"
+    },
+    "health-view-ready-1.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-view-ready-1.json",
+      "sha256": "2f0a92adc6d1376e52602df613b277084827d62578dae3d4d477c664ed284ad2"
+    },
+    "health-warm-boot.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/health-warm-boot.json",
+      "sha256": "47c1d9ad6539887e2adbe83df22f30e5a0d49b29ad545c5f7f9f4a1a4ae95082"
+    },
+    "input.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/input.json",
+      "sha256": "35fb9cb5a9da40f41231538d09bec632c8e01fb2e7c71fb2e8453e5f0d8921fb"
+    },
+    "inside.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/inside.png",
+      "sha256": "db19fbd7029d79f5ae5208ee231c1f061e8c8a4fc8847f0d5ef472edffba3c71"
+    },
+    "manifest.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/manifest.json",
+      "sha256": "019b0057177776225148ce6468f1b508c879dc186afee8a1f427c9441c8ae407"
+    },
+    "native.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/native.json",
+      "sha256": "9c9c448bc9faf80e70c16a3b80972652403c68bd3dbef5aeee0b9a47ce413c36"
+    },
+    "optimized-route.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/optimized-route.json",
+      "sha256": "2470bb937bd1fd58cfba824596b254751bafac7efd3e93c592383cea9db978c4"
+    },
+    "reservation.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/reservation.json",
+      "sha256": "98d35cf78791e33fde3bf1fe27653de02112e7cf3c37db0b4e2b328ff2ee2a45"
+    },
+    "returned.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/returned.png",
+      "sha256": "aceb0308ea4ca40ce4fd1b584b9a095d9a408115c3bd650bda3c23c2352673fd"
+    },
+    "roof-raw.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/roof-raw.json",
+      "sha256": "2549134b5cd780aae7664e919a4912aa1d7f6e22d563389afb2441aa0a1685d6"
+    },
+    "roof.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/roof.json",
+      "sha256": "dff7dc2281d9a696c9ae877f10f7ad6f0a93c76ace924fcf65d7148b58e77763"
+    },
+    "room-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/room-0.png",
+      "sha256": "7fb907769814a3429aa08b3a5ba7d2565abd53e1311ca3f6d2acfb11fa9fd511"
+    },
+    "room-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/room-1.png",
+      "sha256": "bcf455ebbe8b08c00227fea30c98b7060cfd035eceeb4d75f93c52c037539c99"
+    },
+    "room-2.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/room-2.png",
+      "sha256": "5325c3934c1150ab83eb6735cb73879a36ce757e17e565a9d268c872e349cf3e"
+    },
+    "room-3.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/room-3.png",
+      "sha256": "ddfbb616f9bd2c6958ada9d714deff94285aeb09bc32f781f732b22d72da562e"
+    },
+    "room-4.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/room-4.png",
+      "sha256": "db19fbd7029d79f5ae5208ee231c1f061e8c8a4fc8847f0d5ef472edffba3c71"
+    },
+    "room-cold.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/room-cold.png",
+      "sha256": "06bccfe799c518865fdceea3a97b043159859ed01369b4e7f5cb6077c2cdf9a3"
+    },
+    "root-direct-visual-review.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/root-direct-visual-review.json",
+      "sha256": "2eeb3e95b839835c5f9938b16d32dc436afcf63c64f1517fa6bca977df67f0cd"
+    },
+    "settings-save.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/settings-save.png",
+      "sha256": "43ff17617d5214ea44fecb5f1ce4a49dd928435eaf2648813ba8354e3998de0b"
+    },
+    "source.json": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/source.json",
+      "sha256": "07ac9992ca2c1dda472649dfdf26db0efb1c0611b4b80adb1174ebcec4444407"
+    },
+    "whole-0.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/whole-0.png",
+      "sha256": "b1fd053bba2f5ca056dea2a810a2a404ff4cb32be296062249dcecfaa8ce1f32"
+    },
+    "whole-1.png": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/brookdock-A-live-retained/whole-1.png",
+      "sha256": "7861b17d91097e53eb8880f164bc2316c1ad5e0149619f86d13239a5098744d1"
+    }
+  }
+}
