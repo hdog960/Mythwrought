@@ -1,0 +1,659 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "afce09578bafbb8e128dd3f92056b3ce4127ebf9",
+  "revision": 1763,
+  "id": "r4:arcane-academy:snow:small:03",
+  "version": "1909a6b8ad6cba2a7a35ecd21cb14705e7e5e3d0a5ed3cb25ac0a000e56c4643",
+  "contract": "bf257630f0351f3f4b027dd7e37be68ce0861ef9afcddc4d1f26854219c65ef7",
+  "sourceReceipt": "6c0ad6ec9e6a2a82791c99de9cad5068b505e868",
+  "sourceProofSha256": "56861c8cb5f7e9aabdde1fe5f260a4a06cd10eb3ba749307cd1e8be03c21f628",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "arcane-academy",
+  "exactRegistration": {
+    "id": "r4:arcane-academy:snow:small:03",
+    "sourceVersion": "1909a6b8ad6cba2a7a35ecd21cb14705e7e5e3d0a5ed3cb25ac0a000e56c4643",
+    "contract": "bf257630f0351f3f4b027dd7e37be68ce0861ef9afcddc4d1f26854219c65ef7",
+    "classification": "village",
+    "sourceCategory": "arcane-academy",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "bfb19ffcb319dc7381892359800b56922b1435aa588064c8e742d015d3021efa"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/scout1-academy-private-pins.mjs",
+        "sha256": "f7e8def829f028d88960891aa1079cc34a3d427626cffcc900bded38f5db489a"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          12,
+          2,
+          20
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          29,
+          2,
+          33
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          12,
+          2,
+          20
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          29,
+          2,
+          33
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          140,
+          30,
+          148
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            140,
+            29,
+            148
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          157,
+          30,
+          161
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            157,
+            29,
+            161
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          20,
+          2,
+          17
+        ],
+        "points": 27,
+        "fw": {
+          "ok": true,
+          "frames": 386,
+          "reached": 27,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 386,
+          "reached": 27,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          40,
+          2,
+          17
+        ],
+        "points": 27,
+        "fw": {
+          "ok": true,
+          "frames": 383,
+          "reached": 27,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 394,
+          "reached": 27,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          30,
+          2,
+          6
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "id": "lantern-warding-3",
+        "t": [
+          12,
+          2,
+          26
+        ],
+        "points": 44,
+        "fw": {
+          "ok": true,
+          "frames": 633,
+          "reached": 44,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 632,
+          "reached": 44,
+          "reason": null
+        }
+      },
+      {
+        "id": "frost-inscription-4",
+        "t": [
+          47,
+          2,
+          26
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 611,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 622,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "id": "winter-rituals-5",
+        "t": [
+          30,
+          2,
+          35
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 876,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 887,
+          "reached": 61,
+          "reason": null
+        }
+      }
+    ],
+    "retainedExactDoorAndFixtureRoutes": [
+      {
+        "t": [
+          30,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          25,
+          2,
+          17
+        ],
+        "points": 22,
+        "fw": {
+          "ok": true,
+          "frames": 315,
+          "reached": 22,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 315,
+          "reached": 22,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          36,
+          2,
+          17
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 326,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 337,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          13,
+          2,
+          20
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 529,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 529,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "t": [
+          30,
+          2,
+          33
+        ],
+        "points": 59,
+        "fw": {
+          "ok": true,
+          "frames": 848,
+          "reached": 59,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 859,
+          "reached": 59,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "sourceWarmSha256": "e59cbada236c055bdb4df2bc4d7fb7f79d04ea0e281fd094a071a3316168e496",
+    "sourceColdSha256": "46979d8e149fb943df6abd5a4a162985fad0a47c01e1b4fbeefba1828a4d30cf",
+    "sourceWarmPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-snow-academy24-source-only/actual-warm-bank.json",
+    "sourceColdPath": "docs/developer-checkpoints/evidence/2026-12-31/scout1-snow-academy24-source-only/independent-current-completed.json",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "1f52f0042e1598f634e6cc6efc89f732183c3cb23b48667e43782007f639e429",
+    "newColdSha256": "5324105e8d3a8fe69c5c4bd750082770055685dc9a4c53c7eba621a7d0f1130e",
+    "warm": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          20,
+          2,
+          17
+        ],
+        "points": 27,
+        "fw": {
+          "ok": true,
+          "frames": 386,
+          "reached": 27,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 386,
+          "reached": 27,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          40,
+          2,
+          17
+        ],
+        "points": 27,
+        "fw": {
+          "ok": true,
+          "frames": 383,
+          "reached": 27,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 394,
+          "reached": 27,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          30,
+          2,
+          6
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "id": "lantern-warding-3",
+        "t": [
+          12,
+          2,
+          26
+        ],
+        "points": 44,
+        "fw": {
+          "ok": true,
+          "frames": 633,
+          "reached": 44,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 632,
+          "reached": 44,
+          "reason": null
+        }
+      },
+      {
+        "id": "frost-inscription-4",
+        "t": [
+          47,
+          2,
+          26
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 611,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 622,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "id": "winter-rituals-5",
+        "t": [
+          30,
+          2,
+          35
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 876,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 887,
+          "reached": 61,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "lecture-hall-0",
+        "t": [
+          20,
+          2,
+          17
+        ],
+        "points": 27,
+        "fw": {
+          "ok": true,
+          "frames": 386,
+          "reached": 27,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 386,
+          "reached": 27,
+          "reason": null
+        }
+      },
+      {
+        "id": "study-chamber-1",
+        "t": [
+          40,
+          2,
+          17
+        ],
+        "points": 27,
+        "fw": {
+          "ok": true,
+          "frames": 383,
+          "reached": 27,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 394,
+          "reached": 27,
+          "reason": null
+        }
+      },
+      {
+        "id": "arrival-study-2",
+        "t": [
+          30,
+          2,
+          6
+        ],
+        "points": 6,
+        "fw": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 73,
+          "reached": 6,
+          "reason": null
+        }
+      },
+      {
+        "id": "lantern-warding-3",
+        "t": [
+          12,
+          2,
+          26
+        ],
+        "points": 44,
+        "fw": {
+          "ok": true,
+          "frames": 633,
+          "reached": 44,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 632,
+          "reached": 44,
+          "reason": null
+        }
+      },
+      {
+        "id": "frost-inscription-4",
+        "t": [
+          47,
+          2,
+          26
+        ],
+        "points": 43,
+        "fw": {
+          "ok": true,
+          "frames": 611,
+          "reached": 43,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 622,
+          "reached": 43,
+          "reason": null
+        }
+      },
+      {
+        "id": "winter-rituals-5",
+        "t": [
+          30,
+          2,
+          35
+        ],
+        "points": 61,
+        "fw": {
+          "ok": true,
+          "frames": 876,
+          "reached": 61,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 887,
+          "reached": 61,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 6464,
+    "actualSeconds": {
+      "warm": 9.4193255,
+      "cold": 9.0894809,
+      "total": 18.5088064
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
