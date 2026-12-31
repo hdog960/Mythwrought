@@ -1,0 +1,818 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "72fb22ceaa12f44c72e19bf6ae467d4c8e6537b3",
+  "revision": 1787,
+  "id": "r4:magical-research-institute:temperate:small:01",
+  "version": "c4fcc28d7f680f909066db4225fac1cdd75991fab50a237dc89b8c06bc956b86",
+  "contract": "764279b519411a2e5b116d4e9a384e9d5fef49539ed26c6e111dd2cf410d1803",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "a7847bdd4f6a67ed6ffd42a92b322f465b940b2d97072294a795ccd9eb59fdc7",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:temperate:small:01",
+    "sourceVersion": "c4fcc28d7f680f909066db4225fac1cdd75991fab50a237dc89b8c06bc956b86",
+    "contract": "764279b519411a2e5b116d4e9a384e9d5fef49539ed26c6e111dd2cf410d1803",
+    "classification": "village",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "25bceda6dadf3c06f60e8e2dd9ee8086428bbf6776a4530ccb8fbdfae8740fd7"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          42,
+          2,
+          25
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          21,
+          2,
+          39
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          42,
+          2,
+          25
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          21,
+          2,
+          39
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          42,
+          22,
+          25
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            42,
+            21,
+            25
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          21,
+          22,
+          39
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            21,
+            21,
+            39
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          14,
+          2,
+          20
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 492,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 492,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          47,
+          2,
+          20
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 546,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "tideglass-microphysics-2",
+        "t": [
+          17,
+          2,
+          45
+        ],
+        "points": 57,
+        "fw": {
+          "ok": true,
+          "frames": 803,
+          "reached": 57,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 803,
+          "reached": 57,
+          "reason": null
+        }
+      },
+      {
+        "id": "water-echo-recording-3",
+        "t": [
+          48,
+          2,
+          47
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 930,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 941,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "id": "river-lens-calibration-4",
+        "t": [
+          29,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "brook-rift-observatory-5",
+        "t": [
+          31,
+          2,
+          35
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 513,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 524,
+          "reached": 37,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:29,2,1",
+        "t": [
+          29,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:24,2,18",
+        "t": [
+          24,
+          2,
+          18
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          43,
+          2,
+          25
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 549,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 559,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          22,
+          2,
+          39
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 648,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 648,
+          "reached": 46,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "ba7df1b1b1716ac66f7c9ba0ac58e2d283bd9ca7dfe0c6189ff00ab96c3b8a82",
+      "cold": "750cf6f74a886cc9d8bac3ae7f7ad8cd1ccc529088bb7597937bf78e035a15cb",
+      "graph": "f15e99e2e32736f5c4dbf78d43a0430358bbc50aef259ccdfeef2ecaf9b685d2",
+      "route": "d93952973c913279ed552c8520fcedf38f5e7dd8f59fb28c144db122d67145f8"
+    },
+    "sourceBankSha256": "ad667d1da57c2bc1c428254f127774f3870ec96f5f708b9259c8dceca106406c",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "56cf135d249186d7b77919ad2518b019e66f2433aa9cc0bbd96a5d442d539139",
+    "newColdSha256": "4118a7f26a8bc47b77c4833ba9c7c424069ae82c1de969892cf2cbd6137ddacb",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          14,
+          2,
+          20
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 492,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 492,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          47,
+          2,
+          20
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 546,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "tideglass-microphysics-2",
+        "t": [
+          17,
+          2,
+          45
+        ],
+        "points": 57,
+        "fw": {
+          "ok": true,
+          "frames": 803,
+          "reached": 57,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 803,
+          "reached": 57,
+          "reason": null
+        }
+      },
+      {
+        "id": "water-echo-recording-3",
+        "t": [
+          48,
+          2,
+          47
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 930,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 941,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "id": "river-lens-calibration-4",
+        "t": [
+          29,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "brook-rift-observatory-5",
+        "t": [
+          31,
+          2,
+          35
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 513,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 524,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:29,2,1",
+        "t": [
+          29,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:24,2,18",
+        "t": [
+          24,
+          2,
+          18
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          43,
+          2,
+          25
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 549,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 559,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          22,
+          2,
+          39
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 648,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 648,
+          "reached": 46,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          14,
+          2,
+          20
+        ],
+        "points": 35,
+        "fw": {
+          "ok": true,
+          "frames": 492,
+          "reached": 35,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 492,
+          "reached": 35,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          47,
+          2,
+          20
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 535,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 546,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "tideglass-microphysics-2",
+        "t": [
+          17,
+          2,
+          45
+        ],
+        "points": 57,
+        "fw": {
+          "ok": true,
+          "frames": 803,
+          "reached": 57,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 803,
+          "reached": 57,
+          "reason": null
+        }
+      },
+      {
+        "id": "water-echo-recording-3",
+        "t": [
+          48,
+          2,
+          47
+        ],
+        "points": 66,
+        "fw": {
+          "ok": true,
+          "frames": 930,
+          "reached": 66,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 941,
+          "reached": 66,
+          "reason": null
+        }
+      },
+      {
+        "id": "river-lens-calibration-4",
+        "t": [
+          29,
+          2,
+          8
+        ],
+        "points": 8,
+        "fw": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 101,
+          "reached": 8,
+          "reason": null
+        }
+      },
+      {
+        "id": "brook-rift-observatory-5",
+        "t": [
+          31,
+          2,
+          35
+        ],
+        "points": 37,
+        "fw": {
+          "ok": true,
+          "frames": 513,
+          "reached": 37,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 524,
+          "reached": 37,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:29,2,1",
+        "t": [
+          29,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:24,2,18",
+        "t": [
+          24,
+          2,
+          18
+        ],
+        "points": 23,
+        "fw": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 321,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          43,
+          2,
+          25
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 549,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 559,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          22,
+          2,
+          39
+        ],
+        "points": 46,
+        "fw": {
+          "ok": true,
+          "frames": 648,
+          "reached": 46,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 648,
+          "reached": 46,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 10880,
+    "actualSeconds": {
+      "warm": 4.1344167,
+      "cold": 4.2982634,
+      "total": 8.4326801
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
