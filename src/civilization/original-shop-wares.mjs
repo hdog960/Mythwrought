@@ -61,6 +61,7 @@ export const reviewedGeneralStoreWares=Object.freeze([
 // finite rule (one robe per completed workday, eight in all) under its own merchant policy.
 const sandhemFinishedRobe = Object.freeze({ id: 'artifice:material:sandhem-finished-robe', name: 'Sandhem Finished Robe', stackMax: 16 });
 export const reviewedTailorWares = Object.freeze([
+ Object.freeze({canonicalId:'r2:tailor:enchanted-forest:medium:01',policy:'adventure:ad6:moonthread-workday-v1',item:sandhemFinishedRobe,capacity:8}),
   Object.freeze({ canonicalId: 'r2:tailor:enchanted-forest:large:01', policy: 'adventure:ad6:thornweave-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:tailor:temperate:medium:04', policy: 'adventure:ad6:larkspindle-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:tailor:desert:small:03', policy: 'adventure:ad6:silkshade-workday-v1', item: sandhemFinishedRobe, capacity: 8 }),

@@ -1,0 +1,116 @@
+{
+  "schema": "mythwrought.gizmo-controlled-stock-merchant-intrinsic-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "6c0ad6ec9e6a2a82791c99de9cad5068b505e868",
+  "revision": 1759,
+  "id": "r2:tailor:enchanted-forest:medium:01",
+  "version": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+  "contract": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c",
+  "sourceReceipt": "0c63778750b6470ea0c80125a463d347ef0027d9",
+  "sourceProofSha256": "d9e1edcd1a219257854b83b8ef6a543583ae58e012a47bff85a0e05d29165cd7",
+  "role": "tailor",
+  "occupation": "tailor",
+  "classification": "village",
+  "workerFree": false,
+  "genuineIntrinsicRoleBehavior": true,
+  "actualControlledMountedWorker": true,
+  "actualPaidStockTransaction": true,
+  "actualCompletedShiftRestock": true,
+  "actualControlledColdRecovery": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "normalBrowserSave": false,
+  "modelIndependentCredit": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "sourcePreserved": true,
+  "sourceGeometryUnchanged": true,
+  "sourceIndexedWarmColdPreviouslyVerified": true,
+  "exactSourceBankReopened": true,
+  "authorFittedBannerAndFixturesPreserved": true,
+  "noCraftingOrMagicOrHeatClaim": true,
+  "stockActualRoleOverlay": false,
+  "syntheticNamespaceOnly": true,
+  "terms": {
+    "itemId": "artifice:material:sandhem-finished-robe",
+    "buy": 120,
+    "sell": 80,
+    "capacity": 8,
+    "dailyTopUp": false
+  },
+  "route": {
+    "points": 18,
+    "fixtures": 20,
+    "actualFirstCycle": 1,
+    "actualSecondCycle": 2,
+    "authoredDoorHalves": 2,
+    "manualRows": 592,
+    "pack5Fixtures": 9
+  },
+  "earnings": [
+    {
+      "side": "buy",
+      "units": 120,
+      "committed": true
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "committed": true
+    },
+    {
+      "side": "buy",
+      "units": 120,
+      "committed": true
+    }
+  ],
+  "restocks": [
+    {
+      "cycle": 1,
+      "quantity": 1
+    },
+    {
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "exactLedgerSha256": "ce7b3386319b06cd0a951fc66a5f3592a22a294ddbc528dc998103ce278730a7",
+  "actualSeconds": {
+    "warm": 12.1086779,
+    "cold": 10.5832882,
+    "total": 22.6919661
+  },
+  "rawFiles": {
+    "exact-receiver-preflight.json": "4ed7e40e3bad81ee412e69863709667467fafca8302f5697dbdc4cb2b9064712",
+    "moonthread-controlled-bank.packet": "8d6c5427eec4fe217f2803810a16417467b1658fb81e64aba1e3eaccbd73527f",
+    "moonthread-actual-warm.json": "43ffd6a0ae7bbe3e44c9c713262166a2129e7a338fcbeb48bd3e9697f2dbe127",
+    "moonthread-actual-cold.json": "d6107a114a6b0d9631758b46a4a8d74d1c6751842d5a9419fb9916f58a387b13",
+    "moonthread-actual-ledger.json": "ce7b3386319b06cd0a951fc66a5f3592a22a294ddbc528dc998103ce278730a7",
+    "moonthread-actual-db.json": "630cf68d1b426afa0a199d79f768d33c11265aebc93adf7a1443d5cb90e378d4",
+    "moonthread-actual-world.json": "79b623c09754a661afa7062b52ff9e608eedaf0f23d97e205b1a2a4922c34689",
+    "moonthread-customer-diagnostic-q1757.json": "0da1bf9bd46710a3b9f1415a47213726100a8d7e0e68a4d5308b30470bd32fa5"
+  },
+  "actualCustomerRoundtrip": true,
+  "actualCustomerRoundtripSha256": "0da1bf9bd46710a3b9f1415a47213726100a8d7e0e68a4d5308b30470bd32fa5",
+  "customerSamples": 522,
+  "customerForwardFrames": 120,
+  "customerReturnFrames": 123,
+  "negativeControls": {
+    "duplicateLedgerUnchanged": true,
+    "wrongSource": {
+      "ok": false,
+      "state": "merchant-unavailable"
+    },
+    "insufficient": {
+      "ok": false,
+      "reason": "insufficient-stock"
+    },
+    "duplicate": {
+      "definitiveDenial": true
+    }
+  },
+  "noLiveCraftingClaim": true,
+  "finiteDelivery": true,
+  "priorEvidencePreserved": true
+}
