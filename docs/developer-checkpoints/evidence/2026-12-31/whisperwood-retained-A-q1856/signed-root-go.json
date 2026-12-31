@@ -1,0 +1,175 @@
+{
+  "schema": "mythwrought.root-bank-installed-authorization.v1",
+  "signer": "Root",
+  "decision": "GO",
+  "authorized": true,
+  "publicationAuthorized": false,
+  "leg": "A",
+  "source": "r2:magic-shop:enchanted-forest:medium:01",
+  "version": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+  "queueRevision": 1856,
+  "canonicalHead": "f08197bea75a01131056d474b546aff725bf8376",
+  "queueSha256": "7ee8c2b9e2d21a8d2ceb22f02a770fc1dbd10e43428b9f73b880414e441b88a8",
+  "poolSha256": "bad151fccd13a957ca011fd5ec7072031858bb8c29e29556d260bbe9ba0a8b3a",
+  "claimsSha256": "f5183cbe33b51290eaa963af795302616820a69cae6e2ed50eb3cbba8eaa8671",
+  "ownerArchiveSha256": "566e5fc507f3b44269c703ac03cdedfc27f13c29b27c245556d20c6ef094aa46",
+  "operationalSha256": "7ae3a6fcce7b6b0ad987d25874797653e3333a6e52eb51faf4e3ed8b4e673829",
+  "sites": [
+    {
+      "site": "civ:surface-v1:41928:-199:-475",
+      "canonicalId": "r2:magic-shop:enchanted-forest:medium:01",
+      "sourceVersion": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+      "pairSha256": "0aa31c2e639af6a8a45f281ba0a48c767c29a5d329dcc017cdf02b6458f106ac",
+      "nativeSha256": "a070a814fec98a32f451c4f8ab267bc7e52047cf7095f3ab3323178196e0ba44",
+      "cameraSha256": "4b54d50b89e4db9a9fe0b0b646a4753cdbc2ded52bd29d940268df6a4e2866c9",
+      "manifestSha256": "ba116f2850e69806cbe485565e4ac28bea55a2a9db1ea1f329490f42fc1be1c0",
+      "visualOnly": false,
+      "launchLeg": "actual-A"
+    },
+    {
+      "site": "civ:surface-v1:811921:-107:174",
+      "canonicalId": "r2:magic-shop:enchanted-forest:medium:01",
+      "sourceVersion": "27e7e362c0b7a727fe820ac69a017cd421d6f201aa6019e5413c96ab7c00d81c",
+      "pairSha256": "1e02d7436b816e63025958ba86d28d57abef6de0beb6f59749fcb583f8d91275",
+      "nativeSha256": "facb544fc800e901a3b574f0e8e5b7475a65f28b5ed7cb803acc8706eda7f6be",
+      "cameraSha256": "00865bb44bded63c24edcbe931839864639305053a16fc9a09728b2fb1a57e29",
+      "manifestSha256": "ba116f2850e69806cbe485565e4ac28bea55a2a9db1ea1f329490f42fc1be1c0",
+      "visualOnly": false,
+      "launchLeg": "reserved-B-only"
+    }
+  ],
+  "configSha256": "4d9b4423f47f339c554fe5820cde9718a926e2bd2ee11806c624cd9481385660",
+  "argsSha256": "74f45ce6b0169fecd766708177bb100fde440b12215bb1f89e446ccb5f2b3aad",
+  "reservationsSha256": "419f5a8721ec0610bbf208f584bfbd063e68cdb14009409c4c2181785e84b91e",
+  "proofPins": [
+    {
+      "path": "D:/MW-CIV-Whisperwood-Pixel-Private-q1854/ROOT-whisperwood-pair-reservation-q1856.json",
+      "sha256": "bbdb8800637e9d6a86cd2d581592552be346daf853e3ab5a1312a2a3a5a0d29e"
+    },
+    {
+      "path": "D:/MW-CIV-Whisperwood-Pixel-Private-q1854/site-41928-q1855/cas-input.json",
+      "sha256": "f6e53b2d303d9b59bbc8e8861c54423988ca0b51c58bf17069dba20744b2e544"
+    },
+    {
+      "path": "D:/MW-CIV-Whisperwood-Pixel-Private-q1854/site-811921-q1855/cas-input.json",
+      "sha256": "fff3702a49069f4715aea8611ea30b47e64f121a13cacde09ebdcc87ed3fdd9e"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1855-whisperwood-exact-actual-41928-front-geometry-camera-actual.json",
+      "sha256": "6c11ab41fb5ef9fa2cf46c7eb38bbbaf02816949dd2a7d7b81e17ec330f67ca8"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1855-whisperwood-exact-actual-41928-exact-native-bank.json",
+      "sha256": "2a6d0b99e614da3c719a75ed37298e9dfb4d41f3e5dbc2c657096fce34f20000"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1855-whisperwood-exact-actual-41928-exact-role.json",
+      "sha256": "41ebba44ad8a4ab21fb3008aad68c5ba1c9c7fa9e93cd99d6946b6f7e9d002d3"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1855-whisperwood-exact-actual-41928-single-customer-course-actual.json",
+      "sha256": "e99538fec7ef9a3db84b5bac33aae8dbd0cb2bc098782cc51edd29136716a67e"
+    },
+    {
+      "path": "D:\\MW-CIV-Whisperwood-Pixel-Private-q1854/site-41928-q1855/pair.json",
+      "sha256": "0aa31c2e639af6a8a45f281ba0a48c767c29a5d329dcc017cdf02b6458f106ac"
+    },
+    {
+      "path": "D:\\MW-CIV-Whisperwood-Pixel-Private-q1854/site-41928-q1855/native.json",
+      "sha256": "a070a814fec98a32f451c4f8ab267bc7e52047cf7095f3ab3323178196e0ba44"
+    },
+    {
+      "path": "D:\\MW-CIV-Whisperwood-Pixel-Private-q1854/site-41928-q1855/whole-camera.json",
+      "sha256": "4b54d50b89e4db9a9fe0b0b646a4753cdbc2ded52bd29d940268df6a4e2866c9"
+    },
+    {
+      "path": "D:\\MW-CIV-Whisperwood-Pixel-Private-q1854/site-41928-q1855/health.json",
+      "sha256": "aad27246d2c9afed29160dab1b14da975b872ba83e918bf7b9e26a0ac22b6299"
+    },
+    {
+      "path": "D:\\MW-CIV-Whisperwood-Pixel-Private-q1854/site-41928-q1855/actual-stock-receiver.json",
+      "sha256": "55979b7c7ee8698ac73074b0dc0e1467d40f1ade62714ed3bc91dcfb439b1dd0"
+    },
+    {
+      "path": "D:/MW-CIV-Whisperwood-Pixel-Private-q1854/site-41928-q1855/health-preflight.json",
+      "sha256": "e08b6fbf793c2c01e429a05efce8472d3d22cedb9603042eb5a941c312fa521b"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1855-whisperwood-exact-actual-811921-front-geometry-camera-actual.json",
+      "sha256": "a1ff99016405b14991bee47a794677341eb81b4b391fd4da602f88178f573f26"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1855-whisperwood-exact-actual-811921-exact-native-bank.json",
+      "sha256": "1562242a000fa4100c74f5ba8daa2e949d1f2f3b0656738acb519c1d28679223"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1855-whisperwood-exact-actual-811921-exact-role.json",
+      "sha256": "2f14cbf9ead97ecee10efa50d0be98be60b198f686f3b96c7ce99de474ae17d2"
+    },
+    {
+      "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1855-whisperwood-exact-actual-811921-single-customer-course-actual.json",
+      "sha256": "3194c8847b6e4f48a938a51823b89eb9a020457afcb9987624ffd68fed3d1de8"
+    },
+    {
+      "path": "D:\\MW-CIV-Whisperwood-Pixel-Private-q1854/site-811921-q1855/pair.json",
+      "sha256": "1e02d7436b816e63025958ba86d28d57abef6de0beb6f59749fcb583f8d91275"
+    },
+    {
+      "path": "D:\\MW-CIV-Whisperwood-Pixel-Private-q1854/site-811921-q1855/native.json",
+      "sha256": "facb544fc800e901a3b574f0e8e5b7475a65f28b5ed7cb803acc8706eda7f6be"
+    },
+    {
+      "path": "D:\\MW-CIV-Whisperwood-Pixel-Private-q1854/site-811921-q1855/whole-camera.json",
+      "sha256": "00865bb44bded63c24edcbe931839864639305053a16fc9a09728b2fb1a57e29"
+    },
+    {
+      "path": "D:\\MW-CIV-Whisperwood-Pixel-Private-q1854/site-811921-q1855/health.json",
+      "sha256": "a602f9701b4a65469832776ea690ced2c149dddb435cae5120f65869a7f96746"
+    },
+    {
+      "path": "D:\\MW-CIV-Whisperwood-Pixel-Private-q1854/site-811921-q1855/actual-stock-receiver.json",
+      "sha256": "305a307676c298539de09e4501398dcdbebd3b423fdd265408f86e438b0cf4b4"
+    },
+    {
+      "path": "D:/MW-CIV-Whisperwood-Pixel-Private-q1854/site-811921-q1855/health-preflight.json",
+      "sha256": "3e928dc4db4ebcc4356be0905044cc76179d16ad67e866d3212a3da8f8009cc2"
+    },
+    {
+      "path": "D:/MW-CIV-Whisperwood-Pixel-Private-q1854/whisperwood-source-fixture-grid-q1855.json",
+      "sha256": "5cfcfca3eda833a5f55b34d60048be17e14e0798496de0ac92238ceb148d2d15"
+    },
+    {
+      "path": "D:/MW-CIV-Whisperwood-Pixel-Private-q1854/stage/tools/civilization/prestige-source-front-geometry-numeric-crate-private-DOT.mjs",
+      "sha256": "d8150c931d4a04cbd34d668f518634bc940c9d1f0cc11cb3e8d244dfe09384bd"
+    },
+    {
+      "path": "D:/MW-CIV-Whisperwood-Pixel-Private-q1854/runner-dependency-closure-q1855.json",
+      "sha256": "d72f65cfc6963f24d932a0531f13335eeffe4ff341abf485ff2a9c4ecd298dfe"
+    },
+    {
+      "path": "D:\\MW-CIV-Whisperwood-Pixel-Private-q1854/whisperwood-seed-plan-q1856.json",
+      "sha256": "daddc4780cf211885f7f9845ad9ce39f7c4ac46b2a35610ba04c6ab21305ea38"
+    },
+    {
+      "path": "D:/MW-CIV-Whisperwood-Pixel-Private-q1854/site-41928-q1855/config-q1856.json",
+      "sha256": "93b0f6248806d8de80d8a9a34bf6fc4ba3dee404532d062f6d6e5c3c41b6145b"
+    },
+    {
+      "path": "D:/MW-CIV-Whisperwood-Pixel-Private-q1854/site-41928-q1855/exact-identity.json",
+      "sha256": "bb3aaf417c3418c9a01b2ca7392eec7ae7b8e9b485e5cb4bfca37dd8efb55b15"
+    },
+    {
+      "path": "D:/MW-CIV-Whisperwood-Pixel-Private-q1854/site-41928-q1855/installed-preflight-q1856.json",
+      "sha256": "a91715fb2827bf6d19a66b2ffdf3f725a10f45f4b4bc067f776898dcad76611e"
+    },
+    {
+      "path": "D:/MW-CIV-Whisperwood-Pixel-Private-q1854/site-41928-q1855/entry-preflight-q1856.json",
+      "sha256": "0668e9171bdae6b450378efd9ca089662a9d1094fa9b278320cdb64dcaeca54d"
+    },
+    {
+      "path": "D:\\MW-CIV-Whisperwood-Pixel-Private-q1854\\root-dispatch-whisperwood-A-q1856.mjs",
+      "sha256": "1e5dd234992f09127e126b091b74fb082fe481fbb5a6fcb692de5806078d0425"
+    }
+  ],
+  "expiresUtc": "2026-12-31T17:29:40.0565052Z"
+}
