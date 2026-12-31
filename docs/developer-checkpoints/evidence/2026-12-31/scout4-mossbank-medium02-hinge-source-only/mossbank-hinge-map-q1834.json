@@ -1,0 +1,103 @@
+{
+  "head": "91a50e1ed22a2cee0ff2e0db5b976e1aa479b8cb",
+  "revision": 1834,
+  "queueSha256": "4486020ebfcef5b2dc007083b9c622d3a26c3a7410fb74801d8c5f33f074865c",
+  "opSha256": "95f72d71253e41c8a17a50eb6dc3cda3ca42ad96647fad4fbd5f814da58e4289",
+  "authority": false,
+  "sourceOnly": true,
+  "id": "r2:pet-shop:temperate:medium:02",
+  "previous": "0e1be08024b67932471da39e3c96e6557ef9a4fb6c200d288343108bb04394ee",
+  "archiveSuccessor": "fb343b81b2a81717fcd23289b56157408d7959a8976823a5eb20c0e5149e405c",
+  "newSource": "d12594bc3700016d811e75492728889c3776b6485c74fba19eef4346d92cbec0",
+  "contract": "cfcfc463edaeec4d20673ade16aa987fd22d8dc77c1fa6e12a8bf4c1b01e4cc3",
+  "profile": "602c230221c6f6192bbe4ca2dd5283ecfe17c31b2da85c45727d18a4c53738c8",
+  "sourceRowsUnchanged": true,
+  "sitesUnchanged": true,
+  "stockRowsSha": "4ee504e8a3181ce49c52f6e8aaab19f21d5ea2d2794a32cc0ac7e5bc19301611",
+  "hinges": [
+    {
+      "at": [
+        14,
+        2,
+        0
+      ],
+      "sill": {
+        "at": [
+          14,
+          1,
+          0
+        ],
+        "asset": "pack2:013",
+        "role": "floor"
+      },
+      "parts": [
+        [
+          0.025,
+          0,
+          0.42,
+          0.17,
+          1,
+          0.565
+        ]
+      ],
+      "material": [
+        "blackiron"
+      ]
+    },
+    {
+      "at": [
+        15,
+        2,
+        0
+      ],
+      "sill": {
+        "at": [
+          15,
+          1,
+          0
+        ],
+        "asset": "pack2:013",
+        "role": "floor"
+      },
+      "parts": [
+        [
+          0.025,
+          0,
+          0.42,
+          0.17,
+          1,
+          0.565
+        ]
+      ],
+      "material": [
+        "blackiron"
+      ]
+    }
+  ],
+  "template": {
+    "id": "r2:pet-shop:temperate:small:05",
+    "source": "4bd45bc0ccf46bd2a9f6f9fe98edaa1deebd70eecae88e2a86dba81c78c8fb8b",
+    "blob": "8e6565827ac481622e4f94491ee53bef29e9cfb0"
+  },
+  "files": [
+    {
+      "path": "src/civilization/scout4-source-details/r2-pet-shop-temperate-medium-02-d12594bc3700.mjs",
+      "source": "D:/MW-CIV-Scout-DesertTemperate-Cohort-q1832/hinge-patch/src/civilization/scout4-source-details/r2-pet-shop-temperate-medium-02-d12594bc3700.mjs",
+      "previousSha256": null,
+      "sha256": "4ef093c66dd1311420bd04bab690c8dab9c8786d11abe53ecfc1bc974d084a90"
+    },
+    {
+      "path": "src/civilization/scout4-private-sources.mjs",
+      "source": "D:/MW-CIV-Scout-DesertTemperate-Cohort-q1832/hinge-patch/src/civilization/scout4-private-sources.mjs",
+      "previousSha256": "cb0b16e8b1341941844bc6e458baf594cf20a93f25f7c835b35d8f2ae00f53ea",
+      "sha256": "71848b11be35ec2f0eb4dd70e71933fcc629103a0fb6872b7afa323d9bbada87"
+    },
+    {
+      "path": "src/civilization/scout4-trade-rows.mjs",
+      "source": "D:/MW-CIV-Scout-DesertTemperate-Cohort-q1832/hinge-patch/src/civilization/scout4-trade-rows.mjs",
+      "previousSha256": "e05d85aedb41fbbb91d5ad697130b2c7e6a54adc982fd4d0c48e80e7d4948c09",
+      "sha256": "0ea8d26ea4e3efbc9dc601470c5a31db4adf127d54451cafe45d2cc6134f49ac"
+    }
+  ],
+  "requiresActualMount": true
+}

@@ -1,4 +1,5 @@
 const arcadeMounts = {
+  "r2:pet-shop:temperate:medium:02": {"previous":"0e1be08024b67932471da39e3c96e6557ef9a4fb6c200d288343108bb04394ee","fromAt":[14,8,3],"toAt":[6,5,4],"support":"pack2:015"},
   "r2:potion-shop:desert:small:01": {
     "previous": "985e283774d3a9896b529fdec4d320689d1c75c615a5717083fbc1e67e0f58c6",
     "fromAt": [
