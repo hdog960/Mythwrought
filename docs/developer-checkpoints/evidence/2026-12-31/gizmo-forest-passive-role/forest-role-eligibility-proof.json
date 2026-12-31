@@ -1,0 +1,818 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "0b8ced8046420cc9fd9540958b1b7050c25db842",
+  "revision": 1801,
+  "id": "r4:magical-research-institute:enchanted-forest:small:02",
+  "version": "67d88ce92c7f85b94991c75d3ccad02f4f012381c5c9adca783e4d75041554c2",
+  "contract": "7b81bd50c192655d2e2f1e4335667bc11185fd9c1c86d13318a7931768e26dd3",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "64a9ace91ab726c79ba066264e4475e5690a22e505e411f542f363746da21b0c",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:enchanted-forest:small:02",
+    "sourceVersion": "67d88ce92c7f85b94991c75d3ccad02f4f012381c5c9adca783e4d75041554c2",
+    "contract": "7b81bd50c192655d2e2f1e4335667bc11185fd9c1c86d13318a7931768e26dd3",
+    "classification": "village",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "cf5e32edde0b7b37d1e20c3e1b08b9858b78ece686ce5a5e0cb1eef7b7f4dfd8"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          50,
+          2,
+          34
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          22,
+          2,
+          55
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          50,
+          2,
+          34
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          22,
+          2,
+          55
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          50,
+          22,
+          34
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            50,
+            21,
+            34
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          22,
+          22,
+          55
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            22,
+            21,
+            55
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          16,
+          2,
+          24
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 549,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 549,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          58,
+          2,
+          28
+        ],
+        "points": 55,
+        "fw": {
+          "ok": true,
+          "frames": 775,
+          "reached": 55,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 787,
+          "reached": 55,
+          "reason": null
+        }
+      },
+      {
+        "id": "lanternroot-light-refraction-2",
+        "t": [
+          16,
+          2,
+          65
+        ],
+        "points": 80,
+        "fw": {
+          "ok": true,
+          "frames": 1133,
+          "reached": 80,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1132,
+          "reached": 80,
+          "reason": null
+        }
+      },
+      {
+        "id": "faeweft-wave-prisms-3",
+        "t": [
+          57,
+          2,
+          67
+        ],
+        "points": 93,
+        "fw": {
+          "ok": true,
+          "frames": 1312,
+          "reached": 93,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1323,
+          "reached": 93,
+          "reason": null
+        }
+      },
+      {
+        "id": "mushroom-mirror-archive-4",
+        "t": [
+          32,
+          2,
+          10
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 146,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 157,
+          "reached": 11,
+          "reason": null
+        }
+      },
+      {
+        "id": "branch-spirit-spectrometer-5",
+        "t": [
+          36,
+          2,
+          50
+        ],
+        "points": 55,
+        "fw": {
+          "ok": true,
+          "frames": 767,
+          "reached": 55,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 777,
+          "reached": 55,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:31,2,1",
+        "t": [
+          31,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:25,2,22",
+        "t": [
+          25,
+          2,
+          22
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          51,
+          2,
+          34
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 761,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 773,
+          "reached": 54,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          23,
+          2,
+          55
+        ],
+        "points": 63,
+        "fw": {
+          "ok": true,
+          "frames": 889,
+          "reached": 63,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 889,
+          "reached": 63,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "83fe375e7c7323af67397e8b98057ca3b1fbe934c771e5df7f454a88caca76fe",
+      "cold": "b4dc88ad6d5b3085b40c03f8406148644ebba56efb797e5fc91e4eecce88f5f5",
+      "graph": "624d8350de6f92cdfb55c8d8b1a665c627f6384d5bbb9a8846077362e9b0e43e",
+      "route": "21a273de9490a29a9af23efe6eba3b2e4f7bb023585f21293bbf78c29b336da4"
+    },
+    "sourceBankSha256": "78c67823b63586ba152d5f828f5b6a9b6219bb95cbc50061a82e86ac33323894",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "ddd9ea25b5fcb44fffcb77bfb12fe3910067e7948cf5a602828ee96dddc74278",
+    "newColdSha256": "c76e1f3c1e329a7dc21b0d0b20bdb8c65ad4c4946ec05887312333f739a51bac",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          16,
+          2,
+          24
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 549,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 549,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          58,
+          2,
+          28
+        ],
+        "points": 55,
+        "fw": {
+          "ok": true,
+          "frames": 775,
+          "reached": 55,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 787,
+          "reached": 55,
+          "reason": null
+        }
+      },
+      {
+        "id": "lanternroot-light-refraction-2",
+        "t": [
+          16,
+          2,
+          65
+        ],
+        "points": 80,
+        "fw": {
+          "ok": true,
+          "frames": 1133,
+          "reached": 80,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1132,
+          "reached": 80,
+          "reason": null
+        }
+      },
+      {
+        "id": "faeweft-wave-prisms-3",
+        "t": [
+          57,
+          2,
+          67
+        ],
+        "points": 93,
+        "fw": {
+          "ok": true,
+          "frames": 1312,
+          "reached": 93,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1323,
+          "reached": 93,
+          "reason": null
+        }
+      },
+      {
+        "id": "mushroom-mirror-archive-4",
+        "t": [
+          32,
+          2,
+          10
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 146,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 157,
+          "reached": 11,
+          "reason": null
+        }
+      },
+      {
+        "id": "branch-spirit-spectrometer-5",
+        "t": [
+          36,
+          2,
+          50
+        ],
+        "points": 55,
+        "fw": {
+          "ok": true,
+          "frames": 767,
+          "reached": 55,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 777,
+          "reached": 55,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:31,2,1",
+        "t": [
+          31,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:25,2,22",
+        "t": [
+          25,
+          2,
+          22
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          51,
+          2,
+          34
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 761,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 773,
+          "reached": 54,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          23,
+          2,
+          55
+        ],
+        "points": 63,
+        "fw": {
+          "ok": true,
+          "frames": 889,
+          "reached": 63,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 889,
+          "reached": 63,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          16,
+          2,
+          24
+        ],
+        "points": 39,
+        "fw": {
+          "ok": true,
+          "frames": 549,
+          "reached": 39,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 549,
+          "reached": 39,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          58,
+          2,
+          28
+        ],
+        "points": 55,
+        "fw": {
+          "ok": true,
+          "frames": 775,
+          "reached": 55,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 787,
+          "reached": 55,
+          "reason": null
+        }
+      },
+      {
+        "id": "lanternroot-light-refraction-2",
+        "t": [
+          16,
+          2,
+          65
+        ],
+        "points": 80,
+        "fw": {
+          "ok": true,
+          "frames": 1133,
+          "reached": 80,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1132,
+          "reached": 80,
+          "reason": null
+        }
+      },
+      {
+        "id": "faeweft-wave-prisms-3",
+        "t": [
+          57,
+          2,
+          67
+        ],
+        "points": 93,
+        "fw": {
+          "ok": true,
+          "frames": 1312,
+          "reached": 93,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1323,
+          "reached": 93,
+          "reason": null
+        }
+      },
+      {
+        "id": "mushroom-mirror-archive-4",
+        "t": [
+          32,
+          2,
+          10
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 146,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 157,
+          "reached": 11,
+          "reason": null
+        }
+      },
+      {
+        "id": "branch-spirit-spectrometer-5",
+        "t": [
+          36,
+          2,
+          50
+        ],
+        "points": 55,
+        "fw": {
+          "ok": true,
+          "frames": 767,
+          "reached": 55,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 777,
+          "reached": 55,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:31,2,1",
+        "t": [
+          31,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:25,2,22",
+        "t": [
+          25,
+          2,
+          22
+        ],
+        "points": 28,
+        "fw": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 392,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          51,
+          2,
+          34
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 761,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 773,
+          "reached": 54,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          23,
+          2,
+          55
+        ],
+        "points": 63,
+        "fw": {
+          "ok": true,
+          "frames": 889,
+          "reached": 63,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 889,
+          "reached": 63,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 15008,
+    "actualSeconds": {
+      "warm": 3.5733757,
+      "cold": 3.453241,
+      "total": 7.0266167
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}

@@ -1,0 +1,818 @@
+{
+  "schema": "mythwrought.gizmo-intrinsic-controlled-passive-role.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "head": "0b8ced8046420cc9fd9540958b1b7050c25db842",
+  "revision": 1801,
+  "id": "r4:magical-research-institute:mountain:small:02",
+  "version": "e11793c8e710917862e78fee44881daed8d55099eb9e97ecbb3a670327c0ae77",
+  "contract": "2a571f60340f54588470baa157f01e93daf6925f40cf15813105c7fb1d5745bf",
+  "sourceReceipt": "0107bc29c9746e2ca8e4c874b9efee1ba580734e",
+  "sourceProofSha256": "0798081899b11ceec65ea10a7a1890a31b47dca60658d4e494e634c556fe4c82",
+  "workerFree": true,
+  "workingMechanics": 0,
+  "role": "passive-public-access",
+  "classification": "village",
+  "sourceCategory": "magical-research-institute",
+  "exactRegistration": {
+    "id": "r4:magical-research-institute:mountain:small:02",
+    "sourceVersion": "e11793c8e710917862e78fee44881daed8d55099eb9e97ecbb3a670327c0ae77",
+    "contract": "2a571f60340f54588470baa157f01e93daf6925f40cf15813105c7fb1d5745bf",
+    "classification": "village",
+    "sourceCategory": "magical-research-institute",
+    "workerFree": true,
+    "registry": "existing-stock-institution-fitted-source",
+    "stockPins": [
+      {
+        "path": "src/civilization/original-institution.mjs",
+        "sha256": "2e6c6483fabeaa1300ae4ef7bcecb9299a768ff25b779746fb534c675452f8fc"
+      },
+      {
+        "path": "src/civilization/fitted-bearing-runtime.mjs",
+        "sha256": "cf5e32edde0b7b37d1e20c3e1b08b9858b78ece686ce5a5e0cb1eef7b7f4dfd8"
+      },
+      {
+        "path": "src/civilization/fitted-yard-source.mjs",
+        "sha256": "847d4c3f609c1358635bc85ff547ba6cd256ad411c5950482ed6ff22bb8a06f1"
+      },
+      {
+        "path": "src/civilization/combined-source-local-registry.mjs",
+        "sha256": "52cfd5fb5895e2e020a928453449c83a4cc17c5822a92fc5a19776ee4b2207a2"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "6a525b88f22a08e448655c2f778305f944e0a0b7c09c2057ef87f98d077a77e7"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/living-underworld/retained-switchback-descent-route.mjs",
+        "sha256": "a6885db7e237f1fd0db53253ef0f393ae326a2c8a24b471d97934142066a33f3"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      }
+    ],
+    "noRuntimeRegistrationRequired": true,
+    "exactFeatureSemantics": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          38,
+          2,
+          33
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          41,
+          2,
+          52
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "role": "passive-public-access"
+  },
+  "sourceEvidence": {
+    "authorProgram": [
+      {
+        "kind": "visitor-bench",
+        "at": [
+          38,
+          2,
+          33
+        ],
+        "dependency": "pack4:058",
+        "active": false
+      },
+      {
+        "kind": "work-table",
+        "at": [
+          41,
+          2,
+          52
+        ],
+        "dependency": "pack4:059",
+        "active": false
+      }
+    ],
+    "actualStockExhibits": [
+      {
+        "at": [
+          38,
+          22,
+          33
+        ],
+        "asset": "pack4:058",
+        "numericId": 171,
+        "supports": [
+          [
+            38,
+            21,
+            33
+          ]
+        ],
+        "active": false
+      },
+      {
+        "at": [
+          41,
+          22,
+          52
+        ],
+        "asset": "pack4:059",
+        "numericId": 172,
+        "supports": [
+          [
+            41,
+            21,
+            52
+          ]
+        ],
+        "active": false
+      }
+    ],
+    "actualStrictRooms": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          17,
+          2,
+          24
+        ],
+        "points": 41,
+        "fw": {
+          "ok": true,
+          "frames": 577,
+          "reached": 41,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 576,
+          "reached": 41,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          60,
+          2,
+          28
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 761,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 769,
+          "reached": 54,
+          "reason": null
+        }
+      },
+      {
+        "id": "stone-resonance-geophone-2",
+        "t": [
+          18,
+          2,
+          60
+        ],
+        "points": 76,
+        "fw": {
+          "ok": true,
+          "frames": 1080,
+          "reached": 76,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1080,
+          "reached": 76,
+          "reason": null
+        }
+      },
+      {
+        "id": "alpine-aether-shunt-3",
+        "t": [
+          60,
+          2,
+          60
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1213,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1221,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "ferric-rune-calibration-4",
+        "t": [
+          35,
+          2,
+          10
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 146,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 157,
+          "reached": 11,
+          "reason": null
+        }
+      },
+      {
+        "id": "ridge-wave-chamber-5",
+        "t": [
+          39,
+          2,
+          48
+        ],
+        "points": 53,
+        "fw": {
+          "ok": true,
+          "frames": 738,
+          "reached": 53,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 748,
+          "reached": 53,
+          "reason": null
+        }
+      }
+    ],
+    "actualDoorAndFixtureRoutes": [
+      {
+        "id": "door:34,2,1",
+        "t": [
+          34,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:27,2,20",
+        "t": [
+          27,
+          2,
+          20
+        ],
+        "points": 27,
+        "fw": {
+          "ok": true,
+          "frames": 378,
+          "reached": 27,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 378,
+          "reached": 27,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          39,
+          2,
+          33
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 527,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 537,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          40,
+          2,
+          52
+        ],
+        "points": 58,
+        "fw": {
+          "ok": true,
+          "frames": 809,
+          "reached": 58,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 819,
+          "reached": 58,
+          "reason": null
+        }
+      }
+    ],
+    "noInventedSimulation": true,
+    "noActiveTeacherOrMagic": true,
+    "allGroundLevel": true
+  },
+  "exactRetainedControlledActual": {
+    "priorSourceShapeAndStockProof": {
+      "warm": "e7738fa14a3a64f7bfa896370c07815898b2551944a6f1a5b94ad93eabf190b6",
+      "cold": "d2252bc0db0f18c81e00587766405ac68a45516d17d7be14b8b7a138500615f1",
+      "graph": "c489e6a03aee280c13291943bde8425175bd7523170e11aadbd7a54bb02d7c1e",
+      "route": "a55a1c3fff7d988523991899427847ae16ccb0c0d2739af485cd733ee791c064"
+    },
+    "sourceBankSha256": "dc208ab1b25a27865cdc2012eab6c79f9fe7e7be6d56c2a414678399e2f4a9e0",
+    "priorWarmColdPreserved": true,
+    "newWarmSha256": "bf19f05d8d93e161a957259f675714b2c8cf41242be1c254a3efa6207c6424fc",
+    "newColdSha256": "16e20eb9cc5f4c60212fdfb6b04689090301faff7d4ecdfa4c04ad5ac96f1a73",
+    "warm": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          17,
+          2,
+          24
+        ],
+        "points": 41,
+        "fw": {
+          "ok": true,
+          "frames": 577,
+          "reached": 41,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 576,
+          "reached": 41,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          60,
+          2,
+          28
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 761,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 769,
+          "reached": 54,
+          "reason": null
+        }
+      },
+      {
+        "id": "stone-resonance-geophone-2",
+        "t": [
+          18,
+          2,
+          60
+        ],
+        "points": 76,
+        "fw": {
+          "ok": true,
+          "frames": 1080,
+          "reached": 76,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1080,
+          "reached": 76,
+          "reason": null
+        }
+      },
+      {
+        "id": "alpine-aether-shunt-3",
+        "t": [
+          60,
+          2,
+          60
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1213,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1221,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "ferric-rune-calibration-4",
+        "t": [
+          35,
+          2,
+          10
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 146,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 157,
+          "reached": 11,
+          "reason": null
+        }
+      },
+      {
+        "id": "ridge-wave-chamber-5",
+        "t": [
+          39,
+          2,
+          48
+        ],
+        "points": 53,
+        "fw": {
+          "ok": true,
+          "frames": 738,
+          "reached": 53,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 748,
+          "reached": 53,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:34,2,1",
+        "t": [
+          34,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:27,2,20",
+        "t": [
+          27,
+          2,
+          20
+        ],
+        "points": 27,
+        "fw": {
+          "ok": true,
+          "frames": 378,
+          "reached": 27,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 378,
+          "reached": 27,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          39,
+          2,
+          33
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 527,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 537,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          40,
+          2,
+          52
+        ],
+        "points": 58,
+        "fw": {
+          "ok": true,
+          "frames": 809,
+          "reached": 58,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 819,
+          "reached": 58,
+          "reason": null
+        }
+      }
+    ],
+    "cold": [
+      {
+        "id": "research-hall-0",
+        "t": [
+          17,
+          2,
+          24
+        ],
+        "points": 41,
+        "fw": {
+          "ok": true,
+          "frames": 577,
+          "reached": 41,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 576,
+          "reached": 41,
+          "reason": null
+        }
+      },
+      {
+        "id": "secure-repository-1",
+        "t": [
+          60,
+          2,
+          28
+        ],
+        "points": 54,
+        "fw": {
+          "ok": true,
+          "frames": 761,
+          "reached": 54,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 769,
+          "reached": 54,
+          "reason": null
+        }
+      },
+      {
+        "id": "stone-resonance-geophone-2",
+        "t": [
+          18,
+          2,
+          60
+        ],
+        "points": 76,
+        "fw": {
+          "ok": true,
+          "frames": 1080,
+          "reached": 76,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1080,
+          "reached": 76,
+          "reason": null
+        }
+      },
+      {
+        "id": "alpine-aether-shunt-3",
+        "t": [
+          60,
+          2,
+          60
+        ],
+        "points": 86,
+        "fw": {
+          "ok": true,
+          "frames": 1213,
+          "reached": 86,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 1221,
+          "reached": 86,
+          "reason": null
+        }
+      },
+      {
+        "id": "ferric-rune-calibration-4",
+        "t": [
+          35,
+          2,
+          10
+        ],
+        "points": 11,
+        "fw": {
+          "ok": true,
+          "frames": 146,
+          "reached": 11,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 157,
+          "reached": 11,
+          "reason": null
+        }
+      },
+      {
+        "id": "ridge-wave-chamber-5",
+        "t": [
+          39,
+          2,
+          48
+        ],
+        "points": 53,
+        "fw": {
+          "ok": true,
+          "frames": 738,
+          "reached": 53,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 748,
+          "reached": 53,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:34,2,1",
+        "t": [
+          34,
+          2,
+          1
+        ],
+        "points": 1,
+        "fw": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 0,
+          "reached": 1,
+          "reason": null
+        }
+      },
+      {
+        "id": "door:27,2,20",
+        "t": [
+          27,
+          2,
+          20
+        ],
+        "points": 27,
+        "fw": {
+          "ok": true,
+          "frames": 378,
+          "reached": 27,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 378,
+          "reached": 27,
+          "reason": null
+        }
+      },
+      {
+        "id": "visitor-bench",
+        "t": [
+          39,
+          2,
+          33
+        ],
+        "points": 38,
+        "fw": {
+          "ok": true,
+          "frames": 527,
+          "reached": 38,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 537,
+          "reached": 38,
+          "reason": null
+        }
+      },
+      {
+        "id": "work-table",
+        "t": [
+          40,
+          2,
+          52
+        ],
+        "points": 58,
+        "fw": {
+          "ok": true,
+          "frames": 809,
+          "reached": 58,
+          "reason": null
+        },
+        "rv": {
+          "ok": true,
+          "frames": 819,
+          "reached": 58,
+          "reason": null
+        }
+      }
+    ],
+    "samplesPerProcess": 13920,
+    "actualSeconds": {
+      "warm": 3.4847692,
+      "cold": 3.6740847,
+      "total": 7.1588539
+    },
+    "exactBankUnchanged": true,
+    "separateProcessCold": true
+  },
+  "genuineIntrinsicRoleBehavior": true,
+  "ordinaryNaturalSite": false,
+  "publicRoadClaim": false,
+  "placementCredit": 0,
+  "catalogCredit": 0,
+  "modelIndependentCredit": false,
+  "roleEvidenceOnly": true,
+  "noGeometryReplay": true,
+  "groundOnlyInactiveVisitor": true
+}
