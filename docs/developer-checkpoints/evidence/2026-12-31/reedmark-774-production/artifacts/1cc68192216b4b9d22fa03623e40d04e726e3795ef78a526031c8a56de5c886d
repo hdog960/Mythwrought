@@ -1,0 +1,446 @@
+{
+  "authority": "detached-only-stock-native-candidate-adapter",
+  "underlyingActualReport": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/r1-harbor-office-temperate-small-002-449173-5_2-1798695590641.json",
+  "underlyingActualSha256": "991842e18444b9458bc5d202be852da2b4a155cd20eb3554f3e2d22963dcf66d",
+  "underlyingActualBank": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/r1-harbor-office-temperate-small-002-449173-5_2-1798695590304-PRIVATE-optics-bank.json",
+  "underlyingActualBankSha256": "b8e5351ef503a5092bb05b9e925afd02df3db14166d83cee11ca1df6bf2b82eb",
+  "seed": 449173,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:449173:5:2",
+    "classification": "village",
+    "biome": "temperate",
+    "center": [
+      4202,
+      8,
+      2012
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 9,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1,
+      3
+    ],
+    "waterSamples": 0
+  },
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "productionQualified": false,
+  "results": [
+    {
+      "canonicalId": "r1:harbor-office:temperate:small:002",
+      "sourceVersion": "6a42706f1b179da9a646d7d5e60f5929bfb73c21276fe1272e3b6fd323124bc7",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          4204,
+          9,
+          2039
+        ],
+        "turns": 0,
+        "stageSha256": "36391658d31fb9a1369ff314082cd4f5c611035cc5d758a87d8bc0ad3dc199e9",
+        "pavedStageSha256": "7ee83b311842fd16e5d5dc07340668f2381dfb6ab88dc1de157e6330a0d51578",
+        "publicApproachCourse": {
+          "kind": "retained-exact-actual-bank-approach",
+          "scope": {
+            "seed": 449173,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:449173:5:2"
+          },
+          "contractSha256": "21493354aecfe356a8f9e678993c40bb6c955e0872ebb6e2f6013a846e8c02d3",
+          "placementSha256": "36391658d31fb9a1369ff314082cd4f5c611035cc5d758a87d8bc0ad3dc199e9",
+          "companionPavingSha256": "7ee83b311842fd16e5d5dc07340668f2381dfb6ab88dc1de157e6330a0d51578",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                4216,
+                10,
+                2040
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 4216,
+              "feet": 9,
+              "z": 2035
+            },
+            "approachRoadEnd": {
+              "x": 4216,
+              "feet": 9,
+              "z": 2035
+            },
+            "course": [
+              {
+                "x": 4216,
+                "feet": 9,
+                "z": 2035
+              },
+              {
+                "x": 4216.1,
+                "feet": 9,
+                "z": 2035
+              },
+              {
+                "x": 4216.1,
+                "feet": 9,
+                "z": 2036
+              },
+              {
+                "x": 4216.1,
+                "feet": 9,
+                "z": 2037
+              },
+              {
+                "x": 4216.1,
+                "feet": 9,
+                "z": 2038
+              },
+              {
+                "x": 4216.1,
+                "feet": 9,
+                "z": 2039
+              },
+              {
+                "x": 4216.1,
+                "feet": 10,
+                "z": 2040
+              },
+              {
+                "x": 4216,
+                "feet": 10,
+                "z": 2041
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "roleEvidence": {
+    "key": "reedmark",
+    "canonicalId": "r1:harbor-office:temperate:small:002",
+    "sourceVersion": "6a42706f1b179da9a646d7d5e60f5929bfb73c21276fe1272e3b6fd323124bc7",
+    "placementContractSha256": "21493354aecfe356a8f9e678993c40bb6c955e0872ebb6e2f6013a846e8c02d3",
+    "sourceCategory": "harbor-office",
+    "entrance": [
+      12,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "pack1:002"
+    ],
+    "fixtures": [
+      [
+        "shipping-office-registry",
+        [
+          7,
+          1,
+          5
+        ]
+      ],
+      [
+        "inert-canal-license",
+        [
+          22,
+          1,
+          5
+        ]
+      ],
+      [
+        "retired-port-desk",
+        [
+          5,
+          1,
+          16
+        ]
+      ],
+      [
+        "waterway-chart",
+        [
+          21,
+          1,
+          16
+        ]
+      ],
+      [
+        "bridge-record-card",
+        [
+          12,
+          1,
+          22
+        ]
+      ],
+      [
+        "charter-ledger",
+        [
+          10,
+          1,
+          26
+        ]
+      ],
+      [
+        "reedwood-mounting-swatch",
+        [
+          13,
+          1,
+          6
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "front-public-canal-hall",
+        [
+          8,
+          1,
+          5
+        ]
+      ],
+      [
+        "west-small-ticket-bay",
+        [
+          6,
+          1,
+          16
+        ]
+      ],
+      [
+        "east-stone-tax-vault",
+        [
+          22,
+          1,
+          16
+        ]
+      ],
+      [
+        "middle-card-crossway",
+        [
+          13,
+          1,
+          22
+        ]
+      ],
+      [
+        "rear-deep-charter-archive",
+        [
+          11,
+          1,
+          26
+        ]
+      ]
+    ],
+    "exactHarborPassiveEvidence": {
+      "mode": "explicit-inactive-world-static-wood-and-masonry-sample",
+      "author": {
+        "program": "second temperate canal office: compact S-turn crossing and real central open-air river notch, unequal multi-profile roofs",
+        "designMethod": "fixed coordinate authored floorplan and silhouette",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+        "roofBearingApproval": false,
+        "physicalPackWindowABI": "unresolved pack4:030",
+        "sourceAuthor": "Builder 1B M2L second-variant XYZ blueprint",
+        "worldInteractionsEnabled": false,
+        "fishHarvestEnabled": false,
+        "actualPlantGrowth": false,
+        "customsEconomy": false,
+        "signalLightEnabled": false,
+        "upperTowerAccess": false,
+        "fullPhysicalPackABIApproved": false,
+        "certifiedLoadPath": false,
+        "sourceMaterialDependenciesUnresolved": true,
+        "creatorArtApproved": false
+      },
+      "sample": {
+        "at": [
+          13,
+          1,
+          6
+        ],
+        "asset": "pack1:002",
+        "purpose": "reedwood-mounting-swatch",
+        "orientation": "north",
+        "stockIdentity": "Stone bricks",
+        "numericId": 10
+      },
+      "exhibits": [
+        {
+          "at": [
+            7,
+            1,
+            5
+          ],
+          "asset": "live:wood",
+          "purpose": "shipping-office-registry",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            22,
+            1,
+            5
+          ],
+          "asset": "live:wood",
+          "purpose": "inert-canal-license",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            5,
+            1,
+            16
+          ],
+          "asset": "live:wood",
+          "purpose": "retired-port-desk",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            21,
+            1,
+            16
+          ],
+          "asset": "live:wood",
+          "purpose": "waterway-chart",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            12,
+            1,
+            22
+          ],
+          "asset": "live:wood",
+          "purpose": "bridge-record-card",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            10,
+            1,
+            26
+          ],
+          "asset": "live:wood",
+          "purpose": "charter-ledger",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            13,
+            1,
+            6
+          ],
+          "asset": "pack1:002",
+          "purpose": "reedwood-mounting-swatch",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack1:002 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+          },
+          "workingMechanics": null
+        }
+      ]
+    }
+  },
+  "physicalRows": 2202,
+  "candidateOnly": true,
+  "admitted": false,
+  "actualInstalled": false
+}
