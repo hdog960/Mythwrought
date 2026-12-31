@@ -1,0 +1,416 @@
+{
+  "authority": "detached-only-stock-native-candidate-adapter",
+  "underlyingActualReport": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/r1-harbor-office-mountain-small-001-354319--274_-90-1798697178303.json",
+  "underlyingActualSha256": "b50e6557f9250f0881ad8a9a0de941312e73fa3313cc41ad31d502a09b7912b3",
+  "underlyingActualBank": "D:\\MW-CIV-Bank-Dispatcher-Private-q1659/r1-harbor-office-mountain-small-001-354319--274_-90-1798697177984-PRIVATE-optics-bank.json",
+  "underlyingActualBankSha256": "362e9b67de8785ff2593bfc13e8bdf487ccfa35b545fa5a26ba53b209433f89e",
+  "seed": 354319,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:354319:-274:-90",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      -210008,
+      8,
+      -68802
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 11,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      1,
+      400,
+      402
+    ],
+    "waterSamples": 0
+  },
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "productionQualified": false,
+  "results": [
+    {
+      "canonicalId": "r1:harbor-office:mountain:small:001",
+      "sourceVersion": "f71853c51bbd365fc63c6d1d71e64876358f9706f3b4c48c543f7714fb81cd79",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          -210067,
+          11,
+          -68823
+        ],
+        "turns": 0,
+        "stageSha256": "621c87c24745f332ab39df0be00891ac075823ba84d31c08044961bbf46c6229",
+        "pavedStageSha256": "2b9ae4b6dbb224068f83e6bc4d60d733abf03cd07a438f05fdace9c2de5926c3",
+        "publicApproachCourse": {
+          "kind": "retained-exact-actual-bank-approach",
+          "scope": {
+            "seed": 354319,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:354319:-274:-90"
+          },
+          "contractSha256": "931a17c1fa7d485b061ffc996b9ff7cf257ec7b39771488487c7b94dd6cc8ca2",
+          "placementSha256": "621c87c24745f332ab39df0be00891ac075823ba84d31c08044961bbf46c6229",
+          "companionPavingSha256": "2b9ae4b6dbb224068f83e6bc4d60d733abf03cd07a438f05fdace9c2de5926c3",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -210055,
+                12,
+                -68822
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -210055,
+              "feet": 11,
+              "z": -68827
+            },
+            "approachRoadEnd": {
+              "x": -210055,
+              "feet": 11,
+              "z": -68827
+            },
+            "course": [
+              {
+                "x": -210055,
+                "feet": 11,
+                "z": -68827
+              },
+              {
+                "x": -210054.9,
+                "feet": 11,
+                "z": -68827
+              },
+              {
+                "x": -210054.9,
+                "feet": 11,
+                "z": -68826
+              },
+              {
+                "x": -210054.9,
+                "feet": 11,
+                "z": -68825
+              },
+              {
+                "x": -210054.9,
+                "feet": 11,
+                "z": -68824
+              },
+              {
+                "x": -210054.9,
+                "feet": 11,
+                "z": -68823
+              },
+              {
+                "x": -210054.9,
+                "feet": 12,
+                "z": -68822
+              },
+              {
+                "x": -210055,
+                "feet": 12,
+                "z": -68821
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "roleEvidence": {
+    "key": "highpass",
+    "canonicalId": "r1:harbor-office:mountain:small:001",
+    "sourceVersion": "f71853c51bbd365fc63c6d1d71e64876358f9706f3b4c48c543f7714fb81cd79",
+    "placementContractSha256": "931a17c1fa7d485b061ffc996b9ff7cf257ec7b39771488487c7b94dd6cc8ca2",
+    "sourceCategory": "harbor-office",
+    "entrance": [
+      12,
+      1,
+      1
+    ],
+    "fixtureAssets": [
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "live:wood",
+      "pack1:006"
+    ],
+    "fixtures": [
+      [
+        "unpaid-tariff-notice",
+        [
+          7,
+          1,
+          5
+        ]
+      ],
+      [
+        "dry-ship-policy",
+        [
+          21,
+          1,
+          5
+        ]
+      ],
+      [
+        "mountain-customs-docket",
+        [
+          15,
+          1,
+          15
+        ]
+      ],
+      [
+        "stone-registrar-table",
+        [
+          5,
+          1,
+          24
+        ]
+      ],
+      [
+        "signal-flag-unpowered",
+        [
+          22,
+          1,
+          23
+        ]
+      ],
+      [
+        "cliff-stone-masonry-sample",
+        [
+          17,
+          1,
+          5
+        ]
+      ]
+    ],
+    "rooms": [
+      [
+        "front-cliff-civic-counter",
+        [
+          8,
+          1,
+          5
+        ]
+      ],
+      [
+        "center-switchback-manifest",
+        [
+          16,
+          1,
+          15
+        ]
+      ],
+      [
+        "west-ledger-shelf",
+        [
+          6,
+          1,
+          24
+        ]
+      ],
+      [
+        "east-lookout-tariff",
+        [
+          22,
+          1,
+          24
+        ]
+      ],
+      [
+        "south-arch-records",
+        [
+          12,
+          1,
+          24
+        ]
+      ]
+    ],
+    "exactHarborPassiveEvidence": {
+      "mode": "explicit-inactive-world-static-wood-and-masonry-sample",
+      "author": {
+        "program": "tiny T-and-cross harbor registry with physically separate west/east cliff notches and non-functional route observation",
+        "designMethod": "fixed coordinate authored floorplan and silhouette",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+        "roofBearingApproval": false,
+        "physicalPackWindowABI": "unresolved pack4:030",
+        "sourceAuthor": "Builder 1B M2k independent XYZ blueprint",
+        "worldInteractionsEnabled": false,
+        "fishHarvestEnabled": false,
+        "actualPlantGrowth": false,
+        "customsEconomy": false,
+        "signalLightEnabled": false,
+        "upperTowerAccess": false,
+        "fullPhysicalPackABIApproved": false,
+        "certifiedLoadPath": false,
+        "sourceMaterialDependenciesUnresolved": true,
+        "creatorArtApproved": false
+      },
+      "sample": {
+        "at": [
+          17,
+          1,
+          5
+        ],
+        "asset": "pack1:006",
+        "purpose": "cliff-stone-masonry-sample",
+        "orientation": "north",
+        "stockIdentity": "Carved decorative stone",
+        "numericId": 14
+      },
+      "exhibits": [
+        {
+          "at": [
+            7,
+            1,
+            5
+          ],
+          "asset": "live:wood",
+          "purpose": "unpaid-tariff-notice",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            21,
+            1,
+            5
+          ],
+          "asset": "live:wood",
+          "purpose": "dry-ship-policy",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            15,
+            1,
+            15
+          ],
+          "asset": "live:wood",
+          "purpose": "mountain-customs-docket",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            5,
+            1,
+            24
+          ],
+          "asset": "live:wood",
+          "purpose": "stone-registrar-table",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            22,
+            1,
+            23
+          ],
+          "asset": "live:wood",
+          "purpose": "signal-flag-unpowered",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "full-cell",
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "workingMechanics": false
+        },
+        {
+          "at": [
+            17,
+            1,
+            5
+          ],
+          "asset": "pack1:006",
+          "purpose": "cliff-stone-masonry-sample",
+          "orientation": "north",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack1:006 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+          },
+          "workingMechanics": null
+        }
+      ]
+    }
+  },
+  "physicalRows": 2130,
+  "candidateOnly": true,
+  "admitted": false,
+  "actualInstalled": false
+}
