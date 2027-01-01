@@ -2,15 +2,15 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 796,
+  "priorProductionVersions": 797,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:potion-shop:mountain:medium:02",
-      "sourceVersion": "588ecca706200bf3e473ace57e03eedc0da3c9526c537127caef1712899b708d",
+      "canonicalId": "r2:potion-shop:mountain:small:01",
+      "sourceVersion": "0c6f6dc3129769dc9caac77e73af3e000025b5fc2ad91ed372b8cc382c1add00",
       "source": {
-        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-greenhouse-potion-twelve/73/repaired-source.json",
-        "blob": "3d0911097b6f2fdbfd1fe30e348035e30484b677"
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-greenhouse-potion-twelve/70/repaired-source.json",
+        "blob": "6094955d2fabbdcebee6b0425125fc3242afaa64"
       },
       "role": "shopkeeper",
       "classes": [
@@ -18,26 +18,26 @@
       ],
       "turns": 0,
       "biome": "mountain",
-      "prefabDependenciesSha256": "3093008aabc0ece70e95f34eaab664d25cabd1212cc5a41235d379848715991b",
-      "placementContractSha256": "27715b247a5d856ceb32898c43a59b10d2f1b57668c78f9608fdd57f63dce8e6",
-      "native": "sha256:3093008aabc0ece70e95f34eaab664d25cabd1212cc5a41235d379848715991b#r2:potion-shop:mountain:medium:02",
-      "originalVisual": "sha256:3093008aabc0ece70e95f34eaab664d25cabd1212cc5a41235d379848715991b#r2:potion-shop:mountain:medium:02",
-      "functional": "sha256:567089702645ac974ff4e22683881a594a311c321fea57e4abfe8ee88c4c6b81#r2:potion-shop:mountain:medium:02",
-      "placementReceipt": "sha256:32931f22d1ec54f83b1b34196f76b0dee7ca90811f11d81c356a925cdc80ce8f#r2:potion-shop:mountain:medium:02",
-      "prefabQualificationReceiptSha256": "4ad5b4b4771327f929f36ff1b46f9c1df367ae43e2c5c8e2268ccf58d1fbaecc",
+      "prefabDependenciesSha256": "3fd37d7d03e095207dffbe3582d99808ebd91532e89f4851cfe5305fb0f2e431",
+      "placementContractSha256": "b80e7fdcc419b36d06e4d69f7f9b97b7426fb7befc1ff1440f392adde04f40cd",
+      "native": "sha256:3fd37d7d03e095207dffbe3582d99808ebd91532e89f4851cfe5305fb0f2e431#r2:potion-shop:mountain:small:01",
+      "originalVisual": "sha256:3fd37d7d03e095207dffbe3582d99808ebd91532e89f4851cfe5305fb0f2e431#r2:potion-shop:mountain:small:01",
+      "functional": "sha256:fe2f2653eeb215bc6239b880d2ea2f0049a832a843d2ab07ce60e18f49f4b525#r2:potion-shop:mountain:small:01",
+      "placementReceipt": "sha256:d86856e8409579359d6a9c652a190b6649b89cff241790e42e3e42a95ac0e970#r2:potion-shop:mountain:small:01",
+      "prefabQualificationReceiptSha256": "3140de23a078ec92de01df3c9db9b8e29baaa638f9b81e9d28f21dee93f63f1e",
       "siteQualificationReceiptsSha256": [
-        "32931f22d1ec54f83b1b34196f76b0dee7ca90811f11d81c356a925cdc80ce8f",
-        "0569f5e7d7a7e6191dc979e77943b7a5933a2c50dfe8d21e2fae58e23e6c3d4c"
+        "d86856e8409579359d6a9c652a190b6649b89cff241790e42e3e42a95ac0e970",
+        "b5b2e8b82149d97a122c54701c45a05d4ad1074be52c38e9059c346dae35fb50"
       ],
       "staffedJobEvidenceSha256": [
-        "567089702645ac974ff4e22683881a594a311c321fea57e4abfe8ee88c4c6b81",
-        "ce6f168035879e646b267926cc0389f9d5e64d930ac13fdf8c571017bcd66cbf",
-        "bb0cbca2b9c7791d951b8c3908a39a68035bd2abf1408d327f75102ca7c0a283",
-        "b5d9d9f328021186328841653eaa85d1dcc97ee131560345faaeb0f627b70d92",
-        "bd300ceffcac282474da4fbd6a4d451f77726e7f8ca95031bc7bc86cb03f8f77",
-        "04be2e8e41d00bb3ed98efbebcea681ec2368809919f1a6cfa158082161e5b14",
-        "c4a57a2ba918b41ba79fb90966dd909ffe9cbd31b9b5bb92c6ee033e046a21ab",
-        "46eeb93ac5eb25b4cc4df8fa94dcfb5fb05f228652e069d4c331f39333de6011"
+        "fe2f2653eeb215bc6239b880d2ea2f0049a832a843d2ab07ce60e18f49f4b525",
+        "3f0c4721a2b998cf2b4260a25d15308fde822257c9acb8c741e2e21f6e169355",
+        "732802ccd0c786ba744cc254fb91f407f56ab97e006eb14639a9c1a2ef8d846e",
+        "7112d660638141fba1115c90ee367438c634568b7aef60071daf54c138bd1e3c",
+        "0660827c4c0d1b1906d846eaae34805c248462bd8da2ecb89a76a51cb613745d",
+        "1948c21f41ce759f1f1347deceff26dd03b8184ae68e13ad52437bca7f9f1bb2",
+        "3cf879688bc75cc856743904c8f8a290ef0cccd8f16b43c6f5b9232a0040ddec",
+        "aa8c74a65883a5374517a576071e00bda57ab1c9bc00088de950a2165b6ff725"
       ]
     }
   ]

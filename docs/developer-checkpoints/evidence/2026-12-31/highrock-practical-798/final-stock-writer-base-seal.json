@@ -1,0 +1,39 @@
+{
+  "authority": false,
+  "head": "2c96f0e1c6b25b49455b452cf7ad2321e9e1d565",
+  "priorWriterStage": "D:/MW-CIV-Stoneleaf-Fitted-Private-q1899/final-796-role-writer-stage/",
+  "exactCurrentProductionBlobs": 776,
+  "priorWriterStageDependenciesUnchanged": true,
+  "canonicalFittedRuntimeAlreadyApplied": true,
+  "changedSourceDelta": [
+    "assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "assets/civilization/ordinary-desert-production/decision.json",
+    "assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "assets/civilization/ordinary-desert-production/services/57241157f851bad17817666aea9a791c1a4d451b7268c1213d795e559e606abf.json.gz",
+    "assets/civilization/ordinary-desert-production/services/588ecca706200bf3e473ace57e03eedc0da3c9526c537127caef1712899b708d.json.gz",
+    "src/app-update.mjs",
+    "src/civilization/bookshop-source-proposals.mjs",
+    "src/civilization/original-general-store.mjs",
+    "src/civilization/original-shop-wares.mjs"
+  ],
+  "base": "D:/MW-CIV-Highrock-Root-Private-q1903/final-798-base/",
+  "modules": [
+    {
+      "path": "tools/civilization/write-original-service-production.mjs",
+      "sha256": "af61876505bdda5e18b849c838982c006d4d90f80bad5f00be2a2e87ac4e4705"
+    },
+    {
+      "path": "tools/civilization/reviewed-general-store.mjs",
+      "sha256": "8cc4a0c03d9c90159aa137f5ee0f68a638a7d8f89cd9ad897b6b4bf894cb88c1"
+    },
+    {
+      "path": "src/civilization/original-general-store.mjs",
+      "sha256": "0226aecd727dc356e8376aa68c6b3b89e964beaa0cc91bdb09448196ed78c213"
+    },
+    {
+      "path": "tools/civilization/production-qualification-receipts.mjs",
+      "sha256": "38870e7c2a59d237907373dea9f2e802a4f6d4a4d390756b5e8d1b50f2679a6b"
+    }
+  ]
+}
