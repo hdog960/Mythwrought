@@ -1,0 +1,236 @@
+{
+  "authority": false,
+  "source": "r3a:mining-workshop:desert:small:2",
+  "version": "08851468090ac457b4f02417b041b2f89f6e41ef6e0ed95eb482a88cd65d6f10",
+  "contract": "5bac751465f866ed67356bdd1e8f0068ad50e5dfd6f778825d4d2e5ca75724d5",
+  "exactSourceAndContract": true,
+  "stockPlacementRows": 6512,
+  "manualRows": 4876,
+  "changedPhysicalRows": 6,
+  "changedManual": 6,
+  "unchangedPhysicalRows": 6506,
+  "newPaired": 209,
+  "oldInsetUnchanged": 14,
+  "roleRoute": [
+    [
+      8,
+      1.5,
+      26
+    ],
+    [
+      9,
+      1.5,
+      26
+    ],
+    [
+      10,
+      1.5,
+      26
+    ],
+    [
+      11,
+      1.5,
+      26
+    ],
+    [
+      12,
+      1.5,
+      26
+    ],
+    [
+      13,
+      1.5,
+      26
+    ],
+    [
+      14,
+      1.5,
+      26
+    ],
+    [
+      15,
+      1.5,
+      26
+    ],
+    [
+      16,
+      1.5,
+      26
+    ],
+    [
+      17,
+      1.5,
+      26
+    ],
+    [
+      18,
+      1.5,
+      26
+    ],
+    [
+      19,
+      1.5,
+      26
+    ],
+    [
+      20,
+      1.5,
+      26
+    ],
+    [
+      21,
+      1.5,
+      26
+    ],
+    [
+      22,
+      1.5,
+      26
+    ],
+    [
+      22,
+      1.5,
+      27
+    ],
+    [
+      22,
+      1.5,
+      28
+    ],
+    [
+      22,
+      1.5,
+      29
+    ],
+    [
+      22,
+      1.5,
+      30
+    ],
+    [
+      22,
+      1.5,
+      31
+    ],
+    [
+      22,
+      1.5,
+      32
+    ],
+    [
+      22,
+      1.5,
+      33
+    ],
+    [
+      22,
+      1.5,
+      34
+    ],
+    [
+      23,
+      1.5,
+      34
+    ],
+    [
+      23,
+      1.5,
+      35
+    ],
+    [
+      23,
+      1.5,
+      36
+    ]
+  ],
+  "fixtures": [
+    {
+      "at": [
+        7,
+        2,
+        26
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170
+    },
+    {
+      "at": [
+        24,
+        2,
+        36
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower"
+    }
+  ],
+  "finiteWare": {
+    "canonicalId": "r3a:mining-workshop:desert:small:2",
+    "itemId": "artifice:material:flint-flake",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:flint-flake",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:flint-flake",
+          "quantity": 2
+        }
+      ],
+      "durationTicks": 8,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "capacity": 8,
+    "foundingLots": 4
+  },
+  "health": {
+    "ready": true,
+    "state": "source-wiring-registered",
+    "registration": {
+      "mode": "staffed",
+      "source": "r3a:mining-workshop:desert:small:2",
+      "version": "08851468090ac457b4f02417b041b2f89f6e41ef6e0ed95eb482a88cd65d6f10",
+      "occupation": "mining-workshop",
+      "workerKey": "r3a-mining-workshop-desert-small-2",
+      "contractSha256": "5bac751465f866ed67356bdd1e8f0068ad50e5dfd6f778825d4d2e5ca75724d5"
+    },
+    "authority": false,
+    "actualHealth": false,
+    "restore": "runtime-only-not-proven"
+  },
+  "oldResolverStillAuthenticatesOldBank": true,
+  "negativeControls": [
+    "foreign blueprint identity",
+    "wrong authored source fingerprint",
+    "wrong localized source floor material",
+    "old explicit variant changed",
+    "double overlay",
+    "missing exact overlay coordinate",
+    "foreign exact overlay coordinate",
+    "wrong upper source fixture material",
+    "old role binding wrong version",
+    "old version not current role",
+    "wrong manual count",
+    "wrong recipe",
+    "wrong rotation",
+    "wrong source id",
+    "different exact catalog version fails resolver",
+    "wrong contract health fails"
+  ],
+  "tests": 16,
+  "actualNativeOrInstalled": false
+}
