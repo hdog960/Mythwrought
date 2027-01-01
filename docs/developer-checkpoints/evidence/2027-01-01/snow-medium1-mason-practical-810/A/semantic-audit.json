@@ -1,0 +1,173 @@
+{
+  "actualSourceShellAuditSha256": "09f480a13efdd0d0a6ae36b4e20bc2b747cec8781a20b0fd8c7ca108314efb98",
+  "authority": false,
+  "candidateOnly": true,
+  "strictDenseCertified": false,
+  "rawExitCode": 0,
+  "rawVerified": true,
+  "rawReportSha256": "c4c562ecff7d5aa77d8bafb4adf3e7f2cc0b3bece37b0706c8693c9291712087",
+  "reason": "Practical Snow Medium01 Stonemason actual stock views, exact named semantic gates12, no strict dense claimed.",
+  "namedHealthGateVerified": true,
+  "healthFiles": [
+    {
+      "label": "warm-union-complementary@35045,9,-61866-before",
+      "sha256": "21069e596298577e27054e6586bc6433b931a5232d6c928ce308b637ef9c8d05"
+    },
+    {
+      "label": "warm-union-complementary@35045,9,-61866-after",
+      "sha256": "624cae7537dc553b75991459c71be0c805677cc08d99270f3853c152fd7aed1b"
+    },
+    {
+      "label": "warm-union-complementary@35034,9,-61844-before",
+      "sha256": "160d3b49f8fd11ad187e380db11adeb8385986ef572cdb639e3d29cc7f986083"
+    },
+    {
+      "label": "warm-union-complementary@35034,9,-61844-after",
+      "sha256": "0c114aacd61824ba34d99b28f3005f293f32ce70d5aab2297ddf2567d809aefa"
+    },
+    {
+      "label": "signed-street-front",
+      "sha256": "6052ddb6ff0e20e194612e159119ec5f6394a99736019f734e55ace14d96f0e3"
+    },
+    {
+      "label": "warm-counter-before-service",
+      "sha256": "fda7813faa368e93b45cbbc04b31b1fa7be6044490f498aca0c6993d2d522eef"
+    },
+    {
+      "label": "warm-after-trade",
+      "sha256": "d76ece457548c1a12af536a3804769e5e9f5ae90709730e36ad73c34b2173b13"
+    },
+    {
+      "label": "cold-counter-restored",
+      "sha256": "dc20625a2dc019a1f5220abc89aac6aec2f15d3e04c00e7488d83469ff68f06f"
+    },
+    {
+      "label": "cold-union-complementary@35045,9,-61866-before",
+      "sha256": "0d24294e0bd97ceada815994e1a104873479c86f93877b8c6c2468b4d2cd146a"
+    },
+    {
+      "label": "cold-union-complementary@35045,9,-61866-after",
+      "sha256": "89f33b9c69f7a552991d1c3e81429956b9e01b2a1df89600f499fa8cf6692f32"
+    },
+    {
+      "label": "cold-union-complementary@35034,9,-61844-before",
+      "sha256": "9e59d09cde22662dbeffd7bfe327135121e75b44273a03797556fb168da4d8ca"
+    },
+    {
+      "label": "cold-union-complementary@35034,9,-61844-after",
+      "sha256": "959dac36c4a4d7709fdd72d94e205db64e3c8316af3adeaa2400bfb308cf2599"
+    }
+  ],
+  "controls": [
+    "missing",
+    "duplicate",
+    "wrong-label",
+    "health99",
+    "noncanonical",
+    "not-ready"
+  ],
+  "sourceCellCount": 2892,
+  "roofCells": 566,
+  "allRoofConnectedToAuthoredFoundation": true,
+  "foundation": 650,
+  "physicalOwnerColumnCount": 824,
+  "warmColdOwnerBankEquality": true,
+  "actual": [
+    {
+      "phase": "warm",
+      "report": "2417542697882a5a3d7babf21ddc10f6cf0437de83ec79cc85292ce31b4d4db1",
+      "verification": "32745d4d93ab2bc67d9536223b354d97b9cf667b9e5aa41c4e3484a10c524d8b",
+      "owners": [
+        "2188,-3866",
+        "2188,-3867",
+        "2188,-3868",
+        "2189,-3866",
+        "2189,-3867",
+        "2189,-3868",
+        "sky:2188,-3867,0",
+        "sky:2189,-3867,0"
+      ],
+      "images": [
+        {
+          "name": "source-exterior-0.png",
+          "sha256": "7fc557239df5afbf2e712971c44db07bec349395a6fc137205987bc1bdcf6031"
+        },
+        {
+          "name": "source-exterior-1.png",
+          "sha256": "32d984413b822b9d5dbf4fde71a846dd9dd9170b8581ffd03308da181241f12d"
+        }
+      ],
+      "frames": [
+        [
+          92,
+          101,
+          110,
+          117
+        ],
+        [
+          140,
+          149,
+          159,
+          169
+        ]
+      ]
+    },
+    {
+      "phase": "cold",
+      "report": "9226af83b6e778be8b5e86f831168420afa72c00d093bb8610f96023853d66ba",
+      "verification": "fd9c6f05cfa8fc1f7f2f22ae934ebb74ee67224af5fbc869e1c49c4a6c108183",
+      "owners": [
+        "2188,-3866",
+        "2188,-3867",
+        "2188,-3868",
+        "2189,-3866",
+        "2189,-3867",
+        "2189,-3868",
+        "sky:2188,-3867,0",
+        "sky:2189,-3867,0"
+      ],
+      "images": [
+        {
+          "name": "source-exterior-0.png",
+          "sha256": "dc6e87cb339ef2a9d49fe43e6455530320f2dd918b6bb1893edb1282ae610e23"
+        },
+        {
+          "name": "source-exterior-1.png",
+          "sha256": "9241130ddfce20a3db673959e991cd8fbe4e1592a1428a476f2e60c3a35d6164"
+        }
+      ],
+      "frames": [
+        [
+          2197,
+          2204,
+          2213,
+          2224
+        ],
+        [
+          2246,
+          2258,
+          2268,
+          2278
+        ]
+      ]
+    }
+  ],
+  "actor": [
+    {
+      "phase": "worker",
+      "sha256": "bef74fce8e3612a6ffc2bbe49ce56db8e39d981d4330914540280733d47ef120",
+      "witnessSha256": "9c1e8c56308dc6ba5955dbcf025734b3ad7beb8058086613353099e4f4c1b6b1"
+    },
+    {
+      "phase": "cold-worker",
+      "sha256": "7b054fd0763285e387ee9c0fb7476ecf9474b5e43158d214d272ee88f461610b",
+      "witnessSha256": "c392b934c02211d17dc5cc96519cf43f2a73a127d1861e954f46d0cf8018e9a3"
+    }
+  ],
+  "trade": true,
+  "restock": true,
+  "save": true,
+  "offlineCold": true,
+  "rootVisualReviewRequired": true,
+  "wallSeconds": 129.125
+}

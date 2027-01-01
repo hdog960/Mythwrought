@@ -1,0 +1,81 @@
+{
+  "authority": false,
+  "source": "ae9f7fb6bf1f2a1d17229a21498ac3d5f37f456e77da6e09baefe419414d2d8f",
+  "site": "civ:surface-v1:449173:112:-11",
+  "reportSha256": "6cf066cb7a3b0ad5cef8511cd44c176e4eaf4f539d220f8fbc8af352e4febeae",
+  "actualCompleteShellReadback": true,
+  "actualShellCells": 1399,
+  "exactRoofCells": 566,
+  "sourceCells": 2892,
+  "nativeExactFullSourceProof": "5e34259ba9abcedc1c449871ae3bccee371fee2e2542934a67e162244c8546c8",
+  "allPhysicalOwnerBankBytesWarmColdEqual": true,
+  "otherSourceRowsNotClaimedAsDirectActorFramePhysicalReadback": 1493,
+  "warmBeforeAfterColdBeforeAfterEqual": true,
+  "phases": [
+    {
+      "phase": "worker",
+      "witnessSha256": "284c7e13348d3ffedbb214a7861fb1003ed8587591c429094bf5ee81bb54050f",
+      "physicalSha256": "8334038db50ee6ae222788465f6a1d94dd1d048b75b48f3b10ced0b8c198d5a4",
+      "observed": 1399
+    },
+    {
+      "phase": "cold-worker",
+      "witnessSha256": "de6a49d68c56b0471de2c5d2e6d4636bbcd0bbe8b5c3880a45dd80a9e6dc99a8",
+      "physicalSha256": "8334038db50ee6ae222788465f6a1d94dd1d048b75b48f3b10ced0b8c198d5a4",
+      "observed": 1399
+    }
+  ],
+  "opening": {
+    "local": {
+      "kind": "entrance",
+      "id": "south-portal",
+      "facing": "south",
+      "x": 11,
+      "y": 2,
+      "z": 25,
+      "width": 2,
+      "height": 3
+    },
+    "voids": [
+      [
+        11,
+        2,
+        25
+      ],
+      [
+        11,
+        3,
+        25
+      ],
+      [
+        11,
+        4,
+        25
+      ],
+      [
+        12,
+        2,
+        25
+      ],
+      [
+        12,
+        3,
+        25
+      ],
+      [
+        12,
+        4,
+        25
+      ]
+    ],
+    "frontPin": "97ecbbbe4a51112dc32c6c573874bedb0eb3a1e1977f79a4ea1bf449d7a087fc",
+    "sourceJambFirstHit": [
+      86376,
+      14,
+      -7902
+    ],
+    "grounded": true,
+    "doorClear": true,
+    "foreground20of20": true
+  }
+}

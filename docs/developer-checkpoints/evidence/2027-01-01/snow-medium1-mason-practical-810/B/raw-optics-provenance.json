@@ -1,0 +1,12331 @@
+{
+  "authority": false,
+  "diagnosticOnly": true,
+  "head": "772f9076ac6323e2cbb8513a8524c8fd2501801b",
+  "revision": 1936,
+  "pins": [
+    "206dd81350e1eefbf3d61119d1337c3651315da6fa9c465c8a73202d54a2f523",
+    "bb23ad8696136d9b52e81cfff243b5cac2def414c6fc00f1722a82ed34ad7b75",
+    "826ea4facc14ee4c80720979732e97a1011d0e8e3f1f7d35ba456245decb8c82",
+    "79186af289f9521cb34766dce3c6a2dbffdc95ce9d7ab78823b8fc7b7cd0efa1",
+    "7649ad6b8a7b9d88913876c22bc27dd1494ed2ea777664f6094981ab944aefa7",
+    "59560f33d2ebfb4b3badeff542d5c133c702ec1f3a27a5c1e842823c313955ff"
+  ],
+  "source": {
+    "id": "r3a:stonemason:snow:medium:1",
+    "version": "ae9f7fb6bf1f2a1d17229a21498ac3d5f37f456e77da6e09baefe419414d2d8f",
+    "contract": "dab3af8d4cb70a6dba9557e0f39845de9b5fb4bcb73092d867dfb5af61f49db0"
+  },
+  "scope": {
+    "seed": 449173,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:449173:112:-11"
+  },
+  "bankPath": "D:/MW-CIV-SnowMedium1-Mason-Current-Private-q1936/q1936-snow-medium1-mason-B-449173-schema-corrected-exact-native-bank.json",
+  "bankPin": "b2e2f9c66b778e63dedc4220bdd04fd34642bc5f36a200e4fd63f66cd7aa8505",
+  "rolePath": "D:/MW-CIV-SnowMedium1-Mason-Current-Private-q1936/q1936-snow-medium1-mason-B-449173-schema-corrected-exact-role.json",
+  "rolePin": "85175de1ff831ccda7ff9a4ae2253401e28e29d298804cd523a6679c27a59734",
+  "candidatePin": "94084bac596a772e35197f1b37ce728e0df2dccd125bcf6da5cf891149023b6e",
+  "strictDenseNotRun": true,
+  "stockDeps": [
+    [
+      "src/manual-biomes/mountain-v8-new-world-admission.mjs",
+      "33c2f6a8876c6cb68e40b01553ea4d25e7889741f4ef41e518158cd0d89cebe6"
+    ],
+    [
+      "src/civilization/site-discovery.mjs",
+      "3efc50bd715ce2b6691a5e7c013ab52470518db4eddbb13cffa071ad9e1085e9"
+    ],
+    [
+      "src/civilization/village-plot.mjs",
+      "fb88ec039b438a0e0ee112c37f30bb0b77dd7eb559421a4d34ad6723aa4d74bb"
+    ],
+    [
+      "src/civilization/settlement-materializer.mjs",
+      "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+    ],
+    [
+      "src/civilization/placement-save-repair.mjs",
+      "170bbca28b1c972a51333674f2b6ca2e3e9ef489ba3e80c09b6a76119380ee16"
+    ],
+    [
+      "src/civilization/placement-stage.mjs",
+      "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde"
+    ],
+    [
+      "tools/civilization/open-staged-shop-world.mjs",
+      "ff3bc6ef7755206a9dbd1e1a89055501800480bf553f46623deef1a5f7ecd85a"
+    ],
+    [
+      "src/civilization/original-stonemasons.mjs",
+      "716c52cecd9e27f9803812dde6ef66650345485fa6bd827418b5c55a186e5961"
+    ],
+    [
+      "src/civilization/village-connection.mjs",
+      "298e6d6a6ff4ee860dc6160e613e396f52046b8aa7c461d4622e1d8a75d46260"
+    ],
+    [
+      "src/civilization/combined-settlement-region.mjs",
+      "1c08296bb4403ecccfaecea0a3284b896a2b8a65463d1917ef660de7a7985c13"
+    ],
+    [
+      "tools/civilization/prestige-owner-claims.mjs",
+      "8f152ed1384f8091c753069327f5c65725df31a33eebd9cd1277c396e77e354f"
+    ],
+    [
+      "tools/civilization/prestige-foreground-clear-exterior.mjs",
+      "0a0584ce02f8e1fce9021d7aabba6fd5d1d9f8322cf85fc8495ed2c3c31d9405"
+    ],
+    [
+      "src/voxel.mjs",
+      "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+    ],
+    [
+      "src/physics.mjs",
+      "bdfd703f1aadf19fba9d55c8d5d1082d8d453d09c0f5d8d7dc0f06bf2d1c27e0"
+    ],
+    [
+      "src/civilization/desert-village-workplaces.mjs",
+      "95a9fc6b1ffccd249f9c5c788bc5698f60b94ef7af93ae13bb0cb85a4582d76b"
+    ],
+    [
+      "src/civilization/manual14-expanded-world.mjs",
+      "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+    ],
+    [
+      "tools/civilization/original-module-placement.mjs",
+      "407641294bfb904deb4f5bb74164571307a466dc3d6dde42cc1b0afe48b18722"
+    ],
+    [
+      "src/builder-assets/manual14-expanded-store.mjs",
+      "e1f0ff5f61ff7674f5c9e1eff9ff75c878b66a43a94dce996f4b3e06f4de3f0a"
+    ],
+    [
+      "src/civilization/manual14-construction-world-storage.mjs",
+      "6b18b270e4d347ab724881d400c36db750cd8760d9a2e971e00f74d89d0d71f1"
+    ],
+    [
+      "src/manual-biomes/m2-runtime-bridge.mjs",
+      "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+    ],
+    [
+      "src/civilization/hearth-materializer.mjs",
+      "95ebd298a91c7d8c84ff705462124c3b7b4d45a0e31dd554d89a58924599f0c7"
+    ],
+    [
+      "src/civilization/fitted-bearing-runtime.mjs",
+      "6f7fb5969dc4571ac1f744e3f130724dcd1f28505c29443e33dcc2690360897f"
+    ],
+    [
+      "src/pack5-integration/construction-layer.mjs",
+      "41a030896ba98c8d25ec6e4ec109f8bdd48d23936e208f8d4e4989e2bde666b9"
+    ],
+    [
+      "src/civilization/authenticated-fitted-pack5-restore.mjs",
+      "a2b9070c6d8988c4c9ed1f7dcfeb1532723ec7155c2a83709f7ff551a2800a69"
+    ],
+    [
+      "src/building-pool/unified/placement.mjs",
+      "7ce2e2292fda0378a7b41e5a7ee38b7afdea91f0eb53d7126c40b0aea3931412"
+    ],
+    [
+      "tools/civilization/capture-city-audit-entrance-course.mjs",
+      "a9c77d73b3425157ccde8e2521d1685d2e0061202c1eea5d7ade24284827d228"
+    ],
+    [
+      "tools/civilization/prestige-exact-mounted-manual14-bank.mjs",
+      "bb57e9c26b10fa2ec0be2497465e4f51be1db18c02774097ffd6a3699f199079"
+    ],
+    [
+      "tools/civilization/material-balanced-shell-plan.mjs",
+      "4d754ba0081494ee8868eb3819f6c56e739c2fe320b2b8bcc42ecee26b780706"
+    ],
+    [
+      "tools/civilization/material-workshop-warm-exterior-plan.mjs",
+      "0aed3c891d9ce0e65c6ca0637c74bd2093c803a38be425c4da2c0ff27627ef87"
+    ],
+    [
+      "tools/civilization/shop-warm-exterior-plan.mjs",
+      "3ef1a3c9aee53abcb04bbea505af63ae515d6ba495c47f0e1f88ecbbcca5e3c1"
+    ],
+    [
+      "tools/civilization/source-composition-screen.mjs",
+      "76229ca250385cbd8789eb9c5142f5527c315b356105b7526797bc90ad2fadd3"
+    ],
+    [
+      "tests/helpers/civ-prestige-visual-views.mjs",
+      "eb0429d034befd10b623a6201d9ef41549d7416f0855388f4909b1e840ee6933"
+    ],
+    [
+      "src/builder-assets/pack3-runtime.mjs",
+      "022382747e34255bf6a3df25c9a1011e123c189f6a2296d3abc215899f753398"
+    ],
+    [
+      "src/civilization/combined-source-local-registry.mjs",
+      "78ec708857a3c9d5e403b0b007acfcc1008f924020a55d33d51d7299e1b6cd28"
+    ],
+    [
+      "src/builder-assets/manual14-expanded-documents.mjs",
+      "e775e1a5f28cbb9637626e8e3c3f0885dbe4b027708e06718c55f2f496145d8d"
+    ],
+    [
+      "src/civilization/original-material-workshops.mjs",
+      "84186fc0f2c6c1f47b1bbe3f7dc589e62fec9c45175af66dde77dbddb20e7e33"
+    ]
+  ],
+  "plan": {
+    "schema": "mythwrought.material-workshop-warm-exterior-plan.v1",
+    "scope": {
+      "seed": 449173,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": "civ:surface-v1:449173:112:-11"
+    },
+    "plot": {
+      "canonicalId": "r3a:stonemason:snow:medium:1",
+      "sourceVersion": "ae9f7fb6bf1f2a1d17229a21498ac3d5f37f456e77da6e09baefe419414d2d8f",
+      "origin": [
+        86364,
+        9,
+        -7927
+      ],
+      "turns": 0
+    },
+    "sourceVersion": "ae9f7fb6bf1f2a1d17229a21498ac3d5f37f456e77da6e09baefe419414d2d8f",
+    "sourcePayloadSha256": "ae9f7fb6bf1f2a1d17229a21498ac3d5f37f456e77da6e09baefe419414d2d8f",
+    "manifestSha256": "7a1635288ab7d8e8716790fd3de9f9705071e22ced981b4169b68f1cf7a7e765",
+    "pairSha256": "c0a415ee0fc2763b4d8146f677880a5a5db172fcf6f91c09f919f54bcc30d293",
+    "nativeReportSha256": "b2e2f9c66b778e63dedc4220bdd04fd34642bc5f36a200e4fd63f66cd7aa8505",
+    "canvasMode": "balanced-wide-v1",
+    "viewport": {
+      "width": 1600,
+      "height": 656
+    },
+    "canvas": {
+      "width": 1252,
+      "height": 595,
+      "aspect": 2.104201680672269
+    },
+    "aspect": 2.104201680672269,
+    "compositionPolicy": "whole-shell-margin-v1",
+    "coverageMode": "strict",
+    "owners": [
+      "5397,-494",
+      "5397,-495",
+      "5397,-496",
+      "5398,-494",
+      "5398,-495",
+      "5398,-496",
+      "5399,-494",
+      "5399,-495",
+      "5399,-496",
+      "sky:5398,-495,0",
+      "sky:5398,-496,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "complementary@86399,8,-7901",
+        "seat": [
+          86399,
+          8,
+          -7901
+        ],
+        "target": [
+          86376.5,
+          16,
+          -7914
+        ],
+        "countable": [
+          "5397,-494",
+          "5397,-495",
+          "5397,-496",
+          "5398,-494",
+          "5398,-495",
+          "5398,-496",
+          "5399,-494",
+          "5399,-495",
+          "5399,-496",
+          "sky:5398,-495,0",
+          "sky:5398,-496,0"
+        ],
+        "visible": [
+          "5397,-494",
+          "5397,-495",
+          "5397,-496",
+          "5398,-494",
+          "5398,-495",
+          "5398,-496",
+          "5399,-494",
+          "5399,-495",
+          "5399,-496",
+          "sky:5398,-495,0",
+          "sky:5398,-496,0"
+        ],
+        "ineligible": [],
+        "sight": {
+          "hits": 22,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 22,
+          "ratio": 1,
+          "occupancy": 0.23521440889652978,
+          "bounds": [
+            -0.3697211596464683,
+            0.5011051919879644,
+            -0.3411226369232508,
+            0.7392967070943554
+          ],
+          "behind": 0
+        },
+        "gap": 8,
+        "angle": 2,
+        "compositionEnvelope": {
+          "bounds": [
+            -0.38401391957437847,
+            0.528427656219346,
+            -0.42128747705278546,
+            0.8542669555376391
+          ],
+          "behind": 0,
+          "corners": 23136
+        }
+      },
+      {
+        "label": "complementary@86353,8,-7908",
+        "seat": [
+          86353,
+          8,
+          -7908
+        ],
+        "target": [
+          86376.5,
+          16,
+          -7914
+        ],
+        "countable": [
+          "5397,-494",
+          "5397,-495",
+          "5397,-496",
+          "5398,-494",
+          "5398,-495",
+          "5398,-496",
+          "5399,-494",
+          "5399,-495",
+          "5399,-496",
+          "sky:5398,-495,0",
+          "sky:5398,-496,0"
+        ],
+        "visible": [
+          "5397,-494",
+          "5397,-495",
+          "5397,-496",
+          "5398,-494",
+          "5398,-495",
+          "5398,-496",
+          "5399,-494",
+          "5399,-495",
+          "5399,-496",
+          "sky:5398,-495,0",
+          "sky:5398,-496,0"
+        ],
+        "ineligible": [],
+        "sight": {
+          "hits": 35,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 35,
+          "ratio": 1,
+          "occupancy": 0.38738018652984585,
+          "bounds": [
+            -0.6583231653622688,
+            0.6643943366178556,
+            -0.3807723675777683,
+            0.7906952691623003
+          ],
+          "behind": 0
+        },
+        "gap": 6,
+        "angle": 11,
+        "compositionEnvelope": {
+          "bounds": [
+            -0.7064337196831724,
+            0.7539860517583061,
+            -0.47185948995350674,
+            0.9100416519485541
+          ],
+          "behind": 0,
+          "corners": 23136
+        }
+      }
+    ],
+    "complementaryShellFraming": [
+      {
+        "label": "complementary@86399,8,-7901",
+        "sight": {
+          "hits": 22,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 22,
+          "ratio": 1,
+          "occupancy": 0.23521440889652978,
+          "bounds": [
+            -0.3697211596464683,
+            0.5011051919879644,
+            -0.3411226369232508,
+            0.7392967070943554
+          ],
+          "behind": 0
+        }
+      },
+      {
+        "label": "complementary@86353,8,-7908",
+        "sight": {
+          "hits": 35,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 35,
+          "ratio": 1,
+          "occupancy": 0.38738018652984585,
+          "bounds": [
+            -0.6583231653622688,
+            0.6643943366178556,
+            -0.3807723675777683,
+            0.7906952691623003
+          ],
+          "behind": 0
+        }
+      }
+    ]
+  },
+  "planHash": "734a71b22e3f9d887e544a37248e297d4f1c9374404814a27e89a9604c39ac7c",
+  "viewGround": [
+    {
+      "label": "complementary@86399,8,-7901",
+      "seat": [
+        86399,
+        8,
+        -7901
+      ],
+      "eye": [
+        86399.5,
+        9.56,
+        -7900.5
+      ],
+      "grounded": true,
+      "ownerClear": true,
+      "aboveFloorMidpoint": true
+    },
+    {
+      "label": "complementary@86353,8,-7908",
+      "seat": [
+        86353,
+        8,
+        -7908
+      ],
+      "eye": [
+        86353.5,
+        9.56,
+        -7907.5
+      ],
+      "grounded": true,
+      "ownerClear": true,
+      "aboveFloorMidpoint": true
+    }
+  ],
+  "physicalSourceRows": 2892,
+  "geometryCounts": {
+    "pack1:002": 1398,
+    "pack2:013": 768,
+    "pack1:010": 109,
+    "pack3:025": 566,
+    "pack2:015": 50,
+    "pack1:007": 1
+  },
+  "exactRoofCells": 566,
+  "footing": [
+    {
+      "at": [
+        86364,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        6,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        6,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86364,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        6,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        6,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        6,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86365,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        6,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        6,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        6,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86366,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        6,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        6,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        6,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        6,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86367,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        6,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        6,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        6,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        6,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86368,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        6,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        6,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        6,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        6,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86369,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        6,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        6,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        6,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        6,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86370,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        6,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        6,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        6,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        6,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86371,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        6,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        6,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        6,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        6,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86372,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        6,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        6,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        6,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        6,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86373,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        6,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        6,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        6,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        6,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86374,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        6,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        6,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        6,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        6,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        6,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        6,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        6,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        6,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86376,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        6,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        6,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        6,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        6,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86377,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        6,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        6,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        6,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86378,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        6,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        6,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86379,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        6,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86380,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        6,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86381,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86382,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86383,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86384,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86385,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86386,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86387,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7927
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7926
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7925
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7924
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7923
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7922
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7921
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7920
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7919
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7918
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7917
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7916
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7915
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7914
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7913
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        6,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7912
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        6,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7911
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        6,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7910
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        6,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7909
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        6,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7908
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        6,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7907
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        6,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7906
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7905
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7904
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7903
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        7,
+        -7902
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86388,
+        8,
+        -7902
+      ],
+      "numericId": 3
+    }
+  ],
+  "footingHash": "dd5aaacc78e0f969818f35c6532a3054bab0a52a2a959bec519a4f8728892eba",
+  "approach": [
+    {
+      "at": [
+        86375,
+        6,
+        -7901
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7901
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7901
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        9,
+        -7901
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        6,
+        -7900
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7900
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        8,
+        -7900
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        6,
+        -7899
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        7,
+        -7899
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        86375,
+        6,
+        -7898
+      ],
+      "numericId": 3
+    }
+  ],
+  "approachHash": "e6f6eb3944837063063bf64f905481598858f9490c8739286aa86b80c47b8743",
+  "nativeBankSourceToken": "6f7f1334a93b841c2453216834ffd5d0740acfa6ea95753ec6536930b3d8ee58",
+  "fullOwnerColumns": [
+    "86353,-7908",
+    "86363,-7900",
+    "86363,-7901",
+    "86363,-7902",
+    "86363,-7903",
+    "86363,-7904",
+    "86363,-7905",
+    "86363,-7906",
+    "86363,-7907",
+    "86363,-7908",
+    "86363,-7909",
+    "86363,-7910",
+    "86363,-7911",
+    "86363,-7912",
+    "86363,-7913",
+    "86363,-7914",
+    "86363,-7915",
+    "86363,-7916",
+    "86363,-7917",
+    "86363,-7918",
+    "86363,-7919",
+    "86363,-7920",
+    "86363,-7921",
+    "86363,-7922",
+    "86363,-7923",
+    "86363,-7924",
+    "86363,-7925",
+    "86363,-7926",
+    "86363,-7927",
+    "86363,-7928",
+    "86364,-7900",
+    "86364,-7901",
+    "86364,-7902",
+    "86364,-7903",
+    "86364,-7904",
+    "86364,-7905",
+    "86364,-7906",
+    "86364,-7907",
+    "86364,-7908",
+    "86364,-7909",
+    "86364,-7910",
+    "86364,-7911",
+    "86364,-7912",
+    "86364,-7913",
+    "86364,-7914",
+    "86364,-7915",
+    "86364,-7916",
+    "86364,-7917",
+    "86364,-7918",
+    "86364,-7919",
+    "86364,-7920",
+    "86364,-7921",
+    "86364,-7922",
+    "86364,-7923",
+    "86364,-7924",
+    "86364,-7925",
+    "86364,-7926",
+    "86364,-7927",
+    "86364,-7928",
+    "86365,-7900",
+    "86365,-7901",
+    "86365,-7902",
+    "86365,-7903",
+    "86365,-7904",
+    "86365,-7905",
+    "86365,-7906",
+    "86365,-7907",
+    "86365,-7908",
+    "86365,-7909",
+    "86365,-7910",
+    "86365,-7911",
+    "86365,-7912",
+    "86365,-7913",
+    "86365,-7914",
+    "86365,-7915",
+    "86365,-7916",
+    "86365,-7917",
+    "86365,-7918",
+    "86365,-7919",
+    "86365,-7920",
+    "86365,-7921",
+    "86365,-7922",
+    "86365,-7923",
+    "86365,-7924",
+    "86365,-7925",
+    "86365,-7926",
+    "86365,-7927",
+    "86365,-7928",
+    "86366,-7900",
+    "86366,-7901",
+    "86366,-7902",
+    "86366,-7903",
+    "86366,-7904",
+    "86366,-7905",
+    "86366,-7906",
+    "86366,-7907",
+    "86366,-7908",
+    "86366,-7909",
+    "86366,-7910",
+    "86366,-7911",
+    "86366,-7912",
+    "86366,-7913",
+    "86366,-7914",
+    "86366,-7915",
+    "86366,-7916",
+    "86366,-7917",
+    "86366,-7918",
+    "86366,-7919",
+    "86366,-7920",
+    "86366,-7921",
+    "86366,-7922",
+    "86366,-7923",
+    "86366,-7924",
+    "86366,-7925",
+    "86366,-7926",
+    "86366,-7927",
+    "86366,-7928",
+    "86367,-7900",
+    "86367,-7901",
+    "86367,-7902",
+    "86367,-7903",
+    "86367,-7904",
+    "86367,-7905",
+    "86367,-7906",
+    "86367,-7907",
+    "86367,-7908",
+    "86367,-7909",
+    "86367,-7910",
+    "86367,-7911",
+    "86367,-7912",
+    "86367,-7913",
+    "86367,-7914",
+    "86367,-7915",
+    "86367,-7916",
+    "86367,-7917",
+    "86367,-7918",
+    "86367,-7919",
+    "86367,-7920",
+    "86367,-7921",
+    "86367,-7922",
+    "86367,-7923",
+    "86367,-7924",
+    "86367,-7925",
+    "86367,-7926",
+    "86367,-7927",
+    "86367,-7928",
+    "86368,-7900",
+    "86368,-7901",
+    "86368,-7902",
+    "86368,-7903",
+    "86368,-7904",
+    "86368,-7905",
+    "86368,-7906",
+    "86368,-7907",
+    "86368,-7908",
+    "86368,-7909",
+    "86368,-7910",
+    "86368,-7911",
+    "86368,-7912",
+    "86368,-7913",
+    "86368,-7914",
+    "86368,-7915",
+    "86368,-7916",
+    "86368,-7917",
+    "86368,-7918",
+    "86368,-7919",
+    "86368,-7920",
+    "86368,-7921",
+    "86368,-7922",
+    "86368,-7923",
+    "86368,-7924",
+    "86368,-7925",
+    "86368,-7926",
+    "86368,-7927",
+    "86368,-7928",
+    "86369,-7900",
+    "86369,-7901",
+    "86369,-7902",
+    "86369,-7903",
+    "86369,-7904",
+    "86369,-7905",
+    "86369,-7906",
+    "86369,-7907",
+    "86369,-7908",
+    "86369,-7909",
+    "86369,-7910",
+    "86369,-7911",
+    "86369,-7912",
+    "86369,-7913",
+    "86369,-7914",
+    "86369,-7915",
+    "86369,-7916",
+    "86369,-7917",
+    "86369,-7918",
+    "86369,-7919",
+    "86369,-7920",
+    "86369,-7921",
+    "86369,-7922",
+    "86369,-7923",
+    "86369,-7924",
+    "86369,-7925",
+    "86369,-7926",
+    "86369,-7927",
+    "86369,-7928",
+    "86370,-7900",
+    "86370,-7901",
+    "86370,-7902",
+    "86370,-7903",
+    "86370,-7904",
+    "86370,-7905",
+    "86370,-7906",
+    "86370,-7907",
+    "86370,-7908",
+    "86370,-7909",
+    "86370,-7910",
+    "86370,-7911",
+    "86370,-7912",
+    "86370,-7913",
+    "86370,-7914",
+    "86370,-7915",
+    "86370,-7916",
+    "86370,-7917",
+    "86370,-7918",
+    "86370,-7919",
+    "86370,-7920",
+    "86370,-7921",
+    "86370,-7922",
+    "86370,-7923",
+    "86370,-7924",
+    "86370,-7925",
+    "86370,-7926",
+    "86370,-7927",
+    "86370,-7928",
+    "86371,-7900",
+    "86371,-7901",
+    "86371,-7902",
+    "86371,-7903",
+    "86371,-7904",
+    "86371,-7905",
+    "86371,-7906",
+    "86371,-7907",
+    "86371,-7908",
+    "86371,-7909",
+    "86371,-7910",
+    "86371,-7911",
+    "86371,-7912",
+    "86371,-7913",
+    "86371,-7914",
+    "86371,-7915",
+    "86371,-7916",
+    "86371,-7917",
+    "86371,-7918",
+    "86371,-7919",
+    "86371,-7920",
+    "86371,-7921",
+    "86371,-7922",
+    "86371,-7923",
+    "86371,-7924",
+    "86371,-7925",
+    "86371,-7926",
+    "86371,-7927",
+    "86371,-7928",
+    "86372,-7900",
+    "86372,-7901",
+    "86372,-7902",
+    "86372,-7903",
+    "86372,-7904",
+    "86372,-7905",
+    "86372,-7906",
+    "86372,-7907",
+    "86372,-7908",
+    "86372,-7909",
+    "86372,-7910",
+    "86372,-7911",
+    "86372,-7912",
+    "86372,-7913",
+    "86372,-7914",
+    "86372,-7915",
+    "86372,-7916",
+    "86372,-7917",
+    "86372,-7918",
+    "86372,-7919",
+    "86372,-7920",
+    "86372,-7921",
+    "86372,-7922",
+    "86372,-7923",
+    "86372,-7924",
+    "86372,-7925",
+    "86372,-7926",
+    "86372,-7927",
+    "86372,-7928",
+    "86373,-7900",
+    "86373,-7901",
+    "86373,-7902",
+    "86373,-7903",
+    "86373,-7904",
+    "86373,-7905",
+    "86373,-7906",
+    "86373,-7907",
+    "86373,-7908",
+    "86373,-7909",
+    "86373,-7910",
+    "86373,-7911",
+    "86373,-7912",
+    "86373,-7913",
+    "86373,-7914",
+    "86373,-7915",
+    "86373,-7916",
+    "86373,-7917",
+    "86373,-7918",
+    "86373,-7919",
+    "86373,-7920",
+    "86373,-7921",
+    "86373,-7922",
+    "86373,-7923",
+    "86373,-7924",
+    "86373,-7925",
+    "86373,-7926",
+    "86373,-7927",
+    "86373,-7928",
+    "86374,-7900",
+    "86374,-7901",
+    "86374,-7902",
+    "86374,-7903",
+    "86374,-7904",
+    "86374,-7905",
+    "86374,-7906",
+    "86374,-7907",
+    "86374,-7908",
+    "86374,-7909",
+    "86374,-7910",
+    "86374,-7911",
+    "86374,-7912",
+    "86374,-7913",
+    "86374,-7914",
+    "86374,-7915",
+    "86374,-7916",
+    "86374,-7917",
+    "86374,-7918",
+    "86374,-7919",
+    "86374,-7920",
+    "86374,-7921",
+    "86374,-7922",
+    "86374,-7923",
+    "86374,-7924",
+    "86374,-7925",
+    "86374,-7926",
+    "86374,-7927",
+    "86374,-7928",
+    "86375,-7897",
+    "86375,-7898",
+    "86375,-7899",
+    "86375,-7900",
+    "86375,-7901",
+    "86375,-7902",
+    "86375,-7903",
+    "86375,-7904",
+    "86375,-7905",
+    "86375,-7906",
+    "86375,-7907",
+    "86375,-7908",
+    "86375,-7909",
+    "86375,-7910",
+    "86375,-7911",
+    "86375,-7912",
+    "86375,-7913",
+    "86375,-7914",
+    "86375,-7915",
+    "86375,-7916",
+    "86375,-7917",
+    "86375,-7918",
+    "86375,-7919",
+    "86375,-7920",
+    "86375,-7921",
+    "86375,-7922",
+    "86375,-7923",
+    "86375,-7924",
+    "86375,-7925",
+    "86375,-7926",
+    "86375,-7927",
+    "86375,-7928",
+    "86376,-7897",
+    "86376,-7900",
+    "86376,-7901",
+    "86376,-7902",
+    "86376,-7903",
+    "86376,-7904",
+    "86376,-7905",
+    "86376,-7906",
+    "86376,-7907",
+    "86376,-7908",
+    "86376,-7909",
+    "86376,-7910",
+    "86376,-7911",
+    "86376,-7912",
+    "86376,-7913",
+    "86376,-7914",
+    "86376,-7915",
+    "86376,-7916",
+    "86376,-7917",
+    "86376,-7918",
+    "86376,-7919",
+    "86376,-7920",
+    "86376,-7921",
+    "86376,-7922",
+    "86376,-7923",
+    "86376,-7924",
+    "86376,-7925",
+    "86376,-7926",
+    "86376,-7927",
+    "86376,-7928",
+    "86377,-7897",
+    "86377,-7900",
+    "86377,-7901",
+    "86377,-7902",
+    "86377,-7903",
+    "86377,-7904",
+    "86377,-7905",
+    "86377,-7906",
+    "86377,-7907",
+    "86377,-7908",
+    "86377,-7909",
+    "86377,-7910",
+    "86377,-7911",
+    "86377,-7912",
+    "86377,-7913",
+    "86377,-7914",
+    "86377,-7915",
+    "86377,-7916",
+    "86377,-7917",
+    "86377,-7918",
+    "86377,-7919",
+    "86377,-7920",
+    "86377,-7921",
+    "86377,-7922",
+    "86377,-7923",
+    "86377,-7924",
+    "86377,-7925",
+    "86377,-7926",
+    "86377,-7927",
+    "86377,-7928",
+    "86378,-7897",
+    "86378,-7900",
+    "86378,-7901",
+    "86378,-7902",
+    "86378,-7903",
+    "86378,-7904",
+    "86378,-7905",
+    "86378,-7906",
+    "86378,-7907",
+    "86378,-7908",
+    "86378,-7909",
+    "86378,-7910",
+    "86378,-7911",
+    "86378,-7912",
+    "86378,-7913",
+    "86378,-7914",
+    "86378,-7915",
+    "86378,-7916",
+    "86378,-7917",
+    "86378,-7918",
+    "86378,-7919",
+    "86378,-7920",
+    "86378,-7921",
+    "86378,-7922",
+    "86378,-7923",
+    "86378,-7924",
+    "86378,-7925",
+    "86378,-7926",
+    "86378,-7927",
+    "86378,-7928",
+    "86379,-7897",
+    "86379,-7900",
+    "86379,-7901",
+    "86379,-7902",
+    "86379,-7903",
+    "86379,-7904",
+    "86379,-7905",
+    "86379,-7906",
+    "86379,-7907",
+    "86379,-7908",
+    "86379,-7909",
+    "86379,-7910",
+    "86379,-7911",
+    "86379,-7912",
+    "86379,-7913",
+    "86379,-7914",
+    "86379,-7915",
+    "86379,-7916",
+    "86379,-7917",
+    "86379,-7918",
+    "86379,-7919",
+    "86379,-7920",
+    "86379,-7921",
+    "86379,-7922",
+    "86379,-7923",
+    "86379,-7924",
+    "86379,-7925",
+    "86379,-7926",
+    "86379,-7927",
+    "86379,-7928",
+    "86380,-7897",
+    "86380,-7900",
+    "86380,-7901",
+    "86380,-7902",
+    "86380,-7903",
+    "86380,-7904",
+    "86380,-7905",
+    "86380,-7906",
+    "86380,-7907",
+    "86380,-7908",
+    "86380,-7909",
+    "86380,-7910",
+    "86380,-7911",
+    "86380,-7912",
+    "86380,-7913",
+    "86380,-7914",
+    "86380,-7915",
+    "86380,-7916",
+    "86380,-7917",
+    "86380,-7918",
+    "86380,-7919",
+    "86380,-7920",
+    "86380,-7921",
+    "86380,-7922",
+    "86380,-7923",
+    "86380,-7924",
+    "86380,-7925",
+    "86380,-7926",
+    "86380,-7927",
+    "86380,-7928",
+    "86381,-7897",
+    "86381,-7900",
+    "86381,-7901",
+    "86381,-7902",
+    "86381,-7903",
+    "86381,-7904",
+    "86381,-7905",
+    "86381,-7906",
+    "86381,-7907",
+    "86381,-7908",
+    "86381,-7909",
+    "86381,-7910",
+    "86381,-7911",
+    "86381,-7912",
+    "86381,-7913",
+    "86381,-7914",
+    "86381,-7915",
+    "86381,-7916",
+    "86381,-7917",
+    "86381,-7918",
+    "86381,-7919",
+    "86381,-7920",
+    "86381,-7921",
+    "86381,-7922",
+    "86381,-7923",
+    "86381,-7924",
+    "86381,-7925",
+    "86381,-7926",
+    "86381,-7927",
+    "86381,-7928",
+    "86382,-7896",
+    "86382,-7897",
+    "86382,-7900",
+    "86382,-7901",
+    "86382,-7902",
+    "86382,-7903",
+    "86382,-7904",
+    "86382,-7905",
+    "86382,-7906",
+    "86382,-7907",
+    "86382,-7908",
+    "86382,-7909",
+    "86382,-7910",
+    "86382,-7911",
+    "86382,-7912",
+    "86382,-7913",
+    "86382,-7914",
+    "86382,-7915",
+    "86382,-7916",
+    "86382,-7917",
+    "86382,-7918",
+    "86382,-7919",
+    "86382,-7920",
+    "86382,-7921",
+    "86382,-7922",
+    "86382,-7923",
+    "86382,-7924",
+    "86382,-7925",
+    "86382,-7926",
+    "86382,-7927",
+    "86382,-7928",
+    "86383,-7895",
+    "86383,-7896",
+    "86383,-7897",
+    "86383,-7900",
+    "86383,-7901",
+    "86383,-7902",
+    "86383,-7903",
+    "86383,-7904",
+    "86383,-7905",
+    "86383,-7906",
+    "86383,-7907",
+    "86383,-7908",
+    "86383,-7909",
+    "86383,-7910",
+    "86383,-7911",
+    "86383,-7912",
+    "86383,-7913",
+    "86383,-7914",
+    "86383,-7915",
+    "86383,-7916",
+    "86383,-7917",
+    "86383,-7918",
+    "86383,-7919",
+    "86383,-7920",
+    "86383,-7921",
+    "86383,-7922",
+    "86383,-7923",
+    "86383,-7924",
+    "86383,-7925",
+    "86383,-7926",
+    "86383,-7927",
+    "86383,-7928",
+    "86384,-7896",
+    "86384,-7900",
+    "86384,-7901",
+    "86384,-7902",
+    "86384,-7903",
+    "86384,-7904",
+    "86384,-7905",
+    "86384,-7906",
+    "86384,-7907",
+    "86384,-7908",
+    "86384,-7909",
+    "86384,-7910",
+    "86384,-7911",
+    "86384,-7912",
+    "86384,-7913",
+    "86384,-7914",
+    "86384,-7915",
+    "86384,-7916",
+    "86384,-7917",
+    "86384,-7918",
+    "86384,-7919",
+    "86384,-7920",
+    "86384,-7921",
+    "86384,-7922",
+    "86384,-7923",
+    "86384,-7924",
+    "86384,-7925",
+    "86384,-7926",
+    "86384,-7927",
+    "86384,-7928",
+    "86385,-7900",
+    "86385,-7901",
+    "86385,-7902",
+    "86385,-7903",
+    "86385,-7904",
+    "86385,-7905",
+    "86385,-7906",
+    "86385,-7907",
+    "86385,-7908",
+    "86385,-7909",
+    "86385,-7910",
+    "86385,-7911",
+    "86385,-7912",
+    "86385,-7913",
+    "86385,-7914",
+    "86385,-7915",
+    "86385,-7916",
+    "86385,-7917",
+    "86385,-7918",
+    "86385,-7919",
+    "86385,-7920",
+    "86385,-7921",
+    "86385,-7922",
+    "86385,-7923",
+    "86385,-7924",
+    "86385,-7925",
+    "86385,-7926",
+    "86385,-7927",
+    "86385,-7928",
+    "86386,-7900",
+    "86386,-7901",
+    "86386,-7902",
+    "86386,-7903",
+    "86386,-7904",
+    "86386,-7905",
+    "86386,-7906",
+    "86386,-7907",
+    "86386,-7908",
+    "86386,-7909",
+    "86386,-7910",
+    "86386,-7911",
+    "86386,-7912",
+    "86386,-7913",
+    "86386,-7914",
+    "86386,-7915",
+    "86386,-7916",
+    "86386,-7917",
+    "86386,-7918",
+    "86386,-7919",
+    "86386,-7920",
+    "86386,-7921",
+    "86386,-7922",
+    "86386,-7923",
+    "86386,-7924",
+    "86386,-7925",
+    "86386,-7926",
+    "86386,-7927",
+    "86386,-7928",
+    "86387,-7900",
+    "86387,-7901",
+    "86387,-7902",
+    "86387,-7903",
+    "86387,-7904",
+    "86387,-7905",
+    "86387,-7906",
+    "86387,-7907",
+    "86387,-7908",
+    "86387,-7909",
+    "86387,-7910",
+    "86387,-7911",
+    "86387,-7912",
+    "86387,-7913",
+    "86387,-7914",
+    "86387,-7915",
+    "86387,-7916",
+    "86387,-7917",
+    "86387,-7918",
+    "86387,-7919",
+    "86387,-7920",
+    "86387,-7921",
+    "86387,-7922",
+    "86387,-7923",
+    "86387,-7924",
+    "86387,-7925",
+    "86387,-7926",
+    "86387,-7927",
+    "86387,-7928",
+    "86388,-7900",
+    "86388,-7901",
+    "86388,-7902",
+    "86388,-7903",
+    "86388,-7904",
+    "86388,-7905",
+    "86388,-7906",
+    "86388,-7907",
+    "86388,-7908",
+    "86388,-7909",
+    "86388,-7910",
+    "86388,-7911",
+    "86388,-7912",
+    "86388,-7913",
+    "86388,-7914",
+    "86388,-7915",
+    "86388,-7916",
+    "86388,-7917",
+    "86388,-7918",
+    "86388,-7919",
+    "86388,-7920",
+    "86388,-7921",
+    "86388,-7922",
+    "86388,-7923",
+    "86388,-7924",
+    "86388,-7925",
+    "86388,-7926",
+    "86388,-7927",
+    "86388,-7928",
+    "86389,-7900",
+    "86389,-7901",
+    "86389,-7902",
+    "86389,-7903",
+    "86389,-7904",
+    "86389,-7905",
+    "86389,-7906",
+    "86389,-7907",
+    "86389,-7908",
+    "86389,-7909",
+    "86389,-7910",
+    "86389,-7911",
+    "86389,-7912",
+    "86389,-7913",
+    "86389,-7914",
+    "86389,-7915",
+    "86389,-7916",
+    "86389,-7917",
+    "86389,-7918",
+    "86389,-7919",
+    "86389,-7920",
+    "86389,-7921",
+    "86389,-7922",
+    "86389,-7923",
+    "86389,-7924",
+    "86389,-7925",
+    "86389,-7926",
+    "86389,-7927",
+    "86389,-7928",
+    "86390,-7900",
+    "86390,-7901",
+    "86390,-7902",
+    "86390,-7903",
+    "86390,-7904",
+    "86390,-7905",
+    "86390,-7906",
+    "86390,-7907",
+    "86390,-7908",
+    "86390,-7909",
+    "86390,-7910",
+    "86390,-7911",
+    "86390,-7912",
+    "86390,-7913",
+    "86390,-7914",
+    "86390,-7915",
+    "86390,-7916",
+    "86390,-7917",
+    "86390,-7918",
+    "86390,-7919",
+    "86390,-7920",
+    "86390,-7921",
+    "86390,-7922",
+    "86390,-7923",
+    "86390,-7924",
+    "86390,-7925",
+    "86390,-7926",
+    "86390,-7927",
+    "86390,-7928",
+    "86399,-7901"
+  ],
+  "frontStreetActual": [
+    {
+      "seat": [
+        86383,
+        7,
+        -7896
+      ],
+      "target": [
+        86376,
+        14.5,
+        -7901.5
+      ],
+      "eye": [
+        86383.5,
+        8.56,
+        -7895.5
+      ],
+      "yaw": -2.2455372690184494,
+      "pitch": 0.5538739550062745,
+      "actualPavedRoute": true,
+      "actualApproach": false,
+      "adjacentWalk": {
+        "actualPavedOrApproach": true
+      },
+      "grounded": true,
+      "sourceAim": true,
+      "doorClear": true,
+      "doorCenter": [
+        86376,
+        12.5,
+        -7901.25
+      ],
+      "firstSourceHit": [
+        86376,
+        14,
+        -7902
+      ],
+      "foreground": {
+        "face": "south",
+        "rays": [
+          {
+            "f": 0.15,
+            "h": 0.18,
+            "point": [
+              86367.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.43,
+            "point": [
+              86367.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.7,
+            "point": [
+              86367.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.9,
+            "point": [
+              86367.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.18,
+            "point": [
+              86372.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.43,
+            "point": [
+              86372.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.7,
+            "point": [
+              86372.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.9,
+            "point": [
+              86372.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.18,
+            "point": [
+              86377.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.43,
+            "point": [
+              86377.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.7,
+            "point": [
+              86377.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.9,
+            "point": [
+              86377.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.18,
+            "point": [
+              86382.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.43,
+            "point": [
+              86382.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.7,
+            "point": [
+              86382.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.9,
+            "point": [
+              86382.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.18,
+            "point": [
+              86386.5,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.43,
+            "point": [
+              86386.5,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.7,
+            "point": [
+              86386.5,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.9,
+            "point": [
+              86386.5,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          }
+        ],
+        "clear": 20,
+        "blocked": 0,
+        "total": 20
+      }
+    },
+    {
+      "seat": [
+        86384,
+        7,
+        -7896
+      ],
+      "target": [
+        86376,
+        14.5,
+        -7901.5
+      ],
+      "eye": [
+        86384.5,
+        8.56,
+        -7895.5
+      ],
+      "yaw": -2.185459278717062,
+      "pitch": 0.5187599046747174,
+      "actualPavedRoute": true,
+      "actualApproach": false,
+      "adjacentWalk": {
+        "state": "native-stock-route-only",
+        "ok": true,
+        "dt": 0.016666666666666666,
+        "frames": 34,
+        "steps": 0,
+        "hitWallFrames": 0,
+        "routeSha256": "9cbed0ea52e6a33fe67d507f8f75c6f4fd45462faf093f7422bc8ec58cbbb7b0",
+        "inward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                86383.5,
+                7,
+                -7895.5
+              ],
+              "reached": [
+                86383.5,
+                7,
+                -7895.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                86384.5,
+                7,
+                -7895.5
+              ],
+              "reached": [
+                86384.42036654317,
+                7,
+                -7895.5
+              ],
+              "frames": 16
+            }
+          ]
+        },
+        "outward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                86384.5,
+                7,
+                -7895.5
+              ],
+              "reached": [
+                86384.42036654317,
+                7,
+                -7895.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                86383.5,
+                7,
+                -7895.5
+              ],
+              "reached": [
+                86383.5711684218,
+                7,
+                -7895.5
+              ],
+              "frames": 18
+            }
+          ]
+        },
+        "elapsedMs": 5.47700000000259,
+        "installed": false,
+        "settingsSave": false,
+        "offlineRecovery": false,
+        "admitted": false
+      },
+      "grounded": true,
+      "sourceAim": true,
+      "doorClear": true,
+      "doorCenter": [
+        86376,
+        12.5,
+        -7901.25
+      ],
+      "firstSourceHit": [
+        86376,
+        14,
+        -7902
+      ],
+      "foreground": {
+        "face": "south",
+        "rays": [
+          {
+            "f": 0.15,
+            "h": 0.18,
+            "point": [
+              86367.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.43,
+            "point": [
+              86367.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.7,
+            "point": [
+              86367.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.9,
+            "point": [
+              86367.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.18,
+            "point": [
+              86372.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.43,
+            "point": [
+              86372.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.7,
+            "point": [
+              86372.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.9,
+            "point": [
+              86372.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.18,
+            "point": [
+              86377.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.43,
+            "point": [
+              86377.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.7,
+            "point": [
+              86377.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.9,
+            "point": [
+              86377.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.18,
+            "point": [
+              86382.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.43,
+            "point": [
+              86382.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.7,
+            "point": [
+              86382.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.9,
+            "point": [
+              86382.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.18,
+            "point": [
+              86386.5,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.43,
+            "point": [
+              86386.5,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.7,
+            "point": [
+              86386.5,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.9,
+            "point": [
+              86386.5,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          }
+        ],
+        "clear": 20,
+        "blocked": 0,
+        "total": 20
+      }
+    },
+    {
+      "seat": [
+        86382,
+        7,
+        -7896
+      ],
+      "target": [
+        86376,
+        14.5,
+        -7901.5
+      ],
+      "eye": [
+        86382.5,
+        8.56,
+        -7895.5
+      ],
+      "yaw": -2.316215803069055,
+      "pitch": 0.591339437380902,
+      "actualPavedRoute": true,
+      "actualApproach": false,
+      "adjacentWalk": {
+        "state": "native-stock-route-only",
+        "ok": true,
+        "dt": 0.016666666666666666,
+        "frames": 34,
+        "steps": 0,
+        "hitWallFrames": 0,
+        "routeSha256": "6602c9d774b145f49054d3433238b2cec01b3353c0377ed7b74157cb2b3e00b1",
+        "inward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                86383.5,
+                7,
+                -7895.5
+              ],
+              "reached": [
+                86383.5,
+                7,
+                -7895.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                86382.5,
+                7,
+                -7895.5
+              ],
+              "reached": [
+                86382.57963345683,
+                7,
+                -7895.5
+              ],
+              "frames": 16
+            }
+          ]
+        },
+        "outward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                86382.5,
+                7,
+                -7895.5
+              ],
+              "reached": [
+                86382.57963345683,
+                7,
+                -7895.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                86383.5,
+                7,
+                -7895.5
+              ],
+              "reached": [
+                86383.4288315782,
+                7,
+                -7895.5
+              ],
+              "frames": 18
+            }
+          ]
+        },
+        "elapsedMs": 4.915499999999156,
+        "installed": false,
+        "settingsSave": false,
+        "offlineRecovery": false,
+        "admitted": false
+      },
+      "grounded": true,
+      "sourceAim": true,
+      "doorClear": true,
+      "doorCenter": [
+        86376,
+        12.5,
+        -7901.25
+      ],
+      "firstSourceHit": [
+        86376,
+        14,
+        -7902
+      ],
+      "foreground": {
+        "face": "south",
+        "rays": [
+          {
+            "f": 0.15,
+            "h": 0.18,
+            "point": [
+              86367.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.43,
+            "point": [
+              86367.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.7,
+            "point": [
+              86367.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.9,
+            "point": [
+              86367.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.18,
+            "point": [
+              86372.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.43,
+            "point": [
+              86372.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.7,
+            "point": [
+              86372.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.9,
+            "point": [
+              86372.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.18,
+            "point": [
+              86377.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.43,
+            "point": [
+              86377.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.7,
+            "point": [
+              86377.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.9,
+            "point": [
+              86377.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.18,
+            "point": [
+              86382.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.43,
+            "point": [
+              86382.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.7,
+            "point": [
+              86382.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.9,
+            "point": [
+              86382.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.18,
+            "point": [
+              86386.5,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.43,
+            "point": [
+              86386.5,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.7,
+            "point": [
+              86386.5,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.9,
+            "point": [
+              86386.5,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          }
+        ],
+        "clear": 20,
+        "blocked": 0,
+        "total": 20
+      }
+    },
+    {
+      "seat": [
+        86383,
+        7,
+        -7895
+      ],
+      "target": [
+        86376,
+        14.5,
+        -7901.5
+      ],
+      "eye": [
+        86383.5,
+        8.56,
+        -7894.5
+      ],
+      "yaw": -2.321725389192837,
+      "pitch": 0.5248320236980446,
+      "actualPavedRoute": true,
+      "actualApproach": false,
+      "adjacentWalk": {
+        "state": "native-stock-route-only",
+        "ok": true,
+        "dt": 0.016666666666666666,
+        "frames": 34,
+        "steps": 0,
+        "hitWallFrames": 0,
+        "routeSha256": "e6d23b7c6ba97f249eab3176ef007adba4fe10fef315d9d26e5fd87282fa978b",
+        "inward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                86383.5,
+                7,
+                -7895.5
+              ],
+              "reached": [
+                86383.5,
+                7,
+                -7895.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                86383.5,
+                7,
+                -7894.5
+              ],
+              "reached": [
+                86383.5,
+                7,
+                -7894.579633456841
+              ],
+              "frames": 16
+            }
+          ]
+        },
+        "outward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                86383.5,
+                7,
+                -7894.5
+              ],
+              "reached": [
+                86383.5,
+                7,
+                -7894.579633456841
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                86383.5,
+                7,
+                -7895.5
+              ],
+              "reached": [
+                86383.5,
+                7,
+                -7895.428831578229
+              ],
+              "frames": 18
+            }
+          ]
+        },
+        "elapsedMs": 4.224099999999453,
+        "installed": false,
+        "settingsSave": false,
+        "offlineRecovery": false,
+        "admitted": false
+      },
+      "grounded": true,
+      "sourceAim": true,
+      "doorClear": true,
+      "doorCenter": [
+        86376,
+        12.5,
+        -7901.25
+      ],
+      "firstSourceHit": [
+        86376,
+        14,
+        -7902
+      ],
+      "foreground": {
+        "face": "south",
+        "rays": [
+          {
+            "f": 0.15,
+            "h": 0.18,
+            "point": [
+              86367.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.43,
+            "point": [
+              86367.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.7,
+            "point": [
+              86367.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.9,
+            "point": [
+              86367.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.18,
+            "point": [
+              86372.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.43,
+            "point": [
+              86372.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.7,
+            "point": [
+              86372.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.9,
+            "point": [
+              86372.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.18,
+            "point": [
+              86377.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.43,
+            "point": [
+              86377.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.7,
+            "point": [
+              86377.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.9,
+            "point": [
+              86377.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.18,
+            "point": [
+              86382.75,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.43,
+            "point": [
+              86382.75,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.7,
+            "point": [
+              86382.75,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.9,
+            "point": [
+              86382.75,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.18,
+            "point": [
+              86386.5,
+              11.52,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.43,
+            "point": [
+              86386.5,
+              15.02,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.7,
+            "point": [
+              86386.5,
+              18.799999999999997,
+              -7901.3
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.9,
+            "point": [
+              86386.5,
+              21.6,
+              -7901.3
+            ],
+            "blocker": null
+          }
+        ],
+        "clear": 20,
+        "blocked": 0,
+        "total": 20
+      }
+    }
+  ],
+  "typedPairNativeSchemaPending": true,
+  "installedVisualEvidence": false,
+  "actualWarmColdPending": true,
+  "noRepeatPlacement": true,
+  "noPaidOrGL": true,
+  "canonicalMutation": false,
+  "wallSeconds": 17.2353079
+}

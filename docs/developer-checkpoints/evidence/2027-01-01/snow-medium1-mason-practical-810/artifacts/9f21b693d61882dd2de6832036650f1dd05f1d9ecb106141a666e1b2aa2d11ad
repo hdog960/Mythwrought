@@ -1,0 +1,17 @@
+{
+  "authority": false,
+  "head": "772f9076ac6323e2cbb8513a8524c8fd2501801b",
+  "revision": 1936,
+  "leg": "B",
+  "source": "r3a:stonemason:snow:medium:1",
+  "runner": "run-snow-medium1-exact-native-q1936.mjs",
+  "runnerSha256": "225274f5e3247bed61c98ab6aacc3b99ce30e8ee003e197004521bc6e3d38fda",
+  "exitCode": 1,
+  "observedError": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: actual 'legacy', expected 'current'",
+  "location": "run-snow-medium1-exact-native-q1936.mjs:4:11907",
+  "observedStageContext": "stock placement and paving had passed consecutive stage check; original runner did not serialize raw records before assuming expanded storage",
+  "rawPairRetained": false,
+  "physicalOrRolePassClaim": false,
+  "noGLNoCanonicalMutation": true,
+  "newRunnerSha256": "c6b805ed239ddfd6591f79f23c7453792d825e3ea3f90be7d7a1da2522536bc4"
+}

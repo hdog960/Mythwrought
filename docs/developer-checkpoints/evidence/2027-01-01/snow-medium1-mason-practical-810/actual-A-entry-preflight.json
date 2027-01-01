@@ -1,0 +1,265 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:41928:45:-81",
+    "seed": 41928,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:stonemason:snow:medium:1",
+    "sourceVersion": "ae9f7fb6bf1f2a1d17229a21498ac3d5f37f456e77da6e09baefe419414d2d8f",
+    "origin": [
+      35009,
+      8,
+      -61879
+    ],
+    "turns": 0
+  },
+  "name": "Icebridge",
+  "role": "stonemason",
+  "workerId": "civ:surface-v1:41928:45:-81:snow-stonemason-medium-1:stonemason",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        5
+      ],
+      "numericId": 15,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        35015,
+        10,
+        -61874
+      ]
+    },
+    {
+      "at": [
+        18,
+        2,
+        20
+      ],
+      "numericId": 18,
+      "orientation": 0,
+      "variant": "lower",
+      "point": [
+        35027,
+        10,
+        -61859
+      ]
+    }
+  ],
+  "route": {
+    "route": [
+      [
+        35016.5,
+        10,
+        -61873.5
+      ],
+      [
+        35017.5,
+        10,
+        -61873.5
+      ],
+      [
+        35018.5,
+        10,
+        -61873.5
+      ],
+      [
+        35019.5,
+        10,
+        -61873.5
+      ],
+      [
+        35020.5,
+        10,
+        -61873.5
+      ],
+      [
+        35020.5,
+        10,
+        -61872.5
+      ],
+      [
+        35020.5,
+        10,
+        -61871.5
+      ],
+      [
+        35020.5,
+        10,
+        -61870.5
+      ],
+      [
+        35020.5,
+        10,
+        -61869.5
+      ],
+      [
+        35020.5,
+        10,
+        -61868.5
+      ],
+      [
+        35020.5,
+        10,
+        -61867.5
+      ],
+      [
+        35020.5,
+        10,
+        -61866.5
+      ],
+      [
+        35020.5,
+        10,
+        -61865.5
+      ],
+      [
+        35020.5,
+        10,
+        -61864.5
+      ],
+      [
+        35020.5,
+        10,
+        -61863.5
+      ],
+      [
+        35020.5,
+        10,
+        -61862.5
+      ],
+      [
+        35020.5,
+        10,
+        -61861.5
+      ],
+      [
+        35020.5,
+        10,
+        -61860.5
+      ],
+      [
+        35020.5,
+        10,
+        -61859.5
+      ],
+      [
+        35020.5,
+        10,
+        -61858.5
+      ],
+      [
+        35021.5,
+        10,
+        -61858.5
+      ],
+      [
+        35022.5,
+        10,
+        -61858.5
+      ],
+      [
+        35023.5,
+        10,
+        -61858.5
+      ],
+      [
+        35024.5,
+        10,
+        -61858.5
+      ],
+      [
+        35025.5,
+        10,
+        -61858.5
+      ],
+      [
+        35026.5,
+        10,
+        -61858.5
+      ]
+    ],
+    "publicCell": [
+      35026,
+      10,
+      -61858
+    ]
+  },
+  "customerWalk": [
+    [
+      35026.5,
+      10,
+      -61855.5
+    ],
+    [
+      35026.5,
+      10,
+      -61856.5
+    ],
+    [
+      35026.5,
+      10,
+      -61857.5
+    ]
+  ],
+  "placementContractSha256": "dab3af8d4cb70a6dba9557e0f39845de9b5fb4bcb73092d867dfb5af61f49db0",
+  "supply": {
+    "canonicalId": "r3a:stonemason:snow:medium:1",
+    "itemId": "artifice:material:stone-grit",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:stone-grit",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:stone-grit",
+          "quantity": 3
+        }
+      ],
+      "durationTicks": 7,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "foundingLots": 4,
+    "capacity": 12
+  },
+  "browserDependencies": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "qualificationRequired": true,
+  "exterior": {
+    "owners": 8,
+    "views": 2,
+    "canvas": {
+      "width": 1252,
+      "height": 595,
+      "aspect": 2.104201680672269
+    },
+    "aspect": 2.104201680672269
+  },
+  "installed": false,
+  "actualEntryPreflight": true,
+  "authority": false,
+  "actualInstalled": false,
+  "proposalSchema": "mythwrought.material-installed-render-practical-private.v1",
+  "strictDenseCertified": false,
+  "ownerReceiptSha256": "b5758d71a2452206fde8e8eb1b17b2de89dab6832abd326c0a658f3d2c95cc2e",
+  "configSha256": "2565b0dab7f4b97bec8c0d2d4e07e1e2a57cbf665a93b7dc445ab439b1f45aa3"
+}

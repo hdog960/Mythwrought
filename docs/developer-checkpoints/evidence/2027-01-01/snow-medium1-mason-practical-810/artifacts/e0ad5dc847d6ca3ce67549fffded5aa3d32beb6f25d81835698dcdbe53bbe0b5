@@ -1,0 +1,304 @@
+{
+  "leg": "B",
+  "seed": 449173,
+  "region": [
+    112,
+    -11
+  ],
+  "site": {
+    "id": "civ:surface-v1:449173:112:-11",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      86380,
+      9,
+      -7985
+    ],
+    "radius": 30,
+    "minY": 3,
+    "maxY": 9,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1,
+      3,
+      272,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "plannedOrigin": [
+    86364,
+    7,
+    -7927
+  ],
+  "positive": false,
+  "reason": "actual-fixed-stock-lot-refusal",
+  "surface": {
+    "originXZ": [
+      86364,
+      -7927
+    ],
+    "bounds": [
+      86363,
+      -7928,
+      86389,
+      -7901
+    ],
+    "cellCount": 756,
+    "counts": {
+      "water": 0,
+      "missingBearing": 0,
+      "wrongBiome": 0,
+      "ownerOrOutside": 0,
+      "invalidSurface": 0,
+      "invalidAny": 0
+    },
+    "zeroInvalid": true,
+    "surfaceOnly": true,
+    "baseY": 9,
+    "rectangleRise": 3,
+    "foundationRise": 3,
+    "maxFoundationGap": 3,
+    "foundationCells": 1220,
+    "stockNoCutFoundationPass": true,
+    "gradeDependent": false
+  },
+  "clearance": {
+    "ready": true,
+    "gate": "exact-stock-no-cut-clearance",
+    "baseY": 9,
+    "topYExclusive": 31
+  },
+  "stock": {
+    "attempts": 9,
+    "refusals": {
+      "road": 1,
+      "not-exact-indexed-origin": 8
+    },
+    "candidate": null,
+    "indexedRefusals": 8
+  },
+  "candidate": null,
+  "winner": null,
+  "broadGround": null,
+  "attempts": [],
+  "actualProjectionOnly": true,
+  "noNativeOrGL": true,
+  "role": {
+    "canonicalId": "r3a:stonemason:snow:medium:1",
+    "sourceVersion": "ae9f7fb6bf1f2a1d17229a21498ac3d5f37f456e77da6e09baefe419414d2d8f",
+    "placementContractSha256": "dab3af8d4cb70a6dba9557e0f39845de9b5fb4bcb73092d867dfb5af61f49db0",
+    "extents": {
+      "x": 25,
+      "z": 26
+    },
+    "gate": [
+      11,
+      2,
+      25
+    ],
+    "bench": [
+      6,
+      2,
+      5
+    ],
+    "finish": [
+      18,
+      2,
+      20
+    ],
+    "finishId": 18,
+    "key": "snow-stonemason-medium-1",
+    "biome": "snow",
+    "classification": "town",
+    "turns": 0,
+    "floor": 59,
+    "fixtures": [
+      {
+        "at": [
+          6,
+          2,
+          5
+        ],
+        "numericId": 15,
+        "orientation": 0,
+        "variant": "lower"
+      },
+      {
+        "at": [
+          18,
+          2,
+          20
+        ],
+        "numericId": 18,
+        "orientation": 0,
+        "variant": "lower"
+      }
+    ],
+    "route": [
+      [
+        7,
+        2,
+        5
+      ],
+      [
+        8,
+        2,
+        5
+      ],
+      [
+        9,
+        2,
+        5
+      ],
+      [
+        10,
+        2,
+        5
+      ],
+      [
+        11,
+        2,
+        5
+      ],
+      [
+        11,
+        2,
+        6
+      ],
+      [
+        11,
+        2,
+        7
+      ],
+      [
+        11,
+        2,
+        8
+      ],
+      [
+        11,
+        2,
+        9
+      ],
+      [
+        11,
+        2,
+        10
+      ],
+      [
+        11,
+        2,
+        11
+      ],
+      [
+        11,
+        2,
+        12
+      ],
+      [
+        11,
+        2,
+        13
+      ],
+      [
+        11,
+        2,
+        14
+      ],
+      [
+        11,
+        2,
+        15
+      ],
+      [
+        11,
+        2,
+        16
+      ],
+      [
+        11,
+        2,
+        17
+      ],
+      [
+        11,
+        2,
+        18
+      ],
+      [
+        11,
+        2,
+        19
+      ],
+      [
+        11,
+        2,
+        20
+      ],
+      [
+        12,
+        2,
+        20
+      ],
+      [
+        13,
+        2,
+        20
+      ],
+      [
+        14,
+        2,
+        20
+      ],
+      [
+        15,
+        2,
+        20
+      ],
+      [
+        16,
+        2,
+        20
+      ],
+      [
+        17,
+        2,
+        20
+      ]
+    ],
+    "publicCell": [
+      17,
+      2,
+      21
+    ],
+    "publicShift": 0,
+    "occupation": "stonemason",
+    "displayName": "Stonemason",
+    "building": "Stonemason",
+    "intents": {
+      "travel": [
+        "carry-grit-to-finishing-bay",
+        "return-to-carving-bench"
+      ],
+      "rest": [
+        "attend-finishing-bay",
+        "prepare-stone-grit"
+      ]
+    },
+    "registryGeneration": "civ-snow-stonemason-medium-1-worker-v1",
+    "stockPolicyRevision": "adventure:ad6:snow-stonemason-medium-1-workday-v1",
+    "sourceLineage": "stock-preserving-overhead-capital-successor",
+    "priorRoleCredit": false,
+    "priorPlacementCredit": false
+  },
+  "health": {
+    "mode": "staffed",
+    "source": "r3a:stonemason:snow:medium:1",
+    "version": "ae9f7fb6bf1f2a1d17229a21498ac3d5f37f456e77da6e09baefe419414d2d8f",
+    "occupation": "stonemason",
+    "workerKey": "snow-stonemason-medium-1",
+    "contractSha256": "dab3af8d4cb70a6dba9557e0f39845de9b5fb4bcb73092d867dfb5af61f49db0"
+  },
+  "wallSeconds": 21.083677799999997
+}

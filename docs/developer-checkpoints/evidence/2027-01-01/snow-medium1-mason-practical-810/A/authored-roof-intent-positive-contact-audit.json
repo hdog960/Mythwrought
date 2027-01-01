@@ -1,0 +1,165 @@
+{
+  "authority": false,
+  "source": "ae9f7fb6bf1f2a1d17229a21498ac3d5f37f456e77da6e09baefe419414d2d8f",
+  "rawReportSha256": "c4c562ecff7d5aa77d8bafb4adf3e7f2cc0b3bece37b0706c8693c9291712087",
+  "sourceOnlyStructuralGraph": true,
+  "actualPhysicalAuditSha256": "09f480a13efdd0d0a6ae36b4e20bc2b747cec8781a20b0fd8c7ca108314efb98",
+  "architecture": {
+    "design": "frost-quarry-gallery",
+    "roofStyle": "snow-hip",
+    "openAtrium": "north-yard",
+    "clearSpineWidth": 2,
+    "regionalStructuralPattern": 5,
+    "originalCoordinateLayout": true,
+    "roofLoadApproved": false,
+    "weatherTightApproved": false,
+    "sourcePreviewOnly": true
+  },
+  "roleCounts": {
+    "foundation": 650,
+    "floor": 650,
+    "wall": 737,
+    "entry-frame": 12,
+    "roof": 566,
+    "support-pier": 84,
+    "purlin": 83,
+    "internal-partition": 95,
+    "stock-rack": 12,
+    "fixture": 2,
+    "display-pedestal": 1
+  },
+  "structuralCellCount": 2877,
+  "excludedDecorativeCells": 15,
+  "roofPlanFootprintColumns": 650,
+  "roofColumns": 566,
+  "openSkyColumns": 84,
+  "roofYCounts": {
+    "9": 270,
+    "10": 162,
+    "11": 85,
+    "12": 47,
+    "13": 2
+  },
+  "legend": "Roof elevation letters A=10 etc; dot = no authored roof cell; not a screenshot.",
+  "elevation": [
+    {
+      "z": 0,
+      "line": "9999999999999999999999999"
+    },
+    {
+      "z": 1,
+      "line": "9999999999999999999999999"
+    },
+    {
+      "z": 2,
+      "line": "9999999999999999999999999"
+    },
+    {
+      "z": 3,
+      "line": "999AAAA............AAA999"
+    },
+    {
+      "z": 4,
+      "line": "999AAAA............AAA999"
+    },
+    {
+      "z": 5,
+      "line": "999AAAA............AAA999"
+    },
+    {
+      "z": 6,
+      "line": "999AAAB............AAA999"
+    },
+    {
+      "z": 7,
+      "line": "999AAAB............AAA999"
+    },
+    {
+      "z": 8,
+      "line": "999AAAB............AAA999"
+    },
+    {
+      "z": 9,
+      "line": "999AAAB............AAA999"
+    },
+    {
+      "z": 10,
+      "line": "999AAABBBCCCCCCCBBBAAA999"
+    },
+    {
+      "z": 11,
+      "line": "999AAABBBCCCCCCCBBBAAA999"
+    },
+    {
+      "z": 12,
+      "line": "999AAABBBCCCDCCCBBBAAA999"
+    },
+    {
+      "z": 13,
+      "line": "999AAABBBCCCDCCCBBBAAA999"
+    },
+    {
+      "z": 14,
+      "line": "999AAABBBCCCCCCCBBBAAA999"
+    },
+    {
+      "z": 15,
+      "line": "999AAABBBCCCCCCCBBBAAA999"
+    },
+    {
+      "z": 16,
+      "line": "999AAABBBCCCCCCCBBBAAA999"
+    },
+    {
+      "z": 17,
+      "line": "999AAABBBBBBBBBBBBBAAA999"
+    },
+    {
+      "z": 18,
+      "line": "999AAABBBBBBBBBBBBBAAA999"
+    },
+    {
+      "z": 19,
+      "line": "999AAABBBBBBBBBBBBBAAA999"
+    },
+    {
+      "z": 20,
+      "line": "999AAAAAAAAAAAAAAAAAAA999"
+    },
+    {
+      "z": 21,
+      "line": "999AAAAAAAAAAAAAAAAAAA999"
+    },
+    {
+      "z": 22,
+      "line": "999AAAAAAAAAAAAAAAAAAA999"
+    },
+    {
+      "z": 23,
+      "line": "9999999999999999999999999"
+    },
+    {
+      "z": 24,
+      "line": "9999999999999999999999999"
+    },
+    {
+      "z": 25,
+      "line": "9999999999999999999999999"
+    }
+  ],
+  "stockPositiveAreaContact": {
+    "schema": "mythwrought.authored-roof-contact.v1",
+    "canonicalId": "r3a:stonemason:snow:medium:1",
+    "payloadSha256": "2c74ccf5194a68b4f028350d324eac7c3192f6dc6a84b6c0422fd33674457c8b",
+    "grantsPlacementAuthority": false,
+    "state": "verified",
+    "roofCells": 566,
+    "rootedRoofCells": 566,
+    "unsupportedRoofCells": 0,
+    "foundationCells": 650,
+    "unresolvedStructuralCells": 0,
+    "unresolved": [],
+    "unsupported": []
+  },
+  "visualStatement": "Authored exact roof elevation and positive material contact; physical shell readback all566 roof cells. Geometry proof is not real-world engineering or aesthetics sign-off."
+}
