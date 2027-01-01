@@ -1,0 +1,4565 @@
+{
+  "authority": false,
+  "head": "69eaf245aa5d8d7469afa4e271895017178981c7",
+  "revision": 1667,
+  "pins": [
+    "a5667d1d35f0f83c37bd537a4a6f2704ae7dd45fba2e71d7feecc653c202d63f",
+    "2d62d1dbedbd6f03e685a5f8661df7a8c8dc73a5a0151e51465562d972505483",
+    "95a1eb163f5b15e07995bbb5226403799517447d2a0d7114a0212ed00bd3bbba",
+    "360db956f7b132dc4093d717b29eb73eaac4185f3ad4ab096a7feaa97e36bb2c",
+    "60c9ca5f683b862b3602f1714ab1c320e7a91300b6af17fef719312c37060190"
+  ],
+  "operationalPin": "385ffad22445199b72d60a58c4637372bb39490b156b8dd0553fd9c78ea741ef",
+  "source": {
+    "id": "r3a:mining-workshop:mountain:small:1",
+    "version": "c566f7ecd30f12910e0b4771208a6469711b35d610eb680f17fc56742bc6b89c",
+    "contract": "5b37958760558f490da0e6544d81a8f96048eadcdf1ff0ebed716c2665195052"
+  },
+  "site": {
+    "id": "civ:surface-v1:41928:42:17",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      32520,
+      14,
+      13440
+    ],
+    "radius": 16,
+    "minY": 9,
+    "maxY": 17,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      272,
+      400,
+      502,
+      503,
+      504
+    ],
+    "waterSamples": 0
+  },
+  "modulePins": [
+    {
+      "path": "src/manual-biomes/mountain-v8-new-world-admission.mjs",
+      "sha256": "33c2f6a8876c6cb68e40b01553ea4d25e7889741f4ef41e518158cd0d89cebe6"
+    },
+    {
+      "path": "src/civilization/site-discovery.mjs",
+      "sha256": "3efc50bd715ce2b6691a5e7c013ab52470518db4eddbb13cffa071ad9e1085e9"
+    },
+    {
+      "path": "src/civilization/village-plot.mjs",
+      "sha256": "b8565a388532c9a2e5ba91209829ffa38922910c6c8b235b669a11f4b2c97401"
+    },
+    {
+      "path": "src/civilization/settlement-materializer.mjs",
+      "sha256": "538ac5cc8627e09af625828a7b7705f3521ee4ddc9e62a041f66e2ae2012d7ab"
+    },
+    {
+      "path": "src/civilization/placement-save-repair.mjs",
+      "sha256": "170bbca28b1c972a51333674f2b6ca2e3e9ef489ba3e80c09b6a76119380ee16"
+    },
+    {
+      "path": "src/civilization/placement-stage.mjs",
+      "sha256": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde"
+    },
+    {
+      "path": "tools/civilization/open-staged-shop-world.mjs",
+      "sha256": "ff3bc6ef7755206a9dbd1e1a89055501800480bf553f46623deef1a5f7ecd85a"
+    },
+    {
+      "path": "src/civilization/original-material-workshops.mjs",
+      "sha256": "74f8855ebbc17187f2afcc77f3980ed2c9945bfe53643972517938af30d0e1a3"
+    },
+    {
+      "path": "src/civilization/village-connection.mjs",
+      "sha256": "e1c56e44720a6619c20bc22487ac4bbf20ab7d89797e97c2b83a61b3d7588d75"
+    },
+    {
+      "path": "src/civilization/combined-settlement-region.mjs",
+      "sha256": "1c08296bb4403ecccfaecea0a3284b896a2b8a65463d1917ef660de7a7985c13"
+    },
+    {
+      "path": "tools/civilization/prestige-owner-claims.mjs",
+      "sha256": "8f152ed1384f8091c753069327f5c65725df31a33eebd9cd1277c396e77e354f"
+    },
+    {
+      "path": "tools/civilization/prestige-foreground-clear-exterior.mjs",
+      "sha256": "cf812c89a01f171c95a2fa71bbca3931bebbe080be86b34e3f6afb9492ea4b6e"
+    },
+    {
+      "path": "src/voxel.mjs",
+      "sha256": "9a8e2c2989b595b484b72bd92dcf555888858e31baacd8cb39f4c643f96c12e7"
+    },
+    {
+      "path": "src/physics.mjs",
+      "sha256": "bdfd703f1aadf19fba9d55c8d5d1082d8d453d09c0f5d8d7dc0f06bf2d1c27e0"
+    },
+    {
+      "path": "src/civilization/desert-village-workplaces.mjs",
+      "sha256": "8f8a5efe6e522abb6c94702079959129b84d1d2e59caeb80d631c99fb8b19977"
+    },
+    {
+      "path": "src/civilization/manual14-expanded-world.mjs",
+      "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+    },
+    {
+      "path": "src/civilization/settlement-foundation-centers.mjs",
+      "sha256": "bc923902949e224ddb41ed840c88d5823861a74ebdaf35506e25dea19854ac1b"
+    },
+    {
+      "path": "tools/civilization/empty-terrain-survey.mjs",
+      "sha256": "5a6c68792180958bb701df4a373a9d73aaa5a01853ad2df2fd45f81b06a8a6ee"
+    },
+    {
+      "path": "tools/civilization/original-module-placement.mjs",
+      "sha256": "407641294bfb904deb4f5bb74164571307a466dc3d6dde42cc1b0afe48b18722"
+    },
+    {
+      "path": "src/builder-assets/manual14-expanded-store.mjs",
+      "sha256": "e1f0ff5f61ff7674f5c9e1eff9ff75c878b66a43a94dce996f4b3e06f4de3f0a"
+    },
+    {
+      "path": "src/civilization/manual14-construction-world-storage.mjs",
+      "sha256": "6b18b270e4d347ab724881d400c36db750cd8760d9a2e971e00f74d89d0d71f1"
+    },
+    {
+      "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+      "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+    },
+    {
+      "path": "src/civilization/mining-inset-source-lineage.mjs",
+      "sha256": "0a171e6e7486f6486f555f86848573dd2d5ae6a6e4f329558ebb33f2bcdbdfdb"
+    }
+  ],
+  "nominationOnly": [
+    32751,
+    11,
+    13551
+  ],
+  "rankedOrigins": [
+    [
+      32751,
+      11,
+      13551
+    ],
+    [
+      32751,
+      11,
+      13550
+    ],
+    [
+      32750,
+      11,
+      13551
+    ],
+    [
+      32752,
+      11,
+      13551
+    ]
+  ],
+  "refusals": [
+    {
+      "phase": "rank",
+      "attempts": 4,
+      "refusals": {
+        "unconnected-plot": 3
+      }
+    }
+  ],
+  "ready": {
+    "authority": false,
+    "head": "69eaf245aa5d8d7469afa4e271895017178981c7",
+    "revision": 1667,
+    "pins": [
+      "a5667d1d35f0f83c37bd537a4a6f2704ae7dd45fba2e71d7feecc653c202d63f",
+      "2d62d1dbedbd6f03e685a5f8661df7a8c8dc73a5a0151e51465562d972505483",
+      "95a1eb163f5b15e07995bbb5226403799517447d2a0d7114a0212ed00bd3bbba",
+      "360db956f7b132dc4093d717b29eb73eaac4185f3ad4ab096a7feaa97e36bb2c",
+      "60c9ca5f683b862b3602f1714ab1c320e7a91300b6af17fef719312c37060190"
+    ],
+    "operationalPin": "385ffad22445199b72d60a58c4637372bb39490b156b8dd0553fd9c78ea741ef",
+    "source": {
+      "id": "r3a:mining-workshop:mountain:small:1",
+      "version": "c566f7ecd30f12910e0b4771208a6469711b35d610eb680f17fc56742bc6b89c",
+      "contract": "5b37958760558f490da0e6544d81a8f96048eadcdf1ff0ebed716c2665195052"
+    },
+    "site": {
+      "id": "civ:surface-v1:41928:42:17",
+      "classification": "village",
+      "biome": "mountain",
+      "center": [
+        32520,
+        14,
+        13440
+      ],
+      "radius": 16,
+      "minY": 9,
+      "maxY": 17,
+      "bearingSamples": 25,
+      "surfaceMaterials": [
+        272,
+        400,
+        502,
+        503,
+        504
+      ],
+      "waterSamples": 0
+    },
+    "modulePins": [
+      {
+        "path": "src/manual-biomes/mountain-v8-new-world-admission.mjs",
+        "sha256": "33c2f6a8876c6cb68e40b01553ea4d25e7889741f4ef41e518158cd0d89cebe6"
+      },
+      {
+        "path": "src/civilization/site-discovery.mjs",
+        "sha256": "3efc50bd715ce2b6691a5e7c013ab52470518db4eddbb13cffa071ad9e1085e9"
+      },
+      {
+        "path": "src/civilization/village-plot.mjs",
+        "sha256": "b8565a388532c9a2e5ba91209829ffa38922910c6c8b235b669a11f4b2c97401"
+      },
+      {
+        "path": "src/civilization/settlement-materializer.mjs",
+        "sha256": "538ac5cc8627e09af625828a7b7705f3521ee4ddc9e62a041f66e2ae2012d7ab"
+      },
+      {
+        "path": "src/civilization/placement-save-repair.mjs",
+        "sha256": "170bbca28b1c972a51333674f2b6ca2e3e9ef489ba3e80c09b6a76119380ee16"
+      },
+      {
+        "path": "src/civilization/placement-stage.mjs",
+        "sha256": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde"
+      },
+      {
+        "path": "tools/civilization/open-staged-shop-world.mjs",
+        "sha256": "ff3bc6ef7755206a9dbd1e1a89055501800480bf553f46623deef1a5f7ecd85a"
+      },
+      {
+        "path": "src/civilization/original-material-workshops.mjs",
+        "sha256": "74f8855ebbc17187f2afcc77f3980ed2c9945bfe53643972517938af30d0e1a3"
+      },
+      {
+        "path": "src/civilization/village-connection.mjs",
+        "sha256": "e1c56e44720a6619c20bc22487ac4bbf20ab7d89797e97c2b83a61b3d7588d75"
+      },
+      {
+        "path": "src/civilization/combined-settlement-region.mjs",
+        "sha256": "1c08296bb4403ecccfaecea0a3284b896a2b8a65463d1917ef660de7a7985c13"
+      },
+      {
+        "path": "tools/civilization/prestige-owner-claims.mjs",
+        "sha256": "8f152ed1384f8091c753069327f5c65725df31a33eebd9cd1277c396e77e354f"
+      },
+      {
+        "path": "tools/civilization/prestige-foreground-clear-exterior.mjs",
+        "sha256": "cf812c89a01f171c95a2fa71bbca3931bebbe080be86b34e3f6afb9492ea4b6e"
+      },
+      {
+        "path": "src/voxel.mjs",
+        "sha256": "9a8e2c2989b595b484b72bd92dcf555888858e31baacd8cb39f4c643f96c12e7"
+      },
+      {
+        "path": "src/physics.mjs",
+        "sha256": "bdfd703f1aadf19fba9d55c8d5d1082d8d453d09c0f5d8d7dc0f06bf2d1c27e0"
+      },
+      {
+        "path": "src/civilization/desert-village-workplaces.mjs",
+        "sha256": "8f8a5efe6e522abb6c94702079959129b84d1d2e59caeb80d631c99fb8b19977"
+      },
+      {
+        "path": "src/civilization/manual14-expanded-world.mjs",
+        "sha256": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+      },
+      {
+        "path": "src/civilization/settlement-foundation-centers.mjs",
+        "sha256": "bc923902949e224ddb41ed840c88d5823861a74ebdaf35506e25dea19854ac1b"
+      },
+      {
+        "path": "tools/civilization/empty-terrain-survey.mjs",
+        "sha256": "5a6c68792180958bb701df4a373a9d73aaa5a01853ad2df2fd45f81b06a8a6ee"
+      },
+      {
+        "path": "tools/civilization/original-module-placement.mjs",
+        "sha256": "407641294bfb904deb4f5bb74164571307a466dc3d6dde42cc1b0afe48b18722"
+      },
+      {
+        "path": "src/builder-assets/manual14-expanded-store.mjs",
+        "sha256": "e1f0ff5f61ff7674f5c9e1eff9ff75c878b66a43a94dce996f4b3e06f4de3f0a"
+      },
+      {
+        "path": "src/civilization/manual14-construction-world-storage.mjs",
+        "sha256": "6b18b270e4d347ab724881d400c36db750cd8760d9a2e971e00f74d89d0d71f1"
+      },
+      {
+        "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+        "sha256": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+      },
+      {
+        "path": "src/civilization/mining-inset-source-lineage.mjs",
+        "sha256": "0a171e6e7486f6486f555f86848573dd2d5ae6a6e4f329558ebb33f2bcdbdfdb"
+      }
+    ],
+    "nominationOnly": [
+      32751,
+      11,
+      13551
+    ],
+    "rankedOrigins": [
+      [
+        32751,
+        11,
+        13551
+      ],
+      [
+        32751,
+        11,
+        13550
+      ],
+      [
+        32750,
+        11,
+        13551
+      ],
+      [
+        32752,
+        11,
+        13551
+      ]
+    ],
+    "refusals": [
+      {
+        "phase": "rank",
+        "attempts": 4,
+        "refusals": {
+          "unconnected-plot": 3
+        }
+      }
+    ],
+    "candidate": {
+      "plan": {
+        "ok": true,
+        "canonicalId": "r3a:mining-workshop:mountain:small:1",
+        "sourceVersion": "c566f7ecd30f12910e0b4771208a6469711b35d610eb680f17fc56742bc6b89c",
+        "origin": [
+          32751,
+          11,
+          13551
+        ],
+        "turns": 0,
+        "bounds": {
+          "min": [
+            32750,
+            11,
+            13550
+          ],
+          "max": [
+            32778,
+            36,
+            13579
+          ]
+        },
+        "foundation": [
+          {
+            "x": 32751,
+            "z": 13554,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13555,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13556,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13557,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13559,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13560,
+            "fromY": 9,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13561,
+            "fromY": 9,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13562,
+            "fromY": 9,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13563,
+            "fromY": 9,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13564,
+            "fromY": 9,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13565,
+            "fromY": 9,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13566,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13567,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13568,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13569,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13570,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32751,
+            "z": 13577,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13555,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13556,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13557,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13559,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13560,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13561,
+            "fromY": 9,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13562,
+            "fromY": 9,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13563,
+            "fromY": 9,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13564,
+            "fromY": 9,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13565,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13566,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13567,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13568,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13569,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32752,
+            "z": 13570,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32753,
+            "z": 13555,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32753,
+            "z": 13556,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32753,
+            "z": 13557,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32753,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32753,
+            "z": 13559,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32753,
+            "z": 13560,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32753,
+            "z": 13561,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32753,
+            "z": 13562,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32753,
+            "z": 13563,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32753,
+            "z": 13564,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32753,
+            "z": 13565,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32753,
+            "z": 13566,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32753,
+            "z": 13567,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32753,
+            "z": 13568,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32753,
+            "z": 13569,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32754,
+            "z": 13556,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32754,
+            "z": 13557,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32754,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32754,
+            "z": 13559,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32754,
+            "z": 13560,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32754,
+            "z": 13561,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32754,
+            "z": 13562,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32754,
+            "z": 13563,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32754,
+            "z": 13564,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32754,
+            "z": 13565,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32754,
+            "z": 13566,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32754,
+            "z": 13567,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32754,
+            "z": 13568,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32755,
+            "z": 13556,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32755,
+            "z": 13557,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32755,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32755,
+            "z": 13559,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32755,
+            "z": 13560,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32755,
+            "z": 13561,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32755,
+            "z": 13562,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32755,
+            "z": 13563,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32755,
+            "z": 13564,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32755,
+            "z": 13565,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32755,
+            "z": 13566,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32755,
+            "z": 13567,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32755,
+            "z": 13568,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32756,
+            "z": 13557,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32756,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32756,
+            "z": 13559,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32756,
+            "z": 13560,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32756,
+            "z": 13561,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32756,
+            "z": 13562,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32756,
+            "z": 13563,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32756,
+            "z": 13564,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32756,
+            "z": 13565,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32756,
+            "z": 13566,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32756,
+            "z": 13567,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32757,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32757,
+            "z": 13559,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32757,
+            "z": 13560,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32757,
+            "z": 13561,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32757,
+            "z": 13562,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32757,
+            "z": 13563,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32757,
+            "z": 13564,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32757,
+            "z": 13565,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32757,
+            "z": 13566,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32757,
+            "z": 13567,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32758,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32758,
+            "z": 13559,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32758,
+            "z": 13560,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32758,
+            "z": 13561,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32758,
+            "z": 13562,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32758,
+            "z": 13563,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32758,
+            "z": 13564,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32758,
+            "z": 13565,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32758,
+            "z": 13566,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32759,
+            "z": 13559,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32759,
+            "z": 13560,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32759,
+            "z": 13561,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32759,
+            "z": 13562,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32759,
+            "z": 13563,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32759,
+            "z": 13564,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32759,
+            "z": 13565,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32760,
+            "z": 13559,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32760,
+            "z": 13560,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32760,
+            "z": 13561,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32760,
+            "z": 13562,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32760,
+            "z": 13563,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32760,
+            "z": 13564,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32760,
+            "z": 13565,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32761,
+            "z": 13560,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32761,
+            "z": 13561,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32761,
+            "z": 13562,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32761,
+            "z": 13563,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32761,
+            "z": 13564,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32763,
+            "z": 13551,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32763,
+            "z": 13552,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32763,
+            "z": 13553,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32763,
+            "z": 13554,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32763,
+            "z": 13555,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32763,
+            "z": 13556,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32764,
+            "z": 13551,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32764,
+            "z": 13552,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32764,
+            "z": 13553,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32764,
+            "z": 13554,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32764,
+            "z": 13555,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32764,
+            "z": 13556,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32764,
+            "z": 13557,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32765,
+            "z": 13551,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32765,
+            "z": 13552,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32765,
+            "z": 13553,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32765,
+            "z": 13554,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32765,
+            "z": 13555,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32765,
+            "z": 13556,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32765,
+            "z": 13557,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32765,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32766,
+            "z": 13551,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32766,
+            "z": 13552,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32766,
+            "z": 13553,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32766,
+            "z": 13554,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32766,
+            "z": 13555,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32766,
+            "z": 13556,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32766,
+            "z": 13557,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32766,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32767,
+            "z": 13551,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32767,
+            "z": 13552,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32767,
+            "z": 13553,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32767,
+            "z": 13554,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32767,
+            "z": 13555,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32767,
+            "z": 13556,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32767,
+            "z": 13557,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32767,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32768,
+            "z": 13551,
+            "fromY": 9,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32768,
+            "z": 13552,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32768,
+            "z": 13553,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32768,
+            "z": 13554,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32768,
+            "z": 13555,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32768,
+            "z": 13556,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32768,
+            "z": 13557,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32768,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32769,
+            "z": 13551,
+            "fromY": 9,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32769,
+            "z": 13552,
+            "fromY": 9,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32769,
+            "z": 13553,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32769,
+            "z": 13554,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32769,
+            "z": 13555,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32769,
+            "z": 13556,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32769,
+            "z": 13557,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32769,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32770,
+            "z": 13551,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32770,
+            "z": 13552,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32770,
+            "z": 13553,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32770,
+            "z": 13554,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32770,
+            "z": 13555,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32770,
+            "z": 13556,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32770,
+            "z": 13557,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32770,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32771,
+            "z": 13551,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32771,
+            "z": 13552,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32771,
+            "z": 13553,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32771,
+            "z": 13554,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32771,
+            "z": 13555,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32771,
+            "z": 13556,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32771,
+            "z": 13557,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32771,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32772,
+            "z": 13551,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32772,
+            "z": 13552,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32772,
+            "z": 13553,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32772,
+            "z": 13554,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32772,
+            "z": 13555,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32772,
+            "z": 13556,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32772,
+            "z": 13557,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32772,
+            "z": 13558,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32774,
+            "z": 13573,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32774,
+            "z": 13574,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32774,
+            "z": 13575,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32774,
+            "z": 13576,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32775,
+            "z": 13569,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32775,
+            "z": 13570,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32775,
+            "z": 13571,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32775,
+            "z": 13572,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32775,
+            "z": 13573,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32775,
+            "z": 13574,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32775,
+            "z": 13575,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32775,
+            "z": 13576,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32775,
+            "z": 13577,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32776,
+            "z": 13566,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32776,
+            "z": 13567,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32776,
+            "z": 13568,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32776,
+            "z": 13569,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32776,
+            "z": 13570,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32776,
+            "z": 13571,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32776,
+            "z": 13572,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32776,
+            "z": 13573,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32776,
+            "z": 13574,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32776,
+            "z": 13575,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32776,
+            "z": 13576,
+            "fromY": 10,
+            "toYExclusive": 11
+          },
+          {
+            "x": 32776,
+            "z": 13577,
+            "fromY": 10,
+            "toYExclusive": 11
+          }
+        ],
+        "foundationCells": 239,
+        "entrances": [
+          {
+            "at": [
+              32763,
+              13,
+              13577
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ]
+      },
+      "approaches": [
+        [
+          [
+            32763,
+            12,
+            13578
+          ],
+          [
+            32763,
+            12,
+            13579
+          ],
+          [
+            32763,
+            12,
+            13580
+          ],
+          [
+            32763,
+            12,
+            13581
+          ],
+          [
+            32763,
+            12,
+            13582
+          ]
+        ]
+      ],
+      "approachFill": [
+        {
+          "x": 32763,
+          "z": 13578,
+          "fromY": 11,
+          "toYExclusive": 12
+        }
+      ]
+    },
+    "role": {
+      "contract": {
+        "canonicalId": "r3a:mining-workshop:mountain:small:1",
+        "sourceVersion": "c566f7ecd30f12910e0b4771208a6469711b35d610eb680f17fc56742bc6b89c",
+        "placementContractSha256": "5b37958760558f490da0e6544d81a8f96048eadcdf1ff0ebed716c2665195052",
+        "building": "Tunnelmouth Equipment Store",
+        "biome": "mountain",
+        "size": "small",
+        "classification": "village",
+        "turns": 0,
+        "key": "r3a-mining-workshop-mountain-small-1",
+        "occupation": "mining-workshop",
+        "displayName": "Mining Workshop",
+        "intents": {
+          "travel": [
+            "carry-flint-flakes",
+            "return-to-preparation"
+          ],
+          "rest": [
+            "deliver-flint-flakes",
+            "prepare-flint-flakes"
+          ]
+        },
+        "publicShift": 0,
+        "registryGeneration": "civ-r3a-mining-workshop-mountain-small-1-worker-v1",
+        "stockPolicyRevision": "adventure:ad6:r3a-mining-workshop-mountain-small-1-workday-v1",
+        "extents": {
+          "x": 26,
+          "z": 27
+        },
+        "gate": [
+          12,
+          2,
+          26
+        ],
+        "floor": {
+          "asset": "pack1:007",
+          "variant": "lower"
+        },
+        "route": [
+          [
+            7,
+            1.5,
+            6
+          ],
+          [
+            8,
+            1.5,
+            6
+          ],
+          [
+            9,
+            1.5,
+            6
+          ],
+          [
+            10,
+            1.5,
+            6
+          ],
+          [
+            11,
+            1.5,
+            6
+          ],
+          [
+            12,
+            1.5,
+            6
+          ],
+          [
+            13,
+            1.5,
+            6
+          ],
+          [
+            13,
+            1.5,
+            7
+          ],
+          [
+            13,
+            1.5,
+            8
+          ],
+          [
+            13,
+            1.5,
+            9
+          ],
+          [
+            13,
+            1.5,
+            10
+          ],
+          [
+            13,
+            1.5,
+            11
+          ],
+          [
+            13,
+            1.5,
+            12
+          ],
+          [
+            13,
+            1.5,
+            13
+          ],
+          [
+            13,
+            1.5,
+            14
+          ],
+          [
+            14,
+            1.5,
+            14
+          ],
+          [
+            15,
+            1.5,
+            14
+          ],
+          [
+            16,
+            1.5,
+            14
+          ],
+          [
+            16,
+            1.5,
+            15
+          ],
+          [
+            16,
+            1.5,
+            16
+          ],
+          [
+            16,
+            1.5,
+            17
+          ],
+          [
+            16,
+            1.5,
+            18
+          ],
+          [
+            16,
+            1.5,
+            19
+          ],
+          [
+            16,
+            1.5,
+            20
+          ]
+        ],
+        "publicCell": [
+          16,
+          1.5,
+          21
+        ],
+        "fixtures": [
+          {
+            "at": [
+              6,
+              2,
+              6
+            ],
+            "asset": "pack1:007",
+            "orientation": 0,
+            "numericId": 15,
+            "variant": "lower"
+          },
+          {
+            "at": [
+              17,
+              2,
+              20
+            ],
+            "asset": "pack4:057",
+            "orientation": 0,
+            "numericId": 170
+          }
+        ],
+        "sourceLineage": "source-local-mining-inset",
+        "priorRoleCredit": false,
+        "priorPlacementCredit": false
+      },
+      "route": [
+        [
+          32758.5,
+          12.5,
+          13557.5
+        ],
+        [
+          32759.5,
+          12.5,
+          13557.5
+        ],
+        [
+          32760.5,
+          12.5,
+          13557.5
+        ],
+        [
+          32761.5,
+          12.5,
+          13557.5
+        ],
+        [
+          32762.5,
+          12.5,
+          13557.5
+        ],
+        [
+          32763.5,
+          12.5,
+          13557.5
+        ],
+        [
+          32764.5,
+          12.5,
+          13557.5
+        ],
+        [
+          32764.5,
+          12.5,
+          13558.5
+        ],
+        [
+          32764.5,
+          12.5,
+          13559.5
+        ],
+        [
+          32764.5,
+          12.5,
+          13560.5
+        ],
+        [
+          32764.5,
+          12.5,
+          13561.5
+        ],
+        [
+          32764.5,
+          12.5,
+          13562.5
+        ],
+        [
+          32764.5,
+          12.5,
+          13563.5
+        ],
+        [
+          32764.5,
+          12.5,
+          13564.5
+        ],
+        [
+          32764.5,
+          12.5,
+          13565.5
+        ],
+        [
+          32765.5,
+          12.5,
+          13565.5
+        ],
+        [
+          32766.5,
+          12.5,
+          13565.5
+        ],
+        [
+          32767.5,
+          12.5,
+          13565.5
+        ],
+        [
+          32767.5,
+          12.5,
+          13566.5
+        ],
+        [
+          32767.5,
+          12.5,
+          13567.5
+        ],
+        [
+          32767.5,
+          12.5,
+          13568.5
+        ],
+        [
+          32767.5,
+          12.5,
+          13569.5
+        ],
+        [
+          32767.5,
+          12.5,
+          13570.5
+        ],
+        [
+          32767.5,
+          12.5,
+          13571.5
+        ]
+      ],
+      "publicCell": [
+        32767,
+        12.5,
+        13572
+      ]
+    },
+    "road": [
+      {
+        "at": [
+          32764,
+          11,
+          13582
+        ],
+        "prior": 1,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          32765,
+          11,
+          13582
+        ],
+        "prior": 1,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      },
+      {
+        "at": [
+          32766,
+          11,
+          13582
+        ],
+        "prior": 1,
+        "state": {
+          "id": 71,
+          "rotation": 1
+        }
+      }
+    ],
+    "roadLinks": [
+      [
+        [
+          32763,
+          12,
+          13582
+        ],
+        [
+          32764,
+          12,
+          13582
+        ],
+        [
+          32765,
+          12,
+          13582
+        ],
+        [
+          32766,
+          12,
+          13582
+        ],
+        [
+          32767,
+          12,
+          13582
+        ]
+      ]
+    ],
+    "placementSha256": "dac4a39dcadb14569df0a36949849ccd664511dbd93724c41f72c9efebf0d744",
+    "pavingSha256": "8d513a60b5dc05128ea097181d83f302c6399f71c57dcecac8f02e780740c7ff",
+    "ownerColumns": [
+      "32750,13550",
+      "32750,13551",
+      "32750,13552",
+      "32750,13553",
+      "32750,13554",
+      "32750,13555",
+      "32750,13556",
+      "32750,13557",
+      "32750,13558",
+      "32750,13559",
+      "32750,13560",
+      "32750,13561",
+      "32750,13562",
+      "32750,13563",
+      "32750,13564",
+      "32750,13565",
+      "32750,13566",
+      "32750,13567",
+      "32750,13568",
+      "32750,13569",
+      "32750,13570",
+      "32750,13571",
+      "32750,13572",
+      "32750,13573",
+      "32750,13574",
+      "32750,13575",
+      "32750,13576",
+      "32750,13577",
+      "32750,13578",
+      "32750,13579",
+      "32751,13550",
+      "32751,13551",
+      "32751,13552",
+      "32751,13553",
+      "32751,13554",
+      "32751,13555",
+      "32751,13556",
+      "32751,13557",
+      "32751,13558",
+      "32751,13559",
+      "32751,13560",
+      "32751,13561",
+      "32751,13562",
+      "32751,13563",
+      "32751,13564",
+      "32751,13565",
+      "32751,13566",
+      "32751,13567",
+      "32751,13568",
+      "32751,13569",
+      "32751,13570",
+      "32751,13571",
+      "32751,13572",
+      "32751,13573",
+      "32751,13574",
+      "32751,13575",
+      "32751,13576",
+      "32751,13577",
+      "32751,13578",
+      "32751,13579",
+      "32752,13550",
+      "32752,13551",
+      "32752,13552",
+      "32752,13553",
+      "32752,13554",
+      "32752,13555",
+      "32752,13556",
+      "32752,13557",
+      "32752,13558",
+      "32752,13559",
+      "32752,13560",
+      "32752,13561",
+      "32752,13562",
+      "32752,13563",
+      "32752,13564",
+      "32752,13565",
+      "32752,13566",
+      "32752,13567",
+      "32752,13568",
+      "32752,13569",
+      "32752,13570",
+      "32752,13571",
+      "32752,13572",
+      "32752,13573",
+      "32752,13574",
+      "32752,13575",
+      "32752,13576",
+      "32752,13577",
+      "32752,13578",
+      "32752,13579",
+      "32753,13550",
+      "32753,13551",
+      "32753,13552",
+      "32753,13553",
+      "32753,13554",
+      "32753,13555",
+      "32753,13556",
+      "32753,13557",
+      "32753,13558",
+      "32753,13559",
+      "32753,13560",
+      "32753,13561",
+      "32753,13562",
+      "32753,13563",
+      "32753,13564",
+      "32753,13565",
+      "32753,13566",
+      "32753,13567",
+      "32753,13568",
+      "32753,13569",
+      "32753,13570",
+      "32753,13571",
+      "32753,13572",
+      "32753,13573",
+      "32753,13574",
+      "32753,13575",
+      "32753,13576",
+      "32753,13577",
+      "32753,13578",
+      "32753,13579",
+      "32754,13550",
+      "32754,13551",
+      "32754,13552",
+      "32754,13553",
+      "32754,13554",
+      "32754,13555",
+      "32754,13556",
+      "32754,13557",
+      "32754,13558",
+      "32754,13559",
+      "32754,13560",
+      "32754,13561",
+      "32754,13562",
+      "32754,13563",
+      "32754,13564",
+      "32754,13565",
+      "32754,13566",
+      "32754,13567",
+      "32754,13568",
+      "32754,13569",
+      "32754,13570",
+      "32754,13571",
+      "32754,13572",
+      "32754,13573",
+      "32754,13574",
+      "32754,13575",
+      "32754,13576",
+      "32754,13577",
+      "32754,13578",
+      "32754,13579",
+      "32755,13550",
+      "32755,13551",
+      "32755,13552",
+      "32755,13553",
+      "32755,13554",
+      "32755,13555",
+      "32755,13556",
+      "32755,13557",
+      "32755,13558",
+      "32755,13559",
+      "32755,13560",
+      "32755,13561",
+      "32755,13562",
+      "32755,13563",
+      "32755,13564",
+      "32755,13565",
+      "32755,13566",
+      "32755,13567",
+      "32755,13568",
+      "32755,13569",
+      "32755,13570",
+      "32755,13571",
+      "32755,13572",
+      "32755,13573",
+      "32755,13574",
+      "32755,13575",
+      "32755,13576",
+      "32755,13577",
+      "32755,13578",
+      "32755,13579",
+      "32756,13550",
+      "32756,13551",
+      "32756,13552",
+      "32756,13553",
+      "32756,13554",
+      "32756,13555",
+      "32756,13556",
+      "32756,13557",
+      "32756,13558",
+      "32756,13559",
+      "32756,13560",
+      "32756,13561",
+      "32756,13562",
+      "32756,13563",
+      "32756,13564",
+      "32756,13565",
+      "32756,13566",
+      "32756,13567",
+      "32756,13568",
+      "32756,13569",
+      "32756,13570",
+      "32756,13571",
+      "32756,13572",
+      "32756,13573",
+      "32756,13574",
+      "32756,13575",
+      "32756,13576",
+      "32756,13577",
+      "32756,13578",
+      "32756,13579",
+      "32757,13550",
+      "32757,13551",
+      "32757,13552",
+      "32757,13553",
+      "32757,13554",
+      "32757,13555",
+      "32757,13556",
+      "32757,13557",
+      "32757,13558",
+      "32757,13559",
+      "32757,13560",
+      "32757,13561",
+      "32757,13562",
+      "32757,13563",
+      "32757,13564",
+      "32757,13565",
+      "32757,13566",
+      "32757,13567",
+      "32757,13568",
+      "32757,13569",
+      "32757,13570",
+      "32757,13571",
+      "32757,13572",
+      "32757,13573",
+      "32757,13574",
+      "32757,13575",
+      "32757,13576",
+      "32757,13577",
+      "32757,13578",
+      "32757,13579",
+      "32758,13550",
+      "32758,13551",
+      "32758,13552",
+      "32758,13553",
+      "32758,13554",
+      "32758,13555",
+      "32758,13556",
+      "32758,13557",
+      "32758,13558",
+      "32758,13559",
+      "32758,13560",
+      "32758,13561",
+      "32758,13562",
+      "32758,13563",
+      "32758,13564",
+      "32758,13565",
+      "32758,13566",
+      "32758,13567",
+      "32758,13568",
+      "32758,13569",
+      "32758,13570",
+      "32758,13571",
+      "32758,13572",
+      "32758,13573",
+      "32758,13574",
+      "32758,13575",
+      "32758,13576",
+      "32758,13577",
+      "32758,13578",
+      "32758,13579",
+      "32759,13550",
+      "32759,13551",
+      "32759,13552",
+      "32759,13553",
+      "32759,13554",
+      "32759,13555",
+      "32759,13556",
+      "32759,13557",
+      "32759,13558",
+      "32759,13559",
+      "32759,13560",
+      "32759,13561",
+      "32759,13562",
+      "32759,13563",
+      "32759,13564",
+      "32759,13565",
+      "32759,13566",
+      "32759,13567",
+      "32759,13568",
+      "32759,13569",
+      "32759,13570",
+      "32759,13571",
+      "32759,13572",
+      "32759,13573",
+      "32759,13574",
+      "32759,13575",
+      "32759,13576",
+      "32759,13577",
+      "32759,13578",
+      "32759,13579",
+      "32760,13550",
+      "32760,13551",
+      "32760,13552",
+      "32760,13553",
+      "32760,13554",
+      "32760,13555",
+      "32760,13556",
+      "32760,13557",
+      "32760,13558",
+      "32760,13559",
+      "32760,13560",
+      "32760,13561",
+      "32760,13562",
+      "32760,13563",
+      "32760,13564",
+      "32760,13565",
+      "32760,13566",
+      "32760,13567",
+      "32760,13568",
+      "32760,13569",
+      "32760,13570",
+      "32760,13571",
+      "32760,13572",
+      "32760,13573",
+      "32760,13574",
+      "32760,13575",
+      "32760,13576",
+      "32760,13577",
+      "32760,13578",
+      "32760,13579",
+      "32761,13550",
+      "32761,13551",
+      "32761,13552",
+      "32761,13553",
+      "32761,13554",
+      "32761,13555",
+      "32761,13556",
+      "32761,13557",
+      "32761,13558",
+      "32761,13559",
+      "32761,13560",
+      "32761,13561",
+      "32761,13562",
+      "32761,13563",
+      "32761,13564",
+      "32761,13565",
+      "32761,13566",
+      "32761,13567",
+      "32761,13568",
+      "32761,13569",
+      "32761,13570",
+      "32761,13571",
+      "32761,13572",
+      "32761,13573",
+      "32761,13574",
+      "32761,13575",
+      "32761,13576",
+      "32761,13577",
+      "32761,13578",
+      "32761,13579",
+      "32762,13550",
+      "32762,13551",
+      "32762,13552",
+      "32762,13553",
+      "32762,13554",
+      "32762,13555",
+      "32762,13556",
+      "32762,13557",
+      "32762,13558",
+      "32762,13559",
+      "32762,13560",
+      "32762,13561",
+      "32762,13562",
+      "32762,13563",
+      "32762,13564",
+      "32762,13565",
+      "32762,13566",
+      "32762,13567",
+      "32762,13568",
+      "32762,13569",
+      "32762,13570",
+      "32762,13571",
+      "32762,13572",
+      "32762,13573",
+      "32762,13574",
+      "32762,13575",
+      "32762,13576",
+      "32762,13577",
+      "32762,13578",
+      "32762,13579",
+      "32763,13550",
+      "32763,13551",
+      "32763,13552",
+      "32763,13553",
+      "32763,13554",
+      "32763,13555",
+      "32763,13556",
+      "32763,13557",
+      "32763,13558",
+      "32763,13559",
+      "32763,13560",
+      "32763,13561",
+      "32763,13562",
+      "32763,13563",
+      "32763,13564",
+      "32763,13565",
+      "32763,13566",
+      "32763,13567",
+      "32763,13568",
+      "32763,13569",
+      "32763,13570",
+      "32763,13571",
+      "32763,13572",
+      "32763,13573",
+      "32763,13574",
+      "32763,13575",
+      "32763,13576",
+      "32763,13577",
+      "32763,13578",
+      "32763,13579",
+      "32763,13580",
+      "32763,13581",
+      "32763,13582",
+      "32764,13550",
+      "32764,13551",
+      "32764,13552",
+      "32764,13553",
+      "32764,13554",
+      "32764,13555",
+      "32764,13556",
+      "32764,13557",
+      "32764,13558",
+      "32764,13559",
+      "32764,13560",
+      "32764,13561",
+      "32764,13562",
+      "32764,13563",
+      "32764,13564",
+      "32764,13565",
+      "32764,13566",
+      "32764,13567",
+      "32764,13568",
+      "32764,13569",
+      "32764,13570",
+      "32764,13571",
+      "32764,13572",
+      "32764,13573",
+      "32764,13574",
+      "32764,13575",
+      "32764,13576",
+      "32764,13577",
+      "32764,13578",
+      "32764,13579",
+      "32764,13582",
+      "32765,13550",
+      "32765,13551",
+      "32765,13552",
+      "32765,13553",
+      "32765,13554",
+      "32765,13555",
+      "32765,13556",
+      "32765,13557",
+      "32765,13558",
+      "32765,13559",
+      "32765,13560",
+      "32765,13561",
+      "32765,13562",
+      "32765,13563",
+      "32765,13564",
+      "32765,13565",
+      "32765,13566",
+      "32765,13567",
+      "32765,13568",
+      "32765,13569",
+      "32765,13570",
+      "32765,13571",
+      "32765,13572",
+      "32765,13573",
+      "32765,13574",
+      "32765,13575",
+      "32765,13576",
+      "32765,13577",
+      "32765,13578",
+      "32765,13579",
+      "32765,13582",
+      "32766,13550",
+      "32766,13551",
+      "32766,13552",
+      "32766,13553",
+      "32766,13554",
+      "32766,13555",
+      "32766,13556",
+      "32766,13557",
+      "32766,13558",
+      "32766,13559",
+      "32766,13560",
+      "32766,13561",
+      "32766,13562",
+      "32766,13563",
+      "32766,13564",
+      "32766,13565",
+      "32766,13566",
+      "32766,13567",
+      "32766,13568",
+      "32766,13569",
+      "32766,13570",
+      "32766,13571",
+      "32766,13572",
+      "32766,13573",
+      "32766,13574",
+      "32766,13575",
+      "32766,13576",
+      "32766,13577",
+      "32766,13578",
+      "32766,13579",
+      "32766,13582",
+      "32767,13550",
+      "32767,13551",
+      "32767,13552",
+      "32767,13553",
+      "32767,13554",
+      "32767,13555",
+      "32767,13556",
+      "32767,13557",
+      "32767,13558",
+      "32767,13559",
+      "32767,13560",
+      "32767,13561",
+      "32767,13562",
+      "32767,13563",
+      "32767,13564",
+      "32767,13565",
+      "32767,13566",
+      "32767,13567",
+      "32767,13568",
+      "32767,13569",
+      "32767,13570",
+      "32767,13571",
+      "32767,13572",
+      "32767,13573",
+      "32767,13574",
+      "32767,13575",
+      "32767,13576",
+      "32767,13577",
+      "32767,13578",
+      "32767,13579",
+      "32768,13550",
+      "32768,13551",
+      "32768,13552",
+      "32768,13553",
+      "32768,13554",
+      "32768,13555",
+      "32768,13556",
+      "32768,13557",
+      "32768,13558",
+      "32768,13559",
+      "32768,13560",
+      "32768,13561",
+      "32768,13562",
+      "32768,13563",
+      "32768,13564",
+      "32768,13565",
+      "32768,13566",
+      "32768,13567",
+      "32768,13568",
+      "32768,13569",
+      "32768,13570",
+      "32768,13571",
+      "32768,13572",
+      "32768,13573",
+      "32768,13574",
+      "32768,13575",
+      "32768,13576",
+      "32768,13577",
+      "32768,13578",
+      "32768,13579",
+      "32769,13550",
+      "32769,13551",
+      "32769,13552",
+      "32769,13553",
+      "32769,13554",
+      "32769,13555",
+      "32769,13556",
+      "32769,13557",
+      "32769,13558",
+      "32769,13559",
+      "32769,13560",
+      "32769,13561",
+      "32769,13562",
+      "32769,13563",
+      "32769,13564",
+      "32769,13565",
+      "32769,13566",
+      "32769,13567",
+      "32769,13568",
+      "32769,13569",
+      "32769,13570",
+      "32769,13571",
+      "32769,13572",
+      "32769,13573",
+      "32769,13574",
+      "32769,13575",
+      "32769,13576",
+      "32769,13577",
+      "32769,13578",
+      "32769,13579",
+      "32770,13550",
+      "32770,13551",
+      "32770,13552",
+      "32770,13553",
+      "32770,13554",
+      "32770,13555",
+      "32770,13556",
+      "32770,13557",
+      "32770,13558",
+      "32770,13559",
+      "32770,13560",
+      "32770,13561",
+      "32770,13562",
+      "32770,13563",
+      "32770,13564",
+      "32770,13565",
+      "32770,13566",
+      "32770,13567",
+      "32770,13568",
+      "32770,13569",
+      "32770,13570",
+      "32770,13571",
+      "32770,13572",
+      "32770,13573",
+      "32770,13574",
+      "32770,13575",
+      "32770,13576",
+      "32770,13577",
+      "32770,13578",
+      "32770,13579",
+      "32771,13550",
+      "32771,13551",
+      "32771,13552",
+      "32771,13553",
+      "32771,13554",
+      "32771,13555",
+      "32771,13556",
+      "32771,13557",
+      "32771,13558",
+      "32771,13559",
+      "32771,13560",
+      "32771,13561",
+      "32771,13562",
+      "32771,13563",
+      "32771,13564",
+      "32771,13565",
+      "32771,13566",
+      "32771,13567",
+      "32771,13568",
+      "32771,13569",
+      "32771,13570",
+      "32771,13571",
+      "32771,13572",
+      "32771,13573",
+      "32771,13574",
+      "32771,13575",
+      "32771,13576",
+      "32771,13577",
+      "32771,13578",
+      "32771,13579",
+      "32772,13550",
+      "32772,13551",
+      "32772,13552",
+      "32772,13553",
+      "32772,13554",
+      "32772,13555",
+      "32772,13556",
+      "32772,13557",
+      "32772,13558",
+      "32772,13559",
+      "32772,13560",
+      "32772,13561",
+      "32772,13562",
+      "32772,13563",
+      "32772,13564",
+      "32772,13565",
+      "32772,13566",
+      "32772,13567",
+      "32772,13568",
+      "32772,13569",
+      "32772,13570",
+      "32772,13571",
+      "32772,13572",
+      "32772,13573",
+      "32772,13574",
+      "32772,13575",
+      "32772,13576",
+      "32772,13577",
+      "32772,13578",
+      "32772,13579",
+      "32773,13550",
+      "32773,13551",
+      "32773,13552",
+      "32773,13553",
+      "32773,13554",
+      "32773,13555",
+      "32773,13556",
+      "32773,13557",
+      "32773,13558",
+      "32773,13559",
+      "32773,13560",
+      "32773,13561",
+      "32773,13562",
+      "32773,13563",
+      "32773,13564",
+      "32773,13565",
+      "32773,13566",
+      "32773,13567",
+      "32773,13568",
+      "32773,13569",
+      "32773,13570",
+      "32773,13571",
+      "32773,13572",
+      "32773,13573",
+      "32773,13574",
+      "32773,13575",
+      "32773,13576",
+      "32773,13577",
+      "32773,13578",
+      "32773,13579",
+      "32774,13550",
+      "32774,13551",
+      "32774,13552",
+      "32774,13553",
+      "32774,13554",
+      "32774,13555",
+      "32774,13556",
+      "32774,13557",
+      "32774,13558",
+      "32774,13559",
+      "32774,13560",
+      "32774,13561",
+      "32774,13562",
+      "32774,13563",
+      "32774,13564",
+      "32774,13565",
+      "32774,13566",
+      "32774,13567",
+      "32774,13568",
+      "32774,13569",
+      "32774,13570",
+      "32774,13571",
+      "32774,13572",
+      "32774,13573",
+      "32774,13574",
+      "32774,13575",
+      "32774,13576",
+      "32774,13577",
+      "32774,13578",
+      "32774,13579",
+      "32775,13550",
+      "32775,13551",
+      "32775,13552",
+      "32775,13553",
+      "32775,13554",
+      "32775,13555",
+      "32775,13556",
+      "32775,13557",
+      "32775,13558",
+      "32775,13559",
+      "32775,13560",
+      "32775,13561",
+      "32775,13562",
+      "32775,13563",
+      "32775,13564",
+      "32775,13565",
+      "32775,13566",
+      "32775,13567",
+      "32775,13568",
+      "32775,13569",
+      "32775,13570",
+      "32775,13571",
+      "32775,13572",
+      "32775,13573",
+      "32775,13574",
+      "32775,13575",
+      "32775,13576",
+      "32775,13577",
+      "32775,13578",
+      "32775,13579",
+      "32776,13550",
+      "32776,13551",
+      "32776,13552",
+      "32776,13553",
+      "32776,13554",
+      "32776,13555",
+      "32776,13556",
+      "32776,13557",
+      "32776,13558",
+      "32776,13559",
+      "32776,13560",
+      "32776,13561",
+      "32776,13562",
+      "32776,13563",
+      "32776,13564",
+      "32776,13565",
+      "32776,13566",
+      "32776,13567",
+      "32776,13568",
+      "32776,13569",
+      "32776,13570",
+      "32776,13571",
+      "32776,13572",
+      "32776,13573",
+      "32776,13574",
+      "32776,13575",
+      "32776,13576",
+      "32776,13577",
+      "32776,13578",
+      "32776,13579",
+      "32777,13550",
+      "32777,13551",
+      "32777,13552",
+      "32777,13553",
+      "32777,13554",
+      "32777,13555",
+      "32777,13556",
+      "32777,13557",
+      "32777,13558",
+      "32777,13559",
+      "32777,13560",
+      "32777,13561",
+      "32777,13562",
+      "32777,13563",
+      "32777,13564",
+      "32777,13565",
+      "32777,13566",
+      "32777,13567",
+      "32777,13568",
+      "32777,13569",
+      "32777,13570",
+      "32777,13571",
+      "32777,13572",
+      "32777,13573",
+      "32777,13574",
+      "32777,13575",
+      "32777,13576",
+      "32777,13577",
+      "32777,13578",
+      "32777,13579",
+      "32778,13550",
+      "32778,13551",
+      "32778,13552",
+      "32778,13553",
+      "32778,13554",
+      "32778,13555",
+      "32778,13556",
+      "32778,13557",
+      "32778,13558",
+      "32778,13559",
+      "32778,13560",
+      "32778,13561",
+      "32778,13562",
+      "32778,13563",
+      "32778,13564",
+      "32778,13565",
+      "32778,13566",
+      "32778,13567",
+      "32778,13568",
+      "32778,13569",
+      "32778,13570",
+      "32778,13571",
+      "32778,13572",
+      "32778,13573",
+      "32778,13574",
+      "32778,13575",
+      "32778,13576",
+      "32778,13577",
+      "32778,13578",
+      "32778,13579"
+    ],
+    "saveUnchanged": true,
+    "scope": {
+      "seed": 41928,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": "civ:surface-v1:41928:42:17"
+    },
+    "expandedManual14": true,
+    "upperValidatedByStockMaterializer": true,
+    "camera": {
+      "schema": "mythwrought.foreground-clear-exterior-plan.v1",
+      "candidateOnly": true,
+      "geometryMutation": false,
+      "installed": false,
+      "verified": false,
+      "plot": {
+        "canonicalId": "r3a:mining-workshop:mountain:small:1",
+        "sourceVersion": "c566f7ecd30f12910e0b4771208a6469711b35d610eb680f17fc56742bc6b89c",
+        "origin": [
+          32751,
+          11,
+          13551
+        ],
+        "turns": 0
+      },
+      "manifestSha256": "f38c51e945aa9fdd72a2fbd364c11a4da2e3ec6f1c5fec65b45cbf61f7ed23fb",
+      "pairSha256": "72e1adcfe24d7a610ead2b2fc9d338d52f791863fc6cfaf1cd15f12b9245f433",
+      "nativeSha256": "cc38b8ff6c276b441896730d6be1047fcd26279667fcc0a86ad5dfc48c9d6403",
+      "rowsSha256": "a71a516cdc699255c3c6422f1d48f0c5a2c336a5f5daefdb2d6c4bf02163c00b",
+      "viewport": {
+        "width": 960,
+        "height": 540
+      },
+      "aspect": 1.7777777777777777,
+      "owners": [
+        "2046,846",
+        "2046,847",
+        "2046,848",
+        "2047,846",
+        "2047,847",
+        "2047,848",
+        "2048,846",
+        "2048,847",
+        "2048,848",
+        "sky:2046,846,0",
+        "sky:2046,847,0",
+        "sky:2046,848,0",
+        "sky:2047,846,0",
+        "sky:2047,847,0",
+        "sky:2047,848,0",
+        "sky:2048,846,0",
+        "sky:2048,847,0",
+        "sky:2048,848,0"
+      ],
+      "uncovered": [],
+      "views": [
+        {
+          "label": "foreground-clear@32756,11,13540/0.58",
+          "seat": [
+            32756,
+            11,
+            13540
+          ],
+          "target": [
+            32764,
+            20.28,
+            13564.5
+          ],
+          "angle": 3.4271919857343196,
+          "gap": 11,
+          "visible": [
+            "2046,846",
+            "2046,847",
+            "2046,848",
+            "2047,846",
+            "2047,847",
+            "2047,848",
+            "2048,846",
+            "2048,847",
+            "2048,848",
+            "sky:2046,846,0",
+            "sky:2046,847,0",
+            "sky:2046,848,0",
+            "sky:2047,846,0",
+            "sky:2047,847,0",
+            "sky:2047,848,0",
+            "sky:2048,846,0",
+            "sky:2048,847,0",
+            "sky:2048,848,0"
+          ],
+          "ineligible": [],
+          "countable": [
+            "2046,846",
+            "2046,847",
+            "2046,848",
+            "2047,846",
+            "2047,847",
+            "2047,848",
+            "2048,846",
+            "2048,847",
+            "2048,848",
+            "sky:2046,846,0",
+            "sky:2046,847,0",
+            "sky:2046,848,0",
+            "sky:2047,846,0",
+            "sky:2047,847,0",
+            "sky:2047,848,0",
+            "sky:2048,846,0",
+            "sky:2048,847,0",
+            "sky:2048,848,0"
+          ],
+          "foreground": {
+            "face": "north",
+            "rays": [
+              {
+                "f": 0.15,
+                "h": 0.18,
+                "point": [
+                  32754.9,
+                  13.879999999999999,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.43,
+                "point": [
+                  32754.9,
+                  17.88,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.7,
+                "point": [
+                  32754.9,
+                  22.2,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.9,
+                "point": [
+                  32754.9,
+                  25.4,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.18,
+                "point": [
+                  32760.1,
+                  13.879999999999999,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.43,
+                "point": [
+                  32760.1,
+                  17.88,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.7,
+                "point": [
+                  32760.1,
+                  22.2,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.9,
+                "point": [
+                  32760.1,
+                  25.4,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.18,
+                "point": [
+                  32765.3,
+                  13.879999999999999,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.43,
+                "point": [
+                  32765.3,
+                  17.88,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.7,
+                "point": [
+                  32765.3,
+                  22.2,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.9,
+                "point": [
+                  32765.3,
+                  25.4,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.18,
+                "point": [
+                  32770.5,
+                  13.879999999999999,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.43,
+                "point": [
+                  32770.5,
+                  17.88,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.7,
+                "point": [
+                  32770.5,
+                  22.2,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.9,
+                "point": [
+                  32770.5,
+                  25.4,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.18,
+                "point": [
+                  32774.4,
+                  13.879999999999999,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.43,
+                "point": [
+                  32774.4,
+                  17.88,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.7,
+                "point": [
+                  32774.4,
+                  22.2,
+                  13551.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.9,
+                "point": [
+                  32774.4,
+                  25.4,
+                  13551.3
+                ],
+                "blocker": null
+              }
+            ],
+            "clear": 20,
+            "blocked": 0,
+            "total": 20
+          },
+          "sight": {
+            "hits": 41,
+            "blocked": 0,
+            "misses": 0,
+            "bins": 41,
+            "ratio": 1,
+            "occupancy": 0.46565442425200604,
+            "bounds": [
+              -0.6497311127282458,
+              0.7512083524621778,
+              -0.6064584602386626,
+              0.7230905626056947
+            ],
+            "behind": 0
+          },
+          "compositionEnvelope": {
+            "bounds": [
+              -0.7064358773983415,
+              0.8589688038343142,
+              -0.7198981860613173,
+              0.8378804916178036
+            ],
+            "behind": 0,
+            "corners": 25248
+          }
+        },
+        {
+          "label": "foreground-clear@32736,9,13568/0.41",
+          "seat": [
+            32736,
+            9,
+            13568
+          ],
+          "target": [
+            32764,
+            17.56,
+            13564.5
+          ],
+          "angle": 4.855188646456953,
+          "gap": 15,
+          "visible": [
+            "2046,846",
+            "2046,847",
+            "2046,848",
+            "2047,846",
+            "2047,847",
+            "2047,848",
+            "2048,846",
+            "2048,847",
+            "2048,848",
+            "sky:2046,846,0",
+            "sky:2046,847,0",
+            "sky:2046,848,0",
+            "sky:2047,846,0",
+            "sky:2047,847,0",
+            "sky:2047,848,0",
+            "sky:2048,846,0",
+            "sky:2048,847,0",
+            "sky:2048,848,0"
+          ],
+          "ineligible": [],
+          "countable": [
+            "2046,846",
+            "2046,847",
+            "2046,848",
+            "2047,846",
+            "2047,847",
+            "2047,848",
+            "2048,846",
+            "2048,847",
+            "2048,848",
+            "sky:2046,846,0",
+            "sky:2046,847,0",
+            "sky:2046,848,0",
+            "sky:2047,846,0",
+            "sky:2047,847,0",
+            "sky:2047,848,0",
+            "sky:2048,846,0",
+            "sky:2048,847,0",
+            "sky:2048,848,0"
+          ],
+          "foreground": {
+            "face": "west",
+            "rays": [
+              {
+                "f": 0.15,
+                "h": 0.18,
+                "point": [
+                  32751.3,
+                  13.879999999999999,
+                  13555.05
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.43,
+                "point": [
+                  32751.3,
+                  17.88,
+                  13555.05
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.7,
+                "point": [
+                  32751.3,
+                  22.2,
+                  13555.05
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.15,
+                "h": 0.9,
+                "point": [
+                  32751.3,
+                  25.4,
+                  13555.05
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.18,
+                "point": [
+                  32751.3,
+                  13.879999999999999,
+                  13560.45
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.43,
+                "point": [
+                  32751.3,
+                  17.88,
+                  13560.45
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.7,
+                "point": [
+                  32751.3,
+                  22.2,
+                  13560.45
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.35,
+                "h": 0.9,
+                "point": [
+                  32751.3,
+                  25.4,
+                  13560.45
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.18,
+                "point": [
+                  32751.3,
+                  13.879999999999999,
+                  13565.85
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.43,
+                "point": [
+                  32751.3,
+                  17.88,
+                  13565.85
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.7,
+                "point": [
+                  32751.3,
+                  22.2,
+                  13565.85
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.55,
+                "h": 0.9,
+                "point": [
+                  32751.3,
+                  25.4,
+                  13565.85
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.18,
+                "point": [
+                  32751.3,
+                  13.879999999999999,
+                  13571.25
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.43,
+                "point": [
+                  32751.3,
+                  17.88,
+                  13571.25
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.7,
+                "point": [
+                  32751.3,
+                  22.2,
+                  13571.25
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.75,
+                "h": 0.9,
+                "point": [
+                  32751.3,
+                  25.4,
+                  13571.25
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.18,
+                "point": [
+                  32751.3,
+                  13.879999999999999,
+                  13575.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.43,
+                "point": [
+                  32751.3,
+                  17.88,
+                  13575.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.7,
+                "point": [
+                  32751.3,
+                  22.2,
+                  13575.3
+                ],
+                "blocker": null
+              },
+              {
+                "f": 0.9,
+                "h": 0.9,
+                "point": [
+                  32751.3,
+                  25.4,
+                  13575.3
+                ],
+                "blocker": null
+              }
+            ],
+            "clear": 20,
+            "blocked": 0,
+            "total": 20
+          },
+          "sight": {
+            "hits": 37,
+            "blocked": 0,
+            "misses": 0,
+            "bins": 37,
+            "ratio": 1,
+            "occupancy": 0.3577757147226154,
+            "bounds": [
+              -0.6679555067132514,
+              0.6408787331390289,
+              -0.31323944719401275,
+              0.7801785085067647
+            ],
+            "behind": 0
+          },
+          "compositionEnvelope": {
+            "bounds": [
+              -0.7161955773289781,
+              0.7005717461654637,
+              -0.3312055540010802,
+              0.8552442893069324
+            ],
+            "behind": 0,
+            "corners": 25248
+          }
+        }
+      ],
+      "candidateCount": 156,
+      "ready": true,
+      "reason": "static-foreground-and-owner-union-pass"
+    },
+    "fullOwnerColumns": [
+      "32736,13568",
+      "32750,13550",
+      "32750,13551",
+      "32750,13552",
+      "32750,13553",
+      "32750,13554",
+      "32750,13555",
+      "32750,13556",
+      "32750,13557",
+      "32750,13558",
+      "32750,13559",
+      "32750,13560",
+      "32750,13561",
+      "32750,13562",
+      "32750,13563",
+      "32750,13564",
+      "32750,13565",
+      "32750,13566",
+      "32750,13567",
+      "32750,13568",
+      "32750,13569",
+      "32750,13570",
+      "32750,13571",
+      "32750,13572",
+      "32750,13573",
+      "32750,13574",
+      "32750,13575",
+      "32750,13576",
+      "32750,13577",
+      "32750,13578",
+      "32750,13579",
+      "32751,13550",
+      "32751,13551",
+      "32751,13552",
+      "32751,13553",
+      "32751,13554",
+      "32751,13555",
+      "32751,13556",
+      "32751,13557",
+      "32751,13558",
+      "32751,13559",
+      "32751,13560",
+      "32751,13561",
+      "32751,13562",
+      "32751,13563",
+      "32751,13564",
+      "32751,13565",
+      "32751,13566",
+      "32751,13567",
+      "32751,13568",
+      "32751,13569",
+      "32751,13570",
+      "32751,13571",
+      "32751,13572",
+      "32751,13573",
+      "32751,13574",
+      "32751,13575",
+      "32751,13576",
+      "32751,13577",
+      "32751,13578",
+      "32751,13579",
+      "32752,13550",
+      "32752,13551",
+      "32752,13552",
+      "32752,13553",
+      "32752,13554",
+      "32752,13555",
+      "32752,13556",
+      "32752,13557",
+      "32752,13558",
+      "32752,13559",
+      "32752,13560",
+      "32752,13561",
+      "32752,13562",
+      "32752,13563",
+      "32752,13564",
+      "32752,13565",
+      "32752,13566",
+      "32752,13567",
+      "32752,13568",
+      "32752,13569",
+      "32752,13570",
+      "32752,13571",
+      "32752,13572",
+      "32752,13573",
+      "32752,13574",
+      "32752,13575",
+      "32752,13576",
+      "32752,13577",
+      "32752,13578",
+      "32752,13579",
+      "32753,13550",
+      "32753,13551",
+      "32753,13552",
+      "32753,13553",
+      "32753,13554",
+      "32753,13555",
+      "32753,13556",
+      "32753,13557",
+      "32753,13558",
+      "32753,13559",
+      "32753,13560",
+      "32753,13561",
+      "32753,13562",
+      "32753,13563",
+      "32753,13564",
+      "32753,13565",
+      "32753,13566",
+      "32753,13567",
+      "32753,13568",
+      "32753,13569",
+      "32753,13570",
+      "32753,13571",
+      "32753,13572",
+      "32753,13573",
+      "32753,13574",
+      "32753,13575",
+      "32753,13576",
+      "32753,13577",
+      "32753,13578",
+      "32753,13579",
+      "32754,13550",
+      "32754,13551",
+      "32754,13552",
+      "32754,13553",
+      "32754,13554",
+      "32754,13555",
+      "32754,13556",
+      "32754,13557",
+      "32754,13558",
+      "32754,13559",
+      "32754,13560",
+      "32754,13561",
+      "32754,13562",
+      "32754,13563",
+      "32754,13564",
+      "32754,13565",
+      "32754,13566",
+      "32754,13567",
+      "32754,13568",
+      "32754,13569",
+      "32754,13570",
+      "32754,13571",
+      "32754,13572",
+      "32754,13573",
+      "32754,13574",
+      "32754,13575",
+      "32754,13576",
+      "32754,13577",
+      "32754,13578",
+      "32754,13579",
+      "32755,13550",
+      "32755,13551",
+      "32755,13552",
+      "32755,13553",
+      "32755,13554",
+      "32755,13555",
+      "32755,13556",
+      "32755,13557",
+      "32755,13558",
+      "32755,13559",
+      "32755,13560",
+      "32755,13561",
+      "32755,13562",
+      "32755,13563",
+      "32755,13564",
+      "32755,13565",
+      "32755,13566",
+      "32755,13567",
+      "32755,13568",
+      "32755,13569",
+      "32755,13570",
+      "32755,13571",
+      "32755,13572",
+      "32755,13573",
+      "32755,13574",
+      "32755,13575",
+      "32755,13576",
+      "32755,13577",
+      "32755,13578",
+      "32755,13579",
+      "32756,13540",
+      "32756,13550",
+      "32756,13551",
+      "32756,13552",
+      "32756,13553",
+      "32756,13554",
+      "32756,13555",
+      "32756,13556",
+      "32756,13557",
+      "32756,13558",
+      "32756,13559",
+      "32756,13560",
+      "32756,13561",
+      "32756,13562",
+      "32756,13563",
+      "32756,13564",
+      "32756,13565",
+      "32756,13566",
+      "32756,13567",
+      "32756,13568",
+      "32756,13569",
+      "32756,13570",
+      "32756,13571",
+      "32756,13572",
+      "32756,13573",
+      "32756,13574",
+      "32756,13575",
+      "32756,13576",
+      "32756,13577",
+      "32756,13578",
+      "32756,13579",
+      "32757,13550",
+      "32757,13551",
+      "32757,13552",
+      "32757,13553",
+      "32757,13554",
+      "32757,13555",
+      "32757,13556",
+      "32757,13557",
+      "32757,13558",
+      "32757,13559",
+      "32757,13560",
+      "32757,13561",
+      "32757,13562",
+      "32757,13563",
+      "32757,13564",
+      "32757,13565",
+      "32757,13566",
+      "32757,13567",
+      "32757,13568",
+      "32757,13569",
+      "32757,13570",
+      "32757,13571",
+      "32757,13572",
+      "32757,13573",
+      "32757,13574",
+      "32757,13575",
+      "32757,13576",
+      "32757,13577",
+      "32757,13578",
+      "32757,13579",
+      "32758,13550",
+      "32758,13551",
+      "32758,13552",
+      "32758,13553",
+      "32758,13554",
+      "32758,13555",
+      "32758,13556",
+      "32758,13557",
+      "32758,13558",
+      "32758,13559",
+      "32758,13560",
+      "32758,13561",
+      "32758,13562",
+      "32758,13563",
+      "32758,13564",
+      "32758,13565",
+      "32758,13566",
+      "32758,13567",
+      "32758,13568",
+      "32758,13569",
+      "32758,13570",
+      "32758,13571",
+      "32758,13572",
+      "32758,13573",
+      "32758,13574",
+      "32758,13575",
+      "32758,13576",
+      "32758,13577",
+      "32758,13578",
+      "32758,13579",
+      "32759,13550",
+      "32759,13551",
+      "32759,13552",
+      "32759,13553",
+      "32759,13554",
+      "32759,13555",
+      "32759,13556",
+      "32759,13557",
+      "32759,13558",
+      "32759,13559",
+      "32759,13560",
+      "32759,13561",
+      "32759,13562",
+      "32759,13563",
+      "32759,13564",
+      "32759,13565",
+      "32759,13566",
+      "32759,13567",
+      "32759,13568",
+      "32759,13569",
+      "32759,13570",
+      "32759,13571",
+      "32759,13572",
+      "32759,13573",
+      "32759,13574",
+      "32759,13575",
+      "32759,13576",
+      "32759,13577",
+      "32759,13578",
+      "32759,13579",
+      "32760,13550",
+      "32760,13551",
+      "32760,13552",
+      "32760,13553",
+      "32760,13554",
+      "32760,13555",
+      "32760,13556",
+      "32760,13557",
+      "32760,13558",
+      "32760,13559",
+      "32760,13560",
+      "32760,13561",
+      "32760,13562",
+      "32760,13563",
+      "32760,13564",
+      "32760,13565",
+      "32760,13566",
+      "32760,13567",
+      "32760,13568",
+      "32760,13569",
+      "32760,13570",
+      "32760,13571",
+      "32760,13572",
+      "32760,13573",
+      "32760,13574",
+      "32760,13575",
+      "32760,13576",
+      "32760,13577",
+      "32760,13578",
+      "32760,13579",
+      "32761,13550",
+      "32761,13551",
+      "32761,13552",
+      "32761,13553",
+      "32761,13554",
+      "32761,13555",
+      "32761,13556",
+      "32761,13557",
+      "32761,13558",
+      "32761,13559",
+      "32761,13560",
+      "32761,13561",
+      "32761,13562",
+      "32761,13563",
+      "32761,13564",
+      "32761,13565",
+      "32761,13566",
+      "32761,13567",
+      "32761,13568",
+      "32761,13569",
+      "32761,13570",
+      "32761,13571",
+      "32761,13572",
+      "32761,13573",
+      "32761,13574",
+      "32761,13575",
+      "32761,13576",
+      "32761,13577",
+      "32761,13578",
+      "32761,13579",
+      "32762,13550",
+      "32762,13551",
+      "32762,13552",
+      "32762,13553",
+      "32762,13554",
+      "32762,13555",
+      "32762,13556",
+      "32762,13557",
+      "32762,13558",
+      "32762,13559",
+      "32762,13560",
+      "32762,13561",
+      "32762,13562",
+      "32762,13563",
+      "32762,13564",
+      "32762,13565",
+      "32762,13566",
+      "32762,13567",
+      "32762,13568",
+      "32762,13569",
+      "32762,13570",
+      "32762,13571",
+      "32762,13572",
+      "32762,13573",
+      "32762,13574",
+      "32762,13575",
+      "32762,13576",
+      "32762,13577",
+      "32762,13578",
+      "32762,13579",
+      "32763,13550",
+      "32763,13551",
+      "32763,13552",
+      "32763,13553",
+      "32763,13554",
+      "32763,13555",
+      "32763,13556",
+      "32763,13557",
+      "32763,13558",
+      "32763,13559",
+      "32763,13560",
+      "32763,13561",
+      "32763,13562",
+      "32763,13563",
+      "32763,13564",
+      "32763,13565",
+      "32763,13566",
+      "32763,13567",
+      "32763,13568",
+      "32763,13569",
+      "32763,13570",
+      "32763,13571",
+      "32763,13572",
+      "32763,13573",
+      "32763,13574",
+      "32763,13575",
+      "32763,13576",
+      "32763,13577",
+      "32763,13578",
+      "32763,13579",
+      "32763,13580",
+      "32763,13581",
+      "32763,13582",
+      "32764,13550",
+      "32764,13551",
+      "32764,13552",
+      "32764,13553",
+      "32764,13554",
+      "32764,13555",
+      "32764,13556",
+      "32764,13557",
+      "32764,13558",
+      "32764,13559",
+      "32764,13560",
+      "32764,13561",
+      "32764,13562",
+      "32764,13563",
+      "32764,13564",
+      "32764,13565",
+      "32764,13566",
+      "32764,13567",
+      "32764,13568",
+      "32764,13569",
+      "32764,13570",
+      "32764,13571",
+      "32764,13572",
+      "32764,13573",
+      "32764,13574",
+      "32764,13575",
+      "32764,13576",
+      "32764,13577",
+      "32764,13578",
+      "32764,13579",
+      "32764,13582",
+      "32765,13550",
+      "32765,13551",
+      "32765,13552",
+      "32765,13553",
+      "32765,13554",
+      "32765,13555",
+      "32765,13556",
+      "32765,13557",
+      "32765,13558",
+      "32765,13559",
+      "32765,13560",
+      "32765,13561",
+      "32765,13562",
+      "32765,13563",
+      "32765,13564",
+      "32765,13565",
+      "32765,13566",
+      "32765,13567",
+      "32765,13568",
+      "32765,13569",
+      "32765,13570",
+      "32765,13571",
+      "32765,13572",
+      "32765,13573",
+      "32765,13574",
+      "32765,13575",
+      "32765,13576",
+      "32765,13577",
+      "32765,13578",
+      "32765,13579",
+      "32765,13582",
+      "32766,13550",
+      "32766,13551",
+      "32766,13552",
+      "32766,13553",
+      "32766,13554",
+      "32766,13555",
+      "32766,13556",
+      "32766,13557",
+      "32766,13558",
+      "32766,13559",
+      "32766,13560",
+      "32766,13561",
+      "32766,13562",
+      "32766,13563",
+      "32766,13564",
+      "32766,13565",
+      "32766,13566",
+      "32766,13567",
+      "32766,13568",
+      "32766,13569",
+      "32766,13570",
+      "32766,13571",
+      "32766,13572",
+      "32766,13573",
+      "32766,13574",
+      "32766,13575",
+      "32766,13576",
+      "32766,13577",
+      "32766,13578",
+      "32766,13579",
+      "32766,13582",
+      "32767,13550",
+      "32767,13551",
+      "32767,13552",
+      "32767,13553",
+      "32767,13554",
+      "32767,13555",
+      "32767,13556",
+      "32767,13557",
+      "32767,13558",
+      "32767,13559",
+      "32767,13560",
+      "32767,13561",
+      "32767,13562",
+      "32767,13563",
+      "32767,13564",
+      "32767,13565",
+      "32767,13566",
+      "32767,13567",
+      "32767,13568",
+      "32767,13569",
+      "32767,13570",
+      "32767,13571",
+      "32767,13572",
+      "32767,13573",
+      "32767,13574",
+      "32767,13575",
+      "32767,13576",
+      "32767,13577",
+      "32767,13578",
+      "32767,13579",
+      "32768,13550",
+      "32768,13551",
+      "32768,13552",
+      "32768,13553",
+      "32768,13554",
+      "32768,13555",
+      "32768,13556",
+      "32768,13557",
+      "32768,13558",
+      "32768,13559",
+      "32768,13560",
+      "32768,13561",
+      "32768,13562",
+      "32768,13563",
+      "32768,13564",
+      "32768,13565",
+      "32768,13566",
+      "32768,13567",
+      "32768,13568",
+      "32768,13569",
+      "32768,13570",
+      "32768,13571",
+      "32768,13572",
+      "32768,13573",
+      "32768,13574",
+      "32768,13575",
+      "32768,13576",
+      "32768,13577",
+      "32768,13578",
+      "32768,13579",
+      "32769,13550",
+      "32769,13551",
+      "32769,13552",
+      "32769,13553",
+      "32769,13554",
+      "32769,13555",
+      "32769,13556",
+      "32769,13557",
+      "32769,13558",
+      "32769,13559",
+      "32769,13560",
+      "32769,13561",
+      "32769,13562",
+      "32769,13563",
+      "32769,13564",
+      "32769,13565",
+      "32769,13566",
+      "32769,13567",
+      "32769,13568",
+      "32769,13569",
+      "32769,13570",
+      "32769,13571",
+      "32769,13572",
+      "32769,13573",
+      "32769,13574",
+      "32769,13575",
+      "32769,13576",
+      "32769,13577",
+      "32769,13578",
+      "32769,13579",
+      "32770,13550",
+      "32770,13551",
+      "32770,13552",
+      "32770,13553",
+      "32770,13554",
+      "32770,13555",
+      "32770,13556",
+      "32770,13557",
+      "32770,13558",
+      "32770,13559",
+      "32770,13560",
+      "32770,13561",
+      "32770,13562",
+      "32770,13563",
+      "32770,13564",
+      "32770,13565",
+      "32770,13566",
+      "32770,13567",
+      "32770,13568",
+      "32770,13569",
+      "32770,13570",
+      "32770,13571",
+      "32770,13572",
+      "32770,13573",
+      "32770,13574",
+      "32770,13575",
+      "32770,13576",
+      "32770,13577",
+      "32770,13578",
+      "32770,13579",
+      "32771,13550",
+      "32771,13551",
+      "32771,13552",
+      "32771,13553",
+      "32771,13554",
+      "32771,13555",
+      "32771,13556",
+      "32771,13557",
+      "32771,13558",
+      "32771,13559",
+      "32771,13560",
+      "32771,13561",
+      "32771,13562",
+      "32771,13563",
+      "32771,13564",
+      "32771,13565",
+      "32771,13566",
+      "32771,13567",
+      "32771,13568",
+      "32771,13569",
+      "32771,13570",
+      "32771,13571",
+      "32771,13572",
+      "32771,13573",
+      "32771,13574",
+      "32771,13575",
+      "32771,13576",
+      "32771,13577",
+      "32771,13578",
+      "32771,13579",
+      "32772,13550",
+      "32772,13551",
+      "32772,13552",
+      "32772,13553",
+      "32772,13554",
+      "32772,13555",
+      "32772,13556",
+      "32772,13557",
+      "32772,13558",
+      "32772,13559",
+      "32772,13560",
+      "32772,13561",
+      "32772,13562",
+      "32772,13563",
+      "32772,13564",
+      "32772,13565",
+      "32772,13566",
+      "32772,13567",
+      "32772,13568",
+      "32772,13569",
+      "32772,13570",
+      "32772,13571",
+      "32772,13572",
+      "32772,13573",
+      "32772,13574",
+      "32772,13575",
+      "32772,13576",
+      "32772,13577",
+      "32772,13578",
+      "32772,13579",
+      "32773,13550",
+      "32773,13551",
+      "32773,13552",
+      "32773,13553",
+      "32773,13554",
+      "32773,13555",
+      "32773,13556",
+      "32773,13557",
+      "32773,13558",
+      "32773,13559",
+      "32773,13560",
+      "32773,13561",
+      "32773,13562",
+      "32773,13563",
+      "32773,13564",
+      "32773,13565",
+      "32773,13566",
+      "32773,13567",
+      "32773,13568",
+      "32773,13569",
+      "32773,13570",
+      "32773,13571",
+      "32773,13572",
+      "32773,13573",
+      "32773,13574",
+      "32773,13575",
+      "32773,13576",
+      "32773,13577",
+      "32773,13578",
+      "32773,13579",
+      "32774,13550",
+      "32774,13551",
+      "32774,13552",
+      "32774,13553",
+      "32774,13554",
+      "32774,13555",
+      "32774,13556",
+      "32774,13557",
+      "32774,13558",
+      "32774,13559",
+      "32774,13560",
+      "32774,13561",
+      "32774,13562",
+      "32774,13563",
+      "32774,13564",
+      "32774,13565",
+      "32774,13566",
+      "32774,13567",
+      "32774,13568",
+      "32774,13569",
+      "32774,13570",
+      "32774,13571",
+      "32774,13572",
+      "32774,13573",
+      "32774,13574",
+      "32774,13575",
+      "32774,13576",
+      "32774,13577",
+      "32774,13578",
+      "32774,13579",
+      "32775,13550",
+      "32775,13551",
+      "32775,13552",
+      "32775,13553",
+      "32775,13554",
+      "32775,13555",
+      "32775,13556",
+      "32775,13557",
+      "32775,13558",
+      "32775,13559",
+      "32775,13560",
+      "32775,13561",
+      "32775,13562",
+      "32775,13563",
+      "32775,13564",
+      "32775,13565",
+      "32775,13566",
+      "32775,13567",
+      "32775,13568",
+      "32775,13569",
+      "32775,13570",
+      "32775,13571",
+      "32775,13572",
+      "32775,13573",
+      "32775,13574",
+      "32775,13575",
+      "32775,13576",
+      "32775,13577",
+      "32775,13578",
+      "32775,13579",
+      "32776,13550",
+      "32776,13551",
+      "32776,13552",
+      "32776,13553",
+      "32776,13554",
+      "32776,13555",
+      "32776,13556",
+      "32776,13557",
+      "32776,13558",
+      "32776,13559",
+      "32776,13560",
+      "32776,13561",
+      "32776,13562",
+      "32776,13563",
+      "32776,13564",
+      "32776,13565",
+      "32776,13566",
+      "32776,13567",
+      "32776,13568",
+      "32776,13569",
+      "32776,13570",
+      "32776,13571",
+      "32776,13572",
+      "32776,13573",
+      "32776,13574",
+      "32776,13575",
+      "32776,13576",
+      "32776,13577",
+      "32776,13578",
+      "32776,13579",
+      "32777,13550",
+      "32777,13551",
+      "32777,13552",
+      "32777,13553",
+      "32777,13554",
+      "32777,13555",
+      "32777,13556",
+      "32777,13557",
+      "32777,13558",
+      "32777,13559",
+      "32777,13560",
+      "32777,13561",
+      "32777,13562",
+      "32777,13563",
+      "32777,13564",
+      "32777,13565",
+      "32777,13566",
+      "32777,13567",
+      "32777,13568",
+      "32777,13569",
+      "32777,13570",
+      "32777,13571",
+      "32777,13572",
+      "32777,13573",
+      "32777,13574",
+      "32777,13575",
+      "32777,13576",
+      "32777,13577",
+      "32777,13578",
+      "32777,13579",
+      "32778,13550",
+      "32778,13551",
+      "32778,13552",
+      "32778,13553",
+      "32778,13554",
+      "32778,13555",
+      "32778,13556",
+      "32778,13557",
+      "32778,13558",
+      "32778,13559",
+      "32778,13560",
+      "32778,13561",
+      "32778,13562",
+      "32778,13563",
+      "32778,13564",
+      "32778,13565",
+      "32778,13566",
+      "32778,13567",
+      "32778,13568",
+      "32778,13569",
+      "32778,13570",
+      "32778,13571",
+      "32778,13572",
+      "32778,13573",
+      "32778,13574",
+      "32778,13575",
+      "32778,13576",
+      "32778,13577",
+      "32778,13578",
+      "32778,13579"
+    ],
+    "dryCandidateReady": true,
+    "liveNativeNotRun": true,
+    "officialCredit": 0
+  },
+  "wallSeconds": 30.960469599999996,
+  "currentAuthority": false,
+  "staleOwnerRebindRequired": true,
+  "sourceAndSaveUnchanged": true
+}
