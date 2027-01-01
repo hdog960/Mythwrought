@@ -1,0 +1,112 @@
+{
+  "authority": false,
+  "source": "r1:greenhouse:snow:large:001",
+  "sourceVersion": "6ccbb17bb0381da85314fc2dd7c01f63d20c2ec1c938817260be0d3603bbf246",
+  "label": "B",
+  "site": "civ:surface-v1:1417612859:-122:82",
+  "origin": [
+    -93397,
+    10,
+    63320
+  ],
+  "sourcePath": "D:/MW-CIV-Bridgefrost-Root-Private-q1895/Bridgefrost-replacement/source/successor-source.json",
+  "nativePath": "D:/MW-CIV-Bridgefrost-Root-Private-q1895/Bridgefrost-replacement/B/native-report.json",
+  "nativeSha256": "d31935ff603201feb9c64a4c83ab54b144b67e87ed915f32152877878dbb90b6",
+  "rawReportSha256": "83b2e56b578eb907d7b9b08bc441082fc5e49cbadfe04d18c210416fd417e265",
+  "semanticAuditSha256": "39430e1dbe7cd63f5702e76bf0aa909f1acbb16c344df69661a36051b3083e5c",
+  "authoredProgram": "genuine H-plan enclosed winter seed house with two opposing long gabled arms and one narrow roof-glazed crossing",
+  "authoredTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+  "roofRegions": [
+    {
+      "label": "west arm",
+      "count": 429,
+      "localMin": [
+        1,
+        9,
+        1
+      ],
+      "localMax": [
+        11,
+        10,
+        39
+      ],
+      "assets": {
+        "live:stone": 429
+      }
+    },
+    {
+      "label": "central crossing",
+      "count": 110,
+      "localMin": [
+        12,
+        9,
+        16
+      ],
+      "localMax": [
+        22,
+        10,
+        25
+      ],
+      "assets": {
+        "pack4:030": 110
+      }
+    },
+    {
+      "label": "east raised arm",
+      "count": 429,
+      "localMin": [
+        23,
+        9,
+        1
+      ],
+      "localMax": [
+        33,
+        18,
+        39
+      ],
+      "assets": {
+        "live:wood": 429
+      }
+    }
+  ],
+  "centralConcaveCourtyardAbsentRoofColumns": 319,
+  "roofEqualsFoundationXZ": true,
+  "nativeRoof": {
+    "total": 3476,
+    "mountedSha256": "c34fa925867ef4c2d0647812c1cf0483052364c176e7f4b3f076880b54238712",
+    "sourceRowsSha256": "d3675b20b5325e82cf121d695b7db2b9a6118454cbabecf0f02d5913b2a90fec",
+    "roof": 968,
+    "roofSha256": "68b3c6c53fc5eadb7cb512a050cf89d7e8a3750a62eaf0e7e84db73b9ee68d62",
+    "roofBudget": true,
+    "pack3": 0,
+    "roofDefinition": "actual authored roof cells, one over every foundation column",
+    "weatherApproval": false
+  },
+  "nativeContacts": {
+    "count": 968,
+    "sha256": "6a5dc27809cdf9173aea12dd489661bdaf1154be2b1cfd132061218c0366bc4f",
+    "materialCounts": {
+      "272": 821,
+      "276": 36,
+      "278": 111
+    },
+    "additionalFooting": 0
+  },
+  "sourceSupportPosts": 47,
+  "sourceFittedMounts": 122,
+  "all3476ExpectedIDsIn4ActualReadbacks": true,
+  "physical": {
+    "warm-before": "baddecee17861720fb8a87a40939c7c3d72092fbcbbf02c0685092c0399fe9e1",
+    "warm-after": "d6459b414c4129431a6d9df7cf09adecbf77c91ab16e6c6680e626584c98fa95",
+    "cold-before": "941c406bf098a94cc09a2cf605a327caf241ae335777c9566b061e7f628eb925",
+    "cold-after": "d71e311c3c167ef18e69ae3ad2975e9f6675ce5df594109c3a31db88ab1bf3d6"
+  },
+  "images": {
+    "warm-whole/whole-0.png": "f41b6f462cb9be2624b1b9da9c3f00ad5d0d04ddd35f29bcb72afa31b73c754a",
+    "warm-whole/whole-1.png": "b1576d4ecca58b5fc102c8c637de5eadc159020178bde55a0ad52c27ee195f6c",
+    "cold-whole/whole-0.png": "6bf2122fbc0041c3cc48629d17393ff3e93519f88a75d163995088ed73e95b9c",
+    "cold-whole/whole-1.png": "713bc830ecce044dc7cd1bf0c95dcb0c95a95392913e93cd3675b94e5122d2d8"
+  },
+  "weatherApproval": false,
+  "structuralEngineeringClaim": false
+}

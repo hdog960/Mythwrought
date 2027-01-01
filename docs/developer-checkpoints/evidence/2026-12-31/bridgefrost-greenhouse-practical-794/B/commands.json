@@ -1,0 +1,57 @@
+{
+  "authority": false,
+  "actualLaunched": false,
+  "publicationAuthorized": false,
+  "disabled": true,
+  "requiresAActualVisual": true,
+  "profileRoot": "D:/MW-BF-1895",
+  "configFile": "D:/MW-CIV-Bridgefrost-Root-Private-q1895/root-local-B/dispatch-q1896-practical-native.json",
+  "configSha256": "c5f7b990b61272c7d8a3283a90d98f945be1d246bddd67e408434da279f3e624",
+  "site": "civ:surface-v1:1417612859:-122:82",
+  "runnerSha256": "24ae03afc6a50137a9ea8a00b9b02cc8045e8c8fd54ec508b6a1b09bdc72b654",
+  "manifestSha256": "824678812b847759dc3bc98dc944ff146c2a0ce11dc70999d0c73c41647f8cdd",
+  "rootReceiptSha256": "fdd2cd4d00bac0eed3986e4e89d5ad844f25082f1267a4a5d02d26a04d630bb1",
+  "practicalInput": "D:/MW-CIV-Bridgefrost-Root-Private-q1895/Bridgefrost-replacement/B/practical-input.json",
+  "practicalInputSha256": "7a73d089dd71f7cd3648570bbdfef5b4cca4065002a38c22731a3b120c0ac19a",
+  "currentSix": [
+    "66c02571651c1451461fc33ea6c6b7d73ba9e514aeedb16d4cbb2a69471aa226",
+    "0cf7463deeb2220c59f169edb1f36264bc6f5dbf3c75f34f8a1ef38f19df3918",
+    "eaaba6445184f45f24f393369ef48873c7cc82b030c3fa567551ec2067786346",
+    "728347e6936962b385806fa906ae99d6180e1bcccff6d6327a34b153ef11613c",
+    "d76f06dafe287724cfee4b6d7a0801dbc76c0902223dcded0df9880d3870048b",
+    "2a96a4ff094c7104f35fd28c5a273254562cd4b3473ca495b9f92c08dae76883"
+  ],
+  "preflight": [
+    "node",
+    "--experimental-vm-modules",
+    "inv1163-continue-practical-native-DOT.mjs",
+    "D:/MW-CIV-Bridgefrost-Root-Private-q1895/Bridgefrost-replacement/B",
+    "D:/MW-BF-1895/B-actual-q1896-entry1",
+    "824678812b847759dc3bc98dc944ff146c2a0ce11dc70999d0c73c41647f8cdd",
+    "D:/MW-CIV-Bridgefrost-Root-Private-q1895/Bridgefrost-replacement/B/practical-input.json",
+    "7a73d089dd71f7cd3648570bbdfef5b4cca4065002a38c22731a3b120c0ac19a",
+    "D:/MW-CIV-Bridgefrost-Root-Private-q1895/Bridgefrost-replacement/B/native-report.json",
+    "--preflight"
+  ],
+  "probe": [
+    "node",
+    "--experimental-vm-modules",
+    "D:/MW-CIV-Bridgefrost-Root-Private-q1895/Bridgefrost-replacement-stage/tools/civilization/prestige-installed-dispatch.mjs",
+    "probe",
+    "D:/MW-CIV-Bridgefrost-Root-Private-q1895/root-local-B/dispatch-q1896-practical-native.json"
+  ],
+  "rootOnly": [
+    "node",
+    "--experimental-vm-modules",
+    "D:/MW-CIV-Bridgefrost-Root-Private-q1895/Bridgefrost-replacement-stage/tools/civilization/prestige-installed-dispatch.mjs",
+    "run",
+    "D:/MW-CIV-Bridgefrost-Root-Private-q1895/root-local-B/dispatch-q1896-practical-native.json",
+    "D:/MW-CIV-Bridgefrost-Root-Private-q1895/Bridgefrost-replacement/B",
+    "D:/MW-BF-1895/B-actual-q1896-entry1",
+    "824678812b847759dc3bc98dc944ff146c2a0ce11dc70999d0c73c41647f8cdd",
+    "D:/MW-CIV-Bridgefrost-Root-Private-q1895/Bridgefrost-replacement/B/practical-input.json",
+    "7a73d089dd71f7cd3648570bbdfef5b4cca4065002a38c22731a3b120c0ac19a",
+    "D:/MW-CIV-Bridgefrost-Root-Private-q1895/Bridgefrost-replacement/B/native-report.json"
+  ],
+  "output": "D:/MW-BF-1895/B-actual-q1896-entry1"
+}

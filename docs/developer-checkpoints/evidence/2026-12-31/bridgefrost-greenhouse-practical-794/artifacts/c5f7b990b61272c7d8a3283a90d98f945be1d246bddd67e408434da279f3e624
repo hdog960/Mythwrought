@@ -1,0 +1,38 @@
+{
+  "stage": "D:/MW-CIV-Bridgefrost-Root-Private-q1895/Bridgefrost-replacement-stage/",
+  "runner": "inv1163-continue-practical-native-DOT.mjs",
+  "runnerSha256": "24ae03afc6a50137a9ea8a00b9b02cc8045e8c8fd54ec508b6a1b09bdc72b654",
+  "manifestSha256": "824678812b847759dc3bc98dc944ff146c2a0ce11dc70999d0c73c41647f8cdd",
+  "modules": "C:/Users/Hunter/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
+  "chromium": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "playwright": "1.62.1",
+  "catalogPlanRequired": true,
+  "catalogSeedPlan": {
+    "path": "D:/MW-CIV-Bridgefrost-Root-Private-q1895/Bridgefrost-replacement/seed-plan.json",
+    "sha256": "810875a0a3c40560b5583210052dd248212bfd0795ed7563451364af14a0394e",
+    "nativePath": "D:/MW-CIV-Bridgefrost-Root-Private-q1895/Bridgefrost-replacement/B/native-report.json",
+    "nativeSha256": "d31935ff603201feb9c64a4c83ab54b144b67e87ed915f32152877878dbb90b6",
+    "target": {
+      "id": "r1:greenhouse:snow:large:001",
+      "version": "6ccbb17bb0381da85314fc2dd7c01f63d20c2ec1c938817260be0d3603bbf246",
+      "contractSha256": "787cf33f97f2318b28372186105613cbef4d2f1121bc38c5f68dd89afe31a520",
+      "site": "civ:surface-v1:1417612859:-122:82",
+      "seed": 1417612859,
+      "region": [
+        -122,
+        82
+      ]
+    }
+  },
+  "requireCanonicalHealthPreflight": true,
+  "playerHealthPreflight": {
+    "helperSha256": "d6721803e04f5a691aa0b0595106d5fdc2afabad3f5e830b9d4230838a576d35",
+    "planPath": "D:/MW-CIV-Bridgefrost-Root-Private-q1895/root-local-B/health.json",
+    "planSha256": "1ab31a3f0f755b32ea6267b1f9fffd06225f3c70dea47eb129a12f8c3f029e47"
+  },
+  "outputTarget": {
+    "path": "D:/MW-BF-1895/B-actual-q1896-entry1",
+    "argumentIndex": 1
+  },
+  "dispatchPurpose": "fresh-first-site"
+}
