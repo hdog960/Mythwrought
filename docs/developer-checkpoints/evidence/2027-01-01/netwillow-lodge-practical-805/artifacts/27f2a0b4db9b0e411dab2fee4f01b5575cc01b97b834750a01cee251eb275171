@@ -1,0 +1,141 @@
+{
+  "authority": false,
+  "candidateOnly": true,
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "actualInstalled": false,
+  "noNativeReplay": true,
+  "admitted": false,
+  "seed": 354319,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:354319:-35:-113",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      -26408,
+      7,
+      -86380
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 9,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      1,
+      403,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "results": [
+    {
+      "canonicalId": "r1:fishing-lodge:enchanted-forest:small:004",
+      "sourceVersion": "5a73f99d66cc3e7425c542b5ab78ccfb0ca037cff0249060a986cdc29217171a",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          -26407,
+          10,
+          -86416
+        ],
+        "turns": 0,
+        "stageSha256": "ad1d853b9108fef5cab56a64364f0edc784388f237f325be459f695123691253",
+        "pavedStageSha256": "6e7dbd9018a730468df7889823e83a2265312489ab6ed6d23d8a768c0a98dbf3",
+        "publicApproachCourse": {
+          "kind": "retained-exact-actual-bank-approach",
+          "scope": {
+            "seed": 354319,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:354319:-35:-113"
+          },
+          "contractSha256": "aa6c1a9c68ac115ce156bb16f3cc05093c0dc976df6445de292e9d1376dd8a12",
+          "placementSha256": "ad1d853b9108fef5cab56a64364f0edc784388f237f325be459f695123691253",
+          "companionPavingSha256": "6e7dbd9018a730468df7889823e83a2265312489ab6ed6d23d8a768c0a98dbf3",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -26392,
+                11,
+                -86415
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -26392,
+              "feet": 10,
+              "z": -86420
+            },
+            "approachRoadEnd": {
+              "x": -26392,
+              "feet": 10,
+              "z": -86420
+            },
+            "course": [
+              {
+                "x": -26392,
+                "feet": 10,
+                "z": -86420
+              },
+              {
+                "x": -26391.9,
+                "feet": 10,
+                "z": -86420
+              },
+              {
+                "x": -26391.9,
+                "feet": 10,
+                "z": -86419
+              },
+              {
+                "x": -26391.9,
+                "feet": 10,
+                "z": -86418
+              },
+              {
+                "x": -26391.9,
+                "feet": 10,
+                "z": -86417
+              },
+              {
+                "x": -26391.9,
+                "feet": 11,
+                "z": -86416
+              },
+              {
+                "x": -26391.9,
+                "feet": 11,
+                "z": -86415
+              },
+              {
+                "x": -26392,
+                "feet": 11,
+                "z": -86414
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "actualApproachProof": {
+            "path": "D:/MW-CIV-Netwillow-Pixel-Private-q1923/retained-netwillow-354319-practical-prefilter-q1923.json",
+            "sha256": "ab460998a354c7e0f79f61b4c970547c7ecee8562e0607bc144501cdc5f3ca97",
+            "bankPath": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/r1-fishing-lodge-enchanted-forest-small-004-354319--35_-113-1798718774179-PRIVATE-optics-bank.json",
+            "bankSha256": "2e0193a317d2b73afb70b947472d78fdcccf09c8132d0cbcc718bbe7a5413686"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -2,54 +2,32 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 803,
+  "priorProductionVersions": 804,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3:lumberyard:desert:medium:3",
-      "sourceVersion": "2a26dd73d4887800567ac45dff143cdb74ff7dedadf48d7775808e1704282009",
+      "canonicalId": "r1:fishing-lodge:enchanted-forest:small:004",
+      "sourceVersion": "5a73f99d66cc3e7425c542b5ab78ccfb0ca037cff0249060a986cdc29217171a",
       "source": {
-        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-two-yard-fitted-source-only/desert/successor-source.json",
-        "blob": "2e1824d55c38dfc80e0ca15f37a4c9e9200249fd"
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout2-phase2-fishing-harbor-fitted-source-only/r1_fishing-lodge_enchanted-forest_small_004/successor-source.json",
+        "blob": "4b74de245c0585ad461776e9cf230a0fbe4bae42"
       },
-      "role": "lumber-worker",
+      "role": "passive-public-access",
       "classes": [
         "village"
       ],
       "turns": 0,
-      "biome": "desert",
-      "prefabDependenciesSha256": "960e188b54ab62123a9f785913769b8fb1a3504e4a0484cd57ca410bd5235b73",
-      "placementContractSha256": "bdfc830823a1e21e762bf60636befd259e32c5e969755945253d2f9cb646ff4f",
-      "native": "sha256:960e188b54ab62123a9f785913769b8fb1a3504e4a0484cd57ca410bd5235b73#r3:lumberyard:desert:medium:3",
-      "originalVisual": "sha256:960e188b54ab62123a9f785913769b8fb1a3504e4a0484cd57ca410bd5235b73#r3:lumberyard:desert:medium:3",
-      "functional": "sha256:1028844f92da7c4e15740e3c19626f092f0b8ba75a801f45f39811354ca73cd7#r3:lumberyard:desert:medium:3",
-      "placementReceipt": "sha256:f6b6e69960c2c91fd6ee0de985af121650ba92b4125b98bcff0f1adb81cbf4f1#r3:lumberyard:desert:medium:3",
-      "prefabQualificationReceiptSha256": "7a64cfb36d209eed7b02df6052c31549056fce3a4c9a89b0b49a88125a632ae4",
+      "biome": "enchanted-forest",
+      "prefabDependenciesSha256": "78bd0eb9261236ce888ed67b168daaa06833aa3befc6c14c7c2c561fe197e34b",
+      "placementContractSha256": "aa6c1a9c68ac115ce156bb16f3cc05093c0dc976df6445de292e9d1376dd8a12",
+      "native": "sha256:78bd0eb9261236ce888ed67b168daaa06833aa3befc6c14c7c2c561fe197e34b#r1:fishing-lodge:enchanted-forest:small:004",
+      "originalVisual": "sha256:78bd0eb9261236ce888ed67b168daaa06833aa3befc6c14c7c2c561fe197e34b#r1:fishing-lodge:enchanted-forest:small:004",
+      "functional": "sha256:e456dec3da82f697f717d2843329f6dc36a40c44f3b4f27ebea8197fb702ec51#r1:fishing-lodge:enchanted-forest:small:004",
+      "placementReceipt": "sha256:1d5ecde04b9fe2526bce76cb7c016cec7e917a2db311256efbefeaabdff7d237#r1:fishing-lodge:enchanted-forest:small:004",
+      "prefabQualificationReceiptSha256": "2ee533366618173c8f36af009e6a6f879bf539ac59ed20b265a4fe1d9b075444",
       "siteQualificationReceiptsSha256": [
-        "f6b6e69960c2c91fd6ee0de985af121650ba92b4125b98bcff0f1adb81cbf4f1",
-        "bed5bd363a3d5ceb9001f6fdaa2c27e949e112f453054c1118d57db25fd769f8"
-      ],
-      "staffedJobEvidenceSha256": [
-        "1028844f92da7c4e15740e3c19626f092f0b8ba75a801f45f39811354ca73cd7",
-        "c27baa2887999d45d1e4a49fcb3ea6e45a042ab331d244ce1816bd9bde02a058",
-        "3e7f3e69744c63d00db2e956def842e3f9fcbd4daac08a11d13fa56ed8e3cba7",
-        "9df0744d14f9dbdff0f30cf63899de5e52d10f0e055a567cb3de1dc3d87655bd",
-        "11d94f1d3b1dcf1ffedec0914e80242d27c9cd91539b9c191fb09384406f19bb",
-        "85d009f11449eee82e8a5e027ef258f2a1b6e6a5b43cd6c94a447c939cf897b3",
-        "65bc13b52da863f9538def79273689a8162e3249cdbcdeccb6d7c967dfd97ae5",
-        "39c8471b3a917e19ab3649c2cee1d2a7195c283d5ed565d5b37d04c228769783",
-        "30b1dae329a3cbb93cf2a01acdcf2ec1467b30d5b65f8689a3c142b6a1f7b3f7",
-        "3e07d18f6c03f9e3e09f7141caa055d95de887c150a269434e24ee763df07b49",
-        "b02e7a87bba1e20b04c8ca459711c7508bb15884488511dfca6351e7920030e9",
-        "79ebde73218af15c9be2f11b2ec2d82fdfc006b4659f4715ae1af8d05658699c",
-        "d8170e32fe6454731c2791f80853e44f01cb3b29716b0b11d27becc013943a32",
-        "e3070dab3dec55424048cc867a8e7dd91064c79d73e80b3a34af716dd23d8077",
-        "e66d9d66c11e0e32d1c56666dfa50ac85eb3054d2a5c6453ca9c99c1a097c1f6",
-        "a0674e7b9392c66b58222150e571f7f19a995d457bd0101c3652c9ce8908555c",
-        "4188457a1d7ce0e54098558d4809034b0cdc2439370968f8460350baac2ea7d8",
-        "df6ef0a31f1b24f1bc68f54578fe6b124c93472706cacc0ffa9d182f81e48eb2",
-        "ae552180133c8e13077b40336683202f431fe5f53a95ca9d9f05e45e199f1398",
-        "bad6fdb8db81d189dd2b7dc852fc3b5aa15cc01715b9f14289da419024f708ff"
+        "1d5ecde04b9fe2526bce76cb7c016cec7e917a2db311256efbefeaabdff7d237",
+        "908daded5a84697fcece36c238651e793c3901dfc925ff3b9731e4d2a02a20d6"
       ]
     }
   ]

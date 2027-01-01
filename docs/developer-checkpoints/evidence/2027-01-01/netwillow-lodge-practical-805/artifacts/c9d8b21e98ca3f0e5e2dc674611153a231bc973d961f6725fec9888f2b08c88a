@@ -1,0 +1,140 @@
+{
+  "authority": false,
+  "candidateOnly": true,
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "actualInstalled": false,
+  "noNativeReplay": true,
+  "admitted": false,
+  "seed": 449173,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:449173:26:-60",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      20328,
+      11,
+      -45767
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 11,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "results": [
+    {
+      "canonicalId": "r1:fishing-lodge:enchanted-forest:small:004",
+      "sourceVersion": "5a73f99d66cc3e7425c542b5ab78ccfb0ca037cff0249060a986cdc29217171a",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          20324,
+          9,
+          -45857
+        ],
+        "turns": 0,
+        "stageSha256": "94389e7295f7d004396c07e900a0f654dc0172b561ae25db1d014941889f180a",
+        "pavedStageSha256": "d82b42dc184c14e28d80468d64a6119941ecb5fe931b69fa111c80e3bcad1948",
+        "publicApproachCourse": {
+          "kind": "retained-exact-actual-bank-approach",
+          "scope": {
+            "seed": 449173,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:449173:26:-60"
+          },
+          "contractSha256": "aa6c1a9c68ac115ce156bb16f3cc05093c0dc976df6445de292e9d1376dd8a12",
+          "placementSha256": "94389e7295f7d004396c07e900a0f654dc0172b561ae25db1d014941889f180a",
+          "companionPavingSha256": "d82b42dc184c14e28d80468d64a6119941ecb5fe931b69fa111c80e3bcad1948",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                20339,
+                10,
+                -45856
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 20339,
+              "feet": 8,
+              "z": -45861
+            },
+            "approachRoadEnd": {
+              "x": 20339,
+              "feet": 8,
+              "z": -45861
+            },
+            "course": [
+              {
+                "x": 20339,
+                "feet": 8,
+                "z": -45861
+              },
+              {
+                "x": 20339.1,
+                "feet": 8,
+                "z": -45861
+              },
+              {
+                "x": 20339.1,
+                "feet": 8,
+                "z": -45860
+              },
+              {
+                "x": 20339.1,
+                "feet": 8,
+                "z": -45859
+              },
+              {
+                "x": 20339.1,
+                "feet": 9,
+                "z": -45858
+              },
+              {
+                "x": 20339.1,
+                "feet": 10,
+                "z": -45857
+              },
+              {
+                "x": 20339.1,
+                "feet": 10,
+                "z": -45856
+              },
+              {
+                "x": 20339,
+                "feet": 10,
+                "z": -45855
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 125,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "actualApproachProof": {
+            "path": "D:/MW-CIV-Netwillow-Pixel-Private-q1923/retained-netwillow-449173-practical-prefilter-q1923.json",
+            "sha256": "14880b1bd51c79aec53741322fdef2562395f4e4fd661b074270199cff7a0bf3",
+            "bankPath": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/r1-fishing-lodge-enchanted-forest-small-004-449173-26_-60-1798724743402-PRIVATE-optics-bank.json",
+            "bankSha256": "4dbceb6423fc44176dba76e56b5087968ec4a41238d2042cbe508f8d7af71f87"
+          }
+        }
+      }
+    }
+  ]
+}

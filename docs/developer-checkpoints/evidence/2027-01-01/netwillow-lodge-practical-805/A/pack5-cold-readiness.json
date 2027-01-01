@@ -1,0 +1,77 @@
+{
+  "phase": "cold",
+  "ready": true,
+  "expected": [
+    {
+      "at": [
+        20338,
+        10,
+        -45852
+      ],
+      "id": 216,
+      "asset": "pack5:086",
+      "role": "furnishing",
+      "manual": false,
+      "pack5": true,
+      "variant": "ledger-service",
+      "orientation": 0,
+      "anchor": [
+        20338,
+        10,
+        -45852
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "seed": 449173,
+      "lease": true,
+      "layerReady": true,
+      "status": "Saved Pack 5 furniture restored and physically solid · editing OFF.",
+      "actual": [
+        {
+          "symbolicId": "pack5:086",
+          "anchor": [
+            20338,
+            10,
+            -45852
+          ],
+          "rotation": 0,
+          "variant": "ledger-service"
+        }
+      ],
+      "faults": [],
+      "verdict": {
+        "ready": true,
+        "reason": "exact-pack5-render-layer-present",
+        "count": 1
+      },
+      "elapsedMs": 3
+    }
+  ],
+  "last": {
+    "seed": 449173,
+    "lease": true,
+    "layerReady": true,
+    "status": "Saved Pack 5 furniture restored and physically solid · editing OFF.",
+    "actual": [
+      {
+        "symbolicId": "pack5:086",
+        "anchor": [
+          20338,
+          10,
+          -45852
+        ],
+        "rotation": 0,
+        "variant": "ledger-service"
+      }
+    ],
+    "faults": [],
+    "verdict": {
+      "ready": true,
+      "reason": "exact-pack5-render-layer-present",
+      "count": 1
+    },
+    "elapsedMs": 3
+  }
+}
