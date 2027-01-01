@@ -1,0 +1,57 @@
+{
+  "authority": false,
+  "noActualBrowser": true,
+  "derivedProofSha256": "5d3144d6c0f4b849d3ec811d565ac1e94744baa65725e75962cd5c307141fd3e",
+  "checks": [
+    {
+      "name": "exact later original closed log",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "earlier Settings Save rejected for new clone",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "wrong worker valid checksum",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "wrong placement valid checksum",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "wrong cycle valid checksum",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "wrong route seat valid checksum",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "altered original log",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "wrong early save bytes",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "malformed clone",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "missing clone",
+      "actual": false,
+      "expected": false
+    }
+  ]
+}

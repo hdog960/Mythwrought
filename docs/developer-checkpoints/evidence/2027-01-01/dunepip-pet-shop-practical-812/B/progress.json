@@ -1,0 +1,3626 @@
+{
+  "schema": "mythwrought.village-shop-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:354319:-179:260",
+    "seed": 354319,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:pet-shop:desert:small:01",
+    "sourceVersion": "e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0",
+    "origin": [
+      -137034,
+      10,
+      200044
+    ],
+    "turns": 0
+  },
+  "settlement": "Saffronacre",
+  "pairSha256": "8a96f52d976916c35aa8cc2bbe30e424692071c31c09dda491ce1790bdee7d71",
+  "reportPin": "9a28b34f082f8001865df139ee7295496b776799a275ca2bc6ee04a03d0ef7cc",
+  "manifestSha256": "3434802322c135c8dd718acc416cfe7d5d483b747140af686e6dd6119f41d514",
+  "role": {
+    "key": "dunepip",
+    "canonicalId": "r2:pet-shop:desert:small:01",
+    "category": "pet-shop",
+    "sourceVersion": "e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0",
+    "payloadSha256": "e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0",
+    "biome": "desert",
+    "size": "small",
+    "placementSha256": "4cc4b4c8931d3a3b75be5cc4296c8a7fc2325b226bbcf64f75eb9e22476cfe1b",
+    "building": "Dunepip Split-Paddock Supply Hall",
+    "extents": {
+      "x": 43,
+      "y": 8,
+      "z": 45
+    },
+    "contractDimensions": [
+      43,
+      8,
+      45
+    ],
+    "frontWing": "west",
+    "counterVariant": "ledger-service",
+    "stockPolicyRevision": "adventure:ad6:dunepip-feed-v1",
+    "itemId": "artifice:material:livestock-feed",
+    "occupation": "shopkeeper",
+    "finiteDelivery": true,
+    "dailyTopUp": false,
+    "floor": 59,
+    "floorSymbol": "pack2:013",
+    "publicCell": [
+      10,
+      2,
+      26
+    ],
+    "route": [
+      [
+        25,
+        2,
+        32
+      ],
+      [
+        25,
+        2,
+        31
+      ],
+      [
+        25,
+        2,
+        30
+      ],
+      [
+        24,
+        2,
+        30
+      ],
+      [
+        23,
+        2,
+        30
+      ],
+      [
+        22,
+        2,
+        30
+      ],
+      [
+        21,
+        2,
+        30
+      ],
+      [
+        20,
+        2,
+        30
+      ],
+      [
+        19,
+        2,
+        30
+      ],
+      [
+        19,
+        2,
+        29
+      ],
+      [
+        18,
+        2,
+        29
+      ],
+      [
+        17,
+        2,
+        29
+      ],
+      [
+        16,
+        2,
+        29
+      ],
+      [
+        15,
+        2,
+        29
+      ],
+      [
+        15,
+        2,
+        28
+      ],
+      [
+        15,
+        2,
+        27
+      ],
+      [
+        15,
+        2,
+        26
+      ],
+      [
+        15,
+        2,
+        25
+      ],
+      [
+        15,
+        2,
+        24
+      ],
+      [
+        14,
+        2,
+        24
+      ],
+      [
+        13,
+        2,
+        24
+      ],
+      [
+        12,
+        2,
+        24
+      ],
+      [
+        11,
+        2,
+        24
+      ],
+      [
+        10,
+        2,
+        24
+      ]
+    ],
+    "counters": 1,
+    "stacks": 0,
+    "mixedStacks": 0,
+    "singleShelves": 1,
+    "plaster": 0,
+    "workstations": [
+      {
+        "at": [
+          30,
+          2,
+          15
+        ],
+        "asset": "pack4:057",
+        "role": "empty-animal-display"
+      },
+      {
+        "at": [
+          25,
+          2,
+          33
+        ],
+        "asset": "pack4:057",
+        "role": "storage"
+      }
+    ],
+    "lanternAsset": "pack4:035",
+    "lanternMoves": [],
+    "lanternSupports": [],
+    "lanternRetained": [
+      [
+        16,
+        2,
+        14
+      ]
+    ],
+    "paired": {
+      "entrances": [
+        {
+          "at": [
+            4,
+            2,
+            10
+          ],
+          "facing": "west",
+          "road": true
+        },
+        {
+          "at": [
+            4,
+            2,
+            11
+          ],
+          "facing": "west",
+          "road": true
+        }
+      ],
+      "corridors": [
+        {
+          "entry": [
+            4,
+            2,
+            10
+          ],
+          "facing": "west",
+          "clearSourceColumns": [
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              3,
+              10
+            ]
+          ],
+          "boundaryExit": [
+            -1,
+            10
+          ]
+        },
+        {
+          "entry": [
+            4,
+            2,
+            11
+          ],
+          "facing": "west",
+          "clearSourceColumns": [
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              3,
+              11
+            ]
+          ],
+          "boundaryExit": [
+            -1,
+            11
+          ]
+        }
+      ],
+      "publicCourses": [
+        {
+          "entry": [
+            4,
+            2,
+            10
+          ],
+          "facing": "west",
+          "route": [
+            [
+              4,
+              2,
+              10
+            ],
+            [
+              5,
+              2,
+              10
+            ],
+            [
+              6,
+              2,
+              10
+            ],
+            [
+              7,
+              2,
+              10
+            ],
+            [
+              8,
+              2,
+              10
+            ],
+            [
+              9,
+              2,
+              10
+            ],
+            [
+              10,
+              2,
+              10
+            ],
+            [
+              10,
+              2,
+              11
+            ],
+            [
+              10,
+              2,
+              12
+            ],
+            [
+              10,
+              2,
+              13
+            ],
+            [
+              10,
+              2,
+              14
+            ],
+            [
+              10,
+              2,
+              15
+            ],
+            [
+              10,
+              2,
+              16
+            ],
+            [
+              10,
+              2,
+              17
+            ],
+            [
+              10,
+              2,
+              18
+            ],
+            [
+              10,
+              2,
+              19
+            ],
+            [
+              10,
+              2,
+              20
+            ],
+            [
+              9,
+              2,
+              20
+            ],
+            [
+              9,
+              2,
+              21
+            ],
+            [
+              9,
+              2,
+              22
+            ],
+            [
+              9,
+              2,
+              23
+            ],
+            [
+              9,
+              2,
+              24
+            ],
+            [
+              9,
+              2,
+              25
+            ],
+            [
+              9,
+              2,
+              26
+            ],
+            [
+              10,
+              2,
+              26
+            ]
+          ]
+        },
+        {
+          "entry": [
+            4,
+            2,
+            11
+          ],
+          "facing": "west",
+          "route": [
+            [
+              4,
+              2,
+              11
+            ],
+            [
+              5,
+              2,
+              11
+            ],
+            [
+              6,
+              2,
+              11
+            ],
+            [
+              7,
+              2,
+              11
+            ],
+            [
+              8,
+              2,
+              11
+            ],
+            [
+              9,
+              2,
+              11
+            ],
+            [
+              10,
+              2,
+              11
+            ],
+            [
+              10,
+              2,
+              12
+            ],
+            [
+              10,
+              2,
+              13
+            ],
+            [
+              10,
+              2,
+              14
+            ],
+            [
+              10,
+              2,
+              15
+            ],
+            [
+              10,
+              2,
+              16
+            ],
+            [
+              10,
+              2,
+              17
+            ],
+            [
+              10,
+              2,
+              18
+            ],
+            [
+              10,
+              2,
+              19
+            ],
+            [
+              10,
+              2,
+              20
+            ],
+            [
+              9,
+              2,
+              20
+            ],
+            [
+              9,
+              2,
+              21
+            ],
+            [
+              9,
+              2,
+              22
+            ],
+            [
+              9,
+              2,
+              23
+            ],
+            [
+              9,
+              2,
+              24
+            ],
+            [
+              9,
+              2,
+              25
+            ],
+            [
+              9,
+              2,
+              26
+            ],
+            [
+              10,
+              2,
+              26
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "at": [
+            12,
+            2,
+            11
+          ],
+          "asset": "pack5:087",
+          "variant": "stepped-market-tray",
+          "orientation": 0,
+          "authoredUse": "sales-floor"
+        },
+        {
+          "at": [
+            10,
+            2,
+            25
+          ],
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "orientation": 0,
+          "authoredUse": "service-counter"
+        }
+      ],
+      "doors": [
+        {
+          "at": [
+            4,
+            2,
+            10
+          ],
+          "facing": "west",
+          "external": true
+        },
+        {
+          "at": [
+            4,
+            2,
+            11
+          ],
+          "facing": "west",
+          "external": true
+        },
+        {
+          "at": [
+            10,
+            2,
+            18
+          ],
+          "facing": "south",
+          "external": false
+        },
+        {
+          "at": [
+            11,
+            2,
+            18
+          ],
+          "facing": "south",
+          "external": false
+        },
+        {
+          "at": [
+            20,
+            2,
+            13
+          ],
+          "facing": "east",
+          "external": false
+        },
+        {
+          "at": [
+            20,
+            2,
+            14
+          ],
+          "facing": "east",
+          "external": false
+        },
+        {
+          "at": [
+            17,
+            2,
+            29
+          ],
+          "facing": "east",
+          "external": false
+        },
+        {
+          "at": [
+            17,
+            2,
+            30
+          ],
+          "facing": "east",
+          "external": false
+        }
+      ]
+    },
+    "turns": 0,
+    "displayName": "Store Clerk",
+    "appearance": "aw:seed-trader",
+    "registryGeneration": "civ-dunepip-clerk-v1",
+    "publicShift": 0,
+    "fixtures": [
+      {
+        "at": [
+          12,
+          2,
+          11
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 0,
+        "authoredUse": "sales-floor"
+      },
+      {
+        "at": [
+          10,
+          2,
+          25
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0,
+        "authoredUse": "service-counter"
+      },
+      {
+        "at": [
+          30,
+          2,
+          15
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          25,
+          2,
+          33
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          16,
+          2,
+          14
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          4,
+          2,
+          10
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 3,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          4,
+          3,
+          10
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 3,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          4,
+          2,
+          11
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 3,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          4,
+          3,
+          11
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 3,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          10,
+          2,
+          18
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 2,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          10,
+          3,
+          18
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 2,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          11,
+          2,
+          18
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 2,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          11,
+          3,
+          18
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 2,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          20,
+          2,
+          13
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 1,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          20,
+          3,
+          13
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 1,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          20,
+          2,
+          14
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 1,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          20,
+          3,
+          14
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 1,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          17,
+          2,
+          29
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 1,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          17,
+          3,
+          29
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 1,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          17,
+          2,
+          30
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 1,
+        "pack2": true,
+        "open": true
+      },
+      {
+        "at": [
+          17,
+          3,
+          30
+        ],
+        "asset": "pack2:020",
+        "numericId": 67,
+        "orientation": 1,
+        "pack2": true,
+        "open": true
+      }
+    ],
+    "intents": {
+      "travel": [
+        "walk-to-sales-counter",
+        "return-to-stockroom"
+      ],
+      "rest": [
+        "staff-sales-counter",
+        "restock-original-shelves"
+      ]
+    }
+  },
+  "ware": {
+    "id": "artifice:material:livestock-feed",
+    "name": "Livestock Feed",
+    "stackMax": 32,
+    "policy": "adventure:ad6:dunepip-feed-v1",
+    "capacity": 8,
+    "dailyTopUp": false
+  },
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "verified": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact source, paved street, seven save banks and every authored fixture are live",
+      "seconds": 46.861723100000006
+    },
+    {
+      "message": "the worker walked workroom to counter and back, finished a workday, then opened the shop",
+      "seconds": 90.03361309999998
+    },
+    {
+      "message": "paid trades: bought at 120, sold at 80, bought at 120",
+      "seconds": 92.2880053
+    },
+    {
+      "message": "a further completed workday delivered 1 more to stock",
+      "seconds": 124.25371119999998
+    },
+    {
+      "message": "normal Settings Save verified",
+      "seconds": 125.97030979999998
+    }
+  ],
+  "trades": [
+    {
+      "side": "buy",
+      "units": 120,
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "39512fc5-ec32-4156-a9cd-ff6a7dee86d2",
+        "quoteId": "39512fc5-ec32-4156-a9cd-ff6a7dee86d2",
+        "merchantId": "r2:pet-shop:desert:small:01",
+        "itemId": "artifice:material:livestock-feed",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:354319:-179:260:dunepip:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-7le7-1",
+          "position": [
+            -137023.416366837,
+            12,
+            200068.50000045382
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "side": "sell",
+      "units": 80,
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "6ca2d5f5-4c47-4d97-a700-0b59cb184648",
+        "quoteId": "6ca2d5f5-4c47-4d97-a700-0b59cb184648",
+        "merchantId": "r2:pet-shop:desert:small:01",
+        "itemId": "artifice:material:livestock-feed",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "worker": {
+        "id": "civ:surface-v1:354319:-179:260:dunepip:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-7le7-1",
+          "position": [
+            -137023.416366837,
+            12,
+            200068.50000045382
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "side": "buy",
+      "units": 120,
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "997d4945-98a8-43ee-b0f7-29ff9c2acbb2",
+        "quoteId": "997d4945-98a8-43ee-b0f7-29ff9c2acbb2",
+        "merchantId": "r2:pet-shop:desert:small:01",
+        "itemId": "artifice:material:livestock-feed",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "worker": {
+        "id": "civ:surface-v1:354319:-179:260:dunepip:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-7le7-1",
+          "position": [
+            -137023.416366837,
+            12,
+            200068.50000045382
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "health": [
+    {
+      "label": "warm-union-complementary@-137005,9,200094-before",
+      "ready": true,
+      "reason": "actual-leased-creature-health100",
+      "health": 100,
+      "healthAuthority": "canonical",
+      "observerReady": true
+    },
+    {
+      "label": "warm-union-complementary@-137005,9,200094-after",
+      "ready": true,
+      "reason": "actual-leased-creature-health100",
+      "health": 100,
+      "healthAuthority": "canonical",
+      "observerReady": true
+    },
+    {
+      "label": "warm-union-complementary@-136991,9,200044-before",
+      "ready": true,
+      "reason": "actual-leased-creature-health100",
+      "health": 100,
+      "healthAuthority": "canonical",
+      "observerReady": true
+    },
+    {
+      "label": "warm-union-complementary@-136991,9,200044-after",
+      "ready": true,
+      "reason": "actual-leased-creature-health100",
+      "health": 100,
+      "healthAuthority": "canonical",
+      "observerReady": true
+    },
+    {
+      "label": "front",
+      "ready": true,
+      "reason": "actual-leased-creature-health100",
+      "health": 100,
+      "healthAuthority": "canonical",
+      "observerReady": true
+    },
+    {
+      "label": "warm-counter-before-service",
+      "ready": true,
+      "reason": "actual-leased-creature-health100",
+      "health": 100,
+      "healthAuthority": "canonical",
+      "observerReady": true
+    },
+    {
+      "label": "warm-after-trade",
+      "ready": true,
+      "reason": "actual-leased-creature-health100",
+      "health": 100,
+      "healthAuthority": "canonical",
+      "observerReady": true
+    }
+  ],
+  "browserDependency": {
+    "version": "1.64.1",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "hardware": [
+    {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (Intel)",
+      "contextLost": false,
+      "webgl2": true
+    }
+  ],
+  "warm": {
+    "startedMs": 1798815872425,
+    "workers": [
+      {
+        "p": {
+          "x": -137023.5,
+          "z": 200070.5,
+          "feet": 11.999990075652894,
+          "yaw": 1.8496096233662844,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:354319:-179:260:dunepip:shopkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-sales-counter",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-7le7-1",
+            "position": [
+              -137023.416366837,
+              12,
+              200068.50000045382
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        }
+      },
+      {
+        "p": {
+          "x": -137023.4286995921,
+          "z": 200070.5,
+          "feet": 11.999990075652894,
+          "yaw": -1.5707963267948966,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:354319:-179:260:dunepip:shopkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-sales-counter",
+          "restored": false,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-7le7-1",
+            "position": [
+              -137023.416366837,
+              12,
+              200068.50000045382
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        }
+      }
+    ],
+    "ledgerSha256": "471c81792ab9123068c1dda34b0af0f9552b36fc97c9c93869e4c025d0d8a821",
+    "workdaySha256": [
+      "abae8a1f219b6c8a1b6f874673db5f501fb82349cf55acaff7cd77eac25d8b8c"
+    ]
+  },
+  "initialHealth": {
+    "measured": true,
+    "health": 100,
+    "elapsed": 0.03339999999999964,
+    "authority": "canonical",
+    "reads": 15,
+    "ms": 1651
+  },
+  "held": {
+    "receipt": {
+      "placementSha256": "3d58f0e69df68b8303e0ea4a72980d387abde0a1de0c7a5270189cb1676e9cd1",
+      "pavedStageSha256": "4a180bcf49db6fbfd2d901621112dbfac99cc9c03d606570ab2fa1ebf8d74c54",
+      "plots": [
+        {
+          "canonicalId": "r2:pet-shop:desert:small:01",
+          "sourceVersion": "e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0",
+          "origin": [
+            -137034,
+            10,
+            200044
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -137022,
+          12,
+          200055
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -137024,
+          12,
+          200069
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      {
+        "at": [
+          -137004,
+          12,
+          200059
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -137009,
+          12,
+          200077
+        ],
+        "asset": "pack4:057",
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -137018,
+          12,
+          200058
+        ],
+        "asset": "pack4:035",
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -137030,
+          12,
+          200054
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      },
+      {
+        "at": [
+          -137030,
+          13,
+          200054
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      },
+      {
+        "at": [
+          -137030,
+          12,
+          200055
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      },
+      {
+        "at": [
+          -137030,
+          13,
+          200055
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 3,
+        "open": true
+      },
+      {
+        "at": [
+          -137024,
+          12,
+          200062
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      },
+      {
+        "at": [
+          -137024,
+          13,
+          200062
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      },
+      {
+        "at": [
+          -137023,
+          12,
+          200062
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      },
+      {
+        "at": [
+          -137023,
+          13,
+          200062
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 2,
+        "open": true
+      },
+      {
+        "at": [
+          -137014,
+          12,
+          200057
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      },
+      {
+        "at": [
+          -137014,
+          13,
+          200057
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      },
+      {
+        "at": [
+          -137014,
+          12,
+          200058
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      },
+      {
+        "at": [
+          -137014,
+          13,
+          200058
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      },
+      {
+        "at": [
+          -137017,
+          12,
+          200073
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      },
+      {
+        "at": [
+          -137017,
+          13,
+          200073
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      },
+      {
+        "at": [
+          -137017,
+          12,
+          200074
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      },
+      {
+        "at": [
+          -137017,
+          13,
+          200074
+        ],
+        "asset": "pack2:020",
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 1,
+        "open": true
+      }
+    ],
+    "owners": {
+      "base": "3c661d2a495003487c9d77ad68b60821320ab1f4540bb56949cc6e8dd5690e92",
+      "profile": "da84ac4f2f77d1209456402840b27c6a16db6d373825e883910bfc18cb599093",
+      "pack2": "f6f24647313a8852e57acf3c0659ab118ee55b40dad2a58655138b4d552a9296",
+      "manual14": "dc4ff998b5d97de79b1ac390676222364314a153a889e9f5b2e3982c7d3c2bc1",
+      "pack5": "0eb63ff4cc34e9c4d88b3d3f42dbb0007fab15f9fb80e9279c19c74a74432df6",
+      "pack3": "68acc37463dfd19fc43b41d4b42954204ccc197280fe4113c550b709872cb960",
+      "constructionFence": "e6bb72f2de639f3ef9f124cfe4ec1cf287ee2289ed9ce1b449714913d5c452a3"
+    }
+  },
+  "warmPhysical": {
+    "count": 4805,
+    "roof": 1968,
+    "sha256": "c8fc1661ff0cf64dcd78e318b2d23fdb7db4bc393b453719c71d69b1f633d649"
+  },
+  "warmUnion": {
+    "sha256": "1e82f2d0b28327ff8a11a64e485ba78113b0a1e40c5e1452f2a4cda018854e35",
+    "owners": [
+      "-8563,12503",
+      "-8563,12504",
+      "-8563,12505",
+      "-8564,12503",
+      "-8564,12504",
+      "-8564,12505",
+      "-8565,12503",
+      "-8565,12504"
+    ],
+    "views": [
+      {
+        "label": "complementary@-137005,9,200094",
+        "image": "source-exterior-0.png",
+        "sha256": "2d40391716d11cf8e52c13f0781f11eda6323f6acecc29f1d33f991ff0fa1c12"
+      },
+      {
+        "label": "complementary@-136991,9,200044",
+        "image": "source-exterior-1.png",
+        "sha256": "99dce1cc2dd5eee0917de11649d985ea3bb5ac6e19d9d0605579fc0684e810ef"
+      }
+    ]
+  },
+  "pictures": {
+    "front": "6fbc938768486a09cac4776429da433533fa31bb40495d2c548bc622ef65611f",
+    "entrance-front-1": "fe837e029190d330e360a1f81978c9919438ea15d7473786266366eb47b3f49d",
+    "counter": "9c3a1722201a00cb43ca22416651beebd6adcfb4c9183f437ddb901db16f9edb",
+    "trade-confirmed": "f01726bc2fd6a3e6da077440cdae000f01bb1a6a7ebd3724c025836291624e7f",
+    "exterior": "2d40391716d11cf8e52c13f0781f11eda6323f6acecc29f1d33f991ff0fa1c12",
+    "settings-save": "fcf0f40d15e583b2d24df9362de5396ee95f22826fdbfb8787b1f3beab12d25f"
+  },
+  "front": {
+    "seat": [
+      -137039,
+      9,
+      200049
+    ],
+    "target": [
+      -137029.5,
+      13.5,
+      200053.5
+    ],
+    "sourceDoor": [
+      -137030,
+      12,
+      200054
+    ],
+    "picture": "6fbc938768486a09cac4776429da433533fa31bb40495d2c548bc622ef65611f"
+  },
+  "frontDoors": [
+    {
+      "seat": [
+        -137039,
+        9,
+        200049
+      ],
+      "target": [
+        -137029.5,
+        13.5,
+        200053.5
+      ],
+      "sourceDoor": [
+        -137030,
+        12,
+        200054
+      ],
+      "picture": "6fbc938768486a09cac4776429da433533fa31bb40495d2c548bc622ef65611f"
+    },
+    {
+      "seat": [
+        -137039,
+        9,
+        200049
+      ],
+      "target": [
+        -137029.5,
+        13.5,
+        200056.5
+      ],
+      "sourceDoor": [
+        -137030,
+        12,
+        200055
+      ],
+      "picture": "fe837e029190d330e360a1f81978c9919438ea15d7473786266366eb47b3f49d"
+    }
+  ],
+  "liveCustomerCourses": [
+    {
+      "completed": [
+        {
+          "point": [
+            -137037.5,
+            8,
+            200054.5
+          ],
+          "reached": {
+            "x": -137037.5,
+            "z": 200054.5,
+            "feet": 8.001865951000001,
+            "yaw": 0.9097531579442097,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137037.5,
+            8,
+            200054.4
+          ],
+          "reached": {
+            "x": -137037.5,
+            "z": 200054.5,
+            "feet": 8.001865951000001,
+            "yaw": 3.141592653589793,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137036.5,
+            8,
+            200054.4
+          ],
+          "reached": {
+            "x": -137036.5840047365,
+            "z": 200054.40840047365,
+            "feet": 8.001865951000001,
+            "yaw": 1.670464979304764,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137035.5,
+            8,
+            200054.4
+          ],
+          "reached": {
+            "x": -137035.5956320142,
+            "z": 200054.39615893917,
+            "feet": 8.001865951000001,
+            "yaw": 1.5382689704040307,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137034.5,
+            8,
+            200054.4
+          ],
+          "reached": {
+            "x": -137034.60336567287,
+            "z": 200054.40065735363,
+            "feet": 8.001865951000001,
+            "yaw": 1.5757072277567883,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137033.5,
+            8,
+            200054.4
+          ],
+          "reached": {
+            "x": -137033.6122685902,
+            "z": 200054.3999975403,
+            "feet": 8.001865951000001,
+            "yaw": 1.5707744177319032,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137032.5,
+            9,
+            200054.4
+          ],
+          "reached": {
+            "x": -137032.62031863112,
+            "z": 200054.3999997458,
+            "feet": 9.0005300135,
+            "yaw": 1.5707942143237943,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137031.5,
+            10,
+            200054.4
+          ],
+          "reached": {
+            "x": -137031.6287936317,
+            "z": 200054.39999997197,
+            "feet": 10.000673568187501,
+            "yaw": 1.5707961092831757,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137030.5,
+            11,
+            200054.4
+          ],
+          "reached": {
+            "x": -137030.63726863175,
+            "z": 200054.39999999668,
+            "feet": 11.000817122875002,
+            "yaw": 1.570796302756424,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137029.5,
+            12,
+            200054.425
+          ],
+          "reached": {
+            "x": -137029.5750686501,
+            "z": 200054.42248783325,
+            "feet": 12.000960677562503,
+            "yaw": 1.539428706007448,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137028.5,
+            12,
+            200054.425
+          ],
+          "reached": {
+            "x": -137028.583219385,
+            "z": 200054.4260707917,
+            "feet": 12.000960677562503,
+            "yaw": 1.5808818839459264,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137027.5,
+            12,
+            200054.425
+          ],
+          "reached": {
+            "x": -137027.5917024911,
+            "z": 200054.4247909584,
+            "feet": 12.000960677562503,
+            "yaw": 1.5690599772693579,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137026.5,
+            12,
+            200054.5
+          ],
+          "reached": {
+            "x": -137026.60286033756,
+            "z": 200054.48936752538,
+            "feet": 12.000960677562503,
+            "yaw": 1.4728218076668687,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137025.5,
+            12,
+            200054.5
+          ],
+          "reached": {
+            "x": -137025.61185578004,
+            "z": 200054.50335325158,
+            "feet": 12.000960677562503,
+            "yaw": 1.5953909663164958,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200054.5
+          ],
+          "reached": {
+            "x": -137024.61953339423,
+            "z": 200054.4995843675,
+            "feet": 12.000960677562503,
+            "yaw": 1.5681440287361936,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200054.5
+          ],
+          "reached": {
+            "x": -137023.6203595197,
+            "z": 200054.49999788424,
+            "feet": 12.000960677562503,
+            "yaw": 1.570778740026562,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200055.5
+          ],
+          "reached": {
+            "x": -137023.47512684818,
+            "z": 200055.41396003088,
+            "feet": 12.000960677562503,
+            "yaw": -0.2341250846312058,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200056.5
+          ],
+          "reached": {
+            "x": -137023.50557028453,
+            "z": 200056.39987111712,
+            "feet": 12.000960677562503,
+            "yaw": 0.04379505847721362,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200057.5
+          ],
+          "reached": {
+            "x": -137023.4993102222,
+            "z": 200057.39162547537,
+            "feet": 12.000960677562503,
+            "yaw": -0.004766372697199081,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200058.5
+          ],
+          "reached": {
+            "x": -137023.4999997331,
+            "z": 200058.38314650813,
+            "feet": 12.000960677562503,
+            "yaw": -0.0000022846238967136638,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200059.5
+          ],
+          "reached": {
+            "x": -137023.4999999713,
+            "z": 200059.37467145224,
+            "feet": 12.000960677562503,
+            "yaw": -2.2881473996050646e-7,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200060.5
+          ],
+          "reached": {
+            "x": -137023.4999999968,
+            "z": 200060.36662145154,
+            "feet": 12.000960677562503,
+            "yaw": -2.421123203092721e-8,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.575,
+            12,
+            200061.5
+          ],
+          "reached": {
+            "x": -137023.5675569499,
+            "z": 200061.4264098174,
+            "feet": 12.000960677562503,
+            "yaw": -0.09441474442948891,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.575,
+            12,
+            200062.5
+          ],
+          "reached": {
+            "x": -137023.5782296062,
+            "z": 200062.41702263732,
+            "feet": 12.000960677562503,
+            "yaw": 0.030495572857376443,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.575,
+            12,
+            200063.5
+          ],
+          "reached": {
+            "x": -137023.5743663885,
+            "z": 200063.4084735714,
+            "feet": 12.000960677562503,
+            "yaw": -0.005273185651986661,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200064.5
+          ],
+          "reached": {
+            "x": -137023.5100542267,
+            "z": 200064.4053580852,
+            "feet": 12.000960677562503,
+            "yaw": 0.09965088520834109,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200064.5
+          ],
+          "reached": {
+            "x": -137024.48066580974,
+            "z": 200064.51280354665,
+            "feet": 12.000960677562503,
+            "yaw": -1.8266080717147064,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200065.5
+          ],
+          "reached": {
+            "x": -137024.5397522131,
+            "z": 200065.3808047217,
+            "feet": 12.000960677562503,
+            "yaw": 0.2956191631174267,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200066.5
+          ],
+          "reached": {
+            "x": -137024.49203837593,
+            "z": 200066.36305919377,
+            "feet": 12.000960677562503,
+            "yaw": -0.04790190497390175,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200067.5
+          ],
+          "reached": {
+            "x": -137024.50036928238,
+            "z": 200067.4252851789,
+            "feet": 12.000960677562503,
+            "yaw": 0.0027606430860962552,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200068.5
+          ],
+          "reached": {
+            "x": -137024.5000147153,
+            "z": 200068.41680699974,
+            "feet": 12.000960677562503,
+            "yaw": 0.00020720920219220824,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200069.5
+          ],
+          "reached": {
+            "x": -137024.50000114206,
+            "z": 200069.40833195008,
+            "feet": 12.000960677562503,
+            "yaw": 0.000012458904328031877,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200070.5
+          ],
+          "reached": {
+            "x": -137024.5000000985,
+            "z": 200070.40028194935,
+            "feet": 12.000960677562503,
+            "yaw": 9.878995837294336e-7,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200070.5
+          ],
+          "reached": {
+            "x": -137023.58087102254,
+            "z": 200070.5261212634,
+            "feet": 12.000960677562503,
+            "yaw": 1.8304760892226877,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    {
+      "completed": [
+        {
+          "point": [
+            -137037.5,
+            8,
+            200054.5
+          ],
+          "reached": {
+            "x": -137037.5,
+            "z": 200054.5,
+            "feet": 8.001535642,
+            "yaw": 1.8304760892226877,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137037.5,
+            8,
+            200055.5
+          ],
+          "reached": {
+            "x": -137037.5,
+            "z": 200055.42095768047,
+            "feet": 8.001535642,
+            "yaw": 0,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137037.5,
+            8,
+            200055.4
+          ],
+          "reached": {
+            "x": -137037.5,
+            "z": 200055.46271301564,
+            "feet": 8.001535642,
+            "yaw": 3.141592653589793,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137036.5,
+            8,
+            200055.4
+          ],
+          "reached": {
+            "x": -137036.591426953,
+            "z": 200055.42288093295,
+            "feet": 8.001535642,
+            "yaw": 1.7956105584076811,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137035.5,
+            8,
+            200055.4
+          ],
+          "reached": {
+            "x": -137035.60568712238,
+            "z": 200055.3929161881,
+            "feet": 8.001535642,
+            "yaw": 1.5164140526762793,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137034.5,
+            8,
+            200055.4
+          ],
+          "reached": {
+            "x": -137034.61443982582,
+            "z": 200055.40095520744,
+            "feet": 8.001535642,
+            "yaw": 1.5771932727285136,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137033.5,
+            8,
+            200055.4
+          ],
+          "reached": {
+            "x": -137033.62292100114,
+            "z": 200055.40000016653,
+            "feet": 8.001535642,
+            "yaw": 1.570797682231042,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137032.5,
+            9,
+            200055.4
+          ],
+          "reached": {
+            "x": -137032.6313960882,
+            "z": 200055.40000001868,
+            "feet": 9.000692868562501,
+            "yaw": 1.570796469170927,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137031.5,
+            10,
+            200055.4
+          ],
+          "reached": {
+            "x": -137031.63944608936,
+            "z": 200055.40000000224,
+            "feet": 10.000836423250002,
+            "yaw": 1.5707963429774388,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137030.5,
+            11,
+            200055.4
+          ],
+          "reached": {
+            "x": -137030.5773710894,
+            "z": 200055.40000000014,
+            "feet": 11.000979977937503,
+            "yaw": 1.570796328959173,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137029.5,
+            12,
+            200055.425
+          ],
+          "reached": {
+            "x": -137029.5857316177,
+            "z": 200055.4219061195,
+            "feet": 12.000630368562502,
+            "yaw": 1.53700969806676,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137028.5,
+            12,
+            200055.425
+          ],
+          "reached": {
+            "x": -137028.59389462252,
+            "z": 200055.42614564256,
+            "feet": 12.000630368562502,
+            "yaw": 1.5805566516455436,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137027.5,
+            12,
+            200055.425
+          ],
+          "reached": {
+            "x": -137027.60237743022,
+            "z": 200055.42480887816,
+            "feet": 12.000630368562502,
+            "yaw": 1.5693622773723197,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137026.5,
+            12,
+            200055.5
+          ],
+          "reached": {
+            "x": -137026.6130465833,
+            "z": 200055.48859679204,
+            "feet": 12.000630368562502,
+            "yaw": 1.4745958976210827,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137025.5,
+            12,
+            200055.5
+          ],
+          "reached": {
+            "x": -137025.6228564024,
+            "z": 200055.50328523366,
+            "feet": 12.000630368562502,
+            "yaw": 1.5929985929660264,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200055.5
+          ],
+          "reached": {
+            "x": -137024.63095111452,
+            "z": 200055.499673953,
+            "feet": 12.000630368562502,
+            "yaw": 1.5689232592926257,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200055.5
+          ],
+          "reached": {
+            "x": -137023.63220192963,
+            "z": 200055.4999932641,
+            "feet": 12.000630368562502,
+            "yaw": 1.5707178750967064,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200056.5
+          ],
+          "reached": {
+            "x": -137023.4761965044,
+            "z": 200056.41425530805,
+            "feet": 12.000630368562502,
+            "yaw": -0.22275117330683208,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200057.5
+          ],
+          "reached": {
+            "x": -137023.50512767708,
+            "z": 200057.40061486786,
+            "feet": 12.000630368562502,
+            "yaw": 0.04038749602917909,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200058.5
+          ],
+          "reached": {
+            "x": -137023.49937231574,
+            "z": 200058.39196861372,
+            "feet": 12.000630368562502,
+            "yaw": -0.0043449395481868405,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200059.5
+          ],
+          "reached": {
+            "x": -137023.49999927505,
+            "z": 200059.3839151982,
+            "feet": 12.000630368562502,
+            "yaw": -0.000006245397464588237,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200060.5
+          ],
+          "reached": {
+            "x": -137023.49999992238,
+            "z": 200060.37544015018,
+            "feet": 12.000630368562502,
+            "yaw": -6.229332265498706e-7,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.575,
+            12,
+            200061.5
+          ],
+          "reached": {
+            "x": -137023.56194849144,
+            "z": 200061.364481208,
+            "feet": 12.000630368562502,
+            "yaw": -0.09281179068186511,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.575,
+            12,
+            200062.5
+          ],
+          "reached": {
+            "x": -137023.57708482034,
+            "z": 200062.42612681142,
+            "feet": 12.000630368562502,
+            "yaw": 0.02093126883451225,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.575,
+            12,
+            200063.5
+          ],
+          "reached": {
+            "x": -137023.57460572626,
+            "z": 200063.41804092057,
+            "feet": 12.000630368562502,
+            "yaw": -0.0035563085365794126,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200064.5
+          ],
+          "reached": {
+            "x": -137023.5092429718,
+            "z": 200064.4152841453,
+            "feet": 12.000630368562502,
+            "yaw": 0.10137142703200767,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200064.5
+          ],
+          "reached": {
+            "x": -137024.40677248017,
+            "z": 200064.52979989696,
+            "feet": 12.000630368562502,
+            "yaw": -1.8364501164532825,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200065.5
+          ],
+          "reached": {
+            "x": -137024.52811568594,
+            "z": 200065.39951661607,
+            "feet": 12.000630368562502,
+            "yaw": 0.23731532716483172,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200066.5
+          ],
+          "reached": {
+            "x": -137024.49408916527,
+            "z": 200066.38476727955,
+            "feet": 12.000630368562502,
+            "yaw": -0.041184046458151505,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200067.5
+          ],
+          "reached": {
+            "x": -137024.50002006674,
+            "z": 200067.37652558007,
+            "feet": 12.000630368562502,
+            "yaw": 0.0001286649529802769,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200068.5
+          ],
+          "reached": {
+            "x": -137024.50000231987,
+            "z": 200068.36804789992,
+            "feet": 12.000630368562502,
+            "yaw": 0.000017581195268284913,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200069.5
+          ],
+          "reached": {
+            "x": -137024.50000013702,
+            "z": 200069.43054786255,
+            "feet": 12.000630368562502,
+            "yaw": 0.0000019727938182729155,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137024.5,
+            12,
+            200070.5
+          ],
+          "reached": {
+            "x": -137024.5000000092,
+            "z": 200070.4224978621,
+            "feet": 12.000630368562502,
+            "yaw": 1.1878543396814884e-7,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200070.5
+          ],
+          "reached": {
+            "x": -137023.58339891525,
+            "z": 200070.52847629468,
+            "feet": 12.000630368562502,
+            "yaw": 1.8496096233662844,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    }
+  ],
+  "liveCustomerCourse": {
+    "completed": [
+      {
+        "point": [
+          -137037.5,
+          8,
+          200054.5
+        ],
+        "reached": {
+          "x": -137037.5,
+          "z": 200054.5,
+          "feet": 8.001865951000001,
+          "yaw": 0.9097531579442097,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137037.5,
+          8,
+          200054.4
+        ],
+        "reached": {
+          "x": -137037.5,
+          "z": 200054.5,
+          "feet": 8.001865951000001,
+          "yaw": 3.141592653589793,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137036.5,
+          8,
+          200054.4
+        ],
+        "reached": {
+          "x": -137036.5840047365,
+          "z": 200054.40840047365,
+          "feet": 8.001865951000001,
+          "yaw": 1.670464979304764,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137035.5,
+          8,
+          200054.4
+        ],
+        "reached": {
+          "x": -137035.5956320142,
+          "z": 200054.39615893917,
+          "feet": 8.001865951000001,
+          "yaw": 1.5382689704040307,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137034.5,
+          8,
+          200054.4
+        ],
+        "reached": {
+          "x": -137034.60336567287,
+          "z": 200054.40065735363,
+          "feet": 8.001865951000001,
+          "yaw": 1.5757072277567883,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137033.5,
+          8,
+          200054.4
+        ],
+        "reached": {
+          "x": -137033.6122685902,
+          "z": 200054.3999975403,
+          "feet": 8.001865951000001,
+          "yaw": 1.5707744177319032,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137032.5,
+          9,
+          200054.4
+        ],
+        "reached": {
+          "x": -137032.62031863112,
+          "z": 200054.3999997458,
+          "feet": 9.0005300135,
+          "yaw": 1.5707942143237943,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137031.5,
+          10,
+          200054.4
+        ],
+        "reached": {
+          "x": -137031.6287936317,
+          "z": 200054.39999997197,
+          "feet": 10.000673568187501,
+          "yaw": 1.5707961092831757,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137030.5,
+          11,
+          200054.4
+        ],
+        "reached": {
+          "x": -137030.63726863175,
+          "z": 200054.39999999668,
+          "feet": 11.000817122875002,
+          "yaw": 1.570796302756424,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137029.5,
+          12,
+          200054.425
+        ],
+        "reached": {
+          "x": -137029.5750686501,
+          "z": 200054.42248783325,
+          "feet": 12.000960677562503,
+          "yaw": 1.539428706007448,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137028.5,
+          12,
+          200054.425
+        ],
+        "reached": {
+          "x": -137028.583219385,
+          "z": 200054.4260707917,
+          "feet": 12.000960677562503,
+          "yaw": 1.5808818839459264,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137027.5,
+          12,
+          200054.425
+        ],
+        "reached": {
+          "x": -137027.5917024911,
+          "z": 200054.4247909584,
+          "feet": 12.000960677562503,
+          "yaw": 1.5690599772693579,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137026.5,
+          12,
+          200054.5
+        ],
+        "reached": {
+          "x": -137026.60286033756,
+          "z": 200054.48936752538,
+          "feet": 12.000960677562503,
+          "yaw": 1.4728218076668687,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137025.5,
+          12,
+          200054.5
+        ],
+        "reached": {
+          "x": -137025.61185578004,
+          "z": 200054.50335325158,
+          "feet": 12.000960677562503,
+          "yaw": 1.5953909663164958,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137024.5,
+          12,
+          200054.5
+        ],
+        "reached": {
+          "x": -137024.61953339423,
+          "z": 200054.4995843675,
+          "feet": 12.000960677562503,
+          "yaw": 1.5681440287361936,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137023.5,
+          12,
+          200054.5
+        ],
+        "reached": {
+          "x": -137023.6203595197,
+          "z": 200054.49999788424,
+          "feet": 12.000960677562503,
+          "yaw": 1.570778740026562,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137023.5,
+          12,
+          200055.5
+        ],
+        "reached": {
+          "x": -137023.47512684818,
+          "z": 200055.41396003088,
+          "feet": 12.000960677562503,
+          "yaw": -0.2341250846312058,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137023.5,
+          12,
+          200056.5
+        ],
+        "reached": {
+          "x": -137023.50557028453,
+          "z": 200056.39987111712,
+          "feet": 12.000960677562503,
+          "yaw": 0.04379505847721362,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137023.5,
+          12,
+          200057.5
+        ],
+        "reached": {
+          "x": -137023.4993102222,
+          "z": 200057.39162547537,
+          "feet": 12.000960677562503,
+          "yaw": -0.004766372697199081,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137023.5,
+          12,
+          200058.5
+        ],
+        "reached": {
+          "x": -137023.4999997331,
+          "z": 200058.38314650813,
+          "feet": 12.000960677562503,
+          "yaw": -0.0000022846238967136638,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137023.5,
+          12,
+          200059.5
+        ],
+        "reached": {
+          "x": -137023.4999999713,
+          "z": 200059.37467145224,
+          "feet": 12.000960677562503,
+          "yaw": -2.2881473996050646e-7,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137023.5,
+          12,
+          200060.5
+        ],
+        "reached": {
+          "x": -137023.4999999968,
+          "z": 200060.36662145154,
+          "feet": 12.000960677562503,
+          "yaw": -2.421123203092721e-8,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137023.575,
+          12,
+          200061.5
+        ],
+        "reached": {
+          "x": -137023.5675569499,
+          "z": 200061.4264098174,
+          "feet": 12.000960677562503,
+          "yaw": -0.09441474442948891,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137023.575,
+          12,
+          200062.5
+        ],
+        "reached": {
+          "x": -137023.5782296062,
+          "z": 200062.41702263732,
+          "feet": 12.000960677562503,
+          "yaw": 0.030495572857376443,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137023.575,
+          12,
+          200063.5
+        ],
+        "reached": {
+          "x": -137023.5743663885,
+          "z": 200063.4084735714,
+          "feet": 12.000960677562503,
+          "yaw": -0.005273185651986661,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137023.5,
+          12,
+          200064.5
+        ],
+        "reached": {
+          "x": -137023.5100542267,
+          "z": 200064.4053580852,
+          "feet": 12.000960677562503,
+          "yaw": 0.09965088520834109,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137024.5,
+          12,
+          200064.5
+        ],
+        "reached": {
+          "x": -137024.48066580974,
+          "z": 200064.51280354665,
+          "feet": 12.000960677562503,
+          "yaw": -1.8266080717147064,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137024.5,
+          12,
+          200065.5
+        ],
+        "reached": {
+          "x": -137024.5397522131,
+          "z": 200065.3808047217,
+          "feet": 12.000960677562503,
+          "yaw": 0.2956191631174267,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137024.5,
+          12,
+          200066.5
+        ],
+        "reached": {
+          "x": -137024.49203837593,
+          "z": 200066.36305919377,
+          "feet": 12.000960677562503,
+          "yaw": -0.04790190497390175,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137024.5,
+          12,
+          200067.5
+        ],
+        "reached": {
+          "x": -137024.50036928238,
+          "z": 200067.4252851789,
+          "feet": 12.000960677562503,
+          "yaw": 0.0027606430860962552,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137024.5,
+          12,
+          200068.5
+        ],
+        "reached": {
+          "x": -137024.5000147153,
+          "z": 200068.41680699974,
+          "feet": 12.000960677562503,
+          "yaw": 0.00020720920219220824,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137024.5,
+          12,
+          200069.5
+        ],
+        "reached": {
+          "x": -137024.50000114206,
+          "z": 200069.40833195008,
+          "feet": 12.000960677562503,
+          "yaw": 0.000012458904328031877,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137024.5,
+          12,
+          200070.5
+        ],
+        "reached": {
+          "x": -137024.5000000985,
+          "z": 200070.40028194935,
+          "feet": 12.000960677562503,
+          "yaw": 9.878995837294336e-7,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -137023.5,
+          12,
+          200070.5
+        ],
+        "reached": {
+          "x": -137023.58087102254,
+          "z": 200070.5261212634,
+          "feet": 12.000960677562503,
+          "yaw": 1.8304760892226877,
+          "seed": 354319,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "first": {
+    "w": {
+      "id": "civ:surface-v1:354319:-179:260:dunepip:shopkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "return-to-stockroom",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-7le7-1",
+        "position": [
+          -137016.03834702307,
+          12,
+          200073.59920234166
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "p": {
+      "x": -137023.5,
+      "z": 200070.5,
+      "feet": 12.01,
+      "yaw": 1.8496096233662844,
+      "seed": 354319,
+      "creative": false,
+      "onGround": true
+    },
+    "available": false
+  },
+  "firstService": {
+    "p": {
+      "x": -137023.5,
+      "z": 200070.5,
+      "feet": 11.999990075652894,
+      "yaw": 1.8496096233662844,
+      "seed": 354319,
+      "creative": false,
+      "onGround": true
+    },
+    "w": {
+      "id": "civ:surface-v1:354319:-179:260:dunepip:shopkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-sales-counter",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-7le7-1",
+        "position": [
+          -137023.416366837,
+          12,
+          200068.50000045382
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    }
+  },
+  "afterTrades": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 0,
+    "revision": 4,
+    "lastSupplyCycle": 1,
+    "inventory": {
+      "artifice:material:livestock-feed": 1
+    }
+  },
+  "restockMovement": {
+    "walk": {
+      "completed": [
+        {
+          "point": [
+            -137022.5,
+            12,
+            200070.5
+          ],
+          "reached": {
+            "x": -137022.58038720256,
+            "z": 200070.5,
+            "feet": 11.999990075652894,
+            "yaw": 1.5707963267948966,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137021.5,
+            12,
+            200070.5
+          ],
+          "reached": {
+            "x": -137021.58961111584,
+            "z": 200070.5,
+            "feet": 11.999990075652894,
+            "yaw": 1.5707963267948966,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    "off": {
+      "p": {
+        "x": -137021.58421305055,
+        "z": 200070.5,
+        "feet": 11.999990075652894,
+        "yaw": 1.5707963267948966,
+        "seed": 354319,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:354319:-179:260:dunepip:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-7le7-1",
+          "position": [
+            -137008.50067231784,
+            12,
+            200076.1672438093
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    },
+    "back": {
+      "completed": [
+        {
+          "point": [
+            -137022.5,
+            12,
+            200070.5
+          ],
+          "reached": {
+            "x": -137022.3641638566,
+            "z": 200070.5,
+            "feet": 11.999990075652894,
+            "yaw": -1.5707963267948966,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -137023.5,
+            12,
+            200070.5
+          ],
+          "reached": {
+            "x": -137023.4237147467,
+            "z": 200070.5,
+            "feet": 11.999990075652894,
+            "yaw": -1.5707963267948966,
+            "seed": 354319,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    }
+  },
+  "production": {
+    "deliveries": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r2:pet-shop:desert:small:01",
+        "itemId": "artifice:material:livestock-feed",
+        "cycle": 1,
+        "quantity": 1
+      },
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r2:pet-shop:desert:small:01",
+        "itemId": "artifice:material:livestock-feed",
+        "cycle": 2,
+        "quantity": 1
+      }
+    ],
+    "perCompletedWorkday": 1,
+    "afterSecond": {
+      "wallet": 840,
+      "funds": 1160,
+      "stock": 1,
+      "revision": 5,
+      "lastSupplyCycle": 2,
+      "inventory": {
+        "artifice:material:livestock-feed": 1
+      }
+    },
+    "worker": {
+      "id": "civ:surface-v1:354319:-179:260:dunepip:shopkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-sales-counter",
+      "restored": false,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-7le7-1",
+        "position": [
+          -137023.416366837,
+          12,
+          200068.50000045382
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    }
+  },
+  "saved": "World edits verified and saved",
+  "timeline": [
+    {
+      "ms": 21764,
+      "intent": "walk-to-sales-counter",
+      "completedCycles": 0,
+      "tradeAvailable": false,
+      "position": [
+        -137016.472,
+        12,
+        200073.6
+      ]
+    },
+    {
+      "ms": 28874,
+      "intent": "staff-sales-counter",
+      "completedCycles": 0,
+      "tradeAvailable": false,
+      "position": [
+        -137023.416,
+        12,
+        200068.5
+      ]
+    },
+    {
+      "ms": 33825,
+      "intent": "return-to-stockroom",
+      "completedCycles": 0,
+      "tradeAvailable": false,
+      "position": [
+        -137023.355,
+        12,
+        200068.5
+      ]
+    },
+    {
+      "ms": 46615,
+      "intent": "restock-original-shelves",
+      "completedCycles": 0,
+      "tradeAvailable": false,
+      "position": [
+        -137008.501,
+        12,
+        200076.413
+      ]
+    },
+    {
+      "ms": 51624,
+      "intent": "walk-to-sales-counter",
+      "completedCycles": 1,
+      "tradeAvailable": false,
+      "position": [
+        -137008.501,
+        12,
+        200076.351
+      ]
+    },
+    {
+      "ms": 64013,
+      "intent": "staff-sales-counter",
+      "completedCycles": 1,
+      "tradeAvailable": true,
+      "position": [
+        -137023.416,
+        12,
+        200068.5
+      ]
+    },
+    {
+      "ms": 67319,
+      "intent": "staff-sales-counter",
+      "completedCycles": 1,
+      "tradeAvailable": false,
+      "position": [
+        -137023.416,
+        12,
+        200068.5
+      ]
+    },
+    {
+      "ms": 69081,
+      "intent": "return-to-stockroom",
+      "completedCycles": 1,
+      "tradeAvailable": false,
+      "position": [
+        -137023.294,
+        12,
+        200068.5
+      ]
+    },
+    {
+      "ms": 81475,
+      "intent": "restock-original-shelves",
+      "completedCycles": 1,
+      "tradeAvailable": false,
+      "position": [
+        -137008.501,
+        12,
+        200076.413
+      ]
+    },
+    {
+      "ms": 86463,
+      "intent": "walk-to-sales-counter",
+      "completedCycles": 2,
+      "tradeAvailable": false,
+      "position": [
+        -137008.501,
+        12,
+        200076.351
+      ]
+    },
+    {
+      "ms": 98863,
+      "intent": "staff-sales-counter",
+      "completedCycles": 2,
+      "tradeAvailable": true,
+      "position": [
+        -137023.416,
+        12,
+        200068.5
+      ]
+    },
+    {
+      "ms": 99113,
+      "intent": "staff-sales-counter",
+      "completedCycles": 2,
+      "tradeAvailable": false,
+      "position": [
+        -137023.416,
+        12,
+        200068.5
+      ]
+    },
+    {
+      "ms": 99163,
+      "intent": "staff-sales-counter",
+      "completedCycles": 2,
+      "tradeAvailable": true,
+      "position": [
+        -137023.416,
+        12,
+        200068.5
+      ]
+    },
+    {
+      "ms": 99272,
+      "intent": "staff-sales-counter",
+      "completedCycles": 2,
+      "tradeAvailable": false,
+      "position": [
+        -137023.416,
+        12,
+        200068.5
+      ]
+    },
+    {
+      "ms": 99564,
+      "intent": "staff-sales-counter",
+      "completedCycles": 2,
+      "tradeAvailable": true,
+      "position": [
+        -137023.416,
+        12,
+        200068.5
+      ]
+    },
+    {
+      "ms": 99669,
+      "intent": "staff-sales-counter",
+      "completedCycles": 2,
+      "tradeAvailable": false,
+      "position": [
+        -137023.416,
+        12,
+        200068.5
+      ]
+    }
+  ]
+}

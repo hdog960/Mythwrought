@@ -1,0 +1,58 @@
+{
+  "pose": {
+    "x": 0.5,
+    "z": 0.5,
+    "feet": 9,
+    "yaw": 3.141592653589793,
+    "seed": 354319,
+    "creative": false,
+    "onGround": true
+  },
+  "status": {
+    "enabled": true,
+    "pack5Ready": true,
+    "saveLease": true,
+    "surveying": true,
+    "deferred": null,
+    "surveyStarts": 0
+  },
+  "ui": [
+    "Saved Pack 5 furniture restored and physically solid · editing OFF."
+  ],
+  "fixtures": [
+    {
+      "expected": {
+        "at": [
+          -137022,
+          12,
+          200055
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 0
+      },
+      "actual": {
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 0
+      }
+    },
+    {
+      "expected": {
+        "at": [
+          -137024,
+          12,
+          200069
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      },
+      "actual": {
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 0
+      }
+    }
+  ]
+}

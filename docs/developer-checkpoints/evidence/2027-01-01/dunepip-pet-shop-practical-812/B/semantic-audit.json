@@ -1,0 +1,247 @@
+{
+  "authority": false,
+  "publicationAuthorized": false,
+  "strictDenseCertified": false,
+  "rawVerified": false,
+  "rawExitCode": 1,
+  "rawReportSha256": "8362c623d1f507e5795834903a2f3d1993fa1083cd30abe1d57f7d9b8966bb59",
+  "combinedVerifiedFunctional": true,
+  "supplementActualExitCode": 0,
+  "supplementActualPass": true,
+  "supplementRawSha256": "6c5be16c423cfae609a23f4693dd3c8e3e995500352b3e4edb8019fde9360305",
+  "supplementActorProofSha256": "775c425aaea3757f2f0d6b3ab7f9e0f923a958b6f5338efee0c2d486e47b95f4",
+  "noFalseOriginalVerification": true,
+  "originalColdRestorePassedBeforeActorFailure": true,
+  "scope": {
+    "site": "civ:surface-v1:354319:-179:260",
+    "seed": 354319,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:pet-shop:desert:small:01",
+    "sourceVersion": "e007cf1b55aec9d7c36b5e2ccb58c067f544593ea028bde58e62f47b97a14cc0",
+    "origin": [
+      -137034,
+      10,
+      200044
+    ],
+    "turns": 0
+  },
+  "role": "shopkeeper",
+  "physicalRows": 4805,
+  "roof": 1968,
+  "fixtureRows": 21,
+  "pack5": 2,
+  "restoredFixtures": [
+    {
+      "phase": "warm",
+      "before": "8003b35fab3016a79d36ff879d1d84fc0109b9347e7826c8924b0eb2ea25bd2f",
+      "after": "008804c8c38570397cf0fb214d3d97f3ca9eea203888bf1b34f2efae212c5f3b",
+      "exact": true
+    },
+    {
+      "phase": "cold",
+      "before": "8003b35fab3016a79d36ff879d1d84fc0109b9347e7826c8924b0eb2ea25bd2f",
+      "after": "36bf7f1bd5d97efdea6d3d2eebd28207f2769f7f22b1b75a6ca970423351c864",
+      "exact": true
+    }
+  ],
+  "dualPublicCourseVerified": true,
+  "hardware": [
+    {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (Intel)",
+      "contextLost": false,
+      "webgl2": true
+    },
+    {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (Intel)",
+      "contextLost": false,
+      "webgl2": true
+    }
+  ],
+  "unionProofs": [
+    {
+      "phase": "warm",
+      "raw": "1e82f2d0b28327ff8a11a64e485ba78113b0a1e40c5e1452f2a4cda018854e35",
+      "owners": [
+        "-8563,12503",
+        "-8563,12504",
+        "-8563,12505",
+        "-8564,12503",
+        "-8564,12504",
+        "-8564,12505",
+        "-8565,12503",
+        "-8565,12504"
+      ],
+      "views": 2
+    },
+    {
+      "phase": "cold",
+      "raw": "a3e083bcb477302280154a8426cd7267bd498d867f8ce7c818fc4365d18b23df",
+      "owners": [
+        "-8563,12503",
+        "-8563,12504",
+        "-8563,12505",
+        "-8564,12503",
+        "-8564,12504",
+        "-8564,12505",
+        "-8565,12503",
+        "-8565,12504"
+      ],
+      "views": 2
+    }
+  ],
+  "namedHealthGateVerified": true,
+  "healthPins": [
+    {
+      "label": "warm-union-complementary@-137005,9,200094-before",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/health-warm-union-complementary%40-137005%2C9%2C200094-before.json",
+      "sha256": "b7eceddc2da418e9ee60744410842e102b2b8ac2a1fdf2ac8964defddfd3b0c0"
+    },
+    {
+      "label": "warm-union-complementary@-137005,9,200094-after",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/health-warm-union-complementary%40-137005%2C9%2C200094-after.json",
+      "sha256": "6f4972a89ba8daa9e3e94667797aa1f7a046940b3fde1a9b1ded09cf01e96d74"
+    },
+    {
+      "label": "warm-union-complementary@-136991,9,200044-before",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/health-warm-union-complementary%40-136991%2C9%2C200044-before.json",
+      "sha256": "cdb6e7295041afbec461c0ccdb12dd86cce6c3c2d054cec2427cb9f44de665af"
+    },
+    {
+      "label": "warm-union-complementary@-136991,9,200044-after",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/health-warm-union-complementary%40-136991%2C9%2C200044-after.json",
+      "sha256": "a34ef9ee08b35c15527c82ff2cc7f23d802ea89f51c4b6562760218f05d87ad1"
+    },
+    {
+      "label": "front",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/health-front.json",
+      "sha256": "bc4612971e6cebe43075cb23acb7e295e6be3a47b45a02af2da59cd2236c611f"
+    },
+    {
+      "label": "warm-counter-before-service",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/health-warm-counter-before-service.json",
+      "sha256": "3dd4b09a898e848c5c2dd4e723ec129d6439d2994edd023a39b99d1240aa64a7"
+    },
+    {
+      "label": "warm-after-trade",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/health-warm-after-trade.json",
+      "sha256": "cd68b38920700b11baaa42b5a38969b837c556f70fbbb5665e379411360db0b2"
+    },
+    {
+      "label": "cold-union-complementary@-137005,9,200094-before",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/health-cold-union-complementary%40-137005%2C9%2C200094-before.json",
+      "sha256": "3bf2066244d1c9b27b0b724b5c09689fe760ba1d81dc784749fc450c60c85ceb"
+    },
+    {
+      "label": "cold-union-complementary@-137005,9,200094-after",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/health-cold-union-complementary%40-137005%2C9%2C200094-after.json",
+      "sha256": "7f87243ddaa0277092ebd15bbe369cca8c54075b382e306f94d1396cf5fd36ae"
+    },
+    {
+      "label": "cold-union-complementary@-136991,9,200044-before",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/health-cold-union-complementary%40-136991%2C9%2C200044-before.json",
+      "sha256": "c0998655548dd90c9a183033a8f5a62c5f490729025b68844c685e43daf3b762"
+    },
+    {
+      "label": "cold-union-complementary@-136991,9,200044-after",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/health-cold-union-complementary%40-136991%2C9%2C200044-after.json",
+      "sha256": "e42fdc01d2a88a1a095084c1ddad9c5da0561c17329a865099fd88cc74196c30"
+    },
+    {
+      "label": "cold-counter-restored",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/health-cold-counter-restored.json",
+      "sha256": "9fa85474069d3a70640e653c3f1cda7ba142cd59db42a565b0f6acc3dd756de3"
+    }
+  ],
+  "ledger": "471c81792ab9123068c1dda34b0af0f9552b36fc97c9c93869e4c025d0d8a821",
+  "workday": "abae8a1f219b6c8a1b6f874673db5f501fb82349cf55acaff7cd77eac25d8b8c",
+  "originClosed": "ECONNREFUSED",
+  "actualSeconds": 186.15172230000002,
+  "originalActualSeconds": 145.2520561,
+  "supplementSeconds": 40.8996662,
+  "supplementHealthPins": [
+    {
+      "label": "cold-worker-workroom-before",
+      "sha256": "75ae33355a46fa3150b3c5927a54ba6cef40e757302cbc6303edab1a747b9650"
+    },
+    {
+      "label": "cold-worker-workroom-after",
+      "sha256": "b03a7a93cc110fda2fc48b1fb6669452cbafdd0c4d226f88d99e80019b1fe242"
+    }
+  ],
+  "images": [
+    {
+      "phase": "warm",
+      "label": "complementary@-137005,9,200094",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/warm-union/source-exterior-0.png",
+      "sha256": "2d40391716d11cf8e52c13f0781f11eda6323f6acecc29f1d33f991ff0fa1c12"
+    },
+    {
+      "phase": "warm",
+      "label": "complementary@-136991,9,200044",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/warm-union/source-exterior-1.png",
+      "sha256": "99dce1cc2dd5eee0917de11649d985ea3bb5ac6e19d9d0605579fc0684e810ef"
+    },
+    {
+      "phase": "cold",
+      "label": "complementary@-137005,9,200094",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/cold-union/source-exterior-0.png",
+      "sha256": "5c178ece53a97d6685b208bec5e9bb442913b7a751d2f34150eee755ebbdf828"
+    },
+    {
+      "phase": "cold",
+      "label": "complementary@-136991,9,200044",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/cold-union/source-exterior-1.png",
+      "sha256": "f2c036c745d6c98faf16549842a15f49af04df22fd0f77ab462ad7c7fa479a49"
+    },
+    {
+      "label": "front",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/front.png",
+      "sha256": "6fbc938768486a09cac4776429da433533fa31bb40495d2c548bc622ef65611f"
+    },
+    {
+      "label": "entrance-front-1",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/entrance-front-1.png",
+      "sha256": "fe837e029190d330e360a1f81978c9919438ea15d7473786266366eb47b3f49d"
+    },
+    {
+      "label": "counter",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/counter.png",
+      "sha256": "9c3a1722201a00cb43ca22416651beebd6adcfb4c9183f437ddb901db16f9edb"
+    },
+    {
+      "label": "cold-counter",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/cold-counter.png",
+      "sha256": "38eccf28ecb1af823773ab7b307fb9131e7ab89428f6915ae3713dfb50903b82"
+    },
+    {
+      "label": "exterior",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/exterior.png",
+      "sha256": "2d40391716d11cf8e52c13f0781f11eda6323f6acecc29f1d33f991ff0fa1c12"
+    },
+    {
+      "label": "trade-confirmed",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/trade-confirmed.png",
+      "sha256": "f01726bc2fd6a3e6da077440cdae000f01bb1a6a7ebd3724c025836291624e7f"
+    },
+    {
+      "label": "settings-save",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/settings-save.png",
+      "sha256": "fcf0f40d15e583b2d24df9362de5396ee95f22826fdbfb8787b1f3beab12d25f"
+    },
+    {
+      "label": "warm-worker",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/warm-worker.png",
+      "sha256": "b5c8a887dbec0af542e9d5866d75e54c9d1caed6f0bc7fdaf0f37daca4168e31"
+    },
+    {
+      "label": "cold-worker-workroom-supplement",
+      "path": "D:\\MW-CIV-Dunepip-Pixel-Private-q1919/B-cold-retained-phase-first-q1942/cold-worker-workroom.png",
+      "sha256": "df3312cf4e05cf23ba5b28d9df3d8e4ce83f1bf41ff5c31d886fe0263b9ff7c1"
+    }
+  ],
+  "rootDirectVisualPending": true
+}

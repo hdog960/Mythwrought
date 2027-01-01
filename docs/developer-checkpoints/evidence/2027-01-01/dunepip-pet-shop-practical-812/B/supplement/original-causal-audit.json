@@ -1,0 +1,29 @@
+{
+  "authority": false,
+  "source": "r2:pet-shop:desert:small:01",
+  "currentFailurePath": "D:/MW-CIV-Dunepip-Pixel-Private-q1919/B-cold-clone-supplement-q1925-retry1/supplement-report.json",
+  "currentFailureSha256": "0b6473504a808ad2b3483cdeaec7b090bc4f21310ffff4cde8de774cc555b44a",
+  "originalActualReportPath": "D:/MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/report.json",
+  "originalActualReportSha256": "8362c623d1f507e5795834903a2f3d1993fa1083cd30abe1d57f7d9b8966bb59",
+  "originalSettingsSavedWorkdayPath": "D:/MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/workday.json",
+  "originalSettingsSavedWorkdaySha256": "abae8a1f219b6c8a1b6f874673db5f501fb82349cf55acaff7cd77eac25d8b8c",
+  "closedOriginalLogPath": "D:/MW-CIV-Dunepip-Pixel-Private-q1919/B-practical-installed-q1921-retry1/profile/Default/Local Storage/leveldb/000008.log",
+  "closedOriginalLogSha256": "01d27d0bf2df3d3b56f88c511243d0877f0f9b6e7d5b36bca00d02d7ed89acdd",
+  "priorLdbSha256": "227bcfda8ad6e82430d4724b7030cdc305de08412b30be487cad718bdbc53c79",
+  "originalClosedLogByteRange": [
+    4417,
+    4744
+  ],
+  "originalClosedLogExactWorkday": {
+    "payload": "{\"version\":1,\"id\":\"civ:surface-v1:354319:-179:260:dunepip:shopkeeper\",\"placement\":\"3d58f0e69df68b8303e0ea4a72980d387abde0a1de0c7a5270189cb1676e9cd1\",\"movement\":{\"shift\":1,\"waypoint\":0,\"wait\":0,\"position\":[-137022.80303350353,12,200068.50000015006],\"completedCycles\":2}}",
+    "checksum": "e94d6c5e"
+  },
+  "originalSavedWorkday": {
+    "payload": "{\"version\":1,\"id\":\"civ:surface-v1:354319:-179:260:dunepip:shopkeeper\",\"placement\":\"3d58f0e69df68b8303e0ea4a72980d387abde0a1de0c7a5270189cb1676e9cd1\",\"movement\":{\"shift\":0,\"waypoint\":22,\"wait\":0.7999999999999999,\"position\":[-137023.416366837,12,200068.50000045382],\"completedCycles\":2}}",
+    "checksum": "fb383107"
+  },
+  "observedCurrentInitEqualsOriginalClosedLog": true,
+  "sameWorkerPlacementAndCycle": true,
+  "originalProfileUnchanged": true,
+  "diagnosis": "Original retained profile had a subsequent genuine stock worker movement save after the original cold document boot; clone faithfully reopened that advanced persisted initial workday. Exact Settings Save snapshot was already verified by original cold runner before actor-capture hold. Never reset or overwrite workday to force equality. No current cold-only credit; candidate parked."
+}
