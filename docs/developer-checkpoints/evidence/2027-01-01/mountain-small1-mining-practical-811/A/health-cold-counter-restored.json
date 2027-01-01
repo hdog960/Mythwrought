@@ -1,0 +1,100 @@
+{
+  "ready": true,
+  "elapsedMs": 267,
+  "samples": [
+    {
+      "elapsedMs": 5,
+      "raw": {
+        "mob": null,
+        "writer": "pending",
+        "lease": true,
+        "qualification": {
+          "active": true,
+          "naturalBirthAllowed": false,
+          "site": "civ:surface-v1:841327:-60:50",
+          "seed": 841327,
+          "generator": "mythwrought-world-ascension-v120",
+          "placementSha256": "fab34cd03242fa2902441cf0ac060d820beb2b2ae48fb53d044c2f597b119d8b",
+          "pavedStageSha256": "86f2d4c8b0311e36f26e33b51f729c96226ba7e83f04ea9be4586bf7b739e6dd"
+        },
+        "pose": {
+          "x": -45751.5,
+          "z": 38710.5,
+          "feet": 12.500000277071086,
+          "yaw": 3.141592653589793,
+          "seed": 841327,
+          "creative": false,
+          "onGround": true
+        },
+        "resident": true,
+        "faults": []
+      },
+      "state": {
+        "ready": false,
+        "reason": "actual-creature-session-pending",
+        "observerReady": true
+      }
+    },
+    {
+      "elapsedMs": 267,
+      "raw": {
+        "mob": {
+          "enabled": true,
+          "species": 40,
+          "counts": {
+            "total": 1,
+            "awake": 1
+          },
+          "health": 100,
+          "readonly": false,
+          "damaged": false,
+          "companions": 0,
+          "healthAuthority": "canonical",
+          "mounted": false,
+          "creativeSpawned": 0,
+          "gpuSafe": true,
+          "elapsed": 0.08320000000000073
+        },
+        "writer": "active",
+        "lease": true,
+        "qualification": {
+          "active": true,
+          "naturalBirthAllowed": false,
+          "site": "civ:surface-v1:841327:-60:50",
+          "seed": 841327,
+          "generator": "mythwrought-world-ascension-v120",
+          "placementSha256": "fab34cd03242fa2902441cf0ac060d820beb2b2ae48fb53d044c2f597b119d8b",
+          "pavedStageSha256": "86f2d4c8b0311e36f26e33b51f729c96226ba7e83f04ea9be4586bf7b739e6dd"
+        },
+        "pose": {
+          "x": -45751.5,
+          "z": 38710.5,
+          "feet": 12.500000277071086,
+          "yaw": 3.141592653589793,
+          "seed": 841327,
+          "creative": false,
+          "onGround": true
+        },
+        "resident": true,
+        "faults": []
+      },
+      "state": {
+        "ready": true,
+        "reason": "actual-leased-creature-health100",
+        "health": 100,
+        "healthAuthority": "canonical",
+        "observerReady": true
+      }
+    }
+  ],
+  "measurement": {
+    "ready": true,
+    "reason": "actual-leased-creature-health100",
+    "health": 100,
+    "healthAuthority": "canonical",
+    "observerReady": true
+  },
+  "requireHealth": true,
+  "requireCanonicalHealth": true,
+  "seat": null
+}

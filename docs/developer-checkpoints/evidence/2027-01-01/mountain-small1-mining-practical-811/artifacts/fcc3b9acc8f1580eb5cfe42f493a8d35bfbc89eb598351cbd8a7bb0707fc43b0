@@ -1,0 +1,31 @@
+{
+  "authority": false,
+  "rootReportedDraftExit": 1,
+  "rootReportedFailure": "Unusable workshop street at runner line87:10",
+  "browserLaunched": false,
+  "originalStagePreserved": true,
+  "priorDraft": [
+    {
+      "path": "D:/MW-CIV-MountainSmall1-Mining-Bearing-Private-q1938/practical-B-354319/config-q1940.json",
+      "sha256": "4f013823ce6b7bd733e97838f9952e4f9650aa88e1674eba9210a7b5881951d9"
+    },
+    {
+      "path": "D:/MW-CIV-MountainSmall1-Mining-Bearing-Private-q1938/practical-B-354319/installed-preflight-q1940.json",
+      "sha256": "4c9353f33ca1c7260c09f1030b4e4364eb078cbe1199c35da9c34c424a8aedf2"
+    },
+    {
+      "path": "D:/MW-CIV-MountainSmall1-Mining-Bearing-Private-q1938/stage/tests/civ-exact-mountain-small1-mining-practical-DOT.mjs",
+      "sha256": "56bd22ab83b8cecaac9dc77b6bcb1586e4dec6ff441600dd49a64a97bda4b3c2"
+    },
+    {
+      "path": "D:/MW-CIV-MountainSmall1-Mining-Bearing-Private-q1938/stage/src/civilization/ordinary-material-workshop.mjs",
+      "sha256": "69562bd892c1332d0b1b1ad03dd9c131f30dda5e5e501f2eaa491cd5bdc279d9"
+    },
+    {
+      "path": "D:/MW-CIV-MountainSmall1-Mining-Bearing-Private-q1938/stage/src/civilization/ordinary-reviewed-general-store.mjs",
+      "sha256": "cc4b16b6216da83fb1acaf835e40510cfa6befa096a90572dde3f1dd9eb0c7ce"
+    }
+  ],
+  "exactCause": "thresholdStreet returns true only with two adjacent actual ID71 Pack2 pavers; B actual one edit plus genuine five-node natural road. Production openMaterialWorkshop uses same gate.",
+  "independentRetainedControls": "8f8ee9364480edab27f5fcef8b5e07219584d097702c5d01debae4f0ef387925"
+}

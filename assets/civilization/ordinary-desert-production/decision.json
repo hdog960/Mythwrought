@@ -2,42 +2,42 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 809,
+  "priorProductionVersions": 810,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3a:stonemason:snow:medium:1",
-      "sourceVersion": "ae9f7fb6bf1f2a1d17229a21498ac3d5f37f456e77da6e09baefe419414d2d8f",
+      "canonicalId": "r3a:mining-workshop:mountain:small:1",
+      "sourceVersion": "9826edaee3a8a949059ddf1dc601b97e11e4aa5bc0ac69f652ad31cd8720e4c4",
       "source": {
-        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-four-mason-overhead-source-only/238/successor-source.json",
-        "blob": "2ed793347b7be380c2de8d96eebdf37ac5f0ffb7"
+        "path": "docs/developer-checkpoints/evidence/2027-01-01/mountain-small1-mining-117-bearing-source-only/successor-source.json",
+        "blob": "3ada64522f2d98b7acb8f2dbf492624cdb79f665"
       },
-      "role": "stonemason",
+      "role": "mining-workshop",
       "classes": [
-        "town"
+        "village"
       ],
       "turns": 0,
-      "biome": "snow",
-      "prefabDependenciesSha256": "aa03b762d3b870d0b41aed88fa956e09b4760144743ca43d59606df59863c5b2",
-      "placementContractSha256": "dab3af8d4cb70a6dba9557e0f39845de9b5fb4bcb73092d867dfb5af61f49db0",
-      "native": "sha256:aa03b762d3b870d0b41aed88fa956e09b4760144743ca43d59606df59863c5b2#r3a:stonemason:snow:medium:1",
-      "originalVisual": "sha256:aa03b762d3b870d0b41aed88fa956e09b4760144743ca43d59606df59863c5b2#r3a:stonemason:snow:medium:1",
-      "functional": "sha256:c4c562ecff7d5aa77d8bafb4adf3e7f2cc0b3bece37b0706c8693c9291712087#r3a:stonemason:snow:medium:1",
-      "placementReceipt": "sha256:e8823e93f34b71b86366f8af51d0114f03c3119b891c0c2b15951b48b0a48a04#r3a:stonemason:snow:medium:1",
-      "prefabQualificationReceiptSha256": "cdd7ee07794c3fa5ebe23497365f3683d49172aed77fa4e717e65fa1593ebda7",
+      "biome": "mountain",
+      "prefabDependenciesSha256": "ce474d90eb638ba5f58f89fbe8202e6b85f10902a771cc208b79972cfb9be17e",
+      "placementContractSha256": "2f9837673fe43889d54bf386c8a6756a3f289fde2e3b93eff32478d652be907a",
+      "native": "sha256:ce474d90eb638ba5f58f89fbe8202e6b85f10902a771cc208b79972cfb9be17e#r3a:mining-workshop:mountain:small:1",
+      "originalVisual": "sha256:ce474d90eb638ba5f58f89fbe8202e6b85f10902a771cc208b79972cfb9be17e#r3a:mining-workshop:mountain:small:1",
+      "functional": "sha256:61996cf772beea9e004a4498ca2431a5230821c79d07f99f771e88252269c46d#r3a:mining-workshop:mountain:small:1",
+      "placementReceipt": "sha256:a9adfda1bd59136824b0b01a6ac668040199b12ced79fde4fbec66d849e446f2#r3a:mining-workshop:mountain:small:1",
+      "prefabQualificationReceiptSha256": "cde6309c97e9d46b110c7f05ab8001eb1ed1b227ec49e4b994eec74ea092f3cb",
       "siteQualificationReceiptsSha256": [
-        "e8823e93f34b71b86366f8af51d0114f03c3119b891c0c2b15951b48b0a48a04",
-        "47005cdbc6b5e8312182146e27c8d9fe6d380bdba46c5bc975e0cebc50e41689"
+        "a9adfda1bd59136824b0b01a6ac668040199b12ced79fde4fbec66d849e446f2",
+        "7a3c9157cf05e0b5753b3a04370b41f763e3b881186b4f723d6571482f33f7d6"
       ],
       "staffedJobEvidenceSha256": [
-        "c4c562ecff7d5aa77d8bafb4adf3e7f2cc0b3bece37b0706c8693c9291712087",
-        "b60a0bb2594c172080b0b3274f3ae4ec4d47ff3614a43591fcb19e71329b9fd4",
-        "e483b1697fc95edd1326b0f93a2e090d4885830b517604abef265f1d4765e619",
-        "7a908b26a84e45d8549890f6a96e6673286d435bdb44dc495e27d6f62d8c4cea",
-        "6cf066cb7a3b0ad5cef8511cd44c176e4eaf4f539d220f8fbc8af352e4febeae",
-        "8c5ceadee9bc959fbd31e55cc6b4beef0759b1b39c8c3fcd5a1f69a9dec4184b",
-        "e9621f2edb017c4924e475f2e257bd4234b0b332882b09aaf92a2529516b63b6",
-        "c71ede2854ddf2fe83d319f571ea543fdc2ae4bdc8329ddd591a3defa8044465"
+        "61996cf772beea9e004a4498ca2431a5230821c79d07f99f771e88252269c46d",
+        "45c9859f1f092d84fe10eb97ae29b1b71e74c6d3cd623913f5ee3acbe317831f",
+        "498136372053cf5f306ca045e5621fcbef07b64119593f3e6e053f487cfd300e",
+        "81969b94fdc6c8097d1da6aa2078b3ab13821b70aaa437adde6acbe8de495ff9",
+        "a877c759bf19b414273f681a8fc96e63af618d4a7b427137c99d8684c14c2015",
+        "3cdd31938a4408fecd6e91638ba7a983429690c91a88cc1b47e96e3c351bb2a9",
+        "6ce7e5e229ff9c025fcb389a9fd982248e5ad4ee11ed9857b08932898139d30d",
+        "d1e8cca6733dcdb7347f952348af919ddceaf9e90762b252ea539bda7b199439"
       ]
     }
   ]

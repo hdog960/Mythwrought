@@ -1,3 +1,4 @@
+import{verifyMountainSmall1PracticalSite}from'./reviewed-mountain-small1-practical-DOT.mjs';
 import{verifyLucentOrePracticalSite}from'./reviewed-lucentore-practical-DOT.mjs';
 import assert from'node:assert/strict';import{createHash}from'node:crypto';
 import{verifyUnionInput,verifyUnionActualPhase,verifyPracticalNamedHealth,safePracticalHealthArtifactName}from'./installed-render-practical-contract-carpenter-DOT.mjs';
@@ -11,6 +12,7 @@ import{fullSourceEnvelope,projectSourceEnvelopeBounds}from'./source-composition-
 import{openVillagePlacementStage}from'../../src/civilization/placement-stage.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex'),eq=assert.deepEqual,hash=x=>sha(JSON.stringify(x)),doc=b=>JSON.parse(b),dig=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),ID='r3a:mining-workshop:desert:large:1',V='ab455f5cf2adfa6bd62ed56fd0c3782018314b6c6432fcf357935650f82e8a11',C='076777be90eecb659f2aa372bde746fcd3ed8db04dbcb5a68475eb18547a801a',POL='14f8f894fb159bcad05228d1a36145601b0769bc37a2579667c9225d4cedde66',A='87a02b490845d2f773ec2f35745dcce3a5354fa3ab87a5d0f81ff417e237635d';
 export async function verifyPracticalMaterialSite(spec,readExact){
+ if(spec.expected.id==='r3a:mining-workshop:mountain:small:1'&&spec.expected.version==='9826edaee3a8a949059ddf1dc601b97e11e4aa5bc0ac69f652ad31cd8720e4c4')return verifyMountainSmall1PracticalSite(spec,readExact);
  if(spec.expected.id==='r3a:mining-workshop:enchanted-forest:small:1'&&spec.expected.version==='015aeecffc97a2d8a08b30ff99101ca8b56a7bd5580c1817af0ca132d5423ead')return verifyLucentOrePracticalSite(spec,readExact);
  if(spec.expected.id==='r3:stonemason:snow:small:4')return verifySnowSmall4MasonPracticalSite(spec,readExact);
  if(spec.expected.id==='r3a:stonemason:snow:medium:1'&&spec.expected.version==='ae9f7fb6bf1f2a1d17229a21498ac3d5f37f456e77da6e09baefe419414d2d8f')return verifySnowMedium1MasonPracticalSite(spec,readExact);

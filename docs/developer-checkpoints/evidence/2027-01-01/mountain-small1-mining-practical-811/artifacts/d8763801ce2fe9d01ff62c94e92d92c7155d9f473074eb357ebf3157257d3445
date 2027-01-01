@@ -1,0 +1,55 @@
+{
+  "authority": false,
+  "bankPin": "25847137a6222dc2be0d6f23913e4526cc5334a298fb7d74dffab652f20af9b9",
+  "sourceVersion": "9826edaee3a8a949059ddf1dc601b97e11e4aa5bc0ac69f652ad31cd8720e4c4",
+  "positive": {
+    "sourceRows": 132,
+    "companionRoadRows": 3,
+    "totalRows": 135,
+    "roadExactRows": [
+      [
+        -45756,
+        10,
+        38721,
+        71,
+        {
+          "id": 71,
+          "rotation": 0
+        }
+      ],
+      [
+        -45756,
+        10,
+        38722,
+        71,
+        {
+          "id": 71,
+          "rotation": 0
+        }
+      ],
+      [
+        -45756,
+        11,
+        38723,
+        71,
+        {
+          "id": 71,
+          "rotation": 0
+        }
+      ]
+    ],
+    "actualMountedRoadStateVerified": false
+  },
+  "negativeControls": [
+    "missing road",
+    "extra foreign Pack2",
+    "wrong road id",
+    "wrong road rotation",
+    "foreign road link",
+    "source missing",
+    "source changed",
+    "duplicate",
+    "pre-road extra"
+  ],
+  "physicalBrowserEvidence": false
+}

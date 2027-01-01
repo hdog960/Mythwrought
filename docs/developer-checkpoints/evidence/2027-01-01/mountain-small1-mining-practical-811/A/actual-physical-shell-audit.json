@@ -1,0 +1,93 @@
+{
+  "authority": false,
+  "source": "9826edaee3a8a949059ddf1dc601b97e11e4aa5bc0ac69f652ad31cd8720e4c4",
+  "site": "civ:surface-v1:841327:-60:50",
+  "reportSha256": "61996cf772beea9e004a4498ca2431a5230821c79d07f99f771e88252269c46d",
+  "actualCompleteShellReadback": true,
+  "actualShellCells": 1661,
+  "exactRoofCells": 544,
+  "sourceCells": 3156,
+  "nativeExactFullSourceProof": "34f408ee4ccf575cc1c930d708807e79231967690029881bc55277f355013173",
+  "allPhysicalOwnerBankBytesWarmColdEqual": true,
+  "otherSourceRowsNotClaimedAsDirectActorFramePhysicalReadback": 1495,
+  "warmBeforeAfterColdBeforeAfterEqual": true,
+  "actualOrdinary025All544ExactWarmCold": true,
+  "rawRoofPhases": [
+    {
+      "phase": "warm",
+      "sha256": "b0d46089945b88c2a3a6c6707d6808bd2c6f5a7d340eebf5fcbac8d2732c6ec0",
+      "count": 544
+    },
+    {
+      "phase": "cold",
+      "sha256": "96f78cc66603dde1033877aea831049897abd05f7c63241c2c94ffaf701a0107",
+      "count": 544
+    }
+  ],
+  "phases": [
+    {
+      "phase": "worker",
+      "witnessSha256": "7bffdc31323228c2710197ccdba439cbffdf2d7e1467a6c9986e108bb3a5cdbf",
+      "physicalSha256": "9eff1b8d213d166f53a22431c8ff0dcd92633b3f7d985a08889135338ef64935",
+      "observed": 1661
+    },
+    {
+      "phase": "cold-worker",
+      "witnessSha256": "8ea43db2ef33fcba81573afa85750ae9d20cd4e6fe43ca90096f1d3add71853d",
+      "physicalSha256": "9eff1b8d213d166f53a22431c8ff0dcd92633b3f7d985a08889135338ef64935",
+      "observed": 1661
+    }
+  ],
+  "opening": {
+    "local": {
+      "kind": "entrance",
+      "x": 12,
+      "y": 2,
+      "z": 26,
+      "width": 2,
+      "height": 3,
+      "facing": "south"
+    },
+    "voids": [
+      [
+        12,
+        2,
+        26
+      ],
+      [
+        12,
+        3,
+        26
+      ],
+      [
+        12,
+        4,
+        26
+      ],
+      [
+        13,
+        2,
+        26
+      ],
+      [
+        13,
+        3,
+        26
+      ],
+      [
+        13,
+        4,
+        26
+      ]
+    ],
+    "frontPin": "26543d121573b6e9e909069c59df31c153d1dff11d14f0dd762f55b57a18b03d",
+    "sourceJambFirstHit": [
+      -45755,
+      16,
+      38715
+    ],
+    "grounded": true,
+    "doorClear": true,
+    "foreground20of20": true
+  }
+}

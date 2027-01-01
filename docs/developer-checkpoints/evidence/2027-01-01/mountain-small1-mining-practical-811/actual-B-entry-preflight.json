@@ -1,0 +1,256 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:354319:101:131",
+    "seed": 354319,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:mining-workshop:mountain:small:1",
+    "sourceVersion": "9826edaee3a8a949059ddf1dc601b97e11e4aa5bc0ac69f652ad31cd8720e4c4",
+    "origin": [
+      78055,
+      10,
+      101078
+    ],
+    "turns": 0
+  },
+  "name": "Flintfold",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:354319:101:131:r3a-mining-workshop-mountain-small-1:mining-workshop",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        6
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        78061,
+        12,
+        101084
+      ]
+    },
+    {
+      "at": [
+        17,
+        2,
+        20
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        78072,
+        12,
+        101098
+      ]
+    }
+  ],
+  "route": {
+    "route": [
+      [
+        78062.5,
+        11.5,
+        101084.5
+      ],
+      [
+        78063.5,
+        11.5,
+        101084.5
+      ],
+      [
+        78064.5,
+        11.5,
+        101084.5
+      ],
+      [
+        78065.5,
+        11.5,
+        101084.5
+      ],
+      [
+        78066.5,
+        11.5,
+        101084.5
+      ],
+      [
+        78067.5,
+        11.5,
+        101084.5
+      ],
+      [
+        78068.5,
+        11.5,
+        101084.5
+      ],
+      [
+        78068.5,
+        11.5,
+        101085.5
+      ],
+      [
+        78068.5,
+        11.5,
+        101086.5
+      ],
+      [
+        78068.5,
+        11.5,
+        101087.5
+      ],
+      [
+        78068.5,
+        11.5,
+        101088.5
+      ],
+      [
+        78068.5,
+        11.5,
+        101089.5
+      ],
+      [
+        78068.5,
+        11.5,
+        101090.5
+      ],
+      [
+        78068.5,
+        11.5,
+        101091.5
+      ],
+      [
+        78068.5,
+        11.5,
+        101092.5
+      ],
+      [
+        78069.5,
+        11.5,
+        101092.5
+      ],
+      [
+        78070.5,
+        11.5,
+        101092.5
+      ],
+      [
+        78071.5,
+        11.5,
+        101092.5
+      ],
+      [
+        78071.5,
+        11.5,
+        101093.5
+      ],
+      [
+        78071.5,
+        11.5,
+        101094.5
+      ],
+      [
+        78071.5,
+        11.5,
+        101095.5
+      ],
+      [
+        78071.5,
+        11.5,
+        101096.5
+      ],
+      [
+        78071.5,
+        11.5,
+        101097.5
+      ],
+      [
+        78071.5,
+        11.5,
+        101098.5
+      ]
+    ],
+    "publicCell": [
+      78071,
+      11.5,
+      101099
+    ]
+  },
+  "customerWalk": [
+    [
+      78071.5,
+      11.5,
+      101101.5
+    ],
+    [
+      78071.5,
+      11.5,
+      101100.5
+    ],
+    [
+      78071.5,
+      11.5,
+      101099.5
+    ]
+  ],
+  "placementContractSha256": "2f9837673fe43889d54bf386c8a6756a3f289fde2e3b93eff32478d652be907a",
+  "supply": {
+    "canonicalId": "r3a:mining-workshop:mountain:small:1",
+    "itemId": "artifice:material:flint-flake",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:flint-flake",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:flint-flake",
+          "quantity": 2
+        }
+      ],
+      "durationTicks": 8,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "capacity": 8,
+    "foundingLots": 4
+  },
+  "browserDependencies": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "qualificationRequired": true,
+  "exterior": {
+    "owners": 18,
+    "views": 2,
+    "canvas": {
+      "width": 1252,
+      "height": 595,
+      "aspect": 2.104201680672269
+    },
+    "aspect": 2.104201680672269
+  },
+  "installed": false,
+  "actualEntryPreflight": true,
+  "authority": false,
+  "actualInstalled": false,
+  "proposalSchema": "mythwrought.material-installed-render-practical-private.v1",
+  "strictDenseCertified": false,
+  "ownerReceiptSha256": "b29b593e148ea5e66bd0a7ce043e2050b97e4936748e0d98ead0466235ec7348",
+  "configSha256": "3248e4a590216dc9be7a53a67f8fbfdcb0ed4809d04b216e12d712e246b577b3"
+}

@@ -1,0 +1,90 @@
+{
+  "authority": false,
+  "actualRetainedStockBank": true,
+  "source": {
+    "id": "r3a:mining-workshop:mountain:small:1",
+    "version": "9826edaee3a8a949059ddf1dc601b97e11e4aa5bc0ac69f652ad31cd8720e4c4",
+    "contract": "2f9837673fe43889d54bf386c8a6756a3f289fde2e3b93eff32478d652be907a"
+  },
+  "scope": {
+    "seed": 354319,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:354319:101:131"
+  },
+  "bankPin": "78a220482f83dfbbd5867745c8ca9c409869480f50629d79405afcdb385790f9",
+  "proofPin": "c5e2e1230e03b599afec11c2b317d8268dbe266772996a94497ef30404f71b94",
+  "priorModuleSha256": "69562bd892c1332d0b1b1ad03dd9c131f30dda5e5e501f2eaa491cd5bdc279d9",
+  "newModuleSha256": "0d578e1e3c19ea194876e1cbe6f9441033ed077ddc61ea100a239488acd95d99",
+  "controls": [
+    {
+      "name": "old exact actual B refused",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "new exact actual B",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "wrong source",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "wrong version",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "wrong seed",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "wrong site",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "wrong origin",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "no road",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "foreign road",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "wrong paving owner pin",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "wrong placement owner pin",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "missing actual paver",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "wrong actual paver rotation",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "impassable actual road",
+      "expected": false,
+      "actual": false
+    }
+  ]
+}

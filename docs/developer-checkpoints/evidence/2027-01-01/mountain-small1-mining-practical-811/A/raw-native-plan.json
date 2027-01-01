@@ -1,0 +1,8803 @@
+{
+  "authority": false,
+  "diagnosticOnly": true,
+  "head": "bab2853a91ca4c2eb0a8809e71a6d2318716df18",
+  "revision": 1939,
+  "pins": [
+    "f0e923c9ecbd11a29ec71fa812a11febedae4ee20362b4ac30362c8dfd2b36cf",
+    "81acd7a2433fc6064ebc00b6ca3b5c6446bea93f224aa478fef648b80f6a5dcf",
+    "1c68cce4b8e3c9e660c136f76aa1b8ce3e3054087b3cb01a3cfa81c892c05d9c",
+    "dcb17992fdba92badc24e8098da96360429154140767a3f04de707a6d0cf9662",
+    "f55d050d769982309709d1350930ebce4586a5ee068403811d2f794cda21d290",
+    "a61c7df2eaee0d1a7a6f63f917c05661974bbdbad4f0e75d87c770707474c530"
+  ],
+  "source": {
+    "id": "r3a:mining-workshop:mountain:small:1",
+    "version": "9826edaee3a8a949059ddf1dc601b97e11e4aa5bc0ac69f652ad31cd8720e4c4",
+    "contract": "2f9837673fe43889d54bf386c8a6756a3f289fde2e3b93eff32478d652be907a"
+  },
+  "scope": {
+    "seed": 841327,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:841327:-60:50"
+  },
+  "bankPath": "D:/MW-CIV-MountainSmall1-Mining-Bearing-Private-q1938/q1939-mountain-small1-mining-A-841327-exact-native-bank.json",
+  "bankPin": "25847137a6222dc2be0d6f23913e4526cc5334a298fb7d74dffab652f20af9b9",
+  "rolePath": "D:/MW-CIV-MountainSmall1-Mining-Bearing-Private-q1938/q1939-mountain-small1-mining-A-841327-exact-role.json",
+  "rolePin": "a1326aa744162f9b062a9ef125e71cf3f16347bc0f691f44108af005cb50005f",
+  "candidatePin": "737a7902c518cc336bb3c0165b74daf7ecff3808533ce8d4dc0677cb39f911cc",
+  "strictDenseNotRun": true,
+  "stockDeps": [
+    [
+      "src/manual-biomes/mountain-v8-new-world-admission.mjs",
+      "33c2f6a8876c6cb68e40b01553ea4d25e7889741f4ef41e518158cd0d89cebe6"
+    ],
+    [
+      "src/civilization/site-discovery.mjs",
+      "3efc50bd715ce2b6691a5e7c013ab52470518db4eddbb13cffa071ad9e1085e9"
+    ],
+    [
+      "src/civilization/village-plot.mjs",
+      "fb88ec039b438a0e0ee112c37f30bb0b77dd7eb559421a4d34ad6723aa4d74bb"
+    ],
+    [
+      "src/civilization/settlement-materializer.mjs",
+      "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16"
+    ],
+    [
+      "src/civilization/placement-save-repair.mjs",
+      "170bbca28b1c972a51333674f2b6ca2e3e9ef489ba3e80c09b6a76119380ee16"
+    ],
+    [
+      "src/civilization/placement-stage.mjs",
+      "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde"
+    ],
+    [
+      "tools/civilization/open-staged-shop-world.mjs",
+      "ff3bc6ef7755206a9dbd1e1a89055501800480bf553f46623deef1a5f7ecd85a"
+    ],
+    [
+      "src/civilization/original-material-workshops.mjs",
+      "84186fc0f2c6c1f47b1bbe3f7dc589e62fec9c45175af66dde77dbddb20e7e33"
+    ],
+    [
+      "src/civilization/village-connection.mjs",
+      "298e6d6a6ff4ee860dc6160e613e396f52046b8aa7c461d4622e1d8a75d46260"
+    ],
+    [
+      "src/civilization/combined-settlement-region.mjs",
+      "1c08296bb4403ecccfaecea0a3284b896a2b8a65463d1917ef660de7a7985c13"
+    ],
+    [
+      "tools/civilization/prestige-owner-claims.mjs",
+      "8f152ed1384f8091c753069327f5c65725df31a33eebd9cd1277c396e77e354f"
+    ],
+    [
+      "tools/civilization/prestige-foreground-clear-exterior.mjs",
+      "0a0584ce02f8e1fce9021d7aabba6fd5d1d9f8322cf85fc8495ed2c3c31d9405"
+    ],
+    [
+      "src/voxel.mjs",
+      "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085"
+    ],
+    [
+      "src/physics.mjs",
+      "bdfd703f1aadf19fba9d55c8d5d1082d8d453d09c0f5d8d7dc0f06bf2d1c27e0"
+    ],
+    [
+      "src/civilization/desert-village-workplaces.mjs",
+      "95a9fc6b1ffccd249f9c5c788bc5698f60b94ef7af93ae13bb0cb85a4582d76b"
+    ],
+    [
+      "src/civilization/manual14-expanded-world.mjs",
+      "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b"
+    ],
+    [
+      "tools/civilization/original-module-placement.mjs",
+      "407641294bfb904deb4f5bb74164571307a466dc3d6dde42cc1b0afe48b18722"
+    ],
+    [
+      "src/builder-assets/manual14-expanded-store.mjs",
+      "e1f0ff5f61ff7674f5c9e1eff9ff75c878b66a43a94dce996f4b3e06f4de3f0a"
+    ],
+    [
+      "src/civilization/manual14-construction-world-storage.mjs",
+      "6b18b270e4d347ab724881d400c36db750cd8760d9a2e971e00f74d89d0d71f1"
+    ],
+    [
+      "src/manual-biomes/m2-runtime-bridge.mjs",
+      "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+    ],
+    [
+      "src/civilization/hearth-materializer.mjs",
+      "95ebd298a91c7d8c84ff705462124c3b7b4d45a0e31dd554d89a58924599f0c7"
+    ],
+    [
+      "src/civilization/fitted-bearing-runtime.mjs",
+      "6f7fb5969dc4571ac1f744e3f130724dcd1f28505c29443e33dcc2690360897f"
+    ],
+    [
+      "src/pack5-integration/construction-layer.mjs",
+      "41a030896ba98c8d25ec6e4ec109f8bdd48d23936e208f8d4e4989e2bde666b9"
+    ],
+    [
+      "src/civilization/authenticated-fitted-pack5-restore.mjs",
+      "a2b9070c6d8988c4c9ed1f7dcfeb1532723ec7155c2a83709f7ff551a2800a69"
+    ],
+    [
+      "src/building-pool/unified/placement.mjs",
+      "7ce2e2292fda0378a7b41e5a7ee38b7afdea91f0eb53d7126c40b0aea3931412"
+    ],
+    [
+      "tools/civilization/capture-city-audit-entrance-course.mjs",
+      "a9c77d73b3425157ccde8e2521d1685d2e0061202c1eea5d7ade24284827d228"
+    ],
+    [
+      "tools/civilization/prestige-exact-mounted-manual14-bank.mjs",
+      "bb57e9c26b10fa2ec0be2497465e4f51be1db18c02774097ffd6a3699f199079"
+    ],
+    [
+      "tools/civilization/material-balanced-shell-plan.mjs",
+      "4d754ba0081494ee8868eb3819f6c56e739c2fe320b2b8bcc42ecee26b780706"
+    ],
+    [
+      "tools/civilization/material-workshop-warm-exterior-plan.mjs",
+      "0aed3c891d9ce0e65c6ca0637c74bd2093c803a38be425c4da2c0ff27627ef87"
+    ],
+    [
+      "tools/civilization/shop-warm-exterior-plan.mjs",
+      "3ef1a3c9aee53abcb04bbea505af63ae515d6ba495c47f0e1f88ecbbcca5e3c1"
+    ],
+    [
+      "tools/civilization/source-composition-screen.mjs",
+      "76229ca250385cbd8789eb9c5142f5527c315b356105b7526797bc90ad2fadd3"
+    ],
+    [
+      "tests/helpers/civ-prestige-visual-views.mjs",
+      "eb0429d034befd10b623a6201d9ef41549d7416f0855388f4909b1e840ee6933"
+    ],
+    [
+      "src/builder-assets/pack3-runtime.mjs",
+      "022382747e34255bf6a3df25c9a1011e123c189f6a2296d3abc215899f753398"
+    ],
+    [
+      "src/civilization/combined-source-local-registry.mjs",
+      "78ec708857a3c9d5e403b0b007acfcc1008f924020a55d33d51d7299e1b6cd28"
+    ],
+    [
+      "src/builder-assets/manual14-expanded-documents.mjs",
+      "e775e1a5f28cbb9637626e8e3c3f0885dbe4b027708e06718c55f2f496145d8d"
+    ],
+    [
+      "src/civilization/original-material-workshops.mjs",
+      "84186fc0f2c6c1f47b1bbe3f7dc589e62fec9c45175af66dde77dbddb20e7e33"
+    ],
+    [
+      "src/civilization/mining-inset-source-lineage.mjs",
+      "2090418de27a250cf02ee6d2367cfb3726c4f86da4bf3ac4d2def5b0198fb247"
+    ],
+    [
+      "src/civilization/inset-mason-pilot.mjs",
+      "ce42c182f88a388fc3bff5c92a3677b9170f5f0a8113429d7b60de21a26db57e"
+    ],
+    [
+      "src/block-packs/pack-1/stone-shapes.mjs",
+      "260f89b772977476a4c061d61b625a474f2690df7d923f9abe00ce614e2cb3a9"
+    ],
+    [
+      "src/block-packs/pack-1/core-masonry.mjs",
+      "1408c3d80ee9b41449ccaf9149626f27993a9e79e523ad2ead73d5f11cac560b"
+    ]
+  ],
+  "plan": {
+    "schema": "mythwrought.material-workshop-warm-exterior-plan.v1",
+    "scope": {
+      "seed": 841327,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": "civ:surface-v1:841327:-60:50"
+    },
+    "plot": {
+      "canonicalId": "r3a:mining-workshop:mountain:small:1",
+      "sourceVersion": "9826edaee3a8a949059ddf1dc601b97e11e4aa5bc0ac69f652ad31cd8720e4c4",
+      "origin": [
+        -45768,
+        11,
+        38689
+      ],
+      "turns": 0
+    },
+    "sourceVersion": "9826edaee3a8a949059ddf1dc601b97e11e4aa5bc0ac69f652ad31cd8720e4c4",
+    "sourcePayloadSha256": "9826edaee3a8a949059ddf1dc601b97e11e4aa5bc0ac69f652ad31cd8720e4c4",
+    "manifestSha256": "b745c8004c9880337a05e28df2060aca8726d201c3904d15e72739d6435c8c13",
+    "pairSha256": "ca806a7579dee1db79b21fc1c99db0a4c5a5b1cf76e42d6c3eaadff4570f9f4a",
+    "nativeReportSha256": "25847137a6222dc2be0d6f23913e4526cc5334a298fb7d74dffab652f20af9b9",
+    "canvasMode": "balanced-wide-v1",
+    "viewport": {
+      "width": 1600,
+      "height": 656
+    },
+    "canvas": {
+      "width": 1252,
+      "height": 595,
+      "aspect": 2.104201680672269
+    },
+    "aspect": 2.104201680672269,
+    "compositionPolicy": "whole-shell-margin-v1",
+    "coverageMode": "strict",
+    "owners": [
+      "-2859,2418",
+      "-2859,2419",
+      "-2860,2418",
+      "-2860,2419",
+      "-2861,2418",
+      "-2861,2419",
+      "sky:-2859,2418,0",
+      "sky:-2859,2419,0",
+      "sky:-2860,2418,0",
+      "sky:-2860,2419,0",
+      "sky:-2861,2418,0",
+      "sky:-2861,2419,0"
+    ],
+    "uncovered": [],
+    "views": [
+      {
+        "label": "complementary@-45762,15,38728",
+        "seat": [
+          -45762,
+          15,
+          38728
+        ],
+        "target": [
+          -45755,
+          19,
+          38702.5
+        ],
+        "countable": [
+          "-2859,2418",
+          "-2859,2419",
+          "-2860,2418",
+          "-2860,2419",
+          "-2861,2418",
+          "-2861,2419",
+          "sky:-2859,2418,0",
+          "sky:-2859,2419,0",
+          "sky:-2860,2418,0",
+          "sky:-2860,2419,0",
+          "sky:-2861,2418,0",
+          "sky:-2861,2419,0"
+        ],
+        "visible": [
+          "-2859,2418",
+          "-2859,2419",
+          "-2860,2418",
+          "-2860,2419",
+          "-2861,2418",
+          "-2861,2419",
+          "sky:-2859,2418,0",
+          "sky:-2859,2419,0",
+          "sky:-2860,2418,0",
+          "sky:-2860,2419,0",
+          "sky:-2861,2418,0",
+          "sky:-2861,2419,0"
+        ],
+        "ineligible": [],
+        "sight": {
+          "hits": 37,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 37,
+          "ratio": 1,
+          "occupancy": 0.4236025118039152,
+          "bounds": [
+            -0.5510636936760023,
+            0.5988294350635409,
+            -0.7818420586298611,
+            0.6916949204744411
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.6106180073526672,
+            0.6381792158558939,
+            -0.8935357681679168,
+            0.7943062978178551
+          ],
+          "behind": 0,
+          "corners": 25248
+        },
+        "angle": -0.26791042242333973
+      },
+      {
+        "label": "complementary@-45769,10,38679",
+        "seat": [
+          -45769,
+          10,
+          38679
+        ],
+        "target": [
+          -45755,
+          20.28,
+          38702.5
+        ],
+        "countable": [
+          "-2859,2418",
+          "-2859,2419",
+          "-2860,2418",
+          "-2860,2419",
+          "-2861,2418",
+          "-2861,2419",
+          "sky:-2859,2418,0",
+          "sky:-2859,2419,0",
+          "sky:-2860,2418,0",
+          "sky:-2860,2419,0",
+          "sky:-2861,2418,0",
+          "sky:-2861,2419,0"
+        ],
+        "visible": [
+          "-2859,2418",
+          "-2859,2419",
+          "-2860,2418",
+          "-2860,2419",
+          "-2861,2418",
+          "-2861,2419",
+          "sky:-2859,2418,0",
+          "sky:-2859,2419,0",
+          "sky:-2860,2418,0",
+          "sky:-2860,2419,0",
+          "sky:-2861,2418,0",
+          "sky:-2861,2419,0"
+        ],
+        "ineligible": [],
+        "sight": {
+          "hits": 24,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 24,
+          "ratio": 1,
+          "occupancy": 0.2663309260129639,
+          "bounds": [
+            -0.4849556843558543,
+            0.3788823362434333,
+            -0.4600663413298944,
+            0.7731784090143742
+          ],
+          "behind": 0
+        },
+        "compositionEnvelope": {
+          "bounds": [
+            -0.5177706728514946,
+            0.39363413675946224,
+            -0.553286144899014,
+            0.8911286374199648
+          ],
+          "behind": 0,
+          "corners": 25248
+        },
+        "angle": -2.6043079392890216
+      }
+    ],
+    "complementaryShellFraming": [
+      {
+        "label": "complementary@-45762,15,38728",
+        "sight": {
+          "hits": 37,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 37,
+          "ratio": 1,
+          "occupancy": 0.4236025118039152,
+          "bounds": [
+            -0.5510636936760023,
+            0.5988294350635409,
+            -0.7818420586298611,
+            0.6916949204744411
+          ],
+          "behind": 0
+        }
+      },
+      {
+        "label": "complementary@-45769,10,38679",
+        "sight": {
+          "hits": 24,
+          "blocked": 0,
+          "misses": 0,
+          "bins": 24,
+          "ratio": 1,
+          "occupancy": 0.2663309260129639,
+          "bounds": [
+            -0.4849556843558543,
+            0.3788823362434333,
+            -0.4600663413298944,
+            0.7731784090143742
+          ],
+          "behind": 0
+        }
+      }
+    ]
+  },
+  "planHash": "a99ef9f7448bb7a0e4ad18a3a5ee0e2a2397ce9a5d3ca740d6cd1799588cec3d",
+  "viewGround": [
+    {
+      "label": "complementary@-45762,15,38728",
+      "seat": [
+        -45762,
+        15,
+        38728
+      ],
+      "eye": [
+        -45761.5,
+        16.56,
+        38728.5
+      ],
+      "grounded": true,
+      "ownerClear": true,
+      "aboveFloorMidpoint": true
+    },
+    {
+      "label": "complementary@-45769,10,38679",
+      "seat": [
+        -45769,
+        10,
+        38679
+      ],
+      "eye": [
+        -45768.5,
+        11.56,
+        38679.5
+      ],
+      "grounded": true,
+      "ownerClear": true,
+      "aboveFloorMidpoint": true
+    }
+  ],
+  "physicalSourceRows": 3156,
+  "bearingContactPath": "D:/MW-CIV-MountainSmall1-Mining-Bearing-Private-q1938/q1939-mountain-small1-mining-A-841327-actual-122-bearing-contacts.json",
+  "bearingContactSha256": "a4daea0616c0da092e5e181a4f9b83d0b0e11e4b5260ec162f79e7444fe665e2",
+  "all122PositiveContact": true,
+  "geometryCounts": {
+    "pack1:002": 1697,
+    "pack1:007": 674,
+    "pack2:013": 96,
+    "pack1:010": 108,
+    "pack3:025": 544,
+    "pack2:015": 31,
+    "pack2:018": 5,
+    "pack4:057": 1
+  },
+  "pack2PartitionPath": "D:/MW-CIV-MountainSmall1-Mining-Bearing-Private-q1938/q1939-mountain-small1-mining-A-841327-exact-pack2-source-road-partition.json",
+  "pack2PartitionSha256": "4dd4024da96faee3ab22f2dc08869bef790ab3db78ba8ef0e93f95d13c19cd68",
+  "exactRoofCells": 544,
+  "footing": [
+    {
+      "at": [
+        -45768,
+        9,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        9,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        9,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        9,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        9,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        9,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        9,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        9,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        9,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        9,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        9,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45768,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        9,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45767,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45766,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45765,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45764,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45763,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45763,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45763,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45763,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45763,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45763,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45763,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45763,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45763,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45763,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45763,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45763,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45762,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45762,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45762,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45762,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45762,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45762,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45762,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45762,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45762,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45762,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45762,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45761,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45761,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45761,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45761,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45761,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45761,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45761,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45761,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45761,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45761,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45761,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45761,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45760,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45760,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45760,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45760,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45760,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45760,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45760,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45760,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45760,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45760,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45760,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45760,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45759,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45759,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45759,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45759,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45759,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45759,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45759,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45759,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45759,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45759,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45759,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45759,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45759,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45758,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45757,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45755,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45754,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45753,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        9,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        9,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        9,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        9,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        9,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        9,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45752,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        9,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45751,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        9,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45750,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        9,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45749,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        9,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45748,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38689
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38690
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38691
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38692
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38693
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38694
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38695
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38696
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        9,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45747,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        9,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45746,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        9,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45745,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        9,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45744,
+        10,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38697
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38698
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38699
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38700
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38701
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38702
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38703
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38704
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38705
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38706
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38707
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38708
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38709
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38710
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38711
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38712
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        8,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38713
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        8,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38714
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        9,
+        38715
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45743,
+        10,
+        38715
+      ],
+      "numericId": 3
+    }
+  ],
+  "footingHash": "634eb7b7d52265b61e0c8d6f94794380b6196f78b0fa86da287531cd9f33fa8d",
+  "approach": [
+    {
+      "at": [
+        -45756,
+        10,
+        38716
+      ],
+      "numericId": 3
+    },
+    {
+      "at": [
+        -45756,
+        11,
+        38716
+      ],
+      "numericId": 3
+    }
+  ],
+  "approachHash": "dc9f8c697e20d0e8aee6cb0b198faeedb49de0f54ec221d65e5b991437ffbfa0",
+  "nativeBankSourceToken": "814f530d9739cfa76fdbf361312621d4a22d42f2e68100fab04fc0dc2689e24b",
+  "fullOwnerColumns": [
+    "-45741,38688",
+    "-45741,38689",
+    "-45741,38690",
+    "-45741,38691",
+    "-45741,38692",
+    "-45741,38693",
+    "-45741,38694",
+    "-45741,38695",
+    "-45741,38696",
+    "-45741,38697",
+    "-45741,38698",
+    "-45741,38699",
+    "-45741,38700",
+    "-45741,38701",
+    "-45741,38702",
+    "-45741,38703",
+    "-45741,38704",
+    "-45741,38705",
+    "-45741,38706",
+    "-45741,38707",
+    "-45741,38708",
+    "-45741,38709",
+    "-45741,38710",
+    "-45741,38711",
+    "-45741,38712",
+    "-45741,38713",
+    "-45741,38714",
+    "-45741,38715",
+    "-45741,38716",
+    "-45741,38717",
+    "-45742,38688",
+    "-45742,38689",
+    "-45742,38690",
+    "-45742,38691",
+    "-45742,38692",
+    "-45742,38693",
+    "-45742,38694",
+    "-45742,38695",
+    "-45742,38696",
+    "-45742,38697",
+    "-45742,38698",
+    "-45742,38699",
+    "-45742,38700",
+    "-45742,38701",
+    "-45742,38702",
+    "-45742,38703",
+    "-45742,38704",
+    "-45742,38705",
+    "-45742,38706",
+    "-45742,38707",
+    "-45742,38708",
+    "-45742,38709",
+    "-45742,38710",
+    "-45742,38711",
+    "-45742,38712",
+    "-45742,38713",
+    "-45742,38714",
+    "-45742,38715",
+    "-45742,38716",
+    "-45742,38717",
+    "-45743,38688",
+    "-45743,38689",
+    "-45743,38690",
+    "-45743,38691",
+    "-45743,38692",
+    "-45743,38693",
+    "-45743,38694",
+    "-45743,38695",
+    "-45743,38696",
+    "-45743,38697",
+    "-45743,38698",
+    "-45743,38699",
+    "-45743,38700",
+    "-45743,38701",
+    "-45743,38702",
+    "-45743,38703",
+    "-45743,38704",
+    "-45743,38705",
+    "-45743,38706",
+    "-45743,38707",
+    "-45743,38708",
+    "-45743,38709",
+    "-45743,38710",
+    "-45743,38711",
+    "-45743,38712",
+    "-45743,38713",
+    "-45743,38714",
+    "-45743,38715",
+    "-45743,38716",
+    "-45743,38717",
+    "-45744,38688",
+    "-45744,38689",
+    "-45744,38690",
+    "-45744,38691",
+    "-45744,38692",
+    "-45744,38693",
+    "-45744,38694",
+    "-45744,38695",
+    "-45744,38696",
+    "-45744,38697",
+    "-45744,38698",
+    "-45744,38699",
+    "-45744,38700",
+    "-45744,38701",
+    "-45744,38702",
+    "-45744,38703",
+    "-45744,38704",
+    "-45744,38705",
+    "-45744,38706",
+    "-45744,38707",
+    "-45744,38708",
+    "-45744,38709",
+    "-45744,38710",
+    "-45744,38711",
+    "-45744,38712",
+    "-45744,38713",
+    "-45744,38714",
+    "-45744,38715",
+    "-45744,38716",
+    "-45744,38717",
+    "-45745,38688",
+    "-45745,38689",
+    "-45745,38690",
+    "-45745,38691",
+    "-45745,38692",
+    "-45745,38693",
+    "-45745,38694",
+    "-45745,38695",
+    "-45745,38696",
+    "-45745,38697",
+    "-45745,38698",
+    "-45745,38699",
+    "-45745,38700",
+    "-45745,38701",
+    "-45745,38702",
+    "-45745,38703",
+    "-45745,38704",
+    "-45745,38705",
+    "-45745,38706",
+    "-45745,38707",
+    "-45745,38708",
+    "-45745,38709",
+    "-45745,38710",
+    "-45745,38711",
+    "-45745,38712",
+    "-45745,38713",
+    "-45745,38714",
+    "-45745,38715",
+    "-45745,38716",
+    "-45745,38717",
+    "-45746,38688",
+    "-45746,38689",
+    "-45746,38690",
+    "-45746,38691",
+    "-45746,38692",
+    "-45746,38693",
+    "-45746,38694",
+    "-45746,38695",
+    "-45746,38696",
+    "-45746,38697",
+    "-45746,38698",
+    "-45746,38699",
+    "-45746,38700",
+    "-45746,38701",
+    "-45746,38702",
+    "-45746,38703",
+    "-45746,38704",
+    "-45746,38705",
+    "-45746,38706",
+    "-45746,38707",
+    "-45746,38708",
+    "-45746,38709",
+    "-45746,38710",
+    "-45746,38711",
+    "-45746,38712",
+    "-45746,38713",
+    "-45746,38714",
+    "-45746,38715",
+    "-45746,38716",
+    "-45746,38717",
+    "-45747,38688",
+    "-45747,38689",
+    "-45747,38690",
+    "-45747,38691",
+    "-45747,38692",
+    "-45747,38693",
+    "-45747,38694",
+    "-45747,38695",
+    "-45747,38696",
+    "-45747,38697",
+    "-45747,38698",
+    "-45747,38699",
+    "-45747,38700",
+    "-45747,38701",
+    "-45747,38702",
+    "-45747,38703",
+    "-45747,38704",
+    "-45747,38705",
+    "-45747,38706",
+    "-45747,38707",
+    "-45747,38708",
+    "-45747,38709",
+    "-45747,38710",
+    "-45747,38711",
+    "-45747,38712",
+    "-45747,38713",
+    "-45747,38714",
+    "-45747,38715",
+    "-45747,38716",
+    "-45747,38717",
+    "-45748,38688",
+    "-45748,38689",
+    "-45748,38690",
+    "-45748,38691",
+    "-45748,38692",
+    "-45748,38693",
+    "-45748,38694",
+    "-45748,38695",
+    "-45748,38696",
+    "-45748,38697",
+    "-45748,38698",
+    "-45748,38699",
+    "-45748,38700",
+    "-45748,38701",
+    "-45748,38702",
+    "-45748,38703",
+    "-45748,38704",
+    "-45748,38705",
+    "-45748,38706",
+    "-45748,38707",
+    "-45748,38708",
+    "-45748,38709",
+    "-45748,38710",
+    "-45748,38711",
+    "-45748,38712",
+    "-45748,38713",
+    "-45748,38714",
+    "-45748,38715",
+    "-45748,38716",
+    "-45748,38717",
+    "-45749,38688",
+    "-45749,38689",
+    "-45749,38690",
+    "-45749,38691",
+    "-45749,38692",
+    "-45749,38693",
+    "-45749,38694",
+    "-45749,38695",
+    "-45749,38696",
+    "-45749,38697",
+    "-45749,38698",
+    "-45749,38699",
+    "-45749,38700",
+    "-45749,38701",
+    "-45749,38702",
+    "-45749,38703",
+    "-45749,38704",
+    "-45749,38705",
+    "-45749,38706",
+    "-45749,38707",
+    "-45749,38708",
+    "-45749,38709",
+    "-45749,38710",
+    "-45749,38711",
+    "-45749,38712",
+    "-45749,38713",
+    "-45749,38714",
+    "-45749,38715",
+    "-45749,38716",
+    "-45749,38717",
+    "-45750,38688",
+    "-45750,38689",
+    "-45750,38690",
+    "-45750,38691",
+    "-45750,38692",
+    "-45750,38693",
+    "-45750,38694",
+    "-45750,38695",
+    "-45750,38696",
+    "-45750,38697",
+    "-45750,38698",
+    "-45750,38699",
+    "-45750,38700",
+    "-45750,38701",
+    "-45750,38702",
+    "-45750,38703",
+    "-45750,38704",
+    "-45750,38705",
+    "-45750,38706",
+    "-45750,38707",
+    "-45750,38708",
+    "-45750,38709",
+    "-45750,38710",
+    "-45750,38711",
+    "-45750,38712",
+    "-45750,38713",
+    "-45750,38714",
+    "-45750,38715",
+    "-45750,38716",
+    "-45750,38717",
+    "-45751,38688",
+    "-45751,38689",
+    "-45751,38690",
+    "-45751,38691",
+    "-45751,38692",
+    "-45751,38693",
+    "-45751,38694",
+    "-45751,38695",
+    "-45751,38696",
+    "-45751,38697",
+    "-45751,38698",
+    "-45751,38699",
+    "-45751,38700",
+    "-45751,38701",
+    "-45751,38702",
+    "-45751,38703",
+    "-45751,38704",
+    "-45751,38705",
+    "-45751,38706",
+    "-45751,38707",
+    "-45751,38708",
+    "-45751,38709",
+    "-45751,38710",
+    "-45751,38711",
+    "-45751,38712",
+    "-45751,38713",
+    "-45751,38714",
+    "-45751,38715",
+    "-45751,38716",
+    "-45751,38717",
+    "-45752,38688",
+    "-45752,38689",
+    "-45752,38690",
+    "-45752,38691",
+    "-45752,38692",
+    "-45752,38693",
+    "-45752,38694",
+    "-45752,38695",
+    "-45752,38696",
+    "-45752,38697",
+    "-45752,38698",
+    "-45752,38699",
+    "-45752,38700",
+    "-45752,38701",
+    "-45752,38702",
+    "-45752,38703",
+    "-45752,38704",
+    "-45752,38705",
+    "-45752,38706",
+    "-45752,38707",
+    "-45752,38708",
+    "-45752,38709",
+    "-45752,38710",
+    "-45752,38711",
+    "-45752,38712",
+    "-45752,38713",
+    "-45752,38714",
+    "-45752,38715",
+    "-45752,38716",
+    "-45752,38717",
+    "-45753,38688",
+    "-45753,38689",
+    "-45753,38690",
+    "-45753,38691",
+    "-45753,38692",
+    "-45753,38693",
+    "-45753,38694",
+    "-45753,38695",
+    "-45753,38696",
+    "-45753,38697",
+    "-45753,38698",
+    "-45753,38699",
+    "-45753,38700",
+    "-45753,38701",
+    "-45753,38702",
+    "-45753,38703",
+    "-45753,38704",
+    "-45753,38705",
+    "-45753,38706",
+    "-45753,38707",
+    "-45753,38708",
+    "-45753,38709",
+    "-45753,38710",
+    "-45753,38711",
+    "-45753,38712",
+    "-45753,38713",
+    "-45753,38714",
+    "-45753,38715",
+    "-45753,38716",
+    "-45753,38717",
+    "-45754,38688",
+    "-45754,38689",
+    "-45754,38690",
+    "-45754,38691",
+    "-45754,38692",
+    "-45754,38693",
+    "-45754,38694",
+    "-45754,38695",
+    "-45754,38696",
+    "-45754,38697",
+    "-45754,38698",
+    "-45754,38699",
+    "-45754,38700",
+    "-45754,38701",
+    "-45754,38702",
+    "-45754,38703",
+    "-45754,38704",
+    "-45754,38705",
+    "-45754,38706",
+    "-45754,38707",
+    "-45754,38708",
+    "-45754,38709",
+    "-45754,38710",
+    "-45754,38711",
+    "-45754,38712",
+    "-45754,38713",
+    "-45754,38714",
+    "-45754,38715",
+    "-45754,38716",
+    "-45754,38717",
+    "-45755,38688",
+    "-45755,38689",
+    "-45755,38690",
+    "-45755,38691",
+    "-45755,38692",
+    "-45755,38693",
+    "-45755,38694",
+    "-45755,38695",
+    "-45755,38696",
+    "-45755,38697",
+    "-45755,38698",
+    "-45755,38699",
+    "-45755,38700",
+    "-45755,38701",
+    "-45755,38702",
+    "-45755,38703",
+    "-45755,38704",
+    "-45755,38705",
+    "-45755,38706",
+    "-45755,38707",
+    "-45755,38708",
+    "-45755,38709",
+    "-45755,38710",
+    "-45755,38711",
+    "-45755,38712",
+    "-45755,38713",
+    "-45755,38714",
+    "-45755,38715",
+    "-45755,38716",
+    "-45755,38717",
+    "-45755,38718",
+    "-45755,38720",
+    "-45755,38724",
+    "-45756,38688",
+    "-45756,38689",
+    "-45756,38690",
+    "-45756,38691",
+    "-45756,38692",
+    "-45756,38693",
+    "-45756,38694",
+    "-45756,38695",
+    "-45756,38696",
+    "-45756,38697",
+    "-45756,38698",
+    "-45756,38699",
+    "-45756,38700",
+    "-45756,38701",
+    "-45756,38702",
+    "-45756,38703",
+    "-45756,38704",
+    "-45756,38705",
+    "-45756,38706",
+    "-45756,38707",
+    "-45756,38708",
+    "-45756,38709",
+    "-45756,38710",
+    "-45756,38711",
+    "-45756,38712",
+    "-45756,38713",
+    "-45756,38714",
+    "-45756,38715",
+    "-45756,38716",
+    "-45756,38717",
+    "-45756,38718",
+    "-45756,38719",
+    "-45756,38720",
+    "-45756,38721",
+    "-45756,38722",
+    "-45756,38723",
+    "-45756,38724",
+    "-45757,38688",
+    "-45757,38689",
+    "-45757,38690",
+    "-45757,38691",
+    "-45757,38692",
+    "-45757,38693",
+    "-45757,38694",
+    "-45757,38695",
+    "-45757,38696",
+    "-45757,38697",
+    "-45757,38698",
+    "-45757,38699",
+    "-45757,38700",
+    "-45757,38701",
+    "-45757,38702",
+    "-45757,38703",
+    "-45757,38704",
+    "-45757,38705",
+    "-45757,38706",
+    "-45757,38707",
+    "-45757,38708",
+    "-45757,38709",
+    "-45757,38710",
+    "-45757,38711",
+    "-45757,38712",
+    "-45757,38713",
+    "-45757,38714",
+    "-45757,38715",
+    "-45757,38716",
+    "-45757,38717",
+    "-45758,38688",
+    "-45758,38689",
+    "-45758,38690",
+    "-45758,38691",
+    "-45758,38692",
+    "-45758,38693",
+    "-45758,38694",
+    "-45758,38695",
+    "-45758,38696",
+    "-45758,38697",
+    "-45758,38698",
+    "-45758,38699",
+    "-45758,38700",
+    "-45758,38701",
+    "-45758,38702",
+    "-45758,38703",
+    "-45758,38704",
+    "-45758,38705",
+    "-45758,38706",
+    "-45758,38707",
+    "-45758,38708",
+    "-45758,38709",
+    "-45758,38710",
+    "-45758,38711",
+    "-45758,38712",
+    "-45758,38713",
+    "-45758,38714",
+    "-45758,38715",
+    "-45758,38716",
+    "-45758,38717",
+    "-45759,38688",
+    "-45759,38689",
+    "-45759,38690",
+    "-45759,38691",
+    "-45759,38692",
+    "-45759,38693",
+    "-45759,38694",
+    "-45759,38695",
+    "-45759,38696",
+    "-45759,38697",
+    "-45759,38698",
+    "-45759,38699",
+    "-45759,38700",
+    "-45759,38701",
+    "-45759,38702",
+    "-45759,38703",
+    "-45759,38704",
+    "-45759,38705",
+    "-45759,38706",
+    "-45759,38707",
+    "-45759,38708",
+    "-45759,38709",
+    "-45759,38710",
+    "-45759,38711",
+    "-45759,38712",
+    "-45759,38713",
+    "-45759,38714",
+    "-45759,38715",
+    "-45759,38716",
+    "-45759,38717",
+    "-45760,38688",
+    "-45760,38689",
+    "-45760,38690",
+    "-45760,38691",
+    "-45760,38692",
+    "-45760,38693",
+    "-45760,38694",
+    "-45760,38695",
+    "-45760,38696",
+    "-45760,38697",
+    "-45760,38698",
+    "-45760,38699",
+    "-45760,38700",
+    "-45760,38701",
+    "-45760,38702",
+    "-45760,38703",
+    "-45760,38704",
+    "-45760,38705",
+    "-45760,38706",
+    "-45760,38707",
+    "-45760,38708",
+    "-45760,38709",
+    "-45760,38710",
+    "-45760,38711",
+    "-45760,38712",
+    "-45760,38713",
+    "-45760,38714",
+    "-45760,38715",
+    "-45760,38716",
+    "-45760,38717",
+    "-45761,38688",
+    "-45761,38689",
+    "-45761,38690",
+    "-45761,38691",
+    "-45761,38692",
+    "-45761,38693",
+    "-45761,38694",
+    "-45761,38695",
+    "-45761,38696",
+    "-45761,38697",
+    "-45761,38698",
+    "-45761,38699",
+    "-45761,38700",
+    "-45761,38701",
+    "-45761,38702",
+    "-45761,38703",
+    "-45761,38704",
+    "-45761,38705",
+    "-45761,38706",
+    "-45761,38707",
+    "-45761,38708",
+    "-45761,38709",
+    "-45761,38710",
+    "-45761,38711",
+    "-45761,38712",
+    "-45761,38713",
+    "-45761,38714",
+    "-45761,38715",
+    "-45761,38716",
+    "-45761,38717",
+    "-45762,38688",
+    "-45762,38689",
+    "-45762,38690",
+    "-45762,38691",
+    "-45762,38692",
+    "-45762,38693",
+    "-45762,38694",
+    "-45762,38695",
+    "-45762,38696",
+    "-45762,38697",
+    "-45762,38698",
+    "-45762,38699",
+    "-45762,38700",
+    "-45762,38701",
+    "-45762,38702",
+    "-45762,38703",
+    "-45762,38704",
+    "-45762,38705",
+    "-45762,38706",
+    "-45762,38707",
+    "-45762,38708",
+    "-45762,38709",
+    "-45762,38710",
+    "-45762,38711",
+    "-45762,38712",
+    "-45762,38713",
+    "-45762,38714",
+    "-45762,38715",
+    "-45762,38716",
+    "-45762,38717",
+    "-45762,38728",
+    "-45763,38688",
+    "-45763,38689",
+    "-45763,38690",
+    "-45763,38691",
+    "-45763,38692",
+    "-45763,38693",
+    "-45763,38694",
+    "-45763,38695",
+    "-45763,38696",
+    "-45763,38697",
+    "-45763,38698",
+    "-45763,38699",
+    "-45763,38700",
+    "-45763,38701",
+    "-45763,38702",
+    "-45763,38703",
+    "-45763,38704",
+    "-45763,38705",
+    "-45763,38706",
+    "-45763,38707",
+    "-45763,38708",
+    "-45763,38709",
+    "-45763,38710",
+    "-45763,38711",
+    "-45763,38712",
+    "-45763,38713",
+    "-45763,38714",
+    "-45763,38715",
+    "-45763,38716",
+    "-45763,38717",
+    "-45764,38688",
+    "-45764,38689",
+    "-45764,38690",
+    "-45764,38691",
+    "-45764,38692",
+    "-45764,38693",
+    "-45764,38694",
+    "-45764,38695",
+    "-45764,38696",
+    "-45764,38697",
+    "-45764,38698",
+    "-45764,38699",
+    "-45764,38700",
+    "-45764,38701",
+    "-45764,38702",
+    "-45764,38703",
+    "-45764,38704",
+    "-45764,38705",
+    "-45764,38706",
+    "-45764,38707",
+    "-45764,38708",
+    "-45764,38709",
+    "-45764,38710",
+    "-45764,38711",
+    "-45764,38712",
+    "-45764,38713",
+    "-45764,38714",
+    "-45764,38715",
+    "-45764,38716",
+    "-45764,38717",
+    "-45765,38688",
+    "-45765,38689",
+    "-45765,38690",
+    "-45765,38691",
+    "-45765,38692",
+    "-45765,38693",
+    "-45765,38694",
+    "-45765,38695",
+    "-45765,38696",
+    "-45765,38697",
+    "-45765,38698",
+    "-45765,38699",
+    "-45765,38700",
+    "-45765,38701",
+    "-45765,38702",
+    "-45765,38703",
+    "-45765,38704",
+    "-45765,38705",
+    "-45765,38706",
+    "-45765,38707",
+    "-45765,38708",
+    "-45765,38709",
+    "-45765,38710",
+    "-45765,38711",
+    "-45765,38712",
+    "-45765,38713",
+    "-45765,38714",
+    "-45765,38715",
+    "-45765,38716",
+    "-45765,38717",
+    "-45766,38688",
+    "-45766,38689",
+    "-45766,38690",
+    "-45766,38691",
+    "-45766,38692",
+    "-45766,38693",
+    "-45766,38694",
+    "-45766,38695",
+    "-45766,38696",
+    "-45766,38697",
+    "-45766,38698",
+    "-45766,38699",
+    "-45766,38700",
+    "-45766,38701",
+    "-45766,38702",
+    "-45766,38703",
+    "-45766,38704",
+    "-45766,38705",
+    "-45766,38706",
+    "-45766,38707",
+    "-45766,38708",
+    "-45766,38709",
+    "-45766,38710",
+    "-45766,38711",
+    "-45766,38712",
+    "-45766,38713",
+    "-45766,38714",
+    "-45766,38715",
+    "-45766,38716",
+    "-45766,38717",
+    "-45767,38688",
+    "-45767,38689",
+    "-45767,38690",
+    "-45767,38691",
+    "-45767,38692",
+    "-45767,38693",
+    "-45767,38694",
+    "-45767,38695",
+    "-45767,38696",
+    "-45767,38697",
+    "-45767,38698",
+    "-45767,38699",
+    "-45767,38700",
+    "-45767,38701",
+    "-45767,38702",
+    "-45767,38703",
+    "-45767,38704",
+    "-45767,38705",
+    "-45767,38706",
+    "-45767,38707",
+    "-45767,38708",
+    "-45767,38709",
+    "-45767,38710",
+    "-45767,38711",
+    "-45767,38712",
+    "-45767,38713",
+    "-45767,38714",
+    "-45767,38715",
+    "-45767,38716",
+    "-45767,38717",
+    "-45768,38688",
+    "-45768,38689",
+    "-45768,38690",
+    "-45768,38691",
+    "-45768,38692",
+    "-45768,38693",
+    "-45768,38694",
+    "-45768,38695",
+    "-45768,38696",
+    "-45768,38697",
+    "-45768,38698",
+    "-45768,38699",
+    "-45768,38700",
+    "-45768,38701",
+    "-45768,38702",
+    "-45768,38703",
+    "-45768,38704",
+    "-45768,38705",
+    "-45768,38706",
+    "-45768,38707",
+    "-45768,38708",
+    "-45768,38709",
+    "-45768,38710",
+    "-45768,38711",
+    "-45768,38712",
+    "-45768,38713",
+    "-45768,38714",
+    "-45768,38715",
+    "-45768,38716",
+    "-45768,38717",
+    "-45769,38679",
+    "-45769,38688",
+    "-45769,38689",
+    "-45769,38690",
+    "-45769,38691",
+    "-45769,38692",
+    "-45769,38693",
+    "-45769,38694",
+    "-45769,38695",
+    "-45769,38696",
+    "-45769,38697",
+    "-45769,38698",
+    "-45769,38699",
+    "-45769,38700",
+    "-45769,38701",
+    "-45769,38702",
+    "-45769,38703",
+    "-45769,38704",
+    "-45769,38705",
+    "-45769,38706",
+    "-45769,38707",
+    "-45769,38708",
+    "-45769,38709",
+    "-45769,38710",
+    "-45769,38711",
+    "-45769,38712",
+    "-45769,38713",
+    "-45769,38714",
+    "-45769,38715",
+    "-45769,38716",
+    "-45769,38717"
+  ],
+  "frontStreetActual": [
+    {
+      "seat": [
+        -45755,
+        11,
+        38720
+      ],
+      "target": [
+        -45755,
+        16.5,
+        38715.5
+      ],
+      "eye": [
+        -45754.5,
+        12.56,
+        38720.5
+      ],
+      "yaw": -3.0419240010986313,
+      "pitch": 0.6649637245539695,
+      "actualPavedRoute": true,
+      "actualApproach": true,
+      "adjacentWalk": {
+        "state": "native-stock-route-only",
+        "ok": true,
+        "dt": 0.016666666666666666,
+        "frames": 34,
+        "steps": 0,
+        "hitWallFrames": 0,
+        "routeSha256": "c1e2e6e8de65cda6707fec961b5df402f2d2f803a6ace9ccdcb38b1431c70558",
+        "inward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                -45755.5,
+                11,
+                38720.5
+              ],
+              "reached": [
+                -45755.5,
+                11,
+                38720.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                -45754.5,
+                11,
+                38720.5
+              ],
+              "reached": [
+                -45754.57963345684,
+                11,
+                38720.5
+              ],
+              "frames": 16
+            }
+          ]
+        },
+        "outward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                -45754.5,
+                11,
+                38720.5
+              ],
+              "reached": [
+                -45754.57963345684,
+                11,
+                38720.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                -45755.5,
+                11,
+                38720.5
+              ],
+              "reached": [
+                -45755.42883157822,
+                11,
+                38720.5
+              ],
+              "frames": 18
+            }
+          ]
+        },
+        "elapsedMs": 4.748500000001513,
+        "installed": false,
+        "settingsSave": false,
+        "offlineRecovery": false,
+        "admitted": false
+      },
+      "grounded": true,
+      "sourceAim": true,
+      "doorClear": true,
+      "doorCenter": [
+        -45755,
+        14.5,
+        38715.75
+      ],
+      "firstSourceHit": [
+        -45755,
+        16,
+        38715
+      ],
+      "foreground": {
+        "face": "south",
+        "rays": [
+          {
+            "f": 0.15,
+            "h": 0.18,
+            "point": [
+              -45764.1,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.43,
+            "point": [
+              -45764.1,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.7,
+            "point": [
+              -45764.1,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.9,
+            "point": [
+              -45764.1,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.18,
+            "point": [
+              -45758.9,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.43,
+            "point": [
+              -45758.9,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.7,
+            "point": [
+              -45758.9,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.9,
+            "point": [
+              -45758.9,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.18,
+            "point": [
+              -45753.7,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.43,
+            "point": [
+              -45753.7,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.7,
+            "point": [
+              -45753.7,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.9,
+            "point": [
+              -45753.7,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.18,
+            "point": [
+              -45748.5,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.43,
+            "point": [
+              -45748.5,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.7,
+            "point": [
+              -45748.5,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.9,
+            "point": [
+              -45748.5,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.18,
+            "point": [
+              -45744.6,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.43,
+            "point": [
+              -45744.6,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.7,
+            "point": [
+              -45744.6,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.9,
+            "point": [
+              -45744.6,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          }
+        ],
+        "clear": 20,
+        "blocked": 0,
+        "total": 20
+      }
+    },
+    {
+      "seat": [
+        -45755,
+        12,
+        38724
+      ],
+      "target": [
+        -45755,
+        16.5,
+        38715.5
+      ],
+      "eye": [
+        -45754.5,
+        13.56,
+        38724.5
+      ],
+      "yaw": -3.0860941483440762,
+      "pitch": 0.3152840795329132,
+      "actualPavedRoute": true,
+      "actualApproach": false,
+      "adjacentWalk": {
+        "state": "native-stock-route-only",
+        "ok": true,
+        "dt": 0.016666666666666666,
+        "frames": 34,
+        "steps": 0,
+        "hitWallFrames": 0,
+        "routeSha256": "cd09a6102bd6435b67cf86b6f37b9b37043b47c789c2f469e720fb68a1416c3d",
+        "inward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                -45755.5,
+                12,
+                38724.5
+              ],
+              "reached": [
+                -45755.5,
+                12,
+                38724.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                -45754.5,
+                12,
+                38724.5
+              ],
+              "reached": [
+                -45754.57963345684,
+                12,
+                38724.5
+              ],
+              "frames": 16
+            }
+          ]
+        },
+        "outward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                -45754.5,
+                12,
+                38724.5
+              ],
+              "reached": [
+                -45754.57963345684,
+                12,
+                38724.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                -45755.5,
+                12,
+                38724.5
+              ],
+              "reached": [
+                -45755.42883157822,
+                12,
+                38724.5
+              ],
+              "frames": 18
+            }
+          ]
+        },
+        "elapsedMs": 5.201099999998405,
+        "installed": false,
+        "settingsSave": false,
+        "offlineRecovery": false,
+        "admitted": false
+      },
+      "grounded": true,
+      "sourceAim": true,
+      "doorClear": true,
+      "doorCenter": [
+        -45755,
+        14.5,
+        38715.75
+      ],
+      "firstSourceHit": [
+        -45755,
+        16,
+        38715
+      ],
+      "foreground": {
+        "face": "south",
+        "rays": [
+          {
+            "f": 0.15,
+            "h": 0.18,
+            "point": [
+              -45764.1,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.43,
+            "point": [
+              -45764.1,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.7,
+            "point": [
+              -45764.1,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.9,
+            "point": [
+              -45764.1,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.18,
+            "point": [
+              -45758.9,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.43,
+            "point": [
+              -45758.9,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.7,
+            "point": [
+              -45758.9,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.9,
+            "point": [
+              -45758.9,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.18,
+            "point": [
+              -45753.7,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.43,
+            "point": [
+              -45753.7,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.7,
+            "point": [
+              -45753.7,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.9,
+            "point": [
+              -45753.7,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.18,
+            "point": [
+              -45748.5,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.43,
+            "point": [
+              -45748.5,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.7,
+            "point": [
+              -45748.5,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.9,
+            "point": [
+              -45748.5,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.18,
+            "point": [
+              -45744.6,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.43,
+            "point": [
+              -45744.6,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.7,
+            "point": [
+              -45744.6,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.9,
+            "point": [
+              -45744.6,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          }
+        ],
+        "clear": 20,
+        "blocked": 0,
+        "total": 20
+      }
+    },
+    {
+      "seat": [
+        -45755,
+        11,
+        38717
+      ],
+      "target": [
+        -45755,
+        16.5,
+        38715.5
+      ],
+      "eye": [
+        -45754.5,
+        12.56,
+        38717.5
+      ],
+      "yaw": -2.896613990462929,
+      "pitch": 1.0887325882143073,
+      "actualPavedRoute": false,
+      "actualApproach": true,
+      "adjacentWalk": {
+        "state": "native-stock-route-only",
+        "ok": true,
+        "dt": 0.016666666666666666,
+        "frames": 34,
+        "steps": 0,
+        "hitWallFrames": 0,
+        "routeSha256": "20b46da4c3ebba4d8a59c5ce216aeee590a6982bd9e84c8d3603979b6ceb1870",
+        "inward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                -45755.5,
+                11,
+                38717.5
+              ],
+              "reached": [
+                -45755.5,
+                11,
+                38717.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                -45754.5,
+                11,
+                38717.5
+              ],
+              "reached": [
+                -45754.57963345684,
+                11,
+                38717.5
+              ],
+              "frames": 16
+            }
+          ]
+        },
+        "outward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                -45754.5,
+                11,
+                38717.5
+              ],
+              "reached": [
+                -45754.57963345684,
+                11,
+                38717.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                -45755.5,
+                11,
+                38717.5
+              ],
+              "reached": [
+                -45755.42883157822,
+                11,
+                38717.5
+              ],
+              "frames": 18
+            }
+          ]
+        },
+        "elapsedMs": 5.814800000000105,
+        "installed": false,
+        "settingsSave": false,
+        "offlineRecovery": false,
+        "admitted": false
+      },
+      "grounded": true,
+      "sourceAim": true,
+      "doorClear": true,
+      "doorCenter": [
+        -45755,
+        14.5,
+        38715.75
+      ],
+      "firstSourceHit": [
+        -45755,
+        16,
+        38715
+      ],
+      "foreground": {
+        "face": "south",
+        "rays": [
+          {
+            "f": 0.15,
+            "h": 0.18,
+            "point": [
+              -45764.1,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.43,
+            "point": [
+              -45764.1,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.7,
+            "point": [
+              -45764.1,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.9,
+            "point": [
+              -45764.1,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.18,
+            "point": [
+              -45758.9,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.43,
+            "point": [
+              -45758.9,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.7,
+            "point": [
+              -45758.9,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.9,
+            "point": [
+              -45758.9,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.18,
+            "point": [
+              -45753.7,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.43,
+            "point": [
+              -45753.7,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.7,
+            "point": [
+              -45753.7,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.9,
+            "point": [
+              -45753.7,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.18,
+            "point": [
+              -45748.5,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.43,
+            "point": [
+              -45748.5,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.7,
+            "point": [
+              -45748.5,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.9,
+            "point": [
+              -45748.5,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.18,
+            "point": [
+              -45744.6,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.43,
+            "point": [
+              -45744.6,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.7,
+            "point": [
+              -45744.6,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.9,
+            "point": [
+              -45744.6,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          }
+        ],
+        "clear": 20,
+        "blocked": 0,
+        "total": 20
+      }
+    },
+    {
+      "seat": [
+        -45755,
+        11,
+        38718
+      ],
+      "target": [
+        -45755,
+        16.5,
+        38715.5
+      ],
+      "eye": [
+        -45754.5,
+        12.56,
+        38718.5
+      ],
+      "yaw": -2.976443976175166,
+      "pitch": 0.9134107596927342,
+      "actualPavedRoute": false,
+      "actualApproach": true,
+      "adjacentWalk": {
+        "state": "native-stock-route-only",
+        "ok": true,
+        "dt": 0.016666666666666666,
+        "frames": 34,
+        "steps": 0,
+        "hitWallFrames": 0,
+        "routeSha256": "a31f4f135212e0da7570a24e4a1e1b1b223f5327228f78a0274010daee7fa6ce",
+        "inward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                -45755.5,
+                11,
+                38718.5
+              ],
+              "reached": [
+                -45755.5,
+                11,
+                38718.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                -45754.5,
+                11,
+                38718.5
+              ],
+              "reached": [
+                -45754.57963345684,
+                11,
+                38718.5
+              ],
+              "frames": 16
+            }
+          ]
+        },
+        "outward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                -45754.5,
+                11,
+                38718.5
+              ],
+              "reached": [
+                -45754.57963345684,
+                11,
+                38718.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                -45755.5,
+                11,
+                38718.5
+              ],
+              "reached": [
+                -45755.42883157822,
+                11,
+                38718.5
+              ],
+              "frames": 18
+            }
+          ]
+        },
+        "elapsedMs": 5.135299999998097,
+        "installed": false,
+        "settingsSave": false,
+        "offlineRecovery": false,
+        "admitted": false
+      },
+      "grounded": true,
+      "sourceAim": true,
+      "doorClear": true,
+      "doorCenter": [
+        -45755,
+        14.5,
+        38715.75
+      ],
+      "firstSourceHit": [
+        -45755,
+        16,
+        38715
+      ],
+      "foreground": {
+        "face": "south",
+        "rays": [
+          {
+            "f": 0.15,
+            "h": 0.18,
+            "point": [
+              -45764.1,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.43,
+            "point": [
+              -45764.1,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.7,
+            "point": [
+              -45764.1,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.9,
+            "point": [
+              -45764.1,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.18,
+            "point": [
+              -45758.9,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.43,
+            "point": [
+              -45758.9,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.7,
+            "point": [
+              -45758.9,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.9,
+            "point": [
+              -45758.9,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.18,
+            "point": [
+              -45753.7,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.43,
+            "point": [
+              -45753.7,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.7,
+            "point": [
+              -45753.7,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.9,
+            "point": [
+              -45753.7,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.18,
+            "point": [
+              -45748.5,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.43,
+            "point": [
+              -45748.5,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.7,
+            "point": [
+              -45748.5,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.9,
+            "point": [
+              -45748.5,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.18,
+            "point": [
+              -45744.6,
+              13.879999999999999,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.43,
+            "point": [
+              -45744.6,
+              17.88,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.7,
+            "point": [
+              -45744.6,
+              22.2,
+              38715.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.9,
+            "point": [
+              -45744.6,
+              25.4,
+              38715.7
+            ],
+            "blocker": null
+          }
+        ],
+        "clear": 20,
+        "blocked": 0,
+        "total": 20
+      }
+    }
+  ],
+  "typedPairNativeSchemaPending": true,
+  "installedVisualEvidence": false,
+  "actualWarmColdPending": true,
+  "noRepeatPlacement": true,
+  "noPaidOrGL": true,
+  "canonicalMutation": false,
+  "wallSeconds": 14.117231499999997
+}
