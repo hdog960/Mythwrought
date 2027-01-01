@@ -1,0 +1,20 @@
+{
+  "authority": false,
+  "actualReplay": false,
+  "old810RawReportSha256": "c4c562ecff7d5aa77d8bafb4adf3e7f2cc0b3bece37b0706c8693c9291712087",
+  "old810LedgerSha256": "6b065a86ef3cca084fb90f5e4b26126a1de0f75d92ff38f550630ea19075f3f9",
+  "checks": [
+    "exact prior #810 original actual single restock plus buy/sell",
+    "missing restock",
+    "wrong restock source",
+    "wrong output amount",
+    "forged consumed ingredient",
+    "missing trade",
+    "wrong price",
+    "forged placement version",
+    "wrong final wallet",
+    "wrong source version"
+  ],
+  "existingOneActualRestockRequired": true,
+  "actualPostTradePersistenceStillPending": true
+}

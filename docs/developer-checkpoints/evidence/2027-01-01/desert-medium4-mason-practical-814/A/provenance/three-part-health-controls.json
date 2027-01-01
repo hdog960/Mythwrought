@@ -1,0 +1,30 @@
+{
+  "authority": false,
+  "actualThirdPending": true,
+  "exactLabels": [
+    "warm-union-complementary@250167,10,55620-before",
+    "warm-union-complementary@250167,10,55620-after",
+    "warm-union-complementary@250081,11,55620-before",
+    "warm-union-complementary@250081,11,55620-after",
+    "signed-street-front",
+    "warm-counter-before-service",
+    "warm-after-trade",
+    "cold-counter-restored",
+    "cold-union-complementary@250167,10,55620-before",
+    "cold-union-complementary@250167,10,55620-after",
+    "cold-union-complementary@250081,11,55620-before",
+    "cold-union-complementary@250081,11,55620-after"
+  ],
+  "originalRawFailed": true,
+  "paidRawFailed": true,
+  "actualWarmPhaseLabelsAuthentic": true,
+  "stockOrderedSelectionPendingActualCold": true,
+  "negativeControls": [
+    "missing cold",
+    "missing signed front",
+    "duplicate original warm sample",
+    "missing actual paid after trade",
+    "raw concatenation is not valid ordered health"
+  ],
+  "noFakeHealth": true
+}
