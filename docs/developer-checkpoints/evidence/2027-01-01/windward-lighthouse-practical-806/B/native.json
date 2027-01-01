@@ -1,0 +1,153 @@
+{
+  "authority": false,
+  "candidateOnly": true,
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "actualInstalled": false,
+  "noNativeReplay": true,
+  "admitted": false,
+  "seed": 77651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:77651:5:0",
+    "classification": "village",
+    "biome": "temperate",
+    "center": [
+      4305,
+      6,
+      350
+    ],
+    "radius": 16,
+    "minY": 4,
+    "maxY": 10,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      1
+    ],
+    "waterSamples": 0
+  },
+  "results": [
+    {
+      "canonicalId": "r1:lighthouse:temperate:medium:001",
+      "sourceVersion": "f854ad73879d8458e29aa03745cdccb2833fcb66ef1917a3b1640e9c98fa6458",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          4201,
+          10,
+          234
+        ],
+        "turns": 0,
+        "stageSha256": "ad5511c77649292416a2ca1793dbbcaf0e63bb965a0052fbc5132ad1e33ce137",
+        "pavedStageSha256": "976f100c4229eee6004db51cdb4436d9eaf9f118318b8971f91c1e93017c9d80",
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "seed": 77651,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:77651:5:0"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r1:lighthouse:temperate:medium:001",
+            "sourceVersion": "f854ad73879d8458e29aa03745cdccb2833fcb66ef1917a3b1640e9c98fa6458",
+            "origin": [
+              4201,
+              10,
+              234
+            ],
+            "turns": 0
+          },
+          "contractSha256": "bd021f5758ca5c59428a0c1e3cff3edec7c4f8219c460145f2e8181b738747c5",
+          "placementSha256": "ad5511c77649292416a2ca1793dbbcaf0e63bb965a0052fbc5132ad1e33ce137",
+          "mountedImageSha256": "2c2317ac574a789163c4a94b30172db1e4d1c7bf78579b2711681625f5f0ebd4",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                4206,
+                11,
+                235
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 4206,
+              "feet": 8,
+              "z": 230
+            },
+            "approachRoadEnd": {
+              "x": 4206,
+              "feet": 8,
+              "z": 230
+            },
+            "course": [
+              {
+                "x": 4206,
+                "feet": 8,
+                "z": 230
+              },
+              {
+                "x": 4206.1,
+                "feet": 8,
+                "z": 230
+              },
+              {
+                "x": 4206.1,
+                "feet": 9,
+                "z": 231
+              },
+              {
+                "x": 4206.1,
+                "feet": 9,
+                "z": 232
+              },
+              {
+                "x": 4206.1,
+                "feet": 9,
+                "z": 233
+              },
+              {
+                "x": 4206.1,
+                "feet": 10,
+                "z": 234
+              },
+              {
+                "x": 4206.1,
+                "feet": 11,
+                "z": 235
+              },
+              {
+                "x": 4206,
+                "feet": 11,
+                "z": 236
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 142,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "976f100c4229eee6004db51cdb4436d9eaf9f118318b8971f91c1e93017c9d80",
+          "actualApproachProof": {
+            "path": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/windward-recessed-approach-private-q1925/windward-B-practical-plan.json",
+            "sha256": "177b3de9865154d1a5cfa7ea80704dceb2be6382d80f33587663d13da9263394",
+            "bankPath": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/windward-recessed-approach-private-q1925/windward-B-native-bank.json",
+            "bankSha256": "1244b69a5be8e8648f0e3fc1333af6f156d4a253a08c6ea0e82f9e881f987358"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -2,33 +2,45 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 804,
+  "priorProductionVersions": 805,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:fishing-lodge:enchanted-forest:small:004",
-      "sourceVersion": "5a73f99d66cc3e7425c542b5ab78ccfb0ca037cff0249060a986cdc29217171a",
+      "canonicalId": "r1:lighthouse:temperate:medium:001",
+      "sourceVersion": "f854ad73879d8458e29aa03745cdccb2833fcb66ef1917a3b1640e9c98fa6458",
       "source": {
-        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout2-phase2-fishing-harbor-fitted-source-only/r1_fishing-lodge_enchanted-forest_small_004/successor-source.json",
-        "blob": "4b74de245c0585ad461776e9cf230a0fbe4bae42"
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_temperate_medium_001/successor-source.json",
+        "blob": "324c68ee718b2149893d4ce0252c2fbbc0516686"
       },
       "role": "passive-public-access",
       "classes": [
         "village"
       ],
       "turns": 0,
-      "biome": "enchanted-forest",
-      "prefabDependenciesSha256": "78bd0eb9261236ce888ed67b168daaa06833aa3befc6c14c7c2c561fe197e34b",
-      "placementContractSha256": "aa6c1a9c68ac115ce156bb16f3cc05093c0dc976df6445de292e9d1376dd8a12",
-      "native": "sha256:78bd0eb9261236ce888ed67b168daaa06833aa3befc6c14c7c2c561fe197e34b#r1:fishing-lodge:enchanted-forest:small:004",
-      "originalVisual": "sha256:78bd0eb9261236ce888ed67b168daaa06833aa3befc6c14c7c2c561fe197e34b#r1:fishing-lodge:enchanted-forest:small:004",
-      "functional": "sha256:e456dec3da82f697f717d2843329f6dc36a40c44f3b4f27ebea8197fb702ec51#r1:fishing-lodge:enchanted-forest:small:004",
-      "placementReceipt": "sha256:1d5ecde04b9fe2526bce76cb7c016cec7e917a2db311256efbefeaabdff7d237#r1:fishing-lodge:enchanted-forest:small:004",
-      "prefabQualificationReceiptSha256": "2ee533366618173c8f36af009e6a6f879bf539ac59ed20b265a4fe1d9b075444",
+      "biome": "temperate",
+      "prefabDependenciesSha256": "ed72ead5bfa50a76968c80a286fe6768c4fa909e6f9efeeab02f9eb560210481",
+      "placementContractSha256": "bd021f5758ca5c59428a0c1e3cff3edec7c4f8219c460145f2e8181b738747c5",
+      "native": "sha256:ed72ead5bfa50a76968c80a286fe6768c4fa909e6f9efeeab02f9eb560210481#r1:lighthouse:temperate:medium:001",
+      "originalVisual": "sha256:ed72ead5bfa50a76968c80a286fe6768c4fa909e6f9efeeab02f9eb560210481#r1:lighthouse:temperate:medium:001",
+      "functional": "sha256:4af19d71847cd713a7ab2c33d31c73c1dd3fdfed2ca9dcc4271c25953365ac29#r1:lighthouse:temperate:medium:001",
+      "placementReceipt": "sha256:e1076e67d3d93d2cfa28fcdbbdb720f62072ca498afb0f641b703ede3ae9c508#r1:lighthouse:temperate:medium:001",
+      "prefabQualificationReceiptSha256": "48694b71016db64b90baa719db9bda03a19c20c8a732902d6884afb87640ee59",
       "siteQualificationReceiptsSha256": [
-        "1d5ecde04b9fe2526bce76cb7c016cec7e917a2db311256efbefeaabdff7d237",
-        "908daded5a84697fcece36c238651e793c3901dfc925ff3b9731e4d2a02a20d6"
-      ]
+        "e1076e67d3d93d2cfa28fcdbbdb720f62072ca498afb0f641b703ede3ae9c508",
+        "47cd8dbbafd0f6e66d163b4b38b20f5fb09f983ffec53e327398ed0b15a421f3"
+      ],
+      "productionReceivingParity": {
+        "canonicalId": "r1:lighthouse:temperate:medium:001",
+        "sourceVersion": "f854ad73879d8458e29aa03745cdccb2833fcb66ef1917a3b1640e9c98fa6458",
+        "classes": [
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "doorSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "overlaySha256": "f28a78d7d71a8a1f19168ea28c23d19fe035c98d97a2a45c6e9c4bf9544b325e"
+      }
     }
   ]
 }

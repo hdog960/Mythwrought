@@ -1,0 +1,295 @@
+{
+  "authority": false,
+  "head": "9233cf89404931c12b184f927411c0f573bb06c8",
+  "source": "r1:lighthouse:temperate:medium:001",
+  "version": "f854ad73879d8458e29aa03745cdccb2833fcb66ef1917a3b1640e9c98fa6458",
+  "contract": "bd021f5758ca5c59428a0c1e3cff3edec7c4f8219c460145f2e8181b738747c5",
+  "profileSha256": "96b694a3b304382107bd86c8d50e0e6b633f051af5685a7556cbefa0162d52b7",
+  "sourceProofSha256": "3477a0909593b8740a64fbf6fd1ea7ff0dc724fdb8ea54609bdee215aa744266",
+  "roleEvidenceSha256": "fcbf489385b833b2ca2b178ac4f8ca6d701d32837ffc62259922a917cb1141c8",
+  "originalActualNegativeProof": [
+    {
+      "leg": "A",
+      "seed": 483343,
+      "origin": [
+        -126417,
+        9,
+        17247
+      ],
+      "secondEndpoint": [
+        -126397,
+        9,
+        17250
+      ],
+      "allFourNeighborColumnsInsideOwnStockRectangle": true,
+      "neighbors": [
+        [
+          -126396,
+          17250
+        ],
+        [
+          -126398,
+          17250
+        ],
+        [
+          -126397,
+          17251
+        ],
+        [
+          -126397,
+          17249
+        ]
+      ],
+      "bounds": {
+        "min": [
+          -126418,
+          0,
+          17246
+        ],
+        "max": [
+          -126385,
+          0,
+          17281
+        ]
+      }
+    },
+    {
+      "leg": "A",
+      "seed": 483343,
+      "origin": [
+        -126415,
+        9,
+        17247
+      ],
+      "secondEndpoint": [
+        -126395,
+        9,
+        17250
+      ],
+      "allFourNeighborColumnsInsideOwnStockRectangle": true,
+      "neighbors": [
+        [
+          -126394,
+          17250
+        ],
+        [
+          -126396,
+          17250
+        ],
+        [
+          -126395,
+          17251
+        ],
+        [
+          -126395,
+          17249
+        ]
+      ],
+      "bounds": {
+        "min": [
+          -126416,
+          0,
+          17246
+        ],
+        "max": [
+          -126383,
+          0,
+          17281
+        ]
+      }
+    },
+    {
+      "leg": "A",
+      "seed": 483343,
+      "origin": [
+        -126415,
+        9,
+        17252
+      ],
+      "secondEndpoint": [
+        -126395,
+        8,
+        17255
+      ],
+      "allFourNeighborColumnsInsideOwnStockRectangle": true,
+      "neighbors": [
+        [
+          -126394,
+          17255
+        ],
+        [
+          -126396,
+          17255
+        ],
+        [
+          -126395,
+          17256
+        ],
+        [
+          -126395,
+          17254
+        ]
+      ],
+      "bounds": {
+        "min": [
+          -126416,
+          0,
+          17251
+        ],
+        "max": [
+          -126383,
+          0,
+          17286
+        ]
+      }
+    },
+    {
+      "leg": "B",
+      "seed": 77651,
+      "origin": [
+        4201,
+        10,
+        234
+      ],
+      "secondEndpoint": [
+        4221,
+        9,
+        237
+      ],
+      "allFourNeighborColumnsInsideOwnStockRectangle": true,
+      "neighbors": [
+        [
+          4222,
+          237
+        ],
+        [
+          4220,
+          237
+        ],
+        [
+          4221,
+          238
+        ],
+        [
+          4221,
+          236
+        ]
+      ],
+      "bounds": {
+        "min": [
+          4200,
+          0,
+          233
+        ],
+        "max": [
+          4233,
+          0,
+          268
+        ]
+      }
+    },
+    {
+      "leg": "B",
+      "seed": 77651,
+      "origin": [
+        4200,
+        10,
+        235
+      ],
+      "secondEndpoint": [
+        4220,
+        8,
+        238
+      ],
+      "allFourNeighborColumnsInsideOwnStockRectangle": true,
+      "neighbors": [
+        [
+          4221,
+          238
+        ],
+        [
+          4219,
+          238
+        ],
+        [
+          4220,
+          239
+        ],
+        [
+          4220,
+          237
+        ]
+      ],
+      "bounds": {
+        "min": [
+          4199,
+          0,
+          234
+        ],
+        "max": [
+          4232,
+          0,
+          269
+        ]
+      }
+    },
+    {
+      "leg": "B",
+      "seed": 77651,
+      "origin": [
+        4201,
+        10,
+        236
+      ],
+      "secondEndpoint": [
+        4221,
+        9,
+        239
+      ],
+      "allFourNeighborColumnsInsideOwnStockRectangle": true,
+      "neighbors": [
+        [
+          4222,
+          239
+        ],
+        [
+          4220,
+          239
+        ],
+        [
+          4221,
+          240
+        ],
+        [
+          4221,
+          238
+        ]
+      ],
+      "bounds": {
+        "min": [
+          4200,
+          0,
+          235
+        ],
+        "max": [
+          4233,
+          0,
+          270
+        ]
+      }
+    }
+  ],
+  "sourceAuthoredCorrridorClear": true,
+  "positiveProfiles": 2,
+  "negativeTests": [
+    "foreign-source",
+    "wrong-orientation",
+    "wrong-contract",
+    "wrong-role",
+    "unapproved-portal",
+    "authored-block-in-corridor",
+    "authored-foundation-in-corridor",
+    "authored-overhang-at-any-height"
+  ],
+  "prospectiveTerrainNotYetProven": true
+}
