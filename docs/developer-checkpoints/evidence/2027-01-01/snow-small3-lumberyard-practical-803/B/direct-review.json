@@ -1,0 +1,68 @@
+{
+  "reviewer": "Root",
+  "source": "r3:lumberyard:snow:small:3",
+  "version": "2b94515773a257671e8ca20d4f24fc1665564c104bf264b6795487df3797b822",
+  "site": "civ:surface-v1:841327:-58:36",
+  "rawReportSha256": "a6c5439f11a2fdf3ac70951569d513dabdf606403b5bf7ac24087e8ae56adda4",
+  "rawVerified": true,
+  "strictDenseCertified": false,
+  "policySha256": "14f8f894fb159bcad05228d1a36145601b0769bc37a2579667c9225d4cedde66",
+  "semanticAuditSha256": "68d728db447ffd6d8b5759ae1876c4e8ccdb9237e770dceceb1edcd0d77d0f16",
+  "roofIntentAuditSha256": "d63b41c1b479512dacf06b842ab08da1225dab481d688855018d3cbd81ff35d2",
+  "actualNativePhysicalProofSha256": "8fd840af4cd3e8337cdf0521a6865a9f7ab94367ff10f49c09e49bfbf1d4cc78",
+  "actualDirectPhysicalShellReadback": false,
+  "warmColdOwnerBankEquality": true,
+  "actorProofs": [
+    "b5d236508837e513d65737407fffaf518493a40c841d8b211fbb5348df5819ce",
+    "3a6e9aa84ee4bc5995327ceab3726bccc980233d7d09d40a0dabb1478320b8c9"
+  ],
+  "images": [
+    {
+      "path": "front.png",
+      "sha256": "a4f512a5ddb402b1d98617650fada37806a1d4a5ce9b5e152eb7476985211d4f"
+    },
+    {
+      "path": "entrance-front-0.png",
+      "sha256": "c60f294c76d0fe8a8a14f78e8d61e77b588f9dc4ce4a74fe56e51a8fa977c738"
+    },
+    {
+      "path": "worker.png",
+      "sha256": "3ee59eb15045195b4a238db301e6a46083c955c2d59b335bd0c3e6ff826a76d2"
+    },
+    {
+      "path": "quote.png",
+      "sha256": "7cc564b6471080231387f7c0d87c619b7b875f7c0e2c21e2ae5a2c8ee2bc852f"
+    },
+    {
+      "path": "trade.png",
+      "sha256": "9cfc40402e9fbf58f087321aeac88d862a1ecab6fbdad3b5a8b4ed80ccccbe7d"
+    },
+    {
+      "path": "settings-save.png",
+      "sha256": "2ac9feb0cf2a445a07edfade973c0f07fa90402df6274b2c7ea832c035d71cf6"
+    },
+    {
+      "path": "cold-worker.png",
+      "sha256": "8820c08544d74d2ce6f7ae7c73724d9ddc8a743434ce4b18d78373ce9965e2a6"
+    },
+    {
+      "path": "warm-union/source-exterior-0.png",
+      "sha256": "07e807cd518f7b5fda2b94d86abaae66fa7fb19639ced140a4f27790c7dfa8c5"
+    },
+    {
+      "path": "warm-union/source-exterior-1.png",
+      "sha256": "02e2e31d48815c579743715d00aa9d338f737e73d3a2b72f048127a29db91dff"
+    },
+    {
+      "path": "cold-union/source-exterior-0.png",
+      "sha256": "24bf622be390c1448f3c175582927d46034fb8340a079e4526e5cfeba8326ec5"
+    },
+    {
+      "path": "cold-union/source-exterior-1.png",
+      "sha256": "1f96069f702fcab4fd28a13d5a8d86ec1751682a75010d0c9258664abae15b0f"
+    }
+  ],
+  "directVisualAccepted": true,
+  "reviewNotes": "Directly reviewed all 11 actual B PNGs. Two different broad exterior views consistent warm/cold, roof canopies are intentionally open and supported; exact fitted source graph shows 273/273 rooted roof+step elements and all 18 footing roots. Actual worker rendered warm/cold, quote and confirmed trade and Save shown. Doorway and stock route corroborated by native and actual entry proof. Practical visual accepted; not strict dense certification.",
+  "reviewedUtc": "2027-01-01T14:24:25.4407952Z"
+}

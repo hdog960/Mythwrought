@@ -1,0 +1,49 @@
+{
+  "authority": false,
+  "rawLeveldbLogSha256": "3ac5e42980c511877500f2f44d5f9f12c07c020cd81aaa7cd2974d422bbf71d2",
+  "recordSequence": "188",
+  "keyHex": "00010101016c005b00220077006f0072006c0064003a00340031003900320038003a006300690076003a0073007500720066006100630065002d00760031003a00340031003900320038003a002d003200380034003a002d003300390022002c0022006d00790074006800770072006f0075006700680074002d0077006f0072006c0064002d0061007300630065006e00730069006f006e002d00760031003200300022002c00220063006f006d00620069006e00650064002d006300690076002d0070006c006100630065006d0065006e0074002d007600310022005d",
+  "ledgerSha256": "b03106032c9e51fcef183de8336ee32ea49d9ad28fd8a1ca9d45f3798c27f6d2",
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 1,
+    "revision": 3,
+    "lastSupplyCycle": 1
+  },
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:snow:small:3",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 1,
+      "quantity": 1
+    }
+  ],
+  "paid": [
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "93b8e356-9ba3-436f-b825-0ba1ef51e5dd",
+      "quoteId": "93b8e356-9ba3-436f-b825-0ba1ef51e5dd",
+      "merchantId": "r3:lumberyard:snow:small:3",
+      "itemId": "artifice:material:splitwood-slat",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    {
+      "kind": "adventure-trade",
+      "pendingRevision": "92356d17-7e2c-485d-9af0-81c3ee6e89ab",
+      "quoteId": "92356d17-7e2c-485d-9af0-81c3ee6e89ab",
+      "merchantId": "r3:lumberyard:snow:small:3",
+      "itemId": "artifice:material:splitwood-slat",
+      "side": "sell",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 80
+    }
+  ],
+  "recordCount": 1,
+  "crc32cVerifiedChunks": 33
+}

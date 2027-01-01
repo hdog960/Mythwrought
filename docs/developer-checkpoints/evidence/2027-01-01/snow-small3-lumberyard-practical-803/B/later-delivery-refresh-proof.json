@@ -1,0 +1,42 @@
+{
+  "verified": true,
+  "priorCycle": 1,
+  "observedCycle": 2,
+  "receipts": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:lumberyard:snow:small:3",
+      "itemId": "artifice:material:splitwood-slat",
+      "cycle": 2,
+      "quantity": 1
+    }
+  ],
+  "account": {
+    "wallet": 960,
+    "funds": 1040,
+    "stock": 2,
+    "revision": 4,
+    "lastSupplyCycle": 2
+  },
+  "realNormalTradeOpened": true,
+  "worker": {
+    "id": "civ:surface-v1:841327:-58:36:snow-lumberyard-small-3:lumber-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "load-freight-stock",
+    "restored": false,
+    "completedCycles": 2,
+    "actor": {
+      "id": "mob-i167-1",
+      "position": [
+        -44155.50091638095,
+        9.5,
+        27933.587411653083
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "beforeSha256": "1a4dfc34354413af8eaa0d6259b98ac667756053be15dcbf403d70f5d18ac0f6",
+  "afterSha256": "170b95d3cdd15af22ce4ab49b6246704846c1976f0e749b1e333d3e683a8d033"
+}

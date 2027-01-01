@@ -9,6 +9,7 @@ import {generalStoreSources} from './original-general-store.mjs';
 import {originalVillagePublicans} from './original-village-publicans.mjs';
 import {villageBakeries,villageBakeryForPlot} from './original-village-bakeries.mjs';
 import {materialWorkshops} from './original-material-workshops.mjs';
+import {villageLumberyardForPlot} from './original-village-lumberyards.mjs';
 import {stonemasons} from './original-stonemasons.mjs';
 import {armorerReceivers as armorers} from './original-armorers.mjs';
 import {settlementClassForSite} from './settlement-identity.mjs';
@@ -47,7 +48,8 @@ const greenhouseHealthSources=Object.freeze([
     role.occupation==='inventory-clerk' && role.publicService==='inventory-inspection'
     ? [role] : [];
 }));
-const signedShopSources=Object.freeze([...greenhouseHealthSources,...barracksHealthSources,...saffronHealthSources,...generalStoreSources,...materialSources,...publicanSources,...townInnSources,...bakerySources]);
+const snowLumberyardHealthSources=Object.freeze([villageLumberyardForPlot({canonicalId:'r3:lumberyard:snow:small:3',sourceVersion:'2b94515773a257671e8ca20d4f24fc1665564c104bf264b6795487df3797b822',turns:0})].filter(r=>r?.placementContractSha256==='81298686da20f87a3a075d8a5c9e880b7d7b572c3304841b18ec9401a45fe089'&&r.classification==='village'&&r.biome==='snow'&&r.occupation==='lumber-worker'&&r.key==='snow-lumberyard-small-3'));
+const signedShopSources=Object.freeze([...snowLumberyardHealthSources,...greenhouseHealthSources,...barracksHealthSources,...saffronHealthSources,...generalStoreSources,...materialSources,...publicanSources,...townInnSources,...bakerySources]);
 import {GAMEPLAY_DB,GAMEPLAY_STORE,openGameplayTransactions} from '../age-of-integration/gameplay-transactions.mjs';
 import {createWorldHealthHost,validWorldHealth} from '../age-of-integration/world-health-owner.mjs';
 import {WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as generator} from '../environment-ground.mjs';
@@ -80,6 +82,7 @@ function ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,in
 }
 function registeredStaffedHealthSource(plot){
   const bakery=villageBakeryForPlot(plot),school=registeredSchoolSource(plot),ledger=ledgerSource(plot),bank=['bank','embassy'].includes(ledger?.category)||guildhallHealthSource(ledger,plot)?ledger:null,source=signedShopSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion&&(!bakerySources.includes(s)||s===bakery))??(school?{canonicalId:plot.canonicalId,sourceVersion:plot.sourceVersion,key:plot.canonicalId.replaceAll(':','-'),occupation:'teacher',classification:school.settlement}:null)??(bank?{canonicalId:bank.canonicalId,sourceVersion:bank.sourceVersion,key:bank.category,occupation:'clerk',classification:bank.settlement,biome:bank.biome}:null);
+ if(snowLumberyardHealthSources.includes(source) && (plot.turns!==0 || (plot.placementContractSha256!==undefined&&plot.placementContractSha256!==source.placementContractSha256)))return {};
  if(greenhouseHealthSources.includes(source) && (plot.turns!==0 ||
     (plot.placementContractSha256!==undefined && plot.placementContractSha256!==source.placementContractSha256)))return {};
  if(barracksHealthSources.includes(source)&&plot.placementContractSha256!==undefined&&plot.placementContractSha256!==source.placementContractSha256)return {};
@@ -92,6 +95,11 @@ export function ordinarySingleShopHealthCandidate({world,scope,plots,qualificati
  // Material roles must agree with the stock class derived from the signed site;
  // an exact source version and live source-bound citizen remain mandatory.
  if((materialSources.includes(source)||school||bank)&&(!scope.site.startsWith(`civ:surface-v1:${scope.seed}:`)||settlementClassForSite(scope.site)!==source.classification))return null;
+ if(snowLumberyardHealthSources.includes(source)){
+  if(typeof scope.site!=='string')return null;
+  const [rx,rz]=scope.site.split(':').slice(3).map(Number);
+  if(![rx,rz].every(Number.isSafeInteger)||scope.site!==`civ:surface-v1:${scope.seed}:${rx}:${rz}`||settlementClassForSite(scope.site)!=='village'||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!=='snow')return null;
+ }
  if(greenhouseHealthSources.includes(source)){
   if(typeof scope.site!=='string')return null;
   const [rx,rz]=scope.site.split(':').slice(3).map(Number);

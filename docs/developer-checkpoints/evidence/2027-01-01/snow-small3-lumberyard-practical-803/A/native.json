@@ -1,0 +1,217 @@
+{
+  "authority": false,
+  "candidateOnly": true,
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "productionQualified": false,
+  "actualInstalled": false,
+  "admitted": false,
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 41928,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:41928:-284:-39",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      -217816,
+      9,
+      -29565
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 11,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      3,
+      272
+    ],
+    "waterSamples": 0
+  },
+  "villageModuleProbe": true,
+  "requestedTurn": 0,
+  "results": [
+    {
+      "canonicalId": "r3:lumberyard:snow:small:3",
+      "sourceVersion": "2b94515773a257671e8ca20d4f24fc1665564c104bf264b6795487df3797b822",
+      "producerId": "r3:lumberyard:snow:small:3",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          -217758,
+          9,
+          -29473
+        ],
+        "turns": 0,
+        "stageSha256": "5e1bd0314ee3727c411f4b59ba9bf50b07fff22b307b9dea14afe58118c2b014",
+        "pavedStageSha256": "59eb132dae00549e0c9ae90880c542ca2000c2dfabaeaea3402a8b2035b8b890",
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "seed": 41928,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:41928:-284:-39"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r3:lumberyard:snow:small:3",
+            "sourceVersion": "2b94515773a257671e8ca20d4f24fc1665564c104bf264b6795487df3797b822",
+            "origin": [
+              -217758,
+              9,
+              -29473
+            ],
+            "turns": 0
+          },
+          "contractSha256": "81298686da20f87a3a075d8a5c9e880b7d7b572c3304841b18ec9401a45fe089",
+          "placementSha256": "5e1bd0314ee3727c411f4b59ba9bf50b07fff22b307b9dea14afe58118c2b014",
+          "mountedImageSha256": "b2c7f14dc69e3dc2d36638ad99069170d8f87a1803889c34b60daa8c7a837668",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -217745,
+                11,
+                -29440
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -217745,
+              "feet": 8,
+              "z": -29435
+            },
+            "approachRoadEnd": {
+              "x": -217745,
+              "feet": 8,
+              "z": -29435
+            },
+            "course": [
+              {
+                "x": -217745,
+                "feet": 8,
+                "z": -29435
+              },
+              {
+                "x": -217744.9,
+                "feet": 8,
+                "z": -29435
+              },
+              {
+                "x": -217744.9,
+                "feet": 8,
+                "z": -29436
+              },
+              {
+                "x": -217744.9,
+                "feet": 8,
+                "z": -29437
+              },
+              {
+                "x": -217744.9,
+                "feet": 9,
+                "z": -29438
+              },
+              {
+                "x": -217744.9,
+                "feet": 10,
+                "z": -29439
+              },
+              {
+                "x": -217744.9,
+                "feet": 10.5,
+                "z": -29440
+              },
+              {
+                "x": -217745,
+                "feet": 10.5,
+                "z": -29441
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 139,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "59eb132dae00549e0c9ae90880c542ca2000c2dfabaeaea3402a8b2035b8b890"
+        },
+        "mountedEntrances": [
+          {
+            "at": [
+              -217745,
+              11,
+              -29440
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "west-storage",
+              "accessNode": "west"
+            },
+            {
+              "id": "open-cart-court",
+              "accessNode": "center"
+            },
+            {
+              "id": "east-industry",
+              "accessNode": "east"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "center",
+              "positions": 17,
+              "movementTicks": [
+                228,
+                228
+              ]
+            },
+            {
+              "from": "center",
+              "to": "west",
+              "positions": 12,
+              "movementTicks": [
+                159,
+                160
+              ]
+            },
+            {
+              "from": "center",
+              "to": "east",
+              "positions": 21,
+              "movementTicks": [
+                286,
+                286
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "underlyingActualReport": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1917-snow-lumberyard-A-41928-private-installed-render-plan-retained-composition.json",
+  "underlyingActualSha256": "ad3fed6d1bb627c4c7417a2ffff4789eb83c2f57df422069dcc2bd92f9f45c6b",
+  "actualRoleReceipt": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1917-snow-lumberyard-A-41928-exact-role.json",
+  "actualRoleReceiptSha256": "841ec854e6426c14cb3bc5ebc2b514580146b62a346af8319261f05196b7c10d",
+  "typedAdapterOnly": true,
+  "visualLane": "installed-render-complete-union-practical",
+  "strictDenseCertified": false,
+  "priorNativeStrictNotRun": true
+}
